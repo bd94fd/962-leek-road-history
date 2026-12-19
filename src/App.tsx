@@ -266,26 +266,61 @@ function urlStateReducer(_prev: CanonicalUrlState, action: UrlStateAction): Cano
 
 function AudioTourMiniPlayerHost({
   hidden,
+  lazyRetryTick,
   onOpenStory,
   onOpenGuidedStop,
 }: {
   hidden: boolean;
+  lazyRetryTick: number;
   onOpenStory: (storyId: string, queueStoryIds: readonly string[]) => void;
-  onOpenGuidedStop: (tourId: string, stopId: string, landmarkId?: string) => void;
+  onOpenGuidedStop: (
+    tourId: string,
+    stopId: string,
+    stepNumber: number,
+    landmarkId?: string
+  ) => void;
 }) {
   const audioTour = useAudioTourPlaybackOptional();
-  if (
-    hidden ||
-    (!audioTour?.activeStory && !audioTour?.activeGuidedStop) ||
-    (!audioTour.isPlaying && !audioTour.speechError)
-  ) {
+  const shouldShow =
+    !hidden &&
+    (Boolean(audioTour?.speechError) ||
+      (Boolean(audioTour?.activeStory || audioTour?.activeGuidedStop) &&
+        Boolean(audioTour?.isPlaying)));
+  if (!shouldShow) {
     return null;
   }
   const AudioTourMiniPlayer = audioTourMiniPlayerLazy.getComponent();
   return (
-    <Suspense fallback={null}>
+    <Suspense key={lazyRetryTick} fallback={null}>
       <AudioTourMiniPlayer onOpenStory={onOpenStory} onOpenGuidedStop={onOpenGuidedStop} />
     </Suspense>
+  );
+}
+
+function AppModalsLoadingFallback({ onClose }: { onClose: () => void }) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      data-testid="app-modals-loading-fallback"
+      className="print-hidden fixed inset-0 z-50 flex items-center justify-center bg-ink-primary/60 backdrop-blur-xs p-4"
+    >
+      <div className="bg-white rounded-2xl border border-border-hairline shadow-modal px-5 py-4 flex items-center gap-4 max-w-sm w-full">
+        <span
+          aria-hidden="true"
+          className="w-5 h-5 rounded-full border-2 border-border-hairline border-t-potteries-brick animate-spin motion-reduce:animate-none shrink-0"
+        />
+        <span className="text-sm font-medium text-ink-primary flex-1">Opening viewer…</span>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close loading overlay"
+          className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-secondary hover:text-ink-primary hover:bg-paper-bg cursor-pointer shrink-0"
+        >
+          <X className="w-4 h-4" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -468,9 +503,12 @@ export default function App() {
     mobileSearchToggleRef.current?.focus();
   }, []);
 
+  const lastSyncedNavRef = useRef<{ hash: string; eventType: string } | null>(null);
+
   const pushUrlHash = useCallback(
     (next: ArchiveUrlState) => {
       cancelPendingQueryHashUpdate();
+      lastSyncedNavRef.current = null;
       if (typeof window === 'undefined') return;
       const nextHash = buildHashState(next);
       if (window.location.hash === nextHash) return;
@@ -483,6 +521,7 @@ export default function App() {
   const replaceUrlHash = useCallback(
     (next: ArchiveUrlState) => {
       cancelPendingQueryHashUpdate();
+      lastSyncedNavRef.current = null;
       if (typeof window === 'undefined') return;
       const nextHash = buildHashState(next);
       if (window.location.hash === nextHash) return;
@@ -684,11 +723,20 @@ export default function App() {
 
   // Listen to browser hashchange & popstate for back/forward and deep links
   useEffect(() => {
-    const syncFromUrl = () => {
-      if (isLandmarkHash(window.location.hash)) return;
+    const syncFromUrl = (event: Event) => {
+      const incomingHash = window.location.hash;
+      if (isLandmarkHash(incomingHash)) return;
+      if (
+        lastSyncedNavRef.current &&
+        lastSyncedNavRef.current.hash === incomingHash &&
+        lastSyncedNavRef.current.eventType !== event.type
+      ) {
+        lastSyncedNavRef.current = null;
+        return;
+      }
       cancelPendingQueryHashUpdate();
       setMobileSearchOpen(false);
-      const result = parseHashStateWithDiagnostics(window.location.hash);
+      const result = parseHashStateWithDiagnostics(incomingHash);
       const parsed = normalizeUrlState(result.state);
       setHasNavigatedTab(true);
       urlStateRef.current = parsed;
@@ -702,6 +750,7 @@ export default function App() {
       } else {
         setRouteNotice(null);
       }
+      lastSyncedNavRef.current = { hash: window.location.hash, eventType: event.type };
       resolveDeepLinkStory(parsed.story);
       if (parsed.img !== lightboxFileRef.current) {
         resolveDeepLinkImage(parsed.img);
@@ -1590,9 +1639,21 @@ export default function App() {
             const found = GALLERY_BY_FILE.get(imgFile);
             if (found) {
               openLightbox(found, GALLERY_ITEMS);
+            } else {
+              setRouteNotice({
+                message: 'That photograph could not be found in the archive.',
+                actionLabel: 'Browse Pictures',
+                actionTab: 'gallery',
+              });
             }
           })
-          .catch(() => {});
+          .catch(() => {
+            setRouteNotice({
+              message: 'That photograph could not be loaded from the archive.',
+              actionLabel: 'Browse Pictures',
+              actionTab: 'gallery',
+            });
+          });
         return;
       }
       if (target.comparePairId) {
@@ -2147,7 +2208,7 @@ export default function App() {
             </main>
 
             {/* Editorial Footer Landmark */}
-            <footer className="border-t border-border-hairline bg-white mt-4 pb-20 md:pb-0">
+            <footer className="border-t border-border-hairline bg-white mt-4 pb-[calc(5rem+var(--audio-miniplayer-clearance,0px))] md:pb-[var(--audio-miniplayer-clearance,0px)]">
               <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-ink-secondary">
                 <p>
                   Verified local history from Stoke-on-Trent City Archives, Staffordshire Past
@@ -2201,45 +2262,102 @@ export default function App() {
             </nav>
 
             {/* Persistent Audio Tour Mini-Player (lazy-loaded only when playing/paused/errored outside StoryReaderModal) */}
-            <TabErrorBoundary variant="compact" resetKey="audio-tour-mini-player">
+            <TabErrorBoundary
+              variant="compact"
+              title="Could not load the audio tour player"
+              description="The audio mini-player could not load right now. Check your connection and try again."
+              resetKey={`audio-tour-mini-player-${lazyRetryTick}`}
+              onRetry={() => handleRetryLazy(audioTourMiniPlayerLazy)}
+            >
               <AudioTourMiniPlayerHost
                 hidden={isPrinting || Boolean(storyReaderState)}
+                lazyRetryTick={lazyRetryTick}
                 onOpenStory={openStoryReader}
-                onOpenGuidedStop={(tourId, _stopId, landmarkId) => {
-                  handleStartGuidedWalk(tourId);
+                onOpenGuidedStop={(tourId, _stopId, stepNumber, landmarkId) => {
+                  setHasNavigatedTab(true);
+                  setAutoStartMapTour(false);
+                  storyReaderIdRef.current = null;
+                  setStoryReaderState(null);
+                  lightboxFileRef.current = null;
+                  setLightboxState(null);
                   if (landmarkId) {
-                    handleJumpToMapLandmark(landmarkId);
+                    setFocusRequestNonce((n) => n + 1);
                   }
+                  commitUrlState(
+                    {
+                      tab: 'map',
+                      img: null,
+                      story: null,
+                      item: landmarkId ?? null,
+                      q: null,
+                      col: null,
+                      map: buildCleanTourLaunchMapParams(
+                        urlStateRef.current.map,
+                        tourId,
+                        stepNumber
+                      ),
+                    },
+                    'push'
+                  );
                 }}
               />
             </TabErrorBoundary>
 
-            {(storyReaderState || collectionDrawerOpen || lightboxState) && (
-              <Suspense fallback={null}>
-                <AppModals
-                  lazyRetryTick={lazyRetryTick}
-                  onRetryLazy={handleRetryLazy}
-                  storyReaderState={storyReaderState}
-                  onNavigateStoryReaderId={navigateStoryReaderId}
-                  onCloseStoryReader={closeStoryReader}
-                  onJumpToMapLandmark={handleJumpToMapLandmark}
-                  openLightbox={openLightbox}
-                  collectionDrawerOpen={collectionDrawerOpen}
-                  onCloseCollectionDrawer={handleCloseCollectionDrawer}
-                  sharedColParam={sharedColParam}
-                  onDismissSharedCollectionPreview={handleDismissSharedCollectionPreview}
-                  onInvalidSharedCol={handleInvalidSharedCol}
-                  onJumpToSavedPlate={handleJumpToSavedPlate}
-                  onJumpToCompare={handleJumpToCompare}
-                  onJumpToSavedSource={handleJumpToSavedSource}
-                  lightboxState={lightboxState}
-                  onNavigateLightbox={navigateLightbox}
-                  onCloseLightbox={closeLightbox}
-                  onLightboxViewOnMap={handleLightboxViewOnMap}
-                  onLightboxCompare={handleLightboxCompare}
-                />
-              </Suspense>
-            )}
+            {(storyReaderState || collectionDrawerOpen || lightboxState) &&
+              (() => {
+                const closeActiveModal = () => {
+                  if (lightboxState) {
+                    closeLightbox();
+                  } else if (storyReaderState) {
+                    closeStoryReader();
+                  } else if (collectionDrawerOpen) {
+                    handleCloseCollectionDrawer();
+                  }
+                };
+                const modalResetKey = lightboxState
+                  ? `lightbox-${lightboxState.item.file}`
+                  : storyReaderState
+                    ? `story-${storyReaderState.storyId}`
+                    : `collection-${sharedColParam ?? 'local'}`;
+                return (
+                  <TabErrorBoundary
+                    variant="modal"
+                    title="Could not open this archive viewer"
+                    description="The requested viewer could not load right now. Check your connection and try again."
+                    resetKey={`${modalResetKey}-${lazyRetryTick}`}
+                    onRetry={() => handleRetryLazy(appModalsLazy)}
+                    onClose={closeActiveModal}
+                  >
+                    <Suspense
+                      key={lazyRetryTick}
+                      fallback={<AppModalsLoadingFallback onClose={closeActiveModal} />}
+                    >
+                      <AppModals
+                        lazyRetryTick={lazyRetryTick}
+                        onRetryLazy={handleRetryLazy}
+                        storyReaderState={storyReaderState}
+                        onNavigateStoryReaderId={navigateStoryReaderId}
+                        onCloseStoryReader={closeStoryReader}
+                        onJumpToMapLandmark={handleJumpToMapLandmark}
+                        openLightbox={openLightbox}
+                        collectionDrawerOpen={collectionDrawerOpen}
+                        onCloseCollectionDrawer={handleCloseCollectionDrawer}
+                        sharedColParam={sharedColParam}
+                        onDismissSharedCollectionPreview={handleDismissSharedCollectionPreview}
+                        onInvalidSharedCol={handleInvalidSharedCol}
+                        onJumpToSavedPlate={handleJumpToSavedPlate}
+                        onJumpToCompare={handleJumpToCompare}
+                        onJumpToSavedSource={handleJumpToSavedSource}
+                        lightboxState={lightboxState}
+                        onNavigateLightbox={navigateLightbox}
+                        onCloseLightbox={closeLightbox}
+                        onLightboxViewOnMap={handleLightboxViewOnMap}
+                        onLightboxCompare={handleLightboxCompare}
+                      />
+                    </Suspense>
+                  </TabErrorBoundary>
+                );
+              })()}
           </div>
         </PrintModeContext>
       </SourceNavigationContext>

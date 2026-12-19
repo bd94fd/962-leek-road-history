@@ -90,7 +90,7 @@ import { MAP_PLATE_ITEMS, MAP_PLATES_BY_FILE, resolveMapPlateItems } from '../da
 import { MAP_PIN_FILTER_IDS } from '../data/mapRegistry';
 import type { GalleryItem } from '../data/types';
 import { WALKTHROUGH_SUMMARIES } from '../data/walkthroughsIndex';
-import { useDropdownMenu } from '../hooks/useDropdownMenu';
+import { useActionMenu } from '../hooks/useActionMenu';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { detectAvifSupport, getCachedAvifSupport } from '../utils/avifSupport';
 import { copyTextToClipboard } from '../utils/citationFormat';
@@ -279,11 +279,13 @@ function SpatialExportButtons({
   role?: 'menuitem';
   disabled?: boolean;
 }) {
+  const itemTabIndex = role === 'menuitem' ? -1 : undefined;
   return (
     <>
       <button
         type="button"
         role={role}
+        tabIndex={itemTabIndex}
         disabled={disabled}
         onClick={onExportGpx}
         className={className}
@@ -294,6 +296,7 @@ function SpatialExportButtons({
       <button
         type="button"
         role={role}
+        tabIndex={itemTabIndex}
         disabled={disabled}
         onClick={onExportGeoJson}
         className={className}
@@ -302,6 +305,84 @@ function SpatialExportButtons({
         <span>{geojsonLabel}</span>
       </button>
     </>
+  );
+}
+
+function MeasureExportMenu({
+  onExportGpx,
+  onExportGeoJson,
+}: {
+  onExportGpx: () => void;
+  onExportGeoJson: () => void;
+}) {
+  const {
+    open,
+    closeMenu,
+    toggleMenu,
+    containerRef,
+    menuRef,
+    triggerRef,
+    handleTriggerKeyDown,
+    handleMenuKeyDown,
+  } = useActionMenu();
+
+  return (
+    <div ref={containerRef} className="relative">
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-controls="measure-export-menu"
+        onClick={toggleMenu}
+        onKeyDown={handleTriggerKeyDown}
+        className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-blue-brick hover:bg-surface-muted font-semibold cursor-pointer"
+      >
+        <Download className="w-3 h-3" aria-hidden="true" />
+        <span>Export</span>
+        <ChevronDown
+          className={`w-3 h-3 transition-transform ${open ? 'rotate-180' : ''}`}
+          aria-hidden="true"
+        />
+      </button>
+      {open && (
+        <div
+          ref={menuRef}
+          id="measure-export-menu"
+          role="menu"
+          aria-label="Export measurement"
+          onKeyDown={handleMenuKeyDown}
+          className="popover-reveal absolute right-0 top-full mt-1 w-40 rounded-lg bg-white border border-control-border shadow-floating p-1 space-y-0.5 z-50"
+        >
+          <button
+            type="button"
+            role="menuitem"
+            tabIndex={-1}
+            onClick={() => {
+              onExportGpx();
+              closeMenu(false);
+            }}
+            className="w-full flex items-center gap-2 px-2.5 py-1.5 min-h-[32px] rounded text-xs font-semibold text-ink-primary hover:bg-paper-bg cursor-pointer"
+          >
+            <Download className="w-3 h-3 shrink-0 text-ink-secondary" aria-hidden="true" />
+            <span>Export GPX</span>
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            tabIndex={-1}
+            onClick={() => {
+              onExportGeoJson();
+              closeMenu(false);
+            }}
+            className="w-full flex items-center gap-2 px-2.5 py-1.5 min-h-[32px] rounded text-xs font-semibold text-ink-primary hover:bg-paper-bg cursor-pointer"
+          >
+            <Download className="w-3 h-3 shrink-0 text-ink-secondary" aria-hidden="true" />
+            <span>Export GeoJSON</span>
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -706,7 +787,7 @@ const TimeTravelFadeSlider = memo(function TimeTravelFadeSlider({
   };
 
   return (
-    <div className="flex items-center gap-2 min-w-0 basis-full sm:basis-auto sm:flex-1 sm:max-w-[300px]">
+    <div className="flex items-center gap-2 min-w-0 sm:min-w-[260px] basis-full sm:basis-auto sm:flex-1 sm:max-w-[320px]">
       <label htmlFor="time-travel-slider" className="sr-only">
         Time-Travel Opacity ({activeBaseBadgeLabel} to {activeHistoricOverlayLabel})
       </label>
@@ -1053,7 +1134,25 @@ function HistoricMapTab({
   const [mobileTourNarrativeOpen, setMobileTourNarrativeOpen] = useState(false);
   const consecutiveGpsErrorsRef = useRef(0);
   const [layersPopoverOpen, setLayersPopoverOpen] = useState(false);
-  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const [researchToolsOpen, setResearchToolsOpen] = useState(false);
+  const [externalLinksOpen, setExternalLinksOpen] = useState(false);
+  const [referencePanelOpen, setReferencePanelOpen] = useState(false);
+  const {
+    open: moreMenuOpen,
+    closeMenu: closeMoreMenu,
+    toggleMenu: toggleMoreMenu,
+    containerRef: moreContainerRef,
+    menuRef: moreMenuRef,
+    triggerRef: moreBtnRef,
+    handleTriggerKeyDown: handleMoreTriggerKeyDown,
+    handleMenuKeyDown: handleMoreMenuKeyDown,
+  } = useActionMenu({
+    onOpenChange: (nextOpen) => {
+      if (nextOpen) {
+        setLayersPopoverOpen(false);
+      }
+    },
+  });
   const [showAerialViews, setShowAerialViews] = useState<boolean>(
     initialMapParams?.showAerialViews ?? false
   );
@@ -1066,8 +1165,6 @@ function HistoricMapTab({
   const tourToggleBtnRef = useRef<HTMLButtonElement | null>(null);
   const layersBtnRef = useRef<HTMLButtonElement | null>(null);
   const layersPopoverRef = useRef<HTMLElement | null>(null);
-  const moreBtnRef = useRef<HTMLButtonElement | null>(null);
-  const moreMenuRef = useRef<HTMLDivElement | null>(null);
   const comparisonBarRef = useRef<HTMLDivElement | null>(null);
   const [inspectorFocusRequest, setInspectorFocusRequest] = useState(0);
   const mapInstanceRef = useRef<L.Map | null>(null);
@@ -1464,15 +1561,10 @@ function HistoricMapTab({
     return () => document.removeEventListener('pointerdown', handlePointerDown);
   }, [layersPopoverOpen]);
 
-  // Allow Escape to dismiss More menu, Layers & Filters popover, Spiderfy, Measure Tool, or Guided Era Tour
+  // Allow Escape to dismiss Layers & Filters popover, Spiderfy, Measure Tool, or Guided Era Tour
+  // (More menu Escape dismissal + focus restoration is managed in capture phase by useActionMenu)
   useEffect(() => {
-    if (
-      !moreMenuOpen &&
-      !layersPopoverOpen &&
-      !expandedClusterId &&
-      !tourActive &&
-      measureMode === 'off'
-    ) {
+    if (!layersPopoverOpen && !expandedClusterId && !tourActive && measureMode === 'off') {
       return;
     }
     const handleEscape = (event: globalThis.KeyboardEvent) => {
@@ -1480,10 +1572,7 @@ function HistoricMapTab({
       if (document.querySelector('dialog[open]')) return;
       if (document.getElementById('global-archive-search-results')) return;
       event.preventDefault();
-      if (moreMenuOpen) {
-        setMoreMenuOpen(false);
-        moreBtnRef.current?.focus();
-      } else if (layersPopoverOpen) {
+      if (layersPopoverOpen) {
         setLayersPopoverOpen(false);
         layersBtnRef.current?.focus();
       } else if (expandedClusterId) {
@@ -1498,17 +1587,7 @@ function HistoricMapTab({
     };
     window.addEventListener('keydown', handleEscape);
     return () => window.removeEventListener('keydown', handleEscape);
-  }, [moreMenuOpen, layersPopoverOpen, expandedClusterId, tourActive, measureMode, handleExitTour]);
-
-  const { handleMenuKeyDown: handleMoreMenuKeyDown } = useDropdownMenu({
-    open: moreMenuOpen,
-    onClose: () => setMoreMenuOpen(false),
-    menuRef: moreMenuRef,
-    triggerRef: moreBtnRef,
-    outsideEvent: 'pointerdown',
-    closeOnTab: false,
-    closeOnDocumentEscape: false,
-  });
+  }, [layersPopoverOpen, expandedClusterId, tourActive, measureMode, handleExitTour]);
 
   const recordTileError = useCallback((layerKey: string, layerLabel: string) => {
     setTileErrors((prev) =>
@@ -4219,9 +4298,9 @@ function HistoricMapTab({
         aria-label="Time Travel Map Controls"
         className="bg-white rounded-2xl border border-border-hairline px-2.5 sm:px-4 py-1.5 sm:py-2 shadow-card relative z-30 space-y-1.5 sm:space-y-2"
       >
-        <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-1.5 sm:gap-2 lg:gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 lg:gap-3">
           {/* Left: Short Title, Split/Fade Toggle, Inline Opacity Slider or Split Caption */}
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0 flex-1">
             <h2 className="text-base sm:text-lg font-semibold text-ink-primary leading-tight whitespace-nowrap">
               Time Travel Map<span className="sr-only"> — Bucknall &amp; Hanley</span>
             </h2>
@@ -4389,7 +4468,7 @@ function HistoricMapTab({
               aria-expanded={layersPopoverOpen}
               aria-controls="historic-map-layers-popover"
               onClick={() => {
-                setMoreMenuOpen(false);
+                closeMoreMenu(false);
                 setLayersPopoverOpen((prev) => !prev);
               }}
               className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
@@ -4420,18 +4499,16 @@ function HistoricMapTab({
               <span>Center on 962</span>
             </button>
 
-            {/* Compact More Menu (Center on 962 on mobile, Copy Link, NLS Side-by-Side) */}
-            <div className="relative">
+            {/* Compact More Menu (Center on 962 on mobile, Copy Link, Export, NLS Side-by-Side) */}
+            <div ref={moreContainerRef} className="relative">
               <button
                 ref={moreBtnRef}
                 type="button"
                 aria-expanded={moreMenuOpen}
                 aria-haspopup="menu"
                 aria-controls="historic-map-more-menu"
-                onClick={() => {
-                  setLayersPopoverOpen(false);
-                  setMoreMenuOpen((prev) => !prev);
-                }}
+                onClick={toggleMoreMenu}
+                onKeyDown={handleMoreTriggerKeyDown}
                 className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-semibold whitespace-nowrap cursor-pointer"
               >
                 <span>More</span>
@@ -4448,14 +4525,15 @@ function HistoricMapTab({
                   role="menu"
                   aria-label="More map actions"
                   onKeyDown={handleMoreMenuKeyDown}
-                  className="popover-reveal absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 w-48 max-w-[calc(100vw-2rem)] rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-1 z-50"
+                  className="popover-reveal absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 w-52 max-w-[calc(100vw-2rem)] rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-1 z-50"
                 >
                   <button
                     type="button"
                     role="menuitem"
+                    tabIndex={-1}
                     onClick={() => {
                       handleRecenter();
-                      setMoreMenuOpen(false);
+                      closeMoreMenu(false);
                     }}
                     className="sm:hidden w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg cursor-pointer transition-colors"
                   >
@@ -4468,6 +4546,7 @@ function HistoricMapTab({
                   <button
                     type="button"
                     role="menuitem"
+                    tabIndex={-1}
                     onClick={() => {
                       void handleCopyMapLink();
                     }}
@@ -4502,6 +4581,10 @@ function HistoricMapTab({
                       </>
                     )}
                   </button>
+                  <hr className="my-1 border-0 border-t border-border-hairline" />
+                  <p className="px-2.5 pt-0.5 text-[10px] font-mono-ref uppercase tracking-wider text-ink-secondary">
+                    Export
+                  </p>
                   {(() => {
                     const activeExportLayers = {
                       ...(showBoreholes ? { boreholes: filteredBoreholes } : {}),
@@ -4515,37 +4598,68 @@ function HistoricMapTab({
                       (showBoreholes ? filteredBoreholes.length : 0) +
                       (showStatutoryHeritage ? filteredStatutoryHeritage.length : 0) +
                       (showAerialViews ? HISTORIC_AERIAL_VIEWS.length : 0);
+                    const activeTourSummary = tourActive
+                      ? WALKTHROUGH_SUMMARIES.find((wt) => wt.guidedTourId === activeTour.id)
+                      : undefined;
                     return (
-                      <SpatialExportButtons
-                        role="menuitem"
-                        disabled={totalExportableFeatures === 0}
-                        gpxLabel="Export Pins (GPX)"
-                        geojsonLabel="Export Pins (GeoJSON)"
-                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                        iconClassName="w-3.5 h-3.5 shrink-0 text-ink-secondary"
-                        onExportGpx={() => {
-                          downloadTextFile(
-                            sanitizeExportFilename('962-leek-road-landmarks', 'gpx'),
-                            serializeLandmarksToGpx(
-                              filteredLandmarks,
-                              undefined,
-                              activeExportLayers
-                            ),
-                            'application/gpx+xml;charset=utf-8'
-                          );
-                          setMoreMenuOpen(false);
-                        }}
-                        onExportGeoJson={() => {
-                          downloadTextFile(
-                            sanitizeExportFilename('962-leek-road-landmarks', 'geojson'),
-                            serializeLandmarksToGeoJson(filteredLandmarks, activeExportLayers),
-                            'application/geo+json;charset=utf-8'
-                          );
-                          setMoreMenuOpen(false);
-                        }}
-                      />
+                      <>
+                        <SpatialExportButtons
+                          role="menuitem"
+                          disabled={totalExportableFeatures === 0}
+                          gpxLabel="Export Pins (GPX)"
+                          geojsonLabel="Export Pins (GeoJSON)"
+                          className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                          iconClassName="w-3.5 h-3.5 shrink-0 text-ink-secondary"
+                          onExportGpx={() => {
+                            downloadTextFile(
+                              sanitizeExportFilename('962-leek-road-landmarks', 'gpx'),
+                              serializeLandmarksToGpx(
+                                filteredLandmarks,
+                                undefined,
+                                activeExportLayers
+                              ),
+                              'application/gpx+xml;charset=utf-8'
+                            );
+                            closeMoreMenu(false);
+                          }}
+                          onExportGeoJson={() => {
+                            downloadTextFile(
+                              sanitizeExportFilename('962-leek-road-landmarks', 'geojson'),
+                              serializeLandmarksToGeoJson(filteredLandmarks, activeExportLayers),
+                              'application/geo+json;charset=utf-8'
+                            );
+                            closeMoreMenu(false);
+                          }}
+                        />
+                        {activeTourSummary && (
+                          <SpatialExportButtons
+                            role="menuitem"
+                            gpxLabel="Export Tour (GPX)"
+                            geojsonLabel="Export Tour (GeoJSON)"
+                            className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg cursor-pointer transition-colors"
+                            iconClassName="w-3.5 h-3.5 shrink-0 text-ink-secondary"
+                            onExportGpx={() => {
+                              downloadTextFile(
+                                sanitizeExportFilename(activeTourSummary.title, 'gpx'),
+                                serializeWalkthroughToGpx(activeTourSummary),
+                                'application/gpx+xml;charset=utf-8'
+                              );
+                              closeMoreMenu(false);
+                            }}
+                            onExportGeoJson={() => {
+                              downloadTextFile(
+                                sanitizeExportFilename(activeTourSummary.title, 'geojson'),
+                                serializeWalkthroughToGeoJson(activeTourSummary),
+                                'application/geo+json;charset=utf-8'
+                              );
+                              closeMoreMenu(false);
+                            }}
+                          />
+                        )}
+                      </>
                     );
                   })()}
+                  <hr className="my-1 border-0 border-t border-border-hairline" />
                   {(() => {
                     const liveCenter = mapInstanceRef.current?.getCenter?.();
                     const liveZoom = mapInstanceRef.current?.getZoom?.();
@@ -4561,10 +4675,11 @@ function HistoricMapTab({
                     return (
                       <a
                         role="menuitem"
+                        tabIndex={-1}
                         href={nlsHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={() => setMoreMenuOpen(false)}
+                        onClick={() => closeMoreMenu(false)}
                         className="w-full flex items-center justify-between gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-[#1F4E5F] hover:bg-paper-bg"
                       >
                         <span>Historic Maps Side-by-Side</span>
@@ -4685,167 +4800,8 @@ function HistoricMapTab({
               </div>
             </div>
 
-            {/* Section 1: Tile Source */}
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-ink-secondary">
-                  Map Tile Source
-                </span>
-                {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group */}
-                <div className="flex gap-1" role="group" aria-label="Map tile source mode">
-                  <button
-                    type="button"
-                    aria-pressed={tileMode === 'live'}
-                    onClick={() => setTileMode('live')}
-                    className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                      tileMode === 'live'
-                        ? 'bg-blue-brick text-white border-blue-brick'
-                        : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
-                    }`}
-                  >
-                    Live Tiles
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={tileMode === 'local'}
-                    onClick={() => setTileMode('local')}
-                    className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                      tileMode === 'local'
-                        ? 'bg-potteries-brick text-white border-potteries-brick'
-                        : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
-                    }`}
-                  >
-                    Local Plates
-                  </button>
-                </div>
-              </div>
-
-              {/* 1931–1937 Britain from Above Oblique Aerials Toggle */}
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-ink-secondary">
-                  Oblique Aerials
-                </span>
-                <button
-                  type="button"
-                  aria-pressed={showAerialViews}
-                  onClick={() => {
-                    setShowAerialViews((prev) => {
-                      const next = !prev;
-                      setLiveStatus(
-                        next
-                          ? `Showing ${HISTORIC_AERIAL_VIEWS.length} 1931–1937 Britain from Above aerial viewpoints on the map.`
-                          : 'Hidden 1931–1937 aerial viewpoints.'
-                      );
-                      return next;
-                    });
-                  }}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                    showAerialViews
-                      ? 'bg-[#1F4E5F] text-white border-[#1F4E5F]'
-                      : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                  }`}
-                >
-                  <Camera className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>1931–1937 Aerials ({HISTORIC_AERIAL_VIEWS.length})</span>
-                </button>
-              </div>
-
-              {/* Geocoded BGS Boreholes (69) & Statutory Heritage (29) Layer Toggles */}
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-ink-secondary">
-                  Geocoded Layers
-                </span>
-                {/* biome-ignore lint/a11y/useSemanticElements: geocoded layer toggles use ARIA group */}
-                <div
-                  className="flex flex-wrap justify-end gap-1"
-                  role="group"
-                  aria-label="Geocoded map layers"
-                >
-                  <button
-                    type="button"
-                    aria-pressed={showBoreholes}
-                    onClick={() => {
-                      setShowBoreholes((prev) => {
-                        const next = !prev;
-                        setLiveStatus(
-                          next
-                            ? `Showing ${BGS_BOREHOLES.length} geocoded BGS boreholes on the map.`
-                            : 'Hidden BGS boreholes layer.'
-                        );
-                        return next;
-                      });
-                    }}
-                    className={`px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                      showBoreholes
-                        ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                    }`}
-                  >
-                    Boreholes ({BGS_BOREHOLES.length})
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={showStatutoryHeritage}
-                    onClick={() => {
-                      setShowStatutoryHeritage((prev) => {
-                        const next = !prev;
-                        setLiveStatus(
-                          next
-                            ? `Showing ${STATUTORY_HERITAGE_RECORDS.length} statutory heritage designations on the map.`
-                            : 'Hidden statutory heritage layer.'
-                        );
-                        return next;
-                      });
-                    }}
-                    className={`px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                      showStatutoryHeritage
-                        ? 'bg-[#6D28D9] text-white border-[#6D28D9]'
-                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                    }`}
-                  >
-                    Statutory Heritage ({STATUTORY_HERITAGE_RECORDS.length})
-                  </button>
-                </div>
-              </div>
-
-              {/* Quick Opacity Presets (Fade Mode) */}
-              {comparisonMode === 'fade' && (
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-ink-secondary">
-                    Opacity Presets
-                  </span>
-                  {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-                  <div
-                    className="flex items-center gap-1"
-                    role="group"
-                    aria-label="Opacity presets"
-                  >
-                    {[
-                      { label: 'Modern 0%', value: 0 },
-                      { label: 'Split 50%', value: 50 },
-                      { label: 'Historic 100%', value: 100 },
-                    ].map((preset) => (
-                      <button
-                        key={preset.value}
-                        type="button"
-                        onClick={() => setHistoricOpacity(preset.value)}
-                        aria-pressed={historicOpacity === preset.value}
-                        className={`min-h-[36px] sm:min-h-[30px] px-2 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap cursor-pointer transition-colors ${
-                          historicOpacity === preset.value
-                            ? 'bg-potteries-brick text-white border-potteries-brick'
-                            : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
-                        }`}
-                      >
-                        {preset.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Section 2: Walking Trail Routes */}
-            <div className="space-y-1.5 pt-2.5 border-t border-surface-muted">
+            {/* Everyday Controls: Walking Trail Routes */}
+            <div className="space-y-1.5">
               <span className="block text-[11px] font-semibold text-ink-secondary">
                 Walking Trail Routes
               </span>
@@ -4897,126 +4853,7 @@ function HistoricMapTab({
               </div>
             </div>
 
-            {/* Section 3: Measure Tools */}
-            <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-border-hairline">
-              <span className="text-[11px] font-semibold text-ink-secondary">Measure on Map</span>
-              {/* biome-ignore lint/a11y/useSemanticElements: measure mode toggle group uses ARIA group */}
-              <div className="flex gap-1" role="group" aria-label="Map measurement tool">
-                <button
-                  type="button"
-                  aria-pressed={measureMode === 'distance'}
-                  onClick={() => {
-                    const nextMode = measureMode === 'distance' ? 'off' : 'distance';
-                    setMeasureMode(nextMode);
-                    setMeasurePoints([]);
-                    if (nextMode !== 'off') {
-                      setLayersPopoverOpen(false);
-                    }
-                  }}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                    measureMode === 'distance'
-                      ? 'bg-potteries-brick text-white border-potteries-brick'
-                      : 'bg-paper-bg text-blue-brick border-control-border hover:bg-surface-muted'
-                  }`}
-                >
-                  <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Distance</span>
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={measureMode === 'area'}
-                  onClick={() => {
-                    const nextMode = measureMode === 'area' ? 'off' : 'area';
-                    setMeasureMode(nextMode);
-                    setMeasurePoints([]);
-                    if (nextMode !== 'off') {
-                      setLayersPopoverOpen(false);
-                    }
-                  }}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                    measureMode === 'area'
-                      ? 'bg-potteries-brick text-white border-potteries-brick'
-                      : 'bg-paper-bg text-blue-brick border-control-border hover:bg-surface-muted'
-                  }`}
-                >
-                  <span>Area</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Section 4: Underground Colliery & Geology Layers */}
-            <div className="space-y-2 pt-2.5 border-t border-border-hairline">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-blue-brick">
-                <Pickaxe className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Underground Colliery, Geology &amp; LiDAR Terrain Relief</span>
-              </div>
-              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-              <div
-                className="flex flex-wrap gap-1.5"
-                role="group"
-                aria-label="Geology, mining, and LiDAR terrain relief overlays"
-              >
-                {GEOLOGY_WMS_OVERLAYS.map((overlay) => {
-                  const enabled = activeWmsIds.includes(overlay.id);
-                  return (
-                    <button
-                      key={overlay.id}
-                      type="button"
-                      aria-pressed={enabled}
-                      onClick={() => handleToggleWms(overlay.id)}
-                      title={overlay.description}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
-                        enabled
-                          ? 'bg-blue-brick text-white border-blue-brick'
-                          : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                      }`}
-                    >
-                      <span
-                        className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/60"
-                        style={{ backgroundColor: overlay.legendColor }}
-                        aria-hidden="true"
-                      />
-                      <span>{overlay.shortLabel}</span>
-                    </button>
-                  );
-                })}
-
-                <button
-                  type="button"
-                  aria-pressed={showTerraceOutline}
-                  onClick={() => setShowTerraceOutline((prev) => !prev)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
-                    showTerraceOutline
-                      ? 'bg-potteries-brick text-white border-potteries-brick'
-                      : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                  }`}
-                >
-                  <Layers className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Trent Terrace Footprint (21+20 Bays)</span>
-                </button>
-              </div>
-              <div className="flex flex-wrap items-center gap-1.5 text-xs pt-0.5">
-                <button
-                  type="button"
-                  onClick={() => openPlateByFilename('coal_mine_entries_2026.png')}
-                  className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-potteries-brick hover:bg-potteries-brick/10 hover:underline font-medium cursor-pointer"
-                >
-                  View 2026 Mining Remediation Authority Mine Entries Plate
-                </button>
-                <span aria-hidden="true" className="text-ink-secondary">
-                  ·
-                </span>
-                <button
-                  type="button"
-                  onClick={() => openPlateByFilename('coal_shallow_workings_2026.png')}
-                  className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-potteries-brick hover:bg-potteries-brick/10 hover:underline font-medium cursor-pointer"
-                >
-                  View 2026 Shallow Workings Plate
-                </button>
-              </div>
-            </div>
-
-            {/* Section 5: Map Pin Category Filters */}
+            {/* Everyday Controls: Map Pin Category Filters */}
             <div className="space-y-1.5 pt-2.5 border-t border-surface-muted">
               <span className="block text-[11px] font-semibold text-ink-secondary">Map Pins</span>
               {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
@@ -5054,6 +4891,309 @@ function HistoricMapTab({
                   );
                 })}
               </div>
+            </div>
+
+            {/* Everyday Controls: 1931–1937 Aerials & Fade Opacity Presets */}
+            <div className="space-y-2.5 pt-2.5 border-t border-surface-muted">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold text-ink-secondary">
+                  1931–1937 Aerials
+                </span>
+                <button
+                  type="button"
+                  aria-pressed={showAerialViews}
+                  onClick={() => {
+                    setShowAerialViews((prev) => {
+                      const next = !prev;
+                      setLiveStatus(
+                        next
+                          ? `Showing ${HISTORIC_AERIAL_VIEWS.length} 1931–1937 Britain from Above aerial viewpoints on the map.`
+                          : 'Hidden 1931–1937 aerial viewpoints.'
+                      );
+                      return next;
+                    });
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                    showAerialViews
+                      ? 'bg-[#1F4E5F] text-white border-[#1F4E5F]'
+                      : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                  }`}
+                >
+                  <Camera className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>1931–1937 Aerials ({HISTORIC_AERIAL_VIEWS.length})</span>
+                </button>
+              </div>
+
+              {comparisonMode === 'fade' && (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-ink-secondary">
+                    Opacity Presets
+                  </span>
+                  {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+                  <div
+                    className="flex items-center gap-1"
+                    role="group"
+                    aria-label="Opacity presets"
+                  >
+                    {[
+                      { label: 'Modern 0%', value: 0 },
+                      { label: 'Split 50%', value: 50 },
+                      { label: 'Historic 100%', value: 100 },
+                    ].map((preset) => (
+                      <button
+                        key={preset.value}
+                        type="button"
+                        onClick={() => setHistoricOpacity(preset.value)}
+                        aria-pressed={historicOpacity === preset.value}
+                        className={`min-h-[36px] sm:min-h-[30px] px-2 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap cursor-pointer transition-colors ${
+                          historicOpacity === preset.value
+                            ? 'bg-potteries-brick text-white border-potteries-brick'
+                            : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Specialist Tier: Collapsed Research & GIS Tools Disclosure */}
+            <div className="pt-2.5 border-t border-border-hairline">
+              <button
+                type="button"
+                aria-expanded={researchToolsOpen}
+                aria-controls="historic-map-research-tools"
+                onClick={() => setResearchToolsOpen((prev) => !prev)}
+                className="w-full flex items-center justify-between gap-2 px-2.5 py-2 min-h-[36px] rounded-lg bg-paper-bg hover:bg-surface-muted border border-control-border text-xs font-semibold text-blue-brick cursor-pointer transition-colors"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <Pickaxe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Research &amp; GIS Tools</span>
+                </span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 shrink-0 transition-transform ${researchToolsOpen ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {researchToolsOpen && (
+                <div id="historic-map-research-tools" className="mt-2.5 space-y-3 pl-1">
+                  {/* Map Tile Source */}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold text-ink-secondary">
+                      Map Tile Source
+                    </span>
+                    {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group */}
+                    <div className="flex gap-1" role="group" aria-label="Map tile source mode">
+                      <button
+                        type="button"
+                        aria-pressed={tileMode === 'live'}
+                        onClick={() => setTileMode('live')}
+                        className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                          tileMode === 'live'
+                            ? 'bg-blue-brick text-white border-blue-brick'
+                            : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        Live Tiles
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={tileMode === 'local'}
+                        onClick={() => setTileMode('local')}
+                        className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                          tileMode === 'local'
+                            ? 'bg-potteries-brick text-white border-potteries-brick'
+                            : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        Local Plates
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Research Layers: BGS Boreholes (69) & Statutory Heritage (29) */}
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-border-hairline">
+                    <span className="text-[11px] font-semibold text-ink-secondary">
+                      Research Layers
+                    </span>
+                    {/* biome-ignore lint/a11y/useSemanticElements: research layer toggles use ARIA group */}
+                    <div
+                      className="flex flex-wrap justify-end gap-1"
+                      role="group"
+                      aria-label="Research map layers"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={showBoreholes}
+                        onClick={() => {
+                          setShowBoreholes((prev) => {
+                            const next = !prev;
+                            setLiveStatus(
+                              next
+                                ? `Showing ${BGS_BOREHOLES.length} geocoded BGS boreholes on the map.`
+                                : 'Hidden BGS boreholes layer.'
+                            );
+                            return next;
+                          });
+                        }}
+                        className={`px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                          showBoreholes
+                            ? 'bg-[#2B593F] text-white border-[#2B593F]'
+                            : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        Boreholes ({BGS_BOREHOLES.length})
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={showStatutoryHeritage}
+                        onClick={() => {
+                          setShowStatutoryHeritage((prev) => {
+                            const next = !prev;
+                            setLiveStatus(
+                              next
+                                ? `Showing ${STATUTORY_HERITAGE_RECORDS.length} statutory heritage designations on the map.`
+                                : 'Hidden statutory heritage layer.'
+                            );
+                            return next;
+                          });
+                        }}
+                        className={`px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                          showStatutoryHeritage
+                            ? 'bg-[#6D28D9] text-white border-[#6D28D9]'
+                            : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        Statutory Heritage ({STATUTORY_HERITAGE_RECORDS.length})
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Measure Tools */}
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-border-hairline">
+                    <span className="text-[11px] font-semibold text-ink-secondary">
+                      Measure on Map
+                    </span>
+                    {/* biome-ignore lint/a11y/useSemanticElements: measure mode toggle group uses ARIA group */}
+                    <div className="flex gap-1" role="group" aria-label="Map measurement tool">
+                      <button
+                        type="button"
+                        aria-pressed={measureMode === 'distance'}
+                        onClick={() => {
+                          const nextMode = measureMode === 'distance' ? 'off' : 'distance';
+                          setMeasureMode(nextMode);
+                          setMeasurePoints([]);
+                          if (nextMode !== 'off') {
+                            setLayersPopoverOpen(false);
+                          }
+                        }}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                          measureMode === 'distance'
+                            ? 'bg-potteries-brick text-white border-potteries-brick'
+                            : 'bg-paper-bg text-blue-brick border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Distance</span>
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={measureMode === 'area'}
+                        onClick={() => {
+                          const nextMode = measureMode === 'area' ? 'off' : 'area';
+                          setMeasureMode(nextMode);
+                          setMeasurePoints([]);
+                          if (nextMode !== 'off') {
+                            setLayersPopoverOpen(false);
+                          }
+                        }}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                          measureMode === 'area'
+                            ? 'bg-potteries-brick text-white border-potteries-brick'
+                            : 'bg-paper-bg text-blue-brick border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        <span>Area</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Underground Colliery, Geology & LiDAR Terrain Relief */}
+                  <div className="space-y-2 pt-2 border-t border-border-hairline">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-blue-brick">
+                      <Pickaxe className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Underground Colliery, Geology &amp; LiDAR Terrain Relief</span>
+                    </div>
+                    {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+                    <div
+                      className="flex flex-wrap gap-1.5"
+                      role="group"
+                      aria-label="Geology, mining, and LiDAR terrain relief overlays"
+                    >
+                      {GEOLOGY_WMS_OVERLAYS.map((overlay) => {
+                        const enabled = activeWmsIds.includes(overlay.id);
+                        return (
+                          <button
+                            key={overlay.id}
+                            type="button"
+                            aria-pressed={enabled}
+                            onClick={() => handleToggleWms(overlay.id)}
+                            title={overlay.description}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                              enabled
+                                ? 'bg-blue-brick text-white border-blue-brick'
+                                : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                            }`}
+                          >
+                            <span
+                              className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/60"
+                              style={{ backgroundColor: overlay.legendColor }}
+                              aria-hidden="true"
+                            />
+                            <span>{overlay.shortLabel}</span>
+                          </button>
+                        );
+                      })}
+
+                      <button
+                        type="button"
+                        aria-pressed={showTerraceOutline}
+                        onClick={() => setShowTerraceOutline((prev) => !prev)}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                          showTerraceOutline
+                            ? 'bg-potteries-brick text-white border-potteries-brick'
+                            : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Trent Terrace Footprint (21+20 Bays)</span>
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs pt-0.5">
+                      <button
+                        type="button"
+                        onClick={() => openPlateByFilename('coal_mine_entries_2026.png')}
+                        className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-potteries-brick hover:bg-potteries-brick/10 hover:underline font-medium cursor-pointer"
+                      >
+                        View 2026 Mining Remediation Authority Mine Entries Plate
+                      </button>
+                      <span aria-hidden="true" className="text-ink-secondary">
+                        ·
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => openPlateByFilename('coal_shallow_workings_2026.png')}
+                        className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-potteries-brick hover:bg-potteries-brick/10 hover:underline font-medium cursor-pointer"
+                      >
+                        View 2026 Shallow Workings Plate
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </aside>
         )}
@@ -5136,9 +5276,7 @@ function HistoricMapTab({
                     {copiedMeasure ? 'Copied' : copyMeasureFailed ? 'Copy failed' : 'Copy'}
                   </span>
                 </button>
-                <SpatialExportButtons
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-blue-brick hover:bg-surface-muted cursor-pointer"
-                  iconClassName="w-3 h-3"
+                <MeasureExportMenu
                   onExportGpx={() =>
                     downloadTextFile(
                       sanitizeExportFilename(`measured-${measureMode}`, 'gpx'),
@@ -5543,10 +5681,9 @@ function HistoricMapTab({
                     onNext={() => applyTourStop(tourStepIndex + 1)}
                     canPrev={tourStepIndex > 0}
                     canNext={tourStepIndex < activeTourStops.length - 1}
-                    prevLabel="Prev"
+                    prevLabel="Previous"
                     nextLabel="Next"
-                    prevAriaLabel="Previous tour stop"
-                    nextAriaLabel="Next tour stop"
+                    ariaContext="tour stop"
                     size="md"
                     className="flex items-center gap-1.5 shrink-0"
                   />
@@ -5818,26 +5955,6 @@ function HistoricMapTab({
                                 (opens multi-stop tour walking route in new tab)
                               </span>
                             </a>
-                          )}
-                          {tourSummary && (
-                            <SpatialExportButtons
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-ink-primary border border-control-border hover:bg-white text-xs font-semibold cursor-pointer"
-                              iconClassName="w-3.5 h-3.5 shrink-0"
-                              onExportGpx={() =>
-                                downloadTextFile(
-                                  sanitizeExportFilename(tourSummary.title, 'gpx'),
-                                  serializeWalkthroughToGpx(tourSummary),
-                                  'application/gpx+xml;charset=utf-8'
-                                )
-                              }
-                              onExportGeoJson={() =>
-                                downloadTextFile(
-                                  sanitizeExportFilename(tourSummary.title, 'geojson'),
-                                  serializeWalkthroughToGeoJson(tourSummary),
-                                  'application/geo+json;charset=utf-8'
-                                )
-                              }
-                            />
                           )}
                         </>
                       );
@@ -6153,7 +6270,7 @@ function HistoricMapTab({
                             }`}
                           >
                             <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>Open in Lightbox</span>
+                            <span>View Larger Photo</span>
                           </button>
                         )}
                         {(() => {
@@ -6204,62 +6321,103 @@ function HistoricMapTab({
                         </a>
                       </div>
 
-                      {/* Open Street-Level & Historic Map Deep Links */}
-                      <div className="space-y-2 pt-3 border-t border-surface-divider">
-                        <div className="flex items-center gap-1.5 text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary">
-                          <Compass className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Free Open Street-Level &amp; Map Views</span>
-                        </div>
-                        <div className="grid grid-cols-2 gap-2 text-xs">
-                          <a
-                            href={buildPanoramaxUrl(selectedLandmark.lat, selectedLandmark.lon)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="relative inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-paper-bg border border-control-border text-blue-brick hover:border-blue-brick font-medium"
+                      {/* Collapsed External Street & Map Links */}
+                      <div className="pt-3 border-t border-surface-divider">
+                        <button
+                          type="button"
+                          aria-expanded={externalLinksOpen}
+                          aria-controls="inspector-external-links"
+                          onClick={() => setExternalLinksOpen((prev) => !prev)}
+                          className="w-full flex items-center justify-between gap-2 px-2.5 py-2 min-h-[36px] rounded-lg bg-paper-bg hover:bg-surface-muted border border-control-border text-xs font-semibold text-blue-brick cursor-pointer transition-colors"
+                        >
+                          <span className="inline-flex items-center gap-1.5">
+                            <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>External Street &amp; Map Links</span>
+                          </span>
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 shrink-0 transition-transform ${externalLinksOpen ? 'rotate-180' : ''}`}
+                            aria-hidden="true"
+                          />
+                        </button>
+                        {externalLinksOpen && (
+                          <div
+                            id="inspector-external-links"
+                            className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"
                           >
-                            <span>Panoramax</span>
-                            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                            <span className="sr-only"> (opens in new tab)</span>
-                          </a>
-                          <a
-                            href={buildMapillaryUrl(selectedLandmark.lat, selectedLandmark.lon)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="relative inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-paper-bg border border-control-border text-blue-brick hover:border-blue-brick font-medium"
-                          >
-                            <span>Mapillary</span>
-                            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                            <span className="sr-only"> (opens in new tab)</span>
-                          </a>
-                          <a
-                            href={buildGeographUrl(selectedLandmark.gridSquare)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="relative inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-paper-bg border border-control-border text-blue-brick hover:border-blue-brick font-medium"
-                          >
-                            <span>Geograph {selectedLandmark.gridSquare}</span>
-                            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                            <span className="sr-only"> (opens in new tab)</span>
-                          </a>
-                          <a
-                            href={buildNlsSideBySideUrl(
-                              selectedLandmark.lat,
-                              selectedLandmark.lon,
-                              {
-                                zoom: mapInstanceRef.current?.getZoom?.() ?? 17,
-                                leftLayerId: historicLayerId,
-                                rightLayerId: baseLayerId,
-                              }
-                            )}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="relative inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-paper-bg border border-control-border text-blue-brick hover:border-blue-brick font-medium"
-                          >
-                            <span>Historic Maps Side-by-Side</span>
-                            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                            <span className="sr-only"> (opens in new tab)</span>
-                          </a>
-                        </div>
+                            <a
+                              href={buildPanoramaxUrl(selectedLandmark.lat, selectedLandmark.lon)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="relative flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-paper-bg border border-control-border text-blue-brick hover:border-blue-brick"
+                            >
+                              <span className="min-w-0">
+                                <span className="block font-semibold">Panoramax</span>
+                                <span className="block text-[11px] text-ink-secondary">
+                                  Open street-level photos
+                                </span>
+                              </span>
+                              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              <span className="sr-only"> (opens in new tab)</span>
+                            </a>
+                            <a
+                              href={buildMapillaryUrl(selectedLandmark.lat, selectedLandmark.lon)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="relative flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-paper-bg border border-control-border text-blue-brick hover:border-blue-brick"
+                            >
+                              <span className="min-w-0">
+                                <span className="block font-semibold">Mapillary</span>
+                                <span className="block text-[11px] text-ink-secondary">
+                                  Crowd-sourced street views
+                                </span>
+                              </span>
+                              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              <span className="sr-only"> (opens in new tab)</span>
+                            </a>
+                            <a
+                              href={buildGeographUrl(selectedLandmark.gridSquare)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="relative flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-paper-bg border border-control-border text-blue-brick hover:border-blue-brick"
+                            >
+                              <span className="min-w-0">
+                                <span className="block font-semibold">
+                                  Geograph {selectedLandmark.gridSquare}
+                                </span>
+                                <span className="block text-[11px] text-ink-secondary">
+                                  Local OS grid square photos
+                                </span>
+                              </span>
+                              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              <span className="sr-only"> (opens in new tab)</span>
+                            </a>
+                            <a
+                              href={buildNlsSideBySideUrl(
+                                selectedLandmark.lat,
+                                selectedLandmark.lon,
+                                {
+                                  zoom: mapInstanceRef.current?.getZoom?.() ?? 17,
+                                  leftLayerId: historicLayerId,
+                                  rightLayerId: baseLayerId,
+                                }
+                              )}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="relative flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-paper-bg border border-control-border text-blue-brick hover:border-blue-brick"
+                            >
+                              <span className="min-w-0">
+                                <span className="block font-semibold">
+                                  Historic Maps Side-by-Side
+                                </span>
+                                <span className="block text-[11px] text-ink-secondary">
+                                  NLS split-screen map viewer
+                                </span>
+                              </span>
+                              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              <span className="sr-only"> (opens in new tab)</span>
+                            </a>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -6552,189 +6710,225 @@ function HistoricMapTab({
         ) : null}
       </section>
 
-      {/* BGS Onshore Boreholes & Statutory Heritage Reference Panel */}
-      <section
-        ref={referenceSectionRef}
-        aria-label="British Geological Survey Boreholes and Statutory Heritage Reference"
-        className="bg-white rounded-2xl border border-border-hairline shadow-card p-5 sm:p-6 space-y-5"
-      >
-        <div>
-          <h3 className="text-lg font-bold text-ink-primary">
-            British Geological Survey Boreholes ({BGS_BOREHOLES.length} in Bucknall corridor) &amp;
-            Statutory Heritage ({STATUTORY_HERITAGE_RECORDS.length})
-          </h3>
-          <p className="prose-measure text-copy-secondary text-ink-secondary">
-            Verified official British Geological Survey onshore borehole index entries across the
-            Bucknall corridor ({BOREHOLE_PDF_SCAN_COUNT} open PDF scan logs across SJ84NE &amp;
-            SJ94NW + {BOREHOLE_GEORECORDS_COUNT} GeoRecords entries without listed depths) and
-            statutory heritage designations via planning.data.gov.uk &amp; Historic England.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
-          {/* Statutory Heritage */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-blue-brick">
-              Statutory Heritage Designations (
-              {q
-                ? `${filteredStatutoryHeritage.length} of ${STATUTORY_HERITAGE_RECORDS.length}`
-                : STATUTORY_HERITAGE_RECORDS.length}
-              )
-            </h4>
-            <div className="space-y-2">
-              {filteredStatutoryHeritage.length === 0 ? (
-                <p className="text-xs text-ink-secondary italic">
-                  No statutory heritage designations match “{keyword.trim()}”.
+      {/* BGS Onshore Boreholes & Statutory Heritage Reference Panel (collapsed by default) */}
+      {(() => {
+        const totalReferenceRecords = BGS_BOREHOLES.length + STATUTORY_HERITAGE_RECORDS.length;
+        const hasReferenceSearchMatch =
+          q.length > 0 && (filteredBoreholes.length > 0 || filteredStatutoryHeritage.length > 0);
+        const isReferencePanelExpanded =
+          referencePanelOpen || isReferenceRecordFocused || hasReferenceSearchMatch || isPrinting;
+        return (
+          <section
+            ref={referenceSectionRef}
+            aria-label="Geological Boreholes and Listed Heritage Records"
+            className="bg-white rounded-2xl border border-border-hairline shadow-card p-5 sm:p-6 space-y-5"
+          >
+            <button
+              type="button"
+              aria-expanded={isReferencePanelExpanded}
+              aria-controls="historic-map-reference-panel"
+              onClick={() => setReferencePanelOpen((prev) => !prev)}
+              className="w-full flex items-center justify-between gap-3 text-left cursor-pointer group"
+            >
+              <div className="space-y-1">
+                <h3 className="text-lg font-bold text-ink-primary group-hover:text-blue-brick transition-colors">
+                  Geological Boreholes &amp; Listed Heritage Records ({totalReferenceRecords})
+                </h3>
+                <p className="prose-measure text-copy-secondary text-ink-secondary">
+                  {BGS_BOREHOLES.length} British Geological Survey boreholes (
+                  {BOREHOLE_PDF_SCAN_COUNT} open PDF scan logs across SJ84NE &amp; SJ94NW +{' '}
+                  {BOREHOLE_GEORECORDS_COUNT} GeoRecords entries) and{' '}
+                  {STATUTORY_HERITAGE_RECORDS.length} statutory heritage designations across the
+                  Bucknall corridor.
                 </p>
-              ) : (
-                filteredStatutoryHeritage.map((rec) => {
-                  const targetLandmark = rec.landmarkId
-                    ? LANDMARK_BY_ID.get(rec.landmarkId)
-                    : undefined;
-                  const recordId = `statutory-heritage-${rec.id}`;
-                  const isFocused = focusedItemId === recordId;
-                  return (
-                    <article
-                      key={rec.id}
-                      data-record-id={recordId}
-                      tabIndex={-1}
-                      className={`scroll-target-record rounded-lg border p-3 space-y-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
-                        isFocused
-                          ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
-                          : 'bg-paper-bg border-control-border'
-                      }`}
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-mono-ref font-semibold px-2 py-0.5 rounded bg-blue-brick text-white">
-                          {rec.reference}
-                        </span>
-                        <span className="text-xs text-ink-secondary">{rec.designation}</span>
-                      </div>
-                      <p className="text-copy-value font-semibold text-ink-primary">{rec.name}</p>
-                      <p className="text-copy-secondary text-ink-secondary">
-                        {rec.distanceNote}
-                        {rec.designatedDate ? ` · Designated ${rec.designatedDate}` : ''} ·{' '}
-                        {rec.authority}
+              </div>
+              <ChevronDown
+                className={`w-5 h-5 shrink-0 text-ink-secondary transition-transform ${isReferencePanelExpanded ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {isReferencePanelExpanded && (
+              <div
+                id="historic-map-reference-panel"
+                className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start pt-2 border-t border-border-hairline"
+              >
+                {/* Statutory Heritage */}
+                <div className="space-y-3">
+                  <h4 className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-blue-brick">
+                    Statutory Heritage Designations (
+                    {q
+                      ? `${filteredStatutoryHeritage.length} of ${STATUTORY_HERITAGE_RECORDS.length}`
+                      : STATUTORY_HERITAGE_RECORDS.length}
+                    )
+                  </h4>
+                  <div className="space-y-2">
+                    {filteredStatutoryHeritage.length === 0 ? (
+                      <p className="text-xs text-ink-secondary italic">
+                        No statutory heritage designations match “{keyword.trim()}”.
                       </p>
-                      <div className="print-hidden flex flex-wrap items-center gap-3 pt-1">
-                        <a
-                          href={rec.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-potteries-brick hover:underline"
-                        >
-                          <span>Official Record</span>
-                          <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                        </a>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setShowStatutoryHeritage(true);
-                            focusMapRecord(
-                              rec.lat,
-                              rec.lon,
-                              `Focused statutory heritage record ${rec.reference} (${rec.name}) on the map.`
-                            );
-                          }}
-                          className="text-xs font-semibold text-[#1F4E5F] hover:underline cursor-pointer"
-                        >
-                          Focus on Map{targetLandmark ? ` (${targetLandmark.shortTitle})` : ''}
-                        </button>
-                      </div>
-                    </article>
-                  );
-                })
-              )}
-            </div>
-          </div>
+                    ) : (
+                      filteredStatutoryHeritage.map((rec) => {
+                        const targetLandmark = rec.landmarkId
+                          ? LANDMARK_BY_ID.get(rec.landmarkId)
+                          : undefined;
+                        const recordId = `statutory-heritage-${rec.id}`;
+                        const isFocused = focusedItemId === recordId;
+                        return (
+                          <article
+                            key={rec.id}
+                            data-record-id={recordId}
+                            tabIndex={-1}
+                            className={`scroll-target-record rounded-lg border p-3 space-y-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+                              isFocused
+                                ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
+                                : 'bg-paper-bg border-control-border'
+                            }`}
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="text-xs font-mono-ref font-semibold px-2 py-0.5 rounded bg-blue-brick text-white">
+                                {rec.reference}
+                              </span>
+                              <span className="text-xs text-ink-secondary">{rec.designation}</span>
+                            </div>
+                            <p className="text-copy-value font-semibold text-ink-primary">
+                              {rec.name}
+                            </p>
+                            <p className="text-copy-secondary text-ink-secondary">
+                              {rec.distanceNote}
+                              {rec.designatedDate ? ` · Designated ${rec.designatedDate}` : ''} ·{' '}
+                              {rec.authority}
+                            </p>
+                            <div className="print-hidden flex flex-wrap items-center gap-3 pt-1">
+                              <a
+                                href={rec.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-potteries-brick hover:underline"
+                              >
+                                <span>Official Record</span>
+                                <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setShowStatutoryHeritage(true);
+                                  focusMapRecord(
+                                    rec.lat,
+                                    rec.lon,
+                                    `Focused statutory heritage record ${rec.reference} (${rec.name}) on the map.`
+                                  );
+                                }}
+                                className="text-xs font-semibold text-[#1F4E5F] hover:underline cursor-pointer"
+                              >
+                                Focus on Map
+                                {targetLandmark ? ` (${targetLandmark.shortTitle})` : ''}
+                              </button>
+                            </div>
+                          </article>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
 
-          {/* BGS Onshore Boreholes */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-blue-brick">
-              BGS Onshore Boreholes — Bucknall Corridor (
-              {q ? `${filteredBoreholes.length} of ${BGS_BOREHOLES.length}` : BGS_BOREHOLES.length})
-            </h4>
-            <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
-              {filteredBoreholes.length === 0 ? (
-                <p className="text-xs text-ink-secondary italic">
-                  No BGS boreholes match “{keyword.trim()}”.
-                </p>
-              ) : (
-                filteredBoreholes.map((bh) => {
-                  const recordId = `bgs-borehole-${bh.id}`;
-                  const isFocused = focusedItemId === recordId;
-                  return (
-                    <article
-                      key={bh.id}
-                      data-record-id={recordId}
-                      tabIndex={-1}
-                      className={`scroll-target-record rounded-lg border p-3 space-y-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
-                        isFocused
-                          ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
-                          : 'bg-paper-bg border-control-border'
-                      }`}
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-mono-ref font-semibold text-ink-primary">
-                          {bh.id} · {bh.year}
-                        </span>
-                        <span
-                          className={`text-[11px] font-semibold px-2 py-0.5 rounded ${
-                            bh.depthRecorded
-                              ? 'bg-[#2B593F]/12 text-[#2B593F]'
-                              : 'bg-brass-gold/15 text-[#755318]'
-                          }`}
-                        >
-                          {bh.depthLabel}
-                        </span>
-                      </div>
-                      <p className="text-copy-value font-semibold text-ink-primary">{bh.series}</p>
-                      <p className="text-copy-secondary text-ink-secondary">{bh.accessNote}</p>
-                      <div className="print-hidden flex flex-wrap items-center gap-3 pt-0.5">
-                        {bh.scanUrl ? (
-                          <a
-                            href={bh.scanUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-potteries-brick hover:underline"
+                {/* BGS Onshore Boreholes */}
+                <div className="space-y-3">
+                  <h4 className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-blue-brick">
+                    BGS Onshore Boreholes — Bucknall Corridor (
+                    {q
+                      ? `${filteredBoreholes.length} of ${BGS_BOREHOLES.length}`
+                      : BGS_BOREHOLES.length}
+                    )
+                  </h4>
+                  <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
+                    {filteredBoreholes.length === 0 ? (
+                      <p className="text-xs text-ink-secondary italic">
+                        No BGS boreholes match “{keyword.trim()}”.
+                      </p>
+                    ) : (
+                      filteredBoreholes.map((bh) => {
+                        const recordId = `bgs-borehole-${bh.id}`;
+                        const isFocused = focusedItemId === recordId;
+                        return (
+                          <article
+                            key={bh.id}
+                            data-record-id={recordId}
+                            tabIndex={-1}
+                            className={`scroll-target-record rounded-lg border p-3 space-y-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+                              isFocused
+                                ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
+                                : 'bg-paper-bg border-control-border'
+                            }`}
                           >
-                            <span>Open BGS PDF Scan</span>
-                            <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                          </a>
-                        ) : (
-                          <a
-                            href="https://shop.bgs.ac.uk/GeoRecords/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-ink-secondary hover:text-ink-primary hover:underline"
-                          >
-                            <span>Request via BGS GeoRecords</span>
-                            <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                          </a>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setShowBoreholes(true);
-                            focusMapRecord(
-                              bh.lat,
-                              bh.lon,
-                              `Focused BGS borehole ${bh.id} (${bh.year}) on the map.`
-                            );
-                          }}
-                          className="text-xs font-semibold text-[#1F4E5F] hover:underline cursor-pointer"
-                        >
-                          Focus on Map
-                        </button>
-                      </div>
-                    </article>
-                  );
-                })
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="text-xs font-mono-ref font-semibold text-ink-primary">
+                                {bh.id} · {bh.year}
+                              </span>
+                              <span
+                                className={`text-[11px] font-semibold px-2 py-0.5 rounded ${
+                                  bh.depthRecorded
+                                    ? 'bg-[#2B593F]/12 text-[#2B593F]'
+                                    : 'bg-brass-gold/15 text-[#755318]'
+                                }`}
+                              >
+                                {bh.depthLabel}
+                              </span>
+                            </div>
+                            <p className="text-copy-value font-semibold text-ink-primary">
+                              {bh.series}
+                            </p>
+                            <p className="text-copy-secondary text-ink-secondary">
+                              {bh.accessNote}
+                            </p>
+                            <div className="print-hidden flex flex-wrap items-center gap-3 pt-0.5">
+                              {bh.scanUrl ? (
+                                <a
+                                  href={bh.scanUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 text-xs font-semibold text-potteries-brick hover:underline"
+                                >
+                                  <span>Open BGS PDF Scan</span>
+                                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                                </a>
+                              ) : (
+                                <a
+                                  href="https://shop.bgs.ac.uk/GeoRecords/"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 text-xs font-semibold text-ink-secondary hover:text-ink-primary hover:underline"
+                                >
+                                  <span>Request via BGS GeoRecords</span>
+                                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                                </a>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setShowBoreholes(true);
+                                  focusMapRecord(
+                                    bh.lat,
+                                    bh.lon,
+                                    `Focused BGS borehole ${bh.id} (${bh.year}) on the map.`
+                                  );
+                                }}
+                                className="text-xs font-semibold text-[#1F4E5F] hover:underline cursor-pointer"
+                              >
+                                Focus on Map
+                              </button>
+                            </div>
+                          </article>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+          </section>
+        );
+      })()}
     </div>
   );
 }

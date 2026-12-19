@@ -271,14 +271,14 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
     const targetId = getExcludedHomonymRecordId(targetHomonym.name);
     const { container } = render(<ChecklistTab focusedItemId={targetId} focusRequestNonce={1} />);
 
-    expect(screen.getAllByText(/Excluded Homonyms \(46\)/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Lookalike Places \(46\)/i).length).toBeGreaterThan(0);
     expect(screen.getByText(targetHomonym.name)).toBeTruthy();
 
-    const homonymsChip = screen.getByRole('button', { name: /Excluded Homonyms \(46\)/i });
+    const homonymsChip = screen.getByRole('button', { name: /Lookalike Places \(46\)/i });
     await user.click(homonymsChip);
     expect(screen.getByText(targetHomonym.name)).toBeTruthy();
 
-    const intro = screen.getByText(/Same-named places and streets elsewhere in England/i);
+    const intro = screen.getByText(/Same-named places and streets outside Bucknall/i);
     expect(intro.className).toContain('text-copy-secondary');
     expect(intro.className).toContain('max-w-[65ch]');
     expect(intro.className).not.toContain('text-xs');

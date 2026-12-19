@@ -248,4 +248,67 @@ describe('splitClip utilities', () => {
     applySplitClipToLayer(imageLayer, null, 'spyglass', 50, { x: 222.6, y: 144.2, radius: 16 });
     expect(el.style.clipPath).toBe('circle(24px at 223px 144px)');
   });
+
+  it('clears clip-path in side-by-side mode directly and when switching from split or spyglass across all layer types', () => {
+    const { layer: tileLayer, container } = createMockTileLayer();
+    const { layer: imageLayer, el } = createMockImageOverlay({ lat: 53.035, lng: -2.165 });
+    const sheetA = createMockImageOverlay({ lat: 53.04, lng: -2.18 });
+    const sheetB = createMockImageOverlay({ lat: 53.04, lng: -2.14 });
+    const group = createMockLayerGroup([sheetA.layer, sheetB.layer]);
+    const map = createMockMap({
+      width: 800,
+      height: 600,
+      panOffsetX: 40,
+      panOffsetY: 20,
+      nwLayerPoints: new Map([
+        ['53.035,-2.165', { x: -100, y: -100 }],
+        ['53.04,-2.18', { x: -100, y: -100 }],
+        ['53.04,-2.14', { x: 400, y: -100 }],
+      ]),
+    });
+
+    // Direct side-by-side call keeps clip-path empty
+    applySplitClipToLayer(tileLayer, map, 'side-by-side', 50);
+    applySplitClipToLayer(imageLayer, map, 'side-by-side', 50);
+    applySplitClipToLayer(group, map, 'side-by-side', 50);
+    expect(container.style.clipPath).toBe('');
+    expect(el.style.clipPath).toBe('');
+    expect(sheetA.el.style.clipPath).toBe('');
+    expect(sheetB.el.style.clipPath).toBe('');
+
+    // Transition from split -> side-by-side clears polygon clips
+    applySplitClipToLayer(tileLayer, map, 'split', 50);
+    applySplitClipToLayer(imageLayer, map, 'split', 50);
+    applySplitClipToLayer(group, map, 'split', 50);
+    expect(container.style.clipPath).toContain('polygon(');
+    expect(el.style.clipPath).toContain('polygon(');
+    expect(sheetA.el.style.clipPath).toContain('polygon(');
+    expect(sheetB.el.style.clipPath).toContain('polygon(');
+
+    applySplitClipToLayer(tileLayer, map, 'side-by-side', 50);
+    applySplitClipToLayer(imageLayer, map, 'side-by-side', 50);
+    applySplitClipToLayer(group, map, 'side-by-side', 50);
+    expect(container.style.clipPath).toBe('');
+    expect(el.style.clipPath).toBe('');
+    expect(sheetA.el.style.clipPath).toBe('');
+    expect(sheetB.el.style.clipPath).toBe('');
+
+    // Transition from spyglass -> side-by-side clears circular clips
+    const lens = { x: 300, y: 240, radius: 110 };
+    applySplitClipToLayer(tileLayer, map, 'spyglass', 50, lens);
+    applySplitClipToLayer(imageLayer, map, 'spyglass', 50, lens);
+    applySplitClipToLayer(group, map, 'spyglass', 50, lens);
+    expect(container.style.clipPath).toContain('circle(');
+    expect(el.style.clipPath).toContain('circle(');
+    expect(sheetA.el.style.clipPath).toContain('circle(');
+    expect(sheetB.el.style.clipPath).toContain('circle(');
+
+    applySplitClipToLayer(tileLayer, map, 'side-by-side', 50, lens);
+    applySplitClipToLayer(imageLayer, map, 'side-by-side', 50, lens);
+    applySplitClipToLayer(group, map, 'side-by-side', 50, lens);
+    expect(container.style.clipPath).toBe('');
+    expect(el.style.clipPath).toBe('');
+    expect(sheetA.el.style.clipPath).toBe('');
+    expect(sheetB.el.style.clipPath).toBe('');
+  });
 });

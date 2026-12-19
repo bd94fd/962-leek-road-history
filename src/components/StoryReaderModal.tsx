@@ -34,6 +34,7 @@ import {
   type WalkingAdventureId,
 } from '../data/localStories';
 import type { GalleryItem } from '../data/types';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { useWalkPassport } from '../utils/walkPassport';
 import { CitationList } from './CitationList';
@@ -218,12 +219,12 @@ function StoryReaderModalInner({
     [storyPhotos, story.heroImageFile]
   );
 
-  // Open native <dialog>, lock body scroll, and restore focus on close
+  useBodyScrollLock(true);
+
+  // Open native <dialog> and restore focus on close
   useEffect(() => {
     const dialog = dialogRef.current;
     const previouslyFocused = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
 
     if (dialog && !dialog.open) {
       if (typeof dialog.showModal === 'function') {
@@ -235,7 +236,6 @@ function StoryReaderModalInner({
     closeBtnRef.current?.focus();
 
     return () => {
-      document.body.style.overflow = prevOverflow;
       if (dialog?.open && typeof dialog.close === 'function') {
         dialog.close();
       }

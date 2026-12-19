@@ -139,6 +139,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
       skipPrevious: vi.fn(),
       skipNext: vi.fn(),
       stopSpeech: vi.fn(),
+      retryLastSpeech: vi.fn(),
       registerStoryAdvanceListener: vi.fn(),
     };
 
@@ -282,6 +283,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
         layerNote: firstStop.layerNote,
         narrative: firstStop.narrative,
         landmarkId: firstStop.landmarkId,
+        stepNumber: 1,
       },
       queueStoryIds: [],
       autoAdvance: true,
@@ -298,6 +300,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
       skipPrevious: vi.fn(),
       skipNext: vi.fn(),
       stopSpeech: vi.fn(),
+      retryLastSpeech: vi.fn(),
       registerStoryAdvanceListener: vi.fn(),
     };
 
@@ -317,7 +320,12 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
       name: 'Open guided tour stop on Historic Map',
     });
     await user.click(openStopBtn);
-    expect(onOpenGuidedStop).toHaveBeenCalledWith(firstTour.id, firstStop.id, firstStop.landmarkId);
+    expect(onOpenGuidedStop).toHaveBeenCalledWith(
+      firstTour.id,
+      firstStop.id,
+      1,
+      firstStop.landmarkId
+    );
   });
 
   it('#7 PrintableCorridorMap renders offline SVG plate with scale bar, north arrow, and combined coincident pins', () => {

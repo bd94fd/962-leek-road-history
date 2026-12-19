@@ -197,11 +197,21 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
     const user = userEvent.setup();
 
     const { unmount } = render(<ChecklistTab />);
-    expect(
-      screen.getByRole('heading', { level: 2, name: /Leads Still Being Checked/i })
-    ).toBeTruthy();
 
-    // Split Parish vs Archive source filters with full repository names
+    // Consolidated Manage data menu on Homeowner Checklist tab
+    const manageBtn = screen.getByRole('button', { name: /Manage data/i });
+    expect(manageBtn.getAttribute('aria-expanded')).toBe('false');
+    await user.click(manageBtn);
+    expect(manageBtn.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByRole('menuitem', { name: /Export CSV/i })).toBeTruthy();
+    expect(screen.getByRole('menuitem', { name: /Backup JSON/i })).toBeTruthy();
+    expect(screen.getByRole('menuitem', { name: /Restore/i })).toBeTruthy();
+
+    // Switch to Archive Research Queue tab and verify context-aware Parish & full-name Archive filters
+    await user.click(screen.getByRole('tab', { name: /Archive Research Queue/i }));
+    expect(screen.getByRole('heading', { level: 2, name: /Archive Research Queue/i })).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: /Leads to Check/i }));
     const archiveGroup = screen.getByRole('group', {
       name: /Filter leads and checks by archive source/i,
     });
@@ -210,15 +220,6 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
     expect(
       within(archiveGroup).getByRole('button', { name: 'The National Archives' })
     ).toBeTruthy();
-
-    // Consolidated Manage data menu
-    const manageBtn = screen.getByRole('button', { name: /Manage data/i });
-    expect(manageBtn.getAttribute('aria-expanded')).toBe('false');
-    await user.click(manageBtn);
-    expect(manageBtn.getAttribute('aria-expanded')).toBe('true');
-    expect(screen.getByRole('menuitem', { name: /Export CSV/i })).toBeTruthy();
-    expect(screen.getByRole('menuitem', { name: /Backup JSON/i })).toBeTruthy();
-    expect(screen.getByRole('menuitem', { name: /Restore/i })).toBeTruthy();
 
     unmount();
 

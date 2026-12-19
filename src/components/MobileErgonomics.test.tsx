@@ -134,7 +134,8 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     expect(metaList?.textContent).not.toContain(GALLERY_ITEMS[0].file);
   });
 
-  it('pins LightboxModal mobile navigation outside the Details scroll drawer and moves Download/Copy link into Details on mobile', () => {
+  it('pins LightboxModal mobile navigation outside the Details scroll drawer and exposes Download/Copy link in Image tools tray on mobile', async () => {
+    const user = userEvent.setup();
     const originalMatchMedia = window.matchMedia;
     window.matchMedia = vi.fn().mockImplementation((query: string) => ({
       matches: query === '(max-width: 639px)',
@@ -164,11 +165,16 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       expect(within(mobileFooter).getByRole('button', { name: 'Previous image' })).toBeTruthy();
       expect(within(mobileFooter).getByRole('button', { name: 'Next image' })).toBeTruthy();
 
-      const mobileActions = screen.getByTestId('lightbox-mobile-actions');
-      expect(
-        within(mobileActions).getByRole('button', { name: 'Copy link to image' })
-      ).toBeTruthy();
-      expect(within(mobileActions).getByRole('link', { name: /Download/i })).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Copy link to image' })).toBeTruthy();
+
+      const toolsBtn = screen.getByRole('button', { name: 'Image tools' });
+      expect(toolsBtn.getAttribute('aria-expanded')).toBe('false');
+      await user.click(toolsBtn);
+      expect(toolsBtn.getAttribute('aria-expanded')).toBe('true');
+
+      const toolsTray = screen.getByTestId('lightbox-mobile-tools-tray');
+      expect(within(toolsTray).getByRole('link', { name: /Download/i })).toBeTruthy();
+      expect(within(toolsTray).getByRole('button', { name: 'Zoom in' })).toBeTruthy();
     } finally {
       window.matchMedia = originalMatchMedia;
     }

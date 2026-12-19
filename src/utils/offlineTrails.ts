@@ -150,10 +150,7 @@ export interface SaveTrailOfflineResult {
   viaServiceWorker: boolean;
 }
 
-async function precacheViaServiceWorker(
-  trailId: string,
-  urls: string[]
-): Promise<SaveTrailOfflineResult | null> {
+async function getActiveServiceWorker(): Promise<ServiceWorker | null> {
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) {
     return null;
   }
@@ -171,6 +168,17 @@ async function precacheViaServiceWorker(
     }
   }
   if (!worker || typeof worker.postMessage !== 'function') {
+    return null;
+  }
+  return worker;
+}
+
+async function precacheViaServiceWorker(
+  trailId: string,
+  urls: string[]
+): Promise<SaveTrailOfflineResult | null> {
+  const worker = await getActiveServiceWorker();
+  if (!worker) {
     return null;
   }
 
@@ -307,9 +315,44 @@ export async function saveTrailForOffline(
   };
 }
 
+async function verifyTrailCodeChunksViaServiceWorker(): Promise<boolean | null> {
+  const worker = await getActiveServiceWorker();
+  if (!worker) {
+    return null;
+  }
+
+  return new Promise<boolean | null>((resolve) => {
+    const timeoutId = window.setTimeout(() => resolve(null), 3000);
+    if (typeof MessageChannel !== 'undefined') {
+      const channel = new MessageChannel();
+      channel.port1.onmessage = (event) => {
+        const data = event.data;
+        if (data?.type === 'VERIFY_TRAIL_CODE_CHUNKS_RESULT') {
+          window.clearTimeout(timeoutId);
+          resolve(Boolean(data.ok));
+        }
+      };
+      worker.postMessage({ type: 'VERIFY_TRAIL_CODE_CHUNKS' }, [channel.port2]);
+      return;
+    }
+
+    const onMessage = (event: MessageEvent) => {
+      const data = event.data;
+      if (data?.type === 'VERIFY_TRAIL_CODE_CHUNKS_RESULT') {
+        window.clearTimeout(timeoutId);
+        navigator.serviceWorker.removeEventListener('message', onMessage);
+        resolve(Boolean(data.ok));
+      }
+    };
+    navigator.serviceWorker.addEventListener('message', onMessage);
+    worker.postMessage({ type: 'VERIFY_TRAIL_CODE_CHUNKS' });
+  });
+}
+
 /**
- * Verifies stored offline walkthrough records against the Cache API,
- * requiring every recorded asset URL to exist in SAVED_TRAIL_CACHE.
+ * Verifies stored offline walkthrough records against the Cache API and active service worker,
+ * requiring every recorded asset URL to exist in SAVED_TRAIL_CACHE and every required trail
+ * code chunk to exist in APP_CACHE.
  * Prunes incomplete records from localStorage and returns [] if Cache API is unavailable or throws.
  */
 export async function verifyStoredOfflineTrails(): Promise<OfflineWalkthroughId[]> {
@@ -322,6 +365,12 @@ export async function verifyStoredOfflineTrails(): Promise<OfflineWalkthroughId[
   }
 
   try {
+    const codeChunksOk = await verifyTrailCodeChunksViaServiceWorker();
+    if (codeChunksOk === false) {
+      writeStoredOfflineTrails({});
+      return [];
+    }
+
     const cache = await caches.open(SAVED_TRAIL_CACHE_NAME);
     const verified: OfflineWalkthroughId[] = [];
     const prunedRecords: StoredOfflineTrailMap = {};

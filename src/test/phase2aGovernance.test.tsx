@@ -66,10 +66,10 @@ describe('Phase 2A — OSGB36 grid conversion, quarantined leads UI, Firecrawl c
     const user = userEvent.setup();
     render(<ChecklistTab />);
 
-    expect(
-      screen.getByRole('heading', { level: 2, name: /Leads Still Being Checked/i })
-    ).toBeTruthy();
-    expect(screen.getAllByText(/^Needs original record$/i).length).toBe(
+    await user.click(screen.getByRole('tab', { name: /Archive Research Queue/i }));
+
+    expect(screen.getByRole('heading', { level: 2, name: /Archive Research Queue/i })).toBeTruthy();
+    expect(screen.getAllByText(/^Research in progress$/i).length).toBe(
       UNCONFIRMED_LEADS.length + 1
     );
     expect(screen.getAllByText(/^Open archive check$/i).length).toBe(FOLLOW_UP_TASKS.length);
@@ -80,7 +80,7 @@ describe('Phase 2A — OSGB36 grid conversion, quarantined leads UI, Firecrawl c
       })
     );
     expect(screen.queryAllByText(/^Open archive check$/i)).toHaveLength(0);
-    expect(screen.getAllByText(/^Needs original record$/i).length).toBe(
+    expect(screen.getAllByText(/^Research in progress$/i).length).toBe(
       UNCONFIRMED_LEADS.length + 1
     );
 
@@ -89,20 +89,20 @@ describe('Phase 2A — OSGB36 grid conversion, quarantined leads UI, Firecrawl c
         name: new RegExp(`Open Checks \\(${FOLLOW_UP_TASKS.length}\\)`),
       })
     );
-    expect(screen.getAllByText(/^Needs original record$/i)).toHaveLength(1);
+    expect(screen.getAllByText(/^Research in progress$/i)).toHaveLength(1);
     expect(screen.getAllByText(/^Open archive check$/i).length).toBe(FOLLOW_UP_TASKS.length);
 
-    // Secondary Leads filter chip & explicit quarantine badge
+    // Community Mentions filter chip & explicit unverified badge
     await user.click(
       screen.getByRole('button', {
-        name: new RegExp(`Secondary Leads \\(${SECONDARY_LEADS.length}\\)`),
+        name: new RegExp(`Community Mentions \\(${SECONDARY_LEADS.length}\\)`),
       })
     );
     expect(screen.getAllByText(/^Unverified — Secondary Lead Only$/i).length).toBe(
       SECONDARY_LEADS.length
     );
 
-    // Locality filter narrows displayed secondary leads
+    // Locality filter narrows displayed community mentions
     await user.click(screen.getByRole('button', { name: /^Foxley$/i }));
     const foxleyCount = SECONDARY_LEADS.filter((l) => l.localityTags.includes('Foxley')).length;
     expect(foxleyCount).toBeGreaterThan(0);

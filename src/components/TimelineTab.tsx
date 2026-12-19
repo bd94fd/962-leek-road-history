@@ -660,21 +660,9 @@ export default function TimelineTab({
 
   const mobileDrawerDialogRef = useRef<HTMLDivElement | null>(null);
 
-  // Close mobile era map drawer on Escape and restore focus to the sticky launcher button (or inline Show map fallback)
+  // Close mobile era map drawer; useFocusTrap restores focus to the launcher on unmount
   const closeMobileDrawer = useCallback(() => {
     setMobileDrawerOpen(false);
-    const restoreFocus = () => {
-      if (mobileDrawerLauncherRef.current?.isConnected) {
-        mobileDrawerLauncherRef.current.focus();
-      } else if (inlineShowMapBtnRef.current?.isConnected) {
-        inlineShowMapBtnRef.current.focus();
-      }
-    };
-    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-      window.requestAnimationFrame(restoreFocus);
-    } else {
-      restoreFocus();
-    }
   }, []);
 
   const syncRailScrollCue = useCallback(() => {
@@ -1349,7 +1337,7 @@ export default function TimelineTab({
                           closeMobileDrawer();
                           onJumpToMap?.(pin.landmarkId, activeMapHandoff);
                         }}
-                        aria-label={`Open ${pin.label} on Full Map`}
+                        aria-label={`${idx + 1} ${pin.label}, open on Full Map`}
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[40px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
                           isActivePin
                             ? 'bg-potteries-brick text-white border-potteries-brick'

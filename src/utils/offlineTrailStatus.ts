@@ -57,7 +57,9 @@ export function useOfflineTrailStatus() {
           prev.includes(walkthroughId) ? prev : [...prev, walkthroughId]
         );
       } else {
-        setOfflineError('Could not cache every trail image right now. Try again when on Wi-Fi.');
+        setOfflineError(
+          'Could not cache every offline trail file right now. Try again when on Wi-Fi.'
+        );
       }
       return result;
     } catch {

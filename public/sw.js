@@ -46,13 +46,80 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+function getValidTrailCodeUrls() {
+  return Array.isArray(TRAIL_CODE_CHUNK_URLS)
+    ? [
+        ...new Set(
+          TRAIL_CODE_CHUNK_URLS.filter((raw) => {
+            if (typeof raw !== 'string') return false;
+            try {
+              const parsed = new URL(raw, self.location.origin);
+              return parsed.origin === self.location.origin && isHashedAppAsset(parsed.pathname);
+            } catch {
+              return false;
+            }
+          })
+        ),
+      ]
+    : [];
+}
+
 self.addEventListener('message', (event) => {
   const payload = event.data;
+  const replyTarget = event.ports?.[0] ?? event.source;
+
+  if (payload?.type === 'VERIFY_TRAIL_CODE_CHUNKS') {
+    const trailCodeUrls = getValidTrailCodeUrls();
+    const verifyWork = (async () => {
+      if (trailCodeUrls.length === 0) {
+        replyTarget?.postMessage?.({
+          type: 'VERIFY_TRAIL_CODE_CHUNKS_RESULT',
+          ok: true,
+          cachedCount: 0,
+          missingCount: 0,
+          totalCount: 0,
+        });
+        return;
+      }
+      let cachedCount = 0;
+      let missingCount = 0;
+      try {
+        const appCache = await caches.open(APP_CACHE);
+        for (const chunkUrl of trailCodeUrls) {
+          const existing = await appCache.match(chunkUrl);
+          if (existing) {
+            cachedCount += 1;
+          } else {
+            missingCount += 1;
+          }
+        }
+        replyTarget?.postMessage?.({
+          type: 'VERIFY_TRAIL_CODE_CHUNKS_RESULT',
+          ok: missingCount === 0,
+          cachedCount,
+          missingCount,
+          totalCount: trailCodeUrls.length,
+        });
+      } catch {
+        replyTarget?.postMessage?.({
+          type: 'VERIFY_TRAIL_CODE_CHUNKS_RESULT',
+          ok: false,
+          cachedCount,
+          missingCount: trailCodeUrls.length - cachedCount,
+          totalCount: trailCodeUrls.length,
+        });
+      }
+    })();
+    if (typeof event.waitUntil === 'function') {
+      event.waitUntil(verifyWork);
+    }
+    return;
+  }
+
   if (payload?.type !== 'PRECACHE_TRAIL') return;
 
   const trailId = typeof payload.trailId === 'string' ? payload.trailId : '';
   const rawUrls = Array.isArray(payload.urls) ? payload.urls : [];
-  const replyTarget = event.ports?.[0] ?? event.source;
 
   const validUrls = [
     ...new Set(
@@ -72,6 +139,9 @@ self.addEventListener('message', (event) => {
   const work = (async () => {
     let cachedCount = 0;
     let failedCount = 0;
+    let codeChunkCachedCount = 0;
+    let codeChunkFailedCount = 0;
+    const trailCodeUrls = getValidTrailCodeUrls();
     let quotaExceeded = false;
     const PRECACHE_CONCURRENCY = 6;
     try {
@@ -109,45 +179,39 @@ self.addEventListener('message', (event) => {
       if (quotaExceeded) {
         failedCount = validUrls.length - cachedCount;
       }
-      // Also warm build-stamped map/story/audio trail code chunks into APP_CACHE
-      const trailCodeUrls = Array.isArray(TRAIL_CODE_CHUNK_URLS)
-        ? [
-            ...new Set(
-              TRAIL_CODE_CHUNK_URLS.filter((raw) => {
-                if (typeof raw !== 'string') return false;
-                try {
-                  const parsed = new URL(raw, self.location.origin);
-                  return (
-                    parsed.origin === self.location.origin && isHashedAppAsset(parsed.pathname)
-                  );
-                } catch {
-                  return false;
-                }
-              })
-            ),
-          ]
-        : [];
+      // Also warm build-stamped map/story/lightbox/audio trail code chunks into APP_CACHE
       if (trailCodeUrls.length > 0) {
         try {
           const appCache = await caches.open(APP_CACHE);
-          await Promise.allSettled(
+          await Promise.all(
             trailCodeUrls.map(async (chunkUrl) => {
-              const existing = await appCache.match(chunkUrl);
-              if (existing) return;
-              await fetchAndPut(appCache, chunkUrl);
+              try {
+                const existing = await appCache.match(chunkUrl);
+                if (existing) {
+                  codeChunkCachedCount += 1;
+                  return;
+                }
+                await fetchAndPut(appCache, chunkUrl);
+                codeChunkCachedCount += 1;
+              } catch {
+                codeChunkFailedCount += 1;
+              }
             })
           );
         } catch {
-          // Non-fatal: saved trail images remain cached in SAVED_TRAIL_CACHE
+          codeChunkFailedCount = trailCodeUrls.length - codeChunkCachedCount;
         }
       }
       replyTarget?.postMessage?.({
         type: 'PRECACHE_TRAIL_RESULT',
         trailId,
-        ok: failedCount === 0 && cachedCount > 0,
+        ok: failedCount === 0 && cachedCount > 0 && codeChunkFailedCount === 0,
         cachedCount,
         failedCount,
         totalCount: validUrls.length,
+        codeChunkCachedCount,
+        codeChunkFailedCount,
+        codeChunkTotalCount: trailCodeUrls.length,
       });
     } catch {
       replyTarget?.postMessage?.({
@@ -157,6 +221,9 @@ self.addEventListener('message', (event) => {
         cachedCount,
         failedCount: validUrls.length - cachedCount,
         totalCount: validUrls.length,
+        codeChunkCachedCount,
+        codeChunkFailedCount: trailCodeUrls.length - codeChunkCachedCount,
+        codeChunkTotalCount: trailCodeUrls.length,
       });
     }
   })();

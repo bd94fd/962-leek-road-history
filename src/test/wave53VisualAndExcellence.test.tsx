@@ -91,18 +91,20 @@ describe('Wave 53 — Visual Craftsmanship & Product Excellence', () => {
     expect(readCollection().plates).toHaveLength(2);
   });
 
-  it('hides the Parish filter on ChecklistTab Open Checks and shows it on Leads to Check', async () => {
+  it('hides the Parish filter on ChecklistTab All and Open Checks and shows it on Leads to Check', async () => {
     const user = userEvent.setup();
     render(<ChecklistTab />);
 
-    // Default chip is All -> Parish filter group is visible
-    expect(screen.getByRole('group', { name: /Filter.*parish/i })).toBeTruthy();
+    await user.click(screen.getByRole('tab', { name: /Archive Research Queue/i }));
 
-    // Switching to Open Checks hides the Parish filter group
+    // Default chip is All -> sub-filters are hidden until a specific queue is chosen
+    expect(screen.queryByRole('group', { name: /Filter.*parish/i })).toBeNull();
+
+    // Switching to Open Checks keeps the Parish filter group hidden (only Archive filter applies)
     await user.click(screen.getByRole('button', { name: /Open Checks/i }));
     expect(screen.queryByRole('group', { name: /Filter.*parish/i })).toBeNull();
 
-    // Switching to Leads to Check reveals the Parish filter group again
+    // Switching to Leads to Check reveals the Parish filter group
     await user.click(screen.getByRole('button', { name: /Leads to Check/i }));
     expect(screen.getByRole('group', { name: /Filter.*parish/i })).toBeTruthy();
   });

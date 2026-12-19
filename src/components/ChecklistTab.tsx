@@ -16,7 +16,6 @@ import {
 import {
   type ChangeEvent,
   memo,
-  type KeyboardEvent as ReactKeyboardEvent,
   type RefObject,
   useCallback,
   useContext,
@@ -36,7 +35,7 @@ import {
   SECONDARY_LEADS,
   type SecondarySourceCategory,
 } from '../data/secondaryLeadsData';
-import { useDropdownMenu } from '../hooks/useDropdownMenu';
+import { useActionMenu } from '../hooks/useActionMenu';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import { copyTextToClipboard } from '../utils/citationFormat';
@@ -58,6 +57,7 @@ import {
   matchesUnconfirmedLeadQuery,
   normalizeQuery,
 } from '../utils/searchPredicates';
+import { type AccessibleTabItem, AccessibleTabList } from './AccessibleTabList';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { SearchInput } from './SearchInput';
@@ -122,6 +122,7 @@ function formatSecondaryVerificationStatus(status: string): string {
 
 type StatusFilter = HashChecklistStatus;
 type QueueTypeFilter = HashChecklistQueue;
+type ChecklistSubTab = 'homeowner' | 'research';
 
 interface ChecklistStorageV2 {
   version: 2;
@@ -385,7 +386,7 @@ const UnconfirmedLeadCard = memo(function UnconfirmedLeadCard({
     >
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-[#9A6E1C] text-white">
-          Needs original record
+          Research in progress
         </span>
         <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-surface-muted text-blue-brick border border-control-border">
           {formatRepositoryName(lead.repositoryCode)} · {lead.parish}
@@ -575,7 +576,7 @@ const ExcludedHomonymCard = memo(function ExcludedHomonymCard({
     >
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-surface-muted text-ink-primary border border-control-border">
-          Excluded Homonym
+          Lookalike place
         </span>
         <span className="text-xs font-mono-ref text-blue-brick">
           {homonym.location}
@@ -620,7 +621,6 @@ export default function ChecklistTab({
   const [copiedBackup, setCopiedBackup] = useState(false);
   const [restoreFeedback, setRestoreFeedback] = useState<string | null>(null);
   const [confirmingReset, setConfirmingReset] = useState(false);
-  const [manageMenuOpen, setManageMenuOpen] = useState(false);
 
   const [internalStatusFilter, setInternalStatusFilter] = useState<StatusFilter>('all');
   const [internalQueueTypeFilter, setInternalQueueTypeFilter] = useState<QueueTypeFilter>('all');
@@ -637,6 +637,25 @@ export default function ChecklistTab({
     controlledParishFilter !== undefined ? (controlledParishFilter ?? 'all') : internalParishFilter;
   const repoFilter: string =
     controlledRepoFilter !== undefined ? (controlledRepoFilter ?? 'all') : internalRepoFilter;
+
+  const [activeSubTab, setActiveSubTab] = useState<ChecklistSubTab>(() => {
+    const hasResearchUrlFilter =
+      (controlledQueueTypeFilter !== undefined && controlledQueueTypeFilter !== 'all') ||
+      Boolean(controlledParishFilter) ||
+      Boolean(controlledRepoFilter);
+    if (hasResearchUrlFilter) return 'research';
+    if (focusedItemId) {
+      const isBacklogTarget =
+        UNCONFIRMED_LEADS.some((lead) => getLeadRecordId(lead.id) === focusedItemId) ||
+        FOLLOW_UP_TASKS.some((task) => getFollowUpRecordId(task.id) === focusedItemId) ||
+        EXCLUDED_HOMONYMS.some(
+          (homonym) => getExcludedHomonymRecordId(homonym.name) === focusedItemId
+        ) ||
+        SECONDARY_LEADS.some((lead) => getSecondaryLeadRecordId(lead.id) === focusedItemId);
+      if (isBacklogTarget) return 'research';
+    }
+    return 'homeowner';
+  });
 
   const setStatusFilter = useCallback(
     (next: StatusFilter) => {
@@ -700,26 +719,19 @@ export default function ChecklistTab({
   const listRef = useRef<HTMLDivElement | null>(null);
   const lastHandledFocusKeyRef = useRef<string | null>(null);
   const restoreInputRef = useRef<HTMLInputElement | null>(null);
-  const manageMenuRef = useRef<HTMLDivElement | null>(null);
-  const manageTriggerRef = useRef<HTMLButtonElement | null>(null);
   const confirmResetBtnRef = useRef<HTMLButtonElement | null>(null);
-  const pendingMenuFocusRef = useRef<'first' | 'last'>('first');
   const restoreManageTriggerOnResetExitRef = useRef(false);
 
-  const closeManageMenu = useCallback(() => {
-    setManageMenuOpen(false);
-  }, []);
-
-  const { handleMenuKeyDown: handleManageMenuKeyDown } = useDropdownMenu({
+  const {
     open: manageMenuOpen,
-    onClose: closeManageMenu,
+    closeMenu: closeManageMenu,
+    toggleMenu: toggleManageMenu,
+    containerRef: manageMenuContainerRef,
     menuRef: manageMenuRef,
     triggerRef: manageTriggerRef,
-    initialFocusRef: pendingMenuFocusRef,
-    closeOnTab: true,
-    closeOnDocumentEscape: true,
-    outsideEvent: 'mousedown',
-  });
+    handleTriggerKeyDown: handleManageTriggerKeyDown,
+    handleMenuKeyDown: handleManageMenuKeyDown,
+  } = useActionMenu();
 
   useEffect(() => {
     if (confirmingReset) {
@@ -729,19 +741,7 @@ export default function ChecklistTab({
       restoreManageTriggerOnResetExitRef.current = false;
       manageTriggerRef.current?.focus();
     }
-  }, [confirmingReset]);
-
-  const handleManageTriggerKeyDown = useCallback((event: ReactKeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      pendingMenuFocusRef.current = 'first';
-      setManageMenuOpen(true);
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      pendingMenuFocusRef.current = 'last';
-      setManageMenuOpen(true);
-    }
-  }, []);
+  }, [confirmingReset, manageTriggerRef]);
 
   const focusedTask = useMemo(
     () =>
@@ -790,8 +790,8 @@ export default function ChecklistTab({
     focusedTask?.title ??
     focusedLead?.title ??
     focusedFollowUp?.subject ??
-    (focusedHomonym ? `${focusedHomonym.name} (Excluded Homonym)` : null) ??
-    (focusedSecondaryLead ? `${focusedSecondaryLead.sourceTitle} (Secondary Lead)` : null);
+    (focusedHomonym ? `${focusedHomonym.name} (Lookalike place)` : null) ??
+    (focusedSecondaryLead ? `${focusedSecondaryLead.sourceTitle} (Community mention)` : null);
 
   const persistStateNow = useCallback((nextDone: string[], nextNotes: Record<string, string>) => {
     if (persistTimerRef.current !== null) {
@@ -1160,27 +1160,45 @@ export default function ChecklistTab({
     filteredHomonyms.length +
     filteredSecondaryLeads.length;
 
+  // Auto-switch to Archive Research Queue when controlled URL params target a research queue filter
+  useEffect(() => {
+    if (
+      (controlledQueueTypeFilter !== undefined && controlledQueueTypeFilter !== 'all') ||
+      controlledParishFilter ||
+      controlledRepoFilter
+    ) {
+      setActiveSubTab('research');
+    }
+  }, [controlledQueueTypeFilter, controlledParishFilter, controlledRepoFilter]);
+
   const isFocusedVisible = useMemo(
     () =>
       Boolean(
         focusedItemId &&
           ((focusedTask &&
+            (isPrinting || activeSubTab === 'homeowner') &&
             filteredItems.some((item) => getChecklistRecordId(item.id) === focusedItemId)) ||
-            (focusedLead &&
-              filteredLeads.some((lead) => getLeadRecordId(lead.id) === focusedItemId)) ||
-            (focusedFollowUp &&
-              filteredFollowUps.some((task) => getFollowUpRecordId(task.id) === focusedItemId)) ||
-            (focusedHomonym &&
-              filteredHomonyms.some(
-                (homonym) => getExcludedHomonymRecordId(homonym.name) === focusedItemId
-              )) ||
-            (focusedSecondaryLead &&
-              filteredSecondaryLeads.some(
-                (lead) => getSecondaryLeadRecordId(lead.id) === focusedItemId
-              )))
+            (!isPrinting &&
+              activeSubTab === 'research' &&
+              ((focusedLead &&
+                filteredLeads.some((lead) => getLeadRecordId(lead.id) === focusedItemId)) ||
+                (focusedFollowUp &&
+                  filteredFollowUps.some(
+                    (task) => getFollowUpRecordId(task.id) === focusedItemId
+                  )) ||
+                (focusedHomonym &&
+                  filteredHomonyms.some(
+                    (homonym) => getExcludedHomonymRecordId(homonym.name) === focusedItemId
+                  )) ||
+                (focusedSecondaryLead &&
+                  filteredSecondaryLeads.some(
+                    (lead) => getSecondaryLeadRecordId(lead.id) === focusedItemId
+                  )))))
       ),
     [
       focusedItemId,
+      isPrinting,
+      activeSubTab,
       focusedTask,
       focusedLead,
       focusedFollowUp,
@@ -1211,14 +1229,17 @@ export default function ChecklistTab({
     const focusKey = `${focusedItemId}:${focusRequestNonce}`;
     if (lastHandledFocusKeyRef.current === focusKey) return;
     lastHandledFocusKeyRef.current = focusKey;
-    if (isFocusedVisible) return;
     if (focusedTask) {
+      setActiveSubTab('homeowner');
+      if (isFocusedVisible) return;
       setStatusFilter('all');
       setKeyword((prev) => {
         const q = normalizeQuery(prev);
         return q && !matchesChecklistQuery(focusedTask, q) ? '' : prev;
       });
     } else if (focusedLead) {
+      setActiveSubTab('research');
+      if (isFocusedVisible) return;
       setQueueTypeFilter('all');
       setParishFilter('all');
       setRepoFilter('all');
@@ -1227,6 +1248,8 @@ export default function ChecklistTab({
         return q && !matchesUnconfirmedLeadQuery(focusedLead, q) ? '' : prev;
       });
     } else if (focusedFollowUp) {
+      setActiveSubTab('research');
+      if (isFocusedVisible) return;
       setQueueTypeFilter('all');
       setParishFilter('all');
       setRepoFilter('all');
@@ -1235,6 +1258,8 @@ export default function ChecklistTab({
         return q && !matchesFollowUpTaskQuery(focusedFollowUp, q) ? '' : prev;
       });
     } else if (focusedHomonym) {
+      setActiveSubTab('research');
+      if (isFocusedVisible) return;
       setQueueTypeFilter('all');
       setParishFilter('all');
       setRepoFilter('all');
@@ -1243,6 +1268,8 @@ export default function ChecklistTab({
         return q && !matchesExcludedHomonymQuery(focusedHomonym, q) ? '' : prev;
       });
     } else if (focusedSecondaryLead) {
+      setActiveSubTab('research');
+      if (isFocusedVisible) return;
       setQueueTypeFilter('secondary');
       setParishFilter('all');
       setRepoFilter('all');
@@ -1277,661 +1304,733 @@ export default function ChecklistTab({
     disabled: isPrinting,
   });
 
+  const checklistSubTabs: readonly AccessibleTabItem<ChecklistSubTab>[] = useMemo(
+    () => [
+      {
+        id: 'homeowner',
+        label: `Homeowner Checklist (${CHECKLIST.length})`,
+      },
+      {
+        id: 'research',
+        label: `Archive Research Queue (${totalQuarantinedCount})`,
+      },
+    ],
+    [totalQuarantinedCount]
+  );
+
+  const showHomeownerTab = isPrinting || activeSubTab === 'homeowner';
+  const showResearchTab = !isPrinting && activeSubTab === 'research';
+
   return (
-    <div ref={listRef} className="space-y-6">
-      <section className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-2xl font-semibold">Decisive Offline Archive Checklist</h2>
-            <p className="prose-measure text-ink-secondary">
-              Tick off steps as you obtain the 1910 Valuation Survey, 1950s renumbering schedule,
-              and £7 HMLR Title Register.
-            </p>
-          </div>
-          <span
-            aria-live="polite"
-            role="status"
-            className="font-mono-ref text-xs px-3 py-1 rounded-full bg-surface-muted text-blue-brick border border-border-interactive"
-          >
-            {completedCount} / {CHECKLIST.length} completed
-          </span>
+    <div ref={listRef} className="space-y-4">
+      {!isPrinting && (
+        <div className="print-hidden flex flex-wrap items-center justify-between gap-2">
+          <AccessibleTabList
+            items={checklistSubTabs}
+            activeId={activeSubTab}
+            onSelect={setActiveSubTab}
+            ariaLabel="Checklist views"
+            idPrefix="checklist-subtab-"
+            panelIdPrefix="checklist-subpanel-"
+            className="inline-flex flex-wrap gap-1.5 rounded-xl bg-surface-muted p-1 border border-border-hairline"
+            getTabClassName={(active) =>
+              `px-3.5 py-2 min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                active
+                  ? 'bg-white text-ink-primary shadow-card border border-border-hairline'
+                  : 'text-ink-secondary hover:text-ink-primary hover:bg-white/60 border border-transparent'
+              }`
+            }
+            renderTabContent={(item) => <span>{item.label}</span>}
+          />
         </div>
+      )}
 
-        {/* Storage Error Alert */}
-        {storageError && (
-          <div
-            role="alert"
-            className="print-hidden rounded-lg bg-potteries-brick/10 border border-potteries-brick p-3.5 text-xs text-ink-primary flex flex-wrap items-center justify-between gap-3"
-          >
-            <div className="flex items-start gap-2 min-w-0">
-              <TriangleExclamationPoint
-                className="w-4 h-4 text-potteries-brick shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <span>{storageError}</span>
+      {showHomeownerTab && (
+        <section
+          id="checklist-subpanel-homeowner"
+          role={!isPrinting ? 'tabpanel' : undefined}
+          aria-labelledby={!isPrinting ? 'checklist-subtab-homeowner' : undefined}
+          className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-2xl font-semibold">Decisive Offline Archive Checklist</h2>
+              <p className="prose-measure text-ink-secondary">
+                Tick off steps as you obtain the 1910 Valuation Survey, 1950s renumbering schedule,
+                and £7 HMLR Title Register.
+              </p>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => persistStateNow(doneIds, flushPendingNotes())}
-                className="px-2.5 py-1 min-h-[28px] rounded bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover cursor-pointer"
-              >
-                Retry save
-              </button>
-              <button
-                type="button"
-                onClick={() => void handleCopyBackup()}
-                className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[28px] rounded bg-white border border-border-interactive text-blue-brick font-semibold hover:bg-surface-muted cursor-pointer"
-              >
-                {copiedBackup ? (
-                  <>
-                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Copy backup</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Status Filter Pills, Keyword Filter & Data Utilities */}
-        <div className="print-hidden space-y-3 pt-1 pb-2 border-b border-border-hairline">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <SearchInput
-              id="checklist-search"
-              inputRef={searchInputRef}
-              label="Filter archive checklist by keyword or reference"
-              value={keyword}
-              onChange={handleKeywordChange}
-              placeholder="Filter checklist by keyword, reference or notes…"
-              clearLabel="Clear checklist filter"
-            />
             <span
-              className="text-xs font-mono-ref text-ink-secondary"
               aria-live="polite"
               role="status"
+              className="font-mono-ref text-xs px-3 py-1 rounded-full bg-surface-muted text-blue-brick border border-border-interactive"
             >
-              Showing {filteredItems.length} of {CHECKLIST.length} archive tasks
+              {completedCount} / {CHECKLIST.length} completed
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+          {/* Storage Error Alert */}
+          {storageError && (
             <div
-              className="flex flex-wrap gap-1.5"
-              role="group"
-              aria-label="Filter checklist by status"
+              role="alert"
+              className="print-hidden rounded-lg bg-potteries-brick/10 border border-potteries-brick p-3.5 text-xs text-ink-primary flex flex-wrap items-center justify-between gap-3"
             >
-              {(
-                [
-                  { id: 'all', label: `All (${CHECKLIST.length})` },
-                  { id: 'remaining', label: `Remaining (${remainingCount})` },
-                  { id: 'completed', label: `Completed (${completedCount})` },
-                ] as const
-              ).map((tab) => {
-                const active = statusFilter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setStatusFilter(tab.id)}
-                    className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                      active
-                        ? 'bg-blue-brick text-white border-blue-brick'
-                        : 'bg-surface-muted text-ink-primary border-border-interactive hover:bg-border-hairline'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5">
-              <input
-                ref={restoreInputRef}
-                type="file"
-                accept="application/json,.json"
-                onChange={(e) => void handleRestoreFile(e)}
-                className="sr-only"
-                aria-label="Restore checklist backup JSON file"
-              />
-              {confirmingReset ? (
-                <span className="inline-flex items-center gap-1 rounded-lg bg-potteries-brick/10 border border-potteries-brick px-2 py-1 text-xs">
-                  <span className="font-mono-ref text-potteries-brick">
-                    Clear notes &amp; ticks?
-                  </span>
-                  <button
-                    ref={confirmResetBtnRef}
-                    type="button"
-                    onClick={handleConfirmReset}
-                    className="px-2 py-0.5 min-h-[28px] rounded bg-potteries-brick text-white font-semibold cursor-pointer"
-                  >
-                    Confirm
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setConfirmingReset(false)}
-                    className="px-2 py-0.5 min-h-[28px] rounded bg-white border border-control-border text-ink-primary cursor-pointer"
-                  >
-                    Cancel
-                  </button>
-                </span>
-              ) : (
-                <div ref={manageMenuRef} className="relative">
-                  <button
-                    ref={manageTriggerRef}
-                    type="button"
-                    aria-haspopup="menu"
-                    aria-expanded={manageMenuOpen}
-                    aria-controls="checklist-manage-data-menu"
-                    onClick={() => {
-                      pendingMenuFocusRef.current = 'first';
-                      setManageMenuOpen((prev) => !prev);
-                    }}
-                    onKeyDown={handleManageTriggerKeyDown}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-control-border bg-paper-bg text-blue-brick text-xs font-semibold hover:bg-surface-muted cursor-pointer transition-colors"
-                  >
-                    <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Manage data</span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform ${manageMenuOpen ? 'rotate-180' : ''}`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                  {manageMenuOpen && (
-                    <div
-                      id="checklist-manage-data-menu"
-                      role="menu"
-                      aria-label="Manage checklist data"
-                      onKeyDown={handleManageMenuKeyDown}
-                      className="popover-reveal absolute right-0 top-full mt-1.5 z-30 w-52 rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-0.5"
-                    >
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          handleExportCsv();
-                          setManageMenuOpen(false);
-                          manageTriggerRef.current?.focus();
-                        }}
-                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted cursor-pointer text-left"
-                      >
-                        <Download className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
-                        <span>Export CSV</span>
-                      </button>
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          handleDownloadBackup();
-                          setManageMenuOpen(false);
-                          manageTriggerRef.current?.focus();
-                        }}
-                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted cursor-pointer text-left"
-                      >
-                        <Download className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
-                        <span>Backup JSON</span>
-                      </button>
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          setManageMenuOpen(false);
-                          restoreInputRef.current?.click();
-                        }}
-                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted cursor-pointer text-left"
-                      >
-                        <Upload className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
-                        <span>Restore backup</span>
-                      </button>
-                      <div className="my-1 border-t border-border-hairline" />
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          setManageMenuOpen(false);
-                          setConfirmingReset(true);
-                        }}
-                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-potteries-brick hover:bg-potteries-brick/10 cursor-pointer text-left"
-                      >
-                        <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Reset progress</span>
-                      </button>
-                    </div>
+              <div className="flex items-start gap-2 min-w-0">
+                <TriangleExclamationPoint
+                  className="w-4 h-4 text-potteries-brick shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <span>{storageError}</span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => persistStateNow(doneIds, flushPendingNotes())}
+                  className="px-2.5 py-1 min-h-[28px] rounded bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover cursor-pointer"
+                >
+                  Retry save
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyBackup()}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[28px] rounded bg-white border border-border-interactive text-blue-brick font-semibold hover:bg-surface-muted cursor-pointer"
+                >
+                  {copiedBackup ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copy backup</span>
+                    </>
                   )}
-                </div>
-              )}
-            </div>
-          </div>
-
-          {restoreFeedback && (
-            <div
-              role="status"
-              aria-live="polite"
-              className="text-xs font-mono-ref text-blue-brick bg-surface-muted border border-border-hairline rounded-lg px-3 py-1.5 flex items-center justify-between gap-2"
-            >
-              <span>{restoreFeedback}</span>
-              <button
-                type="button"
-                onClick={() => setRestoreFeedback(null)}
-                className="text-potteries-brick hover:underline cursor-pointer"
-              >
-                Dismiss
-              </button>
+                </button>
+              </div>
             </div>
           )}
-        </div>
 
-        {focusedLabel && (
-          <SearchMatchBanner onReturnToSearch={onReturnToSearch} onClearFocus={onClearFocus}>
-            Showing search match: <strong>{focusedLabel}</strong>
-          </SearchMatchBanner>
-        )}
-
-        {filteredItems.length === 0 ? (
-          <EmptyFilterState
-            message={
-              keyword.trim()
-                ? `No archive checklist tasks match “${keyword.trim()}”.`
-                : statusFilter === 'completed'
-                  ? 'No checklist steps have been marked completed yet.'
-                  : 'All archive checklist steps are marked completed.'
-            }
-            resetLabel="Show all tasks"
-            onReset={() => {
-              setStatusFilter('all');
-              handleKeywordChange('');
-            }}
-          />
-        ) : (
-          <div className="space-y-3">
-            {filteredItems.map((item) => {
-              const checked = item.repositoryStatus === 'verified' || doneIdsSet.has(item.id);
-              const recordId = getChecklistRecordId(item.id);
-              return (
-                <ChecklistStepCard
-                  key={item.id}
-                  item={item}
-                  checked={checked}
-                  isFocused={focusedItemId === recordId}
-                  savedNote={notes[item.id] ?? ''}
-                  resetEpoch={notesResetEpoch}
-                  pendingNotesRef={pendingNotesRef}
-                  onToggle={toggleChecklist}
-                  onCommitNote={commitNote}
-                />
-              );
-            })}
-          </div>
-        )}
-      </section>
-
-      {/* Leads Still Being Checked & Open Archive Checks */}
-      <section
-        aria-labelledby="quarantined-leads-heading"
-        className="print-hidden bg-paper-bg rounded-2xl border border-border-hairline p-6 space-y-4"
-      >
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-surface-muted text-[#7A5714] border border-control-border">
-              <ShieldExclamationPoint className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Needs Original Record</span>
+          {/* Status Filter Pills, Keyword Filter & Data Utilities */}
+          <div className="print-hidden space-y-3 pt-1 pb-2 border-b border-border-hairline">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <SearchInput
+                id="checklist-search"
+                inputRef={searchInputRef}
+                label="Filter archive checklist by keyword or reference"
+                value={keyword}
+                onChange={handleKeywordChange}
+                placeholder="Filter checklist by keyword, reference or notes…"
+                clearLabel="Clear checklist filter"
+              />
+              <span
+                className="text-xs font-mono-ref text-ink-secondary"
+                aria-live="polite"
+                role="status"
+              >
+                Showing {filteredItems.length} of {CHECKLIST.length} archive tasks
+              </span>
             </div>
-            <h2 id="quarantined-leads-heading" className="text-xl font-semibold text-ink-primary">
-              Leads Still Being Checked
-            </h2>
-            <p className="prose-measure text-sm text-ink-secondary">
-              Secondary leads and open archive checks are kept separate from the verified Residents
-              register and Timeline until confirmed against an original or official record.
-            </p>
-          </div>
-          <span
-            aria-live="polite"
-            role="status"
-            className="font-mono-ref text-xs px-3 py-1 rounded-full bg-surface-muted text-ink-secondary border border-control-border"
-          >
-            Showing {visibleQuarantinedCount} of {totalQuarantinedCount} leads &amp; checks
-          </span>
-        </div>
 
-        <div className="print-hidden space-y-2.5 pt-1 pb-2 border-b border-border-hairline">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
-            <div
-              className="flex flex-wrap gap-1.5"
-              role="group"
-              aria-label="Filter leads and checks by type"
-            >
-              {(
-                [
-                  { id: 'all', label: `All (${totalQuarantinedCount})` },
-                  { id: 'leads', label: `Leads to Check (${UNCONFIRMED_LEADS.length})` },
-                  { id: 'secondary', label: `Secondary Leads (${SECONDARY_LEADS.length})` },
-                  { id: 'followups', label: `Open Checks (${FOLLOW_UP_TASKS.length})` },
-                  { id: 'homonyms', label: `Excluded Homonyms (${EXCLUDED_HOMONYMS.length})` },
-                ] as const
-              ).map((chip) => {
-                const active = queueTypeFilter === chip.id;
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+              <div
+                className="flex flex-wrap gap-1.5"
+                role="group"
+                aria-label="Filter checklist by status"
+              >
+                {(
+                  [
+                    { id: 'all', label: `All (${CHECKLIST.length})` },
+                    { id: 'remaining', label: `Remaining (${remainingCount})` },
+                    { id: 'completed', label: `Completed (${completedCount})` },
+                  ] as const
+                ).map((tab) => {
+                  const active = statusFilter === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setStatusFilter(tab.id)}
+                      className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                        active
+                          ? 'bg-blue-brick text-white border-blue-brick'
+                          : 'bg-surface-muted text-ink-primary border-border-interactive hover:bg-border-hairline'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <input
+                  ref={restoreInputRef}
+                  type="file"
+                  accept="application/json,.json"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  onChange={(e) => void handleRestoreFile(e)}
+                  className="sr-only"
+                  aria-label="Restore checklist backup JSON file"
+                />
+                {confirmingReset ? (
+                  <span className="inline-flex items-center gap-1 rounded-lg bg-potteries-brick/10 border border-potteries-brick px-2 py-1 text-xs">
+                    <span className="font-mono-ref text-potteries-brick">
+                      Clear notes &amp; ticks?
+                    </span>
+                    <button
+                      ref={confirmResetBtnRef}
+                      type="button"
+                      onClick={handleConfirmReset}
+                      className="px-2 py-0.5 min-h-[28px] rounded bg-potteries-brick text-white font-semibold cursor-pointer"
+                    >
+                      Confirm
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmingReset(false)}
+                      className="px-2 py-0.5 min-h-[28px] rounded bg-white border border-control-border text-ink-primary cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                  </span>
+                ) : (
+                  <div ref={manageMenuContainerRef} className="relative">
+                    <button
+                      ref={manageTriggerRef}
+                      type="button"
+                      aria-haspopup="menu"
+                      aria-expanded={manageMenuOpen}
+                      aria-controls="checklist-manage-data-menu"
+                      onClick={toggleManageMenu}
+                      onKeyDown={handleManageTriggerKeyDown}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-control-border bg-paper-bg text-blue-brick text-xs font-semibold hover:bg-surface-muted cursor-pointer transition-colors"
+                    >
+                      <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Manage data</span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform ${manageMenuOpen ? 'rotate-180' : ''}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {manageMenuOpen && (
+                      <div
+                        ref={manageMenuRef}
+                        id="checklist-manage-data-menu"
+                        role="menu"
+                        aria-label="Manage checklist data"
+                        onKeyDown={handleManageMenuKeyDown}
+                        className="popover-reveal absolute right-0 top-full mt-1.5 z-30 w-52 rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-0.5"
+                      >
+                        <button
+                          type="button"
+                          role="menuitem"
+                          tabIndex={-1}
+                          onClick={() => {
+                            handleExportCsv();
+                            closeManageMenu(true);
+                          }}
+                          className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted cursor-pointer text-left"
+                        >
+                          <Download className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
+                          <span>Export CSV</span>
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          tabIndex={-1}
+                          onClick={() => {
+                            handleDownloadBackup();
+                            closeManageMenu(true);
+                          }}
+                          className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted cursor-pointer text-left"
+                        >
+                          <Download className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
+                          <span>Backup JSON</span>
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          tabIndex={-1}
+                          onClick={() => {
+                            closeManageMenu(false);
+                            restoreInputRef.current?.click();
+                          }}
+                          className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted cursor-pointer text-left"
+                        >
+                          <Upload className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
+                          <span>Restore backup</span>
+                        </button>
+                        <hr className="my-1 border-0 border-t border-border-hairline" />
+                        <button
+                          type="button"
+                          role="menuitem"
+                          tabIndex={-1}
+                          onClick={() => {
+                            closeManageMenu(false);
+                            setConfirmingReset(true);
+                          }}
+                          className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-potteries-brick hover:bg-potteries-brick/10 cursor-pointer text-left"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Reset progress</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {restoreFeedback && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="text-xs font-mono-ref text-blue-brick bg-surface-muted border border-border-hairline rounded-lg px-3 py-1.5 flex items-center justify-between gap-2"
+              >
+                <span>{restoreFeedback}</span>
+                <button
+                  type="button"
+                  onClick={() => setRestoreFeedback(null)}
+                  className="text-potteries-brick hover:underline cursor-pointer"
+                >
+                  Dismiss
+                </button>
+              </div>
+            )}
+          </div>
+
+          {focusedLabel && (
+            <SearchMatchBanner onReturnToSearch={onReturnToSearch} onClearFocus={onClearFocus}>
+              Showing search match: <strong>{focusedLabel}</strong>
+            </SearchMatchBanner>
+          )}
+
+          {filteredItems.length === 0 ? (
+            <EmptyFilterState
+              message={
+                keyword.trim()
+                  ? `No archive checklist tasks match “${keyword.trim()}”.`
+                  : statusFilter === 'completed'
+                    ? 'No checklist steps have been marked completed yet.'
+                    : 'All archive checklist steps are marked completed.'
+              }
+              resetLabel="Show all tasks"
+              onReset={() => {
+                setStatusFilter('all');
+                handleKeywordChange('');
+              }}
+            />
+          ) : (
+            <div className="space-y-3">
+              {filteredItems.map((item) => {
+                const checked = item.repositoryStatus === 'verified' || doneIdsSet.has(item.id);
+                const recordId = getChecklistRecordId(item.id);
                 return (
-                  <button
-                    key={chip.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => {
-                      setQueueTypeFilter(chip.id);
-                      if (
-                        (chip.id === 'followups' ||
-                          chip.id === 'homonyms' ||
-                          chip.id === 'secondary') &&
-                        parishFilter !== 'all'
-                      ) {
-                        setParishFilter('all');
-                      }
-                      if (
-                        (chip.id === 'homonyms' || chip.id === 'secondary') &&
-                        repoFilter !== 'all'
-                      ) {
-                        setRepoFilter('all');
-                      }
-                    }}
-                    className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                      active
-                        ? 'bg-[#7A5714] text-white border-[#7A5714]'
-                        : 'bg-surface-muted text-ink-primary border-control-border hover:bg-border-hairline'
-                    }`}
-                  >
-                    {chip.label}
-                  </button>
+                  <ChecklistStepCard
+                    key={item.id}
+                    item={item}
+                    checked={checked}
+                    isFocused={focusedItemId === recordId}
+                    savedNote={notes[item.id] ?? ''}
+                    resetEpoch={notesResetEpoch}
+                    pendingNotesRef={pendingNotesRef}
+                    onToggle={toggleChecklist}
+                    onCommitNote={commitNote}
+                  />
                 );
               })}
             </div>
-          </div>
+          )}
+        </section>
+      )}
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            {parishOptions.length > 0 &&
-              queueTypeFilter !== 'followups' &&
-              queueTypeFilter !== 'homonyms' &&
-              queueTypeFilter !== 'secondary' && (
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-xs font-mono-ref text-ink-secondary">Parish:</span>
-                  {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
-                  <div
-                    className="flex flex-wrap gap-1.5"
-                    role="group"
-                    aria-label="Filter leads by parish"
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={parishFilter === 'all'}
-                      onClick={() => setParishFilter('all')}
-                      className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                        parishFilter === 'all'
-                          ? 'bg-blue-brick text-white border-blue-brick'
-                          : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                      }`}
-                    >
-                      All parishes
-                    </button>
-                    {parishOptions.map((parish) => {
-                      const active = parishFilter === parish;
-                      return (
-                        <button
-                          key={parish}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => setParishFilter(parish)}
-                          className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                            active
-                              ? 'bg-blue-brick text-white border-blue-brick'
-                              : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                          }`}
-                        >
-                          {parish}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            {queueTypeFilter === 'all' && parishFilter !== 'all' && (
-              <p className="w-full text-xs text-ink-secondary">
-                Parish filtering applies to Leads to Check; open archive checks and excluded
-                homonyms are hidden while filtered by parish.
+      {/* Archive Research Queue (Leads, Open Checks, Community Mentions, Lookalike Places) */}
+      {showResearchTab && (
+        <section
+          id="checklist-subpanel-research"
+          role="tabpanel"
+          aria-labelledby="checklist-subtab-research"
+          className="print-hidden bg-paper-bg rounded-2xl border border-border-hairline p-6 space-y-4"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-surface-muted text-[#7A5714] border border-control-border">
+                <ShieldExclamationPoint className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Research in progress</span>
+              </div>
+              <h2 id="quarantined-leads-heading" className="text-xl font-semibold text-ink-primary">
+                Archive Research Queue
+              </h2>
+              <p className="prose-measure text-sm text-ink-secondary">
+                Unconfirmed leads, open archive checks, community mentions, and ruled-out lookalike
+                places are kept separate from the verified Residents register and Timeline until
+                confirmed against an original or official record.
               </p>
-            )}
-
-            {repoOptions.length > 0 &&
-              queueTypeFilter !== 'homonyms' &&
-              queueTypeFilter !== 'secondary' && (
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-xs font-mono-ref text-ink-secondary">Archive source:</span>
-                  {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
-                  <div
-                    className="flex flex-wrap gap-1.5"
-                    role="group"
-                    aria-label="Filter leads and checks by archive source"
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={repoFilter === 'all'}
-                      onClick={() => setRepoFilter('all')}
-                      className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                        repoFilter === 'all'
-                          ? 'bg-blue-brick text-white border-blue-brick'
-                          : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                      }`}
-                    >
-                      All archives
-                    </button>
-                    {repoOptions.map((code) => {
-                      const active = repoFilter === code;
-                      return (
-                        <button
-                          key={code}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => setRepoFilter(code)}
-                          className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                            active
-                              ? 'bg-blue-brick text-white border-blue-brick'
-                              : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                          }`}
-                        >
-                          {formatRepositoryName(code)}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            {(queueTypeFilter === 'all' || queueTypeFilter === 'secondary') &&
-              secondaryLocalityOptions.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-xs font-mono-ref text-ink-secondary">
-                    Corridor locality:
-                  </span>
-                  {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
-                  <div
-                    className="flex flex-wrap gap-1.5"
-                    role="group"
-                    aria-label="Filter secondary leads by corridor locality"
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={secondaryLocalityFilter === 'all'}
-                      onClick={() => setSecondaryLocalityFilter('all')}
-                      className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                        secondaryLocalityFilter === 'all'
-                          ? 'bg-blue-brick text-white border-blue-brick'
-                          : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                      }`}
-                    >
-                      All localities
-                    </button>
-                    {secondaryLocalityOptions.map((locality) => {
-                      const active = secondaryLocalityFilter === locality;
-                      return (
-                        <button
-                          key={locality}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => setSecondaryLocalityFilter(locality)}
-                          className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                            active
-                              ? 'bg-blue-brick text-white border-blue-brick'
-                              : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                          }`}
-                        >
-                          {locality}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-            {(queueTypeFilter === 'all' || queueTypeFilter === 'secondary') &&
-              secondaryCategoryOptions.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-xs font-mono-ref text-ink-secondary">
-                    Secondary source:
-                  </span>
-                  {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
-                  <div
-                    className="flex flex-wrap gap-1.5"
-                    role="group"
-                    aria-label="Filter secondary leads by source category"
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={secondaryCategoryFilter === 'all'}
-                      onClick={() => setSecondaryCategoryFilter('all')}
-                      className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                        secondaryCategoryFilter === 'all'
-                          ? 'bg-blue-brick text-white border-blue-brick'
-                          : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                      }`}
-                    >
-                      All categories
-                    </button>
-                    {secondaryCategoryOptions.map((category) => {
-                      const active = secondaryCategoryFilter === category;
-                      return (
-                        <button
-                          key={category}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => setSecondaryCategoryFilter(category)}
-                          className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                            active
-                              ? 'bg-blue-brick text-white border-blue-brick'
-                              : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                          }`}
-                        >
-                          {SECONDARY_LEAD_CATEGORY_LABELS[category]}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
+            </div>
+            <span
+              aria-live="polite"
+              role="status"
+              className="font-mono-ref text-xs px-3 py-1 rounded-full bg-surface-muted text-ink-secondary border border-control-border"
+            >
+              Showing {visibleQuarantinedCount} of {totalQuarantinedCount} leads &amp; checks
+            </span>
           </div>
-        </div>
 
-        {visibleQuarantinedCount === 0 ? (
-          <EmptyFilterState
-            message="No leads or open archive checks match the active filter."
-            resetLabel="Show all leads and checks"
-            onReset={() => {
-              setQueueTypeFilter('all');
-              setParishFilter('all');
-              setRepoFilter('all');
-              setSecondaryLocalityFilter('all');
-              setSecondaryCategoryFilter('all');
-              handleKeywordChange('');
-            }}
-          />
-        ) : (
-          <div className="space-y-3">
-            {filteredLeads.map((lead) => (
-              <UnconfirmedLeadCard
-                key={lead.id}
-                lead={lead}
-                isFocused={focusedItemId === getLeadRecordId(lead.id)}
+          <div className="print-hidden space-y-2.5 pt-1 pb-2 border-b border-border-hairline">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <SearchInput
+                id="checklist-research-search"
+                inputRef={searchInputRef}
+                label="Filter archive research queue by keyword or reference"
+                value={keyword}
+                onChange={handleKeywordChange}
+                placeholder="Filter leads, mentions, or archive references…"
+                clearLabel="Clear research queue filter"
               />
-            ))}
+            </div>
 
-            {filteredFollowUps.map((task) => (
-              <FollowUpTaskCard
-                key={task.id}
-                task={task}
-                isFocused={focusedItemId === getFollowUpRecordId(task.id)}
-              />
-            ))}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
+              <div
+                className="flex flex-wrap gap-1.5"
+                role="group"
+                aria-label="Filter leads and checks by type"
+              >
+                {(
+                  [
+                    { id: 'all', label: `All (${totalQuarantinedCount})` },
+                    { id: 'leads', label: `Leads to Check (${UNCONFIRMED_LEADS.length})` },
+                    { id: 'secondary', label: `Community Mentions (${SECONDARY_LEADS.length})` },
+                    { id: 'followups', label: `Open Checks (${FOLLOW_UP_TASKS.length})` },
+                    { id: 'homonyms', label: `Lookalike Places (${EXCLUDED_HOMONYMS.length})` },
+                  ] as const
+                ).map((chip) => {
+                  const active = queueTypeFilter === chip.id;
+                  return (
+                    <button
+                      key={chip.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        setQueueTypeFilter(chip.id);
+                        if (chip.id === 'all') {
+                          if (parishFilter !== 'all') setParishFilter('all');
+                          if (repoFilter !== 'all') setRepoFilter('all');
+                          if (secondaryLocalityFilter !== 'all') setSecondaryLocalityFilter('all');
+                          if (secondaryCategoryFilter !== 'all') setSecondaryCategoryFilter('all');
+                          return;
+                        }
+                        if (
+                          (chip.id === 'followups' ||
+                            chip.id === 'homonyms' ||
+                            chip.id === 'secondary') &&
+                          parishFilter !== 'all'
+                        ) {
+                          setParishFilter('all');
+                        }
+                        if (
+                          (chip.id === 'homonyms' || chip.id === 'secondary') &&
+                          repoFilter !== 'all'
+                        ) {
+                          setRepoFilter('all');
+                        }
+                        if (chip.id !== 'secondary') {
+                          if (secondaryLocalityFilter !== 'all') setSecondaryLocalityFilter('all');
+                          if (secondaryCategoryFilter !== 'all') setSecondaryCategoryFilter('all');
+                        }
+                      }}
+                      className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                        active
+                          ? 'bg-[#7A5714] text-white border-[#7A5714]'
+                          : 'bg-surface-muted text-ink-primary border-control-border hover:bg-border-hairline'
+                      }`}
+                    >
+                      {chip.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-            {filteredSecondaryLeads.length > 0 && (
-              <div className="pt-3 mt-3 border-t border-border-hairline space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h3 className="text-base font-semibold text-ink-primary">
-                      Quarantined Secondary Leads ({filteredSecondaryLeads.length})
-                    </h3>
-                    <p className="text-copy-secondary text-ink-secondary max-w-[65ch]">
-                      Local history blogs, heritage society posts, museum essays, and community
-                      threads held in strict quarantine until corroborated against primary archival
-                      records.
-                    </p>
+            {queueTypeFilter !== 'all' && queueTypeFilter !== 'homonyms' && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                {parishOptions.length > 0 && queueTypeFilter === 'leads' && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-xs font-mono-ref text-ink-secondary">Parish:</span>
+                    {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
+                    <div
+                      className="flex flex-wrap gap-1.5"
+                      role="group"
+                      aria-label="Filter leads by parish"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={parishFilter === 'all'}
+                        onClick={() => setParishFilter('all')}
+                        className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                          parishFilter === 'all'
+                            ? 'bg-blue-brick text-white border-blue-brick'
+                            : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        All parishes
+                      </button>
+                      {parishOptions.map((parish) => {
+                        const active = parishFilter === parish;
+                        return (
+                          <button
+                            key={parish}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => setParishFilter(parish)}
+                            className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                              active
+                                ? 'bg-blue-brick text-white border-blue-brick'
+                                : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                            }`}
+                          >
+                            {parish}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
-                <div className="space-y-3">
-                  {filteredSecondaryLeads.map((lead) => (
-                    <SecondaryLeadCard
-                      key={lead.id}
-                      lead={lead}
-                      isFocused={focusedItemId === getSecondaryLeadRecordId(lead.id)}
-                    />
-                  ))}
-                </div>
+                )}
+
+                {repoOptions.length > 0 &&
+                  (queueTypeFilter === 'leads' || queueTypeFilter === 'followups') && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-xs font-mono-ref text-ink-secondary">
+                        Archive source:
+                      </span>
+                      {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
+                      <div
+                        className="flex flex-wrap gap-1.5"
+                        role="group"
+                        aria-label="Filter leads and checks by archive source"
+                      >
+                        <button
+                          type="button"
+                          aria-pressed={repoFilter === 'all'}
+                          onClick={() => setRepoFilter('all')}
+                          className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                            repoFilter === 'all'
+                              ? 'bg-blue-brick text-white border-blue-brick'
+                              : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          All archives
+                        </button>
+                        {repoOptions.map((code) => {
+                          const active = repoFilter === code;
+                          return (
+                            <button
+                              key={code}
+                              type="button"
+                              aria-pressed={active}
+                              onClick={() => setRepoFilter(code)}
+                              className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                                active
+                                  ? 'bg-blue-brick text-white border-blue-brick'
+                                  : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                              }`}
+                            >
+                              {formatRepositoryName(code)}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                {queueTypeFilter === 'secondary' && secondaryLocalityOptions.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-xs font-mono-ref text-ink-secondary">
+                      Corridor locality:
+                    </span>
+                    {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
+                    <div
+                      className="flex flex-wrap gap-1.5"
+                      role="group"
+                      aria-label="Filter community mentions by corridor locality"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={secondaryLocalityFilter === 'all'}
+                        onClick={() => setSecondaryLocalityFilter('all')}
+                        className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                          secondaryLocalityFilter === 'all'
+                            ? 'bg-blue-brick text-white border-blue-brick'
+                            : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        All localities
+                      </button>
+                      {secondaryLocalityOptions.map((locality) => {
+                        const active = secondaryLocalityFilter === locality;
+                        return (
+                          <button
+                            key={locality}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => setSecondaryLocalityFilter(locality)}
+                            className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                              active
+                                ? 'bg-blue-brick text-white border-blue-brick'
+                                : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                            }`}
+                          >
+                            {locality}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {queueTypeFilter === 'secondary' && secondaryCategoryOptions.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-xs font-mono-ref text-ink-secondary">Category:</span>
+                    {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
+                    <div
+                      className="flex flex-wrap gap-1.5"
+                      role="group"
+                      aria-label="Filter community mentions by source category"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={secondaryCategoryFilter === 'all'}
+                        onClick={() => setSecondaryCategoryFilter('all')}
+                        className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                          secondaryCategoryFilter === 'all'
+                            ? 'bg-blue-brick text-white border-blue-brick'
+                            : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        All categories
+                      </button>
+                      {secondaryCategoryOptions.map((category) => {
+                        const active = secondaryCategoryFilter === category;
+                        return (
+                          <button
+                            key={category}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => setSecondaryCategoryFilter(category)}
+                            className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                              active
+                                ? 'bg-blue-brick text-white border-blue-brick'
+                                : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                            }`}
+                          >
+                            {SECONDARY_LEAD_CATEGORY_LABELS[category]}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
+          </div>
 
-            {filteredHomonyms.length > 0 && (
-              <div className="pt-3 mt-3 border-t border-border-hairline space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h3 className="text-base font-semibold text-ink-primary">
-                      Excluded Homonyms ({filteredHomonyms.length})
-                    </h3>
-                    <p className="text-copy-secondary text-ink-secondary max-w-[65ch]">
-                      Same-named places and streets elsewhere in England ruled out during archive
-                      verification so they are never conflated with Trent Terrace, Bucknall.
-                    </p>
+          {focusedLabel && !focusedTask && (
+            <SearchMatchBanner onReturnToSearch={onReturnToSearch} onClearFocus={onClearFocus}>
+              Showing search match: <strong>{focusedLabel}</strong>
+            </SearchMatchBanner>
+          )}
+
+          {visibleQuarantinedCount === 0 ? (
+            <EmptyFilterState
+              message="No leads or open archive checks match the active filter."
+              resetLabel="Show all leads and checks"
+              onReset={() => {
+                setQueueTypeFilter('all');
+                setParishFilter('all');
+                setRepoFilter('all');
+                setSecondaryLocalityFilter('all');
+                setSecondaryCategoryFilter('all');
+                handleKeywordChange('');
+              }}
+            />
+          ) : (
+            <div className="space-y-3">
+              {filteredLeads.map((lead) => (
+                <UnconfirmedLeadCard
+                  key={lead.id}
+                  lead={lead}
+                  isFocused={focusedItemId === getLeadRecordId(lead.id)}
+                />
+              ))}
+
+              {filteredFollowUps.map((task) => (
+                <FollowUpTaskCard
+                  key={task.id}
+                  task={task}
+                  isFocused={focusedItemId === getFollowUpRecordId(task.id)}
+                />
+              ))}
+
+              {filteredSecondaryLeads.length > 0 && (
+                <div className="pt-3 mt-3 border-t border-border-hairline space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h3 className="text-base font-semibold text-ink-primary">
+                        Community and blog mentions ({filteredSecondaryLeads.length})
+                      </h3>
+                      <p className="text-copy-secondary text-ink-secondary max-w-[65ch]">
+                        Local history blogs, heritage society posts, museum essays, and community
+                        threads kept separate until corroborated against primary archival records.
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {filteredHomonyms.map((homonym) => {
-                    const recordId = getExcludedHomonymRecordId(homonym.name);
-                    return (
-                      <ExcludedHomonymCard
-                        key={recordId}
-                        homonym={homonym}
-                        isFocused={focusedItemId === recordId}
+                  <div className="space-y-3">
+                    {filteredSecondaryLeads.map((lead) => (
+                      <SecondaryLeadCard
+                        key={lead.id}
+                        lead={lead}
+                        isFocused={focusedItemId === getSecondaryLeadRecordId(lead.id)}
                       />
-                    );
-                  })}
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
-        )}
-      </section>
+              )}
+
+              {filteredHomonyms.length > 0 && (
+                <div className="pt-3 mt-3 border-t border-border-hairline space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h3 className="text-base font-semibold text-ink-primary">
+                        Ruled-out lookalike places ({filteredHomonyms.length})
+                      </h3>
+                      <p className="text-copy-secondary text-ink-secondary max-w-[65ch]">
+                        Same-named places and streets outside Bucknall ruled out during archive
+                        verification so they are never mixed up with Trent Terrace, Bucknall.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {filteredHomonyms.map((homonym) => {
+                      const recordId = getExcludedHomonymRecordId(homonym.name);
+                      return (
+                        <ExcludedHomonymCard
+                          key={recordId}
+                          homonym={homonym}
+                          isFocused={focusedItemId === recordId}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+      )}
     </div>
   );
 }

@@ -8,8 +8,7 @@ export interface StepperControlsProps {
   canNext: boolean;
   prevLabel?: string;
   nextLabel?: string;
-  prevAriaLabel?: string;
-  nextAriaLabel?: string;
+  ariaContext?: string;
   size?: 'sm' | 'md';
   nextAccentClassName?: string;
   centerContent?: ReactNode;
@@ -23,8 +22,7 @@ export function StepperControls({
   canNext,
   prevLabel = 'Previous',
   nextLabel = 'Next',
-  prevAriaLabel,
-  nextAriaLabel,
+  ariaContext,
   size = 'sm',
   nextAccentClassName = 'bg-potteries-brick text-white hover:bg-potteries-brick-hover',
   centerContent,
@@ -35,6 +33,8 @@ export function StepperControls({
       ? 'px-3 py-2 min-h-[44px] rounded-lg text-xs'
       : 'px-2 py-1 min-h-[28px] rounded-md text-[11px]';
   const iconSizing = size === 'md' ? 'w-4 h-4' : 'w-3 h-3';
+  const prevAriaLabel = ariaContext ? `${prevLabel} ${ariaContext}` : undefined;
+  const nextAriaLabel = ariaContext ? `${nextLabel} ${ariaContext}` : undefined;
 
   return (
     <div className={className}>

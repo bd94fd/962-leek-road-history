@@ -213,11 +213,14 @@ describe('Wave 10 — Workstream 5: CitationList Disclosure, Residents Era Group
     expect(screen.queryByRole('heading', { level: 3, name: 'Post-1950s Leek Road' })).toBeNull();
   });
 
-  it('caps staffs-ro citations at 3 on ChecklistTab and deduplicates quarantined lead subtitles', () => {
+  it('caps staffs-ro citations at 3 on ChecklistTab and deduplicates quarantined lead subtitles', async () => {
+    const user = userEvent.setup();
     render(<ChecklistTab />);
 
     const staffsButton = screen.getByRole('button', { name: /Show all 23 sources/i });
     expect(staffsButton).toBeTruthy();
+
+    await user.click(screen.getByRole('tab', { name: /Archive Research Queue/i }));
 
     // Verify deriveUnconfirmedLeads produces distinct titles that do not duplicate archiveReference
     for (const id of ['lead-cooper-shelton-iron-steel', 'lead-unproven-death-candidates']) {
