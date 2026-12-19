@@ -104,7 +104,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
     expect(within(matteMeta).getByText(/Tap to zoom/i)).toBeTruthy();
   });
 
-  it('#1 SourcesTab uses compact BHO label with full title/aria-label and ExploreTab widens passport badge + search placeholder', () => {
+  it('#1 SourcesTab uses compact BHO label with full title/aria-label and ExploreTab widens passport badge + search placeholder', async () => {
     render(<SourcesTab />);
 
     const bhoBtn = screen.getByRole('button', { name: 'British History Online' });
@@ -154,7 +154,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
       </AudioTourContext>
     );
 
-    expect(screen.getByPlaceholderText('Search stories, places, or clues…')).toBeTruthy();
+    expect(await screen.findByPlaceholderText('Search stories, places, or clues…')).toBeTruthy();
     // One-tap audio tour button on walking adventure cards (#6)
     const firstAdventure = WALKING_ADVENTURES[0];
     expect(screen.getByTestId(`start-audio-tour-${firstAdventure.id}`)).toBeTruthy();

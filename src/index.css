@@ -483,19 +483,9 @@ dialog.lightbox-dialog[open]::backdrop {
 }
 
 @media (min-width: 64rem) {
-  .gallery-card {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 360px;
-  }
-
   .explore-adventures-section {
     content-visibility: auto;
     contain-intrinsic-size: auto 480px;
-  }
-
-  .explore-stories-section {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 1800px;
   }
 
   .explore-films-section {

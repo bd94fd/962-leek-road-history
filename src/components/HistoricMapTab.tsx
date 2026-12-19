@@ -253,9 +253,16 @@ const COMPARISON_BASE_PANE = 'comparisonBasePane';
 const COMPARISON_HISTORIC_PANE = 'comparisonHistoricPane';
 const COMPARISON_WMS_PANE = 'comparisonWmsPane';
 
-function resolveLocalPlateFileUrl(imageFile: string): string {
+type GalleryDataModule = typeof import('../data/galleryData');
+let cachedGalleryDataModule: GalleryDataModule | null = null;
+
+function resolveLocalPlateFileUrl(imageFile: string, preferAvif?: boolean): string {
   const item = MAP_PLATES_BY_FILE.get(imageFile);
-  return resolveLocalPlateVariantUrl(item?.variant, imageFile, getCachedAvifSupport() === true);
+  return resolveLocalPlateVariantUrl(
+    item?.variant,
+    imageFile,
+    preferAvif ?? getCachedAvifSupport() === true
+  );
 }
 
 function setMapView(
@@ -501,7 +508,8 @@ function GuidedTourStopAudioButton({
 function createLocalPlateOverlay(
   layerId: LocalMapPlate['layerId'],
   opacity: number,
-  pane?: string
+  pane?: string,
+  preferAvif?: boolean
 ): HistoricOverlayInstance | null {
   if (typeof L.imageOverlay !== 'function') return null;
   const plate = LOCAL_MAP_PLATES[layerId];
@@ -509,7 +517,7 @@ function createLocalPlateOverlay(
   if (plate.sheets && plate.sheets.length > 0 && typeof L.layerGroup === 'function') {
     const group = L.layerGroup();
     for (const sheet of plate.sheets) {
-      L.imageOverlay(resolveLocalPlateFileUrl(sheet.imageFile), sheet.bounds, {
+      L.imageOverlay(resolveLocalPlateFileUrl(sheet.imageFile, preferAvif), sheet.bounds, {
         opacity,
         alt: sheet.label,
         ...paneOption,
@@ -517,7 +525,7 @@ function createLocalPlateOverlay(
     }
     return group;
   }
-  return L.imageOverlay(resolveLocalPlateFileUrl(plate.imageFile), plate.bounds, {
+  return L.imageOverlay(resolveLocalPlateFileUrl(plate.imageFile, preferAvif), plate.bounds, {
     opacity,
     alt: plate.label,
     ...paneOption,
@@ -1106,9 +1114,21 @@ function HistoricMapTab({
     initialMapParams?.tileMode ?? (isOnline ? 'live' : 'local')
   );
 
-  // Warm cached AVIF support probe on mount so local plate overlays prefer AVIF when supported
+  const [avifSupport, setAvifSupport] = useState<boolean | null>(() => getCachedAvifSupport());
+  const avifSupportRef = useRef<boolean | null>(avifSupport);
+  avifSupportRef.current = avifSupport;
+
+  // Resolve AVIF capability on mount and store in state so local overlays wait for cold probe
   useEffect(() => {
-    void detectAvifSupport();
+    let active = true;
+    void detectAvifSupport().then((supported) => {
+      if (active) {
+        setAvifSupport(supported);
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -1468,20 +1488,64 @@ function HistoricMapTab({
 
   const selectedGalleryItem = MAP_PLATES_BY_FILE.get(selectedLandmark.imageFile) ?? null;
 
+  const secondaryImageFiles = selectedLandmark.secondaryImageFiles ?? [];
+  const [galleryDataMod, setGalleryDataMod] = useState<GalleryDataModule | null>(
+    () => cachedGalleryDataModule
+  );
+  const [secondaryPlatesLoading, setSecondaryPlatesLoading] = useState(false);
+  const [secondaryPlatesError, setSecondaryPlatesError] = useState(false);
+  const [secondaryPlatesRetryNonce, setSecondaryPlatesRetryNonce] = useState(0);
+
+  useEffect(() => {
+    void secondaryPlatesRetryNonce;
+    if (inspectorTab !== 'plates' || secondaryImageFiles.length === 0 || galleryDataMod) {
+      return;
+    }
+    let active = true;
+    setSecondaryPlatesLoading(true);
+    setSecondaryPlatesError(false);
+    void import('../data/galleryData')
+      .then((mod) => {
+        cachedGalleryDataModule = mod;
+        if (active) {
+          setGalleryDataMod(mod);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setSecondaryPlatesError(true);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setSecondaryPlatesLoading(false);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [inspectorTab, secondaryImageFiles.length, galleryDataMod, secondaryPlatesRetryNonce]);
+
   const secondaryGalleryItems = useMemo(() => {
-    return resolveMapPlateItems(selectedLandmark.secondaryImageFiles ?? []);
-  }, [selectedLandmark]);
+    if (!galleryDataMod || secondaryImageFiles.length === 0) return [];
+    const resolved: GalleryItem[] = [];
+    for (const file of secondaryImageFiles) {
+      const item = galleryDataMod.GALLERY_BY_FILE.get(file);
+      if (item) resolved.push(item);
+    }
+    return resolved;
+  }, [galleryDataMod, secondaryImageFiles]);
 
   const inspectorTabs = useMemo(() => {
     const tabs: Array<{ id: 'overview' | 'plates' | 'sources'; label: string }> = [
       { id: 'overview', label: 'Overview' },
     ];
-    if (secondaryGalleryItems.length > 0) {
-      tabs.push({ id: 'plates', label: `Plates (${secondaryGalleryItems.length})` });
+    if (secondaryImageFiles.length > 0) {
+      tabs.push({ id: 'plates', label: `Plates (${secondaryImageFiles.length})` });
     }
     tabs.push({ id: 'sources', label: `Sources (${selectedLandmark.sourceIds.length})` });
     return tabs;
-  }, [secondaryGalleryItems.length, selectedLandmark.sourceIds.length]);
+  }, [secondaryImageFiles.length, selectedLandmark.sourceIds.length]);
 
   useEffect(() => {
     if (selectedLandmark.id) {
@@ -2897,7 +2961,16 @@ function HistoricMapTab({
 
       // Local-only overlays (no live tile URL, e.g. bucknall-hospital-1902) or explicit Local Plates mode
       if (!layerDef.url || tileMode === 'local') {
-        const localOverlay = createLocalPlateOverlay(layerId, effectiveOpacity, paneName);
+        // Wait for cold-visit AVIF capability probe before mounting local plate overlays
+        if (avifSupportRef.current === null) {
+          return;
+        }
+        const localOverlay = createLocalPlateOverlay(
+          layerId,
+          effectiveOpacity,
+          paneName,
+          avifSupportRef.current === true
+        );
         if (localOverlay) {
           finalizeMounted(localOverlay);
         }
@@ -2954,19 +3027,39 @@ function HistoricMapTab({
     [tileMode, recordTileError, clearTileError, applyHistoricSplitClip]
   );
 
+  const baseLayerDef = ALL_MAP_LAYERS.find((l) => l.id === baseLayerId) ?? ALL_MAP_LAYERS[0];
+  const historicLayerDef =
+    ALL_MAP_LAYERS.find((l) => l.id === historicLayerId) ?? ALL_MAP_LAYERS[0];
+  const baseAvifGate =
+    !baseLayerDef.url || tileMode === 'local'
+      ? avifSupport === null
+        ? 'pending'
+        : avifSupport
+          ? 'avif'
+          : 'webp'
+      : 'live';
+  const historicAvifGate =
+    !historicLayerDef.url || tileMode === 'local'
+      ? avifSupport === null
+        ? 'pending'
+        : avifSupport
+          ? 'avif'
+          : 'webp'
+      : 'live';
+
   // Sync base (right/underlay) layer — supports any modern or historic layer
   useEffect(() => {
     const map = mapInstanceRef.current;
-    if (!map) return;
+    if (!map || baseAvifGate === 'pending') return;
     mountComparisonLayer('base', baseLayerId, map, baseTileRef, true);
-  }, [baseLayerId, mountComparisonLayer]);
+  }, [baseLayerId, baseAvifGate, mountComparisonLayer]);
 
   // Sync historic/comparison (left/overlay) layer — supports any historic or modern layer
   useEffect(() => {
     const map = mapInstanceRef.current;
-    if (!map) return;
+    if (!map || historicAvifGate === 'pending') return;
     mountComparisonLayer('historic', historicLayerId, map, historicTileRef, isHistoricVisible);
-  }, [historicLayerId, isHistoricVisible, mountComparisonLayer]);
+  }, [historicLayerId, isHistoricVisible, historicAvifGate, mountComparisonLayer]);
 
   // Update historic overlay opacity & split/spyglass clip without recreating tiles
   useEffect(() => {
@@ -3139,16 +3232,35 @@ function HistoricMapTab({
   // Mount baseLayerId into the secondary (right) pane when Side-by-Side mode is active
   useEffect(() => {
     const rightMap = rightMapInstanceRef.current;
-    if (!isSideBySide || !rightMapReady || !rightMap) return;
+    if (!isSideBySide || !rightMapReady || !rightMap || baseAvifGate === 'pending') return;
     mountComparisonLayer('base', baseLayerId, rightMap, rightBaseTileRef, true);
-  }, [isSideBySide, rightMapReady, baseLayerId, mountComparisonLayer]);
+  }, [isSideBySide, rightMapReady, baseLayerId, baseAvifGate, mountComparisonLayer]);
 
   const openPlateByFilename = useCallback(
     (filename: string) => {
       const found = MAP_PLATES_BY_FILE.get(filename);
       if (found) {
         onSelectImage(found, MAP_PLATE_ITEMS);
+        return;
       }
+      if (cachedGalleryDataModule) {
+        const fallbackItem = cachedGalleryDataModule.GALLERY_BY_FILE.get(filename);
+        if (fallbackItem) {
+          onSelectImage(fallbackItem, cachedGalleryDataModule.GALLERY_ITEMS);
+        }
+        return;
+      }
+      void import('../data/galleryData')
+        .then((mod) => {
+          cachedGalleryDataModule = mod;
+          const fallbackItem = mod.GALLERY_BY_FILE.get(filename);
+          if (fallbackItem) {
+            onSelectImage(fallbackItem, mod.GALLERY_ITEMS);
+          }
+        })
+        .catch(() => {
+          // Ignore transient chunk load failure for secondary plate lookups
+        });
     },
     [onSelectImage]
   );
@@ -6947,7 +7059,7 @@ function HistoricMapTab({
                   </div>
                 )}
 
-                {inspectorTab === 'plates' && secondaryGalleryItems.length > 0 && (
+                {inspectorTab === 'plates' && secondaryImageFiles.length > 0 && (
                   <div
                     role="tabpanel"
                     id="inspector-panel-plates"
@@ -6955,39 +7067,59 @@ function HistoricMapTab({
                     className="p-4 space-y-2.5"
                   >
                     <p className="text-micro-label font-mono-ref text-ink-secondary">
-                      Linked Archival Plates ({secondaryGalleryItems.length})
+                      Linked Archival Plates ({secondaryImageFiles.length})
                     </p>
-                    <div className="space-y-3">
-                      {secondaryGalleryItems.map((item) => (
+                    {secondaryPlatesError ? (
+                      <div
+                        role="alert"
+                        className="rounded-lg border border-control-border bg-paper-bg p-3 text-xs text-ink-secondary space-y-2"
+                      >
+                        <p>Could not load linked archival plates right now.</p>
                         <button
-                          key={item.file}
                           type="button"
-                          onClick={() => onSelectImage(item, MAP_PLATE_ITEMS)}
-                          className="w-full text-left flex flex-col gap-2.5 p-2.5 rounded-lg bg-paper-bg border border-control-border hover:border-potteries-brick hover:bg-surface-muted/70 transition-colors cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+                          onClick={() => setSecondaryPlatesRetryNonce((n) => n + 1)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-potteries-brick text-white text-xs font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer"
                         >
-                          <span className="w-full min-h-[112px] max-h-44 rounded-md bg-surface-muted p-1.5 flex items-center justify-center overflow-hidden border border-surface-divider">
-                            <ResponsivePicture
-                              file={item.file}
-                              alt=""
-                              variant={item.variant}
-                              mode="thumbnail"
-                              sizes="(min-width: 1024px) 340px, 90vw"
-                              loading="lazy"
-                              pictureClassName="flex items-center justify-center w-full h-full"
-                              className="max-w-full max-h-40 w-auto h-auto object-contain"
-                            />
-                          </span>
-                          <span className="min-w-0 w-full space-y-1">
-                            <span className="block text-xs font-semibold text-ink-primary group-hover:text-potteries-brick wrap-break-word leading-snug">
-                              {item.archiveRef || item.date}
-                            </span>
-                            <span className="block text-xs text-ink-secondary line-clamp-2 leading-snug">
-                              {item.caption}
-                            </span>
-                          </span>
+                          Retry
                         </button>
-                      ))}
-                    </div>
+                      </div>
+                    ) : secondaryPlatesLoading || !galleryDataMod ? (
+                      <p className="text-xs text-ink-secondary py-2" aria-live="polite">
+                        Loading linked archival plates…
+                      </p>
+                    ) : (
+                      <div className="space-y-3">
+                        {secondaryGalleryItems.map((item) => (
+                          <button
+                            key={item.file}
+                            type="button"
+                            onClick={() => onSelectImage(item, galleryDataMod.GALLERY_ITEMS)}
+                            className="w-full text-left flex flex-col gap-2.5 p-2.5 rounded-lg bg-paper-bg border border-control-border hover:border-potteries-brick hover:bg-surface-muted/70 transition-colors cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+                          >
+                            <span className="w-full min-h-[112px] max-h-44 rounded-md bg-surface-muted p-1.5 flex items-center justify-center overflow-hidden border border-surface-divider">
+                              <ResponsivePicture
+                                file={item.file}
+                                alt=""
+                                variant={item.variant}
+                                mode="thumbnail"
+                                sizes="(min-width: 1024px) 340px, 90vw"
+                                loading="lazy"
+                                pictureClassName="flex items-center justify-center w-full h-full"
+                                className="max-w-full max-h-40 w-auto h-auto object-contain"
+                              />
+                            </span>
+                            <span className="min-w-0 w-full space-y-1">
+                              <span className="block text-xs font-semibold text-ink-primary group-hover:text-potteries-brick wrap-break-word leading-snug">
+                                {item.archiveRef || item.date}
+                              </span>
+                              <span className="block text-xs text-ink-secondary line-clamp-2 leading-snug">
+                                {item.caption}
+                              </span>
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
 

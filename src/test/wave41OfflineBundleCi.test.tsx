@@ -94,21 +94,26 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     const variantsMap = hydrateImageVariantsMap(
       imageVariantsJson as unknown as Record<string, RawImageVariantEntry>
     );
-    const expectedFullPlates = [
+    const expectedCorePlates = [
       'osm_corridor_overview.png',
+      'esri_2026_world_imagery_corridor.png',
       'nls_1888_1913_os_six_inch_2nd_ed_corridor.png',
-      'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
     ].map((file) => variantsMap[file]?.full);
+    const unreferencedPlateUrl =
+      variantsMap['nls_1898_1900_os_25inch_staffs_xii_14_corridor.png']?.full;
 
-    for (const plateUrl of expectedFullPlates) {
+    for (const plateUrl of expectedCorePlates) {
       expect(plateUrl).toMatch(/^\/images\/optimized\/.+\.full\..+\.webp$/);
     }
 
     const allCachedStoryUrls = new Set<string>();
     for (const adventure of WALKING_ADVENTURES_INDEX) {
       const urls = await captureTrailOfflineAssetUrls(adventure.id);
-      for (const plateUrl of expectedFullPlates) {
+      for (const plateUrl of expectedCorePlates) {
         expect(urls).toContain(plateUrl);
+      }
+      if (unreferencedPlateUrl) {
+        expect(urls).not.toContain(unreferencedPlateUrl);
       }
       for (const url of urls) {
         allCachedStoryUrls.add(url);
@@ -337,8 +342,8 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
       );
       for (const plate of [
         'osm_corridor_overview.png',
+        'esri_2026_world_imagery_corridor.png',
         'nls_1888_1913_os_six_inch_2nd_ed_corridor.png',
-        'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
       ]) {
         const expectedPlate = variantsMap[plate]?.avif?.full ?? variantsMap[plate]?.full;
         expect(urls).toContain(expectedPlate);
@@ -527,8 +532,13 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     expect(exploreSource).not.toMatch(/^import\s+.*from\s+['"]\.\.\/utils\/dataExport['"]/m);
     expect(exploreSource).not.toMatch(/^import\s+.*from\s+['"]\.\.\/utils\/spatialExport['"]/m);
     expect(exploreSource).not.toMatch(/^import\s+.*from\s+['"]\.\.\/utils\/offlineTrails['"]/m);
-    expect(exploreSource).toContain("import('../utils/dataExport')");
-    expect(exploreSource).toContain("import('../utils/spatialExport')");
+    expect(exploreSource).toContain("import('./ExploreBelowFold')");
+    const exploreBelowFoldSource = fs.readFileSync(
+      path.resolve(ROOT, 'src/components/ExploreBelowFold.tsx'),
+      'utf8'
+    );
+    expect(exploreBelowFoldSource).toContain("import('../utils/dataExport')");
+    expect(exploreBelowFoldSource).toContain("import('../utils/spatialExport')");
 
     expect(pictureSource).toContain("import { PrintModeContext } from './PrintModeContext';");
     expect(pictureSource).not.toContain("from './CitationList'");
@@ -650,38 +660,49 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     expect(linkCheckYml).toContain('persist-credentials: false');
   });
 
-  it('Wave 55: collects all 13 LOCAL_MAP_PLATES, both guided tours, tiered story galleryImageFiles, and offlineTrails code chunk', async () => {
+  it('Wave 55/67: collects scoped Tier 1a LOCAL_MAP_PLATES for both guided tours and walking trails, tiered story galleryImageFiles, and offlineTrails code chunk', async () => {
     const { LOCAL_MAP_PLATES, GUIDED_TOURS } = await import('../data/mapData');
     const variantsMap = hydrateImageVariantsMap(
       imageVariantsJson as unknown as Record<string, RawImageVariantEntry>
     );
 
-    const expectedPlateUrls = Object.values(LOCAL_MAP_PLATES).flatMap((plate) => {
-      const files = [plate.imageFile, ...(plate.sheets?.map((s) => s.imageFile) ?? [])];
-      return files.map((file) => variantsMap[file]?.full).filter((u): u is string => Boolean(u));
-    });
-    expect(Object.keys(LOCAL_MAP_PLATES)).toHaveLength(22);
-    expect(expectedPlateUrls.length).toBeGreaterThanOrEqual(13);
+    const coreLayerIds = ['osm', 'esri-aerial', 'nls-6inch'] as const;
+    const resolveLayerPlateUrls = (layerIds: Iterable<string>) =>
+      Array.from(new Set(layerIds)).flatMap((id) => {
+        const plate = LOCAL_MAP_PLATES[id as keyof typeof LOCAL_MAP_PLATES];
+        if (!plate) return [];
+        const files = [plate.imageFile, ...(plate.sheets?.map((s) => s.imageFile) ?? [])];
+        return files.map((file) => variantsMap[file]?.full).filter((u): u is string => Boolean(u));
+      });
 
-    // Guided tours collect all 13 local plates + stop photos
+    expect(Object.keys(LOCAL_MAP_PLATES)).toHaveLength(22);
+    const corePlateUrls = resolveLayerPlateUrls(coreLayerIds);
+    expect(corePlateUrls.length).toBeGreaterThanOrEqual(3);
+
+    // Guided tours collect core local plates + stop-referenced layer plates + stop photos + audio
     for (const tour of GUIDED_TOURS) {
+      const tourLayerIds = [
+        ...coreLayerIds,
+        ...tour.stops.flatMap((stop) => [stop.baseLayerId, stop.historicLayerId]),
+      ];
+      const expectedTourPlates = resolveLayerPlateUrls(tourLayerIds);
       const urls = await captureTrailOfflineAssetUrls(tour.id as OfflineWalkthroughId);
-      for (const plateUrl of expectedPlateUrls) {
+      for (const plateUrl of expectedTourPlates) {
         expect(urls).toContain(plateUrl);
       }
-      expect(urls.length).toBeGreaterThan(expectedPlateUrls.length);
+      expect(urls.length).toBeGreaterThan(expectedTourPlates.length);
     }
 
-    // Walking adventures also include mobile-sized story galleryImageFiles
+    // Walking adventures include scoped core plates + mobile-sized story galleryImageFiles
     const canalUrls = await captureTrailOfflineAssetUrls('trains-canal');
-    for (const plateUrl of expectedPlateUrls) {
+    for (const plateUrl of corePlateUrls) {
       expect(canalUrls).toContain(plateUrl);
     }
     const canalStoriesWithGallery = ENRICHED_LOCAL_STORIES.filter(
       (s) => s.adventureId === 'trains-canal' && (s.galleryImageFiles?.length ?? 0) > 0
     );
     expect(canalStoriesWithGallery.length).toBeGreaterThan(0);
-    expect(canalUrls.length).toBeGreaterThan(expectedPlateUrls.length + 5);
+    expect(canalUrls.length).toBeGreaterThan(corePlateUrls.length + 5);
 
     // offlineTrails chunk is included in TRAIL_CODE_CHUNK_PREFIXES
     const tmpDist = fs.mkdtempSync(path.join(os.tmpdir(), 'wave55-trail-chunks-'));

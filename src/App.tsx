@@ -17,7 +17,6 @@ import {
   LOCAL_STORY_SUMMARIES,
   type WalkingAdventureId,
 } from './data/localStoriesIndex';
-import { GUIDED_TOUR_IDS } from './data/mapRegistry';
 import type { GalleryCategory, GalleryItem } from './data/types';
 import type { ArchiveSearchHit } from './utils/archiveSearch';
 import {
@@ -1173,10 +1172,7 @@ export default function App() {
 
   const buildCleanTourLaunchMapParams = useCallback(
     (currentMap: MapUrlParams, tourId?: string, tourStep = 1): MapUrlParams => {
-      const resolvedTourId =
-        tourId && (GUIDED_TOUR_IDS as readonly string[]).includes(tourId)
-          ? tourId
-          : GUIDED_TOUR_IDS[0];
+      const resolvedTourId = tourId === 'industrial-mining-railway' ? tourId : 'chronological-era';
       return {
         ...(currentMap.tileMode ? { tileMode: currentMap.tileMode } : {}),
         tour: resolvedTourId,

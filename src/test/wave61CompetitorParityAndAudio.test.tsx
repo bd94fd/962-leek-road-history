@@ -6,11 +6,10 @@ import GalleryView from '../components/GalleryView';
 import HistoricMapPrintSummary from '../components/HistoricMapPrintSummary';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
 import {
-  AudioTourContext,
-  type AudioTourContextValue,
   readPersistedAudioTourState,
   writePersistedAudioTourState,
-} from '../contexts/audioTourTypes';
+} from '../contexts/audioTourPersistence';
+import { AudioTourContext, type AudioTourContextValue } from '../contexts/audioTourTypes';
 import audioManifest from '../data/audioManifest.json';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_ITEMS } from '../data/galleryData';

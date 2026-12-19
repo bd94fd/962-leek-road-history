@@ -311,9 +311,6 @@ function collectMapPlateFiles(mapMod) {
   }
   for (const landmark of mapMod.MAP_LANDMARKS ?? []) {
     if (landmark?.imageFile) files.add(landmark.imageFile);
-    for (const secondary of landmark?.secondaryImageFiles ?? []) {
-      if (secondary) files.add(secondary);
-    }
   }
   for (const tour of mapMod.GUIDED_TOURS ?? []) {
     for (const stop of tour?.stops ?? []) {

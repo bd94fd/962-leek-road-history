@@ -12,6 +12,7 @@ import type { EnrichedLocalStory } from '../data/localStories';
 import { getStorySummariesForAdventure, WALKING_ADVENTURES_INDEX } from '../data/localStoriesIndex';
 import { getExploreMediaVariant } from '../utils/exploreMedia';
 import type { PendingAudioAction } from './AudioTourShellProvider';
+import { readPersistedAudioTourState, writePersistedAudioTourState } from './audioTourPersistence';
 import {
   type ActiveGuidedStop,
   type AudioPlaybackBackend,
@@ -30,12 +31,10 @@ import {
   isSpeechSynthesisSupported,
   type NarratorVoice,
   type PersistedAudioTourSession,
-  readPersistedAudioTourState,
   SPEECH_RATES,
   type SpeechRate,
   useAudioTour,
   useAudioTourOptional,
-  writePersistedAudioTourState,
 } from './audioTourTypes';
 
 export {

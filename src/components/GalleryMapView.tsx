@@ -7,6 +7,7 @@ import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import { LANDMARK_INDEX, type LandmarkIndexEntry } from '../data/landmarkIndex';
 import { HISTORIC_OVERLAYS, type HistoricOverlayLayer } from '../data/mapData';
 import type { GalleryItem } from '../data/types';
+import { detectAvifSupport, getCachedAvifSupport } from '../utils/avifSupport';
 import { type GalleryEraFacet, LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
 import {
   type MountedManagedLayerHandle,
@@ -134,6 +135,19 @@ export default function GalleryMapView({
   const [manualLayerChosen, setManualLayerChosen] = useState(false);
   const [dismissedSuggestionKey, setDismissedSuggestionKey] = useState<string | null>(null);
   const [historicFallbackActive, setHistoricFallbackActive] = useState(false);
+  const [avifSupport, setAvifSupport] = useState<boolean | null>(() => getCachedAvifSupport());
+
+  useEffect(() => {
+    let active = true;
+    void detectAvifSupport().then((supported) => {
+      if (active) {
+        setAvifSupport(supported);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const eraSuggestion = useMemo(
     () => suggestLayerForGalleryFilter(eraFacet, selectedDecade),
@@ -326,6 +340,12 @@ export default function GalleryMapView({
   const historicOpacityRef = useRef(historicOpacity);
   historicOpacityRef.current = historicOpacity;
 
+  const historicDef = historicLayerId
+    ? HISTORIC_OVERLAYS.find((l) => l.id === historicLayerId)
+    : undefined;
+  const isLocalOnlyHistoric = Boolean(historicLayerId && !historicDef?.url);
+  const localHistoricAvifState = isLocalOnlyHistoric ? avifSupport : null;
+
   // Mount or swap optional historic OS / Britain From Above / Tithe overlay
   useEffect(() => {
     const map = mapRef.current;
@@ -334,6 +354,8 @@ export default function GalleryMapView({
     historicLayerHandleRef.current = null;
     setHistoricFallbackActive(false);
     if (!historicLayerId) return;
+    // Defer local-only overlays until the async AVIF probe settles so cold visits fetch AVIF
+    if (isLocalOnlyHistoric && localHistoricAvifState === null) return;
 
     const pane =
       typeof map.getPane === 'function' && map.getPane('galleryHistoricPane')
@@ -343,13 +365,14 @@ export default function GalleryMapView({
       map,
       pane,
       opacity: historicOpacityRef.current / 100,
+      preferAvif: isLocalOnlyHistoric ? localHistoricAvifState === true : undefined,
       onFallbackToLocal: () => setHistoricFallbackActive(true),
     });
     return () => {
       historicLayerHandleRef.current?.remove();
       historicLayerHandleRef.current = null;
     };
-  }, [historicLayerId]);
+  }, [historicLayerId, isLocalOnlyHistoric, localHistoricAvifState]);
 
   // Update historic overlay opacity in place without remounting tiles
   useEffect(() => {

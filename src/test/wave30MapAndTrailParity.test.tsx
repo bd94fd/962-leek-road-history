@@ -460,7 +460,7 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
     );
 
     // Every trail card exposes GPX, GeoJSON, and Google Maps walking directions inside its More menu
-    const trailMoreButtons = screen.getAllByRole('button', { name: /^More/i });
+    const trailMoreButtons = await screen.findAllByRole('button', { name: /^More/i });
     expect(trailMoreButtons.length).toBeGreaterThanOrEqual(3);
     for (const moreBtn of trailMoreButtons.slice(0, 3)) {
       await user.click(moreBtn);
@@ -619,7 +619,9 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
       const saveResult = await saveTrailForOffline('trains-canal');
       expect(saveResult.ok).toBe(true);
       expect(capturedUrls.length).toBeGreaterThan(0);
-      expect(capturedUrls.every((u) => u.startsWith('/images/optimized/'))).toBe(true);
+      expect(
+        capturedUrls.every((u) => u.startsWith('/images/optimized/') || u.startsWith('/audio/'))
+      ).toBe(true);
     } finally {
       Object.defineProperty(globalThis, 'caches', {
         configurable: true,

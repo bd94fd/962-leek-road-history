@@ -299,6 +299,88 @@ async function trimCacheEntries(cache, maxEntries) {
   await Promise.all(keys.slice(0, excess).map((key) => cache.delete(key)));
 }
 
+const inFlightFullAudioFetches = new Map();
+
+function parseByteRangeHeader(rangeHeader, totalBytes) {
+  if (typeof rangeHeader !== 'string' || !Number.isInteger(totalBytes) || totalBytes <= 0) {
+    return { invalid: true };
+  }
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader.trim());
+  if (!match) return { invalid: true };
+  const [, startStr, endStr] = match;
+  if (!startStr && !endStr) return { invalid: true };
+
+  if (!startStr) {
+    const suffix = Number.parseInt(endStr, 10);
+    if (!Number.isInteger(suffix) || suffix <= 0) return { invalid: true };
+    const start = Math.max(0, totalBytes - suffix);
+    return { invalid: false, start, end: totalBytes - 1 };
+  }
+
+  const start = Number.parseInt(startStr, 10);
+  if (!Number.isInteger(start) || start < 0 || start >= totalBytes) {
+    return { invalid: true };
+  }
+
+  if (!endStr) {
+    return { invalid: false, start, end: totalBytes - 1 };
+  }
+
+  const requestedEnd = Number.parseInt(endStr, 10);
+  if (!Number.isInteger(requestedEnd) || requestedEnd < start) {
+    return { invalid: true };
+  }
+  return { invalid: false, start, end: Math.min(requestedEnd, totalBytes - 1) };
+}
+
+async function buildPartialAudioResponse(cachedResponse, rangeHeader) {
+  const buffer = await cachedResponse.arrayBuffer();
+  const totalBytes = buffer.byteLength;
+  const parsed = parseByteRangeHeader(rangeHeader, totalBytes);
+  if (parsed.invalid) {
+    return new Response(null, {
+      status: 416,
+      statusText: 'Range Not Satisfiable',
+      headers: {
+        'Content-Range': `bytes */${totalBytes}`,
+        'Accept-Ranges': 'bytes',
+      },
+    });
+  }
+  const slice = buffer.slice(parsed.start, parsed.end + 1);
+  const contentType = cachedResponse.headers.get('content-type') || 'audio/mpeg';
+  return new Response(slice, {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: {
+      'Content-Type': contentType,
+      'Content-Range': `bytes ${parsed.start}-${parsed.end}/${totalBytes}`,
+      'Content-Length': String(slice.byteLength),
+      'Accept-Ranges': 'bytes',
+    },
+  });
+}
+
+function scheduleBackgroundFullAudioCache(pathname, cache) {
+  const existing = inFlightFullAudioFetches.get(pathname);
+  if (existing) return existing;
+  const task = fetch(pathname)
+    .then((fullResponse) => {
+      if (fullResponse?.ok && fullResponse.status === 200) {
+        return cache
+          .put(pathname, fullResponse.clone())
+          .then(() => trimCacheEntries(cache, MAX_AUDIO_CACHE_ENTRIES));
+      }
+      return undefined;
+    })
+    .catch(() => {})
+    .finally(() => {
+      inFlightFullAudioFetches.delete(pathname);
+    });
+  inFlightFullAudioFetches.set(pathname, task);
+  return task;
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -399,31 +481,42 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first with FIFO entry cap for pre-generated audio tour tracks (avoiding 206 partial caching)
+  // Cache-first with Range slicing and FIFO entry cap for pre-generated audio tour tracks
   if (isAudioTourAsset(url.pathname)) {
-    const isRangeRequest = request.headers.has('range');
+    const rangeHeader = request.headers.get('range');
     event.respondWith(
       caches.open(SAVED_TRAIL_CACHE).then((savedCache) =>
         savedCache.match(url.pathname).then((savedHit) => {
-          if (savedHit && !isRangeRequest) return savedHit;
+          if (savedHit) {
+            return rangeHeader ? buildPartialAudioResponse(savedHit, rangeHeader) : savedHit;
+          }
           return caches.open(AUDIO_CACHE).then((cache) =>
             cache.match(url.pathname).then((cached) => {
-              if (cached && !isRangeRequest) return cached;
+              if (cached) {
+                return rangeHeader ? buildPartialAudioResponse(cached, rangeHeader) : cached;
+              }
               return fetch(request)
                 .then((response) => {
-                  if (response?.ok && response.status === 200) {
-                    const copy = response.clone();
-                    const cacheWrite = cache
-                      .put(url.pathname, copy)
-                      .then(() => trimCacheEntries(cache, MAX_AUDIO_CACHE_ENTRIES))
-                      .catch(() => {});
-                    if (typeof event.waitUntil === 'function') {
-                      event.waitUntil(cacheWrite);
+                  if (response?.ok) {
+                    if (response.status === 200) {
+                      const copy = response.clone();
+                      const cacheWrite = cache
+                        .put(url.pathname, copy)
+                        .then(() => trimCacheEntries(cache, MAX_AUDIO_CACHE_ENTRIES))
+                        .catch(() => {});
+                      if (typeof event.waitUntil === 'function') {
+                        event.waitUntil(cacheWrite);
+                      }
+                    } else if (rangeHeader) {
+                      const backgroundFill = scheduleBackgroundFullAudioCache(url.pathname, cache);
+                      if (typeof event.waitUntil === 'function') {
+                        event.waitUntil(backgroundFill);
+                      }
                     }
                   }
                   return response;
                 })
-                .catch(() => savedHit || cached || new Response('', { status: 504 }));
+                .catch(() => new Response('', { status: 504 }));
             })
           );
         })

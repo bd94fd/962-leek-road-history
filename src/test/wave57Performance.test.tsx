@@ -185,7 +185,8 @@ describe('Wave 57 — Speed, Page-Load & Runtime Performance regressions', () =>
 
     it('keeps scoped mapPlatesIndex and timelineSpatialPlatesIndex in 1:1 parity with GALLERY_BY_FILE', () => {
       expect(MAP_PLATES_BY_FILE.size).toBeGreaterThan(50);
-      expect(MAP_PLATES_BY_FILE.size).toBeLessThan(GALLERY_BY_FILE.size);
+      expect(MAP_PLATES_BY_FILE.size).toBeLessThan(Math.floor(GALLERY_BY_FILE.size * 0.25));
+      expect(MAP_PLATES_BY_FILE.has('property_940_leek_road_floorplan.jpg')).toBe(false);
       for (const [file, plate] of MAP_PLATES_BY_FILE) {
         const full = GALLERY_BY_FILE.get(file);
         expect(full).toBeDefined();

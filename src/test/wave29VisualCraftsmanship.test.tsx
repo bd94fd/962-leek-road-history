@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ExploreTab from '../components/ExploreTab';
@@ -257,7 +257,7 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
     expect(bevelMountCount).toBeGreaterThan(0);
   });
 
-  it('frames standard photographic Explore cards edge-to-edge while matting document-lossless scans and panoramic photos (>1.25x mismatch)', () => {
+  it('frames standard photographic Explore cards edge-to-edge while matting document-lossless scans and panoramic photos (>1.25x mismatch)', async () => {
     // Gallery/Timeline shared helper still mattes tall portrait photos and document scans
     expect(shouldUseArchivalMatte({ profile: 'photo', width: 600, height: 900 }, 4 / 3)).toBe(true);
     expect(
@@ -277,8 +277,11 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
     );
 
     // First story card (standard photo ratio) renders full-bleed object-cover without archival matte
-    const storyCards = [...container.querySelectorAll('article')];
-    expect(storyCards.length).toBeGreaterThan(0);
+    const storyCards = await waitFor(() => {
+      const cards = [...container.querySelectorAll('article')];
+      expect(cards.length).toBeGreaterThan(0);
+      return cards;
+    });
     const firstCardImg = storyCards[0].querySelector('img');
     expect(firstCardImg?.className).toContain('object-cover');
     expect(firstCardImg?.className).not.toContain('object-contain');

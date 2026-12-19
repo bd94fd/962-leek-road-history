@@ -147,6 +147,55 @@ export function collectTrailCodePrecacheChunks(distDir: string): string[] {
     .map((file) => `/assets/${file}`);
 }
 
+function injectPrimaryFontPreloads(): Plugin {
+  let resolvedOutDir = path.resolve(import.meta.dirname, 'dist');
+
+  return {
+    name: 'inject-primary-font-preloads',
+    apply: 'build',
+    configResolved(config) {
+      resolvedOutDir = path.resolve(config.root, config.build.outDir);
+    },
+    writeBundle() {
+      const indexHtmlPath = path.join(resolvedOutDir, 'index.html');
+      const assetsDir = path.join(resolvedOutDir, 'assets');
+      if (!fs.existsSync(indexHtmlPath) || !fs.existsSync(assetsDir)) return;
+
+      const assetFiles = fs.readdirSync(assetsDir).sort();
+      const interFont = assetFiles.find((file) => /^inter-latin-wght-normal-.*\.woff2$/.test(file));
+      const newsreaderFont = assetFiles.find((file) =>
+        /^newsreader-latin-wght-normal-.*\.woff2$/.test(file)
+      );
+      const preloadFiles = [interFont, newsreaderFont].filter((file): file is string =>
+        Boolean(file)
+      );
+      if (preloadFiles.length === 0) return;
+
+      const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+      const preloadTags = preloadFiles
+        .filter((file) => !indexHtml.includes(`/assets/${file}`))
+        .map(
+          (file) =>
+            `    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${file}" />`
+        );
+      if (preloadTags.length === 0) return;
+
+      const injection = `\n${preloadTags.join('\n')}`;
+      const heroPreloadRegex = /<link\b[^>]*\bfetchpriority=["']high["'][^>]*\/?>/i;
+      let updatedHtml: string;
+      if (heroPreloadRegex.test(indexHtml)) {
+        updatedHtml = indexHtml.replace(heroPreloadRegex, (match) => `${match}${injection}`);
+      } else {
+        updatedHtml = indexHtml.replace(/<\/head>/i, `${preloadTags.join('\n')}\n  </head>`);
+      }
+
+      if (updatedHtml !== indexHtml) {
+        fs.writeFileSync(indexHtmlPath, updatedHtml, 'utf8');
+      }
+    },
+  };
+}
+
 function stampServiceWorkerCacheVersion(): Plugin {
   return {
     name: 'stamp-sw-cache-version',
@@ -176,7 +225,13 @@ function stampServiceWorkerCacheVersion(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), copyFilteredPublicDir(), stampServiceWorkerCacheVersion()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    copyFilteredPublicDir(),
+    injectPrimaryFontPreloads(),
+    stampServiceWorkerCacheVersion(),
+  ],
   build: {
     copyPublicDir: false,
     rollupOptions: {
