@@ -1,4 +1,4 @@
-import type { WalkingAdventureId } from '../data/localStoriesIndex';
+import type { WalkthroughId } from '../data/walkthroughsIndex';
 import { loadAllSources } from './lazySources';
 
 async function waitForPrintSectionsReady(
@@ -141,10 +141,10 @@ export async function runPrintDossier(opts: {
 }
 
 export async function runPrintTrail(opts: {
-  adventureId: WalkingAdventureId;
+  adventureId: WalkthroughId;
   loadTrailPrintSheet: () => Promise<unknown>;
   isMounted: () => boolean;
-  setPrintTrailId: (id: WalkingAdventureId | null) => void;
+  setPrintTrailId: (id: WalkthroughId | null) => void;
   setIsPrinting: (val: boolean) => void;
   setPrintError: (err: { message: string; retry: () => void } | null) => void;
   onRetry: () => void;

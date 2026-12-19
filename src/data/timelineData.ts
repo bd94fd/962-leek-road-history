@@ -729,7 +729,7 @@ export const TIMELINE: TimelineEvent[] = [
     title: 'July 1842 Potteries Colliery Stoppages Within Ten Miles of Hanley',
     detail:
       'Amid acute commercial distress across Longton and the Potteries (HC Deb 1 Jul 1842, vol. 64, col. 876), T. S. Duncombe reported to the House of Commons on 21 July 1842 (vol. 65, col. 433) that striking colliers had "stopped every colliery within ten miles of Hanley"—a radius encompassing Bucknall and Earl Granville’s coalfield corridor. On 1 August 1842, Whitehall correspondence on the Wolstanton & Burslem Union and parish of Stoke-upon-Trent was laid before Home Secretary Sir James Graham (TNA MH 12/11196/302). Wider coalfield context predating Trent Terrace (c. 1900–1910).',
-    landmarkId: 'hanley-bucknall-colliery',
+    landmarkId: 'cauldon-canal',
     sourceIds: [
       'hansard_1842_07_01_vol64_c876_potteries_distress',
       'hansard_1842_07_21_vol65_c433_hanley_collieries',
@@ -743,7 +743,7 @@ export const TIMELINE: TimelineEvent[] = [
     title: 'Royal Proclamation & Hanley Crown Bank Chartist Riots',
     detail:
       'Two days after Queen Victoria’s Royal Proclamation against riotous assemblies entering mines, mills, and manufactories with a £50 reward (London Gazette Issue 20129, p. 2211, 13 Aug 1842), Chartist meetings at Crown Bank, Hanley on 14–15 August 1842 erupted into arson across Hanley, Shelton, and Stoke—including the burning of Earl Granville’s Stoke colliery office (TNA HO 18/89/62, James Slack) and the house of his agent Mr. Forrester (Thomas Cooper, 1872, Ch. XVIII, pp. 186–196), recorded in Home Office disturbance files and entry books (HO 45/260, HO 45/260a, HO 45/270A, HO 41/16–17). Wider Hanley/Shelton/Bucknall coalfield context.',
-    landmarkId: 'hanley-bucknall-colliery',
+    landmarkId: 'cauldon-canal',
     sourceIds: [
       'gazette_1842_20129_p2211_royal_proclamation',
       'tna_ho45_260_staffs_1842_disturbances',
@@ -762,7 +762,7 @@ export const TIMELINE: TimelineEvent[] = [
     title: 'Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath',
     detail:
       'Chief Justice Sir Nicholas Tindal presided over the October 1842 Stafford Special Commission into the Hanley riots (TNA ASSI 6/6; Treasury Solicitor briefs TS 11/596–602/1961; State Trials New Series Vol. IV), generating nine verified Home Office criminal petitions from Hanley, Shelton, Stoke, and Lane End prisoners (HO 18/90/27 through HO 18/131/51) alongside Assistant Poor Law Commissioner Robert Weale’s September 1842 pauperism dispatch (MH 12/11196/317), four 1843 Commons debates (Vols. 66–68, noting £17,500 in Special Commission law charges), and 1843–1844 Home Office monitoring of Staffordshire coal-miner unions and the Truck System (HO 45/431, HO 45/647).',
-    landmarkId: 'hanley-bucknall-colliery',
+    landmarkId: 'cauldon-canal',
     sourceIds: [
       'tna_assi6_6_hanley_special_commission_1842',
       'tna_ts11_596_staffs_riots_1842',
@@ -1112,7 +1112,7 @@ export const TIMELINE: TimelineEvent[] = [
     title: 'Factory Acts Extension Act 1864 for Potteries Trades & Arlidge Mortality Study',
     detail:
       'Following the 1843 and 1863 Children’s Employment Commission reports—including testimony from Hanley Mayor Benjamin Boothroyd and valuer Elijah Jones on stove-rooms and scouring dust (Wellcome qf2g94xt, ue2au54w)—and Dr. J. T. Arlidge’s 1864 Stoke-upon-Trent mortality tables (recording 481 deaths in Hanley among a population of 16,848 and 1,353 male potters aged 20+, Wellcome x8jwujfw), Parliament enacted the Factory Acts Extension Act 1864 (27 & 28 Vict. c. 48) bringing earthenware manufacture under statutory inspection and special rules (TNA HO 45/7570). Wider Potteries occupational context.',
-    landmarkId: 'hanley-bucknall-colliery',
+    landmarkId: 'falcon-pot-works-northwood',
     sourceIds: [
       'wellcome_qf2g94xt_1843_childrens_employment',
       'wellcome_ue2au54w_1863_childrens_employment',
@@ -1283,7 +1283,7 @@ export const TIMELINE: TimelineEvent[] = [
     title: 'Potteries Lead Poisoning Inquiry (C.7240), Arlidge & Trade Glaze Assays',
     detail:
       'Building on J. T. Arlidge’s 1892 Hygiene, Diseases and Mortality of Occupations (Wellcome yb4b65uj), the 1893 Potteries Committee of Inquiry (C.7240, Wellcome px3u7h7w) documented 42% bronchitis mortality in Stoke and Hanley and 150–200°F oven-drawing heat, followed by William Burton’s 1899 Hanley potbanks dry-glaze PbO% assays (Wellcome tfgdgda4) and Home Office files on Potteries lead poisoning, the 1898 Lady Inspector appointment, 1899 inquests, and 1900–1906 works returns (TNA HO 45/9851–9853/B12393E, HO 45/9933/B26610, HO 45/9988/X74420, HO 45/10420/R69). Wider Potteries occupational context.',
-    landmarkId: 'hanley-bucknall-colliery',
+    landmarkId: 'hanley-pottery-bucknall-new-road',
     sourceIds: [
       'wellcome_yb4b65uj_1892_arlidge_occupations',
       'wellcome_px3u7h7w_1893_potteries_inquiry_c7240',
@@ -1735,7 +1735,7 @@ export const TIMELINE: TimelineEvent[] = [
     title: 'Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)',
     detail:
       'Statutory dust and lead controls culminated in the Pottery (Silicosis) Regulations 1932 (London Gazette 33829 p. 3414), 1947 Health Regulations (38097 p. 4807), 1949 draft inquiry (38518 p. 388; TNA LAB 14/1014), and the Pottery (Health and Welfare) Special Regulations 1950 (38822 p. 417; S.I. 1950/65), backed by TNA PIN 12, LAB 2, LAB 62, and LAB 14 files, Stoke City Archives silicosis registers (SD4842/1/61), and Commons debates (1913 lead statistics; 11 May 1948 recording 73 Stoke-on-Trent Silicosis Medical Board certifications in 1947; 1 Feb 1949 North Staffs miners’ pneumoconiosis; 13 Jul 1950 disabled workers). Wider Potteries occupational context.',
-    landmarkId: 'hanley-bucknall-colliery',
+    landmarkId: 'trent-sanitary-works-caldon-canal',
     sourceIds: [
       'gazette_1932_33829_p3414_pottery_silicosis_regs',
       'gazette_1947_38097_p4807_pottery_health_regs',

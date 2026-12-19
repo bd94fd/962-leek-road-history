@@ -1,0 +1,277 @@
+import {
+  type KeyboardEvent,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
+import {
+  type EnrichedLocalStory,
+  getAdventureById,
+  getStoriesForAdventure,
+  getStoryForLandmark,
+  type WalkingAdventureId,
+} from '../../data/localStories';
+import {
+  BGS_BOREHOLES,
+  GEOLOGY_WMS_OVERLAYS,
+  HISTORIC_AERIAL_VIEWS,
+  HISTORIC_OVERLAYS,
+  LOCAL_MAP_PLATES,
+  MAP_LANDMARKS,
+  STATUTORY_HERITAGE_RECORDS,
+} from '../../data/mapData';
+import { MAP_PLATES_BY_FILE } from '../../data/mapPlatesIndex';
+import type { GalleryItem } from '../../data/types';
+import { parseCoordinateQuery } from '../../utils/osgb';
+import {
+  matchesBoreholeQuery,
+  matchesGeologyWmsQuery,
+  matchesHistoricAerialViewQuery,
+  matchesHistoricOverlayQuery,
+  matchesLandmarkQuery,
+  matchesLocalMapPlateQuery,
+  matchesStatutoryHeritageQuery,
+  normalizeQuery,
+} from '../../utils/searchPredicates';
+import { LANDMARK_BY_ID, type PinFilter } from './mapLeafletIcons';
+
+export type GalleryDataModule = typeof import('../../data/galleryData');
+let cachedGalleryDataModule: GalleryDataModule | null = null;
+
+export function getCachedGalleryDataModule(): GalleryDataModule | null {
+  return cachedGalleryDataModule;
+}
+
+export function setCachedGalleryDataModule(mod: GalleryDataModule): void {
+  cachedGalleryDataModule = mod;
+}
+
+export interface UseHistoricMapFiltersOptions {
+  isPrinting: boolean;
+  keyword: string;
+  pinFilter: PinFilter;
+  selectedTrailId: WalkingAdventureId | null;
+  selectedId: string;
+  plottedPackLandmarkIds: readonly string[] | null;
+  inspectorTab: 'overview' | 'plates' | 'sources';
+  setInspectorTab: (tab: 'overview' | 'plates' | 'sources') => void;
+  inspectorTabRefs: RefObject<Record<'overview' | 'plates' | 'sources', HTMLButtonElement | null>>;
+}
+
+export function useHistoricMapFilters({
+  isPrinting,
+  keyword,
+  pinFilter,
+  selectedTrailId,
+  selectedId,
+  plottedPackLandmarkIds,
+  inspectorTab,
+  setInspectorTab,
+  inspectorTabRefs,
+}: UseHistoricMapFiltersOptions) {
+  const activeAdventure = useMemo(
+    () => (selectedTrailId ? getAdventureById(selectedTrailId) : undefined),
+    [selectedTrailId]
+  );
+  const activeTrailStories = useMemo(
+    () => (selectedTrailId ? getStoriesForAdventure(selectedTrailId) : []),
+    [selectedTrailId]
+  );
+  const trailStoryByLandmarkId = useMemo(() => {
+    const map = new Map<string, { story: EnrichedLocalStory; stopNumber: number }>();
+    activeTrailStories.forEach((story, idx) => {
+      map.set(story.landmarkId, { story, stopNumber: idx + 1 });
+    });
+    return map;
+  }, [activeTrailStories]);
+
+  const q = normalizeQuery(keyword);
+  const parsedCoordinateQuery = useMemo(() => parseCoordinateQuery(keyword), [keyword]);
+  const plottedPackLandmarkSet = useMemo(
+    () =>
+      plottedPackLandmarkIds && plottedPackLandmarkIds.length > 0
+        ? new Set(plottedPackLandmarkIds)
+        : null,
+    [plottedPackLandmarkIds]
+  );
+
+  const filteredLandmarks = useMemo(() => {
+    const base = plottedPackLandmarkSet
+      ? MAP_LANDMARKS.filter((l) => plottedPackLandmarkSet.has(l.id))
+      : selectedTrailId
+        ? activeTrailStories.map((story) => story.landmark)
+        : pinFilter === 'All'
+          ? MAP_LANDMARKS
+          : MAP_LANDMARKS.filter((l) => l.category === pinFilter);
+    return q ? base.filter((l) => matchesLandmarkQuery(l, q)) : base;
+  }, [plottedPackLandmarkSet, selectedTrailId, activeTrailStories, pinFilter, q]);
+
+  const filteredBoreholes = useMemo(
+    () =>
+      isPrinting || !q ? BGS_BOREHOLES : BGS_BOREHOLES.filter((bh) => matchesBoreholeQuery(bh, q)),
+    [isPrinting, q]
+  );
+  const filteredStatutoryHeritage = useMemo(
+    () =>
+      isPrinting || !q
+        ? STATUTORY_HERITAGE_RECORDS
+        : STATUTORY_HERITAGE_RECORDS.filter((rec) => matchesStatutoryHeritageQuery(rec, q)),
+    [isPrinting, q]
+  );
+  const matchingHistoricOverlays = useMemo(
+    () => (q ? HISTORIC_OVERLAYS.filter((layer) => matchesHistoricOverlayQuery(layer, q)) : []),
+    [q]
+  );
+  const matchingWmsOverlays = useMemo(
+    () => (q ? GEOLOGY_WMS_OVERLAYS.filter((layer) => matchesGeologyWmsQuery(layer, q)) : []),
+    [q]
+  );
+  const matchingAerialViews = useMemo(
+    () =>
+      q ? HISTORIC_AERIAL_VIEWS.filter((view) => matchesHistoricAerialViewQuery(view, q)) : [],
+    [q]
+  );
+  const matchingLocalPlates = useMemo(
+    () =>
+      q
+        ? Object.values(LOCAL_MAP_PLATES).filter((plate) => matchesLocalMapPlateQuery(plate, q))
+        : [],
+    [q]
+  );
+  const totalMatchingLayersAndPlates =
+    matchingHistoricOverlays.length +
+    matchingWmsOverlays.length +
+    matchingAerialViews.length +
+    matchingLocalPlates.length;
+
+  const selectedLandmark = useMemo(
+    () =>
+      filteredLandmarks.find((l) => l.id === selectedId) ??
+      LANDMARK_BY_ID.get(selectedId) ??
+      MAP_LANDMARKS[0],
+    [filteredLandmarks, selectedId]
+  );
+
+  const selectedGalleryItem = MAP_PLATES_BY_FILE.get(selectedLandmark.imageFile) ?? null;
+  const secondaryImageFiles = selectedLandmark.secondaryImageFiles ?? [];
+  const [galleryDataMod, setGalleryDataMod] = useState<GalleryDataModule | null>(
+    () => cachedGalleryDataModule
+  );
+  const [secondaryPlatesLoading, setSecondaryPlatesLoading] = useState(false);
+  const [secondaryPlatesError, setSecondaryPlatesError] = useState(false);
+  const [secondaryPlatesRetryNonce, setSecondaryPlatesRetryNonce] = useState(0);
+
+  useEffect(() => {
+    void secondaryPlatesRetryNonce;
+    if (inspectorTab !== 'plates' || secondaryImageFiles.length === 0 || galleryDataMod) return;
+    let active = true;
+    setSecondaryPlatesLoading(true);
+    setSecondaryPlatesError(false);
+    void import('../../data/galleryData')
+      .then((mod) => {
+        cachedGalleryDataModule = mod;
+        if (active) setGalleryDataMod(mod);
+      })
+      .catch(() => {
+        if (active) setSecondaryPlatesError(true);
+      })
+      .finally(() => {
+        if (active) setSecondaryPlatesLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [inspectorTab, secondaryImageFiles.length, galleryDataMod, secondaryPlatesRetryNonce]);
+
+  const secondaryGalleryItems = useMemo(() => {
+    if (!galleryDataMod || secondaryImageFiles.length === 0) return [];
+    const resolved: GalleryItem[] = [];
+    for (const file of secondaryImageFiles) {
+      const item = galleryDataMod.GALLERY_BY_FILE.get(file);
+      if (item) resolved.push(item);
+    }
+    return resolved;
+  }, [galleryDataMod, secondaryImageFiles]);
+
+  const inspectorTabs = useMemo(() => {
+    const tabs: Array<{ id: 'overview' | 'plates' | 'sources'; label: string }> = [
+      { id: 'overview', label: 'Overview' },
+    ];
+    if (secondaryImageFiles.length > 0) {
+      tabs.push({ id: 'plates', label: `Plates (${secondaryImageFiles.length})` });
+    }
+    tabs.push({ id: 'sources', label: `Sources (${selectedLandmark.sourceIds.length})` });
+    return tabs;
+  }, [secondaryImageFiles.length, selectedLandmark.sourceIds.length]);
+
+  useEffect(() => {
+    if (selectedLandmark.id) setInspectorTab('overview');
+  }, [selectedLandmark.id, setInspectorTab]);
+
+  const handleInspectorTabKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
+      let nextIndex: number | null = null;
+      if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % inspectorTabs.length;
+      else if (event.key === 'ArrowLeft')
+        nextIndex = (currentIndex - 1 + inspectorTabs.length) % inspectorTabs.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = inspectorTabs.length - 1;
+      if (nextIndex !== null) {
+        event.preventDefault();
+        const nextTab = inspectorTabs[nextIndex];
+        setInspectorTab(nextTab.id);
+        inspectorTabRefs.current[nextTab.id]?.focus();
+      }
+    },
+    [inspectorTabs, setInspectorTab, inspectorTabRefs]
+  );
+
+  const selectedLandmarkStory = useMemo(
+    () => getStoryForLandmark(selectedLandmark.id),
+    [selectedLandmark.id]
+  );
+
+  const activeTrailStopIndex = useMemo(
+    () => activeTrailStories.findIndex((story) => story.landmarkId === selectedLandmark.id),
+    [activeTrailStories, selectedLandmark.id]
+  );
+  const prevTrailStop =
+    activeTrailStopIndex > 0 ? activeTrailStories[activeTrailStopIndex - 1] : null;
+  const nextTrailStop =
+    activeTrailStopIndex >= 0 && activeTrailStopIndex < activeTrailStories.length - 1
+      ? activeTrailStories[activeTrailStopIndex + 1]
+      : null;
+
+  return {
+    activeAdventure,
+    activeTrailStories,
+    trailStoryByLandmarkId,
+    q,
+    parsedCoordinateQuery,
+    plottedPackLandmarkSet,
+    filteredLandmarks,
+    filteredBoreholes,
+    filteredStatutoryHeritage,
+    matchingHistoricOverlays,
+    matchingWmsOverlays,
+    matchingAerialViews,
+    matchingLocalPlates,
+    totalMatchingLayersAndPlates,
+    selectedLandmark,
+    selectedGalleryItem,
+    secondaryImageFiles,
+    galleryDataMod,
+    secondaryPlatesLoading,
+    secondaryPlatesError,
+    setSecondaryPlatesRetryNonce,
+    secondaryGalleryItems,
+    inspectorTabs,
+    handleInspectorTabKeyDown,
+    selectedLandmarkStory,
+    activeTrailStopIndex,
+    prevTrailStop,
+    nextTrailStop,
+  };
+}

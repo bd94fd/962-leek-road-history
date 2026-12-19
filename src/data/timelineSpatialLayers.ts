@@ -352,6 +352,40 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'right',
       },
     ],
+    pinsByMapFile: {
+      'commons_1775_yates_north_staffordshire.jpg': [
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 58,
+          yPercent: 56,
+          labelPlacement: 'right',
+        },
+        {
+          landmarkId: 'river-trent-bucknall-park',
+          label: 'River Trent',
+          xPercent: 46,
+          yPercent: 52,
+          labelPlacement: 'left',
+        },
+      ],
+      'coal_mine_entries_2026.png': [
+        {
+          landmarkId: 'hanley-bucknall-colliery',
+          label: 'Coal Entries',
+          xPercent: 56,
+          yPercent: 44,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: '962-leek-road',
+          label: '962 Leek Rd',
+          xPercent: 48,
+          yPercent: 56,
+          labelPlacement: 'left',
+        },
+      ],
+    },
     mapHandoff: {
       base: 'osm',
       historic: 'nls-1inch',
@@ -430,6 +464,24 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'right',
       },
     ],
+    pinsByMapFile: {
+      'commons_1818_1819_greenwood_walker_staffordshire.jpg': [
+        {
+          landmarkId: 'hulton-abbey-scheduled-monument',
+          label: 'Hulton Abbey',
+          xPercent: 60,
+          yPercent: 34,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 56,
+          yPercent: 54,
+          labelPlacement: 'right',
+        },
+      ],
+    },
     mapHandoff: {
       base: 'osm',
       historic: 'nls-1inch',
@@ -515,6 +567,31 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'left',
       },
     ],
+    pinsByMapFile: {
+      'commons_1818_1819_greenwood_walker_staffordshire.jpg': [
+        {
+          landmarkId: 'hulton-abbey-scheduled-monument',
+          label: 'Hulton Abbey',
+          xPercent: 60,
+          yPercent: 34,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 56,
+          yPercent: 54,
+          labelPlacement: 'right',
+        },
+        {
+          landmarkId: 'bucknall-flint-mill',
+          label: 'Water-Mill',
+          xPercent: 48,
+          yPercent: 60,
+          labelPlacement: 'left',
+        },
+      ],
+    },
     mapHandoff: {
       base: 'osm',
       historic: 'nls-1inch',
@@ -644,6 +721,81 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'left',
       },
     ],
+    pinsByMapFile: {
+      'commons_1771_grand_canal_trent_mersey.jpg': [
+        {
+          landmarkId: 'cauldon-canal',
+          label: 'Caldon Branch',
+          xPercent: 48,
+          yPercent: 48,
+          labelPlacement: 'top',
+        },
+      ],
+      'commons_1818_1819_greenwood_walker_staffordshire.jpg': [
+        {
+          landmarkId: 'hulton-abbey-scheduled-monument',
+          label: 'Hulton Abbey',
+          xPercent: 60,
+          yPercent: 34,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 56,
+          yPercent: 54,
+          labelPlacement: 'right',
+        },
+      ],
+      'commons_1828_smith_geological_inland_navigation.jpg': [
+        {
+          landmarkId: 'cauldon-canal',
+          label: 'Caldon Canal',
+          xPercent: 48,
+          yPercent: 48,
+          labelPlacement: 'left',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 60,
+          yPercent: 56,
+          labelPlacement: 'right',
+        },
+      ],
+      'commons_1836_osd_346_stoke.jpg': [
+        {
+          landmarkId: 'cauldon-canal',
+          label: 'Caldon Canal',
+          xPercent: 44,
+          yPercent: 48,
+          labelPlacement: 'left',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 64,
+          yPercent: 52,
+          labelPlacement: 'right',
+        },
+      ],
+      'commons_1837_osd_347_cheadle.jpg': [
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 28,
+          yPercent: 52,
+          labelPlacement: 'right',
+        },
+        {
+          landmarkId: 'ash-hall-bucknall',
+          label: 'Ash Hall',
+          xPercent: 46,
+          yPercent: 50,
+          labelPlacement: 'top',
+        },
+      ],
+    },
     mapHandoff: {
       base: 'osm',
       historic: 'nls-1inch',
@@ -730,8 +882,8 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       {
         landmarkId: 'hanley-bucknall-colliery',
         label: 'Colliery',
-        xPercent: 62,
-        yPercent: 34,
+        xPercent: 64,
+        yPercent: 30,
         labelPlacement: 'top',
       },
       {
@@ -807,15 +959,15 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       {
         landmarkId: 'goodwin-ivy-house-foundry',
         label: 'Goodwin',
-        xPercent: 24,
-        yPercent: 78,
+        xPercent: 28,
+        yPercent: 82,
         labelPlacement: 'top',
       },
       {
         landmarkId: 'hanley-municipal-cemetery',
         label: 'Hanley Cemetery',
-        xPercent: 18,
-        yPercent: 64,
+        xPercent: 14,
+        yPercent: 62,
         labelPlacement: 'right',
       },
       {
@@ -828,15 +980,15 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       {
         landmarkId: 'hanley-park-registered-garden',
         label: 'Hanley Park',
-        xPercent: 24,
-        yPercent: 72,
+        xPercent: 18,
+        yPercent: 74,
         labelPlacement: 'right',
       },
       {
         landmarkId: 'abbey-lane-colliery-ground-1964',
         label: 'Abbey Ln / Waterworks',
         xPercent: 58,
-        yPercent: 40,
+        yPercent: 42,
         labelPlacement: 'right',
       },
       {
@@ -845,6 +997,27 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         xPercent: 78,
         yPercent: 38,
         labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'cauldon-canal',
+        label: 'Cauldon Canal',
+        xPercent: 40,
+        yPercent: 32,
+        labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'falcon-pot-works-northwood',
+        label: 'Falcon Pottery',
+        xPercent: 10,
+        yPercent: 34,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'hanley-pottery-bucknall-new-road',
+        label: 'Hanley Pottery',
+        xPercent: 10,
+        yPercent: 86,
+        labelPlacement: 'right',
       },
     ],
     pinsByMapFile: {
@@ -931,6 +1104,143 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
           xPercent: 60,
           yPercent: 44,
           labelPlacement: 'top',
+        },
+      ],
+      'commons_1883_1894_os_six_inch_staffs_012_nw.jpg': [
+        {
+          landmarkId: 'sneyd-colliery-sneyd-hill',
+          label: 'Sneyd Hill',
+          xPercent: 46,
+          yPercent: 58,
+          labelPlacement: 'top',
+        },
+      ],
+      'commons_1883_1894_os_six_inch_staffs_012_ne.jpg': [
+        {
+          landmarkId: 'milton-crossroads-caldon-canal',
+          label: 'Milton Crossroads',
+          xPercent: 44,
+          yPercent: 62,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'stockton-brook-top-lock-group',
+          label: 'Stockton Brook',
+          xPercent: 68,
+          yPercent: 34,
+          labelPlacement: 'left',
+        },
+      ],
+      'commons_1883_1894_os_six_inch_staffs_012_se.jpg': [
+        {
+          landmarkId: 'hulton-abbey-scheduled-monument',
+          label: 'Hulton Abbey',
+          xPercent: 34,
+          yPercent: 42,
+          labelPlacement: 'right',
+        },
+        {
+          landmarkId: 'bucknall-hospital',
+          label: 'Eaves / Hospital',
+          xPercent: 54,
+          yPercent: 62,
+          labelPlacement: 'top',
+        },
+      ],
+      'commons_1883_1894_os_six_inch_staffs_018_nw.jpg': [
+        {
+          landmarkId: 'hanley-park-registered-garden',
+          label: 'Hanley Park',
+          xPercent: 52,
+          yPercent: 36,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'hanley-municipal-cemetery',
+          label: 'Hanley Cemetery',
+          xPercent: 38,
+          yPercent: 52,
+          labelPlacement: 'left',
+        },
+      ],
+      'commons_1883_1894_os_six_inch_staffs_018_ne.jpg': [
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall Village',
+          xPercent: 36,
+          yPercent: 34,
+          labelPlacement: 'right',
+        },
+        {
+          landmarkId: 'ash-hall-bucknall',
+          label: 'Ash Hall',
+          xPercent: 68,
+          yPercent: 46,
+          labelPlacement: 'left',
+        },
+      ],
+      'commons_1836_osd_346_stoke.jpg': [
+        {
+          landmarkId: 'cauldon-canal',
+          label: 'Caldon Canal',
+          xPercent: 44,
+          yPercent: 48,
+          labelPlacement: 'left',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 64,
+          yPercent: 52,
+          labelPlacement: 'right',
+        },
+      ],
+      'commons_1837_osd_347_cheadle.jpg': [
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 28,
+          yPercent: 52,
+          labelPlacement: 'right',
+        },
+        {
+          landmarkId: 'ash-hall-bucknall',
+          label: 'Ash Hall',
+          xPercent: 46,
+          yPercent: 50,
+          labelPlacement: 'top',
+        },
+      ],
+      'potteries_1890_os_milton_overview.jpg': [
+        {
+          landmarkId: 'milton-crossroads-caldon-canal',
+          label: 'Milton Crossroads',
+          xPercent: 52,
+          yPercent: 48,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'milton-railway-station',
+          label: 'Milton Station',
+          xPercent: 38,
+          yPercent: 36,
+          labelPlacement: 'left',
+        },
+      ],
+      'potteries_1890_os_milton_caldon_trent.jpg': [
+        {
+          landmarkId: 'milton-bridge-18-caldon-canal',
+          label: 'Milton Bridge 18',
+          xPercent: 50,
+          yPercent: 48,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'hardmans-tar-works-milton-leek-line',
+          label: 'Hardman’s Works',
+          xPercent: 42,
+          yPercent: 68,
+          labelPlacement: 'left',
         },
       ],
     },
@@ -1101,6 +1411,56 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
           labelPlacement: 'right',
         },
       ],
+      'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg': [
+        {
+          landmarkId: 'bucknall-hospital',
+          label: 'Bucknall Hospital',
+          xPercent: 50,
+          yPercent: 50,
+          labelPlacement: 'top',
+        },
+      ],
+      'commons_1913_wedgwood_staffordshire_pottery_map.jpg': [
+        {
+          landmarkId: 'hanley-pottery-bucknall-new-road',
+          label: 'Hanley Potteries',
+          xPercent: 48,
+          yPercent: 52,
+          labelPlacement: 'top',
+        },
+      ],
+      'commons_1920_north_staffordshire_railway_map.jpg': [
+        {
+          landmarkId: 'bucknall-northwood-station',
+          label: 'Bucknall & Northwood',
+          xPercent: 52,
+          yPercent: 48,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'potteries-loop-line',
+          label: 'Loop Line',
+          xPercent: 38,
+          yPercent: 44,
+          labelPlacement: 'left',
+        },
+      ],
+      'tna_ir132_6_bucknall.png': [
+        {
+          landmarkId: '962-leek-road',
+          label: 'Trent Terrace',
+          xPercent: 48,
+          yPercent: 52,
+          labelPlacement: 'left',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall Village',
+          xPercent: 64,
+          yPercent: 58,
+          labelPlacement: 'right',
+        },
+      ],
     },
     mapHandoff: {
       base: 'osm',
@@ -1207,64 +1567,64 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       {
         landmarkId: 'heath-house-1942-bomb',
         label: '1942 Bomb',
-        xPercent: 56,
-        yPercent: 28,
+        xPercent: 54,
+        yPercent: 24,
         labelPlacement: 'left',
       },
       {
         landmarkId: 'birches-head-st-matthew-corridor',
         label: 'Birches Head',
-        xPercent: 24,
-        yPercent: 34,
+        xPercent: 30,
+        yPercent: 30,
         labelPlacement: 'top',
       },
       {
         landmarkId: 'river-trent-bridge-railway',
         label: 'Trent Bridge',
-        xPercent: 46,
-        yPercent: 54,
+        xPercent: 42,
+        yPercent: 56,
         labelPlacement: 'left',
       },
       {
         landmarkId: 'a5009-a52-bucknall-junction',
         label: 'Leek Rd Jct',
-        xPercent: 40,
-        yPercent: 64,
+        xPercent: 36,
+        yPercent: 68,
         labelPlacement: 'left',
       },
       {
         landmarkId: 'bucknall-saw-mills-gas-depot',
         label: 'Saw Mills',
-        xPercent: 64,
-        yPercent: 40,
+        xPercent: 66,
+        yPercent: 42,
         labelPlacement: 'right',
       },
       {
         landmarkId: '962-leek-road',
         label: 'Trent Terrace',
-        xPercent: 48,
-        yPercent: 54,
+        xPercent: 50,
+        yPercent: 50,
         labelPlacement: 'left',
       },
       {
         landmarkId: 'cauldon-canal',
         label: 'Caldon Canal',
-        xPercent: 26,
+        xPercent: 24,
         yPercent: 66,
         labelPlacement: 'top',
       },
       {
         landmarkId: 'bucknall-war-memorial',
         label: 'War Memorial',
-        xPercent: 66,
-        yPercent: 62,
+        xPercent: 64,
+        yPercent: 58,
         labelPlacement: 'top',
       },
       {
         landmarkId: 'st-mary-the-virgin-church-bucknall',
         label: 'St Mary Church',
-        xPercent: 74,
-        yPercent: 72,
+        xPercent: 78,
+        yPercent: 74,
         labelPlacement: 'left',
       },
       {
@@ -1277,8 +1637,8 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       {
         landmarkId: 'hanley-deep-pit-central-forest-park',
         label: 'Hanley Deep Pit',
-        xPercent: 26,
-        yPercent: 34,
+        xPercent: 20,
+        yPercent: 38,
         labelPlacement: 'right',
       },
       {
@@ -1298,14 +1658,14 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       {
         landmarkId: 'river-trent-bucknall-park',
         label: 'River Trent',
-        xPercent: 50,
-        yPercent: 64,
+        xPercent: 52,
+        yPercent: 66,
         labelPlacement: 'left',
       },
       {
         landmarkId: 'hanley-bucknall-colliery',
         label: 'Hanley Colliery',
-        xPercent: 58,
+        xPercent: 60,
         yPercent: 34,
         labelPlacement: 'right',
       },
@@ -1313,8 +1673,15 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         landmarkId: 'lillydale-colliery',
         label: 'Mossfield / Ubberley',
         xPercent: 68,
-        yPercent: 68,
+        yPercent: 72,
         labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'trent-sanitary-works-caldon-canal',
+        label: 'Trent Sanitary Wks',
+        xPercent: 14,
+        yPercent: 78,
+        labelPlacement: 'right',
       },
     ],
     pinsByMapFile: {
@@ -1339,6 +1706,101 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
           xPercent: 64,
           yPercent: 42,
           labelPlacement: 'right',
+        },
+      ],
+      'commons_1920_north_staffordshire_railway_map.jpg': [
+        {
+          landmarkId: 'bucknall-northwood-station',
+          label: 'Bucknall & Northwood',
+          xPercent: 52,
+          yPercent: 48,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'potteries-loop-line',
+          label: 'Loop Line',
+          xPercent: 38,
+          yPercent: 44,
+          labelPlacement: 'left',
+        },
+      ],
+      'bfa_map_sj898477_coverage.png': [
+        {
+          landmarkId: 'cauldon-canal',
+          label: 'Caldon Canal',
+          xPercent: 42,
+          yPercent: 52,
+          labelPlacement: 'left',
+        },
+        {
+          landmarkId: '962-leek-road',
+          label: '962 Leek Rd',
+          xPercent: 66,
+          yPercent: 46,
+          labelPlacement: 'right',
+        },
+      ],
+      'bfa_1931_epw036109_hanley.png': [
+        {
+          landmarkId: 'hanley-pottery-bucknall-new-road',
+          label: 'Hanley Corridor',
+          xPercent: 50,
+          yPercent: 50,
+          labelPlacement: 'top',
+        },
+      ],
+      'bfa_1931_epw036108_hanley_park_caldon_canal.jpg': [
+        {
+          landmarkId: 'hanley-park-registered-garden',
+          label: 'Hanley Park',
+          xPercent: 48,
+          yPercent: 52,
+          labelPlacement: 'top',
+        },
+      ],
+      'bfa_1931_epw036110_trent_sanitary_works_east.jpg': [
+        {
+          landmarkId: 'trent-sanitary-works-caldon-canal',
+          label: 'Trent Sanitary Works',
+          xPercent: 50,
+          yPercent: 50,
+          labelPlacement: 'top',
+        },
+      ],
+      'bfa_1933_epw042669_electricity_works_caldon_canal.jpg': [
+        {
+          landmarkId: 'cauldon-canal',
+          label: 'Electricity Works',
+          xPercent: 50,
+          yPercent: 50,
+          labelPlacement: 'top',
+        },
+      ],
+      'bfa_1933_epw042671_phoenix_chemical_works.jpg': [
+        {
+          landmarkId: 'cauldon-canal',
+          label: 'Phoenix Chemical Wks',
+          xPercent: 50,
+          yPercent: 50,
+          labelPlacement: 'top',
+        },
+      ],
+      'bfa_1937_epw053357_bucknall_new_road.jpg': [
+        {
+          landmarkId: 'bucknall-new-road-corridor',
+          label: 'Bucknall New Rd',
+          xPercent: 50,
+          yPercent: 50,
+          labelPlacement: 'top',
+        },
+      ],
+      'bfa_1937_epw053358_trent_sanitary_works.jpg': [
+        {
+          landmarkId: 'trent-sanitary-works-caldon-canal',
+          label: 'Trent Sanitary Works',
+          xPercent: 50,
+          yPercent: 50,
+          labelPlacement: 'top',
         },
       ],
     },
@@ -1419,8 +1881,8 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       {
         landmarkId: 'a5009-a52-bucknall-junction',
         label: 'Leek Rd Jct',
-        xPercent: 40,
-        yPercent: 64,
+        xPercent: 36,
+        yPercent: 66,
         labelPlacement: 'left',
       },
       {
@@ -1541,6 +2003,63 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
           labelPlacement: 'top',
         },
       ],
+      'commons_1947_os_one_inch_sheet_110.jpg': [
+        {
+          landmarkId: '962-leek-road',
+          label: 'Bucknall / Leek Rd',
+          xPercent: 52,
+          yPercent: 50,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'potteries-loop-line',
+          label: 'Loop Line',
+          xPercent: 36,
+          yPercent: 48,
+          labelPlacement: 'left',
+        },
+      ],
+      'sabre_1960_one_inch.png': [
+        {
+          landmarkId: '962-leek-road',
+          label: '962 Leek Rd',
+          xPercent: 50,
+          yPercent: 48,
+          labelPlacement: 'left',
+        },
+        {
+          landmarkId: 'bucknall-northwood-station',
+          label: 'Station',
+          xPercent: 58,
+          yPercent: 58,
+          labelPlacement: 'right',
+        },
+      ],
+      'commons_1962_os_one_inch_sheet_110.jpg': [
+        {
+          landmarkId: '962-leek-road',
+          label: 'Bucknall / Leek Rd',
+          xPercent: 52,
+          yPercent: 50,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'bucknall-northwood-station',
+          label: 'Station (1962)',
+          xPercent: 58,
+          yPercent: 58,
+          labelPlacement: 'right',
+        },
+      ],
+      'potteries_1950s_aerial_goodwin.png': [
+        {
+          landmarkId: 'goodwin-ivy-house-foundry',
+          label: 'Goodwin Foundry',
+          xPercent: 50,
+          yPercent: 50,
+          labelPlacement: 'top',
+        },
+      ],
     },
     mapHandoff: {
       base: 'osm',
@@ -1595,8 +2114,8 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       {
         landmarkId: 'stockton-brook-top-lock-group',
         label: 'Stockton Brook',
-        xPercent: 78,
-        yPercent: 14,
+        xPercent: 86,
+        yPercent: 12,
         labelPlacement: 'left',
       },
       {
@@ -1637,12 +2156,28 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       {
         landmarkId: 'milton-baptist-chapel',
         label: 'Milton Baptist',
-        xPercent: 78,
-        yPercent: 16,
+        xPercent: 76,
+        yPercent: 22,
         labelPlacement: 'left',
       },
     ],
     pinsByMapFile: {
+      'commons_2024_aerial_bucknall_park_pond.jpg': [
+        {
+          landmarkId: 'bucknall-park-pond-aerial',
+          label: 'Bucknall Park Pond',
+          xPercent: 52,
+          yPercent: 50,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: '962-leek-road',
+          label: 'Trent Terrace',
+          xPercent: 28,
+          yPercent: 44,
+          labelPlacement: 'right',
+        },
+      ],
       'os_plan_964_962.png': [
         {
           landmarkId: '962-leek-road',

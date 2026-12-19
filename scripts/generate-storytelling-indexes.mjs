@@ -62,7 +62,11 @@ function formatStringProperty(indent, key, value, maxLineWidth = 100) {
   if (singleLine.length <= maxLineWidth) {
     return singleLine;
   }
-  return `${indent}${formatKey(key)}:\n${indent}  ${quoteStr(value)},`;
+  const wrappedValueLine = `${indent}  ${quoteStr(value)},`;
+  if (wrappedValueLine.length <= maxLineWidth) {
+    return `${indent}${formatKey(key)}:\n${wrappedValueLine}`;
+  }
+  return singleLine;
 }
 
 function formatStringArrayEntry(indent, key, items, maxLineWidth = 100) {
@@ -242,49 +246,64 @@ function replaceBlock(source, beginMarker, endMarker, fallbackRegex, replacement
   return source.replace(fallbackRegex, replacement);
 }
 
-function syncLocalStoriesIndexContent(currentSource, localStories, landmarkIndex) {
-  const storyById = new Map(localStories.map((story) => [story.id, story]));
+export function syncLocalStoriesIndexContent(currentSource, localStories, landmarkIndex) {
   const landmarkById = new Map(landmarkIndex.map((lm) => [lm.id, lm]));
 
-  const summaryBlockRe =
-    /(export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase\[\] = \[)([\s\S]*?)(\n\];)/;
-  const match = currentSource.match(summaryBlockRe);
-  if (!match) {
-    throw new Error('Could not locate STORY_SUMMARY_BASES in src/data/localStoriesIndex.ts');
+  if (!Array.isArray(localStories) || localStories.length === 0) {
+    throw new Error('localStoriesIndex generator: LOCAL_STORIES must be a non-empty array');
   }
 
-  const updatedEntries = match[2].replace(
-    /(\{\s*\n\s*id:\s*'([^']+)',[\s\S]*?landmarkId:\s*'([^']+)',[\s\S]*?plateCount:\s*)(\d+)(,\s*\n\s*lat:\s*)(-?\d+(?:\.\d+)?)(,\s*\n\s*lon:\s*)(-?\d+(?:\.\d+)?)(,)/g,
-    (
-      _full,
-      prefix,
-      storyId,
-      landmarkId,
-      _oldPlate,
-      latPrefix,
-      _oldLat,
-      lonPrefix,
-      _oldLon,
-      tail
-    ) => {
-      const story = storyById.get(storyId);
-      const landmark = landmarkById.get(landmarkId);
-      if (!story) {
-        throw new Error(
-          `localStoriesIndex generator: story "${storyId}" not found in LOCAL_STORIES`
-        );
-      }
-      if (!landmark) {
-        throw new Error(
-          `localStoriesIndex generator: landmark "${landmarkId}" not found in LANDMARK_INDEX`
-        );
-      }
-      const nextPlateCount = 1 + (story.galleryImageFiles?.length ?? 0);
-      return `${prefix}${nextPlateCount}${latPrefix}${landmark.lat}${lonPrefix}${landmark.lon}${tail}`;
+  const seenIds = new Set();
+  const entryBlocks = localStories.map((story) => {
+    if (!story?.id) {
+      throw new Error('localStoriesIndex generator: encountered story entry without id');
     }
-  );
+    if (seenIds.has(story.id)) {
+      throw new Error(`localStoriesIndex generator: duplicate story id "${story.id}"`);
+    }
+    seenIds.add(story.id);
+    const landmark = landmarkById.get(story.landmarkId);
+    if (!landmark) {
+      throw new Error(
+        `localStoriesIndex generator: landmark "${story.landmarkId}" for story "${story.id}" not found in LANDMARK_INDEX`
+      );
+    }
+    const nextPlateCount = 1 + (story.galleryImageFiles?.length ?? 0);
+    return [
+      '  {',
+      `    id: ${quoteStr(story.id)},`,
+      formatStringProperty('    ', 'title', story.title),
+      formatStringProperty('    ', 'hook', story.hook),
+      `    adventureId: ${quoteStr(story.adventureId)},`,
+      `    era: ${quoteStr(story.era)},`,
+      `    landmarkId: ${quoteStr(story.landmarkId)},`,
+      `    heroImageFile: ${quoteStr(story.heroImageFile)},`,
+      `    plateCount: ${nextPlateCount},`,
+      `    lat: ${landmark.lat},`,
+      `    lon: ${landmark.lon},`,
+      '  },',
+    ].join('\n');
+  });
 
-  return currentSource.replace(summaryBlockRe, `${match[1]}${updatedEntries}${match[3]}`);
+  if (seenIds.size !== localStories.length) {
+    throw new Error(
+      `localStoriesIndex generator: expected ${localStories.length} stories, emitted ${seenIds.size}`
+    );
+  }
+
+  const generatedBlock = `// BEGIN GENERATED: STORY_SUMMARY_BASES
+export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
+${entryBlocks.join('\n')}
+];
+// END GENERATED: STORY_SUMMARY_BASES`;
+
+  return replaceBlock(
+    currentSource,
+    '// BEGIN GENERATED: STORY_SUMMARY_BASES',
+    '// END GENERATED: STORY_SUMMARY_BASES',
+    /export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase\[\] = \[[\s\S]*?\n\];/,
+    generatedBlock
+  );
 }
 
 function loadHydratedGalleryMap() {

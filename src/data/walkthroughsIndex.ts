@@ -3,6 +3,9 @@ import {
   WALKING_ADVENTURES_INDEX,
   type WalkingAdventureId,
 } from './localStoriesIndex';
+import type { CanonicalGuidedTourId } from './mapRegistry';
+
+export type WalkthroughId = WalkingAdventureId | CanonicalGuidedTourId;
 
 /**
  * Minimal stop metadata for walkthroughs so walkthroughsIndex.ts never pulls the
@@ -311,31 +314,36 @@ const WALKING_TRAIL_SUMMARIES: readonly WalkthroughSummary[] = WALKING_ADVENTURE
   }
 );
 
-const GUIDED_TOUR_SUMMARIES: readonly WalkthroughSummary[] = GUIDED_TOUR_SEEDS.map((tour) => ({
-  id: tour.id,
-  kind: 'guided-tour',
-  title: tour.title,
-  shortTitle: tour.shortTitle,
-  subtitle: tour.subtitle,
-  accentColor: tour.accentColor,
-  routeDashed: tour.routeDashed,
-  guidedTourId: tour.id,
-  stops: tour.stops.map((stop) => {
-    const landmark = WALKTHROUGH_LANDMARK_META[stop.landmarkId];
-    const linkedStoryId = STORY_ID_BY_LANDMARK_ID.get(stop.landmarkId);
-    return {
-      id: stop.id,
-      stampId: linkedStoryId ?? stop.landmarkId,
-      landmarkId: stop.landmarkId,
-      title: stop.title,
-      shortTitle: stop.shortTitle,
-      era: stop.era,
-      lat: landmark?.lat ?? 53.02656,
-      lon: landmark?.lon ?? -2.15276,
-      storyId: linkedStoryId,
-    };
-  }),
-}));
+const GUIDED_TOUR_SUMMARIES: readonly WalkthroughSummary[] = GUIDED_TOUR_SEEDS.map((tour) => {
+  const seenLandmarksInTour = new Set<string>();
+  return {
+    id: tour.id,
+    kind: 'guided-tour',
+    title: tour.title,
+    shortTitle: tour.shortTitle,
+    subtitle: tour.subtitle,
+    accentColor: tour.accentColor,
+    routeDashed: tour.routeDashed,
+    guidedTourId: tour.id,
+    stops: tour.stops.map((stop) => {
+      const landmark = WALKTHROUGH_LANDMARK_META[stop.landmarkId];
+      const linkedStoryId = STORY_ID_BY_LANDMARK_ID.get(stop.landmarkId);
+      const isDuplicateLandmark = seenLandmarksInTour.has(stop.landmarkId);
+      seenLandmarksInTour.add(stop.landmarkId);
+      return {
+        id: stop.id,
+        stampId: isDuplicateLandmark ? stop.id : (linkedStoryId ?? stop.landmarkId),
+        landmarkId: stop.landmarkId,
+        title: stop.title,
+        shortTitle: stop.shortTitle,
+        era: stop.era,
+        lat: landmark?.lat ?? 53.02656,
+        lon: landmark?.lon ?? -2.15276,
+        storyId: linkedStoryId,
+      };
+    }),
+  };
+});
 
 /**
  * Lightweight unified walkthrough registry covering both Explore walking trails

@@ -71,6 +71,7 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
   const [engineRetryTick, setEngineRetryTick] = useState(0);
   const pendingActionsRef = useRef<PendingAudioAction[]>([]);
   const advanceListenerRef = useRef<((storyId: string) => void) | null>(null);
+  const guidedAdvanceListenerRef = useRef<((tourId: string, stopId: string) => void) | null>(null);
 
   // Only load the lazy engine on mount if persisted audio state exists in localStorage
   useEffect(() => {
@@ -156,6 +157,9 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
       registerStoryAdvanceListener: (listener) => {
         advanceListenerRef.current = listener;
       },
+      registerGuidedStopAdvanceListener: (listener) => {
+        guidedAdvanceListenerRef.current = listener;
+      },
     }),
     [enqueueAction, speechAvailable]
   );
@@ -212,6 +216,7 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
                         onControllerChange={setController}
                         pendingActionsRef={pendingActionsRef}
                         initialAdvanceListenerRef={advanceListenerRef}
+                        initialGuidedAdvanceListenerRef={guidedAdvanceListenerRef}
                       />
                     </Suspense>
                   </TabErrorBoundary>

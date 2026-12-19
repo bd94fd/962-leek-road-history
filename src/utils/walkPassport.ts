@@ -103,6 +103,12 @@ function writeSpottedIds(ids: string[]): void {
   notifyListeners();
 }
 
+export function isStampableWalkthroughId(storyOrStopOrLandmarkId: string): boolean {
+  if (VALID_STAMP_IDS.has(storyOrStopOrLandmarkId)) return true;
+  const canonical = resolveCanonicalStampId(storyOrStopOrLandmarkId);
+  return Boolean(canonical && VALID_STAMP_IDS.has(canonical));
+}
+
 export function readSpottedStoryIds(): readonly string[] {
   const ids = readRawSpottedIds();
   const key = ids.join('|');

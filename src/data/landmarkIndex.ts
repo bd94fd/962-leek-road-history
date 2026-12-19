@@ -251,6 +251,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'crt_1900_d4099_1_cauldon_bridge_cross_section.jpg',
       'crt_1932_bw109_1_2_5_fowler_caldon_survey_sheet1.jpg',
       'crt_1932_bw109_1_2_5_fowler_caldon_survey_sheet8.jpg',
+      'crt_1949_d0901_02_caldon_canal_subsidence_plan.jpg',
+      'crt_1941_d0901_18_caldon_canal_subsidence_plan.jpg',
     ],
   },
   {
@@ -259,6 +261,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.02735,
     lon: -2.1516,
     imageFile: 'pasttrack_1964_trent_terrace_front.png',
+    secondaryImageFiles: ['facade_966_964_962_leek_road.png'],
   },
   {
     id: 'bentley-1964-rear',
@@ -266,6 +269,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.0271,
     lon: -2.151,
     imageFile: 'pasttrack_1964_trent_terrace_rear.png',
+    secondaryImageFiles: ['rear_elevation_956.png'],
   },
   {
     id: 'heath-house-1942-bomb',
@@ -495,6 +499,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.0259,
     lon: -2.1496,
     imageFile: 'pasttrack_1964_bowling_greens_terrace.png',
+    secondaryImageFiles: ['commons_2024_aerial_bucknall_park_pond.jpg'],
   },
   {
     id: 'bucknall-park-pond-aerial',
@@ -512,6 +517,9 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     secondaryImageFiles: [
       'commons_2009_river_trent_leaving_bucknall_park_1501676.jpg',
       'commons_2009_river_trent_downstream_finney_gardens_1501736.jpg',
+      'crt_1954_bw192_3_2_1_5_24_river_trent_bucknall.jpg',
+      'crt_1954_bw192_3_2_1_5_25_river_trent_bucknall_valley.jpg',
+      'pasttrack_1964_river_trent_33078.png',
     ],
   },
   {
@@ -758,6 +766,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.030985,
     lon: -2.151903,
     imageFile: 'commons_2019_winding_hole_birches_head_6370349.jpg',
+    secondaryImageFiles: ['pasttrack_1964_birches_head_road_caldon_canal_abbey_hulto_33009.jpg'],
   },
   {
     id: 'berry-hill-colliery',
@@ -911,6 +920,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     secondaryImageFiles: [
       'commons_2019_botany_bay_bridge_northwood_6370234.jpg',
       'commons_2015_caldon_canal_hanley_4578284.jpg',
+      'crt_1954_bw192_3_2_1_5_20_caldon_canal_milestone.jpg',
     ],
   },
   {
@@ -982,14 +992,14 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     shortTitle: 'Milton Crossroads & Canal',
     lat: 53.04863,
     lon: -2.14479,
-    imageFile: 'pasttrack_1964_caldon_canal_milton_bridge_33171.jpg',
+    imageFile: 'pasttrack_1915_1920_military_funeral_milton_crossroads_48513.jpg',
     secondaryImageFiles: [
+      'pasttrack_1964_caldon_canal_milton_bridge_33171.jpg',
       'potteries_1900s_st_philip_st_james_milton_postcard.jpg',
       'commons_2015_st_philip_st_james_milton_4518074.jpg',
       'commons_2007_milton_crossroads_339274.jpg',
       'commons_2018_millrise_road_milton_5748328.jpg',
       'commons_2015_millrise_road_milton_4518093.jpg',
-      'pasttrack_1915_1920_military_funeral_milton_crossroads_48513.jpg',
       'pasttrack_1910_1912_ancient_shepherds_milton_48508.jpg',
       'pasttrack_1930_1940_caldon_canal_johnson_boats_milton_30539.jpg',
       'commons_1985_johnson_narrowboats_milton_3318467.jpg',
@@ -1111,6 +1121,11 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.02969,
     lon: -2.173386,
     imageFile: 'commons_2010_falcon_works_hanley_1992584.jpg',
+    secondaryImageFiles: [
+      'pasttrack_j_h_weatherby_s_falcon_pottery_hanle_32786.jpg',
+      'pasttrack_weatherby_sons_town_road_hanley_32785.jpg',
+      'pasttrack_j_k_weatherby_sons_ltd_16028.jpg',
+    ],
   },
   {
     id: 'golden-cup-inn-northwood',
@@ -1475,6 +1490,9 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'potteries_walks_ash_hall_metal_farm1.jpg',
       'potteries_walks_ash_hall_metal_farm.jpg',
       'potteries_walks_ash_hall_metal_farm_date.jpg',
+      'pasttrack_1960_1970_ash_hall_werrington_13137.jpg',
+      'thepotteries_photo_wk_195_p1.jpg',
+      'thepotteries_photo_wk_195_p2.jpg',
     ],
   },
   {
@@ -1514,6 +1532,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.jpg',
       'commons_2016_burslem_sneyd_hill_5209142.jpg',
       'commons_2017_holden_viaduct_5570159.jpg',
+      'bfa_1946_eaw001875_sneyd_colliery_burslem.jpg',
+      'bfa_1946_eaw001882_sneyd_colliery_environs_burslem.jpg',
     ],
   },
   {
@@ -1544,6 +1564,10 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2014_canal_by_hanley_cemetery_stoke_on_trent_6937297.jpg',
       'commons_2014_trent_and_mersey_canal_by_hanley_cemetery_6937291.jpg',
       'commons_2011_trent_and_mersey_canal_by_hanley_cemetery__2472210.jpg',
+      'bfa_epw023582.jpg',
+      'bfa_epw026975.jpg',
+      'bfa_epw026976.jpg',
+      'bfa_epw027586.jpg',
     ],
   },
   {
@@ -1785,6 +1809,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'bfa_1951_eaw036100_trent_sanitary_works_hanley.jpg',
       'bfa_1951_eaw036099_trent_sanitary_works_environs.jpg',
       'bfa_1951_eaw036096_trent_sanitary_works_canal.jpg',
+      'commons_2015_joiners_square_caldon_canal_5576721.jpg',
+      'commons_2012_joiners_square_3234064.jpg',
     ],
   },
   {

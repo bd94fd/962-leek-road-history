@@ -8,6 +8,7 @@
  */
 
 const BASE_LAYER_IDS = ['osm', 'esri-aerial'] as const;
+export type BaseLayerId = (typeof BASE_LAYER_IDS)[number];
 
 const HISTORIC_OVERLAY_IDS = [
   'nls-6inch',
@@ -31,6 +32,7 @@ const HISTORIC_OVERLAY_IDS = [
   'ash-hall-os-1937',
   'hanley-park-plans-1897',
 ] as const;
+export type HistoricOverlayId = (typeof HISTORIC_OVERLAY_IDS)[number];
 
 export const ALL_MAP_LAYER_IDS = [...HISTORIC_OVERLAY_IDS, ...BASE_LAYER_IDS] as const;
 

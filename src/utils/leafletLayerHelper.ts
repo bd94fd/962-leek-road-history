@@ -2,6 +2,7 @@ import L from 'leaflet';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import {
   BASE_LAYERS,
+  GEOLOGY_WMS_OVERLAYS,
   HISTORIC_OVERLAYS,
   type HistoricOverlayLayer,
   LOCAL_MAP_PLATES,
@@ -11,6 +12,114 @@ import {
 import { getCachedAvifSupport } from './avifSupport';
 import type { GalleryEraFacet } from './galleryFilters';
 import { resolveLocalPlateVariantUrl } from './localPlateUrl';
+
+export const COMPARISON_BASE_PANE = 'comparisonBasePane';
+export const COMPARISON_HISTORIC_PANE = 'comparisonHistoricPane';
+const COMPARISON_WMS_PANE = 'comparisonWmsPane';
+
+/**
+ * Ensures deterministic Leaflet panes exist for base (210), historic overlay (220),
+ * and WMS geology/LiDAR (230) layers on any map instance (primary, side-by-side, or gallery).
+ */
+export function ensureComparisonPanes(map: L.Map): void {
+  if (typeof map.getPane !== 'function' || typeof map.createPane !== 'function') return;
+  const specs: readonly [string, string][] = [
+    [COMPARISON_BASE_PANE, '210'],
+    [COMPARISON_HISTORIC_PANE, '220'],
+    [COMPARISON_WMS_PANE, '230'],
+  ];
+  for (const [paneName, zIndex] of specs) {
+    let pane = map.getPane(paneName);
+    if (!pane) {
+      pane = map.createPane(paneName);
+    }
+    if (pane) {
+      pane.style.zIndex = zIndex;
+    }
+  }
+}
+
+function sendManagedLayerToBack(layer: L.Layer): void {
+  if ('bringToBack' in layer && typeof (layer as L.TileLayer).bringToBack === 'function') {
+    (layer as L.TileLayer).bringToBack();
+  } else if ('eachLayer' in layer && typeof (layer as L.LayerGroup).eachLayer === 'function') {
+    (layer as L.LayerGroup).eachLayer((child) => {
+      if ('bringToBack' in child && typeof (child as L.ImageOverlay).bringToBack === 'function') {
+        (child as L.ImageOverlay).bringToBack();
+      }
+    });
+  }
+}
+
+/**
+ * Synchronizes active BGS / EA WMS overlays on a Leaflet map in the shared COMPARISON_WMS_PANE.
+ */
+export function syncWmsOverlays(
+  map: L.Map,
+  activeWmsIds: readonly string[],
+  mountedRef: { current: Map<string, L.TileLayer.WMS> },
+  options?: {
+    pane?: string;
+    opacity?: number;
+    onTileLoad?: (id: string) => void;
+    onTileError?: (id: string, label: string) => void;
+    onRemoved?: (id: string) => void;
+  }
+): void {
+  ensureComparisonPanes(map);
+  const pane = options?.pane ?? COMPARISON_WMS_PANE;
+  const activeSet = new Set(activeWmsIds);
+
+  for (const [id, layer] of Array.from(mountedRef.current.entries())) {
+    if (!activeSet.has(id)) {
+      layer.off?.('tileload');
+      layer.off?.('tileerror');
+      if (typeof map.hasLayer !== 'function' || map.hasLayer(layer)) {
+        map.removeLayer?.(layer);
+      }
+      mountedRef.current.delete(id);
+      options?.onRemoved?.(id);
+    }
+  }
+
+  for (const id of activeWmsIds) {
+    if (mountedRef.current.has(id)) continue;
+    const def = GEOLOGY_WMS_OVERLAYS.find((w) => w.id === id);
+    if (!def) continue;
+    const wmsLayer = L.tileLayer.wms(def.wmsUrl, {
+      layers: def.layers,
+      format: 'image/png',
+      transparent: true,
+      opacity: options?.opacity ?? def.defaultOpacity,
+      attribution: def.attribution,
+      maxZoom: 20,
+      pane,
+    });
+    if (options?.onTileLoad) {
+      wmsLayer.on?.('tileload', () => options.onTileLoad?.(id));
+    }
+    if (options?.onTileError) {
+      wmsLayer.on?.('tileerror', () => options.onTileError?.(id, def.label));
+    }
+    wmsLayer.addTo(map);
+    mountedRef.current.set(id, wmsLayer);
+  }
+}
+
+/**
+ * Returns true if the geographic bounds of a local plate intersect the current map viewport.
+ */
+export function isPlateBoundsIntersectingMap(
+  map: L.Map,
+  bounds: readonly [readonly [number, number], readonly [number, number]]
+): boolean {
+  if (typeof map.getBounds !== 'function') return true;
+  const mapBounds = map.getBounds();
+  if (!mapBounds || typeof mapBounds.intersects !== 'function') return true;
+  return mapBounds.intersects(
+    L.latLngBounds([bounds[0][0], bounds[0][1]], [bounds[1][0], bounds[1][1]])
+  );
+}
 
 function resolveLocalPlateFileUrl(imageFile: string, preferAvif?: boolean): string {
   const item = GALLERY_BY_FILE.get(imageFile);
@@ -27,7 +136,15 @@ export interface ManagedLayerMountOptions {
   opacity?: number;
   forceLocal?: boolean;
   preferAvif?: boolean;
+  /** Active sheet index when a local plate uses `sheetMode: 'exclusive'` (e.g. Hanley Park 1897 vs 1900). */
+  sheetIndex?: number;
+  /** Number of tile errors required before falling back to local plate (defaults to 1). */
+  tileErrorThreshold?: number;
+  /** Calls bringToBack() on the mounted layer (or its children). */
+  sendToBack?: boolean;
   onFallbackToLocal?: (layerId: string) => void;
+  onTileLoad?: (layerId: string) => void;
+  onMounted?: (layer: L.Layer) => void;
 }
 
 /**
@@ -36,17 +153,48 @@ export interface ManagedLayerMountOptions {
  */
 function createLocalPlateLayer(
   layerId: MapComparisonLayerId,
-  options: { pane?: string; opacity?: number; attribution?: string; preferAvif?: boolean }
+  options: {
+    pane?: string;
+    opacity?: number;
+    attribution?: string;
+    preferAvif?: boolean;
+    sheetIndex?: number;
+  }
 ): L.Layer | null {
   const plate = LOCAL_MAP_PLATES[layerId];
   if (!plate) return null;
   const opacity = options.opacity ?? 1;
 
+  const toBounds = (
+    bounds: readonly [readonly [number, number], readonly [number, number]]
+  ): L.LatLngBoundsExpression => {
+    const sw: L.LatLngTuple = [bounds[0][0], bounds[0][1]];
+    const ne: L.LatLngTuple = [bounds[1][0], bounds[1][1]];
+    return typeof L.latLngBounds === 'function' ? L.latLngBounds(sw, ne) : [sw, ne];
+  };
+
   if (plate.sheets && plate.sheets.length > 0) {
+    if (plate.sheetMode === 'exclusive') {
+      const idx = Math.max(
+        0,
+        Math.min(plate.sheets.length - 1, Math.floor(options.sheetIndex ?? 0))
+      );
+      const sheet = plate.sheets[idx];
+      return L.imageOverlay(
+        resolveLocalPlateFileUrl(sheet.imageFile, options.preferAvif),
+        toBounds(sheet.bounds),
+        {
+          opacity,
+          pane: options.pane,
+          attribution: options.attribution ?? sheet.label ?? plate.label,
+        }
+      );
+    }
+
     const overlays = plate.sheets.map((sheet) =>
       L.imageOverlay(
         resolveLocalPlateFileUrl(sheet.imageFile, options.preferAvif),
-        L.latLngBounds(sheet.bounds[0], sheet.bounds[1]),
+        toBounds(sheet.bounds),
         {
           opacity,
           pane: options.pane,
@@ -59,7 +207,7 @@ function createLocalPlateLayer(
 
   return L.imageOverlay(
     resolveLocalPlateFileUrl(plate.imageFile, options.preferAvif),
-    L.latLngBounds(plate.bounds[0], plate.bounds[1]),
+    toBounds(plate.bounds),
     {
       opacity,
       pane: options.pane,
@@ -77,8 +225,8 @@ export interface MountedManagedLayerHandle {
 function applyLayerOpacity(layer: L.Layer, opacity: number): void {
   if ('setOpacity' in layer && typeof (layer as L.TileLayer).setOpacity === 'function') {
     (layer as L.TileLayer).setOpacity(opacity);
-  } else if (layer instanceof L.LayerGroup) {
-    layer.eachLayer((child) => {
+  } else if ('eachLayer' in layer && typeof (layer as L.LayerGroup).eachLayer === 'function') {
+    (layer as L.LayerGroup).eachLayer((child) => {
       if ('setOpacity' in child && typeof (child as L.ImageOverlay).setOpacity === 'function') {
         (child as L.ImageOverlay).setOpacity(opacity);
       }
@@ -88,14 +236,27 @@ function applyLayerOpacity(layer: L.Layer, opacity: number): void {
 
 /**
  * Mounts any configured BASE_LAYERS or HISTORIC_OVERLAYS layer onto a Leaflet map,
- * honoring `tms`, `maxNativeZoom`, attribution, local-only plates (`bucknall-hospital-1902`),
- * and automatic fallback to `LOCAL_MAP_PLATES` on `tileerror`.
+ * honoring `tms`, `maxNativeZoom`, attribution, local-only plates (`bucknall-hospital-1902`,
+ * `hanley-park-plans-1897` exclusive sheets, CRT mosaics), and automatic fallback to
+ * `LOCAL_MAP_PLATES` on `tileerror`.
  */
 export function mountManagedMapLayer(
   layerId: MapComparisonLayerId,
   options: ManagedLayerMountOptions
 ): MountedManagedLayerHandle | null {
-  const { map, pane, opacity = 1, forceLocal = false, preferAvif, onFallbackToLocal } = options;
+  const {
+    map,
+    pane,
+    opacity = 1,
+    forceLocal = false,
+    preferAvif,
+    sheetIndex,
+    tileErrorThreshold = 1,
+    sendToBack = false,
+    onFallbackToLocal,
+    onTileLoad,
+    onMounted,
+  } = options;
   const baseDef = BASE_LAYERS.find((l) => l.id === layerId);
   const historicDef = HISTORIC_OVERLAYS.find((l) => l.id === layerId);
   const def = baseDef ?? historicDef;
@@ -106,6 +267,14 @@ export function mountManagedMapLayer(
   let currentOpacity = opacity;
   let removed = false;
   let fellBack = false;
+  let tileErrorCount = 0;
+
+  const finalizeMount = (layer: L.Layer) => {
+    if (sendToBack) {
+      sendManagedLayerToBack(layer);
+    }
+    onMounted?.(layer);
+  };
 
   const mountLocal = () => {
     const localLayer = createLocalPlateLayer(layerId, {
@@ -113,9 +282,11 @@ export function mountManagedMapLayer(
       opacity: currentOpacity,
       attribution: def.attribution,
       preferAvif,
+      sheetIndex,
     });
     if (!localLayer) return null;
     localLayer.addTo(map);
+    finalizeMount(localLayer);
     return localLayer;
   };
 
@@ -132,8 +303,16 @@ export function mountManagedMapLayer(
       pane,
     });
 
+    tileLayer.on('tileload', () => {
+      if (removed) return;
+      tileErrorCount = 0;
+      onTileLoad?.(layerId);
+    });
+
     tileLayer.on('tileerror', () => {
       if (removed || fellBack) return;
+      tileErrorCount += 1;
+      if (tileErrorCount < tileErrorThreshold) return;
       if (!LOCAL_MAP_PLATES[layerId]) return;
       fellBack = true;
       map.removeLayer(tileLayer);
@@ -145,6 +324,7 @@ export function mountManagedMapLayer(
     });
 
     tileLayer.addTo(map);
+    finalizeMount(tileLayer);
     activeLayer = tileLayer;
   }
 

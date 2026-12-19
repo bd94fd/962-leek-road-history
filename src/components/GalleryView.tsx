@@ -194,14 +194,23 @@ interface GalleryViewProps {
   category?: 'All' | GalleryCategory;
   onCategoryChange?: (cat: 'All' | GalleryCategory) => void;
   onSelectImage: (item: GalleryItem, contextItems: GalleryItem[]) => void;
-  onJumpToMap?: (landmarkId: string) => void;
+  onJumpToMap?: (
+    landmarkId: string,
+    mapOverrides?: Partial<import('../utils/hashState').MapUrlParams>
+  ) => void;
+  onJumpToTimelineEvent?: (eventId: string) => void;
   initialQuery?: string | null;
   onQueryChange?: (query: string) => void;
   focusRequestNonce?: number;
   comparePairId?: string | null;
   onComparePairChange?: (
     pairId: string | null,
-    indices?: { beforeIndex?: number; afterIndex?: number }
+    indices?: {
+      beforeIndex?: number;
+      afterIndex?: number;
+      beforeFile?: string;
+      afterFile?: string;
+    }
   ) => void;
   compareMode?: HashImageCompareMode;
   onCompareModeChange?: (mode: HashImageCompareMode) => void;
@@ -269,6 +278,7 @@ const GalleryView = memo(function GalleryView({
   onCategoryChange,
   onSelectImage,
   onJumpToMap,
+  onJumpToTimelineEvent,
   initialQuery,
   onQueryChange,
   focusRequestNonce = 0,
@@ -399,7 +409,12 @@ const GalleryView = memo(function GalleryView({
 
   const setComparePair = (
     nextPairId: string | null,
-    indices?: { beforeIndex?: number; afterIndex?: number }
+    indices?: {
+      beforeIndex?: number;
+      afterIndex?: number;
+      beforeFile?: string;
+      afterFile?: string;
+    }
   ) => {
     const nextBefore = Math.max(0, Math.floor(indices?.beforeIndex ?? 0));
     const nextAfter = Math.max(0, Math.floor(indices?.afterIndex ?? 0));
@@ -407,8 +422,14 @@ const GalleryView = memo(function GalleryView({
       onComparePairChange(nextPairId, indices);
     } else {
       setInternalComparePairId(nextPairId);
-      setInternalCompareBeforeIndex(nextPairId ? nextBefore : 0);
-      setInternalCompareAfterIndex(nextPairId ? nextAfter : 0);
+      if (nextPairId === 'custom') {
+        if (indices?.beforeFile) setInternalCustomBeforeFile(indices.beforeFile);
+        if (indices?.afterFile) setInternalCustomAfterFile(indices.afterFile);
+      } else {
+        setInternalCompareBeforeIndex(nextPairId ? nextBefore : 0);
+        setInternalCompareAfterIndex(nextPairId ? nextAfter : 0);
+      }
+      setInternalComparePos(50);
     }
   };
 
@@ -1170,9 +1191,10 @@ const GalleryView = memo(function GalleryView({
         >
           <ImageComparisonViewer
             selectedPairId={activeComparePairId}
-            onSelectPair={(pairId) => setComparePair(pairId)}
+            onSelectPair={(pairId, options) => setComparePair(pairId, options)}
             onSelectImage={onSelectImage}
             onJumpToMap={onJumpToMap}
+            onJumpToTimelineEvent={onJumpToTimelineEvent}
             compareMode={compareMode}
             onCompareModeChange={onCompareModeChange}
             beforeIndex={compareBeforeIndex ?? internalCompareBeforeIndex}

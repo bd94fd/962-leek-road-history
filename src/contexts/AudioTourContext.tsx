@@ -204,6 +204,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
   segmentsRef.current = segments;
   const storyCacheRef = useRef<Map<string, EnrichedLocalStory>>(new Map());
   const storyAdvanceListenerRef = useRef<((storyId: string) => void) | null>(null);
+  const guidedAdvanceListenerRef = useRef<((tourId: string, stopId: string) => void) | null>(null);
   const wakeLockRef = useRef<WakeLockSentinelLike | null>(null);
 
   // HTML5 <audio> state refs
@@ -884,6 +885,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
               ? currentQueue[currentPos + 1]
               : null;
           if (nextStop) {
+            guidedAdvanceListenerRef.current?.(nextStop.tourId, nextStop.stopId);
             speakGuidedStopFromIndex(nextStop, 0, speechRateRef.current, currentQueue);
             return;
           }
@@ -1382,7 +1384,9 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       const idx = guidedQueue.findIndex((entry) => entry.stopId === guided.stopId);
       const targetIdx = idx + delta;
       if (targetIdx < 0 || targetIdx >= guidedQueue.length) return;
-      speakGuidedStopFromIndex(guidedQueue[targetIdx], 0, speechRateRef.current, guidedQueue);
+      const nextGuided = guidedQueue[targetIdx];
+      guidedAdvanceListenerRef.current?.(nextGuided.tourId, nextGuided.stopId);
+      speakGuidedStopFromIndex(nextGuided, 0, speechRateRef.current, guidedQueue);
     },
     [resolveStoryById, speakStoryFromIndex, speakGuidedStopFromIndex]
   );
@@ -1393,6 +1397,13 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
   const registerStoryAdvanceListener = useCallback(
     (listener: ((storyId: string) => void) | null) => {
       storyAdvanceListenerRef.current = listener;
+    },
+    []
+  );
+
+  const registerGuidedStopAdvanceListener = useCallback(
+    (listener: ((tourId: string, stopId: string) => void) | null) => {
+      guidedAdvanceListenerRef.current = listener;
     },
     []
   );
@@ -1500,6 +1511,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       retryLastSpeech,
       stopSpeech,
       registerStoryAdvanceListener,
+      registerGuidedStopAdvanceListener,
     }),
     [
       speechAvailable,
@@ -1520,6 +1532,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       retryLastSpeech,
       stopSpeech,
       registerStoryAdvanceListener,
+      registerGuidedStopAdvanceListener,
     ]
   );
 
@@ -1605,10 +1618,12 @@ export function AudioTourEngine({
   onControllerChange,
   pendingActionsRef,
   initialAdvanceListenerRef,
+  initialGuidedAdvanceListenerRef,
 }: {
   onControllerChange: (bundle: AudioTourControllerBundle) => void;
   pendingActionsRef: RefObject<PendingAudioAction[]>;
   initialAdvanceListenerRef: RefObject<((storyId: string) => void) | null>;
+  initialGuidedAdvanceListenerRef?: RefObject<((tourId: string, stopId: string) => void) | null>;
 }) {
   const bundle = useAudioTourEngineValue();
   const valueRef = useRef(bundle.combined);
@@ -1625,6 +1640,10 @@ export function AudioTourEngine({
     const ctrl = valueRef.current;
     if (initialAdvanceListenerRef.current) {
       ctrl.registerStoryAdvanceListener(initialAdvanceListenerRef.current);
+    }
+    const initialGuidedListener = initialGuidedAdvanceListenerRef?.current;
+    if (initialGuidedListener) {
+      ctrl.registerGuidedStopAdvanceListener?.(initialGuidedListener);
     }
     const pending = pendingActionsRef.current.splice(0);
     for (const action of pending) {
@@ -1664,7 +1683,7 @@ export function AudioTourEngine({
           break;
       }
     }
-  }, [initialAdvanceListenerRef, pendingActionsRef]);
+  }, [initialAdvanceListenerRef, initialGuidedAdvanceListenerRef, pendingActionsRef]);
 
   return null;
 }

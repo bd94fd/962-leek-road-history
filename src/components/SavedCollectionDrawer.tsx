@@ -41,6 +41,7 @@ import {
   MAX_SAVED_TAG_LENGTH,
   MAX_SHARED_COLLECTION_ITEMS,
   parseCollectionImportJson,
+  parseCustomComparisonId,
   type SavedCollectionState,
   type SavedItemKind,
   useSavedCollection,
@@ -359,9 +360,19 @@ export default function SavedCollectionDrawer({
     [sharedColParam]
   );
 
+  const hasCustomComparison = useMemo(() => {
+    const sharedHas =
+      rawSharedDecoded?.collection.comparisons.some((id) => parseCustomComparisonId(id) !== null) ??
+      false;
+    const localHas = localCollection.comparisons.some((id) => parseCustomComparisonId(id) !== null);
+    return sharedHas || localHas;
+  }, [rawSharedDecoded, localCollection.comparisons]);
+
   const needsPlates =
     open &&
-    ((rawSharedDecoded?.collection.plates.length ?? 0) > 0 || localCollection.plates.length > 0);
+    ((rawSharedDecoded?.collection.plates.length ?? 0) > 0 ||
+      localCollection.plates.length > 0 ||
+      hasCustomComparison);
   const needsComparisons =
     open &&
     ((rawSharedDecoded?.collection.comparisons.length ?? 0) > 0 ||
@@ -552,15 +563,43 @@ export default function SavedCollectionDrawer({
     [activeCollection.plates, galleryByFile]
   );
 
-  const resolvedComparisons = useMemo(
-    () =>
-      comparisonById
-        ? activeCollection.comparisons
-            .map((id) => comparisonById.get(id))
-            .filter((pair): pair is ComparisonPair => Boolean(pair))
-        : [],
-    [activeCollection.comparisons, comparisonById]
-  );
+  const resolvedComparisons = useMemo(() => {
+    if (!comparisonById) return [];
+    const out: ComparisonPair[] = [];
+    for (const id of activeCollection.comparisons) {
+      const curated = comparisonById.get(id);
+      if (curated) {
+        out.push(curated);
+        continue;
+      }
+      const parsedCustom = parseCustomComparisonId(id);
+      if (parsedCustom && galleryByFile) {
+        const beforeItem = galleryByFile.get(parsedCustom.beforeFile);
+        const afterItem = galleryByFile.get(parsedCustom.afterFile);
+        if (beforeItem && afterItem) {
+          const sourceIds = Array.from(
+            new Set(
+              [beforeItem.sourceId, afterItem.sourceId].filter(
+                (srcId): srcId is NonNullable<typeof srcId> => Boolean(srcId)
+              )
+            )
+          );
+          out.push({
+            id,
+            title: `Custom: ${beforeItem.date} vs ${afterItem.date}`,
+            location: 'Custom Two-Plate Comparison',
+            beforeLabel: beforeItem.date,
+            beforeFile: parsedCustom.beforeFile,
+            afterLabel: afterItem.date,
+            afterFile: parsedCustom.afterFile,
+            notes: `${beforeItem.caption} compared with ${afterItem.caption}.`,
+            sourceIds,
+          });
+        }
+      }
+    }
+    return out;
+  }, [activeCollection.comparisons, comparisonById, galleryByFile]);
 
   const resolvedSources = useMemo(
     () =>

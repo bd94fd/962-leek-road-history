@@ -27,6 +27,7 @@ export interface HistoricMapPrintSummaryProps {
   pinFilter?: string;
   keyword?: string;
   visibleLandmarks?: readonly MapLandmark[];
+  activePlateSheetIndex?: number;
 }
 
 function resolvePlateKey(layerId?: string): LocalMapPlate['layerId'] {
@@ -67,6 +68,7 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
     pinFilter,
     keyword,
     visibleLandmarks,
+    activePlateSheetIndex = 0,
   } = props;
 
   const hasCustomView =
@@ -237,6 +239,7 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <PrintableCorridorMap
             plateKey={resolvedHistoricPlate}
+            sheetIndex={activePlateSheetIndex}
             title={`Historic Layer — ${getLayerLabel(historicLayerId)}`}
             pins={plottedPins}
             showRoute={showRoute}
@@ -256,6 +259,7 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
         <div className="space-y-2">
           <PrintableCorridorMap
             plateKey={singlePlateKey}
+            sheetIndex={singlePlateKey === resolvedHistoricPlate ? activePlateSheetIndex : 0}
             title={
               hasCustomView
                 ? `${getLayerLabel(

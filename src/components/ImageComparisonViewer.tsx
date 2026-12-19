@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Clock,
   Columns2,
   Expand,
   Grid2x2,
@@ -33,10 +34,11 @@ import {
 } from 'react';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
+import { TIMELINE } from '../data/timelineData';
 import type { ComparisonPair, GalleryItem } from '../data/types';
 import { copyTextToClipboard } from '../utils/citationFormat';
 import { computeComparisonStageAspect, getDefaultPlateFit } from '../utils/comparisonFraming';
-import { buildHashState, type HashImageCompareMode } from '../utils/hashState';
+import { buildHashState, type HashImageCompareMode, type MapUrlParams } from '../utils/hashState';
 import {
   clampLightboxPan,
   clampLightboxScale,
@@ -45,7 +47,7 @@ import {
   type LightboxPan,
   stepLightboxZoom,
 } from '../utils/lightboxViewport';
-import { useSavedCollection } from '../utils/savedCollection';
+import { buildCustomComparisonId, useSavedCollection } from '../utils/savedCollection';
 import { matchesQueryText, normalizeQuery } from '../utils/searchPredicates';
 import ArchivalThumbnail from './ArchivalThumbnail';
 import { CitationList } from './CitationList';
@@ -58,9 +60,10 @@ type PlateFit = 'contain' | 'cover';
 
 interface ImageComparisonViewerProps {
   selectedPairId: string;
-  onSelectPair: (pairId: string) => void;
+  onSelectPair: (pairId: string, options?: { beforeFile?: string; afterFile?: string }) => void;
   onSelectImage?: (item: GalleryItem, contextItems: GalleryItem[]) => void;
-  onJumpToMap?: (landmarkId: string) => void;
+  onJumpToMap?: (landmarkId: string, mapOverrides?: Partial<MapUrlParams>) => void;
+  onJumpToTimelineEvent?: (eventId: string) => void;
   compareMode?: CompareMode;
   onCompareModeChange?: (mode: CompareMode) => void;
   beforeIndex?: number;
@@ -82,6 +85,27 @@ const COMPARE_SLIDER_ROW_WIDTH_CLASS = 'w-full mx-auto';
 const COMPARISON_PAIR_INDEX_BY_ID = new Map<string, number>(
   COMPARISON_PAIRS.map((pair, idx) => [pair.id, idx])
 );
+
+const TIMELINE_EVENT_BY_LANDMARK_ID = (() => {
+  const map = new Map<string, string>();
+  for (const ev of TIMELINE) {
+    if (ev.landmarkId && !map.has(ev.landmarkId)) {
+      map.set(ev.landmarkId, ev.id);
+    }
+  }
+  return map;
+})();
+
+function inferHistoricOverlayForDate(dateStr?: string): MapUrlParams['historic'] {
+  const yearMatch = dateStr?.match(/\b(1[789]\d{2}|20\d{2})\b/);
+  const year = yearMatch ? Number.parseInt(yearMatch[1], 10) : null;
+  if (year !== null) {
+    if (year <= 1914) return 'nls-25inch';
+    if (year <= 1945) return 'nls-popular-1919';
+    if (year <= 1975) return 'nls-natgrid-1250';
+  }
+  return 'nls-25inch';
+}
 
 function clampPercent(raw: number): number {
   return Math.max(0, Math.min(100, Math.round(raw)));
@@ -280,7 +304,7 @@ function SearchablePlatePicker({
   const [query, setQuery] = useState('');
   const curatedSet = useMemo(() => new Set(curatedAlternates), [curatedAlternates]);
 
-  const filteredItems = useMemo(() => {
+  const { visibleItems, totalMatches } = useMemo(() => {
     const q = normalizeQuery(query);
     const matches = q
       ? GALLERY_ITEMS.filter((item) =>
@@ -306,8 +330,13 @@ function SearchablePlatePicker({
       const current = GALLERY_BY_FILE.get(value);
       if (current) combined.unshift(current);
     }
-    return combined.slice(0, 120);
+    return {
+      visibleItems: combined.slice(0, 120),
+      totalMatches: combined.length,
+    };
   }, [query, curatedSet, value]);
+
+  const isTruncated = totalMatches > visibleItems.length;
 
   return (
     <div className="space-y-1.5" data-testid={`${id}-picker`}>
@@ -328,13 +357,22 @@ function SearchablePlatePicker({
         onChange={(e) => onChange(e.target.value)}
         className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs text-ink-primary"
       >
-        {filteredItems.map((entry) => (
+        {visibleItems.map((entry) => (
           <option key={entry.file} value={entry.file}>
             {curatedSet.has(entry.file) ? '★ ' : ''}
             {entry.date} — {entry.caption}
           </option>
         ))}
       </select>
+      {isTruncated && (
+        <p
+          data-testid={`${id}-truncation-notice`}
+          className="text-xs text-ink-secondary leading-snug"
+        >
+          Showing first {visibleItems.length} of {totalMatches.toLocaleString()} matching plates —
+          type to narrow results.
+        </p>
+      )}
     </div>
   );
 }
@@ -364,6 +402,7 @@ export default function ImageComparisonViewer({
   onSelectPair,
   onSelectImage,
   onJumpToMap,
+  onJumpToTimelineEvent,
   compareMode: controlledMode,
   onCompareModeChange,
   beforeIndex: controlledBeforeIndex,
@@ -428,8 +467,7 @@ export default function ImageComparisonViewer({
       beforeFile: resolvedCustomBefore,
       afterLabel: aItem?.date ?? 'Modern Plate',
       afterFile: resolvedCustomAfter,
-      notes:
-        'Ad-hoc comparison of any two plates from the 868-plate archive. Pick any Historic (“Then”) and Modern (“Now”) plate below and share this exact split via Copy link.',
+      notes: `Ad-hoc comparison of any two plates from the ${GALLERY_ITEMS.length.toLocaleString()}-plate archive. Pick any Historic (“Then”) and Modern (“Now”) plate below and share this exact split via Copy link.`,
       sourceIds,
     };
   }, [isCustomMode, activeIndex, resolvedCustomBefore, resolvedCustomAfter]);
@@ -530,9 +568,7 @@ export default function ImageComparisonViewer({
         const nextAfter = slot === 'after' ? nextFile : afterFile;
         setInternalCustomBefore(nextBefore);
         setInternalCustomAfter(nextAfter);
-        onCustomBeforeFileChange?.(nextBefore);
-        onCustomAfterFileChange?.(nextAfter);
-        onSelectPair('custom');
+        onSelectPair('custom', { beforeFile: nextBefore, afterFile: nextAfter });
         return;
       }
       if (slot === 'before') {
@@ -730,8 +766,9 @@ export default function ImageComparisonViewer({
       pendingFadeOpacityRef.current = pct;
       applyFadeDomPercent(pct);
       setFadeOpacity(pct);
+      onComparePositionChange?.(pct);
     },
-    [applyFadeDomPercent, cancelFadeRaf]
+    [applyFadeDomPercent, cancelFadeRaf, onComparePositionChange]
   );
 
   const applyPanDomTransform = useCallback((nextPan: LightboxPan, currentScale: number) => {
@@ -959,7 +996,9 @@ export default function ImageComparisonViewer({
   }, [browserQuery]);
 
   const handleCopyComparisonLink = useCallback(async () => {
+    const includePosition = mode === 'wipe' || mode === 'fade';
     const currentPos = mode === 'fade' ? fadeOpacity : sliderPos;
+    const cpos = includePosition && currentPos !== 50 ? currentPos : undefined;
     const hash = isCustomMode
       ? buildHashState({
           tab: 'gallery',
@@ -969,7 +1008,7 @@ export default function ImageComparisonViewer({
           cmode: mode !== 'wipe' ? mode : undefined,
           cb: beforeFile,
           ca: afterFile,
-          cpos: currentPos !== 50 ? currentPos : undefined,
+          cpos,
         })
       : buildHashState({
           tab: 'gallery',
@@ -979,7 +1018,7 @@ export default function ImageComparisonViewer({
           cmode: mode !== 'wipe' ? mode : undefined,
           cb: Math.max(0, beforeAlternates.indexOf(beforeFile)) || undefined,
           ca: Math.max(0, afterAlternates.indexOf(afterFile)) || undefined,
-          cpos: currentPos !== 50 ? currentPos : undefined,
+          cpos,
         });
     const base =
       typeof window !== 'undefined'
@@ -1004,7 +1043,13 @@ export default function ImageComparisonViewer({
     afterFile,
   ]);
 
-  const isSaved = isComparisonSaved(activePair.id);
+  const savedComparisonId = isCustomMode
+    ? buildCustomComparisonId(beforeFile, afterFile)
+    : activePair.id;
+  const isSaved = isComparisonSaved(savedComparisonId);
+  const linkedTimelineEventId = activePair.landmarkId
+    ? TIMELINE_EVENT_BY_LANDMARK_ID.get(activePair.landmarkId)
+    : undefined;
 
   const getStageDimensions = useCallback(() => {
     const el = mode === 'wipe' ? wipeStageRef.current : activeStageRef.current;
@@ -1466,7 +1511,9 @@ export default function ImageComparisonViewer({
       {/* Compact Consolidated Site Switcher & Mode/Framing/Zoom Toolbar */}
       <div className="bg-white rounded-2xl border border-border-hairline px-2.5 sm:px-3.5 py-2">
         <h3 className="sr-only">
-          Then &amp; Now Location Comparisons ({activeIndex + 1} of {totalPairs})
+          {isCustomMode
+            ? 'Then & Now Custom Two-Plate Comparison'
+            : `Then & Now Location Comparisons (${activeIndex + 1} of ${totalPairs})`}
         </h3>
 
         <div className="print-hidden flex flex-wrap items-center justify-between gap-2">
@@ -1679,7 +1726,7 @@ export default function ImageComparisonViewer({
                     <button
                       type="button"
                       aria-pressed={isSaved}
-                      onClick={() => toggleComparison(activePair.id)}
+                      onClick={() => toggleComparison(savedComparisonId)}
                       className={`w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold cursor-pointer transition-colors text-left ${
                         isSaved
                           ? 'bg-potteries-brick text-white'
@@ -1844,16 +1891,36 @@ export default function ImageComparisonViewer({
               {activePair.title}
             </h4>
           </div>
-          {activePair.landmarkId && onJumpToMap && (
-            <button
-              type="button"
-              onClick={() => onJumpToMap(activePair.landmarkId as string)}
-              className="print-hidden inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold cursor-pointer shrink-0"
-            >
-              <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>View on map</span>
-            </button>
-          )}
+          {activePair.landmarkId &&
+            (onJumpToMap || (linkedTimelineEventId && onJumpToTimelineEvent)) && (
+              <div className="print-hidden flex flex-wrap items-center gap-1.5 shrink-0">
+                {onJumpToMap && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onJumpToMap(activePair.landmarkId as string, {
+                        historic: inferHistoricOverlayForDate(beforeItem?.date),
+                        opacity: 65,
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold cursor-pointer shrink-0"
+                  >
+                    <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>View on map</span>
+                  </button>
+                )}
+                {linkedTimelineEventId && onJumpToTimelineEvent && (
+                  <button
+                    type="button"
+                    onClick={() => onJumpToTimelineEvent(linkedTimelineEventId)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold cursor-pointer shrink-0"
+                  >
+                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>View in timeline</span>
+                  </button>
+                )}
+              </div>
+            )}
         </div>
 
         {/* Interactive Stage (Screen) */}

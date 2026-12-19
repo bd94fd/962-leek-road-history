@@ -252,7 +252,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
     );
 
     const searchBox = screen.getByRole('searchbox');
-    await user.type(searchBox, multiLandmarkItem?.caption.slice(0, 24) ?? '');
+    await user.type(searchBox, multiLandmarkItem?.caption.slice(0, 26) ?? '');
 
     const mapPickerButtons = await screen.findAllByRole('button', {
       name: /^Map \(\d+\) — choose a linked landmark$/,

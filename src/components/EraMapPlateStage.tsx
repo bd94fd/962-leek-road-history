@@ -16,12 +16,98 @@ const COLLISION_GAP_PX = 6;
 const FRAME_EDGE_MARGIN_PX = 4;
 
 interface ClampedLabelPosition {
-  vertical: 'top' | 'bottom';
+  placement: 'top' | 'bottom' | 'left' | 'right';
+  vertical: 'top' | 'bottom' | 'middle';
   horizontal: 'left' | 'center' | 'right';
   classes: string;
 }
 
+function estimateLabelWidth(label: string): number {
+  return Math.min(200, Math.ceil(label.length * LABEL_CHAR_WIDTH_PX + LABEL_PADDING_X_PX));
+}
+
+function computeBoxForPlacement(
+  pin: SpatialLandmarkPin,
+  placement: 'top' | 'bottom' | 'left' | 'right',
+  horizontalAlign: 'left' | 'center' | 'right' = 'center'
+) {
+  const width = estimateLabelWidth(pin.label);
+  const cx = (pin.xPercent / 100) * DESKTOP_REF_WIDTH;
+  const cy = (pin.yPercent / 100) * DESKTOP_REF_HEIGHT;
+  if (placement === 'left') {
+    const right = cx - LABEL_OFFSET_PX;
+    const left = right - width;
+    const top = cy - LABEL_HEIGHT_PX / 2;
+    return { left, right, top, bottom: top + LABEL_HEIGHT_PX };
+  }
+  if (placement === 'right') {
+    const left = cx + LABEL_OFFSET_PX;
+    const right = left + width;
+    const top = cy - LABEL_HEIGHT_PX / 2;
+    return { left, right, top, bottom: top + LABEL_HEIGHT_PX };
+  }
+  const left =
+    horizontalAlign === 'left'
+      ? cx - 12
+      : horizontalAlign === 'right'
+        ? cx + 12 - width
+        : cx - width / 2;
+  const right = left + width;
+  const top =
+    placement === 'bottom' ? cy + LABEL_OFFSET_PX : cy - LABEL_OFFSET_PX - LABEL_HEIGHT_PX;
+  return { left, right, top, bottom: top + LABEL_HEIGHT_PX };
+}
+
+function isBoxInsideFrame(box: {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}): boolean {
+  return (
+    box.left >= FRAME_EDGE_MARGIN_PX &&
+    box.right <= DESKTOP_REF_WIDTH - FRAME_EDGE_MARGIN_PX &&
+    box.top >= FRAME_EDGE_MARGIN_PX &&
+    box.bottom <= DESKTOP_REF_HEIGHT - FRAME_EDGE_MARGIN_PX
+  );
+}
+
 function getEdgeClampedPinLabelPosition(pin: SpatialLandmarkPin): ClampedLabelPosition {
+  const preferred = pin.labelPlacement;
+  if (preferred === 'left' || preferred === 'right') {
+    const preferredBox = computeBoxForPlacement(pin, preferred);
+    if (isBoxInsideFrame(preferredBox)) {
+      return {
+        placement: preferred,
+        vertical: 'middle',
+        horizontal: preferred,
+        classes:
+          preferred === 'left'
+            ? 'right-full mr-1.5 top-1/2 -translate-y-1/2'
+            : 'left-full ml-1.5 top-1/2 -translate-y-1/2',
+      };
+    }
+  } else if (preferred === 'top' || preferred === 'bottom') {
+    const horizontal: 'left' | 'center' | 'right' =
+      pin.xPercent < 28 ? 'left' : pin.xPercent > 72 ? 'right' : 'center';
+    const preferredBox = computeBoxForPlacement(pin, preferred, horizontal);
+    if (isBoxInsideFrame(preferredBox)) {
+      const verticalClass = preferred === 'bottom' ? 'top-full mt-1.5' : 'bottom-full mb-1.5';
+      const horizontalClass =
+        horizontal === 'left'
+          ? 'left-0'
+          : horizontal === 'right'
+            ? 'right-0'
+            : 'left-1/2 -translate-x-1/2';
+      return {
+        placement: preferred,
+        vertical: preferred,
+        horizontal,
+        classes: `${verticalClass} ${horizontalClass}`,
+      };
+    }
+  }
+
   const vertical: 'top' | 'bottom' = pin.yPercent < 24 ? 'bottom' : 'top';
   const horizontal: 'left' | 'center' | 'right' =
     pin.xPercent < 28 ? 'left' : pin.xPercent > 72 ? 'right' : 'center';
@@ -33,6 +119,7 @@ function getEdgeClampedPinLabelPosition(pin: SpatialLandmarkPin): ClampedLabelPo
         ? 'right-0'
         : 'left-1/2 -translate-x-1/2';
   return {
+    placement: vertical,
     vertical,
     horizontal,
     classes: `${verticalClass} ${horizontalClass}`,
@@ -41,23 +128,7 @@ function getEdgeClampedPinLabelPosition(pin: SpatialLandmarkPin): ClampedLabelPo
 
 function estimatePinLabelBox(pin: SpatialLandmarkPin) {
   const pos = getEdgeClampedPinLabelPosition(pin);
-  const width = Math.min(
-    200,
-    Math.ceil(pin.label.length * LABEL_CHAR_WIDTH_PX + LABEL_PADDING_X_PX)
-  );
-  const cx = (pin.xPercent / 100) * DESKTOP_REF_WIDTH;
-  const cy = (pin.yPercent / 100) * DESKTOP_REF_HEIGHT;
-  const left =
-    pos.horizontal === 'left'
-      ? cx - 12
-      : pos.horizontal === 'right'
-        ? cx + 12 - width
-        : cx - width / 2;
-  const right = left + width;
-  const top =
-    pos.vertical === 'bottom' ? cy + LABEL_OFFSET_PX : cy - LABEL_OFFSET_PX - LABEL_HEIGHT_PX;
-  const bottom = top + LABEL_HEIGHT_PX;
-  return { left, right, top, bottom };
+  return computeBoxForPlacement(pin, pos.placement, pos.horizontal);
 }
 
 /**
@@ -223,7 +294,7 @@ export function EraMapPlateStage({
                   <span
                     aria-hidden="true"
                     data-testid="timeline-desktop-pin-label"
-                    data-placement={clampedPos.vertical}
+                    data-placement={clampedPos.placement}
                     className={`pointer-events-none absolute ${clampedPos.classes} max-w-[200px] truncate px-1.5 py-0.5 rounded text-xs font-mono-ref font-semibold shadow-floating whitespace-nowrap transition-transform group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-paper-bg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink-primary ${
                       isActivePin || pin.landmarkId === activeCompactLabelId
                         ? 'bg-potteries-brick text-white ring-2 ring-white'

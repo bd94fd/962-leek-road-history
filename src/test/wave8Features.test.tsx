@@ -505,16 +505,16 @@ describe('Wave 8 UI components', () => {
       .find((b) => /012-SE/i.test(b.getAttribute('title') ?? ''));
     expect(altPlateBtn).toBeTruthy();
     if (altPlateBtn) await user.click(altPlateBtn);
-    for (const pin of TIMELINE_SPATIAL_LAYERS.Victorian.landmarks) {
+    const calibratedPins =
+      TIMELINE_SPATIAL_LAYERS.Victorian.pinsByMapFile?.[
+        'commons_1883_1894_os_six_inch_staffs_012_se.jpg'
+      ] ?? [];
+    expect(calibratedPins.length).toBeGreaterThan(0);
+    for (const pin of calibratedPins) {
       expect(
-        within(eraPanel).queryByRole('button', { name: `Open ${pin.label} on Full Map` })
-      ).toBeNull();
+        within(eraPanel).getByRole('button', { name: `Open ${pin.label} on Full Map` })
+      ).toBeTruthy();
     }
-    expect(
-      within(eraPanel).getByText(
-        /Corridor pin overlays are calibrated to the primary era map plate/i
-      )
-    ).toBeTruthy();
 
     // Return to All eras and verify EvidencePills collapses large multi-plate events (e.g. 34 Bentley plates)
     await user.click(screen.getByRole('button', { name: /^All \(/i }));

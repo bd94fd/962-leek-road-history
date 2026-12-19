@@ -2,21 +2,21 @@ import { ARCHIVAL_PALETTE, MAP_DOMAIN_ACCENTS } from '../constants/archivalPalet
 import { wgs84ToOsGrid } from '../utils/osgb';
 import { CORRIDOR_CENTER } from './corridorCenter';
 import { LANDMARK_INDEX_BY_ID } from './landmarkIndex';
+import type {
+  BaseLayerId,
+  CanonicalMapLayerId,
+  CanonicalPinFilterId,
+  CanonicalWmsId,
+  HistoricOverlayId,
+} from './mapRegistry';
 import type { SourceId } from './sources';
 
 export { CORRIDOR_CENTER };
 
-export type MapPinCategory =
-  | 'Core Landmark'
-  | 'Terrace & Architecture'
-  | 'Waterway & Canal'
-  | 'Railway & Transport'
-  | 'Civic & Heritage'
-  | 'Historic Photo'
-  | 'Geology & Mining';
+export type MapPinCategory = Exclude<CanonicalPinFilterId, 'All'>;
 
 export interface MapBaseLayer {
-  id: 'osm' | 'esri-aerial';
+  id: BaseLayerId;
   label: string;
   shortLabel: string;
   url: string;
@@ -25,27 +25,7 @@ export interface MapBaseLayer {
 }
 
 export interface HistoricOverlayLayer {
-  id:
-    | 'nls-6inch'
-    | 'nls-6inch-1st'
-    | 'nls-25inch'
-    | 'nls-1inch'
-    | 'nls-1inch-revised-colour'
-    | 'nls-bartholomew-halfinch'
-    | 'nls-popular-1919'
-    | 'nls-land-use-1930s'
-    | 'nls-25k'
-    | 'nls-newpopular-1945'
-    | 'nls-natgrid-10k'
-    | 'nls-natgrid-1250'
-    | 'nls-bgs-sheet123'
-    | 'bucknall-hospital-1902'
-    | 'crt-caldon-strip-1890'
-    | 'crt-fowler-caldon-1932'
-    | 'crt-cauldon-bridge-1900'
-    | 'ash-hall-os-1899'
-    | 'ash-hall-os-1937'
-    | 'hanley-park-plans-1897';
+  id: HistoricOverlayId;
   label: string;
   shortLabel: string;
   era: string;
@@ -57,7 +37,7 @@ export interface HistoricOverlayLayer {
   maxNativeZoom: number;
 }
 
-export type MapComparisonLayerId = MapBaseLayer['id'] | HistoricOverlayLayer['id'];
+export type MapComparisonLayerId = CanonicalMapLayerId;
 
 export interface MapComparisonLayer {
   id: MapComparisonLayerId;
@@ -85,12 +65,7 @@ export interface HistoricAerialView {
 }
 
 export interface GeologyWmsOverlay {
-  id:
-    | 'bgs-bedrock'
-    | 'bgs-superficial'
-    | 'bgs-linear'
-    | 'bgs-artificial'
-    | 'ea-lidar-dtm-1m-hillshade';
+  id: CanonicalWmsId;
   label: string;
   shortLabel: string;
   description: string;
@@ -168,6 +143,7 @@ export interface LocalMapPlate {
   label: string;
   imageFile: string;
   bounds: [[number, number], [number, number]];
+  sheetMode?: 'mosaic' | 'exclusive';
   sheets?: readonly LocalMapSheet[];
 }
 
@@ -324,6 +300,7 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
       [53.014, -2.178],
       [53.053, -2.134],
     ],
+    sheetMode: 'mosaic',
     sheets: [
       {
         imageFile: 'crt_1890_1947_bw109_1_2_6_caldon_sheet1_shelton_hanley.png',
@@ -359,6 +336,7 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
       [53.015, -2.178],
       [53.052, -2.136],
     ],
+    sheetMode: 'mosaic',
     sheets: [
       {
         imageFile: 'crt_1932_bw109_1_2_5_fowler_caldon_survey_sheet1.jpg',
@@ -413,6 +391,7 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
       [53.0135, -2.1815],
       [53.0215, -2.1685],
     ],
+    sheetMode: 'exclusive',
     sheets: [
       {
         imageFile: 'flickr_29333544505_mawson_plan_hanley_park.jpg',
@@ -4297,36 +4276,29 @@ export function buildGeographUrl(gridSquare: string): string {
   return `https://www.geograph.org.uk/gridref/${encodeURIComponent(gridSquare)}`;
 }
 
-const NLS_LEFT_LAYER_CODE: Partial<Record<MapComparisonLayerId, string>> = {
+const NLS_LAYER_CODE: Record<MapComparisonLayerId, string> = {
   'nls-6inch': '6',
   'nls-6inch-1st': '6',
   'nls-25inch': '168',
   'nls-1inch': '1',
+  'nls-1inch-revised-colour': '1',
+  'nls-bartholomew-halfinch': '1',
   'nls-popular-1919': '168',
   'nls-land-use-1930s': '170',
   'nls-25k': '170',
   'nls-newpopular-1945': '170',
   'nls-natgrid-10k': '193',
+  'nls-natgrid-1250': '193',
   'nls-bgs-sheet123': '168',
   'bucknall-hospital-1902': '168',
+  'crt-caldon-strip-1890': '168',
+  'crt-fowler-caldon-1932': '170',
+  'crt-cauldon-bridge-1900': '168',
+  'ash-hall-os-1899': '168',
+  'ash-hall-os-1937': '170',
+  'hanley-park-plans-1897': '168',
   osm: 'OSM',
   'esri-aerial': 'ESRIWorld',
-};
-
-const NLS_RIGHT_LAYER_CODE: Partial<Record<MapComparisonLayerId, string>> = {
-  'esri-aerial': 'ESRIWorld',
-  osm: 'OSM',
-  'nls-6inch': '6',
-  'nls-6inch-1st': '6',
-  'nls-25inch': '168',
-  'nls-1inch': '1',
-  'nls-popular-1919': '168',
-  'nls-land-use-1930s': '170',
-  'nls-25k': '170',
-  'nls-newpopular-1945': '170',
-  'nls-natgrid-10k': '193',
-  'nls-bgs-sheet123': '168',
-  'bucknall-hospital-1902': '168',
 };
 
 export interface NlsSideBySideUrlOptions {
@@ -4344,8 +4316,7 @@ export function buildNlsSideBySideUrl(
     typeof options?.zoom === 'number' && Number.isFinite(options.zoom)
       ? Math.max(12, Math.min(19, Math.round(options.zoom)))
       : 16;
-  const leftCode = (options?.leftLayerId && NLS_LEFT_LAYER_CODE[options.leftLayerId]) || '6';
-  const rightCode =
-    (options?.rightLayerId && NLS_RIGHT_LAYER_CODE[options.rightLayerId]) || 'ESRIWorld';
+  const leftCode = options?.leftLayerId ? NLS_LAYER_CODE[options.leftLayerId] : '6';
+  const rightCode = options?.rightLayerId ? NLS_LAYER_CODE[options.rightLayerId] : 'ESRIWorld';
   return `https://maps.nls.uk/geo/explore/side-by-side/#zoom=${zoom}&lat=${lat.toFixed(5)}&lon=${lon.toFixed(5)}&layers=${leftCode}&right=${rightCode}`;
 }

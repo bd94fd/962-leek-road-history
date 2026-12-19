@@ -17,6 +17,7 @@ import {
   LOCAL_STORY_SUMMARIES,
   type WalkingAdventureId,
 } from './data/localStoriesIndex';
+import { type CanonicalGuidedTourId, GUIDED_TOUR_IDS } from './data/mapRegistry';
 import type { GalleryCategory, GalleryItem } from './data/types';
 import type { ArchiveSearchHit } from './utils/archiveSearch';
 import {
@@ -405,8 +406,12 @@ export default function App() {
   const storyReaderIdRef = useRef<string | null>(null);
   storyReaderIdRef.current = storyReaderState?.storyId ?? null;
   const [isPrinting, setIsPrinting] = useState(false);
-  const [printTrailId, setPrintTrailId] = useState<WalkingAdventureId | 'all' | null>(null);
-  const printTrailIdRef = useRef<WalkingAdventureId | 'all' | null>(null);
+  const [printTrailId, setPrintTrailId] = useState<
+    import('./data/walkthroughsIndex').WalkthroughId | 'all' | null
+  >(null);
+  const printTrailIdRef = useRef<import('./data/walkthroughsIndex').WalkthroughId | 'all' | null>(
+    null
+  );
   printTrailIdRef.current = printTrailId;
   const [printCollection, setPrintCollection] = useState<{
     collection: import('./utils/savedCollection').SavedCollectionState;
@@ -890,7 +895,7 @@ export default function App() {
   }, [isPreparingPrint]);
 
   const handlePrintTrail = useCallback(
-    async (adventureId: WalkingAdventureId) => {
+    async (adventureId: import('./data/walkthroughsIndex').WalkthroughId) => {
       if (isPreparingPrint) return;
       setPrintError(null);
       setIsPreparingPrint(true);
@@ -1178,7 +1183,10 @@ export default function App() {
 
   const buildCleanTourLaunchMapParams = useCallback(
     (currentMap: MapUrlParams, tourId?: string, tourStep = 1): MapUrlParams => {
-      const resolvedTourId = tourId === 'industrial-mining-railway' ? tourId : 'chronological-era';
+      const resolvedTourId: CanonicalGuidedTourId =
+        tourId && (GUIDED_TOUR_IDS as readonly string[]).includes(tourId)
+          ? (tourId as CanonicalGuidedTourId)
+          : 'chronological-era';
       return {
         ...(currentMap.tileMode ? { tileMode: currentMap.tileMode } : {}),
         tour: resolvedTourId,
@@ -1607,6 +1615,32 @@ export default function App() {
     [commitUrlState]
   );
 
+  const handleJumpToTimelineEvent = useCallback(
+    (eventId: string) => {
+      deepLinkRequestRef.current += 1;
+      setHasNavigatedTab(true);
+      setCollectionDrawerOpen(false);
+      storyReaderIdRef.current = null;
+      setStoryReaderState(null);
+      lightboxFileRef.current = null;
+      setLightboxState(null);
+      setFocusRequestNonce((n) => n + 1);
+      commitUrlState(
+        {
+          tab: 'timeline',
+          era: 'All',
+          item: eventId,
+          q: null,
+          img: null,
+          story: null,
+          col: null,
+        },
+        'push'
+      );
+    },
+    [commitUrlState]
+  );
+
   const handleJumpToCompare = useCallback(
     (pairId: string, indices?: { beforeIndex?: number; afterIndex?: number }) => {
       deepLinkRequestRef.current += 1;
@@ -1616,6 +1650,30 @@ export default function App() {
       setStoryReaderState(null);
       lightboxFileRef.current = null;
       setLightboxState(null);
+      if (pairId.startsWith('custom:')) {
+        const parts = pairId.slice('custom:'.length).split('|');
+        const beforeFile = parts[0]?.trim();
+        const afterFile = parts[1]?.trim();
+        if (parts.length === 2 && beforeFile && afterFile) {
+          commitUrlState(
+            {
+              tab: 'gallery',
+              compare: 'custom',
+              cmode: 'wipe',
+              cb: beforeFile,
+              ca: afterFile,
+              cpos: undefined,
+              img: null,
+              story: null,
+              item: null,
+              q: null,
+              col: null,
+            },
+            'push'
+          );
+          return;
+        }
+      }
       commitUrlState(
         {
           tab: 'gallery',
@@ -1623,6 +1681,7 @@ export default function App() {
           cmode: 'wipe',
           cb: Math.max(0, Math.floor(indices?.beforeIndex ?? 0)),
           ca: Math.max(0, Math.floor(indices?.afterIndex ?? 0)),
+          cpos: undefined,
           img: null,
           story: null,
           item: null,
@@ -2316,6 +2375,7 @@ export default function App() {
                           onNavigateFromSources={handleNavigateFromSources}
                           onJumpToMapLandmark={handleJumpToMapLandmark}
                           onJumpToCompare={handleJumpToCompare}
+                          onJumpToTimelineEvent={handleJumpToTimelineEvent}
                         />
                       </Suspense>
                     </TabErrorBoundary>
@@ -2342,7 +2402,10 @@ export default function App() {
                             onSelectImage={openLightbox}
                             onJumpToGallery={handleJumpToGallery}
                             onJumpToCompare={handleJumpToCompare}
+                            onJumpToTimelineEvent={handleJumpToTimelineEvent}
                             onOpenStory={openStoryReader}
+                            onPrintTrail={handlePrintTrail}
+                            isPreparingPrint={isPreparingPrint}
                             focusedItemId={activeTab === 'map' ? focusedItemId : null}
                             focusRequestNonce={activeTab === 'map' ? focusRequestNonce : 0}
                             initialQuery={activeTab === 'map' ? sectionQuery : undefined}

@@ -426,7 +426,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       })
     ).toBeTruthy();
 
-    // Switching to an uncalibrated alternate plate hides badges and mobile legend
+    // Switching to Victorian 012-SE (calibrated in Wave 73) shows calibrated mobile badges and legend
     await user.click(screen.getByRole('button', { name: /Victorian \(/i }));
     const layerBtns = within(
       within(eraPanel).getByRole('group', { name: 'Era map layers' })
@@ -438,8 +438,8 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     if (altPlateBtn) {
       await user.click(altPlateBtn);
     }
-    expect(within(eraPanel).queryByTestId('timeline-mobile-pin-legend')).toBeNull();
-    expect(within(eraPanel).queryAllByTestId('timeline-mobile-pin-badge').length).toBe(0);
+    expect(within(eraPanel).getByTestId('timeline-mobile-pin-legend')).toBeTruthy();
+    expect(within(eraPanel).getAllByTestId('timeline-mobile-pin-badge').length).toBeGreaterThan(0);
   });
 
   it('shows color-matched benchmark header pills in PricesTab and hides in-plot average labels below 480px', () => {

@@ -13,6 +13,7 @@ export interface PrintableMapPin {
 
 export interface PrintableCorridorMapProps {
   plateKey?: LocalMapPlate['layerId'];
+  sheetIndex?: number;
   pins: readonly PrintableMapPin[];
   showRoute?: boolean;
   routeColor?: string;
@@ -123,6 +124,7 @@ function groupCoincidentPins(
 
 export function PrintableCorridorMap({
   plateKey = 'osm',
+  sheetIndex = 0,
   pins,
   showRoute = false,
   routeColor = ARCHIVAL_PALETTE.potteriesBrick,
@@ -131,10 +133,70 @@ export function PrintableCorridorMap({
   caption,
 }: PrintableCorridorMapProps) {
   const plate = LOCAL_MAP_PLATES[plateKey] ?? LOCAL_MAP_PLATES.osm;
-  const imageHref = resolveOfflinePlateUrl(plate.imageFile);
-  const { orderedPoints, groupedPins } = groupCoincidentPins(pins, plate.bounds);
+  const hasSheets = Boolean(plate.sheets && plate.sheets.length > 0);
+  const isExclusiveSheets = hasSheets && plate.sheetMode === 'exclusive';
+  const clampedSheetIdx =
+    hasSheets && plate.sheets
+      ? Math.max(0, Math.min(plate.sheets.length - 1, Math.floor(sheetIndex)))
+      : 0;
+  const activeExclusiveSheet = isExclusiveSheets ? plate.sheets?.[clampedSheetIdx] : undefined;
+  const effectiveBounds = activeExclusiveSheet ? activeExclusiveSheet.bounds : plate.bounds;
+
+  const sheetImages: {
+    key: string;
+    href: string;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  }[] = (() => {
+    if (activeExclusiveSheet) {
+      return [
+        {
+          key: activeExclusiveSheet.imageFile,
+          href: resolveOfflinePlateUrl(activeExclusiveSheet.imageFile),
+          x: 0,
+          y: 0,
+          width: SVG_WIDTH,
+          height: SVG_HEIGHT,
+        },
+      ];
+    }
+    if (hasSheets && plate.sheets) {
+      const [[south, west], [north, east]] = effectiveBounds;
+      const lonSpan = east - west || 1;
+      const latSpan = north - south || 1;
+      return plate.sheets.map((sheet, idx) => {
+        const [[sSouth, sWest], [sNorth, sEast]] = sheet.bounds;
+        const x = ((sWest - west) / lonSpan) * SVG_WIDTH;
+        const y = ((north - sNorth) / latSpan) * SVG_HEIGHT;
+        const width = ((sEast - sWest) / lonSpan) * SVG_WIDTH;
+        const height = ((sNorth - sSouth) / latSpan) * SVG_HEIGHT;
+        return {
+          key: `${sheet.imageFile}-${idx}`,
+          href: resolveOfflinePlateUrl(sheet.imageFile),
+          x,
+          y,
+          width,
+          height,
+        };
+      });
+    }
+    return [
+      {
+        key: plate.imageFile,
+        href: resolveOfflinePlateUrl(plate.imageFile),
+        x: 0,
+        y: 0,
+        width: SVG_WIDTH,
+        height: SVG_HEIGHT,
+      },
+    ];
+  })();
+
+  const { orderedPoints, groupedPins } = groupCoincidentPins(pins, effectiveBounds);
   const hasClampedPins = groupedPins.some((g) => g.clamped);
-  const scaleBar = computeScaleBar(plate.bounds);
+  const scaleBar = computeScaleBar(effectiveBounds);
   const polylinePoints = orderedPoints
     .map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`)
     .join(' ');
@@ -151,14 +213,17 @@ export function PrintableCorridorMap({
           aria-label={`${title} (${pins.length} plotted ${pins.length === 1 ? 'pin' : 'pins'})`}
           className="block w-full h-auto"
         >
-          <image
-            href={imageHref}
-            x={0}
-            y={0}
-            width={SVG_WIDTH}
-            height={SVG_HEIGHT}
-            preserveAspectRatio="none"
-          />
+          {sheetImages.map((img) => (
+            <image
+              key={img.key}
+              href={img.href}
+              x={img.x}
+              y={img.y}
+              width={img.width}
+              height={img.height}
+              preserveAspectRatio="none"
+            />
+          ))}
 
           {/* Subtle warm border frame */}
           <rect

@@ -325,6 +325,7 @@ const TimelineCard = memo(function TimelineCard({
     /* biome-ignore lint/a11y/useKeyWithClickEvents: keyboard users sync era map via onFocus on tabIndex=-1 article and inner controls */
     <article
       data-record-id={meta.recordId}
+      data-event-id={meta.event.id}
       tabIndex={-1}
       onMouseEnter={handleActivate}
       onFocus={handleActivate}
@@ -514,6 +515,7 @@ export default function TimelineTab({
   const mobileDrawerCloseBtnRef = useRef<HTMLButtonElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const lastHandledFocusKeyRef = useRef<string | null>(null);
+  const lastManualActivateAtRef = useRef<number>(0);
 
   const focusedEvent = useMemo(
     () =>
@@ -583,6 +585,62 @@ export default function TimelineTab({
     disabled: isPrinting,
   });
 
+  // Scroll-spy in All view so touch & scroll readers automatically sync the Era Map
+  useEffect(() => {
+    if (selectedEra !== 'All' || isPrinting || filteredEvents.length === 0) return;
+    if (typeof IntersectionObserver === 'undefined') return;
+    const container = listRef.current;
+    if (!container) return;
+    const cards = Array.from(container.querySelectorAll<HTMLElement>('[data-event-id]'));
+    if (cards.length === 0) return;
+
+    const visibleRatios = new Map<string, { ratio: number; top: number }>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = (entry.target as HTMLElement).dataset.eventId;
+          if (!id) continue;
+          if (entry.isIntersecting) {
+            visibleRatios.set(id, {
+              ratio: entry.intersectionRatio,
+              top: entry.boundingClientRect.top,
+            });
+          } else {
+            visibleRatios.delete(id);
+          }
+        }
+        // Preserve explicit click/focus/hover or recent deep-link priority
+        if (Date.now() - lastManualActivateAtRef.current < 350) return;
+        if (focusedItemId && isFocusedVisible && visibleRatios.has(focusedEvent?.id ?? '')) {
+          return;
+        }
+        if (visibleRatios.size === 0) return;
+        const readingBandY = (typeof window !== 'undefined' ? window.innerHeight : 800) * 0.22;
+        let bestId: string | null = null;
+        let bestScore = Number.POSITIVE_INFINITY;
+        for (const [id, info] of visibleRatios.entries()) {
+          const distance = Math.abs(info.top - readingBandY);
+          if (distance < bestScore) {
+            bestScore = distance;
+            bestId = id;
+          }
+        }
+        if (bestId) {
+          setActiveEventId((prev) => (prev === bestId ? prev : bestId));
+        }
+      },
+      {
+        rootMargin: '-12% 0px -55% 0px',
+        threshold: [0, 0.25, 0.5, 0.75, 1],
+      }
+    );
+
+    for (const card of cards) {
+      observer.observe(card);
+    }
+    return () => observer.disconnect();
+  }, [selectedEra, isPrinting, filteredEvents, focusedItemId, isFocusedVisible, focusedEvent]);
+
   // Synchronized spatial layer derived from active hovered/selected event or selected era
   const activeEvent: TimelineEvent | null = useMemo(() => {
     if (activeEventId) {
@@ -635,6 +693,7 @@ export default function TimelineTab({
   spatialMapStateRef.current = { effectiveSpatialEra, activeMapFile };
 
   const handleActivateEvent = useCallback((eventId: string) => {
+    lastManualActivateAtRef.current = Date.now();
     setActiveEventId(eventId);
   }, []);
 
@@ -1491,7 +1550,7 @@ export default function TimelineTab({
                               : { era: effectiveSpatialEra, file }
                           )
                         }
-                        className={`px-2.5 py-1.5 min-h-[40px] rounded text-xs font-mono-ref border cursor-pointer transition-colors text-left ${
+                        className={`px-2.5 py-1.5 min-h-[44px] rounded text-xs font-mono-ref border cursor-pointer transition-colors text-left ${
                           active
                             ? 'bg-blue-brick text-white border-blue-brick'
                             : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
@@ -1501,6 +1560,71 @@ export default function TimelineTab({
                       </button>
                     );
                   })}
+                </div>
+              )}
+
+              <p
+                data-testid="timeline-drawer-era-summary"
+                className="text-sm text-ink-secondary leading-relaxed"
+              >
+                {spatialLayer.summary}
+              </p>
+
+              {eraStripItems.length > 0 && (
+                <div className="space-y-1.5 pt-2 border-t border-border-hairline">
+                  <span className="block text-xs font-mono-ref uppercase tracking-wider text-ink-secondary">
+                    Key Era Plates ({eraStripItems.length})
+                  </span>
+                  <HorizontalScrollStrip
+                    key={`drawer-${effectiveSpatialEra}`}
+                    alwaysScrollable
+                    surfaceColor="#F7F4EE"
+                    nudgeLabel="key era plates"
+                  >
+                    <div
+                      data-testid="timeline-drawer-era-plates-strip"
+                      className="flex items-center gap-2 w-max"
+                    >
+                      {eraStripItems.map((item) => {
+                        const useStripMatte = shouldUseArchivalMatte(item.variant, 4 / 3);
+                        return (
+                          <button
+                            key={`drawer-strip-${item.file}`}
+                            type="button"
+                            onClick={() => {
+                              closeMobileDrawer();
+                              onSelectImage?.(item, eraStripItems);
+                            }}
+                            aria-label={`Inspect era plate: ${item.caption}`}
+                            className={`shrink-0 w-[92px] aspect-[4/3] rounded-lg overflow-hidden border border-control-border hover:border-potteries-brick cursor-pointer transition-colors ${
+                              useStripMatte
+                                ? 'flex items-center justify-center bg-surface-muted/80 p-1'
+                                : 'bg-surface-muted'
+                            }`}
+                          >
+                            <ResponsivePicture
+                              file={item.file}
+                              alt={item.alt}
+                              variant={item.variant}
+                              mode="thumbnail"
+                              sizes="96px"
+                              loading="lazy"
+                              pictureClassName={
+                                useStripMatte
+                                  ? 'flex items-center justify-center w-full h-full'
+                                  : 'w-full h-full block'
+                              }
+                              className={
+                                useStripMatte
+                                  ? 'max-w-full max-h-full w-auto h-auto object-contain'
+                                  : 'w-full h-full object-cover'
+                              }
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </HorizontalScrollStrip>
                 </div>
               )}
             </div>

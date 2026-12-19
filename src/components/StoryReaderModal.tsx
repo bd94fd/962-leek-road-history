@@ -185,11 +185,15 @@ function StoryReaderModalInner({
 
   const handleNavigate = useCallback(
     (target: EnrichedLocalStory) => {
-      audioTour.stopSpeech();
+      if (audioTour.isPlaying && !audioTour.isPaused) {
+        audioTour.playStory(target, queueIds);
+      } else {
+        audioTour.stopSpeech();
+      }
       onNavigateRef.current?.(target);
       onNavigateIdRef.current?.(target.id);
     },
-    [audioTour]
+    [audioTour, queueIds]
   );
 
   // Sync modal stop view when auto-advance or Media Session skips to another stop
