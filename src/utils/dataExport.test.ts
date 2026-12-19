@@ -20,6 +20,8 @@ describe('Wave 58 client data export parity (CSV & JSON)', () => {
     const csv = buildPricesCsv(TERRACE_SALES, TERRACE_EPC_ONLY);
     const lines = csv.trim().split('\r\n');
     expect(lines[0]).toContain('Floor Area & EPC');
+    expect(lines[0]).toContain('EPC Reference');
+    expect(lines[0]).toContain('Wall Construction');
     expect(lines[0]).toContain('Source IDs');
     expect(lines).toHaveLength(1 + TERRACE_SALES.length + TERRACE_EPC_ONLY.length);
 
@@ -93,10 +95,18 @@ describe('Wave 58 client data export parity (CSV & JSON)', () => {
       'csv'
     );
     const header = csv.split('\r\n')[0];
+    expect(header).toContain('Category');
+    expect(header).toContain('Alt Text');
     expect(header).toContain('Creator');
     expect(header).toContain('Licence');
+    expect(header).toContain('Licence URL');
     expect(header).toContain('Access Note');
     expect(header).toContain('Source ID');
+    expect(header).toContain('Short Label');
+    expect(header).toContain('Before File');
+    expect(header).toContain('After File');
+    expect(header).toContain('Landmark ID');
+    expect(header).toContain('Alternates');
     expect(csv).toContain(plate.sourceId ?? '');
     expect(csv).toContain(source.accessNote ?? '');
 
@@ -105,6 +115,7 @@ describe('Wave 58 client data export parity (CSV & JSON)', () => {
     ) as {
       plates: Array<{ sourceId: string | null; licenseUrl: string | null; alt: string | null }>;
       comparisons: Array<{
+        shortLabel: string | null;
         landmarkId: string | null;
         sourceIds: string[];
         alternates: unknown;
@@ -113,6 +124,7 @@ describe('Wave 58 client data export parity (CSV & JSON)', () => {
     expect(parsed.plates[0].sourceId).toBe(plate.sourceId ?? null);
     expect(parsed.plates[0].licenseUrl).toBe(plate.licenseUrl ?? null);
     expect(parsed.plates[0].alt).toBe(plate.alt ?? null);
+    expect(parsed.comparisons[0].shortLabel).toBe(pair.shortLabel ?? null);
     expect(parsed.comparisons[0].landmarkId).toBe(pair.landmarkId ?? null);
     expect(parsed.comparisons[0].sourceIds).toEqual(pair.sourceIds ?? []);
     expect(parsed.comparisons[0]).toHaveProperty('alternates');

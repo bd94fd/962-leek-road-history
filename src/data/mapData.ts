@@ -2982,6 +2982,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     sourceIds: [
       'commons_1978_etruria_bottom_lock_4464810',
       'commons_etruria_staircase_lock_geograph_315836',
+      'crt_caldon_canal_history',
     ],
   },
   {
@@ -3717,7 +3718,7 @@ export const BGS_BOREHOLES: readonly BgsBoreholeRecord[] = [
       id,
       series: `Ivy House Drawbridge BH${i + 1}`,
       year: 1984,
-      location: 'Ivy House Drawbridge (~685 m SW of 962 Leek Road)',
+      location: 'Ivy House Drawbridge (~460 m SW of 962 Leek Road)',
       lat: coords.lat,
       lon: coords.lon,
       depthLabel: '30.0 m · Open PDF scan log',

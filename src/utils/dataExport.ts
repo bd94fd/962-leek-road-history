@@ -54,6 +54,8 @@ export function buildPricesCsv(
     'Price per m² (£/m²)',
     'Notes',
     'Source IDs',
+    'EPC Reference',
+    'Wall Construction',
   ];
   const rows: unknown[][] = sales.map((row) => {
     const perSqm = computePricePerSqm(row.latest, row.area);
@@ -68,6 +70,8 @@ export function buildPricesCsv(
       perSqm !== null ? Math.round(perSqm) : '',
       row.notes,
       (row.sourceIds ?? []).join('; '),
+      '',
+      '',
     ];
   });
   for (const row of epcOnly) {
@@ -82,6 +86,8 @@ export function buildPricesCsv(
       '',
       row.notes,
       (row.sourceIds ?? []).join('; '),
+      row.epcRef ?? '',
+      row.wallConstruction ?? '',
     ]);
   }
   return toCsv(headers, rows);
@@ -459,6 +465,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         return {
           id: pair.id,
           title: pair.title,
+          shortLabel: pair.shortLabel,
           location: pair.location,
           beforeLabel: pair.beforeLabel,
           beforeFile: pair.beforeFile,
@@ -505,6 +512,14 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       'URL',
       'Research Note',
       'Tags',
+      'Category',
+      'Alt Text',
+      'Licence URL',
+      'Short Label',
+      'Before File',
+      'After File',
+      'Landmark ID',
+      'Alternates',
     ];
     const rows: unknown[][] = [];
     for (const item of plates) {
@@ -522,9 +537,20 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         item.sourceUrl ?? '',
         getItemNote('plate', item.file),
         getItemTags('plate', item.file).join('; '),
+        item.category,
+        item.alt ?? '',
+        item.licenseUrl ?? '',
+        '',
+        '',
+        '',
+        '',
+        '',
       ]);
     }
     for (const pair of comparisons) {
+      const altFiles = [...(pair.alternates?.before ?? []), ...(pair.alternates?.after ?? [])].join(
+        '; '
+      );
       rows.push([
         'Then & Now Comparison',
         pair.id,
@@ -539,6 +565,14 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         getItemNote('comparison', pair.id),
         getItemTags('comparison', pair.id).join('; '),
+        '',
+        '',
+        '',
+        pair.shortLabel,
+        pair.beforeFile,
+        pair.afterFile,
+        pair.landmarkId ?? '',
+        altFiles,
       ]);
     }
     for (const src of sources) {
@@ -556,6 +590,14 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         src.url ?? '',
         getItemNote('source', src.id),
         getItemTags('source', src.id).join('; '),
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
       ]);
     }
     return toCsv(headers, rows);

@@ -170,28 +170,34 @@ export function serializeLandmarksToGpx(
 
   for (const bh of layers?.boreholes ?? []) {
     const desc = escapeXml(`${bh.series} · ${bh.depthLabel}`);
-    waypointBlocks.push(
-      [
-        `  <wpt lat="${formatCoord(bh.lat)}" lon="${formatCoord(bh.lon)}">`,
-        `    <name>${escapeXml(`${bh.id} (${bh.year})`)}</name>`,
-        `    <desc>${desc}</desc>`,
-        '    <type>BGS Borehole</type>',
-        '  </wpt>',
-      ].join('\n')
-    );
+    const wptLines = [
+      `  <wpt lat="${formatCoord(bh.lat)}" lon="${formatCoord(bh.lon)}">`,
+      `    <name>${escapeXml(`${bh.id} (${bh.year})`)}</name>`,
+      `    <desc>${desc}</desc>`,
+    ];
+    if (bh.scanUrl) {
+      wptLines.push(
+        `    <link href="${escapeXml(bh.scanUrl)}"><text>BGS SOBI Borehole Scan</text></link>`
+      );
+    }
+    wptLines.push('    <type>BGS Borehole</type>', '  </wpt>');
+    waypointBlocks.push(wptLines.join('\n'));
   }
 
   for (const rec of layers?.statutoryHeritage ?? []) {
     const desc = escapeXml(`${rec.designation} · ${rec.reference} · ${rec.authority}`);
-    waypointBlocks.push(
-      [
-        `  <wpt lat="${formatCoord(rec.lat)}" lon="${formatCoord(rec.lon)}">`,
-        `    <name>${escapeXml(rec.name)}</name>`,
-        `    <desc>${desc}</desc>`,
-        `    <type>${escapeXml(rec.designation)}</type>`,
-        '  </wpt>',
-      ].join('\n')
-    );
+    const wptLines = [
+      `  <wpt lat="${formatCoord(rec.lat)}" lon="${formatCoord(rec.lon)}">`,
+      `    <name>${escapeXml(rec.name)}</name>`,
+      `    <desc>${desc}</desc>`,
+    ];
+    if (rec.url) {
+      wptLines.push(
+        `    <link href="${escapeXml(rec.url)}"><text>${escapeXml(rec.authority)}</text></link>`
+      );
+    }
+    wptLines.push(`    <type>${escapeXml(rec.designation)}</type>`, '  </wpt>');
+    waypointBlocks.push(wptLines.join('\n'));
   }
 
   for (const view of layers?.aerialViews ?? []) {
@@ -249,6 +255,7 @@ export function serializeLandmarksToGeoJson(
       isCoreLandmark: Boolean(lm.isCoreLandmark),
       isTarget: Boolean(lm.isTarget),
       imageFile: lm.imageFile,
+      secondaryImageFiles: lm.secondaryImageFiles ?? [],
       sourceIds: lm.sourceIds,
       summary: lm.summary,
     },
@@ -266,9 +273,13 @@ export function serializeLandmarksToGeoJson(
         id: bh.id,
         year: bh.year,
         series: bh.series,
+        location: bh.location,
         depthLabel: bh.depthLabel,
         depthRecorded: bh.depthRecorded,
         ...(bh.scanUrl ? { scanUrl: bh.scanUrl } : {}),
+        accessNote: bh.accessNote,
+        landmarkId: bh.landmarkId,
+        sourceId: bh.sourceId,
       },
     });
   }
@@ -286,8 +297,12 @@ export function serializeLandmarksToGeoJson(
         name: rec.name,
         designation: rec.designation,
         reference: rec.reference,
+        distanceNote: rec.distanceNote,
+        designatedDate: rec.designatedDate ?? null,
         authority: rec.authority,
         url: rec.url,
+        landmarkId: rec.landmarkId ?? null,
+        sourceId: rec.sourceId,
       },
     });
   }
@@ -306,6 +321,7 @@ export function serializeLandmarksToGeoJson(
         year: view.year,
         title: view.title,
         viewDirection: view.viewDirection,
+        imageFile: view.imageFile,
         sourceId: view.sourceId,
       },
     });

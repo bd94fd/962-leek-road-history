@@ -134,6 +134,10 @@ jobs:
             -iname '*.webp' -o \
             -iname '*.avif' -o \
             -iname '*.gif' -o \
+            -iname '*.svg' -o \
+            -iname '*.mp3' -o \
+            -iname '*.wav' -o \
+            -iname '*.ogg' -o \
             -iname '*.pdf' \
           \))
           if [ -n "$FORBIDDEN" ]; then
@@ -141,6 +145,21 @@ jobs:
             echo "$FORBIDDEN"
             exit 1
           fi
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const leads = JSON.parse(fs.readFileSync("src/data/secondaryLeads.json", "utf8")).leads ?? [];
+            const leadIds = leads.map((l) => l.id).filter(Boolean);
+            for (const file of fs.readdirSync("dist/hf-dataset").filter((f) => f.endsWith(".jsonl"))) {
+              const text = fs.readFileSync(`dist/hf-dataset/${file}`, "utf8");
+              for (const id of leadIds) {
+                if (text.includes(`"${id}"`)) {
+                  console.error(`Quarantined secondaryLeads.json ID "${id}" leaked into dist/hf-dataset/${file}`);
+                  process.exit(1);
+                }
+              }
+            }
+            console.log(`Quarantine check passed: 0 of ${leadIds.length} secondaryLeads.json IDs found in dist/hf-dataset/.`);
+          '
           EXPECTED_FILES=(
             terrace_ledger.jsonl
             timeline.jsonl

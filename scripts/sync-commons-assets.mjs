@@ -98,6 +98,10 @@ export function normalizeLicense(rawLicense, fallbackLicense) {
 export function isRawCatalogCreator(rawCreator) {
   const value = String(rawCreator || '').trim();
   if (!value) return false;
+  // Duplicated Unknown author token (e.g. "Unknown author Unknown author ...")
+  if (/\bUnknown\s+author\s+Unknown\s+author\b/i.test(value)) {
+    return true;
+  }
   // Bracketed library catalog format, e.g. "[Stevens, Henry] - Draughtsman"
   if (/^\[[^[\]]+,\s*[^[\]]+\]\s*[-–—]\s*\S+/i.test(value)) {
     return true;
@@ -117,8 +121,10 @@ export function isRawCatalogCreator(rawCreator) {
 }
 
 export function normalizeCreator(apiCreator, creatorFallback) {
-  const cleanedApi = stripHtml(apiCreator);
-  const cleanedFallback = String(creatorFallback || '').trim();
+  const cleanedApi = stripHtml(apiCreator).replace(/\b(Unknown\s+author)(?:\s+\1)+\b/gi, '$1');
+  const cleanedFallback = String(creatorFallback || '')
+    .trim()
+    .replace(/\b(Unknown\s+author)(?:\s+\1)+\b/gi, '$1');
   if (!cleanedApi) {
     return cleanedFallback || 'Unknown';
   }

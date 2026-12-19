@@ -1,5 +1,6 @@
 import { BookBookmark, Bookmark, Check, Copy, ExternalLink } from 'lucide-react';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { deriveArchiveSlots } from '../data/deriveHistory';
 import { SOURCES, type SourceRecord, type SourceTier } from '../data/sources';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
@@ -35,6 +36,10 @@ import type { TabFocusQueryProps } from './tabFocusQueryProps';
 
 const ALL_SOURCES: readonly SourceRecord[] = Object.values(SOURCES);
 const SOURCES_PER_PAGE = 25;
+const ARCHIVE_SLOT_QUERY_PREFIX = 'archive-slot:';
+const ARCHIVE_SLOT_SOURCE_IDS: ReadonlyMap<string, ReadonlySet<string>> = new Map(
+  deriveArchiveSlots().map((rec) => [rec.id.toLowerCase(), new Set<string>(rec.sourceIds)])
+);
 
 const TIER_META: Record<SourceTier, { label: string; badgeClassName: string }> = {
   primary: {
@@ -61,6 +66,11 @@ type TierFilter = 'all' | SourceTier;
 
 function matchesSourceQuery(source: SourceRecord, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
+  if (normalizedQuery.startsWith(ARCHIVE_SLOT_QUERY_PREFIX)) {
+    const slotId = normalizedQuery.slice(ARCHIVE_SLOT_QUERY_PREFIX.length).trim();
+    if (!slotId) return false;
+    return ARCHIVE_SLOT_SOURCE_IDS.get(slotId)?.has(source.id) ?? false;
+  }
   return matchesQueryText(
     `${source.id} ${source.label} ${source.repository} ${source.sourceTier} ${source.archiveRef ?? ''} ${source.accessNote ?? ''}`,
     normalizedQuery

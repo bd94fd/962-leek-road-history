@@ -347,7 +347,7 @@ export const SOURCES = {
     id: 'tna_1911_census_rg14',
     label: '1911 Census of England & Wales (RG 14 — Series Index)',
     repository: 'The National Archives',
-    sourceTier: 'secondary',
+    sourceTier: 'official',
     archiveRef: 'TNA RG 14',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C13339',
     accessNote:
@@ -480,7 +480,7 @@ export const SOURCES = {
     id: 'london_gazette_1980_liquidation',
     label: 'The London Gazette, Issue 48276 p. 11450 (1980 Liquidation)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 48276, p. 11450',
     url: 'https://www.thegazette.co.uk/London/issue/48276/page/11450',
   },
@@ -488,7 +488,7 @@ export const SOURCES = {
     id: 'london_gazette_1980_liquidator',
     label: 'The London Gazette, Issue 48276 p. 11453 (12 Aug 1980 — Bucknall Saw Mills Liquidator)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 48276, p. 11453',
     url: 'https://www.thegazette.co.uk/London/issue/48276/page/11453',
   },
@@ -497,7 +497,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Supplement 48542 p. 3117 (3 Mar 1981 — Bucknall Saw Mills Final Meeting)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Supplement 48542, p. 3117',
     url: 'https://www.thegazette.co.uk/London/issue/48542/supplement/3117',
   },
@@ -505,7 +505,7 @@ export const SOURCES = {
     id: 'hmso_munitions_vol11',
     label: 'HMSO History of the Ministry of Munitions Vol. 11 (1917 Gas Depot)',
     repository: 'HMSO / Internet Archive',
-    sourceTier: 'secondary',
+    sourceTier: 'official',
     archiveRef: 'History of the Ministry of Munitions, Vol. 11',
     url: 'https://archive.org/details/history-ministry-munitions-vol.-11',
   },
@@ -537,7 +537,7 @@ export const SOURCES = {
     id: 'london_gazette_1879_colliery',
     label: 'The London Gazette, Issue 24725 p. 3554 (1879 Colliery)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 24725, p. 3554',
     url: 'https://www.thegazette.co.uk/London/issue/24725/page/3554',
   },
@@ -545,7 +545,7 @@ export const SOURCES = {
     id: 'london_gazette_1899_colliery',
     label: 'The London Gazette, Issue 27067 p. 2172 (1899 Colliery)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 27067, p. 2172',
     url: 'https://www.thegazette.co.uk/London/issue/27067/page/2172',
   },
@@ -553,7 +553,7 @@ export const SOURCES = {
     id: 'london_gazette_1905_colliery',
     label: 'The London Gazette, Issue 27826 p. 5554 (1905 Colliery)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 27826, p. 5554',
     url: 'https://www.thegazette.co.uk/London/issue/27826/page/5554',
   },
@@ -618,7 +618,7 @@ export const SOURCES = {
     id: 'london_gazette_1890_finney',
     label: 'The London Gazette, Issue 26088 p. 5028 (1890)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 26088, p. 5028',
     url: 'https://www.thegazette.co.uk/London/issue/26088/page/5028',
   },
@@ -626,7 +626,7 @@ export const SOURCES = {
     id: 'london_gazette_1946_timmis_obe',
     label: 'The London Gazette, Issue 37617 pp. 3119 & 3124 (18 June 1946)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 37617, pp. 3119 & 3124 (18 June 1946)',
     url: 'https://www.thegazette.co.uk/London/issue/37617/supplement/3124',
   },
@@ -876,7 +876,7 @@ export const SOURCES = {
     id: 'commons_brooksbank_1962',
     label: 'Bucknall & Northwood Station (3 Aug 1962, Ben Brooksbank)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 1933424',
     url: 'https://commons.wikimedia.org/wiki/File:Bucknall_%26_Northwood_Station_1933424_71025ab9.jpg',
   },
@@ -1113,7 +1113,7 @@ export const SOURCES = {
     id: 'ukla_1840_turnpike',
     label: 'Newcastle-under-Lyme Roads Act 1840 (3 & 4 Vict. c. 116)',
     repository: 'legislation.gov.uk (UK Local Acts)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '3 & 4 Vict. c. 116 (1840)',
     url: 'https://www.legislation.gov.uk/ukla/Vict/3-4/116/contents/enacted',
   },
@@ -1122,7 +1122,7 @@ export const SOURCES = {
     label:
       'Longton, Adderley Green and Bucknall Railway (Transfer) Act 1894 (57 & 58 Vict. c. xciii)',
     repository: 'legislation.gov.uk (UK Local Acts)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '57 & 58 Vict. c. xciii (1894)',
     url: 'https://www.legislation.gov.uk/ukla/Vict/57-58/93/contents/enacted',
   },
@@ -1205,7 +1205,7 @@ export const SOURCES = {
     label:
       'TNA RAIL 1057/3039 (1954 Historical Paper by Dr J R Hollick — Turnhurst & Biddulph Valley Line)',
     repository: 'The National Archives, Kew',
-    sourceTier: 'secondary',
+    sourceTier: 'primary',
     archiveRef: 'TNA RAIL 1057/3039 (C2957976)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C2957976',
   },
@@ -1341,7 +1341,7 @@ export const SOURCES = {
     id: 'london_gazette_1862_turnpike',
     label: 'The London Gazette, Issue 22684 p. 5751 (1862 — 1813 Turnpike Act 53 Geo. III c. 135)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 22684, p. 5751',
     url: 'https://www.thegazette.co.uk/London/issue/22684/page/5751',
   },
@@ -1349,7 +1349,7 @@ export const SOURCES = {
     id: 'london_gazette_1864_turnpike',
     label: 'The London Gazette, Issue 22855 p. 2638 (1864 — Hanley & Bucknall Turnpike Order)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 22855, p. 2638',
     url: 'https://www.thegazette.co.uk/London/issue/22855/page/2638',
   },
@@ -1376,7 +1376,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 25042 p. 6225 (29 Nov 1881 — Longton, Adderley Green & Bucknall Railway Bill)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 25042, p. 6225 (29 Nov 1881)',
     url: 'https://www.thegazette.co.uk/London/issue/25042/page/6225',
   },
@@ -1385,7 +1385,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 26671 p. 5638 (15 Oct 1895 — Hanley Ward No. 5 Wellington Ward)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 26671, p. 5638 (15 Oct 1895)',
     url: 'https://www.thegazette.co.uk/London/issue/26671/page/5638',
   },
@@ -1394,7 +1394,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 27251 p. 7916 (1900 — Potteries Tramway Railway No. 4 at Bucknall Bridge)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 27251, p. 7916 (1900)',
     url: 'https://www.thegazette.co.uk/London/issue/27251/page/7916',
   },
@@ -1403,7 +1403,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 28710 p. 2714 (15 Apr 1913 — Consolidated Chapelry of All Saints, Hanley & Berry Hill Colliery Pumping Station along Leek Road)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 28710, p. 2714 (15 Apr 1913)',
     url: 'https://www.thegazette.co.uk/London/issue/28710/page/2714',
     accessNote:
@@ -1414,7 +1414,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Supplement 31840 p. 3853 (1920 — Matron Ellen Payne, Bucknall Gas Depot Ambulance Station)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Supplement 31840, p. 3853 (1920)',
     url: 'https://www.thegazette.co.uk/London/issue/31840/supplement/3853',
   },
@@ -1431,7 +1431,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 33249 p. 1143 (18 Feb 1927 — Thomas Lockett, Blacksmith, 219 Abbey Road)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 33249, p. 1143 (18 Feb 1927)',
     url: 'https://www.thegazette.co.uk/London/issue/33249/page/1143',
   },
@@ -1465,7 +1465,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 46302 p. 6427 (30 May 1974 — Leek Road / Bucknall Road No Waiting Order)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 46302, p. 6427 (30 May 1974)',
     url: 'https://www.thegazette.co.uk/London/issue/46302/page/6427',
   },
@@ -1474,7 +1474,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 52673 p. 14872 (1 Oct 1991 — Trentmill Road / River Trent Footpath Diversion)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 52673, p. 14872 (1 Oct 1991)',
     url: 'https://www.thegazette.co.uk/London/issue/52673/page/14872',
   },
@@ -1507,7 +1507,7 @@ export const SOURCES = {
     id: 'hansard_1956_bucknall_hospital',
     label: 'House of Commons Hansard (25 Jun 1956 — Bucknall Hospital Chronic Sick Beds)',
     repository: 'UK Parliament Hansard',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'HC Deb 25 June 1956 (712087fc-4a87-43c5-9759-ea3a4a3196cb)',
     url: 'https://hansard.parliament.uk/commons/1956-06-25/debates/712087fc-4a87-43c5-9759-ea3a4a3196cb',
   },
@@ -1569,7 +1569,7 @@ export const SOURCES = {
     label:
       'House of Commons Hansard (13 May 1881, vol. 261, cols. 404–405 — Coal Mines Regulation Act: Lilly Dale Colliery)',
     repository: 'UK Parliament Hansard',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef:
       'HC Deb 13 May 1881, vol. 261, cols. 404–405 (db94ca3f-338e-45b8-96a0-38025a3c42c3)',
     url: 'https://api.parliament.uk/historic-hansard/commons/1881/may/13/coal-mines-regulation-act-lilly-dale',
@@ -1599,7 +1599,7 @@ export const SOURCES = {
     label:
       'House of Commons Hansard (20 Jul 2021 — Stoke-Leek Line Reopening Debate, Jo Gideon MP)',
     repository: 'UK Parliament Hansard',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'HC Deb 20 July 2021 (209A8837-8B5D-4FF0-8059-D55CD506246D)',
     url: 'https://hansard.parliament.uk/commons/2021-07-20/debates/209A8837-8B5D-4FF0-8059-D55CD506246D/Stoke-LeekLineReopening',
   },
@@ -1608,7 +1608,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 45767 p. 10466 (1 Sep 1972 — River Trent Realignment, Bucknall to Joiner’s Square)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 45767, p. 10466 (1 Sep 1972)',
     url: 'https://www.thegazette.co.uk/London/issue/45767/page/10466',
   },
@@ -1625,7 +1625,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 24145 p. 5129 (27 Oct 1874 — Hanley & Bucknall Coal Co. Winding-Up)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 24145, p. 5129 (27 Oct 1874)',
     url: 'https://www.thegazette.co.uk/London/issue/24145/page/5129',
   },
@@ -1762,7 +1762,7 @@ export const SOURCES = {
     id: 'london_gazette_1890_price_26090',
     label: 'The London Gazette, Issue 26090 p. 5122 (1890 — Mary Price, Finney Gardens Bankruptcy)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 26090, p. 5122 (1890)',
     url: 'https://www.thegazette.co.uk/London/issue/26090/page/5122',
   },
@@ -1770,7 +1770,7 @@ export const SOURCES = {
     id: 'london_gazette_1891_price_26164',
     label: 'The London Gazette, Issue 26164 p. 2782 (1891 — Mary Price, Finney Gardens Bankruptcy)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 26164, p. 2782 (1891)',
     url: 'https://www.thegazette.co.uk/London/issue/26164/page/2782',
   },
@@ -1778,7 +1778,7 @@ export const SOURCES = {
     id: 'london_gazette_1891_price_26185',
     label: 'The London Gazette, Issue 26185 p. 3928 (1891 — Mary Price, Finney Gardens Bankruptcy)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 26185, p. 3928 (1891)',
     url: 'https://www.thegazette.co.uk/London/issue/26185/page/3928',
   },
@@ -1786,7 +1786,7 @@ export const SOURCES = {
     id: 'london_gazette_1892_price_26277',
     label: 'The London Gazette, Issue 26277 p. 2230 (1892 — Mary Price, Finney Gardens Bankruptcy)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 26277, p. 2230 (1892)',
     url: 'https://www.thegazette.co.uk/London/issue/26277/page/2230',
   },
@@ -1812,7 +1812,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 25259 p. 4033 (14 Aug 1883 — Chancery Creditors Notice, Colliery)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 25259, p. 4033 (14 Aug 1883)',
     url: 'https://www.thegazette.co.uk/London/issue/25259/page/4033',
   },
@@ -1821,7 +1821,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 27779 p. 2375 (28 Mar 1905 — Companies Act Striking-Off, Hanley & Bucknall Coal Co.)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 27779, p. 2375 (28 Mar 1905)',
     url: 'https://www.thegazette.co.uk/London/issue/27779/page/2375',
   },
@@ -1830,7 +1830,7 @@ export const SOURCES = {
     id: 'london_gazette_1983_billings_964',
     label: 'The London Gazette, Issue 49351 p. 6644 (16 May 1983 — May Billings, 964 Leek Road)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 49351, p. 6644, Notice 085 (16 May 1983)',
     url: 'https://www.thegazette.co.uk/London/issue/49351/page/6644',
   },
@@ -1839,7 +1839,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 44926 p. 8996 (29 Aug 1969 — Mary Jane Lawton, 978 Leek Road)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 44926, p. 8996 (29 Aug 1969)',
     url: 'https://www.thegazette.co.uk/London/issue/44926/page/8996',
   },
@@ -1848,7 +1848,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 44280 p. 3677 (31 Mar 1967 — Arthur Bratt Chell, 980 Leek Road)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 44280, p. 3677 (31 Mar 1967)',
     url: 'https://www.thegazette.co.uk/London/issue/44280/page/3677',
   },
@@ -2861,7 +2861,7 @@ export const SOURCES = {
     label:
       'Geograph 3318467 — 1985 view of two unladen Johnson Brothers narrowboats on the Caldon Canal at Milton',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 3318467',
     url: 'https://commons.wikimedia.org/wiki/File:Two_unladen_Johnson_boats_at_Milton_-_geograph.org.uk_-_3318467.jpg',
   },
@@ -3076,7 +3076,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 24617, p. 4889 (27 Aug 1878 — Blakelow Colliery Co. Ltd Winding-Up Petition)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 24617, p. 4889',
     url: 'https://www.thegazette.co.uk/London/issue/24617/page/4889',
   },
@@ -3085,7 +3085,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 24624, p. 5143 (13 Sep 1878 — Blakelow Colliery Co. Ltd Winding-Up Order)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 24624, p. 5143',
     url: 'https://www.thegazette.co.uk/London/issue/24624/page/5143',
   },
@@ -3094,7 +3094,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 27686, p. 3873 (17 Jun 1904 — Blakelow Colliery Co. Ltd Strike-Off Notice)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 27686, p. 3873',
     url: 'https://www.thegazette.co.uk/London/issue/27686/page/3873',
   },
@@ -3103,7 +3103,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 27720, p. 6449 (7 Oct 1904 — Blakelow Colliery Co. Ltd Dissolution)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 27720, p. 6449',
     url: 'https://www.thegazette.co.uk/London/issue/27720/page/6449',
   },
@@ -3112,7 +3112,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 29744, p. 8917 (12 Sep 1916 — Joint Stock Companies Strike-Off Notice)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 29744, p. 8917',
     url: 'https://www.thegazette.co.uk/London/issue/29744/page/8917',
   },
@@ -3144,7 +3144,7 @@ export const SOURCES = {
     id: 'london_gazette_1950_longton_rd_306',
     label: 'London Gazette Issue 39002, p. 4361 (25 Aug 1950 — 306 Longton Road, Bucknall)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 39002, p. 4361',
     url: 'https://www.thegazette.co.uk/London/issue/39002/page/4361',
   },
@@ -3152,7 +3152,7 @@ export const SOURCES = {
     id: 'london_gazette_1951_longton_rd_310',
     label: 'London Gazette Issue 39412, p. 6633 (18 Dec 1951 — 310 Longton Road, Bucknall)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 39412, p. 6633',
     url: 'https://www.thegazette.co.uk/London/issue/39412/page/6633',
   },
@@ -3161,7 +3161,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 40557, p. 4565 (9 Aug 1955 — 409 Dividy Road, Bucknall, dated 24 Jun 1955)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 40557, p. 4565',
     url: 'https://www.thegazette.co.uk/London/issue/40557/page/4565',
   },
@@ -3169,7 +3169,7 @@ export const SOURCES = {
     id: 'london_gazette_1966_gladwyn_st_25',
     label: 'London Gazette Issue 44202, p. 13745 (20 Dec 1966 — 25 Gladwyn Street, Bucknall)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 44202, p. 13745',
     url: 'https://www.thegazette.co.uk/London/issue/44202/page/13745',
   },
@@ -3178,7 +3178,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 50150, p. 8078 (12 Jun 1985 — Stoke-on-Trent Clean Air Act 1956 Smoke Control Order No. 39)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 50150, p. 8078',
     url: 'https://www.thegazette.co.uk/London/issue/50150/page/8078',
   },
@@ -3187,7 +3187,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 50459, p. 3686 (14 Mar 1986 — Stoke-on-Trent Clean Air Act 1956 Smoke Control Order No. 39)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 50459, p. 3686',
     url: 'https://www.thegazette.co.uk/London/issue/50459/page/3686',
   },
@@ -3496,7 +3496,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 20647, p. 3526 (6 Oct 1846 — Mossfields Colliery Company Partnership Dissolution, Longton)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 20647, p. 3526',
     url: 'https://www.thegazette.co.uk/London/issue/20647/page/3526',
   },
@@ -3505,7 +3505,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 21496, p. 3260 (22 Nov 1853 — Biddulph Valley Railway Parliamentary Notice)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 21496, p. 3260',
     url: 'https://www.thegazette.co.uk/London/issue/21496/page/3260',
   },
@@ -3514,7 +3514,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 23500, p. 3003 (25 May 1869 — Bucknall / Adderley Green Railway & Mining Notice)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 23500, p. 3003',
     url: 'https://www.thegazette.co.uk/London/issue/23500/page/3003',
   },
@@ -3523,7 +3523,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 27619, p. 7417 (24 Nov 1903 — North Staffordshire Railway / Biddulph Corridor Notice)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 27619, p. 7417',
     url: 'https://www.thegazette.co.uk/London/issue/27619/page/7417',
   },
@@ -3532,7 +3532,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 38763, p. 5498 (18 Nov 1949 — Post-Nationalisation Colliery Liquidation Notice)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 38763, p. 5498',
     url: 'https://www.thegazette.co.uk/London/issue/38763/page/5498',
   },
@@ -3541,7 +3541,7 @@ export const SOURCES = {
     label:
       'London Gazette Supplement 39928, p. 4200 (31 Jul 1953 — Mossfield / Adderley Green Colliery Notice)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 39928, p. 4200',
     url: 'https://www.thegazette.co.uk/London/issue/39928/supplement/4200',
   },
@@ -3550,7 +3550,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 40662, p. 7239 (23 Dec 1955 — Colliery Winding-Up / Liquidation Notice)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 40662, p. 7239',
     url: 'https://www.thegazette.co.uk/London/issue/40662/page/7239',
   },
@@ -3559,7 +3559,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 44132, p. 10720 (4 Oct 1966 — HM Land Registry Freehold Title Application by Yardheath Developments Ltd, Land Adjoining Mossfield Colliery)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 44132, p. 10720',
     url: 'https://www.thegazette.co.uk/London/issue/44132/page/10720',
   },
@@ -3585,7 +3585,7 @@ export const SOURCES = {
     label:
       'Geograph 1797404 — 20 April 1962 Ben Brooksbank photograph of Biddulph Station remains on the Biddulph Valley Line',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 1797404',
     url: 'https://commons.wikimedia.org/wiki/File:Biddulph_Station_(remains)_-_geograph.org.uk_-_1797404.jpg',
   },
@@ -3602,7 +3602,7 @@ export const SOURCES = {
     label:
       'Geograph 1810541 — 20 April 1962 Ben Brooksbank photograph of Black Bull Station remains on the Biddulph Valley Line',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 1810541',
     url: 'https://commons.wikimedia.org/wiki/File:Black_Bull_Station_(remains)_-_geograph.org.uk_-_1810541.jpg',
   },
@@ -3897,7 +3897,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 20886, p. 3025 (15 Aug 1848 — Freehold in Northwood Citing Joseph Ridgway & School)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 20886, p. 3025',
     url: 'https://www.thegazette.co.uk/London/issue/20886/page/3025',
   },
@@ -3906,7 +3906,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 22022, p. 2476 (17 Jul 1857 — Royal Assent to 20 & 21 Vict. c. 10 Amending Hanley Charter)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 22022, p. 2476',
     url: 'https://www.thegazette.co.uk/London/issue/22022/page/2476',
   },
@@ -3915,7 +3915,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 22069, pp. 4278–4279 (4 Dec 1857 — Order in Council for Borough of Hanley Burial Grounds)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 22069, pp. 4278–4279',
     url: 'https://www.thegazette.co.uk/London/issue/22069/page/4278',
   },
@@ -3924,7 +3924,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 22225, p. 415 (1 Feb 1859 — Borough of Hanley Adoption of Local Government Act 1858)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 22225, p. 415',
     url: 'https://www.thegazette.co.uk/London/issue/22225/page/415',
   },
@@ -4095,7 +4095,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 33100, p. 7320 (6 Nov 1925 — Simeon Gould, Retired Cratemaker, 82 Abbey-road, Hanley, d. 9 Sep 1925)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 33100, p. 7320 (6 Nov 1925)',
     url: 'https://www.thegazette.co.uk/London/issue/33100/page/7320',
   },
@@ -4104,7 +4104,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 26684, p. 6923 (29 Nov 1895 — Potteries Tramway No. 15 along Bucknall-road, Bucknall New-road, and Ivy House-road)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 26684, p. 6923 (29 Nov 1895)',
     url: 'https://www.thegazette.co.uk/London/issue/26684/page/6923',
   },
@@ -4113,7 +4113,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 46161, p. 15324 (28 Dec 1973 — Stoke-on-Trent Draft Traffic Regulation (No. 24 and No. 25) Orders 1973 for Leek Road and Bucknall Road)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 46161, p. 15324 (28 Dec 1973)',
     url: 'https://www.thegazette.co.uk/London/issue/46161/page/15324',
   },
@@ -5667,7 +5667,7 @@ export const SOURCES = {
     id: 'bfa_epw036109',
     label: 'Britain from Above — EPW036109 Hanley toward Bucknall Ridge (July 1931, Aerofilms Ltd)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW036109',
     url: 'https://www.britainfromabove.org.uk/image/epw036109?ref=22474',
   },
@@ -5781,7 +5781,7 @@ export const SOURCES = {
     label:
       'July 1979 Stoniers bus breasting the rise at Ivy House Bridge on the Leek Road corridor (Geograph 7449824) (July 1979, Alan Murray-Rust)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 7449824',
     url: 'https://commons.wikimedia.org/wiki/File:Breasting_the_rise_%E2%80%93_1979_-_geograph.org.uk_-_7449824.jpg',
   },
@@ -6087,7 +6087,7 @@ export const SOURCES = {
     label:
       'Site of Cobridge station on the Potteries Loop Line, August 1983 (Ben Brooksbank, Geograph 3311600) (28 August 1983, Ben Brooksbank)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 3311600',
     url: 'https://commons.wikimedia.org/wiki/File:Cobridge_site_of_station_geograph-3311600-by-Ben-Brooksbank.jpg',
   },
@@ -6123,7 +6123,7 @@ export const SOURCES = {
     label:
       'Ivy House Lift Bridge over the Caldon Canal at Hanley, May 1993 (David Stowell, Geograph 604014) (May 1993, David Stowell)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 604014',
     url: 'https://commons.wikimedia.org/wiki/File:Ivy_House_Lift_Bridge_-_geograph.org.uk_-_604014.jpg',
   },
@@ -7219,7 +7219,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Supplement 35111 p. 1641 (21 Mar 1941 — Thomas Meiklejohn GM & Civil Defence BEM Awards, Stoke-on-Trent)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Supplement Issue 35111, p. 1641 (21 Mar 1941)',
     url: 'https://www.thegazette.co.uk/London/issue/35111/supplement/1641',
   },
@@ -7228,7 +7228,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Supplement 35095 p. 1345 (4 Mar 1941 — John Edgar Stanier GM & Etruria Gas Works Civil Division BEM Awards)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Supplement Issue 35095, p. 1345 (4 Mar 1941)',
     url: 'https://www.thegazette.co.uk/London/issue/35095/supplement/1345',
   },
@@ -7238,7 +7238,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 24036 p. 5083 (18 Nov 1873 — Josiah Hardman & Co., Tar Distillers, Milton Partnership Notice)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 24036, p. 5083 (18 Nov 1873)',
     url: 'https://www.thegazette.co.uk/London/issue/24036/page/5083',
   },
@@ -7247,7 +7247,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 24652 p. 6939 (3 Dec 1878 — Josiah Hardman, Milton Anthracene Patent Petition)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 24652, p. 6939 (3 Dec 1878)',
     url: 'https://www.thegazette.co.uk/London/issue/24652/page/6939',
   },
@@ -7256,7 +7256,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 26845 p. 2270 (23 Apr 1897 — Josiah Hardman Estate Notice, d. 2 Oct 1896)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 26845, p. 2270 (23 Apr 1897)',
     url: 'https://www.thegazette.co.uk/London/issue/26845/page/2270',
   },
@@ -7265,7 +7265,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 32738 p. 6036 (1922 — Josiah Hardman Ltd & Reduced Capital Reduction Notice)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 32738, p. 6036 (1922)',
     url: 'https://www.thegazette.co.uk/London/issue/32738/page/6036',
   },
@@ -7292,7 +7292,7 @@ export const SOURCES = {
     label:
       'House of Commons Hansard (16 Jul 1946, Vol. 425 col. 1032) — 1943 New Haden Colliery Miner Transfers to Berry Hill Colliery',
     repository: 'UK Parliament Hansard',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'HC Deb 16 July 1946, Vol. 425 col. 1032 (d0710460-778b-42a0-8c51-5cfbb3a74894)',
     url: 'https://hansard.parliament.uk/commons/1946-07-16/debates/d0710460-778b-42a0-8c51-5cfbb3a74894',
   },
@@ -7301,7 +7301,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 39592 p. 3710 (8 Jul 1952 — Berry Hill Collieries Ltd Liquidation Notice)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 39592, p. 3710 (8 Jul 1952)',
     url: 'https://www.thegazette.co.uk/London/issue/39592/page/3710',
   },
@@ -7310,7 +7310,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Supplement 40787 p. 3119 (25 May 1956 — Berry Hill Colliery Birthday Honours Citation)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Supplement Issue 40787, p. 3119 (25 May 1956)',
     url: 'https://www.thegazette.co.uk/London/issue/40787/supplement/3119',
   },
@@ -7319,7 +7319,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 43568 p. 1276 (5 Feb 1965 — NCB Area Surveying Office, Berry Hill Notice)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 43568, p. 1276 (5 Feb 1965)',
     url: 'https://www.thegazette.co.uk/London/issue/43568/page/1276',
   },
@@ -7328,7 +7328,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 44961 p. 10754 (24 Oct 1969 — HM Land Registry Notice: Berry Hill Brickworks)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 44961, p. 10754 (24 Oct 1969)',
     url: 'https://www.thegazette.co.uk/London/issue/44961/page/10754',
   },
@@ -7337,7 +7337,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 45024 p. 886 (22 Jan 1970 — HM Land Registry Notice: Berry Hill Brickworks)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 45024, p. 886 (22 Jan 1970)',
     url: 'https://www.thegazette.co.uk/London/issue/45024/page/886',
   },
@@ -7448,7 +7448,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 27186 p. 2639 (24 Apr 1900 — Bullers Ltd Tipton Winding-Up Notice)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 27186, p. 2639 (24 Apr 1900)',
     url: 'https://www.thegazette.co.uk/London/issue/27186/page/2639',
   },
@@ -7457,7 +7457,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 44772 p. 856 (23 Jan 1969 — Leek New Road Traffic Order Naming Entrance to Bullers Ltd, Milton)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 44772, p. 856 (23 Jan 1969)',
     url: 'https://www.thegazette.co.uk/London/issue/44772/page/856',
   },
@@ -7654,7 +7654,7 @@ export const SOURCES = {
     label:
       'House of Commons Hansard (9 Dec 1937 — Coal Bill Debate: £6,500 Coal-Subsidence Costs at Carmountside Senior School)',
     repository: 'UK Parliament Hansard',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'HC Deb 09 December 1937 (58b7f5b0-e418-4db2-a991-5de3d63a3fb8)',
     url: 'https://hansard.parliament.uk/commons/1937-12-09/debates/58b7f5b0-e418-4db2-a991-5de3d63a3fb8/CoalBill',
   },
@@ -7843,7 +7843,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6437845 — Bottle kilns at the former Dresden Mills, Hanley (Colin Park, 13 Sep 1982, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6437845',
     url: 'https://commons.wikimedia.org/wiki/File:Bottle_kilns_at_the_former_Dresden_Mills,_Hanley_-_geograph.org.uk_-_6437845.jpg',
   },
@@ -7852,7 +7852,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 3318415 — Loading Johnson’s pottery, Imperial Works (Christine Johnstone, 1985, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 3318415',
     url: 'https://commons.wikimedia.org/wiki/File:Loading_Johnson%27s_pottery,_Imperial_Works_-_geograph.org.uk_-_3318415.jpg',
   },
@@ -7861,7 +7861,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 3858 — Caldon Canal at Hanley (David Stowell, May 1993, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 3858',
     url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_at_Hanley_-_geograph.org.uk_-_3858.jpg',
   },
@@ -7870,7 +7870,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 4464810 — Etruria Bottom Lock, Caldon Canal (Guy Butler-Madden, Apr 1978, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 4464810',
     url: 'https://commons.wikimedia.org/wiki/File:Etruria_Bottom_Lock,_Caldon_Canal_1978_-_geograph.org.uk_-_4464810.jpg',
   },
@@ -7879,7 +7879,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6996438 — Bottom chamber, Etruria locks, Caldon Canal (Robin Webster, 27 May 1978, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6996438',
     url: 'https://commons.wikimedia.org/wiki/File:Bottom_chamber,_Etruria_locks,_Caldon_Canal,_1978_-_geograph.org.uk_-_6996438.jpg',
   },
@@ -7888,7 +7888,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 2464313 — Locks 1 and 2, Caldon Canal (Robin Webster, 27 May 1978, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 2464313',
     url: 'https://commons.wikimedia.org/wiki/File:Locks_1_and_2,_Caldon_Canal,_1978_-_geograph.org.uk_-_2464313.jpg',
   },
@@ -7897,7 +7897,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 603944 — Bedford Street Staircase, Caldon Canal (David Stowell, Sep 1981, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 603944',
     url: 'https://commons.wikimedia.org/wiki/File:Bedford_Street_Staircase,_Caldon_Canal_-_geograph.org.uk_-_603944.jpg',
   },
@@ -7906,7 +7906,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 637717 — Shirley’s Etruscan bone and stone mill, Etruria (Chris Allen, 6 Jul 1986, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 637717',
     url: 'https://commons.wikimedia.org/wiki/File:Shirley%27s_Etruscan_bone_and_stone_mill,_Etruria_-_geograph.org.uk_-_637717.jpg',
   },
@@ -7915,7 +7915,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons — Etruria canal junction along the Caldon Canal (David Stowell, May 1993, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Commons:Etruria.jpg',
     url: 'https://commons.wikimedia.org/wiki/File:Etruria.jpg',
   },
@@ -7924,7 +7924,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 344857 — Bridgewater Pottery Works, Eastwood, Hanley (Steven Birks, 14 Sep 1999, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 344857',
     url: 'https://commons.wikimedia.org/wiki/File:Bridgewater_Pottery_Works,_Eastwood,_Hanley_-_geograph.org.uk_-_344857.jpg',
   },
@@ -7933,7 +7933,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 344859 — Canal Lock at Etruria (Steven Birks, 14 Sep 1999, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 344859',
     url: 'https://commons.wikimedia.org/wiki/File:Canal_Lock_at_Etruria_-_geograph.org.uk_-_344859.jpg',
   },
@@ -7942,7 +7942,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 7052508 — Bus leaving Hanley Bus Station (Alan Murray-Rust, 31 Aug 1970, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 7052508',
     url: 'https://commons.wikimedia.org/wiki/File:Bus_leaving_Hanley_Bus_Station_%E2%80%93_1970_-_geograph.org.uk_-_7052508.jpg',
   },
@@ -7951,7 +7951,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 344864 — Reclaimed Coal Spoil Heap, Hanley (Steven Birks, 16 Sep 1999, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 344864',
     url: 'https://commons.wikimedia.org/wiki/File:Reclaimed_Coal_Spoil_Heap,_Hanley_-_geograph.org.uk_-_344864.jpg',
   },
@@ -10823,7 +10823,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6250216 — Stoke-on-Trent Gas Works, Etruria - steam engines (25 April 1974, Chris Hodrien, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6250216',
     url: 'https://commons.wikimedia.org/wiki/File:Stoke-on-Trent_Gas_Works,_Etruria_-_steam_engines_-_geograph.org.uk_-_6250216.jpg',
   },
@@ -12027,7 +12027,7 @@ export const SOURCES = {
     label:
       'UK Local Act 10 & 11 Vict. c. cciv (1847) — Staffordshire Potteries Waterworks Act 1847',
     repository: 'legislation.gov.uk (The National Archives)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '10 & 11 Vict. c. cciv (1847)',
     url: 'https://www.legislation.gov.uk/ukla/Vict/10-11/204/contents/enacted',
   },
@@ -12036,7 +12036,7 @@ export const SOURCES = {
     label:
       'UK Local Act 12 & 13 Vict. c. xxxvi (1849) — Staffordshire Potteries Waterworks Extension Act 1849',
     repository: 'legislation.gov.uk (The National Archives)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '12 & 13 Vict. c. xxxvi (1849)',
     url: 'https://www.legislation.gov.uk/ukla/Vict/12-13/36/contents/enacted',
   },
@@ -12045,7 +12045,7 @@ export const SOURCES = {
     label:
       'UK Local Act 16 & 17 Vict. c. cxcviii (1853) — Staffordshire Potteries Waterworks Consolidation and Extension Act 1853',
     repository: 'legislation.gov.uk (The National Archives)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '16 & 17 Vict. c. cxcviii (1853)',
     url: 'https://www.legislation.gov.uk/ukla/Vict/16-17/198/contents/enacted',
   },
@@ -12054,7 +12054,7 @@ export const SOURCES = {
     label:
       'UK Local Act 51 & 52 Vict. c. clvii (1888) — Staffordshire Potteries Waterworks Act 1888',
     repository: 'legislation.gov.uk (The National Archives)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '51 & 52 Vict. c. clvii (1888)',
     url: 'https://www.legislation.gov.uk/ukla/Vict/51-52/157/contents/enacted',
   },
@@ -12062,7 +12062,7 @@ export const SOURCES = {
     id: 'ukla_1912_staffs_potteries_waterworks',
     label: 'UK Local Act 2 & 3 Geo. 5 c. lxxv (1912) — Staffordshire Potteries Waterworks Act 1912',
     repository: 'legislation.gov.uk (The National Archives)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '2 & 3 Geo. 5 c. lxxv (1912)',
     url: 'https://www.legislation.gov.uk/ukla/Geo5/2-3/75/contents/enacted',
   },
@@ -12071,7 +12071,7 @@ export const SOURCES = {
     label:
       'UK Local Act 12 & 13 Geo. 5 c. lxviii (1922) — Staffordshire Potteries Waterworks Act 1922',
     repository: 'legislation.gov.uk (The National Archives)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '12 & 13 Geo. 5 c. lxviii (1922)',
     url: 'https://www.legislation.gov.uk/ukla/Geo5/12-13/68/contents/enacted',
   },
@@ -12080,7 +12080,7 @@ export const SOURCES = {
     label:
       'UK Local Act 14 & 15 Geo. 5 c. lxviii (1924) — Staffordshire Potteries Water Board Act 1924',
     repository: 'legislation.gov.uk (The National Archives)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '14 & 15 Geo. 5 c. lxviii (1924)',
     url: 'https://www.legislation.gov.uk/ukla/Geo5/14-15/68/contents/enacted',
   },
@@ -12089,7 +12089,7 @@ export const SOURCES = {
     label:
       'UK Local Act 18 & 19 Geo. 5 c. lxxv (1928) — Staffordshire Potteries Water Board Act 1928',
     repository: 'legislation.gov.uk (The National Archives)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '18 & 19 Geo. 5 c. lxxv (1928)',
     url: 'https://www.legislation.gov.uk/ukla/Geo5/18-19/75/contents/enacted',
   },
@@ -12143,7 +12143,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 20661, p. 4023 (11 November 1846) — Staffordshire Potteries Waterworks Bill notice (Wall Grange via Abbey Hulton, The Birches, Northwood & Hanley)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 20661, p. 4023 (11 November 1846)',
     url: 'https://www.thegazette.co.uk/London/issue/20661/page/4023',
   },
@@ -12152,7 +12152,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 22448, p. 4257 (16 November 1860) — Staffordshire Potteries Waterworks Extension Bill notice (Ladderedge to Birches Head Reservoir)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 22448, p. 4257 (16 November 1860)',
     url: 'https://www.thegazette.co.uk/London/issue/22448/page/4257',
   },
@@ -12161,7 +12161,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 32882, p. 8098 (23 November 1923) — Staffordshire Potteries Water Board Bill notice (Session 1924)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 32882, p. 8098 (23 November 1923)',
     url: 'https://www.thegazette.co.uk/London/issue/32882/page/8098',
   },
@@ -12170,7 +12170,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 33331, p. 7436 (22 November 1927) — Staffordshire Potteries Water Board Bill notice (Session 1928)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 33331, p. 7436 (22 November 1927)',
     url: 'https://www.thegazette.co.uk/London/issue/33331/page/7436',
   },
@@ -12179,7 +12179,7 @@ export const SOURCES = {
     label:
       'UK Parliament Hansard (HC Deb 14 April 1959) — Staffordshire Potteries Water Board (Cast Iron Pipes)',
     repository: 'UK Parliament (Hansard)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'HC Deb 14 April 1959 (Staffordshire Potteries Water Board)',
     url: 'https://hansard.parliament.uk/commons/1959-04-14/debates/3f6ac318-2943-49c8-89b3-7f196e0b07c2/',
   },
@@ -12188,7 +12188,7 @@ export const SOURCES = {
     label:
       'UK Parliament Hansard (HC Deb 19 June 1960) — Staffordshire Potteries Water Board (Tenders)',
     repository: 'UK Parliament (Hansard)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'HC Deb 19 June 1960 (Staffordshire Potteries Water Board Tenders)',
     url: 'https://hansard.parliament.uk/commons/1960-06-19/debates/a56f183a-e65b-4ae2-b686-c819965adec3/',
   },
@@ -12269,7 +12269,7 @@ export const SOURCES = {
     label:
       'UK Local Act 13 & 14 Geo. 5 c. lxx (1923) — Potteries and North Staffordshire Tramways and Light Railways Act 1923',
     repository: 'legislation.gov.uk (The National Archives)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '13 & 14 Geo. 5 c. lxx (1923)',
     url: 'https://www.legislation.gov.uk/ukla/Geo5/13-14/70/contents/enacted',
   },
@@ -12278,7 +12278,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 25997, p. 6853 (29 November 1889) — Hanley Electric Lighting Provisional Order (naming Bucknall Old-road)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 25997, p. 6853 (29 November 1889)',
     url: 'https://www.thegazette.co.uk/London/issue/25997/page/6853',
   },
@@ -12287,7 +12287,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 27318, p. 3649 (28 May 1901) — Potteries Light Railways (Extensions) Railway No. 8 (Bucknall-road / Bucknall Bridge along Werrington-road to Townsend, 10 yds east of Eaves-lane)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 27318, p. 3649 (28 May 1901)',
     url: 'https://www.thegazette.co.uk/London/issue/27318/page/3649',
   },
@@ -12296,7 +12296,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 28083, p. 8251 (26 November 1907) — Potteries & North Staffordshire Tramways (Amendment) Order (Session 1908)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 28083, p. 8251 (26 November 1907)',
     url: 'https://www.thegazette.co.uk/London/issue/28083/page/8251',
   },
@@ -12305,7 +12305,7 @@ export const SOURCES = {
     label:
       'The London Gazette, Issue 32770, p. 8347 (24 November 1922) — Stoke-on-Trent Corporation Bill (Session 1923, Hanley electricity generating station by Cauldon Branch)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 32770, p. 8347 (24 November 1922)',
     url: 'https://www.thegazette.co.uk/London/issue/32770/page/8347',
   },
@@ -12314,7 +12314,7 @@ export const SOURCES = {
     label:
       'UK Local Act 53 Geo. 3 c. cxxxv (1813) — Road from Shelton to Blakeley Lane Head and from Bucknall to Weston Coyney Act 1813',
     repository: 'legislation.gov.uk (The National Archives)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '53 Geo. 3 c. cxxxv (1813)',
     url: 'https://www.legislation.gov.uk/ukla/Geo3/53/135/contents/enacted',
   },
@@ -12322,7 +12322,7 @@ export const SOURCES = {
     id: 'ukla_1857_newcastle_leek_roads_act',
     label: 'UK Local Act 20 & 21 Vict. c. lv (1857) — Newcastle-under-Lyme and Leek Roads Act 1857',
     repository: 'legislation.gov.uk (The National Archives)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '20 & 21 Vict. c. lv (1857)',
     url: 'https://www.legislation.gov.uk/ukla/Vict/20-21/55/contents/enacted',
   },
@@ -13307,7 +13307,7 @@ export const SOURCES = {
     label:
       'Samuel Lewis (1848), A Topographical Dictionary of England, pp. 424–428 — Bucknall, Staffordshire (British History Online)',
     repository: 'British History Online',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Lewis (1848) pp. 424–428 (BHO topographical-dict/england/pp424-428)',
     url: 'https://www.british-history.ac.uk/topographical-dict/england/pp424-428',
   },
@@ -14827,7 +14827,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EAW036095: Trent Sanitary Works, Joiners Square / Hanley (18 May 1951, SJ889470)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW036095',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW036095',
   },
@@ -14836,7 +14836,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EAW036097: Trent Sanitary Works, Joiners Square / Hanley (18 May 1951, SJ889470)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW036097',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW036097',
   },
@@ -14845,7 +14845,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EAW036098: Trent Sanitary Works, Joiners Square / Hanley (18 May 1951, SJ889470)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW036098',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW036098',
   },
@@ -14854,7 +14854,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EAW036101: Imperial Pottery, Joiners Square / Hanley (18 May 1951, SJ888469)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW036101',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW036101',
   },
@@ -14862,7 +14862,7 @@ export const SOURCES = {
     id: 'bfa_epw028007',
     label: 'Britain from Above (Aerofilms) — EPW028007: Etruria Road, Hanley (July 1929, SJ880476)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW028007',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW028007',
   },
@@ -14870,7 +14870,7 @@ export const SOURCES = {
     id: 'bfa_epw028010',
     label: 'Britain from Above (Aerofilms) — EPW028010: Hanley town centre (July 1929, SJ882475)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW028010',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW028010',
   },
@@ -14878,7 +14878,7 @@ export const SOURCES = {
     id: 'bfa_epw041801',
     label: 'Britain from Above (Aerofilms) — EPW041801: Hanley Park (June 1933, SJ882460)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW041801',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW041801',
   },
@@ -14887,7 +14887,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EPW042666: Westwood and New Mills, Hanley (August 1933, SJ886467)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW042666',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW042666',
   },
@@ -14896,7 +14896,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EPW042667: Central Mill, Hanley (August 1933, SJ887464)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW042667',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW042667',
   },
@@ -14905,7 +14905,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EPW042672: Harrison and Son Phoenix Chemical Works, Hanley (August 1933, SJ886477)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW042672',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW042672',
   },
@@ -14914,7 +14914,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EPW042673: Harrison and Son Phoenix Chemical Works, Hanley (August 1933, SJ886477)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW042673',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW042673',
   },
@@ -14923,7 +14923,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EPW042674: Harrison and Son Phoenix Chemical Works, Hanley (August 1933, SJ886477)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW042674',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW042674',
   },
@@ -14932,7 +14932,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EPW042675: Harrison and Son Phoenix Chemical Works, Hanley (August 1933, SJ886477)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW042675',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW042675',
   },
@@ -14941,7 +14941,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EPW042676: Harrison and Son Phoenix Chemical Works, Hanley (August 1933, SJ886477)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW042676',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW042676',
   },
@@ -14950,7 +14950,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EPW045335: Fairfield, Britannia and Vulcan Potteries, Slippery Lane, Hanley (July 1934, SJ879472)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW045335',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW045335',
   },
@@ -14959,7 +14959,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EPW045337: Fairfield, Britannia and Vulcan Potteries, Slippery Lane, Hanley (July 1934, SJ879472)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW045337',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW045337',
   },
@@ -14968,7 +14968,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EPW045339: Fairfield, Britannia and Vulcan Potteries, Slippery Lane, Hanley (July 1934, SJ878472)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW045339',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW045339',
   },
@@ -14977,7 +14977,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EPW047683: Greyhound Racing Track, Hanley (June 1935, SJ877472)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW047683',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW047683',
   },
@@ -14985,7 +14985,7 @@ export const SOURCES = {
     id: 'bfa_epw053353',
     label: 'Britain from Above (Aerofilms) — EPW053353: Hanley town centre (30 May 1937, SJ883476)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW053353',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW053353',
   },
@@ -14993,7 +14993,7 @@ export const SOURCES = {
     id: 'bfa_epw053354',
     label: 'Britain from Above (Aerofilms) — EPW053354: Hanley town centre (30 May 1937, SJ883477)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW053354',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW053354',
   },
@@ -15002,7 +15002,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EPW058277: Howard Pottery, Caldon Canal and Cauldon Place, Hanley (22 July 1938, SJ879465)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW058277',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW058277',
   },
@@ -15011,7 +15011,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EPW058278: Howard Pottery, Caldon Canal and Cauldon Place, Hanley (22 July 1938, SJ879465)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW058278',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW058278',
   },
@@ -15020,7 +15020,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EPW058280: Howard Pottery, Caldon Canal and Cauldon Place, Hanley (22 July 1938, SJ879465)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW058280',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW058280',
   },
@@ -15029,7 +15029,7 @@ export const SOURCES = {
     label:
       'Britain from Above (Aerofilms) — EPW058282: Howard Pottery, Caldon Canal and Cauldon Place, Hanley (22 July 1938, SJ879465)',
     repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW058282',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW058282',
   },
@@ -15436,7 +15436,7 @@ export const SOURCES = {
     id: 'flickr_14192000016',
     label: 'Flickr Archival Photo — Bucknall New Road, Hanley streetscape (Gene Hunt, 2014)',
     repository: 'Flickr / Openverse',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Flickr 14192000016',
     url: 'https://www.flickr.com/photos/raver_mikey/14192000016/',
   },
@@ -15444,7 +15444,7 @@ export const SOURCES = {
     id: 'flickr_14047240787',
     label: 'Flickr Archival Photo — Bucknall New Road, Hanley corridor view (Gene Hunt, 2014)',
     repository: 'Flickr / Openverse',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Flickr 14047240787',
     url: 'https://www.flickr.com/photos/raver_mikey/14047240787/',
   },
@@ -15452,7 +15452,7 @@ export const SOURCES = {
     id: 'flickr_14226004675',
     label: 'Flickr Archival Photo — Bucknall New Road, Hanley terraced frontage (Gene Hunt, 2014)',
     repository: 'Flickr / Openverse',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Flickr 14226004675',
     url: 'https://www.flickr.com/photos/raver_mikey/14226004675/',
   },
@@ -15460,7 +15460,7 @@ export const SOURCES = {
     id: 'flickr_8102961276',
     label: 'Flickr Archival Photo — Stoke-on-Trent, Bucknall corridor view (Keltek Trust, 2012)',
     repository: 'Flickr / Openverse',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Flickr 8102961276',
     url: 'https://www.flickr.com/photos/keltektrust/8102961276/',
   },
@@ -15728,7 +15728,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — 1961 photograph of Summit Lock (Stoke Top Lock) at Etruria near the Caldon Canal junction (Geograph 1608980)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 1608980',
     url: 'https://commons.wikimedia.org/wiki/File:Summit_Lock%2C_Etruria%2C_alias_Stoke_Top_Lock%2C_1961_-_geograph.org.uk_-_1608980.jpg',
   },
@@ -15737,7 +15737,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — 1965 Ben Brooksbank photograph of Stoke-on-Trent railway station on the North Staffordshire Railway main line (Geograph ',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 2158139',
     url: 'https://commons.wikimedia.org/wiki/File:Stoke-on-Trent_Station_geograph-2158139.jpg',
   },
@@ -15773,7 +15773,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — 1993 photograph of a narrowboat joining the Caldon Canal at Etruria junction (Geograph 603971)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 603971',
     url: 'https://commons.wikimedia.org/wiki/File:Etruria_-_joining_the_Caldon_Canal_-_geograph.org.uk_-_603971.jpg',
   },
@@ -15782,7 +15782,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — 1999 photograph of Hanley Fire Station on Lower Bethesda Street near the Hanley corridor (Geograph 344875)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 344875',
     url: 'https://commons.wikimedia.org/wiki/File:Hanley_Fire_Station_-_geograph.org.uk_-_344875.jpg',
   },
@@ -15791,7 +15791,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — 1999 photograph of The Smithfield public house in Hanley before demolition (Geograph 344869)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 344869',
     url: 'https://commons.wikimedia.org/wiki/File:The_Smithfield_public_house%2C_Hanley_-_geograph.org.uk_-_344869.jpg',
   },
@@ -15809,7 +15809,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Ivy House Road lift bridge (Bridge No. 11) crossing the Caldon Canal in Hanley near Bucknall (Geograph 344576)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 344576',
     url: 'https://commons.wikimedia.org/wiki/File:Ivy_House_Road_lift_bridge%2C_Hanley_-_geograph.org.uk_-_344576.jpg',
   },
@@ -15818,7 +15818,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Historic cast-iron milemarker beside the Caldon Canal at Milton along the Leek Road corridor (Geograph 6077259)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6077259',
     url: 'https://commons.wikimedia.org/wiki/File:Old_milemarker_by_the_Caldon_Canal%2C_Milton_-_geograph.org.uk_-_6077259.jpg',
   },
@@ -15827,7 +15827,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Replica cast-iron milemarker on the Caldon Canal towpath in Stoke-on-Trent (Geograph 6077197)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6077197',
     url: 'https://commons.wikimedia.org/wiki/File:Replica_milemarker_by_the_Caldon_Canal%2C_Stoke-on-Trent_-_geograph.org.uk_-_6077197.jpg',
   },
@@ -15836,7 +15836,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Historic cast-iron milemarker at Etruria Junction marking the start of the Caldon Canal (Geograph 6095581)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6095581',
     url: 'https://commons.wikimedia.org/wiki/File:Old_milemarker_by_the_Caldon_Canal%2C_Etruria_Junction_-_geograph.org.uk_-_6095581.jpg',
   },
@@ -15845,7 +15845,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Cast-iron canal footbridge spanning the Caldon and Trent and Mersey Canal junction at Etruria (Geograph 315835)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 315835',
     url: 'https://commons.wikimedia.org/wiki/File:Canal_Footbridge_in_Etruria_-_geograph.org.uk_-_315835.jpg',
   },
@@ -15854,7 +15854,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Etruria Staircase Lock on the Caldon Canal at Etruria (wider corridor context, Geograph 315836)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 315836',
     url: 'https://commons.wikimedia.org/wiki/File:Etruria_Staircase_Lock_-_geograph.org.uk_-_315836.jpg',
   },
@@ -15863,7 +15863,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Caldon Canal passing Ivy House in Hanley along the approach toward Bucknall (Geograph 343834)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 343834',
     url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_at_Ivy_House_-_geograph.org.uk_-_343834.jpg',
   },
@@ -15872,7 +15872,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Caldon Canal and Birches Head Bridge 14 along the Bucknall and Hanley corridor (Geograph 171370)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 171370',
     url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_at_Birches_Head_-_geograph.org.uk_-_171370.jpg',
   },
@@ -15881,7 +15881,7 @@ export const SOURCES = {
     label:
       "Geograph / Wikimedia Commons — St Mary's Parish Church in Bucknall, the historic Anglican parish church serving Trent Terrace (Geograph 111815)",
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 111815',
     url: 'https://commons.wikimedia.org/wiki/File:St_Mary%27s_church%2C_Bucknall_-_geograph.org.uk_-_111815.jpg',
   },
@@ -15890,7 +15890,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — St Philip and St James Parish Church, Milton, north of Abbey Hulton along the corridor (Geograph 339267)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 339267',
     url: 'https://commons.wikimedia.org/wiki/File:St_Phillip_and_St._James_Church%2C_Milton_-_geograph.org.uk_-_339267.jpg',
   },
@@ -15899,7 +15899,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Historic 1904 Edwardian brick building housing Milton Health Centre on the Leek Road corridor (Geograph 341017)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 341017',
     url: 'https://commons.wikimedia.org/wiki/File:Health_Centre%2C_Milton_-_geograph.org.uk_-_341017.jpg',
   },
@@ -15908,7 +15908,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Preserved pottery bottle kilns in Hanley along the western corridor approach (Geograph 598198)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 598198',
     url: 'https://commons.wikimedia.org/wiki/File:Preserved_Bottle_Kilns%2C_Hanley%2C_Staffordshire_-_geograph.org.uk_-_598198.jpg',
   },
@@ -15917,7 +15917,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Botteslow Road Bridge crossing the Caldon Canal between Hanley and Bucknall (Geograph 6108898)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6108898',
     url: 'https://commons.wikimedia.org/wiki/File:Botteslow_Road_Bridge_near_Hanley%2C_Stoke-on-Trent_-_geograph.org.uk_-_6108898.jpg',
   },
@@ -15926,7 +15926,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Caldon Canal at Planet Lock near Shelton and Hanley Park (Geograph 6110626)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6110626',
     url: 'https://commons.wikimedia.org/wiki/File:Canal_at_Planet_Lock_near_Shelton%2C_Stoke-on-Trent_-_geograph.org.uk_-_6110626.jpg',
   },
@@ -15935,7 +15935,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — River Trent channel immediately downstream of Leek Road bridge beside Trent Terrace, Bucknall (Geograph 1497990)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 1497990',
     url: 'https://commons.wikimedia.org/wiki/File:River_Trent_downstream_of_Leek_Road_-_geograph.org.uk_-_1497990.jpg',
   },
@@ -15944,7 +15944,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Former Potteries Loop Line railway bridge preserved along the greenway corridor (Geograph 6877545)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6877545',
     url: 'https://commons.wikimedia.org/wiki/File:Former_Potteries_Loop_Line_Bridge_-_geograph.org.uk_-_6877545.jpg',
   },
@@ -15953,7 +15953,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons — Site of the former Hanley Railway Station on the Potteries Loop Line in Hanley',
     repository: 'Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'File:DSC08449 (Hanley Railway Station).jpg',
     url: 'https://commons.wikimedia.org/wiki/File:DSC08449_(Hanley_Railway_Station).jpg',
   },
@@ -15962,7 +15962,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Surviving railway signal heritage feature along the dismantled Potteries Loop Line (Geograph 6876733)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6876733',
     url: 'https://commons.wikimedia.org/wiki/File:Railway_Signal%2C_Potteries_Loop_Line_(Dismantled)_-_geograph.org.uk_-_6876733.jpg',
   },
@@ -15971,7 +15971,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Grade II* Registered Hanley Park boathouse beside the boating lake (Geograph 5183328)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 5183328',
     url: 'https://commons.wikimedia.org/wiki/File:Hanley_Park%2C_boathouse_-_geograph.org.uk_-_5183328.jpg',
   },
@@ -15980,7 +15980,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Victorian pavilion in Grade II* Registered Hanley Park (Geograph 5183531)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 5183531',
     url: 'https://commons.wikimedia.org/wiki/File:Hanley_Park%2C_pavilion_-_geograph.org.uk_-_5183531.jpg',
   },
@@ -15989,7 +15989,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Caldon Canal and ornamental footbridge running through Hanley Park (Geograph 5183357)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 5183357',
     url: 'https://commons.wikimedia.org/wiki/File:Hanley_Park%2C_Caldon_Canal_and_footbridge_-_geograph.org.uk_-_5183357.jpg',
   },
@@ -15998,7 +15998,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Pedestrian footbridge crossing the Caldon Canal near Hanley along the corridor (Geograph 6110295)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6110295',
     url: 'https://commons.wikimedia.org/wiki/File:New_footbridge_across_the_Caldon_canal_near_Hanley_-_geograph.org.uk_-_6110295.jpg',
   },
@@ -16007,7 +16007,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Historic road and pedestrian bridge carrying Hanley Park across the Caldon Canal (Geograph 5182575)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 5182575',
     url: 'https://commons.wikimedia.org/wiki/File:Hanley_Park%2C_bridge_over_Caldon_Canal_-_geograph.org.uk_-_5182575.jpg',
   },
@@ -16016,7 +16016,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Canal footbridge leading to the Etruria Industrial Museum at the Caldon Canal junction (Geograph 1576290)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 1576290',
     url: 'https://commons.wikimedia.org/wiki/File:Bridge_over_the_canal_to_the_Etruria_Industrial_Museum_-_geograph.org.uk_-_1576290.jpg',
   },
@@ -16025,7 +16025,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons — Statue of canal engineer James Brindley at Etruria beside the Caldon and Trent and Mersey Canal junction',
     repository: 'Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'File:BrindleyStatue.JPG',
     url: 'https://commons.wikimedia.org/wiki/File:BrindleyStatue.JPG',
   },
@@ -16034,7 +16034,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Caldon Canal Bridge No. 4 in Stoke-on-Trent along the western canal corridor (Geograph 7788193)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 7788193',
     url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_-_Bridge_No._4_-_geograph.org.uk_-_7788193.jpg',
   },
@@ -16043,7 +16043,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Caldon Canal passing Stoke-on-Trent College near Cauldon Place and Hanley Park (Geograph 6385623)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6385623',
     url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_by_Stoke-on-Trent_College_-_geograph.org.uk_-_6385623.jpg',
   },
@@ -16052,7 +16052,7 @@ export const SOURCES = {
     label:
       "Geograph / Wikimedia Commons — Caldon Canal passing Joiner's Square on the approach toward Ivy House and Bucknall (Geograph 6110381)",
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6110381',
     url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_near_Joiner%27s_Square_in_Stoke-on-Trent_-_geograph.org.uk_-_6110381.jpg',
   },
@@ -16061,7 +16061,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons — The Birches Head public house on the ridge overlooking the Caldon Canal and Bucknall corridor',
     repository: 'Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'File:Birches Head pub.jpg',
     url: 'https://commons.wikimedia.org/wiki/File:Birches_Head_pub.jpg',
   },
@@ -16070,7 +16070,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Severn Trent water reservoir on the Birches Head ridge above the Bucknall corridor (Geograph 358730)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 358730',
     url: 'https://commons.wikimedia.org/wiki/File:Severn_Trent_Reservoir_at_Birches_Head-Sneyd_Green_-_geograph.org.uk_-_358730.jpg',
   },
@@ -16079,7 +16079,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Reclaimed colliery-tip lake in Central Forest Park (former Hanley Deep Pit site) near Birches Head (Geograph 6727643)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6727643',
     url: 'https://commons.wikimedia.org/wiki/File:Lake_in_Central_Forest_Park%2C_Hanley_-_geograph.org.uk_-_6727643.jpg',
   },
@@ -16088,7 +16088,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Victorian terraced streetscape on Dean Street in Bucknall near Werrington Road (Geograph 3569231)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 3569231',
     url: 'https://commons.wikimedia.org/wiki/File:Dean_Street%2C_Bucknall_-_geograph.org.uk_-_3569231.jpg',
   },
@@ -16097,7 +16097,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Abbey Hulton Social Club along the Leek Road and Abbey Hulton corridor (Geograph 3568452)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 3568452',
     url: 'https://commons.wikimedia.org/wiki/File:Social_club%2C_Abbey_Hulton_-_geograph.org.uk_-_3568452.jpg',
   },
@@ -16106,7 +16106,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Victorian red-brick terraced housing on Werrington Road in Bucknall close to Trent Terrace (Geograph 4533098)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 4533098',
     url: 'https://commons.wikimedia.org/wiki/File:Terraced_housing_on_Werrington_Road_-_geograph.org.uk_-_4533098.jpg',
   },
@@ -16115,7 +16115,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Trent Country Club near Abbey Hulton and the upper River Trent valley (Geograph 3856071)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 3856071',
     url: 'https://commons.wikimedia.org/wiki/File:Trent_Country_Club%2C_near_Abbey_Hulton_-_geograph.org.uk_-_3856071.jpg',
   },
@@ -16124,7 +16124,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Ordnance Survey triangulation pillar at Townsend overlooking Bucknall and the Trent valley (Geograph 6326959)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6326959',
     url: 'https://commons.wikimedia.org/wiki/File:Trig_Point_at_Townsend_near_Stoke-on-Trent_-_geograph.org.uk_-_6326959.jpg',
   },
@@ -16133,7 +16133,7 @@ export const SOURCES = {
     label:
       'Geograph / Wikimedia Commons — Werrington Road (A52) running east from Bucknall junction near 962 Leek Road (Geograph 4578293)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 4578293',
     url: 'https://commons.wikimedia.org/wiki/File:Werrington_Road_(A52)_-_geograph.org.uk_-_4578293.jpg',
   },
@@ -19557,7 +19557,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 43535 Supplement p. 67 (29 December 1964 — Johnson Brothers (Hanley) Ltd. Royal Warrant)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 43535 Supp p. 67',
     url: 'https://www.thegazette.co.uk/London/issue/43535/supplement/67',
   },
@@ -19566,7 +19566,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 43953 Supplement p. 4720 (15 April 1966 — Johnson Brothers (Hanley) Ltd.)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 43953 Supp p. 4720',
     url: 'https://www.thegazette.co.uk/London/issue/43953/supplement/4720',
   },
@@ -19584,7 +19584,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 19026 p. 444 (1 March 1833 — Charles Sherratt, Metal-House near Bucknall)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 19026 p. 444',
     url: 'https://www.thegazette.co.uk/London/issue/19026/page/444',
   },
@@ -19592,7 +19592,7 @@ export const SOURCES = {
     id: 'gazette_1843_20275_p3510_joseph_beech',
     label: 'London Gazette Issue 20275 p. 3510 (31 October 1843 — Joseph Beech, Bucknall-road)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 20275 p. 3510',
     url: 'https://www.thegazette.co.uk/London/issue/20275/page/3510',
   },
@@ -19601,7 +19601,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 20804 p. 4588 (10 December 1847 — James Holdcroft of Bucknall, boot and shoe maker & licensed retailer of ale, beer and tobacco)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 20804 p. 4588',
     url: 'https://www.thegazette.co.uk/London/issue/20804/page/4588',
   },
@@ -19610,7 +19610,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 22776 p. 4788 (2 October 1863 — Charles Billington, Railway Inn, Bucknall, beer-house keeper and farmer)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 22776 p. 4788',
     url: 'https://www.thegazette.co.uk/London/issue/22776/page/4788',
   },
@@ -19618,7 +19618,7 @@ export const SOURCES = {
     id: 'gazette_1870_23599_p1827_bucknall_foundry',
     label: 'London Gazette Issue 23599 p. 1827 (18 March 1870 — Bucknall Foundry Company)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 23599 p. 1827',
     url: 'https://www.thegazette.co.uk/London/issue/23599/page/1827',
   },
@@ -19627,7 +19627,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 23805 p. 5591 (12 December 1871 — Benjamin Allen, blacksmith and beerseller at Bucknall)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 23805 p. 5591',
     url: 'https://www.thegazette.co.uk/London/issue/23805/page/5591',
   },
@@ -19636,7 +19636,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 24837 p. 2703 (23 April 1880 — Thomas Austin, Bucknall New-road, Hanley, blacksmith and wheelwright)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 24837 p. 2703',
     url: 'https://www.thegazette.co.uk/London/issue/24837/page/2703',
   },
@@ -19645,7 +19645,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 24975 p. 2656 (20 May 1881 — Jacob Heath, Bucknall New-road, Hanley)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 24975 p. 2656',
     url: 'https://www.thegazette.co.uk/London/issue/24975/page/2656',
   },
@@ -19654,7 +19654,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 45827 p. 13460 (14 November 1972 — Bucknall New Road / Ivy House Road / Bucknall Old Road Traffic Regulation Order)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 45827 p. 13460',
     url: 'https://www.thegazette.co.uk/London/issue/45827/page/13460',
   },
@@ -19663,7 +19663,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 46634 p. 9111 (17 July 1975 — City of Stoke-on-Trent Traffic Regulation (No. 12) Order 1975: Bucknall village streets)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 46634 p. 9111',
     url: 'https://www.thegazette.co.uk/London/issue/46634/page/9111',
   },
@@ -19672,7 +19672,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 47795 p. 3582 (16 March 1979 — Bucknall New Road Traffic Regulation Order)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 47795 p. 3582',
     url: 'https://www.thegazette.co.uk/London/issue/47795/page/3582',
   },
@@ -19868,7 +19868,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 24377 p. 5776 (31 October 1876 — Norton-in-the-Moors School Board bye-laws)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 24377 p. 5776',
     url: 'https://www.thegazette.co.uk/London/issue/24377/page/5776',
   },
@@ -19877,7 +19877,7 @@ export const SOURCES = {
     label:
       'London Gazette Issue 32280 p. 2657 (5 April 1921 — Order in Council transferring patronage of St Philip & St James, Milton from Baron Norton)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'London Gazette Issue 32280 p. 2657',
     url: 'https://www.thegazette.co.uk/London/issue/32280/page/2657',
   },
