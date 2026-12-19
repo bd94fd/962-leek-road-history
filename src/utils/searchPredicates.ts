@@ -24,8 +24,41 @@ import type {
 
 export type StoryAdventureMetadata = Pick<WalkingAdventure, 'title' | 'subtitle' | 'description'>;
 
+export interface GallerySearchableItem {
+  caption: string;
+  alt: string;
+  category: string;
+  source: string;
+  date: string;
+  creator?: string;
+  license: string;
+  archiveRef?: string;
+  file: string;
+}
+
+/**
+ * Shared pure, dependency-free text folding for archive search and per-tab filters:
+ * - Decomposes Unicode (NFD) and strips combining diacritical marks (U+0300–U+036F)
+ * - Folds Unicode dashes (U+2010–U+2015, U+2212) to ASCII `-`
+ * - Folds curly apostrophes (U+2018, U+2019, U+02BC, U+2032) to ASCII `'`
+ * - Folds curly double quotes (U+201C, U+201D) to ASCII `"`
+ * - Lowercases, maps standalone whitespace-bounded `&` to `and`, and trims/collapses whitespace
+ */
+export function normalizeSearchText(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u2010-\u2015\u2212]/g, '-')
+    .replace(/[\u2018\u2019\u02bc\u2032]/g, "'")
+    .replace(/[\u201c\u201d]/g, '"')
+    .toLowerCase()
+    .replace(/(^|\s)&(?=\s|$)/g, '$1and')
+    .trim()
+    .replace(/\s+/g, ' ');
+}
+
 export function normalizeQuery(query: string): string {
-  return query.trim().toLowerCase();
+  return normalizeSearchText(query);
 }
 
 export function tokenizeQuery(normalizedQuery: string): string[] {
@@ -132,7 +165,7 @@ export function matchesPreNormalizedTokens(
 export function matchesQueryText(text: string, normalizedQuery: string): boolean {
   const tokens = tokenizeQuery(normalizedQuery);
   if (tokens.length === 0) return true;
-  return matchesPreNormalizedTokens(text.toLowerCase(), tokens);
+  return matchesPreNormalizedTokens(normalizeSearchText(text), tokens);
 }
 
 export function matchesTimelineQuery(ev: TimelineEvent, normalizedQuery: string): boolean {
@@ -205,12 +238,21 @@ export function matchesStatutoryHeritageQuery(
   );
 }
 
-export function matchesGalleryQuery(item: GalleryItem, normalizedQuery: string): boolean {
+export function getGallerySearchText(
+  item: GallerySearchableItem,
+  linkedLandmarkTitles?: string
+): string {
+  const base = `${item.caption} ${item.alt} ${item.category} ${item.source} ${item.date} ${item.creator ?? ''} ${item.license} ${item.archiveRef ?? ''} ${item.file}`;
+  return linkedLandmarkTitles ? `${base} ${linkedLandmarkTitles}` : base;
+}
+
+export function matchesGalleryQuery(
+  item: GalleryItem,
+  normalizedQuery: string,
+  linkedLandmarkTitles?: string
+): boolean {
   if (!normalizedQuery) return true;
-  return matchesQueryText(
-    `${item.caption} ${item.alt} ${item.category} ${item.source} ${item.date} ${item.creator ?? ''} ${item.license} ${item.archiveRef ?? ''} ${item.file}`,
-    normalizedQuery
-  );
+  return matchesQueryText(getGallerySearchText(item, linkedLandmarkTitles), normalizedQuery);
 }
 
 export function matchesLandmarkQuery(landmark: MapLandmark, normalizedQuery: string): boolean {

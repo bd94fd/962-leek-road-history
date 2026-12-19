@@ -35,6 +35,7 @@ interface ExploreTabProps {
   onOpenStory: (storyId: string, storyIds: readonly string[]) => void;
   initialQuery?: string | null;
   onQueryChange?: (query: string) => void;
+  focusedItemId?: string | null;
   focusRequestNonce?: number;
   initialAdventureId?: WalkingAdventureId | null;
   selectedAdventureId?: WalkingAdventureId | null;
@@ -59,6 +60,7 @@ export default function ExploreTab({
   onOpenStory,
   initialQuery = null,
   onQueryChange,
+  focusedItemId = null,
   focusRequestNonce = 0,
   initialAdventureId = null,
   selectedAdventureId: controlledAdventureId,
@@ -99,6 +101,25 @@ export default function ExploreTab({
   const [undoSnapshot, setUndoSnapshot] = useState<string[] | null>(null);
   const [belowFoldRetryTick, setBelowFoldRetryTick] = useState(0);
   const undoTimerRef = useRef<number | null>(null);
+  const passportHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const lastFocusedPassportKeyRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (focusedItemId !== 'family-stamp-book-heading') {
+      lastFocusedPassportKeyRef.current = null;
+      return;
+    }
+    const focusKey = `${focusedItemId}:${focusRequestNonce}`;
+    if (lastFocusedPassportKeyRef.current === focusKey) return;
+    lastFocusedPassportKeyRef.current = focusKey;
+    const heading = passportHeadingRef.current;
+    if (!heading) return;
+    heading.scrollIntoView?.({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'center',
+    });
+    heading.focus?.({ preventScroll: true });
+  }, [focusedItemId, focusRequestNonce]);
 
   useEffect(() => {
     return () => {
@@ -304,8 +325,10 @@ export default function ExploreTab({
             <div className="min-w-0 space-y-1">
               <span className="block text-micro-label text-potteries-brick">Explorer Passport</span>
               <h2
+                ref={passportHeadingRef}
                 id="family-stamp-book-heading"
-                className="text-xl sm:text-2xl font-semibold text-ink-primary leading-tight"
+                tabIndex={-1}
+                className="text-xl sm:text-2xl font-semibold text-ink-primary leading-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-potteries-brick focus-visible:ring-offset-2 rounded"
               >
                 Family Walk Stamp Book
               </h2>

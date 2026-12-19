@@ -1,3 +1,4 @@
+import audioManifest from '../data/audioManifest.json';
 import {
   CHECKLIST,
   EXCLUDED_HOMONYMS,
@@ -7,7 +8,6 @@ import {
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { deriveArchiveSlots } from '../data/deriveHistory';
 import imageManifest from '../data/imageManifest.json';
-import { LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
 import {
   ENRICHED_LOCAL_STORIES,
   type EnrichedLocalStory,
@@ -39,7 +39,7 @@ import type {
   TerraceSale,
 } from '../data/types';
 import { WALKTHROUGHS } from '../data/walkthroughs';
-import { LANDMARKS_BY_GALLERY_FILE } from './galleryFilters';
+import { LANDMARK_TITLES_BY_GALLERY_FILE } from './galleryFilters';
 import type { HashHistoricLayerId, HashMapLayerId, HashWmsId, TabId } from './hashState';
 import {
   getChecklistRecordId,
@@ -63,6 +63,7 @@ import {
 } from './recordIds';
 import {
   getExcludedHomonymSearchText,
+  getGallerySearchText,
   getGeologyWmsSearchText,
   getHistoricAerialViewSearchText,
   getHistoricOverlaySearchText,
@@ -71,6 +72,7 @@ import {
   matchesPreNormalizedTokens,
   matchesTokenInHaystack,
   normalizeQuery,
+  normalizeSearchText,
   type StoryAdventureMetadata,
   TERRACE_CENTRAL_PASSAGE_SEARCH_TEXT,
   tokenizeQuery,
@@ -147,12 +149,55 @@ const ADVENTURE_BY_ID = new Map<WalkingAdventureId, WalkingAdventure>(
   WALKING_ADVENTURES.map((adventure) => [adventure.id, adventure])
 );
 
+const AUDIO_TRACKS: Readonly<
+  Record<
+    string,
+    {
+      male?: { durationSec?: number };
+      female?: { durationSec?: number };
+    }
+  >
+> = audioManifest.tracks;
+
+const AUDIO_VOICE_LABELS = Object.values(audioManifest.voices)
+  .map((voice) => voice.label)
+  .join(' ');
+
+const AUDIO_NARRATION_KEYWORDS = `audio narration audio tour spoken ${AUDIO_VOICE_LABELS}`;
+
+function formatAudioDurationLabel(durationSec?: number): string {
+  if (!durationSec || !Number.isFinite(durationSec) || durationSec <= 0) return '';
+  const totalSec = Math.round(durationSec);
+  const mins = Math.floor(totalSec / 60);
+  const secs = totalSec % 60;
+  return mins > 0 ? `${mins}m ${String(secs).padStart(2, '0')}s` : `${secs}s`;
+}
+
+function getAudioTrackMetadata(trackKey: string): {
+  hasAudio: boolean;
+  durationLabel: string;
+  searchExtra: string;
+} {
+  const track = AUDIO_TRACKS[trackKey];
+  if (!track) {
+    return { hasAudio: false, durationLabel: '', searchExtra: '' };
+  }
+  const durationLabel = formatAudioDurationLabel(
+    track.male?.durationSec ?? track.female?.durationSec
+  );
+  return {
+    hasAudio: true,
+    durationLabel,
+    searchExtra: `${AUDIO_NARRATION_KEYWORDS} ${durationLabel}`,
+  };
+}
+
 function createIndexedEntry(hit: ArchiveSearchHit, haystack: string): IndexedSearchEntry {
   return {
     hit,
-    haystackLower: haystack.toLowerCase(),
-    titleLower: hit.title.toLowerCase(),
-    subtitleLower: hit.subtitle.toLowerCase(),
+    haystackLower: normalizeSearchText(haystack),
+    titleLower: normalizeSearchText(hit.title),
+    subtitleLower: normalizeSearchText(hit.subtitle),
   };
 }
 
@@ -182,16 +227,20 @@ function buildSearchIndex(): IndexedProvider[] {
       overflowMode: 'section-filter',
       entries: ENRICHED_LOCAL_STORIES.map((story) => {
         const adventure = ADVENTURE_BY_ID.get(story.adventureId);
+        const audioMeta = getAudioTrackMetadata(`story:${story.id}`);
+        const audioSubtitle = audioMeta.hasAudio
+          ? ` · Audio${audioMeta.durationLabel ? ` (${audioMeta.durationLabel})` : ''}`
+          : '';
         return createIndexedEntry(
           {
             id: getStoryRecordId(story.id),
             section: 'Explore · Stories',
             tab: 'explore',
             title: story.title,
-            subtitle: `${story.era} · ${story.landmark.shortTitle}`,
+            subtitle: `${story.era} · ${story.landmark.shortTitle}${audioSubtitle}`,
             story,
           },
-          `${story.title} ${story.era} ${story.hook} ${story.paragraphs.join(' ')} ${story.spotToday} ${story.didYouKnow} ${story.landmark.title} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''}`
+          `${story.title} ${story.era} ${story.hook} ${story.paragraphs.join(' ')} ${story.spotToday} ${story.didYouKnow} ${story.landmark.title} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''} ${audioMeta.searchExtra}`
         );
       }),
     },
@@ -200,23 +249,40 @@ function buildSearchIndex(): IndexedProvider[] {
       section: 'Explore · Walking Trails',
       tab: 'explore',
       overflowMode: 'section-filter',
-      entries: WALKTHROUGHS.filter((wt) => wt.kind === 'walking-trail' && wt.adventureId).map(
-        (wt) => {
+      entries: [
+        ...WALKTHROUGHS.filter((wt) => wt.kind === 'walking-trail' && wt.adventureId).map((wt) => {
           const adventure = wt.adventureId ? ADVENTURE_BY_ID.get(wt.adventureId) : undefined;
           const stopTitles = wt.stops.map((s) => `${s.title} ${s.shortTitle}`).join(' ');
+          const narratedStopCount = ENRICHED_LOCAL_STORIES.filter(
+            (story) =>
+              story.adventureId === wt.adventureId && Boolean(AUDIO_TRACKS[`story:${story.id}`])
+          ).length;
+          const audioSubtitle = narratedStopCount > 0 ? ' · Audio narration' : '';
+          const audioExtra = narratedStopCount > 0 ? AUDIO_NARRATION_KEYWORDS : '';
           return createIndexedEntry(
             {
               id: `trail-${wt.id}`,
               section: 'Explore · Walking Trails',
               tab: 'explore',
               title: wt.title,
-              subtitle: `${wt.subtitle}${wt.durationLabel ? ` · ${wt.durationLabel}` : ''} · ${wt.stops.length} stops`,
+              subtitle: `${wt.subtitle}${wt.durationLabel ? ` · ${wt.durationLabel}` : ''} · ${wt.stops.length} stops${audioSubtitle}`,
               adventureId: wt.adventureId,
             },
-            `${wt.title} ${wt.subtitle} ${adventure?.description ?? ''} ${wt.durationLabel ?? ''} ${stopTitles} walkthrough trail`
+            `${wt.title} ${wt.subtitle} ${adventure?.description ?? ''} ${wt.durationLabel ?? ''} ${stopTitles} walkthrough trail ${audioExtra}`
           );
-        }
-      ),
+        }),
+        createIndexedEntry(
+          {
+            id: 'family-stamp-book-heading',
+            focusTargetId: 'family-stamp-book-heading',
+            section: 'Explore · Walking Trails',
+            tab: 'explore',
+            title: 'Explorer Passport — Family Walk Stamp Book',
+            subtitle: 'Track spotted clues across walking adventures and guided map tours',
+          },
+          'Explorer Passport Family Walk Stamp Book passport stamp book clues spotted walking adventures guided map tours'
+        ),
+      ],
     },
     {
       id: 'overview',
@@ -422,10 +488,7 @@ function buildSearchIndex(): IndexedProvider[] {
       tab: 'gallery',
       overflowMode: 'section-filter',
       entries: (imageManifest as ManifestSearchItem[]).map((item) => {
-        const linkedLandmarkTitles = (LANDMARKS_BY_GALLERY_FILE.get(item.file) ?? [])
-          .map((id) => LANDMARK_INDEX_BY_ID.get(id)?.shortTitle ?? '')
-          .filter(Boolean)
-          .join(' ');
+        const linkedLandmarkTitles = LANDMARK_TITLES_BY_GALLERY_FILE.get(item.file);
         return createIndexedEntry(
           {
             id: `gallery-${item.file}`,
@@ -435,7 +498,7 @@ function buildSearchIndex(): IndexedProvider[] {
             subtitle: `${item.category} · ${item.date}`,
             galleryFile: item.file,
           },
-          `${item.caption} ${item.alt} ${item.category} ${item.source} ${item.date} ${item.creator ?? ''} ${item.license} ${item.archiveRef ?? ''} ${item.file} ${linkedLandmarkTitles}`
+          getGallerySearchText(item, linkedLandmarkTitles)
         );
       }),
     },
@@ -560,36 +623,48 @@ function buildSearchIndex(): IndexedProvider[] {
       tab: 'map',
       overflowMode: 'inline-expand',
       entries: [
-        ...WALKTHROUGHS.filter((wt) => wt.kind === 'guided-tour' && wt.guidedTourId).map((wt) =>
-          createIndexedEntry(
+        ...WALKTHROUGHS.filter((wt) => wt.kind === 'guided-tour' && wt.guidedTourId).map((wt) => {
+          const matchedTour = GUIDED_TOURS.find((tour) => tour.id === wt.guidedTourId);
+          const hasAudioStops = Boolean(
+            matchedTour?.stops.some((stop) =>
+              Boolean(AUDIO_TRACKS[`guided:${matchedTour.id}:${stop.id}`])
+            )
+          );
+          const audioSubtitle = hasAudioStops ? ' · Audio narration' : '';
+          const audioExtra = hasAudioStops ? AUDIO_NARRATION_KEYWORDS : '';
+          return createIndexedEntry(
             {
               id: `walkthrough-${wt.id}`,
               section: 'Map · Guided Tours',
               tab: 'map',
               title: wt.title,
-              subtitle: `Guided Tour · ${wt.stops.length} stops · ${wt.subtitle}`,
+              subtitle: `Guided Tour · ${wt.stops.length} stops${audioSubtitle} · ${wt.subtitle}`,
               tourId: wt.guidedTourId,
               tourStep: 1,
             },
-            `${wt.title} ${wt.shortTitle} ${wt.subtitle} guided tour walkthrough`
-          )
-        ),
+            `${wt.title} ${wt.shortTitle} ${wt.subtitle} guided tour walkthrough ${audioExtra}`
+          );
+        }),
         ...GUIDED_TOURS.flatMap((tour) => {
           const tourPrefix = `${tour.title} ${tour.shortTitle} ${tour.subtitle}`;
-          return tour.stops.map((stop) =>
-            createIndexedEntry(
+          return tour.stops.map((stop) => {
+            const audioMeta = getAudioTrackMetadata(`guided:${tour.id}:${stop.id}`);
+            const audioSubtitle = audioMeta.hasAudio
+              ? ` · Audio${audioMeta.durationLabel ? ` (${audioMeta.durationLabel})` : ''}`
+              : '';
+            return createIndexedEntry(
               {
                 id: `tour-${tour.id}-${stop.id}`,
                 section: 'Map · Guided Tours',
                 tab: 'map',
                 title: `${tour.shortTitle} · Stop ${stop.stepNumber}: ${stop.title}`,
-                subtitle: `${stop.era} · ${stop.layerNote}`,
+                subtitle: `${stop.era}${audioSubtitle} · ${stop.layerNote}`,
                 tourId: tour.id,
                 tourStep: stop.stepNumber,
               },
-              `${tourPrefix} ${stop.era} ${stop.title} ${stop.shortTitle} ${stop.narrative} ${stop.layerNote}`
-            )
-          );
+              `${tourPrefix} ${stop.era} ${stop.title} ${stop.shortTitle} ${stop.narrative} ${stop.layerNote} ${audioMeta.searchExtra}`
+            );
+          });
         }),
       ],
     },
@@ -801,7 +876,10 @@ function scoreEntryMatch(
 
   // Primary-entity bonuses so exact house numbers, postcodes, and resident names outrank mentions
   if (providerId === 'residents') {
-    const namePart = title.includes('— ') ? title.slice(title.indexOf('— ') + 2) : title;
+    const rawTitle = entry.hit.title;
+    const namePart = rawTitle.includes('— ')
+      ? normalizeSearchText(rawTitle.slice(rawTitle.indexOf('— ') + 2))
+      : title;
     if (
       hasWholeWordOccurrence(namePart, phrase) ||
       tokens.some((t) => hasWholeWordOccurrence(namePart, t))

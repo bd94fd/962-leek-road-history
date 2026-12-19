@@ -11,6 +11,7 @@ import {
   WALKING_ADVENTURE_IDS,
   WMS_LAYER_IDS,
 } from '../data/mapRegistry';
+import type { CorridorLocality, SecondarySourceCategory } from '../data/secondaryLeadsData';
 import { type GalleryCategory, TIMELINE_ERAS, type TimelineEvent } from '../data/types';
 
 export type PrimaryNavId = 'explore' | 'map' | 'gallery' | 'timeline' | 'house';
@@ -50,7 +51,10 @@ export type HashGalleryEra =
 export type HashEra = HashTimelineEra | HashGalleryEra;
 export type HashSourceTier = 'all' | 'primary' | 'official' | 'secondary';
 export type HashChecklistStatus = 'all' | 'remaining' | 'completed';
-export type HashChecklistQueue = 'all' | 'leads' | 'followups' | 'homonyms' | 'secondary';
+export type HashChecklistQueue =
+  'all' | 'leads' | 'leads-and-followups' | 'followups' | 'homonyms' | 'secondary';
+export type HashChecklistLocality = CorridorLocality;
+export type HashChecklistCategory = SecondarySourceCategory;
 export type HashResidentEra = 'all' | 'pre-1950s' | 'post-1950s';
 export type HashPriceSort = 'house' | 'area' | 'earliest' | 'latest' | 'latestDate' | 'pricePerSqm';
 export type HashSortDir = 'asc' | 'desc';
@@ -126,9 +130,28 @@ const VALID_CHECKLIST_STATUSES: readonly HashChecklistStatus[] = ['all', 'remain
 const VALID_CHECKLIST_QUEUES: readonly HashChecklistQueue[] = [
   'all',
   'leads',
+  'leads-and-followups',
   'followups',
   'homonyms',
   'secondary',
+];
+const VALID_CHECKLIST_LOCALITIES: readonly HashChecklistLocality[] = [
+  '962 Leek Road',
+  'Trent Terrace',
+  'Milton',
+  'Abbey Hulton',
+  'Bucknall',
+  'Birches Head',
+  'Carmountside',
+  'Foxley',
+  'Caldon Canal',
+];
+const VALID_CHECKLIST_CATEGORIES: readonly HashChecklistCategory[] = [
+  'local_blog',
+  'heritage_site',
+  'parish_page',
+  'society_page',
+  'regional_article',
 ];
 const VALID_RESIDENT_ERAS: readonly HashResidentEra[] = ['all', 'pre-1950s', 'post-1950s'];
 const VALID_PRICE_SORTS: readonly HashPriceSort[] = [
@@ -313,6 +336,8 @@ export interface ArchiveUrlState {
   checklistQueue?: HashChecklistQueue;
   checklistParish?: string | null;
   checklistRepo?: string | null;
+  checklistLocality?: HashChecklistLocality | null;
+  checklistCategory?: HashChecklistCategory | null;
   residentEra?: HashResidentEra;
   priceSort?: HashPriceSort;
   priceDir?: HashSortDir;
@@ -706,6 +731,8 @@ export function parseHashStateWithDiagnostics(
   const rawStatus = params.get('status')?.trim() ?? null;
   const rawQueue = params.get('queue')?.trim() ?? null;
   const rawParish = params.get('parish')?.trim() ?? null;
+  const rawLocality = params.get('locality')?.trim() ?? null;
+  const rawLeadCat = params.get('leadCat')?.trim() ?? null;
   const rawDir = params.get('dir')?.trim() ?? null;
 
   if (rawTab !== null && rawTab.trim() !== '' && !isValidTab(rawTab)) {
@@ -931,6 +958,12 @@ export function parseHashStateWithDiagnostics(
     if (rawRepo && rawRepo !== 'all') {
       state.checklistRepo = rawRepo;
     }
+    if (rawLocality && (VALID_CHECKLIST_LOCALITIES as readonly string[]).includes(rawLocality)) {
+      state.checklistLocality = rawLocality as HashChecklistLocality;
+    }
+    if (rawLeadCat && (VALID_CHECKLIST_CATEGORIES as readonly string[]).includes(rawLeadCat)) {
+      state.checklistCategory = rawLeadCat as HashChecklistCategory;
+    }
   }
   if (tab === 'prices') {
     if (
@@ -1108,6 +1141,18 @@ export function buildHashState(state: ArchiveUrlState): string {
     state.checklistRepo.trim().length > 0 &&
     state.checklistRepo.trim() !== 'all'
       ? state.checklistRepo.trim()
+      : null;
+  const checklistLocality =
+    state.tab === 'checklist' &&
+    state.checklistLocality &&
+    (VALID_CHECKLIST_LOCALITIES as readonly string[]).includes(state.checklistLocality)
+      ? state.checklistLocality
+      : null;
+  const checklistCategory =
+    state.tab === 'checklist' &&
+    state.checklistCategory &&
+    (VALID_CHECKLIST_CATEGORIES as readonly string[]).includes(state.checklistCategory)
+      ? state.checklistCategory
       : null;
   const residentEra =
     state.tab === 'residents' &&
@@ -1291,6 +1336,12 @@ export function buildHashState(state: ArchiveUrlState): string {
   }
   if (checklistRepo) {
     params.set('repo', checklistRepo);
+  }
+  if (checklistLocality) {
+    params.set('locality', checklistLocality);
+  }
+  if (checklistCategory) {
+    params.set('leadCat', checklistCategory);
   }
   if (priceSort) {
     params.set('sort', priceSort);

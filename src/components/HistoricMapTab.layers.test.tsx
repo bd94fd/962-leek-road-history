@@ -95,6 +95,61 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     expect(onMapStateChange).not.toHaveBeenCalled();
   });
 
+  it('switches guided tours from a coordinate-less deep link and reverts on Browser Back without echoing', async () => {
+    const user = userEvent.setup();
+    const onMapStateChange = vi.fn();
+    const { rerender } = render(
+      <HistoricMapTab
+        onSelectImage={vi.fn()}
+        initialMapParams={{ tour: 'chronological-era', tourStep: 2 }}
+        onMapStateChange={onMapStateChange}
+      />
+    );
+
+    const tourSelect = screen.getByLabelText('Select guided tour') as HTMLSelectElement;
+    expect(tourSelect.value).toBe('chronological-era');
+    onMapStateChange.mockClear();
+
+    await user.selectOptions(tourSelect, 'industrial-mining-railway');
+
+    expect(tourSelect.value).toBe('industrial-mining-railway');
+    expect(onMapStateChange).toHaveBeenCalled();
+    const lastCall = onMapStateChange.mock.calls.at(-1);
+    expect(lastCall?.[0]).toMatchObject({
+      tour: 'industrial-mining-railway',
+      tourStep: 1,
+    });
+    expect(lastCall?.[1]).toBe(false);
+
+    // Simulate App.tsx syncing the emitted mapParams back via URL hash state
+    const emittedParams = lastCall?.[0];
+    onMapStateChange.mockClear();
+    rerender(
+      <HistoricMapTab
+        onSelectImage={vi.fn()}
+        initialMapParams={emittedParams}
+        onMapStateChange={onMapStateChange}
+      />
+    );
+    expect(tourSelect.value).toBe('industrial-mining-railway');
+    expect(onMapStateChange).not.toHaveBeenCalled();
+
+    // Simulate Browser Back restoring the previous coordinate-less initialMapParams
+    rerender(
+      <HistoricMapTab
+        onSelectImage={vi.fn()}
+        initialMapParams={{ tour: 'chronological-era', tourStep: 2 }}
+        onMapStateChange={onMapStateChange}
+      />
+    );
+
+    expect(tourSelect.value).toBe('chronological-era');
+    const tourRegion = screen.getByRole('complementary', { name: 'Guided Era Tour' });
+    const step2Btn = within(tourRegion).getByRole('button', { name: /^2\./ });
+    expect(step2Btn.getAttribute('aria-current')).toBe('step');
+    expect(onMapStateChange).not.toHaveBeenCalled();
+  });
+
   it('closes floating Layers & Filters popover on Escape returning focus to trigger, exposes More menu, mounts 4-sheet OS 6-inch local plates, local-only 1902 Hospital plan, and 1931–1937 aerial camera pins', async () => {
     const user = userEvent.setup();
     const onSelectImage = vi.fn();

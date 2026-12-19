@@ -1663,6 +1663,28 @@ export const SOURCES = {
     archiveRef: 'NHLE 1245925 (Grade II)',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1245925',
   },
+  he_listed_1204508: {
+    id: 'he_listed_1204508',
+    label:
+      'Historic England Grade II Listed Building 1204508 — Ash Hall, Werrington (listed 3 January 1967, NGR SJ 92882 47315, circa 1841 for local potter Job Meigh)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1204508 (Grade II, Werrington, Staffordshire Moorlands)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1204508',
+    accessNote:
+      'Official National Heritage List for England Grade II listing (listed 3 January 1967; NGR SJ 92882 47315; civil parish of Werrington, Staffordshire Moorlands), dating Ash Hall to circa 1841 for local potter Job Meigh (Staffordshire Past Track 13137 gives 1837).',
+  },
+  he_listed_1038007: {
+    id: 'he_listed_1038007',
+    label:
+      'Historic England Grade II Listed Building 1038007 — Lodge to Ash Hall, Werrington (listed 8 August 1986, NGR SJ 92985 47162, circa 1841)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038007 (Grade II, Werrington, Staffordshire Moorlands)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038007',
+    accessNote:
+      'Official National Heritage List for England Grade II listing (listed 8 August 1986; NGR SJ 92985 47162; civil parish of Werrington, Staffordshire Moorlands), dating the Lodge to Ash Hall to circa 1841.',
+  },
   he_listed_1290918: {
     id: 'he_listed_1290918',
     label:
@@ -15254,11 +15276,13 @@ export const SOURCES = {
   wellcome_dnjvbe35: {
     id: 'wellcome_dnjvbe35',
     label:
-      'Wellcome Collection — Cassel Hospital for Functional Nervous Disorders at Ash Hall, Bucknall (1944 Annual Medical and General Report, co-authored by Berta Andratschke & C. H. Rogerson)',
+      'Wellcome Collection — Cassel Hospital for Functional Nervous Disorders at Ash Hall, Bucknall (1944 Annual Medical and General Report: C. H. Rogerson, Medical Director & Physician; Berta Andratschke, Assistant Physician)',
     repository: 'Wellcome Collection',
     sourceTier: 'primary',
-    archiveRef: 'Wellcome dnjvbe35 (b13040996)',
+    archiveRef: 'Wellcome dnjvbe35 / b30299196 (1944)',
     url: 'https://wellcomecollection.org/works/dnjvbe35',
+    accessNote:
+      'Wartime postal address recorded in report: "Ash Hall, Bucknall, Stoke-on-Trent" (telephone: Ash Bank 215; site in Werrington parish overlooking Bucknall). Includes an institutional historical medical review titled "The Results of Electric Shock Therapy" by C. H. Rogerson (Medical Director and Physician) and Berta Andratschke (Assistant Physician), cited strictly as a 1944 archival account rather than modern medical guidance.',
   },
   wellcome_su8bnvaz: {
     id: 'wellcome_su8bnvaz',

@@ -99,14 +99,17 @@ describe('Phase 2A — OSGB36 grid conversion, quarantined leads UI, Firecrawl c
       })
     );
     expect(screen.getAllByText(/^Unverified — Secondary Lead Only$/i).length).toBe(
-      SECONDARY_LEADS.length
+      Math.min(24, SECONDARY_LEADS.length)
     );
+    expect(screen.getByText(new RegExp(`Showing 1–24 of ${SECONDARY_LEADS.length}`))).toBeTruthy();
 
     // Locality filter narrows displayed community mentions
     await user.click(screen.getByRole('button', { name: /^Foxley$/i }));
     const foxleyCount = SECONDARY_LEADS.filter((l) => l.localityTags.includes('Foxley')).length;
     expect(foxleyCount).toBeGreaterThan(0);
-    expect(screen.getAllByText(/^Unverified — Secondary Lead Only$/i).length).toBe(foxleyCount);
+    expect(screen.getAllByText(/^Unverified — Secondary Lead Only$/i).length).toBe(
+      Math.min(24, foxleyCount)
+    );
 
     // Archive search surfaces Secondary Leads under checklist tab only
     const secondarySearch = searchArchive('Velodromes');

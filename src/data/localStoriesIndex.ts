@@ -194,8 +194,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
   },
   {
     id: 'bucknall-hospital-and-ash-hall',
-    title: 'Pavilion Wards at Bucknall Hospital & Ash Hall',
-    hook: 'High above Eaves Lane stood an Edwardian fever hospital—and nearby Ash Hall hosted the pioneering Cassel Hospital during the Second World War.',
+    title: 'Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington',
+    hook: 'High above Eaves Lane stood an Edwardian fever hospital—while nearby Ash Hall in Werrington parish (overlooking Bucknall) hosted the pioneering Cassel Hospital during the Second World War.',
     adventureId: 'abbey-village',
     era: '1902–1964',
     landmarkId: 'bucknall-hospital',

@@ -152,8 +152,11 @@ export function normalizeGallerySourceFamily(rawSource: string): string {
   if (trimmed.startsWith('ThePotteries.org')) {
     return 'ThePotteries.org';
   }
-  if (trimmed.startsWith('Internet Archive')) {
+  if (trimmed.startsWith('Internet Archive') && !trimmed.includes('Wikimedia Commons')) {
     return 'Internet Archive';
+  }
+  if (trimmed.startsWith('National Library of Scotland')) {
+    return 'National Library of Scotland';
   }
   if (
     trimmed === 'Geograph Britain and Ireland / Wikimedia Commons' ||
@@ -161,20 +164,15 @@ export function normalizeGallerySourceFamily(rawSource: string): string {
   ) {
     return 'Wikimedia Commons / Geograph';
   }
-  if (
-    trimmed === 'Bibliothèque nationale de France / Wikimedia Commons' ||
-    trimmed === 'Wikimedia Commons / Bibliothèque nationale de France'
-  ) {
-    return 'Wikimedia Commons / Bibliothèque nationale de France';
+  if (trimmed.includes('Wikimedia Commons')) {
+    return 'Wikimedia Commons';
   }
   if (
-    trimmed === 'British Library / Wikimedia Commons' ||
-    trimmed === 'Wikimedia Commons / British Library'
+    trimmed.startsWith('Rightmove') ||
+    trimmed.startsWith('Debra Timmis Estate Agents') ||
+    trimmed.startsWith('OnTheMarket')
   ) {
-    return 'Wikimedia Commons / British Library';
-  }
-  if (trimmed.startsWith('Rightmove Sold House Prices')) {
-    return 'Rightmove Sold House Prices Archive';
+    return 'Property & Estate Agent Listings';
   }
   return trimmed;
 }
@@ -214,6 +212,27 @@ export const LANDMARKS_BY_GALLERY_FILE: ReadonlyMap<string, readonly string[]> =
     add(landmark.imageFile, landmark.id);
     for (const sec of landmark.secondaryImageFiles ?? []) {
       add(sec, landmark.id);
+    }
+  }
+  return map;
+})();
+
+/**
+ * Precomputed space-joined linked landmark `shortTitle` values per gallery filename,
+ * shared between Global Archive Search and Pictures tab query filtering.
+ */
+export const LANDMARK_TITLES_BY_GALLERY_FILE: ReadonlyMap<string, string> = (() => {
+  const titleById = new Map<string, string>(
+    LANDMARK_INDEX.map((landmark) => [landmark.id, landmark.shortTitle])
+  );
+  const map = new Map<string, string>();
+  for (const [file, landmarkIds] of LANDMARKS_BY_GALLERY_FILE.entries()) {
+    const titles = landmarkIds
+      .map((id) => titleById.get(id) ?? '')
+      .filter(Boolean)
+      .join(' ');
+    if (titles) {
+      map.set(file, titles);
     }
   }
   return map;

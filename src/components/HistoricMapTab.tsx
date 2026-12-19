@@ -1659,6 +1659,9 @@ function HistoricMapTab({
     [activeTour, activeTourId]
   );
 
+  const applyTourStopRef = useRef(applyTourStop);
+  applyTourStopRef.current = applyTourStop;
+
   const handleToggleTour = useCallback(() => {
     if (tourActive) {
       setTourActive(false);
@@ -1842,6 +1845,7 @@ function HistoricMapTab({
 
   // Reactively apply external initialMapParams updates (e.g. Global Search tour hits, browser Back/Forward)
   const inboundSyncMountedRef = useRef(false);
+  const lastInboundMapKeyRef = useRef<string>(serializeMapParamsKey(initialMapParams));
   const hadExplicitCoordsRef = useRef<boolean>(
     initialMapParams?.lat != null && initialMapParams?.lon != null
   );
@@ -1851,6 +1855,10 @@ function HistoricMapTab({
       return;
     }
     const incomingKey = serializeMapParamsKey(initialMapParams);
+    if (incomingKey === lastInboundMapKeyRef.current) {
+      return;
+    }
+    lastInboundMapKeyRef.current = incomingKey;
     if (incomingKey === lastEmittedMapKeyRef.current) {
       return;
     }
@@ -1868,7 +1876,7 @@ function HistoricMapTab({
       const clampedIndex = Math.max(0, Math.min(matchedTour.stops.length - 1, requestedStep - 1));
       setTourActive(true);
       setRailMode('tour');
-      applyTourStop(clampedIndex, matchedTour.id);
+      applyTourStopRef.current(clampedIndex, matchedTour.id);
       if (initialMapParams?.base !== undefined) setBaseLayerId(initialMapParams.base);
       if (initialMapParams?.historic !== undefined) setHistoricLayerId(initialMapParams.historic);
       if (initialMapParams?.opacity !== undefined) setHistoricOpacity(initialMapParams.opacity);
@@ -1952,7 +1960,7 @@ function HistoricMapTab({
         }
       }
     }
-  }, [initialMapParams, serializeMapParamsKey, serializeDiscreteMapParamsKey, applyTourStop]);
+  }, [initialMapParams, serializeMapParamsKey, serializeDiscreteMapParamsKey]);
 
   useEffect(() => {
     if (!onMapStateChange || !isActive) return;

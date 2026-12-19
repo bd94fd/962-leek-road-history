@@ -92,6 +92,8 @@ export interface SourcesTabProps extends TabFocusQueryProps {
     storyId?: string | null;
     img?: string | null;
     comparePairId?: string | null;
+    tourId?: string | null;
+    tourStep?: number | null;
     q?: string | null;
   }) => void;
 }
@@ -749,6 +751,8 @@ export default function SourcesTab({
                                   storyId: link.storyId ?? null,
                                   img: link.img ?? null,
                                   comparePairId: link.comparePairId ?? null,
+                                  tourId: link.tourId ?? null,
+                                  tourStep: link.tourStep ?? null,
                                   q: link.q ?? null,
                                 })
                               }

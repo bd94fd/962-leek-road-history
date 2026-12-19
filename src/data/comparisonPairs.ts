@@ -1152,17 +1152,22 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   },
   {
     id: 'ash-hall-bucknall-cassel-hospital',
-    title: 'Ash Hall, Bucknall (1941 Cassel Hospital vs 2007)',
-    shortLabel: 'Ash Hall (1941 vs 2007)',
-    location: 'Ash Bank Road, Bucknall / Werrington',
+    title: 'Ash Hall, Werrington (overlooking Bucknall; 1941 Cassel Hospital vs 2007)',
+    shortLabel: 'Ash Hall, Werrington (1941 vs 2007)',
+    location: 'Ash Bank Road, Werrington (overlooking Bucknall)',
     beforeFile: 'wellcome_1941_cassel_hospital_ash_hall.jpg',
     afterFile: 'commons_2007_ash_hall_bucknall_335671.jpg',
     beforeLabel: '1941 (Cassel Hospital Report, Wellcome)',
-    afterLabel: '11 Feb 2007 (Ash Hall, Bucknall)',
+    afterLabel: '11 Feb 2007 (Ash Hall, Werrington)',
     notes:
-      'Compare the 1941 wartime photograph of Ash Hall serving as the evacuated Cassel Hospital against the surviving country house on the eastern edge of Bucknall in 2007.',
+      'Compare the 1941 wartime photograph of Ash Hall serving as the evacuated Cassel Hospital (wartime postal address: "Ash Hall, Bucknall, Stoke-on-Trent") against the surviving Grade II listed country house in Werrington parish overlooking Bucknall in 2007 (NHLE 1204508, circa 1841; Staffordshire Past Track 13137 gives 1837).',
     landmarkId: 'ash-hall-bucknall',
-    sourceIds: ['wellcome_cassel_ash_hall', 'commons_2007_ash_hall_bucknall_335671'],
+    sourceIds: [
+      'wellcome_cassel_ash_hall',
+      'commons_2007_ash_hall_bucknall_335671',
+      'he_listed_1204508',
+      'he_listed_1038007',
+    ],
     alternates: {
       before: [
         'wellcome_1941_cassel_hospital_ash_hall.jpg',
