@@ -204,12 +204,12 @@
 /* Prevent Leaflet bottom-left scale bar and bottom-right attribution from colliding on mobile and narrow tablet screens */
 @media (max-width: 767px) {
   .leaflet-container .leaflet-bottom.leaflet-left {
-    bottom: 52px;
+    bottom: 58px;
   }
 
   .leaflet-container .leaflet-control-attribution {
     max-width: calc(100% - 8px);
-    font-size: 10px;
+    font-size: 12px;
     padding: 2px 6px;
   }
 

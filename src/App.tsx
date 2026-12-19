@@ -1971,8 +1971,11 @@ export default function App() {
               <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-potteries-brick truncate">
-                      Local History on Foot · Stoke-on-Trent
+                    <p className="text-xs font-semibold uppercase tracking-wide sm:tracking-wider text-potteries-brick truncate">
+                      <span className="sm:hidden">Local History · Stoke-on-Trent</span>
+                      <span className="hidden sm:inline">
+                        Local History on Foot · Stoke-on-Trent
+                      </span>
                     </p>
                     <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-ink-primary leading-tight truncate">
                       Bucknall &amp; the Caldon Canal
@@ -2367,7 +2370,7 @@ export default function App() {
                       title={fullTitle}
                       aria-current={active ? 'page' : undefined}
                       onClick={() => handleSelectTab(id)}
-                      className={`flex flex-col items-center justify-center gap-0.5 py-2 px-1 min-h-[58px] text-[11px] font-semibold transition-colors cursor-pointer relative ${
+                      className={`flex flex-col items-center justify-center gap-0.5 py-2 px-1 min-h-[58px] text-xs font-semibold transition-colors cursor-pointer relative ${
                         active
                           ? 'text-potteries-brick'
                           : 'text-ink-secondary hover:text-ink-primary'

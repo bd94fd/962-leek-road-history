@@ -105,6 +105,11 @@ const LITERAL_HEX_RE = /#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?![0-9a-
 const OFF_SCALE_SHADOW_RE =
   /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*shadow(?:-(?:xs|sm|md|lg|xl|2xl|inner))?(?=[\s"'`]|$)/g;
 
+const SUB_12PX_TAILWIND_RE = /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*text-\[(\d+(?:\.\d+)?)px\]/g;
+const SUB_12PX_CSS_RE = /font-size\s*:\s*(\d+(?:\.\d+)?)px/gi;
+const SUB_12PX_INLINE_STYLE_RE = /fontSize\s*:\s*['"]?(\d+(?:\.\d+)?)px['"]?/g;
+const SUB_12PX_REM_RE = /font-size\s*:\s*(0\.\d+)rem/gi;
+
 /**
  * Convert camelCase key in archivalPalette.ts (e.g. potteriesBrick) to kebab-case @theme token (potteries-brick).
  */
@@ -403,6 +408,67 @@ for (const file of files) {
           kind: 'shadow',
           token: raw,
           detail: `Off-scale shadow utility "${raw}" — use shadow-card, shadow-floating, or shadow-modal`,
+        });
+      }
+    }
+
+    // 4. Enforce 12px minimum typography floor across all non-test source files
+    SUB_12PX_TAILWIND_RE.lastIndex = 0;
+    for (let m = SUB_12PX_TAILWIND_RE.exec(line); m !== null; m = SUB_12PX_TAILWIND_RE.exec(line)) {
+      const px = Number.parseFloat(m[1]);
+      if (px < 12) {
+        violations.push({
+          file: rel,
+          line: i + 1,
+          kind: 'sub-12px-font',
+          token: m[0].trim(),
+          detail: `Sub-12px Tailwind font size (${px}px) violates the 12px typography floor — use text-xs or .text-micro-label`,
+        });
+      }
+    }
+
+    SUB_12PX_CSS_RE.lastIndex = 0;
+    for (let m = SUB_12PX_CSS_RE.exec(line); m !== null; m = SUB_12PX_CSS_RE.exec(line)) {
+      const px = Number.parseFloat(m[1]);
+      if (px < 12) {
+        violations.push({
+          file: rel,
+          line: i + 1,
+          kind: 'sub-12px-font',
+          token: m[0].trim(),
+          detail: `Sub-12px CSS font-size (${px}px) violates the 12px typography floor — use >= 12px`,
+        });
+      }
+    }
+
+    SUB_12PX_INLINE_STYLE_RE.lastIndex = 0;
+    for (
+      let m = SUB_12PX_INLINE_STYLE_RE.exec(line);
+      m !== null;
+      m = SUB_12PX_INLINE_STYLE_RE.exec(line)
+    ) {
+      const px = Number.parseFloat(m[1]);
+      if (px < 12) {
+        violations.push({
+          file: rel,
+          line: i + 1,
+          kind: 'sub-12px-font',
+          token: m[0].trim(),
+          detail: `Sub-12px inline fontSize (${px}px) violates the 12px typography floor — use >= 12px`,
+        });
+      }
+    }
+
+    SUB_12PX_REM_RE.lastIndex = 0;
+    for (let m = SUB_12PX_REM_RE.exec(line); m !== null; m = SUB_12PX_REM_RE.exec(line)) {
+      const rem = Number.parseFloat(m[1]);
+      if (rem < 0.75) {
+        violations.push({
+          file: rel,
+          line: i + 1,
+          kind: 'sub-12px-font',
+          token: m[0].trim(),
+          detail: `Sub-12px CSS font-size (${rem}rem) violates the 12px (0.75rem) typography floor`,
         });
       }
     }

@@ -142,7 +142,7 @@ export default function CollectionPrintSheet({
                       {formatGalleryCitation(plate, citationStyle)}
                     </p>
                     {tags.length > 0 && (
-                      <p className="text-[11px] font-mono-ref text-blue-brick">
+                      <p className="text-xs font-mono-ref text-blue-brick">
                         Tags: {tags.join(', ')}
                       </p>
                     )}
@@ -181,9 +181,7 @@ export default function CollectionPrintSheet({
                   </p>
                   <p className="text-xs text-ink-secondary leading-relaxed">{pair.notes}</p>
                   {tags.length > 0 && (
-                    <p className="text-[11px] font-mono-ref text-blue-brick">
-                      Tags: {tags.join(', ')}
-                    </p>
+                    <p className="text-xs font-mono-ref text-blue-brick">Tags: {tags.join(', ')}</p>
                   )}
                   {note && (
                     <p className="text-xs italic text-ink-primary bg-white border border-border-hairline rounded-md px-2.5 py-1.5">
@@ -220,9 +218,7 @@ export default function CollectionPrintSheet({
                     {formatSourceCitation(src, citationStyle)}
                   </p>
                   {tags.length > 0 && (
-                    <p className="text-[11px] font-mono-ref text-blue-brick">
-                      Tags: {tags.join(', ')}
-                    </p>
+                    <p className="text-xs font-mono-ref text-blue-brick">Tags: {tags.join(', ')}</p>
                   )}
                   {note && (
                     <p className="text-xs italic text-ink-primary bg-white border border-border-hairline rounded-md px-2.5 py-1.5">

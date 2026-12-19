@@ -1,22 +1,93 @@
-import type { CSSProperties } from 'react';
+import { type CSSProperties, useState } from 'react';
 import type { LandmarkIndexEntry } from '../data/landmarkIndex';
-import type { SpatialLandmarkPin, SpatialPinLabelPlacement } from '../data/timelineSpatialLayers';
+import type { SpatialLandmarkPin } from '../data/timelineSpatialLayers';
 import type { GalleryItem } from '../data/types';
 import type { MapUrlParams } from '../utils/hashState';
 import { getVariantAspectRatio, shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { ResponsivePicture } from './ResponsivePicture';
 
-function getPinLabelPositionClasses(placement: SpatialPinLabelPlacement = 'top'): string {
-  switch (placement) {
-    case 'bottom':
-      return 'top-full left-1/2 -translate-x-1/2 mt-1.5';
-    case 'left':
-      return 'right-full top-1/2 -translate-y-1/2 mr-1.5';
-    case 'right':
-      return 'left-full top-1/2 -translate-y-1/2 ml-1.5';
-    default:
-      return 'bottom-full left-1/2 -translate-x-1/2 mb-1.5';
+const DESKTOP_REF_WIDTH = 300;
+const DESKTOP_REF_HEIGHT = 220;
+const LABEL_CHAR_WIDTH_PX = 7.4;
+const LABEL_PADDING_X_PX = 16;
+const LABEL_HEIGHT_PX = 24;
+const LABEL_OFFSET_PX = 16;
+const COLLISION_GAP_PX = 6;
+const FRAME_EDGE_MARGIN_PX = 4;
+
+interface ClampedLabelPosition {
+  vertical: 'top' | 'bottom';
+  horizontal: 'left' | 'center' | 'right';
+  classes: string;
+}
+
+function getEdgeClampedPinLabelPosition(pin: SpatialLandmarkPin): ClampedLabelPosition {
+  const vertical: 'top' | 'bottom' = pin.yPercent < 24 ? 'bottom' : 'top';
+  const horizontal: 'left' | 'center' | 'right' =
+    pin.xPercent < 28 ? 'left' : pin.xPercent > 72 ? 'right' : 'center';
+  const verticalClass = vertical === 'bottom' ? 'top-full mt-1.5' : 'bottom-full mb-1.5';
+  const horizontalClass =
+    horizontal === 'left'
+      ? 'left-0'
+      : horizontal === 'right'
+        ? 'right-0'
+        : 'left-1/2 -translate-x-1/2';
+  return {
+    vertical,
+    horizontal,
+    classes: `${verticalClass} ${horizontalClass}`,
+  };
+}
+
+function estimatePinLabelBox(pin: SpatialLandmarkPin) {
+  const pos = getEdgeClampedPinLabelPosition(pin);
+  const width = Math.min(
+    200,
+    Math.ceil(pin.label.length * LABEL_CHAR_WIDTH_PX + LABEL_PADDING_X_PX)
+  );
+  const cx = (pin.xPercent / 100) * DESKTOP_REF_WIDTH;
+  const cy = (pin.yPercent / 100) * DESKTOP_REF_HEIGHT;
+  const left =
+    pos.horizontal === 'left'
+      ? cx - 12
+      : pos.horizontal === 'right'
+        ? cx + 12 - width
+        : cx - width / 2;
+  const right = left + width;
+  const top =
+    pos.vertical === 'bottom' ? cy + LABEL_OFFSET_PX : cy - LABEL_OFFSET_PX - LABEL_HEIGHT_PX;
+  const bottom = top + LABEL_HEIGHT_PX;
+  return { left, right, top, bottom };
+}
+
+/**
+ * Determine whether the desktop minimap should collapse static pin label chips into
+ * numbered circular markers with hover/focus reveal (plus the interactive legend below).
+ */
+export function shouldUseCompactDesktopPins(pins: readonly SpatialLandmarkPin[]): boolean {
+  if (pins.length <= 1) return false;
+  if (pins.length > 4) return true;
+  const boxes = pins.map(estimatePinLabelBox);
+  for (let i = 0; i < boxes.length; i++) {
+    const a = boxes[i];
+    if (
+      a.left < FRAME_EDGE_MARGIN_PX ||
+      a.right > DESKTOP_REF_WIDTH - FRAME_EDGE_MARGIN_PX ||
+      a.top < FRAME_EDGE_MARGIN_PX ||
+      a.bottom > DESKTOP_REF_HEIGHT - FRAME_EDGE_MARGIN_PX
+    ) {
+      return true;
+    }
+    for (let j = i + 1; j < boxes.length; j++) {
+      const b = boxes[j];
+      const overlapsX = a.left - COLLISION_GAP_PX < b.right && a.right + COLLISION_GAP_PX > b.left;
+      const overlapsY = a.top - COLLISION_GAP_PX < b.bottom && a.bottom + COLLISION_GAP_PX > b.top;
+      if (overlapsX && overlapsY) {
+        return true;
+      }
+    }
   }
+  return false;
 }
 
 export interface EraMapPlateStageProps {
@@ -37,6 +108,15 @@ export function EraMapPlateStage({
   onJumpToMap,
 }: EraMapPlateStageProps) {
   const isDrawer = variant === 'drawer';
+  const [hoveredLandmarkId, setHoveredLandmarkId] = useState<string | null>(null);
+  const useCompactDesktopPins = !isDrawer && shouldUseCompactDesktopPins(activePlatePins);
+  const activeCompactLabelId = useCompactDesktopPins
+    ? hoveredLandmarkId && activePlatePins.some((p) => p.landmarkId === hoveredLandmarkId)
+      ? hoveredLandmarkId
+      : highlightedLandmarkId && activePlatePins.some((p) => p.landmarkId === highlightedLandmarkId)
+        ? highlightedLandmarkId
+        : (activePlatePins[0]?.landmarkId ?? null)
+    : null;
   const rawMapAspect = getVariantAspectRatio(activeMapItem.variant);
   const frameAspect = rawMapAspect !== null ? Math.min(2.2, Math.max(0.85, rawMapAspect)) : 4 / 3;
   const useMapMatte =
@@ -83,40 +163,76 @@ export function EraMapPlateStage({
           className={useMapMatte ? 'w-full h-full object-contain' : 'w-full h-full object-cover'}
         />
 
-        {/* Desktop panel: circular CSS dot + staggered label button */}
+        {/* Desktop panel: collision-aware numbered markers (dense eras) or permanent chips (sparse eras) */}
         {!isDrawer &&
-          activePlatePins.map((pin) => {
+          activePlatePins.map((pin, idx) => {
             const isActivePin = pin.landmarkId === highlightedLandmarkId;
-            const placement = pin.labelPlacement ?? 'top';
+            const isShowingLabel =
+              !useCompactDesktopPins || pin.landmarkId === activeCompactLabelId;
+            const clampedPos = getEdgeClampedPinLabelPosition(pin);
             return (
               <button
                 key={pin.landmarkId}
                 type="button"
                 aria-label={`Open ${pin.label} on Full Map`}
                 onClick={() => onJumpToMap?.(pin.landmarkId, activeMapHandoff)}
+                onMouseEnter={
+                  useCompactDesktopPins ? () => setHoveredLandmarkId(pin.landmarkId) : undefined
+                }
+                onMouseLeave={
+                  useCompactDesktopPins
+                    ? () => setHoveredLandmarkId((prev) => (prev === pin.landmarkId ? null : prev))
+                    : undefined
+                }
+                onFocus={
+                  useCompactDesktopPins ? () => setHoveredLandmarkId(pin.landmarkId) : undefined
+                }
+                onBlur={
+                  useCompactDesktopPins
+                    ? () => setHoveredLandmarkId((prev) => (prev === pin.landmarkId ? null : prev))
+                    : undefined
+                }
                 style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
                 className={`hidden lg:inline-flex items-center justify-center min-w-[24px] min-h-[24px] absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer group focus-visible:outline-hidden ${
-                  isActivePin ? 'z-20' : 'z-10'
+                  isShowingLabel ? 'z-30' : isActivePin ? 'z-20' : 'z-10'
                 }`}
               >
-                <span
-                  aria-hidden="true"
-                  data-testid="timeline-pin-dot"
-                  className={`block rounded-full border-2 border-white shadow-floating transition-transform group-hover:scale-110 ${
-                    isActivePin ? 'w-3.5 h-3.5 bg-potteries-brick' : 'w-3 h-3 bg-[#1F4E5F]'
-                  }`}
-                />
-                <span
-                  aria-hidden="true"
-                  data-placement={placement}
-                  className={`absolute ${getPinLabelPositionClasses(placement)} px-1.5 py-0.5 rounded text-xs font-mono-ref font-semibold shadow-floating whitespace-nowrap transition-transform group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-paper-bg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink-primary ${
-                    isActivePin
-                      ? 'bg-potteries-brick text-white ring-2 ring-white'
-                      : 'bg-ink-primary/85 text-white group-hover:bg-potteries-brick'
-                  }`}
-                >
-                  {pin.label}
-                </span>
+                {useCompactDesktopPins ? (
+                  <span
+                    aria-hidden="true"
+                    data-testid="timeline-pin-dot"
+                    data-compact-pin="true"
+                    className={`inline-flex items-center justify-center min-w-[22px] h-[22px] px-1 rounded-full border-2 border-white shadow-floating text-xs font-mono-ref font-semibold leading-none transition-transform group-hover:scale-110 group-focus-visible:ring-2 group-focus-visible:ring-paper-bg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink-primary ${
+                      isActivePin || pin.landmarkId === activeCompactLabelId
+                        ? 'bg-potteries-brick text-white scale-110'
+                        : 'bg-[#1F4E5F] text-white group-hover:bg-potteries-brick'
+                    }`}
+                  >
+                    {idx + 1}
+                  </span>
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    data-testid="timeline-pin-dot"
+                    className={`block rounded-full border-2 border-white shadow-floating transition-transform group-hover:scale-110 ${
+                      isActivePin ? 'w-3.5 h-3.5 bg-potteries-brick' : 'w-3 h-3 bg-[#1F4E5F]'
+                    }`}
+                  />
+                )}
+                {isShowingLabel && (
+                  <span
+                    aria-hidden="true"
+                    data-testid="timeline-desktop-pin-label"
+                    data-placement={clampedPos.vertical}
+                    className={`pointer-events-none absolute ${clampedPos.classes} max-w-[200px] truncate px-1.5 py-0.5 rounded text-xs font-mono-ref font-semibold shadow-floating whitespace-nowrap transition-transform group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-paper-bg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink-primary ${
+                      isActivePin || pin.landmarkId === activeCompactLabelId
+                        ? 'bg-potteries-brick text-white ring-2 ring-white'
+                        : 'bg-ink-primary/85 text-white group-hover:bg-potteries-brick'
+                    }`}
+                  >
+                    {pin.label}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -132,7 +248,7 @@ export function EraMapPlateStage({
               style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
               className={`${
                 isDrawer ? '' : 'lg:hidden '
-              }pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full border-2 border-white shadow-floating flex items-center justify-center text-[10px] font-mono-ref font-semibold leading-none ${
+              }pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 min-w-[22px] h-[22px] px-1 rounded-full border-2 border-white shadow-floating flex items-center justify-center text-xs font-mono-ref font-semibold leading-none ${
                 isActivePin ? 'bg-potteries-brick text-white scale-110' : 'bg-[#1F4E5F] text-white'
               }`}
             >

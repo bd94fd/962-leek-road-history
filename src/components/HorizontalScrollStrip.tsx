@@ -18,7 +18,7 @@ export interface HorizontalScrollStripProps {
   scrollerClassName?: string;
   /** Keep horizontal scrolling and left/right chevron cues visible on sm+ desktop viewports. */
   alwaysScrollable?: boolean;
-  /** Mobile scroll cue presentation: flanking 44px chevron buttons (default) or edge fades only. */
+  /** Mobile scroll cue presentation: edge fades only (default) or flanking 44px chevron buttons. */
   mobileControls?: 'flanking' | 'fade-only';
 }
 
@@ -33,7 +33,7 @@ export function HorizontalScrollStrip({
   className = '',
   scrollerClassName = '',
   alwaysScrollable = false,
-  mobileControls = 'flanking',
+  mobileControls = 'fade-only',
 }: HorizontalScrollStripProps) {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const hasMountedRef = useRef(false);
@@ -114,13 +114,18 @@ export function HorizontalScrollStrip({
   };
 
   const showFlankingButtons = isOverflowing && (alwaysScrollable || mobileControls !== 'fade-only');
+  const flankingCueVisibility = alwaysScrollable
+    ? mobileControls === 'fade-only'
+      ? 'hidden sm:flex'
+      : 'flex'
+    : 'flex sm:hidden';
 
   return (
     <div className={`flex items-center gap-1.5 min-w-0 ${className}`}>
       {showFlankingButtons && (
         <div
           data-testid="scroll-cue-left"
-          className={`print-hidden ${alwaysScrollable ? '' : 'sm:hidden '}shrink-0 flex items-center`}
+          className={`print-hidden ${flankingCueVisibility} shrink-0 items-center`}
         >
           <button
             type="button"
@@ -167,7 +172,7 @@ export function HorizontalScrollStrip({
       {showFlankingButtons && (
         <div
           data-testid="scroll-cue-right"
-          className={`print-hidden ${alwaysScrollable ? '' : 'sm:hidden '}shrink-0 flex items-center`}
+          className={`print-hidden ${flankingCueVisibility} shrink-0 items-center`}
         >
           <button
             type="button"

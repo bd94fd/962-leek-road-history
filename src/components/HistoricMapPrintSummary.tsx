@@ -333,7 +333,7 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
                     {stop.stepNumber}. {stop.era} · {stop.title}
                   </p>
                   <p className="text-ink-secondary">{stop.narrative}</p>
-                  <p className="font-mono-ref text-[11px] text-ink-secondary">
+                  <p className="font-mono-ref text-xs text-ink-secondary">
                     Map Preset: {stop.layerNote}
                   </p>
                 </li>

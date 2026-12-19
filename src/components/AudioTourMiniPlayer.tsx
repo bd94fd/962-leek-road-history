@@ -91,7 +91,7 @@ function MiniPlayerTranscriptDrawer() {
       className="mt-2 pt-2 border-t border-white/15 space-y-2"
     >
       {playbackBackend === 'tts' && availableVoices.length > 1 && (
-        <div className="flex items-center justify-between gap-2 text-[11px]">
+        <div className="flex items-center justify-between gap-2 text-xs">
           <label htmlFor="audio-tour-device-voice" className="text-white/75 shrink-0">
             Device voice
           </label>
@@ -100,7 +100,7 @@ function MiniPlayerTranscriptDrawer() {
             aria-label="Select British or English speech voice"
             value={preferredVoiceURI ?? ''}
             onChange={(event) => setPreferredVoice?.(event.target.value || null)}
-            className="min-h-[36px] max-w-[240px] rounded-lg bg-white/10 text-white border border-white/20 px-2 py-1 text-[11px] focus:outline-none focus:ring-2 focus:ring-potteries-brick"
+            className="min-h-[36px] max-w-[240px] rounded-lg bg-white/10 text-white border border-white/20 px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-potteries-brick"
           >
             <option value="" className="text-ink-primary bg-white">
               Automatic (en-GB)
@@ -142,7 +142,7 @@ function MiniPlayerTranscriptDrawer() {
                     : 'bg-white/5 border-white/10 text-white/75 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <span className="font-mono-ref text-[10px] text-white/60 mr-1.5">
+                <span className="font-mono-ref text-xs text-white/60 mr-1.5">
                   {pos + 1}/{segments.length}
                 </span>
                 <span>{text}</span>
@@ -267,7 +267,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold text-white truncate">{activeTitle}</p>
-              <p className="text-[11px] text-white/85 leading-snug">{speechError}</p>
+              <p className="text-xs text-white/85 leading-snug">{speechError}</p>
             </div>
           </div>
           <div className="flex items-center justify-end gap-1.5 shrink-0">
@@ -296,7 +296,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
                 </span>
                 <div className="min-w-0 flex-1" aria-live="polite">
                   <p className="text-xs font-semibold text-white truncate">{activeTitle}</p>
-                  <p className="text-[11px] text-white/75 truncate tabular-nums">
+                  <p className="text-xs text-white/75 truncate tabular-nums">
                     {isPaused ? 'Paused' : 'Playing audio tour'}
                     {` · ${narratorBadge}`}
                     <MiniPlayerSegmentStatus />
@@ -315,7 +315,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
                     aria-pressed={narratorVoice === 'female'}
                     onClick={() => setNarratorVoice?.('female')}
                     aria-label="British Female narrator"
-                    className={`px-2 min-h-[34px] sm:min-h-[28px] rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+                    className={`px-2 min-h-[34px] sm:min-h-[28px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                       narratorVoice === 'female'
                         ? 'bg-potteries-brick text-white'
                         : 'text-white/75 hover:text-white'
@@ -328,7 +328,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
                     aria-pressed={narratorVoice === 'male'}
                     onClick={() => setNarratorVoice?.('male')}
                     aria-label="British Male narrator"
-                    className={`px-2 min-h-[34px] sm:min-h-[28px] rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+                    className={`px-2 min-h-[34px] sm:min-h-[28px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                       narratorVoice === 'male'
                         ? 'bg-potteries-brick text-white'
                         : 'text-white/75 hover:text-white'
@@ -393,7 +393,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
                   onClick={cycleSpeechRate}
                   aria-label={`Change playback speed (currently ${rateMeta.prefix.trim()} ${rateMeta.badge})`}
                   title="Cycle narration speed"
-                  className="inline-flex items-center justify-center px-2 min-w-[44px] min-h-[44px] md:min-w-[38px] md:min-h-[32px] rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] font-mono-ref font-semibold tabular-nums transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center px-2 min-w-[44px] min-h-[44px] md:min-w-[38px] md:min-h-[32px] rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-mono-ref font-semibold tabular-nums transition-colors cursor-pointer"
                 >
                   {rateMeta.badge}
                 </button>

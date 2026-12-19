@@ -728,9 +728,7 @@ function StoryReaderModalInner({
                 ) : (
                   <>
                     <Stamp className="w-5 h-5 mb-1" aria-hidden="true" />
-                    <span className="text-[11px] font-bold leading-tight">
-                      Tap to Stamp: Spotted!
-                    </span>
+                    <span className="text-xs font-bold leading-tight">Tap to Stamp: Spotted!</span>
                   </>
                 )}
               </button>
@@ -879,7 +877,7 @@ function StoryReaderModalInner({
             }`}
           >
             <span className="flex flex-col items-start text-left min-w-0 sm:hidden">
-              <span className="text-[10px] uppercase tracking-wider text-white/80 font-semibold leading-tight">
+              <span className="text-xs uppercase tracking-wider text-white/80 font-semibold leading-tight">
                 {nextStory ? 'Next Stop' : 'Trail Complete'}
               </span>
               <span className="text-xs font-semibold leading-snug line-clamp-2">

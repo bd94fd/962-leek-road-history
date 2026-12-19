@@ -341,7 +341,7 @@ describe('Wave 1 — Area 5: Curated & paginated Gallery, era facets, CC BY 4.0 
 
     cleanup();
     const { container } = render(
-      <HorizontalScrollStrip nudgeLabel="categories">
+      <HorizontalScrollStrip mobileControls="flanking" nudgeLabel="categories">
         <div>Item 1</div>
         <div>Item 2</div>
       </HorizontalScrollStrip>

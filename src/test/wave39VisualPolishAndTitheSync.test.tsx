@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -188,19 +188,38 @@ describe('Wave 39 — Visual Polish & Sync #11 1845 Tithe-Index Integration', ()
     expect(clamped.y + clamped.radius + 22).toBeLessThanOrEqual(472);
   });
 
-  it('enforces a 12px minimum typography floor across archival components and map matching layers', async () => {
-    const guardedComponents = [
-      'src/components/GalleryView.tsx',
-      'src/components/ExploreTab.tsx',
-      'src/components/ImageComparisonViewer.tsx',
-      'src/components/LightboxModal.tsx',
-      'src/components/SourcesTab.tsx',
-      'src/components/ChecklistTab.tsx',
+  it('enforces a 12px minimum typography floor across all non-test source files and map matching layers', async () => {
+    const collectNonTestSourceFiles = (dir: string, out: string[] = []): string[] => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = resolve(dir, entry.name);
+        if (entry.isDirectory()) {
+          if (entry.name === 'test' || entry.name === '__tests__') continue;
+          collectNonTestSourceFiles(full, out);
+        } else if (
+          /\.(tsx?|css)$/.test(entry.name) &&
+          !entry.name.endsWith('.test.ts') &&
+          !entry.name.endsWith('.test.tsx')
+        ) {
+          out.push(full);
+        }
+      }
+      return out;
+    };
+
+    const srcRoot = resolve(process.cwd(), 'src');
+    const sourceFiles = collectNonTestSourceFiles(srcRoot);
+    expect(sourceFiles.length).toBeGreaterThan(20);
+
+    const sub12Patterns = [
+      /\btext-\[(?:[0-9]|1[01])(?:\.\d+)?px\]/,
+      /font-size\s*:\s*(?:[0-9]|1[01])(?:\.\d+)?px/i,
+      /fontSize\s*:\s*['"]?(?:[0-9]|1[01])(?:\.\d+)?px['"]?/,
     ];
-    for (const relPath of guardedComponents) {
-      const source = readFileSync(resolve(process.cwd(), relPath), 'utf8');
-      expect(source, `${relPath} must not contain text-[10px]`).not.toContain('text-[10px]');
-      expect(source, `${relPath} must not contain text-[11px]`).not.toContain('text-[11px]');
+    for (const fullPath of sourceFiles) {
+      const source = readFileSync(fullPath, 'utf8');
+      for (const pattern of sub12Patterns) {
+        expect(source, `${fullPath} must not match ${pattern}`).not.toMatch(pattern);
+      }
     }
 
     const user = userEvent.setup();

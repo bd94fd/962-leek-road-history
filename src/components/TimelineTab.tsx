@@ -20,12 +20,17 @@ import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import type { MapUrlParams } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
+import { prefersReducedMotion } from '../utils/motion';
 import { getTimelineRecordId } from '../utils/recordIds';
 import { matchesTimelineQuery, normalizeQuery } from '../utils/searchPredicates';
 import { getWalkingDistanceFromHome, type WalkingDistanceInfo } from '../utils/walkingDistance';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
-import { EraMapPlateNotices, EraMapPlateStage } from './EraMapPlateStage';
+import {
+  EraMapPlateNotices,
+  EraMapPlateStage,
+  shouldUseCompactDesktopPins,
+} from './EraMapPlateStage';
 import { EvidencePills } from './EvidencePills';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -366,22 +371,23 @@ function formatEraMapLayerLabel(file: string, item?: GalleryItem): string {
     const placeHint = item?.caption
       .replace(/^.*?—\s*/, '')
       .split(/[.,(]/)[0]
-      .trim()
-      .slice(0, 26);
+      .trim();
     return placeHint ? `${dateLabel} · Aerial (${placeHint})` : `${dateLabel} · Aerial View`;
   }
   if (!item?.caption) return dateLabel;
-  // Derive concise descriptor from caption by stripping leading date/year and trimming to first clause
+  // Derive concise descriptor from caption by stripping leading date/year/decade and trimming to first clause
   const stripped = item.caption
-    .replace(/^\s*(?:circa\s+|c\.\s*)?\d{4}(?:[–-]\d{2,4})?\s*/i, '')
+    .replace(/^\s*(?:circa\s+|c\.\s*)?\d{4}s?(?:[–-]\d{2,4}s?)?\s*/i, '')
     .replace(
       /^(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\s*/i,
       ''
     )
     .replace(/^[-–—:·,\s]+/, '');
   const shortClause = stripped.split(/[—–(]/)[0].trim();
-  const compact = shortClause.length > 28 ? `${shortClause.slice(0, 27).trimEnd()}…` : shortClause;
-  return compact ? `${dateLabel} · ${compact}` : dateLabel;
+  const formattedClause = shortClause
+    ? `${shortClause[0].toUpperCase()}${shortClause.slice(1)}`
+    : '';
+  return formattedClause ? `${dateLabel} · ${formattedClause}` : dateLabel;
 }
 
 function TimelineSourcesDisclosure({
@@ -679,6 +685,19 @@ export default function TimelineTab({
     setRailHasMoreBelow(el.scrollTop + el.clientHeight < el.scrollHeight - 6);
   }, []);
 
+  const handleScrollRailDown = useCallback(() => {
+    const el = eraScrollBodyRef.current;
+    if (!el) return;
+    const step = Math.max(160, Math.round(el.clientHeight * 0.65));
+    const behavior: ScrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth';
+    if (typeof el.scrollBy === 'function') {
+      el.scrollBy({ top: step, behavior });
+    } else {
+      el.scrollTop += step;
+    }
+    syncRailScrollCue();
+  }, [syncRailScrollCue]);
+
   useEffect(() => {
     const el = eraScrollBodyRef.current;
     if (!el) return;
@@ -798,7 +817,7 @@ export default function TimelineTab({
           label="Filter timeline events by keyword"
           value={keyword}
           onChange={handleKeywordChange}
-          placeholder="Filter timeline by keyword or year…"
+          placeholder="Filter timeline…"
           clearLabel="Clear timeline filter"
         />
       </div>
@@ -1014,7 +1033,7 @@ export default function TimelineTab({
                 // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable container must be keyboard-focusable so keyboard users can scroll hidden layers into view
                 tabIndex={0}
                 onScroll={syncRailScrollCue}
-                className={`${mobileEraMapOpen ? 'block' : 'hidden lg:block'} px-4 pt-3 pb-10 space-y-3 lg:flex-1 lg:min-h-0 lg:overflow-y-auto spatial-scroll focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-brick`}
+                className={`${mobileEraMapOpen ? 'block' : 'hidden lg:block'} px-4 pt-3 pb-3 space-y-3 lg:flex-1 lg:min-h-0 lg:overflow-y-auto spatial-scroll focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-brick`}
               >
                 {/* Map Plate + Circular CSS Landmark Pins (scoped to active plate) */}
                 {activeMapItem && (
@@ -1038,14 +1057,16 @@ export default function TimelineTab({
                       </button>
                     </div>
 
-                    {/* Mobile (<lg): wrapped interactive legend strip matching numbered map badges */}
+                    {/* Interactive numbered legend strip (always on mobile <lg, and on desktop when dense pins collapse to numbered markers) */}
                     {activePlatePins.length > 0 && (
-                      /* biome-ignore lint/a11y/useSemanticElements: mobile landmark legend uses ARIA group */
+                      /* biome-ignore lint/a11y/useSemanticElements: landmark legend uses ARIA group */
                       <div
                         data-testid="timeline-mobile-pin-legend"
                         role="group"
                         aria-label="Era map landmarks"
-                        className="lg:hidden flex flex-wrap items-center gap-1.5"
+                        className={`${
+                          shouldUseCompactDesktopPins(activePlatePins) ? 'flex' : 'lg:hidden flex'
+                        } flex-wrap items-center gap-1.5`}
                       >
                         {activePlatePins.map((pin, idx) => {
                           const isActivePin = pin.landmarkId === highlightedLandmarkId;
@@ -1055,7 +1076,7 @@ export default function TimelineTab({
                               type="button"
                               onClick={() => onJumpToMap?.(pin.landmarkId, activeMapHandoff)}
                               aria-label={`${idx + 1}. ${pin.label}`}
-                              className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] lg:min-h-[32px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
                                 isActivePin
                                   ? 'bg-potteries-brick text-white border-potteries-brick'
                                   : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
@@ -1063,7 +1084,7 @@ export default function TimelineTab({
                             >
                               <span
                                 aria-hidden="true"
-                                className={`inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-mono-ref font-semibold ${
+                                className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full text-xs font-mono-ref font-semibold leading-none ${
                                   isActivePin
                                     ? 'bg-white text-potteries-brick'
                                     : 'bg-[#1F4E5F] text-white'
@@ -1096,7 +1117,7 @@ export default function TimelineTab({
                     <div
                       role="group"
                       aria-label="Era map layers"
-                      className="flex flex-wrap items-center gap-1.5"
+                      className="flex flex-wrap items-stretch gap-1.5"
                     >
                       {[spatialLayer.mapFile, ...spatialLayer.alternateMapFiles].map((file) => {
                         const item = TIMELINE_SPATIAL_PLATES_BY_FILE.get(file);
@@ -1115,13 +1136,13 @@ export default function TimelineTab({
                                   : { era: effectiveSpatialEra, file }
                               )
                             }
-                            className={`px-2.5 py-1 min-h-[36px] lg:min-h-[32px] rounded text-xs font-mono-ref border cursor-pointer transition-colors text-left ${
+                            className={`max-w-full px-2.5 py-1.5 min-h-[36px] lg:min-h-[32px] rounded text-xs font-mono-ref leading-snug whitespace-normal border cursor-pointer transition-colors text-left ${
                               active
                                 ? 'bg-blue-brick text-white border-blue-brick'
                                 : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
                             }`}
                           >
-                            {buttonLabel}
+                            <span className="line-clamp-2">{buttonLabel}</span>
                           </button>
                         );
                       })}
@@ -1192,13 +1213,16 @@ export default function TimelineTab({
               {railHasMoreBelow && (
                 <div
                   data-testid="timeline-rail-scroll-cue"
-                  aria-hidden="true"
-                  className="hidden lg:flex pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-linear-to-t from-paper-bg via-paper-bg/92 to-transparent items-end justify-center pb-2 transition-opacity duration-150 motion-reduce:transition-none"
+                  className="hidden lg:flex items-center justify-center border-t border-border-hairline bg-paper-bg px-3 py-1.5 shrink-0"
                 >
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/95 border border-border-hairline text-[11px] font-medium text-ink-secondary shadow-card">
+                  <button
+                    type="button"
+                    onClick={handleScrollRailDown}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full bg-white border border-control-border text-xs font-medium text-ink-secondary hover:text-ink-primary hover:bg-surface-muted shadow-card transition-colors cursor-pointer"
+                  >
                     <span>More layers &amp; plates</span>
-                    <ChevronDown className="w-3 h-3 text-potteries-brick" />
-                  </span>
+                    <ChevronDown className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
+                  </button>
                 </div>
               )}
             </div>
@@ -1346,7 +1370,7 @@ export default function TimelineTab({
                       >
                         <span
                           aria-hidden="true"
-                          className={`inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-mono-ref font-semibold ${
+                          className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full text-xs font-mono-ref font-semibold leading-none ${
                             isActivePin
                               ? 'bg-white text-potteries-brick'
                               : 'bg-[#1F4E5F] text-white'

@@ -31,7 +31,7 @@ export function StepperControls({
   const buttonSizing =
     size === 'md'
       ? 'px-3 py-2 min-h-[44px] rounded-lg text-xs'
-      : 'px-2 py-1 min-h-[28px] rounded-md text-[11px]';
+      : 'px-2 py-1 min-h-[28px] rounded-md text-xs';
   const iconSizing = size === 'md' ? 'w-4 h-4' : 'w-3 h-3';
   const prevAriaLabel = ariaContext ? `${prevLabel} ${ariaContext}` : undefined;
   const nextAriaLabel = ariaContext ? `${nextLabel} ${ariaContext}` : undefined;

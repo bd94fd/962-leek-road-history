@@ -84,6 +84,106 @@ const GALLERY_PAGE_SIZE = 24;
 const GALLERY_CARD_SIZES =
   '(min-width: 1280px) 276px, (min-width: 1024px) 360px, (min-width: 640px) 48vw, calc(100vw - 28px)';
 
+interface FormattedGalleryCardCaption {
+  eyebrow: string | null;
+  title: string;
+}
+
+const MIN_GALLERY_SUBJECT_LENGTH = 16;
+
+function capitalizeLeadingChar(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return '';
+  return `${trimmed[0].toUpperCase()}${trimmed.slice(1)}`;
+}
+
+function cleanGallerySubject(rawSubject: string): string {
+  const strippedPunctuation = rawSubject.replace(/^[-–—:·,\s]+/, '').trim();
+  const withoutBoilerplate = strippedPunctuation.replace(
+    /^(?:archival\s+)?photographs?\s+of\s+(?:the\s+)?/i,
+    ''
+  );
+  const candidate =
+    withoutBoilerplate.length >= MIN_GALLERY_SUBJECT_LENGTH
+      ? withoutBoilerplate
+      : strippedPunctuation;
+  return capitalizeLeadingChar(candidate);
+}
+
+/**
+ * Extract recurring archival series prefixes (Bert Bentley, Britain from Above,
+ * OS/HBS surveys, or dated series prefixes duplicating item.date) into a compact
+ * 12px eyebrow so card captions lead with distinguishing location/view details.
+ * Pure presentation helper — raw item.caption remains untouched for lightbox, search, and exports.
+ */
+function formatGalleryCardCaption(caption: string, date?: string): FormattedGalleryCardCaption {
+  const trimmed = caption.trim();
+  if (!trimmed) return { eyebrow: null, title: caption };
+
+  // 1. "<Month Year / Year> Bert Bentley ..."
+  const bentleyMatch = trimmed.match(
+    /^((?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+)?(?:c\.\s*)?\d{4}s?(?:[–-]\d{2,4})?)\s+Bert Bentley\b([\s\S]*)$/i
+  );
+  if (bentleyMatch) {
+    const subject = cleanGallerySubject(bentleyMatch[2]);
+    if (subject.length >= MIN_GALLERY_SUBJECT_LENGTH) {
+      return {
+        eyebrow: `${bentleyMatch[1].trim()} · Bert Bentley`,
+        title: subject,
+      };
+    }
+  }
+
+  // 2. "Britain from Above [<Date>] ..."
+  const bfaMatch = trimmed.match(
+    /^Britain from Above(?:\s+((?:\d{1,2}\s+)?(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+)?(?:c\.\s*)?\d{4}s?(?:[–-]\d{2,4})?))?\b([\s\S]*)$/i
+  );
+  if (bfaMatch) {
+    const subject = cleanGallerySubject(bfaMatch[2]);
+    if (subject.length >= MIN_GALLERY_SUBJECT_LENGTH) {
+      const datePart = bfaMatch[1]?.trim();
+      return {
+        eyebrow: datePart ? `Britain from Above · ${datePart}` : 'Britain from Above',
+        title: subject,
+      };
+    }
+  }
+
+  // 3. Dated archival survey prefixes (Ordnance Survey, Historic Buildings Survey)
+  const surveyMatch = trimmed.match(
+    /^((?:c\.\s*)?\d{4}s?(?:[–-]\d{2,4})?)\s+(Ordnance Survey Six-Inch|Ordnance Survey 25-Inch|Ordnance Survey|Historic Buildings Survey)\b([\s\S]*)$/i
+  );
+  if (surveyMatch) {
+    const subject = cleanGallerySubject(surveyMatch[3]);
+    if (subject.length >= MIN_GALLERY_SUBJECT_LENGTH) {
+      return {
+        eyebrow: `${surveyMatch[1].trim()} · ${surveyMatch[2].trim()}`,
+        title: subject,
+      };
+    }
+  }
+
+  // 4. Dated series prefix duplicating item.date (e.g. "May 1930 archival photograph of ...")
+  const normalizedDate = date?.trim();
+  if (normalizedDate && trimmed.toLowerCase().startsWith(`${normalizedDate.toLowerCase()} `)) {
+    const afterDate = trimmed.slice(normalizedDate.length).trim();
+    const seriesMatch = afterDate.match(
+      /^(archival photograph|aerial photo|photograph)\s+of\s+([\s\S]+)$/i
+    );
+    if (seriesMatch) {
+      const subject = capitalizeLeadingChar(seriesMatch[2]);
+      if (subject.length >= MIN_GALLERY_SUBJECT_LENGTH) {
+        return {
+          eyebrow: `${normalizedDate} · ${capitalizeLeadingChar(seriesMatch[1])}`,
+          title: subject,
+        };
+      }
+    }
+  }
+
+  return { eyebrow: null, title: caption };
+}
+
 interface GalleryViewProps {
   category?: 'All' | GalleryCategory;
   onCategoryChange?: (cat: 'All' | GalleryCategory) => void;
@@ -1093,9 +1193,30 @@ const GalleryView = memo(function GalleryView({
                     id={captionId}
                     className="flex-1 flex flex-col p-3 sm:p-3.5 gap-2 border-t border-surface-muted"
                   >
-                    <p className="text-copy-value font-medium text-ink-primary line-clamp-2">
-                      {item.caption}
-                    </p>
+                    {(() => {
+                      const { eyebrow, title: cardTitle } = formatGalleryCardCaption(
+                        item.caption,
+                        item.date
+                      );
+                      return (
+                        <div className="space-y-1">
+                          {eyebrow && (
+                            <p
+                              data-testid="gallery-series-eyebrow"
+                              className="text-xs font-mono-ref font-semibold uppercase tracking-wide text-potteries-brick truncate"
+                            >
+                              {eyebrow}
+                            </p>
+                          )}
+                          <p
+                            title={item.caption}
+                            className="text-copy-value font-medium text-ink-primary line-clamp-3"
+                          >
+                            {cardTitle}
+                          </p>
+                        </div>
+                      );
+                    })()}
                     <div className="pt-0.5 space-y-1.5">
                       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                         <span className="text-xs font-mono-ref font-semibold text-potteries-brick">

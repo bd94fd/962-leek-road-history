@@ -177,7 +177,7 @@ export function ExportMenu({
           role="alert"
           className={`absolute ${
             resolvedAlign === 'left' ? 'left-0' : 'right-0'
-          } ${openUpward ? 'bottom-full mb-1.5' : 'top-full mt-1.5'} z-30 w-56 rounded-lg bg-[#FDF3E7] border border-potteries-brick/40 px-2.5 py-1.5 text-[11px] font-medium text-potteries-brick shadow-card`}
+          } ${openUpward ? 'bottom-full mb-1.5' : 'top-full mt-1.5'} z-30 w-56 rounded-lg bg-[#FDF3E7] border border-potteries-brick/40 px-2.5 py-1.5 text-xs font-medium text-potteries-brick shadow-card`}
         >
           {exportError}
         </p>
@@ -196,7 +196,7 @@ export function ExportMenu({
         >
           <p
             role="none"
-            className="px-2.5 py-1 text-[11px] font-mono-ref text-ink-secondary border-b border-border-hairline"
+            className="px-2.5 py-1 text-xs font-mono-ref text-ink-secondary border-b border-border-hairline"
           >
             Export {itemCount} {itemCount === 1 ? 'record' : 'records'}
           </p>
@@ -210,7 +210,7 @@ export function ExportMenu({
               className="w-full text-left flex flex-col px-2.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-lg hover:bg-surface-muted focus-visible:bg-surface-muted cursor-pointer transition-colors"
             >
               <span className="text-xs font-semibold text-ink-primary">{opt.label}</span>
-              <span className="text-[11px] text-ink-secondary">{opt.detail}</span>
+              <span className="text-xs text-ink-secondary">{opt.detail}</span>
             </button>
           ))}
         </div>
