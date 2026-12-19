@@ -4,6 +4,7 @@ import { OVERVIEW_SOURCES } from '../data/overviewSources';
 import type { SourceId, SourceRecord, SourceTier } from '../data/sources';
 import { copyTextToClipboard, formatSourceCitation } from '../utils/citationFormat';
 import { useResolvedSources } from '../utils/lazySources';
+import { DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
 import { PrintModeContext } from './PrintModeContext';
 import { SourceNavigationContext } from './SourceNavigationContext';
 
@@ -20,7 +21,7 @@ const TIER_META: Record<SourceTier, { label: string; className: string }> = {
   },
   secondary: {
     label: 'Secondary',
-    className: 'bg-surface-muted text-ink-secondary border border-border-interactive/70',
+    className: 'bg-surface-muted text-ink-secondary border border-control-border/70',
   },
 };
 
@@ -136,7 +137,7 @@ export const CitationList = memo(function CitationList({
           aria-expanded={isExpandedList}
           aria-controls={listId}
           onClick={() => setIsListExpanded((prev) => !prev)}
-          className="print-hidden self-start inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg bg-surface-muted/85 text-blue-brick border border-control-border hover:border-border-interactive hover:bg-surface-muted text-xs font-sans font-semibold transition-colors cursor-pointer max-w-full"
+          className="print-hidden self-start inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg bg-surface-muted/85 text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-sans font-semibold transition-colors cursor-pointer max-w-full"
         >
           <span className="truncate">
             {resolvedRecords.length === 1 ? '1 source' : `${resolvedRecords.length} sources`}
@@ -152,7 +153,10 @@ export const CitationList = memo(function CitationList({
       )}
 
       {isExpandedList && (
-        <span id={listId} className="flex flex-col gap-1.5 w-full max-w-full min-w-0">
+        <span
+          id={listId}
+          className={`${DISCLOSURE_REVEAL_CLASS} flex flex-col gap-1.5 w-full max-w-full min-w-0`}
+        >
           {displayedRecords.map((src) => {
             const id = src.id;
             const tier = TIER_META[src.sourceTier];
@@ -227,7 +231,7 @@ export const CitationList = memo(function CitationList({
                         onClick={() => onInspectSource(src.id)}
                         aria-label={`Inspect ${src.label} in Sources`}
                         title="Inspect in Sources"
-                        className="print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2 py-1 sm:px-1.5 sm:py-0.5 rounded border text-xs font-normal bg-white text-blue-brick border-border-interactive hover:bg-surface-muted transition-colors cursor-pointer"
+                        className="print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2 py-1 sm:px-1.5 sm:py-0.5 rounded border text-xs font-normal bg-white text-blue-brick border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
                       >
                         <BookOpen className="w-3 h-3 shrink-0" aria-hidden="true" />
                         <span className="hidden @[340px]:inline">Sources</span>
@@ -246,7 +250,7 @@ export const CitationList = memo(function CitationList({
                       className={`print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2 py-1 sm:px-1.5 sm:py-0.5 rounded border text-xs font-normal transition-colors cursor-pointer ${
                         isCopied
                           ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                          : 'bg-white text-blue-brick border-border-interactive hover:bg-surface-muted'
+                          : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
                       }`}
                     >
                       {isCopied ? (
@@ -269,7 +273,7 @@ export const CitationList = memo(function CitationList({
                         className={`print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded border text-xs font-normal transition-colors cursor-pointer ${
                           isExpanded
                             ? 'bg-blue-brick text-white border-blue-brick'
-                            : 'bg-white text-blue-brick border-border-interactive hover:bg-surface-muted'
+                            : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
                         }`}
                       >
                         <Info className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -294,7 +298,7 @@ export const CitationList = memo(function CitationList({
               aria-expanded={showAllSources}
               aria-controls={listId}
               onClick={() => setShowAllSources((prev) => !prev)}
-              className="print-hidden self-start inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded bg-paper-bg text-blue-brick border border-border-interactive hover:bg-surface-muted text-xs font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"
+              className="print-hidden self-start inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"
             >
               {showAllSources
                 ? 'Show fewer sources'

@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   Check,
+  ChevronDown,
   Columns2,
   Compass,
   Download,
@@ -38,6 +39,7 @@ import type { TabId } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import type { OfflineTrailStatus } from '../utils/offlineTrailStatus';
+import { getRotatingChevronClass } from '../utils/overlayPrimitives';
 import { buildMultiStopWalkingDirectionsUrl } from '../utils/walkingDirectionsUrl';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { EmptyFilterState } from './EmptyFilterState';
@@ -45,6 +47,87 @@ import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 
 type ProximityFilter = 'all' | WalkingProximityBand;
+
+function StoryCompareMenu({
+  storyId,
+  storyTitle,
+  pairIds,
+  onJumpToCompare,
+}: {
+  storyId: string;
+  storyTitle: string;
+  pairIds: readonly string[];
+  onJumpToCompare: (pairId: string) => void;
+}) {
+  const {
+    open,
+    containerRef,
+    triggerRef,
+    menuRef,
+    closeMenu,
+    toggleMenu,
+    handleTriggerKeyDown,
+    handleMenuKeyDown,
+  } = useActionMenu();
+  const menuId = `story-compare-menu-${storyId}`;
+
+  return (
+    <div ref={containerRef} className="relative z-20">
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={menuId}
+        aria-label={`Compare (${pairIds.length}) Then & Now views for ${storyTitle}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          toggleMenu();
+        }}
+        onKeyDown={(e) => {
+          e.stopPropagation();
+          handleTriggerKeyDown(e);
+        }}
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap"
+      >
+        <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        <span>{`Compare (${pairIds.length})`}</span>
+        <ChevronDown className={getRotatingChevronClass(open, 'w-3.5 h-3.5')} aria-hidden="true" />
+      </button>
+      {open && (
+        <div
+          ref={menuRef}
+          id={menuId}
+          role="menu"
+          aria-label={`Then & Now comparisons for ${storyTitle}`}
+          onKeyDown={(e) => {
+            e.stopPropagation();
+            handleMenuKeyDown(e);
+          }}
+          className="popover-reveal-up absolute right-0 bottom-full mb-1.5 w-60 max-w-[calc(100vw-3rem)] rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-1 z-30"
+        >
+          {pairIds.map((pairId) => (
+            <button
+              key={pairId}
+              type="button"
+              role="menuitem"
+              tabIndex={-1}
+              onClick={(e) => {
+                e.stopPropagation();
+                closeMenu(false);
+                onJumpToCompare(pairId);
+              }}
+              className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-left text-xs font-semibold text-[#1F4E5F] hover:bg-paper-bg cursor-pointer transition-colors"
+            >
+              <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{getComparisonPairLabel(pairId)}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 const PROXIMITY_FILTERS: { id: ProximityFilter; label: string }[] = [
   { id: 'all', label: 'All walks' },
@@ -859,7 +942,7 @@ export default function ExploreBelowFold({
                 <article
                   key={story.id}
                   data-lead-story={isLeadCard ? 'true' : undefined}
-                  className={`relative bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card hover:shadow-floating hover:border-border-interactive transition-[border-color,box-shadow] flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-brick ${
+                  className={`relative bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card hover:shadow-floating hover:border-control-border transition-[border-color,box-shadow] flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-brick ${
                     isLeadCard ? 'sm:col-span-2 lg:col-span-3 lg:flex-row' : ''
                   }`}
                 >
@@ -986,25 +1069,27 @@ export default function ExploreBelowFold({
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                       </span>
                       {comparisonPairIds.length > 0 && onJumpToCompare && (
-                        <div className="relative z-10 flex flex-wrap items-center gap-1.5">
-                          {comparisonPairIds.map((pairId) => (
+                        <div className="relative z-10 flex items-center gap-1.5">
+                          {hasMultipleComparisonPairs ? (
+                            <StoryCompareMenu
+                              storyId={story.id}
+                              storyTitle={story.title}
+                              pairIds={comparisonPairIds}
+                              onJumpToCompare={onJumpToCompare}
+                            />
+                          ) : (
                             <button
-                              key={pairId}
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                onJumpToCompare(pairId);
+                                onJumpToCompare(comparisonPairIds[0]);
                               }}
                               className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
                             >
                               <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              <span>
-                                {hasMultipleComparisonPairs
-                                  ? `Compare: ${getComparisonPairLabel(pairId)}`
-                                  : 'Compare Then & Now'}
-                              </span>
+                              <span>Compare Then &amp; Now</span>
                             </button>
-                          ))}
+                          )}
                         </div>
                       )}
                     </div>
@@ -1044,7 +1129,7 @@ export default function ExploreBelowFold({
           {visibleFilms.map((video) => (
             <li
               key={video.url}
-              className="p-4 rounded-2xl bg-paper-bg border border-border-hairline hover:border-border-interactive transition-colors flex flex-col justify-between gap-2"
+              className="p-4 rounded-2xl bg-paper-bg border border-border-hairline hover:border-control-border transition-colors flex flex-col justify-between gap-2"
             >
               <div className="space-y-1">
                 <a

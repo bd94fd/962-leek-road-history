@@ -18,7 +18,7 @@ export function OfflineStatusBanner({
       role="status"
       aria-live="polite"
       data-testid="offline-status-banner"
-      className={`print-hidden flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#FDF3E7] border border-[#D4A373] text-[#5C3A14] ${
+      className={`print-hidden flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#FDF3E7] border border-[#E7D09D] text-[#5C3A14] ${
         compact ? 'px-3 py-2 text-xs' : 'px-3.5 py-2.5 text-xs sm:text-sm'
       }`}
     >

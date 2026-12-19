@@ -2074,7 +2074,7 @@ export default function App() {
             {/* Streamlined Sticky Top Navigation Bar (Desktop & Tablet >= md) */}
             <div
               ref={stickyNavRef}
-              className="print-hidden hidden md:block sticky top-0 z-30 border-b border-surface-divider bg-white/95 backdrop-blur-md"
+              className="print-hidden hidden md:block sticky top-0 z-30 border-b border-border-hairline bg-white/95 backdrop-blur-md"
             >
               <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative">
                 <nav

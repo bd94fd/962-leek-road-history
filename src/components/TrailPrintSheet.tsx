@@ -133,7 +133,7 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
               {leadText && <p className="text-sm text-[#2B2723] leading-relaxed">{leadText}</p>}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                <div className="rounded-lg bg-[#EEF4F0] border border-[#3E5C45]/30 p-2.5 text-xs text-[#1E2E24] space-y-1">
+                <div className="rounded-lg bg-[#EEF4F0] border border-[#3E5C45]/30 p-2.5 text-xs text-[#1F3A26] space-y-1">
                   <div className="flex items-center gap-1.5 font-semibold text-[#3E5C45]">
                     <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{fieldHintTitle}</span>

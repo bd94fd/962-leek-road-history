@@ -22,7 +22,7 @@ import {
   type ProjectedPin,
 } from '../utils/mapClustering';
 import { prefersReducedMotion } from '../utils/motion';
-import { ResponsivePicture } from './ResponsivePicture';
+import ArchivalThumbnail from './ArchivalThumbnail';
 
 export interface GalleryMapViewProps {
   items: readonly GalleryItem[];
@@ -55,7 +55,7 @@ function formatClusterLabel(landmarkCount: number, plateCount: number): string {
 
 function createPinIcon(count: number, isSelected: boolean): L.DivIcon {
   const bg = isSelected ? ARCHIVAL_PALETTE.potteriesBrick : MAP_DOMAIN_ACCENTS.canalTeal;
-  const ring = isSelected ? '0 0 0 3px rgba(155,61,38,0.28)' : '0 2px 6px rgba(0,0,0,0.28)';
+  const ring = isSelected ? '0 0 0 3px rgba(155,61,38,0.28)' : '0 2px 6px rgba(30,28,26,0.28)';
   const label = count > 1 ? String(count) : '•';
   return L.divIcon({
     className: 'gallery-map-pin-icon',
@@ -72,7 +72,7 @@ function createClusterIcon(plateCount: number, hasSelected: boolean): L.DivIcon 
   const anchor = size / 2;
   return L.divIcon({
     className: 'gallery-map-cluster-icon',
-    html: `<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:9999px;background:${bg};color:#ffffff;font-family:var(--font-mono,monospace);font-size:12px;font-weight:700;border:2.5px solid #ffffff;box-shadow:0 0 0 5px ${outerRing}, 0 2px 8px rgba(0,0,0,0.28);cursor:pointer;">${plateCount}</span>`,
+    html: `<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:9999px;background:${bg};color:#ffffff;font-family:var(--font-mono,monospace);font-size:12px;font-weight:700;border:2.5px solid #ffffff;box-shadow:0 0 0 5px ${outerRing}, 0 2px 8px rgba(30,28,26,0.28);cursor:pointer;">${plateCount}</span>`,
     iconSize: [size, size],
     iconAnchor: [anchor, anchor],
   });
@@ -683,10 +683,10 @@ export default function GalleryMapView({
       {showEraSuggestion && eraSuggestion && (
         <div
           data-testid="gallery-map-era-suggestion"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#FDF6E7] border border-[#E7D09D] px-3.5 py-2 text-xs text-ink-primary"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#FDF3E7] border border-[#E7D09D] px-3.5 py-2 text-xs text-ink-primary"
         >
           <span className="inline-flex items-center gap-1.5 font-medium">
-            <Sparkles className="w-3.5 h-3.5 text-[#7A5311] shrink-0" aria-hidden="true" />
+            <Sparkles className="w-3.5 h-3.5 text-[#7A5714] shrink-0" aria-hidden="true" />
             <span>
               {eraSuggestion.reason} — overlay <strong>{eraSuggestion.label}</strong>?
             </span>
@@ -880,7 +880,7 @@ export default function GalleryMapView({
           <aside
             data-testid="gallery-map-popup"
             aria-label={`Plates at ${selectedGroup.landmark.shortTitle}`}
-            className="popover-reveal absolute inset-x-3 bottom-3 sm:inset-x-auto sm:right-3 sm:top-3 sm:bottom-3 sm:w-80 z-[400] rounded-2xl bg-white/95 backdrop-blur-sm border border-control-border shadow-floating flex flex-col max-h-[55%] sm:max-h-none overflow-hidden"
+            className="sheet-reveal sm:popover-reveal absolute inset-x-3 bottom-3 sm:inset-x-auto sm:right-3 sm:top-3 sm:bottom-3 sm:w-80 z-[400] rounded-2xl bg-white/95 backdrop-blur-sm border border-control-border shadow-floating flex flex-col max-h-[55%] sm:max-h-none overflow-hidden"
           >
             <div className="shrink-0 flex items-start justify-between gap-2 px-3.5 py-2.5 border-b border-border-hairline bg-paper-bg">
               <div className="min-w-0">
@@ -911,19 +911,17 @@ export default function GalleryMapView({
                   onClick={() => onSelectImage(plate, selectedGroup.plates)}
                   className="w-full text-left flex items-start gap-2.5 p-2 min-h-[44px] rounded-xl border border-control-border bg-white hover:border-potteries-brick hover:bg-paper-bg cursor-pointer transition-colors"
                 >
-                  <span className="w-16 h-12 rounded-lg overflow-hidden bg-surface-muted shrink-0 block">
-                    <ResponsivePicture
-                      file={plate.file}
-                      alt={plate.alt}
-                      variant={plate.variant}
-                      mode="thumbnail"
-                      sizes="64px"
-                      width={64}
-                      height={48}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
-                  </span>
+                  <ArchivalThumbnail
+                    file={plate.file}
+                    alt={plate.alt}
+                    variant={plate.variant}
+                    sizes="64px"
+                    width={64}
+                    height={48}
+                    tone="light"
+                    loading="lazy"
+                    className="w-16 h-12 rounded-lg"
+                  />
                   <span className="min-w-0 flex-1 space-y-0.5">
                     <span className="block text-xs font-mono-ref font-semibold text-potteries-brick">
                       {plate.date}

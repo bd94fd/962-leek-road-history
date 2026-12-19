@@ -934,7 +934,7 @@ export default function PricesTab({
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-lg border border-border-interactive bg-paper-bg text-blue-brick text-xs font-mono-ref hover:bg-surface-muted cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-lg border border-control-border bg-paper-bg text-blue-brick text-xs font-mono-ref hover:bg-surface-muted cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Export CSV</span>
@@ -942,7 +942,7 @@ export default function PricesTab({
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-lg border border-border-interactive bg-paper-bg text-blue-brick text-xs font-mono-ref hover:bg-surface-muted cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-lg border border-control-border bg-paper-bg text-blue-brick text-xs font-mono-ref hover:bg-surface-muted cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Export JSON</span>
@@ -1036,7 +1036,7 @@ export default function PricesTab({
                 const [k, d] = e.target.value.split(':') as [SortKey, SortDir];
                 applySort(k, d);
               }}
-              className="min-h-[40px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-border-interactive text-xs font-medium text-ink-primary"
+              className="min-h-[40px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
             >
               <option value="house:asc">House No. (Low → High)</option>
               <option value="house:desc">House No. (High → Low)</option>
@@ -1252,7 +1252,7 @@ export default function PricesTab({
                       ? 'bg-potteries-brick/15 border-potteries-brick ring-2 ring-potteries-brick'
                       : row.isTarget
                         ? 'bg-potteries-brick/10 border-potteries-brick border-l-4'
-                        : 'bg-paper-bg border-border-interactive'
+                        : 'bg-paper-bg border-control-border'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">

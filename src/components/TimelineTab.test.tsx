@@ -346,4 +346,41 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
     fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
     expect(document.activeElement).toBe(last);
   });
+
+  it('Wave 72: keeps era strip on a single scrollable row, collapses dense Victorian landmark legend to 6 chips with expand toggle, and shortens era layer labels', async () => {
+    const user = userEvent.setup();
+    render(<TimelineTab selectedEra="Victorian" onJumpToMap={vi.fn()} onSelectImage={vi.fn()} />);
+
+    // Era strip does not wrap onto two lines on sm+ viewports
+    const eraGroup = screen.getByRole('group', { name: 'Filter timeline by era' });
+    expect(eraGroup.className).not.toContain('sm:flex-wrap');
+    expect(eraGroup.className).toContain('w-max');
+
+    // Dense Victorian Expansion legend (> 8 pins) collapses to 6 chips + expand toggle
+    const expandToggle = screen.getByTestId('timeline-legend-expand-toggle');
+    expect(expandToggle.getAttribute('aria-expanded')).toBe('false');
+    expect(expandToggle.textContent).toMatch(/^\+\d+ more landmark/i);
+
+    const legendContainer = expandToggle.parentElement;
+    expect(legendContainer).toBeTruthy();
+    const collapsedPins = within(legendContainer as HTMLElement)
+      .getAllByRole('button')
+      .filter((btn) => btn.getAttribute('data-testid') !== 'timeline-legend-expand-toggle');
+    expect(collapsedPins.length).toBe(6);
+
+    await user.click(expandToggle);
+    expect(expandToggle.getAttribute('aria-expanded')).toBe('true');
+    expect(expandToggle.textContent).toMatch(/^Show fewer/i);
+
+    const expandedPins = within(legendContainer as HTMLElement)
+      .getAllByRole('button')
+      .filter((btn) => btn.getAttribute('data-testid') !== 'timeline-legend-expand-toggle');
+    expect(expandedPins.length).toBeGreaterThan(8);
+
+    // Layer picker uses concise labels without parenthetical clutter
+    const layerGroup = screen.getByRole('group', { name: 'Era map layers' });
+    for (const btn of within(layerGroup).getAllByRole('button')) {
+      expect((btn.textContent ?? '').length).toBeLessThanOrEqual(52);
+    }
+  });
 });

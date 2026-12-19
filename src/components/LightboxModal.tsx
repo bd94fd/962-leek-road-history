@@ -61,7 +61,9 @@ import {
   stepLightboxRotation,
   stepLightboxZoom,
 } from '../utils/lightboxViewport';
+import { DESKTOP_MODAL_RADIUS_CLASS, DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
 import { useSavedCollection } from '../utils/savedCollection';
+import ArchivalThumbnail from './ArchivalThumbnail';
 import { CopyActionButton } from './CopyActionButton';
 import { buildAvifSrcSet, buildWebpSrcSet, ResponsivePicture } from './ResponsivePicture';
 
@@ -777,7 +779,7 @@ const LightboxModal = memo(function LightboxModal({
     >
       <div
         data-testid="lightbox-panel"
-        className="lightbox-panel-reveal max-w-5xl w-full h-full sm:h-[88vh] sm:max-h-[92vh] bg-ink-primary rounded-none sm:rounded-xl overflow-hidden border-0 sm:border sm:border-white/20 shadow-modal flex flex-col"
+        className={`lightbox-panel-reveal max-w-5xl w-full h-full sm:h-[88vh] sm:max-h-[92vh] bg-ink-primary rounded-none ${DESKTOP_MODAL_RADIUS_CLASS} overflow-hidden border-0 sm:border sm:border-white/20 shadow-modal flex flex-col`}
       >
         {/* Top bar: compact single-row 44px touch targets on mobile */}
         <div className="shrink-0 flex flex-nowrap items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 border-b border-white/15 text-white">
@@ -985,7 +987,7 @@ const LightboxModal = memo(function LightboxModal({
             id="lightbox-mobile-tools-tray"
             data-testid="lightbox-mobile-tools-tray"
             ref={zoomGroupRef}
-            className="shrink-0 flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-2 bg-[#1A1816] border-b border-white/15 text-xs font-mono-ref text-paper-bg"
+            className={`${DISCLOSURE_REVEAL_CLASS} shrink-0 flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-2 bg-[#1A1816] border-b border-white/15 text-xs font-mono-ref text-paper-bg`}
           >
             <a
               href={downloadUrl}
@@ -1070,7 +1072,7 @@ const LightboxModal = memo(function LightboxModal({
           <div
             id="lightbox-adjust-bar"
             data-testid="lightbox-adjust-bar"
-            className="shrink-0 flex flex-wrap items-center gap-x-4 gap-y-2 px-3 sm:px-4 py-2 bg-[#1A1816] border-b border-white/15 text-xs font-mono-ref text-paper-bg"
+            className={`${DISCLOSURE_REVEAL_CLASS} shrink-0 flex flex-wrap items-center gap-x-4 gap-y-2 px-3 sm:px-4 py-2 bg-[#1A1816] border-b border-white/15 text-xs font-mono-ref text-paper-bg`}
           >
             <label className="inline-flex items-center gap-2 min-h-[36px]">
               <span className="text-border-hairline">Brightness</span>
@@ -1210,7 +1212,7 @@ const LightboxModal = memo(function LightboxModal({
               {isImageFailed ? (
                 <div
                   role="alert"
-                  className="max-w-md mx-auto rounded-xl bg-[#2A2724] border border-white/20 p-6 text-center space-y-3 text-paper-bg"
+                  className="max-w-md mx-auto rounded-xl bg-[#2B2723] border border-white/20 p-6 text-center space-y-3 text-paper-bg"
                 >
                   <TriangleExclamationPoint
                     className="w-8 h-8 text-[#E07A5F] mx-auto"
@@ -1356,7 +1358,7 @@ const LightboxModal = memo(function LightboxModal({
                   <button
                     type="button"
                     onClick={() => onViewOnMap(landmarkIds[0])}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg bg-[#1F4E5F] hover:bg-[#183E4C] text-white text-xs font-semibold cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg bg-[#1F4E5F] hover:bg-[#163B49] text-white text-xs font-semibold cursor-pointer transition-colors"
                   >
                     <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>View on map</span>
@@ -1372,7 +1374,7 @@ const LightboxModal = memo(function LightboxModal({
                         type="button"
                         aria-label={`View ${shortTitle} on map`}
                         onClick={() => onViewOnMap(lmId)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg bg-[#1F4E5F] hover:bg-[#183E4C] text-white text-xs font-semibold cursor-pointer transition-colors"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg bg-[#1F4E5F] hover:bg-[#163B49] text-white text-xs font-semibold cursor-pointer transition-colors"
                       >
                         <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{shortTitle}</span>
@@ -1505,19 +1507,17 @@ const LightboxModal = memo(function LightboxModal({
                               : 'bg-white/5 border-white/15 text-paper-bg hover:bg-white/15 hover:border-white/35'
                           }`}
                         >
-                          <span className="w-12 h-9 rounded overflow-hidden bg-black shrink-0 block">
-                            <ResponsivePicture
-                              file={sibling.file}
-                              alt={sibling.alt}
-                              variant={sibling.variant}
-                              mode="thumbnail"
-                              sizes="48px"
-                              width={48}
-                              height={36}
-                              loading="lazy"
-                              className="w-full h-full object-cover"
-                            />
-                          </span>
+                          <ArchivalThumbnail
+                            file={sibling.file}
+                            alt={sibling.alt}
+                            variant={sibling.variant}
+                            sizes="48px"
+                            width={48}
+                            height={36}
+                            tone="dark"
+                            loading="lazy"
+                            className="w-12 h-9 rounded"
+                          />
                           <span className="min-w-0 flex-1">
                             <span className="block text-xs font-mono-ref text-[#F4D39E] truncate">
                               {sibling.date}

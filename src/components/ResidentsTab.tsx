@@ -244,7 +244,7 @@ export default function ResidentsTab({
                   className={`px-3.5 py-2 min-h-[40px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                     active
                       ? 'bg-blue-brick text-white border-blue-brick'
-                      : 'bg-surface-muted text-ink-primary border-border-interactive hover:bg-border-hairline'
+                      : 'bg-surface-muted text-ink-primary border-control-border hover:bg-border-hairline'
                   }`}
                 >
                   {pill.label} ({pill.count})
@@ -315,7 +315,7 @@ export default function ResidentsTab({
                       </span>
                     )}
                     {item.data.highlight && (
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded bg-brass-gold/15 text-[#755318]">
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded bg-brass-gold/15 text-[#7A5714]">
                         {item.data.highlight}
                       </span>
                     )}

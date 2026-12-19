@@ -37,6 +37,7 @@ export interface SpyglassLensOverlayProps {
   containerRef: RefObject<HTMLDivElement | null>;
   lensLabel?: string;
   baseLabel?: string;
+  bottomSafeInsetPx?: number;
 }
 
 function clampCoord(val: number, min: number, max: number): number {
@@ -45,19 +46,27 @@ function clampCoord(val: number, min: number, max: number): number {
 
 export function getResponsiveSpyglassPresets(
   width: number,
-  height: number
+  height: number,
+  bottomSafeInsetPx = 0
 ): readonly SpyglassRadiusPreset[] {
-  if (width <= 0 || height <= 0 || (width >= 500 && height >= 440)) {
+  const safeBottom = Math.max(0, Math.round(bottomSafeInsetPx));
+  const usableHeight = Math.max(0, height - safeBottom);
+  if (width <= 0 || height <= 0 || (width >= 500 && usableHeight >= 440 && safeBottom === 0)) {
     return DESKTOP_SPYGLASS_PRESETS;
   }
-  // Keep centered Large ring clear of the 48px Locate Me GPS button (left: 12..60px) and bottom handle overhang
+  // Keep centered Large ring clear of the 48px Locate Me GPS button (left: 12..60px),
+  // bottom handle overhang, and any mobile bottom navigation obstruction.
+  const verticalSpan = Math.min(
+    height - 96,
+    usableHeight - EDGE_CLEARANCE_PX * 2 - HANDLE_BOTTOM_OVERHANG_PX
+  );
   const maxMobileRadius = Math.max(
-    MIN_SPYGLASS_RADIUS + 32,
-    Math.min(170, Math.floor(Math.min(width - 136, height - 96) / 2))
+    MIN_SPYGLASS_RADIUS + 20,
+    Math.min(170, Math.floor(Math.min(width - 136, verticalSpan) / 2))
   );
   const small = Math.min(75, Math.max(MIN_SPYGLASS_RADIUS, Math.round(maxMobileRadius * 0.54)));
-  const large = Math.min(170, Math.max(small + 32, maxMobileRadius));
-  const medium = Math.min(120, Math.max(small + 16, Math.round((small + large) / 2)));
+  const large = Math.min(170, Math.max(small + 20, maxMobileRadius));
+  const medium = Math.min(120, Math.max(small + 10, Math.round((small + large) / 2)));
   return [
     { id: 'small', label: 'Small', shortLabel: 'S', radius: small },
     { id: 'medium', label: 'Medium', shortLabel: 'M', radius: medium },
@@ -68,31 +77,30 @@ export function getResponsiveSpyglassPresets(
 export function clampSpyglassLens(
   lens: SpyglassLensCoords,
   width: number,
-  height: number
+  height: number,
+  bottomSafeInsetPx = 0
 ): SpyglassLensCoords {
   const safeWidth = width > 0 ? width : 640;
   const safeHeight = height > 0 ? height : 480;
+  const safeBottom = Math.max(0, Math.round(bottomSafeInsetPx));
+  const availableVertical =
+    safeHeight - safeBottom - EDGE_CLEARANCE_PX * 2 - HANDLE_BOTTOM_OVERHANG_PX;
   const maxAllowedRadius = Math.max(
     MIN_SPYGLASS_RADIUS,
     Math.min(
       MAX_SPYGLASS_RADIUS,
-      Math.floor(
-        Math.min(
-          safeWidth - EDGE_CLEARANCE_PX * 2,
-          safeHeight - EDGE_CLEARANCE_PX * 2 - HANDLE_BOTTOM_OVERHANG_PX
-        ) / 2
-      )
+      Math.floor(Math.min(safeWidth - EDGE_CLEARANCE_PX * 2, availableVertical) / 2)
     )
   );
   const radius = Math.max(MIN_SPYGLASS_RADIUS, Math.min(maxAllowedRadius, Math.round(lens.radius)));
   const halfW = Math.round(safeWidth / 2);
-  const halfH = Math.round(safeHeight / 2);
+  const usableMidY = Math.max(EDGE_CLEARANCE_PX, Math.round((safeHeight - safeBottom) / 2));
   const minX = Math.min(halfW, radius + EDGE_CLEARANCE_PX);
   const maxX = Math.max(halfW, Math.round(safeWidth - radius - EDGE_CLEARANCE_PX));
-  const minY = Math.min(halfH, radius + EDGE_CLEARANCE_PX);
+  const minY = Math.min(usableMidY, radius + EDGE_CLEARANCE_PX);
   const maxY = Math.max(
-    halfH,
-    Math.round(safeHeight - radius - EDGE_CLEARANCE_PX - HANDLE_BOTTOM_OVERHANG_PX)
+    minY,
+    Math.round(safeHeight - safeBottom - radius - EDGE_CLEARANCE_PX - HANDLE_BOTTOM_OVERHANG_PX)
   );
   return {
     x: clampCoord(lens.x, minX, maxX),
@@ -108,14 +116,17 @@ export function SpyglassLensOverlay({
   containerRef,
   lensLabel = '1900 OS Map',
   baseLabel = 'Today',
+  bottomSafeInsetPx = 0,
 }: SpyglassLensOverlayProps) {
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
   const grabOffsetRef = useRef<{ dx: number; dy: number }>({ dx: 0, dy: 0 });
   const prevRadiusRef = useRef<number>(value.radius);
   const onPreviewRef = useRef(onPreview);
+  const bottomSafeInsetRef = useRef<number>(bottomSafeInsetPx);
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
   onPreviewRef.current = onPreview;
+  bottomSafeInsetRef.current = bottomSafeInsetPx;
 
   const getContainerBounds = useCallback(() => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -127,7 +138,7 @@ export function SpyglassLensOverlay({
   const clampLensToViewport = useCallback(
     (lens: SpyglassLensCoords): SpyglassLensCoords => {
       const { width, height } = getContainerBounds();
-      return clampSpyglassLens(lens, width, height);
+      return clampSpyglassLens(lens, width, height, bottomSafeInsetRef.current);
     },
     [getContainerBounds]
   );
@@ -190,7 +201,8 @@ export function SpyglassLensOverlay({
             radius: current.radius,
           },
           bounds.width,
-          bounds.height
+          bounds.height,
+          bottomSafeInsetRef.current
         );
       },
     });

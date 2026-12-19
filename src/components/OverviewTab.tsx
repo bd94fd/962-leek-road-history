@@ -262,9 +262,9 @@ export default function OverviewTab({
       )}
 
       {!(isFiltering && totalOverviewMatches === 0) && (
-        <section className="bg-card-surface rounded-2xl border border-border-hairline overflow-hidden shadow-card">
+        <section className="bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card">
           <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5 bg-[#1E242B] flex flex-col">
+            <div className="lg:col-span-5 bg-[#1A1816] flex flex-col">
               <button
                 type="button"
                 onClick={handleOpenHeroLightbox}
@@ -288,7 +288,7 @@ export default function OverviewTab({
                   className="w-full h-auto object-contain block group-hover:opacity-95 transition-opacity"
                 />
               </button>
-              <div className="bg-[#1E242B] text-paper-bg text-xs leading-relaxed px-4 py-2.5 border-t border-white/10">
+              <div className="bg-[#1A1816] text-paper-bg text-xs leading-relaxed px-4 py-2.5 border-t border-white/10">
                 Verified facade photograph showing 966, 964 and <strong>962 Leek Road</strong>{' '}
                 (number plaque visible at right edge). Select to inspect full resolution &amp;
                 provenance.
@@ -319,7 +319,7 @@ export default function OverviewTab({
                   data-testid="overview-dossier-footer"
                   className="print-hidden flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-border-hairline"
                 >
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FDF6E7] text-[#7A5311] border border-[#E7D09D]">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FDF3E7] text-[#7A5714] border border-[#E7D09D]">
                     Qualified / Under Review
                   </span>
                   <div className="flex flex-wrap items-center gap-2">
@@ -381,7 +381,7 @@ export default function OverviewTab({
 
       {/* What the Archive Found Table */}
       {filteredAuditRows.length > 0 && (
-        <section className="bg-card-surface rounded-2xl border border-border-hairline p-6 shadow-card">
+        <section className="bg-white rounded-2xl border border-border-hairline p-6 shadow-card">
           <h2 className="text-xl font-semibold mb-4">
             What the Archive Found: Early Assumptions vs Verified Records
           </h2>
@@ -447,7 +447,7 @@ export default function OverviewTab({
       {/* Ground, Geology, Environment & Videos (stacked full-width) */}
       <div className="space-y-6">
         {matchingContextIds.size > 0 && (
-          <section className="bg-card-surface rounded-2xl border border-border-hairline p-6 shadow-card space-y-3">
+          <section className="bg-white rounded-2xl border border-border-hairline p-6 shadow-card space-y-3">
             <div className="flex items-center gap-2 text-blue-brick">
               <Pickaxe className="w-5 h-5" aria-hidden="true" />
               <h2 className="text-xl font-semibold">Geology, Mining &amp; Environmental Context</h2>
@@ -513,7 +513,7 @@ export default function OverviewTab({
         )}
 
         {filteredVideos.length > 0 && (
-          <section className="bg-card-surface rounded-2xl border border-border-hairline p-6 shadow-card flex flex-col gap-4 print:break-inside-auto">
+          <section className="bg-white rounded-2xl border border-border-hairline p-6 shadow-card flex flex-col gap-4 print:break-inside-auto">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-potteries-brick">
                 <Film className="w-5 h-5" aria-hidden="true" />

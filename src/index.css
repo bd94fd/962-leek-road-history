@@ -12,9 +12,7 @@
   --color-blue-brick-hover: #1e2a36;
   --color-brass-gold: #b08434;
   --color-border-hairline: #dfd8cc;
-  --color-border-interactive: #8c8377;
   --color-control-border: #8c8377;
-  --color-surface-divider: #dfd8cc;
   --shadow-card: 0 1px 2px 0 rgba(30, 28, 26, 0.06);
   --shadow-floating: 0 4px 12px -2px rgba(30, 28, 26, 0.14), 0 2px 4px -2px rgba(30, 28, 26, 0.08);
   --shadow-modal: 0 18px 40px -12px rgba(30, 28, 26, 0.28), 0 6px 14px -6px rgba(30, 28, 26, 0.14);
@@ -201,6 +199,11 @@
   padding: 0 4px;
 }
 
+/* Prevent Leaflet bottom-left scale bar and bottom-right attribution from colliding in Side-by-Side panes across all viewports */
+[data-comparison-mode='side-by-side'] .leaflet-container .leaflet-bottom.leaflet-left {
+  bottom: 58px;
+}
+
 /* Prevent Leaflet bottom-left scale bar and bottom-right attribution from colliding on mobile and narrow tablet screens */
 @media (max-width: 767px) {
   .leaflet-container .leaflet-bottom.leaflet-left {
@@ -272,6 +275,10 @@ dialog.lightbox-dialog[open]::backdrop {
 
 .popover-reveal-up {
   animation: archive-popover-up-in var(--motion-duration-fast) var(--motion-ease-editorial) both;
+}
+
+.disclosure-reveal {
+  animation: archive-popover-in var(--motion-duration-fast) var(--motion-ease-editorial) both;
 }
 
 .sheet-reveal {
@@ -441,6 +448,7 @@ dialog.lightbox-dialog[open]::backdrop {
   .view-reveal,
   .popover-reveal,
   .popover-reveal-up,
+  .disclosure-reveal,
   .sheet-reveal,
   .sm\:popover-reveal,
   .drawer-reveal,

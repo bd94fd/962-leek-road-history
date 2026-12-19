@@ -45,8 +45,8 @@ import {
   type SavedItemKind,
   useSavedCollection,
 } from '../utils/savedCollection';
+import ArchivalThumbnail from './ArchivalThumbnail';
 import { ExportMenu } from './ExportMenu';
-import { ResponsivePicture } from './ResponsivePicture';
 
 let cachedGalleryByFile: ReadonlyMap<string, GalleryItem> | null = null;
 let cachedComparisonById: ReadonlyMap<string, ComparisonPair> | null = null;
@@ -933,7 +933,7 @@ export default function SavedCollectionDrawer({
           <div
             role="status"
             data-testid="collection-undo-banner"
-            className="shrink-0 px-4 py-2.5 bg-[#FDF6E7] border-b border-[#E7D09D] flex items-center justify-between gap-2 text-xs text-[#3A2B12]"
+            className="shrink-0 px-4 py-2.5 bg-[#FDF3E7] border-b border-[#E7D09D] flex items-center justify-between gap-2 text-xs text-[#3A2B12]"
           >
             <span className="font-medium">{undoState.message}</span>
             <button
@@ -951,7 +951,7 @@ export default function SavedCollectionDrawer({
         {isPreviewMode && decodedShared && (
           <div
             data-testid="shared-collection-preview-banner"
-            className="shrink-0 px-4 py-3 bg-[#FDF6E7] border-b border-[#E7D09D] space-y-2"
+            className="shrink-0 px-4 py-3 bg-[#FDF3E7] border-b border-[#E7D09D] space-y-2"
           >
             <p className="text-xs font-medium text-[#3A2B12]">
               Viewing a shared collection ({decodedShared.totalValid}{' '}
@@ -1039,7 +1039,7 @@ export default function SavedCollectionDrawer({
           <div
             role="status"
             data-testid="collection-import-preview"
-            className="shrink-0 px-4 py-3 bg-[#FDF6E7] border-b border-[#E7D09D] space-y-2 text-xs text-[#3A2B12]"
+            className="shrink-0 px-4 py-3 bg-[#FDF3E7] border-b border-[#E7D09D] space-y-2 text-xs text-[#3A2B12]"
           >
             <p className="font-semibold">
               Import preview:{' '}
@@ -1255,7 +1255,7 @@ export default function SavedCollectionDrawer({
           {isLoadingRequiredData && activeTotalCount === 0 ? (
             <div className="py-10 text-center space-y-2" role="status">
               <Bookmark
-                className="w-8 h-8 text-ink-secondary/50 mx-auto animate-pulse"
+                className="w-8 h-8 text-ink-secondary/50 mx-auto animate-pulse motion-reduce:animate-none"
                 aria-hidden="true"
               />
               <p className="text-sm font-semibold text-ink-primary">Loading saved items…</p>
@@ -1465,7 +1465,7 @@ export default function SavedCollectionDrawer({
                       return (
                         <li
                           key={plate.file}
-                          className="p-2 rounded-xl border border-border-hairline bg-paper-bg/70 hover:border-border-interactive transition-colors"
+                          className="p-2 rounded-xl border border-border-hairline bg-paper-bg/70 hover:border-control-border transition-colors"
                         >
                           <div className="flex items-start gap-2.5">
                             <button
@@ -1476,19 +1476,17 @@ export default function SavedCollectionDrawer({
                               }}
                               className="flex-1 min-w-0 text-left flex items-start gap-2.5 cursor-pointer group"
                             >
-                              <span className="w-14 h-11 rounded-lg overflow-hidden bg-surface-muted shrink-0 block">
-                                <ResponsivePicture
-                                  file={plate.file}
-                                  alt={plate.alt}
-                                  variant={plate.variant}
-                                  mode="thumbnail"
-                                  sizes="56px"
-                                  width={56}
-                                  height={44}
-                                  loading="lazy"
-                                  className="w-full h-full object-cover"
-                                />
-                              </span>
+                              <ArchivalThumbnail
+                                file={plate.file}
+                                alt={plate.alt}
+                                variant={plate.variant}
+                                sizes="56px"
+                                width={56}
+                                height={44}
+                                tone="light"
+                                loading="lazy"
+                                className="w-14 h-11 rounded-lg"
+                              />
                               <span className="min-w-0 flex-1 space-y-0.5">
                                 <span className="block text-xs font-mono-ref font-semibold text-potteries-brick">
                                   {plate.date}
@@ -1538,7 +1536,7 @@ export default function SavedCollectionDrawer({
                       return (
                         <li
                           key={pair.id}
-                          className="p-2.5 rounded-xl border border-border-hairline bg-paper-bg/70 hover:border-border-interactive transition-colors"
+                          className="p-2.5 rounded-xl border border-border-hairline bg-paper-bg/70 hover:border-control-border transition-colors"
                         >
                           <div className="flex items-start gap-2">
                             <button
@@ -1596,7 +1594,7 @@ export default function SavedCollectionDrawer({
                       return (
                         <li
                           key={src.id}
-                          className="p-2.5 rounded-xl border border-border-hairline bg-paper-bg/70 hover:border-border-interactive transition-colors"
+                          className="p-2.5 rounded-xl border border-border-hairline bg-paper-bg/70 hover:border-control-border transition-colors"
                         >
                           <div className="flex items-start gap-2">
                             <button

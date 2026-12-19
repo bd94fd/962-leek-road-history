@@ -185,9 +185,9 @@ describe('Wave 66 — Research Visual Presentation', () => {
     await user.type(searchInput, '38889');
 
     const eyebrows = await within(gallery.container).findAllByTestId('gallery-series-eyebrow');
-    expect(eyebrows.some((el) => /October 1964 · Bert Bentley/i.test(el.textContent ?? ''))).toBe(
-      true
-    );
+    expect(
+      eyebrows.some((el) => el.tagName === 'SPAN' && /^Bert Bentley$/i.test(el.textContent ?? ''))
+    ).toBe(true);
     const captionEl = within(gallery.container).getByTitle(
       /October 1964 Bert Bentley front view of Trent Terrace looking south from Heath House Lane \(38889\)/i
     );

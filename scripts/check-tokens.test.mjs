@@ -1,6 +1,8 @@
 // @vitest-environment node
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { findSub12PxFontViolations } from './check-tokens.mjs';
+import { findSub12PxFontViolations, runTokenChecks } from './check-tokens.mjs';
 
 describe('check-tokens 12px typography floor', () => {
   it('flags all five newly hardened sub-12px font-size syntaxes', () => {
@@ -36,6 +38,33 @@ describe('check-tokens 12px typography floor', () => {
     for (const line of validCases) {
       const violations = findSub12PxFontViolations(line, 'src/Example.tsx', 1);
       expect(violations, `expected zero violations for: ${line}`).toEqual([]);
+    }
+  });
+});
+
+describe('check-tokens Wave 72 palette consolidation', () => {
+  it('passes runTokenChecks() across the repository with zero violations and excludes pruned duplicate hexes', () => {
+    const { violations } = runTokenChecks();
+    expect(violations).toEqual([]);
+
+    const scriptSrc = fs.readFileSync(
+      path.resolve(import.meta.dirname, 'check-tokens.mjs'),
+      'utf8'
+    );
+    const prunedDuplicates = [
+      '#183E4C',
+      '#2F4635',
+      '#1E2E24',
+      '#273E2C',
+      '#FDF6E7',
+      '#7A5311',
+      '#755318',
+      '#D4A373',
+      '#1E242B',
+      '#2A2724',
+    ];
+    for (const hex of prunedDuplicates) {
+      expect(scriptSrc).not.toContain(`'${hex}'`);
     }
   });
 });

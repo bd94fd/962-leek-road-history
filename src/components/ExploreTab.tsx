@@ -444,7 +444,7 @@ export default function ExploreTab({
                           className={`relative w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-card ${
                             tour.completed
                               ? 'text-white border-white/60 shadow-card stamp-pop'
-                              : 'bg-paper-bg text-[#1F4E5F] border-dotted border-[#1F4E5F] hover:border-[#183E4C]'
+                              : 'bg-paper-bg text-[#1F4E5F] border-dotted border-[#1F4E5F] hover:border-[#163B49]'
                           }`}
                           style={tour.completed ? { backgroundColor: tour.accentColor } : undefined}
                         >
