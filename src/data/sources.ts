@@ -10688,7 +10688,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 341300 — Travellers Rest, Milton (15 February 2007, Steven Birks, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 341300',
     url: 'https://commons.wikimedia.org/wiki/File:Travellers_Rest,_Milton_-_geograph.org.uk_-_341300.jpg',
   },
@@ -10697,7 +10697,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 2455199 — Regeneration^ Bucknall New Road, Hanley (11 June 2011, Carl Farnell, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 2455199',
     url: 'https://commons.wikimedia.org/wiki/File:Regeneration%5E_Bucknall_New_Road,_Hanley_-_geograph.org.uk_-_2455199.jpg',
   },
@@ -10706,7 +10706,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 2472210 — Trent and Mersey Canal by Hanley Cemetery, Stoke-on-Trent (30 May 2011, Roger Kidd, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 2472210',
     url: 'https://commons.wikimedia.org/wiki/File:Trent_and_Mersey_Canal_by_Hanley_Cemetery,_Stoke-on-Trent_-_geograph.org.uk_-_2472210.jpg',
   },
@@ -10715,7 +10715,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 2629398 — Hanley Cemetery and Chapels (1 October 2011, Ian Calderwood, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 2629398',
     url: 'https://commons.wikimedia.org/wiki/File:Hanley_Cemetery_and_Chapels_-_geograph.org.uk_-_2629398.jpg',
   },
@@ -10724,7 +10724,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 4068564 — The Village Tavern (12 July 2014, JThomas, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 4068564',
     url: 'https://commons.wikimedia.org/wiki/File:The_Village_Tavern_-_geograph.org.uk_-_4068564.jpg',
   },
@@ -10733,7 +10733,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 4068692 — Houses off Dividy Road (12 July 2014, JThomas, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 4068692',
     url: 'https://commons.wikimedia.org/wiki/File:Houses_off_Dividy_Road_-_geograph.org.uk_-_4068692.jpg',
   },
@@ -10742,7 +10742,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 4535448 — The Travellers Rest (20 June 2015, JThomas, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 4535448',
     url: 'https://commons.wikimedia.org/wiki/File:The_Travellers_Rest_-_geograph.org.uk_-_4535448.jpg',
   },
@@ -10751,7 +10751,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 4561639 — The Queen of Hearts, Lillydale Road, Bucknall (9 July 2015, Stu JP, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 4561639',
     url: 'https://commons.wikimedia.org/wiki/File:The_Queen_of_Hearts,_Lillydale_Road,_Bucknall_-_geograph.org.uk_-_4561639.jpg',
   },
@@ -10760,7 +10760,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 4574930 — Gas Works Bridge No 116 (11 July 2015, Mat Fascione, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 4574930',
     url: 'https://commons.wikimedia.org/wiki/File:Gas_Works_Bridge_No_116_-_geograph.org.uk_-_4574930.jpg',
   },
@@ -10769,7 +10769,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 4596237 — Hanley Cemetery from the Trent & Mersey Canal (26 July 2015, David Martin, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 4596237',
     url: 'https://commons.wikimedia.org/wiki/File:Hanley_Cemetery_from_the_Trent_%26_Mersey_Canal_-_geograph.org.uk_-_4596237.jpg',
   },
@@ -10778,7 +10778,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 5143886 — Etruria, gas installation on A53 (24 September 2016, Jonathan Hutchins, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 5143886',
     url: 'https://commons.wikimedia.org/wiki/File:Etruria,_gas_installation_on_A53_-_geograph.org.uk_-_5143886.jpg',
   },
@@ -10787,7 +10787,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 5207752 — Sneyd Green from Sneyd Hill Park (19 November 2016, Jonathan Hutchins, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 5207752',
     url: 'https://commons.wikimedia.org/wiki/File:Sneyd_Green_from_Sneyd_Hill_Park_-_geograph.org.uk_-_5207752.jpg',
   },
@@ -10796,7 +10796,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 5570159 — Holden Viaduct (1 September 2017, David Smith, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 5570159',
     url: 'https://commons.wikimedia.org/wiki/File:Holden_Viaduct_-_geograph.org.uk_-_5570159.jpg',
   },
@@ -10805,7 +10805,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 5748202 — Allotments by the Caldon Canal (18 April 2018, Tim Heaton, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 5748202',
     url: 'https://commons.wikimedia.org/wiki/File:Allotments_by_the_Caldon_Canal_-_geograph.org.uk_-_5748202.jpg',
   },
@@ -10814,7 +10814,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 5881539 — Central Forest Park (19 July 2018, Jonathan Hutchins, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 5881539',
     url: 'https://commons.wikimedia.org/wiki/File:Central_Forest_Park_-_geograph.org.uk_-_5881539.jpg',
   },
@@ -10832,7 +10832,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6727670 — Lake in Central Forest Park, Hanley (22 August 2018, Jonathan Hutchins, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6727670',
     url: 'https://commons.wikimedia.org/wiki/File:Lake_in_Central_Forest_Park,_Hanley_-_geograph.org.uk_-_6727670.jpg',
   },
@@ -10841,7 +10841,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6937297 — Canal by Hanley Cemetery, Stoke-on-Trent (10 September 2014, Roger D Kidd, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6937297',
     url: 'https://commons.wikimedia.org/wiki/File:Canal_by_Hanley_Cemetery,_Stoke-on-Trent_-_geograph.org.uk_-_6937297.jpg',
   },
@@ -10850,7 +10850,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 7149758 — Canal by Hanley Cemetery in Stoke-on-Trent (2 September 2011, Roger D Kidd, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 7149758',
     url: 'https://commons.wikimedia.org/wiki/File:Canal_by_Hanley_Cemetery_in_Stoke-on-Trent_-_geograph.org.uk_-_7149758.jpg',
   },
@@ -10859,7 +10859,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 7928041 — Pithead wheel at Central Forest Park (29 March 2024, Jonathan Hutchins, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 7928041',
     url: 'https://commons.wikimedia.org/wiki/File:Pithead_wheel_at_Central_Forest_Park_-_geograph.org.uk_-_7928041.jpg',
   },
@@ -10868,7 +10868,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 339402 — Bucknall Pentecostal Church (15 February 2007, Steven Birks, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 339402',
     url: 'https://commons.wikimedia.org/wiki/File:Bucknall_Pentecostal_Church_-_geograph.org.uk_-_339402.jpg',
   },
@@ -10877,7 +10877,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 339296 — Red Bank Farm, Milton (15 February 2007, Steven Birks, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 339296',
     url: 'https://commons.wikimedia.org/wiki/File:Red_Bank_Farm,_Milton_-_geograph.org.uk_-_339296.jpg',
   },
@@ -10886,7 +10886,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 2449041 — Bucknall Methodist Church (15 November 2009, Carl Farnell, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 2449041',
     url: 'https://commons.wikimedia.org/wiki/File:Bucknall_Methodist_Church_-_geograph.org.uk_-_2449041.jpg',
   },
@@ -10895,7 +10895,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 2486300 — The Foxley at Milton, Stoke-on-Trent (27 May 2011, Roger Kidd, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 2486300',
     url: 'https://commons.wikimedia.org/wiki/File:The_Foxley_at_Milton,_Stoke-on-Trent_-_geograph.org.uk_-_2486300.jpg',
   },
@@ -10904,7 +10904,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 4578302 — Ash Bank Road (A52) (20 June 2015, JThomas, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 4578302',
     url: 'https://commons.wikimedia.org/wiki/File:Ash_Bank_Road_(A52)_-_geograph.org.uk_-_4578302.jpg',
   },
@@ -10913,7 +10913,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 4578303 — The Ashbank (20 June 2015, JThomas, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 4578303',
     url: 'https://commons.wikimedia.org/wiki/File:The_Ashbank_-_geograph.org.uk_-_4578303.jpg',
   },
@@ -10922,7 +10922,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6108652 — The Foxley near Milton in Stoke-on-Trent (4 September 2009, Roger Kidd, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6108652',
     url: 'https://commons.wikimedia.org/wiki/File:The_Foxley_near_Milton_in_Stoke-on-Trent_-_geograph.org.uk_-_6108652.jpg',
   },
@@ -10931,7 +10931,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6635747 — The remains of Bridge 17, Caldon Canal (19 September 2020, Christine Johnstone, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6635747',
     url: 'https://commons.wikimedia.org/wiki/File:The_remains_of_Bridge_17,_Caldon_Canal_-_geograph.org.uk_-_6635747.jpg',
   },
@@ -10940,7 +10940,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 339283 — Baptist Church, Milton (15 February 2007, Steven Birks, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 339283',
     url: 'https://commons.wikimedia.org/wiki/File:Baptist_Church,_Milton_-_geograph.org.uk_-_339283.jpg',
   },
@@ -10949,7 +10949,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 342027 — Bagnall Road, Milton (15 February 2007, Steven Birks, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 342027',
     url: 'https://commons.wikimedia.org/wiki/File:Bagnall_Road,_Milton_-_geograph.org.uk_-_342027.jpg',
   },
@@ -10958,7 +10958,7 @@ export const SOURCES = {
     label:
       "Wikimedia Commons / Geograph 4520552 — The Village Tavern, Joiner's Square (10 June 2015, David Weston, CC BY-SA 2.0)",
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 4520552',
     url: 'https://commons.wikimedia.org/wiki/File:The_Village_Tavern,_Joiner%27s_Square_-_geograph.org.uk_-_4520552.jpg',
   },
@@ -10967,7 +10967,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 5209142 — Burslem, Sneyd Hill (19 November 2016, Jonathan Hutchins, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 5209142',
     url: 'https://commons.wikimedia.org/wiki/File:Burslem,_Sneyd_Hill_-_geograph.org.uk_-_5209142.jpg',
   },
@@ -10976,7 +10976,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 5706226 — Hanley Cemetery (26 September 2012, Eirian Evans, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 5706226',
     url: 'https://commons.wikimedia.org/wiki/File:Hanley_Cemetery_-_geograph.org.uk_-_5706226.jpg',
   },
@@ -10985,7 +10985,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6212255 — The Hollybush, Bentilee (4 July 2019, David Weston, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6212255',
     url: 'https://commons.wikimedia.org/wiki/File:The_Hollybush,_Bentilee_-_geograph.org.uk_-_6212255.jpg',
   },
@@ -10994,7 +10994,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6644895 — The Caldon Canal, between bridges 15 and 14 (22 September 2020, Christine Johnstone, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6644895',
     url: 'https://commons.wikimedia.org/wiki/File:The_Caldon_Canal,_between_bridges_15_and_14_-_geograph.org.uk_-_6644895.jpg',
   },
@@ -11003,7 +11003,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6758938 — Hanley Park Bandstand and Pavilion (14 February 2021, Brian Deegan, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6758938',
     url: 'https://commons.wikimedia.org/wiki/File:Hanley_Park_Bandstand_and_Pavilion_-_geograph.org.uk_-_6758938.jpg',
   },
@@ -11012,7 +11012,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6937291 — Trent and Mersey Canal by Hanley Cemetery (10 September 2014, Roger D Kidd, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6937291',
     url: 'https://commons.wikimedia.org/wiki/File:Trent_and_Mersey_Canal_by_Hanley_Cemetery_-_geograph.org.uk_-_6937291.jpg',
   },
@@ -11021,7 +11021,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 7928064 — Arches at entrance to Central Forest Park (29 March 2024, Jonathan Hutchins, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 7928064',
     url: 'https://commons.wikimedia.org/wiki/File:Arches_at_entrance_to_Central_Forest_Park_-_geograph.org.uk_-_7928064.jpg',
   },
@@ -11030,7 +11030,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 2484121 — Caldon Canal north of Bucknall, Stoke-on-Trent (27 May 2011, Roger Kidd, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 2484121',
     url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_north_of_Bucknall,_Stoke-on-Trent_-_geograph.org.uk_-_2484121.jpg',
   },
@@ -11039,7 +11039,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 5199966 — Cross on the summit of Sneyd Hill Park (19 November 2016, Jonathan Hutchins, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 5199966',
     url: 'https://commons.wikimedia.org/wiki/File:Cross_on_the_summit_of_Sneyd_Hill_Park_-_geograph.org.uk_-_5199966.jpg',
   },
@@ -11048,7 +11048,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 5706307 — Hanley Cemetery (26 September 2012, Eirian Evans, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 5706307',
     url: 'https://commons.wikimedia.org/wiki/File:Hanley_Cemetery_-_geograph.org.uk_-_5706307.jpg',
   },
@@ -11057,7 +11057,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6212250 — Bentilee Community Centre (4 July 2019, David Weston, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6212250',
     url: 'https://commons.wikimedia.org/wiki/File:Bentilee_Community_Centre_-_geograph.org.uk_-_6212250.jpg',
   },
@@ -11066,7 +11066,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6371060 — Hanley Cemetery Chapels (19 January 2020, Brian Deegan, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6371060',
     url: 'https://commons.wikimedia.org/wiki/File:Hanley_Cemetery_Chapels_-_geograph.org.uk_-_6371060.jpg',
   },
@@ -11075,7 +11075,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 1415672 — Upper Park Bridge (25 July 2009, Ian Calderwood, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 1415672',
     url: 'https://commons.wikimedia.org/wiki/File:Upper_Park_Bridge_-_geograph.org.uk_-_1415672.jpg',
   },
@@ -11084,7 +11084,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 3234064 — Joiners Square (22 November 2012, Moston-Harratt, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 3234064',
     url: 'https://commons.wikimedia.org/wiki/File:Joiners_Square_-_geograph.org.uk_-_3234064.jpg',
   },
@@ -11093,7 +11093,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 4068561 — Leek Road (A52) (12 July 2014, JThomas, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 4068561',
     url: 'https://commons.wikimedia.org/wiki/File:Leek_Road_(A52)_-_geograph.org.uk_-_4068561.jpg',
   },
@@ -11102,7 +11102,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 5588387 — Bridge 5B, Caldon Canal, Hanley Park (16 October 2017, Tim Heaton, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 5588387',
     url: 'https://commons.wikimedia.org/wiki/File:Bridge_5B,_Caldon_Canal,_Hanley_Park_-_geograph.org.uk_-_5588387.jpg',
   },
@@ -11111,7 +11111,7 @@ export const SOURCES = {
     label:
       "Wikimedia Commons / Geograph 6088528 — Caldon Canal near Joiner's Square in Stoke-on-Trent (1 September 2009, Roger Kidd, CC BY-SA 2.0)",
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6088528',
     url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_near_Joiner%27s_Square_in_Stoke-on-Trent_-_geograph.org.uk_-_6088528.jpg',
   },
@@ -11120,7 +11120,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6110390 — Caldon Canal near Hanley Park, Stoke-on-Trent (4 September 2009, Roger Kidd, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6110390',
     url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_near_Hanley_Park,_Stoke-on-Trent_-_geograph.org.uk_-_6110390.jpg',
   },
@@ -11129,7 +11129,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6110393 — Caldon Canal in Hanley Park, Stoke-on-Trent (4 September 2009, Roger Kidd, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6110393',
     url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_in_Hanley_Park,_Stoke-on-Trent_-_geograph.org.uk_-_6110393.jpg',
   },
@@ -11138,7 +11138,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 6367478 — Caldon Canal east of Hanley Park, Stoke-on-Trent (12 September 2019, Roger D Kidd, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6367478',
     url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_east_of_Hanley_Park,_Stoke-on-Trent_-_geograph.org.uk_-_6367478.jpg',
   },
@@ -11147,7 +11147,7 @@ export const SOURCES = {
     label:
       "Wikimedia Commons / Geograph 6367562 — Caldon Canal near Joiner's Square, Stoke-on-Trent (12 September 2019, Roger D Kidd, CC BY-SA 2.0)",
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 6367562',
     url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_near_Joiner%27s_Square,_Stoke-on-Trent_-_geograph.org.uk_-_6367562.jpg',
   },
@@ -11156,7 +11156,7 @@ export const SOURCES = {
     label:
       'Wikimedia Commons / Geograph 7769308 — Buildings on Caldon Quay (6 May 2024, Andrew Abbott, CC BY-SA 2.0)',
     repository: 'Wikimedia Commons / Geograph',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'Geograph 7769308',
     url: 'https://commons.wikimedia.org/wiki/File:Buildings_on_Caldon_Quay_-_geograph.org.uk_-_7769308.jpg',
   },

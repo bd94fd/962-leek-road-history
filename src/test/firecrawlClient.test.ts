@@ -655,4 +655,327 @@ describe('scripts/lib/firecrawl/ & scripts/research/crawl-firecrawl.mjs', () => 
     expect(r3.fromCache).toBe(false);
     expect(extractPosts).toBe(2);
   });
+
+  it('enforces cross-process lockfile and leased reservations without exceeding credit caps or losing charges across concurrent Node processes', async () => {
+    const { spawn } = await import('node:child_process');
+    const { createQuotaLedger } = await importScript('scripts/lib/firecrawl-guard.mjs');
+    const guardUrl = pathToFileURL(path.join(REPO_ROOT, 'scripts/lib/firecrawl-guard.mjs')).href;
+
+    const runWorker = (code: string) =>
+      new Promise<{ code: number | null; stdout: string; stderr: string }>((resolve, reject) => {
+        const child = spawn(process.execPath, ['--input-type=module', '-e', code], {
+          stdio: ['ignore', 'pipe', 'pipe'],
+        });
+        let stdout = '';
+        let stderr = '';
+        child.stdout.on('data', (d) => {
+          stdout += d.toString();
+        });
+        child.stderr.on('data', (d) => {
+          stderr += d.toString();
+        });
+        child.on('error', reject);
+        child.on('close', (exitCode) => resolve({ code: exitCode, stdout, stderr }));
+      });
+
+    // 1. Two concurrent processes racing against a 2-credit cap cannot reserve more than 2 total
+    const raceDir = makeTempDir('firecrawl-mp-race-');
+    const raceLedgerPath = path.join(raceDir, 'quota-ledger.json');
+    const raceScript = `
+      import { createQuotaLedger } from ${JSON.stringify(guardUrl)};
+      const ledger = createQuotaLedger({
+        ledgerPath: ${JSON.stringify(raceLedgerPath)},
+        monthlyPlanCredits: 2,
+        safetyReserveCredits: 0,
+      });
+      let granted = 0;
+      for (let i = 0; i < 3; i++) {
+        try {
+          const reservation = ledger.reserve({ credits: 1 });
+          granted += 1;
+          await new Promise((r) => setTimeout(r, 15));
+          reservation.commit({ credits: 1 });
+        } catch (err) {
+          if (err?.name !== 'QuotaError') throw err;
+        }
+      }
+      console.log(JSON.stringify({ granted }));
+    `;
+    const [w1, w2] = await Promise.all([runWorker(raceScript), runWorker(raceScript)]);
+    expect(w1.stderr).toBe('');
+    expect(w2.stderr).toBe('');
+    expect(w1.code).toBe(0);
+    expect(w2.code).toBe(0);
+    const totalGranted =
+      JSON.parse(w1.stdout.trim()).granted + JSON.parse(w2.stdout.trim()).granted;
+    expect(totalGranted).toBe(2);
+    const raceLedger = createQuotaLedger({
+      ledgerPath: raceLedgerPath,
+      monthlyPlanCredits: 2,
+      safetyReserveCredits: 0,
+    });
+    expect(raceLedger.getSummary().creditsUsed).toBe(2);
+    expect(raceLedger.getSummary().reservedCredits).toBe(0);
+
+    // 2. Two concurrent processes committing 25 single-credit charges each persist all 50 with zero lost writes
+    const chargeDir = makeTempDir('firecrawl-mp-charge-');
+    const chargeLedgerPath = path.join(chargeDir, 'quota-ledger.json');
+    const chargeScript = `
+      import { createQuotaLedger } from ${JSON.stringify(guardUrl)};
+      const ledger = createQuotaLedger({
+        ledgerPath: ${JSON.stringify(chargeLedgerPath)},
+        monthlyPlanCredits: 100,
+        maxRunCredits: 50,
+        safetyReserveCredits: 0,
+      });
+      for (let i = 0; i < 25; i++) {
+        const reservation = ledger.reserve({ credits: 1 });
+        reservation.commit({ credits: 1 });
+      }
+      console.log('ok');
+    `;
+    const [c1, c2] = await Promise.all([runWorker(chargeScript), runWorker(chargeScript)]);
+    expect(c1.stderr).toBe('');
+    expect(c2.stderr).toBe('');
+    expect(c1.code).toBe(0);
+    expect(c2.code).toBe(0);
+    const chargeLedger = createQuotaLedger({
+      ledgerPath: chargeLedgerPath,
+      monthlyPlanCredits: 100,
+      safetyReserveCredits: 0,
+    });
+    expect(chargeLedger.getSummary().creditsUsed).toBe(50);
+
+    // 3. Dead-PID reservation and stale lockfile are reclaimed automatically
+    const staleDir = makeTempDir('firecrawl-mp-stale-');
+    const staleLedgerPath = path.join(staleDir, 'quota-ledger.json');
+    fs.writeFileSync(
+      staleLedgerPath,
+      JSON.stringify({
+        version: 1,
+        billingPeriodStart: new Date(Date.now() - 86_400_000).toISOString(),
+        billingPeriodEnd: new Date(Date.now() + 86_400_000 * 25).toISOString(),
+        creditsUsed: 0,
+        extractTokensUsed: 0,
+        reservations: [
+          {
+            id: 'dead-res-1',
+            pid: 999999,
+            credits: 500,
+            extractTokens: 0,
+            expiresAt: Date.now() + 60_000,
+          },
+        ],
+        history: [],
+      }),
+      'utf8'
+    );
+    fs.writeFileSync(
+      `${staleLedgerPath}.lock`,
+      JSON.stringify({ pid: 999999, createdAt: Date.now() - 60_000 }),
+      'utf8'
+    );
+    const recoveredLedger = createQuotaLedger({
+      ledgerPath: staleLedgerPath,
+      monthlyPlanCredits: 2,
+      safetyReserveCredits: 0,
+    });
+    const reservation = recoveredLedger.reserve({ credits: 1 });
+    expect(recoveredLedger.getSummary().reservedCredits).toBe(1);
+    reservation.commit({ credits: 1 });
+    expect(recoveredLedger.getSummary().creditsUsed).toBe(1);
+    expect(recoveredLedger.getSummary().reservedCredits).toBe(0);
+  });
+
+  it('resets stale credit and token counters immediately on live billing rollover regardless of reconciliation order', async () => {
+    const { createQuotaLedger } = await importScript('scripts/lib/firecrawl-guard.mjs');
+    const { createFirecrawlClient } = await importScript('scripts/lib/firecrawl/index.mjs');
+
+    // 1. Credit-first rollover clears stale extractTokensUsed
+    let nowMs1 = Date.parse('2026-06-20T00:00:00.000Z');
+    const ledger1 = createQuotaLedger({
+      ledgerPath: path.join(makeTempDir('fc-rollover-1-'), 'quota-ledger.json'),
+      now: () => nowMs1,
+    });
+    ledger1.reconcileLiveQuota({
+      remainingCredits: 100,
+      planCredits: 1000,
+      remainingTokens: 200,
+      planTokens: 15000,
+      billingPeriodStart: '2026-06-01T00:00:00.000Z',
+      billingPeriodEnd: '2026-07-01T00:00:00.000Z',
+    });
+    expect(ledger1.getSummary().creditsUsed).toBe(900);
+    expect(ledger1.getSummary().extractTokensUsed).toBe(14800);
+
+    // Live renewal returns credit-usage only first (even before local clock passes old end)
+    ledger1.reconcileLiveQuota({
+      remainingCredits: 1000,
+      planCredits: 1000,
+      billingPeriodStart: '2026-07-01T00:00:00.000Z',
+      billingPeriodEnd: '2026-08-01T00:00:00.000Z',
+    });
+    nowMs1 = Date.parse('2026-07-02T00:00:00.000Z');
+    expect(ledger1.getSummary().creditsUsed).toBe(0);
+    expect(ledger1.getSummary().extractTokensUsed).toBe(0);
+
+    // 2. Token-first rollover clears stale creditsUsed
+    let nowMs2 = Date.parse('2026-06-20T00:00:00.000Z');
+    const ledger2 = createQuotaLedger({
+      ledgerPath: path.join(makeTempDir('fc-rollover-2-'), 'quota-ledger.json'),
+      now: () => nowMs2,
+    });
+    ledger2.reconcileLiveQuota({
+      remainingCredits: 100,
+      planCredits: 1000,
+      remainingTokens: 200,
+      planTokens: 15000,
+      billingPeriodStart: '2026-06-01T00:00:00.000Z',
+      billingPeriodEnd: '2026-07-01T00:00:00.000Z',
+    });
+    ledger2.reconcileLiveQuota({
+      remainingTokens: 15000,
+      planTokens: 15000,
+      billingPeriodStart: '2026-07-01T00:00:00.000Z',
+      billingPeriodEnd: '2026-08-01T00:00:00.000Z',
+    });
+    nowMs2 = Date.parse('2026-07-02T00:00:00.000Z');
+    expect(ledger2.getSummary().creditsUsed).toBe(0);
+    expect(ledger2.getSummary().extractTokensUsed).toBe(0);
+
+    // 3. End-to-end client.extract succeeds after live renewal even when prior period was near token cap
+    const extractDir = makeTempDir('fc-rollover-extract-');
+    const preSeed = createQuotaLedger({
+      ledgerPath: path.join(extractDir, 'quota-ledger.json'),
+      now: () => Date.parse('2026-06-28T00:00:00.000Z'),
+    });
+    preSeed.reconcileLiveQuota({
+      remainingCredits: 50,
+      planCredits: 1000,
+      remainingTokens: 100,
+      planTokens: 15000,
+      billingPeriodStart: '2026-06-01T00:00:00.000Z',
+      billingPeriodEnd: '2026-07-01T00:00:00.000Z',
+    });
+
+    const renewedFetch = vi.fn(async (url: string) => {
+      const pathname = new URL(url).pathname;
+      if (pathname === '/v1/team/credit-usage') {
+        return makeJsonResponse({
+          success: true,
+          data: {
+            remainingCredits: 1000,
+            planCredits: 1000,
+            billingPeriodStart: '2026-07-01T00:00:00.000Z',
+            billingPeriodEnd: '2026-08-01T00:00:00.000Z',
+          },
+        });
+      }
+      if (pathname === '/v1/team/token-usage') {
+        return makeJsonResponse({
+          success: true,
+          data: { remaining_tokens: 15000, plan_tokens: 15000 },
+        });
+      }
+      return makeJsonResponse({
+        success: true,
+        tokensUsed: 120,
+        data: { claims: ['Renewed billing window extract'], dates: ['1891'] },
+      });
+    });
+
+    const client = createFirecrawlClient({
+      apiKey: 'fc-test-key',
+      cacheDir: extractDir,
+      now: () => Date.parse('2026-07-01T12:00:00.000Z'),
+      fetchImpl: renewedFetch,
+      sleep: async () => {},
+    });
+    const extracted = await client.extract('https://www.thegazette.co.uk/London/issue/70001');
+    expect(extracted.fromCache).toBe(false);
+    expect(client.ledger.getSummary().extractTokensUsed).toBe(120);
+  });
+
+  it('skips caching Firecrawl scrapes when upstream metadata.statusCode is outside 2xx or metadata.error is present, and recovers on next call', async () => {
+    const { createFirecrawlClient } = await importScript('scripts/lib/firecrawl/index.mjs');
+
+    for (const badMeta of [
+      { statusCode: 503, title: 'Service Unavailable' },
+      { statusCode: 429, title: 'Too Many Requests' },
+      { statusCode: 403, title: 'Access Denied' },
+      { statusCode: 200, error: 'Upstream challenge page' },
+    ]) {
+      const dir = makeTempDir('fc-upstream-err-');
+      let calls = 0;
+      const mockFetch = vi.fn(async () => {
+        calls += 1;
+        if (calls === 1) {
+          return makeJsonResponse({
+            success: true,
+            data: { markdown: 'Error page', metadata: badMeta },
+          });
+        }
+        return makeJsonResponse({
+          success: true,
+          data: {
+            markdown: '# Recovered Bucknall Record',
+            metadata: { statusCode: 200, title: 'Recovered' },
+          },
+        });
+      });
+
+      const client = createFirecrawlClient({
+        apiKey: 'fc-test-key',
+        cacheDir: dir,
+        autoReconcileLiveQuota: false,
+        fetchImpl: mockFetch,
+        sleep: async () => {},
+      });
+
+      const url = 'https://www.thegazette.co.uk/London/issue/80001';
+      const first = await client.scrape(url);
+      expect(first.fromCache).toBe(false);
+      expect(
+        client.cache.hasFresh(url, {
+          mode: 'scrape',
+          formats: ['markdown'],
+          onlyMainContent: true,
+        })
+      ).toBe(false);
+
+      // Subsequent scrape re-fetches, succeeds, and caches the valid 200 response
+      const recovered = await client.scrape(url);
+      expect(recovered.fromCache).toBe(false);
+      expect(recovered.markdown).toContain('Recovered Bucknall Record');
+      expect(calls).toBe(2);
+      expect(
+        client.cache.hasFresh(url, {
+          mode: 'scrape',
+          formats: ['markdown'],
+          onlyMainContent: true,
+        })
+      ).toBe(true);
+    }
+
+    // Valid response without metadata.statusCode still caches normally
+    const noStatusDir = makeTempDir('fc-no-status-');
+    const noStatusFetch = vi.fn(async () =>
+      makeJsonResponse({
+        success: true,
+        data: { markdown: 'Valid without statusCode', metadata: { title: 'OK' } },
+      })
+    );
+    const noStatusClient = createFirecrawlClient({
+      apiKey: 'fc-test-key',
+      cacheDir: noStatusDir,
+      autoReconcileLiveQuota: false,
+      fetchImpl: noStatusFetch,
+      sleep: async () => {},
+    });
+    const res1 = await noStatusClient.scrape('https://www.thegazette.co.uk/London/issue/80002');
+    const res2 = await noStatusClient.scrape('https://www.thegazette.co.uk/London/issue/80002');
+    expect(res1.fromCache).toBe(false);
+    expect(res2.fromCache).toBe(true);
+    expect(noStatusFetch).toHaveBeenCalledTimes(1);
+  });
 });

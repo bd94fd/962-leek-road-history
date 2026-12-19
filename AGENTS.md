@@ -30,9 +30,10 @@ npm run verify
 - **Authoritative PR merge gate:** GitHub Actions **`Verify`** (`.github/workflows/ci.yml`) is the sole authoritative merge gate for pull requests into `main`. Once `npm run verify` passes locally and GitHub Actions `Verify` succeeds on the PR head commit, the PR is verified for merge.
 - **External Cloudflare preview checks (`Workers Builds`):** Preview builds use the repo-tracked static asset config in `wrangler.jsonc` (`assets.directory: "./dist"`). If an external `Workers Builds` check fails opaquely with empty logs (`text: null`, `annotations_count: 0`) on a PR—especially on an already-merged PR whose `main` commit passes—treat it as an external preview infrastructure issue and **do not** trigger repair retries or follow-up fix loops. Production deployments run on `main` via `.github/workflows/deploy-cloudflare-pages.yml`.
 
-## Pre-Commit Hooks
+## Pre-Commit & Pre-Push Hooks
 - Husky (`.husky/pre-commit`) runs `npx --no-install lint-staged`, which runs `biome check --error-on-warnings --no-errors-on-unmatched` on staged `.ts`, `.tsx`, `.mjs`, `.js`, `.json`, and `.css` files.
-- Do not bypass pre-commit hooks; fix reported lint or formatting issues before committing.
+- Husky (`.husky/pre-push`) blocks any direct push targeting `refs/heads/main` (all changes must land via feature branch + Pull Request with GitHub Actions `Verify` passing) and runs `npm run validate:records` on feature-branch pushes.
+- Do not bypass pre-commit or pre-push hooks; fix reported lint, formatting, or record validation issues before pushing.
 
 ## Archive Invariants & Repair Scripts
 - **Private image binaries:** Never delete or alter the **868 verified images** under `public/images/` unless explicitly updating the archive.

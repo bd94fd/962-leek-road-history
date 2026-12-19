@@ -5,6 +5,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   buildUniqueLinksMap,
+  collectRepoExternalLinks,
   extractMarkdownHeadings,
   extractTnaReferenceTokensFromLabel,
   findUnusedAllowlistDomains,
@@ -70,6 +71,81 @@ describe('check-links markdown & allowlist helpers', () => {
       expect(errors.some((e) => e.includes('#does-not-exist'))).toBe(true);
       expect(errors.some((e) => e.includes('./missing.md'))).toBe(true);
       expect(errors.some((e) => e.includes('./target.md#nope'))).toBe(true);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('validates markdown images, SPA hash routes, accessNote URLs, and dynamically discovered src/data files', () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-links-extended-'));
+    try {
+      fs.writeFileSync(path.join(tmpDir, 'ok.png'), Buffer.from('PNG'));
+      const docPath = path.join(tmpDir, 'GUIDE.md');
+      fs.writeFileSync(
+        docPath,
+        [
+          '# Guide',
+          'Valid image: ![OK](./ok.png)',
+          'Broken image: ![Missing](./missing.png)',
+          'External image: ![Ext](https://example.org/pic.jpg)',
+          'Valid SPA hash: [Timeline](#tab=timeline&img=plate.jpg)',
+          'Broken SPA tab: [BadTab](#tab=doesnotexist)',
+          'Broken SPA img: [BadImg](#img=missing-plate.jpg)',
+        ].join('\n'),
+        'utf8'
+      );
+
+      const errors = [];
+      const externalUrls = [];
+      scanMarkdownDocument({
+        filePath: docPath,
+        label: 'GUIDE.md',
+        validateExternalUrl: (url) => externalUrls.push(url),
+        addError: (msg) => errors.push(msg),
+        spaValidators: {
+          validTabs: new Set(['timeline', 'gallery']),
+          validImageFiles: new Set(['plate.jpg']),
+          validStoryIds: new Set(['story_1']),
+          validLandmarkIds: new Set(['landmark_1']),
+        },
+      });
+
+      expect(externalUrls).toEqual(['https://example.org/pic.jpg']);
+      expect(errors.some((e) => e.includes('./missing.png'))).toBe(true);
+      expect(errors.some((e) => e.includes('doesnotexist'))).toBe(true);
+      expect(errors.some((e) => e.includes('missing-plate.jpg'))).toBe(true);
+      expect(errors).toHaveLength(3);
+
+      // Dynamic src/data/ discovery + accessNote URL extraction
+      const dataDir = path.join(tmpDir, 'src', 'data');
+      fs.mkdirSync(dataDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(dataDir, 'sources.ts'),
+        `export const SOURCES = {
+          sample: {
+            url: 'https://example.org/primary',
+            accessNote: 'Mirrored at https://example.org/access-note-mirror.',
+          },
+        };\n`,
+        'utf8'
+      );
+      fs.writeFileSync(
+        path.join(dataDir, 'newModule.ts'),
+        `export const EXTRA = 'https://example.org/dynamic-module-link';\n`,
+        'utf8'
+      );
+      fs.writeFileSync(
+        path.join(dataDir, 'ignored.test.ts'),
+        `export const IGNORED = 'https://example.org/should-be-ignored';\n`,
+        'utf8'
+      );
+
+      const collected = collectRepoExternalLinks(tmpDir);
+      const urls = collected.externalLinks.map((l) => l.url);
+      expect(urls).toContain('https://example.org/primary');
+      expect(urls).toContain('https://example.org/access-note-mirror');
+      expect(urls).toContain('https://example.org/dynamic-module-link');
+      expect(urls).not.toContain('https://example.org/should-be-ignored');
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

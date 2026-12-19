@@ -8,6 +8,12 @@ import {
   mapWithFirecrawlConcurrency,
 } from '../lib/firecrawl-guard.mjs';
 import {
+  DEFAULT_MAX_ERROR_BODY_BYTES,
+  DEFAULT_MAX_JSON_BYTES,
+  readBoundedResponseJson,
+  readBoundedResponseText,
+} from '../lib/http-body.mjs';
+import {
   createHttpCache,
   DEFAULT_CACHE_TTL_SECONDS,
   DEFAULT_HTTP_CACHE_DIR,
@@ -31,10 +37,12 @@ export const REQUEST_TIMEOUT_MS = 15_000;
  * @param {string} [options.errorPrefix]
  * @param {boolean} [options.includeErrorBody]
  * @param {typeof fetch} [options.fetchImpl]
- * @param {boolean} [options.useGuard]
  * @param {number} [options.maxRetries]
  * @param {object | null} [options.circuitBreaker]
  * @param {(ms: number) => Promise<void>} [options.sleep]
+ * @param {((url: string, parsed: URL) => void) | null} [options.validateUrl]
+ * @param {number} [options.maxResponseBytes]
+ * @param {number} [options.maxErrorBodyBytes]
  * @returns {Promise<unknown>}
  */
 export async function fetchJson(
@@ -48,10 +56,12 @@ export async function fetchJson(
     errorPrefix = 'HTTP',
     includeErrorBody = false,
     fetchImpl,
-    useGuard = false,
     maxRetries = 2,
     circuitBreaker = null,
     sleep,
+    validateUrl = null,
+    maxResponseBytes = DEFAULT_MAX_JSON_BYTES,
+    maxErrorBodyBytes = DEFAULT_MAX_ERROR_BODY_BYTES,
   } = {}
 ) {
   const mergedHeaders = {
@@ -66,32 +76,25 @@ export async function fetchJson(
     ...(body !== undefined ? { body } : {}),
   };
 
-  let res;
-  if (useGuard) {
-    res = await fetchWithGuard(url, init, {
-      timeoutMs,
-      maxRetries,
-      circuitBreaker,
-      ...(sleep ? { sleep } : {}),
-      ...(fetchImpl ? { fetchImpl } : {}),
-    });
-  } else {
-    const activeFetch = fetchImpl ?? fetch;
-    res = await activeFetch(url, {
-      ...init,
-      signal: AbortSignal.timeout(timeoutMs),
-    });
-  }
+  const res = await fetchWithGuard(url, init, {
+    timeoutMs,
+    maxRetries,
+    circuitBreaker,
+    ...(validateUrl ? { validateUrl } : {}),
+    ...(sleep ? { sleep } : {}),
+    ...(fetchImpl ? { fetchImpl } : {}),
+  });
 
   if (!res.ok) {
     if (includeErrorBody) {
-      const errText = await res.text().catch(() => '');
+      const errText = await readBoundedResponseText(res, maxErrorBodyBytes).catch(() => '');
       throw new Error(`${errorPrefix} ${res.status}: ${errText.slice(0, 200)}`);
     }
+    await res.body?.cancel?.().catch(() => {});
     throw new Error(`${errorPrefix} ${res.status}`);
   }
 
-  return res.json();
+  return readBoundedResponseJson(res, maxResponseBytes);
 }
 
 /**

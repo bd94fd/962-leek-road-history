@@ -16,6 +16,7 @@ export const ASSET_SYNC_USER_AGENT =
 export const DEFAULT_DOWNLOAD_CONCURRENCY = 4;
 export const DEFAULT_REQUEST_DELAY_MS = 350;
 export const DEFAULT_REQUEST_TIMEOUT_MS = 30_000;
+export const DEFAULT_MAX_RETRY_DELAY_MS = 30_000;
 export const DEFAULT_MAX_DOWNLOAD_BYTES = 25 * 1024 * 1024;
 export const DEFAULT_MAX_PAGE_HTML_BYTES = 2 * 1024 * 1024;
 export const DEFAULT_MAX_INPUT_PIXELS = 100_000_000;
@@ -85,25 +86,50 @@ export function validateHttpsAllowlistedUrl(
 }
 
 /**
- * Parses a Retry-After header (seconds or HTTP date) into milliseconds, or
- * returns `fallbackMs` when absent or invalid.
+ * Parses a Retry-After header (seconds or HTTP date) into milliseconds, capped
+ * at `maxRetryDelayMs`, or returns `Math.min(fallbackMs, maxRetryDelayMs)` when
+ * absent, non-positive, or invalid.
  *
  * @param {string | null | undefined} headerValue
  * @param {number} fallbackMs
+ * @param {number} [maxRetryDelayMs]
  * @returns {number}
  */
-function parseRetryAfterMs(headerValue, fallbackMs) {
-  if (!headerValue) return fallbackMs;
-  const numericSeconds = Number(headerValue);
-  if (Number.isFinite(numericSeconds) && numericSeconds > 0) {
-    return numericSeconds * 1000;
+export function parseRetryAfterMs(
+  headerValue,
+  fallbackMs,
+  maxRetryDelayMs = DEFAULT_MAX_RETRY_DELAY_MS
+) {
+  const safeMaxMs =
+    Number.isFinite(maxRetryDelayMs) && maxRetryDelayMs > 0
+      ? maxRetryDelayMs
+      : DEFAULT_MAX_RETRY_DELAY_MS;
+  const boundedFallback =
+    Number.isFinite(fallbackMs) && fallbackMs > 0
+      ? Math.min(fallbackMs, safeMaxMs)
+      : Math.min(1000, safeMaxMs);
+
+  if (headerValue === null || headerValue === undefined) return boundedFallback;
+  const trimmed = String(headerValue).trim();
+  if (!trimmed) return boundedFallback;
+
+  const numericSeconds = Number(trimmed);
+  if (Number.isFinite(numericSeconds)) {
+    if (numericSeconds > 0) {
+      const delayMs = numericSeconds * 1000;
+      return Number.isFinite(delayMs) ? Math.min(delayMs, safeMaxMs) : safeMaxMs;
+    }
+    return boundedFallback;
   }
-  const targetDateMs = Date.parse(headerValue);
+
+  const targetDateMs = Date.parse(trimmed);
   if (Number.isFinite(targetDateMs)) {
     const deltaMs = targetDateMs - Date.now();
-    if (deltaMs > 0) return deltaMs;
+    if (deltaMs > 0) {
+      return Math.min(deltaMs, safeMaxMs);
+    }
   }
-  return fallbackMs;
+  return boundedFallback;
 }
 
 /**
@@ -136,6 +162,7 @@ export async function fetchWithRetry(
     validateUrl = validateHttpsAllowlistedUrl,
     isValidationError = (err) => err instanceof AssetUrlValidationError,
     sleepImpl = sleep,
+    maxRetryDelayMs = DEFAULT_MAX_RETRY_DELAY_MS,
   } = {}
 ) {
   const validatedInitialUrl = validateUrl(url, allowedHosts);
@@ -158,6 +185,7 @@ export async function fetchWithRetry(
         }
 
         const location = res.headers?.get?.('location');
+        await res.body?.cancel?.().catch(() => {});
         if (!location) {
           throw new AssetUrlValidationError(
             `Redirect HTTP ${res.status} for ${currentUrl} without Location header`
@@ -174,9 +202,12 @@ export async function fetchWithRetry(
 
       if (res.ok) return res;
       if (!RETRYABLE_STATUSES.has(res.status) || attempt === attempts) {
+        await res.body?.cancel?.().catch(() => {});
         throw new Error(`HTTP ${res.status} for ${currentUrl}`);
       }
-      const delayMs = parseRetryAfterMs(res.headers?.get?.('retry-after'), attempt * 2000);
+      const retryAfterHeader = res.headers?.get?.('retry-after');
+      await res.body?.cancel?.().catch(() => {});
+      const delayMs = parseRetryAfterMs(retryAfterHeader, attempt * 2000, maxRetryDelayMs);
       await sleepImpl(delayMs);
     } catch (err) {
       if (err instanceof AssetUrlValidationError || isValidationError(err)) {

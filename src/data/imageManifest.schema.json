@@ -73,6 +73,7 @@
         "alt",
         "category",
         "source",
+        "sourceId",
         "creator",
         "date",
         "license"

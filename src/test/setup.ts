@@ -1,7 +1,12 @@
-import { cleanup, configure } from '@testing-library/react';
 import { afterEach } from 'vitest';
 
-configure({ asyncUtilTimeout: 5000 });
+if (typeof document !== 'undefined') {
+  const { cleanup, configure } = await import('@testing-library/react');
+  configure({ asyncUtilTimeout: 5000 });
+  afterEach(() => {
+    cleanup();
+  });
+}
 
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
 
@@ -30,9 +35,6 @@ if (typeof originalFetch === 'function') {
 }
 
 afterEach(() => {
-  if (typeof document !== 'undefined') {
-    cleanup();
-  }
   if (typeof localStorage !== 'undefined' && typeof localStorage.clear === 'function') {
     localStorage.clear();
   }

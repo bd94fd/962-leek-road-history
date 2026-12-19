@@ -122,9 +122,9 @@ describe('check-dist verifyDistDirectory', () => {
     fs.writeFileSync(path.join(iconsDir, 'icon-192.png'), Buffer.from('PNG192'));
     fs.writeFileSync(path.join(iconsDir, 'icon-512.png'), Buffer.from('PNG512'));
     const publicSwContent =
-      "const APP_CACHE = 'bucknall-archive-app-__BUILD_CACHE_VERSION__';\nconst SHELL_URLS = ['/index.html'];\n";
+      "const APP_CACHE = 'bucknall-archive-app-__BUILD_CACHE_VERSION__';\nconst SHELL_URLS = ['/index.html'];\nconst CORE_CHUNK_URLS = /* __PRECACHE_CORE_CHUNKS__ */ [];\n";
     const distSwContent =
-      "const APP_CACHE = 'bucknall-archive-app-0123456789ab';\nconst SHELL_URLS = ['/index.html'];\n";
+      'const APP_CACHE = \'bucknall-archive-app-0123456789ab\';\nconst SHELL_URLS = [\'/index.html\'];\nconst CORE_CHUNK_URLS = ["/assets/index.js", "/assets/index.css"];\n';
     const publicSwPath = path.join(root, 'public-sw.js');
     fs.writeFileSync(publicSwPath, publicSwContent);
     fs.writeFileSync(path.join(distDir, 'sw.js'), distSwContent);
@@ -140,7 +140,7 @@ describe('check-dist verifyDistDirectory', () => {
     );
     fs.writeFileSync(
       path.join(distDir, 'index.html'),
-      '<!doctype html><html><head><link rel="preload" as="image" imagesrcset="/images/optimized/sample-full.avif 480w, /images/optimized/sample-full.webp 640w" /><link rel="stylesheet" href="/assets/index.css"></head><body><script type="module" src="/assets/index.js"></script></body></html>'
+      '<!doctype html><html><head><link rel="preload" as="image" imagesrcset="/images/optimized/sample-full.avif 480w, /images/optimized/sample-full.webp 640w" /><link rel="stylesheet" href="/assets/index.css"></head><body><picture><source srcset="/images/optimized/sample-full.avif 480w" /><img src="/images/optimized/sample-full.webp" srcset="/images/optimized/sample-full.webp 640w" /></picture><script type="module" src="/assets/index.js"></script></body></html>'
     );
 
     const result = verifyDistDirectory({
@@ -151,6 +151,79 @@ describe('check-dist verifyDistDirectory', () => {
       requirePwaAssets: true,
     });
     expect(result.errors).toEqual([]);
+  });
+
+  it('detects missing img src/srcset, source srcset, and missing/empty/zero-byte CORE_CHUNK_URLS in dist/sw.js', () => {
+    const { root, distDir, assetsDir, variantsPath } = createFixtureDist();
+    fs.writeFileSync(
+      path.join(distDir, 'index.html'),
+      '<!doctype html><html><head><link rel="stylesheet" href="/assets/index.css"></head><body><picture><source srcset="/images/optimized/missing-source.avif 480w" /><img src="/images/optimized/missing-img.webp" srcset="/images/optimized/missing-srcset.webp 640w" /></picture><script type="module" src="/assets/index.js"></script></body></html>'
+    );
+    const mediaResult = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      imageVariantsPath: variantsPath,
+    });
+    expect(
+      mediaResult.errors.some((e) =>
+        e.includes('references missing local asset: /images/optimized/missing-source.avif')
+      )
+    ).toBe(true);
+    expect(
+      mediaResult.errors.some((e) =>
+        e.includes('references missing local asset: /images/optimized/missing-img.webp')
+      )
+    ).toBe(true);
+    expect(
+      mediaResult.errors.some((e) =>
+        e.includes('references missing local asset: /images/optimized/missing-srcset.webp')
+      )
+    ).toBe(true);
+
+    // Empty CORE_CHUNK_URLS fails when declared
+    const publicSwPath = path.join(root, 'public-sw.js');
+    fs.writeFileSync(
+      publicSwPath,
+      "const APP_CACHE = 'bucknall-archive-app-__BUILD_CACHE_VERSION__';\nconst SHELL_URLS = ['/index.html'];\nconst CORE_CHUNK_URLS = /* __PRECACHE_CORE_CHUNKS__ */ [];\n"
+    );
+    fs.writeFileSync(
+      path.join(distDir, 'sw.js'),
+      "const APP_CACHE = 'bucknall-archive-app-0123456789ab';\nconst SHELL_URLS = ['/index.html'];\nconst CORE_CHUNK_URLS = [];\n"
+    );
+    const emptyCoreResult = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      publicSwPath,
+      imageVariantsPath: variantsPath,
+      requirePwaAssets: false,
+    });
+    expect(
+      emptyCoreResult.errors.some((e) => e.includes('CORE_CHUNK_URLS must be a non-empty array'))
+    ).toBe(true);
+
+    // Missing/zero-byte CORE_CHUNK_URLS target fails
+    fs.writeFileSync(path.join(assetsDir, 'empty.js'), '');
+    fs.writeFileSync(
+      path.join(distDir, 'sw.js'),
+      'const APP_CACHE = \'bucknall-archive-app-0123456789ab\';\nconst SHELL_URLS = [\'/index.html\'];\nconst CORE_CHUNK_URLS = ["/assets/empty.js", "/assets/missing-chunk.js"];\n'
+    );
+    const badChunkResult = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      publicSwPath,
+      imageVariantsPath: variantsPath,
+      requirePwaAssets: false,
+    });
+    expect(
+      badChunkResult.errors.some((e) =>
+        e.includes('CORE_CHUNK_URLS references empty asset (0 bytes): /assets/empty.js')
+      )
+    ).toBe(true);
+    expect(
+      badChunkResult.errors.some((e) =>
+        e.includes('CORE_CHUNK_URLS references missing asset: /assets/missing-chunk.js')
+      )
+    ).toBe(true);
   });
 
   it('rejects unreplaced __BUILD_CACHE_VERSION__ in dist/sw.js and catches entry-chunk leaks', () => {

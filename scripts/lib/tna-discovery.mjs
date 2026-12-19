@@ -7,6 +7,7 @@
  * Bucknall homonyms) and flag secondary historical papers before ingestion.
  */
 import { fetchWithGuard, mapWithFirecrawlConcurrency } from './firecrawl-guard.mjs';
+import { DEFAULT_MAX_JSON_BYTES, readBoundedResponseJson } from './http-body.mjs';
 import { createHttpCache, DEFAULT_CACHE_TTL_SECONDS } from './http-cache.mjs';
 import { isExcludedHomonym, isExcludedTnaId } from './ingestion-gate.mjs';
 
@@ -92,6 +93,7 @@ export async function resolveTnaRecordHierarchy(
     circuitBreaker = null,
     sleep,
     userAgent = DEFAULT_TNA_USER_AGENT,
+    maxResponseBytes = DEFAULT_MAX_JSON_BYTES,
   } = {}
 ) {
   const normalizedId = extractTnaRecordId(recordId);
@@ -117,15 +119,17 @@ export async function resolveTnaRecordHierarchy(
         timeoutMs,
         maxRetries,
         circuitBreaker,
+        throwOnRateLimit: true,
         ...(sleep ? { sleep } : {}),
         ...(fetchImpl ? { fetchImpl } : {}),
         ...(lookup ? { lookup } : {}),
       }
     );
     if (!response.ok) {
+      await response.body?.cancel?.().catch(() => {});
       throw new Error(`TNA Discovery details HTTP ${response.status} for ${id}`);
     }
-    const body = await response.json();
+    const body = await readBoundedResponseJson(response, maxResponseBytes);
     return {
       status: response.status,
       headers: response.headers ? Object.fromEntries(response.headers.entries()) : {},

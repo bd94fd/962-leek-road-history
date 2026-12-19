@@ -6,10 +6,12 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   ASSET_SYNC_USER_AGENT,
   AssetUrlValidationError,
+  DEFAULT_MAX_RETRY_DELAY_MS,
   downloadAndNormalizeAssetImage,
   fetchWithRetry,
   loadCatalogAndManifest,
   mergeAndWriteImageManifest,
+  parseRetryAfterMs,
   readBoundedResponseBuffer,
   runAssetSync,
   runAssetSyncCli,
@@ -122,6 +124,72 @@ describe('scripts/lib/asset-sync.mjs', () => {
         sleepImpl: async () => {},
       })
     ).rejects.toThrow(/Exceeded maximum redirects/i);
+  });
+
+  it('caps Retry-After delays (numeric and HTTP-date) at DEFAULT_MAX_RETRY_DELAY_MS and cancels discarded response bodies', async () => {
+    expect(DEFAULT_MAX_RETRY_DELAY_MS).toBe(30_000);
+
+    // parseRetryAfterMs edge cases
+    expect(parseRetryAfterMs('7', 1000)).toBe(7000);
+    expect(parseRetryAfterMs('86400', 1000)).toBe(30_000);
+    expect(parseRetryAfterMs('999999999', 1000)).toBe(30_000);
+    expect(parseRetryAfterMs('0', 1000)).toBe(1000);
+    expect(parseRetryAfterMs('-5', 1000)).toBe(1000);
+    expect(parseRetryAfterMs('not-a-date', 1000)).toBe(1000);
+    expect(parseRetryAfterMs(null, 1000)).toBe(1000);
+
+    const pastDate = new Date(Date.now() - 60_000).toUTCString();
+    expect(parseRetryAfterMs(pastDate, 1000)).toBe(1000);
+
+    const future24hDate = new Date(Date.now() + 24 * 60 * 60 * 1000).toUTCString();
+    expect(parseRetryAfterMs(future24hDate, 1000)).toBe(30_000);
+    expect(parseRetryAfterMs(future24hDate, 1000, 5000)).toBe(5000);
+
+    // fetchWithRetry caps 86400s and 24h HTTP-date at 30_000ms and cancels unread bodies on redirect/retry
+    const sleepCalls = [];
+    const cancelledFlags = [];
+    let attempt = 0;
+
+    const makeTrackedResponse = (status, headers = {}) => {
+      let cancelled = false;
+      cancelledFlags.push(() => cancelled);
+      const stream = new ReadableStream({
+        pull(controller) {
+          controller.enqueue(new Uint8Array([65, 66, 67]));
+        },
+        cancel() {
+          cancelled = true;
+        },
+      });
+      return new Response(stream, { status, headers });
+    };
+
+    const mockFetch = async () => {
+      attempt += 1;
+      if (attempt === 1) {
+        return makeTrackedResponse(302, { location: 'https://archive.example.org/next.jpg' });
+      }
+      if (attempt === 2) {
+        return makeTrackedResponse(429, { 'retry-after': '86400' });
+      }
+      if (attempt === 3) {
+        return makeTrackedResponse(429, {
+          'retry-after': new Date(Date.now() + 24 * 60 * 60 * 1000).toUTCString(),
+        });
+      }
+      return new Response('final-ok', { status: 200 });
+    };
+
+    const res = await fetchWithRetry('https://cdn.example.org/start.jpg', 4, mockFetch, {
+      allowedHosts,
+      sleepImpl: async (ms) => {
+        sleepCalls.push(ms);
+      },
+    });
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe('final-ok');
+    expect(sleepCalls).toEqual([30_000, 30_000]);
+    expect(cancelledFlags.map((fn) => fn())).toEqual([true, true, true]);
   });
 
   it('enforces streaming byte limits and optional empty-body rejection in readBoundedResponseBuffer', async () => {

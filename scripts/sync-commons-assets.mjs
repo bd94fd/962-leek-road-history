@@ -15,6 +15,7 @@ import {
   validateHttpsAllowlistedUrl,
 } from './lib/asset-sync.mjs';
 import { mapWithConcurrency } from './lib/concurrency.mjs';
+import { DEFAULT_MAX_JSON_BYTES, readBoundedResponseJson } from './lib/http-body.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -261,6 +262,7 @@ export async function queryCommonsImageInfoBatch(titles, options = {}) {
     fetchImpl = fetch,
     chunkSize = MEDIAWIKI_MAX_TITLES_PER_QUERY,
     concurrency = DEFAULT_DOWNLOAD_CONCURRENCY,
+    maxResponseBytes = DEFAULT_MAX_JSON_BYTES,
   } = options;
 
   const infoByRequestedTitle = new Map();
@@ -279,7 +281,7 @@ export async function queryCommonsImageInfoBatch(titles, options = {}) {
     });
     const apiUrl = `${apiBaseUrl}?${params.toString()}`;
     const res = await fetchWithRetry(apiUrl, 3, fetchImpl, { allowedHosts: ALLOWED_API_HOSTS });
-    const json = await res.json();
+    const json = await readBoundedResponseJson(res, maxResponseBytes);
 
     const normalizedMap = new Map();
     for (const entry of json?.query?.normalized ?? []) {

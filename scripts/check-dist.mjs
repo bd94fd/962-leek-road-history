@@ -215,7 +215,10 @@ function extractLocalIndexHtmlAssets(indexHtml) {
   const assets = [];
   const scriptSrcRegex = /<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi;
   const linkHrefRegex = /<link\b[^>]*\bhref=["']([^"']+)["'][^>]*>/gi;
+  const imgSrcRegex = /<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi;
   const linkImageSrcSetRegex = /<link\b[^>]*\bimagesrcset=["']([^"']+)["'][^>]*>/gi;
+  const imgSrcSetRegex = /<img\b[^>]*\bsrcset=["']([^"']+)["'][^>]*>/gi;
+  const sourceSrcSetRegex = /<source\b[^>]*\bsrcset=["']([^"']+)["'][^>]*>/gi;
   const addLocalUrl = (rawUrl) => {
     const trimmed = rawUrl.trim();
     if (!trimmed || /^(?:https?:|data:|mailto:|tel:|\/\/|#)/i.test(trimmed)) return;
@@ -224,18 +227,20 @@ function extractLocalIndexHtmlAssets(indexHtml) {
       assets.push(cleanPath);
     }
   };
-  for (const regex of [scriptSrcRegex, linkHrefRegex]) {
+  for (const regex of [scriptSrcRegex, linkHrefRegex, imgSrcRegex]) {
     for (const match of indexHtml.matchAll(regex)) {
       addLocalUrl(match[1]);
     }
   }
-  for (const match of indexHtml.matchAll(linkImageSrcSetRegex)) {
-    const candidates = match[1].split(',');
-    for (const candidate of candidates) {
-      // Strip trailing width/density descriptor (e.g. "480w" or "2x")
-      const urlPart = candidate.trim().split(/\s+/)[0];
-      if (urlPart) {
-        addLocalUrl(urlPart);
+  for (const regex of [linkImageSrcSetRegex, imgSrcSetRegex, sourceSrcSetRegex]) {
+    for (const match of indexHtml.matchAll(regex)) {
+      const candidates = match[1].split(',');
+      for (const candidate of candidates) {
+        // Strip trailing width/density descriptor (e.g. "480w" or "2x")
+        const urlPart = candidate.trim().split(/\s+/)[0];
+        if (urlPart) {
+          addLocalUrl(urlPart);
+        }
       }
     }
   }
@@ -514,18 +519,26 @@ export function verifyDistDirectory({
       }
       let parsedCoreChunkUrls = [];
       const coreChunksMatch = distSwContent.match(/\bCORE_CHUNK_URLS\s*=\s*(\[[^\]]*\])/);
-      if (coreChunksMatch) {
+      if (!coreChunksMatch) {
+        if (requirePwaAssets) {
+          errors.push('dist/sw.js: missing non-empty CORE_CHUNK_URLS array');
+        }
+      } else {
         try {
           parsedCoreChunkUrls = JSON.parse(coreChunksMatch[1]);
-          for (const chunkUrl of parsedCoreChunkUrls) {
-            const relChunk = String(chunkUrl).replace(/^\/+/, '');
-            const fullChunk = path.join(distDir, relChunk);
-            if (!fs.existsSync(fullChunk) || !fs.statSync(fullChunk).isFile()) {
-              errors.push(`dist/sw.js CORE_CHUNK_URLS references missing asset: ${chunkUrl}`);
-            } else if (fs.statSync(fullChunk).size === 0) {
-              errors.push(
-                `dist/sw.js CORE_CHUNK_URLS references empty asset (0 bytes): ${chunkUrl}`
-              );
+          if (!Array.isArray(parsedCoreChunkUrls) || parsedCoreChunkUrls.length === 0) {
+            errors.push('dist/sw.js: CORE_CHUNK_URLS must be a non-empty array');
+          } else {
+            for (const chunkUrl of parsedCoreChunkUrls) {
+              const relChunk = String(chunkUrl).replace(/^\/+/, '');
+              const fullChunk = path.join(distDir, relChunk);
+              if (!fs.existsSync(fullChunk) || !fs.statSync(fullChunk).isFile()) {
+                errors.push(`dist/sw.js CORE_CHUNK_URLS references missing asset: ${chunkUrl}`);
+              } else if (fs.statSync(fullChunk).size === 0) {
+                errors.push(
+                  `dist/sw.js CORE_CHUNK_URLS references empty asset (0 bytes): ${chunkUrl}`
+                );
+              }
             }
           }
           for (const cssUrl of indexStylesheetAssets) {
