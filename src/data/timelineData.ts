@@ -96,6 +96,19 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1293-1331-buckenhale-final-concord-newenham-estate',
+    year: '1293–1331',
+    era: 'Medieval',
+    title: 'Buckenhale Final Concord (1293) & De Banco Estate Recovery (1330–1331)',
+    detail:
+      'A Staffordshire Final Concord dated 25 February 1293 (21 Edw. I), known from the 1911 Staffordshire Record Society printed calendar of PRO transcripts (Collections for a History of Staffordshire, Third Series, 1911, pp. 48–49; cited without an unverified CP 25/1 piece/item number), records a settlement between Cecil (Cecily), daughter of David de Newenham (complainant), and Robert de Buckenhale (impedient/deforciant) concerning 1 messuage, 50 acres of land, and 18 acres of wood in Buckenhale (Bucknall, Staffordshire). Robert acknowledged the premises as Cecily’s right by his gift; Cecily granted them back to Robert for life at a yearly rent of one rose, with remainders first to Thomas, son of Cecily, and secondly to Henry, brother of Thomas, and reversion to Cecily. Notably, the 1293 Stafford fine neither styles Robert "clerk" nor calls Cecily his wife. Thirty-seven years later, on the 1330–1331 De Banco plea roll (4–5 Edw. III, m. 276d; WSAS Vol. 11, 1890, pp. 26–27), Hugh, son of Cicely, daughter of David de Newenham, recovered seisin of the exact same Bucknall estate—1 messuage, 50 acres of land, and 18 acres of wood in Bokenhale.',
+    landmarkId: 'st-mary-the-virgin-church-bucknall',
+    sourceIds: [
+      'wsas_1911_p48_final_concord_1293_buckenhale',
+      'wsas_vol11_p26_de_banco_1330_bokenhale',
+    ],
+  },
+  {
     id: '1316-1332-alveton-verdon-buckenhale-extents',
     year: '1316–1332',
     era: 'Medieval',

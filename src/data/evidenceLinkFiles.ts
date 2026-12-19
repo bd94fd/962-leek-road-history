@@ -181,6 +181,9 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'commons_2015_hulton_abbey_foundations_4393311.jpg',
     'commons_2015_hulton_abbey_stone_blocks_4393327.jpg',
   ],
+  '1293-1331-buckenhale-final-concord-newenham-estate': [
+    'commons_1775_yates_north_staffordshire.jpg',
+  ],
   '1316-1332-alveton-verdon-buckenhale-extents': ['commons_1775_yates_north_staffordshire.jpg'],
   '1327-early-village-tax-rolls': [
     'commons_1775_yates_north_staffordshire.jpg',
