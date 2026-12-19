@@ -2572,6 +2572,24 @@
       "q": "archive-slot:rec-botteslow-farm-coal-1564-1748"
     }
   ],
+  "bho_wsas_vol10_1332_fenton_buckenhale": [
+    {
+      "id": "timeline-1327-early-village-tax-rolls",
+      "label": "1327–1674 · Early Village Tax Rolls & 1373 Sneyd Bucknall Deed",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1327-early-village-tax-rolls"
+    }
+  ],
+  "bho_wsas_vol7_1327_buckenale": [
+    {
+      "id": "timeline-1327-early-village-tax-rolls",
+      "label": "1327–1674 · Early Village Tax Rolls & 1373 Sneyd Bucknall Deed",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1327-early-village-tax-rolls"
+    }
+  ],
   "birm_ms917_1631_96_bucknall_new_rd": [
     {
       "id": "archive-slot-w63_bucknall_inns_trades_gazette_sro",
@@ -10662,6 +10680,13 @@
       "item": "timeline-1842-july-hanley-colliery-stoppages"
     },
     {
+      "id": "story-coal-miners-under-bucknall",
+      "label": "Deep Underground: Coal Miners Beneath Bucknall",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "coal-miners-under-bucknall"
+    },
+    {
       "id": "archive-slot-w69_track_a_gazette_hansard_1842_1843",
       "label": "HANSARD · London Gazette Issue 20129 p. 2211 (13 Aug 1842); HC Deb Vols. 64–68 (Jul 1842–May 1843)",
       "section": "Archive",
@@ -12879,6 +12904,15 @@
       "tab": "sources",
       "item": "source-ia_chetwynd_1679_pirehill_wsas_1909",
       "q": "archive-slot:rec-bucknall-compendia-chetwynd-lewis-1679-1848"
+    }
+  ],
+  "ia_cipm_vol7_no83_verdon_1327_1332": [
+    {
+      "id": "timeline-1316-1332-alveton-verdon-buckenhale-extents",
+      "label": "1316–1332 · de Verdun Barony of Alveton Extents & Partition of Buckenhale (1316–1332)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1316-1332-alveton-verdon-buckenhale-extents"
     }
   ],
   "ia_electrical_journal_1919_v83_cylinder_depot": [
@@ -27422,6 +27456,13 @@
       "item": "timeline-1223-hulton-abbey"
     },
     {
+      "id": "timeline-1316-1332-alveton-verdon-buckenhale-extents",
+      "label": "1316–1332 · de Verdun Barony of Alveton Extents & Partition of Buckenhale (1316–1332)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1316-1332-alveton-verdon-buckenhale-extents"
+    },
+    {
       "id": "timeline-1556-bucknall-water-mills",
       "label": "1556–1964 · Bucknall Water-Mills, Paddock Mill & George Edwards’ Flint Mill",
       "section": "Timeline",
@@ -31745,6 +31786,15 @@
       "tab": "sources",
       "item": "source-tna_c11_846_152_boulton_v_prichard_1715",
       "q": "archive-slot:w69_track_c_chancery_monastic_duchy_1504_1853"
+    }
+  ],
+  "tna_c134_56_1_verdon_ipm_1316": [
+    {
+      "id": "timeline-1316-1332-alveton-verdon-buckenhale-extents",
+      "label": "1316–1332 · de Verdun Barony of Alveton Extents & Partition of Buckenhale (1316–1332)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1316-1332-alveton-verdon-buckenhale-extents"
     }
   ],
   "tna_c16_1018_ivy_house_v_cox_1875": [
@@ -41469,6 +41519,13 @@
   ],
   "wsas_vol11_p133_verdun_concord_1331": [
     {
+      "id": "timeline-1316-1332-alveton-verdon-buckenhale-extents",
+      "label": "1316–1332 · de Verdun Barony of Alveton Extents & Partition of Buckenhale (1316–1332)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1316-1332-alveton-verdon-buckenhale-extents"
+    },
+    {
       "id": "timeline-1327-early-village-tax-rolls",
       "label": "1327–1674 · Early Village Tax Rolls & 1373 Sneyd Bucknall Deed",
       "section": "Timeline",
@@ -41485,6 +41542,13 @@
     }
   ],
   "wsas_vol11_p139_burgherssh_concord_1334": [
+    {
+      "id": "timeline-1316-1332-alveton-verdon-buckenhale-extents",
+      "label": "1316–1332 · de Verdun Barony of Alveton Extents & Partition of Buckenhale (1316–1332)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1316-1332-alveton-verdon-buckenhale-extents"
+    },
     {
       "id": "timeline-1327-early-village-tax-rolls",
       "label": "1327–1674 · Early Village Tax Rolls & 1373 Sneyd Bucknall Deed",

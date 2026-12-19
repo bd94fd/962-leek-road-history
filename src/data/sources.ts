@@ -11489,7 +11489,7 @@ export const SOURCES = {
   wsas_vol7_p198_lay_subsidy_1327: {
     id: 'wsas_vol7_p198_lay_subsidy_1327',
     label:
-      'William Salt Archaeological Society Vol. 7 (1886), pp. 198, 208 — 1327 Staffordshire Lay Subsidy Roll: Buckenale (15 named taxpayers, Summa cj.s. viij.d. pb.) & Fenton Vivian (Alano de Hanleye, Johe de Botteslowe)',
+      'William Salt Archaeological Society Vol. 7 (1886), pp. 198, 208 — 1327 Staffordshire Lay Subsidy Roll: Buckenale (18 taxpayer rows: 14 full names, 1 partial Henry, 3 illegible; Summa cj.s. viij.d. = 101s. 8d.) & Fenton Vivian (Alano de Hanleye, Johe de Botteslowe)',
     repository: 'William Salt Archaeological Society / Internet Archive',
     sourceTier: 'primary',
     archiveRef: 'WSAS Vol. 7 (1886), pp. 198, 208 (IA collectionsforhi07staf_0, leaf n226)',
@@ -21005,10 +21005,11 @@ export const SOURCES = {
   ia_wsas_1913_p367_bucknall_ipm_1355: {
     id: 'ia_wsas_1913_p367_bucknall_ipm_1355',
     label:
-      'William Salt Arch. Soc. (1913), p. 367 — Inquisition Post Mortem taken at Bucknall on 28 Oct 1355 before John de Swynnerton',
+      'William Salt Arch. Soc. (1913), printed p. 162 (IA scan p. 367) — Inquisition Post Mortem of Bartholomew de Burghersh the elder, taken at Bucknall on 28 Oct 1355 before John de Swynnerton',
     repository: 'Internet Archive',
     sourceTier: 'primary',
-    archiveRef: 'WSAS (1913), p. 367 (28 Oct 1355 IPM)',
+    archiveRef:
+      'WSAS (1913), printed p. 162 / IA scan p. 367 (28 Oct 1355 IPM, Bartholomew de Burghersh)',
     url: 'https://archive.org/details/collectionsforhi03staf_4/page/367/mode/1up',
   },
   ia_wsas_1916_p111_badecanwell_bucknall: {
@@ -21118,6 +21119,42 @@ export const SOURCES = {
     sourceTier: 'official',
     archiveRef: 'HC Deb 20 Oct 2020, vol. 682',
     url: 'https://hansard.parliament.uk/commons/2020-10-20/debates/D0CABBF3-A0DC-415E-A3C7-9A8E937F9A14/LocalCleanAirTargets',
+  },
+  tna_c134_56_1_verdon_ipm_1316: {
+    id: 'tna_c134_56_1_verdon_ipm_1316',
+    label:
+      'TNA Discovery C 134/56/1 (10 Edw. II, 1316) — Inquisition Post Mortem of Theobald de Verdon alias de Verdun (Staffordshire & other counties: Castle and Manor of Alveton and its members including Buckenhale)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 134/56/1 (Discovery C9719931, 10 Edw. II)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C9719931',
+  },
+  ia_cipm_vol7_no83_verdon_1327_1332: {
+    id: 'ia_cipm_vol7_no83_verdon_1327_1332',
+    label:
+      'Calendar of Inquisitions Post Mortem, Vol. 7 (Edward III), no. 83 (TNA C 135/7) — 1327–1332 Alveton estate extents & partition for Theobald de Verdon (1 Edw. III Oct 1327 Buckenhale water-mill, rents & Stuthe custom; 27 May 2 Edw. III 1328 Bokenhale £10 16¾d. rent of assize & water-mill; Mar 6 Edw. III 1332 partition schedule)',
+    repository: 'HMSO / Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'CIPM Vol. 7 (Edward III), no. 83 (TNA C 135/7, IA calendarofinquis07lond)',
+    url: 'https://archive.org/details/calendarofinquis07lond',
+  },
+  bho_wsas_vol7_1327_buckenale: {
+    id: 'bho_wsas_vol7_1327_buckenale',
+    label:
+      'British History Online — Wrottesley (ed.), Staffordshire Historical Collections Vol. 7, Pt. 1 (1886), pp. 197–215 (printed transcript of 1327 Lay Subsidy: Buckenale, 18 taxpayer rows [14 full names, 1 partial Henrico, 3 illegible]; Summa cj.s. viij.d. = 101s. 8d.)',
+    repository: 'British History Online / William Salt Archaeological Society',
+    sourceTier: 'primary',
+    archiveRef: 'WSAS Vol. 7, Pt. 1 (1886), pp. 197–215 (BHO double-rekeyed printed transcript)',
+    url: 'https://www.british-history.ac.uk/staffs-hist-collection/vol7/pt1/pp197-215',
+  },
+  bho_wsas_vol10_1332_fenton_buckenhale: {
+    id: 'bho_wsas_vol10_1332_fenton_buckenhale',
+    label:
+      "British History Online — Wrottesley (ed.), Staffordshire Historical Collections Vol. 10, Pt. 1 (1889), pp. 87–102 (printed transcript of 1332–33 Lay Subsidy: combined heading Fenton' Culvart et Buckenhale, 16 named taxpayers)",
+    repository: 'British History Online / William Salt Archaeological Society',
+    sourceTier: 'primary',
+    archiveRef: 'WSAS Vol. 10, Pt. 1 (1889), pp. 87–102 (BHO double-rekeyed printed transcript)',
+    url: 'https://www.british-history.ac.uk/staffs-hist-collection/vol10/pt1/pp87-102',
   },
 } as const satisfies Record<string, SourceRecord>;
 

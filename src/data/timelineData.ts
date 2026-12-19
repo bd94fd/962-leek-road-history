@@ -96,15 +96,33 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1316-1332-alveton-verdon-buckenhale-extents',
+    year: '1316–1332',
+    era: 'Medieval',
+    title: 'de Verdun Barony of Alveton Extents & Partition of Buckenhale (1316–1332)',
+    detail:
+      'The 1316 Inquisition Post Mortem of Theobald de Verdon alias de Verdun (TNA C 134/56/1, 10 Edw. II) records the Castle and Manor of Alveton—Alton, Staffordshire, the centre of the de Verdun barony and wholly distinct from Hulton Abbey—and its members including Buckenhale. Subsequent 1327–1332 revaluation and partition proceedings in the Calendar of Inquisitions Post Mortem (Vol. 7, no. 83; TNA C 135/7) preserve two distinct Staffordshire extents and a partition schedule, keeping Bucknall and Fenton Culvert strictly separate: (a) 1 Edw. III (Wednesday before St Denis, Oct 1327) records "Buckenhale" with a water-mill, rents, and 13s. 4d. every third year for a custom called Stuthe; (b) 27 May, 2 Edw. III (1328) records "Bokenhale" with £10 16¾d. rent of assize and a water-mill; and (c) March 6 Edw. III (1332) lists "Bukenhale" and "Bokenhale. The mill." in the partition schedule, followed by the 1331 Verdun and 1334 Burghersh final concords (WSAS Vol. 11, pp. 133–134, 139). While these extents prove a medieval Bucknall water-mill, no modern mill site is established from this evidence alone (SRO D3272/5/11/1, c. 1290–1320, notes a highway towards Bucknall Mill as an unresolved spatial connection).',
+    landmarkId: 'st-mary-the-virgin-church-bucknall',
+    sourceIds: [
+      'tna_c134_56_1_verdon_ipm_1316',
+      'ia_cipm_vol7_no83_verdon_1327_1332',
+      'wsas_vol11_p133_verdun_concord_1331',
+      'wsas_vol11_p139_burgherssh_concord_1334',
+      'sro_d3272_5_11_1_bucknall_mill_charter_c1290',
+    ],
+  },
+  {
     id: '1327-early-village-tax-rolls',
     year: '1327–1674',
     era: 'Medieval',
     title: 'Early Village Tax Rolls & 1373 Sneyd Bucknall Deed',
     detail:
-      '1327 Lay Subsidy (TNA E 179/177/1, "Buckenale", 18 taxpayers; primary manuscript verification of printed transcripts and Shawcross/Shallcross surname variants noted). Keele Sneyd Papers (GB 172 S, Deeds A–K item 168) record a 26 May 1373 gift of a messuage formerly held by Randolf the smith of Bucknall. The 1666 Hearth Tax (TNA E 179/256/31) records 41 chargeable households (largest: John Beech, 5 hearths) plus 29 exempt covering Bucknall, Eaves, and Ubberley combined (not Bucknall village alone), supplemented by Exchequer Hearth Tax exemption certificates for Stoke-upon-Trent including Bucknall and Eaves (14 Oct 1670, TNA E 179/344/556, 25 names) and Bucknall chapelry (5 Jun 1674, TNA E 179/344/562, 20 names, 21 hearths).',
+      'The 1327 Lay Subsidy roll (TNA E 179/177/1, "Buckenale") is known here from Wrottesley’s printed transcript (WSAS Vol. 7, Pt. 1, pp. 197–215; BHO double-rekeyed text) rather than direct inspection of the original Exchequer membranes: it lists 18 taxpayer rows—14 full names, 1 partial "Henrico", and 3 illegible entries, with a printed subtotal of cj.s. viij.d. (101s. 8d.)—representing assessed taxpayers rather than a full village census or population count (with Shawcross/Shallcross surname variants noted). The 1332–33 Lay Subsidy roll (TNA E 179/177/2; WSAS Vol. 10, Pt. 1, pp. 87–102 / BHO) combines "Fenton’ Culvart et Buckenhale" under a single 16-name heading, so recurring names (Henr’ de Asshe, Thoma de Oxunford, Adam del Halle, Ric’o Germeyn, Joh’ne Wyllot, Henr’ de Baddeley) indicate possible continuities rather than proved Bucknall-only residents. Keele Sneyd Papers (GB 172 S, Deeds A–K item 168) record a 26 May 1373 gift of a messuage formerly held by Randolf the smith of Bucknall. The 1666 Hearth Tax (TNA E 179/256/31) records 41 chargeable households (largest: John Beech, 5 hearths) plus 29 exempt covering Bucknall, Eaves, and Ubberley combined (not Bucknall village alone), supplemented by Exchequer Hearth Tax exemption certificates for Stoke-upon-Trent including Bucknall and Eaves (14 Oct 1670, TNA E 179/344/556, 25 names) and Bucknall chapelry (5 Jun 1674, TNA E 179/344/562, 20 names, 21 hearths).',
     landmarkId: 'st-mary-the-virgin-church-bucknall',
     sourceIds: [
       'lay_subsidy_1327',
+      'bho_wsas_vol7_1327_buckenale',
+      'bho_wsas_vol10_1332_fenton_buckenhale',
       'keele_sneyd_deeds_a_k',
       'hearth_tax_1666',
       'pasttrack_21120',
@@ -134,7 +152,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Medieval',
     title: 'Bucknall Inquisition Post Mortem & Medieval Corridor Pedigrees',
     detail:
-      'An Inquisition Post Mortem was taken at Bucknall on 28 October 1355 before the King’s Escheator John de Swynnerton (William Salt Arch. Soc. 1913, p. 367), complemented by printed medieval and Tudor Staffordshire records covering Stephen de Ireton’s Bucknall/Biddulph pedigree (WSAS 1917, p. 154), Anglo-Saxon Badecanwell charter commentary (WSAS 1916, p. 111), the 1583 Subsidy Roll listing Franciscus Byddolph at Bucknall and Ubberley (WSAS Vol. III, p. 323), and Elizabethan Final Concords for Hanley and Bucknall (WSAS Vol. XV, pp. 365 & 391). Wider parish and township context predating Trent Terrace.',
+      'An Inquisition Post Mortem for Bartholomew de Burghersh the elder (d. 23 July 1355) was taken at Bucknall on 28 October 1355 before the King’s Escheator John de Swynnerton (WSAS 1913, p. 162 [IA scan p. 367]). The 12 sworn jurors at Bucknall (Thomas Benet, John Phelippee, William de Stone, William le Cartewryth, Richard Jurdan, Thomas de Bokennale, John of the Grene, William son of Robert, John son of Henry, Henry de Leek, John Wolriche, and John Aleyn) returned that Bartholomew held of the King in capite two parts of the vill of Bokennale and the moiety of the vill of Fenton Kelvert (Culvard) in service in right of his surviving wife Elizabeth (co-heiress of Theobald de Verdon), as parcels of the Barony of Alveton (Alton, Staffordshire—distinct from Hulton Abbey), valued at £10 per year in all issues, with Bartholomew de Burghersh (junior) as heir. Complemented by printed medieval and Tudor Staffordshire records covering Stephen de Ireton’s Bucknall/Biddulph pedigree (WSAS 1917, p. 154), Anglo-Saxon Badecanwell charter commentary (WSAS 1916, p. 111), the 1583 Subsidy Roll listing Franciscus Byddolph at Bucknall and Ubberley (WSAS Vol. III, p. 323), and Elizabethan Final Concords for Hanley and Bucknall (WSAS Vol. XV, pp. 365 & 391). Wider parish and township context predating Trent Terrace.',
     landmarkId: 'st-mary-the-virgin-church-bucknall',
     sourceIds: [
       'ia_wsas_1913_p367_bucknall_ipm_1355',
@@ -2143,7 +2161,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Post-War',
     title: 'Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate',
     detail:
-      'In the House of Commons on 22 July 1959 (HC Deb vol. 609), Dr. Barnett Stross and Parliamentary Secretary Richard Nugent debated the Leek Road widening scheme between Stoke and Milton—planned since 1938 with £40,000 plus £10,000 in grants—highlighting 432 recorded casualties (15 fatal, 74 serious, 343 slight) along the corridor. Paired with Hansard debates on the Remploy Factory on Leek Road, Hanley (22 Mar 1949, vol. 463), the 2020 Clean Air & Stoke–Leek railway debate (20 Oct 2020, vol. 682), 1956 Bucknall Church Hall plans (CC/ARCH/4/20/11), and corridor military/directory records (1805–1945).',
+      'In the House of Commons on 22 July 1959 (HC Deb vol. 609), Dr. Barnett Stross and Parliamentary Secretary Richard Nugent debated the Leek Road widening scheme between Stoke and Milton—planned since 1938 with £40,000 plus £10,000 in grants—with Nugent’s Commons reply citing 432 casualties (15 fatal, 74 serious, 343 slight since 1938) along the corridor (parliamentary figures rather than independently audited police returns). Paired with Hansard debates on the Remploy Factory on Leek Road, Hanley (22 Mar 1949, vol. 463), the 2020 Clean Air & Stoke–Leek railway debate (20 Oct 2020, vol. 682), 1956 Bucknall Church Hall plans (CC/ARCH/4/20/11), and corridor military/directory records (1805–1945).',
     landmarkId: 'a5009-a52-bucknall-junction',
     sourceIds: [
       'hansard_1959_07_22_vol609_stoke_milton_road',
