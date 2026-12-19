@@ -1,10 +1,12 @@
 import {
   ArrowLeft,
   BookOpen,
+  Check,
   ChevronDown,
   Columns2,
   Footprints,
   Layers,
+  Link2,
   List,
   MapPin,
   X,
@@ -29,7 +31,8 @@ import { type GalleryItem, TIMELINE_ERAS, type TimelineEvent } from '../data/typ
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
-import type { MapUrlParams } from '../utils/hashState';
+import { buildArchivePermalink, copyTextToClipboard } from '../utils/citationFormat';
+import { buildHashState, type MapUrlParams } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import { getTimelineRecordId } from '../utils/recordIds';
@@ -259,6 +262,20 @@ const TimelineCardBody = memo(function TimelineCardBody({
 
   const showCompactToggle = (isCompactRow || isExpandedFromCompact) && !isFocused;
   const hasMultiplePairs = comparisonPairIds.length > 1;
+  const [copiedPermalink, setCopiedPermalink] = useState(false);
+
+  const handleCopyPermalink = useCallback(async () => {
+    const permalink = buildArchivePermalink(
+      buildHashState({ tab: 'timeline', cat: 'All', img: null, item: meta.recordId })
+    );
+    const ok = await copyTextToClipboard(permalink);
+    if (ok) {
+      setCopiedPermalink(true);
+      window.setTimeout(() => {
+        setCopiedPermalink(false);
+      }, 2000);
+    }
+  }, [meta.recordId]);
 
   return (
     <div
@@ -392,6 +409,31 @@ const TimelineCardBody = memo(function TimelineCardBody({
                     </span>
                   </button>
                 ))}
+              <button
+                type="button"
+                data-testid={`timeline-copy-permalink-${ev.id}`}
+                onClick={() => void handleCopyPermalink()}
+                aria-label={
+                  copiedPermalink
+                    ? `Copied permalink for ${ev.title}`
+                    : `Copy permalink for ${ev.title}`
+                }
+                className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                  copiedPermalink
+                    ? 'bg-[#2B593F] text-white border-[#2B593F]'
+                    : 'bg-paper-bg text-blue-brick border-control-border hover:bg-surface-muted'
+                }`}
+              >
+                {copiedPermalink ? (
+                  <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                ) : (
+                  <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                )}
+                <span>{copiedPermalink ? 'Link copied' : 'Copy link'}</span>
+              </button>
+              <span className="sr-only" role="status" aria-live="polite">
+                {copiedPermalink ? `Permalink copied for ${ev.title}` : ''}
+              </span>
             </div>
 
             {evidenceItems.length > 0 && (

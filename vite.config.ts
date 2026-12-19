@@ -45,6 +45,8 @@ function copyFilteredPublicDir(): Plugin {
 
 export const TRAIL_CODE_CHUNK_PREFIXES = [
   'HistoricMapTab',
+  'ExploreBelowFold',
+  'LookAroundYouPanel',
   'AppModals',
   'LightboxModal',
   'StoryReaderModal',

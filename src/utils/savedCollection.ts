@@ -2,6 +2,7 @@ import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import {
   SAVED_COLLECTION_CHANGE_EVENT,
   SAVED_COLLECTION_STORAGE_KEY,
+  SAVED_COLLECTIONS_STORAGE_KEY,
 } from './savedCollectionCount';
 
 export const MAX_SHARED_COLLECTION_ITEMS = 50;
@@ -12,17 +13,32 @@ export const MAX_COLLECTION_DESCRIPTION_LENGTH = 500;
 export const MAX_SAVED_ITEM_NOTE_LENGTH = 500;
 export const MAX_SAVED_ITEM_TAGS = 8;
 export const MAX_SAVED_TAG_LENGTH = 32;
+export const MAX_SAVED_PACKS = 20;
 
-export type SavedItemKind = 'plate' | 'comparison' | 'source';
+export type SavedItemKind = 'plate' | 'comparison' | 'source' | 'story' | 'landmark';
 
 export interface SavedCollectionState {
   readonly plates: readonly string[];
   readonly comparisons: readonly string[];
   readonly sources: readonly string[];
+  readonly stories?: readonly string[];
+  readonly landmarks?: readonly string[];
   readonly title?: string;
   readonly description?: string;
   readonly notes?: Readonly<Record<string, string>>;
   readonly tags?: Readonly<Record<string, readonly string[]>>;
+}
+
+export interface SavedResearchPack {
+  readonly id: string;
+  readonly name: string;
+  readonly collection: SavedCollectionState;
+}
+
+interface MultiPackStore {
+  readonly version: 2;
+  readonly activePackId: string;
+  readonly packs: readonly SavedResearchPack[];
 }
 
 export function getSavedItemKey(kind: SavedItemKind, id: string): string {
@@ -73,6 +89,8 @@ export interface CollectionValidationSets {
   validPlates?: ReadonlySet<string>;
   validComparisons?: ReadonlySet<string>;
   validSources?: ReadonlySet<string>;
+  validStories?: ReadonlySet<string>;
+  validLandmarks?: ReadonlySet<string>;
 }
 
 export interface DecodedCollectionResult {
@@ -98,28 +116,55 @@ export interface CollectionImportResult {
   skippedCount: number;
 }
 
+const DEFAULT_PACK_ID = 'default';
+const DEFAULT_PACK_NAME = 'My Research Pack';
+
 const EMPTY_COLLECTION: SavedCollectionState = Object.freeze({
   plates: Object.freeze([]),
   comparisons: Object.freeze([]),
   sources: Object.freeze([]),
 });
 
+const DEFAULT_STORE: MultiPackStore = Object.freeze({
+  version: 2,
+  activePackId: DEFAULT_PACK_ID,
+  packs: Object.freeze([
+    Object.freeze({
+      id: DEFAULT_PACK_ID,
+      name: DEFAULT_PACK_NAME,
+      collection: EMPTY_COLLECTION,
+    }),
+  ]),
+});
+
 const listeners = new Set<() => void>();
-let memoryFallback: SavedCollectionState = EMPTY_COLLECTION;
+let memoryStore: MultiPackStore = DEFAULT_STORE;
 let storageFallbackActive = false;
-let cachedRawStorageString: string | null | undefined;
-let cachedRawState: SavedCollectionState = EMPTY_COLLECTION;
-let cachedSnapshotKey = '|||';
+let cachedRawStorageSig: string | null | undefined;
+let lastMirroredV1Raw: string | null = null;
+let cachedRawStore: MultiPackStore = DEFAULT_STORE;
+let cachedSnapshotKey = '|||||||';
 let cachedSnapshot: SavedCollectionState = EMPTY_COLLECTION;
+let cachedStoreSnapshotKey = '';
+let cachedStoreSnapshot: MultiPackStore = DEFAULT_STORE;
 let cachedPlateSet: ReadonlySet<string> = new Set();
 let cachedComparisonSet: ReadonlySet<string> = new Set();
 let cachedSourceSet: ReadonlySet<string> = new Set();
+let cachedStorySet: ReadonlySet<string> = new Set();
+let cachedLandmarkSet: ReadonlySet<string> = new Set();
 let storageListenerAttached = false;
+
+function getActiveCollectionFromStore(store: MultiPackStore): SavedCollectionState {
+  const active = store.packs.find((p) => p.id === store.activePackId) ?? store.packs[0];
+  return active?.collection ?? EMPTY_COLLECTION;
+}
 
 function updateCachedSets(state: SavedCollectionState): void {
   cachedPlateSet = new Set(state.plates);
   cachedComparisonSet = new Set(state.comparisons);
   cachedSourceSet = new Set(state.sources);
+  cachedStorySet = new Set(state.stories ?? []);
+  cachedLandmarkSet = new Set(state.landmarks ?? []);
 }
 
 function notifyListeners(): void {
@@ -127,7 +172,7 @@ function notifyListeners(): void {
     listener();
   }
   if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
-    const count = getSavedCollectionCount(memoryFallback);
+    const count = getSavedCollectionCount(getActiveCollectionFromStore(memoryStore));
     window.dispatchEvent(
       typeof CustomEvent === 'function'
         ? new CustomEvent(SAVED_COLLECTION_CHANGE_EVENT, { detail: count })
@@ -195,12 +240,16 @@ function sanitizeTagList(raw: unknown): readonly string[] {
 function buildValidItemKeys(
   plates: readonly string[],
   comparisons: readonly string[],
-  sources: readonly string[]
+  sources: readonly string[],
+  stories: readonly string[] = [],
+  landmarks: readonly string[] = []
 ): Set<string> {
   const keys = new Set<string>();
   for (const id of plates) keys.add(getSavedItemKey('plate', id));
   for (const id of comparisons) keys.add(getSavedItemKey('comparison', id));
   for (const id of sources) keys.add(getSavedItemKey('source', id));
+  for (const id of stories) keys.add(getSavedItemKey('story', id));
+  for (const id of landmarks) keys.add(getSavedItemKey('landmark', id));
   return keys;
 }
 
@@ -247,7 +296,9 @@ function normalizeCollection(
   const plates = sanitizeIdArray(obj.plates, validation?.validPlates);
   const comparisons = sanitizeComparisonIdArray(obj.comparisons, validation);
   const sources = sanitizeIdArray(obj.sources, validation?.validSources);
-  const validKeys = buildValidItemKeys(plates, comparisons, sources);
+  const stories = sanitizeIdArray(obj.stories, validation?.validStories);
+  const landmarks = sanitizeIdArray(obj.landmarks, validation?.validLandmarks);
+  const validKeys = buildValidItemKeys(plates, comparisons, sources, stories, landmarks);
   const title = sanitizeText(obj.title, MAX_COLLECTION_TITLE_LENGTH);
   const description = sanitizeText(obj.description, MAX_COLLECTION_DESCRIPTION_LENGTH);
   const notes = sanitizeNotesMap(obj.notes, validKeys);
@@ -257,10 +308,43 @@ function normalizeCollection(
     plates,
     comparisons,
     sources,
+    ...(stories.length > 0 ? { stories } : {}),
+    ...(landmarks.length > 0 ? { landmarks } : {}),
     ...(title ? { title } : {}),
     ...(description ? { description } : {}),
     ...(notes ? { notes } : {}),
     ...(tags ? { tags } : {}),
+  });
+}
+
+function normalizeStore(raw: unknown): MultiPackStore {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return DEFAULT_STORE;
+  const obj = raw as Record<string, unknown>;
+  const rawPacks = Array.isArray(obj.packs) ? obj.packs : [];
+  const seenIds = new Set<string>();
+  const packs: SavedResearchPack[] = [];
+  for (const entry of rawPacks) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+    const rec = entry as Record<string, unknown>;
+    const rawId = typeof rec.id === 'string' ? rec.id.trim() : '';
+    const id = rawId || `pack-${packs.length + 1}`;
+    if (seenIds.has(id)) continue;
+    seenIds.add(id);
+    const col = normalizeCollection(rec.collection);
+    const name =
+      sanitizeText(rec.name, MAX_COLLECTION_TITLE_LENGTH) ??
+      col.title ??
+      (id === DEFAULT_PACK_ID ? DEFAULT_PACK_NAME : `Research Pack ${packs.length + 1}`);
+    packs.push(Object.freeze({ id, name, collection: col }));
+    if (packs.length >= MAX_SAVED_PACKS) break;
+  }
+  if (packs.length === 0) return DEFAULT_STORE;
+  const rawActiveId = typeof obj.activePackId === 'string' ? obj.activePackId.trim() : '';
+  const activePackId = packs.some((p) => p.id === rawActiveId) ? rawActiveId : packs[0].id;
+  return Object.freeze({
+    version: 2,
+    activePackId,
+    packs: Object.freeze(packs),
   });
 }
 
@@ -277,51 +361,175 @@ function collectionKey(state: SavedCollectionState): string {
         .map((k) => `${k}=${(state.tags?.[k] ?? []).join(',')}`)
         .join('\u001f')
     : '';
-  return `${state.plates.join(',')}|${state.comparisons.join(',')}|${state.sources.join(',')}|${state.title ?? ''}|${state.description ?? ''}|${notesKey}|${tagsKey}`;
+  return `${state.plates.join(',')}|${state.comparisons.join(',')}|${state.sources.join(',')}|${(state.stories ?? []).join(',')}|${(state.landmarks ?? []).join(',')}|${state.title ?? ''}|${state.description ?? ''}|${notesKey}|${tagsKey}`;
 }
 
-function readRawCollection(): SavedCollectionState {
+function storeKey(store: MultiPackStore): string {
+  return `${store.activePackId}::${store.packs.map((p) => `${p.id}:${p.name}:${collectionKey(p.collection)}`).join('||')}`;
+}
+
+function readRawStore(): MultiPackStore {
   if (typeof window === 'undefined' || storageFallbackActive) {
-    return memoryFallback;
+    return memoryStore;
   }
   try {
-    const raw = window.localStorage.getItem(SAVED_COLLECTION_STORAGE_KEY);
-    if (raw === cachedRawStorageString) {
-      return cachedRawState;
+    const rawV2 = window.localStorage.getItem(SAVED_COLLECTIONS_STORAGE_KEY);
+    const rawV1 = window.localStorage.getItem(SAVED_COLLECTION_STORAGE_KEY);
+    const sig = `v2:${rawV2 ?? ''}|v1:${rawV1 ?? ''}`;
+    if (sig === cachedRawStorageSig) {
+      return cachedRawStore;
     }
-    cachedRawStorageString = raw;
-    if (raw === null) {
-      cachedRawState = EMPTY_COLLECTION;
-      memoryFallback = EMPTY_COLLECTION;
-      return EMPTY_COLLECTION;
+
+    // If an external caller or cross-tab v1 writer updated SAVED_COLLECTION_STORAGE_KEY directly,
+    // adopt that payload into the active pack (or migrate into default pack if v2 does not exist).
+    if (rawV1 !== null && rawV1 !== lastMirroredV1Raw) {
+      const parsedV1: unknown = JSON.parse(rawV1);
+      const migratedCol = normalizeCollection(parsedV1);
+      let nextStore: MultiPackStore;
+      if (rawV2 !== null) {
+        const baseStore = normalizeStore(JSON.parse(rawV2));
+        const nextPacks = baseStore.packs.map((pack) =>
+          pack.id === baseStore.activePackId
+            ? Object.freeze({
+                ...pack,
+                name: migratedCol.title ?? pack.name,
+                collection: migratedCol,
+              })
+            : pack
+        );
+        nextStore = Object.freeze({
+          version: 2,
+          activePackId: baseStore.activePackId,
+          packs: Object.freeze(nextPacks),
+        });
+      } else {
+        nextStore = Object.freeze({
+          version: 2,
+          activePackId: DEFAULT_PACK_ID,
+          packs: Object.freeze([
+            Object.freeze({
+              id: DEFAULT_PACK_ID,
+              name: migratedCol.title ?? DEFAULT_PACK_NAME,
+              collection: migratedCol,
+            }),
+          ]),
+        });
+      }
+      cachedRawStore = nextStore;
+      memoryStore = nextStore;
+      lastMirroredV1Raw = rawV1;
+      try {
+        const serializedV2 = JSON.stringify(nextStore);
+        window.localStorage.setItem(SAVED_COLLECTIONS_STORAGE_KEY, serializedV2);
+        cachedRawStorageSig = `v2:${serializedV2}|v1:${rawV1}`;
+      } catch {
+        cachedRawStorageSig = sig;
+      }
+      return nextStore;
     }
-    const parsed: unknown = JSON.parse(raw);
-    const normalized = normalizeCollection(parsed);
-    cachedRawState = normalized;
-    memoryFallback = normalized;
-    return normalized;
+
+    cachedRawStorageSig = sig;
+
+    if (rawV2 !== null) {
+      const parsed: unknown = JSON.parse(rawV2);
+      const normalized = normalizeStore(parsed);
+      cachedRawStore = normalized;
+      memoryStore = normalized;
+      return normalized;
+    }
+
+    if (rawV1 !== null) {
+      // Lossless migration from v1 single-pack storage into default pack in v2 store
+      const parsed: unknown = JSON.parse(rawV1);
+      const migratedCol = normalizeCollection(parsed);
+      const migratedStore: MultiPackStore = Object.freeze({
+        version: 2,
+        activePackId: DEFAULT_PACK_ID,
+        packs: Object.freeze([
+          Object.freeze({
+            id: DEFAULT_PACK_ID,
+            name: migratedCol.title ?? DEFAULT_PACK_NAME,
+            collection: migratedCol,
+          }),
+        ]),
+      });
+      cachedRawStore = migratedStore;
+      memoryStore = migratedStore;
+      lastMirroredV1Raw = rawV1;
+      try {
+        const serialized = JSON.stringify(migratedStore);
+        window.localStorage.setItem(SAVED_COLLECTIONS_STORAGE_KEY, serialized);
+        cachedRawStorageSig = `v2:${serialized}|v1:${rawV1}`;
+      } catch {
+        // Keep migrated store in memory if localStorage write fails
+      }
+      return migratedStore;
+    }
+
+    lastMirroredV1Raw = null;
+    cachedRawStore = DEFAULT_STORE;
+    memoryStore = DEFAULT_STORE;
+    return DEFAULT_STORE;
   } catch {
-    return memoryFallback;
+    return memoryStore;
   }
 }
 
-function writeCollection(next: SavedCollectionState): void {
-  const normalized = normalizeCollection(next);
-  memoryFallback = normalized;
-  cachedRawState = normalized;
+function writeStore(next: MultiPackStore): void {
+  const normalized = normalizeStore(next);
+  memoryStore = normalized;
+  cachedRawStore = normalized;
   if (typeof window !== 'undefined') {
     try {
       const serialized = JSON.stringify(normalized);
-      window.localStorage.setItem(SAVED_COLLECTION_STORAGE_KEY, serialized);
-      cachedRawStorageString = serialized;
+      const activeCol = getActiveCollectionFromStore(normalized);
+      const serializedV1 = JSON.stringify(activeCol);
+      window.localStorage.setItem(SAVED_COLLECTIONS_STORAGE_KEY, serialized);
+      window.localStorage.setItem(SAVED_COLLECTION_STORAGE_KEY, serializedV1);
+      lastMirroredV1Raw = serializedV1;
+      cachedRawStorageSig = `v2:${serialized}|v1:${serializedV1}`;
       storageFallbackActive = false;
     } catch {
-      // Private browsing / quota exceeded — keep in-memory fallback
-      cachedRawStorageString = undefined;
+      cachedRawStorageSig = undefined;
       storageFallbackActive = true;
     }
   }
   notifyListeners();
+}
+
+function readRawCollection(): SavedCollectionState {
+  return getActiveCollectionFromStore(readRawStore());
+}
+
+function writeCollection(next: SavedCollectionState): void {
+  const store = readRawStore();
+  const normalizedCol = normalizeCollection(next);
+  const nextPacks = store.packs.map((pack) =>
+    pack.id === store.activePackId
+      ? Object.freeze({
+          ...pack,
+          collection: normalizedCol,
+        })
+      : pack
+  );
+  writeStore({
+    version: 2,
+    activePackId: store.activePackId,
+    packs: nextPacks,
+  });
+}
+
+function readSavedStore(): MultiPackStore {
+  const store = readRawStore();
+  if (store === cachedStoreSnapshot) {
+    return cachedStoreSnapshot;
+  }
+  const key = storeKey(store);
+  if (key !== cachedStoreSnapshotKey) {
+    cachedStoreSnapshotKey = key;
+    cachedStoreSnapshot = store;
+  }
+  return cachedStoreSnapshot;
 }
 
 function readSavedCollection(): SavedCollectionState {
@@ -339,15 +547,38 @@ function readSavedCollection(): SavedCollectionState {
 }
 
 function getSavedCollectionCount(state: SavedCollectionState): number {
-  return state.plates.length + state.comparisons.length + state.sources.length;
+  return (
+    state.plates.length +
+    state.comparisons.length +
+    state.sources.length +
+    (state.stories?.length ?? 0) +
+    (state.landmarks?.length ?? 0)
+  );
+}
+
+function getListKeyForKind(
+  kind: SavedItemKind
+): 'plates' | 'comparisons' | 'sources' | 'stories' | 'landmarks' {
+  switch (kind) {
+    case 'plate':
+      return 'plates';
+    case 'comparison':
+      return 'comparisons';
+    case 'source':
+      return 'sources';
+    case 'story':
+      return 'stories';
+    case 'landmark':
+      return 'landmarks';
+  }
 }
 
 function toggleSavedItem(kind: SavedItemKind, id: string): boolean {
   const trimmed = id.trim();
   if (!trimmed) return false;
   const current = readRawCollection();
-  const listKey = kind === 'plate' ? 'plates' : kind === 'comparison' ? 'comparisons' : 'sources';
-  const existing = current[listKey];
+  const listKey = getListKeyForKind(kind);
+  const existing = current[listKey] ?? [];
   const exists = existing.includes(trimmed);
   const updated = exists ? existing.filter((entry) => entry !== trimmed) : [...existing, trimmed];
   writeCollection({
@@ -369,41 +600,211 @@ export function toggleSavedSource(sourceId: string): boolean {
   return toggleSavedItem('source', sourceId);
 }
 
+export function toggleSavedStory(storyId: string): boolean {
+  return toggleSavedItem('story', storyId);
+}
+
+export function toggleSavedLandmark(landmarkId: string): boolean {
+  return toggleSavedItem('landmark', landmarkId);
+}
+
 function removeSavedItem(kind: SavedItemKind, id: string): void {
   const trimmed = id.trim();
   if (!trimmed) return;
   const current = readRawCollection();
-  const listKey = kind === 'plate' ? 'plates' : kind === 'comparison' ? 'comparisons' : 'sources';
-  if (!current[listKey].includes(trimmed)) return;
+  const listKey = getListKeyForKind(kind);
+  const existing = current[listKey] ?? [];
+  if (!existing.includes(trimmed)) return;
   writeCollection({
     ...current,
-    [listKey]: current[listKey].filter((entry) => entry !== trimmed),
+    [listKey]: existing.filter((entry) => entry !== trimmed),
+  });
+}
+
+function moveSavedItem(kind: SavedItemKind, id: string, direction: 'up' | 'down'): void {
+  const trimmed = id.trim();
+  if (!trimmed) return;
+  const current = readRawCollection();
+  const listKey = getListKeyForKind(kind);
+  const existing = [...(current[listKey] ?? [])];
+  const idx = existing.indexOf(trimmed);
+  if (idx === -1) return;
+  const targetIdx = direction === 'up' ? idx - 1 : idx + 1;
+  if (targetIdx < 0 || targetIdx >= existing.length) return;
+  const [moved] = existing.splice(idx, 1);
+  existing.splice(targetIdx, 0, moved);
+  writeCollection({
+    ...current,
+    [listKey]: existing,
   });
 }
 
 function clearSavedCollection(): void {
-  memoryFallback = EMPTY_COLLECTION;
-  cachedRawState = EMPTY_COLLECTION;
+  const store = readRawStore();
+  const nextPacks = store.packs.map((pack) =>
+    pack.id === store.activePackId
+      ? Object.freeze({
+          ...pack,
+          collection: EMPTY_COLLECTION,
+        })
+      : pack
+  );
   if (typeof window !== 'undefined') {
     try {
       window.localStorage.removeItem(SAVED_COLLECTION_STORAGE_KEY);
-      cachedRawStorageString = null;
-      storageFallbackActive = false;
     } catch {
-      // Storage unavailable — memory already cleared
-      cachedRawStorageString = undefined;
-      storageFallbackActive = true;
+      // Ignore storage errors
     }
   }
-  notifyListeners();
+  writeStore({
+    version: 2,
+    activePackId: store.activePackId,
+    packs: nextPacks,
+  });
+}
+
+function generatePackId(existingIds: ReadonlySet<string>): string {
+  let counter = existingIds.size + 1;
+  while (existingIds.has(`pack-${counter}`)) {
+    counter += 1;
+  }
+  return `pack-${counter}`;
+}
+
+function createResearchPack(name?: string): SavedResearchPack | null {
+  const store = readRawStore();
+  if (store.packs.length >= MAX_SAVED_PACKS) return null;
+  const existingIds = new Set(store.packs.map((p) => p.id));
+  const id = generatePackId(existingIds);
+  const cleanName =
+    sanitizeText(name, MAX_COLLECTION_TITLE_LENGTH) ?? `Research Pack ${store.packs.length + 1}`;
+  const newPack: SavedResearchPack = Object.freeze({
+    id,
+    name: cleanName,
+    collection: Object.freeze({
+      ...EMPTY_COLLECTION,
+      title: cleanName,
+    }),
+  });
+  writeStore({
+    version: 2,
+    activePackId: id,
+    packs: [...store.packs, newPack],
+  });
+  return newPack;
+}
+
+function switchResearchPack(packId: string): void {
+  const store = readRawStore();
+  if (store.activePackId === packId) return;
+  if (!store.packs.some((p) => p.id === packId)) return;
+  writeStore({
+    version: 2,
+    activePackId: packId,
+    packs: store.packs,
+  });
+}
+
+function renameResearchPack(packId: string, nextName: string): void {
+  const cleanName = sanitizeText(nextName, MAX_COLLECTION_TITLE_LENGTH);
+  if (!cleanName) return;
+  const store = readRawStore();
+  if (!store.packs.some((p) => p.id === packId)) return;
+  writeStore({
+    version: 2,
+    activePackId: store.activePackId,
+    packs: store.packs.map((pack) =>
+      pack.id === packId
+        ? Object.freeze({
+            ...pack,
+            name: cleanName,
+            collection: Object.freeze({
+              ...pack.collection,
+              title: cleanName,
+            }),
+          })
+        : pack
+    ),
+  });
+}
+
+function duplicateResearchPack(packId: string): SavedResearchPack | null {
+  const store = readRawStore();
+  if (store.packs.length >= MAX_SAVED_PACKS) return null;
+  const sourcePack = store.packs.find((p) => p.id === packId);
+  if (!sourcePack) return null;
+  const existingIds = new Set(store.packs.map((p) => p.id));
+  const id = generatePackId(existingIds);
+  const copyName = `${sourcePack.name} (Copy)`.slice(0, MAX_COLLECTION_TITLE_LENGTH);
+  const duplicated: SavedResearchPack = Object.freeze({
+    id,
+    name: copyName,
+    collection: normalizeCollection({
+      ...sourcePack.collection,
+      title: copyName,
+    }),
+  });
+  writeStore({
+    version: 2,
+    activePackId: id,
+    packs: [...store.packs, duplicated],
+  });
+  return duplicated;
+}
+
+function deleteResearchPack(packId: string): SavedResearchPack | null {
+  const store = readRawStore();
+  if (store.packs.length <= 1) return null;
+  const target = store.packs.find((p) => p.id === packId);
+  if (!target) return null;
+  const remaining = store.packs.filter((p) => p.id !== packId);
+  const nextActiveId = store.activePackId === packId ? remaining[0].id : store.activePackId;
+  writeStore({
+    version: 2,
+    activePackId: nextActiveId,
+    packs: remaining,
+  });
+  return target;
+}
+
+function restoreResearchPack(pack: SavedResearchPack): void {
+  const store = readRawStore();
+  if (store.packs.length >= MAX_SAVED_PACKS) return;
+  if (store.packs.some((p) => p.id === pack.id)) {
+    switchResearchPack(pack.id);
+    return;
+  }
+  writeStore({
+    version: 2,
+    activePackId: pack.id,
+    packs: [...store.packs, pack],
+  });
 }
 
 function setCollectionMeta(meta: { title?: string; description?: string }): void {
-  const current = readRawCollection();
-  writeCollection({
+  const store = readRawStore();
+  const current = getActiveCollectionFromStore(store);
+  const nextTitle = meta.title !== undefined ? meta.title : current.title;
+  const nextDescription = meta.description !== undefined ? meta.description : current.description;
+  const normalizedCol = normalizeCollection({
     ...current,
-    title: meta.title !== undefined ? meta.title : current.title,
-    description: meta.description !== undefined ? meta.description : current.description,
+    title: nextTitle,
+    description: nextDescription,
+  });
+  const cleanPackName =
+    meta.title !== undefined ? sanitizeText(meta.title, MAX_COLLECTION_TITLE_LENGTH) : undefined;
+  writeStore({
+    version: 2,
+    activePackId: store.activePackId,
+    packs: store.packs.map((pack) =>
+      pack.id === store.activePackId
+        ? Object.freeze({
+            ...pack,
+            name: cleanPackName ?? pack.name,
+            collection: normalizedCol,
+          })
+        : pack
+    ),
   });
 }
 
@@ -461,6 +862,8 @@ function mergeSavedCollection(
     plates: [...current.plates, ...cleanIncoming.plates],
     comparisons: [...current.comparisons, ...cleanIncoming.comparisons],
     sources: [...current.sources, ...cleanIncoming.sources],
+    stories: [...(current.stories ?? []), ...(cleanIncoming.stories ?? [])],
+    landmarks: [...(current.landmarks ?? []), ...(cleanIncoming.landmarks ?? [])],
     title: current.title ?? cleanIncoming.title,
     description: current.description ?? cleanIncoming.description,
     notes: mergedNotes,
@@ -504,6 +907,8 @@ interface V2SharePayload {
   p?: string[];
   c?: string[];
   s?: string[];
+  r?: string[];
+  l?: string[];
   t?: string;
   d?: string;
   n?: Record<string, string>;
@@ -512,7 +917,7 @@ interface V2SharePayload {
 
 /**
  * Encodes a saved collection into a compact URL-safe parameter.
- * - Uses v1 (`p:<file>,c:<id>,s:<id>`) when no pack metadata (title, description, notes, tags) is present.
+ * - Uses v1 (`p:<file>,c:<id>,s:<id>,r:<storyId>,l:<landmarkId>`) when no pack metadata is present.
  * - Uses v2 (`v2:<base64url-json>`) when pack metadata is present, enforcing MAX_SHARED_COLLECTION_URL_CHARS
  *   with deterministic priority trimming (IDs -> title/description -> tags -> notes).
  */
@@ -525,23 +930,35 @@ export function encodeCollectionParam(
   const includedPlates: string[] = [];
   const includedComparisons: string[] = [];
   const includedSources: string[] = [];
+  const includedStories: string[] = [];
+  const includedLandmarks: string[] = [];
 
-  const pushToken = (prefix: 'p' | 'c' | 's', id: string) => {
+  const pushToken = (prefix: 'p' | 'c' | 's' | 'r' | 'l', id: string) => {
     if (tokens.length >= maxItems) return;
     const trimmed = id.trim();
     if (!trimmed) return;
     tokens.push(`${prefix}:${encodeURIComponent(trimmed)}`);
     if (prefix === 'p') includedPlates.push(trimmed);
     else if (prefix === 'c') includedComparisons.push(trimmed);
-    else includedSources.push(trimmed);
+    else if (prefix === 's') includedSources.push(trimmed);
+    else if (prefix === 'r') includedStories.push(trimmed);
+    else includedLandmarks.push(trimmed);
   };
 
   for (const plate of state.plates) pushToken('p', plate);
   for (const comp of state.comparisons) pushToken('c', comp);
   for (const src of state.sources) pushToken('s', src);
+  for (const story of state.stories ?? []) pushToken('r', story);
+  for (const landmark of state.landmarks ?? []) pushToken('l', landmark);
 
   const v1Param = tokens.join(',');
-  const includedKeys = buildValidItemKeys(includedPlates, includedComparisons, includedSources);
+  const includedKeys = buildValidItemKeys(
+    includedPlates,
+    includedComparisons,
+    includedSources,
+    includedStories,
+    includedLandmarks
+  );
 
   const cleanTitle = sanitizeText(state.title, MAX_COLLECTION_TITLE_LENGTH);
   const cleanDescription = sanitizeText(state.description, MAX_COLLECTION_DESCRIPTION_LENGTH);
@@ -567,6 +984,8 @@ export function encodeCollectionParam(
     ...(includedPlates.length > 0 ? { p: includedPlates } : {}),
     ...(includedComparisons.length > 0 ? { c: includedComparisons } : {}),
     ...(includedSources.length > 0 ? { s: includedSources } : {}),
+    ...(includedStories.length > 0 ? { r: includedStories } : {}),
+    ...(includedLandmarks.length > 0 ? { l: includedLandmarks } : {}),
   };
 
   const fullPayload: V2SharePayload = {
@@ -592,9 +1011,7 @@ export function encodeCollectionParam(
     };
   }
 
-  // Priority trimming: keep IDs first, then title/description, then tags, then notes
   const candidates: V2SharePayload[] = [
-    // 1. Drop notes, keep title + description + tags
     {
       ...basePayload,
       ...(cleanTitle ? { t: cleanTitle } : {}),
@@ -603,13 +1020,11 @@ export function encodeCollectionParam(
         ? { g: Object.fromEntries(Object.entries(cleanTags).map(([k, v]) => [k, [...v]])) }
         : {}),
     },
-    // 2. Drop notes & tags, keep title + description
     {
       ...basePayload,
       ...(cleanTitle ? { t: cleanTitle } : {}),
       ...(cleanDescription ? { d: cleanDescription } : {}),
     },
-    // 3. Keep only title + IDs
     {
       ...basePayload,
       ...(cleanTitle ? { t: cleanTitle } : {}),
@@ -629,7 +1044,6 @@ export function encodeCollectionParam(
     }
   }
 
-  // Final fallback: compact v1 token list
   return {
     param: v1Param,
     includedCount: tokens.length,
@@ -692,9 +1106,13 @@ export function decodeCollectionParam(
     const plates: string[] = [];
     const comparisons: string[] = [];
     const sources: string[] = [];
+    const stories: string[] = [];
+    const landmarks: string[] = [];
     const seenPlates = new Set<string>();
     const seenComparisons = new Set<string>();
     const seenSources = new Set<string>();
+    const seenStories = new Set<string>();
+    const seenLandmarks = new Set<string>();
     let totalValid = 0;
     let droppedCount = 0;
     let truncated = false;
@@ -744,8 +1162,20 @@ export function decodeCollectionParam(
       seenSources,
       validation?.validSources ? (id) => validation.validSources?.has(id) ?? false : undefined
     );
+    consumeList(
+      obj.r,
+      stories,
+      seenStories,
+      validation?.validStories ? (id) => validation.validStories?.has(id) ?? false : undefined
+    );
+    consumeList(
+      obj.l,
+      landmarks,
+      seenLandmarks,
+      validation?.validLandmarks ? (id) => validation.validLandmarks?.has(id) ?? false : undefined
+    );
 
-    const validKeys = buildValidItemKeys(plates, comparisons, sources);
+    const validKeys = buildValidItemKeys(plates, comparisons, sources, stories, landmarks);
     const title = sanitizeText(obj.t, MAX_COLLECTION_TITLE_LENGTH);
     const description = sanitizeText(obj.d, MAX_COLLECTION_DESCRIPTION_LENGTH);
     const notes = sanitizeNotesMap(obj.n, validKeys);
@@ -756,6 +1186,8 @@ export function decodeCollectionParam(
         plates: Object.freeze(plates),
         comparisons: Object.freeze(comparisons),
         sources: Object.freeze(sources),
+        ...(stories.length > 0 ? { stories: Object.freeze(stories) } : {}),
+        ...(landmarks.length > 0 ? { landmarks: Object.freeze(landmarks) } : {}),
         ...(title ? { title } : {}),
         ...(description ? { description } : {}),
         ...(notes ? { notes } : {}),
@@ -770,9 +1202,13 @@ export function decodeCollectionParam(
   const plates: string[] = [];
   const comparisons: string[] = [];
   const sources: string[] = [];
+  const stories: string[] = [];
+  const landmarks: string[] = [];
   const seenPlates = new Set<string>();
   const seenComparisons = new Set<string>();
   const seenSources = new Set<string>();
+  const seenStories = new Set<string>();
+  const seenLandmarks = new Set<string>();
 
   let totalValid = 0;
   let droppedCount = 0;
@@ -839,6 +1275,32 @@ export function decodeCollectionParam(
       seenSources.add(decodedId);
       sources.push(decodedId);
       totalValid += 1;
+    } else if (prefix === 'r') {
+      if (validation?.validStories && !validation.validStories.has(decodedId)) {
+        droppedCount += 1;
+        continue;
+      }
+      if (seenStories.has(decodedId)) continue;
+      if (totalValid >= maxItems) {
+        truncated = true;
+        continue;
+      }
+      seenStories.add(decodedId);
+      stories.push(decodedId);
+      totalValid += 1;
+    } else if (prefix === 'l') {
+      if (validation?.validLandmarks && !validation.validLandmarks.has(decodedId)) {
+        droppedCount += 1;
+        continue;
+      }
+      if (seenLandmarks.has(decodedId)) continue;
+      if (totalValid >= maxItems) {
+        truncated = true;
+        continue;
+      }
+      seenLandmarks.add(decodedId);
+      landmarks.push(decodedId);
+      totalValid += 1;
     } else {
       droppedCount += 1;
     }
@@ -849,6 +1311,8 @@ export function decodeCollectionParam(
       plates: Object.freeze(plates),
       comparisons: Object.freeze(comparisons),
       sources: Object.freeze(sources),
+      ...(stories.length > 0 ? { stories: Object.freeze(stories) } : {}),
+      ...(landmarks.length > 0 ? { landmarks: Object.freeze(landmarks) } : {}),
     }),
     totalValid,
     droppedCount,
@@ -911,9 +1375,13 @@ export function parseCollectionImportJson(
   const plates: string[] = [];
   const comparisons: string[] = [];
   const sources: string[] = [];
+  const stories: string[] = [];
+  const landmarks: string[] = [];
   const seenPlates = new Set<string>();
   const seenComparisons = new Set<string>();
   const seenSources = new Set<string>();
+  const seenStories = new Set<string>();
+  const seenLandmarks = new Set<string>();
   const extractedNotes: Record<string, string> = {};
   const extractedTags: Record<string, readonly string[]> = {};
   let skippedCount = 0;
@@ -988,10 +1456,25 @@ export function parseCollectionImportJson(
     seenSources,
     validation?.validSources ? (id) => validation.validSources?.has(id) ?? false : undefined
   );
+  consumeEntries(
+    obj.stories,
+    'story',
+    'id',
+    stories,
+    seenStories,
+    validation?.validStories ? (id) => validation.validStories?.has(id) ?? false : undefined
+  );
+  consumeEntries(
+    obj.landmarks,
+    'landmark',
+    'id',
+    landmarks,
+    seenLandmarks,
+    validation?.validLandmarks ? (id) => validation.validLandmarks?.has(id) ?? false : undefined
+  );
 
-  const validKeys = buildValidItemKeys(plates, comparisons, sources);
+  const validKeys = buildValidItemKeys(plates, comparisons, sources, stories, landmarks);
 
-  // Merge top-level notes/tags maps if present (plain SavedCollectionState backup format)
   const topNotes = sanitizeNotesMap(obj.notes, validKeys);
   const topTags = sanitizeTagsMap(obj.tags, validKeys);
   const finalNotes = sanitizeNotesMap({ ...(topNotes ?? {}), ...extractedNotes }, validKeys);
@@ -1003,14 +1486,15 @@ export function parseCollectionImportJson(
     MAX_COLLECTION_DESCRIPTION_LENGTH
   );
 
-  const validCount = plates.length + comparisons.length + sources.length;
+  const validCount =
+    plates.length + comparisons.length + sources.length + stories.length + landmarks.length;
   if (validCount === 0) {
     return {
       ok: false,
       error:
         skippedCount > 0
           ? `No valid archive items were found in this file (${skippedCount} unrecognized ${skippedCount === 1 ? 'entry' : 'entries'} skipped).`
-          : 'This file does not contain any saved plates, comparisons, or sources.',
+          : 'This file does not contain any saved archive items.',
       collection: EMPTY_COLLECTION,
       validCount: 0,
       skippedCount,
@@ -1023,6 +1507,8 @@ export function parseCollectionImportJson(
       plates: Object.freeze(plates),
       comparisons: Object.freeze(comparisons),
       sources: Object.freeze(sources),
+      stories: Object.freeze(stories),
+      landmarks: Object.freeze(landmarks),
       ...(title ? { title } : {}),
       ...(description ? { description } : {}),
       ...(finalNotes ? { notes: finalNotes } : {}),
@@ -1038,8 +1524,12 @@ function subscribeCollection(listener: () => void): () => void {
   if (typeof window !== 'undefined' && !storageListenerAttached) {
     storageListenerAttached = true;
     window.addEventListener('storage', (event) => {
-      if (event.key === null || event.key === SAVED_COLLECTION_STORAGE_KEY) {
-        cachedRawStorageString = undefined;
+      if (
+        event.key === null ||
+        event.key === SAVED_COLLECTION_STORAGE_KEY ||
+        event.key === SAVED_COLLECTIONS_STORAGE_KEY
+      ) {
+        cachedRawStorageSig = undefined;
         storageFallbackActive = false;
         notifyListeners();
       }
@@ -1052,6 +1542,10 @@ function subscribeCollection(listener: () => void): () => void {
 
 function getServerSnapshot(): SavedCollectionState {
   return EMPTY_COLLECTION;
+}
+
+function getServerStoreSnapshot(): MultiPackStore {
+  return DEFAULT_STORE;
 }
 
 function getServerFalse(): boolean {
@@ -1071,7 +1565,9 @@ export function useIsSavedItem(kind: SavedItemKind, id: string): boolean {
     readSavedCollection();
     if (kind === 'plate') return cachedPlateSet.has(id);
     if (kind === 'comparison') return cachedComparisonSet.has(id);
-    return cachedSourceSet.has(id);
+    if (kind === 'source') return cachedSourceSet.has(id);
+    if (kind === 'story') return cachedStorySet.has(id);
+    return cachedLandmarkSet.has(id);
   }, [kind, id]);
 
   return useSyncExternalStore(subscribeCollection, getSnapshot, getServerFalse);
@@ -1098,7 +1594,9 @@ export function useSavedKindSet(kind: SavedItemKind, enabled: boolean): Readonly
     readSavedCollection();
     if (kind === 'plate') return cachedPlateSet;
     if (kind === 'comparison') return cachedComparisonSet;
-    return cachedSourceSet;
+    if (kind === 'source') return cachedSourceSet;
+    if (kind === 'story') return cachedStorySet;
+    return cachedLandmarkSet;
   }, [kind, enabled]);
 
   return useSyncExternalStore(subscribe, getSnapshot, getEmptySet);
@@ -1113,13 +1611,16 @@ export function useSavedKindCount(kind: SavedItemKind): number {
     const state = readSavedCollection();
     if (kind === 'plate') return state.plates.length;
     if (kind === 'comparison') return state.comparisons.length;
-    return state.sources.length;
+    if (kind === 'source') return state.sources.length;
+    if (kind === 'story') return state.stories?.length ?? 0;
+    return state.landmarks?.length ?? 0;
   }, [kind]);
 
   return useSyncExternalStore(subscribeCollection, getSnapshot, getServerZero);
 }
 
 export function useSavedCollection() {
+  const store = useSyncExternalStore(subscribeCollection, readSavedStore, getServerStoreSnapshot);
   const collection = useSyncExternalStore(
     subscribeCollection,
     readSavedCollection,
@@ -1132,6 +1633,11 @@ export function useSavedCollection() {
     [collection.comparisons]
   );
   const sourceSet = useMemo(() => new Set<string>(collection.sources), [collection.sources]);
+  const storySet = useMemo(() => new Set<string>(collection.stories ?? []), [collection.stories]);
+  const landmarkSet = useMemo(
+    () => new Set<string>(collection.landmarks ?? []),
+    [collection.landmarks]
+  );
 
   const isPlateSaved = useCallback((file: string) => plateSet.has(file), [plateSet]);
   const isComparisonSaved = useCallback(
@@ -1139,12 +1645,24 @@ export function useSavedCollection() {
     [comparisonSet]
   );
   const isSourceSaved = useCallback((sourceId: string) => sourceSet.has(sourceId), [sourceSet]);
+  const isStorySaved = useCallback((storyId: string) => storySet.has(storyId), [storySet]);
+  const isLandmarkSaved = useCallback(
+    (landmarkId: string) => landmarkSet.has(landmarkId),
+    [landmarkSet]
+  );
 
   const togglePlate = useCallback((file: string) => toggleSavedPlate(file), []);
   const toggleComparison = useCallback((pairId: string) => toggleSavedComparison(pairId), []);
   const toggleSource = useCallback((sourceId: string) => toggleSavedSource(sourceId), []);
+  const toggleStory = useCallback((storyId: string) => toggleSavedStory(storyId), []);
+  const toggleLandmark = useCallback((landmarkId: string) => toggleSavedLandmark(landmarkId), []);
   const removeItem = useCallback(
     (kind: SavedItemKind, id: string) => removeSavedItem(kind, id),
+    []
+  );
+  const moveItem = useCallback(
+    (kind: SavedItemKind, id: string, direction: 'up' | 'down') =>
+      moveSavedItem(kind, id, direction),
     []
   );
   const clearAll = useCallback(() => clearSavedCollection(), []);
@@ -1170,28 +1688,56 @@ export function useSavedCollection() {
     (kind: SavedItemKind, id: string, tags: readonly string[]) => setSavedItemTags(kind, id, tags),
     []
   );
+  const createPack = useCallback((name?: string) => createResearchPack(name), []);
+  const switchPack = useCallback((packId: string) => switchResearchPack(packId), []);
+  const renamePack = useCallback(
+    (packId: string, name: string) => renameResearchPack(packId, name),
+    []
+  );
+  const duplicatePack = useCallback((packId: string) => duplicateResearchPack(packId), []);
+  const deletePack = useCallback((packId: string) => deleteResearchPack(packId), []);
+  const restorePack = useCallback((pack: SavedResearchPack) => restoreResearchPack(pack), []);
 
-  const totalCount =
-    collection.plates.length + collection.comparisons.length + collection.sources.length;
+  const totalCount = getSavedCollectionCount(collection);
+  const activePack =
+    store.packs.find((p) => p.id === store.activePackId) ??
+    store.packs[0] ??
+    DEFAULT_STORE.packs[0];
 
   return {
     collection,
+    packs: store.packs,
+    activePackId: store.activePackId,
+    activePack,
     plateSet,
     comparisonSet,
     sourceSet,
+    storySet,
+    landmarkSet,
     totalCount,
     isPlateSaved,
     isComparisonSaved,
     isSourceSaved,
+    isStorySaved,
+    isLandmarkSaved,
     togglePlate,
     toggleComparison,
     toggleSource,
+    toggleStory,
+    toggleLandmark,
     removeItem,
+    moveItem,
     clearAll,
     mergeCollection,
     replaceCollection,
     setMeta,
     setItemNote,
     setItemTags,
+    createPack,
+    switchPack,
+    renamePack,
+    duplicatePack,
+    deletePack,
+    restorePack,
   };
 }

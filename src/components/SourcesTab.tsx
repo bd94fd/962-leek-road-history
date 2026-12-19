@@ -5,9 +5,10 @@ import { SOURCES, type SourceRecord, type SourceTier } from '../data/sources';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import {
-  type CitationStyle,
+  CITATION_STYLES,
   copyTextToClipboard,
   formatSourceCitation,
+  useCitationStyle,
 } from '../utils/citationFormat';
 import {
   buildSourcesBibtex,
@@ -55,12 +56,6 @@ const TIER_META: Record<SourceTier, { label: string; badgeClassName: string }> =
     badgeClassName: 'bg-surface-muted text-ink-secondary border border-control-border',
   },
 };
-
-const CITATION_STYLES: readonly { id: CitationStyle; label: string; fullLabel: string }[] = [
-  { id: 'bho', label: 'BHO', fullLabel: 'British History Online' },
-  { id: 'chicago', label: 'Chicago', fullLabel: 'Chicago' },
-  { id: 'mla', label: 'MLA', fullLabel: 'MLA' },
-];
 
 type TierFilter = 'all' | SourceTier;
 
@@ -157,7 +152,7 @@ export default function SourcesTab({
   const [internalTierFilter, setInternalTierFilter] = useState<TierFilter>('all');
   const [internalRepositoryFilter, setInternalRepositoryFilter] = useState<string>('all');
   const [internalSavedOnly, setInternalSavedOnly] = useState(false);
-  const [citationStyle, setCitationStyle] = useState<CitationStyle>('bho');
+  const [citationStyle, setCitationStyle] = useCitationStyle();
   const [internalCurrentPage, setInternalCurrentPage] = useState(1);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [liveNotice, setLiveNotice] = useState('');

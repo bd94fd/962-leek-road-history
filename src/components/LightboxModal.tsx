@@ -29,16 +29,18 @@ import {
   useRef,
   useState,
 } from 'react';
+import { AERIAL_INDEX, AERIAL_INDEX_BY_FILE } from '../data/aerialIndex';
 import { findComparisonForFile } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE } from '../data/galleryData';
-import { LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
+import { LANDMARK_INDEX, LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
 import type { GalleryItem } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { detectAvifSupport, getCachedAvifSupport, markAvifSupported } from '../utils/avifSupport';
 import {
-  type CitationStyle,
+  CITATION_STYLES,
   copyTextToClipboard,
   formatGalleryCitation,
+  useCitationStyle,
 } from '../utils/citationFormat';
 import { LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
 import { buildHashState } from '../utils/hashState';
@@ -62,10 +64,16 @@ import {
   stepLightboxZoom,
 } from '../utils/lightboxViewport';
 import { DESKTOP_MODAL_RADIUS_CLASS, DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
-import { useSavedCollection } from '../utils/savedCollection';
+import { getSavedItemKey, useSavedCollection } from '../utils/savedCollection';
+import {
+  computeBearingDegrees,
+  computeDistanceMeters,
+  formatCardinalDirection,
+} from '../utils/walkingDistance';
 import ArchivalThumbnail from './ArchivalThumbnail';
 import { CopyActionButton } from './CopyActionButton';
 import { buildAvifSrcSet, buildWebpSrcSet, ResponsivePicture } from './ResponsivePicture';
+import { SavedItemAnnotations } from './SavedItemAnnotations';
 
 interface LightboxModalProps {
   item: GalleryItem | null;
@@ -80,11 +88,13 @@ interface LightboxModalProps {
 const LIGHTBOX_SIZES = '(min-width: 1024px) 960px, 92vw';
 const PAN_STEP_PX = 60;
 const SLOW_EFFECTIVE_TYPES = new Set(['slow-2g', '2g', '3g']);
-const CITATION_STYLES: readonly { id: CitationStyle; label: string }[] = [
-  { id: 'bho', label: 'BHO' },
-  { id: 'chicago', label: 'Chicago' },
-  { id: 'mla', label: 'MLA' },
-];
+
+function formatNearbyDistance(meters: number): string {
+  if (meters < 1000) {
+    return `${Math.max(10, Math.round(meters / 10) * 10)} m`;
+  }
+  return `${(meters / 1000).toFixed(1)} km`;
+}
 
 interface NetworkInformationLike {
   saveData?: boolean;
@@ -157,7 +167,7 @@ const LightboxModal = memo(function LightboxModal({
   const [failedFile, setFailedFile] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
   const [copiedLink, setCopiedLink] = useState(false);
-  const [citationStyle, setCitationStyle] = useState<CitationStyle>('bho');
+  const [citationStyle, setCitationStyle] = useCitationStyle();
   const [copiedCitation, setCopiedCitation] = useState(false);
   const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
   const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
@@ -401,9 +411,25 @@ const LightboxModal = memo(function LightboxModal({
     if (!item) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target;
+      const isEditingField =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        (target instanceof HTMLElement && target.isContentEditable);
+
       if (event.key === 'Escape') {
+        if (isEditingField && target instanceof HTMLElement) {
+          event.preventDefault();
+          target.blur();
+          return;
+        }
         event.preventDefault();
         onClose();
+        return;
+      }
+
+      if (isEditingField) {
         return;
       }
 
@@ -708,7 +734,7 @@ const LightboxModal = memo(function LightboxModal({
     }
   }, [item?.file]);
 
-  const { isPlateSaved, togglePlate } = useSavedCollection();
+  const { collection, isPlateSaved, togglePlate, setItemNote, setItemTags } = useSavedCollection();
   const landmarkIds = useMemo(
     () => (item ? (LANDMARKS_BY_GALLERY_FILE.get(item.file) ?? []) : []),
     [item]
@@ -741,6 +767,52 @@ const LightboxModal = memo(function LightboxModal({
     }
     return resolved.length >= 2 ? resolved : [];
   }, [landmarkIds]);
+
+  const nearbyPlates = useMemo(() => {
+    if (!item || siblingPlates.length >= 2) return [];
+    let origin: { lat: number; lon: number } | null = null;
+    if (landmarkIds.length > 0) {
+      const lm = LANDMARK_INDEX_BY_ID.get(landmarkIds[0]);
+      if (lm) origin = { lat: lm.lat, lon: lm.lon };
+    }
+    if (!origin) {
+      const aerial = AERIAL_INDEX_BY_FILE.get(item.file);
+      if (aerial) origin = { lat: aerial.lat, lon: aerial.lon };
+    }
+    if (!origin) return [];
+
+    const seen = new Set<string>([item.file]);
+    const candidates: {
+      item: GalleryItem;
+      meters: number;
+      distanceBadge: string;
+    }[] = [];
+
+    const consider = (file: string, lat: number, lon: number) => {
+      if (!file || seen.has(file)) return;
+      const galleryItem = GALLERY_BY_FILE.get(file);
+      if (!galleryItem) return;
+      seen.add(file);
+      const meters = computeDistanceMeters(origin.lat, origin.lon, lat, lon);
+      const bearing = computeBearingDegrees(origin.lat, origin.lon, lat, lon);
+      const cardinal = formatCardinalDirection(bearing);
+      candidates.push({
+        item: galleryItem,
+        meters,
+        distanceBadge: `${formatNearbyDistance(meters)} ${cardinal}`,
+      });
+    };
+
+    for (const lm of LANDMARK_INDEX) {
+      consider(lm.imageFile, lm.lat, lm.lon);
+    }
+    for (const aerial of AERIAL_INDEX) {
+      consider(aerial.imageFile, aerial.lat, aerial.lon);
+    }
+
+    candidates.sort((a, b) => a.meters - b.meters);
+    return candidates.slice(0, 6);
+  }, [item, landmarkIds, siblingPlates.length]);
 
   if (!item) return null;
 
@@ -1477,6 +1549,33 @@ const LightboxModal = memo(function LightboxModal({
               </span>
             </div>
 
+            {/* Inline Research Note & Tags (auto-saves plate to active pack when edited) */}
+            <div
+              data-testid="lightbox-inline-annotations"
+              className="pt-2 border-t border-white/15"
+            >
+              <SavedItemAnnotations
+                kind="plate"
+                id={item.file}
+                tone="dark"
+                note={collection.notes?.[getSavedItemKey('plate', item.file)] ?? ''}
+                tags={collection.tags?.[getSavedItemKey('plate', item.file)] ?? []}
+                itemLabel={item.caption}
+                onSaveNote={(nextNote) => {
+                  if (!isSaved && nextNote.trim()) {
+                    togglePlate(item.file);
+                  }
+                  setItemNote('plate', item.file, nextNote);
+                }}
+                onSaveTags={(nextTags) => {
+                  if (!isSaved && nextTags.length > 0) {
+                    togglePlate(item.file);
+                  }
+                  setItemTags('plate', item.file, nextTags);
+                }}
+              />
+            </div>
+
             {siblingPlates.length >= 2 && (
               <div
                 data-testid="lightbox-sibling-strip"
@@ -1530,6 +1629,54 @@ const LightboxModal = memo(function LightboxModal({
                       </li>
                     );
                   })}
+                </ul>
+              </div>
+            )}
+
+            {siblingPlates.length < 2 && nearbyPlates.length > 0 && (
+              <div
+                data-testid="lightbox-nearby-strip"
+                className="pt-2 border-t border-white/15 space-y-1.5"
+              >
+                <p className="text-xs font-mono-ref uppercase tracking-wider text-border-hairline">
+                  Nearby georeferenced plates ({nearbyPlates.length})
+                </p>
+                <ul
+                  aria-label="Nearby georeferenced plates"
+                  className="flex items-stretch gap-2 overflow-x-auto pb-1 list-none m-0 p-0"
+                >
+                  {nearbyPlates.map(({ item: nearby, distanceBadge }) => (
+                    <li key={nearby.file} className="shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => onNavigate?.(nearby)}
+                        className="flex items-center gap-2 p-1.5 min-h-[44px] w-52 rounded-lg border bg-white/5 border-white/15 text-paper-bg hover:bg-white/15 hover:border-white/35 text-left transition-colors cursor-pointer"
+                      >
+                        <ArchivalThumbnail
+                          file={nearby.file}
+                          alt={nearby.alt}
+                          variant={nearby.variant}
+                          sizes="48px"
+                          width={48}
+                          height={36}
+                          tone="dark"
+                          loading="lazy"
+                          className="w-12 h-9 rounded"
+                        />
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center justify-between gap-1 text-xs font-mono-ref text-[#F4D39E]">
+                            <span className="truncate">{nearby.date}</span>
+                            <span className="shrink-0 px-1.5 py-0.5 rounded bg-white/15 text-white text-xs">
+                              {distanceBadge}
+                            </span>
+                          </span>
+                          <span className="block text-xs leading-tight line-clamp-2">
+                            {nearby.caption}
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
                 </ul>
               </div>
             )}

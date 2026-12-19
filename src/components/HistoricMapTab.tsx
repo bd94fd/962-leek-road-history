@@ -58,7 +58,9 @@ import {
 } from '../utils/splitClip';
 import { getWalkingDistanceFromHome, getWalkingDistanceFromOrigin } from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
-import HistoricMapPrintSummary from './HistoricMapPrintSummary';
+import HistoricMapPrintSummary, {
+  type HistoricMapPrintSummaryProps,
+} from './HistoricMapPrintSummary';
 import { HistoricMapBanners } from './map/HistoricMapBanners';
 import { HistoricMapCanvas } from './map/HistoricMapCanvas';
 import { HistoricMapDirectories } from './map/HistoricMapDirectories';
@@ -107,6 +109,7 @@ interface HistoricMapTabProps extends TabFocusQueryProps {
   onJumpToTimelineEvent?: (eventId: string) => void;
   onOpenStory?: (story: EnrichedLocalStory, stories: readonly EnrichedLocalStory[]) => void;
   onPrintTrail?: (trailId: WalkthroughId) => void;
+  onPrintMap?: (snapshot: HistoricMapPrintSummaryProps) => void;
   isPreparingPrint?: boolean;
   autoStartTour?: boolean;
   isActive?: boolean;
@@ -129,6 +132,7 @@ function HistoricMapTab({
   onJumpToTimelineEvent,
   onOpenStory,
   onPrintTrail,
+  onPrintMap,
   isPreparingPrint = false,
   focusedItemId,
   focusRequestNonce = 0,
@@ -172,7 +176,7 @@ function HistoricMapTab({
     ? (LANDMARK_BY_ID.get(initialActiveTourStop.landmarkId) ?? MAP_LANDMARKS[0])
     : undefined;
 
-  const { savingTrailId, isTrailSaved, saveTrail } = useOfflineTrailStatus();
+  const { savingTrailId, isTrailSaved, hasTrailUpdate, saveTrail } = useOfflineTrailStatus();
   const boreholeMarkersByIdRef = useRef<Map<string, L.Marker>>(new Map());
   const statutoryHeritageMarkersByIdRef = useRef<Map<string, L.Marker>>(new Map());
   const pendingOverlayPopupIdRef = useRef<string | null>(null);
@@ -813,6 +817,19 @@ function HistoricMapTab({
     );
   }, [onSelectLandmarkId]);
 
+  const handleMapClick = useCallback((e: L.LeafletMouseEvent) => {
+    if (!e?.latlng) return;
+    if (measureModeRef.current !== 'off') {
+      setMeasurePoints((prev) => [...prev, [e.latlng.lat, e.latlng.lng]]);
+      return;
+    }
+    const nextPin = buildCoordinatePinFromLatLon(e.latlng.lat, e.latlng.lng);
+    setCoordinatePin(nextPin);
+    setCopiedPinLink(false);
+    osgbReadoutRef.current?.setCoords(nextPin.lat, nextPin.lon);
+    setLiveStatus(`Dropped inspection pin at ${nextPin.displayLabel}.`);
+  }, []);
+
   usePrimaryMapSetup({
     isActive,
     isPrinting,
@@ -825,8 +842,8 @@ function HistoricMapTab({
     hasExplicitInitialViewportRef,
     lastInternalLandmarkIdRef,
     osgbReadoutRef,
-    measureModeRef,
     isTrackingGpsRef: gps.isTrackingGpsRef,
+    onMapClick: handleMapClick,
     baseTileRef,
     historicTileRef,
     wmsLayersRef,
@@ -847,13 +864,10 @@ function HistoricMapTab({
     clusterByLandmarkIdRef,
     prevSelectedIdRef,
     coordinatePin,
-    setCoordinatePin,
-    setCopiedPinLink,
     setMapViewport,
     setMapZoom,
     setExpandedClusterId,
     setGpsFollowPaused: gps.setGpsFollowPaused,
-    setMeasurePoints,
     setLiveStatus,
     setTourActive,
     setShowAerialViews,
@@ -1007,6 +1021,7 @@ function HistoricMapTab({
     rightOverlaysGroupRef,
     isSyncingMapsRef,
     osgbReadoutRef,
+    onMapClick: handleMapClick,
     baseLayerId,
     baseAvifGate: layers.baseAvifGate,
     activePlateSheetIndex: layers.activePlateSheetIndex,
@@ -1148,22 +1163,30 @@ function HistoricMapTab({
     });
   }, []);
 
+  const currentPrintSnapshot: HistoricMapPrintSummaryProps = {
+    baseLayerId,
+    historicLayerId,
+    historicOpacity,
+    comparisonMode,
+    selectedTrailId,
+    activeTourId,
+    tourActive,
+    pinFilter,
+    keyword,
+    visibleLandmarks: filters.filteredLandmarks,
+    activePlateSheetIndex: layers.activePlateSheetIndex,
+    measureMode,
+    measurePoints,
+    coordinatePin,
+    activeWmsIds,
+    showBoreholes,
+    showStatutoryHeritage,
+    showAerialViews,
+    showTerraceOutline,
+  };
+
   if (isPrinting) {
-    return (
-      <HistoricMapPrintSummary
-        baseLayerId={baseLayerId}
-        historicLayerId={historicLayerId}
-        historicOpacity={historicOpacity}
-        comparisonMode={comparisonMode}
-        selectedTrailId={selectedTrailId}
-        activeTourId={activeTourId}
-        tourActive={tourActive}
-        pinFilter={pinFilter}
-        keyword={keyword}
-        visibleLandmarks={filters.filteredLandmarks}
-        activePlateSheetIndex={layers.activePlateSheetIndex}
-      />
-    );
+    return <HistoricMapPrintSummary {...currentPrintSnapshot} />;
   }
 
   const liveCenter = mapInstanceRef.current?.getCenter?.() ?? null;
@@ -1213,6 +1236,8 @@ function HistoricMapTab({
         copiedMapLink={copiedMapLink}
         copyMapLinkFailed={copyMapLinkFailed}
         onCopyMapLink={() => handleCopyMapLink()}
+        onPrintMap={onPrintMap ? () => onPrintMap(currentPrintSnapshot) : undefined}
+        isPreparingPrint={isPreparingPrint}
         showBoreholes={showBoreholes}
         setShowBoreholes={setShowBoreholes}
         showStatutoryHeritage={showStatutoryHeritage}
@@ -1418,6 +1443,7 @@ function HistoricMapTab({
           isOnline={isOnline}
           savingTrailId={savingTrailId}
           isTrailSaved={isTrailSaved}
+          hasTrailUpdate={hasTrailUpdate}
           saveTrail={saveTrail}
           isSpotted={isSpotted}
           toggleSpotted={toggleSpotted}

@@ -17,6 +17,18 @@ const SW_PRECACHE_TIMEOUT_MS = 60_000;
 interface StoredOfflineTrailRecord {
   savedAt: string;
   urls: string[];
+  tiers?: {
+    required: boolean;
+    gallery: boolean;
+    audio: boolean;
+  };
+}
+
+export type OfflineTrailState = 'unsaved' | 'current' | 'update-available';
+
+export interface VerifiedOfflineTrailsReport {
+  savedIds: OfflineWalkthroughId[];
+  states: Partial<Record<OfflineWalkthroughId, OfflineTrailState>>;
 }
 
 type StoredOfflineTrailMap = Partial<Record<OfflineWalkthroughId, StoredOfflineTrailRecord>>;
@@ -216,6 +228,8 @@ export interface SaveTrailOfflineResult {
   cachedCount: number;
   totalCount: number;
   viaServiceWorker: boolean;
+  partial?: boolean;
+  missingTiers?: ('gallery' | 'audio')[];
 }
 
 async function getActiveServiceWorker(): Promise<ServiceWorker | null> {
@@ -331,12 +345,60 @@ async function precacheDirectlyInCacheApi(urls: string[]): Promise<SaveTrailOffl
   };
 }
 
+async function filterUncachedUrls(urls: string[]): Promise<{
+  missing: string[];
+  alreadyCachedCount: number;
+}> {
+  if (typeof caches === 'undefined' || urls.length === 0) {
+    return { missing: urls, alreadyCachedCount: 0 };
+  }
+  try {
+    const cache = await caches.open(SAVED_TRAIL_CACHE_NAME);
+    const missing: string[] = [];
+    let alreadyCachedCount = 0;
+    for (const url of urls) {
+      const hit = await cache.match(url);
+      if (hit) {
+        alreadyCachedCount += 1;
+      } else {
+        missing.push(url);
+      }
+    }
+    return { missing, alreadyCachedCount };
+  } catch {
+    return { missing: urls, alreadyCachedCount: 0 };
+  }
+}
+
+async function precacheTierUrls(cacheKey: string, urls: string[]): Promise<SaveTrailOfflineResult> {
+  if (urls.length === 0) {
+    return { ok: true, cachedCount: 0, totalCount: 0, viaServiceWorker: false };
+  }
+  const { missing, alreadyCachedCount } = await filterUncachedUrls(urls);
+  if (missing.length === 0) {
+    return {
+      ok: true,
+      cachedCount: alreadyCachedCount,
+      totalCount: urls.length,
+      viaServiceWorker: false,
+    };
+  }
+  const swResult = await precacheViaServiceWorker(cacheKey, missing);
+  const directResult = swResult ?? (await precacheDirectlyInCacheApi(missing));
+  return {
+    ok: directResult.ok,
+    cachedCount: alreadyCachedCount + directResult.cachedCount,
+    totalCount: urls.length,
+    viaServiceWorker: directResult.viaServiceWorker,
+  };
+}
+
 /**
  * Saves any walking trail or guided tour for offline use in three tiers:
  * Tier 1 (required): scoped local map plates for the walkthrough's base/historic layers,
  *   stop hero images, and tour stop photos.
  * Tier 2 (gallery, best-effort): mobile-sized story `galleryImageFiles` with bounded concurrency.
- * Tier 3 (audio, best-effort): active-voice neural MP3 narration tracks for every stop.
+ * Tier 3 (audio, best-effort): active-voice and alternate-voice neural MP3 narration tracks.
  */
 export async function saveTrailForOffline(
   walkthroughId: OfflineWalkthroughId
@@ -348,8 +410,7 @@ export async function saveTrailForOffline(
     return { ok: false, cachedCount: 0, totalCount: 0, viaServiceWorker: false };
   }
 
-  const tier1Sw = await precacheViaServiceWorker(walkthroughId, requiredUrls);
-  const tier1Result = tier1Sw ?? (await precacheDirectlyInCacheApi(requiredUrls));
+  const tier1Result = await precacheTierUrls(walkthroughId, requiredUrls);
 
   if (!tier1Result.ok) {
     return {
@@ -360,29 +421,32 @@ export async function saveTrailForOffline(
     };
   }
 
-  let tier2Result: SaveTrailOfflineResult = {
-    ok: true,
-    cachedCount: 0,
-    totalCount: 0,
-    viaServiceWorker: tier1Result.viaServiceWorker,
-  };
+  const tier2Result =
+    galleryUrls.length > 0
+      ? await precacheTierUrls(`${walkthroughId}:gallery`, galleryUrls)
+      : {
+          ok: true,
+          cachedCount: 0,
+          totalCount: 0,
+          viaServiceWorker: tier1Result.viaServiceWorker,
+        };
 
-  if (galleryUrls.length > 0) {
-    const tier2Sw = await precacheViaServiceWorker(`${walkthroughId}:gallery`, galleryUrls);
-    tier2Result = tier2Sw ?? (await precacheDirectlyInCacheApi(galleryUrls));
-  }
+  const audioResult =
+    audioUrls.length > 0
+      ? await precacheTierUrls(`${walkthroughId}:audio`, audioUrls)
+      : {
+          ok: true,
+          cachedCount: 0,
+          totalCount: 0,
+          viaServiceWorker: tier1Result.viaServiceWorker,
+        };
 
-  let audioResult: SaveTrailOfflineResult = {
-    ok: true,
-    cachedCount: 0,
-    totalCount: 0,
-    viaServiceWorker: tier1Result.viaServiceWorker,
-  };
-
-  if (audioUrls.length > 0) {
-    const audioSw = await precacheViaServiceWorker(`${walkthroughId}:audio`, audioUrls);
-    audioResult = audioSw ?? (await precacheDirectlyInCacheApi(audioUrls));
-  }
+  const galleryComplete = galleryUrls.length === 0 || tier2Result.ok;
+  const audioComplete = audioUrls.length === 0 || audioResult.ok;
+  const missingTiers: ('gallery' | 'audio')[] = [];
+  if (!galleryComplete) missingTiers.push('gallery');
+  if (!audioComplete) missingTiers.push('audio');
+  const partial = missingTiers.length > 0;
 
   // Record each best-effort tier only when it fully succeeded; keep Tier 1 intact on quota errors
   const storedUrls = [
@@ -391,7 +455,15 @@ export async function saveTrailForOffline(
     ...(audioResult.ok ? audioUrls : []),
   ];
   const stored = readStoredOfflineTrails();
-  stored[walkthroughId] = { savedAt: new Date().toISOString(), urls: storedUrls };
+  stored[walkthroughId] = {
+    savedAt: new Date().toISOString(),
+    urls: storedUrls,
+    tiers: {
+      required: true,
+      gallery: galleryComplete,
+      audio: audioComplete,
+    },
+  };
   writeStoredOfflineTrails(stored);
 
   return {
@@ -400,6 +472,8 @@ export async function saveTrailForOffline(
     totalCount,
     viaServiceWorker:
       tier1Result.viaServiceWorker && tier2Result.viaServiceWorker && audioResult.viaServiceWorker,
+    partial,
+    ...(partial ? { missingTiers } : {}),
   };
 }
 
@@ -437,30 +511,45 @@ async function verifyTrailCodeChunksViaServiceWorker(): Promise<boolean | null> 
   });
 }
 
+async function areAllUrlsCached(cache: Cache, urls: readonly string[]): Promise<boolean> {
+  for (const url of urls) {
+    const hit = await cache.match(url);
+    if (!hit) {
+      return false;
+    }
+  }
+  return true;
+}
+
 /**
- * Verifies stored offline walkthrough records against the Cache API and active service worker,
- * requiring every recorded asset URL to exist in SAVED_TRAIL_CACHE and every required trail
- * code chunk to exist in APP_CACHE.
- * Prunes incomplete records from localStorage and returns [] if Cache API is unavailable or throws.
+ * Verifies stored offline walkthrough records against the live asset manifest,
+ * the Cache API (`SAVED_TRAIL_CACHE_NAME`), and active service worker code chunks.
+ *
+ * - `'current'`: every live required, gallery, and audio asset is present in cache.
+ * - `'update-available'`: previously saved required assets remain usable offline,
+ *   but newer manifest assets (such as newly added audio tracks or plates) or
+ *   previously skipped optional tiers are not yet cached.
+ * - Pruned: required cached assets are missing from the cache.
  */
-export async function verifyStoredOfflineTrails(): Promise<OfflineWalkthroughId[]> {
+async function computeVerifiedOfflineTrailsReport(): Promise<VerifiedOfflineTrailsReport> {
   const stored = readStoredOfflineTrails();
   const entries = Object.entries(stored) as [OfflineWalkthroughId, StoredOfflineTrailRecord][];
-  if (entries.length === 0) return [];
+  if (entries.length === 0) return { savedIds: [], states: {} };
 
   if (typeof caches === 'undefined') {
-    return [];
+    return { savedIds: [], states: {} };
   }
 
   try {
     const codeChunksOk = await verifyTrailCodeChunksViaServiceWorker();
     if (codeChunksOk === false) {
       writeStoredOfflineTrails({});
-      return [];
+      return { savedIds: [], states: {} };
     }
 
     const cache = await caches.open(SAVED_TRAIL_CACHE_NAME);
-    const verified: OfflineWalkthroughId[] = [];
+    const savedIds: OfflineWalkthroughId[] = [];
+    const states: Partial<Record<OfflineWalkthroughId, OfflineTrailState>> = {};
     const prunedRecords: StoredOfflineTrailMap = {};
     let changed = false;
 
@@ -469,26 +558,51 @@ export async function verifyStoredOfflineTrails(): Promise<OfflineWalkthroughId[
         changed = true;
         continue;
       }
-      let allPresent = true;
-      for (const url of record.urls) {
-        const hit = await cache.match(url);
-        if (!hit) {
-          allPresent = false;
-          break;
-        }
-      }
-      if (allPresent) {
-        verified.push(id);
-        prunedRecords[id] = record;
-      } else {
+
+      const storedUrlsPresent = await areAllUrlsCached(cache, record.urls);
+      if (!storedUrlsPresent) {
         changed = true;
+        continue;
       }
+
+      const liveAssets = await collectTieredTrailOfflineAssetUrls(id);
+      const liveAllUrls = [
+        ...liveAssets.requiredUrls,
+        ...liveAssets.galleryUrls,
+        ...liveAssets.audioUrls,
+      ];
+      const allLivePresent =
+        liveAllUrls.length > 0 ? await areAllUrlsCached(cache, liveAllUrls) : storedUrlsPresent;
+      const recordedIncomplete =
+        record.tiers !== undefined && (!record.tiers.gallery || !record.tiers.audio);
+
+      const state: OfflineTrailState =
+        allLivePresent && !recordedIncomplete ? 'current' : 'update-available';
+
+      savedIds.push(id);
+      states[id] = state;
+      prunedRecords[id] = record;
     }
+
     if (changed) {
       writeStoredOfflineTrails(prunedRecords);
     }
-    return verified;
+    return { savedIds, states };
   } catch {
-    return [];
+    return { savedIds: [], states: {} };
   }
+}
+
+/**
+ * Verifies stored offline walkthrough records against the Cache API, active service worker,
+ * and current live manifest, returning all walkthrough IDs that remain usable offline
+ * (both current and update-available). Optionally delivers the detailed per-trail state report.
+ * Prunes broken records from localStorage and returns [] if Cache API is unavailable or throws.
+ */
+export async function verifyStoredOfflineTrails(
+  onDetailedReport?: (report: VerifiedOfflineTrailsReport) => void
+): Promise<OfflineWalkthroughId[]> {
+  const report = await computeVerifiedOfflineTrailsReport();
+  onDetailedReport?.(report);
+  return report.savedIds;
 }

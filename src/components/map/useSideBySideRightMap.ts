@@ -47,6 +47,7 @@ export interface UseSideBySideRightMapOptions {
   rightOverlaysGroupRef: RefObject<L.LayerGroup | null>;
   isSyncingMapsRef: RefObject<boolean>;
   osgbReadoutRef: RefObject<LiveOsgbReadoutHandle | null>;
+  onMapClick: (e: L.LeafletMouseEvent) => void;
   baseLayerId: MapComparisonLayerId;
   baseAvifGate: string;
   activePlateSheetIndex: number;
@@ -96,6 +97,7 @@ export function useSideBySideRightMap({
   rightOverlaysGroupRef,
   isSyncingMapsRef,
   osgbReadoutRef,
+  onMapClick,
   baseLayerId,
   baseAvifGate,
   activePlateSheetIndex,
@@ -153,7 +155,9 @@ export function useSideBySideRightMap({
     const rightMap = L.map(rightContainer, {
       center: initialCenter,
       zoom: initialZoom,
-      scrollWheelZoom: false,
+      minZoom: 13,
+      maxZoom: 20,
+      scrollWheelZoom: true,
       zoomControl: false,
       attributionControl: true,
     });
@@ -250,6 +254,7 @@ export function useSideBySideRightMap({
     rightMap.on('zoom', syncRightToLeft);
     rightMap.on('mousemove', handleRightMouseMove);
     rightMap.on('mouseout', handleRightMouseOut);
+    rightMap.on('click', onMapClick);
 
     const handleResize = () => {
       leftMap.invalidateSize?.();
@@ -268,6 +273,7 @@ export function useSideBySideRightMap({
       rightMap.off?.('zoom', syncRightToLeft);
       rightMap.off?.('mousemove', handleRightMouseMove);
       rightMap.off?.('mouseout', handleRightMouseOut);
+      rightMap.off?.('click', onMapClick);
       leftCrosshair.hide();
       rightCrosshair.hide();
       rightBaseTileRef.current = null;
@@ -293,6 +299,7 @@ export function useSideBySideRightMap({
     rightOverlaysGroupRef,
     isSyncingMapsRef,
     osgbReadoutRef,
+    onMapClick,
     setRightMapReady,
   ]);
 

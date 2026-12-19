@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import {
+  formatAudioTime,
   getSpeechRateMeta,
   useAudioTourActions,
   useAudioTourPlayback,
@@ -32,6 +33,73 @@ export interface AudioTourMiniPlayerProps {
     stepNumber: number,
     landmarkId?: string
   ) => void;
+}
+
+function MiniPlayerTimelineScrubber() {
+  const {
+    currentSegmentIndex,
+    totalSegments,
+    currentTimeSec = 0,
+    durationSec = 0,
+  } = useAudioTourProgress();
+  const { seekToTime, seekToSegment } = useAudioTourActions();
+  const { playbackBackend = 'neural' } = useAudioTourPlayback();
+
+  const isNeuralTimed = playbackBackend === 'neural' && durationSec > 0;
+  if (!isNeuralTimed && totalSegments <= 1) return null;
+
+  if (isNeuralTimed) {
+    const maxSec = Math.max(1, Math.ceil(durationSec));
+    const currentVal = Math.max(0, Math.min(Math.round(currentTimeSec), maxSec));
+    return (
+      <div className="flex items-center gap-2 pt-0.5">
+        <span
+          data-testid="mini-player-elapsed"
+          className="text-xs font-mono-ref text-white/75 tabular-nums w-10 text-right shrink-0"
+        >
+          {formatAudioTime(currentTimeSec)}
+        </span>
+        <input
+          type="range"
+          data-testid="mini-player-scrubber"
+          aria-label="Audio playback timeline"
+          aria-valuetext={`${formatAudioTime(currentTimeSec)} of ${formatAudioTime(durationSec)}`}
+          min={0}
+          max={maxSec}
+          step={1}
+          value={currentVal}
+          onChange={(e) => seekToTime?.(Number(e.target.value))}
+          className="flex-1 h-2 accent-potteries-brick cursor-pointer"
+        />
+        <span
+          data-testid="mini-player-duration"
+          className="text-xs font-mono-ref text-white/75 tabular-nums w-10 shrink-0"
+        >
+          {formatAudioTime(durationSec)}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex items-center gap-2 pt-0.5">
+      <span className="text-xs font-mono-ref text-white/75 tabular-nums shrink-0">
+        {currentSegmentIndex + 1}/{totalSegments}
+      </span>
+      <input
+        type="range"
+        data-testid="mini-player-scrubber"
+        aria-label="Audio playback timeline"
+        aria-valuetext={`Segment ${currentSegmentIndex + 1} of ${totalSegments}`}
+        min={0}
+        max={totalSegments - 1}
+        step={1}
+        value={Math.min(currentSegmentIndex, totalSegments - 1)}
+        onChange={(e) => seekToSegment?.(Number(e.target.value))}
+        className="flex-1 h-2 accent-potteries-brick cursor-pointer"
+      />
+    </div>
+  );
 }
 
 function MiniPlayerSegmentStatus() {
@@ -348,6 +416,9 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
                 </button>
               </div>
             </div>
+
+            {/* Scrubbable Audio Timeline */}
+            <MiniPlayerTimelineScrubber />
 
             {/* Row 2: Transport controls, segment steppers, speed, auto-advance, transcript, and Open Story/Stop */}
             <div className="flex items-center justify-between gap-1 flex-wrap">

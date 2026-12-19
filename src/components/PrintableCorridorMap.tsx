@@ -9,12 +9,22 @@ export interface PrintableMapPin {
   lat: number;
   lon: number;
   highlighted?: boolean;
+  color?: string;
+}
+
+export interface PrintableMapCoord {
+  lat: number;
+  lon: number;
 }
 
 export interface PrintableCorridorMapProps {
   plateKey?: LocalMapPlate['layerId'];
   sheetIndex?: number;
   pins: readonly PrintableMapPin[];
+  extraPins?: readonly PrintableMapPin[];
+  measurePoints?: readonly PrintableMapCoord[];
+  measureMode?: 'off' | 'distance' | 'area';
+  coordinatePin?: (PrintableMapCoord & { displayLabel?: string }) | null;
   showRoute?: boolean;
   routeColor?: string;
   routeDashed?: boolean;
@@ -122,10 +132,81 @@ function groupCoincidentPins(
   return { orderedPoints, groupedPins: groups };
 }
 
+function computeAdaptiveFrameBounds(
+  plateBounds: readonly [readonly [number, number], readonly [number, number]],
+  coords: readonly PrintableMapCoord[]
+): {
+  frameBounds: [[number, number], [number, number]];
+  expanded: boolean;
+} {
+  if (coords.length === 0) {
+    return {
+      frameBounds: [
+        [plateBounds[0][0], plateBounds[0][1]],
+        [plateBounds[1][0], plateBounds[1][1]],
+      ],
+      expanded: false,
+    };
+  }
+
+  const anyClamped = coords.some((c) => projectLatLonToSvg(c.lat, c.lon, plateBounds).clamped);
+  if (!anyClamped) {
+    return {
+      frameBounds: [
+        [plateBounds[0][0], plateBounds[0][1]],
+        [plateBounds[1][0], plateBounds[1][1]],
+      ],
+      expanded: false,
+    };
+  }
+
+  let south = plateBounds[0][0];
+  let west = plateBounds[0][1];
+  let north = plateBounds[1][0];
+  let east = plateBounds[1][1];
+
+  for (const pt of coords) {
+    if (pt.lat < south) south = pt.lat;
+    if (pt.lat > north) north = pt.lat;
+    if (pt.lon < west) west = pt.lon;
+    if (pt.lon > east) east = pt.lon;
+  }
+
+  const latPad = Math.max(0.0012, (north - south) * 0.14);
+  const lonPad = Math.max(0.0018, (east - west) * 0.14);
+  return {
+    frameBounds: [
+      [south - latPad, west - lonPad],
+      [north + latPad, east + lonPad],
+    ],
+    expanded: true,
+  };
+}
+
+function projectBoundsRect(
+  inner: readonly [readonly [number, number], readonly [number, number]],
+  outer: readonly [readonly [number, number], readonly [number, number]]
+): { x: number; y: number; width: number; height: number } {
+  const [[oSouth, oWest], [oNorth, oEast]] = outer;
+  const [[iSouth, iWest], [iNorth, iEast]] = inner;
+  const lonSpan = oEast - oWest || 1;
+  const latSpan = oNorth - oSouth || 1;
+  return {
+    x: ((iWest - oWest) / lonSpan) * SVG_WIDTH,
+    y: ((oNorth - iNorth) / latSpan) * SVG_HEIGHT,
+    width: ((iEast - iWest) / lonSpan) * SVG_WIDTH,
+    height: ((iNorth - iSouth) / latSpan) * SVG_HEIGHT,
+  };
+}
+
 export function PrintableCorridorMap({
   plateKey = 'osm',
   sheetIndex = 0,
   pins,
+  extraPins = [],
+  measurePoints = [],
+  measureMode = 'off',
+  coordinatePin = null,
   showRoute = false,
   routeColor = ARCHIVAL_PALETTE.potteriesBrick,
   routeDashed = false,
@@ -142,6 +223,18 @@ export function PrintableCorridorMap({
   const activeExclusiveSheet = isExclusiveSheets ? plate.sheets?.[clampedSheetIdx] : undefined;
   const effectiveBounds = activeExclusiveSheet ? activeExclusiveSheet.bounds : plate.bounds;
 
+  const allCoords: PrintableMapCoord[] = [
+    ...pins,
+    ...extraPins,
+    ...measurePoints,
+    ...(coordinatePin ? [coordinatePin] : []),
+  ];
+  const { frameBounds, expanded: isExpandedFrame } = computeAdaptiveFrameBounds(
+    effectiveBounds,
+    allCoords
+  );
+  const plateRect = projectBoundsRect(effectiveBounds, frameBounds);
+
   const sheetImages: {
     key: string;
     href: string;
@@ -155,55 +248,50 @@ export function PrintableCorridorMap({
         {
           key: activeExclusiveSheet.imageFile,
           href: resolveOfflinePlateUrl(activeExclusiveSheet.imageFile),
-          x: 0,
-          y: 0,
-          width: SVG_WIDTH,
-          height: SVG_HEIGHT,
+          ...plateRect,
         },
       ];
     }
     if (hasSheets && plate.sheets) {
-      const [[south, west], [north, east]] = effectiveBounds;
-      const lonSpan = east - west || 1;
-      const latSpan = north - south || 1;
-      return plate.sheets.map((sheet, idx) => {
-        const [[sSouth, sWest], [sNorth, sEast]] = sheet.bounds;
-        const x = ((sWest - west) / lonSpan) * SVG_WIDTH;
-        const y = ((north - sNorth) / latSpan) * SVG_HEIGHT;
-        const width = ((sEast - sWest) / lonSpan) * SVG_WIDTH;
-        const height = ((sNorth - sSouth) / latSpan) * SVG_HEIGHT;
-        return {
-          key: `${sheet.imageFile}-${idx}`,
-          href: resolveOfflinePlateUrl(sheet.imageFile),
-          x,
-          y,
-          width,
-          height,
-        };
-      });
+      return plate.sheets.map((sheet, idx) => ({
+        key: `${sheet.imageFile}-${idx}`,
+        href: resolveOfflinePlateUrl(sheet.imageFile),
+        ...projectBoundsRect(sheet.bounds, frameBounds),
+      }));
     }
     return [
       {
         key: plate.imageFile,
         href: resolveOfflinePlateUrl(plate.imageFile),
-        x: 0,
-        y: 0,
-        width: SVG_WIDTH,
-        height: SVG_HEIGHT,
+        ...plateRect,
       },
     ];
   })();
 
-  const { orderedPoints, groupedPins } = groupCoincidentPins(pins, effectiveBounds);
+  const { orderedPoints, groupedPins } = groupCoincidentPins(pins, frameBounds);
+  const projectedExtraPins = extraPins.map((ep) => ({
+    pin: ep,
+    pt: projectLatLonToSvg(ep.lat, ep.lon, frameBounds),
+  }));
+  const projectedMeasurePoints = measurePoints.map((mp) =>
+    projectLatLonToSvg(mp.lat, mp.lon, frameBounds)
+  );
+  const projectedCoordPin = coordinatePin
+    ? projectLatLonToSvg(coordinatePin.lat, coordinatePin.lon, frameBounds)
+    : null;
   const hasClampedPins = groupedPins.some((g) => g.clamped);
-  const scaleBar = computeScaleBar(effectiveBounds);
+  const scaleBar = computeScaleBar(frameBounds);
   const polylinePoints = orderedPoints
+    .map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`)
+    .join(' ');
+  const measurePolylinePoints = projectedMeasurePoints
     .map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`)
     .join(' ');
 
   return (
     <figure
       data-testid="printable-corridor-map"
+      data-expanded-bounds={isExpandedFrame ? 'true' : 'false'}
       className="printable-corridor-map rounded-xl border border-border-hairline bg-paper-bg p-3 space-y-2"
     >
       <div className="relative overflow-hidden rounded-lg border border-border-hairline bg-white">
@@ -213,6 +301,16 @@ export function PrintableCorridorMap({
           aria-label={`${title} (${pins.length} plotted ${pins.length === 1 ? 'pin' : 'pins'})`}
           className="block w-full h-auto"
         >
+          {isExpandedFrame && (
+            <rect
+              x={0}
+              y={0}
+              width={SVG_WIDTH}
+              height={SVG_HEIGHT}
+              fill={ARCHIVAL_PALETTE.paperBg}
+            />
+          )}
+
           {sheetImages.map((img) => (
             <image
               key={img.key}
@@ -224,6 +322,20 @@ export function PrintableCorridorMap({
               preserveAspectRatio="none"
             />
           ))}
+
+          {isExpandedFrame && (
+            <rect
+              x={plateRect.x}
+              y={plateRect.y}
+              width={plateRect.width}
+              height={plateRect.height}
+              fill="none"
+              stroke={ARCHIVAL_PALETTE.inkSecondary}
+              strokeOpacity={0.45}
+              strokeWidth={1.25}
+              strokeDasharray="6 4"
+            />
+          )}
 
           {/* Subtle warm border frame */}
           <rect
@@ -259,6 +371,106 @@ export function PrintableCorridorMap({
                 strokeDasharray={routeDashed ? '10 7' : undefined}
               />
             </>
+          )}
+
+          {/* Optional measurement polyline / polygon */}
+          {measureMode !== 'off' && projectedMeasurePoints.length >= 2 && (
+            <g data-testid="printable-map-measurement">
+              {measureMode === 'area' && projectedMeasurePoints.length >= 3 ? (
+                <polygon
+                  points={measurePolylinePoints}
+                  fill={ARCHIVAL_PALETTE.potteriesBrick}
+                  fillOpacity={0.2}
+                  stroke={ARCHIVAL_PALETTE.potteriesBrick}
+                  strokeWidth={3}
+                  strokeDasharray="6 4"
+                />
+              ) : (
+                <polyline
+                  points={measurePolylinePoints}
+                  fill="none"
+                  stroke={ARCHIVAL_PALETTE.potteriesBrick}
+                  strokeWidth={3}
+                  strokeDasharray="6 4"
+                />
+              )}
+              {projectedMeasurePoints.map((pt) => (
+                <circle
+                  key={`measure-pt-${pt.x.toFixed(1)}-${pt.y.toFixed(1)}`}
+                  cx={pt.x}
+                  cy={pt.y}
+                  r={5}
+                  fill={ARCHIVAL_PALETTE.potteriesBrick}
+                  stroke={ARCHIVAL_PALETTE.cardSurface}
+                  strokeWidth={2}
+                />
+              ))}
+            </g>
+          )}
+
+          {/* Optional extra GIS overlay pins (boreholes, statutory heritage, aerials) */}
+          {projectedExtraPins.map(({ pin, pt }) => (
+            <g
+              key={pin.id}
+              transform={`translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`}
+              data-testid={`printable-extra-pin-${pin.id}`}
+            >
+              <title>{pin.label}</title>
+              <rect
+                x={-8}
+                y={-8}
+                width={16}
+                height={16}
+                rx={4}
+                fill={pin.color ?? ARCHIVAL_PALETTE.blueBrick}
+                stroke={ARCHIVAL_PALETTE.cardSurface}
+                strokeWidth={1.75}
+              />
+              <text
+                x={0}
+                y={3.5}
+                textAnchor="middle"
+                fill={ARCHIVAL_PALETTE.cardSurface}
+                fontSize={9}
+                fontWeight={700}
+                fontFamily="ui-monospace, monospace"
+              >
+                {pin.badge}
+              </text>
+            </g>
+          ))}
+
+          {/* Optional coordinate inspection pin */}
+          {projectedCoordPin && coordinatePin && (
+            <g
+              data-testid="printable-map-coordinate-pin"
+              transform={`translate(${projectedCoordPin.x.toFixed(1)}, ${projectedCoordPin.y.toFixed(1)})`}
+            >
+              <title>{coordinatePin.displayLabel ?? 'Inspection pin'}</title>
+              <circle
+                r={10}
+                fill={ARCHIVAL_PALETTE.cardSurface}
+                fillOpacity={0.9}
+                stroke={ARCHIVAL_PALETTE.potteriesBrick}
+                strokeWidth={2.5}
+              />
+              <line
+                x1={-13}
+                y1={0}
+                x2={13}
+                y2={0}
+                stroke={ARCHIVAL_PALETTE.potteriesBrick}
+                strokeWidth={1.75}
+              />
+              <line
+                x1={0}
+                y1={-13}
+                x2={0}
+                y2={13}
+                stroke={ARCHIVAL_PALETTE.potteriesBrick}
+                strokeWidth={1.75}
+              />
+            </g>
           )}
 
           {/* Plotted stop/landmark pins */}

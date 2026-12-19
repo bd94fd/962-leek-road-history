@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import type { OfflineWalkthroughId } from './offlineTrails';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { OfflineTrailState, OfflineWalkthroughId } from './offlineTrails';
 
 const OFFLINE_TRAILS_STORAGE_KEY = 'bucknall-archive:offline-trails:v1';
 
@@ -24,6 +24,15 @@ export function useOfflineTrailStatus() {
   const [savedTrailIds, setSavedTrailIds] = useState<OfflineWalkthroughId[]>(() =>
     readStoredOfflineTrailIds()
   );
+  const [trailStates, setTrailStates] = useState<
+    Partial<Record<OfflineWalkthroughId, OfflineTrailState>>
+  >(() => {
+    const initial: Partial<Record<OfflineWalkthroughId, OfflineTrailState>> = {};
+    for (const id of readStoredOfflineTrailIds()) {
+      initial[id] = 'current';
+    }
+    return initial;
+  });
   const [savingTrailId, setSavingTrailId] = useState<OfflineWalkthroughId | null>(null);
   const [offlineError, setOfflineError] = useState<string | null>(null);
 
@@ -32,12 +41,14 @@ export function useOfflineTrailStatus() {
     if (storedIds.length === 0) return undefined;
     let active = true;
     void import('./offlineTrails')
-      .then(({ verifyStoredOfflineTrails }) => verifyStoredOfflineTrails())
-      .then((verified) => {
-        if (active) {
-          setSavedTrailIds(verified);
-        }
-      })
+      .then(({ verifyStoredOfflineTrails }) =>
+        verifyStoredOfflineTrails((report) => {
+          if (active) {
+            setSavedTrailIds(report.savedIds);
+            setTrailStates(report.states);
+          }
+        })
+      )
       .catch(() => {
         // Keep stored IDs if offline verification module fails to load
       });
@@ -56,6 +67,10 @@ export function useOfflineTrailStatus() {
         setSavedTrailIds((prev) =>
           prev.includes(walkthroughId) ? prev : [...prev, walkthroughId]
         );
+        setTrailStates((prev) => ({
+          ...prev,
+          [walkthroughId]: result.partial ? 'update-available' : 'current',
+        }));
       } else {
         setOfflineError(
           'Could not cache every offline trail file right now. Try again when on Wi-Fi.'
@@ -75,12 +90,33 @@ export function useOfflineTrailStatus() {
     [savedTrailIds]
   );
 
+  const getTrailState = useCallback(
+    (walkthroughId: OfflineWalkthroughId): OfflineTrailState => {
+      if (!savedTrailIds.includes(walkthroughId)) return 'unsaved';
+      return trailStates[walkthroughId] ?? 'current';
+    },
+    [savedTrailIds, trailStates]
+  );
+
+  const hasTrailUpdate = useCallback(
+    (walkthroughId: OfflineWalkthroughId) => getTrailState(walkthroughId) === 'update-available',
+    [getTrailState]
+  );
+
+  const updateAvailableCount = useMemo(
+    () => savedTrailIds.filter((id) => trailStates[id] === 'update-available').length,
+    [savedTrailIds, trailStates]
+  );
+
   return {
     savedTrailCount: savedTrailIds.length,
+    updateAvailableCount,
     savingTrailId,
     offlineError,
     saveTrail,
     isTrailSaved,
+    getTrailState,
+    hasTrailUpdate,
   };
 }
 
