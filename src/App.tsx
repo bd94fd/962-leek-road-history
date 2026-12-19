@@ -24,6 +24,8 @@ import {
   buildHashState,
   getHouseSubTab,
   getPrimaryNavId,
+  type HashChecklistCategory,
+  type HashChecklistLocality,
   type HashChecklistQueue,
   type HashChecklistStatus,
   type HashDiagnostic,
@@ -215,6 +217,8 @@ export interface CanonicalUrlState {
   checklistQueue: HashChecklistQueue;
   checklistParish: string | null;
   checklistRepo: string | null;
+  checklistLocality: HashChecklistLocality | null;
+  checklistCategory: HashChecklistCategory | null;
   residentEra: HashResidentEra;
   priceSort: HashPriceSort;
   priceDir: HashSortDir;
@@ -254,6 +258,8 @@ function normalizeUrlState(parsed: ArchiveUrlState): CanonicalUrlState {
     checklistQueue: parsed.checklistQueue ?? 'all',
     checklistParish: parsed.checklistParish ?? null,
     checklistRepo: parsed.checklistRepo ?? null,
+    checklistLocality: parsed.checklistLocality ?? null,
+    checklistCategory: parsed.checklistCategory ?? null,
     residentEra: parsed.residentEra ?? 'all',
     priceSort: parsed.priceSort ?? 'house',
     priceDir: parsed.priceDir ?? 'asc',
@@ -1460,9 +1466,11 @@ export default function App() {
       const checklistQueue: HashChecklistQueue =
         providerId === 'excluded-homonyms'
           ? 'homonyms'
-          : providerId === 'unverified-leads'
-            ? 'leads'
-            : 'all';
+          : providerId === 'secondary-leads'
+            ? 'secondary'
+            : providerId === 'unverified-leads'
+              ? 'leads-and-followups'
+              : 'all';
       setHasNavigatedTab(true);
       setFocusRequestNonce((n) => n + 1);
       setAutoStartMapTour(false);
@@ -1493,6 +1501,8 @@ export default function App() {
           checklistQueue,
           checklistParish: null,
           checklistRepo: null,
+          checklistLocality: null,
+          checklistCategory: null,
           residentEra: 'all',
           priceSort: 'house',
           priceDir: 'asc',
@@ -1713,10 +1723,36 @@ export default function App() {
       storyId?: string | null;
       img?: string | null;
       comparePairId?: string | null;
+      tourId?: string | null;
+      tourStep?: number | null;
       q?: string | null;
     }) => {
       setHasNavigatedTab(true);
       setAutoStartMapTour(false);
+      if (target.tourId) {
+        storyReaderIdRef.current = null;
+        setStoryReaderState(null);
+        lightboxFileRef.current = null;
+        setLightboxState(null);
+        const nextMap = buildCleanTourLaunchMapParams(
+          urlStateRef.current.map,
+          target.tourId,
+          target.tourStep ?? 1
+        );
+        commitUrlState(
+          {
+            tab: 'map',
+            img: null,
+            story: null,
+            item: null,
+            q: null,
+            col: null,
+            map: nextMap,
+          },
+          'push'
+        );
+        return;
+      }
       if (target.storyId) {
         const resolved = resolveStoryIdsForHash(target.storyId);
         if (resolved) {
@@ -1801,7 +1837,7 @@ export default function App() {
         'push'
       );
     },
-    [commitUrlState, openLightbox, buildResetMapParams]
+    [commitUrlState, openLightbox, buildCleanTourLaunchMapParams, buildResetMapParams]
   );
 
   const openSearchGalleryItem = useCallback(
@@ -2233,6 +2269,7 @@ export default function App() {
                           onOpenStory={openStoryReader}
                           initialQuery={sectionQuery}
                           onQueryChange={handleSectionQueryChange}
+                          focusedItemId={activeTab === 'explore' ? focusedItemId : null}
                           focusRequestNonce={focusRequestNonce}
                           selectedAdventureId={exploreTrail}
                           onSelectAdventure={handleExploreTrailChange}

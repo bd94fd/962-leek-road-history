@@ -12,6 +12,7 @@ import {
   getOverviewVideoId,
   getPriceRecordId,
   getResidentRecordId,
+  getSecondaryLeadRecordId,
   getSoldPrice962RecordId,
   getSourceRecordId,
   getStoryRecordId,
@@ -63,14 +64,19 @@ export async function hasDeepLinkItem(tab: TabId, itemId: string): Promise<boole
       );
     }
     case 'checklist': {
-      const { CHECKLIST, EXCLUDED_HOMONYMS, FOLLOW_UP_TASKS, UNCONFIRMED_LEADS } = await import(
-        '../data/checklistData'
-      );
+      const [
+        { CHECKLIST, EXCLUDED_HOMONYMS, FOLLOW_UP_TASKS, UNCONFIRMED_LEADS },
+        { SECONDARY_LEADS },
+      ] = await Promise.all([
+        import('../data/checklistData'),
+        import('../data/secondaryLeadsData'),
+      ]);
       return (
         CHECKLIST.some((item) => getChecklistRecordId(item.id) === itemId) ||
         EXCLUDED_HOMONYMS.some((homonym) => getExcludedHomonymRecordId(homonym.name) === itemId) ||
         UNCONFIRMED_LEADS.some((lead) => getLeadRecordId(lead.id) === itemId) ||
-        FOLLOW_UP_TASKS.some((task) => getFollowUpRecordId(task.id) === itemId)
+        FOLLOW_UP_TASKS.some((task) => getFollowUpRecordId(task.id) === itemId) ||
+        SECONDARY_LEADS.some((lead) => getSecondaryLeadRecordId(lead.id) === itemId)
       );
     }
     case 'residents': {
@@ -126,6 +132,7 @@ export async function hasDeepLinkItem(tab: TabId, itemId: string): Promise<boole
       );
     }
     case 'explore': {
+      if (itemId === 'family-stamp-book-heading') return true;
       const { LOCAL_STORY_SUMMARIES } = await import('../data/localStoriesIndex');
       return LOCAL_STORY_SUMMARIES.some(
         (story) => getStoryRecordId(story.id) === itemId || story.id === itemId

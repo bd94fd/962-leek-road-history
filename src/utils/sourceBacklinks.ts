@@ -5,6 +5,7 @@ import { GALLERY_ITEMS } from '../data/galleryData';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
 import {
   BGS_BOREHOLES,
+  GUIDED_TOURS,
   HISTORIC_AERIAL_VIEWS,
   MAP_LANDMARKS,
   STATUTORY_HERITAGE_RECORDS,
@@ -40,6 +41,8 @@ export interface SourceBacklink {
   storyId?: string | null;
   img?: string | null;
   comparePairId?: string | null;
+  tourId?: string | null;
+  tourStep?: number | null;
   q?: string | null;
 }
 
@@ -217,6 +220,21 @@ function buildSourceBacklinkIndex(): ReadonlyMap<string, readonly SourceBacklink
         tab: 'map',
         item: landmark.id,
       });
+    }
+  }
+
+  for (const tour of GUIDED_TOURS) {
+    for (const stop of tour.stops) {
+      for (const sid of stop.sourceIds) {
+        add(sid, {
+          id: `guided-tour-${tour.id}-${stop.id}`,
+          label: `${tour.shortTitle} · Stop ${stop.stepNumber}: ${stop.shortTitle}`,
+          section: 'Guided Tour',
+          tab: 'map',
+          tourId: tour.id,
+          tourStep: stop.stepNumber,
+        });
+      }
     }
   }
 

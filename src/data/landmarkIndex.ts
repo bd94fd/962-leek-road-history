@@ -1446,7 +1446,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   },
   {
     id: 'ash-hall-bucknall',
-    shortTitle: 'Ash Hall (WWII Cassel Hospital)',
+    shortTitle: 'Ash Hall, Werrington (overlooking Bucknall)',
     lat: 53.02344,
     lon: -2.1087,
     imageFile: 'commons_2007_ash_hall_bucknall_335671.jpg',

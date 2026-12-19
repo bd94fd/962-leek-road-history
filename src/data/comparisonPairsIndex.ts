@@ -178,7 +178,7 @@ export const COMPARISON_PAIR_SHORT_LABELS: Readonly<Record<string, string>> = {
   'caldon-canal-cast-iron-milestones': 'Canal Milestones (1954 vs 2003)',
   'st-benedict-church-abbey-hulton': 'St Benedict Church (1963 vs 2006)',
   'hanley-park-canal-towpath-footbridge': 'Hanley Park Towpath (1963 vs 2016)',
-  'ash-hall-bucknall-cassel-hospital': 'Ash Hall (1941 vs 2007)',
+  'ash-hall-bucknall-cassel-hospital': 'Ash Hall, Werrington (1941 vs 2007)',
   'central-forest-park-hanley-deep-pit': 'Hanley Deep Pit (1963 vs 2024)',
   'etruria-staircase-lock-caldon-junction': 'Etruria Staircase Lock (1978 vs 2004)',
   'sneyd-colliery-sneyd-hill-park': 'Sneyd Colliery (1946 vs 2016)',

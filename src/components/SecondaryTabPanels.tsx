@@ -2,6 +2,8 @@ import { type ReactNode, type RefObject, Suspense, useCallback } from 'react';
 import type { CanonicalUrlState } from '../App';
 import type { GalleryCategory, GalleryItem } from '../data/types';
 import {
+  type HashChecklistCategory,
+  type HashChecklistLocality,
   type HashChecklistQueue,
   type HashChecklistStatus,
   type HashGalleryEra,
@@ -70,6 +72,8 @@ export interface SecondaryTabPanelsProps {
     storyId?: string | null;
     img?: string | null;
     comparePairId?: string | null;
+    tourId?: string | null;
+    tourStep?: number | null;
     q?: string | null;
   }) => void;
   onJumpToMapLandmark: (landmarkId: string) => void;
@@ -279,6 +283,20 @@ export default function SecondaryTabPanels({
     [commitReplace]
   );
 
+  const handleChecklistLocalityChange = useCallback(
+    (locality: HashChecklistLocality | null) => {
+      commitReplace({ checklistLocality: locality });
+    },
+    [commitReplace]
+  );
+
+  const handleChecklistCategoryChange = useCallback(
+    (category: HashChecklistCategory | null) => {
+      commitReplace({ checklistCategory: category });
+    },
+    [commitReplace]
+  );
+
   const handleResidentEraChange = useCallback(
     (era: HashResidentEra) => {
       commitReplace({ residentEra: era });
@@ -477,6 +495,10 @@ export default function SecondaryTabPanels({
                       onParishFilterChange={handleChecklistParishChange}
                       repoFilter={urlState.checklistRepo}
                       onRepoFilterChange={handleChecklistRepoChange}
+                      secondaryLocalityFilter={urlState.checklistLocality}
+                      onSecondaryLocalityFilterChange={handleChecklistLocalityChange}
+                      secondaryCategoryFilter={urlState.checklistCategory}
+                      onSecondaryCategoryFilterChange={handleChecklistCategoryChange}
                     />
                   )}
                   {activeTab === 'sources' && (

@@ -2461,6 +2461,22 @@
       "item": "berry-hill-colliery"
     },
     {
+      "id": "guided-tour-chronological-era-tour-2009-2026-modern-corridor",
+      "label": "Chronological Era · Stop 6: Modern Corridor",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 6
+    },
+    {
+      "id": "guided-tour-industrial-mining-railway-ind-berry-hill-colliery",
+      "label": "Mining & Rail · Stop 2: Berry Hill Colliery",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 2
+    },
+    {
       "id": "gallery-bgs_geology_st1_6at.png",
       "label": "December 2026 · BGS 1:50,000 bedrock and superficial geology at ST1 6AT",
       "section": "Gallery",
@@ -2589,6 +2605,14 @@
       "item": "bucknall-saw-mills-gas-depot"
     },
     {
+      "id": "guided-tour-chronological-era-tour-1917-wwi-wwii",
+      "label": "Chronological Era · Stop 4: WWI & WWII Era",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 4
+    },
+    {
       "id": "followup-followup-bucknall-saw-mills-location-conflict",
       "label": "Reconcile ~600 m Bucknall Saw Mills / H.M. Cylinder Depot map-location conflict before moving any map pin",
       "section": "Checklist",
@@ -2707,6 +2731,14 @@
       "section": "Map",
       "tab": "map",
       "item": "mra-shallow-workings-zone"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-2009-2026-modern-corridor",
+      "label": "Chronological Era · Stop 6: Modern Corridor",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 6
     },
     {
       "id": "overview-context-flood-planning",
@@ -2852,6 +2884,22 @@
       "section": "Map",
       "tab": "map",
       "item": "adderley-green-colliery-anchor-road"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-2009-2026-modern-corridor",
+      "label": "Chronological Era · Stop 6: Modern Corridor",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 6
+    },
+    {
+      "id": "guided-tour-industrial-mining-railway-ind-berry-hill-colliery",
+      "label": "Mining & Rail · Stop 2: Berry Hill Colliery",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 2
     },
     {
       "id": "gallery-coal_mine_entries_2026.png",
@@ -3499,14 +3547,14 @@
   "commons_2007_ash_hall_bucknall_335671": [
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
     },
     {
       "id": "map-ash-hall-bucknall",
-      "label": "Ash Hall (WWII Cassel Hospital)",
+      "label": "Ash Hall, Werrington (overlooking Bucknall)",
       "section": "Map",
       "tab": "map",
       "item": "ash-hall-bucknall"
@@ -3520,7 +3568,7 @@
     },
     {
       "id": "compare-ash-hall-bucknall-cassel-hospital",
-      "label": "Ash Hall, Bucknall (1941 Cassel Hospital vs 2007)",
+      "label": "Ash Hall, Werrington (overlooking Bucknall; 1941 Cassel Hospital vs 2007)",
       "section": "Compare",
       "tab": "gallery",
       "comparePairId": "ash-hall-bucknall-cassel-hospital"
@@ -3575,7 +3623,7 @@
   "commons_2007_bucknall_hospital_339394": [
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
@@ -4395,7 +4443,7 @@
   "commons_2015_ash_bank_road_a52_4578302": [
     {
       "id": "map-ash-hall-bucknall",
-      "label": "Ash Hall (WWII Cassel Hospital)",
+      "label": "Ash Hall, Werrington (overlooking Bucknall)",
       "section": "Map",
       "tab": "map",
       "item": "ash-hall-bucknall"
@@ -4512,7 +4560,7 @@
   "commons_2015_the_ashbank_4578303": [
     {
       "id": "map-ash-hall-bucknall",
-      "label": "Ash Hall (WWII Cassel Hospital)",
+      "label": "Ash Hall, Werrington (overlooking Bucknall)",
       "section": "Map",
       "tab": "map",
       "item": "ash-hall-bucknall"
@@ -5503,6 +5551,14 @@
       "section": "Map",
       "tab": "map",
       "item": "bucknall-northwood-station"
+    },
+    {
+      "id": "guided-tour-industrial-mining-railway-ind-bucknall-northwood-station",
+      "label": "Mining & Rail · Stop 3: Bucknall Station",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 3
     },
     {
       "id": "gallery-commons_1962_bucknall_northwood_station.jpg",
@@ -7976,7 +8032,7 @@
   "commons_wellcome_v0047600": [
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
@@ -9141,6 +9197,14 @@
       "item": "bridge-near-abbey-hulton-2014"
     },
     {
+      "id": "guided-tour-chronological-era-tour-2009-2026-modern-corridor",
+      "label": "Chronological Era · Stop 6: Modern Corridor",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 6
+    },
+    {
       "id": "overview-context-flood-planning",
       "label": "Geology, Mining & Flood Context",
       "section": "Overview",
@@ -9216,6 +9280,14 @@
       "section": "Map",
       "tab": "map",
       "item": "bucknall-saw-mills-gas-depot"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1917-wwi-wwii",
+      "label": "Chronological Era · Stop 4: WWI & WWII Era",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 4
     },
     {
       "id": "archive-slot-cat-gazette-1920-ellen-payne",
@@ -9367,6 +9439,22 @@
       "section": "Map",
       "tab": "map",
       "item": "962-leek-road"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1900-trent-terrace",
+      "label": "Chronological Era · Stop 3: Trent Terrace Built",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 3
+    },
+    {
+      "id": "guided-tour-industrial-mining-railway-ind-trent-terrace-miners-railmen",
+      "label": "Mining & Rail · Stop 6: 962 Leek Road",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 6
     },
     {
       "id": "gallery-epc_962_leek_road.png",
@@ -9594,6 +9682,14 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1913-hanley-attestation-wwi-fallen"
+    },
+    {
+      "id": "guided-tour-industrial-mining-railway-ind-trent-terrace-miners-railmen",
+      "label": "Mining & Rail · Stop 6: 962 Leek Road",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 6
     },
     {
       "id": "lead-res-no77-proctor-1918-1947",
@@ -11057,6 +11153,44 @@
       "item": "statutory-heritage-nhle-1037998"
     }
   ],
+  "he_listed_1038007": [
+    {
+      "id": "timeline-1941-cassel-hospital-ash-hall",
+      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Werrington (overlooking Bucknall, 1940–1948)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1941-cassel-hospital-ash-hall"
+    },
+    {
+      "id": "story-bucknall-hospital-and-ash-hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bucknall-hospital-and-ash-hall"
+    },
+    {
+      "id": "map-ash-hall-bucknall",
+      "label": "Ash Hall, Werrington (overlooking Bucknall)",
+      "section": "Map",
+      "tab": "map",
+      "item": "ash-hall-bucknall"
+    },
+    {
+      "id": "compare-ash-hall-bucknall-cassel-hospital",
+      "label": "Ash Hall, Werrington (overlooking Bucknall; 1941 Cassel Hospital vs 2007)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "ash-hall-bucknall-cassel-hospital"
+    },
+    {
+      "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-he_listed_1038007",
+      "q": "archive-slot:rec-ash-hall-cassel-hospital-and-farmsteads"
+    }
+  ],
   "he_listed_1038091": [
     {
       "id": "timeline-1993-caldon-canal-conservation-areas",
@@ -11232,6 +11366,44 @@
       "section": "Map",
       "tab": "map",
       "item": "statutory-heritage-nhle-1195823"
+    }
+  ],
+  "he_listed_1204508": [
+    {
+      "id": "timeline-1941-cassel-hospital-ash-hall",
+      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Werrington (overlooking Bucknall, 1940–1948)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1941-cassel-hospital-ash-hall"
+    },
+    {
+      "id": "story-bucknall-hospital-and-ash-hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bucknall-hospital-and-ash-hall"
+    },
+    {
+      "id": "map-ash-hall-bucknall",
+      "label": "Ash Hall, Werrington (overlooking Bucknall)",
+      "section": "Map",
+      "tab": "map",
+      "item": "ash-hall-bucknall"
+    },
+    {
+      "id": "compare-ash-hall-bucknall-cassel-hospital",
+      "label": "Ash Hall, Werrington (overlooking Bucknall; 1941 Cassel Hospital vs 2007)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "ash-hall-bucknall-cassel-hospital"
+    },
+    {
+      "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-he_listed_1204508",
+      "q": "archive-slot:rec-ash-hall-cassel-hospital-and-farmsteads"
     }
   ],
   "he_listed_1245925": [
@@ -11766,6 +11938,14 @@
       "section": "Overview",
       "tab": "overview",
       "item": "overview-fact-Modern Address"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-2009-2026-modern-corridor",
+      "label": "Chronological Era · Stop 6: Modern Corridor",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 6
     }
   ],
   "hmlr_search_service": [
@@ -11814,6 +11994,14 @@
       "item": "bucknall-saw-mills-gas-depot"
     },
     {
+      "id": "guided-tour-chronological-era-tour-1917-wwi-wwii",
+      "label": "Chronological Era · Stop 4: WWI & WWII Era",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 4
+    },
+    {
       "id": "archive-slot-rec-hm-cylinder-depot-pringle-2026-shufflebotham-1920",
       "label": "ACADEMIC · BJMH 12(3):153–171 (2026) · Proc. R. Soc. Med. 13:84 (1920) · TNA WO 142/253 & MUN 5/383/1600/14",
       "section": "Archive",
@@ -11843,6 +12031,22 @@
       "section": "Map",
       "tab": "map",
       "item": "hanley-bucknall-colliery"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1859-railway-colliery",
+      "label": "Chronological Era · Stop 2: Railway & Colliery",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 2
+    },
+    {
+      "id": "guided-tour-industrial-mining-railway-ind-hanley-bucknall-colliery",
+      "label": "Mining & Rail · Stop 1: Fellbrook Colliery",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 1
     }
   ],
   "horovitz_2003_place_names_staffs": [
@@ -11924,6 +12128,14 @@
       "section": "Map",
       "tab": "map",
       "item": "bucknall-saw-mills-gas-depot"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1917-wwi-wwii",
+      "label": "Chronological Era · Stop 4: WWI & WWII Era",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 4
     }
   ],
   "ia_builder_1930_trent_terrace": [
@@ -11933,6 +12145,14 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1930-council-repairs-tender"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1917-wwi-wwii",
+      "label": "Chronological Era · Stop 4: WWI & WWII Era",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 4
     },
     {
       "id": "gallery-ia_1930_builder_trent_terrace_repairs.png",
@@ -12107,6 +12327,14 @@
       "item": "river-trent-bridge-railway"
     },
     {
+      "id": "guided-tour-chronological-era-tour-1950s-renumbering-bentley",
+      "label": "Chronological Era · Stop 5: 1950s–67 Transition",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 5
+    },
+    {
       "id": "archive-slot-cat-ia-1948-1956-bridge-sidings",
       "label": "IA · Engineering Vol. 166 p. 59 (1948); Marketing Survey (1948); Official Hand-Book of Stations (1956)",
       "section": "Archive",
@@ -12248,6 +12476,14 @@
       "section": "Map",
       "tab": "map",
       "item": "bucknall-saw-mills-gas-depot"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1950s-renumbering-bentley",
+      "label": "Chronological Era · Stop 5: 1950s–67 Transition",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 5
     },
     {
       "id": "archive-slot-cat-ia-1948-1956-bridge-sidings",
@@ -12399,6 +12635,14 @@
       "item": "overview-audit-900s even numbering was active in the 1930s (1939 Register under 962 Leek Road)"
     },
     {
+      "id": "guided-tour-chronological-era-tour-1900-trent-terrace",
+      "label": "Chronological Era · Stop 3: Trent Terrace Built",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 3
+    },
+    {
       "id": "gallery-ia_1913_john_bull_16_trent_terrace.png",
       "label": "19 July 1913 · John Bull, 19 Jul 1913 (p. 107) — W. Callear, 16, Trent-terr., Hanley (earliest exact-date Hanley attestation)",
       "section": "Gallery",
@@ -12420,6 +12664,14 @@
       "section": "Residents",
       "tab": "residents",
       "item": "resident-No. 41-Sam Brereton"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1900-trent-terrace",
+      "label": "Chronological Era · Stop 3: Trent Terrace Built",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 3
     },
     {
       "id": "gallery-ia_1914_john_bull_41_trent_terrace.png",
@@ -12866,6 +13118,14 @@
   ],
   "iwm_memorial_13561_nsr_arch": [
     {
+      "id": "guided-tour-industrial-mining-railway-ind-trent-terrace-miners-railmen",
+      "label": "Mining & Rail · Stop 6: 962 Leek Road",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 6
+    },
+    {
       "id": "lead-res-no77-proctor-1918-1947",
       "label": "No. 77 Trent Terrace — Frank, Amy (née Smart) & Private Frank Proctor (Procter)",
       "section": "Checklist",
@@ -12876,14 +13136,14 @@
   "keele_1929_ash_hall_golf_menu": [
     {
       "id": "map-ash-hall-bucknall",
-      "label": "Ash Hall (WWII Cassel Hospital)",
+      "label": "Ash Hall, Werrington (overlooking Bucknall)",
       "section": "Map",
       "tab": "map",
       "item": "ash-hall-bucknall"
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-keele_1929_ash_hall_golf_menu",
@@ -13285,14 +13545,14 @@
   "london_gazette_15536_ash_hall_1802": [
     {
       "id": "map-ash-hall-bucknall",
-      "label": "Ash Hall (WWII Cassel Hospital)",
+      "label": "Ash Hall, Werrington (overlooking Bucknall)",
       "section": "Map",
       "tab": "map",
       "item": "ash-hall-bucknall"
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-london_gazette_15536_ash_hall_1802",
@@ -13481,6 +13741,14 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1813-turnpike-trust-bridge-directories"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1840-turnpike-tithe",
+      "label": "Chronological Era · Stop 1: Turnpike & Tithe",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 1
     },
     {
       "id": "archive-slot-cat-gazette-1813-turnpike-trust",
@@ -13689,7 +13957,7 @@
   "london_gazette_18899_corridor_1832": [
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-london_gazette_18899_corridor_1832",
@@ -14090,6 +14358,14 @@
       "section": "Map",
       "tab": "map",
       "item": "bucknall-saw-mills-gas-depot"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1917-wwi-wwii",
+      "label": "Chronological Era · Stop 4: WWI & WWII Era",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 4
     },
     {
       "id": "archive-slot-cat-gazette-1920-ellen-payne",
@@ -14985,7 +15261,7 @@
   "london_gazette_21950_corridor_1856": [
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-london_gazette_21950_corridor_1856",
@@ -15388,7 +15664,7 @@
   "london_gazette_25452_corridor_1885": [
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-london_gazette_25452_corridor_1885",
@@ -15708,7 +15984,7 @@
   "london_gazette_33162_ash_hall_1926": [
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-london_gazette_33162_ash_hall_1926",
@@ -16145,7 +16421,7 @@
   "london_gazette_45841_corridor_1972": [
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-london_gazette_45841_corridor_1972",
@@ -16409,6 +16685,14 @@
       "item": "potteries-loop-line"
     },
     {
+      "id": "guided-tour-industrial-mining-railway-ind-potteries-loop-line",
+      "label": "Mining & Rail · Stop 4: Potteries Loop Line",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 4
+    },
+    {
       "id": "gallery-mace_1964_look_around_23091964_potteries.jpg",
       "label": "1964 · Look Around: 23.09.1964: The Potteries (1964, Stoke-on-Trent / Shelton / Potteries) — archival film still from MACE Archive",
       "section": "Gallery",
@@ -16603,6 +16887,22 @@
       "section": "Map",
       "tab": "map",
       "item": "hanley-bucknall-colliery"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1859-railway-colliery",
+      "label": "Chronological Era · Stop 2: Railway & Colliery",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 2
+    },
+    {
+      "id": "guided-tour-industrial-mining-railway-ind-hanley-bucknall-colliery",
+      "label": "Mining & Rail · Stop 1: Fellbrook Colliery",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 1
     }
   ],
   "mining_mineral_statistics_1884_c4430": [
@@ -17478,6 +17778,22 @@
       "item": "962-leek-road"
     },
     {
+      "id": "guided-tour-chronological-era-tour-1900-trent-terrace",
+      "label": "Chronological Era · Stop 3: Trent Terrace Built",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 3
+    },
+    {
+      "id": "guided-tour-industrial-mining-railway-ind-trent-terrace-miners-railmen",
+      "label": "Mining & Rail · Stop 6: 962 Leek Road",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 6
+    },
+    {
       "id": "gallery-osm_terrace_blocks_zoom.png",
       "label": "December 2026 · Zoomed OpenStreetMap view of the east-side terrace polygons and dividing passage on Leek Road",
       "section": "Gallery",
@@ -17668,11 +17984,40 @@
   ],
   "pasttrack_13137": [
     {
+      "id": "timeline-1941-cassel-hospital-ash-hall",
+      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Werrington (overlooking Bucknall, 1940–1948)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1941-cassel-hospital-ash-hall"
+    },
+    {
+      "id": "story-bucknall-hospital-and-ash-hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bucknall-hospital-and-ash-hall"
+    },
+    {
+      "id": "map-ash-hall-bucknall",
+      "label": "Ash Hall, Werrington (overlooking Bucknall)",
+      "section": "Map",
+      "tab": "map",
+      "item": "ash-hall-bucknall"
+    },
+    {
       "id": "gallery-pasttrack_1960_1970_ash_hall_werrington_13137.jpg",
       "label": "1960–1970 · 1960–1970 archival photograph of Ash Hall, Werrington (Bucknall corridor, Past Track 13137)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "pasttrack_1960_1970_ash_hall_werrington_13137.jpg"
+    },
+    {
+      "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-pasttrack_13137",
+      "q": "archive-slot:rec-ash-hall-cassel-hospital-and-farmsteads"
     }
   ],
   "pasttrack_13145": [
@@ -18004,6 +18349,14 @@
       "section": "Map",
       "tab": "map",
       "item": "heath-house-1942-bomb"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1917-wwi-wwii",
+      "label": "Chronological Era · Stop 4: WWI & WWII Era",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 4
     },
     {
       "id": "gallery-pasttrack_1942_bomb_damage_heath_house_lane.png",
@@ -19283,6 +19636,14 @@
       "item": "bucknall-saw-mills-gas-depot"
     },
     {
+      "id": "guided-tour-industrial-mining-railway-ind-bucknall-northwood-station",
+      "label": "Mining & Rail · Stop 3: Bucknall Station",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 3
+    },
+    {
       "id": "gallery-pasttrack_1963_bucknall_station_35675.png",
       "label": "September 1963 · Past Track 35675: Bucknall & Northwood station, September 1963",
       "section": "Gallery",
@@ -19982,6 +20343,14 @@
       "item": "berry-hill-colliery"
     },
     {
+      "id": "guided-tour-industrial-mining-railway-ind-berry-hill-colliery",
+      "label": "Mining & Rail · Stop 2: Berry Hill Colliery",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 2
+    },
+    {
       "id": "gallery-pasttrack_1963_bucknall_station_south_38374.jpg",
       "label": "September 1963 · Bucknall & Northwood Station looking south towards Berry Hill spoil tip, September 1963 (Past Track 38374)",
       "section": "Gallery",
@@ -20434,7 +20803,7 @@
   "pasttrack_38832": [
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
@@ -20464,7 +20833,7 @@
   "pasttrack_38833": [
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
@@ -20744,6 +21113,14 @@
       "section": "Map",
       "tab": "map",
       "item": "ruxley-road-bucknall-village"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1950s-renumbering-bentley",
+      "label": "Chronological Era · Stop 5: 1950s–67 Transition",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 5
     },
     {
       "id": "gallery-pasttrack_1964_trent_terrace_front.png",
@@ -21933,28 +22310,28 @@
   "peta_cassel_hospital_archive": [
     {
       "id": "timeline-1941-cassel-hospital-ash-hall",
-      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Bucknall (1940–1948)",
+      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Werrington (overlooking Bucknall, 1940–1948)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1941-cassel-hospital-ash-hall"
     },
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
     },
     {
       "id": "map-ash-hall-bucknall",
-      "label": "Ash Hall (WWII Cassel Hospital)",
+      "label": "Ash Hall, Werrington (overlooking Bucknall)",
       "section": "Map",
       "tab": "map",
       "item": "ash-hall-bucknall"
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-peta_cassel_hospital_archive",
@@ -22135,14 +22512,14 @@
   "pmc_2057922_cassel_ash_hall": [
     {
       "id": "timeline-1941-cassel-hospital-ash-hall",
-      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Bucknall (1940–1948)",
+      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Werrington (overlooking Bucknall, 1940–1948)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1941-cassel-hospital-ash-hall"
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-pmc_2057922_cassel_ash_hall",
@@ -22152,7 +22529,7 @@
   "pmc_2058584_cassel_ash_hall": [
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-pmc_2058584_cassel_ash_hall",
@@ -22162,7 +22539,7 @@
   "pmc_2159921_cassel_ash_hall": [
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-pmc_2159921_cassel_ash_hall",
@@ -22172,7 +22549,7 @@
   "pmc_2164213_cassel_ash_hall": [
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-pmc_2164213_cassel_ash_hall",
@@ -22182,7 +22559,7 @@
   "pmc_2284850_cassel_ash_hall": [
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-pmc_2284850_cassel_ash_hall",
@@ -22192,14 +22569,14 @@
   "pmc_5092681_cassel_ash_hall": [
     {
       "id": "timeline-1941-cassel-hospital-ash-hall",
-      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Bucknall (1940–1948)",
+      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Werrington (overlooking Bucknall, 1940–1948)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1941-cassel-hospital-ash-hall"
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-pmc_5092681_cassel_ash_hall",
@@ -22209,28 +22586,28 @@
   "pmc_5092785_cassel_ash_hall": [
     {
       "id": "timeline-1941-cassel-hospital-ash-hall",
-      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Bucknall (1940–1948)",
+      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Werrington (overlooking Bucknall, 1940–1948)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1941-cassel-hospital-ash-hall"
     },
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
     },
     {
       "id": "map-ash-hall-bucknall",
-      "label": "Ash Hall (WWII Cassel Hospital)",
+      "label": "Ash Hall, Werrington (overlooking Bucknall)",
       "section": "Map",
       "tab": "map",
       "item": "ash-hall-bucknall"
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-pmc_5092785_cassel_ash_hall",
@@ -22240,7 +22617,7 @@
   "pmc_5092971_cassel_ash_hall": [
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-pmc_5092971_cassel_ash_hall",
@@ -24218,6 +24595,14 @@
       "item": "bucknall-saw-mills-gas-depot"
     },
     {
+      "id": "guided-tour-chronological-era-tour-1917-wwi-wwii",
+      "label": "Chronological Era · Stop 4: WWI & WWII Era",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 4
+    },
+    {
       "id": "archive-slot-rec-hm-cylinder-depot-pringle-2026-shufflebotham-1920",
       "label": "ACADEMIC · BJMH 12(3):153–171 (2026) · Proc. R. Soc. Med. 13:84 (1920) · TNA WO 142/253 & MUN 5/383/1600/14",
       "section": "Archive",
@@ -25062,7 +25447,7 @@
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-sro_b47_s21_foxley_estate",
@@ -25518,7 +25903,7 @@
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-sro_d1798_685_387_ubberley_1719",
@@ -25779,6 +26164,14 @@
       "section": "Map",
       "tab": "map",
       "item": "bridge-14-caldon-canal"
+    },
+    {
+      "id": "guided-tour-industrial-mining-railway-ind-caldon-canal-corridor",
+      "label": "Mining & Rail · Stop 5: Caldon Canal",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 5
     },
     {
       "id": "compare-ivy-house-lift-bridge",
@@ -26280,7 +26673,7 @@
   "sro_d3272_5_20_2_1_bucknall_deed": [
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-sro_d3272_5_20_2_1_bucknall_deed",
@@ -27392,7 +27785,7 @@
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-sro_dmw_6_46_eaves_farm",
@@ -27424,7 +27817,7 @@
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-sro_dmw_6_91_eaves_farm",
@@ -27763,6 +28156,14 @@
       "section": "Story",
       "tab": "explore",
       "storyId": "turnpike-road-and-buses"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1840-turnpike-tithe",
+      "label": "Chronological Era · Stop 1: Turnpike & Tithe",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 1
     },
     {
       "id": "archive-slot-cat-gazette-1813-turnpike-trust",
@@ -28196,6 +28597,14 @@
       "item": "962-leek-road"
     },
     {
+      "id": "guided-tour-chronological-era-tour-1950s-renumbering-bentley",
+      "label": "Chronological Era · Stop 5: 1950s–67 Transition",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 5
+    },
+    {
       "id": "lead-lead-toms-wills-1931-1939-leek-road-renumbering",
       "label": "Toms Wills 1931 1939 Leek Road Renumbering",
       "section": "Checklist",
@@ -28559,6 +28968,14 @@
       "section": "Map",
       "tab": "map",
       "item": "bucknall-village-werrington-road-methodist"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1840-turnpike-tithe",
+      "label": "Chronological Era · Stop 1: Turnpike & Tithe",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 1
     },
     {
       "id": "gallery-potteries_1950s_aerial_limekiln_leek_road.png",
@@ -29134,6 +29551,14 @@
       "section": "Residents",
       "tab": "residents",
       "item": "resident-No. 61-Alderman George James Timmis, J.P., O.B.E. & Gladys Timmis"
+    },
+    {
+      "id": "guided-tour-industrial-mining-railway-ind-trent-terrace-miners-railmen",
+      "label": "Mining & Rail · Stop 6: 962 Leek Road",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 6
     },
     {
       "id": "followup-followup-leslie-timmis",
@@ -29713,6 +30138,22 @@
       "section": "Map",
       "tab": "map",
       "item": "hanley-bucknall-colliery"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1859-railway-colliery",
+      "label": "Chronological Era · Stop 2: Railway & Colliery",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 2
+    },
+    {
+      "id": "guided-tour-industrial-mining-railway-ind-hanley-bucknall-colliery",
+      "label": "Mining & Rail · Stop 1: Fellbrook Colliery",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 1
     }
   ],
   "tna_bt31_23980_149770": [
@@ -30097,7 +30538,7 @@
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-tna_c1_1159_60_62_eaves_1544",
@@ -30144,7 +30585,7 @@
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-tna_c1_1405_97_bucknall_chancery",
@@ -30532,7 +30973,7 @@
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-tna_c93_55_13_shallcross_charity_1727",
@@ -31167,7 +31608,7 @@
   "tna_copy1_404_442_meigh_ash_hall": [
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-tna_copy1_404_442_meigh_ash_hall",
@@ -31177,7 +31618,7 @@
   "tna_copy1_454_81_meigh_ash_hall": [
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-tna_copy1_454_81_meigh_ash_hall",
@@ -31187,7 +31628,7 @@
   "tna_copy1_533_246_meigh_ash_hall": [
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-tna_copy1_533_246_meigh_ash_hall",
@@ -31245,6 +31686,14 @@
       "item": "caldon-canal-birches-head-winding-hole"
     },
     {
+      "id": "guided-tour-industrial-mining-railway-ind-caldon-canal-corridor",
+      "label": "Mining & Rail · Stop 5: Caldon Canal",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 5
+    },
+    {
       "id": "compare-ivy-house-lift-bridge",
       "label": "Ivy House Lift Bridge & Caldon Canal",
       "section": "Compare",
@@ -31294,6 +31743,14 @@
       "section": "Map",
       "tab": "map",
       "item": "bucknall-saw-mills-gas-depot"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1917-wwi-wwii",
+      "label": "Chronological Era · Stop 4: WWI & WWII Era",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 4
     },
     {
       "id": "followup-followup-bucknall-saw-mills-location-conflict",
@@ -31346,6 +31803,14 @@
       "section": "Map",
       "tab": "map",
       "item": "bucknall-saw-mills-gas-depot"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1950s-renumbering-bentley",
+      "label": "Chronological Era · Stop 5: 1950s–67 Transition",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 5
     }
   ],
   "tna_d4452_1_11": [
@@ -31383,6 +31848,14 @@
       "section": "Map",
       "tab": "map",
       "item": "bucknall-saw-mills-gas-depot"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1950s-renumbering-bentley",
+      "label": "Chronological Era · Stop 5: 1950s–67 Transition",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 5
     }
   ],
   "tna_d4452_1_12": [
@@ -31437,6 +31910,14 @@
       "section": "Map",
       "tab": "map",
       "item": "bucknall-saw-mills-gas-depot"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1950s-renumbering-bentley",
+      "label": "Chronological Era · Stop 5: 1950s–67 Transition",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 5
     },
     {
       "id": "archive-slot-cat-sro-d4452-1-13-1965",
@@ -31506,6 +31987,14 @@
       "item": "leek-road-a5009-abbey-hulton"
     },
     {
+      "id": "guided-tour-chronological-era-tour-1950s-renumbering-bentley",
+      "label": "Chronological Era · Stop 5: 1950s–67 Transition",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 5
+    },
+    {
       "id": "archive-slot-cat-sro-d4452-1-15-1967",
       "label": "SRO · D4452/2/3/1/15 (29 Dec 1967)",
       "section": "Archive",
@@ -31534,6 +32023,14 @@
       "section": "Map",
       "tab": "map",
       "item": "bucknall-saw-mills-gas-depot"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1950s-renumbering-bentley",
+      "label": "Chronological Era · Stop 5: 1950s–67 Transition",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 5
     },
     {
       "id": "archive-slot-cat-sro-d4452-1-16-1967",
@@ -31664,6 +32161,14 @@
       "section": "Map",
       "tab": "map",
       "item": "bucknall-saw-mills-gas-depot"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1917-wwi-wwii",
+      "label": "Chronological Era · Stop 4: WWI & WWII Era",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 4
     },
     {
       "id": "archive-slot-cat-sro-d4452-1-3-1924-1938",
@@ -33111,7 +33616,7 @@
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-tna_hlg23_29056_ubberley_housing_1951",
@@ -34065,6 +34570,14 @@
       "item": "checklist-ir58"
     },
     {
+      "id": "guided-tour-chronological-era-tour-1900-trent-terrace",
+      "label": "Chronological Era · Stop 3: Trent Terrace Built",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 3
+    },
+    {
       "id": "gallery-tna_ir132_6_bucknall.png",
       "label": "1910–1915 · TNA Discovery — IR 132/6 Valuation Office record plans, Staffordshire XII.14 SE (Bucknall)",
       "section": "Gallery",
@@ -34108,7 +34621,7 @@
   "tna_ir18_9343_bucknall_tithe_file": [
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-tna_ir18_9343_bucknall_tithe_file",
@@ -34662,7 +35175,7 @@
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-tna_ms3558_180_eaves_farm",
@@ -35034,6 +35547,14 @@
       "section": "Map",
       "tab": "map",
       "item": "bucknall-saw-mills-gas-depot"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1917-wwi-wwii",
+      "label": "Chronological Era · Stop 4: WWI & WWII Era",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 4
     },
     {
       "id": "archive-slot-rec-hm-cylinder-depot-pringle-2026-shufflebotham-1920",
@@ -35782,6 +36303,14 @@
       "item": "potteries-loop-line"
     },
     {
+      "id": "guided-tour-industrial-mining-railway-ind-potteries-loop-line",
+      "label": "Mining & Rail · Stop 4: Potteries Loop Line",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 4
+    },
+    {
       "id": "archive-slot-cat-tna-rail1057-3039",
       "label": "TNA · TNA RAIL 1057/3039 (C2957976, 1954)",
       "section": "Archive",
@@ -35858,6 +36387,14 @@
       "section": "Map",
       "tab": "map",
       "item": "potteries-loop-line"
+    },
+    {
+      "id": "guided-tour-industrial-mining-railway-ind-potteries-loop-line",
+      "label": "Mining & Rail · Stop 4: Potteries Loop Line",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 4
     },
     {
       "id": "archive-slot-cat-tna-rail532-47",
@@ -36028,6 +36565,22 @@
       "item": "abbey-lane-colliery-ground-1964"
     },
     {
+      "id": "guided-tour-chronological-era-tour-1859-railway-colliery",
+      "label": "Chronological Era · Stop 2: Railway & Colliery",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 2
+    },
+    {
+      "id": "guided-tour-industrial-mining-railway-ind-hanley-bucknall-colliery",
+      "label": "Mining & Rail · Stop 1: Fellbrook Colliery",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 1
+    },
+    {
       "id": "archive-slot-cat-sca-sd4842-42-72-1892",
       "label": "SCA · SD4842/42/72 (1892)",
       "section": "Archive",
@@ -36179,6 +36732,14 @@
       "item": "checklist-tithe-aerials"
     },
     {
+      "id": "guided-tour-chronological-era-tour-1840-turnpike-tithe",
+      "label": "Chronological Era · Stop 1: Turnpike & Tithe",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 1
+    },
+    {
       "id": "gallery-tithe_1840s_finney_plots.png",
       "label": "1845–1846 · Staffordshire Tithe Awards Index — \"Finney\" plots, Baddeley / Leese (B/A/15/515)",
       "section": "Gallery",
@@ -36239,6 +36800,14 @@
       "section": "Map",
       "tab": "map",
       "item": "bucknall-saw-mills-gas-depot"
+    },
+    {
+      "id": "guided-tour-chronological-era-tour-1917-wwi-wwii",
+      "label": "Chronological Era · Stop 4: WWI & WWII Era",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 4
     },
     {
       "id": "archive-slot-rec-hm-cylinder-depot-pringle-2026-shufflebotham-1920",
@@ -36717,6 +37286,22 @@
       "item": "disused-railway-trackbed-north"
     },
     {
+      "id": "guided-tour-chronological-era-tour-1859-railway-colliery",
+      "label": "Chronological Era · Stop 2: Railway & Colliery",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 2
+    },
+    {
+      "id": "guided-tour-industrial-mining-railway-ind-bucknall-northwood-station",
+      "label": "Mining & Rail · Stop 3: Bucknall Station",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 3
+    },
+    {
       "id": "archive-slot-cat-ukla-1894-railway-transfer",
       "label": "UKLA · 57 & 58 Vict. c. xciii (1894)",
       "section": "Archive",
@@ -37189,6 +37774,14 @@
       "item": "ivy-house-lift-bridge"
     },
     {
+      "id": "guided-tour-industrial-mining-railway-ind-caldon-canal-corridor",
+      "label": "Mining & Rail · Stop 5: Caldon Canal",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "industrial-mining-railway",
+      "tourStep": 5
+    },
+    {
       "id": "compare-leek-road-cartography",
       "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
       "section": "Compare",
@@ -37565,6 +38158,14 @@
       "item": "northwood-park-hanley"
     },
     {
+      "id": "guided-tour-chronological-era-tour-1840-turnpike-tithe",
+      "label": "Chronological Era · Stop 1: Turnpike & Tithe",
+      "section": "Guided Tour",
+      "tab": "map",
+      "tourId": "chronological-era",
+      "tourStep": 1
+    },
+    {
       "id": "compare-leek-road-a52-corridor",
       "label": "Leek Road (A52) & Ivy House Approach",
       "section": "Compare",
@@ -37622,21 +38223,21 @@
   "wellcome_cassel_ash_hall": [
     {
       "id": "timeline-1941-cassel-hospital-ash-hall",
-      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Bucknall (1940–1948)",
+      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Werrington (overlooking Bucknall, 1940–1948)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1941-cassel-hospital-ash-hall"
     },
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
     },
     {
       "id": "map-ash-hall-bucknall",
-      "label": "Ash Hall (WWII Cassel Hospital)",
+      "label": "Ash Hall, Werrington (overlooking Bucknall)",
       "section": "Map",
       "tab": "map",
       "item": "ash-hall-bucknall"
@@ -37650,7 +38251,7 @@
     },
     {
       "id": "compare-ash-hall-bucknall-cassel-hospital",
-      "label": "Ash Hall, Bucknall (1941 Cassel Hospital vs 2007)",
+      "label": "Ash Hall, Werrington (overlooking Bucknall; 1941 Cassel Hospital vs 2007)",
       "section": "Compare",
       "tab": "gallery",
       "comparePairId": "ash-hall-bucknall-cassel-hospital"
@@ -37690,17 +38291,24 @@
   "wellcome_dnjvbe35": [
     {
       "id": "timeline-1941-cassel-hospital-ash-hall",
-      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Bucknall (1940–1948)",
+      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Werrington (overlooking Bucknall, 1940–1948)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1941-cassel-hospital-ash-hall"
     },
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
+    },
+    {
+      "id": "map-ash-hall-bucknall",
+      "label": "Ash Hall, Werrington (overlooking Bucknall)",
+      "section": "Map",
+      "tab": "map",
+      "item": "ash-hall-bucknall"
     },
     {
       "id": "gallery-wellcome_1944_cassel_hospital_ash_hall.jpg",
@@ -37708,6 +38316,14 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "wellcome_1944_cassel_hospital_ash_hall.jpg"
+    },
+    {
+      "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-wellcome_dnjvbe35",
+      "q": "archive-slot:rec-ash-hall-cassel-hospital-and-farmsteads"
     }
   ],
   "wellcome_gorton_1833_topographical_dict_bucknall": [
@@ -37753,7 +38369,7 @@
     },
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
@@ -37791,7 +38407,7 @@
     },
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
@@ -37815,7 +38431,7 @@
   "wellcome_kfptadws_cassel_1945": [
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
@@ -37927,7 +38543,7 @@
   "wellcome_p9uqmacr_cassel_1943": [
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
@@ -38014,7 +38630,7 @@
     },
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
@@ -38076,7 +38692,7 @@
     },
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
@@ -38114,7 +38730,7 @@
     },
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
@@ -38219,14 +38835,14 @@
   "wellcome_tbmmrb6c": [
     {
       "id": "timeline-1941-cassel-hospital-ash-hall",
-      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Bucknall (1940–1948)",
+      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Werrington (overlooking Bucknall, 1940–1948)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1941-cassel-hospital-ash-hall"
     },
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
@@ -38242,28 +38858,28 @@
   "wellcome_uhtgrsuz_cassel_1940": [
     {
       "id": "timeline-1941-cassel-hospital-ash-hall",
-      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Bucknall (1940–1948)",
+      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Werrington (overlooking Bucknall, 1940–1948)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1941-cassel-hospital-ash-hall"
     },
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
     },
     {
       "id": "map-ash-hall-bucknall",
-      "label": "Ash Hall (WWII Cassel Hospital)",
+      "label": "Ash Hall, Werrington (overlooking Bucknall)",
       "section": "Map",
       "tab": "map",
       "item": "ash-hall-bucknall"
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-wellcome_uhtgrsuz_cassel_1940",
@@ -38273,28 +38889,28 @@
   "wellcome_wxkv7hsb_cassel_1946_1948": [
     {
       "id": "timeline-1941-cassel-hospital-ash-hall",
-      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Bucknall (1940–1948)",
+      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Werrington (overlooking Bucknall, 1940–1948)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1941-cassel-hospital-ash-hall"
     },
     {
       "id": "story-bucknall-hospital-and-ash-hall",
-      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall, Werrington",
       "section": "Story",
       "tab": "explore",
       "storyId": "bucknall-hospital-and-ash-hall"
     },
     {
       "id": "map-ash-hall-bucknall",
-      "label": "Ash Hall (WWII Cassel Hospital)",
+      "label": "Ash Hall, Werrington (overlooking Bucknall)",
       "section": "Map",
       "tab": "map",
       "item": "ash-hall-bucknall"
     },
     {
       "id": "archive-slot-rec-ash-hall-cassel-hospital-and-farmsteads",
-      "label": "PMC · Wellcome uhtgrsuz & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
+      "label": "PMC · Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "section": "Archive",
       "tab": "sources",
       "item": "source-wellcome_wxkv7hsb_cassel_1946_1948",

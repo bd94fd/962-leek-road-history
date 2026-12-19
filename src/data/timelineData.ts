@@ -1657,11 +1657,15 @@ export const TIMELINE: TimelineEvent[] = [
     id: '1941-cassel-hospital-ash-hall',
     year: '1940–1948',
     era: 'Interwar & WWII',
-    title: 'Cassel Hospital Wartime Evacuation to Ash Hall, Bucknall (1940–1948)',
+    title:
+      'Cassel Hospital Wartime Evacuation to Ash Hall, Werrington (overlooking Bucknall, 1940–1948)',
     detail:
-      'On 12 November 1940 patients of the Cassel Hospital for Functional Nervous Disorders were evacuated from Swaylands (Penshurst, Kent) to Ash Hall—Job Meigh’s 1837 mansion off Ash Bank Road, separate from Bucknall Hospital’s fever-hospital pavilion wards off Eaves Lane—with structural alterations completed in early 1941. Wellcome Collection annual reports (uhtgrsuz, sa6wzjjn, tbmmrb6c, p9uqmacr, dnjvbe35, kfptadws, wxkv7hsb) and eight wartime PubMed Central BMJ and Mental Health articles (PMC2159921–PMC5092971) record beds rising from 30 to 34 in 1941 (90 patients discharged); the hospital’s 1941 Annual Report also reported an occupational therapy workshop, patient-tended gardens, a library, weekly cinema shows, country dancing, and women’s “Keep Fit” classes. Co-authoring physician Berta Andratschke (1944 report) served alongside Medical Directors C. H. Rogerson and therapeutic-community pioneer T. F. Main until Ash Hall’s lease expired in November 1947 and the hospital relocated to Ham Common in December 1947.',
+      'On 12 November 1940 patients of the Cassel Hospital for Functional Nervous Disorders were evacuated from Swaylands (Penshurst, Kent) to Ash Hall—local potter Job Meigh’s Grade II listed mansion in Werrington parish overlooking Bucknall off Ash Bank Road (dated circa 1841 in Historic England List Entries 1204508 and 1038007 and 1837 in Staffordshire Past Track 13137; wartime postal address "Ash Hall, Bucknall, Stoke-on-Trent", telephone Ash Bank 215), wholly separate from Bucknall Hospital’s fever-hospital pavilion wards off Eaves Lane—with structural alterations completed in early 1941. Wellcome Collection annual reports (uhtgrsuz, sa6wzjjn, tbmmrb6c, p9uqmacr, dnjvbe35, kfptadws, wxkv7hsb) and eight wartime PubMed Central BMJ and Mental Health articles (PMC2159921–PMC5092971) record beds rising from 30 to 34 in 1941 (90 patients discharged); the hospital’s 1941 Annual Report also reported an occupational therapy workshop, patient-tended gardens, a library, weekly cinema shows, country dancing, and women’s “Keep Fit” classes. Medical Director and Physician C. H. Rogerson and Assistant Physician Berta Andratschke (whose 1944 report, Wellcome dnjvbe35 / b30299196, includes the historical institutional review “The Results of Electric Shock Therapy”) served alongside later therapeutic-community pioneer T. F. Main until Ash Hall’s lease expired in November 1947 and the hospital relocated to Ham Common in December 1947.',
     landmarkId: 'ash-hall-bucknall',
     sourceIds: [
+      'he_listed_1204508',
+      'he_listed_1038007',
+      'pasttrack_13137',
       'wellcome_cassel_ash_hall',
       'wellcome_uhtgrsuz_cassel_1940',
       'wellcome_tbmmrb6c',

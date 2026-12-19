@@ -42,6 +42,7 @@ import {
   getGallerySourceOptions,
   getLicenceTier,
   isDecadeCompatibleWithEra,
+  LANDMARK_TITLES_BY_GALLERY_FILE,
   LANDMARKS_BY_GALLERY_FILE,
   LICENCE_TIER_OPTIONS,
   type LicenceTier,
@@ -524,7 +525,7 @@ const GalleryView = memo(function GalleryView({
       if (licenceTier !== 'All' && getLicenceTier(item.license) !== licenceTier) return false;
       if (geoOnly && !LANDMARKS_BY_GALLERY_FILE.has(item.file)) return false;
       if (savedOnly && !plateSet.has(item.file)) return false;
-      return matchesGalleryQuery(item, q);
+      return matchesGalleryQuery(item, q, LANDMARK_TITLES_BY_GALLERY_FILE.get(item.file));
     });
     return sortGalleryItems(matched, sortOrder);
   }, [
@@ -599,6 +600,8 @@ const GalleryView = memo(function GalleryView({
   const remainingCount = Math.max(0, filteredGallery.length - visibleGallery.length);
   const activeLicenceLabel =
     LICENCE_TIER_OPTIONS.find((opt) => opt.value === licenceTier)?.label ?? licenceTier;
+  const activeSortLabel =
+    GALLERY_SORT_OPTIONS.find((opt) => opt.value === sortOrder)?.label ?? sortOrder;
 
   const activeEraLabel =
     GALLERY_ERA_OPTIONS.find((opt) => opt.value === eraFacet)?.label ?? eraFacet;
@@ -607,6 +610,7 @@ const GalleryView = memo(function GalleryView({
     Boolean(selectedDecade) ||
     Boolean(selectedSource) ||
     licenceTier !== 'All' ||
+    sortOrder !== 'archive' ||
     geoOnly ||
     savedOnly;
   const hasAnyResettableFilter =
@@ -915,6 +919,26 @@ const GalleryView = memo(function GalleryView({
                   </div>
                   <div className="space-y-1">
                     <label
+                      htmlFor="gallery-licence-select"
+                      className="block text-xs font-semibold text-ink-secondary"
+                    >
+                      Licence
+                    </label>
+                    <select
+                      id="gallery-licence-select"
+                      value={licenceTier}
+                      onChange={(e) => setLicenceTier(e.target.value as LicenceTier)}
+                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
+                    >
+                      {LICENCE_TIER_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="space-y-1">
+                    <label
                       htmlFor="gallery-sort-select"
                       className="block text-xs font-semibold text-ink-secondary"
                     >
@@ -1071,6 +1095,15 @@ const GalleryView = memo(function GalleryView({
                     className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-blue-brick text-white hover:bg-ink-primary cursor-pointer transition-colors"
                   >
                     <span>Licence: {activeLicenceLabel}</span>
+                    <X className="w-3 h-3" aria-hidden="true" />
+                  </FilterChipButton>
+                )}
+                {sortOrder !== 'archive' && (
+                  <FilterChipButton
+                    onClick={() => setSortOrder('archive')}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-ink-primary text-white hover:bg-blue-brick cursor-pointer transition-colors"
+                  >
+                    <span>Sort: {activeSortLabel}</span>
                     <X className="w-3 h-3" aria-hidden="true" />
                   </FilterChipButton>
                 )}

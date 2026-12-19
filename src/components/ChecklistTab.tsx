@@ -31,6 +31,7 @@ import {
   UNCONFIRMED_LEADS,
 } from '../data/checklistData';
 import {
+  type CorridorLocality,
   SECONDARY_LEAD_CATEGORY_LABELS,
   SECONDARY_LEADS,
   type SecondarySourceCategory,
@@ -139,7 +140,13 @@ interface ChecklistTabProps extends TabFocusQueryProps {
   onParishFilterChange?: (next: string | null) => void;
   repoFilter?: string | null;
   onRepoFilterChange?: (next: string | null) => void;
+  secondaryLocalityFilter?: CorridorLocality | null;
+  onSecondaryLocalityFilterChange?: (next: CorridorLocality | null) => void;
+  secondaryCategoryFilter?: SecondarySourceCategory | null;
+  onSecondaryCategoryFilterChange?: (next: SecondarySourceCategory | null) => void;
 }
+
+const SECONDARY_LEADS_PER_PAGE = 24;
 
 function loadInitialChecklistState(): { doneIds: string[]; notes: Record<string, string> } {
   try {
@@ -604,6 +611,10 @@ export default function ChecklistTab({
   onParishFilterChange,
   repoFilter: controlledRepoFilter,
   onRepoFilterChange,
+  secondaryLocalityFilter: controlledSecondaryLocalityFilter,
+  onSecondaryLocalityFilterChange,
+  secondaryCategoryFilter: controlledSecondaryCategoryFilter,
+  onSecondaryCategoryFilterChange,
 }: ChecklistTabProps) {
   const isPrinting = useContext(PrintModeContext);
   const initialState = useMemo(() => loadInitialChecklistState(), []);
@@ -626,10 +637,13 @@ export default function ChecklistTab({
   const [internalQueueTypeFilter, setInternalQueueTypeFilter] = useState<QueueTypeFilter>('all');
   const [internalParishFilter, setInternalParishFilter] = useState<string>('all');
   const [internalRepoFilter, setInternalRepoFilter] = useState<string>('all');
-  const [secondaryLocalityFilter, setSecondaryLocalityFilter] = useState<string>('all');
-  const [secondaryCategoryFilter, setSecondaryCategoryFilter] = useState<
+  const [internalSecondaryLocalityFilter, setInternalSecondaryLocalityFilter] =
+    useState<string>('all');
+  const [internalSecondaryCategoryFilter, setInternalSecondaryCategoryFilter] = useState<
     'all' | SecondarySourceCategory
   >('all');
+  const [secondaryPage, setSecondaryPage] = useState<number>(1);
+  const lastSyncedSecondaryPageFocusKeyRef = useRef<string | null>(null);
 
   const statusFilter: StatusFilter = controlledStatusFilter ?? internalStatusFilter;
   const queueTypeFilter: QueueTypeFilter = controlledQueueTypeFilter ?? internalQueueTypeFilter;
@@ -637,12 +651,22 @@ export default function ChecklistTab({
     controlledParishFilter !== undefined ? (controlledParishFilter ?? 'all') : internalParishFilter;
   const repoFilter: string =
     controlledRepoFilter !== undefined ? (controlledRepoFilter ?? 'all') : internalRepoFilter;
+  const secondaryLocalityFilter: string =
+    controlledSecondaryLocalityFilter !== undefined
+      ? (controlledSecondaryLocalityFilter ?? 'all')
+      : internalSecondaryLocalityFilter;
+  const secondaryCategoryFilter: 'all' | SecondarySourceCategory =
+    controlledSecondaryCategoryFilter !== undefined
+      ? (controlledSecondaryCategoryFilter ?? 'all')
+      : internalSecondaryCategoryFilter;
 
   const [activeSubTab, setActiveSubTab] = useState<ChecklistSubTab>(() => {
     const hasResearchUrlFilter =
       (controlledQueueTypeFilter !== undefined && controlledQueueTypeFilter !== 'all') ||
       Boolean(controlledParishFilter) ||
-      Boolean(controlledRepoFilter);
+      Boolean(controlledRepoFilter) ||
+      Boolean(controlledSecondaryLocalityFilter) ||
+      Boolean(controlledSecondaryCategoryFilter);
     if (hasResearchUrlFilter) return 'research';
     if (focusedItemId) {
       const isBacklogTarget =
@@ -699,6 +723,28 @@ export default function ChecklistTab({
       }
     },
     [onRepoFilterChange]
+  );
+
+  const setSecondaryLocalityFilter = useCallback(
+    (next: string) => {
+      if (onSecondaryLocalityFilterChange) {
+        onSecondaryLocalityFilterChange(next === 'all' ? null : (next as CorridorLocality));
+      } else {
+        setInternalSecondaryLocalityFilter(next);
+      }
+    },
+    [onSecondaryLocalityFilterChange]
+  );
+
+  const setSecondaryCategoryFilter = useCallback(
+    (next: 'all' | SecondarySourceCategory) => {
+      if (onSecondaryCategoryFilterChange) {
+        onSecondaryCategoryFilterChange(next === 'all' ? null : next);
+      } else {
+        setInternalSecondaryCategoryFilter(next);
+      }
+    },
+    [onSecondaryCategoryFilterChange]
   );
 
   const { keyword, setKeyword, handleKeywordChange, searchInputRef } = useTabSearchQuerySync({
@@ -1107,6 +1153,7 @@ export default function ChecklistTab({
   const filteredHomonyms = useMemo(() => {
     if (
       queueTypeFilter === 'leads' ||
+      queueTypeFilter === 'leads-and-followups' ||
       queueTypeFilter === 'followups' ||
       queueTypeFilter === 'secondary'
     ) {
@@ -1121,6 +1168,7 @@ export default function ChecklistTab({
   const filteredSecondaryLeads = useMemo(() => {
     if (
       queueTypeFilter === 'leads' ||
+      queueTypeFilter === 'leads-and-followups' ||
       queueTypeFilter === 'followups' ||
       queueTypeFilter === 'homonyms'
     ) {
@@ -1149,6 +1197,73 @@ export default function ChecklistTab({
     keyword,
   ]);
 
+  const totalSecondaryPages = Math.max(
+    1,
+    Math.ceil(filteredSecondaryLeads.length / SECONDARY_LEADS_PER_PAGE)
+  );
+  const safeSecondaryPage = Math.min(secondaryPage, totalSecondaryPages);
+  const visibleSecondaryLeads = useMemo(
+    () =>
+      isPrinting
+        ? filteredSecondaryLeads
+        : filteredSecondaryLeads.slice(
+            (safeSecondaryPage - 1) * SECONDARY_LEADS_PER_PAGE,
+            safeSecondaryPage * SECONDARY_LEADS_PER_PAGE
+          ),
+    [filteredSecondaryLeads, isPrinting, safeSecondaryPage]
+  );
+
+  // Reset secondary pagination to page 1 when filters or search query change
+  // biome-ignore lint/correctness/useExhaustiveDependencies: intentional page reset on filter change
+  useEffect(() => {
+    setSecondaryPage(1);
+  }, [
+    queueTypeFilter,
+    parishFilter,
+    repoFilter,
+    secondaryLocalityFilter,
+    secondaryCategoryFilter,
+    keyword,
+  ]);
+
+  // Sync secondary leads page to focusedSecondaryLead once it is present in filteredSecondaryLeads
+  useEffect(() => {
+    if (isPrinting || !focusedItemId || !focusedSecondaryLead || focusRequestNonce < 0) return;
+    const focusKey = `${focusedItemId}:${focusRequestNonce}`;
+    if (lastSyncedSecondaryPageFocusKeyRef.current === focusKey) return;
+    const focusedIndex = filteredSecondaryLeads.findIndex(
+      (lead) => getSecondaryLeadRecordId(lead.id) === focusedItemId
+    );
+    if (focusedIndex === -1) return;
+    lastSyncedSecondaryPageFocusKeyRef.current = focusKey;
+    setSecondaryPage(Math.floor(focusedIndex / SECONDARY_LEADS_PER_PAGE) + 1);
+  }, [isPrinting, focusedItemId, focusedSecondaryLead, focusRequestNonce, filteredSecondaryLeads]);
+
+  const secondaryRangeStart =
+    filteredSecondaryLeads.length === 0
+      ? 0
+      : (safeSecondaryPage - 1) * SECONDARY_LEADS_PER_PAGE + 1;
+  const secondaryRangeEnd = Math.min(
+    safeSecondaryPage * SECONDARY_LEADS_PER_PAGE,
+    filteredSecondaryLeads.length
+  );
+
+  const secondaryPageNumbers = useMemo(() => {
+    if (totalSecondaryPages <= 7) {
+      return Array.from({ length: totalSecondaryPages }, (_, i) => i + 1);
+    }
+    const pages: (number | 'ellipsis-start' | 'ellipsis-end')[] = [1];
+    const windowStart = Math.max(2, safeSecondaryPage - 1);
+    const windowEnd = Math.min(totalSecondaryPages - 1, safeSecondaryPage + 1);
+    if (windowStart > 2) pages.push('ellipsis-start');
+    for (let p = windowStart; p <= windowEnd; p += 1) {
+      pages.push(p);
+    }
+    if (windowEnd < totalSecondaryPages - 1) pages.push('ellipsis-end');
+    pages.push(totalSecondaryPages);
+    return pages;
+  }, [safeSecondaryPage, totalSecondaryPages]);
+
   const totalQuarantinedCount =
     UNCONFIRMED_LEADS.length +
     FOLLOW_UP_TASKS.length +
@@ -1165,11 +1280,19 @@ export default function ChecklistTab({
     if (
       (controlledQueueTypeFilter !== undefined && controlledQueueTypeFilter !== 'all') ||
       controlledParishFilter ||
-      controlledRepoFilter
+      controlledRepoFilter ||
+      controlledSecondaryLocalityFilter ||
+      controlledSecondaryCategoryFilter
     ) {
       setActiveSubTab('research');
     }
-  }, [controlledQueueTypeFilter, controlledParishFilter, controlledRepoFilter]);
+  }, [
+    controlledQueueTypeFilter,
+    controlledParishFilter,
+    controlledRepoFilter,
+    controlledSecondaryLocalityFilter,
+    controlledSecondaryCategoryFilter,
+  ]);
 
   const isFocusedVisible = useMemo(
     () =>
@@ -1191,7 +1314,7 @@ export default function ChecklistTab({
                     (homonym) => getExcludedHomonymRecordId(homonym.name) === focusedItemId
                   )) ||
                 (focusedSecondaryLead &&
-                  filteredSecondaryLeads.some(
+                  visibleSecondaryLeads.some(
                     (lead) => getSecondaryLeadRecordId(lead.id) === focusedItemId
                   )))))
       ),
@@ -1208,7 +1331,7 @@ export default function ChecklistTab({
       filteredLeads,
       filteredFollowUps,
       filteredHomonyms,
-      filteredSecondaryLeads,
+      visibleSecondaryLeads,
     ]
   );
 
@@ -1293,6 +1416,8 @@ export default function ChecklistTab({
     setParishFilter,
     setQueueTypeFilter,
     setRepoFilter,
+    setSecondaryCategoryFilter,
+    setSecondaryLocalityFilter,
     setStatusFilter,
   ]);
 
@@ -1802,7 +1927,9 @@ export default function ChecklistTab({
                 )}
 
                 {repoOptions.length > 0 &&
-                  (queueTypeFilter === 'leads' || queueTypeFilter === 'followups') && (
+                  (queueTypeFilter === 'leads' ||
+                    queueTypeFilter === 'leads-and-followups' ||
+                    queueTypeFilter === 'followups') && (
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="text-xs font-mono-ref text-ink-secondary">
                         Archive source:
@@ -1987,9 +2114,15 @@ export default function ChecklistTab({
                         threads kept separate until corroborated against primary archival records.
                       </p>
                     </div>
+                    {!isPrinting && totalSecondaryPages > 1 && (
+                      <span className="text-xs font-mono-ref tabular-nums text-ink-secondary">
+                        Showing {secondaryRangeStart}–{secondaryRangeEnd} of{' '}
+                        {filteredSecondaryLeads.length}
+                      </span>
+                    )}
                   </div>
                   <div className="space-y-3">
-                    {filteredSecondaryLeads.map((lead) => (
+                    {visibleSecondaryLeads.map((lead) => (
                       <SecondaryLeadCard
                         key={lead.id}
                         lead={lead}
@@ -1997,6 +2130,58 @@ export default function ChecklistTab({
                       />
                     ))}
                   </div>
+                  {!isPrinting && totalSecondaryPages > 1 && (
+                    <nav
+                      aria-label="Community mentions pagination"
+                      className="print-hidden flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-border-hairline"
+                    >
+                      <button
+                        type="button"
+                        disabled={safeSecondaryPage <= 1}
+                        onClick={() => setSecondaryPage(Math.max(1, safeSecondaryPage - 1))}
+                        className="inline-flex items-center justify-center px-3.5 py-1.5 min-h-[40px] rounded-lg border border-control-border bg-paper-bg text-xs font-semibold text-blue-brick hover:bg-surface-muted transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                      >
+                        Previous
+                      </button>
+                      <div className="flex flex-wrap items-center gap-1">
+                        {secondaryPageNumbers.map((entry) =>
+                          typeof entry === 'number' ? (
+                            <button
+                              key={entry}
+                              type="button"
+                              aria-current={entry === safeSecondaryPage ? 'page' : undefined}
+                              onClick={() => setSecondaryPage(entry)}
+                              className={`min-w-[36px] min-h-[36px] px-2 rounded-lg text-xs font-mono-ref font-semibold transition-colors cursor-pointer ${
+                                entry === safeSecondaryPage
+                                  ? 'bg-ink-primary text-white'
+                                  : 'bg-white text-ink-primary border border-control-border hover:bg-surface-muted'
+                              }`}
+                            >
+                              {entry}
+                            </button>
+                          ) : (
+                            <span
+                              key={entry}
+                              aria-hidden="true"
+                              className="px-1.5 text-xs text-ink-secondary"
+                            >
+                              …
+                            </span>
+                          )
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        disabled={safeSecondaryPage >= totalSecondaryPages}
+                        onClick={() =>
+                          setSecondaryPage(Math.min(totalSecondaryPages, safeSecondaryPage + 1))
+                        }
+                        className="inline-flex items-center justify-center px-3.5 py-1.5 min-h-[40px] rounded-lg border border-control-border bg-paper-bg text-xs font-semibold text-blue-brick hover:bg-surface-muted transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                      >
+                        Next
+                      </button>
+                    </nav>
+                  )}
                 </div>
               )}
 
