@@ -57,6 +57,7 @@ export interface AppModalsProps {
   onInvalidSharedCol: () => void;
   onJumpToSavedPlate: (item: GalleryItem, items?: GalleryItem[]) => void;
   onJumpToCompare: (pairId: string) => void;
+  onJumpToGalleryQuery?: (query: string) => void;
   onJumpToSavedSource: (sourceId: string) => void;
   onPlotPackOnMap?: (landmarkIds: readonly string[], packTitle: string) => void;
   onPrintResearchBrief?: (collection: SavedCollectionState, citationStyle: CitationStyle) => void;
@@ -83,6 +84,7 @@ export default function AppModals({
   onInvalidSharedCol,
   onJumpToSavedPlate,
   onJumpToCompare,
+  onJumpToGalleryQuery,
   onJumpToSavedSource,
   onPlotPackOnMap,
   onPrintResearchBrief,
@@ -121,6 +123,7 @@ export default function AppModals({
                 onJumpToMapLandmark(landmarkId, trailId ? { trail: trailId } : undefined)
               }
               onJumpToCompare={onJumpToCompare}
+              onJumpToGalleryQuery={onJumpToGalleryQuery}
               onSelectImage={openLightbox}
               isLightboxOpen={Boolean(lightboxState)}
             />

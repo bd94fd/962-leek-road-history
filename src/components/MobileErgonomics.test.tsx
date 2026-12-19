@@ -42,7 +42,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       return el;
     });
     const allCards = storyGrid?.querySelectorAll('article') ?? [];
-    expect(allCards.length).toBe(15);
+    expect(allCards.length).toBe(23);
 
     for (const card of allCards) {
       expect(card.innerHTML).not.toContain('line-clamp-2');
@@ -57,7 +57,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         onJumpToMapLandmark={vi.fn()}
         onWalkTrailOnMap={vi.fn()}
         onOpenStory={vi.fn()}
-        initialQuery="196"
+        initialQuery="park"
       />
     );
     const filteredGrid = await waitFor(() => {

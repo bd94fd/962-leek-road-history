@@ -1627,6 +1627,36 @@ export default function App() {
     [commitUrlState]
   );
 
+  const handleJumpToGalleryQuery = useCallback(
+    (query: string) => {
+      deepLinkRequestRef.current += 1;
+      setHasNavigatedTab(true);
+      setCollectionDrawerOpen(false);
+      storyReaderIdRef.current = null;
+      setStoryReaderState(null);
+      lightboxFileRef.current = null;
+      setLightboxState(null);
+      commitUrlState(
+        {
+          tab: 'gallery',
+          q: query.trim() || null,
+          compare: null,
+          cb: undefined,
+          ca: undefined,
+          cpos: undefined,
+          cat: 'All',
+          era: 'All',
+          img: null,
+          story: null,
+          item: null,
+          col: null,
+        },
+        'push'
+      );
+    },
+    [commitUrlState]
+  );
+
   const handleJumpToCompare = useCallback(
     (pairId: string, indices?: { beforeIndex?: number; afterIndex?: number }) => {
       deepLinkRequestRef.current += 1;
@@ -2308,6 +2338,7 @@ export default function App() {
                           onStartGuidedWalk={handleStartGuidedWalk}
                           onJumpToMapLandmark={handleJumpToMapLandmark}
                           onJumpToCompare={handleJumpToCompare}
+                          onJumpToGalleryQuery={handleJumpToGalleryQuery}
                           onWalkTrailOnMap={handleWalkTrailOnMap}
                           onPrintTrail={handlePrintTrail}
                           isPreparingPrint={isPreparingPrint}
@@ -2555,6 +2586,7 @@ export default function App() {
                         onInvalidSharedCol={handleInvalidSharedCol}
                         onJumpToSavedPlate={handleJumpToSavedPlate}
                         onJumpToCompare={handleJumpToCompare}
+                        onJumpToGalleryQuery={handleJumpToGalleryQuery}
                         onJumpToSavedSource={handleJumpToSavedSource}
                         onPlotPackOnMap={handlePlotPackOnMap}
                         onPrintResearchBrief={handlePrintResearchBrief}

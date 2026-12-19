@@ -4636,6 +4636,13 @@
   ],
   "commons_2012_joiners_square_3234064": [
     {
+      "id": "story-hanley-park-and-joiners-square",
+      "label": "Hanley Park, Joiners Square & the Southern Leek Road Corridor",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-park-and-joiners-square"
+    },
+    {
       "id": "map-joiners-square-caldon-gateway",
       "label": "Joiners Square & Caldon Quay Gateway",
       "section": "Map",
@@ -5032,6 +5039,13 @@
   ],
   "commons_2015_the_travellers_rest_4535448": [
     {
+      "id": "story-corridor-inns-and-pubs",
+      "label": "Corridor Inns & Pubs: Bowling Green, Red Lion & Travellers Rest",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "corridor-inns-and-pubs"
+    },
+    {
       "id": "map-travellers-rest-inn-bucknall",
       "label": "Travellers Rest & Corridor Inns",
       "section": "Map",
@@ -5340,6 +5354,13 @@
     }
   ],
   "commons_2018_central_forest_park_5881539": [
+    {
+      "id": "story-deep-pit-sneyd-and-mossfield-disasters",
+      "label": "Hanley Deep Pit, Sneyd Colliery & Mossfield Mining Disasters",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "deep-pit-sneyd-and-mossfield-disasters"
+    },
     {
       "id": "map-hanley-deep-pit-central-forest-park",
       "label": "Hanley Deep Pit (Central Forest Park)",
@@ -5705,6 +5726,13 @@
     }
   ],
   "commons_2021_hanley_park_bandstand_and_pavilion_6758938": [
+    {
+      "id": "story-hanley-park-and-joiners-square",
+      "label": "Hanley Park, Joiners Square & the Southern Leek Road Corridor",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-park-and-joiners-square"
+    },
     {
       "id": "map-hanley-park-registered-garden",
       "label": "Hanley Park (Grade II* Registered Garden)",
@@ -8226,6 +8254,13 @@
   ],
   "commons_milton_station_2018": [
     {
+      "id": "story-milton-canal-wharves-and-station",
+      "label": "Milton’s Caldon Canal Wharves, Aluminium Works & Railway Station",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "milton-canal-wharves-and-station"
+    },
+    {
       "id": "map-milton-railway-station",
       "label": "Milton Station",
       "section": "Map",
@@ -10112,6 +10147,13 @@
       "section": "Residents",
       "tab": "residents",
       "item": "resident-No. 24-Private Francis James Leese & Louisa Emma Leese (née Bentley)"
+    },
+    {
+      "id": "story-carmountside-and-bucknall-war-memorials",
+      "label": "Carmountside & Bucknall’s War Memorials",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "carmountside-and-bucknall-war-memorials"
     }
   ],
   "dmm_1881_lillydale_u1881_03": [
@@ -11337,6 +11379,13 @@
       "item": "timeline-1842-aug-hanley-crown-bank-riots"
     },
     {
+      "id": "story-potteries-unrest-1842-and-clean-air",
+      "label": "1842 Potteries Unrest & the Clean-Air Fight in Bucknall",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "potteries-unrest-1842-and-clean-air"
+    },
+    {
       "id": "archive-slot-w69_track_a_gazette_hansard_1842_1843",
       "label": "HANSARD · London Gazette Issue 20129 p. 2211 (13 Aug 1842); HC Deb Vols. 64–68 (Jul 1842–May 1843)",
       "section": "Archive",
@@ -11568,6 +11617,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1919-hanley-milton-omnibus-route-3"
+    },
+    {
+      "id": "story-milton-canal-wharves-and-station",
+      "label": "Milton’s Caldon Canal Wharves, Aluminium Works & Railway Station",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "milton-canal-wharves-and-station"
     },
     {
       "id": "archive-slot-w69_track_d_gazette_corridor_transport_parish_1839_1937",
@@ -12060,6 +12116,13 @@
       "storyId": "coal-miners-under-bucknall"
     },
     {
+      "id": "story-potteries-unrest-1842-and-clean-air",
+      "label": "1842 Potteries Unrest & the Clean-Air Fight in Bucknall",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "potteries-unrest-1842-and-clean-air"
+    },
+    {
       "id": "archive-slot-w69_track_a_gazette_hansard_1842_1843",
       "label": "HANSARD · London Gazette Issue 20129 p. 2211 (13 Aug 1842); HC Deb Vols. 64–68 (Jul 1842–May 1843)",
       "section": "Archive",
@@ -12423,6 +12486,13 @@
       "item": "timeline-1940-mossfield-colliery-explosion-inquiry"
     },
     {
+      "id": "story-deep-pit-sneyd-and-mossfield-disasters",
+      "label": "Hanley Deep Pit, Sneyd Colliery & Mossfield Mining Disasters",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "deep-pit-sneyd-and-mossfield-disasters"
+    },
+    {
       "id": "archive-slot-rec-wave50-b4-bucknall-colliery-inspectorate",
       "label": "TNA · BT 31/1787/6777; C 16/1018/I/J100; BT 31/2554/13299; BT 34/251/14734; Lancs DDX 1219/1/33; SRO D3272/5/20/2/51; POWE 8/1053–1055, 1058, 1060; YHL/PO/JO/10/10/1236/1068; COAL 74/8190; Hunt 1868 & 1874; Home Office 1889; London Gazette 1862–1904 (10 issues); Hansard 1899–1940 (5 debates)",
       "section": "Archive",
@@ -12455,6 +12525,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1942-sneyd-colliery-disaster"
+    },
+    {
+      "id": "story-deep-pit-sneyd-and-mossfield-disasters",
+      "label": "Hanley Deep Pit, Sneyd Colliery & Mossfield Mining Disasters",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "deep-pit-sneyd-and-mossfield-disasters"
     },
     {
       "id": "map-sneyd-colliery-sneyd-hill",
@@ -13401,6 +13478,13 @@
   ],
   "he_listed_1245925": [
     {
+      "id": "story-hanley-park-and-joiners-square",
+      "label": "Hanley Park, Joiners Square & the Southern Leek Road Corridor",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-park-and-joiners-square"
+    },
+    {
       "id": "map-all-saints-church-joiners-square",
       "label": "All Saints Church, Joiners Square",
       "section": "Map",
@@ -13641,18 +13725,18 @@
       "item": "timeline-1223-hulton-abbey"
     },
     {
-      "id": "story-monks-of-hulton-abbey",
-      "label": "The Medieval Monks of Hulton Abbey",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "monks-of-hulton-abbey"
-    },
-    {
       "id": "story-statutory-heritage-caldon-and-abbey",
       "label": "Protected Heritage: Caldon Conservation Area & Listed Landmarks",
       "section": "Story",
       "tab": "explore",
       "storyId": "statutory-heritage-caldon-and-abbey"
+    },
+    {
+      "id": "story-monks-of-hulton-abbey",
+      "label": "The Medieval Monks of Hulton Abbey",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "monks-of-hulton-abbey"
     },
     {
       "id": "map-hulton-abbey-scheduled-monument",
@@ -15212,6 +15296,13 @@
       "item": "timeline-1355-bucknall-inquisition-post-mortem"
     },
     {
+      "id": "story-medieval-buckenhale-manor-and-subsidies",
+      "label": "Medieval Buckenhale: 1293–1355 Manor, Estates & Tax Rolls",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "medieval-buckenhale-manor-and-subsidies"
+    },
+    {
       "id": "archive-slot-w69_track_d_ia_periodicals_wsas_1355_1918",
       "label": "IA · Pottery Gazette Vol. 35 p. 312; Ceramic Society Vol. 17 p. 21; VCH Stafford Vol. 1 pp. 64 & 338; WSAS Vols. III, XV, 1913, 1916, 1917",
       "section": "Archive",
@@ -15812,6 +15903,13 @@
       "item": "timeline-1784-william-ridgway-keelings-lane"
     },
     {
+      "id": "story-northwood-park-schools-and-loop-line",
+      "label": "Northwood Park, Ridgway’s Hamlet & the Potteries Loop Line",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "northwood-park-schools-and-loop-line"
+    },
+    {
       "id": "map-northwood-school-hanley",
       "label": "Northwood School (1857–1971)",
       "section": "Map",
@@ -15881,6 +15979,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-hanley-charter-incorporation"
+    },
+    {
+      "id": "story-northwood-park-schools-and-loop-line",
+      "label": "Northwood Park, Ridgway’s Hamlet & the Potteries Loop Line",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "northwood-park-schools-and-loop-line"
     },
     {
       "id": "map-northwood-park-hanley",
@@ -15955,6 +16060,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1853-milton-chapelry-building-society-schools"
+    },
+    {
+      "id": "story-milton-canal-wharves-and-station",
+      "label": "Milton’s Caldon Canal Wharves, Aluminium Works & Railway Station",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "milton-canal-wharves-and-station"
     }
   ],
   "london_gazette_1869_colliery_23500": [
@@ -15987,6 +16099,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1893-milton-junction-aluminium-bullers"
+    },
+    {
+      "id": "story-milton-canal-wharves-and-station",
+      "label": "Milton’s Caldon Canal Wharves, Aluminium Works & Railway Station",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "milton-canal-wharves-and-station"
     },
     {
       "id": "map-hardmans-tar-works-milton-leek-line",
@@ -16292,6 +16411,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1893-milton-junction-aluminium-bullers"
+    },
+    {
+      "id": "story-milton-canal-wharves-and-station",
+      "label": "Milton’s Caldon Canal Wharves, Aluminium Works & Railway Station",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "milton-canal-wharves-and-station"
     },
     {
       "id": "map-hardmans-tar-works-milton-leek-line",
@@ -16748,6 +16874,13 @@
       "section": "Residents",
       "tab": "residents",
       "item": "resident-No. 61-Alderman George James Timmis, J.P., O.B.E. & Gladys Timmis"
+    },
+    {
+      "id": "story-potteries-unrest-1842-and-clean-air",
+      "label": "1842 Potteries Unrest & the Clean-Air Fight in Bucknall",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "potteries-unrest-1842-and-clean-air"
     }
   ],
   "london_gazette_1949_colliery_38763": [
@@ -17517,6 +17650,13 @@
   ],
   "london_gazette_22753_joiners_sq_patent_1863": [
     {
+      "id": "story-hanley-park-and-joiners-square",
+      "label": "Hanley Park, Joiners Square & the Southern Leek Road Corridor",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-park-and-joiners-square"
+    },
+    {
       "id": "map-joiners-square-caldon-gateway",
       "label": "Joiners Square & Caldon Quay Gateway",
       "section": "Map",
@@ -17712,6 +17852,13 @@
       "item": "timeline-1788-corridor-inns-and-licensing"
     },
     {
+      "id": "story-corridor-inns-and-pubs",
+      "label": "Corridor Inns & Pubs: Bowling Green, Red Lion & Travellers Rest",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "corridor-inns-and-pubs"
+    },
+    {
       "id": "map-travellers-rest-inn-bucknall",
       "label": "Travellers Rest & Corridor Inns",
       "section": "Map",
@@ -17734,6 +17881,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1788-corridor-inns-and-licensing"
+    },
+    {
+      "id": "story-corridor-inns-and-pubs",
+      "label": "Corridor Inns & Pubs: Bowling Green, Red Lion & Travellers Rest",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "corridor-inns-and-pubs"
     },
     {
       "id": "archive-slot-rec-corridor-historic-inns-and-breweries",
@@ -18016,6 +18170,13 @@
       "item": "timeline-1788-corridor-inns-and-licensing"
     },
     {
+      "id": "story-corridor-inns-and-pubs",
+      "label": "Corridor Inns & Pubs: Bowling Green, Red Lion & Travellers Rest",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "corridor-inns-and-pubs"
+    },
+    {
       "id": "map-travellers-rest-inn-bucknall",
       "label": "Travellers Rest & Corridor Inns",
       "section": "Map",
@@ -18206,6 +18367,13 @@
       "item": "timeline-1935-hanley-deep-and-breweries"
     },
     {
+      "id": "story-deep-pit-sneyd-and-mossfield-disasters",
+      "label": "Hanley Deep Pit, Sneyd Colliery & Mossfield Mining Disasters",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "deep-pit-sneyd-and-mossfield-disasters"
+    },
+    {
       "id": "map-hanley-deep-pit-central-forest-park",
       "label": "Hanley Deep Pit (Central Forest Park)",
       "section": "Map",
@@ -18388,6 +18556,13 @@
       "item": "timeline-1950-postwar-civic-renewal-clean-air"
     },
     {
+      "id": "story-potteries-unrest-1842-and-clean-air",
+      "label": "1842 Potteries Unrest & the Clean-Air Fight in Bucknall",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "potteries-unrest-1842-and-clean-air"
+    },
+    {
       "id": "map-bentilee-ubberley-postwar-estate",
       "label": "Bentilee, Ubberley & Bucknall New Rd Renewal",
       "section": "Map",
@@ -18454,6 +18629,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1950-postwar-civic-renewal-clean-air"
+    },
+    {
+      "id": "story-potteries-unrest-1842-and-clean-air",
+      "label": "1842 Potteries Unrest & the Clean-Air Fight in Bucknall",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "potteries-unrest-1842-and-clean-air"
     },
     {
       "id": "map-bentilee-ubberley-postwar-estate",
@@ -18921,6 +19103,13 @@
   ],
   "mace_1964_potteries_loop_line": [
     {
+      "id": "story-northwood-park-schools-and-loop-line",
+      "label": "Northwood Park, Ridgway’s Hamlet & the Potteries Loop Line",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "northwood-park-schools-and-loop-line"
+    },
+    {
       "id": "map-potteries-loop-line",
       "label": "Potteries Loop Line",
       "section": "Map",
@@ -19319,6 +19508,13 @@
       "section": "Story",
       "tab": "explore",
       "storyId": "statutory-heritage-caldon-and-abbey"
+    },
+    {
+      "id": "story-hanley-park-and-joiners-square",
+      "label": "Hanley Park, Joiners Square & the Southern Leek Road Corridor",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-park-and-joiners-square"
     },
     {
       "id": "map-hanley-park-registered-garden",
@@ -19780,6 +19976,13 @@
       "item": "timeline-1942-sneyd-colliery-disaster"
     },
     {
+      "id": "story-deep-pit-sneyd-and-mossfield-disasters",
+      "label": "Hanley Deep Pit, Sneyd Colliery & Mossfield Mining Disasters",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "deep-pit-sneyd-and-mossfield-disasters"
+    },
+    {
       "id": "map-sneyd-colliery-sneyd-hill",
       "label": "Sneyd Colliery & Sneyd Hill Park",
       "section": "Map",
@@ -20140,6 +20343,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1930-carmountside-estates-school-crematorium"
+    },
+    {
+      "id": "story-carmountside-and-bucknall-war-memorials",
+      "label": "Carmountside & Bucknall’s War Memorials",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "carmountside-and-bucknall-war-memorials"
     },
     {
       "id": "map-carmountside-crematorium-cemetery",
@@ -24979,6 +25189,13 @@
       "storyId": "statutory-heritage-caldon-and-abbey"
     },
     {
+      "id": "story-hanley-park-and-joiners-square",
+      "label": "Hanley Park, Joiners Square & the Southern Leek Road Corridor",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-park-and-joiners-square"
+    },
+    {
       "id": "map-hanley-park-registered-garden",
       "label": "Hanley Park (Grade II* Registered Garden)",
       "section": "Map",
@@ -25658,6 +25875,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1903-northwood-park-jubilee-opening"
+    },
+    {
+      "id": "story-northwood-park-schools-and-loop-line",
+      "label": "Northwood Park, Ridgway’s Hamlet & the Potteries Loop Line",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "northwood-park-schools-and-loop-line"
     },
     {
       "id": "map-northwood-park-hanley",
@@ -27372,6 +27596,13 @@
       "item": "timeline-1935-hanley-deep-and-breweries"
     },
     {
+      "id": "story-corridor-inns-and-pubs",
+      "label": "Corridor Inns & Pubs: Bowling Green, Red Lion & Travellers Rest",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "corridor-inns-and-pubs"
+    },
+    {
       "id": "map-travellers-rest-inn-bucknall",
       "label": "Travellers Rest & Corridor Inns",
       "section": "Map",
@@ -27487,6 +27718,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1893-milton-junction-aluminium-bullers"
+    },
+    {
+      "id": "story-milton-canal-wharves-and-station",
+      "label": "Milton’s Caldon Canal Wharves, Aluminium Works & Railway Station",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "milton-canal-wharves-and-station"
     },
     {
       "id": "map-bridge-15-milton-canal-reach",
@@ -27670,6 +27908,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1784-william-ridgway-keelings-lane"
+    },
+    {
+      "id": "story-northwood-park-schools-and-loop-line",
+      "label": "Northwood Park, Ridgway’s Hamlet & the Potteries Loop Line",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "northwood-park-schools-and-loop-line"
     },
     {
       "id": "map-northwood-school-hanley",
@@ -28033,6 +28278,13 @@
       "item": "timeline-1893-milton-junction-aluminium-bullers"
     },
     {
+      "id": "story-milton-canal-wharves-and-station",
+      "label": "Milton’s Caldon Canal Wharves, Aluminium Works & Railway Station",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "milton-canal-wharves-and-station"
+    },
+    {
       "id": "map-bridge-15-milton-canal-reach",
       "label": "Bridge No. 15 & Milton Caldon Canal Reach",
       "section": "Map",
@@ -28140,6 +28392,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1950-postwar-civic-renewal-clean-air"
+    },
+    {
+      "id": "story-hanley-park-and-joiners-square",
+      "label": "Hanley Park, Joiners Square & the Southern Leek Road Corridor",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-park-and-joiners-square"
     },
     {
       "id": "map-joiners-square-caldon-gateway",
@@ -28502,6 +28761,13 @@
       "item": "timeline-1724-milton-sparrow-papers-estates"
     },
     {
+      "id": "story-milton-canal-wharves-and-station",
+      "label": "Milton’s Caldon Canal Wharves, Aluminium Works & Railway Station",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "milton-canal-wharves-and-station"
+    },
+    {
       "id": "map-bridge-15-milton-canal-reach",
       "label": "Bridge No. 15 & Milton Caldon Canal Reach",
       "section": "Map",
@@ -28516,6 +28782,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1724-milton-sparrow-papers-estates"
+    },
+    {
+      "id": "story-milton-canal-wharves-and-station",
+      "label": "Milton’s Caldon Canal Wharves, Aluminium Works & Railway Station",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "milton-canal-wharves-and-station"
     },
     {
       "id": "map-bridge-15-milton-canal-reach",
@@ -29077,6 +29350,13 @@
       "item": "timeline-1788-corridor-inns-and-licensing"
     },
     {
+      "id": "story-corridor-inns-and-pubs",
+      "label": "Corridor Inns & Pubs: Bowling Green, Red Lion & Travellers Rest",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "corridor-inns-and-pubs"
+    },
+    {
       "id": "archive-slot-rec-corridor-historic-inns-and-breweries",
       "label": "SRO · SRO Q/SR/146, D3272/5/20/2/2-35, D3612/8/2/1 & 6, D3612/8/6/1, D5272/1/3/2, 15 & 16, D3211/95; SCA SD1273",
       "section": "Archive",
@@ -29352,6 +29632,13 @@
       "item": "timeline-1784-william-ridgway-keelings-lane"
     },
     {
+      "id": "story-northwood-park-schools-and-loop-line",
+      "label": "Northwood Park, Ridgway’s Hamlet & the Potteries Loop Line",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "northwood-park-schools-and-loop-line"
+    },
+    {
       "id": "map-northwood-school-hanley",
       "label": "Northwood School (1857–1971)",
       "section": "Map",
@@ -29451,6 +29738,13 @@
     }
   ],
   "sro_d3272_5_11_38_honey_field_1867": [
+    {
+      "id": "story-hanley-park-and-joiners-square",
+      "label": "Hanley Park, Joiners Square & the Southern Leek Road Corridor",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-park-and-joiners-square"
+    },
     {
       "id": "map-joiners-square-caldon-gateway",
       "label": "Joiners Square & Caldon Quay Gateway",
@@ -29598,6 +29892,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1788-corridor-inns-and-licensing"
+    },
+    {
+      "id": "story-corridor-inns-and-pubs",
+      "label": "Corridor Inns & Pubs: Bowling Green, Red Lion & Travellers Rest",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "corridor-inns-and-pubs"
     },
     {
       "id": "map-travellers-rest-inn-bucknall",
@@ -29832,6 +30133,13 @@
     }
   ],
   "sro_d3612_8_2_1_hanley_licensing": [
+    {
+      "id": "story-corridor-inns-and-pubs",
+      "label": "Corridor Inns & Pubs: Bowling Green, Red Lion & Travellers Rest",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "corridor-inns-and-pubs"
+    },
     {
       "id": "map-village-tavern-joiners-square",
       "label": "Village Tavern, Joiners Square",
@@ -30262,6 +30570,13 @@
       "item": "timeline-1788-corridor-inns-and-licensing"
     },
     {
+      "id": "story-corridor-inns-and-pubs",
+      "label": "Corridor Inns & Pubs: Bowling Green, Red Lion & Travellers Rest",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "corridor-inns-and-pubs"
+    },
+    {
       "id": "archive-slot-rec-corridor-historic-inns-and-breweries",
       "label": "SRO · SRO Q/SR/146, D3272/5/20/2/2-35, D3612/8/2/1 & 6, D3612/8/6/1, D5272/1/3/2, 15 & 16, D3211/95; SCA SD1273",
       "section": "Archive",
@@ -30473,6 +30788,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1857-northwood-schools-chronology"
+    },
+    {
+      "id": "story-northwood-park-schools-and-loop-line",
+      "label": "Northwood Park, Ridgway’s Hamlet & the Potteries Loop Line",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "northwood-park-schools-and-loop-line"
     },
     {
       "id": "map-northwood-school-hanley",
@@ -30763,6 +31085,13 @@
       "item": "timeline-1327-early-village-tax-rolls"
     },
     {
+      "id": "story-medieval-buckenhale-manor-and-subsidies",
+      "label": "Medieval Buckenhale: 1293–1355 Manor, Estates & Tax Rolls",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "medieval-buckenhale-manor-and-subsidies"
+    },
+    {
       "id": "map-st-mary-the-virgin-church-bucknall",
       "label": "St Mary the Virgin Church",
       "section": "Map",
@@ -31034,6 +31363,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1618-pirehill-north-alehouses"
+    },
+    {
+      "id": "story-corridor-inns-and-pubs",
+      "label": "Corridor Inns & Pubs: Bowling Green, Red Lion & Travellers Rest",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "corridor-inns-and-pubs"
     },
     {
       "id": "map-travellers-rest-inn-bucknall",
@@ -32548,6 +32884,13 @@
       "item": "timeline-1914-corridor-war-memorials-rmlc"
     },
     {
+      "id": "story-carmountside-and-bucknall-war-memorials",
+      "label": "Carmountside & Bucknall’s War Memorials",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "carmountside-and-bucknall-war-memorials"
+    },
+    {
       "id": "map-northwood-parish-hall-hanley",
       "label": "Northwood Parish Hall & Park Aerials",
       "section": "Map",
@@ -32570,6 +32913,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1914-corridor-war-memorials-rmlc"
+    },
+    {
+      "id": "story-carmountside-and-bucknall-war-memorials",
+      "label": "Carmountside & Bucknall’s War Memorials",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "carmountside-and-bucknall-war-memorials"
     },
     {
       "id": "map-northwood-parish-hall-hanley",
@@ -32913,6 +33263,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "story-potteries-unrest-1842-and-clean-air",
+      "label": "1842 Potteries Unrest & the Clean-Air Fight in Bucknall",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "potteries-unrest-1842-and-clean-air"
     },
     {
       "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
@@ -33322,6 +33679,13 @@
       "item": "timeline-1893-milton-junction-aluminium-bullers"
     },
     {
+      "id": "story-milton-canal-wharves-and-station",
+      "label": "Milton’s Caldon Canal Wharves, Aluminium Works & Railway Station",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "milton-canal-wharves-and-station"
+    },
+    {
       "id": "map-hardmans-tar-works-milton-leek-line",
       "label": "Hardman’s & Milton Works",
       "section": "Map",
@@ -33529,6 +33893,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1544-eaves-farm-chancery"
+    },
+    {
+      "id": "story-medieval-buckenhale-manor-and-subsidies",
+      "label": "Medieval Buckenhale: 1293–1355 Manor, Estates & Tax Rolls",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "medieval-buckenhale-manor-and-subsidies"
     },
     {
       "id": "map-eaves-farmhouse-bucknall",
@@ -33753,6 +34124,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1316-1332-alveton-verdon-buckenhale-extents"
+    },
+    {
+      "id": "story-medieval-buckenhale-manor-and-subsidies",
+      "label": "Medieval Buckenhale: 1293–1355 Manor, Estates & Tax Rolls",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "medieval-buckenhale-manor-and-subsidies"
     }
   ],
   "tna_c16_1018_ivy_house_v_cox_1875": [
@@ -34386,6 +34764,13 @@
       "item": "timeline-1935-hanley-deep-and-breweries"
     },
     {
+      "id": "story-deep-pit-sneyd-and-mossfield-disasters",
+      "label": "Hanley Deep Pit, Sneyd Colliery & Mossfield Mining Disasters",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "deep-pit-sneyd-and-mossfield-disasters"
+    },
+    {
       "id": "map-hanley-deep-pit-central-forest-park",
       "label": "Hanley Deep Pit (Central Forest Park)",
       "section": "Map",
@@ -34643,6 +35028,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1935-hanley-deep-and-breweries"
+    },
+    {
+      "id": "story-deep-pit-sneyd-and-mossfield-disasters",
+      "label": "Hanley Deep Pit, Sneyd Colliery & Mossfield Mining Disasters",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "deep-pit-sneyd-and-mossfield-disasters"
     },
     {
       "id": "map-hanley-deep-pit-central-forest-park",
@@ -35601,6 +35993,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1327-early-village-tax-rolls"
+    },
+    {
+      "id": "story-medieval-buckenhale-manor-and-subsidies",
+      "label": "Medieval Buckenhale: 1293–1355 Manor, Estates & Tax Rolls",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "medieval-buckenhale-manor-and-subsidies"
     },
     {
       "id": "map-st-mary-the-virgin-church-bucknall",
@@ -36827,6 +37226,13 @@
       "item": "timeline-1903-northwood-park-jubilee-opening"
     },
     {
+      "id": "story-northwood-park-schools-and-loop-line",
+      "label": "Northwood Park, Ridgway’s Hamlet & the Potteries Loop Line",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "northwood-park-schools-and-loop-line"
+    },
+    {
       "id": "map-northwood-park-hanley",
       "label": "Northwood Park (1907)",
       "section": "Map",
@@ -36952,6 +37358,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1897-hanley-park-opening"
+    },
+    {
+      "id": "story-hanley-park-and-joiners-square",
+      "label": "Hanley Park, Joiners Square & the Southern Leek Road Corridor",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-park-and-joiners-square"
     },
     {
       "id": "map-hanley-park-registered-garden",
@@ -37719,6 +38132,13 @@
       "item": "timeline-1930-carmountside-estates-school-crematorium"
     },
     {
+      "id": "story-carmountside-and-bucknall-war-memorials",
+      "label": "Carmountside & Bucknall’s War Memorials",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "carmountside-and-bucknall-war-memorials"
+    },
+    {
       "id": "map-carmountside-crematorium-cemetery",
       "label": "Carmountside Crematorium & Cemetery",
       "section": "Map",
@@ -37733,6 +38153,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1842-aug-hanley-crown-bank-riots"
+    },
+    {
+      "id": "story-potteries-unrest-1842-and-clean-air",
+      "label": "1842 Potteries Unrest & the Clean-Air Fight in Bucknall",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "potteries-unrest-1842-and-clean-air"
     },
     {
       "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
@@ -37823,6 +38250,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-hanley-charter-incorporation"
+    },
+    {
+      "id": "story-northwood-park-schools-and-loop-line",
+      "label": "Northwood Park, Ridgway’s Hamlet & the Potteries Loop Line",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "northwood-park-schools-and-loop-line"
     },
     {
       "id": "map-northwood-park-hanley",
@@ -38638,6 +39072,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-hanley-charter-incorporation"
+    },
+    {
+      "id": "story-potteries-unrest-1842-and-clean-air",
+      "label": "1842 Potteries Unrest & the Clean-Air Fight in Bucknall",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "potteries-unrest-1842-and-clean-air"
     },
     {
       "id": "archive-slot-rec-wave50-b3-medieval-rolls-canal-municipal",
@@ -39805,6 +40246,13 @@
       "storyId": "coal-miners-under-bucknall"
     },
     {
+      "id": "story-deep-pit-sneyd-and-mossfield-disasters",
+      "label": "Hanley Deep Pit, Sneyd Colliery & Mossfield Mining Disasters",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "deep-pit-sneyd-and-mossfield-disasters"
+    },
+    {
       "id": "map-lillydale-colliery",
       "label": "Lillydale Colliery (1856–1922)",
       "section": "Map",
@@ -39865,6 +40313,13 @@
       "section": "Story",
       "tab": "explore",
       "storyId": "coal-miners-under-bucknall"
+    },
+    {
+      "id": "story-deep-pit-sneyd-and-mossfield-disasters",
+      "label": "Hanley Deep Pit, Sneyd Colliery & Mossfield Mining Disasters",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "deep-pit-sneyd-and-mossfield-disasters"
     },
     {
       "id": "map-lillydale-colliery",
@@ -39957,6 +40412,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1942-sneyd-colliery-disaster"
+    },
+    {
+      "id": "story-deep-pit-sneyd-and-mossfield-disasters",
+      "label": "Hanley Deep Pit, Sneyd Colliery & Mossfield Mining Disasters",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "deep-pit-sneyd-and-mossfield-disasters"
     },
     {
       "id": "map-sneyd-colliery-sneyd-hill",
@@ -40369,6 +40831,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1859-biddulph-valley-railway"
+    },
+    {
+      "id": "story-northwood-park-schools-and-loop-line",
+      "label": "Northwood Park, Ridgway’s Hamlet & the Potteries Loop Line",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "northwood-park-schools-and-loop-line"
     },
     {
       "id": "map-bucknall-northwood-station",
@@ -40930,6 +41399,13 @@
       "item": "timeline-1897-hanley-park-opening"
     },
     {
+      "id": "story-hanley-park-and-joiners-square",
+      "label": "Hanley Park, Joiners Square & the Southern Leek Road Corridor",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-park-and-joiners-square"
+    },
+    {
       "id": "map-hanley-park-registered-garden",
       "label": "Hanley Park (Grade II* Registered Garden)",
       "section": "Map",
@@ -41097,18 +41573,18 @@
       "item": "timeline-1223-hulton-abbey"
     },
     {
-      "id": "story-monks-of-hulton-abbey",
-      "label": "The Medieval Monks of Hulton Abbey",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "monks-of-hulton-abbey"
-    },
-    {
       "id": "story-statutory-heritage-caldon-and-abbey",
       "label": "Protected Heritage: Caldon Conservation Area & Listed Landmarks",
       "section": "Story",
       "tab": "explore",
       "storyId": "statutory-heritage-caldon-and-abbey"
+    },
+    {
+      "id": "story-monks-of-hulton-abbey",
+      "label": "The Medieval Monks of Hulton Abbey",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "monks-of-hulton-abbey"
     },
     {
       "id": "map-hulton-abbey-scheduled-monument",
@@ -42186,18 +42662,18 @@
       "item": "timeline-1935-interwar-housing-mains"
     },
     {
-      "id": "story-monks-of-hulton-abbey",
-      "label": "The Medieval Monks of Hulton Abbey",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "monks-of-hulton-abbey"
-    },
-    {
       "id": "story-young-river-trent",
       "label": "Follow the Young River Trent Through the Valley",
       "section": "Story",
       "tab": "explore",
       "storyId": "young-river-trent"
+    },
+    {
+      "id": "story-monks-of-hulton-abbey",
+      "label": "The Medieval Monks of Hulton Abbey",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "monks-of-hulton-abbey"
     },
     {
       "id": "map-hulton-abbey-scheduled-monument",
@@ -42820,6 +43296,13 @@
       "section": "Residents",
       "tab": "residents",
       "item": "resident-No. 61-Alderman George James Timmis, J.P., O.B.E. & Gladys Timmis"
+    },
+    {
+      "id": "story-potteries-unrest-1842-and-clean-air",
+      "label": "1842 Potteries Unrest & the Clean-Air Fight in Bucknall",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "potteries-unrest-1842-and-clean-air"
     }
   ],
   "wellcome_nsri_1938_mayoral_ball_timmis": [
@@ -42920,6 +43403,13 @@
       "section": "Residents",
       "tab": "residents",
       "item": "resident-No. 61-Alderman George James Timmis, J.P., O.B.E. & Gladys Timmis"
+    },
+    {
+      "id": "story-potteries-unrest-1842-and-clean-air",
+      "label": "1842 Potteries Unrest & the Clean-Air Fight in Bucknall",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "potteries-unrest-1842-and-clean-air"
     }
   ],
   "wellcome_stoke_health_1960": [
@@ -43351,6 +43841,13 @@
       "item": "timeline-1914-corridor-war-memorials-rmlc"
     },
     {
+      "id": "story-carmountside-and-bucknall-war-memorials",
+      "label": "Carmountside & Bucknall’s War Memorials",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "carmountside-and-bucknall-war-memorials"
+    },
+    {
       "id": "map-bucknall-war-memorial",
       "label": "Bucknall War Memorial (WMO 110138)",
       "section": "Map",
@@ -43382,6 +43879,13 @@
       "item": "timeline-1930-carmountside-estates-school-crematorium"
     },
     {
+      "id": "story-carmountside-and-bucknall-war-memorials",
+      "label": "Carmountside & Bucknall’s War Memorials",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "carmountside-and-bucknall-war-memorials"
+    },
+    {
       "id": "map-carmountside-crematorium-cemetery",
       "label": "Carmountside Crematorium & Cemetery",
       "section": "Map",
@@ -43404,6 +43908,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1914-corridor-war-memorials-rmlc"
+    },
+    {
+      "id": "story-carmountside-and-bucknall-war-memorials",
+      "label": "Carmountside & Bucknall’s War Memorials",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "carmountside-and-bucknall-war-memorials"
     },
     {
       "id": "map-birches-head-st-matthew-corridor",
@@ -43430,6 +43941,13 @@
       "item": "timeline-1914-corridor-war-memorials-rmlc"
     },
     {
+      "id": "story-carmountside-and-bucknall-war-memorials",
+      "label": "Carmountside & Bucknall’s War Memorials",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "carmountside-and-bucknall-war-memorials"
+    },
+    {
       "id": "map-northwood-parish-hall-hanley",
       "label": "Northwood Parish Hall & Park Aerials",
       "section": "Map",
@@ -43454,6 +43972,13 @@
       "item": "timeline-1914-corridor-war-memorials-rmlc"
     },
     {
+      "id": "story-carmountside-and-bucknall-war-memorials",
+      "label": "Carmountside & Bucknall’s War Memorials",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "carmountside-and-bucknall-war-memorials"
+    },
+    {
       "id": "map-northwood-parish-hall-hanley",
       "label": "Northwood Parish Hall & Park Aerials",
       "section": "Map",
@@ -43476,6 +44001,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1293-1331-buckenhale-final-concord-newenham-estate"
+    },
+    {
+      "id": "story-medieval-buckenhale-manor-and-subsidies",
+      "label": "Medieval Buckenhale: 1293–1355 Manor, Estates & Tax Rolls",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "medieval-buckenhale-manor-and-subsidies"
     },
     {
       "id": "archive-slot-rec-wave50-b3-medieval-rolls-canal-municipal",
@@ -43540,6 +44072,13 @@
       "storyId": "village-school-and-st-marys"
     },
     {
+      "id": "story-medieval-buckenhale-manor-and-subsidies",
+      "label": "Medieval Buckenhale: 1293–1355 Manor, Estates & Tax Rolls",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "medieval-buckenhale-manor-and-subsidies"
+    },
+    {
       "id": "map-st-mary-the-virgin-church-bucknall",
       "label": "St Mary the Virgin Church",
       "section": "Map",
@@ -43569,6 +44108,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1327-early-village-tax-rolls"
+    },
+    {
+      "id": "story-medieval-buckenhale-manor-and-subsidies",
+      "label": "Medieval Buckenhale: 1293–1355 Manor, Estates & Tax Rolls",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "medieval-buckenhale-manor-and-subsidies"
     },
     {
       "id": "archive-slot-rec-wave50-b3-medieval-rolls-canal-municipal",
@@ -43634,6 +44180,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1327-early-village-tax-rolls"
+    },
+    {
+      "id": "story-medieval-buckenhale-manor-and-subsidies",
+      "label": "Medieval Buckenhale: 1293–1355 Manor, Estates & Tax Rolls",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "medieval-buckenhale-manor-and-subsidies"
     },
     {
       "id": "archive-slot-rec-wave50-b3-medieval-rolls-canal-municipal",
@@ -43706,6 +44259,13 @@
       "section": "Story",
       "tab": "explore",
       "storyId": "village-school-and-st-marys"
+    },
+    {
+      "id": "story-medieval-buckenhale-manor-and-subsidies",
+      "label": "Medieval Buckenhale: 1293–1355 Manor, Estates & Tax Rolls",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "medieval-buckenhale-manor-and-subsidies"
     },
     {
       "id": "map-st-mary-the-virgin-church-bucknall",

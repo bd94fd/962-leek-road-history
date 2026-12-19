@@ -3443,6 +3443,133 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       );
     }
   }
+
+  // 12) Wave 77: Built-in Story Coverage Guardrail
+  const localStoriesMod = await loadTsModule(path.join(ROOT, 'src', 'data', 'localStories.ts'));
+  const galleryMod = await loadTsModule(path.join(ROOT, 'src', 'data', 'galleryData.ts'));
+  const manifestList = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'src', 'data', 'imageManifest.json'), 'utf8')
+  );
+  const manifestFileSet = new Set(manifestList.map((entry) => entry.file));
+  const storiesList = localStoriesMod.LOCAL_STORIES ?? [];
+  const summariesList = localStoriesIndexMod.LOCAL_STORY_SUMMARIES ?? [];
+  const galleryItemsList = galleryMod.GALLERY_ITEMS ?? [];
+  const landmarkIdSet = new Set((mapDataMod.MAP_LANDMARKS ?? []).map((lm) => lm.id));
+
+  if (storiesList.length < 22) {
+    addError(
+      `Story coverage guardrail: expected at least 22 verified local stories, found ${storiesList.length}`
+    );
+  }
+  if (storiesList.length !== summariesList.length) {
+    addError(
+      `Story coverage guardrail: LOCAL_STORIES (${storiesList.length}) !== LOCAL_STORY_SUMMARIES (${summariesList.length})`
+    );
+  }
+
+  const requiredStoryIds = [
+    'milton-canal-wharves-and-station',
+    'hanley-park-and-joiners-square',
+    'corridor-inns-and-pubs',
+    'deep-pit-sneyd-and-mossfield-disasters',
+    'carmountside-and-bucknall-war-memorials',
+    'potteries-unrest-1842-and-clean-air',
+    'medieval-buckenhale-manor-and-subsidies',
+    'northwood-park-schools-and-loop-line',
+  ];
+  const storyIdSet = new Set(storiesList.map((s) => s.id));
+  for (const reqId of requiredStoryIds) {
+    if (!storyIdSet.has(reqId)) {
+      addError(
+        `Story coverage guardrail: required corridor topic story "${reqId}" is missing from src/data/localStories.ts`
+      );
+    }
+  }
+
+  const linkedStoryFiles = new Set();
+  const linkedSourceFamilies = new Set();
+  for (let i = 0; i < storiesList.length; i++) {
+    const story = storiesList[i];
+    const summary = summariesList[i];
+    if (!landmarkIdSet.has(story.landmarkId)) {
+      addError(
+        `Story coverage guardrail (${story.id}): landmarkId "${story.landmarkId}" not found in MAP_LANDMARKS`
+      );
+    }
+    if (!manifestFileSet.has(story.heroImageFile)) {
+      addError(
+        `Story coverage guardrail (${story.id}): heroImageFile "${story.heroImageFile}" not found in imageManifest.json`
+      );
+    } else {
+      linkedStoryFiles.add(story.heroImageFile);
+      linkedSourceFamilies.add(story.heroImageFile.split('_')[0]);
+    }
+    const perStorySeen = new Set([story.heroImageFile]);
+    for (const extra of story.galleryImageFiles ?? []) {
+      if (!manifestFileSet.has(extra)) {
+        addError(
+          `Story coverage guardrail (${story.id}): galleryImageFile "${extra}" not found in imageManifest.json`
+        );
+      } else if (perStorySeen.has(extra)) {
+        addError(
+          `Story coverage guardrail (${story.id}): duplicate image "${extra}" within story hero/gallery`
+        );
+      } else {
+        perStorySeen.add(extra);
+        linkedStoryFiles.add(extra);
+        linkedSourceFamilies.add(extra.split('_')[0]);
+      }
+    }
+    const q = String(story.galleryQuery ?? '').trim();
+    if (!q) {
+      addError(`Story coverage guardrail (${story.id}): missing non-empty galleryQuery`);
+    } else {
+      if (summary && summary.galleryQuery !== story.galleryQuery) {
+        addError(
+          `Story coverage guardrail (${story.id}): localStoriesIndex.ts galleryQuery "${summary.galleryQuery}" differs from localStories.ts "${story.galleryQuery}"`
+        );
+      }
+      const qLower = q.toLowerCase();
+      const matchCount = galleryItemsList.filter((item) => {
+        const hay =
+          `${item.caption ?? ''} ${item.date ?? ''} ${item.source ?? ''} ${item.category ?? ''} ${item.file ?? ''}`.toLowerCase();
+        return hay.includes(qLower);
+      }).length;
+      if (matchCount < 3) {
+        addError(
+          `Story coverage guardrail (${story.id}): galleryQuery "${q}" matches only ${matchCount} gallery item(s) (minimum 3)`
+        );
+      }
+    }
+  }
+
+  if (linkedStoryFiles.size < 450) {
+    addError(
+      `Story coverage guardrail: only ${linkedStoryFiles.size} unique archive images linked across stories (minimum 450)`
+    );
+  }
+  const requiredFamilies = [
+    'pasttrack',
+    'commons',
+    'crt',
+    'bfa',
+    'smg',
+    'nrm',
+    'mace',
+    'va',
+    'bfi',
+    'geograph',
+    'rail',
+    'flickr',
+    'potteries',
+  ];
+  for (const fam of requiredFamilies) {
+    if (!linkedSourceFamilies.has(fam)) {
+      addError(
+        `Story coverage guardrail: archive source family "${fam}" has 0 photos linked in localStories.ts`
+      );
+    }
+  }
 }
 
 if (errors.length > 0) {
