@@ -83,7 +83,7 @@ describe('GalleryMapView accessibility & keyboard navigation', () => {
 
     expect(firstMarker.element.getAttribute('role')).toBe('button');
     expect(firstMarker.element.getAttribute('tabindex')).toBe('0');
-    expect(firstMarker.element.getAttribute('aria-label')).toMatch(/\(\d+ plates?\)$/);
+    expect(firstMarker.element.getAttribute('aria-label')).toMatch(/^\d+ plates?, /);
     expect(firstMarker.element.getAttribute('aria-pressed')).toBe('false');
 
     // Activate via Enter keydown on Leaflet marker

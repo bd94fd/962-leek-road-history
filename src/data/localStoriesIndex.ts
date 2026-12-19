@@ -10,6 +10,7 @@ export type WalkingAdventureId = CanonicalWalkingAdventureId;
 export interface WalkingAdventure {
   id: WalkingAdventureId;
   title: string;
+  shortTitle: string;
   subtitle: string;
   durationLabel: string;
   accentColor: string;
@@ -235,6 +236,7 @@ export const WALKING_ADVENTURES_INDEX: readonly WalkingAdventure[] = [
   {
     id: 'trains-canal',
     title: 'Trains & Canal Walk',
+    shortTitle: 'Trains & Canal',
     subtitle: 'Steam engines, lift bridges & narrowboats',
     durationLabel: deriveAdventureDurationLabel('trains-canal'),
     accentColor: '#1F5E5B',
@@ -245,6 +247,7 @@ export const WALKING_ADVENTURES_INDEX: readonly WalkingAdventure[] = [
   {
     id: 'coal-mills-secrets',
     title: 'Coal, Mills & Wartime Secrets',
+    shortTitle: 'Coal & Mills',
     subtitle: 'Underground mines, glowing steel & 1917–1942 stories',
     durationLabel: deriveAdventureDurationLabel('coal-mills-secrets'),
     accentColor: '#9B3D26',
@@ -255,6 +258,7 @@ export const WALKING_ADVENTURES_INDEX: readonly WalkingAdventure[] = [
   {
     id: 'abbey-village',
     title: 'Abbey, Park & Old Village',
+    shortTitle: 'Abbey & Park',
     subtitle: '800-year-old monks, brass bands & the River Trent',
     durationLabel: deriveAdventureDurationLabel('abbey-village'),
     accentColor: '#3E5C45',

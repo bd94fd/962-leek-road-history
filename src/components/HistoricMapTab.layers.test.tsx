@@ -120,6 +120,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
 
     // 3. Switching to Local Plates mounts the stitched OS 6-inch corridor plate
     await user.click(layersBtn);
+    await user.click(screen.getByRole('button', { name: /Research & GIS Tools/i }));
     imageOverlayInstances.length = 0;
     await user.click(screen.getByRole('button', { name: 'Local Plates' }));
     const osPlates = imageOverlayInstances.filter((img) =>
@@ -394,6 +395,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     await user.click(screen.getByRole('button', { name: 'Split Curtain' }));
     await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
     await user.click(screen.getByRole('button', { name: /1931–1937 Aerials/i }));
+    await user.click(screen.getByRole('button', { name: /Research & GIS Tools/i }));
     await user.click(screen.getByRole('button', { name: 'Local Plates' }));
 
     const lastEmit = onMapStateChange.mock.calls[onMapStateChange.mock.calls.length - 1]?.[0];
@@ -546,8 +548,13 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     expect(mapWrapper?.className).not.toContain('h-[460px]');
 
     const refSection = screen.getByRole('region', {
-      name: 'British Geological Survey Boreholes and Statutory Heritage Reference',
+      name: 'Geological Boreholes and Listed Heritage Records',
     });
+    await user.click(
+      within(refSection).getByRole('button', {
+        name: /Geological Boreholes & Listed Heritage Records \(98\)/i,
+      })
+    );
     const heritageCards = refSection.querySelectorAll(
       'article[data-record-id^="statutory-heritage-"]'
     );

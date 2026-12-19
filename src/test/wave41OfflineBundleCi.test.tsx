@@ -691,4 +691,94 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     const chunks = collectTrailCodePrecacheChunks(tmpDist);
     expect(chunks).toContain('/assets/offlineTrails-abc123.js');
   });
+
+  it('Wave 60: stamps LightboxModal into trail code chunks, fails PRECACHE_TRAIL on chunk errors, and prunes stale trails when VERIFY_TRAIL_CODE_CHUNKS fails', async () => {
+    const tmpDist = fs.mkdtempSync(path.join(os.tmpdir(), 'wave60-lightbox-precache-'));
+    tempDirs.push(tmpDist);
+    const assetsDir = path.join(tmpDist, 'assets');
+    fs.mkdirSync(assetsDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(assetsDir, 'LightboxModal-abc123.js'),
+      'import { z } from "./lightboxZoom-def456.js"; const lazy = () => import("./TimelineTab-zzz999.js"); export { z, lazy };'
+    );
+    fs.writeFileSync(path.join(assetsDir, 'lightboxZoom-def456.js'), 'export const z = 1;');
+    fs.writeFileSync(path.join(assetsDir, 'TimelineTab-zzz999.js'), 'export const t = 2;');
+
+    const chunks = collectTrailCodePrecacheChunks(tmpDist);
+    expect(chunks).toContain('/assets/LightboxModal-abc123.js');
+    expect(chunks).toContain('/assets/lightboxZoom-def456.js');
+    expect(chunks).not.toContain('/assets/TimelineTab-zzz999.js');
+
+    // Verify public/sw.js enforces strict code chunk caching and exposes VERIFY_TRAIL_CODE_CHUNKS
+    const swSource = fs.readFileSync(path.resolve(ROOT, 'public/sw.js'), 'utf8');
+    expect(swSource).toContain("payload?.type === 'VERIFY_TRAIL_CODE_CHUNKS'");
+    expect(swSource).toContain('codeChunkFailedCount === 0');
+    expect(swSource).toContain('codeChunkTotalCount');
+
+    // Verify verifyStoredOfflineTrails prunes stored trails when SW reports missing code chunks
+    window.localStorage.setItem(
+      'bucknall-archive:offline-trails:v1',
+      JSON.stringify({
+        'trains-canal': {
+          savedAt: '2026-04-01T00:00:00.000Z',
+          urls: ['/images/optimized/a.800w.11111111.webp'],
+        },
+      })
+    );
+
+    const originalCaches = globalThis.caches;
+    const originalServiceWorker = Object.getOwnPropertyDescriptor(navigator, 'serviceWorker');
+    const mockPostMessage = vi.fn((msg: { type: string }, transfer?: MessagePort[]) => {
+      if (msg.type === 'VERIFY_TRAIL_CODE_CHUNKS' && transfer?.[0]) {
+        transfer[0].postMessage({
+          type: 'VERIFY_TRAIL_CODE_CHUNKS_RESULT',
+          ok: false,
+          cachedCount: 1,
+          missingCount: 1,
+          totalCount: 2,
+        });
+      }
+    });
+
+    Object.defineProperty(globalThis, 'caches', {
+      configurable: true,
+      value: {
+        open: vi.fn(async () => ({
+          match: vi.fn(async () => ({ ok: true })),
+        })),
+      },
+    });
+    Object.defineProperty(navigator, 'serviceWorker', {
+      configurable: true,
+      value: {
+        controller: { postMessage: mockPostMessage },
+      },
+    });
+
+    try {
+      const verified = await verifyStoredOfflineTrails();
+      expect(verified).toEqual([]);
+      expect(mockPostMessage).toHaveBeenCalledWith(
+        { type: 'VERIFY_TRAIL_CODE_CHUNKS' },
+        expect.any(Array)
+      );
+      const remaining = JSON.parse(
+        window.localStorage.getItem('bucknall-archive:offline-trails:v1') ?? '{}'
+      ) as Record<string, unknown>;
+      expect(Object.keys(remaining)).toEqual([]);
+    } finally {
+      Object.defineProperty(globalThis, 'caches', {
+        configurable: true,
+        value: originalCaches,
+      });
+      if (originalServiceWorker) {
+        Object.defineProperty(navigator, 'serviceWorker', originalServiceWorker);
+      } else {
+        Object.defineProperty(navigator, 'serviceWorker', {
+          configurable: true,
+          value: undefined,
+        });
+      }
+    }
+  });
 });

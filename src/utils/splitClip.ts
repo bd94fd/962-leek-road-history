@@ -112,14 +112,15 @@ export interface SpyglassLensCoords {
 }
 
 /**
- * Applies split-curtain or spyglass circular CSS clip-path to a historic overlay.
+ * Applies split-curtain or spyglass circular CSS clip-path to a historic overlay,
+ * or clears any active clip-path in `'fade'` and `'side-by-side'` modes.
  *
  * - For `L.TileLayer`: writes viewport-derived map-pane layer coordinates onto the tile container.
  * - For `L.ImageOverlay`: computes coordinates in the element's local coordinate space by
  *   subtracting the projected NW corner (`map.latLngToLayerPoint(bounds.getNorthWest())`) so
  *   Leaflet 1.9.4's `transform: translate3d(min.x, min.y, 0)` never shifts the clip edge during
  *   drag, pan, zoom, resize, or tileerror fallback.
- * - For `L.LayerGroup`: recursively clips every child sheet.
+ * - For `L.LayerGroup`: recursively clips or clears every child sheet.
  */
 export function applySplitClipToLayer(
   layer: HistoricOverlayInstance | null,
@@ -137,7 +138,7 @@ export function applySplitClipToLayer(
     return;
   }
 
-  if (comparisonMode === 'fade') {
+  if (comparisonMode === 'fade' || comparisonMode === 'side-by-side') {
     clearHistoricLayerClip(layer);
     return;
   }
@@ -165,6 +166,10 @@ export function applySplitClipToLayer(
       const cy = Math.round(spyglass?.y ?? 160);
       target.element.style.clipPath = `circle(${radius}px at ${cx}px ${cy}px)`;
     }
+    return;
+  }
+
+  if (comparisonMode !== 'split') {
     return;
   }
 

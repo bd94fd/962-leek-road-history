@@ -109,6 +109,7 @@ function SplitAudioTourHarness({
       skipPrevious: vi.fn(),
       skipNext: vi.fn(),
       stopSpeech: vi.fn(),
+      retryLastSpeech: vi.fn(),
       registerStoryAdvanceListener: vi.fn(),
     }),
     []

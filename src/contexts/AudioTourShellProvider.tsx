@@ -1,5 +1,7 @@
-import { lazy, type ReactNode, Suspense, useCallback, useMemo, useRef, useState } from 'react';
+import { type ReactNode, Suspense, useCallback, useMemo, useRef, useState } from 'react';
+import { TabErrorBoundary } from '../components/TabErrorBoundary';
 import type { EnrichedLocalStory } from '../data/localStories';
+import { createRetryableLazy } from '../utils/retryableLazy';
 import {
   AudioTourActionsContext,
   type AudioTourActionsContextValue,
@@ -37,7 +39,7 @@ export type PendingAudioAction =
   | { type: 'toggleAutoAdvance' }
   | { type: 'setAutoAdvance'; enabled: boolean };
 
-const LazyAudioTourEngine = lazy(() =>
+const audioTourEngineLazy = createRetryableLazy(() =>
   import('./AudioTourContext').then((mod) => ({ default: mod.AudioTourEngine }))
 );
 
@@ -56,12 +58,29 @@ const IDLE_PROGRESS_VALUE: AudioTourProgressContextValue = {
 export function AudioTourShellProvider({ children }: { children: ReactNode }) {
   const [controller, setController] = useState<AudioTourControllerBundle | null>(null);
   const [engineRequested, setEngineRequested] = useState(false);
+  const [engineRetryTick, setEngineRetryTick] = useState(0);
   const pendingActionsRef = useRef<PendingAudioAction[]>([]);
   const advanceListenerRef = useRef<((storyId: string) => void) | null>(null);
 
   const enqueueAction = useCallback((action: PendingAudioAction) => {
     pendingActionsRef.current.push(action);
     setEngineRequested(true);
+  }, []);
+
+  const handleRetryEngine = useCallback(() => {
+    audioTourEngineLazy.retry();
+    setEngineRetryTick((prev) => prev + 1);
+  }, []);
+
+  const handleCloseEngineError = useCallback(() => {
+    const queued = pendingActionsRef.current;
+    pendingActionsRef.current = [];
+    for (const action of queued) {
+      if (action.type === 'playStoryById' || action.type === 'playGuidedStop') {
+        action.resolve(false);
+      }
+    }
+    setEngineRequested(false);
   }, []);
 
   const speechAvailable = isSpeechSynthesisSupported();
@@ -99,6 +118,7 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
       },
       skipPrevious: () => {},
       skipNext: () => {},
+      retryLastSpeech: () => Promise.resolve(false),
       stopSpeech: () => {},
       registerStoryAdvanceListener: (listener) => {
         advanceListenerRef.current = listener;
@@ -138,15 +158,28 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
       <AudioTourPlaybackContext value={controller?.playback ?? idlePlaybackValue}>
         <AudioTourProgressContext value={controller?.progress ?? IDLE_PROGRESS_VALUE}>
           <AudioTourContext value={controller?.combined ?? idleCombinedValue}>
-            {engineRequested && (
-              <Suspense fallback={null}>
-                <LazyAudioTourEngine
-                  onControllerChange={setController}
-                  pendingActionsRef={pendingActionsRef}
-                  initialAdvanceListenerRef={advanceListenerRef}
-                />
-              </Suspense>
-            )}
+            {engineRequested &&
+              (() => {
+                const AudioTourEngine = audioTourEngineLazy.getComponent();
+                return (
+                  <TabErrorBoundary
+                    variant="compact"
+                    title="Could not load the audio tour player"
+                    description="The narration engine could not load right now. Check your connection and try again."
+                    resetKey={`audio-tour-engine-${engineRetryTick}`}
+                    onRetry={handleRetryEngine}
+                    onClose={handleCloseEngineError}
+                  >
+                    <Suspense key={engineRetryTick} fallback={null}>
+                      <AudioTourEngine
+                        onControllerChange={setController}
+                        pendingActionsRef={pendingActionsRef}
+                        initialAdvanceListenerRef={advanceListenerRef}
+                      />
+                    </Suspense>
+                  </TabErrorBoundary>
+                );
+              })()}
             {children}
           </AudioTourContext>
         </AudioTourProgressContext>

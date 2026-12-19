@@ -214,8 +214,15 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
     []
   );
 
+  const failedRequestRef = useRef<
+    | { kind: 'story'; storyId: string; queueIds?: readonly string[] }
+    | { kind: 'guidedStop'; tourId: string; stopId: string }
+    | null
+  >(null);
+
   const stopSpeech = useCallback(() => {
     speechSessionRef.current += 1;
+    failedRequestRef.current = null;
     if (isSpeechSynthesisSupported()) {
       try {
         window.speechSynthesis.cancel();
@@ -387,6 +394,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       if (!isSpeechSynthesisSupported()) return false;
       const story = await resolveStoryById(storyId);
       if (!story) {
+        failedRequestRef.current = { kind: 'story', storyId, queueIds };
         setIsPlaying(false);
         setIsPaused(false);
         setSpeechError(
@@ -394,6 +402,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
         );
         return false;
       }
+      failedRequestRef.current = null;
       speakStoryFromIndex(story, 0, speechRateRef.current, queueIds);
       return true;
     },
@@ -501,21 +510,36 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       try {
         const { GUIDED_TOURS } = await import('../data/mapData');
         const tour = GUIDED_TOURS.find((entry) => entry.id === tourId);
-        if (!tour) return false;
-        const queue: ActiveGuidedStop[] = tour.stops.map((stop) => ({
+        if (!tour) {
+          failedRequestRef.current = { kind: 'guidedStop', tourId, stopId };
+          setIsPlaying(false);
+          setIsPaused(false);
+          setSpeechError('Could not load that guided tour stop for read-aloud. Please try again.');
+          return false;
+        }
+        const queue: ActiveGuidedStop[] = tour.stops.map((stop, idx) => ({
           tourId: tour.id,
           tourTitle: tour.title,
           stopId: stop.id,
+          stepNumber: idx + 1,
           stopTitle: stop.title,
           layerNote: stop.layerNote,
           narrative: stop.narrative,
           landmarkId: stop.landmarkId,
         }));
         const target = queue.find((entry) => entry.stopId === stopId);
-        if (!target) return false;
+        if (!target) {
+          failedRequestRef.current = { kind: 'guidedStop', tourId, stopId };
+          setIsPlaying(false);
+          setIsPaused(false);
+          setSpeechError('Could not load that guided tour stop for read-aloud. Please try again.');
+          return false;
+        }
+        failedRequestRef.current = null;
         speakGuidedStopFromIndex(target, 0, speechRateRef.current, queue);
         return true;
       } catch {
+        failedRequestRef.current = { kind: 'guidedStop', tourId, stopId };
         setIsPlaying(false);
         setIsPaused(false);
         setSpeechError('Could not load that guided tour stop for read-aloud. Please try again.');
@@ -524,6 +548,37 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
     },
     [speakGuidedStopFromIndex]
   );
+
+  const retryLastSpeech = useCallback(async (): Promise<boolean> => {
+    const failed = failedRequestRef.current;
+    if (failed) {
+      if (failed.kind === 'story') {
+        return playStoryById(failed.storyId, failed.queueIds);
+      }
+      return playGuidedStop(failed.tourId, failed.stopId);
+    }
+    const currentStory = activeStoryRef.current;
+    if (currentStory) {
+      speakStoryFromIndex(
+        currentStory,
+        currentSegmentIndexRef.current,
+        speechRateRef.current,
+        queueStoryIdsRef.current
+      );
+      return true;
+    }
+    const currentStop = activeGuidedStopRef.current;
+    if (currentStop) {
+      speakGuidedStopFromIndex(
+        currentStop,
+        currentSegmentIndexRef.current,
+        speechRateRef.current,
+        guidedStopQueueRef.current
+      );
+      return true;
+    }
+    return false;
+  }, [playGuidedStop, playStoryById, speakGuidedStopFromIndex, speakStoryFromIndex]);
 
   const pauseCurrentSpeech = useCallback(() => {
     speechSessionRef.current += 1;
@@ -800,6 +855,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       setAutoAdvance,
       skipPrevious,
       skipNext,
+      retryLastSpeech,
       stopSpeech,
       registerStoryAdvanceListener,
     }),
@@ -815,6 +871,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       setAutoAdvance,
       skipPrevious,
       skipNext,
+      retryLastSpeech,
       stopSpeech,
       registerStoryAdvanceListener,
     ]

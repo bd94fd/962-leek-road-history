@@ -312,9 +312,9 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
       />
     );
 
-    // Open visual browser panel from More menu
+    // Open visual browser panel from More disclosure
     await user.click(screen.getByRole('button', { name: /^More$/i }));
-    const browseBtn = screen.getByRole('menuitem', { name: /Browse all \d+ sites/i });
+    const browseBtn = screen.getByRole('button', { name: /Browse all \d+ sites/i });
     await user.click(browseBtn);
 
     const browserPanel = screen.getByTestId('comparison-site-browser');
@@ -339,7 +339,7 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
 
     // Copy link writes canonical hash with pair + cmode=side-by-side
     await user.click(screen.getByRole('button', { name: /^More$/i }));
-    const copyBtn = screen.getByRole('menuitem', { name: /^Copy link$/i });
+    const copyBtn = screen.getByRole('button', { name: /^Copy link$/i });
     await user.click(copyBtn);
     expect(writeText).toHaveBeenCalledTimes(1);
     const copiedUrl = writeText.mock.calls[0][0] as string;

@@ -22,6 +22,7 @@ export interface ActiveGuidedStop {
   tourId: string;
   tourTitle: string;
   stopId: string;
+  stepNumber: number;
   stopTitle: string;
   layerNote: string;
   narrative: string;
@@ -40,6 +41,7 @@ export interface AudioTourActionsContextValue {
   setAutoAdvance: (enabled: boolean) => void;
   skipPrevious: () => void;
   skipNext: () => void;
+  retryLastSpeech: () => Promise<boolean>;
   stopSpeech: () => void;
   registerStoryAdvanceListener: (listener: ((storyId: string) => void) | null) => void;
 }

@@ -1,12 +1,6 @@
 import { Check, ChevronDown, Download } from 'lucide-react';
-import {
-  type KeyboardEvent as ReactKeyboardEvent,
-  useCallback,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react';
+import { useCallback, useEffect, useId, useState } from 'react';
+import { useActionMenu } from '../hooks/useActionMenu';
 import { downloadTextFile, type ExportFormat } from '../utils/dataExport';
 
 export interface ExportMenuProps {
@@ -64,16 +58,22 @@ export function ExportMenu({
   align = 'right',
 }: ExportMenuProps) {
   const menuId = useId();
-  const [open, setOpen] = useState(false);
   const [openUpward, setOpenUpward] = useState(false);
   const [resolvedAlign, setResolvedAlign] = useState<'left' | 'right'>(align);
   const [exportedFormat, setExportedFormat] = useState<ExportFormat | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState('');
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const menuRef = useRef<HTMLDivElement | null>(null);
-  const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const pendingFocusRef = useRef<'first' | 'last'>('first');
+
+  const {
+    open,
+    closeMenu,
+    toggleMenu,
+    containerRef,
+    menuRef,
+    triggerRef,
+    handleTriggerKeyDown,
+    handleMenuKeyDown,
+  } = useActionMenu({ disabled: itemCount <= 0 });
 
   const updatePopoverPlacement = useCallback(() => {
     if (typeof window === 'undefined' || !triggerRef.current) {
@@ -97,106 +97,18 @@ export function ExportMenu({
     } else {
       setResolvedAlign(align);
     }
-  }, [align]);
+  }, [align, triggerRef]);
 
   useEffect(() => {
-    if (!open) return;
-
+    if (!open) return undefined;
     updatePopoverPlacement();
-
-    const focusMenuItem = () => {
-      const items = Array.from(
-        menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []
-      );
-      if (items.length === 0) return;
-      const target = pendingFocusRef.current === 'last' ? items[items.length - 1] : items[0];
-      target?.focus();
-    };
-
-    let rafId: number | null = null;
-    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-      rafId = window.requestAnimationFrame(focusMenuItem);
-    } else {
-      focusMenuItem();
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        event.stopPropagation();
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
-    const handlePointerDown = (event: PointerEvent) => {
-      const target = event.target as Node | null;
-      if (target && !containerRef.current?.contains(target)) {
-        setOpen(false);
-      }
-    };
-    // Capture phase ensures Escape closes ExportMenu before parent dialogs/drawers (e.g. SavedCollectionDrawer)
-    document.addEventListener('keydown', handleKeyDown, true);
-    document.addEventListener('pointerdown', handlePointerDown);
     window.addEventListener('resize', updatePopoverPlacement);
     window.addEventListener('scroll', updatePopoverPlacement, true);
     return () => {
-      if (rafId !== null && typeof window !== 'undefined') {
-        window.cancelAnimationFrame?.(rafId);
-      }
-      document.removeEventListener('keydown', handleKeyDown, true);
-      document.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('resize', updatePopoverPlacement);
       window.removeEventListener('scroll', updatePopoverPlacement, true);
     };
   }, [open, updatePopoverPlacement]);
-
-  const handleTriggerKeyDown = useCallback(
-    (event: ReactKeyboardEvent<HTMLButtonElement>) => {
-      if (itemCount <= 0) return;
-      if (event.key === 'ArrowDown') {
-        event.preventDefault();
-        pendingFocusRef.current = 'first';
-        setOpen(true);
-      } else if (event.key === 'ArrowUp') {
-        event.preventDefault();
-        pendingFocusRef.current = 'last';
-        setOpen(true);
-      }
-    },
-    [itemCount]
-  );
-
-  const handleMenuKeyDown = useCallback((event: ReactKeyboardEvent<HTMLDivElement>) => {
-    const items = Array.from(
-      menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []
-    );
-    if (items.length === 0) return;
-    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
-
-    if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      const nextIndex = currentIndex >= 0 ? (currentIndex + 1) % items.length : 0;
-      items[nextIndex]?.focus();
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      const prevIndex =
-        currentIndex >= 0 ? (currentIndex - 1 + items.length) % items.length : items.length - 1;
-      items[prevIndex]?.focus();
-    } else if (event.key === 'Home') {
-      event.preventDefault();
-      items[0]?.focus();
-    } else if (event.key === 'End') {
-      event.preventDefault();
-      items[items.length - 1]?.focus();
-    } else if (event.key === 'Escape') {
-      event.preventDefault();
-      event.stopPropagation();
-      setOpen(false);
-      triggerRef.current?.focus();
-    } else if (event.key === 'Tab') {
-      setOpen(false);
-    }
-  }, []);
 
   const handleSelectFormat = (opt: (typeof FORMAT_OPTIONS)[number]) => {
     if (itemCount <= 0) return;
@@ -209,8 +121,7 @@ export function ExportMenu({
       setExportedFormat(null);
       setExportError('Download could not start in this browser.');
       setStatusMessage(`Export failed for ${opt.label}`);
-      setOpen(false);
-      triggerRef.current?.focus();
+      closeMenu(true);
       window.setTimeout(() => {
         setExportError(null);
       }, 4000);
@@ -221,8 +132,7 @@ export function ExportMenu({
     setStatusMessage(
       `Exported ${itemCount} ${itemCount === 1 ? 'record' : 'records'} as ${opt.label}`
     );
-    setOpen(false);
-    triggerRef.current?.focus();
+    closeMenu(true);
     window.setTimeout(() => {
       setExportedFormat((current) => (current === opt.format ? null : current));
     }, 1800);
@@ -237,10 +147,7 @@ export function ExportMenu({
         aria-expanded={open}
         aria-controls={menuId}
         aria-haspopup="menu"
-        onClick={() => {
-          pendingFocusRef.current = 'first';
-          setOpen((prev) => !prev);
-        }}
+        onClick={toggleMenu}
         onKeyDown={handleTriggerKeyDown}
         className={
           buttonClassName ??

@@ -134,10 +134,12 @@ describe('Wave 1 — Area 3: Zero idle print prefetch & Print Dossier completene
     }
   });
 
-  it('marks the Quarantined Research Queue as print-hidden in ChecklistTab', () => {
+  it('marks the Archive Research Queue as print-hidden in ChecklistTab', async () => {
+    const user = userEvent.setup();
     render(<ChecklistTab />);
+    await user.click(screen.getByRole('tab', { name: /Archive Research Queue/i }));
     const quarantineHeading = screen.getByRole('heading', {
-      name: /Leads Still Being Checked/i,
+      name: /Archive Research Queue/i,
     });
     const printHiddenAncestor = quarantineHeading.closest('.print-hidden');
     expect(printHiddenAncestor).toBeTruthy();

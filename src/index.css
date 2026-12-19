@@ -97,12 +97,16 @@
       var(--sticky-subbar-height, 0px) +
       16px
     );
-    scroll-padding-bottom: calc(var(--mobile-bottom-nav-height, 75px) + 16px);
+    scroll-padding-bottom: calc(
+      var(--mobile-bottom-nav-height, 75px) +
+      var(--audio-miniplayer-clearance, 0px) +
+      16px
+    );
   }
 
   @media (min-width: 768px) {
     html {
-      scroll-padding-bottom: 0px;
+      scroll-padding-bottom: var(--audio-miniplayer-clearance, 0px);
     }
   }
 
@@ -239,9 +243,11 @@
 }
 
 .lightbox-surface :focus-visible,
-dialog.lightbox-surface:focus-visible {
+dialog.lightbox-surface:focus-visible,
+.dark-surface :focus-visible {
   outline: 2px solid #f7f4ee;
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #1e1c1a;
 }
 
 dialog.lightbox-dialog::backdrop {

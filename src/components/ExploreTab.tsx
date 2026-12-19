@@ -37,6 +37,7 @@ import {
 } from '../data/localStoriesIndex';
 import type { ImageVariant, VideoLink } from '../data/types';
 import { WALKTHROUGH_SUMMARIES, type WalkthroughSummary } from '../data/walkthroughsIndex';
+import { useActionMenu } from '../hooks/useActionMenu';
 import { getExploreMediaEntry } from '../utils/exploreMedia';
 import type { HashWalkProximity, TabId } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
@@ -127,6 +128,141 @@ function matchesSummaryQuery(story: LocalStorySummary, normalizedQuery: string):
 
 type FullStoryMatcher = (normalizedQuery: string) => ReadonlySet<string>;
 
+interface TrailMoreMenuProps {
+  adventureId: WalkingAdventureId;
+  adventureTitle: string;
+  isOpen: boolean;
+  onOpenChange: (nextOpen: boolean) => void;
+  onPrintTrail?: (adventureId: WalkingAdventureId) => void;
+  isPreparingPrint: boolean;
+  multiStopUrl: string | null;
+  walkthrough: WalkthroughSummary | undefined;
+  onDownloadWalkthrough: (
+    walkthrough: WalkthroughSummary,
+    format: 'gpx' | 'geojson'
+  ) => Promise<void>;
+}
+
+function TrailMoreMenu({
+  adventureId,
+  adventureTitle,
+  isOpen,
+  onOpenChange,
+  onPrintTrail,
+  isPreparingPrint,
+  multiStopUrl,
+  walkthrough,
+  onDownloadWalkthrough,
+}: TrailMoreMenuProps) {
+  const {
+    containerRef,
+    menuRef,
+    triggerRef,
+    closeMenu,
+    toggleMenu,
+    handleTriggerKeyDown,
+    handleMenuKeyDown,
+  } = useActionMenu({ isOpen, onOpenChange });
+
+  return (
+    <div ref={containerRef} className="relative" data-trail-more-menu>
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+        aria-controls={`trail-more-menu-${adventureId}`}
+        onClick={toggleMenu}
+        onKeyDown={handleTriggerKeyDown}
+        className="relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg transition-colors cursor-pointer"
+      >
+        <MoreHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
+        <span>More</span>
+        <span className="sr-only"> actions for {adventureTitle}</span>
+      </button>
+      {isOpen && (
+        <div
+          ref={menuRef}
+          id={`trail-more-menu-${adventureId}`}
+          role="menu"
+          aria-label={`More actions for ${adventureTitle}`}
+          onKeyDown={handleMenuKeyDown}
+          className="popover-reveal-up absolute right-0 bottom-full mb-1.5 z-30 w-56 rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-0.5"
+        >
+          {onPrintTrail && (
+            <button
+              type="button"
+              role="menuitem"
+              tabIndex={-1}
+              disabled={isPreparingPrint}
+              aria-busy={isPreparingPrint || undefined}
+              onClick={() => {
+                closeMenu(true);
+                onPrintTrail(adventureId);
+              }}
+              className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted disabled:opacity-60 disabled:cursor-wait transition-colors cursor-pointer text-left"
+            >
+              <Printer className="w-3.5 h-3.5 text-blue-brick shrink-0" aria-hidden="true" />
+              <span>{isPreparingPrint ? 'Preparing…' : 'Print Trail'}</span>
+              <span className="sr-only"> — {adventureTitle}</span>
+            </button>
+          )}
+          {multiStopUrl && (
+            <a
+              href={multiStopUrl}
+              role="menuitem"
+              tabIndex={-1}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => closeMenu(true)}
+              className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1F5E5B] hover:bg-surface-muted transition-colors text-left"
+            >
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Route in Maps</span>
+              <span className="sr-only">
+                {' '}
+                — {adventureTitle} (opens multi-stop walking directions in new tab)
+              </span>
+            </a>
+          )}
+          {walkthrough && (
+            <>
+              <button
+                type="button"
+                role="menuitem"
+                tabIndex={-1}
+                onClick={() => {
+                  closeMenu(true);
+                  void onDownloadWalkthrough(walkthrough, 'gpx');
+                }}
+                className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted transition-colors cursor-pointer text-left"
+              >
+                <Download className="w-3.5 h-3.5 text-blue-brick shrink-0" aria-hidden="true" />
+                <span>Download GPS route (GPX)</span>
+                <span className="sr-only"> — {adventureTitle}</span>
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                tabIndex={-1}
+                onClick={() => {
+                  closeMenu(true);
+                  void onDownloadWalkthrough(walkthrough, 'geojson');
+                }}
+                className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted transition-colors cursor-pointer text-left"
+              >
+                <Download className="w-3.5 h-3.5 text-blue-brick shrink-0" aria-hidden="true" />
+                <span>Download map data (GeoJSON)</span>
+                <span className="sr-only"> — {adventureTitle}</span>
+              </button>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function ExploreTab({
   onSelectTab,
   onStartGuidedWalk,
@@ -185,26 +321,6 @@ export default function ExploreTab({
   const [openTrailMenuId, setOpenTrailMenuId] = useState<WalkingAdventureId | null>(null);
   const undoTimerRef = useRef<number | null>(null);
   const storiesSectionRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    if (!openTrailMenuId) return;
-    const handlePointerDown = (event: MouseEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target?.closest('[data-trail-more-menu]')) return;
-      setOpenTrailMenuId(null);
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setOpenTrailMenuId(null);
-      }
-    };
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [openTrailMenuId]);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -587,110 +703,146 @@ export default function ExploreTab({
             </div>
           </div>
 
-          {/* Embossed Circular Walking Trail & Guided Tour Badges */}
-          <div className="flex flex-wrap items-center gap-3 md:justify-end">
-            <ul
-              className="flex flex-wrap items-center gap-2.5"
-              aria-label="Walking Adventure and Guided Tour badges"
+          {/* Labeled Story Filters & Guided Map Tours Badge Groups */}
+          <div className="flex flex-wrap items-start gap-4 md:justify-end">
+            {/* biome-ignore lint/a11y/useSemanticElements: passport badge subgroup uses ARIA group with explicit heading label */}
+            <div
+              role="group"
+              aria-labelledby="passport-story-filters-label"
+              className="space-y-1.5"
             >
-              {trailProgress.map((trail) => {
-                const isSelected = selectedAdventure === trail.adventureId;
-                return (
-                  <li
-                    key={trail.adventureId}
-                    title={`${trail.title}: ${trail.spotted} of ${trail.total} spotted`}
-                    className="flex flex-col items-center gap-1"
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={isSelected}
-                      onClick={() => {
-                        const next = isSelected ? null : trail.adventureId;
-                        setSelectedAdventure(next);
-                        if (next) {
-                          storiesSectionRef.current?.scrollIntoView?.({
-                            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-                            block: 'start',
-                          });
+              <span
+                id="passport-story-filters-label"
+                className="block text-xs font-semibold uppercase tracking-wider text-ink-secondary"
+              >
+                Story Filters
+              </span>
+              <ul className="flex flex-wrap items-center gap-2.5" aria-label="Story Filters">
+                {trailProgress.map((trail) => {
+                  const isSelected = selectedAdventure === trail.adventureId;
+                  return (
+                    <li
+                      key={trail.adventureId}
+                      title={`${trail.title}: ${trail.spotted} of ${trail.total} spotted`}
+                      className="flex flex-col items-center gap-1"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => {
+                          const next = isSelected ? null : trail.adventureId;
+                          setSelectedAdventure(next);
+                          if (next) {
+                            storiesSectionRef.current?.scrollIntoView?.({
+                              behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+                              block: 'start',
+                            });
+                          }
+                        }}
+                        aria-label={
+                          trail.completed
+                            ? `${trail.title} story filter: ${trail.spotted} of ${trail.total} spotted (completed)`
+                            : undefined
                         }
-                      }}
-                      aria-label={
-                        trail.completed
-                          ? `${trail.title} badge: ${trail.spotted} of ${trail.total} spotted (completed)`
-                          : undefined
-                      }
-                      className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-card ${
-                        trail.completed
-                          ? 'text-white border-white/60 shadow-card stamp-pop'
-                          : 'bg-paper-bg text-ink-secondary border-dashed border-control-border hover:border-ink-secondary'
-                      } ${
-                        isSelected
-                          ? 'ring-2 ring-offset-2 ring-potteries-brick ring-offset-surface-muted border-solid border-potteries-brick text-ink-primary'
-                          : ''
-                      }`}
-                      style={trail.completed ? { backgroundColor: trail.accentColor } : undefined}
-                    >
-                      {trail.completed ? (
-                        <Check className="w-5 h-5" aria-hidden="true" />
-                      ) : (
-                        <>
-                          <span className="text-xs font-bold tabular-nums">
-                            {trail.spotted}/{trail.total}
+                        className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-card ${
+                          trail.completed
+                            ? 'text-white border-white/60 shadow-card stamp-pop'
+                            : 'bg-paper-bg text-ink-secondary border-dashed border-control-border hover:border-ink-secondary'
+                        } ${
+                          isSelected
+                            ? 'ring-2 ring-offset-2 ring-potteries-brick ring-offset-surface-muted border-solid border-potteries-brick text-ink-primary'
+                            : ''
+                        }`}
+                        style={trail.completed ? { backgroundColor: trail.accentColor } : undefined}
+                      >
+                        {trail.completed ? (
+                          <Check className="w-5 h-5" aria-hidden="true" />
+                        ) : (
+                          <>
+                            <span className="text-xs font-bold tabular-nums">
+                              {trail.spotted}/{trail.total}
+                            </span>
+                            <span className="sr-only"> spotted — filter by {trail.title}</span>
+                          </>
+                        )}
+                      </button>
+                      <span className="text-xs font-semibold text-ink-secondary max-w-[96px] text-center leading-tight">
+                        {trail.shortTitle}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            {guidedTourProgress.length > 0 && (
+              /* biome-ignore lint/a11y/useSemanticElements: passport badge subgroup uses ARIA group with explicit heading label */
+              <div
+                role="group"
+                aria-labelledby="passport-guided-tours-label"
+                className="space-y-1.5 sm:pl-4 sm:border-l sm:border-border-hairline"
+              >
+                <span
+                  id="passport-guided-tours-label"
+                  className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[#1F4E5F]"
+                >
+                  <MapIcon className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span>Guided Map Tours</span>
+                </span>
+                <ul className="flex flex-wrap items-center gap-2.5" aria-label="Guided Map Tours">
+                  {guidedTourProgress.map((tour) => {
+                    const badgeLabel = tour.shortTitle;
+                    return (
+                      <li
+                        key={tour.walkthroughId}
+                        title={`${tour.title}: ${tour.spotted} of ${tour.total} stops stamped — opens on Historic Map`}
+                        className="flex flex-col items-center gap-1"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => onStartGuidedWalk(tour.walkthroughId)}
+                          aria-label={
+                            tour.completed
+                              ? `Open ${tour.title} on Historic Map (${tour.spotted} of ${tour.total} stamped, completed)`
+                              : undefined
+                          }
+                          className={`relative w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-card ${
+                            tour.completed
+                              ? 'text-white border-white/60 shadow-card stamp-pop'
+                              : 'bg-paper-bg text-[#1F4E5F] border-dotted border-[#1F4E5F] hover:border-[#183E4C]'
+                          }`}
+                          style={tour.completed ? { backgroundColor: tour.accentColor } : undefined}
+                        >
+                          {tour.completed ? (
+                            <Check className="w-5 h-5" aria-hidden="true" />
+                          ) : (
+                            <>
+                              <span className="text-xs font-bold tabular-nums">
+                                {tour.spotted}/{tour.total}
+                              </span>
+                              <span className="sr-only">
+                                {' '}
+                                stamped — open {tour.title} on Historic Map
+                              </span>
+                            </>
+                          )}
+                          <span
+                            data-testid={`passport-tour-map-cue-${tour.walkthroughId}`}
+                            aria-hidden="true"
+                            className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#1F4E5F] text-white border border-paper-bg flex items-center justify-center shadow-card"
+                          >
+                            <MapIcon className="w-2.5 h-2.5" />
                           </span>
-                          <span className="sr-only"> spotted — filter by {trail.title}</span>
-                        </>
-                      )}
-                    </button>
-                    <span className="text-xs font-semibold text-ink-secondary max-w-[88px] text-center leading-tight line-clamp-1">
-                      {trail.title.split(' ')[0].replace(/,$/, '')}
-                    </span>
-                  </li>
-                );
-              })}
-              {guidedTourProgress.map((tour) => {
-                const badgeLabel = tour.shortTitle;
-                return (
-                  <li
-                    key={tour.walkthroughId}
-                    title={`${tour.title}: ${tour.spotted} of ${tour.total} stops stamped`}
-                    className="flex flex-col items-center gap-1"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => onStartGuidedWalk(tour.walkthroughId)}
-                      aria-label={
-                        tour.completed
-                          ? `Open ${tour.title} on Historic Map (${tour.spotted} of ${tour.total} stamped, completed)`
-                          : undefined
-                      }
-                      className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-card ${
-                        tour.completed
-                          ? 'text-white border-white/60 shadow-card stamp-pop'
-                          : 'bg-paper-bg text-[#1F4E5F] border-dotted border-[#1F4E5F] hover:border-[#183E4C]'
-                      }`}
-                      style={tour.completed ? { backgroundColor: tour.accentColor } : undefined}
-                    >
-                      {tour.completed ? (
-                        <Check className="w-5 h-5" aria-hidden="true" />
-                      ) : (
-                        <>
-                          <span className="text-xs font-bold tabular-nums">
-                            {tour.spotted}/{tour.total}
-                          </span>
-                          <span className="sr-only">
-                            {' '}
-                            stamped — open {tour.title} on Historic Map
-                          </span>
-                        </>
-                      )}
-                    </button>
-                    <span className="text-xs font-semibold text-[#1F4E5F] max-w-[116px] text-center leading-tight">
-                      {badgeLabel}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
+                        </button>
+                        <span className="text-xs font-semibold text-[#1F4E5F] max-w-[116px] text-center leading-tight">
+                          {badgeLabel}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
 
             {allWalkthroughSpottedCount > 0 &&
               (confirmingReset ? (
@@ -1072,112 +1224,19 @@ export default function ExploreTab({
                               <span className="sr-only">— {adventure.title}</span>
                             </button>
                             {hasMoreActions && (
-                              <div className="relative" data-trail-more-menu>
-                                <button
-                                  type="button"
-                                  aria-haspopup="menu"
-                                  aria-expanded={isMenuOpen}
-                                  aria-controls={`trail-more-menu-${adventure.id}`}
-                                  onClick={() =>
-                                    setOpenTrailMenuId((prev) =>
-                                      prev === adventure.id ? null : adventure.id
-                                    )
-                                  }
-                                  className="relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg transition-colors cursor-pointer"
-                                >
-                                  <MoreHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
-                                  <span>More</span>
-                                  <span className="sr-only"> actions for {adventure.title}</span>
-                                </button>
-                                {isMenuOpen && (
-                                  <div
-                                    id={`trail-more-menu-${adventure.id}`}
-                                    role="menu"
-                                    aria-label={`More actions for ${adventure.title}`}
-                                    className="popover-reveal-up absolute right-0 bottom-full mb-1.5 z-30 w-56 rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-0.5"
-                                  >
-                                    {onPrintTrail && (
-                                      <button
-                                        type="button"
-                                        role="menuitem"
-                                        disabled={isPreparingPrint}
-                                        aria-busy={isPreparingPrint || undefined}
-                                        onClick={() => {
-                                          setOpenTrailMenuId(null);
-                                          onPrintTrail(adventure.id);
-                                        }}
-                                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted disabled:opacity-60 disabled:cursor-wait transition-colors cursor-pointer text-left"
-                                      >
-                                        <Printer
-                                          className="w-3.5 h-3.5 text-blue-brick shrink-0"
-                                          aria-hidden="true"
-                                        />
-                                        <span>
-                                          {isPreparingPrint ? 'Preparing…' : 'Print Trail'}
-                                        </span>
-                                        <span className="sr-only"> — {adventure.title}</span>
-                                      </button>
-                                    )}
-                                    {multiStopUrl && (
-                                      <a
-                                        href={multiStopUrl}
-                                        role="menuitem"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        onClick={() => setOpenTrailMenuId(null)}
-                                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1F5E5B] hover:bg-surface-muted transition-colors text-left"
-                                      >
-                                        <ExternalLink
-                                          className="w-3.5 h-3.5 shrink-0"
-                                          aria-hidden="true"
-                                        />
-                                        <span>Route in Maps</span>
-                                        <span className="sr-only">
-                                          {' '}
-                                          — {adventure.title} (opens multi-stop walking directions
-                                          in new tab)
-                                        </span>
-                                      </a>
-                                    )}
-                                    {wt && (
-                                      <>
-                                        <button
-                                          type="button"
-                                          role="menuitem"
-                                          onClick={() => {
-                                            setOpenTrailMenuId(null);
-                                            void handleDownloadWalkthrough(wt, 'gpx');
-                                          }}
-                                          className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted transition-colors cursor-pointer text-left"
-                                        >
-                                          <Download
-                                            className="w-3.5 h-3.5 text-blue-brick shrink-0"
-                                            aria-hidden="true"
-                                          />
-                                          <span>Download GPS route (GPX)</span>
-                                          <span className="sr-only"> — {adventure.title}</span>
-                                        </button>
-                                        <button
-                                          type="button"
-                                          role="menuitem"
-                                          onClick={() => {
-                                            setOpenTrailMenuId(null);
-                                            void handleDownloadWalkthrough(wt, 'geojson');
-                                          }}
-                                          className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted transition-colors cursor-pointer text-left"
-                                        >
-                                          <Download
-                                            className="w-3.5 h-3.5 text-blue-brick shrink-0"
-                                            aria-hidden="true"
-                                          />
-                                          <span>Download map data (GeoJSON)</span>
-                                          <span className="sr-only"> — {adventure.title}</span>
-                                        </button>
-                                      </>
-                                    )}
-                                  </div>
-                                )}
-                              </div>
+                              <TrailMoreMenu
+                                adventureId={adventure.id}
+                                adventureTitle={adventure.title}
+                                isOpen={isMenuOpen}
+                                onOpenChange={(nextOpen) =>
+                                  setOpenTrailMenuId(nextOpen ? adventure.id : null)
+                                }
+                                onPrintTrail={onPrintTrail}
+                                isPreparingPrint={isPreparingPrint}
+                                multiStopUrl={multiStopUrl}
+                                walkthrough={wt}
+                                onDownloadWalkthrough={handleDownloadWalkthrough}
+                              />
                             )}
                           </div>
                         );

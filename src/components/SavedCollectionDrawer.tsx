@@ -6,9 +6,11 @@ import {
   Image as ImageIcon,
   LinkHorizontal,
   Plus,
+  RotateCcw,
   SquareAxisVertical,
   Tag,
   Trash2,
+  TriangleExclamationPoint,
   Undo2,
   X,
 } from 'lucide-react';
@@ -300,6 +302,33 @@ export default function SavedCollectionDrawer({
   const [sourcesById, setSourcesById] = useState<Readonly<Record<string, SourceRecord>> | null>(
     () => cachedSourcesById
   );
+  type DatasetLoadStatus = 'idle' | 'loading' | 'loaded' | 'error';
+  const [galleryStatus, setGalleryStatus] = useState<DatasetLoadStatus>(() =>
+    cachedGalleryByFile ? 'loaded' : 'idle'
+  );
+  const [comparisonStatus, setComparisonStatus] = useState<DatasetLoadStatus>(() =>
+    cachedComparisonById ? 'loaded' : 'idle'
+  );
+  const [sourcesStatus, setSourcesStatus] = useState<DatasetLoadStatus>(() =>
+    cachedSourcesById ? 'loaded' : 'idle'
+  );
+  const [datasetRetryTick, setDatasetRetryTick] = useState(0);
+  const mountedRef = useRef(true);
+  const inFlightRef = useRef({ gallery: false, comparisons: false, sources: false });
+  const statusRef = useRef({
+    gallery: cachedGalleryByFile ? ('loaded' as DatasetLoadStatus) : ('idle' as DatasetLoadStatus),
+    comparisons: cachedComparisonById
+      ? ('loaded' as DatasetLoadStatus)
+      : ('idle' as DatasetLoadStatus),
+    sources: cachedSourcesById ? ('loaded' as DatasetLoadStatus) : ('idle' as DatasetLoadStatus),
+  });
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const rawSharedDecoded = useMemo(
     () => (sharedColParam ? decodeCollectionParam(sharedColParam) : null),
@@ -318,48 +347,146 @@ export default function SavedCollectionDrawer({
     ((rawSharedDecoded?.collection.sources.length ?? 0) > 0 || localCollection.sources.length > 0);
 
   const isLoadingRequiredData =
-    (needsPlates && !galleryByFile) ||
-    (needsComparisons && !comparisonById) ||
-    (needsSources && !sourcesById);
+    (needsPlates && (galleryStatus === 'idle' || galleryStatus === 'loading')) ||
+    (needsComparisons && (comparisonStatus === 'idle' || comparisonStatus === 'loading')) ||
+    (needsSources && (sourcesStatus === 'idle' || sourcesStatus === 'loading'));
 
-  useEffect(() => {
-    if (!open) return;
-    let active = true;
+  const expectedCollection =
+    sharedColParam && rawSharedDecoded ? rawSharedDecoded.collection : localCollection;
 
-    if (needsPlates && !galleryByFile) {
-      void loadGalleryByFile()
-        .then((map) => {
-          if (active) setGalleryByFile(map);
-        })
-        .catch(() => {});
+  const failedDatasets = useMemo(() => {
+    const failed: { key: 'plates' | 'comparisons' | 'sources'; label: string; count: number }[] =
+      [];
+    if (needsPlates && galleryStatus === 'error') {
+      failed.push({
+        key: 'plates',
+        label: 'photographs',
+        count: expectedCollection.plates.length,
+      });
     }
-    if (needsComparisons && !comparisonById) {
-      void loadComparisonById()
-        .then((map) => {
-          if (active) setComparisonById(map);
-        })
-        .catch(() => {});
+    if (needsComparisons && comparisonStatus === 'error') {
+      failed.push({
+        key: 'comparisons',
+        label: 'comparisons',
+        count: expectedCollection.comparisons.length,
+      });
     }
-    if (needsSources && !sourcesById) {
-      void loadSourcesRecord()
-        .then((record) => {
-          if (active) setSourcesById(record);
-        })
-        .catch(() => {});
+    if (needsSources && sourcesStatus === 'error') {
+      failed.push({
+        key: 'sources',
+        label: 'bibliography sources',
+        count: expectedCollection.sources.length,
+      });
     }
-
-    return () => {
-      active = false;
-    };
+    return failed;
   }, [
-    open,
     needsPlates,
     needsComparisons,
     needsSources,
-    galleryByFile,
-    comparisonById,
-    sourcesById,
+    galleryStatus,
+    comparisonStatus,
+    sourcesStatus,
+    expectedCollection.plates.length,
+    expectedCollection.comparisons.length,
+    expectedCollection.sources.length,
   ]);
+
+  const hasDatasetErrors = failedDatasets.length > 0;
+  const hasIncompleteRequiredData = isLoadingRequiredData || hasDatasetErrors;
+  const unloadedFailedItemCount = failedDatasets.reduce((sum, entry) => sum + entry.count, 0);
+
+  const handleRetryFailedDatasets = useCallback(() => {
+    if (statusRef.current.gallery === 'error') {
+      statusRef.current.gallery = 'idle';
+      setGalleryStatus('idle');
+    }
+    if (statusRef.current.comparisons === 'error') {
+      statusRef.current.comparisons = 'idle';
+      setComparisonStatus('idle');
+    }
+    if (statusRef.current.sources === 'error') {
+      statusRef.current.sources = 'idle';
+      setSourcesStatus('idle');
+    }
+    setDatasetRetryTick((prev) => prev + 1);
+  }, []);
+
+  useEffect(() => {
+    if (!open || datasetRetryTick < 0) return;
+
+    if (needsPlates && statusRef.current.gallery === 'idle' && !inFlightRef.current.gallery) {
+      inFlightRef.current.gallery = true;
+      statusRef.current.gallery = 'loading';
+      setGalleryStatus('loading');
+      void loadGalleryByFile()
+        .then((map) => {
+          statusRef.current.gallery = 'loaded';
+          if (mountedRef.current) {
+            setGalleryByFile(map);
+            setGalleryStatus('loaded');
+          }
+        })
+        .catch(() => {
+          statusRef.current.gallery = 'error';
+          if (mountedRef.current) {
+            setGalleryStatus('error');
+          }
+        })
+        .finally(() => {
+          inFlightRef.current.gallery = false;
+        });
+    }
+
+    if (
+      needsComparisons &&
+      statusRef.current.comparisons === 'idle' &&
+      !inFlightRef.current.comparisons
+    ) {
+      inFlightRef.current.comparisons = true;
+      statusRef.current.comparisons = 'loading';
+      setComparisonStatus('loading');
+      void loadComparisonById()
+        .then((map) => {
+          statusRef.current.comparisons = 'loaded';
+          if (mountedRef.current) {
+            setComparisonById(map);
+            setComparisonStatus('loaded');
+          }
+        })
+        .catch(() => {
+          statusRef.current.comparisons = 'error';
+          if (mountedRef.current) {
+            setComparisonStatus('error');
+          }
+        })
+        .finally(() => {
+          inFlightRef.current.comparisons = false;
+        });
+    }
+
+    if (needsSources && statusRef.current.sources === 'idle' && !inFlightRef.current.sources) {
+      inFlightRef.current.sources = true;
+      statusRef.current.sources = 'loading';
+      setSourcesStatus('loading');
+      void loadSourcesRecord()
+        .then((record) => {
+          statusRef.current.sources = 'loaded';
+          if (mountedRef.current) {
+            setSourcesById(record);
+            setSourcesStatus('loaded');
+          }
+        })
+        .catch(() => {
+          statusRef.current.sources = 'error';
+          if (mountedRef.current) {
+            setSourcesStatus('error');
+          }
+        })
+        .finally(() => {
+          inFlightRef.current.sources = false;
+        });
+    }
+  }, [open, needsPlates, needsComparisons, needsSources, datasetRetryTick]);
 
   const validationSets = useMemo(
     () => ({
@@ -371,12 +498,14 @@ export default function SavedCollectionDrawer({
   );
 
   const decodedShared = useMemo(() => {
-    if (!sharedColParam || isLoadingRequiredData) return null;
+    if (!sharedColParam || isLoadingRequiredData || hasDatasetErrors) return null;
     const result = decodeCollectionParam(sharedColParam, validationSets);
     return result.totalValid > 0 ? result : null;
-  }, [sharedColParam, isLoadingRequiredData, validationSets]);
+  }, [sharedColParam, isLoadingRequiredData, hasDatasetErrors, validationSets]);
 
-  const isInvalidSharedCol = Boolean(sharedColParam && !isLoadingRequiredData && !decodedShared);
+  const isInvalidSharedCol = Boolean(
+    sharedColParam && !isLoadingRequiredData && !hasDatasetErrors && !decodedShared
+  );
 
   useEffect(() => {
     if (open && isInvalidSharedCol) {
@@ -745,7 +874,7 @@ export default function SavedCollectionDrawer({
             <div className="flex flex-wrap items-center gap-1.5">
               <ExportMenu
                 label="Export pack"
-                itemCount={activeTotalCount}
+                itemCount={hasIncompleteRequiredData ? 0 : activeTotalCount}
                 filenamePrefix="962-leek-road-collection"
                 buildContent={handleBuildExport}
                 align="left"
@@ -837,8 +966,12 @@ export default function SavedCollectionDrawer({
               </div>
               <button
                 type="button"
-                onClick={() => void handleCopyAllCitations()}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
+                disabled={hasIncompleteRequiredData}
+                onClick={() => {
+                  if (hasIncompleteRequiredData) return;
+                  void handleCopyAllCitations();
+                }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg border text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed transition-colors ${
                   copyCitationsFailed
                     ? 'bg-[#FDF3E7] text-potteries-brick border-potteries-brick'
                     : copiedCitations
@@ -872,6 +1005,35 @@ export default function SavedCollectionDrawer({
               />
               <p className="text-sm font-semibold text-ink-primary">Loading saved items…</p>
             </div>
+          ) : hasDatasetErrors && activeTotalCount === 0 ? (
+            <div
+              role="alert"
+              data-testid="saved-collection-load-error"
+              className="p-4 rounded-xl border border-potteries-brick/35 bg-[#FDF3E7] text-center space-y-3"
+            >
+              <TriangleExclamationPoint
+                className="w-6 h-6 text-potteries-brick mx-auto"
+                aria-hidden="true"
+              />
+              <div className="space-y-1">
+                <p className="text-sm font-semibold text-ink-primary">
+                  Could not load saved {failedDatasets.map((entry) => entry.label).join(', ')}
+                </p>
+                <p className="text-xs text-ink-secondary leading-relaxed">
+                  {unloadedFailedItemCount}{' '}
+                  {unloadedFailedItemCount === 1 ? 'saved item is' : 'saved items are'} temporarily
+                  unavailable. Check your connection and try again.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleRetryFailedDatasets}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[36px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Retry</span>
+              </button>
+            </div>
           ) : activeTotalCount === 0 ? (
             <div className="py-10 text-center space-y-2">
               <Bookmark className="w-8 h-8 text-ink-secondary/50 mx-auto" aria-hidden="true" />
@@ -883,6 +1045,40 @@ export default function SavedCollectionDrawer({
             </div>
           ) : (
             <>
+              {hasDatasetErrors && (
+                <div
+                  role="alert"
+                  data-testid="saved-collection-partial-error"
+                  className="p-3 rounded-xl border border-potteries-brick/35 bg-[#FDF3E7] space-y-2"
+                >
+                  <div className="flex items-start gap-2">
+                    <TriangleExclamationPoint
+                      className="w-4 h-4 text-potteries-brick shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <p className="text-xs font-semibold text-ink-primary">
+                        Some saved items could not load (
+                        {failedDatasets.map((entry) => entry.label).join(', ')})
+                      </p>
+                      <p className="text-xs text-ink-secondary leading-relaxed">
+                        {unloadedFailedItemCount}{' '}
+                        {unloadedFailedItemCount === 1 ? 'item is' : 'items are'} missing from this
+                        view. Export pack and Copy all citations are paused until all saved datasets
+                        load.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleRetryFailedDatasets}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Retry</span>
+                  </button>
+                </div>
+              )}
               {/* Named Research Pack metadata (title + description) */}
               {!isPreviewMode ? (
                 <section

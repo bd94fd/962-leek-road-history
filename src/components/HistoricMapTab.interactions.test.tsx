@@ -440,7 +440,8 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
       expect(presetBtn.className).toContain('min-h-[36px]');
     }
 
-    // 2026 MRA plate buttons
+    // Expand Research & GIS Tools for 2026 MRA plate buttons
+    await user.click(screen.getByRole('button', { name: /Research & GIS Tools/i }));
     const mineEntriesBtn = screen.getByRole('button', {
       name: 'View 2026 Mining Remediation Authority Mine Entries Plate',
     });
@@ -463,7 +464,8 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     expect(dismissTileBtn.className).toContain('min-h-[36px]');
   });
 
-  it('validates and renders all 69 BGS boreholes and 29 statutory heritage records', () => {
+  it('validates and renders all 69 BGS boreholes and 29 statutory heritage records', async () => {
+    const user = userEvent.setup();
     const sourceIds = new Set(Object.keys(SOURCES));
     const landmarkIds = new Set(MAP_LANDMARKS.map((l) => l.id));
 
@@ -497,10 +499,17 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
 
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
 
+    const refToggle = screen.getByRole('button', {
+      name: /Geological Boreholes & Listed Heritage Records \(98\)/i,
+    });
+    expect(refToggle.getAttribute('aria-expanded')).toBe('false');
+    await user.click(refToggle);
+    expect(refToggle.getAttribute('aria-expanded')).toBe('true');
+
     expect(
       screen.getByRole('heading', {
         level: 3,
-        name: /British Geological Survey Boreholes \(69 in Bucknall corridor\) & Statutory Heritage \(29\)/i,
+        name: /Geological Boreholes & Listed Heritage Records \(98\)/i,
       })
     ).toBeTruthy();
     expect(screen.getByText(/SJ84NE204/)).toBeTruthy();

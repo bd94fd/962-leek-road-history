@@ -45,7 +45,7 @@ type PopupOpener =
   { kind: 'marker'; landmarkId: string } | { kind: 'chip'; element: HTMLButtonElement };
 
 function formatPinAriaLabel(shortTitle: string, count: number): string {
-  return `${shortTitle} (${count} ${count === 1 ? 'plate' : 'plates'})`;
+  return `${count} ${count === 1 ? 'plate' : 'plates'}, ${shortTitle}`;
 }
 
 function formatClusterLabel(landmarkCount: number, plateCount: number): string {
@@ -755,9 +755,21 @@ export default function GalleryMapView({
           </div>
 
           <div className="space-y-1.5">
-            <span className="block text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary">
-              Historic Overlay (NLS OS · Britain From Above · Tithe)
-            </span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="block text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary">
+                Historic Map Overlay (Old Maps &amp; Aerials)
+              </span>
+              {onJumpToMap && (
+                <button
+                  type="button"
+                  onClick={() => onJumpToMap(selectedLandmarkId ?? '962-leek-road')}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-blue-brick hover:text-potteries-brick hover:underline cursor-pointer"
+                >
+                  <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Open full Time Travel Map</span>
+                </button>
+              )}
+            </div>
             {/* biome-ignore lint/a11y/useSemanticElements: historic overlay selector uses ARIA group */}
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Historic map overlay">
               <button

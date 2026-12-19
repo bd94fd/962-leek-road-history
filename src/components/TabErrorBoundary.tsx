@@ -5,6 +5,7 @@ interface TabErrorBoundaryProps {
   onRetry?: () => void;
   onClose?: () => void;
   title?: string;
+  description?: string;
   retryLabel?: string;
   variant?: 'inline' | 'modal' | 'compact';
   children: ReactNode;
@@ -47,6 +48,7 @@ export class TabErrorBoundary extends Component<TabErrorBoundaryProps, TabErrorB
       const {
         onClose,
         title = 'Unable to load archive section',
+        description = 'A network or module error interrupted loading this section. Please try again.',
         retryLabel = 'Retry section',
         variant = 'inline',
       } = this.props;
@@ -58,6 +60,9 @@ export class TabErrorBoundary extends Component<TabErrorBoundaryProps, TabErrorB
             className="print-hidden inline-flex flex-wrap items-center gap-2 rounded-xl bg-white border border-border-hairline shadow-card px-3 py-2 text-xs text-ink-primary"
           >
             <span className="font-semibold">{title}</span>
+            {this.props.description && (
+              <span className="text-ink-secondary">{this.props.description}</span>
+            )}
             <button
               type="button"
               onClick={this.handleRetry}
@@ -86,9 +91,7 @@ export class TabErrorBoundary extends Component<TabErrorBoundaryProps, TabErrorB
           }`}
         >
           <h2 className="text-xl font-bold text-ink-primary">{title}</h2>
-          <p className="text-copy-secondary text-ink-secondary">
-            A network or module error interrupted loading this section. Please try again.
-          </p>
+          <p className="text-copy-secondary text-ink-secondary">{description}</p>
           <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
             <button
               type="button"

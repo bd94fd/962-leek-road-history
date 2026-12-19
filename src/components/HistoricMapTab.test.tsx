@@ -215,7 +215,8 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     await user.selectOptions(historicSelect, 'nls-1inch');
     expect(tileLayerInstances.some((t) => t.url.includes('1inch_2nd_ed'))).toBe(true);
 
-    // Toggle BGS Bedrock WMS overlay
+    // Expand Research & GIS Tools disclosure and toggle BGS Bedrock WMS overlay
+    await user.click(screen.getByRole('button', { name: /Research & GIS Tools/i }));
     const bedrockBtn = screen.getByRole('button', { name: /Bedrock \(Coal Measures\)/i });
     await user.click(bedrockBtn);
     expect(bedrockBtn.getAttribute('aria-pressed')).toBe('true');
@@ -235,7 +236,10 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     ).toBeTruthy();
     expect(setViewMock).toHaveBeenCalled();
 
-    // Street-level & historic map links exist inside inspector
+    // Street-level & historic map links exist inside collapsed External Street & Map Links disclosure
+    await user.click(
+      within(inspector).getByRole('button', { name: /External Street & Map Links/i })
+    );
     expect(
       within(inspector)
         .getByRole('link', { name: /Panoramax/i })
@@ -253,7 +257,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     ).toContain('https://www.geograph.org.uk/gridref/SJ9047');
 
     // Lightbox trigger & gallery jump
-    await user.click(within(inspector).getByRole('button', { name: /Open in Lightbox/i }));
+    await user.click(within(inspector).getByRole('button', { name: /View Larger Photo/i }));
     expect(onSelectImage).toHaveBeenCalledTimes(1);
     expect(onSelectImage.mock.calls[0][0].file).toBe('pasttrack_1964_bucknall_park_view.png');
 
@@ -288,7 +292,8 @@ describe('HistoricMapTab component — core controls & inspector', () => {
       expect(btn.className).toContain('whitespace-nowrap');
     }
 
-    // Middot separator between 2026 MRA plate buttons uses high-contrast #57524C
+    // Expand Research & GIS Tools to verify 2026 MRA plate buttons and middot separator
+    await user.click(screen.getByRole('button', { name: /Research & GIS Tools/i }));
     const mineEntriesBtn = screen.getByRole('button', {
       name: 'View 2026 Mining Remediation Authority Mine Entries Plate',
     });
@@ -481,8 +486,9 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
 
-    // Enable BGS Bedrock WMS overlay inside Layers & Filters popover so a WMS layer is mounted
+    // Enable BGS Bedrock WMS overlay inside Layers & Filters > Research & GIS Tools so a WMS layer is mounted
     await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
+    await user.click(screen.getByRole('button', { name: /Research & GIS Tools/i }));
     await user.click(screen.getByRole('button', { name: /Bedrock \(Coal Measures\)/i }));
 
     expect(tileLayerInstances.length).toBeGreaterThanOrEqual(2);

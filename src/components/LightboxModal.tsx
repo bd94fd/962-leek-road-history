@@ -33,6 +33,7 @@ import { findComparisonForFile } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import { LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
 import type { GalleryItem } from '../data/types';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { detectAvifSupport, getCachedAvifSupport, markAvifSupported } from '../utils/avifSupport';
 import {
   type CitationStyle,
@@ -155,6 +156,7 @@ const LightboxModal = memo(function LightboxModal({
   const [citationStyle, setCitationStyle] = useState<CitationStyle>('bho');
   const [copiedCitation, setCopiedCitation] = useState(false);
   const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
     return window.matchMedia('(max-width: 639px)').matches;
@@ -236,6 +238,8 @@ const LightboxModal = memo(function LightboxModal({
     setBrightness(LIGHTBOX_DEFAULT_BRIGHTNESS);
     setContrast(LIGHTBOX_DEFAULT_CONTRAST);
     setInverted(false);
+    setAdjustPanelOpen(false);
+    setMobileToolsOpen(false);
     setIsDragging(false);
     dragOriginRef.current = null;
   }, [applyPanDomTransform, cancelPendingPanFrame]);
@@ -329,7 +333,9 @@ const LightboxModal = memo(function LightboxModal({
     }
   }, [item, citationStyle]);
 
-  // Open/close native <dialog>, lock body scroll, manage & restore focus (StrictMode-safe)
+  useBodyScrollLock(isOpen);
+
+  // Open/close native <dialog> and manage & restore focus (StrictMode-safe)
   useEffect(() => {
     if (!isOpen) {
       resetViewport();
@@ -356,9 +362,6 @@ const LightboxModal = memo(function LightboxModal({
 
     closeButtonRef.current?.focus();
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
     return () => {
       if (dialog?.open || dialog?.hasAttribute('open')) {
         if (typeof dialog.close === 'function') {
@@ -371,7 +374,6 @@ const LightboxModal = memo(function LightboxModal({
           dialog.removeAttribute('open');
         }
       }
-      document.body.style.overflow = previousOverflow;
 
       const target = previouslyFocusedRef.current;
       previouslyFocusedRef.current = null;
@@ -792,87 +794,87 @@ const LightboxModal = memo(function LightboxModal({
           </div>
 
           <div className="flex flex-nowrap items-center gap-1 sm:gap-1.5 shrink-0">
-            <div
-              ref={zoomGroupRef}
-              className="inline-flex flex-nowrap items-center gap-1 sm:gap-1.5"
-            >
-              <button
-                type="button"
-                onClick={() => applyScale(stepLightboxZoom(scale, 'out'))}
-                disabled={scale <= LIGHTBOX_MIN_SCALE}
-                aria-label="Zoom out"
-                className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
-              >
-                <ZoomOut className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => (zoomed ? resetViewport() : applyScale(2))}
-                aria-pressed={zoomed}
-                className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 min-h-[44px] sm:min-h-[36px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 cursor-pointer transition-colors"
-              >
-                {zoomed ? (
-                  <>
-                    <ZoomOut className="hidden sm:inline w-4 h-4" aria-hidden="true" />
-                    <span>{zoomPercent}%</span>
-                    <span className="sr-only">, reset zoom to 100%</span>
-                  </>
-                ) : (
-                  <>
-                    <ZoomIn className="hidden sm:inline w-4 h-4" aria-hidden="true" />
-                    <span>100%</span>
-                    <span className="sr-only">, zoom image to 200%</span>
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={() => applyScale(stepLightboxZoom(scale, 'in'))}
-                disabled={scale >= LIGHTBOX_MAX_SCALE}
-                aria-label="Zoom in"
-                className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
-              >
-                <ZoomIn className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                data-testid="lightbox-rotate-btn"
-                onClick={() => rotateBy()}
-                aria-label={
-                  rotation === 0
-                    ? 'Rotate 90° clockwise'
-                    : `Rotate 90° clockwise (currently ${rotation}°)`
-                }
-                title="Rotate 90° (Alt+R)"
-                className={`inline-flex items-center justify-center gap-1 px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
-                  rotation !== 0
-                    ? 'bg-potteries-brick text-white'
-                    : 'text-paper-bg bg-white/10 hover:bg-white/20'
-                }`}
-              >
-                <RotateCw className="w-4 h-4" aria-hidden="true" />
-                {rotation !== 0 && <span className="hidden sm:inline">{rotation}°</span>}
-              </button>
-              <button
-                type="button"
-                data-testid="lightbox-adjust-toggle"
-                aria-expanded={adjustPanelOpen}
-                aria-controls="lightbox-adjust-bar"
-                aria-label="Adjust brightness, contrast, and invert"
-                onClick={() => setAdjustPanelOpen((prev) => !prev)}
-                className={`inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
-                  adjustPanelOpen || hasFilterAdjustments
-                    ? 'bg-potteries-brick text-white'
-                    : 'text-paper-bg bg-white/10 hover:bg-white/20'
-                }`}
-              >
-                <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
-                <span className="hidden md:inline">Adjust</span>
-              </button>
-            </div>
-
-            {!isMobileViewport && (
+            {!isMobileViewport ? (
               <>
+                <div
+                  ref={zoomGroupRef}
+                  className="inline-flex flex-nowrap items-center gap-1 sm:gap-1.5"
+                >
+                  <button
+                    type="button"
+                    onClick={() => applyScale(stepLightboxZoom(scale, 'out'))}
+                    disabled={scale <= LIGHTBOX_MIN_SCALE}
+                    aria-label="Zoom out"
+                    className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                  >
+                    <ZoomOut className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => (zoomed ? resetViewport() : applyScale(2))}
+                    aria-pressed={zoomed}
+                    className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 min-h-[44px] sm:min-h-[36px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 cursor-pointer transition-colors"
+                  >
+                    {zoomed ? (
+                      <>
+                        <ZoomOut className="hidden sm:inline w-4 h-4" aria-hidden="true" />
+                        <span>{zoomPercent}%</span>
+                        <span className="sr-only">, reset zoom to 100%</span>
+                      </>
+                    ) : (
+                      <>
+                        <ZoomIn className="hidden sm:inline w-4 h-4" aria-hidden="true" />
+                        <span>100%</span>
+                        <span className="sr-only">, zoom image to 200%</span>
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => applyScale(stepLightboxZoom(scale, 'in'))}
+                    disabled={scale >= LIGHTBOX_MAX_SCALE}
+                    aria-label="Zoom in"
+                    className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                  >
+                    <ZoomIn className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="lightbox-rotate-btn"
+                    onClick={() => rotateBy()}
+                    aria-label={
+                      rotation === 0
+                        ? 'Rotate 90° clockwise'
+                        : `Rotate 90° clockwise (currently ${rotation}°)`
+                    }
+                    title="Rotate 90° (Alt+R)"
+                    className={`inline-flex items-center justify-center gap-1 px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
+                      rotation !== 0
+                        ? 'bg-potteries-brick text-white'
+                        : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                    }`}
+                  >
+                    <RotateCw className="w-4 h-4" aria-hidden="true" />
+                    {rotation !== 0 && <span className="hidden sm:inline">{rotation}°</span>}
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="lightbox-adjust-toggle"
+                    aria-expanded={adjustPanelOpen}
+                    aria-controls="lightbox-adjust-bar"
+                    aria-label="Adjust brightness, contrast, and invert"
+                    onClick={() => setAdjustPanelOpen((prev) => !prev)}
+                    className={`inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
+                      adjustPanelOpen || hasFilterAdjustments
+                        ? 'bg-potteries-brick text-white'
+                        : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                    }`}
+                  >
+                    <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
+                    <span className="hidden md:inline">Adjust</span>
+                  </button>
+                </div>
+
                 <button
                   type="button"
                   aria-pressed={isSaved}
@@ -913,6 +915,54 @@ const LightboxModal = memo(function LightboxModal({
                   }`}
                 />
               </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  aria-pressed={isSaved}
+                  onClick={() => togglePlate(item.file)}
+                  className={`inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
+                    isSaved
+                      ? 'bg-potteries-brick text-white'
+                      : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                  }`}
+                >
+                  <Bookmark className="w-4 h-4" aria-hidden="true" />
+                  <span className="sr-only">{isSaved ? 'Saved' : 'Save'}</span>
+                </button>
+
+                <CopyActionButton
+                  copied={copiedLink}
+                  idleLabel="Copy link"
+                  idleContext="to image"
+                  copiedContext="link to image"
+                  idleIcon={<LinkHorizontal className="w-4 h-4" aria-hidden="true" />}
+                  copiedIcon={<Check className="w-4 h-4" aria-hidden="true" />}
+                  labelClassName="sr-only"
+                  onClick={() => void handleCopyLink()}
+                  className={`inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
+                    copiedLink
+                      ? 'bg-[#2B593F] text-white'
+                      : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                  }`}
+                />
+
+                <button
+                  type="button"
+                  data-testid="lightbox-mobile-tools-toggle"
+                  aria-expanded={mobileToolsOpen}
+                  aria-controls="lightbox-mobile-tools-tray"
+                  aria-label="Image tools"
+                  onClick={() => setMobileToolsOpen((prev) => !prev)}
+                  className={`inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
+                    mobileToolsOpen || zoomed || rotation !== 0 || hasFilterAdjustments
+                      ? 'bg-potteries-brick text-white'
+                      : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                  }`}
+                >
+                  <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </>
             )}
 
             <button
@@ -926,6 +976,92 @@ const LightboxModal = memo(function LightboxModal({
             </button>
           </div>
         </div>
+
+        {/* Mobile Image tools secondary tray */}
+        {isMobileViewport && mobileToolsOpen && (
+          <div
+            id="lightbox-mobile-tools-tray"
+            data-testid="lightbox-mobile-tools-tray"
+            ref={zoomGroupRef}
+            className="shrink-0 flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-2 bg-[#1A1816] border-b border-white/15 text-xs font-mono-ref text-paper-bg"
+          >
+            <a
+              href={downloadUrl}
+              download={downloadFilename}
+              aria-label={`Download ${item.caption}`}
+              className="inline-flex items-center justify-center gap-1 px-2.5 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 transition-colors"
+            >
+              <Download className="w-4 h-4" aria-hidden="true" />
+              <span>Download</span>
+            </a>
+            <div className="inline-flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => applyScale(stepLightboxZoom(scale, 'out'))}
+                disabled={scale <= LIGHTBOX_MIN_SCALE}
+                aria-label="Zoom out"
+                className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+              >
+                <ZoomOut className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => (zoomed ? resetViewport() : applyScale(2))}
+                aria-pressed={zoomed}
+                className="inline-flex items-center justify-center px-2.5 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 cursor-pointer transition-colors"
+              >
+                <span>{zoomed ? `${zoomPercent}%` : '100%'}</span>
+                <span className="sr-only">
+                  {zoomed ? ', reset zoom to 100%' : ', zoom image to 200%'}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => applyScale(stepLightboxZoom(scale, 'in'))}
+                disabled={scale >= LIGHTBOX_MAX_SCALE}
+                aria-label="Zoom in"
+                className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+              >
+                <ZoomIn className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="inline-flex items-center gap-1">
+              <button
+                type="button"
+                data-testid="lightbox-rotate-btn"
+                onClick={() => rotateBy()}
+                aria-label={
+                  rotation === 0
+                    ? 'Rotate 90° clockwise'
+                    : `Rotate 90° clockwise (currently ${rotation}°)`
+                }
+                className={`inline-flex items-center justify-center gap-1 px-2.5 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
+                  rotation !== 0
+                    ? 'bg-potteries-brick text-white'
+                    : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                }`}
+              >
+                <RotateCw className="w-4 h-4" aria-hidden="true" />
+                <span>{rotation !== 0 ? `${rotation}°` : 'Rotate 90°'}</span>
+              </button>
+              <button
+                type="button"
+                data-testid="lightbox-adjust-toggle"
+                aria-expanded={adjustPanelOpen}
+                aria-controls="lightbox-adjust-bar"
+                onClick={() => setAdjustPanelOpen((prev) => !prev)}
+                className={`inline-flex items-center justify-center gap-1 px-2.5 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
+                  adjustPanelOpen || hasFilterAdjustments
+                    ? 'bg-potteries-brick text-white'
+                    : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                }`}
+              >
+                <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
+                <span>Adjust</span>
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Collapsible darkroom adjustment bar (brightness, contrast, invert, reset) */}
         {adjustPanelOpen && (
@@ -1212,46 +1348,6 @@ const LightboxModal = memo(function LightboxModal({
                 </dd>
               </div>
             </dl>
-            {isMobileViewport && (
-              <div data-testid="lightbox-mobile-actions" className="flex items-center gap-2 pt-1">
-                <button
-                  type="button"
-                  aria-pressed={isSaved}
-                  onClick={() => togglePlate(item.file)}
-                  className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg text-xs font-mono-ref cursor-pointer transition-colors ${
-                    isSaved
-                      ? 'bg-potteries-brick text-white'
-                      : 'text-paper-bg bg-white/10 hover:bg-white/20'
-                  }`}
-                >
-                  <Bookmark className="w-4 h-4" aria-hidden="true" />
-                  <span>{isSaved ? 'Saved' : 'Save'}</span>
-                </button>
-                <a
-                  href={downloadUrl}
-                  download={downloadFilename}
-                  aria-label={`Download ${item.caption}`}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 transition-colors"
-                >
-                  <Download className="w-4 h-4" aria-hidden="true" />
-                  <span>Download</span>
-                </a>
-                <CopyActionButton
-                  copied={copiedLink}
-                  idleLabel="Copy link"
-                  idleContext="to image"
-                  copiedContext="link to image"
-                  idleIcon={<LinkHorizontal className="w-4 h-4" aria-hidden="true" />}
-                  copiedIcon={<Check className="w-4 h-4" aria-hidden="true" />}
-                  onClick={() => void handleCopyLink()}
-                  className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg text-xs font-mono-ref cursor-pointer transition-colors ${
-                    copiedLink
-                      ? 'bg-[#2B593F] text-white'
-                      : 'text-paper-bg bg-white/10 hover:bg-white/20'
-                  }`}
-                />
-              </div>
-            )}
             <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 {landmarkIds.length === 1 && onViewOnMap && (

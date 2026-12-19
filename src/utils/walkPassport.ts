@@ -24,6 +24,7 @@ const TOTAL_WALKTHROUGH_STAMPS = ALL_WALKTHROUGH_STAMP_IDS.length;
 export interface TrailProgress {
   adventureId: WalkingAdventureId;
   title: string;
+  shortTitle: string;
   accentColor: string;
   spotted: number;
   total: number;
@@ -152,6 +153,7 @@ function getTrailProgress(spottedSet: ReadonlySet<string>): TrailProgress[] {
     return {
       adventureId: adventure.id,
       title: adventure.title,
+      shortTitle: adventure.shortTitle,
       accentColor: adventure.accentColor,
       spotted,
       total,

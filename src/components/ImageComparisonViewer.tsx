@@ -359,6 +359,8 @@ export default function ImageComparisonViewer({
   const [copiedLink, setCopiedLink] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement | null>(null);
+  const moreMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const moreMenuPanelRef = useRef<HTMLElement | null>(null);
   const initialBeforeItem = GALLERY_BY_FILE.get(activePair.beforeFile);
   const initialAfterItem = GALLERY_BY_FILE.get(activePair.afterFile);
   const initialStageAspect = computeComparisonStageAspect(
@@ -418,22 +420,54 @@ export default function ImageComparisonViewer({
   const prevPairIdRef = useRef<string>(activePair.id);
 
   useEffect(() => {
-    if (!moreMenuOpen) return;
-    const handlePointerDown = (event: MouseEvent) => {
+    if (!moreMenuOpen) return undefined;
+
+    const focusFirstControl = () => {
+      const panel = moreMenuPanelRef.current;
+      if (!panel) return;
+      const controls = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => {
+        if (el.hidden || el.getAttribute('aria-disabled') === 'true') return false;
+        if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+          const style = window.getComputedStyle(el);
+          if (style.display === 'none' || style.visibility === 'hidden') return false;
+        }
+        return true;
+      });
+      controls[0]?.focus();
+    };
+
+    let rafId: number | null = null;
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      rafId = window.requestAnimationFrame(focusFirstControl);
+    } else {
+      focusFirstControl();
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
       if (moreMenuRef.current && !moreMenuRef.current.contains(event.target as Node)) {
         setMoreMenuOpen(false);
       }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
         setMoreMenuOpen(false);
+        moreMenuTriggerRef.current?.focus();
       }
     };
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown, true);
     return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
+      if (rafId !== null && typeof window !== 'undefined') {
+        window.cancelAnimationFrame?.(rafId);
+      }
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown, true);
     };
   }, [moreMenuOpen]);
 
@@ -1320,8 +1354,8 @@ export default function ImageComparisonViewer({
 
             <div className="relative" ref={moreMenuRef}>
               <button
+                ref={moreMenuTriggerRef}
                 type="button"
-                aria-haspopup="menu"
                 aria-expanded={moreMenuOpen}
                 aria-controls="comparison-more-menu"
                 onClick={() => setMoreMenuOpen((prev) => !prev)}
@@ -1336,9 +1370,9 @@ export default function ImageComparisonViewer({
               </button>
 
               {moreMenuOpen && (
-                <div
+                <section
+                  ref={moreMenuPanelRef}
                   id="comparison-more-menu"
-                  role="menu"
                   aria-label="More comparison controls"
                   className="popover-reveal absolute right-0 top-full mt-1.5 z-30 w-64 max-w-[calc(100vw-2rem)] rounded-xl bg-white border border-control-border shadow-floating p-2.5 space-y-2"
                 >
@@ -1421,8 +1455,7 @@ export default function ImageComparisonViewer({
                   <div className="space-y-0.5">
                     <button
                       type="button"
-                      role="menuitemcheckbox"
-                      aria-checked={isSaved}
+                      aria-pressed={isSaved}
                       onClick={() => toggleComparison(activePair.id)}
                       className={`w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold cursor-pointer transition-colors text-left ${
                         isSaved
@@ -1436,7 +1469,6 @@ export default function ImageComparisonViewer({
 
                     <button
                       type="button"
-                      role="menuitem"
                       onClick={() => void handleCopyComparisonLink()}
                       className={`w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold cursor-pointer transition-colors text-left ${
                         copiedLink
@@ -1459,7 +1491,6 @@ export default function ImageComparisonViewer({
 
                     <button
                       type="button"
-                      role="menuitem"
                       aria-expanded={browserOpen}
                       aria-controls="comparison-site-browser"
                       onClick={() => {
@@ -1484,7 +1515,7 @@ export default function ImageComparisonViewer({
                       />
                     </button>
                   </div>
-                </div>
+                </section>
               )}
             </div>
           </div>
