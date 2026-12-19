@@ -188,10 +188,62 @@ describe('localStories verified archive dataset', () => {
       expect(summary.hook).toBe(full.hook);
       expect(summary.era).toBe(full.era);
       expect(summary.heroImageFile).toBe(full.heroImageFile);
+      expect(summary.galleryQuery).toBe(full.galleryQuery);
       expect(summary.plateCount).toBe(1 + (full.galleryImageFiles?.length ?? 0));
       expect(summary.walk.meters).toBe(full.walk.meters);
       expect(summary.walk.minutes).toBe(full.walk.minutes);
       expect(summary.walk.shortLabel).toBe(full.walk.shortLabel);
+    }
+  });
+
+  it('enforces Wave 77 story coverage guardrails across archive photos, source families, and gallery queries', () => {
+    expect(LOCAL_STORIES.length).toBeGreaterThanOrEqual(22);
+
+    const uniqueLinkedFiles = new Set<string>();
+    const linkedFamilies = new Set<string>();
+
+    for (const story of LOCAL_STORIES) {
+      expect(story.galleryQuery.trim().length).toBeGreaterThanOrEqual(3);
+      const qLower = story.galleryQuery.trim().toLowerCase();
+      const matchedCount = GALLERY_ITEMS.filter((item) => {
+        const hay =
+          `${item.caption} ${item.date} ${item.source} ${item.category} ${item.file}`.toLowerCase();
+        return hay.includes(qLower);
+      }).length;
+      expect(
+        matchedCount,
+        `${story.id} galleryQuery "${story.galleryQuery}" should match >= 3 gallery items`
+      ).toBeGreaterThanOrEqual(3);
+
+      const perStorySeen = new Set<string>([story.heroImageFile]);
+      uniqueLinkedFiles.add(story.heroImageFile);
+      linkedFamilies.add(story.heroImageFile.split('_')[0]);
+
+      for (const extra of story.galleryImageFiles ?? []) {
+        expect(perStorySeen.has(extra), `${story.id} duplicate image ${extra}`).toBe(false);
+        perStorySeen.add(extra);
+        uniqueLinkedFiles.add(extra);
+        linkedFamilies.add(extra.split('_')[0]);
+      }
+    }
+
+    expect(uniqueLinkedFiles.size).toBeGreaterThanOrEqual(450);
+    for (const family of [
+      'pasttrack',
+      'commons',
+      'crt',
+      'bfa',
+      'smg',
+      'nrm',
+      'mace',
+      'va',
+      'bfi',
+      'geograph',
+      'rail',
+      'flickr',
+      'potteries',
+    ]) {
+      expect(linkedFamilies.has(family), `source family ${family} linked in stories`).toBe(true);
     }
   });
 });

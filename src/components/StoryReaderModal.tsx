@@ -8,6 +8,7 @@ import {
   Compass,
   Expand,
   Footprints,
+  Images,
   Lightbulb,
   MapPin,
   Pause,
@@ -67,11 +68,18 @@ const ENRICHED_STORY_BY_ID = new Map<string, EnrichedLocalStory>(
 
 const STORY_RESIDENT_KEYWORDS: Record<string, readonly string[]> = {
   'coal-miners-under-bucknall': ['miner', 'collier', 'coal', 'pit'],
+  'deep-pit-sneyd-and-mossfield-disasters': ['miner', 'collier', 'coal', 'pit'],
   'steam-trains-down-the-road': ['rail', 'engine', 'guard', 'driver', 'clerk', 'carter'],
+  'northwood-park-schools-and-loop-line': ['rail', 'clerk', 'potter', 'teacher', 'northwood'],
   'glowing-steel-ivy-house-foundry': ['iron', 'moulder', 'foundry', 'smith', 'engineer', 'fitter'],
   'waterwheel-flint-mill': ['potter', 'miller', 'flint', 'crusher', 'clay', 'kiln'],
   'narrowboats-caldon-canal': ['boat', 'canal', 'wharf', 'carter', 'labourer'],
+  'milton-canal-wharves-and-station': ['boat', 'canal', 'wharf', 'rail', 'carter', 'labourer'],
   'turnpike-road-and-buses': ['driver', 'carrier', 'grocer', 'shop', 'keeper', 'post'],
+  'corridor-inns-and-pubs': ['inn', 'publican', 'licensed', 'grocer', 'keeper', 'shop'],
+  'potteries-unrest-1842-and-clean-air': ['timmis', 'alderman', 'mayor', 'smoke', 'potter'],
+  'hanley-park-and-joiners-square': ['potter', 'hanley', 'clerk', 'painter', 'glazer'],
+  'carmountside-and-bucknall-war-memorials': ['soldier', 'war', 'army', 'alderman', 'bucknall'],
 };
 
 function selectVerifiedResidentsForStory(story: EnrichedLocalStory): readonly ResidentRecord[] {
@@ -107,6 +115,7 @@ interface StoryReaderModalProps {
   onClose: () => void;
   onShowOnMap: (landmarkId: string, trailId?: WalkingAdventureId) => void;
   onJumpToCompare?: (pairId: string) => void;
+  onJumpToGalleryQuery?: (query: string) => void;
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
   isLightboxOpen?: boolean;
 }
@@ -133,6 +142,7 @@ function StoryReaderModalInner({
   onClose,
   onShowOnMap,
   onJumpToCompare,
+  onJumpToGalleryQuery,
   onSelectImage,
   isLightboxOpen = false,
   hasExternalAudioProvider,
@@ -996,67 +1006,86 @@ function StoryReaderModalInner({
             )}
 
             {/* Extra Archival Photographs Strip */}
-            {extraPhotos.length > 0 && (
+            {(extraPhotos.length > 0 || onJumpToGalleryQuery) && (
               <section aria-label="More photos from this story" className="space-y-2.5">
-                <h3 className="text-micro-label text-ink-secondary font-sans">
-                  More photos from this place ({extraPhotos.length})
-                </h3>
-                <HorizontalScrollStrip
-                  key={story.id}
-                  alwaysScrollable
-                  surfaceColor="#F7F4EE"
-                  nudgeLabel="more photos from this place"
-                  scrollerClassName="pb-1"
-                >
-                  <div className="flex gap-3 w-max">
-                    {extraPhotos.map((photo) => {
-                      const useTileMatte = shouldUseArchivalMatte(photo.variant, 4 / 3);
-                      return (
-                        <button
-                          key={photo.file}
-                          type="button"
-                          onClick={() => onSelectImage(photo, storyPhotos)}
-                          className="shrink-0 w-44 sm:w-48 text-left rounded-xl overflow-hidden bg-white border border-control-border hover:border-potteries-brick transition-colors cursor-pointer group"
-                        >
-                          <span
-                            className={
-                              useTileMatte
-                                ? 'aspect-[4/3] w-full flex items-center justify-center bg-surface-muted/70 p-1.5 overflow-hidden'
-                                : 'aspect-[4/3] w-full block bg-surface-muted overflow-hidden'
-                            }
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-micro-label text-ink-secondary font-sans">
+                    {extraPhotos.length > 0
+                      ? `More photos from this place (${extraPhotos.length})`
+                      : 'Archive photographs nearby'}
+                  </h3>
+                  {onJumpToGalleryQuery && (
+                    <button
+                      type="button"
+                      onClick={() => onJumpToGalleryQuery(story.galleryQuery)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-white text-ink-primary border border-control-border hover:bg-surface-muted hover:border-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
+                    >
+                      <Images
+                        className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
+                        aria-hidden="true"
+                      />
+                      <span>See all nearby photos</span>
+                    </button>
+                  )}
+                </div>
+                {extraPhotos.length > 0 && (
+                  <HorizontalScrollStrip
+                    key={story.id}
+                    alwaysScrollable
+                    surfaceColor="#F7F4EE"
+                    nudgeLabel="more photos from this place"
+                    scrollerClassName="pb-1"
+                  >
+                    <div className="flex gap-3 w-max">
+                      {extraPhotos.map((photo) => {
+                        const useTileMatte = shouldUseArchivalMatte(photo.variant, 4 / 3);
+                        return (
+                          <button
+                            key={photo.file}
+                            type="button"
+                            onClick={() => onSelectImage(photo, storyPhotos)}
+                            className="shrink-0 w-44 sm:w-48 text-left rounded-xl overflow-hidden bg-white border border-control-border hover:border-potteries-brick transition-colors cursor-pointer group"
                           >
-                            <ResponsivePicture
-                              file={photo.file}
-                              alt=""
-                              variant={photo.variant}
-                              mode="thumbnail"
-                              sizes="192px"
-                              width={photo.variant?.width ?? 400}
-                              height={photo.variant?.height ?? 300}
-                              loading="lazy"
-                              decoding="async"
-                              pictureClassName={
-                                useTileMatte
-                                  ? 'flex items-center justify-center w-full h-full'
-                                  : 'block w-full h-full'
-                              }
+                            <span
                               className={
                                 useTileMatte
-                                  ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none'
-                                  : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 motion-reduce:transform-none'
+                                  ? 'aspect-[4/3] w-full flex items-center justify-center bg-surface-muted/70 p-1.5 overflow-hidden'
+                                  : 'aspect-[4/3] w-full block bg-surface-muted overflow-hidden'
                               }
-                            />
-                          </span>
-                          <span className="block p-2.5">
-                            <span className="text-sm text-ink-primary font-medium leading-snug line-clamp-2">
-                              {formatExtraPhotoCaption(photo.date, photo.caption)}
+                            >
+                              <ResponsivePicture
+                                file={photo.file}
+                                alt=""
+                                variant={photo.variant}
+                                mode="thumbnail"
+                                sizes="192px"
+                                width={photo.variant?.width ?? 400}
+                                height={photo.variant?.height ?? 300}
+                                loading="lazy"
+                                decoding="async"
+                                pictureClassName={
+                                  useTileMatte
+                                    ? 'flex items-center justify-center w-full h-full'
+                                    : 'block w-full h-full'
+                                }
+                                className={
+                                  useTileMatte
+                                    ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none'
+                                    : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 motion-reduce:transform-none'
+                                }
+                              />
                             </span>
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </HorizontalScrollStrip>
+                            <span className="block p-2.5">
+                              <span className="text-sm text-ink-primary font-medium leading-snug line-clamp-2">
+                                {formatExtraPhotoCaption(photo.date, photo.caption)}
+                              </span>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </HorizontalScrollStrip>
+                )}
               </section>
             )}
 

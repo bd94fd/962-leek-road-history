@@ -64,6 +64,8 @@ const STORY_THEMES: readonly {
       'canal-milemarker-winding-hole',
       'statutory-heritage-caldon-and-abbey',
       'young-river-trent',
+      'milton-canal-wharves-and-station',
+      'hanley-park-and-joiners-square',
     ],
   },
   {
@@ -75,6 +77,10 @@ const STORY_THEMES: readonly {
       'glowing-steel-ivy-house-foundry',
       'waterwheel-flint-mill',
       'secret-wwi-gas-depot',
+      'deep-pit-sneyd-and-mossfield-disasters',
+      'potteries-unrest-1842-and-clean-air',
+      'milton-canal-wharves-and-station',
+      'northwood-park-schools-and-loop-line',
     ],
   },
   {
@@ -85,6 +91,10 @@ const STORY_THEMES: readonly {
       'monks-of-hulton-abbey',
       'finney-gardens-brass-bands',
       'bucknall-hospital-and-ash-hall',
+      'corridor-inns-and-pubs',
+      'carmountside-and-bucknall-war-memorials',
+      'medieval-buckenhale-manor-and-subsidies',
+      'northwood-park-schools-and-loop-line',
     ],
   },
   {
@@ -95,6 +105,10 @@ const STORY_THEMES: readonly {
       'when-bombs-fell-1942',
       'secret-wwi-gas-depot',
       'steam-trains-down-the-road',
+      'hanley-park-and-joiners-square',
+      'carmountside-and-bucknall-war-memorials',
+      'corridor-inns-and-pubs',
+      'potteries-unrest-1842-and-clean-air',
     ],
   },
 ];
@@ -388,6 +402,7 @@ export interface ExploreBelowFoldProps {
   isPreparingPrint: boolean;
   onOpenStory: (storyId: string, storyIds: readonly string[]) => void;
   onJumpToCompare?: (pairId: string) => void;
+  onJumpToGalleryQuery?: (query: string) => void;
   passportSection?: ReactNode;
   trailsPassportOpen?: boolean;
   setTrailsPassportOpen?: (next: boolean | ((prev: boolean) => boolean)) => void;
@@ -415,6 +430,7 @@ export default function ExploreBelowFold({
   isPreparingPrint,
   onOpenStory,
   onJumpToCompare,
+  onJumpToGalleryQuery,
   passportSection,
   trailsPassportOpen: controlledTrailsPassportOpen,
   setTrailsPassportOpen: setControlledTrailsPassportOpen,
@@ -912,9 +928,27 @@ export default function ExploreBelowFold({
                         <span>Read story</span>
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                       </span>
-                      {comparisonPairIds.length > 0 && onJumpToCompare && (
-                        <div className="relative z-10 flex items-center gap-1.5">
-                          {hasMultipleComparisonPairs ? (
+                      <div className="relative z-10 flex flex-wrap items-center gap-1.5">
+                        {onJumpToGalleryQuery && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onJumpToGalleryQuery(story.galleryQuery);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted hover:border-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
+                          >
+                            <Images
+                              className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
+                              aria-hidden="true"
+                            />
+                            <span>See all nearby photos</span>
+                            <span className="sr-only"> for {story.title}</span>
+                          </button>
+                        )}
+                        {comparisonPairIds.length > 0 &&
+                          onJumpToCompare &&
+                          (hasMultipleComparisonPairs ? (
                             <StoryCompareMenu
                               storyId={story.id}
                               storyTitle={story.title}
@@ -933,9 +967,8 @@ export default function ExploreBelowFold({
                               <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                               <span>Compare Then &amp; Now</span>
                             </button>
-                          )}
-                        </div>
-                      )}
+                          ))}
+                      </div>
                     </div>
                   </div>
                 </article>

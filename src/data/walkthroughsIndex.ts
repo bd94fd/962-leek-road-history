@@ -46,6 +46,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0291,
     lon: -2.1489,
   },
+  'bucknall-war-memorial': {
+    shortTitle: 'Bucknall War Memorial (WMO 110138)',
+    lat: 53.024879,
+    lon: -2.143158,
+  },
   'caldon-canal-birches-head-winding-hole': {
     shortTitle: 'Birches Head Winding Hole',
     lat: 53.030985,
@@ -55,6 +60,16 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Cromer Road Bridge (Canal)',
     lat: 53.028031,
     lon: -2.157767,
+  },
+  'cromer-road-destructor': {
+    shortTitle: 'Cromer Road Destructor',
+    lat: 53.0273,
+    lon: -2.1566,
+  },
+  'eaves-farmhouse-bucknall': {
+    shortTitle: 'Eaves Farmhouse (Grade II, NHLE 1281183)',
+    lat: 53.033405,
+    lon: -2.12332,
   },
   'finney-gardens': {
     shortTitle: 'Finney Gardens',
@@ -70,6 +85,16 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Hanley & Bucknall Colliery',
     lat: 53.0298,
     lon: -2.1462,
+  },
+  'hanley-deep-pit-central-forest-park': {
+    shortTitle: 'Hanley Deep Pit (Central Forest Park)',
+    lat: 53.0305,
+    lon: -2.1755,
+  },
+  'hanley-park-registered-garden': {
+    shortTitle: 'Hanley Park (Grade II* Registered Garden)',
+    lat: 53.0146,
+    lon: -2.1759,
   },
   'heath-house-1942-bomb': {
     shortTitle: '1942 WWII Bomb Crater',
@@ -91,6 +116,16 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.02235,
     lon: -2.16097,
   },
+  'milton-crossroads-caldon-canal': {
+    shortTitle: 'Milton Crossroads & Canal',
+    lat: 53.04863,
+    lon: -2.14479,
+  },
+  'northwood-park-hanley': {
+    shortTitle: 'Northwood Park (1907)',
+    lat: 53.02815,
+    lon: -2.16589,
+  },
   'potteries-loop-line': {
     shortTitle: 'Potteries Loop Line',
     lat: 53.0308,
@@ -105,6 +140,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'St Mary the Virgin Church',
     lat: 53.024517,
     lon: -2.142219,
+  },
+  'travellers-rest-inn-bucknall': {
+    shortTitle: 'Travellers Rest & Corridor Inns',
+    lat: 53.0258,
+    lon: -2.1355,
   },
 };
 // END GENERATED: WALKTHROUGH_LANDMARK_META

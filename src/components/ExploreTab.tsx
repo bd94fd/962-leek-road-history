@@ -9,8 +9,9 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Suspense, useEffect, useRef, useState } from 'react';
+import landingHeroMediaJson from '../data/landingHeroMedia.json';
 import { LOCAL_STORY_SUMMARIES, type WalkingAdventureId } from '../data/localStoriesIndex';
-import { getExploreMediaEntry } from '../utils/exploreMedia';
+import type { ExploreMediaEntry } from '../utils/exploreMedia';
 import type { HashWalkProximity, TabId } from '../utils/hashState';
 import { prefersReducedMotion } from '../utils/motion';
 import { type OfflineTrailStatus, useOfflineTrailStatus } from '../utils/offlineTrailStatus';
@@ -31,6 +32,7 @@ interface ExploreTabProps {
   onStartGuidedWalk: (tourId?: string) => void;
   onJumpToMapLandmark: (landmarkId: string) => void;
   onJumpToCompare?: (pairId: string) => void;
+  onJumpToGalleryQuery?: (query: string) => void;
   onWalkTrailOnMap?: (trailId: WalkingAdventureId) => void;
   onPrintTrail?: (adventureId: WalkingAdventureId) => void;
   isPreparingPrint?: boolean;
@@ -57,6 +59,7 @@ export default function ExploreTab({
   onStartGuidedWalk,
   onJumpToMapLandmark,
   onJumpToCompare,
+  onJumpToGalleryQuery,
   onWalkTrailOnMap,
   onPrintTrail,
   isPreparingPrint = false,
@@ -212,7 +215,7 @@ export default function ExploreTab({
   };
 
   const featuredStory = LOCAL_STORY_SUMMARIES[0];
-  const heroPhoto = getExploreMediaEntry(featuredStory.heroImageFile);
+  const heroPhoto = landingHeroMediaJson as ExploreMediaEntry;
 
   const guidedTourProgress = walkthroughProgress.filter((wt) => wt.kind === 'guided-tour');
   const completedWalkthroughs = walkthroughProgress.filter((wt) => wt.completed);
@@ -670,6 +673,7 @@ export default function ExploreTab({
                   isPreparingPrint={isPreparingPrint}
                   onOpenStory={onOpenStory}
                   onJumpToCompare={onJumpToCompare}
+                  onJumpToGalleryQuery={onJumpToGalleryQuery}
                   passportSection={passportSection}
                   trailsPassportOpen={trailsPassportOpen}
                   setTrailsPassportOpen={setTrailsPassportOpen}

@@ -75,6 +75,68 @@
         ]
       }
     },
+    "story:turnpike-road-and-buses": {
+      "male": {
+        "src": "/audio/male/story-turnpike-road-and-buses.mp3",
+        "durationSec": 103.27,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.17
+          },
+          {
+            "startSec": 4.52,
+            "endSec": 30.96
+          },
+          {
+            "startSec": 31.31,
+            "endSec": 56.63
+          },
+          {
+            "startSec": 56.98,
+            "endSec": 72.05
+          },
+          {
+            "startSec": 72.4,
+            "endSec": 84.71
+          },
+          {
+            "startSec": 85.06,
+            "endSec": 103.27
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-turnpike-road-and-buses.mp3",
+        "durationSec": 112.77,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.51
+          },
+          {
+            "startSec": 4.86,
+            "endSec": 34.23
+          },
+          {
+            "startSec": 34.58,
+            "endSec": 62.3
+          },
+          {
+            "startSec": 62.65,
+            "endSec": 79.13
+          },
+          {
+            "startSec": 79.48,
+            "endSec": 92.89
+          },
+          {
+            "startSec": 93.24,
+            "endSec": 112.77
+          }
+        ]
+      }
+    },
     "story:narrowboats-caldon-canal": {
       "male": {
         "src": "/audio/male/story-narrowboats-caldon-canal.mp3",
@@ -133,6 +195,316 @@
           {
             "startSec": 78.13,
             "endSec": 89.85
+          }
+        ]
+      }
+    },
+    "story:northwood-park-schools-and-loop-line": {
+      "male": {
+        "src": "/audio/male/story-northwood-park-schools-and-loop-line.mp3",
+        "durationSec": 138.95,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.32
+          },
+          {
+            "startSec": 4.67,
+            "endSec": 47.89
+          },
+          {
+            "startSec": 48.24,
+            "endSec": 78.43
+          },
+          {
+            "startSec": 78.78,
+            "endSec": 106.78
+          },
+          {
+            "startSec": 107.13,
+            "endSec": 121.57
+          },
+          {
+            "startSec": 121.92,
+            "endSec": 138.95
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-northwood-park-schools-and-loop-line.mp3",
+        "durationSec": 151.51,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.58
+          },
+          {
+            "startSec": 4.93,
+            "endSec": 52.01
+          },
+          {
+            "startSec": 52.36,
+            "endSec": 85.74
+          },
+          {
+            "startSec": 86.09,
+            "endSec": 116.95
+          },
+          {
+            "startSec": 117.3,
+            "endSec": 132.7
+          },
+          {
+            "startSec": 133.05,
+            "endSec": 151.51
+          }
+        ]
+      }
+    },
+    "story:statutory-heritage-caldon-and-abbey": {
+      "male": {
+        "src": "/audio/male/story-statutory-heritage-caldon-and-abbey.mp3",
+        "durationSec": 168.88,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 5.04
+          },
+          {
+            "startSec": 5.39,
+            "endSec": 40.74
+          },
+          {
+            "startSec": 41.09,
+            "endSec": 87.55
+          },
+          {
+            "startSec": 87.9,
+            "endSec": 127.57
+          },
+          {
+            "startSec": 127.92,
+            "endSec": 142.84
+          },
+          {
+            "startSec": 143.19,
+            "endSec": 168.88
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-statutory-heritage-caldon-and-abbey.mp3",
+        "durationSec": 186.5,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 5.49
+          },
+          {
+            "startSec": 5.84,
+            "endSec": 45.53
+          },
+          {
+            "startSec": 45.88,
+            "endSec": 97.31
+          },
+          {
+            "startSec": 97.66,
+            "endSec": 141.36
+          },
+          {
+            "startSec": 141.71,
+            "endSec": 157.64
+          },
+          {
+            "startSec": 157.99,
+            "endSec": 186.5
+          }
+        ]
+      }
+    },
+    "story:canal-milemarker-winding-hole": {
+      "male": {
+        "src": "/audio/male/story-canal-milemarker-winding-hole.mp3",
+        "durationSec": 80.44,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.88
+          },
+          {
+            "startSec": 4.23,
+            "endSec": 18.34
+          },
+          {
+            "startSec": 18.69,
+            "endSec": 37.86
+          },
+          {
+            "startSec": 38.21,
+            "endSec": 53.21
+          },
+          {
+            "startSec": 53.56,
+            "endSec": 65.8
+          },
+          {
+            "startSec": 66.15,
+            "endSec": 80.44
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-canal-milemarker-winding-hole.mp3",
+        "durationSec": 87.83,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.22
+          },
+          {
+            "startSec": 4.57,
+            "endSec": 19.93
+          },
+          {
+            "startSec": 20.28,
+            "endSec": 41.76
+          },
+          {
+            "startSec": 42.11,
+            "endSec": 58.55
+          },
+          {
+            "startSec": 58.9,
+            "endSec": 72.0
+          },
+          {
+            "startSec": 72.35,
+            "endSec": 87.83
+          }
+        ]
+      }
+    },
+    "story:milton-canal-wharves-and-station": {
+      "male": {
+        "src": "/audio/male/story-milton-canal-wharves-and-station.mp3",
+        "durationSec": 127.58,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.99
+          },
+          {
+            "startSec": 5.34,
+            "endSec": 36.42
+          },
+          {
+            "startSec": 36.77,
+            "endSec": 74.13
+          },
+          {
+            "startSec": 74.48,
+            "endSec": 97.11
+          },
+          {
+            "startSec": 97.46,
+            "endSec": 112.43
+          },
+          {
+            "startSec": 112.78,
+            "endSec": 127.58
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-milton-canal-wharves-and-station.mp3",
+        "durationSec": 140.06,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 5.44
+          },
+          {
+            "startSec": 5.79,
+            "endSec": 39.77
+          },
+          {
+            "startSec": 40.12,
+            "endSec": 81.66
+          },
+          {
+            "startSec": 82.01,
+            "endSec": 107.09
+          },
+          {
+            "startSec": 107.44,
+            "endSec": 123.35
+          },
+          {
+            "startSec": 123.7,
+            "endSec": 140.06
+          }
+        ]
+      }
+    },
+    "story:when-bombs-fell-1942": {
+      "male": {
+        "src": "/audio/male/story-when-bombs-fell-1942.mp3",
+        "durationSec": 75.91,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.67
+          },
+          {
+            "startSec": 4.02,
+            "endSec": 14.82
+          },
+          {
+            "startSec": 15.17,
+            "endSec": 31.15
+          },
+          {
+            "startSec": 31.5,
+            "endSec": 47.22
+          },
+          {
+            "startSec": 47.57,
+            "endSec": 58.99
+          },
+          {
+            "startSec": 59.34,
+            "endSec": 75.91
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-when-bombs-fell-1942.mp3",
+        "durationSec": 82.43,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.79
+          },
+          {
+            "startSec": 4.14,
+            "endSec": 16.23
+          },
+          {
+            "startSec": 16.58,
+            "endSec": 34.07
+          },
+          {
+            "startSec": 34.42,
+            "endSec": 51.5
+          },
+          {
+            "startSec": 51.85,
+            "endSec": 63.73
+          },
+          {
+            "startSec": 64.08,
+            "endSec": 82.43
           }
         ]
       }
@@ -261,68 +633,6 @@
         ]
       }
     },
-    "story:glowing-steel-ivy-house-foundry": {
-      "male": {
-        "src": "/audio/male/story-glowing-steel-ivy-house-foundry.mp3",
-        "durationSec": 76.31,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.02
-          },
-          {
-            "startSec": 3.37,
-            "endSec": 25.33
-          },
-          {
-            "startSec": 25.68,
-            "endSec": 42.4
-          },
-          {
-            "startSec": 42.75,
-            "endSec": 53.14
-          },
-          {
-            "startSec": 53.49,
-            "endSec": 64.98
-          },
-          {
-            "startSec": 65.33,
-            "endSec": 76.31
-          }
-        ]
-      },
-      "female": {
-        "src": "/audio/female/story-glowing-steel-ivy-house-foundry.mp3",
-        "durationSec": 83.61,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.14
-          },
-          {
-            "startSec": 3.49,
-            "endSec": 27.92
-          },
-          {
-            "startSec": 28.27,
-            "endSec": 46.99
-          },
-          {
-            "startSec": 47.34,
-            "endSec": 58.62
-          },
-          {
-            "startSec": 58.97,
-            "endSec": 71.16
-          },
-          {
-            "startSec": 71.51,
-            "endSec": 83.61
-          }
-        ]
-      }
-    },
     "story:waterwheel-flint-mill": {
       "male": {
         "src": "/audio/male/story-waterwheel-flint-mill.mp3",
@@ -385,250 +695,250 @@
         ]
       }
     },
-    "story:when-bombs-fell-1942": {
+    "story:potteries-unrest-1842-and-clean-air": {
       "male": {
-        "src": "/audio/male/story-when-bombs-fell-1942.mp3",
-        "durationSec": 75.91,
+        "src": "/audio/male/story-potteries-unrest-1842-and-clean-air.mp3",
+        "durationSec": 139.29,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.67
+            "endSec": 4.58
           },
           {
-            "startSec": 4.02,
-            "endSec": 14.82
+            "startSec": 4.93,
+            "endSec": 47.45
           },
           {
-            "startSec": 15.17,
-            "endSec": 31.15
+            "startSec": 47.8,
+            "endSec": 80.0
           },
           {
-            "startSec": 31.5,
-            "endSec": 47.22
+            "startSec": 80.35,
+            "endSec": 108.09
           },
           {
-            "startSec": 47.57,
-            "endSec": 58.99
+            "startSec": 108.44,
+            "endSec": 123.77
           },
           {
-            "startSec": 59.34,
-            "endSec": 75.91
+            "startSec": 124.12,
+            "endSec": 139.29
           }
         ]
       },
       "female": {
-        "src": "/audio/female/story-when-bombs-fell-1942.mp3",
-        "durationSec": 82.43,
+        "src": "/audio/female/story-potteries-unrest-1842-and-clean-air.mp3",
+        "durationSec": 152.63,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.79
+            "endSec": 4.94
           },
           {
-            "startSec": 4.14,
-            "endSec": 16.23
+            "startSec": 5.29,
+            "endSec": 51.75
           },
           {
-            "startSec": 16.58,
-            "endSec": 34.07
+            "startSec": 52.1,
+            "endSec": 87.78
           },
           {
-            "startSec": 34.42,
-            "endSec": 51.5
+            "startSec": 88.13,
+            "endSec": 118.68
           },
           {
-            "startSec": 51.85,
-            "endSec": 63.73
+            "startSec": 119.03,
+            "endSec": 135.56
           },
           {
-            "startSec": 64.08,
-            "endSec": 82.43
+            "startSec": 135.91,
+            "endSec": 152.63
           }
         ]
       }
     },
-    "story:monks-of-hulton-abbey": {
+    "story:glowing-steel-ivy-house-foundry": {
       "male": {
-        "src": "/audio/male/story-monks-of-hulton-abbey.mp3",
-        "durationSec": 102.5,
+        "src": "/audio/male/story-glowing-steel-ivy-house-foundry.mp3",
+        "durationSec": 76.31,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 2.83
+            "endSec": 3.02
           },
           {
-            "startSec": 3.18,
-            "endSec": 33.49
+            "startSec": 3.37,
+            "endSec": 25.33
           },
           {
-            "startSec": 33.84,
-            "endSec": 56.73
+            "startSec": 25.68,
+            "endSec": 42.4
           },
           {
-            "startSec": 57.08,
-            "endSec": 73.59
+            "startSec": 42.75,
+            "endSec": 53.14
           },
           {
-            "startSec": 73.94,
-            "endSec": 84.86
+            "startSec": 53.49,
+            "endSec": 64.98
           },
           {
-            "startSec": 85.21,
-            "endSec": 102.5
+            "startSec": 65.33,
+            "endSec": 76.31
           }
         ]
       },
       "female": {
-        "src": "/audio/female/story-monks-of-hulton-abbey.mp3",
-        "durationSec": 113.63,
+        "src": "/audio/female/story-glowing-steel-ivy-house-foundry.mp3",
+        "durationSec": 83.61,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.04
+            "endSec": 3.14
           },
           {
-            "startSec": 3.39,
-            "endSec": 37.25
+            "startSec": 3.49,
+            "endSec": 27.92
           },
           {
-            "startSec": 37.6,
-            "endSec": 62.99
+            "startSec": 28.27,
+            "endSec": 46.99
           },
           {
-            "startSec": 63.34,
-            "endSec": 81.62
+            "startSec": 47.34,
+            "endSec": 58.62
           },
           {
-            "startSec": 81.97,
-            "endSec": 93.68
+            "startSec": 58.97,
+            "endSec": 71.16
           },
           {
-            "startSec": 94.03,
-            "endSec": 113.63
+            "startSec": 71.51,
+            "endSec": 83.61
           }
         ]
       }
     },
-    "story:finney-gardens-brass-bands": {
+    "story:hanley-park-and-joiners-square": {
       "male": {
-        "src": "/audio/male/story-finney-gardens-brass-bands.mp3",
-        "durationSec": 81.26,
+        "src": "/audio/male/story-hanley-park-and-joiners-square.mp3",
+        "durationSec": 134.35,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.22
+            "endSec": 4.46
           },
           {
-            "startSec": 4.57,
-            "endSec": 22.73
+            "startSec": 4.81,
+            "endSec": 46.64
           },
           {
-            "startSec": 23.08,
-            "endSec": 42.2
+            "startSec": 46.99,
+            "endSec": 81.95
           },
           {
-            "startSec": 42.55,
-            "endSec": 54.16
+            "startSec": 82.3,
+            "endSec": 102.46
           },
           {
-            "startSec": 54.51,
-            "endSec": 66.46
+            "startSec": 102.81,
+            "endSec": 117.16
           },
           {
-            "startSec": 66.81,
-            "endSec": 81.26
+            "startSec": 117.51,
+            "endSec": 134.35
           }
         ]
       },
       "female": {
-        "src": "/audio/female/story-finney-gardens-brass-bands.mp3",
-        "durationSec": 88.0,
+        "src": "/audio/female/story-hanley-park-and-joiners-square.mp3",
+        "durationSec": 147.16,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.29
+            "endSec": 4.7
           },
           {
-            "startSec": 4.64,
-            "endSec": 23.98
+            "startSec": 5.05,
+            "endSec": 51.51
           },
           {
-            "startSec": 24.33,
-            "endSec": 45.54
+            "startSec": 51.86,
+            "endSec": 90.4
           },
           {
-            "startSec": 45.89,
-            "endSec": 58.89
+            "startSec": 90.75,
+            "endSec": 113.07
           },
           {
-            "startSec": 59.24,
-            "endSec": 72.0
+            "startSec": 113.42,
+            "endSec": 128.66
           },
           {
-            "startSec": 72.35,
-            "endSec": 88.0
+            "startSec": 129.01,
+            "endSec": 147.16
           }
         ]
       }
     },
-    "story:village-school-and-st-marys": {
+    "story:deep-pit-sneyd-and-mossfield-disasters": {
       "male": {
-        "src": "/audio/male/story-village-school-and-st-marys.mp3",
-        "durationSec": 110.99,
+        "src": "/audio/male/story-deep-pit-sneyd-and-mossfield-disasters.mp3",
+        "durationSec": 136.17,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.39
+            "endSec": 4.84
           },
           {
-            "startSec": 4.74,
-            "endSec": 31.21
+            "startSec": 5.19,
+            "endSec": 39.7
           },
           {
-            "startSec": 31.56,
-            "endSec": 58.6
+            "startSec": 40.05,
+            "endSec": 83.53
           },
           {
-            "startSec": 58.95,
-            "endSec": 83.93
+            "startSec": 83.88,
+            "endSec": 107.44
           },
           {
-            "startSec": 84.28,
-            "endSec": 95.63
+            "startSec": 107.79,
+            "endSec": 120.58
           },
           {
-            "startSec": 95.98,
-            "endSec": 110.99
+            "startSec": 120.93,
+            "endSec": 136.17
           }
         ]
       },
       "female": {
-        "src": "/audio/female/story-village-school-and-st-marys.mp3",
-        "durationSec": 122.42,
+        "src": "/audio/female/story-deep-pit-sneyd-and-mossfield-disasters.mp3",
+        "durationSec": 150.31,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.89
+            "endSec": 5.08
           },
           {
-            "startSec": 5.24,
-            "endSec": 33.89
+            "startSec": 5.43,
+            "endSec": 44.28
           },
           {
-            "startSec": 34.24,
-            "endSec": 64.21
+            "startSec": 44.63,
+            "endSec": 92.46
           },
           {
-            "startSec": 64.56,
-            "endSec": 92.13
+            "startSec": 92.81,
+            "endSec": 119.06
           },
           {
-            "startSec": 92.48,
-            "endSec": 105.22
+            "startSec": 119.41,
+            "endSec": 133.13
           },
           {
-            "startSec": 105.57,
-            "endSec": 122.42
+            "startSec": 133.48,
+            "endSec": 150.31
           }
         ]
       }
@@ -695,102 +1005,10 @@
         ]
       }
     },
-    "story:turnpike-road-and-buses": {
+    "story:finney-gardens-brass-bands": {
       "male": {
-        "src": "/audio/male/story-turnpike-road-and-buses.mp3",
-        "durationSec": 103.27,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.17
-          },
-          {
-            "startSec": 4.52,
-            "endSec": 30.96
-          },
-          {
-            "startSec": 31.31,
-            "endSec": 56.63
-          },
-          {
-            "startSec": 56.98,
-            "endSec": 72.05
-          },
-          {
-            "startSec": 72.4,
-            "endSec": 84.71
-          },
-          {
-            "startSec": 85.06,
-            "endSec": 103.27
-          }
-        ]
-      },
-      "female": {
-        "src": "/audio/female/story-turnpike-road-and-buses.mp3",
-        "durationSec": 112.77,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.51
-          },
-          {
-            "startSec": 4.86,
-            "endSec": 34.23
-          },
-          {
-            "startSec": 34.58,
-            "endSec": 62.3
-          },
-          {
-            "startSec": 62.65,
-            "endSec": 79.13
-          },
-          {
-            "startSec": 79.48,
-            "endSec": 92.89
-          },
-          {
-            "startSec": 93.24,
-            "endSec": 112.77
-          }
-        ]
-      }
-    },
-    "story:canal-milemarker-winding-hole": {
-      "male": {
-        "src": "/audio/male/story-canal-milemarker-winding-hole.mp3",
-        "durationSec": 80.44,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.88
-          },
-          {
-            "startSec": 4.23,
-            "endSec": 18.34
-          },
-          {
-            "startSec": 18.69,
-            "endSec": 37.86
-          },
-          {
-            "startSec": 38.21,
-            "endSec": 53.21
-          },
-          {
-            "startSec": 53.56,
-            "endSec": 65.8
-          },
-          {
-            "startSec": 66.15,
-            "endSec": 80.44
-          }
-        ]
-      },
-      "female": {
-        "src": "/audio/female/story-canal-milemarker-winding-hole.mp3",
-        "durationSec": 87.83,
+        "src": "/audio/male/story-finney-gardens-brass-bands.mp3",
+        "durationSec": 81.26,
         "segments": [
           {
             "startSec": 0.0,
@@ -798,23 +1016,239 @@
           },
           {
             "startSec": 4.57,
-            "endSec": 19.93
+            "endSec": 22.73
           },
           {
-            "startSec": 20.28,
-            "endSec": 41.76
+            "startSec": 23.08,
+            "endSec": 42.2
           },
           {
-            "startSec": 42.11,
-            "endSec": 58.55
+            "startSec": 42.55,
+            "endSec": 54.16
           },
           {
-            "startSec": 58.9,
+            "startSec": 54.51,
+            "endSec": 66.46
+          },
+          {
+            "startSec": 66.81,
+            "endSec": 81.26
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-finney-gardens-brass-bands.mp3",
+        "durationSec": 88.0,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.29
+          },
+          {
+            "startSec": 4.64,
+            "endSec": 23.98
+          },
+          {
+            "startSec": 24.33,
+            "endSec": 45.54
+          },
+          {
+            "startSec": 45.89,
+            "endSec": 58.89
+          },
+          {
+            "startSec": 59.24,
             "endSec": 72.0
           },
           {
             "startSec": 72.35,
-            "endSec": 87.83
+            "endSec": 88.0
+          }
+        ]
+      }
+    },
+    "story:carmountside-and-bucknall-war-memorials": {
+      "male": {
+        "src": "/audio/male/story-carmountside-and-bucknall-war-memorials.mp3",
+        "durationSec": 136.87,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.55
+          },
+          {
+            "startSec": 3.9,
+            "endSec": 47.14
+          },
+          {
+            "startSec": 47.49,
+            "endSec": 77.49
+          },
+          {
+            "startSec": 77.84,
+            "endSec": 104.5
+          },
+          {
+            "startSec": 104.85,
+            "endSec": 118.65
+          },
+          {
+            "startSec": 119.0,
+            "endSec": 136.87
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-carmountside-and-bucknall-war-memorials.mp3",
+        "durationSec": 147.14,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.72
+          },
+          {
+            "startSec": 4.07,
+            "endSec": 51.11
+          },
+          {
+            "startSec": 51.46,
+            "endSec": 83.88
+          },
+          {
+            "startSec": 84.23,
+            "endSec": 113.15
+          },
+          {
+            "startSec": 113.5,
+            "endSec": 128.04
+          },
+          {
+            "startSec": 128.39,
+            "endSec": 147.14
+          }
+        ]
+      }
+    },
+    "story:village-school-and-st-marys": {
+      "male": {
+        "src": "/audio/male/story-village-school-and-st-marys.mp3",
+        "durationSec": 110.99,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.39
+          },
+          {
+            "startSec": 4.74,
+            "endSec": 31.21
+          },
+          {
+            "startSec": 31.56,
+            "endSec": 58.6
+          },
+          {
+            "startSec": 58.95,
+            "endSec": 83.93
+          },
+          {
+            "startSec": 84.28,
+            "endSec": 95.63
+          },
+          {
+            "startSec": 95.98,
+            "endSec": 110.99
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-village-school-and-st-marys.mp3",
+        "durationSec": 122.42,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.89
+          },
+          {
+            "startSec": 5.24,
+            "endSec": 33.89
+          },
+          {
+            "startSec": 34.24,
+            "endSec": 64.21
+          },
+          {
+            "startSec": 64.56,
+            "endSec": 92.13
+          },
+          {
+            "startSec": 92.48,
+            "endSec": 105.22
+          },
+          {
+            "startSec": 105.57,
+            "endSec": 122.42
+          }
+        ]
+      }
+    },
+    "story:corridor-inns-and-pubs": {
+      "male": {
+        "src": "/audio/male/story-corridor-inns-and-pubs.mp3",
+        "durationSec": 122.8,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 5.32
+          },
+          {
+            "startSec": 5.67,
+            "endSec": 40.63
+          },
+          {
+            "startSec": 40.98,
+            "endSec": 69.63
+          },
+          {
+            "startSec": 69.98,
+            "endSec": 95.66
+          },
+          {
+            "startSec": 96.01,
+            "endSec": 109.93
+          },
+          {
+            "startSec": 110.28,
+            "endSec": 122.8
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-inns-and-pubs.mp3",
+        "durationSec": 133.94,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 5.64
+          },
+          {
+            "startSec": 5.99,
+            "endSec": 43.69
+          },
+          {
+            "startSec": 44.04,
+            "endSec": 75.93
+          },
+          {
+            "startSec": 76.28,
+            "endSec": 104.67
+          },
+          {
+            "startSec": 105.02,
+            "endSec": 120.06
+          },
+          {
+            "startSec": 120.41,
+            "endSec": 133.94
           }
         ]
       }
@@ -881,64 +1315,126 @@
         ]
       }
     },
-    "story:statutory-heritage-caldon-and-abbey": {
+    "story:medieval-buckenhale-manor-and-subsidies": {
       "male": {
-        "src": "/audio/male/story-statutory-heritage-caldon-and-abbey.mp3",
-        "durationSec": 168.88,
+        "src": "/audio/male/story-medieval-buckenhale-manor-and-subsidies.mp3",
+        "durationSec": 148.6,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.04
+            "endSec": 6.57
           },
           {
-            "startSec": 5.39,
-            "endSec": 40.74
+            "startSec": 6.92,
+            "endSec": 50.48
           },
           {
-            "startSec": 41.09,
-            "endSec": 87.55
+            "startSec": 50.83,
+            "endSec": 91.99
           },
           {
-            "startSec": 87.9,
-            "endSec": 127.57
+            "startSec": 92.34,
+            "endSec": 121.4
           },
           {
-            "startSec": 127.92,
-            "endSec": 142.84
+            "startSec": 121.75,
+            "endSec": 133.99
           },
           {
-            "startSec": 143.19,
-            "endSec": 168.88
+            "startSec": 134.34,
+            "endSec": 148.6
           }
         ]
       },
       "female": {
-        "src": "/audio/female/story-statutory-heritage-caldon-and-abbey.mp3",
-        "durationSec": 186.5,
+        "src": "/audio/female/story-medieval-buckenhale-manor-and-subsidies.mp3",
+        "durationSec": 162.09,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.49
+            "endSec": 7.2
           },
           {
-            "startSec": 5.84,
-            "endSec": 45.53
+            "startSec": 7.55,
+            "endSec": 56.0
           },
           {
-            "startSec": 45.88,
-            "endSec": 97.31
+            "startSec": 56.35,
+            "endSec": 100.63
           },
           {
-            "startSec": 97.66,
-            "endSec": 141.36
+            "startSec": 100.98,
+            "endSec": 133.02
           },
           {
-            "startSec": 141.71,
-            "endSec": 157.64
+            "startSec": 133.37,
+            "endSec": 146.3
           },
           {
-            "startSec": 157.99,
-            "endSec": 186.5
+            "startSec": 146.65,
+            "endSec": 162.09
+          }
+        ]
+      }
+    },
+    "story:monks-of-hulton-abbey": {
+      "male": {
+        "src": "/audio/male/story-monks-of-hulton-abbey.mp3",
+        "durationSec": 102.5,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.83
+          },
+          {
+            "startSec": 3.18,
+            "endSec": 33.49
+          },
+          {
+            "startSec": 33.84,
+            "endSec": 56.73
+          },
+          {
+            "startSec": 57.08,
+            "endSec": 73.59
+          },
+          {
+            "startSec": 73.94,
+            "endSec": 84.86
+          },
+          {
+            "startSec": 85.21,
+            "endSec": 102.5
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-monks-of-hulton-abbey.mp3",
+        "durationSec": 113.63,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.04
+          },
+          {
+            "startSec": 3.39,
+            "endSec": 37.25
+          },
+          {
+            "startSec": 37.6,
+            "endSec": 62.99
+          },
+          {
+            "startSec": 63.34,
+            "endSec": 81.62
+          },
+          {
+            "startSec": 81.97,
+            "endSec": 93.68
+          },
+          {
+            "startSec": 94.03,
+            "endSec": 113.63
           }
         ]
       }

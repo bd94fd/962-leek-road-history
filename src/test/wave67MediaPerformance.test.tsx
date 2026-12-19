@@ -281,10 +281,10 @@ describe('Wave 67 — Frontend Media & Page-Load Performance', () => {
         const walkResult = await saveTrailForOffline(walkId);
         expect(walkResult.ok).toBe(true);
         const walkAudioUrls = [...mock.stored.keys()].filter((u) => u.startsWith('/audio/'));
-        // Wave 73 precaches active narrator voice first, then the alternate voice (5 + 5 = 10)
-        expect(walkAudioUrls).toHaveLength(10);
-        expect(walkAudioUrls.slice(0, 5).every((u) => u.startsWith('/audio/male/'))).toBe(true);
-        expect(walkAudioUrls.slice(5).every((u) => u.startsWith('/audio/female/'))).toBe(true);
+        // Wave 73 precaches active narrator voice first, then the alternate voice (7 + 7 = 14)
+        expect(walkAudioUrls).toHaveLength(14);
+        expect(walkAudioUrls.slice(0, 7).every((u) => u.startsWith('/audio/male/'))).toBe(true);
+        expect(walkAudioUrls.slice(7).every((u) => u.startsWith('/audio/female/'))).toBe(true);
 
         mock.stored.clear();
         const guidedResult = await saveTrailForOffline('chronological-era' as OfflineWalkthroughId);

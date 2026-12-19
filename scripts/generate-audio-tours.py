@@ -280,10 +280,17 @@ async def generate_track(
 
 
 async def main() -> None:
+    only_missing = "--only-missing" in sys.argv[1:]
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
     tracks = load_tour_tracks()
+    existing_manifest_tracks: dict[str, dict] = {}
+    if only_missing and MANIFEST_PATH.exists():
+        existing_manifest_tracks = json.loads(MANIFEST_PATH.read_text(encoding="utf-8")).get(
+            "tracks", {}
+        )
     print(f"Loaded {len(tracks)} audio tour stops ({len(tracks) * len(VOICES)} tracks total).")
 
+    manifest_tracks: dict[str, dict] = {}
     with tempfile.TemporaryDirectory(prefix="leek962-silence-") as tmp_sil:
         silence_wav = Path(tmp_sil) / "silence.wav"
         subprocess.run(
@@ -306,6 +313,16 @@ async def main() -> None:
         tasks = []
         for track in tracks:
             for voice_key, voice_cfg in VOICES.items():
+                existing_entry = existing_manifest_tracks.get(track["key"], {}).get(voice_key)
+                out_mp3 = AUDIO_DIR / voice_key / f"{track['slug']}.mp3"
+                if (
+                    only_missing
+                    and existing_entry
+                    and out_mp3.exists()
+                    and out_mp3.stat().st_size > 0
+                ):
+                    manifest_tracks.setdefault(track["key"], {})[voice_key] = existing_entry
+                    continue
                 tasks.append(
                     generate_track(
                         ffmpeg_exe,
@@ -317,7 +334,12 @@ async def main() -> None:
                     )
                 )
 
-        manifest_tracks: dict[str, dict] = {}
+        if only_missing:
+            print(
+                f"Preserving {len(tracks) * len(VOICES) - len(tasks)} existing tracks; "
+                f"generating {len(tasks)} missing tracks..."
+            )
+
         completed = 0
         for coro in asyncio.as_completed(tasks):
             track_key, voice_key, entry = await coro
