@@ -99,15 +99,18 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
   it('Workstream 3: unifies canonical stamp IDs, migrates legacy tour stop IDs, and wires ExploreTab Guided Tour badges', async () => {
     const user = userEvent.setup();
     expect(resolveCanonicalStampId('tour-1890-1908-terrace-rise')).toBe('962-leek-road');
-    expect(resolveCanonicalStampId('tour-2009-2026-modern-corridor')).toBe('962-leek-road');
+    expect(resolveCanonicalStampId('tour-2009-2026-modern-corridor')).toBe(
+      'tour-2009-2026-modern-corridor'
+    );
     expect(resolveCanonicalStampId('ind-trent-terrace-miners-railmen')).toBe('962-leek-road');
 
     const chronoSummary = WALKTHROUGH_SUMMARIES.find((w) => w.id === 'chronological-era');
     const terraceStops = chronoSummary?.stops.filter((s) => s.landmarkId === '962-leek-road') ?? [];
-    expect(terraceStops.length).toBeGreaterThanOrEqual(1);
-    for (const stop of terraceStops) {
-      expect(stop.stampId).toBe('962-leek-road');
-    }
+    expect(terraceStops.length).toBe(2);
+    expect(terraceStops.map((s) => s.stampId)).toEqual([
+      '962-leek-road',
+      'tour-2009-2026-modern-corridor',
+    ]);
 
     // Seed only a guided-tour-only canonical stamp (962-leek-road) so Reset is still enabled
     const { result: passportHook, unmount: unmountPassport } = renderHook(() => useWalkPassport());

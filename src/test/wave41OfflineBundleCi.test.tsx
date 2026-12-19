@@ -514,10 +514,6 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
       path.resolve(ROOT, 'src/components/ResponsivePicture.tsx'),
       'utf8'
     );
-    const mapSource = fs.readFileSync(
-      path.resolve(ROOT, 'src/components/HistoricMapTab.tsx'),
-      'utf8'
-    );
 
     expect(appSource).not.toMatch(
       /^import\s+.*from\s+['"]\.\/components\/AudioTourMiniPlayer['"]/m
@@ -543,8 +539,12 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     expect(pictureSource).toContain("import { PrintModeContext } from './PrintModeContext';");
     expect(pictureSource).not.toContain("from './CitationList'");
 
+    const overlaysSource = fs.readFileSync(
+      path.resolve(ROOT, 'src/components/map/usePrimaryMapOverlays.ts'),
+      'utf8'
+    );
     // HistoricMapTab guards BGS WMS overlays on online + non-local tileMode
-    expect(mapSource).toContain("const allowExternalWms = isOnline && tileMode !== 'local';");
+    expect(overlaysSource).toContain("isOnline && tileMode !== 'local'");
 
     // AudioTourShellProvider does not remount children when audio engine is requested
     let mountCount = 0;

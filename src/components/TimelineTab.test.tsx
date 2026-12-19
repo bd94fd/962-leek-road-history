@@ -309,24 +309,22 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
     const drawer = screen.getByTestId('timeline-mobile-map-drawer');
     expect(within(drawer).getByTestId('timeline-drawer-plate-inner')).toBeTruthy();
 
-    // Switch to an alternate plate without calibrated pins inside the drawer and verify alternate-plate notice renders
+    // Wave 73: All Deep Time & Early alternate plates now carry calibrated pins and drawer renders summary + Key Era Plates strip
     const drawerLayerGroup = within(drawer).getByRole('group', { name: 'Drawer era map layers' });
     const drawerLayerBtns = within(drawerLayerGroup).getAllByRole('button');
-    // Click alternate plates until an unpinned alternate plate renders the notice
-    let sawAlternateNotice = false;
     for (const btn of drawerLayerBtns) {
       if (btn.getAttribute('aria-pressed') === 'false') {
         await user.click(btn);
-        if (within(drawer).queryByTestId('timeline-drawer-alternate-plate-note')) {
-          sawAlternateNotice = true;
-          break;
-        }
+        expect(within(drawer).getAllByTestId('timeline-drawer-pin-badge').length).toBeGreaterThan(
+          0
+        );
+        break;
       }
     }
-    expect(sawAlternateNotice).toBe(true);
-    expect(
-      within(drawer).getByText(/Corridor pin overlays are calibrated to the primary era map plate/i)
-    ).toBeTruthy();
+    expect(within(drawer).getByTestId('timeline-drawer-era-summary').textContent).toContain(
+      TIMELINE_SPATIAL_LAYERS['Deep Time & Early'].summary
+    );
+    expect(within(drawer).getByTestId('timeline-drawer-era-plates-strip')).toBeTruthy();
 
     // Verify focus trap cycles Tab and Shift+Tab inside drawer
     const focusables = Array.from(

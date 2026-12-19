@@ -70,32 +70,37 @@ const WALKING_TRAIL_WALKTHROUGHS: readonly Walkthrough[] = WALKING_ADVENTURES.ma
   };
 });
 
-const GUIDED_TOUR_WALKTHROUGHS: readonly Walkthrough[] = GUIDED_TOURS.map((tour) => ({
-  id: tour.id,
-  kind: 'guided-tour',
-  title: tour.title,
-  shortTitle: tour.shortTitle,
-  subtitle: tour.subtitle,
-  accentColor: tour.routeColor,
-  routeDashed: Boolean(tour.routeDashed),
-  guidedTourId: tour.id,
-  stops: tour.stops.map((stop) => {
-    const landmark = LANDMARK_BY_ID.get(stop.landmarkId) ?? MAP_LANDMARKS[0];
-    const linkedStory = STORY_BY_LANDMARK_ID.get(stop.landmarkId);
-    return {
-      id: stop.id,
-      stampId: linkedStory?.id ?? stop.landmarkId,
-      landmarkId: stop.landmarkId,
-      title: stop.title,
-      shortTitle: stop.shortTitle,
-      era: stop.era,
-      lat: landmark.lat,
-      lon: landmark.lon,
-      story: linkedStory,
-      tourStop: stop,
-    };
-  }),
-}));
+const GUIDED_TOUR_WALKTHROUGHS: readonly Walkthrough[] = GUIDED_TOURS.map((tour) => {
+  const seenLandmarksInTour = new Set<string>();
+  return {
+    id: tour.id,
+    kind: 'guided-tour',
+    title: tour.title,
+    shortTitle: tour.shortTitle,
+    subtitle: tour.subtitle,
+    accentColor: tour.routeColor,
+    routeDashed: Boolean(tour.routeDashed),
+    guidedTourId: tour.id,
+    stops: tour.stops.map((stop) => {
+      const landmark = LANDMARK_BY_ID.get(stop.landmarkId) ?? MAP_LANDMARKS[0];
+      const linkedStory = STORY_BY_LANDMARK_ID.get(stop.landmarkId);
+      const isDuplicateLandmark = seenLandmarksInTour.has(stop.landmarkId);
+      seenLandmarksInTour.add(stop.landmarkId);
+      return {
+        id: stop.id,
+        stampId: isDuplicateLandmark ? stop.id : (linkedStory?.id ?? stop.landmarkId),
+        landmarkId: stop.landmarkId,
+        title: stop.title,
+        shortTitle: stop.shortTitle,
+        era: stop.era,
+        lat: landmark.lat,
+        lon: landmark.lon,
+        story: linkedStory,
+        tourStop: stop,
+      };
+    }),
+  };
+});
 
 /**
  * Full unified walkthrough registry modeling both Explore walking trails and

@@ -244,6 +244,101 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
       ])
     );
     expect(mineralRail?.secondaryImageFiles).not.toContain(mineralRail?.imageFile);
+
+    // Wave 73: Four historic-only landmarks paired with 5 verified 2012–2026 modern photos
+    const bentleyFront = LANDMARK_INDEX_BY_ID.get('bentley-1964-front');
+    expect(bentleyFront?.secondaryImageFiles).toContain('facade_966_964_962_leek_road.png');
+    expect(bentleyFront?.secondaryImageFiles).not.toContain(bentleyFront?.imageFile);
+
+    const bentleyRear = LANDMARK_INDEX_BY_ID.get('bentley-1964-rear');
+    expect(bentleyRear?.secondaryImageFiles).toContain('rear_elevation_956.png');
+    expect(bentleyRear?.secondaryImageFiles).not.toContain(bentleyRear?.imageFile);
+
+    const bowlingGreens = LANDMARK_INDEX_BY_ID.get('bucknall-park-bowling-greens');
+    expect(bowlingGreens?.secondaryImageFiles).toContain(
+      'commons_2024_aerial_bucknall_park_pond.jpg'
+    );
+    expect(bowlingGreens?.secondaryImageFiles).not.toContain(bowlingGreens?.imageFile);
+
+    const trentSanitary = LANDMARK_INDEX_BY_ID.get('trent-sanitary-works-caldon-canal');
+    expect(trentSanitary?.secondaryImageFiles).toEqual(
+      expect.arrayContaining([
+        'commons_2015_joiners_square_caldon_canal_5576721.jpg',
+        'commons_2012_joiners_square_3234064.jpg',
+      ])
+    );
+    expect(trentSanitary?.secondaryImageFiles).not.toContain(trentSanitary?.imageFile);
+
+    // Wave 73: Seven modern-only landmarks paired with 17 verified pre-2000 archival plates
+    const wave73HistoricPairings: Array<[string, string[]]> = [
+      [
+        'river-trent-bucknall-park',
+        [
+          'crt_1954_bw192_3_2_1_5_24_river_trent_bucknall.jpg',
+          'crt_1954_bw192_3_2_1_5_25_river_trent_bucknall_valley.jpg',
+          'pasttrack_1964_river_trent_33078.png',
+        ],
+      ],
+      [
+        'caldon-canal-birches-head-winding-hole',
+        ['pasttrack_1964_birches_head_road_caldon_canal_abbey_hulto_33009.jpg'],
+      ],
+      ['botany-bay-bridge-caldon-canal', ['crt_1954_bw192_3_2_1_5_20_caldon_canal_milestone.jpg']],
+      [
+        'falcon-pot-works-northwood',
+        [
+          'pasttrack_j_h_weatherby_s_falcon_pottery_hanle_32786.jpg',
+          'pasttrack_weatherby_sons_town_road_hanley_32785.jpg',
+          'pasttrack_j_k_weatherby_sons_ltd_16028.jpg',
+        ],
+      ],
+      [
+        'ash-hall-bucknall',
+        [
+          'pasttrack_1960_1970_ash_hall_werrington_13137.jpg',
+          'thepotteries_photo_wk_195_p1.jpg',
+          'thepotteries_photo_wk_195_p2.jpg',
+        ],
+      ],
+      [
+        'sneyd-colliery-sneyd-hill',
+        [
+          'bfa_1946_eaw001875_sneyd_colliery_burslem.jpg',
+          'bfa_1946_eaw001882_sneyd_colliery_environs_burslem.jpg',
+        ],
+      ],
+      [
+        'hanley-municipal-cemetery',
+        ['bfa_epw023582.jpg', 'bfa_epw026975.jpg', 'bfa_epw026976.jpg', 'bfa_epw027586.jpg'],
+      ],
+      [
+        'cauldon-canal',
+        [
+          'crt_1949_d0901_02_caldon_canal_subsidence_plan.jpg',
+          'crt_1941_d0901_18_caldon_canal_subsidence_plan.jpg',
+        ],
+      ],
+    ];
+    for (const [landmarkId, expectedFiles] of wave73HistoricPairings) {
+      const lm = LANDMARK_INDEX_BY_ID.get(landmarkId);
+      expect(lm?.secondaryImageFiles, `${landmarkId} secondaryImageFiles`).toEqual(
+        expect.arrayContaining(expectedFiles)
+      );
+      expect(lm?.secondaryImageFiles, `${landmarkId} no self-dup`).not.toContain(lm?.imageFile);
+    }
+
+    // Wave 73: Dedicated Milton Crossroads hero photo
+    const miltonCrossroads = LANDMARK_INDEX_BY_ID.get('milton-crossroads-caldon-canal');
+    expect(miltonCrossroads?.imageFile).toBe(
+      'pasttrack_1915_1920_military_funeral_milton_crossroads_48513.jpg'
+    );
+    expect(miltonCrossroads?.secondaryImageFiles).toContain(
+      'pasttrack_1964_caldon_canal_milton_bridge_33171.jpg'
+    );
+    expect(miltonCrossroads?.secondaryImageFiles).not.toContain(miltonCrossroads?.imageFile);
+    expect(LANDMARK_INDEX_BY_ID.get('milton-bridge-18-caldon-canal')?.imageFile).toBe(
+      'pasttrack_1964_caldon_canal_milton_bridge_33171.jpg'
+    );
   });
 
   it('Part 5: normalizes gallery source families while keeping raw item.source untouched', () => {

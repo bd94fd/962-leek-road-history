@@ -1,0 +1,233 @@
+import type L from 'leaflet';
+import { type MutableRefObject, useCallback, useEffect, useMemo, useRef } from 'react';
+import type { AudioTourActionsContextValue } from '../../contexts/audioTourTypes';
+import { getStoryForLandmark, type WalkingAdventureId } from '../../data/localStories';
+import {
+  type GeologyWmsOverlay,
+  GUIDED_TOURS,
+  type GuidedTour,
+  MAP_LANDMARKS,
+  type MapComparisonLayerId,
+} from '../../data/mapData';
+import { resolveMapPlateItems } from '../../data/mapPlatesIndex';
+import { prefersReducedMotion } from '../../utils/motion';
+import { LANDMARK_BY_ID, type MeasureMode, type PinFilter } from './mapLeafletIcons';
+
+export interface UseHistoricMapTourParams {
+  isActive: boolean;
+  isPrinting: boolean;
+  autoStartTour: boolean;
+  activeTourId: string;
+  setActiveTourId: (id: string) => void;
+  tourActive: boolean;
+  setTourActive: (active: boolean) => void;
+  tourStepIndex: number;
+  setTourStepIndex: (index: number) => void;
+  setRailMode: (mode: 'tour' | 'landmark') => void;
+  setMobileTourNarrativeOpen: (open: boolean) => void;
+  setSelectedTrailId: (id: WalkingAdventureId | null) => void;
+  onSelectTrail?: (trailId: WalkingAdventureId | null) => void;
+  setMeasureMode: (mode: MeasureMode) => void;
+  setMeasurePoints: (points: [number, number][]) => void;
+  setPinFilter: (filter: PinFilter) => void;
+  setSelectedId: (id: string) => void;
+  setBaseLayerId: (id: MapComparisonLayerId) => void;
+  setHistoricLayerId: (id: MapComparisonLayerId) => void;
+  setHistoricOpacity: (opacity: number) => void;
+  setActiveWmsIds: (ids: GeologyWmsOverlay['id'][]) => void;
+  setShowTerraceOutline: (show: boolean) => void;
+  mapInstanceRef: MutableRefObject<L.Map | null>;
+  tourToggleBtnRef: MutableRefObject<HTMLButtonElement | null>;
+  audioTour: AudioTourActionsContextValue | null;
+}
+
+export function useHistoricMapTour({
+  isActive,
+  isPrinting,
+  autoStartTour,
+  activeTourId,
+  setActiveTourId,
+  tourActive,
+  setTourActive,
+  tourStepIndex,
+  setTourStepIndex,
+  setRailMode,
+  setMobileTourNarrativeOpen,
+  setSelectedTrailId,
+  onSelectTrail,
+  setMeasureMode,
+  setMeasurePoints,
+  setPinFilter,
+  setSelectedId,
+  setBaseLayerId,
+  setHistoricLayerId,
+  setHistoricOpacity,
+  setActiveWmsIds,
+  setShowTerraceOutline,
+  mapInstanceRef,
+  tourToggleBtnRef,
+  audioTour,
+}: UseHistoricMapTourParams) {
+  const activeTour: GuidedTour = useMemo(
+    () => GUIDED_TOURS.find((t) => t.id === activeTourId) ?? GUIDED_TOURS[0],
+    [activeTourId]
+  );
+  const activeTourStops = activeTour.stops;
+  const activeTourStop = activeTourStops[tourStepIndex] ?? activeTourStops[0];
+  const activeTourGalleryItems = useMemo(
+    () => resolveMapPlateItems(activeTourStop.imageFiles),
+    [activeTourStop]
+  );
+  const activeTourStopStory = useMemo(
+    () => getStoryForLandmark(activeTourStop.landmarkId),
+    [activeTourStop.landmarkId]
+  );
+
+  const applyTourStop = useCallback(
+    (index: number, tourOverrideId?: string) => {
+      const tour =
+        (tourOverrideId ? GUIDED_TOURS.find((t) => t.id === tourOverrideId) : activeTour) ??
+        GUIDED_TOURS[0];
+      const clamped = Math.max(0, Math.min(tour.stops.length - 1, index));
+      const stop = tour.stops[clamped];
+      const targetLandmark = LANDMARK_BY_ID.get(stop.landmarkId) ?? MAP_LANDMARKS[0];
+      if (tourOverrideId && tourOverrideId !== activeTourId) setActiveTourId(tourOverrideId);
+      setSelectedTrailId(null);
+      onSelectTrail?.(null);
+      setMeasureMode('off');
+      setMeasurePoints([]);
+      setTourStepIndex(clamped);
+      setPinFilter('All');
+      setSelectedId(targetLandmark.id);
+      setBaseLayerId(stop.baseLayerId);
+      setHistoricLayerId(stop.historicLayerId);
+      setHistoricOpacity(stop.historicOpacity);
+      setActiveWmsIds([...stop.activeWmsIds]);
+      setShowTerraceOutline(stop.showTerraceOutline);
+
+      const map = mapInstanceRef.current;
+      if (map) {
+        const reducedMotion = prefersReducedMotion();
+        if (!reducedMotion && typeof map.flyTo === 'function') {
+          map.flyTo([targetLandmark.lat, targetLandmark.lon], stop.zoom, {
+            animate: true,
+            duration: 0.85,
+          });
+        } else if (typeof map.setView === 'function') {
+          map.setView([targetLandmark.lat, targetLandmark.lon], stop.zoom, {
+            animate: !reducedMotion,
+          });
+        }
+      }
+    },
+    [
+      activeTour,
+      activeTourId,
+      mapInstanceRef,
+      onSelectTrail,
+      setActiveTourId,
+      setActiveWmsIds,
+      setBaseLayerId,
+      setHistoricLayerId,
+      setHistoricOpacity,
+      setMeasureMode,
+      setMeasurePoints,
+      setPinFilter,
+      setSelectedId,
+      setSelectedTrailId,
+      setShowTerraceOutline,
+      setTourStepIndex,
+    ]
+  );
+
+  const applyTourStopRef = useRef(applyTourStop);
+  applyTourStopRef.current = applyTourStop;
+
+  useEffect(() => {
+    if (!audioTour?.registerGuidedStopAdvanceListener) return undefined;
+    audioTour.registerGuidedStopAdvanceListener((tourId, stopId) => {
+      const tour = GUIDED_TOURS.find((t) => t.id === tourId);
+      const stopIndex = tour ? tour.stops.findIndex((s) => s.id === stopId) : -1;
+      if (stopIndex >= 0) {
+        setTourActive(true);
+        setRailMode('tour');
+        applyTourStopRef.current(stopIndex, tourId);
+      }
+    });
+    return () => audioTour.registerGuidedStopAdvanceListener?.(null);
+  }, [audioTour, setRailMode, setTourActive]);
+
+  const handleToggleTour = useCallback(() => {
+    if (tourActive) {
+      setTourActive(false);
+      setMobileTourNarrativeOpen(false);
+      setRailMode('landmark');
+    } else {
+      setSelectedTrailId(null);
+      onSelectTrail?.(null);
+      setMeasureMode('off');
+      setMeasurePoints([]);
+      setTourActive(true);
+      setRailMode('tour');
+      applyTourStop(0);
+    }
+  }, [
+    tourActive,
+    applyTourStop,
+    onSelectTrail,
+    setMeasureMode,
+    setMeasurePoints,
+    setMobileTourNarrativeOpen,
+    setRailMode,
+    setSelectedTrailId,
+    setTourActive,
+  ]);
+
+  const handleExitTour = useCallback(() => {
+    setTourActive(false);
+    setRailMode('landmark');
+    const restoreFocus = () => tourToggleBtnRef.current?.focus();
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(restoreFocus);
+    } else {
+      restoreFocus();
+    }
+  }, [setRailMode, setTourActive, tourToggleBtnRef]);
+
+  const autoStartHandledRef = useRef(false);
+  useEffect(() => {
+    if (!autoStartTour) {
+      autoStartHandledRef.current = false;
+      return;
+    }
+    if (isActive && !isPrinting && !autoStartHandledRef.current) {
+      autoStartHandledRef.current = true;
+      setSelectedTrailId(null);
+      onSelectTrail?.(null);
+      setTourActive(true);
+      setRailMode('tour');
+      applyTourStop(0);
+    }
+  }, [
+    autoStartTour,
+    isActive,
+    isPrinting,
+    applyTourStop,
+    onSelectTrail,
+    setRailMode,
+    setSelectedTrailId,
+    setTourActive,
+  ]);
+
+  return {
+    activeTour,
+    activeTourStops,
+    activeTourStop,
+    activeTourGalleryItems,
+    activeTourStopStory,
+    applyTourStop,
+    applyTourStopRef,
+    handleToggleTour,
+    handleExitTour,
+  };
+}

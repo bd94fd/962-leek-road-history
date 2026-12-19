@@ -81,16 +81,26 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
         {walkthrough.stops.map((stop: WalkthroughStop, index: number) => {
           const gridRef = stop.story?.landmark.gridRef || wgs84ToOsGrid(stop.lat, stop.lon).gridRef;
           const isStamped = spottedSet.has(stop.stampId);
-          const leadText = stop.story?.hook ?? stop.tourStop?.narrative ?? '';
-          const fieldHintTitle = stop.story ? 'Spot it on your walk' : 'Map layers & overlays';
-          const fieldHintBody =
-            stop.story?.spotToday ??
-            stop.tourStop?.layerNote ??
-            'Compare the historic OS overlay with modern aerial photography at this stop.';
-          const factText = stop.story
-            ? `Did you know? ${stop.story.didYouKnow}`
-            : stop.tourStop?.layerNote
-              ? `Tour preset: ${stop.tourStop.layerNote}`
+          const leadText = isGuidedTour
+            ? (stop.tourStop?.narrative ?? stop.story?.hook ?? '')
+            : (stop.story?.hook ?? stop.tourStop?.narrative ?? '');
+          const fieldHintTitle = isGuidedTour
+            ? 'Map layers & overlays'
+            : stop.story
+              ? 'Spot it on your walk'
+              : 'Map layers & overlays';
+          const fieldHintBody = isGuidedTour
+            ? (stop.tourStop?.layerNote ??
+              'Compare the historic OS overlay with modern aerial photography at this stop.')
+            : (stop.story?.spotToday ??
+              stop.tourStop?.layerNote ??
+              'Compare the historic OS overlay with modern aerial photography at this stop.');
+          const factText = isGuidedTour
+            ? stop.story
+              ? `Linked walk fact: ${stop.story.didYouKnow}`
+              : `Tick this box when you explore Stop ${index + 1} (${stop.era}) on the map or on foot.`
+            : stop.story
+              ? `Did you know? ${stop.story.didYouKnow}`
               : 'Record your visit in the Bucknall Walk Passport.';
 
           return (

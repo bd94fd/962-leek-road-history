@@ -159,7 +159,9 @@ async function collectTieredTrailOfflineAssetUrls(
     }
   }
 
-  // Tier 1b, Tier 2 (gallery), & Tier 3 (active-voice audio): Walkthrough stop assets
+  // Tier 1b, Tier 2 (gallery), & Tier 3 (both narrator voices, active voice first): Walkthrough stop assets
+  const secondaryAudioSet = new Set<string>();
+  const secondaryVoice: NarratorVoice = activeVoice === 'female' ? 'male' : 'female';
   if (walkthrough) {
     for (const stop of walkthrough.stops) {
       if (stop.story?.heroImageFile) {
@@ -187,11 +189,18 @@ async function collectTieredTrailOfflineAssetUrls(
             ? `story:${stop.story.id}`
             : null;
       if (trackKey && audioManifest?.tracks) {
-        const trackSrc = audioManifest.tracks[trackKey]?.[activeVoice]?.src;
-        if (typeof trackSrc === 'string' && trackSrc.startsWith('/audio/')) {
-          audioSet.add(trackSrc);
+        const activeTrackSrc = audioManifest.tracks[trackKey]?.[activeVoice]?.src;
+        if (typeof activeTrackSrc === 'string' && activeTrackSrc.startsWith('/audio/')) {
+          audioSet.add(activeTrackSrc);
+        }
+        const secondaryTrackSrc = audioManifest.tracks[trackKey]?.[secondaryVoice]?.src;
+        if (typeof secondaryTrackSrc === 'string' && secondaryTrackSrc.startsWith('/audio/')) {
+          secondaryAudioSet.add(secondaryTrackSrc);
         }
       }
+    }
+    for (const secondaryUrl of secondaryAudioSet) {
+      audioSet.add(secondaryUrl);
     }
   }
 

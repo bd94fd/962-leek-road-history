@@ -956,16 +956,21 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
   ],
   '1584-bucknall-clergy-succession-pcc-wills': ['commons_2020_st_mary_church_bucknall_6493201.jpg'],
   '1834-stoke-poor-law-union-sanitary-orders': ['commons_2017_st_mary_church_bucknall_5618065.jpg'],
-  '1842-july-hanley-colliery-stoppages': ['potteries_1880_os_hanley_bucknall_colliery.png'],
-  '1842-aug-hanley-crown-bank-riots': ['potteries_1880_os_hanley_bucknall_colliery.png'],
-  '1842-oct-stafford-special-commission': ['potteries_1880_os_hanley_bucknall_colliery.png'],
-  '1864-potteries-factory-acts-extension': ['potteries_1880_os_hanley_bucknall_colliery.png'],
-  '1893-potteries-lead-poisoning-inquiry': ['potteries_1880_os_hanley_bucknall_colliery.png'],
-  '1919-hanley-milton-omnibus-route-3': ['potteries_1940_os_abbey_hulton.png'],
-  '1932-potteries-silicosis-welfare-regulations': [
-    'potteries_1880_os_hanley_bucknall_colliery.png',
+  '1842-july-hanley-colliery-stoppages': ['commons_1836_osd_346_stoke.jpg'],
+  '1842-aug-hanley-crown-bank-riots': ['commons_1836_osd_346_stoke.jpg'],
+  '1842-oct-stafford-special-commission': ['commons_1836_osd_346_stoke.jpg'],
+  '1864-potteries-factory-acts-extension': [
+    'pasttrack_1900_1901_mouldmakers_joiners_square_16266.jpg',
   ],
-  '1959-leek-road-widening-safety-debate': ['potteries_1940_os_abbey_hulton.png'],
+  '1893-potteries-lead-poisoning-inquiry': [
+    'pasttrack_j_h_weatherby_s_falcon_pottery_hanle_32786.jpg',
+  ],
+  '1919-hanley-milton-omnibus-route-3': ['potteries_1940_os_abbey_hulton.png'],
+  '1932-potteries-silicosis-welfare-regulations': ['bfa_1937_epw053358_trent_sanitary_works.jpg'],
+  '1959-leek-road-widening-safety-debate': [
+    'sabre_1951_os25k_leek_road.png',
+    'potteries_1950s_aerial_limekiln_leek_road.png',
+  ],
 };
 
 /**

@@ -5,17 +5,17 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ARCHIVAL_PALETTE, MAP_DOMAIN_ACCENTS } from '../constants/archivalPalette';
 import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import { LANDMARK_INDEX, type LandmarkIndexEntry } from '../data/landmarkIndex';
-import { HISTORIC_OVERLAYS, type HistoricOverlayLayer } from '../data/mapData';
+import { HISTORIC_OVERLAYS, type HistoricOverlayLayer, LOCAL_MAP_PLATES } from '../data/mapData';
 import type { GalleryItem } from '../data/types';
+import { renderClusteredLeafletPins } from '../hooks/useLeafletClusteredPins';
+import { useManagedMapLayer } from '../hooks/useManagedMapLayer';
 import { detectAvifSupport, getCachedAvifSupport } from '../utils/avifSupport';
 import { type GalleryEraFacet, LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
 import {
-  type MountedManagedLayerHandle,
-  mountManagedMapLayer,
+  isPlateBoundsIntersectingMap,
   suggestLayerForGalleryFilter,
 } from '../utils/leafletLayerHelper';
 import {
-  clusterProjectedPins,
   computeSpiderfyPositions,
   findCoincidentPinGroups,
   getClusterRadiusForZoom,
@@ -29,7 +29,10 @@ export interface GalleryMapViewProps {
   eraFacet?: GalleryEraFacet;
   selectedDecade?: string;
   onSelectImage: (item: GalleryItem, contextItems: GalleryItem[]) => void;
-  onJumpToMap?: (landmarkId: string) => void;
+  onJumpToMap?: (
+    landmarkId: string,
+    mapOverrides?: Partial<import('../utils/hashState').MapUrlParams>
+  ) => void;
   onSwitchToGrid: () => void;
 }
 
@@ -102,8 +105,7 @@ export default function GalleryMapView({
 }: GalleryMapViewProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
-  const baseLayerHandleRef = useRef<MountedManagedLayerHandle | null>(null);
-  const historicLayerHandleRef = useRef<MountedManagedLayerHandle | null>(null);
+  const [mapReady, setMapReady] = useState(false);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const spiderfyLayerRef = useRef<L.LayerGroup | null>(null);
   const markerByIdRef = useRef<Map<string, L.Marker>>(new Map());
@@ -131,6 +133,8 @@ export default function GalleryMapView({
   const [baseLayerId, setBaseLayerId] = useState<'osm' | 'esri-aerial'>('osm');
   const [historicLayerId, setHistoricLayerId] = useState<HistoricOverlayLayer['id'] | null>(null);
   const [historicOpacity, setHistoricOpacity] = useState(80);
+  const [activePlateSheetIndex, setActivePlateSheetIndex] = useState(0);
+  const [autoFittedPlateLabel, setAutoFittedPlateLabel] = useState<string | null>(null);
   const [layersPanelOpen, setLayersPanelOpen] = useState(false);
   const [manualLayerChosen, setManualLayerChosen] = useState(false);
   const [dismissedSuggestionKey, setDismissedSuggestionKey] = useState<string | null>(null);
@@ -294,6 +298,7 @@ export default function GalleryMapView({
     mapRef.current = map;
     spiderfyLayerRef.current = spiderfyGroup;
     markersLayerRef.current = layerGroup;
+    setMapReady(true);
 
     const handleZoomEnd = () => {
       const nextZoom = typeof map.getZoom === 'function' ? map.getZoom() : CORRIDOR_CENTER.zoom;
@@ -304,80 +309,68 @@ export default function GalleryMapView({
 
     return () => {
       map.off('zoomend', handleZoomEnd);
-      baseLayerHandleRef.current?.remove();
-      baseLayerHandleRef.current = null;
-      historicLayerHandleRef.current?.remove();
-      historicLayerHandleRef.current = null;
       markerByIdRef.current.clear();
       clusterMetaByIdRef.current.clear();
       map.remove();
       mapRef.current = null;
       markersLayerRef.current = null;
       spiderfyLayerRef.current = null;
+      setMapReady(false);
     };
   }, []);
-
-  // Mount or swap base map layer (Modern Streets vs Modern Aerial)
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
-    baseLayerHandleRef.current?.remove();
-    const pane =
-      typeof map.getPane === 'function' && map.getPane('galleryBasePane')
-        ? 'galleryBasePane'
-        : undefined;
-    baseLayerHandleRef.current = mountManagedMapLayer(baseLayerId, {
-      map,
-      pane,
-      opacity: 1,
-    });
-    return () => {
-      baseLayerHandleRef.current?.remove();
-      baseLayerHandleRef.current = null;
-    };
-  }, [baseLayerId]);
-
-  const historicOpacityRef = useRef(historicOpacity);
-  historicOpacityRef.current = historicOpacity;
 
   const historicDef = historicLayerId
     ? HISTORIC_OVERLAYS.find((l) => l.id === historicLayerId)
     : undefined;
   const isLocalOnlyHistoric = Boolean(historicLayerId && !historicDef?.url);
-  const localHistoricAvifState = isLocalOnlyHistoric ? avifSupport : null;
+  const activeLocalPlate = historicLayerId ? LOCAL_MAP_PLATES[historicLayerId] : undefined;
+  const hasExclusiveSheets = Boolean(
+    activeLocalPlate?.sheetMode === 'exclusive' &&
+      activeLocalPlate.sheets &&
+      activeLocalPlate.sheets.length > 1
+  );
 
-  // Mount or swap optional historic OS / Britain From Above / Tithe overlay
+  // Reset active sheet index and fallback notice when historic overlay changes
+  useEffect(() => {
+    void historicLayerId;
+    setActivePlateSheetIndex(0);
+    setHistoricFallbackActive(false);
+    setAutoFittedPlateLabel(null);
+  }, [historicLayerId]);
+
+  useManagedMapLayer({
+    mapRef,
+    layerId: baseLayerId,
+    enabled: mapReady,
+    pane: 'galleryBasePane',
+    opacity: 1,
+  });
+
+  useManagedMapLayer({
+    mapRef,
+    layerId: historicLayerId,
+    enabled: mapReady && Boolean(historicLayerId),
+    pane: 'galleryHistoricPane',
+    opacity: historicOpacity / 100,
+    preferAvif: isLocalOnlyHistoric ? avifSupport : undefined,
+    sheetIndex: activePlateSheetIndex,
+    onFallbackToLocal: () => setHistoricFallbackActive(true),
+  });
+
+  // Auto-fit off-viewport local-only plates (e.g. Hanley Park, Ash Hall, Bucknall Hospital)
   useEffect(() => {
     const map = mapRef.current;
-    if (!map) return;
-    historicLayerHandleRef.current?.remove();
-    historicLayerHandleRef.current = null;
-    setHistoricFallbackActive(false);
-    if (!historicLayerId) return;
-    // Defer local-only overlays until the async AVIF probe settles so cold visits fetch AVIF
-    if (isLocalOnlyHistoric && localHistoricAvifState === null) return;
-
-    const pane =
-      typeof map.getPane === 'function' && map.getPane('galleryHistoricPane')
-        ? 'galleryHistoricPane'
-        : undefined;
-    historicLayerHandleRef.current = mountManagedMapLayer(historicLayerId, {
-      map,
-      pane,
-      opacity: historicOpacityRef.current / 100,
-      preferAvif: isLocalOnlyHistoric ? localHistoricAvifState === true : undefined,
-      onFallbackToLocal: () => setHistoricFallbackActive(true),
-    });
-    return () => {
-      historicLayerHandleRef.current?.remove();
-      historicLayerHandleRef.current = null;
-    };
-  }, [historicLayerId, isLocalOnlyHistoric, localHistoricAvifState]);
-
-  // Update historic overlay opacity in place without remounting tiles
-  useEffect(() => {
-    historicLayerHandleRef.current?.setOpacity(historicOpacity / 100);
-  }, [historicOpacity]);
+    if (!map || !mapReady || !isLocalOnlyHistoric || !activeLocalPlate) return;
+    if (!isPlateBoundsIntersectingMap(map, activeLocalPlate.bounds)) {
+      if (typeof map.fitBounds === 'function') {
+        map.fitBounds(L.latLngBounds(activeLocalPlate.bounds[0], activeLocalPlate.bounds[1]), {
+          padding: [24, 24],
+          animate: !prefersReducedMotion(),
+        });
+      }
+      setAutoFittedPlateLabel(activeLocalPlate.label);
+    }
+  }, [mapReady, isLocalOnlyHistoric, activeLocalPlate]);
 
   // Auto-fit bounds whenever filtered groups change
   useEffect(() => {
@@ -526,88 +519,145 @@ export default function GalleryMapView({
       return;
     }
 
-    const nodes = clusterProjectedPins(projected, radius);
-    for (const node of nodes) {
-      if (node.kind === 'single') {
-        mountSinglePin(node.pin.item);
-      } else if (expandedClusterId === node.id) {
-        spiderfyGroupPins(
-          { lat: node.lat, lon: node.lon, x: node.x, y: node.y },
-          node.pins,
-          34,
-          '4 3'
-        );
-      } else {
-        const landmarkCount = node.pins.length;
-        const plateCount = node.pins.reduce((sum, p) => sum + p.item.plates.length, 0);
-        const landmarkIds = new Set(node.pins.map((p) => p.id));
-        const hasSelected =
-          selectedLandmarkIdRef.current !== null && landmarkIds.has(selectedLandmarkIdRef.current);
-        const summary = formatClusterLabel(landmarkCount, plateCount);
-        const actionHint = mapZoom >= 17 ? 'expand' : 'zoom in';
-        const tooltipLabel = `${summary} — click to ${actionHint}`;
-        const ariaLabel = `${summary} — press Enter to ${actionHint}`;
+    if (spiderfyGroup) {
+      const clusterItems = groups.map((group) => ({
+        id: group.landmark.id,
+        lat: group.landmark.lat,
+        lon: group.landmark.lon,
+        group,
+      }));
+      const { markerById } = renderClusteredLeafletPins({
+        map,
+        items: clusterItems,
+        markersLayer: layerGroup,
+        spiderfyLayer: spiderfyGroup,
+        expandedClusterId,
+        zoom: mapZoom,
+        selectedId: selectedLandmarkIdRef.current,
+        spiderLegColor: ARCHIVAL_PALETTE.inkSecondary,
+        renderSingleMarker: (item, latLng, { isSelected }) => {
+          const { landmark, plates } = item.group;
+          const ariaLabel = formatPinAriaLabel(landmark.shortTitle, plates.length);
+          const marker = L.marker(latLng, {
+            icon: createPinIcon(plates.length, isSelected),
+            title: ariaLabel,
+            alt: ariaLabel,
+            zIndexOffset: isSelected ? 400 : 100,
+          });
+          marker.on('click', () => {
+            popupOpenerRef.current = { kind: 'marker', landmarkId: landmark.id };
+            setSelectedLandmarkId(landmark.id);
+          });
+          marker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
+            const orig = (leafletEvent as { originalEvent?: globalThis.KeyboardEvent })
+              ?.originalEvent;
+            if (!orig) return;
+            if (orig.key === 'Enter' || orig.key === ' ' || orig.key === 'Spacebar') {
+              orig.preventDefault();
+              orig.stopPropagation();
+              popupOpenerRef.current = { kind: 'marker', landmarkId: landmark.id };
+              setSelectedLandmarkId(landmark.id);
+            }
+          });
+          marker.once?.('add', () => {
+            syncGalleryMarkerA11y(marker, landmark.shortTitle, plates.length, isSelected);
+          });
+          return marker;
+        },
+        renderClusterMarker: (node) => {
+          const landmarkCount = node.pins.length;
+          const plateCount = node.pins.reduce((sum, p) => sum + p.item.group.plates.length, 0);
+          const landmarkIds = new Set(node.pins.map((p) => p.id));
+          const hasSelected =
+            selectedLandmarkIdRef.current !== null &&
+            landmarkIds.has(selectedLandmarkIdRef.current);
+          const summary = formatClusterLabel(landmarkCount, plateCount);
+          const actionHint = mapZoom >= 17 ? 'expand' : 'zoom in';
+          const tooltipLabel = `${summary} — click to ${actionHint}`;
+          const ariaLabel = `${summary} — press Enter to ${actionHint}`;
 
-        const clusterMarker = L.marker([node.lat, node.lon], {
-          icon: createClusterIcon(plateCount, hasSelected),
-          title: tooltipLabel,
-          alt: ariaLabel,
-          zIndexOffset: hasSelected ? 350 : 250,
-        });
-        clusterMarker.bindTooltip?.(tooltipLabel, { direction: 'top', offset: [0, -20] });
+          const clusterMarker = L.marker([node.lat, node.lon], {
+            icon: createClusterIcon(plateCount, hasSelected),
+            title: tooltipLabel,
+            alt: ariaLabel,
+            zIndexOffset: hasSelected ? 350 : 250,
+          });
+          clusterMarker.bindTooltip?.(tooltipLabel, { direction: 'top', offset: [0, -20] });
 
-        const activateCluster = () => {
-          const currentZoom = mapZoomRef.current;
-          if (currentZoom >= 17) {
-            setExpandedClusterId(node.id);
-            return;
-          }
-          const animate = !prefersReducedMotion();
-          const hasSpread = node.pins.some(
-            (p) =>
-              Math.abs(p.lat - node.pins[0].lat) > 1e-5 || Math.abs(p.lon - node.pins[0].lon) > 1e-5
-          );
-          if (hasSpread && typeof map.fitBounds === 'function') {
-            map.fitBounds(
-              L.latLngBounds(node.pins.map((p) => [p.lat, p.lon] as [number, number])),
-              {
-                padding: [48, 48],
-                maxZoom: 17,
-                animate,
-              }
+          const activateCluster = () => {
+            const currentZoom = mapZoomRef.current;
+            if (currentZoom >= 17) {
+              setExpandedClusterId(node.id);
+              return;
+            }
+            const animate = !prefersReducedMotion();
+            const hasSpread = node.pins.some(
+              (p) =>
+                Math.abs(p.lat - node.pins[0].lat) > 1e-5 ||
+                Math.abs(p.lon - node.pins[0].lon) > 1e-5
             );
-            const afterZoom = typeof map.getZoom === 'function' ? map.getZoom() : currentZoom;
-            if (afterZoom <= currentZoom && typeof map.setView === 'function') {
+            if (hasSpread && typeof map.fitBounds === 'function') {
+              map.fitBounds(
+                L.latLngBounds(node.pins.map((p) => [p.lat, p.lon] as [number, number])),
+                { padding: [48, 48], maxZoom: 17, animate }
+              );
+              const afterZoom = typeof map.getZoom === 'function' ? map.getZoom() : currentZoom;
+              if (afterZoom <= currentZoom && typeof map.setView === 'function') {
+                map.setView([node.lat, node.lon], Math.min(17, currentZoom + 2), { animate });
+              }
+            } else if (typeof map.setView === 'function') {
               map.setView([node.lat, node.lon], Math.min(17, currentZoom + 2), { animate });
             }
-          } else if (typeof map.setView === 'function') {
-            map.setView([node.lat, node.lon], Math.min(17, currentZoom + 2), { animate });
-          }
-        };
+          };
 
-        clusterMarker.on('click', activateCluster);
-        clusterMarker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
-          const orig = (leafletEvent as { originalEvent?: globalThis.KeyboardEvent })
-            ?.originalEvent;
-          if (!orig) return;
-          if (orig.key === 'Enter' || orig.key === ' ' || orig.key === 'Spacebar') {
-            orig.preventDefault();
-            orig.stopPropagation();
-            activateCluster();
-          }
-        });
-        clusterMarker.addTo(layerGroup);
-        const el = clusterMarker.getElement?.();
+          clusterMarker.on('click', activateCluster);
+          clusterMarker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
+            const orig = (leafletEvent as { originalEvent?: globalThis.KeyboardEvent })
+              ?.originalEvent;
+            if (!orig) return;
+            if (orig.key === 'Enter' || orig.key === ' ' || orig.key === 'Spacebar') {
+              orig.preventDefault();
+              orig.stopPropagation();
+              activateCluster();
+            }
+          });
+          clusterMarker.once?.('add', () => {
+            const el = clusterMarker.getElement?.();
+            if (el) {
+              el.setAttribute('role', 'button');
+              el.setAttribute('tabindex', '0');
+              el.setAttribute('aria-label', ariaLabel);
+            }
+          });
+          clusterMetaByIdRef.current.set(node.id, {
+            marker: clusterMarker,
+            plateCount,
+            landmarkIds,
+          });
+          return clusterMarker;
+        },
+      });
+      for (const [id, marker] of markerById.entries()) {
+        markerByIdRef.current.set(id, marker);
+        const group = groups.find((g) => g.landmark.id === id);
+        if (group) {
+          syncGalleryMarkerA11y(
+            marker,
+            group.landmark.shortTitle,
+            group.plates.length,
+            id === selectedLandmarkIdRef.current
+          );
+        }
+      }
+      for (const meta of clusterMetaByIdRef.current.values()) {
+        const el = meta.marker.getElement?.();
         if (el) {
           el.setAttribute('role', 'button');
           el.setAttribute('tabindex', '0');
-          el.setAttribute('aria-label', ariaLabel);
+          const summary = formatClusterLabel(meta.landmarkIds.size, meta.plateCount);
+          const actionHint = mapZoom >= 17 ? 'expand' : 'zoom in';
+          el.setAttribute('aria-label', `${summary} — press Enter to ${actionHint}`);
         }
-        clusterMetaByIdRef.current.set(node.id, {
-          marker: clusterMarker,
-          plateCount,
-          landmarkIds,
-        });
       }
     }
   }, [groups, mapZoom, expandedClusterId]);
@@ -785,7 +835,13 @@ export default function GalleryMapView({
               {onJumpToMap && (
                 <button
                   type="button"
-                  onClick={() => onJumpToMap(selectedLandmarkId ?? '962-leek-road')}
+                  onClick={() =>
+                    onJumpToMap(selectedLandmarkId ?? '962-leek-road', {
+                      base: baseLayerId,
+                      ...(historicLayerId ? { historic: historicLayerId } : {}),
+                      opacity: historicOpacity,
+                    })
+                  }
                   className="inline-flex items-center gap-1 text-xs font-semibold text-blue-brick hover:text-potteries-brick hover:underline cursor-pointer"
                 >
                   <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -836,6 +892,78 @@ export default function GalleryMapView({
                 );
               })}
             </div>
+            {hasExclusiveSheets && activeLocalPlate?.sheets && (
+              <fieldset
+                data-testid="gallery-map-plate-sheet-switcher"
+                className="flex flex-wrap items-center gap-1.5 pt-1 border-0 p-0 m-0"
+                aria-label="Select historic plan edition"
+              >
+                <span className="text-xs font-mono-ref text-ink-secondary">Plan edition:</span>
+                {activeLocalPlate.sheets.map((sheet, idx) => (
+                  <button
+                    key={sheet.imageFile}
+                    type="button"
+                    aria-pressed={activePlateSheetIndex === idx}
+                    onClick={() => setActivePlateSheetIndex(idx)}
+                    className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
+                      activePlateSheetIndex === idx
+                        ? 'bg-blue-brick text-white border-blue-brick'
+                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                    }`}
+                  >
+                    {sheet.label}
+                  </button>
+                ))}
+              </fieldset>
+            )}
+            {isLocalOnlyHistoric && activeLocalPlate && (
+              <div
+                data-testid="gallery-map-plate-extent-banner"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border-hairline bg-paper-bg px-2.5 py-1.5 text-xs text-ink-secondary"
+              >
+                <span>
+                  {autoFittedPlateLabel
+                    ? `Panned to ${autoFittedPlateLabel}.`
+                    : `Local archival plate: ${activeLocalPlate.label}.`}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const map = mapRef.current;
+                      if (map && typeof map.fitBounds === 'function') {
+                        map.fitBounds(
+                          L.latLngBounds(activeLocalPlate.bounds[0], activeLocalPlate.bounds[1]),
+                          { padding: [24, 24], animate: !prefersReducedMotion() }
+                        );
+                      }
+                    }}
+                    className="px-2 py-1 rounded border border-control-border bg-white text-ink-primary hover:bg-surface-muted font-semibold cursor-pointer"
+                  >
+                    Fit plate extent
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const map = mapRef.current;
+                      if (map) {
+                        map.setView(
+                          [CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon],
+                          CORRIDOR_CENTER.zoom,
+                          {
+                            animate: !prefersReducedMotion(),
+                          }
+                        );
+                      }
+                      setAutoFittedPlateLabel(null);
+                    }}
+                    className="px-2 py-1 rounded border border-control-border bg-white text-potteries-brick hover:bg-surface-muted font-semibold cursor-pointer"
+                  >
+                    Return to 962 Leek Road
+                  </button>
+                </div>
+              </div>
+            )}
             {historicFallbackActive && activeHistoricMeta && (
               <p className="text-xs font-mono-ref text-ink-secondary">
                 Showing bundled local archival map plate for {activeHistoricMeta.label} (offline
@@ -938,7 +1066,13 @@ export default function GalleryMapView({
               <div className="shrink-0 px-3 py-2 border-t border-border-hairline bg-paper-bg">
                 <button
                   type="button"
-                  onClick={() => onJumpToMap(selectedGroup.landmark.id)}
+                  onClick={() =>
+                    onJumpToMap(selectedGroup.landmark.id, {
+                      base: baseLayerId,
+                      ...(historicLayerId ? { historic: historicLayerId } : {}),
+                      opacity: historicOpacity,
+                    })
+                  }
                   className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[36px] rounded-xl bg-[#1F4E5F] hover:bg-[#163B49] text-white text-xs font-semibold cursor-pointer transition-colors"
                 >
                   <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

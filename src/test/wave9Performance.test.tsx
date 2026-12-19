@@ -69,6 +69,7 @@ describe('Wave 9 bundle isolation, prerender checks, and media performance', () 
 
   it('maintains 1:1 parity between LANDMARK_INDEX and MAP_LANDMARKS and decouples galleryFilters/TimelineTab from mapData', () => {
     expect(LANDMARK_INDEX).toHaveLength(MAP_LANDMARKS.length);
+    const seenHeroFiles = new Set<string>();
     for (let i = 0; i < MAP_LANDMARKS.length; i += 1) {
       const idx = LANDMARK_INDEX[i];
       const full = MAP_LANDMARKS[i];
@@ -78,6 +79,17 @@ describe('Wave 9 bundle isolation, prerender checks, and media performance', () 
       expect(idx.lon).toBe(full.lon);
       expect(idx.imageFile).toBe(full.imageFile);
       expect(idx.secondaryImageFiles).toEqual(full.secondaryImageFiles);
+      expect(
+        seenHeroFiles.has(idx.imageFile),
+        `Duplicate hero imageFile ${idx.imageFile} on ${idx.id}`
+      ).toBe(false);
+      seenHeroFiles.add(idx.imageFile);
+      if (idx.secondaryImageFiles) {
+        expect(
+          idx.secondaryImageFiles,
+          `${idx.id} must not repeat imageFile in secondaryImageFiles`
+        ).not.toContain(idx.imageFile);
+      }
     }
 
     const galleryFiltersSrc = fs.readFileSync(

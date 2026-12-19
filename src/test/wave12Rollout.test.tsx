@@ -168,8 +168,10 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
     // Citation format segmented control is grouped
     expect(screen.getByRole('group', { name: 'Citation format' })).toBeTruthy();
 
-    // Cross-links work
-    const mapBtn = screen.getByRole('button', { name: /View on map/i });
+    // Cross-links work (Wave 73 links facade_966_964_962_leek_road.png to both 962-leek-road and bentley-1964-front)
+    const mapBtn = screen.getByRole('button', {
+      name: /View 962 Leek Road \(Trent Terrace\) on map/i,
+    });
     await user.click(mapBtn);
     expect(onViewOnMap).toHaveBeenCalledWith('962-leek-road');
 

@@ -76,8 +76,12 @@ export interface SecondaryTabPanelsProps {
     tourStep?: number | null;
     q?: string | null;
   }) => void;
-  onJumpToMapLandmark: (landmarkId: string) => void;
+  onJumpToMapLandmark: (
+    landmarkId: string,
+    mapOverrides?: Partial<import('../utils/hashState').MapUrlParams>
+  ) => void;
   onJumpToCompare: (pairId: string) => void;
+  onJumpToTimelineEvent?: (eventId: string) => void;
 }
 
 export default function SecondaryTabPanels({
@@ -106,6 +110,7 @@ export default function SecondaryTabPanels({
   onNavigateFromSources,
   onJumpToMapLandmark,
   onJumpToCompare,
+  onJumpToTimelineEvent,
 }: SecondaryTabPanelsProps) {
   const activeTab = urlState.tab;
   const focusedItemId = urlState.item;
@@ -136,13 +141,41 @@ export default function SecondaryTabPanels({
   );
 
   const handleGalleryCompareChange = useCallback(
-    (pairId: string | null, indices?: { beforeIndex?: number; afterIndex?: number }) => {
+    (
+      pairId: string | null,
+      indices?: {
+        beforeIndex?: number;
+        afterIndex?: number;
+        beforeFile?: string;
+        afterFile?: string;
+      }
+    ) => {
+      if (pairId === 'custom') {
+        const nextBefore =
+          indices?.beforeFile ??
+          (typeof urlStateRef.current.cb === 'string' ? urlStateRef.current.cb : undefined);
+        const nextAfter =
+          indices?.afterFile ??
+          (typeof urlStateRef.current.ca === 'string' ? urlStateRef.current.ca : undefined);
+        commitWithLightbox(
+          {
+            compare: 'custom',
+            cmode: urlStateRef.current.cmode,
+            cb: nextBefore,
+            ca: nextAfter,
+            cpos: undefined,
+          },
+          'push'
+        );
+        return;
+      }
       commitWithLightbox(
         {
           compare: pairId,
           cmode: pairId ? urlStateRef.current.cmode : 'wipe',
           cb: pairId ? Math.max(0, Math.floor(indices?.beforeIndex ?? 0)) : 0,
           ca: pairId ? Math.max(0, Math.floor(indices?.afterIndex ?? 0)) : 0,
+          cpos: undefined,
         },
         'push'
       );
@@ -545,6 +578,7 @@ export default function SecondaryTabPanels({
                     onCategoryChange={handleGalleryCategoryChange}
                     onSelectImage={openLightbox}
                     onJumpToMap={onJumpToMapLandmark}
+                    onJumpToTimelineEvent={onJumpToTimelineEvent}
                     initialQuery={sectionQuery}
                     onQueryChange={onSectionQueryChange}
                     focusRequestNonce={focusRequestNonce}

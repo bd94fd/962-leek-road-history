@@ -43,7 +43,7 @@ describe('Wave 72 — Visual Presentation & Craftsmanship Polish', () => {
   });
 
   it('Track 1: HistoricMapTab uses Top/Bottom labels in stacked mobile Side-by-Side and clears wrapped attribution', () => {
-    const mapSrc = readRepoFile('src/components/HistoricMapTab.tsx');
+    const mapSrc = readRepoFile('src/components/map/HistoricMapCanvas.tsx');
     expect(mapSrc).toContain("{isStackedSideBySide ? 'Top' : 'Left'}:");
     expect(mapSrc).toContain("{isStackedSideBySide ? 'Bottom' : 'Right'}:");
     expect(mapSrc).toContain('top-14 right-3 left-auto sm:top-24 sm:left-3 sm:right-auto');

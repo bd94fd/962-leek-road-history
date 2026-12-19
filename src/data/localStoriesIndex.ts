@@ -35,6 +35,7 @@ export interface LocalStorySummary extends LocalStorySummaryBase {
   walk: WalkingDistanceInfo;
 }
 
+// BEGIN GENERATED: STORY_SUMMARY_BASES
 export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
   {
     id: 'steam-trains-down-the-road',
@@ -217,6 +218,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     lon: -2.157767,
   },
 ];
+// END GENERATED: STORY_SUMMARY_BASES
 
 export const LOCAL_STORY_SUMMARIES: readonly LocalStorySummary[] = STORY_SUMMARY_BASES.map(
   (story) => ({

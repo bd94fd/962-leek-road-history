@@ -88,6 +88,9 @@ export interface AudioTourActionsContextValue {
   retryLastSpeech: () => Promise<boolean>;
   stopSpeech: () => void;
   registerStoryAdvanceListener: (listener: ((storyId: string) => void) | null) => void;
+  registerGuidedStopAdvanceListener?: (
+    listener: ((tourId: string, stopId: string) => void) | null
+  ) => void;
 }
 
 export interface AudioTourPlaybackContextValue {

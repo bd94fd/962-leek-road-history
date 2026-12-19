@@ -29,6 +29,46 @@ export function getSavedItemKey(kind: SavedItemKind, id: string): string {
   return `${kind}:${id.trim()}`;
 }
 
+export const CUSTOM_COMPARISON_ID_PREFIX = 'custom:';
+
+export function buildCustomComparisonId(beforeFile: string, afterFile: string): string {
+  return `${CUSTOM_COMPARISON_ID_PREFIX}${beforeFile.trim()}|${afterFile.trim()}`;
+}
+
+export function parseCustomComparisonId(
+  id: string
+): { beforeFile: string; afterFile: string } | null {
+  const trimmed = id.trim();
+  if (!trimmed.startsWith(CUSTOM_COMPARISON_ID_PREFIX)) return null;
+  const rest = trimmed.slice(CUSTOM_COMPARISON_ID_PREFIX.length);
+  const parts = rest.split('|');
+  if (parts.length !== 2) return null;
+  const beforeFile = parts[0].trim();
+  const afterFile = parts[1].trim();
+  if (!beforeFile || !afterFile) return null;
+  return { beforeFile, afterFile };
+}
+
+export function isValidComparisonId(id: string, validation?: CollectionValidationSets): boolean {
+  const trimmed = id.trim();
+  if (!trimmed || trimmed === 'custom') return false;
+  if (trimmed.startsWith(CUSTOM_COMPARISON_ID_PREFIX)) {
+    const parsed = parseCustomComparisonId(trimmed);
+    if (!parsed) return false;
+    if (validation?.validPlates) {
+      return (
+        validation.validPlates.has(parsed.beforeFile) &&
+        validation.validPlates.has(parsed.afterFile)
+      );
+    }
+    return true;
+  }
+  if (validation?.validComparisons) {
+    return validation.validComparisons.has(trimmed);
+  }
+  return true;
+}
+
 export interface CollectionValidationSets {
   validPlates?: ReadonlySet<string>;
   validComparisons?: ReadonlySet<string>;
@@ -111,6 +151,24 @@ function sanitizeIdArray(raw: unknown, validSet?: ReadonlySet<string>): readonly
   return Object.freeze(out);
 }
 
+function sanitizeComparisonIdArray(
+  raw: unknown,
+  validation?: CollectionValidationSets
+): readonly string[] {
+  if (!Array.isArray(raw)) return Object.freeze([]);
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const entry of raw) {
+    if (typeof entry !== 'string') continue;
+    const trimmed = entry.trim();
+    if (!trimmed || seen.has(trimmed)) continue;
+    if (!isValidComparisonId(trimmed, validation)) continue;
+    seen.add(trimmed);
+    out.push(trimmed);
+  }
+  return Object.freeze(out);
+}
+
 function sanitizeText(raw: unknown, maxLength: number): string | undefined {
   if (typeof raw !== 'string') return undefined;
   const trimmed = raw.trim().slice(0, maxLength);
@@ -187,7 +245,7 @@ function normalizeCollection(
   if (!raw || typeof raw !== 'object') return EMPTY_COLLECTION;
   const obj = raw as Record<string, unknown>;
   const plates = sanitizeIdArray(obj.plates, validation?.validPlates);
-  const comparisons = sanitizeIdArray(obj.comparisons, validation?.validComparisons);
+  const comparisons = sanitizeComparisonIdArray(obj.comparisons, validation);
   const sources = sanitizeIdArray(obj.sources, validation?.validSources);
   const validKeys = buildValidItemKeys(plates, comparisons, sources);
   const title = sanitizeText(obj.title, MAX_COLLECTION_TITLE_LENGTH);
@@ -645,7 +703,7 @@ export function decodeCollectionParam(
       rawList: unknown,
       target: string[],
       seen: Set<string>,
-      validSet?: ReadonlySet<string>
+      isValid?: (id: string) => boolean
     ) => {
       if (!Array.isArray(rawList)) return;
       for (const entry of rawList) {
@@ -658,7 +716,7 @@ export function decodeCollectionParam(
           droppedCount += 1;
           continue;
         }
-        if (validSet && !validSet.has(cleanId)) {
+        if (isValid && !isValid(cleanId)) {
           droppedCount += 1;
           continue;
         }
@@ -673,9 +731,19 @@ export function decodeCollectionParam(
       }
     };
 
-    consumeList(obj.p, plates, seenPlates, validation?.validPlates);
-    consumeList(obj.c, comparisons, seenComparisons, validation?.validComparisons);
-    consumeList(obj.s, sources, seenSources, validation?.validSources);
+    consumeList(
+      obj.p,
+      plates,
+      seenPlates,
+      validation?.validPlates ? (id) => validation.validPlates?.has(id) ?? false : undefined
+    );
+    consumeList(obj.c, comparisons, seenComparisons, (id) => isValidComparisonId(id, validation));
+    consumeList(
+      obj.s,
+      sources,
+      seenSources,
+      validation?.validSources ? (id) => validation.validSources?.has(id) ?? false : undefined
+    );
 
     const validKeys = buildValidItemKeys(plates, comparisons, sources);
     const title = sanitizeText(obj.t, MAX_COLLECTION_TITLE_LENGTH);
@@ -746,7 +814,7 @@ export function decodeCollectionParam(
       plates.push(decodedId);
       totalValid += 1;
     } else if (prefix === 'c') {
-      if (validation?.validComparisons && !validation.validComparisons.has(decodedId)) {
+      if (!isValidComparisonId(decodedId, validation)) {
         droppedCount += 1;
         continue;
       }
@@ -856,7 +924,7 @@ export function parseCollectionImportJson(
     idField: 'file' | 'id',
     target: string[],
     seen: Set<string>,
-    validSet?: ReadonlySet<string>
+    isValid?: (id: string) => boolean
   ) => {
     if (rawList === undefined) return;
     if (!Array.isArray(rawList)) {
@@ -879,7 +947,7 @@ export function parseCollectionImportJson(
         entryTags = rec.tags;
       }
 
-      if (!id || (validSet && !validSet.has(id))) {
+      if (!id || (isValid && !isValid(id))) {
         skippedCount += 1;
         continue;
       }
@@ -901,16 +969,25 @@ export function parseCollectionImportJson(
     }
   };
 
-  consumeEntries(obj.plates, 'plate', 'file', plates, seenPlates, validation?.validPlates);
   consumeEntries(
-    obj.comparisons,
-    'comparison',
-    'id',
-    comparisons,
-    seenComparisons,
-    validation?.validComparisons
+    obj.plates,
+    'plate',
+    'file',
+    plates,
+    seenPlates,
+    validation?.validPlates ? (id) => validation.validPlates?.has(id) ?? false : undefined
   );
-  consumeEntries(obj.sources, 'source', 'id', sources, seenSources, validation?.validSources);
+  consumeEntries(obj.comparisons, 'comparison', 'id', comparisons, seenComparisons, (id) =>
+    isValidComparisonId(id, validation)
+  );
+  consumeEntries(
+    obj.sources,
+    'source',
+    'id',
+    sources,
+    seenSources,
+    validation?.validSources ? (id) => validation.validSources?.has(id) ?? false : undefined
+  );
 
   const validKeys = buildValidItemKeys(plates, comparisons, sources);
 

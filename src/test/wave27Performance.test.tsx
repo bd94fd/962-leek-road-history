@@ -294,7 +294,7 @@ describe('Wave 27 performance improvements', () => {
   });
 
   it('uses incremental marker reconciliation in HistoricMapTab and gates hidden map props in App.tsx', () => {
-    const mapSrc = readSource('components/HistoricMapTab.tsx');
+    const mapSrc = `${readSource('components/HistoricMapTab.tsx')}\n${readSource('components/map/usePrimaryMapOverlays.ts')}`;
     expect(mapSrc).toContain('clusterMarkerByIdRef');
     expect(mapSrc).toContain('reconcileLandmarkMarker');
     expect(mapSrc).toContain('prevSpiderfyKeyRef');
