@@ -8,11 +8,17 @@ import {
   type MapBaseLayer,
   type MapComparisonLayerId,
 } from '../data/mapData';
+import { getCachedAvifSupport } from './avifSupport';
 import type { GalleryEraFacet } from './galleryFilters';
+import { resolveLocalPlateVariantUrl } from './localPlateUrl';
 
-function resolveLocalPlateFileUrl(imageFile: string): string {
+function resolveLocalPlateFileUrl(imageFile: string, preferAvif?: boolean): string {
   const item = GALLERY_BY_FILE.get(imageFile);
-  return item?.variant?.full ?? `/images/${imageFile}`;
+  return resolveLocalPlateVariantUrl(
+    item?.variant,
+    imageFile,
+    preferAvif ?? getCachedAvifSupport() === true
+  );
 }
 
 export interface ManagedLayerMountOptions {
@@ -20,6 +26,7 @@ export interface ManagedLayerMountOptions {
   pane?: string;
   opacity?: number;
   forceLocal?: boolean;
+  preferAvif?: boolean;
   onFallbackToLocal?: (layerId: string) => void;
 }
 
@@ -29,7 +36,7 @@ export interface ManagedLayerMountOptions {
  */
 function createLocalPlateLayer(
   layerId: MapComparisonLayerId,
-  options: { pane?: string; opacity?: number; attribution?: string }
+  options: { pane?: string; opacity?: number; attribution?: string; preferAvif?: boolean }
 ): L.Layer | null {
   const plate = LOCAL_MAP_PLATES[layerId];
   if (!plate) return null;
@@ -38,7 +45,7 @@ function createLocalPlateLayer(
   if (plate.sheets && plate.sheets.length > 0) {
     const overlays = plate.sheets.map((sheet) =>
       L.imageOverlay(
-        resolveLocalPlateFileUrl(sheet.imageFile),
+        resolveLocalPlateFileUrl(sheet.imageFile, options.preferAvif),
         L.latLngBounds(sheet.bounds[0], sheet.bounds[1]),
         {
           opacity,
@@ -51,7 +58,7 @@ function createLocalPlateLayer(
   }
 
   return L.imageOverlay(
-    resolveLocalPlateFileUrl(plate.imageFile),
+    resolveLocalPlateFileUrl(plate.imageFile, options.preferAvif),
     L.latLngBounds(plate.bounds[0], plate.bounds[1]),
     {
       opacity,
@@ -88,7 +95,7 @@ export function mountManagedMapLayer(
   layerId: MapComparisonLayerId,
   options: ManagedLayerMountOptions
 ): MountedManagedLayerHandle | null {
-  const { map, pane, opacity = 1, forceLocal = false, onFallbackToLocal } = options;
+  const { map, pane, opacity = 1, forceLocal = false, preferAvif, onFallbackToLocal } = options;
   const baseDef = BASE_LAYERS.find((l) => l.id === layerId);
   const historicDef = HISTORIC_OVERLAYS.find((l) => l.id === layerId);
   const def = baseDef ?? historicDef;
@@ -105,6 +112,7 @@ export function mountManagedMapLayer(
       pane,
       opacity: currentOpacity,
       attribution: def.attribution,
+      preferAvif,
     });
     if (!localLayer) return null;
     localLayer.addTo(map);

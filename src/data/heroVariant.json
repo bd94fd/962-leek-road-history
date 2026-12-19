@@ -3,12 +3,9 @@
   "height": 530,
   "profile": "photo",
   "full": "/images/optimized/facade_966_964_962_leek_road.full.8ded55e3.webp",
-  "thumbNative": "/images/optimized/facade_966_964_962_leek_road.thumb.ebf1b31f.webp",
   "w480": "/images/optimized/facade_966_964_962_leek_road.480w.836ff0c6.webp",
-  "w640": "/images/optimized/facade_966_964_962_leek_road.640w.bf9e3b7c.webp",
   "avif": {
-    "thumbNative": "/images/optimized/facade_966_964_962_leek_road.thumb.15011660.avif",
-    "w480": "/images/optimized/facade_966_964_962_leek_road.480w.ee694d7e.avif",
-    "w640": "/images/optimized/facade_966_964_962_leek_road.640w.1f7e3de5.avif"
+    "full": "/images/optimized/facade_966_964_962_leek_road.full.15011660.avif",
+    "w480": "/images/optimized/facade_966_964_962_leek_road.480w.ee694d7e.avif"
   }
 }

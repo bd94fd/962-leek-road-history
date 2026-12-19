@@ -325,6 +325,26 @@ describe('check-dist verifyDistDirectory', () => {
       )
     ).toBe(true);
   });
+
+  it('enforces maxDistFileCount and primary Inter/Newsreader font preload tags when requirePrerender is enabled', () => {
+    const { distDir } = createFixtureDist();
+    fs.writeFileSync(
+      path.join(distDir, 'index.html'),
+      '<!doctype html><html><head><link rel="stylesheet" href="/assets/index.css"></head><body><div id="root"><picture><img src="/images/optimized/sample-full.webp" /></picture></div><script type="module" src="/assets/index.js"></script></body></html>'
+    );
+    const result = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      requirePrerender: true,
+      requireFontPreloads: true,
+      requirePwaAssets: false,
+      maxDistFileCount: 3,
+    });
+    expect(result.totalDistFiles).toBeGreaterThan(3);
+    expect(result.errors.some((e) => e.includes('exceeds the 3 file budget'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('inter-latin-wght-normal'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('newsreader-latin-wght-normal'))).toBe(true);
+  });
 });
 
 function createMockSwHarness(fetchImpl) {

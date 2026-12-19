@@ -3,6 +3,7 @@ import { TabErrorBoundary } from '../components/TabErrorBoundary';
 import type { EnrichedLocalStory } from '../data/localStories';
 import { createRetryableLazy } from '../utils/retryableLazy';
 import {
+  AUDIO_TOUR_STORAGE_KEY,
   AudioTourActionsContext,
   type AudioTourActionsContextValue,
   AudioTourContext,
@@ -12,11 +13,10 @@ import {
   type AudioTourPlaybackContextValue,
   AudioTourProgressContext,
   type AudioTourProgressContextValue,
-  hasSavedAudioTourSession,
+  DEFAULT_AUDIO_PREFS,
   isAudioTourPlaybackSupported,
   isHtmlAudioSupported,
   type NarratorVoice,
-  readPersistedAudioTourState,
 } from './audioTourTypes';
 
 export type PendingAudioAction =
@@ -72,10 +72,14 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
   const pendingActionsRef = useRef<PendingAudioAction[]>([]);
   const advanceListenerRef = useRef<((storyId: string) => void) | null>(null);
 
-  // Only load the lazy engine on mount if a saved active session exists in localStorage
+  // Only load the lazy engine on mount if persisted audio state exists in localStorage
   useEffect(() => {
-    if (hasSavedAudioTourSession()) {
-      setEngineRequested(true);
+    try {
+      if (typeof window !== 'undefined' && window.localStorage?.getItem(AUDIO_TOUR_STORAGE_KEY)) {
+        setEngineRequested(true);
+      }
+    } catch {
+      // Ignore private browsing storage access errors
     }
   }, []);
 
@@ -101,7 +105,6 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const speechAvailable = isAudioTourPlaybackSupported();
-  const initialPrefs = useMemo(() => readPersistedAudioTourState().prefs, []);
 
   const idleActionsValue = useMemo<AudioTourActionsContextValue>(
     () => ({
@@ -162,20 +165,20 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
       speechAvailable,
       isPlaying: false,
       isPaused: false,
-      speechRate: initialPrefs.speechRate,
+      speechRate: DEFAULT_AUDIO_PREFS.speechRate,
       speechError: null,
       activeStory: null,
       activeGuidedStop: null,
       queueStoryIds: [],
-      autoAdvance: initialPrefs.autoAdvance,
-      narratorVoice: initialPrefs.narratorVoice,
+      autoAdvance: DEFAULT_AUDIO_PREFS.autoAdvance,
+      narratorVoice: DEFAULT_AUDIO_PREFS.narratorVoice,
       playbackBackend: isHtmlAudioSupported() ? 'neural' : 'tts',
       availableVoices: [],
-      preferredVoiceURI: initialPrefs.preferredVoiceURI,
+      preferredVoiceURI: DEFAULT_AUDIO_PREFS.preferredVoiceURI,
       hasPrev: false,
       hasNext: false,
     }),
-    [speechAvailable, initialPrefs]
+    [speechAvailable]
   );
 
   const idleCombinedValue = useMemo<AudioTourContextValue>(

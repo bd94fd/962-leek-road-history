@@ -20,10 +20,11 @@ const DEFAULT_PUBLIC_SW_PATH = path.join(ROOT, 'public', 'sw.js');
 const DEFAULT_IMAGE_VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const RAW_IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg']);
 const OPTIMIZED_EXTENSIONS = new Set(['.webp', '.avif']);
-export const MAX_INITIAL_JS_GZIP_BYTES = 130_000;
+export const MAX_INITIAL_JS_GZIP_BYTES = 115_000;
 export const MAX_INSTALL_PRECACHE_GZIP_BYTES = 160 * 1024;
 export const MAX_PRERENDER_HTML_RAW_BYTES = 35_000;
 export const MAX_PRERENDER_HTML_GZIP_BYTES = 7_000;
+export const MAX_DIST_FILE_COUNT = 15_000;
 const FORBIDDEN_PRERENDER_BELOW_FOLD_HEADINGS = [
   'Walking Adventures',
   'Stories Around Every Corner',
@@ -77,6 +78,7 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
   {
     chunkPrefix: 'HistoricMapTab-',
     label: 'HistoricMapTab',
+    maxGzipBytes: 100 * 1024,
     forbiddenMarkers: [
       {
         name: 'sources',
@@ -87,6 +89,11 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
         name: 'galleryData / imageVariants',
         marker: 'leek962_rear_yard_2025.jpg',
         hint: 'use scoped mapPlatesIndex instead of full galleryData/imageManifest',
+      },
+      {
+        name: 'secondary-only landmark plates',
+        marker: 'property_940_leek_road_floorplan.jpg',
+        hint: 'lazy-load secondary landmark plates from galleryData when the Plates inspector tab opens',
       },
     ],
   },
@@ -153,6 +160,21 @@ const FORBIDDEN_EAGER_ENTRY_CHECKS = [
     markers: ['PRECACHE_TRAIL_RESULT', 'nls_1888_1913_os_six_inch_2nd_ed_corridor.png'],
     hint: 'load src/utils/offlineTrails.ts on demand via offlineTrailStatus.ts',
   },
+  {
+    label: 'ExploreBelowFold',
+    markers: ['Walking Adventures', 'Stories Around Every Corner', 'Watch Local & Archive Films'],
+    hint: 'lazy-load src/components/ExploreBelowFold.tsx via createRetryableLazy in ExploreTab.tsx',
+  },
+  {
+    label: 'useActionMenu',
+    markers: ['[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]'],
+    hint: 'keep useActionMenu out of the initial Explore landing shell (lazy-loaded with ExploreBelowFold)',
+  },
+  {
+    label: 'audioTourPersistence',
+    markers: ['preferredVoiceURI.trim', 'segmentIndex'],
+    hint: 'keep audioTourPersistence.ts out of the initial entry chunk (only check localStorage key presence in AudioTourShellProvider)',
+  },
 ];
 const SW_BUILD_CACHE_PLACEHOLDER = '__BUILD_CACHE_VERSION__';
 const SW_PRECACHE_CHUNKS_PLACEHOLDER = '__PRECACHE_CORE_CHUNKS__';
@@ -194,6 +216,19 @@ function collectExpectedOptimizedFiles(imageVariantsPath) {
     }
   }
   return expected;
+}
+
+function countFilesRecursively(dir) {
+  let count = 0;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      count += countFilesRecursively(fullPath);
+    } else if (entry.isFile()) {
+      count += 1;
+    }
+  }
+  return count;
 }
 
 function findRawImagesRecursively(dir, rootImagesDir, leaked = []) {
@@ -335,19 +370,33 @@ export function verifyDistDirectory({
     ? DEFAULT_IMAGE_VARIANTS_PATH
     : null,
   requirePrerender = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR),
+  requireFontPreloads = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR),
   requirePwaAssets = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR),
   maxInitialJsGzipBytes = MAX_INITIAL_JS_GZIP_BYTES,
   maxInstallPrecacheGzipBytes = MAX_INSTALL_PRECACHE_GZIP_BYTES,
+  maxDistFileCount = MAX_DIST_FILE_COUNT,
 } = {}) {
   const errors = [];
   let optimizedCount = 0;
+  let totalDistFiles = 0;
   let initialJsGzipBytes = 0;
   let installPrecacheGzipBytes = 0;
   let indexStylesheetAssets = [];
 
   if (!fs.existsSync(distDir) || !fs.statSync(distDir).isDirectory()) {
     errors.push(`Missing production dist directory: ${distDir} (run "npm run build:bundle")`);
-    return { errors, optimizedCount };
+    return { errors, optimizedCount, totalDistFiles };
+  }
+
+  totalDistFiles = countFilesRecursively(distDir);
+  if (
+    typeof maxDistFileCount === 'number' &&
+    maxDistFileCount > 0 &&
+    totalDistFiles > maxDistFileCount
+  ) {
+    errors.push(
+      `Total dist/ file count (${totalDistFiles}) exceeds the ${maxDistFileCount} file budget (Cloudflare Pages 20,000-file deployment guardrail).`
+    );
   }
 
   const indexHtmlPath = path.join(distDir, 'index.html');
@@ -389,6 +438,25 @@ export function verifyDistDirectory({
         if (indexHtml.includes(heading)) {
           errors.push(
             `dist/index.html prerendered below-fold Explore section "${heading}"; defer below-fold sections until post-hydration.`
+          );
+        }
+      }
+    }
+    if (requireFontPreloads) {
+      const fontPreloadLinks = [...indexHtml.matchAll(/<link\b[^>]*\bas=["']font["'][^>]*>/gi)].map(
+        (m) => m[0]
+      );
+      for (const fontPrefix of ['inter-latin-wght-normal', 'newsreader-latin-wght-normal']) {
+        const matched = fontPreloadLinks.find(
+          (tag) =>
+            /\brel=["']preload["']/i.test(tag) &&
+            /\btype=["']font\/woff2["']/i.test(tag) &&
+            /\bcrossorigin\b/i.test(tag) &&
+            new RegExp(`href=["']/assets/${fontPrefix}[^"']*\\.woff2["']`, 'i').test(tag)
+        );
+        if (!matched) {
+          errors.push(
+            `dist/index.html is missing <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${fontPrefix}-*.woff2"> for primary typography.`
           );
         }
       }
@@ -452,6 +520,19 @@ export function verifyDistDirectory({
         const entryChunk = assetFiles.find((file) => file.startsWith(guard.chunkPrefix));
         if (!entryChunk) continue;
         const closureFiles = collectStaticChunkClosure(assetsDir, entryChunk);
+        if (typeof guard.maxGzipBytes === 'number' && guard.maxGzipBytes > 0) {
+          let closureGzipBytes = 0;
+          for (const chunkFile of closureFiles) {
+            closureGzipBytes += zlib.gzipSync(
+              fs.readFileSync(path.join(assetsDir, chunkFile))
+            ).byteLength;
+          }
+          if (closureGzipBytes > guard.maxGzipBytes) {
+            errors.push(
+              `${guard.label} static chunk closure (${closureFiles.length} chunk(s), ${(closureGzipBytes / 1024).toFixed(2)} KiB gzipped) exceeds the ${(guard.maxGzipBytes / 1024).toFixed(0)} KiB budget.`
+            );
+          }
+        }
         for (const check of guard.forbiddenMarkers) {
           for (const chunkFile of closureFiles) {
             if (check.chunkPrefix && chunkFile.startsWith(check.chunkPrefix)) {
@@ -701,14 +782,20 @@ export function verifyDistDirectory({
     }
   }
 
-  return { errors, optimizedCount, initialJsGzipBytes, installPrecacheGzipBytes };
+  return {
+    errors,
+    optimizedCount,
+    totalDistFiles,
+    initialJsGzipBytes,
+    installPrecacheGzipBytes,
+  };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const targetDir = process.argv[2]
     ? path.resolve(process.cwd(), process.argv[2])
     : DEFAULT_DIST_DIR;
-  const { errors, optimizedCount, initialJsGzipBytes } = verifyDistDirectory({
+  const { errors, optimizedCount, totalDistFiles, initialJsGzipBytes } = verifyDistDirectory({
     distDir: targetDir,
     publicHeadersPath:
       path.resolve(targetDir) === path.resolve(DEFAULT_DIST_DIR)
@@ -725,6 +812,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   }
 
   console.log(
-    `Dist check passed: dist/index.html, dist/_headers, ${optimizedCount} optimized WebP/AVIF derivatives, ${(initialJsGzipBytes / 1000).toFixed(2)} kB initial JS gzipped (<= ${(MAX_INITIAL_JS_GZIP_BYTES / 1000).toFixed(0)} kB), and 0 leaked raw images.`
+    `Dist check passed: dist/index.html, dist/_headers, ${optimizedCount} optimized WebP/AVIF derivatives, ${totalDistFiles} total dist/ files (<= ${MAX_DIST_FILE_COUNT}), ${(initialJsGzipBytes / 1000).toFixed(2)} kB initial JS gzipped (<= ${(MAX_INITIAL_JS_GZIP_BYTES / 1000).toFixed(0)} kB), and 0 leaked raw images.`
   );
 }

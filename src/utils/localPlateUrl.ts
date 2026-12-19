@@ -2,13 +2,15 @@ export interface LocalPlateVariantLike {
   full?: string;
   avif?: {
     full?: string;
+    thumbNative?: string;
   };
 }
 
 /**
- * Shared local OS archival map plate URL resolver used by both
- * `collectTrailOfflineAssetUrls` (offlineTrails.ts) and `resolveLocalPlateFileUrl`
- * (HistoricMapTab.tsx) so precached offline URLs match live overlay requests 1:1.
+ * Shared local OS archival map plate URL resolver used by
+ * `collectTieredTrailOfflineAssetUrls` (offlineTrails.ts), `resolveLocalPlateFileUrl`
+ * (HistoricMapTab.tsx), and `leafletLayerHelper.ts` so precached offline URLs match
+ * live overlay requests 1:1.
  */
 export function resolveLocalPlateVariantUrl(
   variant: LocalPlateVariantLike | undefined,
@@ -16,9 +18,9 @@ export function resolveLocalPlateVariantUrl(
   preferAvif: boolean
 ): string {
   if (preferAvif) {
-    const avifFull = variant?.avif?.full;
-    if (typeof avifFull === 'string' && avifFull.startsWith('/images/optimized/')) {
-      return avifFull;
+    const avifCandidate = variant?.avif?.full ?? variant?.avif?.thumbNative;
+    if (typeof avifCandidate === 'string' && avifCandidate.startsWith('/images/optimized/')) {
+      return avifCandidate;
     }
   }
   const webpFull = variant?.full;

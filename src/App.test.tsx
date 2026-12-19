@@ -116,7 +116,9 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     const heroImage = screen.getByAltText(HERO_GALLERY_ITEM.alt);
     expect(heroImage.closest('button')).toBeTruthy();
     expect(heroImage.getAttribute('src')).toBe(
-      HERO_GALLERY_ITEM.variant?.w800 ?? HERO_GALLERY_ITEM.variant?.thumbNative
+      HERO_GALLERY_ITEM.variant?.w800 ??
+        HERO_GALLERY_ITEM.variant?.thumbNative ??
+        HERO_GALLERY_ITEM.variant?.full
     );
     expect(heroImage.getAttribute('width')).toBe('760');
     expect(heroImage.getAttribute('height')).toBe('530');
@@ -131,9 +133,6 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     const webpSource = sources[1];
     expect(must(webpSource, 'webpSource').getAttribute('srcset')).toContain(
       '/images/optimized/facade_966_964_962_leek_road.480w.'
-    );
-    expect(must(webpSource, 'webpSource').getAttribute('srcset')).toContain(
-      '/images/optimized/facade_966_964_962_leek_road.640w.'
     );
     expect(must(webpSource, 'webpSource').getAttribute('srcset')).toContain(
       '/images/optimized/facade_966_964_962_leek_road.full.'
@@ -642,9 +641,8 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(css).toContain('--font-serif:');
     expect(css).toContain('--font-mono:');
     expect(css).toContain('.gallery-card');
-    expect(css).toMatch(
-      /@media\s*\(min-width:\s*64rem\)\s*\{\s*\.gallery-card\s*\{[^}]*content-visibility:\s*auto;[^}]*contain-intrinsic-size:\s*auto\s+360px;/s
-    );
+    expect(css).not.toMatch(/\.gallery-card\s*\{[^}]*content-visibility:\s*auto;/s);
+    expect(css).not.toMatch(/\.explore-stories-section\s*\{[^}]*content-visibility:\s*auto;/s);
     expect(css).toContain('content-visibility: visible;');
     expect(css).toContain('::-webkit-search-cancel-button');
     expect(css).toContain('@media (prefers-reduced-motion: reduce)');

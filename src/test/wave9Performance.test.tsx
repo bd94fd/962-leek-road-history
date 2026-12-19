@@ -159,13 +159,13 @@ describe('Wave 9 bundle isolation, prerender checks, and media performance', () 
     expect(container.querySelectorAll('.font-mono-ref')).toHaveLength(0);
   });
 
-  it('debounces URL hash replaceState writes on rapid Explore search keystrokes', () => {
-    vi.useFakeTimers();
+  it('debounces URL hash replaceState writes on rapid Explore search keystrokes', async () => {
     window.history.replaceState(null, '', '/');
     const replaceSpy = vi.spyOn(window.history, 'replaceState');
 
     render(<App />);
-    const searchInput = screen.getByLabelText('Search local stories and trails');
+    const searchInput = await screen.findByLabelText('Search local stories and trails');
+    vi.useFakeTimers();
     replaceSpy.mockClear();
 
     fireEvent.change(searchInput, { target: { value: 'c' } });

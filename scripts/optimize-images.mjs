@@ -44,14 +44,15 @@ const LOSSLESS_DOCUMENTS = new Set([
   'crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.png',
 ]);
 
-export const THUMB_WIDTHS = [480, 640, 800, 1200, 1600];
+export const THUMB_WIDTHS = [480, 800, 1200, 1600];
 export const MAX_PHOTO_FULL_LONG_EDGE = 2400;
+export const MAX_MAP_FULL_LONG_EDGE = 2800;
 export const THUMB_QUALITY = 78;
 export const PHOTO_FULL_QUALITY = 82;
 export const WEBP_EFFORT = 6;
 export const AVIF_QUALITY = 55;
 export const AVIF_EFFORT = 4;
-const CACHE_SCHEMA_VERSION = 6;
+const CACHE_SCHEMA_VERSION = 7;
 
 /**
  * Explicit, non-destructive build-time crop regions for archival plates captured
@@ -449,7 +450,7 @@ function buildEncodingConfig(profile, options = {}) {
     avifQuality: AVIF_QUALITY,
     avifEffort: AVIF_EFFORT,
     thumbWidths: THUMB_WIDTHS,
-    maxPhotoFullLongEdge: options.capFullLongEdge ? MAX_PHOTO_FULL_LONG_EDGE : null,
+    maxFullLongEdge: options.maxFullLongEdge ?? null,
     autoTrimDarkMatte: profile === 'photo' && !options.disableAutoTrim,
     ...(options.explicitCrop ? { explicitCrop: options.explicitCrop } : {}),
     ...(options.focalPosition ? { focalPosition: options.focalPosition } : {}),
@@ -598,7 +599,11 @@ export async function optimizeImages(options = {}) {
         ? entry.focalPosition.trim()
         : undefined;
     const disableAutoTrim = Boolean(entry.disableAutoTrim);
-    const capFullLongEdge = !isLossless && entry.category !== 'Maps & Aerials';
+    const maxFullLongEdge = isLossless
+      ? null
+      : entry.category === 'Maps & Aerials'
+        ? MAX_MAP_FULL_LONG_EDGE
+        : MAX_PHOTO_FULL_LONG_EDGE;
     const cachedEntry = cache.entries[file];
 
     // Stat fast path: avoid reading, hashing, and decoding unchanged source files
@@ -619,7 +624,7 @@ export async function optimizeImages(options = {}) {
         focalPosition,
         disableAutoTrim,
         explicitCrop: fastExplicitCrop,
-        capFullLongEdge,
+        maxFullLongEdge,
       });
       const reused = await tryReuseCachedEntry(
         cachedEntry,
@@ -663,7 +668,7 @@ export async function optimizeImages(options = {}) {
       focalPosition,
       disableAutoTrim,
       explicitCrop,
-      capFullLongEdge,
+      maxFullLongEdge,
     });
 
     if (!force) {
@@ -697,11 +702,11 @@ export async function optimizeImages(options = {}) {
     const rawWidth = cropRegion ? cropRegion.width : metadata.width;
     const rawHeight = cropRegion ? cropRegion.height : metadata.height;
     const shouldCapFull =
-      capFullLongEdge && Math.max(rawWidth, rawHeight) > MAX_PHOTO_FULL_LONG_EDGE;
+      maxFullLongEdge !== null && Math.max(rawWidth, rawHeight) > maxFullLongEdge;
     const fullPipeline = shouldCapFull
       ? basePipeline.clone().resize({
-          width: MAX_PHOTO_FULL_LONG_EDGE,
-          height: MAX_PHOTO_FULL_LONG_EDGE,
+          width: maxFullLongEdge,
+          height: maxFullLongEdge,
           fit: 'inside',
           withoutEnlargement: true,
         })
@@ -722,10 +727,10 @@ export async function optimizeImages(options = {}) {
       });
 
     const cappedWidth = shouldCapFull
-      ? Math.round(rawWidth * (MAX_PHOTO_FULL_LONG_EDGE / Math.max(rawWidth, rawHeight)))
+      ? Math.round(rawWidth * (maxFullLongEdge / Math.max(rawWidth, rawHeight)))
       : rawWidth;
-    const needsThumbNative = cappedWidth <= 800 || (isLossless && cappedWidth <= 1600);
-    const needsFullAvif = !isLossless && !needsThumbNative;
+    const needsThumbNative = isLossless && cappedWidth <= 1600;
+    const needsFullAvif = !isLossless;
 
     const fullAvifTask = needsFullAvif
       ? fullPipeline

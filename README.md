@@ -9,7 +9,7 @@ A mobile-first, offline-capable PWA local-history walking guide, 15-story read-a
   - **1271-Image Pictures Gallery** — Clean 2-column mobile / 3–4 column desktop visual grid with full-screen Lightbox
   - **Illustrated Timeline (Deep Time–2026)** — Clean chronological rail with `Show on Map` links and collapsible `Sources`
   - **Our House** — Dedicated research section for 962 Leek Road / Trent Terrace (Print Dossier, Overview & Audit, 41-Bay Terrace Visualiser, WWI & Civic Resident Biographies, 31-Year HM Land Registry Sold-Price Tracker, and Archive Checklist)
-- **`public/images/`** — All **1271 verified historic photographs, Ordnance Survey maps, aerials, floorplans, geology/mining layers, and archive screenshots** (plus **8786 optimized WebP and AVIF derivatives** under `public/images/optimized/`)
+- **`public/images/`** — All **1271 verified historic photographs, Ordnance Survey maps, aerials, floorplans, geology/mining layers, and archive screenshots** (plus **6294 optimized WebP and AVIF derivatives** under `public/images/optimized/`)
 - **`docs/962_leek_road_dossier.md`** — Complete Deep Historical Edition dossier
 - **`DESIGN.md`** — Native **Google Stitch** design-system specification
 
@@ -48,7 +48,7 @@ npm run verify
 - `npm run check:tokens` — Enforce Tailwind v4 `@theme` archival colour tokens and 3-tier elevation utilities (`shadow-card`, `shadow-floating`, `shadow-modal`) across `src/` and `index.html`.
 - `npm run check:exports` — Statically verify that every runtime export in production `src/` modules has at least one non-test caller (preventing dead or test-only exports).
 - `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
-- `npm run optimize:images` — Generate responsive WebP and AVIF derivatives (8786 files: 4846 WebP + 3940 AVIF) in `public/images/optimized/` and update `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, and `src/data/exploreMedia.json`.
+- `npm run optimize:images` — Generate responsive WebP and AVIF derivatives (6294 files: 3155 WebP + 3139 AVIF) in `public/images/optimized/` and update `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, and `src/data/exploreMedia.json`.
 - `npm run sync:commons` — Download and normalize Wikimedia Commons assets from `src/data/commonsSources.json` into `public/images/`, update `src/data/imageManifest.json` with UK dates and canonical licences, and sync dossier captions.
 - `npm run sync:pasttrack` — Fetch unwatermarked `og:image` JPEGs from `src/data/pastTrackSources.json` into `public/images/`, merge attributed Staffordshire Past Track provenance into `src/data/imageManifest.json`, and sync dossier captions.
 - `npm run sync:crt` — Fetch verified Caldon Canal photographs and engineering plans from `src/data/canalRiverTrustSources.json` into `public/images/`, merge attributed Canal & River Trust Collections provenance into `src/data/imageManifest.json`, and sync dossier captions (`--only-missing` supported).

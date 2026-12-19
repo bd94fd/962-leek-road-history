@@ -1,3 +1,5 @@
+import { readPersistedAudioTourState } from '../contexts/audioTourPersistence';
+import type { NarratorVoice } from '../contexts/audioTourTypes';
 import type { WalkingAdventureId } from '../data/localStoriesIndex';
 import type { CanonicalGuidedTourId } from '../data/mapRegistry';
 import { detectAvifSupport } from './avifSupport';
@@ -24,6 +26,7 @@ type VariantRungs = {
   w640?: string;
   w480?: string;
   w1200?: string;
+  thumbNative?: string;
   full?: string;
 };
 
@@ -37,9 +40,19 @@ function pickMobileVariantUrl(
 ): string | null {
   if (!variant) return null;
   const avifCandidate = preferAvif
-    ? (variant.avif?.w800 ?? variant.avif?.w640 ?? variant.avif?.w480 ?? variant.avif?.full)
+    ? (variant.avif?.w800 ??
+      variant.avif?.w640 ??
+      variant.avif?.w480 ??
+      variant.avif?.full ??
+      variant.avif?.thumbNative)
     : undefined;
-  const candidate = avifCandidate ?? variant.w800 ?? variant.w640 ?? variant.w480 ?? variant.full;
+  const candidate =
+    avifCandidate ??
+    variant.w800 ??
+    variant.w640 ??
+    variant.w480 ??
+    variant.thumbNative ??
+    variant.full;
   return typeof candidate === 'string' && candidate.startsWith('/images/optimized/')
     ? candidate
     : null;
@@ -67,28 +80,42 @@ function writeStoredOfflineTrails(records: StoredOfflineTrailMap): void {
   }
 }
 
+interface AudioManifestLike {
+  tracks?: Record<string, Partial<Record<NarratorVoice, { src?: string }>>>;
+}
+
 interface TieredOfflineAssetUrls {
   requiredUrls: string[];
   galleryUrls: string[];
+  audioUrls: string[];
 }
+
+const CORE_OFFLINE_MAP_LAYER_IDS = ['osm', 'esri-aerial', 'nls-6inch'] as const;
 
 async function collectTieredTrailOfflineAssetUrls(
   walkthroughId: OfflineWalkthroughId
 ): Promise<TieredOfflineAssetUrls> {
   const requiredSet = new Set<string>();
   const gallerySet = new Set<string>();
+  const audioSet = new Set<string>();
   const preferAvif = await detectAvifSupport();
+  const activeVoice: NarratorVoice = readPersistedAudioTourState().prefs.narratorVoice ?? 'female';
 
-  const [variantsModule, mapDataModule, walkthroughsModule] = await Promise.all([
-    import('../data/imageVariants.json').catch(() => null),
-    import('../data/mapData').catch(() => null),
-    import('../data/walkthroughs').catch(() => null),
-  ]);
+  const [variantsModule, mapDataModule, walkthroughsModule, audioManifestModule] =
+    await Promise.all([
+      import('../data/imageVariants.json').catch(() => null),
+      import('../data/mapData').catch(() => null),
+      import('../data/walkthroughs').catch(() => null),
+      import('../data/audioManifest.json').catch(() => null),
+    ]);
 
   const rawVariantsMap = (variantsModule?.default ?? variantsModule ?? {}) as Record<
     string,
     RawImageVariantEntry
   >;
+  const audioManifest = (audioManifestModule?.default ??
+    audioManifestModule ??
+    null) as AudioManifestLike | null;
   const getVariant = (file: string): VariantEntry | undefined =>
     hydrateImageVariant(file, rawVariantsMap[file]);
 
@@ -96,9 +123,29 @@ async function collectTieredTrailOfflineAssetUrls(
     pickMobileVariantUrl(getExploreMediaVariant(file), preferAvif) ??
     pickMobileVariantUrl(getVariant(file), preferAvif);
 
-  // Tier 1a: All local map plates (including multi-sheet plates) from LOCAL_MAP_PLATES
+  const walkthrough = walkthroughsModule?.getWalkthroughById(walkthroughId);
+
+  // Tier 1a: Scoped local map plates for core base layers, default historic overlay,
+  // and any layer referenced by this walkthrough or its stops
   if (mapDataModule?.LOCAL_MAP_PLATES) {
-    for (const plate of Object.values(mapDataModule.LOCAL_MAP_PLATES)) {
+    const scopedLayerIds = new Set<string>(CORE_OFFLINE_MAP_LAYER_IDS);
+    if (walkthrough) {
+      for (const stop of walkthrough.stops) {
+        if (stop.tourStop?.baseLayerId) {
+          scopedLayerIds.add(stop.tourStop.baseLayerId);
+        }
+        if (stop.tourStop?.historicLayerId) {
+          scopedLayerIds.add(stop.tourStop.historicLayerId);
+        }
+      }
+    }
+    const localPlates = mapDataModule.LOCAL_MAP_PLATES as Record<
+      string,
+      { imageFile: string; sheets?: readonly { imageFile: string }[] } | undefined
+    >;
+    for (const layerId of scopedLayerIds) {
+      const plate = localPlates[layerId];
+      if (!plate) continue;
       const plateFiles = [
         plate.imageFile,
         ...(plate.sheets?.map((sheet) => sheet.imageFile) ?? []),
@@ -112,8 +159,7 @@ async function collectTieredTrailOfflineAssetUrls(
     }
   }
 
-  // Tier 1b & Tier 2: Walkthrough stop heroes, guided tour stop photos, and story gallery images
-  const walkthrough = walkthroughsModule?.getWalkthroughById(walkthroughId);
+  // Tier 1b, Tier 2 (gallery), & Tier 3 (active-voice audio): Walkthrough stop assets
   if (walkthrough) {
     for (const stop of walkthrough.stops) {
       if (stop.story?.heroImageFile) {
@@ -134,12 +180,25 @@ async function collectTieredTrailOfflineAssetUrls(
           }
         }
       }
+      const trackKey =
+        walkthrough.kind === 'guided-tour' && walkthrough.guidedTourId && stop.tourStop
+          ? `guided:${walkthrough.guidedTourId}:${stop.tourStop.id}`
+          : stop.story
+            ? `story:${stop.story.id}`
+            : null;
+      if (trackKey && audioManifest?.tracks) {
+        const trackSrc = audioManifest.tracks[trackKey]?.[activeVoice]?.src;
+        if (typeof trackSrc === 'string' && trackSrc.startsWith('/audio/')) {
+          audioSet.add(trackSrc);
+        }
+      }
     }
   }
 
   return {
     requiredUrls: Array.from(requiredSet),
     galleryUrls: Array.from(gallerySet),
+    audioUrls: Array.from(audioSet),
   };
 }
 
@@ -264,15 +323,18 @@ async function precacheDirectlyInCacheApi(urls: string[]): Promise<SaveTrailOffl
 }
 
 /**
- * Saves any walking trail or guided tour for offline use in two tiers:
- * Tier 1 (required): all 13 local map plates, hero images, and tour stop photos.
- * Tier 2 (gallery): mobile-sized story `galleryImageFiles` with bounded concurrency.
+ * Saves any walking trail or guided tour for offline use in three tiers:
+ * Tier 1 (required): scoped local map plates for the walkthrough's base/historic layers,
+ *   stop hero images, and tour stop photos.
+ * Tier 2 (gallery, best-effort): mobile-sized story `galleryImageFiles` with bounded concurrency.
+ * Tier 3 (audio, best-effort): active-voice neural MP3 narration tracks for every stop.
  */
 export async function saveTrailForOffline(
   walkthroughId: OfflineWalkthroughId
 ): Promise<SaveTrailOfflineResult> {
-  const { requiredUrls, galleryUrls } = await collectTieredTrailOfflineAssetUrls(walkthroughId);
-  const totalCount = requiredUrls.length + galleryUrls.length;
+  const { requiredUrls, galleryUrls, audioUrls } =
+    await collectTieredTrailOfflineAssetUrls(walkthroughId);
+  const totalCount = requiredUrls.length + galleryUrls.length + audioUrls.length;
   if (requiredUrls.length === 0) {
     return { ok: false, cachedCount: 0, totalCount: 0, viaServiceWorker: false };
   }
@@ -301,17 +363,34 @@ export async function saveTrailForOffline(
     tier2Result = tier2Sw ?? (await precacheDirectlyInCacheApi(galleryUrls));
   }
 
-  // Record all URLs if tier 2 fully succeeded; otherwise keep tier 1 intact without corrupting saved state
-  const storedUrls = tier2Result.ok ? [...requiredUrls, ...galleryUrls] : requiredUrls;
+  let audioResult: SaveTrailOfflineResult = {
+    ok: true,
+    cachedCount: 0,
+    totalCount: 0,
+    viaServiceWorker: tier1Result.viaServiceWorker,
+  };
+
+  if (audioUrls.length > 0) {
+    const audioSw = await precacheViaServiceWorker(`${walkthroughId}:audio`, audioUrls);
+    audioResult = audioSw ?? (await precacheDirectlyInCacheApi(audioUrls));
+  }
+
+  // Record each best-effort tier only when it fully succeeded; keep Tier 1 intact on quota errors
+  const storedUrls = [
+    ...requiredUrls,
+    ...(tier2Result.ok ? galleryUrls : []),
+    ...(audioResult.ok ? audioUrls : []),
+  ];
   const stored = readStoredOfflineTrails();
   stored[walkthroughId] = { savedAt: new Date().toISOString(), urls: storedUrls };
   writeStoredOfflineTrails(stored);
 
   return {
     ok: true,
-    cachedCount: tier1Result.cachedCount + tier2Result.cachedCount,
+    cachedCount: tier1Result.cachedCount + tier2Result.cachedCount + audioResult.cachedCount,
     totalCount,
-    viaServiceWorker: tier1Result.viaServiceWorker && tier2Result.viaServiceWorker,
+    viaServiceWorker:
+      tier1Result.viaServiceWorker && tier2Result.viaServiceWorker && audioResult.viaServiceWorker,
   };
 }
 

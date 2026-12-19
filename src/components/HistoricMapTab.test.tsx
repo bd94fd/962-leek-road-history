@@ -346,7 +346,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     expect(platesTab.getAttribute('aria-selected')).toBe('true');
 
     const platesPanel = within(inspector).getByRole('tabpanel');
-    const plateButtons = within(platesPanel).getAllByRole('button');
+    const plateButtons = await within(platesPanel).findAllByRole('button');
     expect(plateButtons.length).toBeGreaterThan(0);
 
     // Plates render archiveRef || date and caption with zero raw underscore filenames or file extensions

@@ -80,8 +80,13 @@ describe('comparisonPairsIndex', () => {
       path.resolve(import.meta.dirname, '../components/ExploreTab.tsx'),
       'utf8'
     );
-    expect(exploreSrc).toContain("from '../data/comparisonPairsIndex'");
+    const exploreBelowFoldSrc = fs.readFileSync(
+      path.resolve(import.meta.dirname, '../components/ExploreBelowFold.tsx'),
+      'utf8'
+    );
     expect(exploreSrc).not.toContain("from '../data/comparisonPairs'");
+    expect(exploreBelowFoldSrc).toContain("from '../data/comparisonPairsIndex'");
+    expect(exploreBelowFoldSrc).not.toContain("from '../data/comparisonPairs'");
   });
 
   it('check-dist.mjs flags full COMPARISON_PAIRS payload in eager entry chunk', async () => {

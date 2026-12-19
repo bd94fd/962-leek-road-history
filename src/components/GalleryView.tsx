@@ -1145,6 +1145,9 @@ const GalleryView = memo(function GalleryView({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 items-stretch">
             {visibleGallery.map((item, idx) => {
               const useMatte = shouldUseArchivalMatte(item.variant, 4 / 3);
+              const plateWidth = item.variant?.width ?? 400;
+              const plateHeight = item.variant?.height ?? 300;
+              const isNarrowerThanFrame = plateWidth / plateHeight < 4 / 3;
               const captionId = `${galleryId}-caption-${idx}`;
               const comparisonMatch = findComparisonForFile(item.file);
               const landmarkIds = LANDMARKS_BY_GALLERY_FILE.get(item.file) ?? [];
@@ -1172,8 +1175,8 @@ const GalleryView = memo(function GalleryView({
                         variant={item.variant}
                         mode="thumbnail"
                         sizes={GALLERY_CARD_SIZES}
-                        width={item.variant?.width ?? 400}
-                        height={item.variant?.height ?? 300}
+                        width={plateWidth}
+                        height={plateHeight}
                         loading={isPrinting ? 'eager' : 'lazy'}
                         decoding="async"
                         pictureClassName={
@@ -1181,9 +1184,16 @@ const GalleryView = memo(function GalleryView({
                             ? 'flex h-full w-full items-center justify-center'
                             : 'block h-full w-full'
                         }
+                        style={
+                          useMatte ? { aspectRatio: `${plateWidth} / ${plateHeight}` } : undefined
+                        }
                         className={
                           useMatte
-                            ? 'max-h-full max-w-full w-auto h-auto object-contain bg-card-surface p-0.5 border border-border-hairline shadow-card group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
+                            ? `${
+                                isNarrowerThanFrame
+                                  ? 'h-full w-auto max-w-full'
+                                  : 'w-full h-auto max-h-full'
+                              } object-contain bg-card-surface p-0.5 border border-border-hairline shadow-card group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none`
                             : 'h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
                         }
                       />

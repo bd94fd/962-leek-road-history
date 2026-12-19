@@ -66,7 +66,9 @@ describe('Wave 23 — UX Resilience, Responsive Layout & 100% Photo Coverage', (
       />
     );
 
-    await user.click(screen.getByRole('button', { name: 'More actions for Trains & Canal Walk' }));
+    await user.click(
+      await screen.findByRole('button', { name: 'More actions for Trains & Canal Walk' })
+    );
     const printBtn = screen.getByRole('menuitem', { name: 'Preparing… — Trains & Canal Walk' });
     expect(printBtn.textContent).toContain('Preparing…');
     expect(printBtn.hasAttribute('disabled')).toBe(true);

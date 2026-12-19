@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Profiler } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -25,7 +25,7 @@ afterEach(() => {
 });
 
 describe('Visual presentation & mobile ergonomics refinements', () => {
-  it('promotes the Explore lead story card when count % 3 === 1 and removes line-clamp-2 from story hooks', () => {
+  it('promotes the Explore lead story card when count % 3 === 1 and removes line-clamp-2 from story hooks', async () => {
     const { unmount } = render(
       <ExploreTab
         onSelectTab={vi.fn()}
@@ -36,8 +36,11 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       />
     );
 
-    const storyGrid = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3');
-    expect(storyGrid).toBeTruthy();
+    const storyGrid = await waitFor(() => {
+      const el = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3');
+      expect(el).toBeTruthy();
+      return el;
+    });
     const allCards = storyGrid?.querySelectorAll('article') ?? [];
     expect(allCards.length).toBe(15);
 
@@ -57,9 +60,11 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         initialQuery="196"
       />
     );
-    const filteredGrid = document.querySelector(
-      '.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3'
-    );
+    const filteredGrid = await waitFor(() => {
+      const el = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3');
+      expect(el).toBeTruthy();
+      return el;
+    });
     const filteredCards = filteredGrid?.querySelectorAll('article') ?? [];
     expect(filteredCards.length).toBeGreaterThanOrEqual(4);
     expect(filteredCards.length % 3).toBe(1);
