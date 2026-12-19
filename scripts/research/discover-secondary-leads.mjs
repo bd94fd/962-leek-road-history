@@ -54,6 +54,11 @@ export const CORRIDOR_LOCALITIES = [
   'Caldon Canal',
 ];
 
+const CORRIDOR_LOCALITY_ALIASES = [
+  { alias: 'hulton abbey', canonical: 'Abbey Hulton' },
+  { alias: 'cauldon canal', canonical: 'Caldon Canal' },
+];
+
 const ARCHIVE_REF_PATTERNS = [
   {
     repository: 'The National Archives (TNA)',
@@ -291,16 +296,28 @@ export function extractHtmlContent(html) {
 
   const cleanedHtml = stripBoilerplateBlocks(raw);
   const paragraphs = [];
-  for (const m of cleanedHtml.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)) {
-    const clean = stripTags(m[1]);
-    if (clean.length >= 25) {
+  const seenBlocks = new Set();
+  const pushBlock = (rawBlock) => {
+    const clean = stripTags(rawBlock);
+    if (clean.length >= 25 && !seenBlocks.has(clean)) {
+      seenBlocks.add(clean);
       paragraphs.push(clean);
     }
-    if (paragraphs.length >= 8) break;
+  };
+
+  for (const m of cleanedHtml.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+    pushBlock(m[1]);
   }
 
-  const bodyText =
-    paragraphs.length > 0 ? paragraphs.join(' ') : stripTags(cleanedHtml).slice(0, 3000);
+  // Fall back to <li> and <td> elements when <p> blocks are short or scarce
+  const totalParagraphChars = paragraphs.reduce((sum, p) => sum + p.length, 0);
+  if (paragraphs.length < 3 || totalParagraphChars < 150) {
+    for (const m of cleanedHtml.matchAll(/<(?:li|td)\b[^>]*>([\s\S]*?)<\/(?:li|td)>/gi)) {
+      pushBlock(m[1]);
+    }
+  }
+
+  const bodyText = stripTags(cleanedHtml);
   return { title, metaDescription, paragraphs, bodyText };
 }
 
@@ -320,11 +337,23 @@ export function extractFeedEntries(xml) {
       block.match(/<link[^>]+href=["']([^"']+)["']/i) ??
       block.match(/<link[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/link>/i);
     const link = linkMatch ? decodeHtmlEntities(linkMatch[1]) : '';
-    const summary = stripTags(
-      block.match(
-        /<(?:description|summary|content)[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/(?:description|summary|content)>/i
-      )?.[1] ?? ''
+    const descMatch = block.match(
+      /<(description|summary|content)(?:\s[^>]*)?>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/\1>/i
     );
+    const contentEncodedMatch = block.match(
+      /<content:encoded(?:\s[^>]*)?>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/content:encoded>/i
+    );
+    const descText = stripTags(descMatch?.[2] ?? '');
+    const encodedText = stripTags(contentEncodedMatch?.[1] ?? '');
+    const summaryParts = [];
+    if (descText) summaryParts.push(descText);
+    if (encodedText && !descText.includes(encodedText)) {
+      if (descText && encodedText.includes(descText)) {
+        summaryParts.length = 0;
+      }
+      summaryParts.push(encodedText);
+    }
+    const summary = summaryParts.join(' ').trim();
     if (title || summary) {
       entries.push({ title, link, summary });
     }
@@ -356,9 +385,15 @@ export function extractCitedReferences(text) {
   return refs;
 }
 
-function detectLocalities(text) {
+export function detectLocalities(text) {
   const lower = String(text ?? '').toLowerCase();
-  return CORRIDOR_LOCALITIES.filter((loc) => lower.includes(loc.toLowerCase()));
+  const matched = new Set(CORRIDOR_LOCALITIES.filter((loc) => lower.includes(loc.toLowerCase())));
+  for (const { alias, canonical } of CORRIDOR_LOCALITY_ALIASES) {
+    if (lower.includes(alias)) {
+      matched.add(canonical);
+    }
+  }
+  return CORRIDOR_LOCALITIES.filter((loc) => matched.has(loc));
 }
 
 function isLikelyPersonalName(candidate) {
@@ -462,24 +497,42 @@ export function buildQuarantinedLead({
   bodyText,
   sourceCategory = 'heritage_site',
   retrievedDate = new Date().toISOString().slice(0, 10),
+  curatedSeed = false,
 }) {
   const canonicalUrl = canonicalizeUrl(url);
   const combined = `${title} ${claims.join(' ')} ${bodyText}`;
   const localityTags = detectLocalities(combined);
   const dates = extractDates(combined);
   const citedPrimaryReferences = extractCitedReferences(combined);
-  const personalNames = extractPersonalNames(combined);
+  const personalNames = extractPersonalNames(combined).filter((name) => !isExcludedHomonym(name));
   const placeNames = extractPlaceNames(combined, localityTags);
-  const cleanClaims = claims
-    .map((c) => c.trim())
-    .filter(Boolean)
-    .slice(0, 5);
+
+  let candidateClaims = claims.map((c) => c.trim()).filter(Boolean);
+  if (curatedSeed) {
+    candidateClaims = candidateClaims.filter((c) => !isExcludedHomonym(c));
+  }
+  const cleanClaims = candidateClaims.slice(0, 5);
   if (cleanClaims.length === 0) {
-    cleanClaims.push(
-      bodyText
-        ? bodyText.slice(0, 320)
-        : `Unverified secondary reference from ${title || canonicalUrl}`
-    );
+    if (curatedSeed && bodyText) {
+      const cleanSentences = String(bodyText)
+        .split(/(?<=[.!?])\s+|\n+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 25 && !isExcludedHomonym(s));
+      const corridorSentence = cleanSentences.find((s) => detectLocalities(s).length > 0);
+      if (corridorSentence) {
+        cleanClaims.push(corridorSentence.slice(0, 320));
+      } else if (cleanSentences.length > 0) {
+        cleanClaims.push(cleanSentences[0].slice(0, 320));
+      } else {
+        cleanClaims.push(`Unverified secondary reference from ${title || canonicalUrl}`);
+      }
+    } else {
+      cleanClaims.push(
+        bodyText
+          ? bodyText.slice(0, 320)
+          : `Unverified secondary reference from ${title || canonicalUrl}`
+      );
+    }
   }
 
   const lead = {
@@ -514,7 +567,12 @@ export function buildQuarantinedLead({
   if (isDisallowedUrl(canonicalUrl)) {
     gateReasons.push(`disallowed_domain: ${canonicalUrl}`);
   }
-  if (isExcludedHomonym(combined)) {
+  const hasExcludedHomonym = curatedSeed
+    ? isExcludedHomonym(title) ||
+      isExcludedHomonym(canonicalUrl) ||
+      lead.claims.some((c) => isExcludedHomonym(c))
+    : isExcludedHomonym(combined);
+  if (hasExcludedHomonym) {
     gateReasons.push('excluded_homonym: matched excluded homonym or off-corridor locality');
   }
   if (isExcludedBankruptcyReference(combined)) {
@@ -743,10 +801,11 @@ export async function runSecondaryHarvester(
         const built = buildQuarantinedLead({
           url: entryUrl,
           title: entry.title || item.seed.title,
-          claims: entry.summary ? [entry.summary] : [entry.title],
+          claims: entry.summary ? [entry.summary.slice(0, 500)] : [entry.title],
           bodyText: `${entry.title} ${entry.summary}`,
           sourceCategory: item.seed.sourceCategory ?? 'local_blog',
           retrievedDate,
+          curatedSeed: false,
         });
         if (built.accepted) {
           leads.push(built.lead);
@@ -762,7 +821,7 @@ export async function runSecondaryHarvester(
       const parsed = extractHtmlContent(item.text);
       const claims = [];
       if (parsed.metaDescription) claims.push(parsed.metaDescription);
-      claims.push(...parsed.paragraphs.slice(0, 3));
+      claims.push(...parsed.paragraphs);
       const built = buildQuarantinedLead({
         url: item.seed.canonicalUrl,
         title: parsed.title || item.seed.title,
@@ -770,6 +829,7 @@ export async function runSecondaryHarvester(
         bodyText: parsed.bodyText,
         sourceCategory: item.seed.sourceCategory ?? 'heritage_site',
         retrievedDate,
+        curatedSeed: true,
       });
       if (built.accepted) {
         leads.push(built.lead);

@@ -95,6 +95,29 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
     expect(isExcludedHomonym('Private John Smith, 2nd Battalion Lincolnshire Regiment')).toBe(
       false
     );
+
+    // Wave 64 expanded out-of-county homonym exclusions
+    expect(isExcludedHomonym('Milton Regis, Sittingbourne')).toBe(true);
+    expect(isExcludedHomonym('Milton, Kent')).toBe(true);
+    expect(isExcludedHomonym('Milton in Kent')).toBe(true);
+    expect(isExcludedHomonym('Little Hulton, Salford')).toBe(true);
+    expect(isExcludedHomonym('Over Hulton, Bolton')).toBe(true);
+    expect(isExcludedHomonym('Middle Hulton, Lancashire')).toBe(true);
+    expect(isExcludedHomonym('Northwood, Shrewsbury')).toBe(true);
+    expect(isExcludedHomonym('Northwood, Ruislip')).toBe(true);
+    expect(isExcludedHomonym('Northwood Middlesex')).toBe(true);
+    expect(isExcludedHomonym('Mossfield, Oban')).toBe(true);
+    expect(isExcludedHomonym('Mossfield Oban')).toBe(true);
+    expect(isExcludedHomonym('Blakelow, Swynnerton')).toBe(true);
+    expect(isExcludedHomonym('Blakelow Cheshire')).toBe(true);
+
+    // Valid Staffordshire corridor phrases must still pass
+    expect(isExcludedHomonym('Milton, Stoke-on-Trent')).toBe(false);
+    expect(isExcludedHomonym('Abbey Hulton, Stoke-on-Trent')).toBe(false);
+    expect(isExcludedHomonym('Hulton Abbey Cistercian Monastery')).toBe(false);
+    expect(isExcludedHomonym('Northwood, Hanley, Stoke-on-Trent')).toBe(false);
+    expect(isExcludedHomonym('Mossfield Colliery, Longton')).toBe(false);
+    expect(isExcludedHomonym('Blakelow Farm, Abbey Hulton')).toBe(false);
   });
 
   it('filters modern post-2000 personal bankruptcy notices while preserving historical 1890s/1927 bankruptcies', async () => {
@@ -163,6 +186,108 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
     });
     expect(unverifiedWithId.valid).toBe(false);
     expect(unverifiedWithId.errors.some((e: string) => e.includes('promotedRecordId'))).toBe(true);
+
+    // Hyphenated promotedRecordId is accepted by schema and validateCandidateSecondaryLead
+    const promotedWithHyphenId = validateCandidateSecondaryLead({
+      ...baseLead,
+      verificationStatus: 'promoted',
+      promotedRecordId: 'rec-ivy-house-paper-mill-1827-2012',
+    });
+    expect(promotedWithHyphenId.valid).toBe(true);
+    expect(promotedWithHyphenId.errors).toEqual([]);
+
+    // Candidate secondary leads containing any of the 6 Wave 64 out-of-county homonyms are rejected
+    for (const homonymClaim of [
+      'Parish church of Milton Regis in Sittingbourne.',
+      'Manor of Milton in Kent near the Swale.',
+      'Colliery at Little Hulton near Bolton.',
+      'Suburban parish of Northwood, Ruislip.',
+      'Estate records of Mossfield, Oban.',
+      'Boundary survey of Blakelow, Cheshire.',
+    ]) {
+      const rejected = validateCandidateSecondaryLead({
+        ...baseLead,
+        claims: [homonymClaim],
+      });
+      expect(rejected.valid).toBe(false);
+      expect(rejected.errors.some((e: string) => e.includes('excluded homonym'))).toBe(true);
+    }
+
+    // Dataset validator checks promotedRecordId against verified archivalRecords.json records only
+    const { validateSecondaryLeadsDataset, DEFAULT_SECONDARY_LEADS_SCHEMA_PATH } =
+      await importScript('scripts/validate-records.mjs');
+    const secondarySchema = JSON.parse(
+      fs.readFileSync(DEFAULT_SECONDARY_LEADS_SCHEMA_PATH, 'utf8')
+    );
+    const mockArchivalDataset = {
+      transcriptions: [
+        {
+          id: 'rec-ivy-house-paper-mill-1827-2012',
+          transcriptionStatus: 'verified',
+          evidenceConfidence: 'verified',
+        },
+        {
+          id: 'rec-unconfirmed-lead-only',
+          transcriptionStatus: 'pending',
+          evidenceConfidence: 'unconfirmed',
+        },
+      ],
+    };
+
+    const validPromotedDatasetErrors = validateSecondaryLeadsDataset(
+      {
+        datasetVersion: '1.0.0',
+        quarantinePolicy: 'Quarantined test dataset',
+        leads: [
+          {
+            ...baseLead,
+            verificationStatus: 'promoted',
+            promotedRecordId: 'rec-ivy-house-paper-mill-1827-2012',
+          },
+        ],
+      },
+      secondarySchema,
+      mockArchivalDataset
+    );
+    expect(validPromotedDatasetErrors).toEqual([]);
+
+    const missingPromotedErrors = validateSecondaryLeadsDataset(
+      {
+        datasetVersion: '1.0.0',
+        quarantinePolicy: 'Quarantined test dataset',
+        leads: [
+          {
+            ...baseLead,
+            verificationStatus: 'promoted',
+            promotedRecordId: 'rec-nonexistent-record-9999',
+          },
+        ],
+      },
+      secondarySchema,
+      mockArchivalDataset
+    );
+    expect(
+      missingPromotedErrors.some((e: string) => e.includes('rec-nonexistent-record-9999'))
+    ).toBe(true);
+
+    const unverifiedTargetErrors = validateSecondaryLeadsDataset(
+      {
+        datasetVersion: '1.0.0',
+        quarantinePolicy: 'Quarantined test dataset',
+        leads: [
+          {
+            ...baseLead,
+            verificationStatus: 'promoted',
+            promotedRecordId: 'rec-unconfirmed-lead-only',
+          },
+        ],
+      },
+      secondarySchema,
+      mockArchivalDataset
+    );
+    expect(
+      unverifiedTargetErrors.some((e: string) => e.includes('rec-unconfirmed-lead-only'))
+    ).toBe(true);
   });
 
   it('rejects disallowed domains and subdomains while allowing primary archival domains', async () => {
