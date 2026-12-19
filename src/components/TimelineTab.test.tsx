@@ -1,8 +1,13 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import imageManifest from '../data/imageManifest.json';
+import imageVariantsRaw from '../data/imageVariants.json';
 import { TIMELINE } from '../data/timelineData';
 import { TIMELINE_SPATIAL_LAYERS } from '../data/timelineSpatialLayers';
+import { TIMELINE_ERAS } from '../data/types';
+import { hydrateImageVariant, type RawImageVariantEntry } from '../utils/imageVariantHydration';
+import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { getTimelineRecordId } from '../utils/recordIds';
 import { PrintModeContext } from './PrintModeContext';
 import TimelineTab from './TimelineTab';
@@ -387,5 +392,53 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
     for (const btn of within(layerGroup).getAllByRole('button')) {
       expect((btn.textContent ?? '').length).toBeLessThanOrEqual(52);
     }
+  });
+
+  it('Wave 80: renders 9 unique full-bleed landscape cover photos across Story Chapters without triggering archival matte at 16:10, while keeping EraMapPlateStage maps intact', async () => {
+    const user = userEvent.setup();
+    render(<TimelineTab onJumpToMap={vi.fn()} onSelectImage={vi.fn()} />);
+
+    const manifestByStem = new Map(
+      imageManifest.map((entry) => [entry.file.replace(/\.[^.]+$/, ''), entry])
+    );
+    const variantsRecord = imageVariantsRaw as unknown as Record<string, RawImageVariantEntry>;
+    const seenFiles = new Set<string>();
+
+    expect(TIMELINE_ERAS).toHaveLength(9);
+    for (const era of TIMELINE_ERAS) {
+      const card = screen.getByTestId(`timeline-chapter-card-${era}`);
+      const img = card.querySelector('img');
+      expect(img).toBeTruthy();
+      expect(img?.className).toContain('object-cover');
+      expect(img?.className).not.toContain('object-contain');
+
+      const src = img?.getAttribute('src') ?? '';
+      const filename = src.split('/').pop() ?? '';
+      const stem = filename.split('.')[0] ?? '';
+      expect(stem).toBeTruthy();
+      const manifestEntry = manifestByStem.get(stem);
+      expect(manifestEntry).toBeDefined();
+
+      const file = manifestEntry?.file ?? '';
+      expect(seenFiles.has(file)).toBe(false);
+      seenFiles.add(file);
+
+      const variant = hydrateImageVariant(file, variantsRecord[file]);
+      expect(variant).toBeDefined();
+      expect(shouldUseArchivalMatte(variant, 16 / 10)).toBe(false);
+
+      // Photo attribution line is preserved
+      expect(card.textContent).toContain(`Photo: ${manifestEntry?.source}`);
+    }
+    expect(seenFiles.size).toBe(9);
+
+    // Opening a chapter still displays its historic map plate inside EraMapPlateStage
+    const victorianCard = screen.getByTestId('timeline-chapter-card-Victorian');
+    await user.click(within(victorianCard).getByRole('button', { name: /Victorian/i }));
+    const mapPanel = screen.getByLabelText(/Synchronized Era Map/i);
+    const victorianMapStem = TIMELINE_SPATIAL_LAYERS.Victorian.mapFile.replace(/\.[^.]+$/, '');
+    expect(within(mapPanel).getAllByRole('img')[0].getAttribute('src') ?? '').toContain(
+      victorianMapStem
+    );
   });
 });

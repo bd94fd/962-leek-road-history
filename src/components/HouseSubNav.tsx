@@ -99,6 +99,7 @@ export default function HouseSubNav({
             activeKey={activeHouseSubTab}
             surfaceColor="#FFFFFF"
             nudgeLabel="962 & Archive sections"
+            alwaysScrollable
             className="w-full lg:w-auto lg:max-w-full"
           >
             <AccessibleTabList

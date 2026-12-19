@@ -9,6 +9,10 @@ interface InlineThenNowCompareProps {
   onOpenFullCompare?: (pairId: string) => void;
 }
 
+function formatCompactEraBadge(label: string): string {
+  return label.replace(/\s*\([^)]*\)\s*$/, '').trim() || label.trim();
+}
+
 /**
  * Lightweight, touch-friendly finger-swipe Then & Now comparison card embedded
  * directly inside StoryReaderModal whenever a story has verified paired plates.
@@ -113,12 +117,23 @@ export function InlineThenNowCompare({ pairId, onOpenFullCompare }: InlineThenNo
         </div>
 
         {/* Corner Era Badges */}
-        <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/75 text-white text-xs font-semibold backdrop-blur-xs pointer-events-none">
-          {pair.beforeLabel}
-        </span>
-        <span className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/92 text-ink-primary text-xs font-semibold shadow-card pointer-events-none">
-          {pair.afterLabel}
-        </span>
+        <div
+          data-testid="inline-compare-badge-row"
+          className="absolute inset-x-2.5 top-2.5 flex items-start justify-between gap-2 pointer-events-none"
+        >
+          <span
+            data-testid="inline-compare-before-badge"
+            className="min-w-0 max-w-[45%] truncate px-2.5 py-1 rounded-full bg-black/75 text-white text-xs font-semibold backdrop-blur-xs"
+          >
+            {formatCompactEraBadge(pair.beforeLabel)}
+          </span>
+          <span
+            data-testid="inline-compare-after-badge"
+            className="min-w-0 max-w-[45%] truncate px-2.5 py-1 rounded-full bg-white/92 text-ink-primary text-xs font-semibold shadow-card"
+          >
+            {formatCompactEraBadge(pair.afterLabel)}
+          </span>
+        </div>
 
         {/* Accessible Full-Frame Range Input for Touch & Keyboard Dragging */}
         <input

@@ -33,18 +33,19 @@ import {
   WALKING_ADVENTURES_INDEX,
   type WalkingAdventureId,
 } from '../data/localStoriesIndex';
-import type { ImageVariant, VideoLink } from '../data/types';
+import type { VideoLink } from '../data/types';
 import { WALKTHROUGH_SUMMARIES, type WalkthroughSummary } from '../data/walkthroughsIndex';
 import { useActionMenu } from '../hooks/useActionMenu';
 import { getExploreMediaEntry } from '../utils/exploreMedia';
 import type { TabId } from '../utils/hashState';
-import { shouldUseArchivalMatte } from '../utils/mediaFraming';
+import { shouldUseExploreCardMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import type { OfflineTrailStatus } from '../utils/offlineTrailStatus';
 import { getRotatingChevronClass } from '../utils/overlayPrimitives';
 import { buildMultiStopWalkingDirectionsUrl } from '../utils/walkingDirectionsUrl';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { EmptyFilterState } from './EmptyFilterState';
+import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 
@@ -205,21 +206,6 @@ const PROXIMITY_FILTERS: { id: ProximityFilter; label: string }[] = [
 const ADVENTURE_BY_ID = new Map(
   WALKING_ADVENTURES_INDEX.map((adventure) => [adventure.id, adventure])
 );
-
-function shouldUseExploreCardMatte(
-  variant?: Pick<ImageVariant, 'profile'> & Partial<Pick<ImageVariant, 'width' | 'height'>>,
-  frameAspectRatio = 4 / 3
-): boolean {
-  if (!variant) return false;
-  return shouldUseArchivalMatte(
-    {
-      profile: variant.profile,
-      width: variant.width ?? 0,
-      height: variant.height ?? 0,
-    },
-    frameAspectRatio
-  );
-}
 
 function matchesSummaryText(text: string, normalizedQuery: string): boolean {
   const tokens = normalizedQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -710,62 +696,76 @@ export default function ExploreBelowFold({
         </div>
 
         {/* Local Theme Pills for Quick Scanning */}
-        {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-        <div
-          className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
-          role="group"
-          aria-label="Filter stories by local theme"
+        <HorizontalScrollStrip
+          activeKey={themeFilter}
+          surfaceColor="#F7F4EE"
+          mobileControls="fade-only"
+          nudgeLabel="story theme filters"
         >
-          {STORY_THEMES.map((theme) => {
-            const active = themeFilter === theme.id;
-            return (
-              <button
-                key={theme.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setThemeFilter(theme.id)}
-                className={`shrink-0 px-3.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
-                  active
-                    ? 'bg-potteries-brick text-white border-potteries-brick'
-                    : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                }`}
-              >
-                {theme.label}
-              </button>
-            );
-          })}
-        </div>
+          {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+          <div
+            className="flex flex-nowrap sm:flex-wrap gap-1.5 pb-0.5 w-max sm:w-auto"
+            role="group"
+            aria-label="Filter stories by local theme"
+          >
+            {STORY_THEMES.map((theme) => {
+              const active = themeFilter === theme.id;
+              return (
+                <button
+                  key={theme.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setThemeFilter(theme.id)}
+                  className={`shrink-0 px-3.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                    active
+                      ? 'bg-potteries-brick text-white border-potteries-brick'
+                      : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                  }`}
+                >
+                  {theme.label}
+                </button>
+              );
+            })}
+          </div>
+        </HorizontalScrollStrip>
 
         {/* Walking Time & Search Bar (always visible on sm+, expandable via Filter button on mobile) */}
         <div
           id="explore-mobile-filters"
           className={`${showMobileSearchAndProximity ? 'flex' : 'hidden sm:flex'} flex-col gap-2.5`}
         >
-          {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-          <div
-            className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5 shrink-0"
-            role="group"
-            aria-label="Filter stories by walking time"
+          <HorizontalScrollStrip
+            activeKey={proximityFilter}
+            surfaceColor="#F7F4EE"
+            mobileControls="fade-only"
+            nudgeLabel="walking time filters"
           >
-            {PROXIMITY_FILTERS.map((filter) => {
-              const active = proximityFilter === filter.id;
-              return (
-                <button
-                  key={filter.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setProximityFilter(filter.id)}
-                  className={`shrink-0 px-3.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
-                    active
-                      ? 'bg-ink-primary text-white border-ink-primary'
-                      : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                  }`}
-                >
-                  {filter.label}
-                </button>
-              );
-            })}
-          </div>
+            {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+            <div
+              className="flex flex-nowrap sm:flex-wrap gap-1.5 pb-0.5 shrink-0 w-max sm:w-auto"
+              role="group"
+              aria-label="Filter stories by walking time"
+            >
+              {PROXIMITY_FILTERS.map((filter) => {
+                const active = proximityFilter === filter.id;
+                return (
+                  <button
+                    key={filter.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setProximityFilter(filter.id)}
+                    className={`shrink-0 px-3.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                      active
+                        ? 'bg-ink-primary text-white border-ink-primary'
+                        : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                    }`}
+                  >
+                    {filter.label}
+                  </button>
+                );
+              })}
+            </div>
+          </HorizontalScrollStrip>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <SearchInput

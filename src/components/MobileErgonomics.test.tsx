@@ -767,4 +767,53 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     const printComparablesCard = printComparablesHeading.closest('div') as HTMLElement;
     expect(within(printComparablesCard).getAllByRole('link').length).toBeGreaterThanOrEqual(10);
   });
+
+  it('Wave 80: wraps Stories theme and walking-time filter strips in HorizontalScrollStrip with #F7F4EE edge fades while preserving sm:overflow-visible', async () => {
+    render(
+      <ExploreTab
+        onSelectTab={vi.fn()}
+        onStartGuidedWalk={vi.fn()}
+        onJumpToMapLandmark={vi.fn()}
+        onWalkTrailOnMap={vi.fn()}
+        onOpenStory={vi.fn()}
+      />
+    );
+
+    const themeGroup = await screen.findByRole('group', {
+      name: 'Filter stories by local theme',
+    });
+    const themeScroller = themeGroup.parentElement as HTMLDivElement;
+    expect(themeScroller.className).toContain('overflow-x-auto');
+    expect(themeScroller.className).toContain('sm:overflow-visible');
+
+    Object.defineProperty(themeScroller, 'scrollWidth', { configurable: true, value: 760 });
+    Object.defineProperty(themeScroller, 'clientWidth', { configurable: true, value: 360 });
+    Object.defineProperty(themeScroller, 'scrollLeft', {
+      configurable: true,
+      writable: true,
+      value: 0,
+    });
+    fireEvent.scroll(themeScroller);
+
+    // Fade-only mobile mode: no flanking chevron buttons, soft #F7F4EE right-edge fade overlay
+    const themeWrapper = themeScroller.parentElement as HTMLDivElement;
+    expect(screen.queryByTestId('scroll-cue-right')).toBeNull();
+    const fadeOverlays = [...themeWrapper.querySelectorAll<HTMLDivElement>('[aria-hidden="true"]')];
+    expect(fadeOverlays).toHaveLength(1);
+    expect(fadeOverlays[0].className).toContain('sm:hidden');
+    expect(fadeOverlays[0].style.background).toContain('linear-gradient');
+
+    // Scrolling right reveals both left and right edge fades
+    themeScroller.scrollLeft = 80;
+    fireEvent.scroll(themeScroller);
+    expect(themeWrapper.querySelectorAll('[aria-hidden="true"]')).toHaveLength(2);
+
+    // Walking-time filter strip is also wrapped in HorizontalScrollStrip
+    const walkingGroup = screen.getByRole('group', {
+      name: 'Filter stories by walking time',
+    });
+    const walkingScroller = walkingGroup.parentElement as HTMLDivElement;
+    expect(walkingScroller.className).toContain('overflow-x-auto');
+    expect(walkingScroller.className).toContain('sm:overflow-visible');
+  });
 });

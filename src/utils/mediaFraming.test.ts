@@ -1,6 +1,10 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { getVariantAspectRatio, shouldUseArchivalMatte } from './mediaFraming';
+import {
+  getVariantAspectRatio,
+  shouldUseArchivalMatte,
+  shouldUseExploreCardMatte,
+} from './mediaFraming';
 
 describe('mediaFraming — aspect-aware archival matte framing', () => {
   it('returns contain/matte for document-lossless plates regardless of aspect ratio', () => {
@@ -62,5 +66,25 @@ describe('mediaFraming — aspect-aware archival matte framing', () => {
     expect(getVariantAspectRatio({ width: 0, height: 400, profile: 'photo' })).toBeNull();
     expect(shouldUseArchivalMatte(undefined, 4 / 3)).toBe(false);
     expect(shouldUseArchivalMatte({ width: 800, height: 600, profile: 'photo' }, 0)).toBe(false);
+  });
+
+  it('shouldUseExploreCardMatte keeps photos from 1.0:1 up to 2.0:1 full-bleed while matting document-lossless scans and extreme ratios', () => {
+    // Near-square (1.068:1 Adderley Green Colliery) and standard wide landscape (16:9 and 1.90:1 Bucknall Station) stay full-bleed
+    expect(shouldUseExploreCardMatte({ width: 502, height: 470, profile: 'photo' })).toBe(false);
+    expect(shouldUseExploreCardMatte({ width: 2800, height: 1575, profile: 'photo' })).toBe(false);
+    expect(shouldUseExploreCardMatte({ width: 640, height: 337, profile: 'photo' })).toBe(false);
+    expect(shouldUseExploreCardMatte({ width: 2000, height: 1000, profile: 'photo' })).toBe(false);
+
+    // Document scans, extreme panoramas (>2.0:1), and tall portraits (<1.0:1) remain matted
+    expect(
+      shouldUseExploreCardMatte({ width: 1200, height: 900, profile: 'document-lossless' })
+    ).toBe(true);
+    expect(shouldUseExploreCardMatte({ width: 2050, height: 1000, profile: 'photo' })).toBe(true);
+    expect(shouldUseExploreCardMatte({ width: 852, height: 330, profile: 'photo' })).toBe(true);
+    expect(shouldUseExploreCardMatte({ width: 600, height: 900, profile: 'photo' })).toBe(true);
+
+    // Missing or invalid dimensions default safely to cover
+    expect(shouldUseExploreCardMatte(undefined)).toBe(false);
+    expect(shouldUseExploreCardMatte({ width: 0, height: 400, profile: 'photo' })).toBe(false);
   });
 });

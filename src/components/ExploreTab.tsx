@@ -552,26 +552,28 @@ export default function ExploreTab({
             />
           </div>
 
-          <div className="relative z-10 px-4 py-3.5 sm:p-8 lg:p-10 max-w-2xl space-y-2 sm:space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/15 text-white text-xs font-semibold backdrop-blur-sm border border-white/20">
-                <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
-                <span>{LOCAL_STORY_SUMMARIES.length} real stories on foot</span>
-              </span>
-              <span className="hidden sm:inline-flex px-3 py-1 rounded-full bg-potteries-brick text-white text-xs font-semibold shadow-card">
-                {featuredStory.walk.shortLabel}
-              </span>
+          <div className="relative z-10 px-4 py-3.5 sm:p-8 lg:p-10 space-y-2 sm:space-y-4">
+            <div className="max-w-2xl space-y-2 sm:space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/15 text-white text-xs font-semibold backdrop-blur-sm border border-white/20">
+                  <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
+                  <span>{LOCAL_STORY_SUMMARIES.length} real stories on foot</span>
+                </span>
+                <span className="hidden sm:inline-flex px-3 py-1 rounded-full bg-potteries-brick text-white text-xs font-semibold shadow-card">
+                  {featuredStory.walk.shortLabel}
+                </span>
+              </div>
+
+              <h2 className="text-xl sm:text-4xl lg:text-[2.75rem] font-semibold text-white leading-[1.15] tracking-tight">
+                Walks Through Time in Bucknall &amp; Hanley
+              </h2>
+
+              <p className="hidden sm:block text-base text-surface-muted leading-relaxed max-w-xl">
+                Steam trains behind the gardens, a canal bridge that lifts into the air, medieval
+                monks, glowing steel furnaces, and wartime secrets—all real stories within walking
+                distance.
+              </p>
             </div>
-
-            <h2 className="text-xl sm:text-4xl lg:text-[2.75rem] font-semibold text-white leading-[1.15] tracking-tight">
-              Walks Through Time in Bucknall &amp; Hanley
-            </h2>
-
-            <p className="hidden sm:block text-base text-surface-muted leading-relaxed max-w-xl">
-              Steam trains behind the gardens, a canal bridge that lifts into the air, medieval
-              monks, glowing steel furnaces, and wartime secrets—all real stories within walking
-              distance.
-            </p>
 
             <div className="flex flex-row flex-wrap gap-2 pt-0.5 sm:pt-1">
               <button

@@ -294,14 +294,14 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
     expect(coverCardImg?.className).toContain('object-cover');
     expect(coverCardImg?.className).not.toContain('object-contain');
 
-    // 1962 Bucknall & Northwood station panoramic photo (640x337) renders uncropped on archival matte in its story card
+    // Wave 80: 1962 Bucknall & Northwood station photo (640x337, 1.90:1 <= 2.0:1) renders full-bleed object-cover in its Explore story card
     const stationImg = container.querySelector(
       '[data-explore-media-mode] img[src*="commons_1962_bucknall_northwood_station"]'
     );
     expect(stationImg).toBeTruthy();
-    expect(stationImg?.className).toContain('object-contain');
+    expect(stationImg?.className).toContain('object-cover');
     expect(
       stationImg?.closest('[data-explore-media-mode]')?.getAttribute('data-explore-media-mode')
-    ).toBe('matte');
+    ).toBe('cover');
   });
 });

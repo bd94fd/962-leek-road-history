@@ -439,13 +439,13 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
   });
 
   it('syncs --sticky-nav-height via ResizeObserver and cleans up on unmount', () => {
-    let resizeCallback: ResizeObserverCallback | null = null;
+    const callbacks: ResizeObserverCallback[] = [];
     const disconnectMock = vi.fn();
     const observeMock = vi.fn();
 
     class MockResizeObserver {
       constructor(cb: ResizeObserverCallback) {
-        resizeCallback = cb;
+        callbacks.push(cb);
       }
       observe = observeMock;
       unobserve = vi.fn();
@@ -467,7 +467,8 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
 
     try {
       const { unmount } = render(<App />);
-      expect(observeMock).toHaveBeenCalledTimes(2);
+      expect(callbacks.length).toBeGreaterThanOrEqual(2);
+      expect(observeMock.mock.calls.length).toBeGreaterThanOrEqual(2);
       expect(document.documentElement.style.getPropertyValue('--sticky-nav-height')).toBe('64px');
       expect(document.documentElement.style.getPropertyValue('--mobile-bottom-nav-height')).toBe(
         '64px'
@@ -485,14 +486,18 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
         toJSON: () => ({}),
       });
       act(() => {
-        resizeCallback?.([], {} as ResizeObserver);
+        for (const cb of callbacks) {
+          cb([], {} as ResizeObserver);
+        }
       });
+      expect(document.documentElement.style.getPropertyValue('--sticky-nav-height')).toBe('78px');
       expect(document.documentElement.style.getPropertyValue('--mobile-bottom-nav-height')).toBe(
         '78px'
       );
 
+      const observerCount = callbacks.length;
       unmount();
-      expect(disconnectMock).toHaveBeenCalledTimes(2);
+      expect(disconnectMock).toHaveBeenCalledTimes(observerCount);
       expect(document.documentElement.style.getPropertyValue('--sticky-nav-height')).toBe('');
       expect(document.documentElement.style.getPropertyValue('--mobile-bottom-nav-height')).toBe(
         ''

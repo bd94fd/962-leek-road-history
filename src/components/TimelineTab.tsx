@@ -32,6 +32,7 @@ import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import { buildArchivePermalink, copyTextToClipboard } from '../utils/citationFormat';
+import { getExploreMediaEntry } from '../utils/exploreMedia';
 import { buildHashState, type MapUrlParams } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
@@ -58,6 +59,8 @@ interface StoryChapterMeta {
   era: Exclude<TimelineEraFilter, 'All'>;
   dateSpan: string;
   summary: string;
+  coverFile: string;
+  coverSource: string;
   storyIds: readonly string[];
 }
 
@@ -67,6 +70,8 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
     dateSpan: '1837–1900',
     summary:
       'Trent Terrace is built along Leek Road, steam trains arrive on the Bucknall branch, and Finney Gardens & Bucknall Hospital open.',
+    coverFile: 'commons_1962_bucknall_northwood_station.jpg',
+    coverSource: 'Wikimedia Commons / Geograph',
     storyIds: [
       'steam-trains-down-the-road',
       'coal-miners-under-bucknall',
@@ -80,6 +85,8 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
     dateSpan: '1714–1836',
     summary:
       'The Caldon Canal, Ivy House Lift Bridge, turnpike road, and water-powered flint mills reshape the Trent valley.',
+    coverFile: 'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg',
+    coverSource: 'Wikimedia Commons / Geograph',
     storyIds: [
       'narrowboats-caldon-canal',
       'canal-milemarker-winding-hole',
@@ -92,6 +99,8 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
     dateSpan: '1901–1918',
     summary:
       'Early motor buses along Leek Road, bustling Bucknall streets, and the secret WWI chemical depot nearby.',
+    coverFile: 'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
+    coverSource: 'Wikimedia Commons / Geograph',
     storyIds: [
       'secret-wwi-gas-depot',
       'turnpike-road-and-buses',
@@ -103,6 +112,8 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
     dateSpan: '1919–1945',
     summary:
       'Interwar aerial photographs of Trent Terrace, the May 1942 air raid on Bucknall, and wartime life on the corridor.',
+    coverFile: 'pasttrack_1942_bomb_damage_heath_house_lane.png',
+    coverSource: 'Staffordshire Past Track',
     storyIds: ['when-bombs-fell-1942', 'bucknall-hospital-and-ash-hall'],
   },
   {
@@ -110,6 +121,8 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
     dateSpan: '1946–1979',
     summary:
       'Alderman Timmis receives the 1946 O.B.E., Trent Terrace is renumbered to 962 Leek Road in the early 1950s, and local steam closes.',
+    coverFile: 'commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg',
+    coverSource: 'Wikimedia Commons / Geograph',
     storyIds: ['steam-trains-down-the-road', 'glowing-steel-ivy-house-foundry'],
   },
   {
@@ -117,6 +130,8 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
     dateSpan: '1980–2026',
     summary:
       'Statutory canal and abbey listings, modern heritage walking routes, and today’s Leek Road corridor.',
+    coverFile: 'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
+    coverSource: 'Wikimedia Commons / Geograph',
     storyIds: ['statutory-heritage-caldon-and-abbey', 'young-river-trent'],
   },
   {
@@ -124,6 +139,8 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
     dateSpan: '1066–1485',
     summary:
       'Domesday Book Bucknall, Cistercian monks at Hulton Abbey, and early coal pits along the valley.',
+    coverFile: 'commons_2017_hulton_abbey_5487625.jpg',
+    coverSource: 'Wikimedia Commons / Geograph',
     storyIds: ['monks-of-hulton-abbey', 'statutory-heritage-caldon-and-abbey'],
   },
   {
@@ -131,6 +148,8 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
     dateSpan: '1485–1714',
     summary:
       'The Dissolution of Hulton Abbey, early Staffordshire estates, and village life before the canal age.',
+    coverFile: 'commons_2020_st_mary_church_bucknall_6493201.jpg',
+    coverSource: 'Wikimedia Commons / Geograph',
     storyIds: ['monks-of-hulton-abbey', 'village-school-and-st-marys'],
   },
   {
@@ -138,6 +157,8 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
     dateSpan: '318 Ma–1065',
     summary:
       'Carboniferous coal seams beneath Leek Road, River Trent gravels, Bronze Age & Roman Stoke, and Anglo-Saxon Bucknall.',
+    coverFile: 'commons_2009_river_trent_bucknall_park_1501636.jpg',
+    coverSource: 'Wikimedia Commons / Geograph',
     storyIds: ['young-river-trent', 'coal-miners-under-bucknall'],
   },
 ];
@@ -1152,9 +1173,16 @@ export default function TimelineTab({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {STORY_CHAPTERS.map((chapter) => {
               const count = eraCounts.get(chapter.era) ?? 0;
-              const chapterPlate =
+              const curatedCover =
+                TIMELINE_SPATIAL_PLATES_BY_FILE.get(chapter.coverFile) ??
+                getExploreMediaEntry(chapter.coverFile);
+              const fallbackPlate =
                 ERA_PLATE_ITEMS_BY_ERA[chapter.era]?.[0] ??
                 TIMELINE_SPATIAL_PLATES_BY_FILE.get(TIMELINE_SPATIAL_LAYERS[chapter.era].mapFile);
+              const chapterPlate = curatedCover ?? fallbackPlate;
+              const chapterPlateSource =
+                (curatedCover && 'source' in curatedCover ? curatedCover.source : undefined) ??
+                (curatedCover ? chapter.coverSource : fallbackPlate?.source);
               const useMatte = chapterPlate
                 ? shouldUseArchivalMatte(chapterPlate.variant, 16 / 10)
                 : false;
@@ -1221,9 +1249,9 @@ export default function TimelineTab({
                       </button>
                     </h3>
                     <p className="text-sm text-ink-secondary leading-relaxed">{chapter.summary}</p>
-                    {chapterPlate?.source && (
+                    {chapterPlateSource && (
                       <p className="text-xs text-ink-secondary/90 mt-auto pt-1 truncate">
-                        Photo: {chapterPlate.source}
+                        Photo: {chapterPlateSource}
                       </p>
                     )}
                   </div>
