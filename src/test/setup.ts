@@ -1,4 +1,4 @@
-import { afterEach } from 'vitest';
+import { afterEach, vi } from 'vitest';
 
 if (typeof document !== 'undefined') {
   const { cleanup, configure } = await import('@testing-library/react');
@@ -35,6 +35,10 @@ if (typeof originalFetch === 'function') {
 }
 
 afterEach(() => {
+  vi.unstubAllGlobals();
+  if (typeof window !== 'undefined' && typeof window.history?.replaceState === 'function') {
+    window.history.replaceState(null, '', '/');
+  }
   if (typeof localStorage !== 'undefined' && typeof localStorage.clear === 'function') {
     localStorage.clear();
   }

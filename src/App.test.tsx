@@ -3,6 +3,14 @@ import { resolve } from 'node:path';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('leaflet', async () => {
+  const { createLeafletMockState, createLeafletModuleMock } = await import(
+    './components/HistoricMapTab.testUtils'
+  );
+  return createLeafletModuleMock(createLeafletMockState());
+});
+
 import App from './App';
 import LightboxModal from './components/LightboxModal';
 import { ARCHIVAL_DATASET, deriveBayNumberingBridge } from './data/deriveHistory';
@@ -198,7 +206,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(screen.getByRole('tabpanel')).toBeTruthy();
   });
 
-  it('switches across all 5 Our House sub-tabs starting at /#tab=overview and renders verified residents', async () => {
+  it('switches across all 6 Our House sub-tabs starting at /#tab=overview and renders verified residents', async () => {
     window.history.replaceState(null, '', '/#tab=overview');
     const user = userEvent.setup();
     render(<App />);

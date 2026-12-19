@@ -468,7 +468,9 @@ describe('Wave 8 UI components', () => {
     ).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /Filters & sort/i }));
     await user.click(screen.getByRole('button', { name: /1950s-1960s/i }));
-    expect(screen.getByText(/\d+ of 1271 pictures/i)).toBeTruthy();
+    expect(
+      screen.getByText(new RegExp(`\\d+ of ${GALLERY_ITEMS.length} pictures`, 'i'))
+    ).toBeTruthy();
 
     await user.click(screen.getByRole('button', { name: /All eras/i }));
     await user.click(screen.getByRole('button', { name: /Georeferenced only/i }));

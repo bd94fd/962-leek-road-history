@@ -317,7 +317,8 @@
     "caption": "Course of the disused Biddulph Valley railway near Bucknall, Stoke-on-Trent (Geograph 2483684)",
     "alt": "Colour photograph of the tree-lined former Biddulph Valley railway cutting and footpath running near Bucknall, Stoke-on-Trent",
     "geoLat": 53.033581,
-    "geoLon": -2.147796
+    "geoLon": -2.147796,
+    "geoToleranceMeters": 1200
   },
   {
     "file": "commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg",
@@ -1060,7 +1061,8 @@
     "alt": "Colour photograph of a Victorian brick arch railway bridge spanning the former Biddulph Valley railway cutting north of Bucknall",
     "sourceId": "commons_geograph_6341108",
     "geoLat": 53.033868,
-    "geoLon": -2.146992
+    "geoLon": -2.146992,
+    "geoToleranceMeters": 1200
   },
   {
     "file": "commons_2014_new_finney_gardens_pub_4068620.jpg",

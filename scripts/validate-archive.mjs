@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { wgs84ToOsgb36EastNorth } from '../src/utils/osgb.ts';
 import { checkStorytellingIndexParity, loadTsModule } from './generate-storytelling-indexes.mjs';
+import { validateComparisonPairsGeoProximity } from './lib/comparison-geo.mjs';
 import { hydrateImageVariantsMap } from './lib/image-variant-hydration.mjs';
 import { loadMediaCatalog, MEDIA_CATALOGS, resolveCatalogPath } from './lib/media-catalogs.mjs';
 import {
@@ -2918,36 +2919,12 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       }
     }
     const landmarkById = new Map(mapDataMod.MAP_LANDMARKS.map((lm) => [lm.id, lm]));
-    const haversineM = (lat1, lon1, lat2, lon2) => {
-      const toRad = (deg) => (deg * Math.PI) / 180;
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
-      const a =
-        Math.sin(dLat / 2) ** 2 +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-      return 6_371_000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    };
-    const comparisonPairsSrc = fs.readFileSync(
-      path.join(ROOT, 'src', 'data', 'comparisonPairs.ts'),
-      'utf8'
-    );
-    const pairBlockRe =
-      /id:\s*'([^']+)'[\s\S]*?beforeFile:\s*'([^']+)'[\s\S]*?afterFile:\s*'([^']+)'[\s\S]*?landmarkId:\s*'([^']+)'/g;
-    for (const m of comparisonPairsSrc.matchAll(pairBlockRe)) {
-      const [, pairId, beforeFile, afterFile, landmarkId] = m;
-      const lm = landmarkById.get(landmarkId);
-      if (!lm) continue;
-      for (const file of [beforeFile, afterFile]) {
-        const geo = geoByFile.get(file);
-        if (!geo) continue;
-        const dist = haversineM(lm.lat, lm.lon, geo.lat, geo.lon);
-        const maxM = Math.max(geo.toleranceMeters, 1000);
-        if (dist > maxM) {
-          addError(
-            `src/data/comparisonPairs.ts (${pairId}): image "${file}" geoLat/geoLon (${geo.lat}, ${geo.lon}) is ${Math.round(dist)} m from landmark "${landmarkId}" (${lm.lat}, ${lm.lon}) (> ${maxM} m)`
-          );
-        }
-      }
+    for (const geoErr of validateComparisonPairsGeoProximity(
+      comparisonPairsMod.COMPARISON_PAIRS,
+      landmarkById,
+      geoByFile
+    )) {
+      addError(geoErr);
     }
   }
 

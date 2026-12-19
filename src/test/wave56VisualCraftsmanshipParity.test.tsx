@@ -216,21 +216,24 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
     }
 
     vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
+    try {
+      render(<TimelineTab selectedEra="Victorian" onJumpToMap={vi.fn()} onSelectImage={vi.fn()} />);
 
-    render(<TimelineTab selectedEra="Victorian" onJumpToMap={vi.fn()} onSelectImage={vi.fn()} />);
+      // Initially visible until observer confirms inline Era Map card is intersecting
+      expect(screen.getByTestId('timeline-mobile-map-launcher-bar')).toBeTruthy();
 
-    // Initially visible until observer confirms inline Era Map card is intersecting
-    expect(screen.getByTestId('timeline-mobile-map-launcher-bar')).toBeTruthy();
+      act(() => {
+        observerCallback?.([{ isIntersecting: true }]);
+      });
+      expect(screen.queryByTestId('timeline-mobile-map-launcher-bar')).toBeNull();
 
-    act(() => {
-      observerCallback?.([{ isIntersecting: true }]);
-    });
-    expect(screen.queryByTestId('timeline-mobile-map-launcher-bar')).toBeNull();
-
-    act(() => {
-      observerCallback?.([{ isIntersecting: false }]);
-    });
-    expect(screen.getByTestId('timeline-mobile-map-launcher-bar')).toBeTruthy();
+      act(() => {
+        observerCallback?.([{ isIntersecting: false }]);
+      });
+      expect(screen.getByTestId('timeline-mobile-map-launcher-bar')).toBeTruthy();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('#5 GalleryView renders compact Map + tabular count badge preserving full aria-label', async () => {

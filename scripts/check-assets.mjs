@@ -117,6 +117,243 @@ const STANDARD_CATALOG_PARITY_FIELDS = [
  * }} options
  * @returns {number}
  */
+export const DOC_VERIFIED_IMAGE_COUNT_RE =
+  /\b(\d[\d,]*)(?:\s+verified\s+(?:local\s+)?(?:images|historic\s+photographs)|-(?:image\s+archival\s+gallery|Image\s+Pictures\s+Gallery|Image\s+Gallery))/gi;
+
+export const RETIRED_640W_FILE_RE = /(?:-640w|\.640w\.)/i;
+
+export function validateDocImageCountMentions(docContent, docLabel, liveImageCount, addError) {
+  let matchCount = 0;
+  for (const m of docContent.matchAll(DOC_VERIFIED_IMAGE_COUNT_RE)) {
+    matchCount += 1;
+    const mentioned = Number(m[1].replace(/,/g, ''));
+    if (mentioned !== liveImageCount) {
+      addError(`${docLabel}: stale verified image count "${m[0]}" (expected ${liveImageCount})`);
+    }
+  }
+  return matchCount;
+}
+
+export function validateImageVariantDerivatives({
+  file,
+  variant,
+  optimizedDiskFiles,
+  referencedOptimizedFiles,
+  addError,
+}) {
+  const checkDerivativePath = (obj, fieldPath, propName, required, expectedExt) => {
+    const value = obj?.[propName];
+    if (value === undefined) {
+      if (required) {
+        addError(`src/data/imageVariants.json["${file}"].${fieldPath}: missing required path`);
+      }
+      return false;
+    }
+    if (
+      typeof value !== 'string' ||
+      !value.startsWith('/images/optimized/') ||
+      !value.endsWith(expectedExt)
+    ) {
+      addError(
+        `src/data/imageVariants.json["${file}"].${fieldPath}: invalid optimized ${expectedExt} path "${value}"`
+      );
+      return false;
+    }
+    const basename = value.slice('/images/optimized/'.length);
+    if (!basename || basename.includes('/')) {
+      addError(`src/data/imageVariants.json["${file}"].${fieldPath}: invalid filename "${value}"`);
+      return false;
+    }
+    if (RETIRED_640W_FILE_RE.test(basename)) {
+      addError(
+        `src/data/imageVariants.json["${file}"].${fieldPath}: retired 640w derivative "${basename}" is disallowed`
+      );
+    }
+    referencedOptimizedFiles.add(basename);
+    if (!optimizedDiskFiles.has(basename)) {
+      addError(
+        `src/data/imageVariants.json["${file}"].${fieldPath}: missing file public/images/optimized/${basename}`
+      );
+    }
+    return true;
+  };
+
+  if (variant?.w640 !== undefined) {
+    addError(
+      `src/data/imageVariants.json["${file}"].w640: retired 640w derivative key is disallowed`
+    );
+  }
+
+  checkDerivativePath(variant, 'full', 'full', true, '.webp');
+  checkDerivativePath(variant, 'thumbNative', 'thumbNative', false, '.webp');
+  checkDerivativePath(variant, 'w480', 'w480', false, '.webp');
+  checkDerivativePath(variant, 'w800', 'w800', false, '.webp');
+  checkDerivativePath(variant, 'w1200', 'w1200', false, '.webp');
+  checkDerivativePath(variant, 'w1600', 'w1600', false, '.webp');
+
+  if (!variant?.avif || typeof variant.avif !== 'object' || Array.isArray(variant.avif)) {
+    addError(`src/data/imageVariants.json["${file}"].avif: missing required non-empty avif object`);
+    return;
+  }
+
+  if (variant.avif.w640 !== undefined) {
+    addError(
+      `src/data/imageVariants.json["${file}"].avif.w640: retired 640w AVIF derivative key is disallowed`
+    );
+  }
+
+  const avifKeys = Object.keys(variant.avif).filter((k) => k !== 'w640');
+  if (avifKeys.length === 0) {
+    addError(`src/data/imageVariants.json["${file}"].avif: must contain at least one AVIF variant`);
+  }
+
+  const isPhoto = variant.profile === 'photo';
+  checkDerivativePath(variant.avif, 'avif.full', 'full', isPhoto, '.avif');
+  const hasThumbNative = checkDerivativePath(
+    variant.avif,
+    'avif.thumbNative',
+    'thumbNative',
+    false,
+    '.avif'
+  );
+  const hasW480 = checkDerivativePath(variant.avif, 'avif.w480', 'w480', false, '.avif');
+  const hasW800 = checkDerivativePath(variant.avif, 'avif.w800', 'w800', false, '.avif');
+  const hasW1200 = checkDerivativePath(variant.avif, 'avif.w1200', 'w1200', false, '.avif');
+  const hasW1600 = checkDerivativePath(variant.avif, 'avif.w1600', 'w1600', false, '.avif');
+
+  if (variant.profile === 'document-lossless') {
+    const hasAnyThumb = hasThumbNative || hasW480 || hasW800 || hasW1200 || hasW1600;
+    if (!hasAnyThumb) {
+      addError(
+        `src/data/imageVariants.json["${file}"].avif: document-lossless entry must include at least one AVIF thumbnail`
+      );
+    }
+  }
+}
+
+export function validateAudioManifest({
+  audioManifestPath,
+  publicAudioDir,
+  expectedTrackKeys = null,
+  addError,
+}) {
+  if (!fs.existsSync(audioManifestPath)) {
+    addError('Missing required src/data/audioManifest.json');
+    return;
+  }
+
+  let audioManifest;
+  try {
+    audioManifest = JSON.parse(fs.readFileSync(audioManifestPath, 'utf8'));
+  } catch (err) {
+    addError(`Failed to parse src/data/audioManifest.json: ${err.message}`);
+    return;
+  }
+
+  if (!audioManifest || typeof audioManifest !== 'object' || Array.isArray(audioManifest)) {
+    addError('src/data/audioManifest.json: root payload must be a JSON object');
+    return;
+  }
+
+  const tracks = audioManifest.tracks;
+  if (!tracks || typeof tracks !== 'object' || Array.isArray(tracks)) {
+    addError('src/data/audioManifest.json: missing required "tracks" object');
+    return;
+  }
+
+  const referencedAudioFiles = new Set();
+  const trackKeys = Object.keys(tracks);
+
+  if (expectedTrackKeys instanceof Set) {
+    for (const expectedKey of expectedTrackKeys) {
+      if (!Object.hasOwn(tracks, expectedKey)) {
+        addError(`src/data/audioManifest.json: missing expected track key "${expectedKey}"`);
+      }
+    }
+    for (const actualKey of trackKeys) {
+      if (!expectedTrackKeys.has(actualKey)) {
+        addError(`src/data/audioManifest.json: unexpected track key "${actualKey}"`);
+      }
+    }
+  }
+
+  for (const [trackId, voices] of Object.entries(tracks)) {
+    for (const voiceKey of ['male', 'female']) {
+      const track = voices?.[voiceKey];
+      if (!track || typeof track.src !== 'string' || !track.src.trim()) {
+        addError(`src/data/audioManifest.json (${trackId}.${voiceKey}): missing track src`);
+        continue;
+      }
+      if (!track.src.startsWith('/audio/')) {
+        addError(
+          `src/data/audioManifest.json (${trackId}.${voiceKey}): track src "${track.src}" must start with "/audio/"`
+        );
+        continue;
+      }
+      const relAudio = track.src.slice('/audio/'.length);
+      if (!relAudio || relAudio.includes('..') || !relAudio.endsWith('.mp3')) {
+        addError(
+          `src/data/audioManifest.json (${trackId}.${voiceKey}): invalid MP3 track src "${track.src}"`
+        );
+        continue;
+      }
+      referencedAudioFiles.add(relAudio);
+      const diskAudioPath = path.join(publicAudioDir, relAudio);
+      if (!fs.existsSync(diskAudioPath) || !fs.statSync(diskAudioPath).isFile()) {
+        addError(
+          `src/data/audioManifest.json (${trackId}.${voiceKey}): missing MP3 file on disk at public/audio/${relAudio}`
+        );
+      } else if (fs.statSync(diskAudioPath).size === 0) {
+        addError(
+          `src/data/audioManifest.json (${trackId}.${voiceKey}): empty (0-byte) MP3 file on disk at public/audio/${relAudio}`
+        );
+      }
+      if (
+        typeof track.durationSec !== 'number' ||
+        !Number.isFinite(track.durationSec) ||
+        track.durationSec <= 0
+      ) {
+        addError(
+          `src/data/audioManifest.json (${trackId}.${voiceKey}): durationSec must be a positive number`
+        );
+      }
+      if (Array.isArray(track.segments)) {
+        let prevEnd = -0.01;
+        for (let sIdx = 0; sIdx < track.segments.length; sIdx += 1) {
+          const seg = track.segments[sIdx];
+          if (
+            typeof seg?.startSec !== 'number' ||
+            typeof seg?.endSec !== 'number' ||
+            seg.startSec < prevEnd - 0.05 ||
+            seg.endSec <= seg.startSec ||
+            seg.endSec > track.durationSec + 0.1
+          ) {
+            addError(
+              `src/data/audioManifest.json (${trackId}.${voiceKey}.segments[${sIdx}]): non-monotonic or out-of-range timestamps (${seg?.startSec}..${seg?.endSec} vs duration ${track.durationSec})`
+            );
+          }
+          prevEnd = seg?.endSec ?? prevEnd;
+        }
+      }
+    }
+  }
+
+  for (const voiceDir of ['male', 'female']) {
+    const fullVoiceDir = path.join(publicAudioDir, voiceDir);
+    if (fs.existsSync(fullVoiceDir)) {
+      for (const f of fs.readdirSync(fullVoiceDir)) {
+        if (!f.endsWith('.mp3')) continue;
+        const rel = `${voiceDir}/${f}`;
+        if (!referencedAudioFiles.has(rel)) {
+          addError(
+            `public/audio/${rel}: orphaned MP3 file not referenced in src/data/audioManifest.json`
+          );
+        }
+      }
+    }
+  }
+}
+
 export function validateSourceCatalog({
   catalogPath,
   catalogRelPath,
@@ -751,62 +988,13 @@ async function runCheckAssets() {
         addError(`src/data/imageVariants.json["${file}"]: invalid profile "${variant.profile}"`);
       }
 
-      const checkDerivativePath = (obj, fieldPath, fieldName, required, expectedExt = '.webp') => {
-        const value = obj[fieldName];
-        if (value === undefined) {
-          if (required) {
-            addError(
-              `src/data/imageVariants.json["${file}"]: missing required "${fieldPath}" path`
-            );
-          }
-          return;
-        }
-        if (
-          typeof value !== 'string' ||
-          !value.startsWith('/images/optimized/') ||
-          !value.endsWith(expectedExt)
-        ) {
-          addError(
-            `src/data/imageVariants.json["${file}"].${fieldPath}: invalid optimized ${expectedExt} path "${value}"`
-          );
-          return;
-        }
-        const basename = value.slice('/images/optimized/'.length);
-        if (!basename || basename.includes('/')) {
-          addError(
-            `src/data/imageVariants.json["${file}"].${fieldPath}: invalid filename "${value}"`
-          );
-          return;
-        }
-        referencedOptimizedFiles.add(basename);
-        if (!optimizedDiskFiles.has(basename)) {
-          addError(
-            `src/data/imageVariants.json["${file}"].${fieldPath}: missing file public/images/optimized/${basename}`
-          );
-        }
-      };
-
-      checkDerivativePath(variant, 'full', 'full', true, '.webp');
-      checkDerivativePath(variant, 'thumbNative', 'thumbNative', false, '.webp');
-      checkDerivativePath(variant, 'w480', 'w480', false, '.webp');
-      checkDerivativePath(variant, 'w640', 'w640', false, '.webp');
-      checkDerivativePath(variant, 'w800', 'w800', false, '.webp');
-      checkDerivativePath(variant, 'w1200', 'w1200', false, '.webp');
-      checkDerivativePath(variant, 'w1600', 'w1600', false, '.webp');
-
-      if (variant.avif !== undefined) {
-        if (!variant.avif || typeof variant.avif !== 'object' || Array.isArray(variant.avif)) {
-          addError(`src/data/imageVariants.json["${file}"].avif: must be an object`);
-        } else {
-          checkDerivativePath(variant.avif, 'avif.full', 'full', false, '.avif');
-          checkDerivativePath(variant.avif, 'avif.thumbNative', 'thumbNative', false, '.avif');
-          checkDerivativePath(variant.avif, 'avif.w480', 'w480', false, '.avif');
-          checkDerivativePath(variant.avif, 'avif.w640', 'w640', false, '.avif');
-          checkDerivativePath(variant.avif, 'avif.w800', 'w800', false, '.avif');
-          checkDerivativePath(variant.avif, 'avif.w1200', 'w1200', false, '.avif');
-          checkDerivativePath(variant.avif, 'avif.w1600', 'w1600', false, '.avif');
-        }
-      }
+      validateImageVariantDerivatives({
+        file,
+        variant,
+        optimizedDiskFiles,
+        referencedOptimizedFiles,
+        addError,
+      });
     }
 
     for (const key of Object.keys(variantsMap)) {
@@ -818,6 +1006,11 @@ async function runCheckAssets() {
     }
 
     for (const optFile of optimizedDiskFiles) {
+      if (RETIRED_640W_FILE_RE.test(optFile)) {
+        addError(
+          `Retired 640w derivative public/images/optimized/${optFile} is disallowed (use 480/800/1200/1600)`
+        );
+      }
       if (!referencedOptimizedFiles.has(optFile)) {
         addError(
           `Orphaned derivative public/images/optimized/${optFile} is not referenced in src/data/imageVariants.json`
@@ -1317,14 +1510,7 @@ async function runCheckAssets() {
         );
       }
     }
-    for (const m of docContent.matchAll(
-      /\b(\d[\d,]*)\s+(?:verified\s+(?:local\s+)?(?:images|historic\s+photographs)|-image\s+archival\s+gallery|-Image\s+Pictures\s+Gallery)/gi
-    )) {
-      const mentioned = Number(m[1].replace(/,/g, ''));
-      if (mentioned !== liveImageCount) {
-        addError(`${docLabel}: stale verified image count "${m[0]}" (expected ${liveImageCount})`);
-      }
-    }
+    validateDocImageCountMentions(docContent, docLabel, liveImageCount, addError);
   }
 
   // 5a-ii. Reject any verified ../public/images/ embed inside the dossier unverified appendix
@@ -1345,72 +1531,34 @@ async function runCheckAssets() {
     }
   }
 
-  // 5a-iii. Validate src/data/audioManifest.json parity against public/audio/
+  // 5a-iii. Validate src/data/audioManifest.json parity against public/audio/, LOCAL_STORIES, and GUIDED_TOURS
   const AUDIO_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'audioManifest.json');
   const PUBLIC_AUDIO_DIR = path.join(ROOT, 'public', 'audio');
-  if (fs.existsSync(AUDIO_MANIFEST_PATH)) {
-    const audioManifest = JSON.parse(fs.readFileSync(AUDIO_MANIFEST_PATH, 'utf8'));
-    const referencedAudioFiles = new Set();
-    const tracks = audioManifest?.tracks ?? {};
-    for (const [trackId, voices] of Object.entries(tracks)) {
-      for (const voiceKey of ['male', 'female']) {
-        const track = voices?.[voiceKey];
-        if (!track || typeof track.src !== 'string') {
-          addError(`src/data/audioManifest.json (${trackId}.${voiceKey}): missing track src`);
-          continue;
-        }
-        const relAudio = track.src.replace(/^\/audio\//, '');
-        referencedAudioFiles.add(relAudio);
-        const diskAudioPath = path.join(PUBLIC_AUDIO_DIR, relAudio);
-        if (!fs.existsSync(diskAudioPath)) {
-          addError(
-            `src/data/audioManifest.json (${trackId}.${voiceKey}): missing MP3 file on disk at public/audio/${relAudio}`
-          );
-        }
-        if (
-          typeof track.durationSec !== 'number' ||
-          !Number.isFinite(track.durationSec) ||
-          track.durationSec <= 0
-        ) {
-          addError(
-            `src/data/audioManifest.json (${trackId}.${voiceKey}): durationSec must be a positive number`
-          );
-        }
-        if (Array.isArray(track.segments)) {
-          let prevEnd = -0.01;
-          for (let sIdx = 0; sIdx < track.segments.length; sIdx += 1) {
-            const seg = track.segments[sIdx];
-            if (
-              typeof seg?.startSec !== 'number' ||
-              typeof seg?.endSec !== 'number' ||
-              seg.startSec < prevEnd - 0.05 ||
-              seg.endSec <= seg.startSec ||
-              seg.endSec > track.durationSec + 0.1
-            ) {
-              addError(
-                `src/data/audioManifest.json (${trackId}.${voiceKey}.segments[${sIdx}]): non-monotonic or out-of-range timestamps (${seg?.startSec}..${seg?.endSec} vs duration ${track.durationSec})`
-              );
-            }
-            prevEnd = seg?.endSec ?? prevEnd;
-          }
+  const expectedAudioTrackKeys = new Set();
+  try {
+    const [storiesMod, mapDataMod] = await Promise.all([
+      loadTsModule(LOCAL_STORIES_PATH),
+      loadTsModule(path.join(ROOT, 'src', 'data', 'mapData.ts')),
+    ]);
+    for (const story of storiesMod.LOCAL_STORIES ?? []) {
+      if (story?.id) expectedAudioTrackKeys.add(`story:${story.id}`);
+    }
+    for (const tour of mapDataMod.GUIDED_TOURS ?? []) {
+      for (const stop of tour?.stops ?? []) {
+        if (tour?.id && stop?.id) {
+          expectedAudioTrackKeys.add(`guided:${tour.id}:${stop.id}`);
         }
       }
     }
-    for (const voiceDir of ['male', 'female']) {
-      const fullVoiceDir = path.join(PUBLIC_AUDIO_DIR, voiceDir);
-      if (fs.existsSync(fullVoiceDir)) {
-        for (const f of fs.readdirSync(fullVoiceDir)) {
-          if (!f.endsWith('.mp3')) continue;
-          const rel = `${voiceDir}/${f}`;
-          if (!referencedAudioFiles.has(rel)) {
-            addError(
-              `public/audio/${rel}: orphaned MP3 file not referenced in src/data/audioManifest.json`
-            );
-          }
-        }
-      }
-    }
+  } catch (err) {
+    addError(`Failed to load LOCAL_STORIES/GUIDED_TOURS for audio parity check: ${err.message}`);
   }
+  validateAudioManifest({
+    audioManifestPath: AUDIO_MANIFEST_PATH,
+    publicAudioDir: PUBLIC_AUDIO_DIR,
+    expectedTrackKeys: expectedAudioTrackKeys.size > 0 ? expectedAudioTrackKeys : null,
+    addError,
+  });
 
   // 5b. Canonical attribution label & retired upload-year filename guardrails
   const NON_CANONICAL_LABELS = [

@@ -105,10 +105,89 @@ const LITERAL_HEX_RE = /#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?![0-9a-
 const OFF_SCALE_SHADOW_RE =
   /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*shadow(?:-(?:xs|sm|md|lg|xl|2xl|inner))?(?=[\s"'`]|$)/g;
 
-const SUB_12PX_TAILWIND_RE = /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*text-\[(\d+(?:\.\d+)?)px\]/g;
-const SUB_12PX_CSS_RE = /font-size\s*:\s*(\d+(?:\.\d+)?)px/gi;
-const SUB_12PX_INLINE_STYLE_RE = /fontSize\s*:\s*['"]?(\d+(?:\.\d+)?)px['"]?/g;
-const SUB_12PX_REM_RE = /font-size\s*:\s*(0\.\d+)rem/gi;
+const SUB_12PX_TAILWIND_RE = /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*text-\[(\d*\.\d+|\d+)(px|rem|pt)\]/gi;
+const SUB_12PX_CSS_RE = /font-size\s*:\s*(\d*\.\d+|\d+)(px|rem|pt)\b/gi;
+const SUB_12PX_INLINE_STYLE_STR_RE = /fontSize\s*:\s*['"](\d*\.\d+|\d+)(px|rem|pt)['"]/gi;
+const SUB_12PX_INLINE_STYLE_NUM_RE = /fontSize\s*:\s*(\d*\.\d+|\d+)(?=\s*(?:[,}\r\n]|$))/g;
+
+function toPixels(value, unit) {
+  const num = Number.parseFloat(value);
+  if (!Number.isFinite(num)) return Number.NaN;
+  const normalizedUnit = String(unit || 'px').toLowerCase();
+  if (normalizedUnit === 'rem') return num * 16;
+  if (normalizedUnit === 'pt') return (num * 4) / 3;
+  return num;
+}
+
+export function findSub12PxFontViolations(line, file, lineNum) {
+  const found = [];
+
+  SUB_12PX_TAILWIND_RE.lastIndex = 0;
+  for (let m = SUB_12PX_TAILWIND_RE.exec(line); m !== null; m = SUB_12PX_TAILWIND_RE.exec(line)) {
+    const px = toPixels(m[1], m[2]);
+    if (Number.isFinite(px) && px < 12) {
+      found.push({
+        file,
+        line: lineNum,
+        kind: 'sub-12px-font',
+        token: m[0].trim(),
+        detail: `Sub-12px Tailwind font size (${m[1]}${m[2]} = ${Number(px.toFixed(2))}px) violates the 12px typography floor — use text-xs or .text-micro-label`,
+      });
+    }
+  }
+
+  SUB_12PX_CSS_RE.lastIndex = 0;
+  for (let m = SUB_12PX_CSS_RE.exec(line); m !== null; m = SUB_12PX_CSS_RE.exec(line)) {
+    const px = toPixels(m[1], m[2]);
+    if (Number.isFinite(px) && px < 12) {
+      found.push({
+        file,
+        line: lineNum,
+        kind: 'sub-12px-font',
+        token: m[0].trim(),
+        detail: `Sub-12px CSS font-size (${m[1]}${m[2]} = ${Number(px.toFixed(2))}px) violates the 12px typography floor — use >= 12px`,
+      });
+    }
+  }
+
+  SUB_12PX_INLINE_STYLE_STR_RE.lastIndex = 0;
+  for (
+    let m = SUB_12PX_INLINE_STYLE_STR_RE.exec(line);
+    m !== null;
+    m = SUB_12PX_INLINE_STYLE_STR_RE.exec(line)
+  ) {
+    const px = toPixels(m[1], m[2]);
+    if (Number.isFinite(px) && px < 12) {
+      found.push({
+        file,
+        line: lineNum,
+        kind: 'sub-12px-font',
+        token: m[0].trim(),
+        detail: `Sub-12px inline fontSize (${m[1]}${m[2]} = ${Number(px.toFixed(2))}px) violates the 12px typography floor — use >= 12px`,
+      });
+    }
+  }
+
+  SUB_12PX_INLINE_STYLE_NUM_RE.lastIndex = 0;
+  for (
+    let m = SUB_12PX_INLINE_STYLE_NUM_RE.exec(line);
+    m !== null;
+    m = SUB_12PX_INLINE_STYLE_NUM_RE.exec(line)
+  ) {
+    const px = toPixels(m[1], 'px');
+    if (Number.isFinite(px) && px < 12) {
+      found.push({
+        file,
+        line: lineNum,
+        kind: 'sub-12px-font',
+        token: m[0].trim(),
+        detail: `Sub-12px inline numeric fontSize (${px}px) violates the 12px typography floor — use >= 12px`,
+      });
+    }
+  }
+
+  return found;
+}
 
 /**
  * Convert camelCase key in archivalPalette.ts (e.g. potteriesBrick) to kebab-case @theme token (potteries-brick).
@@ -304,236 +383,189 @@ function collectFiles(dir, out = []) {
   return out;
 }
 
-const files = [...collectFiles(SRC_DIR), INDEX_HTML];
-const violations = [];
+export function runTokenChecks() {
+  const files = [...collectFiles(SRC_DIR), INDEX_HTML];
+  const violations = [];
 
-checkArchivalPaletteSync(violations);
+  checkArchivalPaletteSync(violations);
 
-for (const file of files) {
-  const rel = path.relative(ROOT, file);
-  const content = fs.readFileSync(file, 'utf8');
-  const lines = content.split(/\r?\n/);
+  for (const file of files) {
+    const rel = path.relative(ROOT, file);
+    const content = fs.readFileSync(file, 'utf8');
+    const lines = content.split(/\r?\n/);
 
-  // Check raw hex colours inside TS/TSX string & template literals (excluding archivalPalette.ts)
-  if (/\.(?:ts|tsx)$/.test(file) && path.resolve(file) !== path.resolve(ARCHIVAL_PALETTE_FILE)) {
-    const segments = extractStringAndTemplateSegments(content);
-    for (const seg of segments) {
-      // Skip URLs/hash fragments like "#tab=map", "#123" (non-colour), or Tailwind arbitrary utilities already checked below
-      LITERAL_HEX_RE.lastIndex = 0;
-      for (let m = LITERAL_HEX_RE.exec(seg.text); m !== null; m = LITERAL_HEX_RE.exec(seg.text)) {
-        const idx = m.index;
-        const before = idx > 0 ? seg.text[idx - 1] : '';
-        // Skip Tailwind arbitrary class syntax like bg-[#1F4E5F] (covered by HEX_UTILITY_RE)
-        if (before === '[') continue;
-        // Skip URLs with hash anchors like https://...#abc or #123 in prose/route refs (require 6 or 8 hex digits, or CSS colour context for 3-digit hex)
-        const digits = m[1];
-        if (digits.length === 3) {
-          const contextBefore = seg.text.slice(Math.max(0, idx - 16), idx);
-          if (!/(?:color|background|border|fill|stroke|shadow|:\s*)\s*$/i.test(contextBefore)) {
-            continue;
+    // Check raw hex colours inside TS/TSX string & template literals (excluding archivalPalette.ts)
+    if (/\.(?:ts|tsx)$/.test(file) && path.resolve(file) !== path.resolve(ARCHIVAL_PALETTE_FILE)) {
+      const segments = extractStringAndTemplateSegments(content);
+      for (const seg of segments) {
+        // Skip URLs/hash fragments like "#tab=map", "#123" (non-colour), or Tailwind arbitrary utilities already checked below
+        LITERAL_HEX_RE.lastIndex = 0;
+        for (let m = LITERAL_HEX_RE.exec(seg.text); m !== null; m = LITERAL_HEX_RE.exec(seg.text)) {
+          const idx = m.index;
+          const before = idx > 0 ? seg.text[idx - 1] : '';
+          // Skip Tailwind arbitrary class syntax like bg-[#1F4E5F] (covered by HEX_UTILITY_RE)
+          if (before === '[') continue;
+          // Skip URLs with hash anchors like https://...#abc or #123 in prose/route refs (require 6 or 8 hex digits, or CSS colour context for 3-digit hex)
+          const digits = m[1];
+          if (digits.length === 3) {
+            const contextBefore = seg.text.slice(Math.max(0, idx - 16), idx);
+            if (!/(?:color|background|border|fill|stroke|shadow|:\s*)\s*$/i.test(contextBefore)) {
+              continue;
+            }
+          }
+          const normalizedHex = `#${digits.toUpperCase()}`;
+          if (!ALLOWED_SVG_HEX.has(normalizedHex)) {
+            violations.push({
+              file: rel,
+              line: seg.startLine,
+              kind: 'literal-hex',
+              token: normalizedHex,
+              detail: `Off-palette raw hex literal ${normalizedHex} in TS/TSX string/template — import from src/constants/archivalPalette.ts or use a canonical @theme token`,
+            });
           }
         }
-        const normalizedHex = `#${digits.toUpperCase()}`;
-        if (!ALLOWED_SVG_HEX.has(normalizedHex)) {
-          violations.push({
-            file: rel,
-            line: seg.startLine,
-            kind: 'literal-hex',
-            token: normalizedHex,
-            detail: `Off-palette raw hex literal ${normalizedHex} in TS/TSX string/template — import from src/constants/archivalPalette.ts or use a canonical @theme token`,
-          });
-        }
-      }
-    }
-  }
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    const trimmed = line.trim();
-    if (trimmed.startsWith('//') || trimmed.startsWith('*') || trimmed.startsWith('/*')) {
-      continue;
-    }
-
-    HEX_UTILITY_RE.lastIndex = 0;
-    for (let m = HEX_UTILITY_RE.exec(line); m !== null; m = HEX_UTILITY_RE.exec(line)) {
-      const hex = `#${m[1].toUpperCase()}`;
-      if (!ALLOWED_DOMAIN_HEX.has(hex)) {
-        violations.push({
-          file: rel,
-          line: i + 1,
-          kind: 'hex',
-          token: m[0].trim(),
-          detail: `Unapproved arbitrary hex utility ${hex} — use a semantic @theme token from src/index.css`,
-        });
       }
     }
 
-    // Check inline JSX SVG fill="#..." / stroke="#..." attributes (skip Leaflet template HTML strings)
-    if (file.endsWith('.tsx') && !line.includes('`')) {
-      SVG_HEX_ATTR_RE.lastIndex = 0;
-      for (let m = SVG_HEX_ATTR_RE.exec(line); m !== null; m = SVG_HEX_ATTR_RE.exec(line)) {
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const trimmed = line.trim();
+      if (trimmed.startsWith('//') || trimmed.startsWith('*') || trimmed.startsWith('/*')) {
+        continue;
+      }
+
+      HEX_UTILITY_RE.lastIndex = 0;
+      for (let m = HEX_UTILITY_RE.exec(line); m !== null; m = HEX_UTILITY_RE.exec(line)) {
         const hex = `#${m[1].toUpperCase()}`;
-        if (!ALLOWED_SVG_HEX.has(hex)) {
+        if (!ALLOWED_DOMAIN_HEX.has(hex)) {
           violations.push({
             file: rel,
             line: i + 1,
-            kind: 'svg-hex',
+            kind: 'hex',
             token: m[0].trim(),
-            detail: `Unapproved inline SVG hex ${hex} — use a CSS variable (var(--color-...)) or canonical @theme token`,
+            detail: `Unapproved arbitrary hex utility ${hex} — use a semantic @theme token from src/index.css`,
           });
         }
       }
-    }
 
-    // Check off-scale shadow classes only in JSX/HTML class strings (skip CSS property names like box-shadow)
-    if (!file.endsWith('.css')) {
-      OFF_SCALE_SHADOW_RE.lastIndex = 0;
-      for (let m = OFF_SCALE_SHADOW_RE.exec(line); m !== null; m = OFF_SCALE_SHADOW_RE.exec(line)) {
-        const raw = m[0].trim();
-        // Skip CSS property/identifier hits like boxShadow or shadow:
-        const matchStart = m.index + (m[0].length - raw.length);
-        const prevChar = matchStart > 0 ? line[matchStart - 1] : '';
-        if (prevChar === '-' || prevChar === '.' || prevChar === '_') continue;
-        // Skip plain English words in prose/comments by requiring class-like context or shadow-<size>
-        if (
-          raw === 'shadow' &&
-          !/className|class=/.test(line) &&
-          !/["'`][^"'`]*\bshadow\b/.test(line)
-        ) {
-          continue;
+      // Check inline JSX SVG fill="#..." / stroke="#..." attributes (skip Leaflet template HTML strings)
+      if (file.endsWith('.tsx') && !line.includes('`')) {
+        SVG_HEX_ATTR_RE.lastIndex = 0;
+        for (let m = SVG_HEX_ATTR_RE.exec(line); m !== null; m = SVG_HEX_ATTR_RE.exec(line)) {
+          const hex = `#${m[1].toUpperCase()}`;
+          if (!ALLOWED_SVG_HEX.has(hex)) {
+            violations.push({
+              file: rel,
+              line: i + 1,
+              kind: 'svg-hex',
+              token: m[0].trim(),
+              detail: `Unapproved inline SVG hex ${hex} — use a CSS variable (var(--color-...)) or canonical @theme token`,
+            });
+          }
         }
-        violations.push({
-          file: rel,
-          line: i + 1,
-          kind: 'shadow',
-          token: raw,
-          detail: `Off-scale shadow utility "${raw}" — use shadow-card, shadow-floating, or shadow-modal`,
-        });
       }
-    }
 
-    // 4. Enforce 12px minimum typography floor across all non-test source files
-    SUB_12PX_TAILWIND_RE.lastIndex = 0;
-    for (let m = SUB_12PX_TAILWIND_RE.exec(line); m !== null; m = SUB_12PX_TAILWIND_RE.exec(line)) {
-      const px = Number.parseFloat(m[1]);
-      if (px < 12) {
-        violations.push({
-          file: rel,
-          line: i + 1,
-          kind: 'sub-12px-font',
-          token: m[0].trim(),
-          detail: `Sub-12px Tailwind font size (${px}px) violates the 12px typography floor — use text-xs or .text-micro-label`,
-        });
-      }
-    }
-
-    SUB_12PX_CSS_RE.lastIndex = 0;
-    for (let m = SUB_12PX_CSS_RE.exec(line); m !== null; m = SUB_12PX_CSS_RE.exec(line)) {
-      const px = Number.parseFloat(m[1]);
-      if (px < 12) {
-        violations.push({
-          file: rel,
-          line: i + 1,
-          kind: 'sub-12px-font',
-          token: m[0].trim(),
-          detail: `Sub-12px CSS font-size (${px}px) violates the 12px typography floor — use >= 12px`,
-        });
-      }
-    }
-
-    SUB_12PX_INLINE_STYLE_RE.lastIndex = 0;
-    for (
-      let m = SUB_12PX_INLINE_STYLE_RE.exec(line);
-      m !== null;
-      m = SUB_12PX_INLINE_STYLE_RE.exec(line)
-    ) {
-      const px = Number.parseFloat(m[1]);
-      if (px < 12) {
-        violations.push({
-          file: rel,
-          line: i + 1,
-          kind: 'sub-12px-font',
-          token: m[0].trim(),
-          detail: `Sub-12px inline fontSize (${px}px) violates the 12px typography floor — use >= 12px`,
-        });
-      }
-    }
-
-    SUB_12PX_REM_RE.lastIndex = 0;
-    for (let m = SUB_12PX_REM_RE.exec(line); m !== null; m = SUB_12PX_REM_RE.exec(line)) {
-      const rem = Number.parseFloat(m[1]);
-      if (rem < 0.75) {
-        violations.push({
-          file: rel,
-          line: i + 1,
-          kind: 'sub-12px-font',
-          token: m[0].trim(),
-          detail: `Sub-12px CSS font-size (${rem}rem) violates the 12px (0.75rem) typography floor`,
-        });
-      }
-    }
-  }
-
-  // 3. Enforce WCAG 2.2 SC 1.4.11 non-text contrast: interactive <button> elements must not use border-border-hairline
-  if (file.endsWith('.tsx')) {
-    let idx = 0;
-    while (idx < content.length) {
-      const start = content.indexOf('<button', idx);
-      if (start === -1) break;
-      const nextChar = content[start + 7] ?? '';
-      if (!/[\s/>]/.test(nextChar)) {
-        idx = start + 7;
-        continue;
-      }
-      // Scan to closing '>' of opening <button ...> tag, skipping JSX {...} expressions and quoted strings
-      let pos = start + 7;
-      let braceDepth = 0;
-      let quote = null;
-      while (pos < content.length) {
-        const ch = content[pos];
-        if (quote) {
-          if (ch === '\\') {
-            pos += 2;
+      // Check off-scale shadow classes only in JSX/HTML class strings (skip CSS property names like box-shadow)
+      if (!file.endsWith('.css')) {
+        OFF_SCALE_SHADOW_RE.lastIndex = 0;
+        for (
+          let m = OFF_SCALE_SHADOW_RE.exec(line);
+          m !== null;
+          m = OFF_SCALE_SHADOW_RE.exec(line)
+        ) {
+          const raw = m[0].trim();
+          // Skip CSS property/identifier hits like boxShadow or shadow:
+          const matchStart = m.index + (m[0].length - raw.length);
+          const prevChar = matchStart > 0 ? line[matchStart - 1] : '';
+          if (prevChar === '-' || prevChar === '.' || prevChar === '_') continue;
+          // Skip plain English words in prose/comments by requiring class-like context or shadow-<size>
+          if (
+            raw === 'shadow' &&
+            !/className|class=/.test(line) &&
+            !/["'`][^"'`]*\bshadow\b/.test(line)
+          ) {
             continue;
           }
-          if (ch === quote) quote = null;
-        } else if (ch === '"' || ch === "'" || ch === '`') {
-          quote = ch;
-        } else if (ch === '{') {
-          braceDepth += 1;
-        } else if (ch === '}' && braceDepth > 0) {
-          braceDepth -= 1;
-        } else if (ch === '>' && braceDepth === 0) {
-          break;
+          violations.push({
+            file: rel,
+            line: i + 1,
+            kind: 'shadow',
+            token: raw,
+            detail: `Off-scale shadow utility "${raw}" — use shadow-card, shadow-floating, or shadow-modal`,
+          });
         }
-        pos += 1;
       }
-      const openTag = content.slice(start, pos + 1);
-      if (/\bborder-border-hairline\b/.test(openTag)) {
-        const lineNum = content.slice(0, start).split(/\r?\n/).length;
-        violations.push({
-          file: rel,
-          line: lineNum,
-          kind: 'button-border-contrast',
-          token: 'border-border-hairline',
-          detail:
-            'Interactive <button> uses low-contrast "border-border-hairline" (fails WCAG 2.2 SC 1.4.11) — use "border-control-border" instead',
-        });
+
+      // 4. Enforce 12px minimum typography floor across all non-test source files
+      violations.push(...findSub12PxFontViolations(line, rel, i + 1));
+    }
+
+    // 3. Enforce WCAG 2.2 SC 1.4.11 non-text contrast: interactive <button> elements must not use border-border-hairline
+    if (file.endsWith('.tsx')) {
+      let idx = 0;
+      while (idx < content.length) {
+        const start = content.indexOf('<button', idx);
+        if (start === -1) break;
+        const nextChar = content[start + 7] ?? '';
+        if (!/[\s/>]/.test(nextChar)) {
+          idx = start + 7;
+          continue;
+        }
+        // Scan to closing '>' of opening <button ...> tag, skipping JSX {...} expressions and quoted strings
+        let pos = start + 7;
+        let braceDepth = 0;
+        let quote = null;
+        while (pos < content.length) {
+          const ch = content[pos];
+          if (quote) {
+            if (ch === '\\') {
+              pos += 2;
+              continue;
+            }
+            if (ch === quote) quote = null;
+          } else if (ch === '"' || ch === "'" || ch === '`') {
+            quote = ch;
+          } else if (ch === '{') {
+            braceDepth += 1;
+          } else if (ch === '}' && braceDepth > 0) {
+            braceDepth -= 1;
+          } else if (ch === '>' && braceDepth === 0) {
+            break;
+          }
+          pos += 1;
+        }
+        const openTag = content.slice(start, pos + 1);
+        if (/\bborder-border-hairline\b/.test(openTag)) {
+          const lineNum = content.slice(0, start).split(/\r?\n/).length;
+          violations.push({
+            file: rel,
+            line: lineNum,
+            kind: 'button-border-contrast',
+            token: 'border-border-hairline',
+            detail:
+              'Interactive <button> uses low-contrast "border-border-hairline" (fails WCAG 2.2 SC 1.4.11) — use "border-control-border" instead',
+          });
+        }
+        idx = pos + 1;
       }
-      idx = pos + 1;
     }
   }
+
+  return { files, violations };
 }
 
-if (violations.length > 0) {
-  console.error(`Design token check failed with ${violations.length} violation(s):`);
-  for (const v of violations.slice(0, 60)) {
-    console.error(`  ${v.file}:${v.line} [${v.kind}] ${v.token} — ${v.detail}`);
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
+  const { files, violations } = runTokenChecks();
+  if (violations.length > 0) {
+    console.error(`Design token check failed with ${violations.length} violation(s):`);
+    for (const v of violations.slice(0, 60)) {
+      console.error(`  ${v.file}:${v.line} [${v.kind}] ${v.token} — ${v.detail}`);
+    }
+    if (violations.length > 60) {
+      console.error(`  ... and ${violations.length - 60} more violation(s).`);
+    }
+    process.exit(1);
   }
-  if (violations.length > 60) {
-    console.error(`  ... and ${violations.length - 60} more violation(s).`);
-  }
-  process.exit(1);
-}
 
-console.log(`Design token check passed across ${files.length} files.`);
+  console.log(`Design token check passed across ${files.length} files.`);
+}

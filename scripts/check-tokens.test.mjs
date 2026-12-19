@@ -1,0 +1,41 @@
+// @vitest-environment node
+import { describe, expect, it } from 'vitest';
+import { findSub12PxFontViolations } from './check-tokens.mjs';
+
+describe('check-tokens 12px typography floor', () => {
+  it('flags all five newly hardened sub-12px font-size syntaxes', () => {
+    const cases = [
+      '<span className="text-[0.625rem]">tiny rem</span>',
+      '<span className="text-[8pt]">tiny pt</span>',
+      '<span style={{ fontSize: 10 }}>numeric</span>',
+      '<span style={{ fontSize: "0.65rem" }}>inline rem</span>',
+      '<span style={{ fontSize: "8pt" }}>inline pt</span>',
+      '.label { font-size: .65rem; }',
+      '.label { font-size: 8pt; }',
+    ];
+
+    for (const line of cases) {
+      const violations = findSub12PxFontViolations(line, 'src/Example.tsx', 1);
+      expect(violations.length, `expected sub-12px violation for: ${line}`).toBeGreaterThan(0);
+      expect(violations[0].kind).toBe('sub-12px-font');
+    }
+  });
+
+  it('allows valid >= 12px equivalents across px, rem, pt, and numeric fontSize', () => {
+    const validCases = [
+      '<span className="text-[12px]">ok px</span>',
+      '<span className="text-[0.75rem]">ok rem</span>',
+      '<span className="text-[9pt]">ok pt</span>',
+      '<span style={{ fontSize: 12 }}>ok num</span>',
+      '<span style={{ fontSize: "0.75rem" }}>ok inline rem</span>',
+      '<span style={{ fontSize: "9pt" }}>ok inline pt</span>',
+      '.label { font-size: .75rem; }',
+      '.label { font-size: 9pt; }',
+    ];
+
+    for (const line of validCases) {
+      const violations = findSub12PxFontViolations(line, 'src/Example.tsx', 1);
+      expect(violations, `expected zero violations for: ${line}`).toEqual([]);
+    }
+  });
+});

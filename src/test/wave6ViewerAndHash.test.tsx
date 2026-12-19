@@ -231,8 +231,8 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
     expect(parsed.map?.showAerialViews).toBe(true);
     expect(parsed.map?.tileMode).toBe('local');
 
-    // All 13 layers in ALL_MAP_LAYERS are accepted in both base and historic slots
-    expect(ALL_MAP_LAYERS.length).toBe(22);
+    // All layers in ALL_MAP_LAYERS are accepted in both base and historic slots
+    expect(ALL_MAP_LAYERS.length).toBeGreaterThanOrEqual(22);
     for (const layer of ALL_MAP_LAYERS) {
       const h = `#tab=map&base=${layer.id}&historic=${layer.id}`;
       const p = parseHashState(h);

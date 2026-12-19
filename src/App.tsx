@@ -2435,22 +2435,19 @@ export default function App() {
                 hidden={isPrinting || Boolean(storyReaderState)}
                 lazyRetryTick={lazyRetryTick}
                 onOpenStory={openStoryReader}
-                onOpenGuidedStop={(tourId, _stopId, stepNumber, landmarkId) => {
+                onOpenGuidedStop={(tourId, _stopId, stepNumber) => {
                   setHasNavigatedTab(true);
                   setAutoStartMapTour(false);
                   storyReaderIdRef.current = null;
                   setStoryReaderState(null);
                   lightboxFileRef.current = null;
                   setLightboxState(null);
-                  if (landmarkId) {
-                    setFocusRequestNonce((n) => n + 1);
-                  }
                   commitUrlState(
                     {
                       tab: 'map',
                       img: null,
                       story: null,
-                      item: landmarkId ?? null,
+                      item: null,
                       q: null,
                       col: null,
                       map: buildCleanTourLaunchMapParams(

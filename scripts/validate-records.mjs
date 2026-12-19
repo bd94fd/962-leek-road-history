@@ -128,12 +128,40 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
       checkSourceIds(archive?.sourceIds, loc);
       checkSourceTier(archive?.sourceIds, loc);
       checkUrl(archive?.sourceUrl, loc);
+      const stripDisambiguationCaveat = (text) =>
+        text.replace(/\((?:exclude|distinct from)[^)]*\)/gi, '');
+      for (const field of [
+        'title',
+        'repository',
+        'archiveReference',
+        'sourceCitation',
+        'detail',
+        'notes',
+        'accessNote',
+      ]) {
+        if (
+          typeof archive?.[field] === 'string' &&
+          EXCLUDED_HOMONYM_REGEX.test(stripDisambiguationCaveat(archive[field]))
+        ) {
+          errors.push(
+            `${loc}.${field}: contains excluded Norton Green / ST6 8PE / Lincolnshire homonym reference`
+          );
+        }
+      }
       checkExcludedTnaText(archive?.archiveReference, `${loc}.archiveReference`);
       checkExcludedTnaText(archive?.sourceCitation, `${loc}.sourceCitation`);
       checkExcludedTnaText(archive?.detail, `${loc}.detail`);
       allArchiveRefsText.push(archive?.archiveReference ?? '');
       if (Array.isArray(archive?.archiveReferences)) {
         for (const ref of archive.archiveReferences) {
+          if (
+            typeof ref === 'string' &&
+            EXCLUDED_HOMONYM_REGEX.test(stripDisambiguationCaveat(ref))
+          ) {
+            errors.push(
+              `${loc}.archiveReferences: contains excluded Norton Green / ST6 8PE / Lincolnshire homonym reference`
+            );
+          }
           checkExcludedTnaText(ref, `${loc}.archiveReferences`);
         }
         allArchiveRefsText.push(...archive.archiveReferences);
@@ -338,6 +366,19 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
               `${loc}.modernAddress.${field}: contains excluded Norton Green / ST6 8PE address`
             );
           }
+        }
+      }
+      if (record?.resident) {
+        for (const field of ['name', 'biography', 'tradeOrRole', 'highlight']) {
+          if (
+            typeof record.resident[field] === 'string' &&
+            EXCLUDED_HOMONYM_REGEX.test(record.resident[field])
+          ) {
+            errors.push(
+              `${loc}.resident.${field}: contains excluded Norton Green / ST6 8PE / Lincolnshire homonym reference`
+            );
+          }
+          checkExcludedTnaText(record.resident[field], `${loc}.resident.${field}`);
         }
       }
 

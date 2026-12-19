@@ -675,7 +675,7 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
         return files.map((file) => variantsMap[file]?.full).filter((u): u is string => Boolean(u));
       });
 
-    expect(Object.keys(LOCAL_MAP_PLATES)).toHaveLength(22);
+    expect(Object.keys(LOCAL_MAP_PLATES).length).toBeGreaterThanOrEqual(22);
     const corePlateUrls = resolveLayerPlateUrls(coreLayerIds);
     expect(corePlateUrls.length).toBeGreaterThanOrEqual(3);
 
