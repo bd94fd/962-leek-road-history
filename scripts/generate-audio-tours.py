@@ -2,13 +2,13 @@
 """
 Pre-generate natural British Male & Female neural audio tour tracks for
 962 Leek Road (formerly Trent Terrace) using free Microsoft Edge Neural TTS
-(en-GB-RyanNeural for Male, en-GB-SoniaNeural for Female).
+(en-GB-OliverNeural for Male, en-GB-HollieNeural for Female).
 
-Applies a North Staffordshire pronunciation lexicon preprocessor for TTS input
-only — visible display transcript text in src/data/ remains untouched.
+Applies a lightweight North Staffordshire pronunciation lexicon preprocessor for
+TTS input only — visible display transcript text in src/data/ remains untouched.
 
 Outputs:
-  - Compact 28 kbps mono MP3 tracks under public/audio/{male,female}/
+  - Clean 64 kbps mono MP3 tracks (24 kHz) under public/audio/{male,female}/
   - src/data/audioManifest.json with per-segment exact [startSec, endSec] timings
 
 Usage:
@@ -34,50 +34,26 @@ MANIFEST_PATH = ROOT / "src" / "data" / "audioManifest.json"
 
 VOICES = {
     "male": {
-        "edge_voice": "en-GB-RyanNeural",
-        "label": "British Male (Ryan)",
+        "edge_voice": "en-GB-OliverNeural",
+        "label": "British Male (Oliver)",
     },
     "female": {
-        "edge_voice": "en-GB-SoniaNeural",
-        "label": "British Female (Sonia)",
+        "edge_voice": "en-GB-HollieNeural",
+        "label": "British Female (Hollie)",
     },
 }
 
 # Pause inserted between consecutive narration segments (in seconds)
 SEGMENT_GAP_SEC = 0.35
 
-# North Staffordshire / Potteries pronunciation tuning (TTS input only)
-# Ordered from multi-word phrases to single words, case-insensitive word-boundary matching.
+# Gentle North Staffordshire / archival pronunciation guidance (TTS input only).
+# Avoid forced hyphenated syllable splits (e.g. "Buck-null", "Eh-troo-ree-uh")
+# because modern en-GB neural voices pronounce standard British place names
+# naturally and stumble on artificial hyphens.
 PRONUNCIATION_RULES: list[tuple[re.Pattern[str], str]] = [
-    (re.compile(r"\bAbbey Hulton\b", re.IGNORECASE), "Abbey Hull-tun"),
     (re.compile(r"\bStoke-on-Trent\b", re.IGNORECASE), "Stoke on Trent"),
-    (re.compile(r"\bBucknall\b", re.IGNORECASE), "Buck-null"),
-    (re.compile(r"\bEtruria\b", re.IGNORECASE), "Eh-troo-ree-uh"),
-    (re.compile(r"\bCaldon\b", re.IGNORECASE), "Cawl-dun"),
-    (re.compile(r"\bRuxley\b", re.IGNORECASE), "Rucks-lee"),
-    (re.compile(r"\bHanley\b", re.IGNORECASE), "Han-lee"),
     (re.compile(r"\bSneyd\b", re.IGNORECASE), "Sneed"),
-    (re.compile(r"\bBotteslow\b", re.IGNORECASE), "Botts-low"),
-    (re.compile(r"\bCobridge\b", re.IGNORECASE), "Coe-bridge"),
-    (re.compile(r"\bBurslem\b", re.IGNORECASE), "Burz-lum"),
-    (re.compile(r"\bTunstall\b", re.IGNORECASE), "Tun-stull"),
     (re.compile(r"\bMeir\b", re.IGNORECASE), "Mare"),
-    (re.compile(r"\bTrentham\b", re.IGNORECASE), "Trent-um"),
-    (re.compile(r"\bWerrington\b", re.IGNORECASE), "Weh-ring-tun"),
-    (re.compile(r"\bCheadle\b", re.IGNORECASE), "Chee-dull"),
-    (re.compile(r"\bFenton\b", re.IGNORECASE), "Fen-tun"),
-    (re.compile(r"\bLongton\b", re.IGNORECASE), "Long-tun"),
-    (re.compile(r"\bHulton\b", re.IGNORECASE), "Hull-tun"),
-    (re.compile(r"\bBagnall\b", re.IGNORECASE), "Bag-null"),
-    (re.compile(r"\bBiddulph\b", re.IGNORECASE), "Bid-ulf"),
-    (re.compile(r"\bCheddleton\b", re.IGNORECASE), "Ched-ul-tun"),
-    (re.compile(r"\bEndon\b", re.IGNORECASE), "En-dun"),
-    (re.compile(r"\bMilton\b", re.IGNORECASE), "Mill-tun"),
-    (re.compile(r"\bBaddeley\b", re.IGNORECASE), "Bad-uh-lee"),
-    (re.compile(r"\bBirches Head\b", re.IGNORECASE), "Birches Head"),
-    (re.compile(r"\bNorthwood\b", re.IGNORECASE), "North-wood"),
-    (re.compile(r"\bCarmountside\b", re.IGNORECASE), "Car-mount-side"),
-    (re.compile(r"\bEaves Lane\b", re.IGNORECASE), "Eaves Lane"),
     (re.compile(r"\bOSGB36\b"), "O S G B 36"),
     (re.compile(r"\bBGS\b"), "B G S"),
     (re.compile(r"\bNHLE\b"), "N H L E"),
@@ -118,11 +94,12 @@ for (const story of ENRICHED_LOCAL_STORIES) {
   tracks.push({
     key: `story:${story.id}`,
     slug: `story-${story.id}`,
+    // Must match buildStorySpeechSegments() in src/contexts/AudioTourContext.tsx
     segments: [
       story.title,
+      `Quick fact: ${story.didYouKnow}`,
+      `Look for this today: ${story.spotToday}`,
       ...story.paragraphs,
-      `Spot it on your walk: ${story.spotToday}`,
-      `Did you know? ${story.didYouKnow}`,
     ].filter((s) => typeof s === 'string' && s.trim().length > 0),
   });
 }
@@ -236,7 +213,7 @@ async def generate_track(
                 "\n".join(f"file '{p.as_posix()}'" for p in seg_wavs) + "\n",
                 encoding="utf-8",
             )
-            # Encode compact 24 kbps mono MP3 (24 kHz) — crisp voice clarity, ~11 MB total across 54 tracks
+            # Encode clean 64 kbps mono MP3 (24 kHz native Edge-TTS rate) — warm, crisp voice clarity with zero metallic artifacts
             subprocess.run(
                 [
                     ffmpeg_exe,
@@ -254,7 +231,7 @@ async def generate_track(
                     "-c:a",
                     "libmp3lame",
                     "-b:a",
-                    "24k",
+                    "64k",
                     "-write_xing",
                     "1",
                     str(out_mp3),
@@ -360,12 +337,39 @@ async def main() -> None:
     manifest = {
         "version": 1,
         "voices": {
-            "male": {"id": "male", "label": "British Male", "engine": "en-GB-RyanNeural"},
-            "female": {"id": "female", "label": "British Female", "engine": "en-GB-SoniaNeural"},
+            "male": {
+                "id": "male",
+                "label": "British Male",
+                "engine": VOICES["male"]["edge_voice"],
+            },
+            "female": {
+                "id": "female",
+                "label": "British Female",
+                "engine": VOICES["female"]["edge_voice"],
+            },
         },
         "tracks": ordered_tracks,
     }
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+    # Remove any orphaned MP3 files under public/audio/{male,female}/ not referenced in manifest
+    referenced_rel_paths = {
+        entry["src"].removeprefix("/audio/")
+        for voices in ordered_tracks.values()
+        for entry in voices.values()
+    }
+    removed_orphans = 0
+    for voice_key in VOICES:
+        voice_dir = AUDIO_DIR / voice_key
+        if not voice_dir.exists():
+            continue
+        for mp3_path in voice_dir.glob("*.mp3"):
+            rel = f"{voice_key}/{mp3_path.name}"
+            if rel not in referenced_rel_paths:
+                mp3_path.unlink()
+                removed_orphans += 1
+    if removed_orphans:
+        print(f"Removed {removed_orphans} orphaned MP3 file(s) from public/audio/.")
 
     total_bytes = sum(p.stat().st_size for p in AUDIO_DIR.rglob("*.mp3"))
     print(
