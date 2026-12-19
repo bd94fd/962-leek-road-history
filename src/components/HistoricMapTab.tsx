@@ -1914,7 +1914,7 @@ function HistoricMapTab({
       center: [initialLat, initialLon],
       zoom: initialZoom,
       minZoom: 13,
-      maxZoom: 19,
+      maxZoom: 20,
       scrollWheelZoom: true,
     });
 
@@ -2971,6 +2971,7 @@ function HistoricMapTab({
         transparent: true,
         opacity: wmsDef.defaultOpacity,
         attribution: wmsDef.attribution,
+        ...(wmsDef.version ? { version: wmsDef.version } : {}),
       });
       wmsLayer.addTo(rightMap);
       rightWmsLayersRef.current.set(wmsDef.id, wmsLayer);
@@ -3329,6 +3330,7 @@ function HistoricMapTab({
           opacity: overlay.defaultOpacity,
           attribution: overlay.attribution,
           pane: COMPARISON_WMS_PANE,
+          ...(overlay.version ? { version: overlay.version } : {}),
         });
         wms.on('tileload', () => clearTileError(`wms-${overlay.id}`));
         wms.on('tileerror', () => recordTileError(`wms-${overlay.id}`, overlay.label));
@@ -4981,13 +4983,13 @@ function HistoricMapTab({
             <div className="space-y-2 pt-2.5 border-t border-border-hairline">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold text-blue-brick">
                 <Pickaxe className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Underground Colliery &amp; Geology Layers</span>
+                <span>Underground Colliery, Geology &amp; LiDAR Terrain Relief</span>
               </div>
               {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
               <div
                 className="flex flex-wrap gap-1.5"
                 role="group"
-                aria-label="Geology and mining overlays"
+                aria-label="Geology, mining, and LiDAR terrain relief overlays"
               >
                 {GEOLOGY_WMS_OVERLAYS.map((overlay) => {
                   const enabled = activeWmsIds.includes(overlay.id);

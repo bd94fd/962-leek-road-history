@@ -816,7 +816,10 @@ export default function PricesTab({
   const handleExportCsv = () => {
     downloadTextFile(
       '962-leek-road-sold-prices.csv',
-      buildPricesCsv(filteredAndSorted.map((item) => item.row)),
+      buildPricesCsv(
+        filteredAndSorted.map((item) => item.row),
+        filteredEpcOnly.map((item) => item.entry)
+      ),
       'text/csv;charset=utf-8'
     );
   };
@@ -826,7 +829,8 @@ export default function PricesTab({
       '962-leek-road-sold-prices.json',
       buildPricesJson(
         SOLD_PRICES_962,
-        filteredAndSorted.map((item) => item.row)
+        filteredAndSorted.map((item) => item.row),
+        filteredEpcOnly.map((item) => item.entry)
       ),
       'application/json;charset=utf-8'
     );

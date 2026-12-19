@@ -345,7 +345,7 @@ describe('Wave 31 — Saved Collections, Data Export, Gallery Map, Lightbox Sibl
     it('registers stoke_caldon_canal_caa_2012, syncs SOURCES_COUNT=804, and adds both archival records', () => {
       const caa = SOURCES.stoke_caldon_canal_caa_2012;
       expect(caa).toBeDefined();
-      expect(caa.sourceTier).toBe('secondary');
+      expect(caa.sourceTier).toBe('official');
       expect(caa.url).toBe(
         'https://www.stoke.gov.uk/download/downloads/id/437/caldon_canal_conservation_area_appraisal.pdf'
       );

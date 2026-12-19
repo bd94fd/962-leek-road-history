@@ -257,8 +257,17 @@ describe('Wave 8 utilities', () => {
         'nls-25k',
         'nls-newpopular-1945',
         'nls-natgrid-10k',
+        'nls-natgrid-1250',
+        'nls-bartholomew-halfinch',
+        'nls-1inch-revised-colour',
         'nls-bgs-sheet123',
         'bucknall-hospital-1902',
+        'crt-caldon-strip-1890',
+        'crt-fowler-caldon-1932',
+        'crt-cauldon-bridge-1900',
+        'ash-hall-os-1899',
+        'ash-hall-os-1937',
+        'hanley-park-plans-1897',
       ])
     );
     expect(LOCAL_MAP_PLATES['nls-6inch'].imageFile).toBe(
@@ -457,7 +466,7 @@ describe('Wave 8 UI components', () => {
     ).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /Filters & sort/i }));
     await user.click(screen.getByRole('button', { name: /1950s-1960s/i }));
-    expect(screen.getByText(/\d+ of 851 pictures/i)).toBeTruthy();
+    expect(screen.getByText(/\d+ of 868 pictures/i)).toBeTruthy();
 
     await user.click(screen.getByRole('button', { name: /All eras/i }));
     await user.click(screen.getByRole('button', { name: /Georeferenced only/i }));

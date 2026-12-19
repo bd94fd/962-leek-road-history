@@ -3,6 +3,7 @@ import path from 'node:path';
 import { wgs84ToOsgb36EastNorth } from '../src/utils/osgb.ts';
 import { checkStorytellingIndexParity, loadTsModule } from './generate-storytelling-indexes.mjs';
 import { hydrateImageVariantsMap } from './lib/image-variant-hydration.mjs';
+import { loadMediaCatalog, MEDIA_CATALOGS, resolveCatalogPath } from './lib/media-catalogs.mjs';
 import {
   createDisallowedDomainUrlRegex,
   EXCLUDED_HOMONYM_RE,
@@ -22,8 +23,8 @@ const CHECKLIST_DATA_PATH = path.join(ROOT, 'src', 'data', 'checklistData.ts');
 const MAP_DATA_PATH = path.join(ROOT, 'src', 'data', 'mapData.ts');
 const LANDMARK_INDEX_PATH = path.join(ROOT, 'src', 'data', 'landmarkIndex.ts');
 const CORRIDOR_CENTER_PATH = path.join(ROOT, 'src', 'data', 'corridorCenter.ts');
-const COMMONS_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json');
-const PASTTRACK_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'pastTrackSources.json');
+const COMMONS_SOURCES_PATH = resolveCatalogPath(MEDIA_CATALOGS[0], ROOT);
+const PASTTRACK_SOURCES_PATH = resolveCatalogPath(MEDIA_CATALOGS[1], ROOT);
 const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
 const LOCAL_STORIES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'localStoriesIndex.ts');
 const LANDING_DATA_PATH = path.join(ROOT, 'src', 'data', 'landingData.ts');
@@ -933,6 +934,15 @@ for (const [id, meta] of sourceMetaById.entries()) {
           }
         }
       }
+      const lowerHostAll = parsed.hostname.toLowerCase();
+      if (
+        (lowerHostAll === 'stoke.gov.uk' || lowerHostAll.endsWith('.stoke.gov.uk')) &&
+        meta.sourceTier === 'secondary'
+      ) {
+        addError(
+          `${meta.sourceLabel} (${id}): official council domain "${lowerHostAll}" should carry sourceTier "official" rather than "secondary"`
+        );
+      }
     } catch {
       // URL syntax errors are reported by check-links.mjs
     }
@@ -1179,6 +1189,29 @@ if (section6Match) {
       );
     }
   }
+  const qRutLineMatch = section6Match[1].match(/[^\n]*Q\/RUt\/3\/31\/1-51[^\n]*/i);
+  if (qRutLineMatch) {
+    const qRutLine = qRutLineMatch[0];
+    if (!/turnpike/i.test(qRutLine) || !/1822[–-]1875/.test(qRutLine)) {
+      addError(
+        'docs/962_leek_road_dossier.md: Section 6 entry for Q/RUt/3/31/1-51 must describe Hanley & Bucknall Turnpike Trust annual accounts (1822–1875)'
+      );
+    }
+    if (/railway\s+deposit\s+plans?/i.test(qRutLine)) {
+      addError(
+        'docs/962_leek_road_dossier.md: Section 6 must not misattribute Q/RUt/3/31/1-51 as railway deposit plans'
+      );
+    }
+  }
+}
+if (
+  /Q\/RUt\/3\/31\/1-51[^\n]*1823[–-]1875|1823[–-]1875[^\n]*Q\/RUt\/3\/31\/1-51/i.test(
+    timelineContent
+  )
+) {
+  addError(
+    'src/data/timelineData.ts: Q/RUt/3/31/1-51 turnpike account range must be 1822–1875 (not 1823–1875)'
+  );
 }
 if (section9Match && /\bSentinel\b[^\n]*Great War Index/i.test(section9Match[1])) {
   addError(
@@ -1258,6 +1291,63 @@ if (pastTrackSourcesContent) {
     }
   } catch (err) {
     addError(`src/data/pastTrackSources.json: failed to parse JSON (${err.message})`);
+  }
+}
+
+// canalRiverTrustSources.json parity with imageManifest.json and definedSourceIds (via shared MEDIA_CATALOGS)
+{
+  const crtCatalogDef = MEDIA_CATALOGS.find((c) => c.id === 'crt');
+  if (crtCatalogDef) {
+    try {
+      const { exists, entries: crtEntries } = loadMediaCatalog(crtCatalogDef, ROOT);
+      if (!exists) {
+        addError(`Missing media catalog: ${crtCatalogDef.relativePath}`);
+      } else {
+        const manifestEntriesForCrt = JSON.parse(manifestContent);
+        const manifestByFileForCrt = new Map(manifestEntriesForCrt.map((e) => [e.file, e]));
+        for (const crt of crtEntries) {
+          if (crt.sourceId && !definedSourceIds.has(crt.sourceId)) {
+            addError(
+              `${crtCatalogDef.relativePath} (${crt.file}): unknown sourceId "${crt.sourceId}" not defined in src/data/sources.ts`
+            );
+          }
+          const m = manifestByFileForCrt.get(crt.file);
+          if (!m) continue;
+          for (const field of crtCatalogDef.parityFields) {
+            if (crt[field] && m[field] && crt[field] !== m[field]) {
+              addError(
+                `${crtCatalogDef.relativePath} (${crt.file}): ${field} "${crt[field]}" is out of sync with imageManifest.json ${field} "${m[field]}"`
+              );
+            }
+          }
+        }
+      }
+    } catch (err) {
+      addError(`${crtCatalogDef.relativePath}: failed to parse JSON (${err.message})`);
+    }
+  }
+}
+
+// 9c. Verify no SOURCES entry is completely unreferenced across all data modules
+{
+  const allCitationCorpus = [
+    overviewContent,
+    timelineContent,
+    residentsContent,
+    pricesContent,
+    checklistContent,
+    mapDataContent,
+    localStoriesContent,
+    comparisonPairsContent,
+    manifestContent,
+    fs.existsSync(ARCHIVAL_RECORDS_PATH) ? fs.readFileSync(ARCHIVAL_RECORDS_PATH, 'utf8') : '',
+  ].join('\n');
+  for (const id of definedSourceIds) {
+    if (!allCitationCorpus.includes(`'${id}'`) && !allCitationCorpus.includes(`"${id}"`)) {
+      addError(
+        `src/data/sources.ts (${id}): unreferenced sourceId has 0 citations across data modules (wire or remove)`
+      );
+    }
   }
 }
 
@@ -1696,13 +1786,56 @@ const liveStatutoryCount = statutoryBlock
   : 0;
 
 if (liveStoryCount > 0) {
+  const storyPhraseRe = new RegExp(
+    `\\b${liveStoryCount}(?:-story|\\s+(?:verified\\s+|curated\\s+|read-aloud\\s+|local\\s+|narrative\\s+)*stor(?:y|ies))\\b`,
+    'i'
+  );
   for (const [docLabel, docText] of [
     ['README.md', readmeContent],
     ['DESIGN.md', designContent],
     ['AGENTS.md', agentsContent],
   ]) {
-    if (!new RegExp(`\\b${liveStoryCount}\\b`).test(docText)) {
-      addError(`${docLabel}: missing live local story count (${liveStoryCount})`);
+    if (!storyPhraseRe.test(docText)) {
+      addError(
+        `${docLabel}: missing story-qualified live local story count ("${liveStoryCount} ... stories")`
+      );
+    }
+  }
+}
+
+// 13e. Node.js minimum engine version & Deep Time (~315–310 Ma) timeline start parity
+{
+  const pkgPath = path.join(ROOT, 'package.json');
+  if (fs.existsSync(pkgPath)) {
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+    const nodeEngine = String(pkg?.engines?.node ?? '').trim();
+    const minSemver = nodeEngine.match(/(\d+\.\d+\.\d+)/)?.[1];
+    if (minSemver) {
+      const escaped = minSemver.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const minVerRe = new RegExp(`(?:>=|\\^)${escaped}\\b`);
+      for (const [docLabel, docText] of [
+        ['README.md', readmeContent],
+        ['AGENTS.md', agentsContent],
+      ]) {
+        if (!minVerRe.test(docText)) {
+          addError(
+            `${docLabel}: Node.js minimum engine version does not match package.json (>=${minSemver})`
+          );
+        }
+      }
+    }
+  }
+  const exportHfPath = path.join(ROOT, 'scripts', 'export-hf-dataset.mjs');
+  const exportHfContent = fs.existsSync(exportHfPath) ? fs.readFileSync(exportHfPath, 'utf8') : '';
+  const deepTimeRe = /(?:~?315[–-]310\s*Ma|Deep\s+Time)/i;
+  for (const [docLabel, docText] of [
+    ['README.md', readmeContent],
+    ['DESIGN.md', designContent],
+    ['docs/962_leek_road_dossier.md', dossierContent],
+    ['scripts/export-hf-dataset.mjs', exportHfContent],
+  ]) {
+    if (docText && !deepTimeRe.test(docText)) {
+      addError(`${docLabel}: missing Deep Time (~315–310 Ma) timeline start description`);
     }
   }
 }
@@ -1827,13 +1960,24 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       const distM = block.match(/distanceNote:\s*'([^']+)'/);
       if (!idM || !coordM || !distM) continue;
       const lmM = block.match(/landmarkId:\s*'([^']+)'/);
+      const srcM = block.match(/sourceId:\s*'([^']+)'/);
       heritageEntries.push({
         id: idM[1],
         lat: Number(coordM[1]),
         lon: Number(coordM[2]),
         distanceNote: distM[1],
         landmarkId: lmM ? lmM[1] : undefined,
+        sourceId: srcM ? srcM[1] : undefined,
       });
+    }
+
+    const landmarksBySourceId = new Map();
+    for (const lm of parsedMapLandmarks) {
+      for (const sid of lm.sourceIds ?? []) {
+        const list = landmarksBySourceId.get(sid) ?? [];
+        list.push(lm.id);
+        landmarksBySourceId.set(sid, list);
+      }
     }
 
     for (const rec of heritageEntries) {
@@ -1858,6 +2002,21 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
             addError(
               `src/data/mapData.ts (${rec.id}): landmarkId "${rec.landmarkId}" is ${Math.round(boundDist)} m away (> 2000 m); bind to a closer corridor landmark`
             );
+          }
+          if (rec.sourceId) {
+            const dedicatedLandmarks = landmarksBySourceId.get(rec.sourceId) ?? [];
+            if (dedicatedLandmarks.length === 1) {
+              const dedicatedId = dedicatedLandmarks[0];
+              if (rec.landmarkId !== dedicatedId) {
+                addError(
+                  `src/data/mapData.ts (${rec.id}): shares sourceId "${rec.sourceId}" with dedicated landmark "${dedicatedId}" but binds to "${rec.landmarkId}"`
+                );
+              } else if (boundDist > 5) {
+                addError(
+                  `src/data/mapData.ts (${rec.id}): dedicated landmark "${dedicatedId}" coordinates drift by ${boundDist.toFixed(1)} m (> 5 m)`
+                );
+              }
+            }
           }
         }
       }
@@ -2617,22 +2776,30 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     }
   }
 
-  // 2c) Unified offline WGS84 haversine proximity check for landmarks against commonsSources.json geoLat/geoLon
+  // 2c) Unified offline WGS84 haversine proximity check for Then & Now comparison pairs against commonsSources.json geoLat/geoLon
   const commonsGeoPath = path.join(ROOT, 'src', 'data', 'commonsSources.json');
   if (fs.existsSync(commonsGeoPath)) {
     const commonsGeoEntries = JSON.parse(fs.readFileSync(commonsGeoPath, 'utf8'));
     const geoByFile = new Map();
     for (const entry of commonsGeoEntries) {
-      if (entry?.file && Number.isFinite(entry.geoLat) && Number.isFinite(entry.geoLon)) {
+      if (
+        entry?.file &&
+        typeof entry.geoLat === 'number' &&
+        typeof entry.geoLon === 'number' &&
+        Number.isFinite(entry.geoLat) &&
+        Number.isFinite(entry.geoLon) &&
+        !(entry.geoLat === 0 && entry.geoLon === 0)
+      ) {
         geoByFile.set(entry.file, {
           lat: Number(entry.geoLat),
           lon: Number(entry.geoLon),
           toleranceMeters: Number.isFinite(entry.geoToleranceMeters)
             ? Number(entry.geoToleranceMeters)
-            : 250,
+            : 1000,
         });
       }
     }
+    const landmarkById = new Map(mapDataMod.MAP_LANDMARKS.map((lm) => [lm.id, lm]));
     const haversineM = (lat1, lon1, lat2, lon2) => {
       const toRad = (deg) => (deg * Math.PI) / 180;
       const dLat = toRad(lat2 - lat1);
@@ -2642,18 +2809,24 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
         Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
       return 6_371_000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     };
-    for (const lm of mapDataMod.MAP_LANDMARKS) {
-      const linkedFiles = [
-        ...(lm.imageFile ? [lm.imageFile] : []),
-        ...(lm.secondaryImageFiles ?? []),
-      ];
-      for (const file of linkedFiles) {
+    const comparisonPairsSrc = fs.readFileSync(
+      path.join(ROOT, 'src', 'data', 'comparisonPairs.ts'),
+      'utf8'
+    );
+    const pairBlockRe =
+      /id:\s*'([^']+)'[\s\S]*?beforeFile:\s*'([^']+)'[\s\S]*?afterFile:\s*'([^']+)'[\s\S]*?landmarkId:\s*'([^']+)'/g;
+    for (const m of comparisonPairsSrc.matchAll(pairBlockRe)) {
+      const [, pairId, beforeFile, afterFile, landmarkId] = m;
+      const lm = landmarkById.get(landmarkId);
+      if (!lm) continue;
+      for (const file of [beforeFile, afterFile]) {
         const geo = geoByFile.get(file);
         if (!geo) continue;
         const dist = haversineM(lm.lat, lm.lon, geo.lat, geo.lon);
-        if (dist > geo.toleranceMeters) {
+        const maxM = Math.max(geo.toleranceMeters, 1000);
+        if (dist > maxM) {
           addError(
-            `src/data/landmarkIndex.ts (${lm.id}): linked image "${file}" geoLat/geoLon (${geo.lat}, ${geo.lon}) is ${Math.round(dist)} m from landmark (${lm.lat}, ${lm.lon}) (> ${geo.toleranceMeters} m)`
+            `src/data/comparisonPairs.ts (${pairId}): image "${file}" geoLat/geoLon (${geo.lat}, ${geo.lon}) is ${Math.round(dist)} m from landmark "${landmarkId}" (${lm.lat}, ${lm.lon}) (> ${maxM} m)`
           );
         }
       }

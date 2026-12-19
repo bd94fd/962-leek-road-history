@@ -4,6 +4,7 @@ import type {
   ComparisonPair,
   GalleryItem,
   SoldPriceRecord,
+  TerraceEpcOnlyRecord,
   TerraceSale,
 } from '../data/types';
 import { computePricePerSqm } from './priceParsers';
@@ -39,7 +40,10 @@ function toPrettyJson(data: unknown): string {
   return `${JSON.stringify(data, null, 2)}\n`;
 }
 
-export function buildPricesCsv(sales: readonly TerraceSale[]): string {
+export function buildPricesCsv(
+  sales: readonly TerraceSale[],
+  epcOnly: readonly TerraceEpcOnlyRecord[] = []
+): string {
   const headers = [
     'House No.',
     'Floor Area & EPC',
@@ -49,26 +53,44 @@ export function buildPricesCsv(sales: readonly TerraceSale[]): string {
     'Latest Sale',
     'Price per m² (£/m²)',
     'Notes',
+    'Source IDs',
   ];
-  const rows = sales.map((row) => {
+  const rows: unknown[][] = sales.map((row) => {
     const perSqm = computePricePerSqm(row.latest, row.area);
+    const areaAndEpc = row.epc ? `${row.area} · ${row.epc}` : row.area;
     return [
       row.houseNo,
-      row.area,
+      areaAndEpc,
       row.epcStatus,
       row.epcValidUntil ?? '',
       row.earliest,
       row.latest,
       perSqm !== null ? Math.round(perSqm) : '',
       row.notes,
+      (row.sourceIds ?? []).join('; '),
     ];
   });
+  for (const row of epcOnly) {
+    const areaAndEpc = row.epc ? `${row.area} · ${row.epc}` : row.area;
+    rows.push([
+      row.houseNo,
+      areaAndEpc,
+      row.epcStatus,
+      row.epcValidUntil ?? '',
+      '',
+      '',
+      '',
+      row.notes,
+      (row.sourceIds ?? []).join('; '),
+    ]);
+  }
   return toCsv(headers, rows);
 }
 
 export function buildPricesJson(
   sales962: readonly SoldPriceRecord[],
-  terraceSales: readonly TerraceSale[]
+  terraceSales: readonly TerraceSale[],
+  terraceEpcOnly: readonly TerraceEpcOnlyRecord[] = []
 ): string {
   return toPrettyJson({
     exportedAt: new Date().toISOString(),
@@ -81,6 +103,7 @@ export function buildPricesJson(
         return val !== null ? Math.round(val) : null;
       })(),
     })),
+    terraceEpcOnly,
   });
 }
 
@@ -98,6 +121,7 @@ export function buildChecklistCsv(
     'Reference / What to Request',
     'Detail',
     'Research Notes',
+    'Source IDs',
   ];
   const rows = items.map((item) => {
     const status =
@@ -114,6 +138,7 @@ export function buildChecklistCsv(
       item.reference,
       item.detail,
       notes[item.id] ?? '',
+      (item.sourceIds ?? []).join('; '),
     ];
   });
   return toCsv(headers, rows);
@@ -139,6 +164,7 @@ export function buildChecklistJson(
       repositoryStatus: item.repositoryStatus ?? 'pending',
       completed: item.repositoryStatus === 'verified' || doneSet.has(item.id),
       note: notes[item.id] ?? '',
+      sourceIds: item.sourceIds ?? [],
     })),
   });
 }
@@ -289,10 +315,13 @@ export function buildGalleryCsv(items: readonly GalleryItem[]): string {
     'Category',
     'Date',
     'Caption',
+    'Alt Text',
     'Creator',
     'Source',
     'Archive Reference',
+    'Source ID',
     'Licence',
+    'Licence URL',
     'Source URL',
   ];
   const rows = items.map((item) => [
@@ -300,10 +329,13 @@ export function buildGalleryCsv(items: readonly GalleryItem[]): string {
     item.category,
     item.date,
     item.caption,
+    item.alt ?? '',
     item.creator ?? '',
     item.source,
     item.archiveRef ?? '',
+    item.sourceId ?? '',
     item.license,
+    item.licenseUrl ?? '',
     item.sourceUrl ?? '',
   ]);
   return toCsv(headers, rows);
@@ -318,9 +350,11 @@ export function buildGalleryJson(items: readonly GalleryItem[]): string {
       category: item.category,
       date: item.date,
       caption: item.caption,
+      alt: item.alt ?? null,
       creator: item.creator ?? null,
       source: item.source,
       archiveRef: item.archiveRef ?? null,
+      sourceId: item.sourceId ?? null,
       license: item.license,
       licenseUrl: item.licenseUrl ?? null,
       sourceUrl: item.sourceUrl ?? null,
@@ -407,10 +441,13 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
           category: item.category,
           date: item.date,
           caption: item.caption,
+          alt: item.alt ?? null,
           creator: item.creator ?? null,
           source: item.source,
           archiveRef: item.archiveRef ?? null,
+          sourceId: item.sourceId ?? null,
           license: item.license,
+          licenseUrl: item.licenseUrl ?? null,
           sourceUrl: item.sourceUrl ?? null,
           ...(itemNote ? { note: itemNote } : {}),
           ...(itemTags.length > 0 ? { tags: [...itemTags] } : {}),
@@ -428,6 +465,9 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
           afterLabel: pair.afterLabel,
           afterFile: pair.afterFile,
           notes: pair.notes,
+          landmarkId: pair.landmarkId ?? null,
+          sourceIds: pair.sourceIds ?? [],
+          alternates: pair.alternates ?? null,
           ...(itemNote ? { note: itemNote } : {}),
           ...(itemTags.length > 0 ? { tags: [...itemTags] } : {}),
         };
@@ -456,8 +496,12 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       'ID / File',
       'Title / Caption',
       'Date / Era',
+      'Creator',
       'Repository / Location',
       'Archive Reference / Details',
+      'Licence',
+      'Access Note',
+      'Source ID',
       'URL',
       'Research Note',
       'Tags',
@@ -469,8 +513,12 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         item.file,
         item.caption,
         item.date,
+        item.creator ?? '',
         item.source,
-        item.archiveRef ?? item.license,
+        item.archiveRef ?? '',
+        item.license,
+        '',
+        item.sourceId ?? '',
         item.sourceUrl ?? '',
         getItemNote('plate', item.file),
         getItemTags('plate', item.file).join('; '),
@@ -482,8 +530,12 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         pair.id,
         pair.title,
         `${pair.beforeLabel} vs ${pair.afterLabel}`,
+        '',
         pair.location,
         pair.notes,
+        '',
+        '',
+        (pair.sourceIds ?? []).join('; '),
         '',
         getItemNote('comparison', pair.id),
         getItemTags('comparison', pair.id).join('; '),
@@ -495,8 +547,12 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         src.id,
         src.label,
         '',
+        '',
         src.repository,
-        src.archiveRef ?? src.accessNote ?? '',
+        src.archiveRef ?? '',
+        '',
+        src.accessNote ?? '',
+        src.id,
         src.url ?? '',
         getItemNote('source', src.id),
         getItemTags('source', src.id).join('; '),

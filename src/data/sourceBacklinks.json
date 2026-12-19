@@ -105,6 +105,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "bfa_1946_eaw001875_sneyd_colliery_burslem.jpg"
+    },
+    {
+      "id": "compare-sneyd-colliery-sneyd-hill-park",
+      "label": "Sneyd Colliery & Sneyd Hill Park (1946 vs 2016)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "sneyd-colliery-sneyd-hill-park"
     }
   ],
   "bfa_eaw001882": [
@@ -152,6 +159,13 @@
       "item": "limekiln-bank-1950s-aerial"
     },
     {
+      "id": "map-trent-sanitary-works-caldon-canal",
+      "label": "Trent Sanitary Works & Caldon Canal",
+      "section": "Map",
+      "tab": "map",
+      "item": "trent-sanitary-works-caldon-canal"
+    },
+    {
       "id": "gallery-bfa_1951_eaw036096_trent_sanitary_works_canal.jpg",
       "label": "18 May 1951 · Britain from Above 18 May 1951 EAW036096 post-war aerial of Trent Sanitary Works, Joiners Square, and the Caldon Canal basin, Hanley (SJ889470; eastern edge of Aerofilms coverage west of Easting 389000)",
       "section": "Gallery",
@@ -193,6 +207,13 @@
       "item": "limekiln-bank-1950s-aerial"
     },
     {
+      "id": "map-trent-sanitary-works-caldon-canal",
+      "label": "Trent Sanitary Works & Caldon Canal",
+      "section": "Map",
+      "tab": "map",
+      "item": "trent-sanitary-works-caldon-canal"
+    },
+    {
       "id": "gallery-bfa_1951_eaw036099_trent_sanitary_works_environs.jpg",
       "label": "18 May 1951 · Britain from Above 18 May 1951 EAW036099 post-war aerial of Trent Sanitary Works and Bucknall New Road industrial environs, Hanley (SJ889470; no Aerofilms coverage east of Easting 389000)",
       "section": "Gallery",
@@ -221,6 +242,13 @@
       "section": "Map",
       "tab": "map",
       "item": "trent-valley-caldon-canal-panorama"
+    },
+    {
+      "id": "map-trent-sanitary-works-caldon-canal",
+      "label": "Trent Sanitary Works & Caldon Canal",
+      "section": "Map",
+      "tab": "map",
+      "item": "trent-sanitary-works-caldon-canal"
     },
     {
       "id": "gallery-bfa_1951_eaw036100_trent_sanitary_works_hanley.jpg",
@@ -271,6 +299,13 @@
       "item": "limekiln-bank-1950s-aerial"
     },
     {
+      "id": "map-hanley-pottery-bucknall-new-road",
+      "label": "Hanley Pottery & Bucknall New Road",
+      "section": "Map",
+      "tab": "map",
+      "item": "hanley-pottery-bucknall-new-road"
+    },
+    {
       "id": "gallery-bfa_1951_eaw036103_hanley_pottery_environs.jpg",
       "label": "18 May 1951 · Britain from Above 18 May 1951 EAW036103 post-war aerial of Hanley Pottery and surrounding industrial streets, Hanley (SJ888471)",
       "section": "Gallery",
@@ -292,6 +327,13 @@
       "section": "Map",
       "tab": "map",
       "item": "limekiln-bank-1950s-aerial"
+    },
+    {
+      "id": "map-hanley-pottery-bucknall-new-road",
+      "label": "Hanley Pottery & Bucknall New Road",
+      "section": "Map",
+      "tab": "map",
+      "item": "hanley-pottery-bucknall-new-road"
     },
     {
       "id": "gallery-bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg",
@@ -397,6 +439,13 @@
       "section": "Story",
       "tab": "explore",
       "storyId": "glowing-steel-ivy-house-foundry"
+    },
+    {
+      "id": "map-trent-sanitary-works-caldon-canal",
+      "label": "Trent Sanitary Works & Caldon Canal",
+      "section": "Map",
+      "tab": "map",
+      "item": "trent-sanitary-works-caldon-canal"
     },
     {
       "id": "gallery-bfa_1931_epw036110_trent_sanitary_works_east.jpg",
@@ -669,6 +718,20 @@
       "item": "timeline-1931-aerofilms-aerial-survey"
     },
     {
+      "id": "map-hanley-pottery-bucknall-new-road",
+      "label": "Hanley Pottery & Bucknall New Road",
+      "section": "Map",
+      "tab": "map",
+      "item": "hanley-pottery-bucknall-new-road"
+    },
+    {
+      "id": "map-bucknall-new-road-corridor",
+      "label": "Bucknall New Road Corridor, Hanley",
+      "section": "Map",
+      "tab": "map",
+      "item": "bucknall-new-road-corridor"
+    },
+    {
       "id": "gallery-bfa_1937_epw053357_bucknall_new_road.jpg",
       "label": "1937 · Britain from Above 1937 EPW053357 aerial view of residential area off Bucknall New Road, Hanley",
       "section": "Gallery",
@@ -698,6 +761,13 @@
     }
   ],
   "bfa_epw053358": [
+    {
+      "id": "map-trent-sanitary-works-caldon-canal",
+      "label": "Trent Sanitary Works & Caldon Canal",
+      "section": "Map",
+      "tab": "map",
+      "item": "trent-sanitary-works-caldon-canal"
+    },
     {
       "id": "gallery-bfa_1937_epw053358_trent_sanitary_works.jpg",
       "label": "1937 · Britain from Above 1937 EPW053358 aerial view of the Trent Sanitary Works (Earthenware), Hanley",
@@ -1960,6 +2030,13 @@
       "item": "eaton-park-mineral-railway-bridge"
     },
     {
+      "id": "map-adderley-green-colliery-anchor-road",
+      "label": "Adderley Green Colliery & Anchor Road",
+      "section": "Map",
+      "tab": "map",
+      "item": "adderley-green-colliery-anchor-road"
+    },
+    {
       "id": "gallery-coal_mine_entries_2026.png",
       "label": "2026 · Mining Remediation Authority (formerly Coal Authority): recorded mine entries around ST1 6AT (2026)",
       "section": "Gallery",
@@ -2018,6 +2095,86 @@
       "item": "lillydale-colliery"
     }
   ],
+  "commons_1577_saxton_staffordshire_map": [
+    {
+      "id": "gallery-commons_1577_saxton_staffordshire_map.jpg",
+      "label": "1577 · 1577 Christopher Saxton county map of Staffordshire (Staffordia) — earliest printed survey of the county and River Trent basin",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_1577_saxton_staffordshire_map.jpg"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    }
+  ],
+  "commons_1610_speed_staffordshire_map": [
+    {
+      "id": "gallery-commons_1610_speed_staffordshire_map.jpg",
+      "label": "1610–1616 · 1610–1616 John Speed engraved map of Staffordshire with town plans of Stafford and Lichfield",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_1610_speed_staffordshire_map.jpg"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    }
+  ],
+  "commons_1667_blaeu_staffordshire_map": [
+    {
+      "id": "gallery-commons_1667_blaeu_staffordshire_map.jpg",
+      "label": "1667 · 1667 Joan Blaeu Atlas Maior county map of Staffordshire (Staffordiensis Comitatus) showing Pirehill Hundred and the River Trent",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_1667_blaeu_staffordshire_map.jpg"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    }
+  ],
+  "commons_1695_morden_staffordshire_map": [
+    {
+      "id": "gallery-commons_1695_morden_staffordshire_map.jpg",
+      "label": "1695 · 1695 Robert Morden county map of Staffordshire from Edmund Gibson’s edition of Camden’s Britannia",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_1695_morden_staffordshire_map.jpg"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    }
+  ],
+  "commons_1760_bowen_staffordshire_map": [
+    {
+      "id": "gallery-commons_1760_bowen_staffordshire_map.jpg",
+      "label": "c.1760 · c.1760 Emanuel Bowen Improved Map of the County of Stafford from the Large English Atlas (BnF btv1b53022952w)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_1760_bowen_staffordshire_map.jpg"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    }
+  ],
   "commons_1775_yates_north_staffordshire": [
     {
       "id": "gallery-commons_1775_yates_north_staffordshire.jpg",
@@ -2025,6 +2182,38 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_1775_yates_north_staffordshire.jpg"
+    }
+  ],
+  "commons_1805_cary_staffordshire_map": [
+    {
+      "id": "gallery-commons_1805_cary_staffordshire_map.jpg",
+      "label": "26 March 1805 · 1805 John Cary Map of Staffordshire from the Best Authorities (HMC01.4717) bridging 1775 Yates and 1818–19 Greenwood",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_1805_cary_staffordshire_map.jpg"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    }
+  ],
+  "commons_1806_cary_staffordshire_map_bnf": [
+    {
+      "id": "gallery-commons_1806_cary_staffordshire_map_bnf.jpg",
+      "label": "1806 · 1806 John Cary New Map of Staffordshire Divided into Hundreds (BnF btv1b84431896) depicting Hanley, Bucknall, and the Caldon Canal",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_1806_cary_staffordshire_map_bnf.jpg"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
     }
   ],
   "commons_1818_1819_greenwood_walker_staffordshire": [
@@ -2043,6 +2232,22 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_1836_osd_346_stoke.jpg"
+    }
+  ],
+  "commons_1842_pigot_staffordshire_map": [
+    {
+      "id": "gallery-commons_1842_pigot_staffordshire_map.jpg",
+      "label": "1842 · 1842 Pigot & Co. engraved map of Staffordshire (p. 2.380) showing the early railway era across the Potteries",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_1842_pigot_staffordshire_map.jpg"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
     }
   ],
   "commons_1874_1892_nsr_locomotive_no_39": [
@@ -2181,11 +2386,25 @@
   ],
   "commons_1978_etruria_bottom_lock_4464810": [
     {
+      "id": "map-etruria-staircase-lock-caldon-junction",
+      "label": "Etruria Staircase Lock & Junction",
+      "section": "Map",
+      "tab": "map",
+      "item": "etruria-staircase-lock-caldon-junction"
+    },
+    {
       "id": "gallery-commons_1978_etruria_bottom_lock_caldon_canal_4464810.jpg",
       "label": "April 1978 · April 1978 view of Etruria Bottom Lock on the Caldon Canal near Etruria Junction (Geograph 4464810)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_1978_etruria_bottom_lock_caldon_canal_4464810.jpg"
+    },
+    {
+      "id": "compare-etruria-staircase-lock-caldon-junction",
+      "label": "Etruria Staircase Lock & Junction (1978 vs 2004)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "etruria-staircase-lock-caldon-junction"
     }
   ],
   "commons_1978_locks_1_and_2_caldon_canal_2464313": [
@@ -2308,6 +2527,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_1993_planet_lock_caldon_canal_603962.jpg"
+    },
+    {
+      "id": "compare-planet-lock-shelton-caldon-canal",
+      "label": "Planet Lock, Shelton (Caldon Canal, 1993 vs 2009)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "planet-lock-shelton-caldon-canal"
     }
   ],
   "commons_1993_potteries_boats_caldon_canal_604019": [
@@ -2422,6 +2648,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2007_ash_hall_bucknall_335671.jpg"
+    },
+    {
+      "id": "compare-ash-hall-bucknall-cassel-hospital",
+      "label": "Ash Hall, Bucknall (1941 Cassel Hospital vs 2007)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "ash-hall-bucknall-cassel-hospital"
     }
   ],
   "commons_2007_bagnall_road_milton_342027": [
@@ -2438,6 +2671,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2007_bagnall_road_milton_342027.jpg"
+    },
+    {
+      "id": "compare-bagnall-road-milton-corridor",
+      "label": "Bagnall Road, Milton (1964 vs 2007)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "bagnall-road-milton-corridor"
     }
   ],
   "commons_2007_baptist_church_milton_339283": [
@@ -2454,6 +2694,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2007_baptist_church_milton_339283.jpg"
+    },
+    {
+      "id": "compare-millrise-congregational-milton-baptist-chapel",
+      "label": "Millrise Congregational & Milton Baptist Chapel (1964 vs 2007)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "millrise-congregational-milton-baptist-chapel"
     }
   ],
   "commons_2007_bucknall_hospital_339394": [
@@ -2538,11 +2785,25 @@
       "item": "travellers-rest-inn-bucknall"
     },
     {
+      "id": "map-travellers-rest-milton",
+      "label": "The Travellers Rest, Milton",
+      "section": "Map",
+      "tab": "map",
+      "item": "travellers-rest-milton"
+    },
+    {
       "id": "gallery-commons_2007_travellers_rest_milton_341300.jpg",
       "label": "15 February 2007 · Travellers Rest, Milton (photographed 15 February 2007, Geograph 341300)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2007_travellers_rest_milton_341300.jpg"
+    },
+    {
+      "id": "compare-travellers-rest-milton-leek-road",
+      "label": "The Travellers Rest, Leek Road, Milton (1982 vs 2007)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "travellers-rest-milton-leek-road"
     }
   ],
   "commons_2009_bucknall_methodist_church_2449033": [
@@ -2641,6 +2902,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2009_narrowboat_planet_lock_shelton_6110622.jpg"
+    },
+    {
+      "id": "compare-planet-lock-shelton-caldon-canal",
+      "label": "Planet Lock, Shelton (Caldon Canal, 1993 vs 2009)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "planet-lock-shelton-caldon-canal"
     }
   ],
   "commons_2009_river_trent_bucknall_park_1501636": [
@@ -3416,6 +3684,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2016_burslem_sneyd_hill_5209142.jpg"
+    },
+    {
+      "id": "compare-sneyd-colliery-sneyd-hill-park",
+      "label": "Sneyd Colliery & Sneyd Hill Park (1946 vs 2016)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "sneyd-colliery-sneyd-hill-park"
     }
   ],
   "commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966": [
@@ -3468,11 +3743,11 @@
   ],
   "commons_2017_across_trent_valley_5579837": [
     {
-      "id": "gallery-commons_2017_across_trent_valley_5579837.jpg",
+      "id": "gallery-commons_2015_across_trent_valley_5579837.jpg",
       "label": "31 July 2015 · View across the Trent Valley near Stoke-on-Trent overlooking the Bucknall and Abbey Hulton ridge (Geograph 5579837)",
       "section": "Gallery",
       "tab": "gallery",
-      "img": "commons_2017_across_trent_valley_5579837.jpg"
+      "img": "commons_2015_across_trent_valley_5579837.jpg"
     }
   ],
   "commons_2017_bridge_5b_caldon_canal_hanley_park_5588387": [
@@ -3643,6 +3918,29 @@
       "img": "commons_2018_river_trent_northwood_abbey_hulton_5748224.jpg"
     }
   ],
+  "commons_2019_abbey_level_crossing_disused_6080367": [
+    {
+      "id": "map-abbey-level-crossing-hulton",
+      "label": "Abbey Level Crossing, Abbey Hulton",
+      "section": "Map",
+      "tab": "map",
+      "item": "abbey-level-crossing-hulton"
+    },
+    {
+      "id": "gallery-commons_2019_abbey_level_crossing_disused_6080367.jpg",
+      "label": "26 February 2019 · Disused Abbey Level Crossing on the former Biddulph Valley & Leek railway line at Abbey Hulton (Geograph 6080367)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2019_abbey_level_crossing_disused_6080367.jpg"
+    },
+    {
+      "id": "compare-abbey-level-crossing-hulton",
+      "label": "Abbey Level Crossing, Abbey Hulton (1965 vs 2019)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "abbey-level-crossing-hulton"
+    }
+  ],
   "commons_2019_bentilee_community_centre_6212250": [
     {
       "id": "map-bentilee-ubberley-postwar-estate",
@@ -3723,6 +4021,52 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2019_disused_railway_bridge_canal_6080362.jpg"
+    }
+  ],
+  "commons_2019_factory_bridge_milton_caldon_canal_6372240": [
+    {
+      "id": "map-factory-bridge-british-aluminium-milton",
+      "label": "Factory Bridge & British Aluminium, Milton",
+      "section": "Map",
+      "tab": "map",
+      "item": "factory-bridge-british-aluminium-milton"
+    },
+    {
+      "id": "gallery-commons_2019_factory_bridge_milton_caldon_canal_6372240.jpg",
+      "label": "12 September 2019 · Factory Bridge crossing the Caldon Canal near the former British Aluminium works at Milton (Geograph 6372240)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2019_factory_bridge_milton_caldon_canal_6372240.jpg"
+    },
+    {
+      "id": "compare-british-aluminium-factory-bridge-milton",
+      "label": "British Aluminium & Factory Bridge, Milton (1954 vs 2019)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "british-aluminium-factory-bridge-milton"
+    }
+  ],
+  "commons_2019_lichfield_street_bridge_joiners_square_6367629": [
+    {
+      "id": "map-lichfield-street-bridge-caldon-canal",
+      "label": "Lichfield Street Bridge, Joiners Square",
+      "section": "Map",
+      "tab": "map",
+      "item": "lichfield-street-bridge-caldon-canal"
+    },
+    {
+      "id": "gallery-commons_2019_lichfield_street_bridge_joiners_square_6367629.jpg",
+      "label": "12 September 2019 · Lichfield Street Bridge crossing the Caldon Canal near Joiners Square, Stoke-on-Trent (Geograph 6367629)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2019_lichfield_street_bridge_joiners_square_6367629.jpg"
+    },
+    {
+      "id": "compare-lichfield-street-bridge-joiners-square",
+      "label": "Lichfield Street Bridge (No. 8), Joiners Square (1974 vs 2019)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "lichfield-street-bridge-joiners-square"
     }
   ],
   "commons_2019_railway_bridge_north_bucknall_6341155": [
@@ -3830,6 +4174,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2020_the_remains_of_bridge_17_caldon_canal_6635747.jpg"
+    },
+    {
+      "id": "compare-foxley-lift-bridge-caldon-canal",
+      "label": "Foxley Lift Bridge (No. 17) & Milton Reach (1962 vs 2009–2024)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "foxley-lift-bridge-caldon-canal"
     }
   ],
   "commons_2021_hanley_park_bandstand_and_pavilion_6758938": [
@@ -3855,6 +4206,29 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2022_ash_road_terrace_werrington_road_7515022.jpg"
+    }
+  ],
+  "commons_2023_caldon_canal_northwood_7491267": [
+    {
+      "id": "map-caldon-canal-northwood-towpath",
+      "label": "Caldon Canal Northwood Towpath",
+      "section": "Map",
+      "tab": "map",
+      "item": "caldon-canal-northwood-towpath"
+    },
+    {
+      "id": "gallery-commons_2023_caldon_canal_northwood_7491267.jpg",
+      "label": "18 May 2023 · Caldon Canal towpath and wooded cutting between Bucknall and Northwood (Geograph 7491267)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2023_caldon_canal_northwood_7491267.jpg"
+    },
+    {
+      "id": "compare-caldon-canal-northwood-towpath-reach",
+      "label": "Caldon Canal Bucknall & Northwood Towpath (1954 vs 2023)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "caldon-canal-northwood-towpath-reach"
     }
   ],
   "commons_2024_aerial_hanley_park": [
@@ -3905,6 +4279,29 @@
       "img": "commons_2024_buildings_on_caldon_quay_7769308.jpg"
     }
   ],
+  "commons_2024_eastwood_pottery_hanley_7769316": [
+    {
+      "id": "map-eastwood-emma-bridgewater-pottery",
+      "label": "Eastwood & Emma Bridgewater Pottery",
+      "section": "Map",
+      "tab": "map",
+      "item": "eastwood-emma-bridgewater-pottery"
+    },
+    {
+      "id": "gallery-commons_2024_eastwood_pottery_hanley_7769316.jpg",
+      "label": "6 May 2024 · Eastwood Works (Emma Bridgewater Pottery) on Lichfield Street beside the Caldon Canal, Hanley (Geograph 7769316)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2024_eastwood_pottery_hanley_7769316.jpg"
+    },
+    {
+      "id": "compare-eastwood-emma-bridgewater-pottery",
+      "label": "Eastwood & Emma Bridgewater Pottery, Hanley (1963 vs 2024)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "eastwood-emma-bridgewater-pottery"
+    }
+  ],
   "commons_2024_pithead_wheel_at_central_forest_park_7928041": [
     {
       "id": "map-hanley-deep-pit-central-forest-park",
@@ -3919,6 +4316,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2024_pithead_wheel_at_central_forest_park_7928041.jpg"
+    },
+    {
+      "id": "compare-central-forest-park-hanley-deep-pit",
+      "label": "Hanley Deep Pit & Central Forest Park (1963 vs 2024)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "central-forest-park-hanley-deep-pit"
     }
   ],
   "commons_2025_hanley_railway_station_site": [
@@ -3928,6 +4332,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2025_hanley_railway_station_site.jpg"
+    },
+    {
+      "id": "compare-hanley-railway-station-site",
+      "label": "Hanley Railway Station (Loop Line, 1963 vs 2025)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "hanley-railway-station-site"
     }
   ],
   "commons_aerial_northwood_park_2024": [
@@ -4003,11 +4414,25 @@
   ],
   "commons_botteslow_road_bridge_near_hanley_stoke_on": [
     {
+      "id": "map-botteslow-street-bridge-caldon-canal",
+      "label": "Botteslow Street Bridge, Caldon Canal",
+      "section": "Map",
+      "tab": "map",
+      "item": "botteslow-street-bridge-caldon-canal"
+    },
+    {
       "id": "gallery-commons_2019_botteslow_road_bridge_near_hanley_stoke_on_trent.jpg",
       "label": "4 September 2009 · Botteslow Road Bridge crossing the Caldon Canal between Hanley and Bucknall (Geograph 6108898)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2019_botteslow_road_bridge_near_hanley_stoke_on_trent.jpg"
+    },
+    {
+      "id": "compare-botteslow-street-road-bridge-caldon-canal",
+      "label": "Botteslow Street & Road Bridge, Caldon Canal (1963 vs 2009)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "botteslow-street-road-bridge-caldon-canal"
     }
   ],
   "commons_bridge_over_the_canal_to_the_etruria_indus": [
@@ -4174,11 +4599,18 @@
       "item": "caldon-canal-old-milemarker"
     },
     {
-      "id": "gallery-commons_2019_caldon_canal_old_milemarker_6077232.jpg",
+      "id": "gallery-commons_2003_caldon_canal_old_milemarker_6077232.jpg",
       "label": "2003 · Historic cast-iron milemarker beside the Caldon Canal towpath at Northwood near Birches Head (Geograph 6077232)",
       "section": "Gallery",
       "tab": "gallery",
-      "img": "commons_2019_caldon_canal_old_milemarker_6077232.jpg"
+      "img": "commons_2003_caldon_canal_old_milemarker_6077232.jpg"
+    },
+    {
+      "id": "compare-caldon-canal-cast-iron-milestones",
+      "label": "Caldon Canal Cast-Iron Milestones (1954 vs 2003)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "caldon-canal-cast-iron-milestones"
     }
   ],
   "commons_canal_at_planet_lock_near_shelton_stoke_on": [
@@ -4228,11 +4660,25 @@
   ],
   "commons_etruria_staircase_lock_geograph_315836": [
     {
+      "id": "map-etruria-staircase-lock-caldon-junction",
+      "label": "Etruria Staircase Lock & Junction",
+      "section": "Map",
+      "tab": "map",
+      "item": "etruria-staircase-lock-caldon-junction"
+    },
+    {
       "id": "gallery-commons_2007_etruria_staircase_lock_geograph_315836.jpg",
       "label": "13 August 2004 · Etruria Staircase Lock on the Caldon Canal at Etruria (wider corridor context, Geograph 315836)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2007_etruria_staircase_lock_geograph_315836.jpg"
+    },
+    {
+      "id": "compare-etruria-staircase-lock-caldon-junction",
+      "label": "Etruria Staircase Lock & Junction (1978 vs 2004)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "etruria-staircase-lock-caldon-junction"
     }
   ],
   "commons_former_potteries_loop_line_bridge_geograph": [
@@ -4361,6 +4807,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2006_st_benedict_abbey_hulton_197901.jpg"
+    },
+    {
+      "id": "compare-st-benedict-church-abbey-hulton",
+      "label": "St Benedict RC Church, Abbey Hulton (1963–64 vs 2006)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "st-benedict-church-abbey-hulton"
     }
   ],
   "commons_geograph_1992584": [
@@ -4380,6 +4833,13 @@
     }
   ],
   "commons_geograph_2455197": [
+    {
+      "id": "map-bucknall-new-road-corridor",
+      "label": "Bucknall New Road Corridor, Hanley",
+      "section": "Map",
+      "tab": "map",
+      "item": "bucknall-new-road-corridor"
+    },
     {
       "id": "gallery-commons_2011_bucknall_new_road_hanley_2455197.jpg",
       "label": "11 June 2011 · 11 June 2011 view along Bucknall New Road in Hanley showing post-industrial regeneration along the corridor (Geograph 2455197)",
@@ -4549,6 +5009,13 @@
     }
   ],
   "commons_geograph_2486980": [
+    {
+      "id": "map-milton-bridge-18-caldon-canal",
+      "label": "Milton Bridge (No. 18), Caldon Canal",
+      "section": "Map",
+      "tab": "map",
+      "item": "milton-bridge-18-caldon-canal"
+    },
     {
       "id": "gallery-commons_2011_milton_bridge_caldon_canal_2486980.jpg",
       "label": "27 May 2011 · 27 May 2011 view of Milton Bridge on the Caldon Canal near Stoke-on-Trent (Geograph 2486980)",
@@ -4804,6 +5271,13 @@
       "item": "birches-head-st-matthew-corridor"
     },
     {
+      "id": "map-birches-head-bridge-15-caldon-canal",
+      "label": "Birches Head Bridge 15 & Crossing",
+      "section": "Map",
+      "tab": "map",
+      "item": "birches-head-bridge-15-caldon-canal"
+    },
+    {
       "id": "gallery-commons_2014_the_birches_head_3856888.jpg",
       "label": "21 February 2014 · 21 February 2014 view of The Birches Head public house on Birches Head Road (Geograph 3856888)",
       "section": "Gallery",
@@ -4921,6 +5395,13 @@
       "section": "Map",
       "tab": "map",
       "item": "hanley-bucknall-colliery"
+    },
+    {
+      "id": "map-adderley-green-colliery-anchor-road",
+      "label": "Adderley Green Colliery & Anchor Road",
+      "section": "Map",
+      "tab": "map",
+      "item": "adderley-green-colliery-anchor-road"
     },
     {
       "id": "gallery-commons_2014_path_anchor_road_adderley_green_4068716.jpg",
@@ -5249,6 +5730,13 @@
     }
   ],
   "commons_geograph_5564170": [
+    {
+      "id": "map-birches-head-bridge-15-caldon-canal",
+      "label": "Birches Head Bridge 15 & Crossing",
+      "section": "Map",
+      "tab": "map",
+      "item": "birches-head-bridge-15-caldon-canal"
+    },
     {
       "id": "gallery-commons_2017_birches_head_bridge_15_5564170.jpg",
       "label": "3 October 2017 · 3 October 2017 view of Bridge 15 carrying Birches Head Road over the Caldon Canal (Geograph 5564170)",
@@ -5639,6 +6127,13 @@
   ],
   "commons_geograph_6372217": [
     {
+      "id": "map-birches-head-bridge-15-caldon-canal",
+      "label": "Birches Head Bridge 15 & Crossing",
+      "section": "Map",
+      "tab": "map",
+      "item": "birches-head-bridge-15-caldon-canal"
+    },
+    {
       "id": "gallery-commons_2019_birches_head_bridge_15_6372217.jpg",
       "label": "12 September 2019 · 12 September 2019 view of Birches Head Road Bridge (Bridge 15) over the Caldon Canal (Geograph 6372217)",
       "section": "Gallery",
@@ -5790,6 +6285,13 @@
       "item": "birches-head-st-matthew-corridor"
     },
     {
+      "id": "map-carmountside-caldon-canal-reach",
+      "label": "Carmountside Caldon Canal Reach",
+      "section": "Map",
+      "tab": "map",
+      "item": "carmountside-caldon-canal-reach"
+    },
+    {
       "id": "gallery-commons_2015_caldon_canal_birches_head_6868687.jpg",
       "label": "2 August 2015 · 2 August 2015 view of the Caldon Canal near Birches Head, Stoke-on-Trent (Geograph 6868687)",
       "section": "Gallery",
@@ -5893,6 +6395,13 @@
   ],
   "commons_geograph_7637895": [
     {
+      "id": "map-milton-bridge-18-caldon-canal",
+      "label": "Milton Bridge (No. 18), Caldon Canal",
+      "section": "Map",
+      "tab": "map",
+      "item": "milton-bridge-18-caldon-canal"
+    },
+    {
       "id": "gallery-commons_2023_milton_bridge_caldon_canal_7637895.jpg",
       "label": "23 October 2023 · 23 October 2023 autumn view along the Caldon Canal approaching Milton Bridge (Geograph 7637895)",
       "section": "Gallery",
@@ -5924,6 +6433,13 @@
     }
   ],
   "commons_geograph_7770328": [
+    {
+      "id": "map-milton-bridge-18-caldon-canal",
+      "label": "Milton Bridge (No. 18), Caldon Canal",
+      "section": "Map",
+      "tab": "map",
+      "item": "milton-bridge-18-caldon-canal"
+    },
     {
       "id": "gallery-commons_2024_bridge_18_caldon_canal_7770328.jpg",
       "label": "4 May 2024 · 4 May 2024 view of Bridge 18 (Milton Bridge) carrying Bagnall Road over the Caldon Canal (Geograph 7770328)",
@@ -5978,11 +6494,11 @@
       "item": "goodwin-ivy-house-foundry"
     },
     {
-      "id": "gallery-commons_2011_goodwin_transferring_molten_metal.jpg",
+      "id": "gallery-commons_2007_goodwin_transferring_molten_metal.jpg",
       "label": "3 January 2007 · Transferring molten metal from furnace to ladle at Goodwin Steel Castings, Ivy House Foundry, Hanley",
       "section": "Gallery",
       "tab": "gallery",
-      "img": "commons_2011_goodwin_transferring_molten_metal.jpg"
+      "img": "commons_2007_goodwin_transferring_molten_metal.jpg"
     }
   ],
   "commons_grand_canal_1771": [
@@ -6010,6 +6526,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2016_hanley_park_boathouse_geograph_5183328.jpg"
+    },
+    {
+      "id": "compare-hanley-park-lake-boathouse",
+      "label": "Hanley Park Lake & Boathouse (c.1900 vs 2016)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "hanley-park-lake-boathouse"
     }
   ],
   "commons_hanley_park_bridge_over_caldon_canal_geogr": [
@@ -6028,6 +6551,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2016_hanley_park_caldon_canal_and_footbridge_geograph.jpg"
+    },
+    {
+      "id": "compare-hanley-park-canal-towpath-footbridge",
+      "label": "Hanley Park Canal Towpath & Footbridge (1963 vs 2016)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "hanley-park-canal-towpath-footbridge"
     }
   ],
   "commons_hanley_park_pavilion_geograph_5183531": [
@@ -6037,6 +6567,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2016_hanley_park_pavilion_geograph_5183531.jpg"
+    },
+    {
+      "id": "compare-hanley-park-pavilion-bandstand",
+      "label": "Hanley Park Pavilion & Bandstand (c.1900 vs 2016)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "hanley-park-pavilion-bandstand"
     }
   ],
   "commons_health_centre_milton_geograph_341017": [
@@ -6057,11 +6594,11 @@
       "item": "ivy-house-lift-bridge"
     },
     {
-      "id": "gallery-commons_2021_ivy_house_lift_bridge_6868887.jpg",
+      "id": "gallery-commons_2015_ivy_house_lift_bridge_6868887.jpg",
       "label": "2 August 2015 · Ivy House Lift Bridge on the Caldon Canal directly beside Goodwin's Ivy House Foundry at the southern gateway of the Leek Road corridor (Geograph 6868887)",
       "section": "Gallery",
       "tab": "gallery",
-      "img": "commons_2021_ivy_house_lift_bridge_6868887.jpg"
+      "img": "commons_2015_ivy_house_lift_bridge_6868887.jpg"
     },
     {
       "id": "compare-ivy-house-lift-bridge",
@@ -6506,6 +7043,20 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "crt_1932_bw109_1_2_5_fowler_caldon_survey_sheet8.jpg"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    },
+    {
+      "id": "archive-slot-cat-crt-bw109-1-2-5-fowler-caldon-1932",
+      "label": "TNA · CRT BW109/1/2/5 (1932 Fowler Caldon Canal Survey, Sheets 1 & 8)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "CRT BW109/1/2/5 (1932 Fowler Caldon Canal Survey, Sheets 1 & 8)"
     }
   ],
   "crt_bw109_1_2_6": [
@@ -6543,6 +7094,20 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.png"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    },
+    {
+      "id": "archive-slot-cat-crt-bw109-1-2-6-caldon-strip-plans",
+      "label": "TNA · CRT BW109/1/2/6 (Caldon Branch Strip Plans, Sheets 1–3, 1890–1947)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "CRT BW109/1/2/6 (Caldon Branch Strip Plans, Sheets 1–3, 1890–1947)"
     }
   ],
   "crt_bw192_3_2_1_30_124": [
@@ -6659,6 +7224,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "crt_1900_bw192_3_2_1_5_2_ivy_house_bridge.jpg"
+    },
+    {
+      "id": "compare-ivy-house-lift-bridge",
+      "label": "Ivy House Lift Bridge & Caldon Canal",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "ivy-house-lift-bridge"
     }
   ],
   "crt_bw192_3_2_1_5_20": [
@@ -6682,6 +7254,13 @@
       "section": "Compare",
       "tab": "gallery",
       "comparePairId": "caldon-canal-bucknall-trent-valley-1954"
+    },
+    {
+      "id": "compare-caldon-canal-cast-iron-milestones",
+      "label": "Caldon Canal Cast-Iron Milestones (1954 vs 2003)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "caldon-canal-cast-iron-milestones"
     }
   ],
   "crt_bw192_3_2_1_5_24": [
@@ -6691,6 +7270,13 @@
       "section": "Map",
       "tab": "map",
       "item": "trent-valley-caldon-canal-panorama"
+    },
+    {
+      "id": "map-caldon-canal-northwood-towpath",
+      "label": "Caldon Canal Northwood Towpath",
+      "section": "Map",
+      "tab": "map",
+      "item": "caldon-canal-northwood-towpath"
     },
     {
       "id": "gallery-crt_1954_bw192_3_2_1_5_24_river_trent_bucknall.jpg",
@@ -6705,6 +7291,13 @@
       "section": "Compare",
       "tab": "gallery",
       "comparePairId": "caldon-canal-bucknall-trent-valley-1954"
+    },
+    {
+      "id": "compare-caldon-canal-northwood-towpath-reach",
+      "label": "Caldon Canal Bucknall & Northwood Towpath (1954 vs 2023)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "caldon-canal-northwood-towpath-reach"
     }
   ],
   "crt_bw192_3_2_1_5_25": [
@@ -6748,11 +7341,25 @@
       "item": "hardmans-tar-works-milton-leek-line"
     },
     {
+      "id": "map-factory-bridge-british-aluminium-milton",
+      "label": "Factory Bridge & British Aluminium, Milton",
+      "section": "Map",
+      "tab": "map",
+      "item": "factory-bridge-british-aluminium-milton"
+    },
+    {
       "id": "gallery-crt_1954_bw192_3_2_1_5_9_british_aluminium_bridge.jpg",
       "label": "19 September 1954 · British Aluminium Bridge spanning the Caldon Canal beside the Milton rolling-mills industrial frontage on 19 September 1954 (BW192/3/2/1/5/9)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "crt_1954_bw192_3_2_1_5_9_british_aluminium_bridge.jpg"
+    },
+    {
+      "id": "compare-british-aluminium-factory-bridge-milton",
+      "label": "British Aluminium & Factory Bridge, Milton (1954 vs 2019)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "british-aluminium-factory-bridge-milton"
     }
   ],
   "crt_bw197_2_11_44": [
@@ -6945,6 +7552,13 @@
       "storyId": "narrowboats-caldon-canal"
     },
     {
+      "id": "map-carmountside-caldon-canal-reach",
+      "label": "Carmountside Caldon Canal Reach",
+      "section": "Map",
+      "tab": "map",
+      "item": "carmountside-caldon-canal-reach"
+    },
+    {
       "id": "compare-caldon-canal-milton-narrowboats",
       "label": "Caldon Canal Narrowboats & Milton Corridor",
       "section": "Compare",
@@ -6957,6 +7571,13 @@
       "section": "Compare",
       "tab": "gallery",
       "comparePairId": "carmountside-caldon-canal"
+    },
+    {
+      "id": "compare-planet-lock-shelton-caldon-canal",
+      "label": "Planet Lock, Shelton (Caldon Canal, 1993 vs 2009)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "planet-lock-shelton-caldon-canal"
     }
   ],
   "crt_d0901_02": [
@@ -6984,6 +7605,20 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "crt_1900_d4099_1_cauldon_bridge_cross_section.jpg"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    },
+    {
+      "id": "archive-slot-cat-crt-d4099-1-cauldon-bridge-cross-section",
+      "label": "TNA · CRT D4099/1 (c.1900 Cauldon Bridge Engineering Cross-Section)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "CRT D4099/1 (c.1900 Cauldon Bridge Engineering Cross-Section)"
     }
   ],
   "crt_d4099_2": [
@@ -7272,6 +7907,15 @@
       "section": "Compare",
       "tab": "gallery",
       "comparePairId": "trent-valley-overlook"
+    }
+  ],
+  "ea_lidar_dtm_1m_hillshade": [
+    {
+      "id": "archive-slot-cat-ea-lidar-dtm-1m-hillshade-corridor",
+      "label": "EA · Environment Agency LIDAR Composite DTM 1m Hillshade (WMS 1.3.0, OGL v3.0)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "Environment Agency LIDAR Composite DTM 1m Hillshade (WMS 1.3.0, OGL v3.0)"
     }
   ],
   "ea_station_4040": [
@@ -7672,6 +8316,22 @@
       "item": "overview-audit-Terrace starts at 940 as an end-terrace (making 962 the 12th bay from the river)"
     }
   ],
+  "esri_world_imagery_corridor": [
+    {
+      "id": "gallery-esri_2026_world_imagery_corridor.png",
+      "label": "2026 · 2026 Esri World Imagery orthographic stitched corridor plate (EPSG:3857 z16 5×4 tile mosaic centred on SJ 898 477)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "esri_2026_world_imagery_corridor.png"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    }
+  ],
   "fallen_railwaymen_proctor": [
     {
       "id": "timeline-1913-hanley-attestation-wwi-fallen",
@@ -7767,6 +8427,20 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "flickr_29333544505_mawson_plan_hanley_park.jpg"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    },
+    {
+      "id": "archive-slot-cat-hanley-park-mawson-plans-1897",
+      "label": "HE · Hanley Park Archival Plans — Mawson Plan (c.1897) & Park Map (c.1900)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "Hanley Park Archival Plans — Mawson Plan (c.1897) & Park Map (c.1900)"
     }
   ],
   "flickr_8102961276": [
@@ -7785,6 +8459,20 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "flickr_8149094138_map_of_hanley_park.jpg"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    },
+    {
+      "id": "archive-slot-cat-hanley-park-mawson-plans-1897",
+      "label": "HE · Hanley Park Archival Plans — Mawson Plan (c.1897) & Park Map (c.1900)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "Hanley Park Archival Plans — Mawson Plan (c.1897) & Park Map (c.1900)"
     }
   ],
   "fraser_1918_representation_people_ninth_schedule": [
@@ -10428,10 +11116,10 @@
     },
     {
       "id": "archive-slot-rec-bucknall-tithe-1845-whites-1851",
-      "label": "PASTTRACK · Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197 · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
+      "label": "PASTTRACK · Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
       "section": "Archive",
       "tab": "sources",
-      "q": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197 · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)"
+      "q": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)"
     }
   ],
   "ia_wilson_1870_imperial_gazetteer_bucknall": [
@@ -10797,6 +11485,15 @@
       "item": "timeline-1327-early-village-tax-rolls"
     }
   ],
+  "leicester_kellys_1896_staffs_p774": [
+    {
+      "id": "timeline-1788-corridor-inns-and-licensing",
+      "label": "1788–1878 · Bucknall Bowling Green Inn Deeds, Friendly Societies & Corridor Licensing",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1788-corridor-inns-and-licensing"
+    }
+  ],
   "leicester_kellys_1904_staffs_p813": [
     {
       "id": "timeline-1788-corridor-inns-and-licensing",
@@ -10813,6 +11510,22 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1788-corridor-inns-and-licensing"
+    }
+  ],
+  "leicester_post_office_1850_staffs_p320": [
+    {
+      "id": "timeline-1788-corridor-inns-and-licensing",
+      "label": "1788–1878 · Bucknall Bowling Green Inn Deeds, Friendly Societies & Corridor Licensing",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1788-corridor-inns-and-licensing"
+    },
+    {
+      "id": "timeline-1813-turnpike-trust-bridge-directories",
+      "label": "1813–1875 · Turnpike Trust Accounts, 1830 Bucknall Bridge & White’s Directories",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1813-turnpike-trust-bridge-directories"
     }
   ],
   "lma_ms11936_376_583308_mill": [
@@ -13072,6 +13785,24 @@
       "q": "NHLE 1001328 (Grade II* Park & Garden), NHLE 1220134/1220184/1195844/1290460, Stoke CA 22, TNA WDB 86/9/27, HLG 6/852, ED 32/745, PC10430, SRO 4531/3/1–6 & All Saints Hanley files"
     }
   ],
+  "london_gazette_28987_all_saints_1914": [
+    {
+      "id": "map-all-saints-church-joiners-square",
+      "label": "All Saints Church, Joiners Square",
+      "section": "Map",
+      "tab": "map",
+      "item": "all-saints-church-joiners-square"
+    }
+  ],
+  "london_gazette_29162_all_saints_1915": [
+    {
+      "id": "map-all-saints-church-joiners-square",
+      "label": "All Saints Church, Joiners Square",
+      "section": "Map",
+      "tab": "map",
+      "item": "all-saints-church-joiners-square"
+    }
+  ],
   "london_gazette_29171_botteslow_mill_1915": [
     {
       "id": "map-botteslow-bucknall-mill-corridor",
@@ -13086,6 +13817,15 @@
       "section": "Archive",
       "tab": "sources",
       "q": "SRO D1798/554/2/2, D3191/1/5, D1317/1/2/5/1; TNA BT 31/13930/122973, HLG 126/1328; MS 11936/376/583308"
+    }
+  ],
+  "london_gazette_29578_all_saints_1916": [
+    {
+      "id": "map-all-saints-church-joiners-square",
+      "label": "All Saints Church, Joiners Square",
+      "section": "Map",
+      "tab": "map",
+      "item": "all-saints-church-joiners-square"
     }
   ],
   "london_gazette_32770_stoke_corp_bill_1922": [
@@ -14038,6 +14778,13 @@
       "section": "Archive",
       "tab": "sources",
       "q": "NHLE 1001328 (Grade II* Park & Garden), NHLE 1220134/1220184/1195844/1290460, Stoke CA 22, TNA WDB 86/9/27, HLG 6/852, ED 32/745, PC10430, SRO 4531/3/1–6 & All Saints Hanley files"
+    },
+    {
+      "id": "archive-slot-cat-hanley-park-mawson-plans-1897",
+      "label": "HE · Hanley Park Archival Plans — Mawson Plan (c.1897) & Park Map (c.1900)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "Hanley Park Archival Plans — Mawson Plan (c.1897) & Park Map (c.1900)"
     }
   ],
   "nhle_1195844_hanley_cemetery_south_lodge": [
@@ -14118,6 +14865,22 @@
       "q": "NHLE 1001328 (Grade II* Park & Garden), NHLE 1220134/1220184/1195844/1290460, Stoke CA 22, TNA WDB 86/9/27, HLG 6/852, ED 32/745, PC10430, SRO 4531/3/1–6 & All Saints Hanley files"
     }
   ],
+  "nls_bartholomew_halfinch": [
+    {
+      "id": "gallery-nls_1897_1907_bartholomew_halfinch_corridor.png",
+      "label": "1897–1907 · 1897–1907 Bartholomew Half-Inch to the Mile stitched corridor plate showing Victorian north Staffordshire relief and roads",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "nls_1897_1907_bartholomew_halfinch_corridor.png"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    }
+  ],
   "nls_bgs_sheet123": [
     {
       "id": "gallery-nls_bgs_sheet123_geology_corridor.png",
@@ -14141,6 +14904,22 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "nls_1930s_land_utilisation_survey_corridor.png"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    }
+  ],
+  "nls_os_1inch_revised_colour": [
+    {
+      "id": "gallery-nls_1898_1904_os_one_inch_revised_colour_corridor.png",
+      "label": "1898–1904 · 1898–1904 Ordnance Survey One-Inch Revised New Series Coloured Hills stitched corridor plate (Hanley–Bucknall–Leek)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "nls_1898_1904_os_one_inch_revised_colour_corridor.png"
     },
     {
       "id": "compare-leek-road-cartography",
@@ -14298,6 +15077,22 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    }
+  ],
+  "nls_os_natgrid_1250": [
+    {
+      "id": "gallery-nls_1944_1972_os_natgrid_1250_corridor.png",
+      "label": "1944–1972 · 1944–1972 Ordnance Survey 1:1,250 National Grid stitched corridor plate centred on 962 Leek Road / Trent Terrace (SJ 898 477)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "nls_1944_1972_os_natgrid_1250_corridor.png"
     },
     {
       "id": "compare-leek-road-cartography",
@@ -14599,6 +15394,38 @@
       "section": "Archive",
       "tab": "sources",
       "q": "Stoke Local Plan Heritage Topic Paper · SMA Monograph 21 (2004) · Tomkinson (1994) · BL Cotton Ch XI/38 (1232)"
+    }
+  ],
+  "os_25inch_staffs_xii_14_1924": [
+    {
+      "id": "archive-slot-cat-nls-os-25inch-staffs-xii-14-1924",
+      "label": "NLS · OS 25-inch Staffordshire Sheet XII.14 (Revised 1922, Published 1924)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "OS 25-inch Staffordshire Sheet XII.14 (Revised 1922, Published 1924)"
+    }
+  ],
+  "os_25inch_staffs_xii_14_1937": [
+    {
+      "id": "compare-st-benedict-church-abbey-hulton",
+      "label": "St Benedict RC Church, Abbey Hulton (1963–64 vs 2006)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "st-benedict-church-abbey-hulton"
+    },
+    {
+      "id": "archive-slot-cat-potteries-ash-hall-os-1899-1937",
+      "label": "NLS · OS 25-inch Staffordshire Sheet XII.14 (1899 & 1937) — Ash Hall, Bucknall",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "OS 25-inch Staffordshire Sheet XII.14 (1899 & 1937) — Ash Hall, Bucknall"
+    },
+    {
+      "id": "archive-slot-cat-nls-os-25inch-staffs-xii-14-1937",
+      "label": "NLS · OS 25-inch Staffordshire Sheet XII.14 (Revised 1937, Published 1938)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "OS 25-inch Staffordshire Sheet XII.14 (Revised 1937, Published 1938)"
     }
   ],
   "osm_corridor_overview_sj898477": [
@@ -14908,11 +15735,25 @@
   ],
   "pasttrack_17668": [
     {
+      "id": "map-lichfield-street-bridge-caldon-canal",
+      "label": "Lichfield Street Bridge, Joiners Square",
+      "section": "Map",
+      "tab": "map",
+      "item": "lichfield-street-bridge-caldon-canal"
+    },
+    {
       "id": "gallery-pasttrack_1974_lichfield_street_bridge_inn_caldon_canal_17668.jpg",
       "label": "1974 · 1974 view of Lichfield Street and the Bridge Inn beside the Caldon Canal bridge, Hanley (17668)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "pasttrack_1974_lichfield_street_bridge_inn_caldon_canal_17668.jpg"
+    },
+    {
+      "id": "compare-lichfield-street-bridge-joiners-square",
+      "label": "Lichfield Street Bridge (No. 8), Joiners Square (1974 vs 2019)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "lichfield-street-bridge-joiners-square"
     }
   ],
   "pasttrack_17685": [
@@ -15065,10 +15906,10 @@
     },
     {
       "id": "archive-slot-rec-bucknall-tithe-1845-whites-1851",
-      "label": "PASTTRACK · Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197 · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
+      "label": "PASTTRACK · Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
       "section": "Archive",
       "tab": "sources",
-      "q": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197 · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)"
+      "q": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)"
     }
   ],
   "pasttrack_21372": [
@@ -15106,10 +15947,10 @@
     },
     {
       "id": "archive-slot-rec-bucknall-tithe-1845-whites-1851",
-      "label": "PASTTRACK · Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197 · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
+      "label": "PASTTRACK · Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
       "section": "Archive",
       "tab": "sources",
-      "q": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197 · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)"
+      "q": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)"
     }
   ],
   "pasttrack_21428": [
@@ -15264,11 +16105,25 @@
       "item": "trent-valley-abbey-hulton-1964"
     },
     {
+      "id": "map-abbey-level-crossing-hulton",
+      "label": "Abbey Level Crossing, Abbey Hulton",
+      "section": "Map",
+      "tab": "map",
+      "item": "abbey-level-crossing-hulton"
+    },
+    {
       "id": "gallery-pasttrack_1965_abbey_crossing_31637.jpg",
       "label": "23 February 1965 · 23 February 1965 view of Abbey Level Crossing and Caldon Canal bridge, Abbey Hulton (31637)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "pasttrack_1965_abbey_crossing_31637.jpg"
+    },
+    {
+      "id": "compare-abbey-level-crossing-hulton",
+      "label": "Abbey Level Crossing, Abbey Hulton (1965 vs 2019)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "abbey-level-crossing-hulton"
     }
   ],
   "pasttrack_31652": [
@@ -15325,11 +16180,25 @@
   ],
   "pasttrack_32696": [
     {
+      "id": "map-eastwood-emma-bridgewater-pottery",
+      "label": "Eastwood & Emma Bridgewater Pottery",
+      "section": "Map",
+      "tab": "map",
+      "item": "eastwood-emma-bridgewater-pottery"
+    },
+    {
       "id": "gallery-pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.jpg",
       "label": "August 1963 · August 1963 Bert Bentley photograph of Eastwood Pottery, Lichfield Street, Hanley (Caldon Canal corridor, Past Track 32696)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.jpg"
+    },
+    {
+      "id": "compare-eastwood-emma-bridgewater-pottery",
+      "label": "Eastwood & Emma Bridgewater Pottery, Hanley (1963 vs 2024)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "eastwood-emma-bridgewater-pottery"
     }
   ],
   "pasttrack_32697": [
@@ -15359,6 +16228,13 @@
       "item": "trent-valley-abbey-hulton-1964"
     },
     {
+      "id": "map-carmountside-caldon-canal-reach",
+      "label": "Carmountside Caldon Canal Reach",
+      "section": "Map",
+      "tab": "map",
+      "item": "carmountside-caldon-canal-reach"
+    },
+    {
       "id": "gallery-pasttrack_1920_caldon_canal_carmountside_32848.jpg",
       "label": "1920 · 1920 Bert Bentley archive view of the Caldon Canal near Carmountside, Hanley (32848)",
       "section": "Gallery",
@@ -15384,11 +16260,25 @@
   ],
   "pasttrack_330": [
     {
+      "id": "map-travellers-rest-milton",
+      "label": "The Travellers Rest, Milton",
+      "section": "Map",
+      "tab": "map",
+      "item": "travellers-rest-milton"
+    },
+    {
       "id": "gallery-pasttrack_1982_travellers_rest_leek_road_milton_330.jpg",
       "label": "1982 · 1982 Historic Buildings Survey photograph of the Traveller's Rest public house, Leek Road, Milton — a nineteenth-century roadside inn along the Leek Road corridor (Past Track 330)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "pasttrack_1982_travellers_rest_leek_road_milton_330.jpg"
+    },
+    {
+      "id": "compare-travellers-rest-milton-leek-road",
+      "label": "The Travellers Rest, Leek Road, Milton (1982 vs 2007)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "travellers-rest-milton-leek-road"
     }
   ],
   "pasttrack_33007": [
@@ -15727,6 +16617,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "pasttrack_1964_congregational_chapel_millrise_milton_33157.jpg"
+    },
+    {
+      "id": "compare-millrise-congregational-milton-baptist-chapel",
+      "label": "Millrise Congregational & Milton Baptist Chapel (1964 vs 2007)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "millrise-congregational-milton-baptist-chapel"
     }
   ],
   "pasttrack_33158": [
@@ -15745,6 +16642,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "pasttrack_1964_bagnall_road_milton_stoke_on_trent_33159.jpg"
+    },
+    {
+      "id": "compare-bagnall-road-milton-corridor",
+      "label": "Bagnall Road, Milton (1964 vs 2007)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "bagnall-road-milton-corridor"
     }
   ],
   "pasttrack_33169": [
@@ -15772,6 +16676,13 @@
       "section": "Map",
       "tab": "map",
       "item": "milton-crossroads-caldon-canal"
+    },
+    {
+      "id": "map-milton-bridge-18-caldon-canal",
+      "label": "Milton Bridge (No. 18), Caldon Canal",
+      "section": "Map",
+      "tab": "map",
+      "item": "milton-bridge-18-caldon-canal"
     },
     {
       "id": "gallery-pasttrack_1964_caldon_canal_milton_bridge_33171.jpg",
@@ -16380,6 +17291,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "pasttrack_1963_hanley_station_38312.jpg"
+    },
+    {
+      "id": "compare-hanley-railway-station-site",
+      "label": "Hanley Railway Station (Loop Line, 1963 vs 2025)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "hanley-railway-station-site"
     }
   ],
   "pasttrack_38314": [
@@ -16521,6 +17439,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "pasttrack_1963_caldon_canal_hanley_park_38353.jpg"
+    },
+    {
+      "id": "compare-hanley-park-canal-towpath-footbridge",
+      "label": "Hanley Park Canal Towpath & Footbridge (1963 vs 2016)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "hanley-park-canal-towpath-footbridge"
     }
   ],
   "pasttrack_38354": [
@@ -16583,6 +17508,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "pasttrack_1963_deep_pit_from_broom_street_hanley_38375.jpg"
+    },
+    {
+      "id": "compare-central-forest-park-hanley-deep-pit",
+      "label": "Hanley Deep Pit & Central Forest Park (1963 vs 2024)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "central-forest-park-hanley-deep-pit"
     }
   ],
   "pasttrack_38376": [
@@ -16603,6 +17535,13 @@
       "item": "hanley-park-caldon-canal"
     },
     {
+      "id": "map-botteslow-street-bridge-caldon-canal",
+      "label": "Botteslow Street Bridge, Caldon Canal",
+      "section": "Map",
+      "tab": "map",
+      "item": "botteslow-street-bridge-caldon-canal"
+    },
+    {
       "id": "gallery-pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.jpg",
       "label": "August 1963 · August 1963 Bert Bentley view of the Caldon Canal near Botteslow Street bridge, Hanley (Past Track 38377)",
       "section": "Gallery",
@@ -16615,6 +17554,13 @@
       "section": "Compare",
       "tab": "gallery",
       "comparePairId": "caldon-canal-bedford-botteslow-hanley"
+    },
+    {
+      "id": "compare-botteslow-street-road-bridge-caldon-canal",
+      "label": "Botteslow Street & Road Bridge, Caldon Canal (1963 vs 2009)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "botteslow-street-road-bridge-caldon-canal"
     }
   ],
   "pasttrack_38395": [
@@ -17187,6 +18133,13 @@
       "item": "trent-valley-abbey-hulton-1964"
     },
     {
+      "id": "map-ruxley-road-bucknall-village",
+      "label": "Ruxley Road, Bucknall",
+      "section": "Map",
+      "tab": "map",
+      "item": "ruxley-road-bucknall-village"
+    },
+    {
       "id": "gallery-pasttrack_1964_trent_terrace_front.png",
       "label": "October 1964 · October 1964 Bert Bentley front view of Trent Terrace looking south from Heath House Lane (38889)",
       "section": "Gallery",
@@ -17321,6 +18274,13 @@
     }
   ],
   "pasttrack_38932": [
+    {
+      "id": "map-ruxley-road-bucknall-village",
+      "label": "Ruxley Road, Bucknall",
+      "section": "Map",
+      "tab": "map",
+      "item": "ruxley-road-bucknall-village"
+    },
     {
       "id": "gallery-pasttrack_1964_ruxley_road_east_bucknall_38932.jpg",
       "label": "October 1964 · October 1964 Bert Bentley view east along Ruxley Road from Bucknall Road junction (38932)",
@@ -17604,10 +18564,10 @@
     },
     {
       "id": "archive-slot-rec-bucknall-tithe-1845-whites-1851",
-      "label": "PASTTRACK · Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197 · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
+      "label": "PASTTRACK · Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
       "section": "Archive",
       "tab": "sources",
-      "q": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197 · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)"
+      "q": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)"
     }
   ],
   "pasttrack_435": [
@@ -17935,6 +18895,13 @@
       "item": "birches-head-st-matthew-corridor"
     },
     {
+      "id": "map-birches-head-bridge-15-caldon-canal",
+      "label": "Birches Head Bridge 15 & Crossing",
+      "section": "Map",
+      "tab": "map",
+      "item": "birches-head-bridge-15-caldon-canal"
+    },
+    {
       "id": "statutory-heritage-caldon-canal-ca-21",
       "label": "Caldon Canal Conservation Area (Ref 21 (Entity 44014432))",
       "section": "Map",
@@ -18195,6 +19162,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "potteries_1963_1964_abbey_lane_st_benedict_chapter_walk.jpg"
+    },
+    {
+      "id": "compare-st-benedict-church-abbey-hulton",
+      "label": "St Benedict RC Church, Abbey Hulton (1963–64 vs 2006)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "st-benedict-church-abbey-hulton"
     }
   ],
   "potteries_adderley_green_colliery_1925": [
@@ -18211,6 +19185,13 @@
       "section": "Map",
       "tab": "map",
       "item": "hanley-bucknall-colliery"
+    },
+    {
+      "id": "map-adderley-green-colliery-anchor-road",
+      "label": "Adderley Green Colliery & Anchor Road",
+      "section": "Map",
+      "tab": "map",
+      "item": "adderley-green-colliery-anchor-road"
     },
     {
       "id": "gallery-potteries_1925_adderley_green_colliery.jpg",
@@ -18243,6 +19224,13 @@
       "item": "trent-valley-abbey-hulton-1964"
     },
     {
+      "id": "map-birches-head-bridge-15-caldon-canal",
+      "label": "Birches Head Bridge 15 & Crossing",
+      "section": "Map",
+      "tab": "map",
+      "item": "birches-head-bridge-15-caldon-canal"
+    },
+    {
       "id": "gallery-potteries_1953_birches_head_railway_crossing.jpg",
       "label": "c.1953 · c.1953 Ewart Morris photograph of the Biddulph Valley railway crossing and cottage on Birches Head Road",
       "section": "Gallery",
@@ -18260,7 +19248,7 @@
   "potteries_bucknall_methodist_chapel_st": [
     {
       "id": "gallery-potteries_2001_bucknall_methodist_church_chapel_st.jpg",
-      "label": "c.2001 · c.2001 ThePotteries.org record of Bucknall Methodist Church, Chapel Street (1992 photograph by Sean Simms, archived August 2001 by Steve Birks)",
+      "label": "c.2001 · c.2001 ThePotteries.org record of Bucknall Methodist Church, Chapel Street (1992 photograph by Sean Simms, archived August 2001 by Steven Birks)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "potteries_2001_bucknall_methodist_church_chapel_st.jpg"
@@ -18269,14 +19257,14 @@
   "potteries_bucknall_st_mary_church_2001": [
     {
       "id": "gallery-potteries_2001_st_mary_church_bucknall_front.jpg",
-      "label": "July 2001 · July 2001 Steve Birks front elevation photograph of St Mary the Virgin Parish Church (Marychurch), Bucknall",
+      "label": "July 2001 · July 2001 Steven Birks front elevation photograph of St Mary the Virgin Parish Church (Marychurch), Bucknall",
       "section": "Gallery",
       "tab": "gallery",
       "img": "potteries_2001_st_mary_church_bucknall_front.jpg"
     },
     {
       "id": "gallery-potteries_2001_st_mary_church_bucknall_side.jpg",
-      "label": "July 2001 · July 2001 Steve Birks side elevation photograph of St Mary the Virgin Parish Church and churchyard, Bucknall",
+      "label": "July 2001 · July 2001 Steven Birks side elevation photograph of St Mary the Virgin Parish Church and churchyard, Bucknall",
       "section": "Gallery",
       "tab": "gallery",
       "img": "potteries_2001_st_mary_church_bucknall_side.jpg"
@@ -19268,6 +20256,13 @@
       "item": "bucknall-flint-mill"
     },
     {
+      "id": "map-ruxley-road-bucknall-village",
+      "label": "Ruxley Road, Bucknall",
+      "section": "Map",
+      "tab": "map",
+      "item": "ruxley-road-bucknall-village"
+    },
+    {
       "id": "compare-ruxley-road-bucknall",
       "label": "Ruxley Road & Flint Mill Approach",
       "section": "Compare",
@@ -19521,6 +20516,15 @@
       "item": "northwood-school-hanley"
     }
   ],
+  "sca_sd4842_42_37": [
+    {
+      "id": "archive-slot-cat-sca-sd4842-42-37-bucknall-plot-1862",
+      "label": "SCA · Stoke-on-Trent City Archives SD4842/42/37 (24 June 1862)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "Stoke-on-Trent City Archives SD4842/42/37 (24 June 1862)"
+    }
+  ],
   "sheffield_wwm_misc_203_fourdrinier": [
     {
       "id": "timeline-1807-ivy-house-paper-mill-fourdrinier",
@@ -19759,6 +20763,42 @@
       "section": "Archive",
       "tab": "sources",
       "q": "NHLE 1001328 (Grade II* Park & Garden), NHLE 1220134/1220184/1195844/1290460, Stoke CA 22, TNA WDB 86/9/27, HLG 6/852, ED 32/745, PC10430, SRO 4531/3/1–6 & All Saints Hanley files"
+    }
+  ],
+  "sro_4531_3_2_bullers_joiners_sq": [
+    {
+      "id": "timeline-1950-postwar-civic-renewal-clean-air",
+      "label": "1950–1972 · Post-War Civic Renewal, Clean Air Smoke Control Orders & Corridor Post Offices",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1950-postwar-civic-renewal-clean-air"
+    }
+  ],
+  "sro_4531_3_3_bullers_joiners_sq": [
+    {
+      "id": "timeline-1950-postwar-civic-renewal-clean-air",
+      "label": "1950–1972 · Post-War Civic Renewal, Clean Air Smoke Control Orders & Corridor Post Offices",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1950-postwar-civic-renewal-clean-air"
+    }
+  ],
+  "sro_4531_3_5_bullers_joiners_sq": [
+    {
+      "id": "timeline-1950-postwar-civic-renewal-clean-air",
+      "label": "1950–1972 · Post-War Civic Renewal, Clean Air Smoke Control Orders & Corridor Post Offices",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1950-postwar-civic-renewal-clean-air"
+    }
+  ],
+  "sro_4531_3_6_bullers_joiners_sq": [
+    {
+      "id": "timeline-1950-postwar-civic-renewal-clean-air",
+      "label": "1950–1972 · Post-War Civic Renewal, Clean Air Smoke Control Orders & Corridor Post Offices",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1950-postwar-civic-renewal-clean-air"
     }
   ],
   "sro_4974_b_4_39_caldon_dane_feeder": [
@@ -22479,6 +23519,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1845-tithe-apportionment-finney"
+    },
+    {
+      "id": "archive-slot-rec-bucknall-tithe-1845-whites-1851",
+      "label": "PASTTRACK · Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)"
     }
   ],
   "staffs_name_index_tithe_1845_ridgway_1248": [
@@ -22488,6 +23535,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1845-tithe-apportionment-finney"
+    },
+    {
+      "id": "archive-slot-rec-bucknall-tithe-1845-whites-1851",
+      "label": "PASTTRACK · Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)"
     }
   ],
   "staffs_name_index_tithe_1845_ridgway_1305_1321": [
@@ -22497,6 +23551,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1845-tithe-apportionment-finney"
+    },
+    {
+      "id": "archive-slot-rec-bucknall-tithe-1845-whites-1851",
+      "label": "PASTTRACK · Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)"
     }
   ],
   "staffs_name_index_tithe_1845_stanley_reservoir_153": [
@@ -22506,6 +23567,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1845-tithe-apportionment-finney"
+    },
+    {
+      "id": "archive-slot-rec-bucknall-tithe-1845-whites-1851",
+      "label": "PASTTRACK · Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)"
     }
   ],
   "staffs_ro_d4452": [
@@ -23088,6 +24156,20 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "thepotteries_maps_1899_ash_p1.jpg"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    },
+    {
+      "id": "archive-slot-cat-potteries-ash-hall-os-1899-1937",
+      "label": "NLS · OS 25-inch Staffordshire Sheet XII.14 (1899 & 1937) — Ash Hall, Bucknall",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "OS 25-inch Staffordshire Sheet XII.14 (1899 & 1937) — Ash Hall, Bucknall"
     }
   ],
   "thepotteries_maps_1937_ash": [
@@ -23097,6 +24179,20 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "thepotteries_maps_1937_ash_p1.jpg"
+    },
+    {
+      "id": "compare-leek-road-cartography",
+      "label": "Bucknall & Leek Road Cartography (1883 vs 2026)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "leek-road-cartography"
+    },
+    {
+      "id": "archive-slot-cat-potteries-ash-hall-os-1899-1937",
+      "label": "NLS · OS 25-inch Staffordshire Sheet XII.14 (1899 & 1937) — Ash Hall, Bucknall",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "OS 25-inch Staffordshire Sheet XII.14 (1899 & 1937) — Ash Hall, Bucknall"
     }
   ],
   "thepotteries_parks_hanley_1": [
@@ -23163,6 +24259,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "thepotteries_parks_hanley_2_p2.jpg"
+    },
+    {
+      "id": "compare-hanley-park-lake-boathouse",
+      "label": "Hanley Park Lake & Boathouse (c.1900 vs 2016)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "hanley-park-lake-boathouse"
     }
   ],
   "thepotteries_parks_hanley_3": [
@@ -23179,6 +24282,13 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "thepotteries_parks_hanley_3_p2.jpg"
+    },
+    {
+      "id": "compare-hanley-park-pavilion-bandstand",
+      "label": "Hanley Park Pavilion & Bandstand (c.1900 vs 2016)",
+      "section": "Compare",
+      "tab": "gallery",
+      "comparePairId": "hanley-park-pavilion-bandstand"
     }
   ],
   "thepotteries_parks_hanley_4": [
@@ -23508,6 +24618,15 @@
       "section": "Compare",
       "tab": "gallery",
       "comparePairId": "abbey-lane-a5009"
+    }
+  ],
+  "thepotteries_renaming_tables": [
+    {
+      "id": "timeline-1953-renumbering-leek-road",
+      "label": "1950–1986 · Renumbering into Leek Road (938–1018) & 1930s–1950s Archival Routes",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1953-renumbering-leek-road"
     }
   ],
   "thepotteries_romans_stoke": [
@@ -27547,6 +28666,87 @@
       "q": "TNA MH 13/84/53, 179–180, 218; MH 13/189/78, 92; HLG 6/853–862; HLG 1/742, 23/2, 23/114, 50/751, 127/55; POWE 12/135; BT 31/4805/31832, 5093/34286; SCA SD4842/35/2 & SD 2005"
     }
   ],
+  "tna_hlg6_854_hanley_utilities": [
+    {
+      "id": "timeline-1897-hanley-park-opening",
+      "label": "1897 · Opening of Hanley Park (Thomas H. Mawson, Grade II* Registered Garden)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1897-hanley-park-opening"
+    }
+  ],
+  "tna_hlg6_855_hanley_utilities": [
+    {
+      "id": "timeline-1897-hanley-park-opening",
+      "label": "1897 · Opening of Hanley Park (Thomas H. Mawson, Grade II* Registered Garden)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1897-hanley-park-opening"
+    }
+  ],
+  "tna_hlg6_856_hanley_utilities": [
+    {
+      "id": "timeline-1897-hanley-park-opening",
+      "label": "1897 · Opening of Hanley Park (Thomas H. Mawson, Grade II* Registered Garden)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1897-hanley-park-opening"
+    }
+  ],
+  "tna_hlg6_857_hanley_utilities": [
+    {
+      "id": "timeline-1897-hanley-park-opening",
+      "label": "1897 · Opening of Hanley Park (Thomas H. Mawson, Grade II* Registered Garden)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1897-hanley-park-opening"
+    }
+  ],
+  "tna_hlg6_858_hanley_utilities": [
+    {
+      "id": "timeline-1897-hanley-park-opening",
+      "label": "1897 · Opening of Hanley Park (Thomas H. Mawson, Grade II* Registered Garden)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1897-hanley-park-opening"
+    }
+  ],
+  "tna_hlg6_859_hanley_utilities": [
+    {
+      "id": "timeline-1897-hanley-park-opening",
+      "label": "1897 · Opening of Hanley Park (Thomas H. Mawson, Grade II* Registered Garden)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1897-hanley-park-opening"
+    }
+  ],
+  "tna_hlg6_860_hanley_utilities": [
+    {
+      "id": "timeline-1897-hanley-park-opening",
+      "label": "1897 · Opening of Hanley Park (Thomas H. Mawson, Grade II* Registered Garden)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1897-hanley-park-opening"
+    }
+  ],
+  "tna_hlg6_861_hanley_utilities": [
+    {
+      "id": "timeline-1897-hanley-park-opening",
+      "label": "1897 · Opening of Hanley Park (Thomas H. Mawson, Grade II* Registered Garden)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1897-hanley-park-opening"
+    }
+  ],
+  "tna_hlg6_862_hanley_utilities": [
+    {
+      "id": "timeline-1897-hanley-park-opening",
+      "label": "1897 · Opening of Hanley Park (Thomas H. Mawson, Grade II* Registered Garden)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1897-hanley-park-opening"
+    }
+  ],
   "tna_ho107_2004": [
     {
       "id": "timeline-1841-bucknall-cum-bagnall-censuses",
@@ -29216,6 +30416,24 @@
       "q": "TNA OS 67/24821 (SJ8947), OS 67/24735 (SJ8847) & OS 67/24822 (SJ8948)"
     }
   ],
+  "tna_os67_24898_sj9047": [
+    {
+      "id": "archive-slot-cat-tna-os67-sj9047-sj9048-natgrid",
+      "label": "TNA · TNA OS 67/24898 (SJ9047) & OS 67/24899 (SJ9048) (1943–1983)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "TNA OS 67/24898 (SJ9047) & OS 67/24899 (SJ9048) (1943–1983)"
+    }
+  ],
+  "tna_os67_24899_sj9048": [
+    {
+      "id": "archive-slot-cat-tna-os67-sj9047-sj9048-natgrid",
+      "label": "TNA · TNA OS 67/24898 (SJ9047) & OS 67/24899 (SJ9048) (1943–1983)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "TNA OS 67/24898 (SJ9047) & OS 67/24899 (SJ9048) (1943–1983)"
+    }
+  ],
   "tna_os69_10481_carmountside": [
     {
       "id": "timeline-1930-carmountside-estates-school-crematorium",
@@ -30109,10 +31327,10 @@
     },
     {
       "id": "archive-slot-rec-bucknall-tithe-1845-whites-1851",
-      "label": "PASTTRACK · Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197 · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
+      "label": "PASTTRACK · Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
       "section": "Archive",
       "tab": "sources",
-      "q": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197 · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)"
+      "q": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)"
     }
   ],
   "tna_wdb86_9_27_mawson_hanley_park": [
@@ -31503,18 +32721,11 @@
       "img": "wellcome_1941_cassel_hospital_ash_hall.jpg"
     },
     {
-      "id": "gallery-wellcome_1943_cassel_hospital_ash_hall.jpg",
-      "label": "1943 · 1943 annual report cover of the Cassel Hospital at Ash Hall, Bucknall, bearing Ministry of Health Library stamp (Wellcome p9uqmacr)",
-      "section": "Gallery",
+      "id": "compare-ash-hall-bucknall-cassel-hospital",
+      "label": "Ash Hall, Bucknall (1941 Cassel Hospital vs 2007)",
+      "section": "Compare",
       "tab": "gallery",
-      "img": "wellcome_1943_cassel_hospital_ash_hall.jpg"
-    },
-    {
-      "id": "gallery-wellcome_1945_cassel_hospital_ash_hall.jpg",
-      "label": "1945 · 1945 annual report cover of the Cassel Hospital for Functional Nervous Disorders at Ash Hall, Bucknall (Wellcome kfptadws)",
-      "section": "Gallery",
-      "tab": "gallery",
-      "img": "wellcome_1945_cassel_hospital_ash_hall.jpg"
+      "comparePairId": "ash-hall-bucknall-cassel-hospital"
     },
     {
       "id": "archive-slot-cat-wellcome-cassel-ash-hall",
@@ -31655,6 +32866,15 @@
       "q": "Wellcome Collection / Internet Archive MOH Reports: b29410009 (1897), b30139892 (1900), b30139909 (1902), b2941006x (1909), b30139958 (1910), b30139314 (1913), b30139429 (1926), b30139508 (1939), b30139740 (1963)"
     }
   ],
+  "wellcome_kfptadws_cassel_1945": [
+    {
+      "id": "gallery-wellcome_1945_cassel_hospital_ash_hall.jpg",
+      "label": "1945 · 1945 annual report cover of the Cassel Hospital for Functional Nervous Disorders at Ash Hall, Bucknall (Wellcome kfptadws)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "wellcome_1945_cassel_hospital_ash_hall.jpg"
+    }
+  ],
   "wellcome_longton_hospital_1938": [
     {
       "id": "timeline-1937-lord-mayor-timmis",
@@ -31749,6 +32969,15 @@
       "section": "Residents",
       "tab": "residents",
       "item": "resident-No. 61-Alderman George James Timmis, J.P., O.B.E. & Gladys Timmis"
+    }
+  ],
+  "wellcome_p9uqmacr_cassel_1943": [
+    {
+      "id": "gallery-wellcome_1943_cassel_hospital_ash_hall.jpg",
+      "label": "1943 · 1943 annual report cover of the Cassel Hospital at Ash Hall, Bucknall, bearing Ministry of Health Library stamp (Wellcome p9uqmacr)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "wellcome_1943_cassel_hospital_ash_hall.jpg"
     }
   ],
   "wellcome_qddrct9t": [
@@ -32744,6 +33973,15 @@
       "q": "53 Geo. 3 c. cxxxv (1813); 20 & 21 Vict. c. lv (1857); YHL/PO/PB/3/plan1840/N3; SRO D1798/191 (1769–1827)"
     }
   ],
+  "yhl_po_pb_3_plan1846_s73": [
+    {
+      "id": "archive-slot-cat-yhl-plan1846-s73-south-union-railway",
+      "label": "TNA · Parliamentary Archives YHL/PO/PB/3/plan1846/S73 (1846)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "Parliamentary Archives YHL/PO/PB/3/plan1846/S73 (1846)"
+    }
+  ],
   "yhl_po_pb_3_plan1847_s297_waterworks": [
     {
       "id": "timeline-1846-staffordshire-potteries-waterworks",
@@ -32758,6 +33996,15 @@
       "section": "Archive",
       "tab": "sources",
       "q": "10 & 11 Vict. c. cciv (1847) to 18 & 19 Geo. 5 c. lxxv (1928); YHL/PO/PB/3/plan1847/S297; SD1256/EMT6/848 & FM8/852; SRO D5569/1/2–3; London Gazette 20661, 22448, 32882, 33331; HC Deb 14 Apr 1959 & 19 Jun 1960"
+    }
+  ],
+  "yhl_po_pb_3_plan1852to1853_s14": [
+    {
+      "id": "archive-slot-cat-yhl-plan1852-s14-potteries-waterworks",
+      "label": "TNA · Parliamentary Archives YHL/PO/PB/3/plan1852to1853/S14 (1852–1853)",
+      "section": "Archive",
+      "tab": "sources",
+      "q": "Parliamentary Archives YHL/PO/PB/3/plan1852to1853/S14 (1852–1853)"
     }
   ],
   "yhl_po_pb_3_plan1921_s1": [

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadTsModule } from './generate-storytelling-indexes.mjs';
 import { hydrateImageVariantsMap } from './lib/image-variant-hydration.mjs';
+import { MEDIA_CATALOGS, resolveCatalogPath } from './lib/media-catalogs.mjs';
 import { isRawCatalogCreator as isRawCatalogCreatorString } from './sync-commons-assets.mjs';
 import {
   escapeMarkdownAlt,
@@ -18,9 +19,9 @@ const PUBLIC_IMAGES_DIR = path.join(ROOT, 'public', 'images');
 const OPTIMIZED_IMAGES_DIR = path.join(PUBLIC_IMAGES_DIR, 'optimized');
 const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 const MANIFEST_SCHEMA_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.schema.json');
-const COMMONS_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json');
-const PASTTRACK_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'pastTrackSources.json');
-const CRT_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'canalRiverTrustSources.json');
+const COMMONS_SOURCES_PATH = resolveCatalogPath(MEDIA_CATALOGS[0], ROOT);
+const PASTTRACK_SOURCES_PATH = resolveCatalogPath(MEDIA_CATALOGS[1], ROOT);
+const CRT_SOURCES_PATH = resolveCatalogPath(MEDIA_CATALOGS[2], ROOT);
 const VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const HERO_VARIANT_PATH = path.join(ROOT, 'src', 'data', 'heroVariant.json');
 const HERO_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'heroManifest.json');
@@ -84,7 +85,7 @@ const CANONICAL_LICENSE_URLS = new Map([
   ['No restrictions', 'https://www.flickr.com/commons/usage/'],
 ]);
 const UK_ARCHIVAL_DATE_REGEX =
-  /^(?:(?:[1-9]|[12][0-9]|3[01]) (?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[6-9][0-9]{2}|20[0-9]{2})|(?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[6-9][0-9]{2}|20[0-9]{2})|(?:1[6-9][0-9]{2}|20[0-9]{2})(?:–(?:1[6-9][0-9]{2}|20[0-9]{2}))?|c\.(?:1[6-9][0-9]{2}|20[0-9]{2})s?)$/;
+  /^(?:(?:[1-9]|[12][0-9]|3[01]) (?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[5-9][0-9]{2}|20[0-9]{2})|(?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[5-9][0-9]{2}|20[0-9]{2})|(?:1[5-9][0-9]{2}|20[0-9]{2})(?:–(?:1[5-9][0-9]{2}|20[0-9]{2}))?|c\.(?:1[5-9][0-9]{2}|20[0-9]{2})s?)$/;
 const MIN_ALT_LENGTH = 40;
 
 /**
@@ -1071,6 +1072,7 @@ async function runCheckAssets() {
       const expectedSummary = formatSection4dSummary(
         commonsCatalogCount,
         pastTrackCatalogCount,
+        crtCatalogCount,
         section4dSlides.length
       );
       if (summaryBlockMatch[1].trim() !== expectedSummary) {
@@ -1209,7 +1211,15 @@ async function runCheckAssets() {
     );
   }
 
-  // 5. Verify README.md, DESIGN.md, and AGENTS.md exist and document the verified image archive
+  // 5. Verify README.md, DESIGN.md, and AGENTS.md exist and document live verified image & derivative counts
+  const liveImageCount = manifestFiles.size;
+  const liveOptimizedCount = optimizedDiskFiles.size;
+  const liveImageCountPattern = new RegExp(
+    `\\b(?:${liveImageCount}|${liveImageCount.toLocaleString('en-GB')})\\b`
+  );
+  const liveOptimizedCountPattern = new RegExp(
+    `\\b(?:${liveOptimizedCount}|${liveOptimizedCount.toLocaleString('en-GB')})\\b`
+  );
   for (const [docLabel, docPath] of [
     ['README.md', README_PATH],
     ['DESIGN.md', DESIGN_PATH],
@@ -1226,6 +1236,53 @@ async function runCheckAssets() {
       )
     ) {
       addError(`${docLabel}: expected documentation of the verified image archive`);
+    }
+    if (!liveImageCountPattern.test(docContent)) {
+      addError(
+        `${docLabel}: missing live verified image count (${liveImageCount} from src/data/imageManifest.json)`
+      );
+    }
+    if (
+      (docLabel === 'README.md' || docLabel === 'AGENTS.md') &&
+      !liveOptimizedCountPattern.test(docContent)
+    ) {
+      addError(
+        `${docLabel}: missing live optimized derivative count (${liveOptimizedCount} from public/images/optimized/)`
+      );
+    }
+  }
+
+  // 5b. Canonical attribution label & retired upload-year filename guardrails
+  const NON_CANONICAL_LABELS = [
+    ['Ordnance Survey (via ThePotteries.org)', 'Ordnance Survey / ThePotteries.org'],
+    [
+      'Staffordshire Past Track / Stoke-on-Trent City Archives',
+      'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    ],
+    ['Steve Birks', 'Steven Birks'],
+    ['1872-1943', '1872–1943'],
+  ];
+  const RETIRED_UPLOAD_YEAR_FILES = new Set([
+    'commons_2011_goodwin_transferring_molten_metal.jpg',
+    'commons_2017_across_trent_valley_5579837.jpg',
+    'commons_2021_ivy_house_lift_bridge_6868887.jpg',
+    'commons_2019_caldon_canal_old_milemarker_6077232.jpg',
+  ]);
+  for (const entry of manifestEntries) {
+    if (RETIRED_UPLOAD_YEAR_FILES.has(entry.file)) {
+      addError(
+        `src/data/imageManifest.json (${entry.file}): retired upload-year Commons filename must use verified capture year`
+      );
+    }
+    for (const field of ['source', 'creator']) {
+      const val = typeof entry[field] === 'string' ? entry[field] : '';
+      for (const [bad, canonical] of NON_CANONICAL_LABELS) {
+        if (val.includes(bad)) {
+          addError(
+            `src/data/imageManifest.json (${entry.file}): non-canonical ${field} label "${bad}" — use "${canonical}"`
+          );
+        }
+      }
     }
   }
 

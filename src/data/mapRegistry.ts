@@ -14,13 +14,22 @@ const HISTORIC_OVERLAY_IDS = [
   'nls-6inch-1st',
   'nls-25inch',
   'nls-1inch',
+  'nls-1inch-revised-colour',
+  'nls-bartholomew-halfinch',
   'nls-popular-1919',
   'nls-land-use-1930s',
   'nls-25k',
   'nls-newpopular-1945',
   'nls-natgrid-10k',
+  'nls-natgrid-1250',
   'nls-bgs-sheet123',
   'bucknall-hospital-1902',
+  'crt-caldon-strip-1890',
+  'crt-fowler-caldon-1932',
+  'crt-cauldon-bridge-1900',
+  'ash-hall-os-1899',
+  'ash-hall-os-1937',
+  'hanley-park-plans-1897',
 ] as const;
 
 export const ALL_MAP_LAYER_IDS = [...HISTORIC_OVERLAY_IDS, ...BASE_LAYER_IDS] as const;
@@ -30,6 +39,7 @@ export const WMS_LAYER_IDS = [
   'bgs-superficial',
   'bgs-linear',
   'bgs-artificial',
+  'ea-lidar-dtm-1m-hillshade',
 ] as const;
 
 export const MAP_PIN_FILTER_IDS = [

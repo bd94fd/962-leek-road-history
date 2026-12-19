@@ -626,7 +626,7 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
       const files = [plate.imageFile, ...(plate.sheets?.map((s) => s.imageFile) ?? [])];
       return files.map((file) => variantsMap[file]?.full).filter((u): u is string => Boolean(u));
     });
-    expect(Object.keys(LOCAL_MAP_PLATES)).toHaveLength(13);
+    expect(Object.keys(LOCAL_MAP_PLATES)).toHaveLength(22);
     expect(expectedPlateUrls.length).toBeGreaterThanOrEqual(13);
 
     // Guided tours collect all 13 local plates + stop photos

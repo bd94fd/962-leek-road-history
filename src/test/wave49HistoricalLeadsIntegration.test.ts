@@ -11,11 +11,11 @@ import { TIMELINE } from '../data/timelineData';
 
 describe('Wave 49 — Cohesive Integration of All 8 Historical Lead Bundles', () => {
   it('synchronizes canonical counts across gallery, sources, landmarks, statutory heritage, and timeline', () => {
-    expect(GALLERY_ITEMS).toHaveLength(851);
-    expect(GALLERY_COUNT).toBe(851);
+    expect(GALLERY_ITEMS).toHaveLength(868);
+    expect(GALLERY_COUNT).toBe(868);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(1275);
-    expect(MAP_LANDMARKS).toHaveLength(97);
+    expect(MAP_LANDMARKS).toHaveLength(113);
     expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(29);
     expect(TIMELINE).toHaveLength(101);
     expect(archivalRecords.excludedHomonyms).toHaveLength(46);

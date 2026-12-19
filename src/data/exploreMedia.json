@@ -36,6 +36,29 @@
       }
     }
   },
+  "commons_2007_goodwin_transferring_molten_metal.jpg": {
+    "file": "commons_2007_goodwin_transferring_molten_metal.jpg",
+    "alt": "Colour industrial photograph inside Goodwin Steel Castings Ivy House Foundry showing sparks and bright orange molten steel pouring from a furnace into a ladle",
+    "variant": {
+      "width": 2400,
+      "height": 1800,
+      "profile": "photo",
+      "full": "/images/optimized/commons_2007_goodwin_transferring_molten_metal.full.d668a0af.webp",
+      "w480": "/images/optimized/commons_2007_goodwin_transferring_molten_metal.480w.404ca784.webp",
+      "w640": "/images/optimized/commons_2007_goodwin_transferring_molten_metal.640w.ed34af2b.webp",
+      "w800": "/images/optimized/commons_2007_goodwin_transferring_molten_metal.800w.e4f5e4ee.webp",
+      "w1200": "/images/optimized/commons_2007_goodwin_transferring_molten_metal.1200w.39dc012d.webp",
+      "w1600": "/images/optimized/commons_2007_goodwin_transferring_molten_metal.1600w.6382765e.webp",
+      "avif": {
+        "full": "/images/optimized/commons_2007_goodwin_transferring_molten_metal.full.4a9b3aa6.avif",
+        "w480": "/images/optimized/commons_2007_goodwin_transferring_molten_metal.480w.6b22ece4.avif",
+        "w640": "/images/optimized/commons_2007_goodwin_transferring_molten_metal.640w.94bd3fd0.avif",
+        "w800": "/images/optimized/commons_2007_goodwin_transferring_molten_metal.800w.46b69fd0.avif",
+        "w1200": "/images/optimized/commons_2007_goodwin_transferring_molten_metal.1200w.06f30ec4.avif",
+        "w1600": "/images/optimized/commons_2007_goodwin_transferring_molten_metal.1600w.2a6fb339.avif"
+      }
+    }
+  },
   "commons_2009_river_trent_bucknall_park_1501636.jpg": {
     "file": "commons_2009_river_trent_bucknall_park_1501636.jpg",
     "alt": "Colour landscape photograph of the young River Trent winding between grassy tree-lined banks inside Bucknall Park east of Leek Road",
@@ -67,29 +90,6 @@
         "thumbNative": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.thumb.64e0123f.avif",
         "w480": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.480w.04ca4f2d.avif",
         "w640": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.640w.b49601cf.avif"
-      }
-    }
-  },
-  "commons_2011_goodwin_transferring_molten_metal.jpg": {
-    "file": "commons_2011_goodwin_transferring_molten_metal.jpg",
-    "alt": "Colour industrial photograph inside Goodwin Steel Castings Ivy House Foundry showing sparks and bright orange molten steel pouring from a furnace into a ladle",
-    "variant": {
-      "width": 2400,
-      "height": 1800,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.full.d668a0af.webp",
-      "w480": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.480w.404ca784.webp",
-      "w640": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.640w.ed34af2b.webp",
-      "w800": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.800w.e4f5e4ee.webp",
-      "w1200": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.1200w.39dc012d.webp",
-      "w1600": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.1600w.6382765e.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.full.4a9b3aa6.avif",
-        "w480": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.480w.6b22ece4.avif",
-        "w640": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.640w.94bd3fd0.avif",
-        "w800": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.800w.46b69fd0.avif",
-        "w1200": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.1200w.06f30ec4.avif",
-        "w1600": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.1600w.2a6fb339.avif"
       }
     }
   },

@@ -114,7 +114,7 @@ const VALID_WALK_PROXIMITIES: readonly HashWalkProximity[] = [
   'adventure',
 ];
 const MIN_MAP_ZOOM = 13;
-const MAX_MAP_ZOOM = 19;
+const MAX_MAP_ZOOM = 20;
 const DECADE_PATTERN = /^\d{4}s$/;
 const VALID_GALLERY_SORTS: readonly HashGallerySort[] = [
   'archive',

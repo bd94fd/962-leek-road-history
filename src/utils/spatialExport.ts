@@ -105,6 +105,7 @@ export function serializeWalkthroughToGeoJson(walkthrough: WalkthroughSummary): 
     properties: {
       stopNumber: idx + 1,
       id: stop.id,
+      stampId: stop.stampId,
       landmarkId: stop.landmarkId,
       title: stop.title,
       shortTitle: stop.shortTitle,
@@ -244,6 +245,11 @@ export function serializeLandmarksToGeoJson(
       category: lm.category,
       era: lm.era,
       gridRef: lm.gridRef,
+      gridSquare: lm.gridSquare ?? null,
+      isCoreLandmark: Boolean(lm.isCoreLandmark),
+      isTarget: Boolean(lm.isTarget),
+      imageFile: lm.imageFile,
+      sourceIds: lm.sourceIds,
       summary: lm.summary,
     },
   }));

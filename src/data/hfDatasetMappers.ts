@@ -8,6 +8,7 @@ import type {
   HistoricAerialView,
   HistoricOverlayLayer,
   LocalMapPlate,
+  MapBaseLayer,
   MapLandmark,
   StatutoryHeritageRecord,
 } from './mapData';
@@ -15,7 +16,9 @@ import type { SourceRecord } from './sources';
 import type { TerraceBay } from './terraceLedger';
 import type { TimelineEraFilter, TimelineSpatialLayer } from './timelineSpatialLayers';
 import type {
+  AuditCorrection,
   ComparisonPair,
+  KeyFact,
   SoldPriceRecord,
   TerraceEpcOnlyRecord,
   TerraceSale,
@@ -62,6 +65,8 @@ export const HF_EXPORT_SPLIT_FILES = [
   'videos.jsonl',
   'walkthroughs.jsonl',
   'map_layers.jsonl',
+  'key_facts.jsonl',
+  'audit_corrections.jsonl',
 ] as const;
 
 export { EXCLUDED_HOMONYM_REGEX };
@@ -122,25 +127,47 @@ function isVerifiedArchiveSlotRecord(rec: TranscriptionRecord): boolean {
   return !EXCLUDED_HOMONYM_REGEX.test(combined) && !isModernPersonalBankruptcy(combined);
 }
 
-export function mapTerraceLedgerRows(bays: readonly TerraceBay[]) {
-  return bays.map((bay) => ({
-    bay_index_from_river: bay.bayIndexFromRiver,
-    block: bay.block,
-    position_from_passage: bay.positionFromPassage,
-    display_label: bay.displayLabel,
-    postal_addresses: bay.postalAddresses,
-    is_target: Boolean(bay.isTarget),
-    is_highlighted: Boolean(bay.isHighlighted),
-    numbering_bridge_status: bay.numberingBridge.status,
-    numbering_bridge_detail:
-      bay.numberingBridge.status === 'proven'
-        ? `${bay.numberingBridge.pre1950sNumber} (${bay.numberingBridge.primaryArchiveRef})`
-        : bay.numberingBridge.reason,
-    source_ids:
-      bay.numberingBridge.status === 'proven'
-        ? [bay.numberingBridge.sourceId]
-        : bay.numberingBridge.pendingSources,
-  }));
+export function mapTerraceLedgerRows(
+  bays: readonly TerraceBay[],
+  terraceEvidence: Readonly<Record<string, readonly string[]>> = {}
+) {
+  const allTerraceEvidenceFiles = Array.from(new Set(Object.values(terraceEvidence).flat()));
+  const sharedCoreFiles = Array.from(
+    new Set([...(terraceEvidence.geometry ?? []), ...(terraceEvidence.elevation ?? [])])
+  );
+  return bays.map((bay) => {
+    const bayMatches = new Set<string>();
+    if (bay.isTarget) {
+      for (const file of sharedCoreFiles) bayMatches.add(file);
+    }
+    for (const addr of bay.postalAddresses) {
+      const houseNum = addr.replace(/[^0-9a-z]/gi, '').toLowerCase();
+      if (!houseNum) continue;
+      const re = new RegExp(`(?:^|_)${houseNum}(?:_|\\.)`, 'i');
+      for (const file of allTerraceEvidenceFiles) {
+        if (re.test(file)) bayMatches.add(file);
+      }
+    }
+    return {
+      bay_index_from_river: bay.bayIndexFromRiver,
+      block: bay.block,
+      position_from_passage: bay.positionFromPassage,
+      display_label: bay.displayLabel,
+      postal_addresses: bay.postalAddresses,
+      is_target: Boolean(bay.isTarget),
+      is_highlighted: Boolean(bay.isHighlighted),
+      numbering_bridge_status: bay.numberingBridge.status,
+      numbering_bridge_detail:
+        bay.numberingBridge.status === 'proven'
+          ? `${bay.numberingBridge.pre1950sNumber} (${bay.numberingBridge.primaryArchiveRef})`
+          : bay.numberingBridge.reason,
+      evidence_image_files: Array.from(bayMatches),
+      source_ids:
+        bay.numberingBridge.status === 'proven'
+          ? [bay.numberingBridge.sourceId]
+          : bay.numberingBridge.pendingSources,
+    };
+  });
 }
 
 export function mapTimelineRows(
@@ -160,7 +187,10 @@ export function mapTimelineRows(
   }));
 }
 
-export function mapResidentRows(dataset: ArchivalDataset) {
+export function mapResidentRows(
+  dataset: ArchivalDataset,
+  residentEvidence: Readonly<Record<string, readonly string[]>> = {}
+) {
   return dataset.transcriptions
     .filter(isVerifiedResidentRecord)
     .sort((a, b) => {
@@ -170,34 +200,39 @@ export function mapResidentRows(dataset: ArchivalDataset) {
         b.historicAddress?.numericOrder ?? 1000 + (b.modernAddress?.bayIndexFromRiver ?? 0);
       return aOrder - bOrder;
     })
-    .map((rec) => ({
-      id: rec.id,
-      era_group: rec.modernAddress ? 'post_1950s' : 'pre_1950s',
-      repository_code: rec.repositoryCode,
-      transcription_status: rec.transcriptionStatus,
-      evidence_confidence: rec.evidenceConfidence,
-      old_trent_terrace_no: rec.historicAddress?.pre1950sNumber ?? null,
-      numeric_order: rec.historicAddress?.numericOrder ?? null,
-      modern_house_no: rec.modernAddress?.modernHouseNo ?? null,
-      bay_index_from_river: rec.modernAddress?.bayIndexFromRiver ?? null,
-      address_as_recorded:
-        rec.historicAddress?.addressAsRecorded ?? rec.modernAddress?.addressAsRecorded ?? null,
-      parish: rec.historicAddress?.parish ?? rec.modernAddress?.parish ?? null,
-      postcode: rec.historicAddress?.postcode ?? rec.modernAddress?.postcode ?? null,
-      name: rec.resident?.name ?? null,
-      surname_variants: [...(rec.resident?.surnameVariants ?? [])],
-      dates: rec.resident?.attestedDateDisplay ?? null,
-      earliest_attested: rec.resident?.earliestAttested ?? null,
-      latest_attested: rec.resident?.latestAttested ?? null,
-      trade_or_role: rec.resident?.tradeOrRole ?? null,
-      biography: rec.resident?.biography ?? null,
-      highlight: rec.resident?.highlight ?? null,
-      transcription_text: rec.transcriptionText ?? null,
-      archive_reference: rec.archiveReference ?? null,
-      source_citation: rec.sourceCitation ?? null,
-      source_url: rec.sourceUrl ?? null,
-      source_ids: rec.sourceIds ?? [],
-    }));
+    .map((rec) => {
+      const oldNo = rec.historicAddress?.pre1950sNumber ?? null;
+      const evidenceFiles = oldNo ? [...(residentEvidence[oldNo] ?? [])] : [];
+      return {
+        id: rec.id,
+        era_group: rec.modernAddress ? 'post_1950s' : 'pre_1950s',
+        repository_code: rec.repositoryCode,
+        transcription_status: rec.transcriptionStatus,
+        evidence_confidence: rec.evidenceConfidence,
+        old_trent_terrace_no: oldNo,
+        numeric_order: rec.historicAddress?.numericOrder ?? null,
+        modern_house_no: rec.modernAddress?.modernHouseNo ?? null,
+        bay_index_from_river: rec.modernAddress?.bayIndexFromRiver ?? null,
+        address_as_recorded:
+          rec.historicAddress?.addressAsRecorded ?? rec.modernAddress?.addressAsRecorded ?? null,
+        parish: rec.historicAddress?.parish ?? rec.modernAddress?.parish ?? null,
+        postcode: rec.historicAddress?.postcode ?? rec.modernAddress?.postcode ?? null,
+        name: rec.resident?.name ?? null,
+        surname_variants: [...(rec.resident?.surnameVariants ?? [])],
+        dates: rec.resident?.attestedDateDisplay ?? null,
+        earliest_attested: rec.resident?.earliestAttested ?? null,
+        latest_attested: rec.resident?.latestAttested ?? null,
+        trade_or_role: rec.resident?.tradeOrRole ?? null,
+        biography: rec.resident?.biography ?? null,
+        highlight: rec.resident?.highlight ?? null,
+        transcription_text: rec.transcriptionText ?? null,
+        archive_reference: rec.archiveReference ?? null,
+        source_citation: rec.sourceCitation ?? null,
+        source_url: rec.sourceUrl ?? null,
+        evidence_image_files: evidenceFiles,
+        source_ids: rec.sourceIds ?? [],
+      };
+    });
 }
 
 export function mapSourceRows(sources: Record<string, SourceRecord>) {
@@ -660,8 +695,10 @@ export function mapWalkthroughRows(walkthroughs: readonly Walkthrough[]) {
 export function mapMapLayerRows(
   localMapPlates: Readonly<Record<string, LocalMapPlate>>,
   historicOverlays: readonly HistoricOverlayLayer[],
-  geologyWmsOverlays: readonly GeologyWmsOverlay[]
+  geologyWmsOverlays: readonly GeologyWmsOverlay[],
+  baseLayers: readonly MapBaseLayer[] = []
 ) {
+  const baseLayerById = new Map(baseLayers.map((bl) => [bl.id, bl]));
   let order = 0;
   const rows: Array<Record<string, unknown>> = [];
 
@@ -724,20 +761,21 @@ export function mapMapLayerRows(
   const historicIds = new Set<string>(historicOverlays.map((o) => o.id));
   for (const plate of Object.values(localMapPlates)) {
     if (historicIds.has(plate.layerId)) continue;
+    const baseLayer = baseLayerById.get(plate.layerId as MapBaseLayer['id']);
     order += 1;
     rows.push({
       order,
       layer_kind: 'local_base_plate',
       id: plate.layerId,
-      label: plate.label,
-      short_label: plate.layerId,
+      label: baseLayer?.label ?? plate.label,
+      short_label: baseLayer?.shortLabel ?? plate.layerId,
       era: null,
       description: plate.label,
-      tile_url: null,
+      tile_url: baseLayer?.url ?? null,
       wms_url: null,
       wms_layers: null,
       tms: false,
-      max_zoom: null,
+      max_zoom: baseLayer?.maxZoom ?? null,
       max_native_zoom: null,
       legend_color: null,
       default_opacity: null,
@@ -749,11 +787,30 @@ export function mapMapLayerRows(
           label: sheet.label,
           bounds: sheet.bounds,
         })) ?? [],
-      attribution: null,
+      attribution: baseLayer?.attribution ?? null,
     });
   }
 
   return rows;
+}
+
+export function mapKeyFactRows(keyFacts: readonly KeyFact[]) {
+  return keyFacts.map((fact, idx) => ({
+    order: idx + 1,
+    label: fact.label,
+    value: fact.value,
+    source_ids: fact.sourceIds ?? [],
+  }));
+}
+
+export function mapAuditCorrectionRows(corrections: readonly AuditCorrection[]) {
+  return corrections.map((item, idx) => ({
+    order: idx + 1,
+    premise: item.premise,
+    verdict: item.verdict,
+    reality: item.reality,
+    source_ids: item.sourceIds ?? [],
+  }));
 }
 
 export function summarizeImageManifestLicenses(

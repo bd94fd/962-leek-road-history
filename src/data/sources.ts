@@ -1520,6 +1520,24 @@ export const SOURCES = {
     archiveRef: 'Wellcome IDs sa6wzjjn, tbmmrb6c, p9uqmacr, dnjvbe35, kfptadws (1941–1945)',
     url: 'https://wellcomecollection.org/works/sa6wzjjn',
   },
+  wellcome_p9uqmacr_cassel_1943: {
+    id: 'wellcome_p9uqmacr_cassel_1943',
+    label:
+      'Wellcome Collection — Cassel Hospital for Functional Nervous Disorders at Ash Hall, Bucknall (1943 Annual Medical Report)',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome p9uqmacr / b30299172 (1943)',
+    url: 'https://wellcomecollection.org/works/p9uqmacr',
+  },
+  wellcome_kfptadws_cassel_1945: {
+    id: 'wellcome_kfptadws_cassel_1945',
+    label:
+      'Wellcome Collection — Cassel Hospital for Functional Nervous Disorders at Ash Hall, Bucknall (1945 Annual Medical Report)',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome kfptadws / b30299214 (1945)',
+    url: 'https://wellcomecollection.org/works/kfptadws',
+  },
   tna_ho45_3493: {
     id: 'tna_ho45_3493',
     label: 'TNA HO 45/3493 (25 Aug 1851 Ubberley Colliery Explosion, 7 Killed)',
@@ -2356,6 +2374,8 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'Past Track 38932 (SD1480/194-03)',
     url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38932',
+    accessNote:
+      'Verified Bert Bentley archive catalogue details (SD1480/194-03, October 1964): view looking east along Ruxley Road from the Bucknall Road junction, showing George Edwards’ Bucknall Flint Mill halfway down on the left next to a River Trent mill stream, and the Ind Coope Mason’s Arms further down on the right.',
   },
   pasttrack_38885: {
     id: 'pasttrack_38885',
@@ -5323,22 +5343,6 @@ export const SOURCES = {
     archiveRef: 'Geograph 6105684',
     url: 'https://commons.wikimedia.org/wiki/File:The_Caldon_Canal_at_Stockton_Brook_-_geograph.org.uk_-_6105684.jpg',
   },
-  oldvelodromes_finney_gardens: {
-    id: 'oldvelodromes_finney_gardens',
-    label: 'Old Velodromes — Finney Gardens Track, Bucknall (1887–1942)',
-    repository: 'Old Velodromes (citing Staffordshire Advertiser, 14 Feb 1942)',
-    sourceTier: 'secondary',
-    archiveRef: 'Track ID 802 / Staffordshire Advertiser 14 Feb 1942',
-    url: 'https://oldvelodromes.co.uk/HTML%20tracks/802.html',
-  },
-  tandfonline_potteries_sport: {
-    id: 'tandfonline_potteries_sport',
-    label: 'The Development of Sport in the Potteries during the Nineteenth Century (2021)',
-    repository: 'Taylor & Francis Online (The International Journal of the History of Sport)',
-    sourceTier: 'secondary',
-    archiveRef: 'DOI: 10.1080/0047729X.2021.1921427',
-    url: 'https://www.tandfonline.com/doi/full/10.1080/0047729X.2021.1921427',
-  },
   thepotteries_ivy_house_mill: {
     id: 'thepotteries_ivy_house_mill',
     label: 'thepotteries.org — Ivy House Paper Mill (Fourdrinier & Brittains Ltd, est. 1827)',
@@ -7000,11 +7004,11 @@ export const SOURCES = {
     label:
       'Stoke-on-Trent City Council, The Caldon Canal Conservation Area Review (March 2012, Sections 12–13: Northwood, Birches Head & Sneyd Green, pp. 48–58)',
     repository: 'Stoke-on-Trent City Council',
-    sourceTier: 'secondary',
+    sourceTier: 'official',
     archiveRef: 'Caldon Canal Conservation Area Review (March 2012), Sections 12–13, pp. 48–58',
     url: 'https://www.stoke.gov.uk/download/downloads/id/437/caldon_canal_conservation_area_appraisal.pdf',
     accessNote:
-      'Secondary council heritage appraisal synthesising corridor housing, farm sales (citing Greenslade 1963), Foxley Bridge chemical works, and British Aluminium rolling mill (PRN 30831); the publicly accessible 76-page March 2012 council PDF ends after the Norton section and omits Appendix B ("Historic Maps"). Wider corridor context only, not primary company records or 962 Leek Road title deeds.',
+      'Official council heritage appraisal synthesising corridor housing, farm sales (citing Greenslade 1963), Foxley Bridge chemical works, and British Aluminium rolling mill (PRN 30831); the publicly accessible 76-page March 2012 council PDF ends after the Norton section and omits Appendix B ("Historic Maps"). Wider corridor context only, not primary company records or 962 Leek Road title deeds.',
   },
   // Wave 32 — Workstream 1: Sync #10 (Ward 1843 Ivy House / John Smith Water-Works)
   ward_1843_ivy_house_waterworks: {
@@ -15881,15 +15885,6 @@ export const SOURCES = {
     archiveRef: 'Geograph 111815',
     url: 'https://commons.wikimedia.org/wiki/File:St_Mary%27s_church%2C_Bucknall_-_geograph.org.uk_-_111815.jpg',
   },
-  commons_baptist_church_milton_geograph_339283: {
-    id: 'commons_baptist_church_milton_geograph_339283',
-    label:
-      'Geograph / Wikimedia Commons — Milton Baptist Church on the Leek Road corridor north of Bucknall (Geograph 339283)',
-    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
-    sourceTier: 'primary',
-    archiveRef: 'Geograph 339283',
-    url: 'https://commons.wikimedia.org/wiki/File:Baptist_Church%2C_Milton_-_geograph.org.uk_-_339283.jpg',
-  },
   commons_st_phillip_and_st_james_church_milton_geog: {
     id: 'commons_st_phillip_and_st_james_church_milton_geog',
     label:
@@ -16182,6 +16177,266 @@ export const SOURCES = {
     url: 'https://leicester.contentdm.oclc.org/digital/collection/p16445coll4/id/81596',
     accessNote:
       'Visually verified verbatim entry in Kelly’s Directory of Staffordshire (1912), printed p. 877 (PUB 877; digital scan p. 882; lacks title page and preface): "Bowling Green inn, Jn. Baskeyfield, High st. Bucknall, Stoke". Provenance guardrail: while this Edwardian Kelly’s entry places a Bowling Green Inn on High Street, Bucknall, continuity of premises or licensees with the 1851 Bowling-green kept by John Johnson (White’s 1851 Directory, pasttrack_21375_whites_1851) and the 1788–1856 SRO deeds (D3272/5/20/2/2-35) remains to be confirmed via intervening directories, licensing registers, and historic OS maps.',
+  },
+  leicester_kellys_1896_staffs_p774: {
+    id: 'leicester_kellys_1896_staffs_p774',
+    label:
+      'Kelly’s Directory of Staffordshire (1896, 13th edition), p. 774 (PUB 774) — Red Lion, High Street, Bucknall (University of Leicester Special Collections)',
+    repository: 'University of Leicester Special Collections (Historical Directories)',
+    sourceTier: 'primary',
+    archiveRef: 'p16445coll4/id/370781 · Printed p. 774 (PUB 774; digital scan p. 795)',
+    url: 'https://leicester.contentdm.oclc.org/digital/collection/p16445coll4/id/370781',
+    accessNote:
+      'Visually verified verbatim entry under PUBLIC HOUSES—continued. in Kelly’s Directory of Staffordshire (1896, 13th edition), printed p. 774 (PUB 774; digital scan p. 795): "Red Lion, Alfred Evans, High street, Bucknall, Stoke". Provenance guardrail: premises continuity with the 1851 Red Lion (William Austin, White’s 1851 Directory, pasttrack_21375_whites_1851) and the later 266 Ruxley Road building remains unproved pending intervening directories, licensing registers, and historic OS maps.',
+  },
+  leicester_post_office_1850_staffs_p320: {
+    id: 'leicester_post_office_1850_staffs_p320',
+    label:
+      'Post Office Directory of Birmingham, with Staffordshire and Worcestershire (1850, W. Kelly & Co.), p. 320 — Bucknall Inns, Beer Retailers & Trades (University of Leicester Special Collections)',
+    repository: 'University of Leicester Special Collections (Historical Directories)',
+    sourceTier: 'primary',
+    archiveRef: 'p16445coll4/id/369608 · Printed p. 320',
+    url: 'https://leicester.contentdm.oclc.org/digital/collection/p16445coll4/id/369608',
+    accessNote:
+      '1850 Post Office Directory (W. Kelly & Co.), predating White’s 1851 Directory by one year. Verified Bucknall entries on printed p. 320: "Johnson John, \'Bowling Green,\' Bucknall", "Forrister Thomas, \'Dog & Partridge,\' Bucknall", "Edwards William, beer retailer, Bucknall", "Holdcraft James, beer retailer, Bucknall", "Ridge William, beer retailer, Bucknall", "Leese Abraham, wheelwright, Bucknall", and "Moreton John, blacksmith, Bucknall" (plus nearby "Latham George, farmer, Botslow" and "Martin John, farmer, Eaves").',
+  },
+  // Wave 58 — 5 Wikimedia Commons Geograph views (Then & Now)
+  commons_2019_abbey_level_crossing_disused_6080367: {
+    id: 'commons_2019_abbey_level_crossing_disused_6080367',
+    label:
+      'Geograph 6080367 — Disused Abbey Level Crossing on former Biddulph Valley Railway, Abbey Hulton (26 Feb 2019, Brian Deegan)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6080367 (SJ 900 490)',
+    url: 'https://commons.wikimedia.org/wiki/File:Disused_Railway_Crossing_-_geograph.org.uk_-_6080367.jpg',
+  },
+  commons_2024_eastwood_pottery_hanley_7769316: {
+    id: 'commons_2024_eastwood_pottery_hanley_7769316',
+    label:
+      'Geograph 7769316 — Eastwood Pottery (Emma Bridgewater Works), Lichfield Street, Hanley (6 May 2024, Andrew Abbott)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 7769316 (SJ 887 469)',
+    url: 'https://commons.wikimedia.org/wiki/File:Eastwood_Pottery_-_geograph.org.uk_-_7769316.jpg',
+  },
+  commons_2019_lichfield_street_bridge_joiners_square_6367629: {
+    id: 'commons_2019_lichfield_street_bridge_joiners_square_6367629',
+    label:
+      'Geograph 6367629 — Lichfield Street Bridge over the Caldon Canal near Joiners Square (12 Sep 2019, Roger D Kidd)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6367629 (SJ 885 467)',
+    url: 'https://commons.wikimedia.org/wiki/File:Lichfield_Street_Bridge_near_Joiner%27s_Square,_Stoke-on-Trent_-_geograph.org.uk_-_6367629.jpg',
+  },
+  commons_2019_factory_bridge_milton_caldon_canal_6372240: {
+    id: 'commons_2019_factory_bridge_milton_caldon_canal_6372240',
+    label:
+      'Geograph 6372240 — Factory Bridge on the Caldon Canal near Milton, Stoke-on-Trent (12 Sep 2019, Roger D Kidd)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6372240 (SJ 899 497)',
+    url: 'https://commons.wikimedia.org/wiki/File:Factory_Bridge_near_Milton,_Stoke-on-Trent_-_geograph.org.uk_-_6372240.jpg',
+  },
+  commons_2023_caldon_canal_northwood_7491267: {
+    id: 'commons_2023_caldon_canal_northwood_7491267',
+    label:
+      'Geograph 7491267 — Caldon Canal towpath at Northwood near Bucknall (18 May 2023, Stephen McKay)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 7491267 (SJ 895 479)',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal,_Northwood_-_geograph.org.uk_-_7491267.jpg',
+  },
+  // Wave 58 — 8 Pre-1850 Staffordshire County Maps (Public Domain)
+  commons_1577_saxton_staffordshire_map: {
+    id: 'commons_1577_saxton_staffordshire_map',
+    label: 'Christopher Saxton — Staffordia (1577 Elizabethan County Map of Staffordshire)',
+    repository: 'British Library / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Christopher Saxton, Staffordia (1577)',
+    url: 'https://commons.wikimedia.org/wiki/File:Staffordia_Atlas.jpg',
+  },
+  commons_1610_speed_staffordshire_map: {
+    id: 'commons_1610_speed_staffordshire_map',
+    label: 'John Speed — Staffordshire (1610–1616, Theatre of the Empire of Great Britaine)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'John Speed, Staffordshire (1610–1616)',
+    url: 'https://commons.wikimedia.org/wiki/File:Staffordshire_-_John_Speed_map_1610.jpg',
+  },
+  commons_1667_blaeu_staffordshire_map: {
+    id: 'commons_1667_blaeu_staffordshire_map',
+    label:
+      'Joan Blaeu — Staffordiensis Comitatus (1667, Atlas Maior Vol. 5 Map 33, BL 114.h*.5.(33))',
+    repository: 'British Library / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Joan Blaeu, Atlas Maior Vol. 5 Map 33 (1667)',
+    url: 'https://commons.wikimedia.org/wiki/File:Staffordiensis_Comitatvs_-_Atlas_Maior,_vol_5,_map_33_-_Joan_Blaeu,_1667_-_BL_114.h(star).5.(33).jpg',
+  },
+  commons_1695_morden_staffordshire_map: {
+    id: 'commons_1695_morden_staffordshire_map',
+    label: 'Robert Morden — Staffordshire (1695, Camden’s Britannia)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Robert Morden, Staffordshire (1695)',
+    url: 'https://commons.wikimedia.org/wiki/File:Staffordshire-Morden-1695.jpg',
+  },
+  commons_1760_bowen_staffordshire_map: {
+    id: 'commons_1760_bowen_staffordshire_map',
+    label:
+      'Emanuel Bowen — An Improved Map of the County of Stafford (c.1760, Large English Atlas, BnF btv1b53022952w)',
+    repository: 'Bibliothèque nationale de France / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'BnF btv1b53022952w (c.1760)',
+    url: 'https://commons.wikimedia.org/wiki/File:An_improved_Map_of_the_county_of_Stafford,_divided_into_its_hundreds..._-_by_Eman_Bowen..._-_btv1b53022952w_(1_of_2).jpg',
+  },
+  commons_1805_cary_staffordshire_map: {
+    id: 'commons_1805_cary_staffordshire_map',
+    label: 'John Cary — A Map of Staffordshire from the Best Authorities (1805, HMC01.4717)',
+    repository: 'Yale Center for British Art / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'John Cary, Staffordshire (HMC01.4717, 26 Mar 1805)',
+    url: 'https://commons.wikimedia.org/wiki/File:A_map_of_Staffordshire_-_from_the_best_authorities_1805_(HMC01.4717).jpg',
+  },
+  commons_1806_cary_staffordshire_map_bnf: {
+    id: 'commons_1806_cary_staffordshire_map_bnf',
+    label: 'John Cary — A New Map of Staffordshire Divided into Hundreds (1806, BnF btv1b84431896)',
+    repository: 'Bibliothèque nationale de France / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'BnF btv1b84431896 (1806)',
+    url: 'https://commons.wikimedia.org/wiki/File:A_new_Map_of_Staffordshire_divided_into_hundreds..._-_by_John_Cary,_1806_-_btv1b84431896.jpg',
+  },
+  commons_1842_pigot_staffordshire_map: {
+    id: 'commons_1842_pigot_staffordshire_map',
+    label:
+      'Pigot & Co. — Map of Staffordshire (1842, Pocket Topography and Gazetteer of England, p. 2.380)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Pigot & Co. (1842) p. 2.380',
+    url: 'https://commons.wikimedia.org/wiki/File:Pigot_and_Co_(1842)_p2.380_-_Map_of_Staffordshire.jpg',
+  },
+  // Wave 58 — Historic Map NLS overlays, Esri orthographic aerial & EA 1m LiDAR WMS
+  nls_os_natgrid_1250: {
+    id: 'nls_os_natgrid_1250',
+    label:
+      'National Library of Scotland — OS 1:1,250 National Grid (1944–1972) House-Plot Corridor Tiles (SJ 8947)',
+    repository: 'National Library of Scotland / Ordnance Survey',
+    sourceTier: 'primary',
+    archiveRef: 'NLS OS 1:1,250 National Grid (1944–1972)',
+    url: 'https://maps.nls.uk/os/national-grid/',
+  },
+  nls_bartholomew_halfinch: {
+    id: 'nls_bartholomew_halfinch',
+    label:
+      'National Library of Scotland — Bartholomew Half-Inch to the Mile Great Britain (1897–1907)',
+    repository: 'National Library of Scotland / John Bartholomew & Son',
+    sourceTier: 'primary',
+    archiveRef: 'NLS Bartholomew Half-Inch (1897–1907)',
+    url: 'https://maps.nls.uk/bartholomew/gb/',
+  },
+  nls_os_1inch_revised_colour: {
+    id: 'nls_os_1inch_revised_colour',
+    label:
+      'National Library of Scotland — OS One-Inch Revised New Series Coloured Hills (1898–1904)',
+    repository: 'National Library of Scotland / Ordnance Survey',
+    sourceTier: 'primary',
+    archiveRef: 'NLS OS One-Inch Revised New Series Coloured Hills (1898–1904)',
+    url: 'https://maps.nls.uk/os/one-inch-revised-new-series/',
+  },
+  esri_world_imagery_corridor: {
+    id: 'esri_world_imagery_corridor',
+    label:
+      'Esri World Imagery — Orthographic Stitched Satellite Corridor Plate (SJ 898 477, EPSG:3857)',
+    repository: 'Esri / Maxar / Earthstar Geographics',
+    sourceTier: 'official',
+    archiveRef: 'Esri World Imagery z16 5x4 corridor mosaic',
+    url: 'https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9',
+  },
+  ea_lidar_dtm_1m_hillshade: {
+    id: 'ea_lidar_dtm_1m_hillshade',
+    label:
+      'Environment Agency — LIDAR Composite Digital Terrain Model (DTM) 1m Hillshade WMS (OGL v3.0)',
+    repository: 'Environment Agency (DEFRA Data Services Platform)',
+    sourceTier: 'official',
+    archiveRef: 'EA Lidar_Composite_Hillshade_DTM_1m (WMS 1.3.0, OGL v3.0)',
+    url: 'https://environment.data.gov.uk/spatialdata/lidar-composite-digital-terrain-model-dtm-1m/wms',
+  },
+  // Wave 58 — Remaining TNA/SRO plans & standalone OS 25-inch / National Grid records
+  yhl_po_pb_3_plan1846_s73: {
+    id: 'yhl_po_pb_3_plan1846_s73',
+    label:
+      'Parliamentary Archives YHL/PO/PB/3/plan1846/S73 (1846 — South Union or Manchester Potteries and London Railway Deposited Plan & Book of Reference)',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/3/plan1846/S73 (7cb23d2e-3fad-489e-aeea-69dbc9489737)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/7cb23d2e-3fad-489e-aeea-69dbc9489737',
+    accessNote:
+      'Offline deposited plans, sections (/1) and book of reference (/2) for the 1846 South Union or Manchester, Potteries and London Railway scheme.',
+  },
+  yhl_po_pb_3_plan1852to1853_s14: {
+    id: 'yhl_po_pb_3_plan1852to1853_s14',
+    label:
+      'Parliamentary Archives YHL/PO/PB/3/plan1852to1853/S14 (1852–1853 — Staffordshire Potteries Water Works Deposited Plan)',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/3/plan1852to1853/S14 (6b089ece-dbfa-42fd-9292-0b33f156a4d2)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/6b089ece-dbfa-42fd-9292-0b33f156a4d2',
+    accessNote:
+      'Offline 1852–1853 Parliamentary Archives deposited plan for the Staffordshire Potteries Water Works serving the Hanley–Bucknall corridor.',
+  },
+  sca_sd4842_42_37: {
+    id: 'sca_sd4842_42_37',
+    label:
+      'Stoke-on-Trent City Archives SD4842/42/37 (24 June 1862 — Conveyance of Plot of Land at Bucknall with Inset Plan, Tomlinson to Adams)',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SD4842/42/37 (211770e7-5f5e-4404-a089-4aea023bf479)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/211770e7-5f5e-4404-a089-4aea023bf479',
+    accessNote:
+      'Offline 24 June 1862 conveyance (devisees of John Tomlinson to Thomas Adams) of a plot of land at Bucknall with inset plan held at Stoke-on-Trent City Archives.',
+  },
+  os_25inch_staffs_xii_14_1924: {
+    id: 'os_25inch_staffs_xii_14_1924',
+    label:
+      'Ordnance Survey 25-inch Staffordshire Sheet XII.14 (Revised 1922, Published 1924 — Trent Terrace & Disused Hanley & Bucknall Colliery)',
+    repository: 'National Library of Scotland / Ordnance Survey',
+    sourceTier: 'primary',
+    archiveRef: 'OS 25-inch Staffs XII.14 (1924 edition)',
+    url: 'https://maps.nls.uk/view/114590744',
+    accessNote:
+      'Standalone 1924 1:2,500 revision of Staffordshire Sheet XII.14 showing completed 41-bay Trent Terrace and adjacent colliery marked disused.',
+  },
+  os_25inch_staffs_xii_14_1937: {
+    id: 'os_25inch_staffs_xii_14_1937',
+    label:
+      'Ordnance Survey 25-inch Staffordshire Sheet XII.14 (Revised 1937, Published 1938 — Interwar Abbey Hulton & Leek Road Corridor)',
+    repository: 'National Library of Scotland / Ordnance Survey',
+    sourceTier: 'primary',
+    archiveRef: 'OS 25-inch Staffs XII.14 (1937 revision)',
+    url: 'https://maps.nls.uk/os/25inch-england-and-wales/staffordshire/',
+    accessNote:
+      'Standalone 1937 1:2,500 revision of Staffordshire Sheet XII.14 capturing interwar Abbey Hulton council housing and Trent Terrace prior to post-war street renumbering.',
+  },
+  tna_os67_24898_sj9047: {
+    id: 'tna_os67_24898_sj9047',
+    label:
+      'TNA OS 67/24898 (1943–1983 OS National Grid 1:1,250 / 1:2,500 Record Map SJ9047 — Bucknall Village & Ruxley Road)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'OS 67/24898 (C11383431, SJ9047)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11383431',
+    accessNote:
+      'Adjoining eastern National Grid 1-km record map covering Bucknall village, Ruxley Road, and Eaves Lane; offline original at TNA Kew.',
+  },
+  tna_os67_24899_sj9048: {
+    id: 'tna_os67_24899_sj9048',
+    label:
+      'TNA OS 67/24899 (1943–1983 OS National Grid 1:1,250 / 1:2,500 Record Map SJ9048 — Abbey Hulton & Hulton Abbey)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'OS 67/24899 (C11383432, SJ9048)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11383432',
+    accessNote:
+      'Adjoining north-eastern National Grid 1-km record map covering Abbey Hulton, Hulton Abbey, and Carmountside; offline original at TNA Kew.',
   },
 } as const satisfies Record<string, SourceRecord>;
 

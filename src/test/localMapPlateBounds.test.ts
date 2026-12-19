@@ -43,6 +43,9 @@ describe('LOCAL_MAP_PLATES Web Mercator bounds regression', () => {
     { layerId: 'nls-25k', z: 16, xStart: 32374, yStart: 21338 },
     { layerId: 'nls-newpopular-1945', z: 16, xStart: 32374, yStart: 21338 },
     { layerId: 'nls-natgrid-10k', z: 16, xStart: 32374, yStart: 21338 },
+    { layerId: 'nls-natgrid-1250', z: 17, xStart: 64750, yStart: 42678 },
+    { layerId: 'nls-bartholomew-halfinch', z: 15, xStart: 16186, yStart: 10668 },
+    { layerId: 'nls-1inch-revised-colour', z: 16, xStart: 32374, yStart: 21338 },
     { layerId: 'nls-bgs-sheet123', z: 16, xStart: 32374, yStart: 21338 },
   ];
 
@@ -62,6 +65,41 @@ describe('LOCAL_MAP_PLATES Web Mercator bounds regression', () => {
       expect(Math.abs(actE - expE)).toBeLessThan(1e-5);
     }
   );
+
+  it('esri-aerial uses orthographic stitched corridor plate matching exact EPSG:3857 z16 5x4 bounds', () => {
+    const plate = LOCAL_MAP_PLATES['esri-aerial'];
+    expect(plate.imageFile).toBe('esri_2026_world_imagery_corridor.png');
+    expect(plate.sheets).toBeUndefined();
+
+    const [[expS, expW], [expN, expE]] = expectedGridBounds(16, 32374, 5, 21338, 4);
+    const [[actS, actW], [actN, actE]] = plate.bounds;
+
+    expect(Math.abs(actS - expS)).toBeLessThan(1e-5);
+    expect(Math.abs(actW - expW)).toBeLessThan(1e-5);
+    expect(Math.abs(actN - expN)).toBeLessThan(1e-5);
+    expect(Math.abs(actE - expE)).toBeLessThan(1e-5);
+  });
+
+  it('multi-sheet archival canal and park plan groups define valid sheet bounds inside the Staffordshire corridor', () => {
+    const multiSheetKeys: ReadonlyArray<keyof typeof LOCAL_MAP_PLATES> = [
+      'crt-caldon-strip-1890',
+      'crt-fowler-caldon-1932',
+      'hanley-park-plans-1897',
+    ];
+    for (const key of multiSheetKeys) {
+      const plate = LOCAL_MAP_PLATES[key];
+      expect(plate.sheets && plate.sheets.length >= 2).toBe(true);
+      for (const sheet of plate.sheets ?? []) {
+        const [[s, w], [n, e]] = sheet.bounds;
+        expect(n).toBeGreaterThan(s);
+        expect(e).toBeGreaterThan(w);
+        expect(s).toBeGreaterThan(52.95);
+        expect(n).toBeLessThan(53.15);
+        expect(w).toBeGreaterThan(-2.3);
+        expect(e).toBeLessThan(-2.0);
+      }
+    }
+  });
 
   it('bucknall-hospital-1902 spans the Eaves Lane hospital campus footprint centered near (53.0284, -2.1344)', () => {
     const [[south, west], [north, east]] = LOCAL_MAP_PLATES['bucknall-hospital-1902'].bounds;
