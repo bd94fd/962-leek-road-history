@@ -59,19 +59,15 @@ describe('Wave 48 — Historical Research Quality Guardrails', () => {
     expect(holdcroft?.lat).toBeCloseTo(53.0309, 4);
     expect(holdcroft?.lon).toBeCloseTo(-2.1355, 4);
 
-    const decoupledIds = [
-      'nhle-1119707',
-      'nhle-1245925',
-      'nhle-1290918',
-      'nhle-1291067',
-      'nhle-1297963',
-    ];
+    const decoupledIds = ['nhle-1119707', 'nhle-1290918', 'nhle-1291067', 'nhle-1297963'];
     for (const id of decoupledIds) {
       const rec = STATUTORY_HERITAGE_RECORDS.find((r) => r.id === id);
       expect(rec).toBeDefined();
       expect(rec?.landmarkId).toBeUndefined();
       expect(rec?.distanceNote).toBe('Within 1.5 km of ST1 6AT');
     }
+    const allSaints = STATUTORY_HERITAGE_RECORDS.find((r) => r.id === 'nhle-1245925');
+    expect(allSaints?.landmarkId).toBe('all-saints-church-joiners-square');
 
     const mappedRows = mapStatutoryHeritageRows(STATUTORY_HERITAGE_RECORDS);
     const decoupledRow = mappedRows.find((r) => r.id === 'nhle-1119707');

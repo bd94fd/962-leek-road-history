@@ -67,7 +67,7 @@ const UK_MONTHS = [
 ];
 
 const UK_ARCHIVAL_DATE_REGEX =
-  /^(?:(?:[1-9]|[12][0-9]|3[01]) (?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[6-9][0-9]{2}|20[0-9]{2})|(?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[6-9][0-9]{2}|20[0-9]{2})|(?:1[6-9][0-9]{2}|20[0-9]{2})(?:–(?:1[6-9][0-9]{2}|20[0-9]{2}))?|c\.(?:1[6-9][0-9]{2}|20[0-9]{2})s?)$/;
+  /^(?:(?:[1-9]|[12][0-9]|3[01]) (?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[5-9][0-9]{2}|20[0-9]{2})|(?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[5-9][0-9]{2}|20[0-9]{2})|(?:1[5-9][0-9]{2}|20[0-9]{2})(?:–(?:1[5-9][0-9]{2}|20[0-9]{2}))?|c\.(?:1[5-9][0-9]{2}|20[0-9]{2})s?)$/;
 
 export function isApprovedLicense(licenseName) {
   const normalized = String(licenseName || '').trim();
@@ -202,7 +202,7 @@ export function normalizeDate(rawDate, fallbackDate) {
   if (UK_ARCHIVAL_DATE_REGEX.test(cleaned)) {
     return cleaned;
   }
-  const yearMatch = cleaned.match(/\b(1[6-9]\d{2}|20\d{2})\b/);
+  const yearMatch = cleaned.match(/\b(1[5-9]\d{2}|20\d{2})\b/);
   if (yearMatch) {
     if (normalizedFallback && UK_ARCHIVAL_DATE_REGEX.test(normalizedFallback)) {
       return normalizedFallback;

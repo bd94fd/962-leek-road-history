@@ -1,4 +1,4 @@
-import { ARCHIVAL_PALETTE } from '../constants/archivalPalette';
+import { ARCHIVAL_PALETTE, MAP_DOMAIN_ACCENTS } from '../constants/archivalPalette';
 import { wgs84ToOsGrid } from '../utils/osgb';
 import { CORRIDOR_CENTER } from './corridorCenter';
 import { LANDMARK_INDEX_BY_ID } from './landmarkIndex';
@@ -30,13 +30,22 @@ export interface HistoricOverlayLayer {
     | 'nls-6inch-1st'
     | 'nls-25inch'
     | 'nls-1inch'
+    | 'nls-1inch-revised-colour'
+    | 'nls-bartholomew-halfinch'
     | 'nls-popular-1919'
     | 'nls-land-use-1930s'
     | 'nls-25k'
     | 'nls-newpopular-1945'
     | 'nls-natgrid-10k'
+    | 'nls-natgrid-1250'
     | 'nls-bgs-sheet123'
-    | 'bucknall-hospital-1902';
+    | 'bucknall-hospital-1902'
+    | 'crt-caldon-strip-1890'
+    | 'crt-fowler-caldon-1932'
+    | 'crt-cauldon-bridge-1900'
+    | 'ash-hall-os-1899'
+    | 'ash-hall-os-1937'
+    | 'hanley-park-plans-1897';
   label: string;
   shortLabel: string;
   era: string;
@@ -76,12 +85,18 @@ export interface HistoricAerialView {
 }
 
 export interface GeologyWmsOverlay {
-  id: 'bgs-bedrock' | 'bgs-superficial' | 'bgs-linear' | 'bgs-artificial';
+  id:
+    | 'bgs-bedrock'
+    | 'bgs-superficial'
+    | 'bgs-linear'
+    | 'bgs-artificial'
+    | 'ea-lidar-dtm-1m-hillshade';
   label: string;
   shortLabel: string;
   description: string;
   wmsUrl: string;
   layers: string;
+  version?: string;
   attribution: string;
   legendColor: string;
   defaultOpacity: number;
@@ -168,11 +183,11 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
   },
   'esri-aerial': {
     layerId: 'esri-aerial',
-    label: 'Local Bucknall Park & Terrace Aerial Plate (2024)',
-    imageFile: 'commons_2024_aerial_bucknall_park_pond.jpg',
+    label: 'Local Orthographic Esri World Imagery Corridor Plate (EPSG:3857)',
+    imageFile: 'esri_2026_world_imagery_corridor.png',
     bounds: [
-      [53.0215, -2.1615],
-      [53.0322, -2.1435],
+      [53.021392, -2.164307],
+      [53.034607, -2.136841],
     ],
   },
   'nls-6inch': {
@@ -274,6 +289,149 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
       [53.0298, -2.132],
     ],
   },
+  'nls-1inch-revised-colour': {
+    layerId: 'nls-1inch-revised-colour',
+    label: 'Local 1898–1904 OS One-Inch Revised New Series Coloured Hills Corridor Plate',
+    imageFile: 'nls_1898_1904_os_one_inch_revised_colour_corridor.png',
+    bounds: [
+      [53.021392, -2.164307],
+      [53.034607, -2.136841],
+    ],
+  },
+  'nls-bartholomew-halfinch': {
+    layerId: 'nls-bartholomew-halfinch',
+    label: 'Local 1897–1907 Bartholomew Half-Inch Great Britain Corridor Plate',
+    imageFile: 'nls_1897_1907_bartholomew_halfinch_corridor.png',
+    bounds: [
+      [53.014783, -2.175293],
+      [53.041213, -2.120361],
+    ],
+  },
+  'nls-natgrid-1250': {
+    layerId: 'nls-natgrid-1250',
+    label: 'Local 1944–1972 OS 1:1,250 National Grid Stitched Corridor Plate (SJ8947)',
+    imageFile: 'nls_1944_1972_os_natgrid_1250_corridor.png',
+    bounds: [
+      [53.024696, -2.158813],
+      [53.031304, -2.145081],
+    ],
+  },
+  'crt-caldon-strip-1890': {
+    layerId: 'crt-caldon-strip-1890',
+    label: '1890–1947 Caldon Canal Strip Plans (CRT BW109/1/2/6 Sheets 1–3)',
+    imageFile: 'crt_1890_1947_bw109_1_2_6_caldon_sheet2_hanley_bucknall.png',
+    bounds: [
+      [53.014, -2.178],
+      [53.053, -2.134],
+    ],
+    sheets: [
+      {
+        imageFile: 'crt_1890_1947_bw109_1_2_6_caldon_sheet1_shelton_hanley.png',
+        label: 'BW109/1/2/6 Sheet 1 — Shelton & Hanley',
+        bounds: [
+          [53.014, -2.178],
+          [53.0245, -2.162],
+        ],
+      },
+      {
+        imageFile: 'crt_1890_1947_bw109_1_2_6_caldon_sheet2_hanley_bucknall.png',
+        label: 'BW109/1/2/6 Sheet 2 — Hanley, Ivy House & Bucknall',
+        bounds: [
+          [53.0235, -2.164],
+          [53.0385, -2.15],
+        ],
+      },
+      {
+        imageFile: 'crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.png',
+        label: 'BW109/1/2/6 Sheet 3 — Carmountside & Milton',
+        bounds: [
+          [53.038, -2.154],
+          [53.053, -2.134],
+        ],
+      },
+    ],
+  },
+  'crt-fowler-caldon-1932': {
+    layerId: 'crt-fowler-caldon-1932',
+    label: '1932 Fowler Caldon Canal Survey Plans (CRT BW109/1/2/5 Sheets 1 & 8)',
+    imageFile: 'crt_1932_bw109_1_2_5_fowler_caldon_survey_sheet1.jpg',
+    bounds: [
+      [53.015, -2.178],
+      [53.052, -2.136],
+    ],
+    sheets: [
+      {
+        imageFile: 'crt_1932_bw109_1_2_5_fowler_caldon_survey_sheet1.jpg',
+        label: '1932 Fowler Survey Sheet 1 — Etruria to Hanley',
+        bounds: [
+          [53.015, -2.178],
+          [53.026, -2.16],
+        ],
+      },
+      {
+        imageFile: 'crt_1932_bw109_1_2_5_fowler_caldon_survey_sheet8.jpg',
+        label: '1932 Fowler Survey Sheet 8 — Bucknall to Milton',
+        bounds: [
+          [53.034, -2.156],
+          [53.052, -2.136],
+        ],
+      },
+    ],
+  },
+  'crt-cauldon-bridge-1900': {
+    layerId: 'crt-cauldon-bridge-1900',
+    label: 'c.1900 Cauldon Bridge Engineering Cross-Section (CRT D4099/1)',
+    imageFile: 'crt_1900_d4099_1_cauldon_bridge_cross_section.jpg',
+    bounds: [
+      [53.0235, -2.1605],
+      [53.0247, -2.1585],
+    ],
+  },
+  'ash-hall-os-1899': {
+    layerId: 'ash-hall-os-1899',
+    label: '1899 OS Map Extract — Ash Hall & Werrington Road, Bucknall',
+    imageFile: 'thepotteries_maps_1899_ash_p1.jpg',
+    bounds: [
+      [53.0195, -2.136],
+      [53.0275, -2.121],
+    ],
+  },
+  'ash-hall-os-1937': {
+    layerId: 'ash-hall-os-1937',
+    label: '1937 OS Map Extract — Ash Hall & Werrington Road, Bucknall',
+    imageFile: 'thepotteries_maps_1937_ash_p1.jpg',
+    bounds: [
+      [53.0195, -2.136],
+      [53.0275, -2.121],
+    ],
+  },
+  'hanley-park-plans-1897': {
+    layerId: 'hanley-park-plans-1897',
+    label: 'c.1897–1900 Thomas Mawson Hanley Park Plans (2 Archival Sheets)',
+    imageFile: 'flickr_29333544505_mawson_plan_hanley_park.jpg',
+    bounds: [
+      [53.0135, -2.1815],
+      [53.0215, -2.1685],
+    ],
+    sheets: [
+      {
+        imageFile: 'flickr_29333544505_mawson_plan_hanley_park.jpg',
+        label: 'c.1897 Thomas Mawson Landscape Plan of Hanley Park',
+        bounds: [
+          [53.0135, -2.1815],
+          [53.0215, -2.1685],
+        ],
+      },
+      {
+        imageFile: 'flickr_8149094138_map_of_hanley_park.jpg',
+        label: 'c.1900 Archival Map of Hanley Park',
+        bounds: [
+          [53.0135, -2.1815],
+          [53.0215, -2.1685],
+        ],
+      },
+    ],
+  },
 };
 
 export const BASE_LAYERS: readonly MapBaseLayer[] = [
@@ -351,6 +509,34 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     maxNativeZoom: 16,
   },
   {
+    id: 'nls-1inch-revised-colour',
+    label: 'OS One-Inch Revised Coloured Hills (1898–1904)',
+    shortLabel: 'OS 1-inch Coloured (1898–1904)',
+    era: '1898–1904',
+    description:
+      'Ordnance Survey One-Inch Revised New Series with coloured hill shading showing the Trent valley ridge and Potteries roads.',
+    url: 'https://mapseries-tilesets.s3.amazonaws.com/os/1inch_revised/{z}/{x}/{y}.png',
+    tms: false,
+    attribution:
+      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS One-Inch Revised Coloured Hills, 1898–1904)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
+  },
+  {
+    id: 'nls-bartholomew-halfinch',
+    label: 'Bartholomew Half-Inch Relief (1897–1907)',
+    shortLabel: 'Bartholomew ½-inch (1897–1907)',
+    era: '1897–1907',
+    description:
+      'John Bartholomew & Son Half-Inch to the Mile layer-coloured relief map depicting Victorian North Staffordshire valleys, turnpikes, and railways.',
+    url: 'https://mapseries-tilesets.s3.amazonaws.com/bartholomew_great_britain/{z}/{x}/{y}.png',
+    tms: false,
+    attribution:
+      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (Bartholomew Half-Inch, 1897–1907)',
+    maxZoom: 18,
+    maxNativeZoom: 15,
+  },
+  {
     id: 'nls-popular-1919',
     label: 'OS One-Inch Popular Edition (1919–1926)',
     shortLabel: 'OS Popular (1919–1926)',
@@ -420,6 +606,20 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     maxNativeZoom: 16,
   },
   {
+    id: 'nls-natgrid-1250',
+    label: 'OS 1:1,250 National Grid House Plots (1944–1972)',
+    shortLabel: 'OS 1:1,250 Plots (1944–1972)',
+    era: '1944–1972',
+    description:
+      'Large-scale 1:1,250 Ordnance Survey National Grid town plans (SJ8947) resolving individual post-war Trent Terrace house plots and numbers up to zoom level 20.',
+    url: 'https://geo.nls.uk/mapdata3/os/1250_A_2/{z}/{x}/{y}.png',
+    tms: false,
+    attribution:
+      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS 1:1,250 National Grid, 1944–1972)',
+    maxZoom: 20,
+    maxNativeZoom: 20,
+  },
+  {
     id: 'nls-bgs-sheet123',
     label: 'Historic BGS Sheet 123 Geology (Stoke-upon-Trent)',
     shortLabel: 'BGS Sheet 123 Geology',
@@ -442,6 +642,78 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
       'Verified 1902 architectural site and ward block plan of the Hanley, Stoke & Fenton Joint Infectious Diseases Hospital off Eaves Lane, Bucknall (local archival plate).',
     attribution:
       'Block Plan: <a href="https://wellcomecollection.org/" target="_blank" rel="noopener noreferrer">Wellcome Collection<span class="sr-only"> (opens in new tab)</span></a> (V0047600, CC BY 4.0)',
+    maxZoom: 19,
+    maxNativeZoom: 18,
+  },
+  {
+    id: 'crt-caldon-strip-1890',
+    label: '1890–1947 Caldon Canal Strip Plans (BW109/1/2/6, 3 Sheets)',
+    shortLabel: 'Caldon Strip Plans (1890–1947)',
+    era: '1890–1947',
+    description:
+      'Three-sheet Canal & River Trust engineering strip plan series (BW109/1/2/6) tracing the Caldon Branch from Shelton and Hanley through Ivy House, Bucknall, and Milton.',
+    attribution:
+      'Canal Plan: <a href="https://collections.canalrivertrust.org.uk/bw109.1.2.6" target="_blank" rel="noopener noreferrer">Canal &amp; River Trust Collections<span class="sr-only"> (opens in new tab)</span></a> (BW109/1/2/6)',
+    maxZoom: 19,
+    maxNativeZoom: 18,
+  },
+  {
+    id: 'crt-fowler-caldon-1932',
+    label: '1932 Fowler Caldon Canal Survey (BW109/1/2/5, 2 Sheets)',
+    shortLabel: '1932 Fowler Canal Survey',
+    era: '1932',
+    description:
+      'Two-sheet 1932 Fowler engineering survey of the Caldon Canal (BW109/1/2/5 Sheets 1 & 8) documenting locks, bridges, and waterside wharves between Etruria and Milton.',
+    attribution:
+      'Canal Survey: <a href="https://collections.canalrivertrust.org.uk/bw109.1.2.5" target="_blank" rel="noopener noreferrer">Canal &amp; River Trust Collections<span class="sr-only"> (opens in new tab)</span></a> (BW109/1/2/5)',
+    maxZoom: 19,
+    maxNativeZoom: 18,
+  },
+  {
+    id: 'crt-cauldon-bridge-1900',
+    label: 'c.1900 Cauldon Bridge Cross-Section (CRT D4099/1)',
+    shortLabel: 'c.1900 Cauldon Bridge Plan',
+    era: 'c.1900',
+    description:
+      'Archival engineering cross-section of Cauldon Bridge on the Caldon Canal (CRT D4099/1), anchored to the bridge crossing near Ivy House.',
+    attribution:
+      'Bridge Drawing: <a href="https://collections.canalrivertrust.org.uk/d4099.1" target="_blank" rel="noopener noreferrer">Canal &amp; River Trust Collections<span class="sr-only"> (opens in new tab)</span></a> (D4099/1)',
+    maxZoom: 19,
+    maxNativeZoom: 18,
+  },
+  {
+    id: 'ash-hall-os-1899',
+    label: '1899 OS Map Extract — Ash Hall, Bucknall',
+    shortLabel: '1899 Ash Hall OS',
+    era: '1899',
+    description:
+      '1899 Ordnance Survey extract showing Ash Hall estate grounds and Werrington Road east of Bucknall village.',
+    attribution:
+      'Map Extract: <a href="https://www.thepotteries.org/maps/1899_ash.htm" target="_blank" rel="noopener noreferrer">Ordnance Survey / ThePotteries.org<span class="sr-only"> (opens in new tab)</span></a> (1899)',
+    maxZoom: 19,
+    maxNativeZoom: 18,
+  },
+  {
+    id: 'ash-hall-os-1937',
+    label: '1937 OS Map Extract — Ash Hall, Bucknall',
+    shortLabel: '1937 Ash Hall OS',
+    era: '1937',
+    description:
+      '1937 Ordnance Survey extract showing Ash Hall Golf Club and surrounding Bucknall fields shortly before wartime Cassel Hospital requisition.',
+    attribution:
+      'Map Extract: <a href="https://www.thepotteries.org/maps/1937_ash.htm" target="_blank" rel="noopener noreferrer">Ordnance Survey / ThePotteries.org<span class="sr-only"> (opens in new tab)</span></a> (1937)',
+    maxZoom: 19,
+    maxNativeZoom: 18,
+  },
+  {
+    id: 'hanley-park-plans-1897',
+    label: 'c.1897–1900 Hanley Park Plans (Mawson & Archival Map)',
+    shortLabel: 'Hanley Park Plans (1897–1900)',
+    era: 'c.1897–1900',
+    description:
+      'Paired late-Victorian plans of Hanley Park showing Thomas H. Mawson’s original landscape layout, lake, pavilion, and Caldon Canal frontage.',
+    attribution:
+      'Park Plans: <a href="https://www.flickr.com/photos/futurilla/29333544505/" target="_blank" rel="noopener noreferrer">Archival Hanley Park Plans<span class="sr-only"> (opens in new tab)</span></a> (c.1897–1900)',
     maxZoom: 19,
     maxNativeZoom: 18,
   },
@@ -598,6 +870,21 @@ export const GEOLOGY_WMS_OVERLAYS: readonly GeologyWmsOverlay[] = [
       'Contains <a href="https://www.bgs.ac.uk/" target="_blank" rel="noopener noreferrer">British Geological Survey<span class="sr-only"> (opens in new tab)</span></a> materials &copy; UKRI (OGL v3.0)',
     legendColor: '#6B4E71',
     defaultOpacity: 0.6,
+  },
+  {
+    id: 'ea-lidar-dtm-1m-hillshade',
+    label: 'Environment Agency 1m LiDAR DTM Hillshade',
+    shortLabel: '1m LiDAR Terrain Relief',
+    description:
+      'Environment Agency 1-metre bare-earth Digital Terrain Model (DTM) hillshade revealing the River Trent channel, Biddulph Valley Railway embankment, and Caldon Canal cutting.',
+    wmsUrl:
+      'https://environment.data.gov.uk/spatialdata/lidar-composite-digital-terrain-model-dtm-1m/wms',
+    layers: 'Lidar_Composite_Hillshade_DTM_1m',
+    version: '1.3.0',
+    attribution:
+      '&copy; <a href="https://www.data.gov.uk/" target="_blank" rel="noopener noreferrer">Environment Agency<span class="sr-only"> (opens in new tab)</span></a> copyright and/or database right (OGL v3.0)',
+    legendColor: MAP_DOMAIN_ACCENTS.forestGreen,
+    defaultOpacity: 0.65,
   },
 ];
 
@@ -2334,7 +2621,13 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '1913 / 2016 (National Churches Trust)',
     summary:
       'Grade II listed parish church at Joiners Square, Hanley (NHLE 1245925), consecrated as a chapelry serving the southern Leek Road and Hanley corridor (National Churches Trust, CC BY 2.0).',
-    sourceIds: ['he_listed_1245925', 'commons_2016_all_saints_joiners_square_30719115083'],
+    sourceIds: [
+      'he_listed_1245925',
+      'commons_2016_all_saints_joiners_square_30719115083',
+      'london_gazette_28987_all_saints_1914',
+      'london_gazette_29162_all_saints_1915',
+      'london_gazette_29578_all_saints_1916',
+    ],
   },
   {
     id: 'hanley-deep-pit-central-forest-park',
@@ -2577,6 +2870,190 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'vch_staffs_vol8_pp276_307',
     ],
   },
+  {
+    id: 'carmountside-caldon-canal-reach',
+    title: 'Caldon Canal at Carmountside & Birches Head Reach',
+    category: 'Waterway & Canal',
+    isCoreLandmark: false,
+    era: '1920 / 2015 (Past Track & Geograph)',
+    summary:
+      'Industrial and wooded reach of the Caldon Canal running along the Trent valley floor between Birches Head and Carmountside (53.0405, -2.1535).',
+    sourceIds: ['pasttrack_32848', 'commons_geograph_6868687', 'crt_caldon_canal_history'],
+  },
+  {
+    id: 'milton-bridge-18-caldon-canal',
+    title: 'Milton Bridge (Bridge No. 18), Caldon Canal',
+    category: 'Waterway & Canal',
+    isCoreLandmark: false,
+    era: '1964 / 2011–2024 (Bert Bentley & Geograph)',
+    summary:
+      'Road bridge carrying Bagnall Road over the Caldon Canal at Milton (Bridge No. 18, 53.0498, -2.1401), photographed by Bert Bentley in June 1964 and revisited 2011–2024.',
+    sourceIds: [
+      'pasttrack_33171',
+      'commons_geograph_7770328',
+      'commons_geograph_7637895',
+      'commons_geograph_2486980',
+    ],
+  },
+  {
+    id: 'hanley-pottery-bucknall-new-road',
+    title: 'Hanley Pottery & Bucknall New Road (SJ 888 471)',
+    category: 'Historic Photo',
+    isCoreLandmark: false,
+    era: '1937–1951 (Britain from Above Aerofilms)',
+    summary:
+      'Interwar and post-war Aerofilms aerial coverage (EPW053357, EAW036103–04) over Hanley Pottery and terraced streets flanking Bucknall New Road at OS grid SJ 888 471.',
+    sourceIds: ['bfa_epw053357', 'bfa_eaw036104', 'bfa_eaw036103'],
+  },
+  {
+    id: 'trent-sanitary-works-caldon-canal',
+    title: 'Trent Sanitary Works & Caldon Canal (SJ 889 470)',
+    category: 'Historic Photo',
+    isCoreLandmark: false,
+    era: '1931–1951 (Britain from Above Aerofilms)',
+    summary:
+      'Interwar (1931, 1937) and post-war (18 May 1951) Aerofilms oblique aerials of Trent Sanitary Works along the Caldon Canal at the eastern edge of Aerofilms coverage (SJ 889 470).',
+    sourceIds: [
+      'bfa_epw036110',
+      'bfa_epw053358',
+      'bfa_eaw036100',
+      'bfa_eaw036099',
+      'bfa_eaw036096',
+    ],
+  },
+  {
+    id: 'bucknall-new-road-corridor',
+    title: 'Bucknall New Road Corridor, Hanley',
+    category: 'Railway & Transport',
+    isCoreLandmark: false,
+    era: '1937 / 2011 (Aerofilms EPW053357 & Geograph)',
+    summary:
+      'Western approach from Hanley towards Limekiln Bank and Bucknall along Bucknall New Road, contrasting dense 1937 potbanks with the post-clearance corridor.',
+    sourceIds: ['bfa_epw053357', 'commons_geograph_2455197'],
+  },
+  {
+    id: 'adderley-green-colliery-anchor-road',
+    title: 'Adderley Green Colliery & Anchor Road Greenway',
+    category: 'Geology & Mining',
+    isCoreLandmark: false,
+    era: '1925 / 2014 (ThePotteries.org & Geograph)',
+    summary:
+      'Former Adderley Green Colliery pithead and sidings south of Bucknall along Anchor Road, reclaimed into greenway footpaths.',
+    sourceIds: [
+      'potteries_adderley_green_colliery_1925',
+      'commons_geograph_4068716',
+      'coal_authority_2026',
+    ],
+  },
+  {
+    id: 'ruxley-road-bucknall-village',
+    title: 'Ruxley Road (formerly High Street), Bucknall',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1964 / 2012–2017 (Bert Bentley & Geograph)',
+    summary:
+      'Historic Bucknall village thoroughfare descending towards the River Trent valley and George Edwards’ Flint Mill, photographed by Bert Bentley in October 1964.',
+    sourceIds: ['pasttrack_38932', 'sca_sd1395_edwards', 'pasttrack_38889_38886'],
+  },
+  {
+    id: 'birches-head-bridge-15-caldon-canal',
+    title: 'Birches Head Crossing & Bridge No. 15, Caldon Canal',
+    category: 'Waterway & Canal',
+    isCoreLandmark: false,
+    era: 'c.1953 / 2014–2019 (ThePotteries.org & Geograph)',
+    summary:
+      'Former mineral railway level crossing and Bridge No. 15 carrying Birches Head Road across the Caldon Canal (53.0346, -2.1592).',
+    sourceIds: [
+      'planning_caldon_conservation_21',
+      'potteries_birches_head_crossing_1953',
+      'commons_geograph_3856888',
+      'commons_geograph_5564170',
+      'commons_geograph_6372217',
+    ],
+  },
+  {
+    id: 'etruria-staircase-lock-caldon-junction',
+    title: 'Etruria Staircase Lock & Caldon Canal Junction',
+    category: 'Waterway & Canal',
+    isCoreLandmark: false,
+    era: '1978 / 2004 (Geograph)',
+    summary:
+      'Two-rise staircase lock at Etruria Junction connecting the Caldon Canal branch with the Trent & Mersey Canal (SJ 871 471).',
+    sourceIds: [
+      'commons_1978_etruria_bottom_lock_4464810',
+      'commons_etruria_staircase_lock_geograph_315836',
+    ],
+  },
+  {
+    id: 'travellers-rest-milton',
+    title: 'The Travellers Rest, Leek Road, Milton',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1982 / 2007 (Past Track & Geograph)',
+    summary:
+      'Roadside public house on Leek Road, Milton, photographed in 1982 (Past Track 330) and revisited in February 2007 (Geograph 341300).',
+    sourceIds: ['pasttrack_330', 'commons_2007_travellers_rest_milton_341300'],
+  },
+  {
+    id: 'botteslow-street-bridge-caldon-canal',
+    title: 'Botteslow Street & Road Bridge, Caldon Canal',
+    category: 'Waterway & Canal',
+    isCoreLandmark: false,
+    era: '1963 / 2009 (Bert Bentley & Geograph)',
+    summary:
+      'Caldon Canal road crossing at Botteslow Street in Hanley (SJ 890 464), documented by Bert Bentley in August 1963 and revisited in September 2009.',
+    sourceIds: ['pasttrack_38377', 'commons_botteslow_road_bridge_near_hanley_stoke_on'],
+  },
+  {
+    id: 'abbey-level-crossing-hulton',
+    title: 'Abbey Level Crossing (Biddulph Valley Line), Abbey Hulton',
+    category: 'Railway & Transport',
+    isCoreLandmark: false,
+    era: '1965 / 2019 (Past Track & Geograph)',
+    summary:
+      'Level crossing where the Biddulph Valley Railway crossed Leek Road at Abbey Hulton (SJ 900 490), photographed in February 1965 and as a disused greenway crossing in February 2019.',
+    sourceIds: ['pasttrack_31637', 'commons_2019_abbey_level_crossing_disused_6080367'],
+  },
+  {
+    id: 'eastwood-emma-bridgewater-pottery',
+    title: 'Eastwood & Emma Bridgewater Pottery, Lichfield Street',
+    category: 'Historic Photo',
+    isCoreLandmark: false,
+    era: '1963 / 2024 (Bert Bentley & Geograph)',
+    summary:
+      'Victorian pottery works beside the Caldon Canal on Lichfield Street, Hanley (SJ 887 469), photographed by Bert Bentley in August 1963 and surviving today as the Emma Bridgewater factory.',
+    sourceIds: ['pasttrack_32696', 'commons_2024_eastwood_pottery_hanley_7769316'],
+  },
+  {
+    id: 'lichfield-street-bridge-caldon-canal',
+    title: 'Lichfield Street Bridge (No. 8), Joiners Square',
+    category: 'Waterway & Canal',
+    isCoreLandmark: false,
+    era: '1974 / 2019 (Past Track & Geograph)',
+    summary:
+      'Caldon Canal bridge carrying Lichfield Street near Joiners Square (SJ 885 467), documented in 1974 beside the former Bridge Inn and photographed in September 2019.',
+    sourceIds: ['pasttrack_17668', 'commons_2019_lichfield_street_bridge_joiners_square_6367629'],
+  },
+  {
+    id: 'factory-bridge-british-aluminium-milton',
+    title: 'Factory Bridge & British Aluminium Works, Milton',
+    category: 'Waterway & Canal',
+    isCoreLandmark: false,
+    era: '1954 / 2019 (CRT Archive & Geograph)',
+    summary:
+      'Caldon Canal crossing serving the former British Aluminium works at Milton (SJ 899 497), photographed during the 19 September 1954 British Waterways inspection and in September 2019.',
+    sourceIds: ['crt_bw192_3_2_1_5_9', 'commons_2019_factory_bridge_milton_caldon_canal_6372240'],
+  },
+  {
+    id: 'caldon-canal-northwood-towpath',
+    title: 'Caldon Canal Northwood & Bucknall Towpath',
+    category: 'Waterway & Canal',
+    isCoreLandmark: false,
+    era: '1954 / 2023 (CRT Archive & Geograph)',
+    summary:
+      'Caldon Canal towpath along the Northwood–Bucknall valley edge (SJ 895 479), contrasting the September 1954 British Waterways inspection view with the wooded modern canal reach.',
+    sourceIds: ['crt_bw192_3_2_1_5_24', 'commons_2023_caldon_canal_northwood_7491267'],
+  },
 ];
 
 export const MAP_LANDMARKS: readonly MapLandmark[] = RAW_MAP_LANDMARKS.map((landmark) => {
@@ -2786,7 +3263,7 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
     imageFiles: [
       'commons_2024_aerial_bucknall_park_pond.jpg',
       'pasttrack_1964_bucknall_park_view.png',
-      'commons_2021_ivy_house_lift_bridge_6868887.jpg',
+      'commons_2015_ivy_house_lift_bridge_6868887.jpg',
       'coal_mine_entries_2026.png',
       'coal_shallow_workings_2026.png',
     ],
@@ -2921,7 +3398,7 @@ const INDUSTRIAL_MINING_RAILWAY_STOPS: readonly GuidedTourStop[] = [
     layerNote: 'OS 6-inch (65% opacity) over Street Map',
     imageFiles: [
       'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
-      'commons_2019_caldon_canal_old_milemarker_6077232.jpg',
+      'commons_2003_caldon_canal_old_milemarker_6077232.jpg',
       'commons_2019_winding_hole_birches_head_6370349.jpg',
       'bfa_1933_epw042669_electricity_works_caldon_canal.jpg',
       'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
@@ -3427,6 +3904,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1245925',
     sourceId: 'he_listed_1245925',
+    landmarkId: 'all-saints-church-joiners-square',
   },
   {
     id: 'nhle-1290918',

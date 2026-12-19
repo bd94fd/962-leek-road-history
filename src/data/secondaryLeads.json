@@ -1356,7 +1356,8 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Community photo-comparison and local-history blog covering Bucknall village, Leek Road, local pubs, and 20th-century streetscape changes."
+        "Community photo-comparison and local-history blog covering Bucknall village, Leek Road, local pubs, and 20th-century streetscape changes.",
+        "Lists unverified local-pub summary entries including 'Red Lion Hotel (1832-2016) – [Demolished in 2018]' and 'The Bowling Green' without primary licensing or conveyance citations."
       ],
       "dates": [
         "1900s",
@@ -2191,7 +2192,8 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Catalogues 18 renamed Bucknall streets from the early-1950s Stoke-on-Trent municipal renaming programme."
+        "Catalogues 18 renamed Bucknall streets from the early-1950s Stoke-on-Trent municipal renaming programme.",
+        "Notes 'Ruxley Road originally High Street - was renamed in the early 1950s', corroborating Past Track 38933's catalogue note while the formal council renaming order remains unresolved."
       ],
       "dates": [
         "1950s"
@@ -3440,6 +3442,82 @@
         }
       ],
       "notes": "Quarantined secondary brewery-history compilation (Wave 56 / Sync #18): strictly excluded from primary archival registries and Hugging Face open dataset exports. Retrospective secondary compilation (not an original conveyance or licensing register); continuity between the 1851 Red Lion (William Austin, White's 1851 Directory) and the 266 Ruxley Road (formerly High Street) premises has not yet been proved."
+    },
+    {
+      "id": "lead_camra_pot_1027_red_lion_bucknall",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "CAMRA Potteries Branch (POT/1027) — Red Lion, 266 Ruxley Road, Bucknall",
+      "sourceUrl": "https://camra.org.uk/pubs/red-lion-stoke-on-trent-122877",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "CAMRA Potteries Branch pub database entry (POT/1027) for Red Lion, 266 Ruxley Road, Stoke-on-Trent, ST2 9BN (Marston's freehold).",
+        "Records closure on 1 November 2016 and permanent closure / demolition on 18 October 2018."
+      ],
+      "dates": [
+        "2016-11-01",
+        "2018-10-18"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Red Lion",
+        "266 Ruxley Road",
+        "Bucknall",
+        "Stoke-on-Trent",
+        "ST2 9BN"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "CAMRA Potteries Branch",
+          "reference": "POT/1027 (Red Lion, 266 Ruxley Road, ST2 9BN)",
+          "notes": "Secondary pub-campaign database record; corroborate closure/demolition dates against Stoke-on-Trent City Council planning/demolition notices and HMLR deeds."
+        }
+      ],
+      "notes": "Quarantined secondary pub-database lead (Wave 58 / Sync #19): strictly excluded from primary archival registries and Hugging Face open dataset exports."
+    },
+    {
+      "id": "lead_geograph_5607390_5618068_red_lion_bucknall",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Geograph 5607390 & 5618068 (Samuel Bateman) — Derelict Red Lion, 266 Ruxley Road, Bucknall",
+      "sourceUrl": "https://www.geograph.org.uk/photo/5607390",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Verified photographic and location record (Geograph 5607390 on 6 Nov 2017 and Geograph 5618068 on 1 Dec 2017, Samuel Bateman, CC BY-SA 2.0, SJ 9057 4729 / 53.02282, -2.14203) showing the derelict Red Lion on Ruxley Road, Bucknall.",
+        "Unattributed caption claims of a 17th-century opening, a Dick Turpin stay, former courthouse/prison use, and a January 2017 closure (conflicting with CAMRA POT/1027's 1 November 2016 date) are quarantined as unestablished local tradition; ODNB (doi:10.1093/ref:odnb/27892) places Dick Turpin in Essex, London, and Yorkshire with no verified Bucknall link."
+      ],
+      "dates": [
+        "2017-11-06",
+        "2017-12-01"
+      ],
+      "personalNames": [
+        "Samuel Bateman",
+        "Dick Turpin"
+      ],
+      "placeNames": [
+        "Red Lion",
+        "266 Ruxley Road",
+        "Bucknall",
+        "SJ 9057 4729"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Geograph Britain and Ireland",
+          "reference": "Geograph 5607390 (6 Nov 2017) & 5618068 (1 Dec 2017), SJ 9057 4729 (53.02282, -2.14203), CC BY-SA 2.0",
+          "notes": "Photographic/coordinate evidence is verified; unattributed folkloric caption claims (17th-century opening, Dick Turpin stay, courthouse/prison) and conflicting Jan 2017 closure date are strictly quarantined (cf. ODNB doi:10.1093/ref:odnb/27892)."
+        }
+      ],
+      "notes": "Quarantined secondary caption claims alongside verified Geograph photo coordinates (Wave 58 / Sync #19): strictly excluded from primary archival registries and Hugging Face open dataset exports."
     }
   ]
 }

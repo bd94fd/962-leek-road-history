@@ -15,6 +15,7 @@ import {
   isExcludedBankruptcyReference,
   isExcludedHomonym,
 } from './lib/ingestion-gate.mjs';
+import { loadMediaCatalog, MEDIA_CATALOGS } from './lib/media-catalogs.mjs';
 import { isDisallowedHostname, isExcludedTnaId, parseSourcesContent } from './lib/provenance.mjs';
 import { resolveTnaRecordHierarchy } from './lib/tna-discovery.mjs';
 
@@ -288,8 +289,6 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
   const localStoriesPath = path.join(rootDir, 'src', 'data', 'localStories.ts');
   const sourcesPath = path.join(rootDir, 'src', 'data', 'sources.ts');
   const manifestPath = path.join(rootDir, 'src', 'data', 'imageManifest.json');
-  const commonsSourcesPath = path.join(rootDir, 'src', 'data', 'commonsSources.json');
-  const pastTrackSourcesPath = path.join(rootDir, 'src', 'data', 'pastTrackSources.json');
   const secondaryLeadsPath = path.join(rootDir, 'src', 'data', 'secondaryLeads.json');
   const secondarySeedsPath = path.join(rootDir, 'scripts', 'research', 'secondary-seeds.json');
   const heroManifestPath = path.join(rootDir, 'src', 'data', 'heroManifest.json');
@@ -607,42 +606,19 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     }
   }
 
-  if (fs.existsSync(commonsSourcesPath)) {
+  for (const catalog of MEDIA_CATALOGS) {
     try {
-      const commons = JSON.parse(fs.readFileSync(commonsSourcesPath, 'utf8'));
-      if (Array.isArray(commons)) {
-        commons.forEach((entry, idx) => {
-          if (entry?.sourceUrl) {
-            validateExternalUrl(entry.sourceUrl, `src/data/commonsSources.json[${idx}].sourceUrl`);
+      const { exists, entries } = loadMediaCatalog(catalog, rootDir);
+      if (!exists || !Array.isArray(entries)) continue;
+      entries.forEach((entry, idx) => {
+        for (const urlField of catalog.urlFields) {
+          if (entry?.[urlField]) {
+            validateExternalUrl(entry[urlField], `${catalog.relativePath}[${idx}].${urlField}`);
           }
-          if (entry?.licenseUrlFallback) {
-            validateExternalUrl(
-              entry.licenseUrlFallback,
-              `src/data/commonsSources.json[${idx}].licenseUrlFallback`
-            );
-          }
-        });
-      }
+        }
+      });
     } catch (err) {
-      addError(`Failed to parse src/data/commonsSources.json: ${err.message}`);
-    }
-  }
-
-  if (fs.existsSync(pastTrackSourcesPath)) {
-    try {
-      const pastTrack = JSON.parse(fs.readFileSync(pastTrackSourcesPath, 'utf8'));
-      if (Array.isArray(pastTrack)) {
-        pastTrack.forEach((entry, idx) => {
-          if (entry?.sourceUrl) {
-            validateExternalUrl(
-              entry.sourceUrl,
-              `src/data/pastTrackSources.json[${idx}].sourceUrl`
-            );
-          }
-        });
-      }
-    } catch (err) {
-      addError(`Failed to parse src/data/pastTrackSources.json: ${err.message}`);
+      addError(`Failed to parse ${catalog.relativePath}: ${err.message}`);
     }
   }
 

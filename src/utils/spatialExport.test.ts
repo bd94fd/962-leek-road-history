@@ -63,6 +63,7 @@ describe('spatialExport GPX 1.1 & GeoJSON serializers', () => {
     const firstCoords = points[0].geometry.coordinates as [number, number];
     expect(firstCoords[0]).toBeCloseTo(trail.stops[0].lon, 5);
     expect(firstCoords[1]).toBeCloseTo(trail.stops[0].lat, 5);
+    expect(points[0].properties.stampId).toBe(trail.stops[0].stampId);
   });
 
   it('serializes corridor landmarks and Measure distance/area geometry (closing polygon rings)', () => {
@@ -73,11 +74,19 @@ describe('spatialExport GPX 1.1 & GeoJSON serializers', () => {
 
     const lmGeo = JSON.parse(serializeLandmarksToGeoJson(subset)) as {
       type: string;
-      features: Array<{ geometry: { type: string; coordinates: [number, number] } }>;
+      features: Array<{
+        geometry: { type: string; coordinates: [number, number] };
+        properties: Record<string, unknown>;
+      }>;
     };
     expect(lmGeo.type).toBe('FeatureCollection');
     expect(lmGeo.features).toHaveLength(3);
     expect(lmGeo.features[0].geometry.coordinates[0]).toBeCloseTo(subset[0].lon, 5);
+    expect(lmGeo.features[0].properties.sourceIds).toEqual(subset[0].sourceIds ?? []);
+    expect(lmGeo.features[0].properties.gridSquare).toBe(subset[0].gridSquare ?? null);
+    expect(lmGeo.features[0].properties.isCoreLandmark).toBe(Boolean(subset[0].isCoreLandmark));
+    expect(lmGeo.features[0].properties.isTarget).toBe(Boolean(subset[0].isTarget));
+    expect(lmGeo.features[0].properties.imageFile).toBe(subset[0].imageFile ?? null);
 
     const pts: [number, number][] = [
       [53.02656, -2.15276],

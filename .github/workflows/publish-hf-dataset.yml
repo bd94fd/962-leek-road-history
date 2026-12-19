@@ -164,6 +164,8 @@ jobs:
             videos.jsonl
             walkthroughs.jsonl
             map_layers.jsonl
+            key_facts.jsonl
+            audit_corrections.jsonl
             README.md
             SHA256SUMS.txt
           )

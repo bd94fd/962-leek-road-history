@@ -243,9 +243,34 @@ describe('Wave 19 Rollout — Search, Routing, Map Layers & Filter Polish', () =
     expect(LOCAL_MAP_PLATES['nls-natgrid-10k'].imageFile).toBe(
       'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png'
     );
+    expect(LOCAL_MAP_PLATES['nls-natgrid-1250'].imageFile).toBe(
+      'nls_1944_1972_os_natgrid_1250_corridor.png'
+    );
+    expect(LOCAL_MAP_PLATES['nls-bartholomew-halfinch'].imageFile).toBe(
+      'nls_1897_1907_bartholomew_halfinch_corridor.png'
+    );
+    expect(LOCAL_MAP_PLATES['nls-1inch-revised-colour'].imageFile).toBe(
+      'nls_1898_1904_os_one_inch_revised_colour_corridor.png'
+    );
+    expect(LOCAL_MAP_PLATES['esri-aerial'].imageFile).toBe('esri_2026_world_imagery_corridor.png');
     expect(LOCAL_MAP_PLATES['nls-bgs-sheet123'].imageFile).toBe(
       'nls_bgs_sheet123_geology_corridor.png'
     );
+
+    const lidarHash = buildHashState({
+      tab: 'map',
+      cat: 'All',
+      img: null,
+      map: {
+        historic: 'nls-natgrid-1250',
+        zoom: 20,
+        wms: ['ea-lidar-dtm-1m-hillshade'],
+      },
+    });
+    const parsedLidar = parseHashState(lidarHash);
+    expect(parsedLidar.map?.historic).toBe('nls-natgrid-1250');
+    expect(parsedLidar.map?.zoom).toBe(20);
+    expect(parsedLidar.map?.wms).toEqual(['ea-lidar-dtm-1m-hillshade']);
 
     const allLayerFiles = Object.values(TIMELINE_SPATIAL_LAYERS).flatMap((layer) => [
       ...(layer.eraPlateFiles ?? []),

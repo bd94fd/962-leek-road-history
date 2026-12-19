@@ -11,17 +11,17 @@ import { TIMELINE } from '../data/timelineData';
 
 describe('Wave 52 — Bundled Integration of Remaining 6 Primary-Record Insights', () => {
   it('synchronizes canonical counts across gallery, sources, boreholes, landmarks, and timeline', () => {
-    expect(GALLERY_ITEMS).toHaveLength(851);
-    expect(GALLERY_COUNT).toBe(851);
+    expect(GALLERY_ITEMS).toHaveLength(868);
+    expect(GALLERY_COUNT).toBe(868);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(1833);
-    expect(MAP_LANDMARKS).toHaveLength(97);
+    expect(MAP_LANDMARKS).toHaveLength(113);
     expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(29);
     expect(BGS_BOREHOLES).toHaveLength(69);
     expect(BGS_BOREHOLES.filter((b) => b.depthRecorded)).toHaveLength(60);
     expect(BGS_BOREHOLES.filter((b) => !b.depthRecorded)).toHaveLength(9);
     expect(TIMELINE).toHaveLength(101);
-    expect(archivalRecords.transcriptions).toHaveLength(230);
+    expect(archivalRecords.transcriptions.length).toBeGreaterThanOrEqual(242);
   });
 
   it('registers all 6 primary-record bundles with zero duplicate URLs or reused archiveRefs', () => {

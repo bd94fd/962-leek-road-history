@@ -1,17 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  formatSection4dSummaryFromCounts,
+  MEDIA_CATALOGS,
+  resolveCatalogPath,
+} from './lib/media-catalogs.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 export const DEFAULT_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 export const DEFAULT_DOSSIER_PATH = path.join(ROOT, 'docs', '962_leek_road_dossier.md');
-export const DEFAULT_COMMONS_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json');
-export const DEFAULT_PASTTRACK_SOURCES_PATH = path.join(
-  ROOT,
-  'src',
-  'data',
-  'pastTrackSources.json'
-);
+export const DEFAULT_COMMONS_SOURCES_PATH = resolveCatalogPath(MEDIA_CATALOGS[0], ROOT);
+export const DEFAULT_PASTTRACK_SOURCES_PATH = resolveCatalogPath(MEDIA_CATALOGS[1], ROOT);
+export const DEFAULT_CRT_SOURCES_PATH = resolveCatalogPath(MEDIA_CATALOGS[2], ROOT);
 
 export function escapeMarkdownAlt(caption) {
   return String(caption).replace(/\[/g, '\\[').replace(/\]/g, '\\]');
@@ -30,8 +31,18 @@ export function extractSection4dSlideFiles(dossierContent) {
   return files;
 }
 
-export function formatSection4dSummary(commonsCount, pastTrackCount, slideCount) {
-  return `including **${commonsCount} entries** in \`src/data/commonsSources.json\`, **${pastTrackCount} entries** in \`src/data/pastTrackSources.json\`, and **${slideCount} numbered credits** below`;
+export function formatSection4dSummary(commonsCount, pastTrackCount, crtCount, slideCount) {
+  if (typeof slideCount === 'undefined') {
+    // Backward-compatible 3-arg signature (commonsCount, pastTrackCount, slideCount)
+    return formatSection4dSummaryFromCounts(
+      { commons: commonsCount, pasttrack: pastTrackCount, crt: 0 },
+      crtCount
+    );
+  }
+  return formatSection4dSummaryFromCounts(
+    { commons: commonsCount, pasttrack: pastTrackCount, crt: crtCount },
+    slideCount
+  );
 }
 
 export function formatSection4dCreditLine(entry, index) {
@@ -57,6 +68,7 @@ export function syncDossierCaptions({
   dossierPath = DEFAULT_DOSSIER_PATH,
   commonsSourcesPath = DEFAULT_COMMONS_SOURCES_PATH,
   pastTrackSourcesPath = DEFAULT_PASTTRACK_SOURCES_PATH,
+  crtSourcesPath = DEFAULT_CRT_SOURCES_PATH,
 } = {}) {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   if (!Array.isArray(manifest)) {
@@ -67,6 +79,9 @@ export function syncDossierCaptions({
     : 0;
   const pastTrackCount = fs.existsSync(pastTrackSourcesPath)
     ? JSON.parse(fs.readFileSync(pastTrackSourcesPath, 'utf8')).length
+    : 0;
+  const crtCount = fs.existsSync(crtSourcesPath)
+    ? JSON.parse(fs.readFileSync(crtSourcesPath, 'utf8')).length
     : 0;
 
   const captionByFile = new Map();
@@ -142,7 +157,7 @@ export function syncDossierCaptions({
     updated = updated.replace(
       /<!-- sync:section-4d-summary:start -->[\s\S]*?<!-- sync:section-4d-summary:end -->/,
       (fullMatch) => {
-        const replacement = `<!-- sync:section-4d-summary:start -->including **${commonsCount} entries** in \`src/data/commonsSources.json\`, **${pastTrackCount} entries** in \`src/data/pastTrackSources.json\`, and **${slideFiles.length} numbered credits** below<!-- sync:section-4d-summary:end -->`;
+        const replacement = `<!-- sync:section-4d-summary:start -->${formatSection4dSummary(commonsCount, pastTrackCount, crtCount, slideFiles.length)}<!-- sync:section-4d-summary:end -->`;
         if (fullMatch !== replacement) summarySynced = true;
         return replacement;
       }

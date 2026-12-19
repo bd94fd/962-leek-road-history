@@ -24,7 +24,7 @@ import {
   MAP_LANDMARKS,
   STATUTORY_HERITAGE_RECORDS,
 } from './mapData';
-import { VIDEOS } from './overviewData';
+import { AUDIT_CORRECTIONS, KEY_FACTS, VIDEOS } from './overviewData';
 import { SOLD_PRICES_962, TERRACE_EPC_ONLY, TERRACE_SALES } from './pricesData';
 import { SOURCES } from './sources';
 import { TIMELINE } from './timelineData';
@@ -32,7 +32,7 @@ import { TIMELINE_SPATIAL_LAYERS } from './timelineSpatialLayers';
 import { WALKTHROUGHS } from './walkthroughs';
 
 describe('Hugging Face open dataset export (offline)', () => {
-  it('exports all 22 JSONL splits and Dataset Card YAML frontmatter without private image binaries', () => {
+  it('exports all 24 JSONL splits and Dataset Card YAML frontmatter without private image binaries', () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'leek962-hf-export-'));
     try {
       const scriptPath = path.resolve(process.cwd(), 'scripts', 'export-hf-dataset.mjs');
@@ -52,7 +52,7 @@ describe('Hugging Face open dataset export (offline)', () => {
         expect(file).not.toMatch(/\.(png|jpg|jpeg|webp|avif|gif|pdf)$/i);
       }
 
-      // Validate SHA256SUMS.txt covers all 18 JSONL splits + README.md with exact SHA-256 digests
+      // Validate SHA256SUMS.txt covers all 24 JSONL splits + README.md with exact SHA-256 digests
       const checksumRaw = fs.readFileSync(path.join(tmpDir, 'SHA256SUMS.txt'), 'utf8').trim();
       const checksumLines = checksumRaw.split('\n');
       const expectedHashedFiles = expectedFiles.filter((f) => f !== 'SHA256SUMS.txt').sort();
@@ -141,6 +141,28 @@ describe('Hugging Face open dataset export (offline)', () => {
       expect(rowsByFile['videos.jsonl']).toHaveLength(VIDEOS.length);
       expect(rowsByFile['walkthroughs.jsonl']).toHaveLength(expectedWalkthroughStops);
       expect(rowsByFile['map_layers.jsonl']).toHaveLength(expectedMapLayers);
+      expect(rowsByFile['key_facts.jsonl']).toHaveLength(KEY_FACTS.length);
+      expect(rowsByFile['audit_corrections.jsonl']).toHaveLength(AUDIT_CORRECTIONS.length);
+
+      // Base-only map layers inherit tile_url, max_zoom, and attribution from BASE_LAYERS
+      const osmLayer = rowsByFile['map_layers.jsonl'].find((r) => r.id === 'osm');
+      const esriLayer = rowsByFile['map_layers.jsonl'].find((r) => r.id === 'esri-aerial');
+      expect(typeof osmLayer?.tile_url).toBe('string');
+      expect(typeof osmLayer?.max_zoom).toBe('number');
+      expect(typeof osmLayer?.attribution).toBe('string');
+      expect(typeof esriLayer?.tile_url).toBe('string');
+      expect(typeof esriLayer?.max_zoom).toBe('number');
+      expect(typeof esriLayer?.attribution).toBe('string');
+
+      // Terrace ledger split includes joined evidence_image_files array
+      for (const row of rowsByFile['terrace_ledger.jsonl']) {
+        expect(Array.isArray(row.evidence_image_files)).toBe(true);
+      }
+      expect(
+        rowsByFile['terrace_ledger.jsonl'].some(
+          (r) => Array.isArray(r.evidence_image_files) && r.evidence_image_files.length > 0
+        )
+      ).toBe(true);
 
       // Restored WGS84 coordinates on boreholes, statutory heritage, guided tour, and historic aerials
       for (const row of rowsByFile['bgs_boreholes.jsonl']) {
@@ -214,7 +236,13 @@ describe('Hugging Face open dataset export (offline)', () => {
         expect(typeof row.latest_attested).toBe('string');
         expect(row.transcription_status).toBe('verified');
         expect(row.evidence_confidence).toBe('verified');
+        expect(Array.isArray(row.evidence_image_files)).toBe(true);
       }
+      expect(
+        rowsByFile['residents.jsonl'].some(
+          (r) => Array.isArray(r.evidence_image_files) && r.evidence_image_files.length > 0
+        )
+      ).toBe(true);
 
       // Prices split includes 962_leek_road, terrace_comparable, and terrace_epc_only scopes
       const scopes = new Set(rowsByFile['prices.jsonl'].map((r) => r.scope));
@@ -260,23 +288,28 @@ describe('Hugging Face open dataset export (offline)', () => {
         expect(String(row.creator).length).toBeGreaterThan(0);
       }
 
-      // Validate Dataset Card YAML frontmatter, multi-license table, dynamic resident span (1911–1983), and all 22 splits
+      // Validate Dataset Card YAML frontmatter, multi-license table, dynamic resident span (1911–1983), and all 24 splits
       const readme = fs.readFileSync(path.join(tmpDir, 'README.md'), 'utf8');
       expect(readme.startsWith('---\n')).toBe(true);
       expect(readme).toContain('configs:');
       expect(readme).toContain('data_files:');
       expect(readme).toContain('license: other');
       expect(readme).toMatch(/^license_name:\s*[a-z0-9-.]+$/m);
-      expect(readme).toContain('Total `image_manifest.jsonl` rows:** 851');
+      expect(readme).toContain(
+        `Total \`image_manifest.jsonl\` rows:** ${imageManifestJson.length}`
+      );
+      expect(readme).toContain('Deep Time (`~315–310 Ma`)');
       expect(readme).toContain('1911–1983');
       expect(readme).not.toContain('1911–1946');
       expect(readme).toContain('`source_tier`');
       expect(readme).not.toContain('`sourceTier`');
       expect(readme).toContain('secondaryLeads.json');
-      expect(readme).toContain('2 Conservation Areas');
-      expect(readme).toContain('18 Historic England Grade II Listed Buildings');
-      expect(readme).toContain('2 Scheduled Monuments');
-      expect(HF_EXPORT_SPLIT_FILES).toHaveLength(22);
+      expect(readme).toContain('3 Conservation Areas');
+      expect(readme).toContain('22 Grade II Listed Buildings');
+      expect(readme).toContain('3 Scheduled Monuments');
+      expect(readme).toContain('1 Grade II* Registered Park and Garden');
+      expect(readme).toContain('3 walking trails and 2 guided tours');
+      expect(HF_EXPORT_SPLIT_FILES).toHaveLength(24);
       for (const splitFile of HF_EXPORT_SPLIT_FILES) {
         expect(readme).toContain(splitFile);
       }
@@ -288,6 +321,8 @@ describe('Hugging Face open dataset export (offline)', () => {
       expect(readme).toContain('videos.jsonl');
       expect(readme).toContain('walkthroughs.jsonl');
       expect(readme).toContain('map_layers.jsonl');
+      expect(readme).toContain('key_facts.jsonl');
+      expect(readme).toContain('audit_corrections.jsonl');
       expect(readme).toContain('huggingface-cli upload');
 
       // Validate residents.jsonl includes source_citation and source_url
@@ -338,7 +373,7 @@ describe('Hugging Face open dataset export (offline)', () => {
       .map((line) => line.trim())
       .filter(Boolean);
     expect(workflowFiles).toEqual([...HF_EXPORT_ALLOWED_FILES]);
-    expect(workflowFiles).toHaveLength(24);
+    expect(workflowFiles).toHaveLength(26);
     expect(workflowContent).toContain('skip_verify:');
     expect(workflowContent).toContain(
       "steps.hf-check.outputs.configured == 'true' && (github.event_name == 'workflow_dispatch' || (inputs.ref != '' && !inputs.skip_verify))"

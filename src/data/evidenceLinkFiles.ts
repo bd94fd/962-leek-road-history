@@ -59,7 +59,7 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'commons_2011_caldon_canal_near_northwood_2483474.jpg',
     'commons_2011_caldon_canal_northwood_2483503.jpg',
     'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
-    'commons_2019_caldon_canal_old_milemarker_6077232.jpg',
+    'commons_2003_caldon_canal_old_milemarker_6077232.jpg',
     'commons_2015_caldon_canal_mile_marker_6868842.jpg',
     'commons_2019_winding_hole_birches_head_6370349.jpg',
     'commons_2019_botany_bay_bridge_northwood_6370228.jpg',
@@ -630,7 +630,7 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'commons_2014_trent_tavern_bucknall_4068633.jpg',
   ],
   '1807-ivy-house-paper-mill-fourdrinier': [
-    'commons_2021_ivy_house_lift_bridge_6868887.jpg',
+    'commons_2015_ivy_house_lift_bridge_6868887.jpg',
     'pasttrack_1964_bucknall_flint_mill_38988.png',
   ],
   '1841-bucknall-cum-bagnall-censuses': [

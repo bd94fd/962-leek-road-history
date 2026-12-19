@@ -3540,20 +3540,24 @@
       "id": "rec-bucknall-tithe-1845-whites-1851",
       "recordType": "archive_slot",
       "repositoryCode": "PASTTRACK",
-      "archiveReference": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197 · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
+      "archiveReference": "Past Track 21355 (B/A/15/420, 1845 Tithe Map Exhibition & Plot 823) · Past Track 42601 (235/42601, B/A/15/62, Full 1845 Tithe Map) · Staffs Name Indexes B/A/15/420 Plots 1164–1197, 1305–1321, 1248, 1238–1239, 153 & 153a · Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Staffordshire Past Track 21355 (1845 Bucknall & Bagnall tithe map exhibition, B/A/15/420); Staffordshire Past Track 42601 (235/42601, B/A/15/62, 42\" × 66\" full township tithe map reproduced by kind permission of Staffordshire Record Office and FoSSA Tithe Map Digitisation Project); Staffordshire Name Indexes (B/A/15/420, Plot 823 & Plots 1164–1197); Staffordshire Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237).",
+      "sourceCitation": "Staffordshire Past Track 21355 (1845 Bucknall & Bagnall tithe map exhibition, B/A/15/420; Past Track 21120 25 KB attachment retraction noted); Staffordshire Past Track 42601 (235/42601, B/A/15/62, 42\" × 66\" full township tithe map reproduced by kind permission of Staffordshire Record Office and FoSSA Tithe Map Digitisation Project, noting 1845 vs 1850 CROW Panel date discrepancy); Staffordshire Name Indexes (B/A/15/420, Plot 823, Plots 1164–1197, Plots 1305–1321, Plot 1248, Plots 1238–1239, Plots 153 & 153a); Staffordshire Past Track 21375 (21375-0.jpg, White's 1851 Directory pp. 236–237).",
       "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21355",
       "sourceIds": [
         "pasttrack_21355_tithe_1845",
         "pasttrack_42601_tithe_map_1845",
+        "staffs_name_index_tithe_1845_ridgway_1305_1321",
+        "staffs_name_index_tithe_1845_ridgway_1248",
+        "staffs_name_index_tithe_1845_ridgway_1238_1239",
+        "staffs_name_index_tithe_1845_stanley_reservoir_153",
         "pasttrack_21375_whites_1851",
         "tna_tithe_1845",
         "ia_whites_1851_staffs"
       ],
-      "transcriptionText": "1845 Bucknall & Bagnall Tithe Map & Parcel Cluster: Digitized tithe map exhibition (Past Track 21355, B/A/15/420) and full township tithe map (Past Track 42601 / 235/42601, SRO B/A/15/62, 42\" × 66\" sheet, FoSSA Tithe Map Digitisation Project) paired with verified Staffordshire Name Indexes entries (B/A/15/420, Stoke-on-Trent parish) for Plot 823 (John James / Joseph Wilshaw, 16 perches) and the Plots 1164–1197 cluster: Plot 1164 (John Tittensor, in hand — house, outhouses, gardens), Plot 1168 (owner George Twigg, occupier John Jackson — public house, yard, garden etc.), Plot 1174 (owner Sarah Twigg, occupier Thomas Brownsword — cottage & garden), Plot 1177 (owner George Twigg, occupier John Brownsword — smithy), and surrounding Twigg parcels 1167, 1169, 1169a, 1170 (Upper Long Butts), 1171 (Pinfold Croft), 1172, 1173, 1182 (Wheatley with Road), and 1189/1189a/1196/1197 (Upper & Lower Hook Wall). Visually verified White's 1851 Directory of Staffordshire spread (Past Track 21375 / 21375-0.jpg, pp. 236–237) confirms 1841 population counts — Bucknall 638, Bagnall 374, Eaves 382, Ubberley 214 (total 1,608) — and Bucknall-cum-Bagnall directory entries preserving the asterisk convention (* = Bagnall; others = Bucknall unless stated): Inns & Taverns: Bowling-green (John Johnson), Dog and Partridge (Thos. Forrister), *King's Arms (Wm. Adams — Bagnall), Red Lion (Wm. Austin); Beerhouses: Sar. Brownsword, Wm. Edwards, Wm. Hind, James Holdcroft, John Jackson, George Willshaw; Blacksmiths: Geo. Brownsword, John Moreton; Key Trades, Collieries & Officials: Thos. Brownsword (ironfounder, &c.), Chappell Geo. & Co. (flint grinders), Hugh Booth Perry (flint grinder), Robt. & Jno. Forrister (coal masters, Holly Greave; h. Bleakhill), Harp & Waine (coal masters, Brownfields), Knight John King & Son (Ubberley Hall Colliery; h. Golden Hill), John Ridgway (Ubberley Colliery; h. Cauldon Place), Townsend & Plant (colliery owners), John Staley (mine agent, Ubberley), Jph. Hawley (clerk, Wheatley Cottage), Joseph Pierce (railway clerk), Geo. Bentley (National schoolmaster), Sarah Green (schoolmistress), Rev. Wm. M. Townsend B.A. (curate), Samuel Allen (church clerk), Jeremiah Beardmore (maltster), Ralph Brookes (joiner & wheelwright), Abraham Lees (wheelwright), Abner Wedgwood (gent., Eaves).",
-      "notes": "Provenance & rights guardrails: (1) Staffordshire Name Indexes entries for Plots 1164–1197 are index extracts and the 1845 map (Past Track 42601, B/A/15/62) is not yet georeferenced, so no parcel can yet be mapped to 962 Leek Road or Trent Terrace, nor is the Plot 1168 public house named in the index; (2) do not republish the 1845 tithe map image, apportionment transcript (560.doc), or Staffordshire Name Indexes wholesale; (3) White's 1851 directory entries do not prove family or business succession between John Brownsword (1835/1845), George Brownsword (1851 blacksmith), Thomas Brownsword (1845 cottage / 1851 ironfounder), or Sarah Brownsword (1851 beerhouse), nor exact street addresses for the 1851 inns."
+      "transcriptionText": "1845 Bucknall & Bagnall Tithe Map & Parcel Cluster: Digitized tithe map exhibition (Past Track 21355, B/A/15/420; Past Track 21120's listed 25 KB attachment did not return a readable plain transcript on inspection) and full township tithe map (Past Track 42601 / 235/42601, SRO B/A/15/62, 42\" × 66\" sheet, FoSSA Tithe Map Digitisation Project, noting an unresolved 1845 vs 1850 date discrepancy in the 2020 bridleway applicant statement in Staffs County Council's 17 Jan 2025 CROW Panel pack) paired with verified Staffordshire Name Indexes entries (B/A/15/420, Stoke-on-Trent parish) for Plot 823 (John James / Joseph Wilshaw, 16 perches), the Plots 1164–1197 cluster (Plot 1164 (John Tittensor in hand — house, outhouses, gardens); Plot 1168 (owner George Twigg, occupier John Jackson — public house, yard, garden etc.); Plot 1174 (owner Sarah Twigg, occupier Thomas Brownsword — cottage & garden); Plot 1177 (owner George Twigg, occupier John Brownsword — smithy); and surrounding Twigg parcels 1167, 1169, 1169a, 1170 Upper Long Butts, 1171 Pinfold Croft, 1172, 1173, 1182 Wheatley with Road, and 1189/1189a/1196/1197 Upper & Lower Hook Wall), and four further verified plot groups: Ridgway / Harrison Goodwin & Co leasehold group (Plots 1305–1321, including Plot 1310 \"Mill Pool, Garden etc\" and Plot 1318 \"Engine, Yard, Road, Cottages, Buildings etc\"), William Ridgway's Plot 1248 (\"Mill, Mill Pool & Plantation\"), John Ridgway's \"Mill Holme\" plots (1238–1239), and the Trent & Mersey Canal Company's Stanley Reservoir (Plots 153 & 153a). Visually verified White's 1851 Directory of Staffordshire spread (Past Track 21375 / 21375-0.jpg, pp. 236–237) confirms 1841 population counts — Bucknall 638, Bagnall 374, Eaves 382, Ubberley 214 (total 1,608) — and Bucknall-cum-Bagnall directory entries preserving the asterisk convention (* = Bagnall; others = Bucknall unless stated): Inns & Taverns: Bowling-green (John Johnson), Dog and Partridge (Thos. Forrister), *King's Arms (Wm. Adams — Bagnall), Red Lion (Wm. Austin); Beerhouses: Sar. Brownsword, Wm. Edwards, Wm. Hind, James Holdcroft, John Jackson, George Willshaw; Blacksmiths: Geo. Brownsword, John Moreton; Key Trades, Collieries & Officials: Thos. Brownsword (ironfounder, &c.), Chappell Geo. & Co. (flint grinders), Hugh Booth Perry (flint grinder), Robt. & Jno. Forrister (coal masters, Holly Greave; h. Bleakhill), Harp & Waine (coal masters, Brownfields), Knight John King & Son (Ubberley Hall Colliery; h. Golden Hill), John Ridgway (Ubberley Colliery; h. Cauldon Place), Townsend & Plant (colliery owners), John Staley (mine agent, Ubberley), Jph. Hawley (clerk, Wheatley Cottage), Joseph Pierce (railway clerk), Geo. Bentley (National schoolmaster), Sarah Green (schoolmistress), Rev. Wm. M. Townsend B.A. (curate), Samuel Allen (church clerk), Jeremiah Beardmore (maltster), Ralph Brookes (joiner & wheelwright), Abraham Lees (wheelwright), Abner Wedgwood (gent., Eaves).",
+      "notes": "Provenance & rights guardrails: (1) Staffordshire Name Indexes entries for Plots 1164–1197, 1305–1321, 1248, 1238–1239, and 153 & 153a are index extracts and the 1845 map (Past Track 42601, B/A/15/62) is not yet georeferenced, so no parcel can yet be mapped to 962 Leek Road or Trent Terrace, nor is the Plot 1168 public house named in the index; (2) engine power type on Plot 1318 (not confirmed as steam-powered, a paper mill, or a flint mill), identity of the indexed John & William Ridgway as specific master potters, and any direct linkage to the 1846–1862 Ridgway flint-mill deeds (D3272/1/9/12/1-40, D3272/1/15/2/3-5) remain unconfirmed until original map and deed plans are inspected, and Stanley Reservoir and other pool/well tithe parcels must be kept distinct from Pool House Farm, John Smith's 1820 waterworks, and the Ivy House Paper Mill reservoir; (3) do not republish the 1845 tithe map image, Past Track 21120 attachment (which did not return a readable plain transcript on inspection), or Staffordshire Name Indexes wholesale; (4) White's 1851 directory entries do not prove family or business succession between John Brownsword (1835/1845), George Brownsword (1851 blacksmith), Thomas Brownsword (1845 cottage / 1851 ironfounder), or Sarah Brownsword (1851 beerhouse), nor exact street addresses for the 1851 inns."
     },
     {
       "id": "rec-stoke-caldon-canal-caa-2012",
@@ -4853,6 +4857,191 @@
         "hansard_2020_10_07_flooding_staffordshire_bucknall"
       ],
       "transcriptionText": "Nine parliamentary debates spanning 1855 to 2020: Formation of Parishes Bill (1855), Bucknall Colliery eight-hours petitions (1902 & 1907), Stoke-on-Trent Corporation Bill Clause 107 omnibus regulation (1923), North Staffordshire Road Transport Board Bill (1937), Caldon Canal closure and Transport Bill Lords Amendments 274–275 cruiseway debates (1963 & 1968), Bucknall Park rail reopening debate (23 January 2020), and Bucknall Park & Hulton Abbey Park flooding debate (7 October 2020)."
+    },
+    {
+      "id": "cat-crt-bw109-1-2-6-caldon-strip-plans",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "CRT BW109/1/2/6 (Caldon Branch Strip Plans, Sheets 1–3, 1890–1947)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Canal & River Trust Collections, BW109/1/2/6 (Caldon Branch Strip Plans, Sheets 1–3: Shelton/Hanley, Hanley/Bucknall, and Milton, 1890–1947).",
+      "sourceUrl": "https://collections.canalrivertrust.org.uk/bw109.1.2.6",
+      "sourceIds": [
+        "crt_bw109_1_2_6"
+      ],
+      "transcriptionText": "Three-sheet engineering strip plan series of the Caldon Canal (BW109/1/2/6 Sheets 1–3) tracing locks, bridges, basins, and waterside industrial frontages from Shelton and Hanley through Ivy House, Bucknall, and Milton.",
+      "notes": "Wired into Historic Map multi-sheet overlay crt-caldon-strip-1890 and Gallery comparison alternates."
+    },
+    {
+      "id": "cat-crt-bw109-1-2-5-fowler-caldon-1932",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "CRT BW109/1/2/5 (1932 Fowler Caldon Canal Survey, Sheets 1 & 8)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Canal & River Trust Collections, BW109/1/2/5 (1932 Fowler Caldon Canal Survey, Sheets 1 & 8).",
+      "sourceUrl": "https://collections.canalrivertrust.org.uk/bw109.1.2.5",
+      "sourceIds": [
+        "crt_bw109_1_2_5"
+      ],
+      "transcriptionText": "1932 Fowler survey sheets (BW109/1/2/5 Sheets 1 and 8) recording interwar Caldon Canal alignments, towpath structures, and bridge crossings across the Hanley–Bucknall–Milton corridor.",
+      "notes": "Wired into Historic Map multi-sheet overlay crt-fowler-caldon-1932 and Gallery comparison alternates."
+    },
+    {
+      "id": "cat-crt-d4099-1-cauldon-bridge-cross-section",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "CRT D4099/1 (c.1900 Cauldon Bridge Engineering Cross-Section)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Canal & River Trust Collections, D4099/1 (c.1900 Cauldon Bridge Cross-Section).",
+      "sourceUrl": "https://collections.canalrivertrust.org.uk/d4099.1",
+      "sourceIds": [
+        "crt_d4099_1"
+      ],
+      "transcriptionText": "c.1900 engineering cross-section of Cauldon Bridge over the Caldon Canal (CRT D4099/1), documenting bridge clearances and canal masonry dimensions.",
+      "notes": "Non-georeferenced engineering section anchored to bridge site in Historic Map and Gallery cartography alternates."
+    },
+    {
+      "id": "cat-potteries-ash-hall-os-1899-1937",
+      "recordType": "archive_slot",
+      "repositoryCode": "NLS",
+      "archiveReference": "OS 25-inch Staffordshire Sheet XII.14 (1899 & 1937) — Ash Hall, Bucknall",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Ordnance Survey 25-inch Staffordshire XII.14 (1899 & 1937) via National Library of Scotland / ThePotteries.org extracts for Ash Hall, Bucknall (Werrington Road).",
+      "sourceUrl": "https://maps.nls.uk/view/101585595",
+      "sourceIds": [
+        "os_25inch_staffs_xii_14_1937",
+        "thepotteries_maps_1899_ash",
+        "thepotteries_maps_1937_ash"
+      ],
+      "transcriptionText": "Paired 1899 and 1937 Ordnance Survey map extracts showing Ash Hall estate grounds east of Bucknall before wartime requisition by the Cassel Hospital for Functional Nervous Disorders (1940–1947).",
+      "notes": "Wired into Historic Map overlays ash-hall-os-1899 and ash-hall-os-1937 and Gallery cartography alternates."
+    },
+    {
+      "id": "cat-hanley-park-mawson-plans-1897",
+      "recordType": "archive_slot",
+      "repositoryCode": "HE",
+      "archiveReference": "Hanley Park Archival Plans — Mawson Plan (c.1897) & Park Map (c.1900)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Thomas H. Mawson Hanley Park Plan (Flickr 29333544505, c.1897) and Archival Map of Hanley Park (Flickr 8149094138, c.1900), corroborated by NHLE 1001328.",
+      "sourceUrl": "https://www.flickr.com/photos/futurilla/29333544505/",
+      "sourceIds": [
+        "nhle_1001328_hanley_park",
+        "flickr_29333544505",
+        "flickr_8149094138"
+      ],
+      "transcriptionText": "Paired late-Victorian landscape plans of Hanley Park illustrating Thomas H. Mawson’s original paths, lake, pavilion, bandstand, and Caldon Canal frontage.",
+      "notes": "Wired into Historic Map multi-sheet overlay hanley-park-plans-1897 and Gallery cartography alternates."
+    },
+    {
+      "id": "cat-yhl-plan1846-s73-south-union-railway",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "Parliamentary Archives YHL/PO/PB/3/plan1846/S73 (1846)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Parliamentary Archives (via TNA Discovery 7cb23d2e-3fad-489e-aeea-69dbc9489737), YHL/PO/PB/3/plan1846/S73: South Union or Manchester Potteries and London Railway (1846).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/7cb23d2e-3fad-489e-aeea-69dbc9489737",
+      "sourceIds": [
+        "yhl_po_pb_3_plan1846_s73"
+      ],
+      "transcriptionText": "1846 Parliamentary deposited plans, sections (/1), and book of reference (/2) for the proposed South Union or Manchester, Potteries and London Railway passing through the Potteries corridor.",
+      "notes": "Primary TNA Discovery catalogue record; original offline at Parliamentary Archives / TNA Kew."
+    },
+    {
+      "id": "cat-yhl-plan1852-s14-potteries-waterworks",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "Parliamentary Archives YHL/PO/PB/3/plan1852to1853/S14 (1852–1853)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Parliamentary Archives (via TNA Discovery 6b089ece-dbfa-42fd-9292-0b33f156a4d2), YHL/PO/PB/3/plan1852to1853/S14: Staffordshire Potteries Water Works (1852–1853).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/6b089ece-dbfa-42fd-9292-0b33f156a4d2",
+      "sourceIds": [
+        "yhl_po_pb_3_plan1852to1853_s14"
+      ],
+      "transcriptionText": "1852–1853 Parliamentary deposited plan for the Staffordshire Potteries Water Works serving Hanley, Bucknall, and adjoining townships.",
+      "notes": "Primary TNA Discovery catalogue record; original offline at Parliamentary Archives / TNA Kew."
+    },
+    {
+      "id": "cat-sca-sd4842-42-37-bucknall-plot-1862",
+      "recordType": "archive_slot",
+      "repositoryCode": "SCA",
+      "archiveReference": "Stoke-on-Trent City Archives SD4842/42/37 (24 June 1862)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Stoke-on-Trent City Archives (via TNA Discovery 211770e7-5f5e-4404-a089-4aea023bf479), SD4842/42/37: Conveyance (devisees of John Tomlinson to Thomas Adams), plot of land at Bucknall with inset plan, 24 June 1862.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/211770e7-5f5e-4404-a089-4aea023bf479",
+      "sourceIds": [
+        "sca_sd4842_42_37"
+      ],
+      "transcriptionText": "24 June 1862 conveyance by the devisees of John Tomlinson to Thomas Adams of a plot of land at Bucknall, Staffordshire, including an inset property plan.",
+      "notes": "Primary Stoke-on-Trent City Archives catalogue record; original offline at Potteries Museum & Art Gallery."
+    },
+    {
+      "id": "cat-nls-os-25inch-staffs-xii-14-1924",
+      "recordType": "archive_slot",
+      "repositoryCode": "NLS",
+      "archiveReference": "OS 25-inch Staffordshire Sheet XII.14 (Revised 1922, Published 1924)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Ordnance Survey 25-inch County Series, Staffordshire Sheet XII.14 (Revised 1922, Published 1924), National Library of Scotland.",
+      "sourceUrl": "https://maps.nls.uk/view/114590744",
+      "sourceIds": [
+        "os_25inch_staffs_xii_14_1924"
+      ],
+      "transcriptionText": "Standalone 1924 1:2,500 Ordnance Survey revision of Staffordshire Sheet XII.14 showing the completed 41-bay Trent Terrace on Leek Road and adjacent Hanley & Bucknall Colliery marked disused.",
+      "notes": "Complements cat-tna-os-xii-14-valuation-coal (c.1910 IR 132/6/25 and c.1947 COAL 40/1744)."
+    },
+    {
+      "id": "cat-nls-os-25inch-staffs-xii-14-1937",
+      "recordType": "archive_slot",
+      "repositoryCode": "NLS",
+      "archiveReference": "OS 25-inch Staffordshire Sheet XII.14 (Revised 1937, Published 1938)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Ordnance Survey 25-inch County Series, Staffordshire Sheet XII.14 (Revised 1937, Published 1938), National Library of Scotland.",
+      "sourceUrl": "https://maps.nls.uk/os/25inch-england-and-wales/staffordshire/",
+      "sourceIds": [
+        "os_25inch_staffs_xii_14_1937"
+      ],
+      "transcriptionText": "Standalone 1937 1:2,500 Ordnance Survey revision of Staffordshire Sheet XII.14 recording interwar Abbey Hulton council estate expansion and Trent Terrace immediately prior to World War II.",
+      "notes": "Complements the 1924 revision and c.1947 COAL 40/1744 NCB vesting sheet."
+    },
+    {
+      "id": "cat-tna-os67-sj9047-sj9048-natgrid",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA OS 67/24898 (SJ9047) & OS 67/24899 (SJ9048) (1943–1983)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, OS 67/24898 (C11383431, SJ9047) and OS 67/24899 (C11383432, SJ9048): OS National Grid 1:1,250 / 1:2,500 Record Maps (1943–1983).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C11383431",
+      "sourceIds": [
+        "tna_os67_24898_sj9047",
+        "tna_os67_24899_sj9048"
+      ],
+      "transcriptionText": "Post-war Ordnance Survey National Grid 1-km large-scale record maps for adjoining eastern squares SJ9047 (Bucknall village, Ruxley Road, Eaves Lane) and SJ9048 (Abbey Hulton, Hulton Abbey, Carmountside).",
+      "notes": "Adjoining eastern pair to cat-tna-os67-sj8947-natgrid (SJ8947, SJ8847, SJ8948)."
+    },
+    {
+      "id": "cat-ea-lidar-dtm-1m-hillshade-corridor",
+      "recordType": "archive_slot",
+      "repositoryCode": "EA",
+      "archiveReference": "Environment Agency LIDAR Composite DTM 1m Hillshade (WMS 1.3.0, OGL v3.0)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Environment Agency DEFRA Data Services Platform — LIDAR Composite Digital Terrain Model (DTM) 1m Hillshade WMS 1.3.0 (Lidar_Composite_Hillshade_DTM_1m, OGL v3.0).",
+      "sourceUrl": "https://environment.data.gov.uk/spatialdata/lidar-composite-digital-terrain-model-dtm-1m/wms",
+      "sourceIds": [
+        "ea_lidar_dtm_1m_hillshade"
+      ],
+      "transcriptionText": "Open Government Licence v3.0 1-metre bare-earth LiDAR DTM hillshade WMS layer revealing the River Trent floodplain, Biddulph Valley Railway embankment, and Caldon Canal cutting across SJ 88–92 / 46–50.",
+      "notes": "Live WMS 1.3.0 terrain-relief overlay integrated in HistoricMapTab alongside BGS 1:50,000 geology layers."
     }
   ],
   "followUpTasks": [

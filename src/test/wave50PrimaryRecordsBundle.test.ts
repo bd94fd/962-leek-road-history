@@ -10,11 +10,11 @@ import { TIMELINE } from '../data/timelineData';
 
 describe('Wave 50 — Bundled Integration of First 6 Primary-Record Insights', () => {
   it('synchronizes canonical counts across gallery, sources, landmarks, statutory heritage, and timeline', () => {
-    expect(GALLERY_ITEMS).toHaveLength(851);
-    expect(GALLERY_COUNT).toBe(851);
+    expect(GALLERY_ITEMS).toHaveLength(868);
+    expect(GALLERY_COUNT).toBe(868);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(1443);
-    expect(MAP_LANDMARKS).toHaveLength(97);
+    expect(MAP_LANDMARKS).toHaveLength(113);
     expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(29);
     expect(TIMELINE.length).toBeGreaterThanOrEqual(96);
     expect(archivalRecords.transcriptions.length).toBeGreaterThanOrEqual(210);

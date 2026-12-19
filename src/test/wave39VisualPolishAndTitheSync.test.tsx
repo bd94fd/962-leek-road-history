@@ -280,5 +280,33 @@ describe('Wave 39 — Visual Polish & Sync #11 1845 Tithe-Index Integration', ()
     expect(detail).toMatch(/Pool House Farm/i);
     expect(detail).toMatch(/John Smith/i);
     expect(detail).toMatch(/Ivy House Paper Mill/i);
+
+    // archivalRecords.json rec-bucknall-tithe-1845-whites-1851 stays synchronized with Sync #11
+    const archivalJson = JSON.parse(
+      readFileSync(resolve(process.cwd(), 'src/data/archivalRecords.json'), 'utf8')
+    ) as {
+      transcriptions: Array<{
+        id: string;
+        sourceIds: string[];
+        transcriptionText: string;
+        notes?: string;
+      }>;
+    };
+    const titheRec = archivalJson.transcriptions.find(
+      (r) => r.id === 'rec-bucknall-tithe-1845-whites-1851'
+    );
+    expect(titheRec).toBeDefined();
+    expect(titheRec?.sourceIds[0]).toBe('pasttrack_21355_tithe_1845');
+    for (const id of sync11Ids) {
+      expect(titheRec?.sourceIds).toContain(id);
+    }
+    expect(titheRec?.transcriptionText).not.toContain('25 KB apportionment transcript');
+    expect(titheRec?.transcriptionText).toContain('Past Track 21120');
+    expect(titheRec?.transcriptionText).toContain('1305');
+    expect(titheRec?.transcriptionText).toContain('1248');
+    expect(titheRec?.transcriptionText).toContain('1238');
+    expect(titheRec?.transcriptionText).toContain('Stanley Reservoir');
+    expect(titheRec?.notes ?? '').toMatch(/Pool House Farm/i);
+    expect(titheRec?.notes ?? '').toMatch(/Ivy House Paper Mill/i);
   });
 });

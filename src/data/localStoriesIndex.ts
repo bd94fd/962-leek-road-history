@@ -90,7 +90,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     adventureId: 'coal-mills-secrets',
     era: '1883–Today',
     landmarkId: 'goodwin-ivy-house-foundry',
-    heroImageFile: 'commons_2011_goodwin_transferring_molten_metal.jpg',
+    heroImageFile: 'commons_2007_goodwin_transferring_molten_metal.jpg',
     plateCount: 14,
     lat: 53.0226,
     lon: -2.1604,
@@ -248,7 +248,7 @@ export const WALKING_ADVENTURES_INDEX: readonly WalkingAdventure[] = [
     subtitle: 'Underground mines, glowing steel & 1917–1942 stories',
     durationLabel: deriveAdventureDurationLabel('coal-mills-secrets'),
     accentColor: '#9B3D26',
-    heroImageFile: 'commons_2011_goodwin_transferring_molten_metal.jpg',
+    heroImageFile: 'commons_2007_goodwin_transferring_molten_metal.jpg',
     description:
       'Discover coal seams deep beneath your shoes, glowing steel at Ivy House Foundry, Bucknall’s river water-mills and flint mill, and wartime secrets along Leek Road.',
   },

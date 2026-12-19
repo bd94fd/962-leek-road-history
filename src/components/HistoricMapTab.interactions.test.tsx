@@ -467,7 +467,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     const sourceIds = new Set(Object.keys(SOURCES));
     const landmarkIds = new Set(MAP_LANDMARKS.map((l) => l.id));
 
-    expect(MAP_LANDMARKS).toHaveLength(97);
+    expect(MAP_LANDMARKS).toHaveLength(113);
     expect(BGS_BOREHOLES).toHaveLength(69);
     const openPdfBoreholes = BGS_BOREHOLES.filter((b) => b.depthRecorded);
     const unrecordedBoreholes = BGS_BOREHOLES.filter((b) => !b.depthRecorded);
