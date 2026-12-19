@@ -16,11 +16,9 @@ import type { ParsedCoordinateQuery } from '../../utils/osgb';
 import type { HistoricOverlayInstance } from '../../utils/splitClip';
 import type { LiveOsgbReadoutHandle } from './HistoricMapWidgets';
 import {
-  buildCoordinatePinFromLatLon,
   getBoreholeRecordId,
   getStatutoryHeritageRecordId,
   LANDMARK_BY_ID,
-  type MeasureMode,
   type PinFilter,
   setMapView,
 } from './mapLeafletIcons';
@@ -42,8 +40,8 @@ export interface UsePrimaryMapSetupOptions {
   hasExplicitInitialViewportRef: RefObject<boolean>;
   lastInternalLandmarkIdRef: RefObject<string | null>;
   osgbReadoutRef: RefObject<LiveOsgbReadoutHandle | null>;
-  measureModeRef: RefObject<MeasureMode>;
   isTrackingGpsRef: RefObject<boolean>;
+  onMapClick: (e: L.LeafletMouseEvent) => void;
   baseTileRef: RefObject<HistoricOverlayInstance | null>;
   historicTileRef: RefObject<HistoricOverlayInstance | null>;
   wmsLayersRef: RefObject<Map<string, L.TileLayer.WMS>>;
@@ -66,8 +64,6 @@ export interface UsePrimaryMapSetupOptions {
   >;
   prevSelectedIdRef: RefObject<string | null>;
   coordinatePin: ParsedCoordinateQuery | null;
-  setCoordinatePin: (pin: ParsedCoordinateQuery | null) => void;
-  setCopiedPinLink: (copied: boolean) => void;
   setMapViewport: (
     updater: (prev: { lat: number; lon: number; zoom: number }) => {
       lat: number;
@@ -78,9 +74,6 @@ export interface UsePrimaryMapSetupOptions {
   setMapZoom: (zoom: number) => void;
   setExpandedClusterId: (id: string | null) => void;
   setGpsFollowPaused: (paused: boolean) => void;
-  setMeasurePoints: (
-    updater: [number, number][] | ((prev: [number, number][]) => [number, number][])
-  ) => void;
   setLiveStatus: (status: string) => void;
   setTourActive: (active: boolean) => void;
   setShowAerialViews: (show: boolean) => void;
@@ -108,8 +101,8 @@ export function usePrimaryMapSetup({
   hasExplicitInitialViewportRef,
   lastInternalLandmarkIdRef,
   osgbReadoutRef,
-  measureModeRef,
   isTrackingGpsRef,
+  onMapClick,
   baseTileRef,
   historicTileRef,
   wmsLayersRef,
@@ -130,13 +123,10 @@ export function usePrimaryMapSetup({
   clusterByLandmarkIdRef,
   prevSelectedIdRef,
   coordinatePin,
-  setCoordinatePin,
-  setCopiedPinLink,
   setMapViewport,
   setMapZoom,
   setExpandedClusterId,
   setGpsFollowPaused,
-  setMeasurePoints,
   setLiveStatus,
   setTourActive,
   setShowAerialViews,
@@ -227,23 +217,11 @@ export function usePrimaryMapSetup({
     const handleDragStart = () => {
       if (isTrackingGpsRef.current) setGpsFollowPaused(true);
     };
-    const handleMapClick = (e: L.LeafletMouseEvent) => {
-      if (!e?.latlng) return;
-      if (measureModeRef.current !== 'off') {
-        setMeasurePoints((prev) => [...prev, [e.latlng.lat, e.latlng.lng]]);
-        return;
-      }
-      const nextPin = buildCoordinatePinFromLatLon(e.latlng.lat, e.latlng.lng);
-      setCoordinatePin(nextPin);
-      setCopiedPinLink(false);
-      osgbReadoutRef.current?.setCoords(nextPin.lat, nextPin.lon);
-      setLiveStatus(`Dropped inspection pin at ${nextPin.displayLabel}.`);
-    };
     map.on?.('mousemove', handleMouseMove);
     map.on?.('moveend', handleMoveEnd);
     map.on?.('zoomend', handleZoomEnd);
     map.on?.('dragstart', handleDragStart);
-    map.on?.('click', handleMapClick);
+    map.on?.('click', onMapClick);
 
     return () => {
       cancelPointerRaf();
@@ -251,7 +229,7 @@ export function usePrimaryMapSetup({
       map.off?.('moveend', handleMoveEnd);
       map.off?.('zoomend', handleZoomEnd);
       map.off?.('dragstart', handleDragStart);
-      map.off?.('click', handleMapClick);
+      map.off?.('click', onMapClick);
       wmsLayersRef.current.clear();
       baseTileRef.current = null;
       historicTileRef.current = null;
@@ -280,8 +258,8 @@ export function usePrimaryMapSetup({
     mapInstanceRef,
     initialViewportRef,
     osgbReadoutRef,
-    measureModeRef,
     isTrackingGpsRef,
+    onMapClick,
     baseTileRef,
     historicTileRef,
     wmsLayersRef,
@@ -301,14 +279,10 @@ export function usePrimaryMapSetup({
     mountedInteractiveNodesRef,
     clusterByLandmarkIdRef,
     prevSelectedIdRef,
-    setCoordinatePin,
-    setCopiedPinLink,
     setExpandedClusterId,
     setGpsFollowPaused,
-    setLiveStatus,
     setMapViewport,
     setMapZoom,
-    setMeasurePoints,
   ]);
 
   // Render temporary coordinate lookup pin

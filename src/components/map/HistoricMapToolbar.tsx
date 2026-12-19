@@ -10,6 +10,7 @@ import {
   LinkHorizontal,
   Navigation,
   Pickaxe,
+  Printer,
   RotateCcw,
   Ruler,
   SlidersHorizontal,
@@ -99,6 +100,8 @@ export interface HistoricMapToolbarProps {
   copiedMapLink: boolean;
   copyMapLinkFailed: boolean;
   onCopyMapLink: () => Promise<void>;
+  onPrintMap?: () => void;
+  isPreparingPrint?: boolean;
   showBoreholes: boolean;
   setShowBoreholes: (updater: (prev: boolean) => boolean) => void;
   showStatutoryHeritage: boolean;
@@ -195,6 +198,8 @@ export function HistoricMapToolbar({
   copiedMapLink,
   copyMapLinkFailed,
   onCopyMapLink,
+  onPrintMap,
+  isPreparingPrint = false,
   showBoreholes,
   setShowBoreholes,
   showStatutoryHeritage,
@@ -692,6 +697,26 @@ export function HistoricMapToolbar({
                         </>
                       )}
                     </button>
+                    {onPrintMap && (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        tabIndex={-1}
+                        data-testid="historic-map-print-btn"
+                        disabled={isPreparingPrint}
+                        onClick={() => {
+                          closeMoreMenu(false);
+                          onPrintMap();
+                        }}
+                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                      >
+                        <Printer
+                          className="w-3.5 h-3.5 shrink-0 text-ink-secondary"
+                          aria-hidden="true"
+                        />
+                        <span>{isPreparingPrint ? 'Preparing Print…' : 'Print Map'}</span>
+                      </button>
+                    )}
                     <hr className="my-1 border-0 border-t border-border-hairline" />
                     <p className="px-2.5 pt-0.5 text-xs font-mono-ref uppercase tracking-wider text-ink-secondary">
                       Export

@@ -1,4 +1,4 @@
-import { ARCHIVAL_PALETTE } from '../constants/archivalPalette';
+import { ARCHIVAL_PALETTE, MAP_DOMAIN_ACCENTS } from '../constants/archivalPalette';
 import {
   getAdventureById,
   getStoriesForAdventure,
@@ -6,15 +6,30 @@ import {
 } from '../data/localStories';
 import {
   ALL_MAP_LAYERS,
+  BGS_BOREHOLES,
   CORRIDOR_CENTER,
+  GEOLOGY_WMS_OVERLAYS,
   GUIDED_TOURS,
+  HISTORIC_AERIAL_VIEWS,
   LOCAL_MAP_PLATES,
   type LocalMapPlate,
   MAP_LANDMARKS,
   type MapLandmark,
+  STATUTORY_HERITAGE_RECORDS,
 } from '../data/mapData';
+import {
+  computePolygonAreaSqMeters,
+  computePolylineDistanceMeters,
+  formatAreaMetricImperial,
+  formatDistanceMetricImperial,
+} from '../utils/osgb';
 import type { ComparisonMode } from '../utils/splitClip';
-import { PrintableCorridorMap, type PrintableMapPin } from './PrintableCorridorMap';
+import type { MeasureMode } from './map/mapLeafletIcons';
+import {
+  PrintableCorridorMap,
+  type PrintableMapCoord,
+  type PrintableMapPin,
+} from './PrintableCorridorMap';
 
 export interface HistoricMapPrintSummaryProps {
   baseLayerId?: string;
@@ -28,6 +43,14 @@ export interface HistoricMapPrintSummaryProps {
   keyword?: string;
   visibleLandmarks?: readonly MapLandmark[];
   activePlateSheetIndex?: number;
+  measureMode?: MeasureMode;
+  measurePoints?: readonly ([number, number] | PrintableMapCoord)[];
+  coordinatePin?: (PrintableMapCoord & { displayLabel: string; gridRef?: string | null }) | null;
+  activeWmsIds?: readonly string[];
+  showBoreholes?: boolean;
+  showStatutoryHeritage?: boolean;
+  showAerialViews?: boolean;
+  showTerraceOutline?: boolean;
 }
 
 function resolvePlateKey(layerId?: string): LocalMapPlate['layerId'] {
@@ -69,6 +92,14 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
     keyword,
     visibleLandmarks,
     activePlateSheetIndex = 0,
+    measureMode = 'off',
+    measurePoints = [],
+    coordinatePin = null,
+    activeWmsIds = [],
+    showBoreholes = false,
+    showStatutoryHeritage = false,
+    showAerialViews = false,
+    showTerraceOutline = false,
   } = props;
 
   const hasCustomView =
@@ -80,7 +111,73 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
     tourActive ||
     pinFilter !== undefined ||
     (keyword !== undefined && keyword.trim().length > 0) ||
-    visibleLandmarks !== undefined;
+    visibleLandmarks !== undefined ||
+    activeWmsIds.length > 0 ||
+    showBoreholes ||
+    showStatutoryHeritage ||
+    showAerialViews ||
+    showTerraceOutline ||
+    Boolean(coordinatePin) ||
+    (measureMode !== 'off' && measurePoints.length > 0);
+
+  const activeWmsLabels = activeWmsIds
+    .map((id) => GEOLOGY_WMS_OVERLAYS.find((w) => w.id === id)?.label ?? id)
+    .filter(Boolean);
+
+  const extraPins: PrintableMapPin[] = [
+    ...(showBoreholes
+      ? BGS_BOREHOLES.map((bh) => ({
+          id: `bh-${bh.id}`,
+          label: `BGS Borehole: ${bh.location}`,
+          badge: 'B',
+          lat: bh.lat,
+          lon: bh.lon,
+          color: ARCHIVAL_PALETTE.blueBrick,
+        }))
+      : []),
+    ...(showStatutoryHeritage
+      ? STATUTORY_HERITAGE_RECORDS.map((sh) => ({
+          id: `sh-${sh.id}`,
+          label: `Statutory Heritage: ${sh.name}`,
+          badge: 'H',
+          lat: sh.lat,
+          lon: sh.lon,
+          color: MAP_DOMAIN_ACCENTS.canalTeal,
+        }))
+      : []),
+    ...(showAerialViews
+      ? HISTORIC_AERIAL_VIEWS.map((av) => ({
+          id: `av-${av.id}`,
+          label: `Historic Aerial: ${av.title}`,
+          badge: 'A',
+          lat: av.lat,
+          lon: av.lon,
+          color: ARCHIVAL_PALETTE.potteriesBrick,
+        }))
+      : []),
+  ];
+
+  const normalizedMeasureCoords: PrintableMapCoord[] = measurePoints.map((pt) =>
+    Array.isArray(pt) ? { lat: pt[0], lon: pt[1] } : pt
+  );
+  const measureTuples: [number, number][] = normalizedMeasureCoords.map((pt) => [pt.lat, pt.lon]);
+
+  const measureSummary = (() => {
+    if (measureMode === 'off' || measureTuples.length < 2) return null;
+    if (measureMode === 'area' && measureTuples.length >= 3) {
+      const sqM = computePolygonAreaSqMeters(measureTuples);
+      return `Area (${measureTuples.length} vertices): ${formatAreaMetricImperial(sqM)}`;
+    }
+    const meters = computePolylineDistanceMeters(measureTuples);
+    return `Distance (${measureTuples.length} points): ${formatDistanceMetricImperial(meters)}`;
+  })();
+
+  const activeLayerToggleLabels = [
+    showBoreholes ? `BGS Boreholes (${BGS_BOREHOLES.length})` : null,
+    showStatutoryHeritage ? `Statutory Heritage (${STATUTORY_HERITAGE_RECORDS.length})` : null,
+    showAerialViews ? `Historic Aerials (${HISTORIC_AERIAL_VIEWS.length})` : null,
+    showTerraceOutline ? 'Trent Terrace Footprint' : null,
+  ].filter((x): x is string => Boolean(x));
 
   const landmarkById = new Map(MAP_LANDMARKS.map((lm) => [lm.id, lm]));
   const activeTour =
@@ -232,6 +329,27 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
               <strong>Keyword:</strong> “{trimmedKeyword}”
             </span>
           )}
+          {activeWmsLabels.length > 0 && (
+            <span>
+              <strong>Geology WMS:</strong> {activeWmsLabels.join(', ')}
+            </span>
+          )}
+          {activeLayerToggleLabels.length > 0 && (
+            <span>
+              <strong>Overlays:</strong> {activeLayerToggleLabels.join(', ')}
+            </span>
+          )}
+          {measureSummary && (
+            <span>
+              <strong>Measurement:</strong> {measureSummary}
+            </span>
+          )}
+          {coordinatePin && (
+            <span>
+              <strong>Inspection pin:</strong> {coordinatePin.displayLabel} (
+              {coordinatePin.lat.toFixed(5)}°N, {Math.abs(coordinatePin.lon).toFixed(5)}°W)
+            </span>
+          )}
         </div>
       )}
 
@@ -242,6 +360,10 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
             sheetIndex={activePlateSheetIndex}
             title={`Historic Layer — ${getLayerLabel(historicLayerId)}`}
             pins={plottedPins}
+            extraPins={extraPins}
+            measurePoints={normalizedMeasureCoords}
+            measureMode={measureMode}
+            coordinatePin={coordinatePin}
             showRoute={showRoute}
             routeColor={routeColor}
             routeDashed={routeDashed}
@@ -250,6 +372,10 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
             plateKey={resolvedBasePlate}
             title={`Base Layer — ${getLayerLabel(baseLayerId)}`}
             pins={plottedPins}
+            extraPins={extraPins}
+            measurePoints={normalizedMeasureCoords}
+            measureMode={measureMode}
+            coordinatePin={coordinatePin}
             showRoute={showRoute}
             routeColor={routeColor}
             routeDashed={routeDashed}
@@ -270,6 +396,10 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
                 : '962 Leek Road & Bucknall Corridor Overview'
             }
             pins={plottedPins}
+            extraPins={extraPins}
+            measurePoints={normalizedMeasureCoords}
+            measureMode={measureMode}
+            coordinatePin={coordinatePin}
             showRoute={showRoute}
             routeColor={routeColor}
             routeDashed={routeDashed}

@@ -1,14 +1,17 @@
-import { Bookmark, BookOpen, Columns2, Image as ImageIcon, MapPin } from 'lucide-react';
+import { Bookmark, BookOpen, Columns2, Image as ImageIcon, MapPin, ScrollText } from 'lucide-react';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE } from '../data/galleryData';
+import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
 import { MAP_LANDMARKS } from '../data/mapData';
 import { SOURCES, type SourceRecord } from '../data/sources';
 import type { ComparisonPair, GalleryItem } from '../data/types';
 import {
   type CitationStyle,
+  formatComparisonCitation,
   formatGalleryCitation,
   formatSourceCitation,
 } from '../utils/citationFormat';
+import { collectPackMappedLandmarkIds, resolveSavedComparisons } from '../utils/comparisonResolver';
 import { LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
 import { getSavedItemKey, type SavedCollectionState } from '../utils/savedCollection';
 import ArchivalThumbnail from './ArchivalThumbnail';
@@ -23,6 +26,18 @@ const COMPARISON_BY_ID = new Map<string, ComparisonPair>(
   COMPARISON_PAIRS.map((pair) => [pair.id, pair])
 );
 const LANDMARK_BY_ID = new Map(MAP_LANDMARKS.map((lm) => [lm.id, lm]));
+const STORY_BY_ID = new Map(LOCAL_STORY_SUMMARIES.map((story) => [story.id, story]));
+
+function CitationText({ text, style }: { text: string; style: CitationStyle }) {
+  if (style === 'bibtex' || style === 'ris') {
+    return (
+      <pre className="whitespace-pre-wrap font-mono-ref text-xs text-ink-secondary bg-white border border-border-hairline rounded-md px-2.5 py-1.5 leading-relaxed overflow-x-auto">
+        {text}
+      </pre>
+    );
+  }
+  return <p className="text-xs text-ink-secondary leading-relaxed">{text}</p>;
+}
 
 export default function CollectionPrintSheet({
   collection,
@@ -31,32 +46,37 @@ export default function CollectionPrintSheet({
   const plates: GalleryItem[] = collection.plates
     .map((file) => GALLERY_BY_FILE.get(file))
     .filter((item): item is GalleryItem => Boolean(item));
-  const comparisons: ComparisonPair[] = collection.comparisons
-    .map((id) => COMPARISON_BY_ID.get(id))
-    .filter((pair): pair is ComparisonPair => Boolean(pair));
+  const comparisons: ComparisonPair[] = resolveSavedComparisons(
+    collection.comparisons,
+    COMPARISON_BY_ID,
+    GALLERY_BY_FILE
+  );
   const sources: SourceRecord[] = collection.sources
     .map((id) => (SOURCES as Record<string, SourceRecord | undefined>)[id])
     .filter((src): src is SourceRecord => Boolean(src));
+  const stories = (collection.stories ?? [])
+    .map((id) => STORY_BY_ID.get(id))
+    .filter((story): story is (typeof LOCAL_STORY_SUMMARIES)[number] => Boolean(story));
+  const landmarks = (collection.landmarks ?? [])
+    .map((id) => LANDMARK_BY_ID.get(id))
+    .filter((lm): lm is (typeof MAP_LANDMARKS)[number] => Boolean(lm));
 
-  const mappedLandmarkIds = new Set<string>();
-  for (const plate of plates) {
-    for (const landmarkId of LANDMARKS_BY_GALLERY_FILE.get(plate.file) ?? []) {
-      mappedLandmarkIds.add(landmarkId);
-    }
-  }
-  for (const pair of comparisons) {
-    if (pair.landmarkId) {
-      mappedLandmarkIds.add(pair.landmarkId);
-    }
-  }
+  const mappedLandmarkIds = collectPackMappedLandmarkIds({
+    plates,
+    comparisons,
+    storyLandmarkIds: stories.map((s) => s.landmarkId),
+    landmarkIds: landmarks.map((lm) => lm.id),
+    landmarksByGalleryFile: LANDMARKS_BY_GALLERY_FILE,
+  });
 
-  const mappedLandmarks = Array.from(mappedLandmarkIds)
+  const mappedLandmarks = mappedLandmarkIds
     .map((id) => LANDMARK_BY_ID.get(id))
     .filter((lm): lm is (typeof MAP_LANDMARKS)[number] => Boolean(lm));
 
   const packTitle = collection.title?.trim() || 'Saved Research Pack';
   const packDescription = collection.description?.trim();
-  const totalCount = plates.length + comparisons.length + sources.length;
+  const totalCount =
+    plates.length + comparisons.length + sources.length + stories.length + landmarks.length;
 
   return (
     <article
@@ -73,6 +93,8 @@ export default function CollectionPrintSheet({
           <span className="text-xs font-mono-ref text-ink-secondary tabular-nums">
             {totalCount} {totalCount === 1 ? 'item' : 'items'} · {plates.length} plates ·{' '}
             {comparisons.length} comparisons · {sources.length} sources
+            {stories.length > 0 ? ` · ${stories.length} stories` : ''}
+            {landmarks.length > 0 ? ` · ${landmarks.length} landmarks` : ''}
           </span>
         </div>
         <h1 className="text-2xl font-semibold text-ink-primary leading-tight">{packTitle}</h1>
@@ -136,9 +158,10 @@ export default function CollectionPrintSheet({
                     <p className="text-sm font-semibold text-ink-primary leading-snug">
                       {plate.caption}
                     </p>
-                    <p className="text-xs text-ink-secondary leading-relaxed">
-                      {formatGalleryCitation(plate, citationStyle)}
-                    </p>
+                    <CitationText
+                      text={formatGalleryCitation(plate, citationStyle)}
+                      style={citationStyle}
+                    />
                     {tags.length > 0 && (
                       <p className="text-xs font-mono-ref text-blue-brick">
                         Tags: {tags.join(', ')}
@@ -178,6 +201,82 @@ export default function CollectionPrintSheet({
                     {pair.location} · {pair.beforeLabel} vs {pair.afterLabel}
                   </p>
                   <p className="text-xs text-ink-secondary leading-relaxed">{pair.notes}</p>
+                  <CitationText
+                    text={formatComparisonCitation(pair, citationStyle)}
+                    style={citationStyle}
+                  />
+                  {tags.length > 0 && (
+                    <p className="text-xs font-mono-ref text-blue-brick">Tags: {tags.join(', ')}</p>
+                  )}
+                  {note && (
+                    <p className="text-xs italic text-ink-primary bg-white border border-border-hairline rounded-md px-2.5 py-1.5">
+                      Research note: {note}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )}
+
+      {stories.length > 0 && (
+        <section aria-label="Local stories" className="space-y-3">
+          <h2 className="flex items-center gap-1.5 text-base font-semibold text-ink-primary border-b border-border-hairline pb-1.5">
+            <ScrollText className="w-4 h-4 text-potteries-brick" aria-hidden="true" />
+            <span>Local Stories ({stories.length})</span>
+          </h2>
+          <ol className="space-y-3 list-none p-0 m-0">
+            {stories.map((story) => {
+              const key = getSavedItemKey('story', story.id);
+              const note = collection.notes?.[key];
+              const tags = collection.tags?.[key] ?? [];
+              return (
+                <li
+                  key={story.id}
+                  className="print-avoid-break rounded-xl border border-border-hairline bg-paper-bg p-3.5 space-y-1"
+                >
+                  <p className="text-xs font-mono-ref font-semibold text-potteries-brick">
+                    {story.era}
+                  </p>
+                  <p className="text-sm font-semibold text-ink-primary">{story.title}</p>
+                  <p className="text-xs text-ink-secondary leading-relaxed">{story.hook}</p>
+                  {tags.length > 0 && (
+                    <p className="text-xs font-mono-ref text-blue-brick">Tags: {tags.join(', ')}</p>
+                  )}
+                  {note && (
+                    <p className="text-xs italic text-ink-primary bg-white border border-border-hairline rounded-md px-2.5 py-1.5">
+                      Research note: {note}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )}
+
+      {landmarks.length > 0 && (
+        <section aria-label="Corridor landmarks" className="space-y-3">
+          <h2 className="flex items-center gap-1.5 text-base font-semibold text-ink-primary border-b border-border-hairline pb-1.5">
+            <MapPin className="w-4 h-4 text-potteries-brick" aria-hidden="true" />
+            <span>Corridor Landmarks ({landmarks.length})</span>
+          </h2>
+          <ol className="space-y-3 list-none p-0 m-0">
+            {landmarks.map((lm) => {
+              const key = getSavedItemKey('landmark', lm.id);
+              const note = collection.notes?.[key];
+              const tags = collection.tags?.[key] ?? [];
+              return (
+                <li
+                  key={lm.id}
+                  className="print-avoid-break rounded-xl border border-border-hairline bg-paper-bg p-3.5 space-y-1"
+                >
+                  <p className="text-xs font-mono-ref font-semibold text-blue-brick">
+                    {lm.era} · OS Grid {lm.gridRef} ({lm.lat.toFixed(5)}, {lm.lon.toFixed(5)})
+                  </p>
+                  <p className="text-sm font-semibold text-ink-primary">{lm.title}</p>
+                  <p className="text-xs text-ink-secondary leading-relaxed">{lm.summary}</p>
                   {tags.length > 0 && (
                     <p className="text-xs font-mono-ref text-blue-brick">Tags: {tags.join(', ')}</p>
                   )}
@@ -212,9 +311,10 @@ export default function CollectionPrintSheet({
                   <p className="text-xs font-mono-ref font-semibold text-blue-brick">
                     {src.repository}
                   </p>
-                  <p className="text-xs text-ink-primary leading-relaxed">
-                    {formatSourceCitation(src, citationStyle)}
-                  </p>
+                  <CitationText
+                    text={formatSourceCitation(src, citationStyle)}
+                    style={citationStyle}
+                  />
                   {tags.length > 0 && (
                     <p className="text-xs font-mono-ref text-blue-brick">Tags: {tags.join(', ')}</p>
                   )}

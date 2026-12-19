@@ -8,9 +8,12 @@ export interface ExportMenuProps {
   itemCount: number;
   filenamePrefix: string;
   buildContent: (format: ExportFormat) => string;
+  formats?: readonly ExportFormat[];
   buttonClassName?: string;
   align?: 'left' | 'right';
 }
+
+const DEFAULT_FORMATS: readonly ExportFormat[] = ['bib', 'ris', 'csv', 'json'];
 
 const FORMAT_OPTIONS: readonly {
   format: ExportFormat;
@@ -34,6 +37,20 @@ const FORMAT_OPTIONS: readonly {
     detail: 'EndNote / Zotero / Mendeley',
   },
   {
+    format: 'csl',
+    label: 'CSL-JSON (.csl.json)',
+    ext: 'csl.json',
+    mime: 'application/vnd.citationstyles.csl+json;charset=utf-8',
+    detail: 'Zotero / Pandoc / Citation Style Language',
+  },
+  {
+    format: 'md',
+    label: 'Markdown Brief (.md)',
+    ext: 'md',
+    mime: 'text/markdown;charset=utf-8',
+    detail: 'Obsidian / Notion / readable notes',
+  },
+  {
     format: 'csv',
     label: 'CSV (.csv)',
     ext: 'csv',
@@ -54,9 +71,11 @@ export function ExportMenu({
   itemCount,
   filenamePrefix,
   buildContent,
+  formats = DEFAULT_FORMATS,
   buttonClassName,
   align = 'right',
 }: ExportMenuProps) {
+  const visibleOptions = FORMAT_OPTIONS.filter((opt) => formats.includes(opt.format));
   const menuId = useId();
   const [openUpward, setOpenUpward] = useState(false);
   const [resolvedAlign, setResolvedAlign] = useState<'left' | 'right'>(align);
@@ -200,7 +219,7 @@ export function ExportMenu({
           >
             Export {itemCount} {itemCount === 1 ? 'record' : 'records'}
           </p>
-          {FORMAT_OPTIONS.map((opt) => (
+          {visibleOptions.map((opt) => (
             <button
               key={opt.format}
               type="button"

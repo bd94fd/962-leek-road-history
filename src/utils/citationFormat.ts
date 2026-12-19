@@ -1,7 +1,131 @@
+import { useCallback, useSyncExternalStore } from 'react';
 import type { SourceRecord } from '../data/sources';
-import type { GalleryItem } from '../data/types';
+import type { ComparisonPair, GalleryItem } from '../data/types';
+import {
+  buildGalleryBibtex,
+  buildGalleryRis,
+  buildSourcesBibtex,
+  buildSourcesRis,
+} from './dataExport';
+import { buildHashState } from './hashState';
+import { getSourceRecordId } from './recordIds';
 
-export type CitationStyle = 'bho' | 'chicago' | 'mla';
+export type CitationStyle = 'bho' | 'chicago' | 'mla' | 'harvard' | 'wikipedia' | 'bibtex' | 'ris';
+
+export const CITATION_STYLES: readonly {
+  id: CitationStyle;
+  label: string;
+  fullLabel: string;
+}[] = [
+  { id: 'bho', label: 'BHO', fullLabel: 'British History Online' },
+  { id: 'chicago', label: 'Chicago', fullLabel: 'Chicago' },
+  { id: 'mla', label: 'MLA', fullLabel: 'MLA' },
+  { id: 'harvard', label: 'Harvard', fullLabel: 'Harvard' },
+  { id: 'wikipedia', label: 'Wikipedia', fullLabel: 'Wikipedia {{cite web}}' },
+  { id: 'bibtex', label: 'BibTeX', fullLabel: 'BibTeX' },
+  { id: 'ris', label: 'RIS', fullLabel: 'RIS' },
+];
+
+const VALID_CITATION_STYLES = new Set<string>(CITATION_STYLES.map((s) => s.id));
+const CITATION_STYLE_STORAGE_KEY = 'bucknall-citation-style-v1';
+const CITATION_STYLE_CHANGE_EVENT = 'bucknall-citation-style-change';
+const ARCHIVE_SITE_TITLE = '962 Leek Road & Bucknall Local History Archive';
+
+let memoryCitationStyle: CitationStyle = 'bho';
+
+function parseCitationStyle(raw: string | null | undefined): CitationStyle {
+  if (raw && VALID_CITATION_STYLES.has(raw)) {
+    return raw as CitationStyle;
+  }
+  return 'bho';
+}
+
+function readPreferredCitationStyle(): CitationStyle {
+  if (typeof window === 'undefined') return memoryCitationStyle;
+  try {
+    const raw = window.localStorage.getItem(CITATION_STYLE_STORAGE_KEY);
+    if (raw) {
+      memoryCitationStyle = parseCitationStyle(raw);
+    }
+    return memoryCitationStyle;
+  } catch {
+    return memoryCitationStyle;
+  }
+}
+
+function writePreferredCitationStyle(style: CitationStyle): void {
+  const next = parseCitationStyle(style);
+  memoryCitationStyle = next;
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(CITATION_STYLE_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage quota/private mode errors
+    }
+    window.dispatchEvent(new Event(CITATION_STYLE_CHANGE_EVENT));
+  }
+}
+
+function subscribeCitationStyle(listener: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === CITATION_STYLE_STORAGE_KEY) {
+      listener();
+    }
+  };
+  const onCustom = () => listener();
+  window.addEventListener('storage', onStorage);
+  window.addEventListener(CITATION_STYLE_CHANGE_EVENT, onCustom);
+  return () => {
+    window.removeEventListener('storage', onStorage);
+    window.removeEventListener(CITATION_STYLE_CHANGE_EVENT, onCustom);
+  };
+}
+
+function getServerCitationStyle(): CitationStyle {
+  return 'bho';
+}
+
+export function useCitationStyle(): readonly [CitationStyle, (style: CitationStyle) => void] {
+  const style = useSyncExternalStore(
+    subscribeCitationStyle,
+    readPreferredCitationStyle,
+    getServerCitationStyle
+  );
+  const setStyle = useCallback((next: CitationStyle) => {
+    writePreferredCitationStyle(next);
+  }, []);
+  return [style, setStyle] as const;
+}
+
+export function buildArchivePermalink(hash: string): string {
+  const normalizedHash = hash.startsWith('#') ? hash : `#${hash}`;
+  if (typeof window === 'undefined' || !window.location) {
+    return normalizedHash;
+  }
+  const origin = window.location.origin;
+  const pathname = window.location.pathname || '/';
+  if (!origin || origin === 'null') {
+    return normalizedHash;
+  }
+  return `${origin}${pathname}${normalizedHash}`;
+}
+
+function buildSourceArchivePermalink(source: SourceRecord): string {
+  return buildArchivePermalink(
+    buildHashState({ tab: 'sources', cat: 'All', img: null, item: getSourceRecordId(source.id) })
+  );
+}
+
+function buildGalleryArchivePermalink(item: GalleryItem): string {
+  return buildArchivePermalink(buildHashState({ tab: 'gallery', cat: 'All', img: item.file }));
+}
+
+function buildComparisonArchivePermalink(pair: ComparisonPair): string {
+  return buildArchivePermalink(
+    buildHashState({ tab: 'gallery', cat: 'All', img: null, compare: pair.id })
+  );
+}
 
 function formatAccessDateUk(date: Date): string {
   return date.toLocaleDateString('en-GB', {
@@ -19,28 +143,86 @@ function formatAccessDateUs(date: Date): string {
   });
 }
 
+function formatAccessDateIso(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+function extractYear(text: string | undefined): string | null {
+  if (!text) return null;
+  const match = text.match(/\b(1[6-9]\d{2}|20\d{2})\b/);
+  return match ? match[1] : null;
+}
+
+function escapeWikiParam(value: string): string {
+  return value
+    .replace(/\r?\n+/g, ' ')
+    .replace(/\|/g, '{{!}}')
+    .trim();
+}
+
+function escapeBibtex(value: string): string {
+  return value
+    .replace(/\r?\n+/g, ' ')
+    .replace(/\\/g, '\\textbackslash{}')
+    .replace(/([{}%&#_$])/g, '\\$1')
+    .replace(/\^/g, '\\textasciicircum{}')
+    .replace(/~/g, '\\textasciitilde{}')
+    .trim();
+}
+
 /**
- * Formats a SourceRecord into BHO, Chicago, or MLA academic citation style.
+ * Formats a SourceRecord into BHO, Chicago, MLA, Harvard, Wikipedia, BibTeX, or RIS style.
  */
 export function formatSourceCitation(
   source: SourceRecord,
   style: CitationStyle = 'bho',
   accessDate: Date = new Date()
 ): string {
+  const effectiveUrl = source.url?.trim() || buildSourceArchivePermalink(source);
   const refPart = source.archiveRef ? ` [${source.archiveRef}]` : '';
-  const urlPart = source.url ? ` ${source.url}` : '';
+  const urlPart = effectiveUrl ? ` ${effectiveUrl}` : '';
   const ukDate = formatAccessDateUk(accessDate);
   const usDate = formatAccessDateUs(accessDate);
+  const isoDate = formatAccessDateIso(accessDate);
+  const year = extractYear(source.archiveRef) ?? extractYear(source.label);
+
+  if (style === 'bibtex') {
+    return buildSourcesBibtex([{ ...source, url: effectiveUrl }]).trim();
+  }
+
+  if (style === 'ris') {
+    return buildSourcesRis([{ ...source, url: effectiveUrl }]).trim();
+  }
+
+  if (style === 'harvard') {
+    const yearPart = year ? `(${year})` : '(n.d.)';
+    const refSegment = source.archiveRef ? ` [${source.archiveRef}].` : '.';
+    return `${source.repository} ${yearPart} '${source.label}'${refSegment} Available at: ${effectiveUrl} (Accessed: ${ukDate}).`;
+  }
+
+  if (style === 'wikipedia') {
+    const parts = [
+      '{{cite web',
+      `title=${escapeWikiParam(source.label)}`,
+      `url=${escapeWikiParam(effectiveUrl)}`,
+      `publisher=${escapeWikiParam(source.repository)}`,
+      `website=${escapeWikiParam(ARCHIVE_SITE_TITLE)}`,
+    ];
+    if (year) parts.push(`date=${year}`);
+    if (source.archiveRef) parts.push(`id=${escapeWikiParam(source.archiveRef)}`);
+    parts.push(`access-date=${isoDate}`);
+    return `${parts.join(' | ')}}}`;
+  }
 
   if (style === 'chicago') {
     const refSegment = source.archiveRef ? `, ${source.archiveRef}` : '';
-    const urlSegment = source.url ? ` ${source.url}.` : '';
+    const urlSegment = effectiveUrl ? ` ${effectiveUrl}.` : '';
     return `${source.repository}. "${source.label}."${refSegment} Accessed ${usDate}.${urlSegment}`.trim();
   }
 
   if (style === 'mla') {
     const refSegment = source.archiveRef ? `, ${source.archiveRef}` : '';
-    const urlSegment = source.url ? `, ${source.url}` : '';
+    const urlSegment = effectiveUrl ? `, ${effectiveUrl}` : '';
     return `"${source.label}." ${source.repository}${refSegment}${urlSegment}. Accessed ${ukDate}.`;
   }
 
@@ -49,7 +231,7 @@ export function formatSourceCitation(
 }
 
 /**
- * Formats a GalleryItem into BHO, Chicago, or MLA academic citation style.
+ * Formats a GalleryItem into BHO, Chicago, MLA, Harvard, Wikipedia, BibTeX, or RIS style.
  */
 export function formatGalleryCitation(
   item: GalleryItem,
@@ -58,9 +240,42 @@ export function formatGalleryCitation(
 ): string {
   const ukDate = formatAccessDateUk(accessDate);
   const usDate = formatAccessDateUs(accessDate);
+  const isoDate = formatAccessDateIso(accessDate);
   const creator = item.creator?.trim();
   const ref = item.archiveRef?.trim();
-  const url = item.sourceUrl?.trim();
+  const effectiveUrl = item.sourceUrl?.trim() || buildGalleryArchivePermalink(item);
+  const year = extractYear(item.date);
+
+  if (style === 'bibtex') {
+    return buildGalleryBibtex([{ ...item, sourceUrl: effectiveUrl }]).trim();
+  }
+
+  if (style === 'ris') {
+    return buildGalleryRis([{ ...item, sourceUrl: effectiveUrl }]).trim();
+  }
+
+  if (style === 'harvard') {
+    const author = creator || item.source;
+    const datePart = item.date?.trim() ? `(${item.date.trim()})` : '(n.d.)';
+    const refPart = ref ? ` [${ref}]` : '';
+    return `${author} ${datePart} '${item.caption}', ${item.source}${refPart}. Available at: ${effectiveUrl} (Accessed: ${ukDate}).`;
+  }
+
+  if (style === 'wikipedia') {
+    const parts = [
+      '{{cite web',
+      `title=${escapeWikiParam(item.caption)}`,
+      `url=${escapeWikiParam(effectiveUrl)}`,
+    ];
+    if (creator) parts.push(`author=${escapeWikiParam(creator)}`);
+    if (item.date?.trim()) parts.push(`date=${escapeWikiParam(item.date)}`);
+    else if (year) parts.push(`date=${year}`);
+    parts.push(`publisher=${escapeWikiParam(item.source)}`);
+    parts.push(`website=${escapeWikiParam(ARCHIVE_SITE_TITLE)}`);
+    if (ref) parts.push(`id=${escapeWikiParam(ref)}`);
+    parts.push(`access-date=${isoDate}`);
+    return `${parts.join(' | ')}}}`;
+  }
 
   if (style === 'chicago') {
     const parts: string[] = [];
@@ -70,7 +285,7 @@ export function formatGalleryCitation(
     parts.push(`${item.source}${ref ? `, ${ref}` : ''}.`);
     parts.push(`${item.license}.`);
     parts.push(`Accessed ${usDate}.`);
-    if (url) parts.push(`${url}.`);
+    if (effectiveUrl) parts.push(`${effectiveUrl}.`);
     return parts.join(' ');
   }
 
@@ -78,7 +293,9 @@ export function formatGalleryCitation(
     const parts: string[] = [];
     if (creator) parts.push(`${creator}.`);
     parts.push(`"${item.caption}."`);
-    parts.push(`${item.source}, ${item.date}${ref ? `, ${ref}` : ''}${url ? `, ${url}` : ''}.`);
+    parts.push(
+      `${item.source}, ${item.date}${ref ? `, ${ref}` : ''}${effectiveUrl ? `, ${effectiveUrl}` : ''}.`
+    );
     parts.push(`Accessed ${ukDate}.`);
     return parts.join(' ');
   }
@@ -86,8 +303,85 @@ export function formatGalleryCitation(
   // BHO style
   const creatorPart = creator ? `${creator}, ` : '';
   const refPart = ref ? ` [${ref}]` : '';
-  const urlPart = url ? `, ${url}` : '';
+  const urlPart = effectiveUrl ? `, ${effectiveUrl}` : '';
   return `${creatorPart}'${item.caption}' (${item.date}), ${item.source}${refPart}, ${item.license}${urlPart} [accessed ${ukDate}].`;
+}
+
+/**
+ * Formats a Then & Now ComparisonPair into any supported CitationStyle.
+ */
+export function formatComparisonCitation(
+  pair: ComparisonPair,
+  style: CitationStyle = 'bho',
+  accessDate: Date = new Date()
+): string {
+  const ukDate = formatAccessDateUk(accessDate);
+  const usDate = formatAccessDateUs(accessDate);
+  const isoDate = formatAccessDateIso(accessDate);
+  const permalink = buildComparisonArchivePermalink(pair);
+  const spanLabel = `${pair.beforeLabel} vs ${pair.afterLabel}`;
+  const year = extractYear(pair.beforeLabel) ?? extractYear(pair.afterLabel);
+
+  if (style === 'bibtex') {
+    const citeKey = `cmp_${pair.id
+      .replace(/[^a-zA-Z0-9]+/g, '_')
+      .replace(/^_+|_+$/g, '')
+      .toLowerCase()}`;
+    const lines = [
+      `@misc{${citeKey || 'cmp_record'},`,
+      `  title = {${escapeBibtex(`${pair.title} (${spanLabel})`)}},`,
+      `  author = {${escapeBibtex(ARCHIVE_SITE_TITLE)}},`,
+      ...(year ? [`  year = {${year}},`] : []),
+      `  howpublished = {${escapeBibtex(pair.location)}},`,
+      `  url = {${permalink}},`,
+      `  note = {${escapeBibtex(pair.notes)}}`,
+      '}',
+    ];
+    return lines.join('\n');
+  }
+
+  if (style === 'ris') {
+    const lines = [
+      'TY  - COMP',
+      `ID  - ${pair.id}`,
+      `TI  - ${pair.title} (${spanLabel})`,
+      `PB  - ${ARCHIVE_SITE_TITLE}`,
+      ...(year ? [`PY  - ${year}`] : []),
+      `CY  - ${pair.location}`,
+      `UR  - ${permalink}`,
+      `N1  - ${pair.notes.replace(/[\r\n]+/g, ' ').trim()}`,
+      'ER  -',
+    ];
+    return lines.join('\r\n');
+  }
+
+  if (style === 'harvard') {
+    const yearPart = year ? `(${year})` : '(n.d.)';
+    return `${ARCHIVE_SITE_TITLE} ${yearPart} '${pair.title} (${spanLabel})', ${pair.location}. Available at: ${permalink} (Accessed: ${ukDate}).`;
+  }
+
+  if (style === 'wikipedia') {
+    const parts = [
+      '{{cite web',
+      `title=${escapeWikiParam(`${pair.title} (${spanLabel})`)}`,
+      `url=${escapeWikiParam(permalink)}`,
+      `website=${escapeWikiParam(ARCHIVE_SITE_TITLE)}`,
+      `location=${escapeWikiParam(pair.location)}`,
+      `access-date=${isoDate}`,
+    ];
+    return `${parts.join(' | ')}}}`;
+  }
+
+  if (style === 'chicago') {
+    return `${ARCHIVE_SITE_TITLE}. "${pair.title} (${spanLabel})." ${pair.location}. Accessed ${usDate}. ${permalink}.`;
+  }
+
+  if (style === 'mla') {
+    return `"${pair.title} (${spanLabel})." ${ARCHIVE_SITE_TITLE}, ${pair.location}, ${permalink}. Accessed ${ukDate}.`;
+  }
+
+  // BHO style
+  return `'${pair.title}' (${spanLabel}), ${pair.location}, ${ARCHIVE_SITE_TITLE}, ${permalink} [accessed ${ukDate}].`;
 }
 
 /**

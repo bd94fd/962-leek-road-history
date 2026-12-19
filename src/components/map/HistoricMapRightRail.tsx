@@ -1,5 +1,6 @@
 import {
   AlertTriangle,
+  Bookmark,
   BookOpen,
   Check,
   ChevronDown,
@@ -15,6 +16,7 @@ import {
   Navigation,
   Pickaxe,
   Printer,
+  RotateCw,
   Stamp,
   WifiOff,
 } from 'lucide-react';
@@ -49,6 +51,7 @@ import type { GalleryItem } from '../../data/types';
 import { WALKTHROUGH_SUMMARIES, type WalkthroughId } from '../../data/walkthroughsIndex';
 import type { OfflineWalkthroughId } from '../../utils/offlineTrails';
 import { DISCLOSURE_REVEAL_CLASS } from '../../utils/overlayPrimitives';
+import { toggleSavedLandmark, useIsSavedItem } from '../../utils/savedCollection';
 import {
   buildMultiStopWalkingDirectionsUrl,
   buildWalkingDirectionsUrl,
@@ -84,6 +87,7 @@ export interface HistoricMapRightRailProps {
   isOnline: boolean;
   savingTrailId: OfflineWalkthroughId | null;
   isTrailSaved: (id: OfflineWalkthroughId) => boolean;
+  hasTrailUpdate?: (id: OfflineWalkthroughId) => boolean;
   saveTrail: (id: OfflineWalkthroughId) => Promise<unknown>;
   isSpotted: (id: string) => boolean;
   toggleSpotted: (id: string) => void;
@@ -149,6 +153,7 @@ export function HistoricMapRightRail({
   isOnline,
   savingTrailId,
   isTrailSaved,
+  hasTrailUpdate,
   saveTrail,
   isSpotted,
   toggleSpotted,
@@ -195,6 +200,7 @@ export function HistoricMapRightRail({
   galleryDataMod,
   secondaryGalleryItems,
 }: HistoricMapRightRailProps) {
+  const isLandmarkSaved = useIsSavedItem('landmark', selectedLandmark.id);
   const linkedBoreholes = useMemo(
     () => BGS_BOREHOLES.filter((bh) => bh.landmarkId === selectedLandmark.id),
     [selectedLandmark.id]
@@ -322,6 +328,7 @@ export function HistoricMapRightRail({
                 {(() => {
                   const tourOfflineId = activeTour.id as OfflineWalkthroughId;
                   const saved = isTrailSaved(tourOfflineId);
+                  const needsUpdate = saved && Boolean(hasTrailUpdate?.(tourOfflineId));
                   const isSaving = savingTrailId === tourOfflineId;
                   return (
                     <button
@@ -331,18 +338,30 @@ export function HistoricMapRightRail({
                       aria-busy={isSaving || undefined}
                       onClick={() => void saveTrail(tourOfflineId)}
                       className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
-                        saved
-                          ? 'bg-[#EEF4F0] text-[#2B593F] border-[#3E5C45]/40 hover:bg-white'
-                          : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                        needsUpdate
+                          ? 'bg-[#FDF3E7] text-potteries-brick border-potteries-brick/45 hover:bg-white'
+                          : saved
+                            ? 'bg-[#EEF4F0] text-[#2B593F] border-[#3E5C45]/40 hover:bg-white'
+                            : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
                       }`}
                     >
-                      {saved ? (
+                      {needsUpdate ? (
+                        <RotateCw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      ) : saved ? (
                         <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       ) : (
                         <WifiOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       )}
                       <span>
-                        {isSaving ? 'Saving…' : saved ? 'Saved offline' : 'Save for offline'}
+                        {isSaving
+                          ? needsUpdate
+                            ? 'Updating…'
+                            : 'Saving…'
+                          : needsUpdate
+                            ? 'Update offline'
+                            : saved
+                              ? 'Saved offline'
+                              : 'Save for offline'}
                       </span>
                       <span className="sr-only">— {activeTour.title}</span>
                     </button>
@@ -595,39 +614,64 @@ export function HistoricMapRightRail({
                 >
                   {selectedLandmark.title}
                 </h3>
-                <button
-                  type="button"
-                  onClick={() => void handleCopyMapLink(selectedLandmark.id)}
-                  title="Copy link to landmark"
-                  className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-md border text-xs font-mono-ref cursor-pointer transition-colors ${
-                    copiedInspectorLink
-                      ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                      : copyInspectorLinkFailed
+                <div className="shrink-0 flex items-center gap-1">
+                  <button
+                    type="button"
+                    data-testid="landmark-save-toggle"
+                    aria-pressed={isLandmarkSaved}
+                    onClick={() => toggleSavedLandmark(selectedLandmark.id)}
+                    title={
+                      isLandmarkSaved
+                        ? `Remove ${selectedLandmark.title} from saved collection`
+                        : `Save ${selectedLandmark.title} to research pack`
+                    }
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-md border text-xs font-semibold cursor-pointer transition-colors ${
+                      isLandmarkSaved
                         ? 'bg-potteries-brick text-white border-potteries-brick'
-                        : 'bg-paper-bg text-blue-brick border-control-border hover:bg-white'
-                  }`}
-                >
-                  {copiedInspectorLink ? (
-                    <>
-                      <Check className="w-3 h-3" aria-hidden="true" />
-                      <span>Copied</span>
-                      <span className="sr-only"> link to {selectedLandmark.title}</span>
-                    </>
-                  ) : copyInspectorLinkFailed ? (
-                    <>
-                      <AlertTriangle className="w-3 h-3" aria-hidden="true" />
-                      <span>Copy failed</span>
-                      <span className="sr-only"> for {selectedLandmark.title} link</span>
-                    </>
-                  ) : (
-                    <>
-                      <LinkHorizontal className="w-3 h-3" aria-hidden="true" />
-                      <span className="sr-only">Copy shareable </span>
-                      <span>Link</span>
-                      <span className="sr-only"> to {selectedLandmark.title}</span>
-                    </>
-                  )}
-                </button>
+                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-white'
+                    }`}
+                  >
+                    <Bookmark
+                      className={`w-3 h-3 ${isLandmarkSaved ? 'fill-current' : ''}`}
+                      aria-hidden="true"
+                    />
+                    <span>{isLandmarkSaved ? 'Saved' : 'Save'}</span>
+                    <span className="sr-only"> {selectedLandmark.title}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyMapLink(selectedLandmark.id)}
+                    title="Copy link to landmark"
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-md border text-xs font-mono-ref cursor-pointer transition-colors ${
+                      copiedInspectorLink
+                        ? 'bg-[#2B593F] text-white border-[#2B593F]'
+                        : copyInspectorLinkFailed
+                          ? 'bg-potteries-brick text-white border-potteries-brick'
+                          : 'bg-paper-bg text-blue-brick border-control-border hover:bg-white'
+                    }`}
+                  >
+                    {copiedInspectorLink ? (
+                      <>
+                        <Check className="w-3 h-3" aria-hidden="true" />
+                        <span>Copied</span>
+                        <span className="sr-only"> link to {selectedLandmark.title}</span>
+                      </>
+                    ) : copyInspectorLinkFailed ? (
+                      <>
+                        <AlertTriangle className="w-3 h-3" aria-hidden="true" />
+                        <span>Copy failed</span>
+                        <span className="sr-only"> for {selectedLandmark.title} link</span>
+                      </>
+                    ) : (
+                      <>
+                        <LinkHorizontal className="w-3 h-3" aria-hidden="true" />
+                        <span className="sr-only">Copy shareable </span>
+                        <span>Link</span>
+                        <span className="sr-only"> to {selectedLandmark.title}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
 

@@ -186,3 +186,50 @@ export async function runPrintTrail(opts: {
     }
   }
 }
+
+export async function runPrintMap(opts: {
+  loadMapPrintSummary: () => Promise<unknown>;
+  isMounted: () => boolean;
+  applyMapSnapshot: () => void;
+  clearMapSnapshot: () => void;
+  setIsPrinting: (val: boolean) => void;
+  setPrintError: (err: { message: string; retry: () => void } | null) => void;
+  onRetry: () => void;
+}): Promise<void> {
+  try {
+    await opts.loadMapPrintSummary();
+    if (!opts.isMounted()) return;
+    opts.applyMapSnapshot();
+    opts.setIsPrinting(true);
+    const ready = await waitForPrintSectionsReady(opts.isMounted, 1);
+    if (!opts.isMounted()) return;
+    if (!ready) {
+      opts.clearMapSnapshot();
+      opts.setIsPrinting(false);
+      opts.setPrintError({
+        message: 'Unable to render the printable map view. Please try again.',
+        retry: opts.onRetry,
+      });
+      return;
+    }
+    try {
+      window.print();
+    } catch {
+      opts.clearMapSnapshot();
+      opts.setIsPrinting(false);
+      opts.setPrintError({
+        message: 'Your browser could not open the print dialog for this map view.',
+        retry: opts.onRetry,
+      });
+    }
+  } catch {
+    if (opts.isMounted()) {
+      opts.clearMapSnapshot();
+      opts.setIsPrinting(false);
+      opts.setPrintError({
+        message: 'Unable to prepare the printable map view. Please try again.',
+        retry: opts.onRetry,
+      });
+    }
+  }
+}

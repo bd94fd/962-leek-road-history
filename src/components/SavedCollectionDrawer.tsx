@@ -1,8 +1,12 @@
 import {
+  ArrowDown,
+  ArrowUp,
   BookBookmark,
   Bookmark,
+  BookOpen,
   Check,
   Copy,
+  Files,
   Image as ImageIcon,
   LinkHorizontal,
   MapPin,
@@ -18,15 +22,21 @@ import {
   X,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { LandmarkIndexEntry } from '../data/landmarkIndex';
+import type { LocalStorySummary } from '../data/localStoriesIndex';
 import type { SourceRecord } from '../data/sources';
 import type { ComparisonPair, GalleryItem } from '../data/types';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import {
+  CITATION_STYLES,
   type CitationStyle,
   copyTextToClipboard,
+  formatComparisonCitation,
   formatGalleryCitation,
   formatSourceCitation,
+  useCitationStyle,
 } from '../utils/citationFormat';
+import { collectPackMappedLandmarkIds, resolveSavedComparisons } from '../utils/comparisonResolver';
 import { buildCollectionExport, type ExportFormat } from '../utils/dataExport';
 import { buildHashState } from '../utils/hashState';
 import {
@@ -36,23 +46,25 @@ import {
   getSavedItemKey,
   MAX_COLLECTION_DESCRIPTION_LENGTH,
   MAX_COLLECTION_TITLE_LENGTH,
-  MAX_SAVED_ITEM_NOTE_LENGTH,
-  MAX_SAVED_ITEM_TAGS,
-  MAX_SAVED_TAG_LENGTH,
+  MAX_SAVED_PACKS,
   MAX_SHARED_COLLECTION_ITEMS,
   parseCollectionImportJson,
   parseCustomComparisonId,
   type SavedCollectionState,
   type SavedItemKind,
+  type SavedResearchPack,
   useSavedCollection,
 } from '../utils/savedCollection';
 import ArchivalThumbnail from './ArchivalThumbnail';
 import { ExportMenu } from './ExportMenu';
+import { SavedItemAnnotations } from './SavedItemAnnotations';
 
 let cachedGalleryByFile: ReadonlyMap<string, GalleryItem> | null = null;
 let cachedComparisonById: ReadonlyMap<string, ComparisonPair> | null = null;
 let cachedSourcesById: Readonly<Record<string, SourceRecord>> | null = null;
 let cachedLandmarksByGalleryFile: ReadonlyMap<string, readonly string[]> | null = null;
+let cachedStoryById: ReadonlyMap<string, LocalStorySummary> | null = null;
+let cachedLandmarkById: ReadonlyMap<string, LandmarkIndexEntry> | null = null;
 
 async function loadLandmarksByGalleryFile(): Promise<ReadonlyMap<string, readonly string[]>> {
   if (cachedLandmarksByGalleryFile) return cachedLandmarksByGalleryFile;
@@ -83,11 +95,24 @@ async function loadSourcesRecord(): Promise<Readonly<Record<string, SourceRecord
   return SOURCES;
 }
 
-const CITATION_STYLES: readonly { id: CitationStyle; label: string }[] = [
-  { id: 'bho', label: 'British History Online' },
-  { id: 'chicago', label: 'Chicago' },
-  { id: 'mla', label: 'MLA' },
-];
+async function loadStoryById(): Promise<ReadonlyMap<string, LocalStorySummary>> {
+  if (cachedStoryById) return cachedStoryById;
+  const { LOCAL_STORY_SUMMARIES } = await import('../data/localStoriesIndex');
+  const map = new Map<string, LocalStorySummary>(
+    LOCAL_STORY_SUMMARIES.map((story) => [story.id, story])
+  );
+  cachedStoryById = map;
+  return map;
+}
+
+async function loadLandmarkById(): Promise<ReadonlyMap<string, LandmarkIndexEntry>> {
+  if (cachedLandmarkById) return cachedLandmarkById;
+  const { LANDMARK_INDEX_BY_ID } = await import('../data/landmarkIndex');
+  cachedLandmarkById = LANDMARK_INDEX_BY_ID;
+  return LANDMARK_INDEX_BY_ID;
+}
+
+const PACK_EXPORT_FORMATS: readonly ExportFormat[] = ['bib', 'ris', 'csl', 'md', 'csv', 'json'];
 
 export interface SavedCollectionDrawerProps {
   open: boolean;
@@ -98,139 +123,10 @@ export interface SavedCollectionDrawerProps {
   onJumpToPlate: (item: GalleryItem, contextItems?: GalleryItem[]) => void;
   onJumpToComparison: (pairId: string) => void;
   onJumpToSource: (sourceId: string) => void;
+  onJumpToStory?: (storyId: string) => void;
+  onJumpToLandmark?: (landmarkId: string) => void;
   onPlotPackOnMap?: (landmarkIds: readonly string[], packTitle: string) => void;
   onPrintResearchBrief?: (collection: SavedCollectionState, citationStyle: CitationStyle) => void;
-}
-
-interface SavedItemAnnotationsProps {
-  kind: SavedItemKind;
-  id: string;
-  itemLabel: string;
-  note: string;
-  tags: readonly string[];
-  readOnly: boolean;
-  onSaveNote: (note: string) => void;
-  onSaveTags: (tags: readonly string[]) => void;
-}
-
-function SavedItemAnnotations({
-  kind,
-  id,
-  itemLabel,
-  note,
-  tags,
-  readOnly,
-  onSaveNote,
-  onSaveTags,
-}: SavedItemAnnotationsProps) {
-  const [draftNote, setDraftNote] = useState(note);
-  const [draftTag, setDraftTag] = useState('');
-
-  useEffect(() => {
-    setDraftNote(note);
-  }, [note]);
-
-  const handleAddTag = () => {
-    const clean = draftTag.replace(/\s+/g, ' ').trim().slice(0, MAX_SAVED_TAG_LENGTH);
-    if (!clean) return;
-    if (tags.length >= MAX_SAVED_ITEM_TAGS) return;
-    if (tags.some((t) => t.toLowerCase() === clean.toLowerCase())) {
-      setDraftTag('');
-      return;
-    }
-    onSaveTags([...tags, clean]);
-    setDraftTag('');
-  };
-
-  const handleRemoveTag = (tagToRemove: string) => {
-    onSaveTags(tags.filter((t) => t !== tagToRemove));
-  };
-
-  if (readOnly && !note && tags.length === 0) return null;
-
-  return (
-    <div
-      data-testid={`saved-item-annotations-${kind}-${id}`}
-      className="mt-2 pt-2 border-t border-border-hairline/70 space-y-1.5"
-    >
-      {/* Tags list + add input */}
-      <div className="flex flex-wrap items-center gap-1">
-        {tags.map((tag) => (
-          <span
-            key={tag}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-muted border border-control-border text-xs font-medium text-ink-primary"
-          >
-            <span>{tag}</span>
-            {!readOnly && (
-              <button
-                type="button"
-                onClick={() => handleRemoveTag(tag)}
-                aria-label={`Remove tag ${tag} from ${itemLabel}`}
-                className="inline-flex items-center justify-center rounded-full text-ink-secondary hover:text-potteries-brick cursor-pointer"
-              >
-                <X className="w-3 h-3" aria-hidden="true" />
-              </button>
-            )}
-          </span>
-        ))}
-        {!readOnly && tags.length < MAX_SAVED_ITEM_TAGS && (
-          <div className="inline-flex items-center gap-1">
-            <input
-              type="text"
-              value={draftTag}
-              onChange={(event) => setDraftTag(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter') {
-                  event.preventDefault();
-                  handleAddTag();
-                }
-              }}
-              maxLength={MAX_SAVED_TAG_LENGTH}
-              placeholder="Add tag…"
-              aria-label={`Add tag for ${itemLabel}`}
-              className="w-24 px-2 py-0.5 rounded-md border border-control-border bg-white text-xs text-ink-primary placeholder:text-ink-secondary/70 focus:outline-hidden focus:border-blue-brick"
-            />
-            <button
-              type="button"
-              onClick={handleAddTag}
-              disabled={!draftTag.trim()}
-              aria-label={`Save tag for ${itemLabel}`}
-              className="inline-flex items-center justify-center w-6 h-6 rounded-md border border-control-border bg-white text-ink-secondary hover:text-blue-brick hover:bg-surface-muted disabled:opacity-40 cursor-pointer disabled:cursor-default transition-colors"
-            >
-              <Plus className="w-3 h-3" aria-hidden="true" />
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* Inline note */}
-      {readOnly ? (
-        note ? (
-          <p className="text-xs text-ink-secondary italic leading-relaxed">{note}</p>
-        ) : null
-      ) : (
-        <input
-          type="text"
-          value={draftNote}
-          onChange={(event) => setDraftNote(event.target.value)}
-          onBlur={() => {
-            if (draftNote.trim() !== note) {
-              onSaveNote(draftNote);
-            }
-          }}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter') {
-              event.currentTarget.blur();
-            }
-          }}
-          maxLength={MAX_SAVED_ITEM_NOTE_LENGTH}
-          placeholder="Add research note…"
-          aria-label={`Research note for ${itemLabel}`}
-          className="w-full px-2 py-1 rounded-md border border-border-hairline bg-white text-xs text-ink-primary placeholder:text-ink-secondary/70 focus:outline-hidden focus:border-blue-brick"
-        />
-      )}
-    </div>
-  );
 }
 
 export default function SavedCollectionDrawer({
@@ -242,21 +138,31 @@ export default function SavedCollectionDrawer({
   onJumpToPlate,
   onJumpToComparison,
   onJumpToSource,
+  onJumpToStory,
+  onJumpToLandmark,
   onPlotPackOnMap,
   onPrintResearchBrief,
 }: SavedCollectionDrawerProps) {
   const {
     collection: localCollection,
+    packs,
+    activePackId,
     removeItem,
+    moveItem,
     clearAll,
     mergeCollection,
     replaceCollection,
     setMeta,
     setItemNote,
     setItemTags,
+    createPack,
+    switchPack,
+    duplicatePack,
+    deletePack,
+    restorePack,
   } = useSavedCollection();
 
-  const [citationStyle, setCitationStyle] = useState<CitationStyle>('bho');
+  const [citationStyle, setCitationStyle] = useCitationStyle();
   const [activeTagFilter, setActiveTagFilter] = useState<string | null>(null);
   const [draftTitle, setDraftTitle] = useState(localCollection.title ?? '');
   const [draftDescription, setDraftDescription] = useState(localCollection.description ?? '');
@@ -264,11 +170,14 @@ export default function SavedCollectionDrawer({
   const [copyLinkFailed, setCopyLinkFailed] = useState(false);
   const [copiedCitations, setCopiedCitations] = useState(false);
   const [copyCitationsFailed, setCopyCitationsFailed] = useState(false);
-  const [pendingAction, setPendingAction] = useState<'clear' | 'replace' | null>(null);
-  const [undoState, setUndoState] = useState<{
-    previous: SavedCollectionState;
-    message: string;
-  } | null>(null);
+  const [pendingAction, setPendingAction] = useState<'clear' | 'replace' | 'delete-pack' | null>(
+    null
+  );
+  const [undoState, setUndoState] = useState<
+    | { kind: 'collection'; previous: SavedCollectionState; message: string }
+    | { kind: 'pack'; pack: SavedResearchPack; message: string }
+    | null
+  >(null);
   const [liveNotice, setLiveNotice] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
   const [pendingImport, setPendingImport] = useState<CollectionImportResult | null>(null);
@@ -288,11 +197,15 @@ export default function SavedCollectionDrawer({
     };
   }, []);
 
-  const scheduleUndoBanner = (previous: SavedCollectionState, message: string) => {
+  const scheduleUndoBanner = (
+    nextUndo:
+      | { kind: 'collection'; previous: SavedCollectionState; message: string }
+      | { kind: 'pack'; pack: SavedResearchPack; message: string }
+  ) => {
     if (undoTimerRef.current !== null) {
       window.clearTimeout(undoTimerRef.current);
     }
-    setUndoState({ previous, message });
+    setUndoState(nextUndo);
     undoTimerRef.current = window.setTimeout(() => {
       setUndoState(null);
       undoTimerRef.current = null;
@@ -327,6 +240,12 @@ export default function SavedCollectionDrawer({
   const [sourcesById, setSourcesById] = useState<Readonly<Record<string, SourceRecord>> | null>(
     () => cachedSourcesById
   );
+  const [storyById, setStoryById] = useState<ReadonlyMap<string, LocalStorySummary> | null>(
+    () => cachedStoryById
+  );
+  const [landmarkById, setLandmarkById] = useState<ReadonlyMap<string, LandmarkIndexEntry> | null>(
+    () => cachedLandmarkById
+  );
   type DatasetLoadStatus = 'idle' | 'loading' | 'loaded' | 'error';
   const [galleryStatus, setGalleryStatus] = useState<DatasetLoadStatus>(() =>
     cachedGalleryByFile ? 'loaded' : 'idle'
@@ -337,15 +256,29 @@ export default function SavedCollectionDrawer({
   const [sourcesStatus, setSourcesStatus] = useState<DatasetLoadStatus>(() =>
     cachedSourcesById ? 'loaded' : 'idle'
   );
+  const [storiesStatus, setStoriesStatus] = useState<DatasetLoadStatus>(() =>
+    cachedStoryById ? 'loaded' : 'idle'
+  );
+  const [landmarksStatus, setLandmarksStatus] = useState<DatasetLoadStatus>(() =>
+    cachedLandmarkById ? 'loaded' : 'idle'
+  );
   const [datasetRetryTick, setDatasetRetryTick] = useState(0);
   const mountedRef = useRef(true);
-  const inFlightRef = useRef({ gallery: false, comparisons: false, sources: false });
+  const inFlightRef = useRef({
+    gallery: false,
+    comparisons: false,
+    sources: false,
+    stories: false,
+    landmarks: false,
+  });
   const statusRef = useRef({
     gallery: cachedGalleryByFile ? ('loaded' as DatasetLoadStatus) : ('idle' as DatasetLoadStatus),
     comparisons: cachedComparisonById
       ? ('loaded' as DatasetLoadStatus)
       : ('idle' as DatasetLoadStatus),
     sources: cachedSourcesById ? ('loaded' as DatasetLoadStatus) : ('idle' as DatasetLoadStatus),
+    stories: cachedStoryById ? ('loaded' as DatasetLoadStatus) : ('idle' as DatasetLoadStatus),
+    landmarks: cachedLandmarkById ? ('loaded' as DatasetLoadStatus) : ('idle' as DatasetLoadStatus),
   });
 
   useEffect(() => {
@@ -380,18 +313,31 @@ export default function SavedCollectionDrawer({
   const needsSources =
     open &&
     ((rawSharedDecoded?.collection.sources.length ?? 0) > 0 || localCollection.sources.length > 0);
+  const needsStories =
+    open &&
+    ((rawSharedDecoded?.collection.stories?.length ?? 0) > 0 ||
+      (localCollection.stories?.length ?? 0) > 0);
+  const needsLandmarks =
+    open &&
+    ((rawSharedDecoded?.collection.landmarks?.length ?? 0) > 0 ||
+      (localCollection.landmarks?.length ?? 0) > 0);
 
   const isLoadingRequiredData =
     (needsPlates && (galleryStatus === 'idle' || galleryStatus === 'loading')) ||
     (needsComparisons && (comparisonStatus === 'idle' || comparisonStatus === 'loading')) ||
-    (needsSources && (sourcesStatus === 'idle' || sourcesStatus === 'loading'));
+    (needsSources && (sourcesStatus === 'idle' || sourcesStatus === 'loading')) ||
+    (needsStories && (storiesStatus === 'idle' || storiesStatus === 'loading')) ||
+    (needsLandmarks && (landmarksStatus === 'idle' || landmarksStatus === 'loading'));
 
   const expectedCollection =
     sharedColParam && rawSharedDecoded ? rawSharedDecoded.collection : localCollection;
 
   const failedDatasets = useMemo(() => {
-    const failed: { key: 'plates' | 'comparisons' | 'sources'; label: string; count: number }[] =
-      [];
+    const failed: {
+      key: 'plates' | 'comparisons' | 'sources' | 'stories' | 'landmarks';
+      label: string;
+      count: number;
+    }[] = [];
     if (needsPlates && galleryStatus === 'error') {
       failed.push({
         key: 'plates',
@@ -413,17 +359,37 @@ export default function SavedCollectionDrawer({
         count: expectedCollection.sources.length,
       });
     }
+    if (needsStories && storiesStatus === 'error') {
+      failed.push({
+        key: 'stories',
+        label: 'stories',
+        count: expectedCollection.stories?.length ?? 0,
+      });
+    }
+    if (needsLandmarks && landmarksStatus === 'error') {
+      failed.push({
+        key: 'landmarks',
+        label: 'landmarks',
+        count: expectedCollection.landmarks?.length ?? 0,
+      });
+    }
     return failed;
   }, [
     needsPlates,
     needsComparisons,
     needsSources,
+    needsStories,
+    needsLandmarks,
     galleryStatus,
     comparisonStatus,
     sourcesStatus,
+    storiesStatus,
+    landmarksStatus,
     expectedCollection.plates.length,
     expectedCollection.comparisons.length,
     expectedCollection.sources.length,
+    expectedCollection.stories?.length,
+    expectedCollection.landmarks?.length,
   ]);
 
   const hasDatasetErrors = failedDatasets.length > 0;
@@ -442,6 +408,14 @@ export default function SavedCollectionDrawer({
     if (statusRef.current.sources === 'error') {
       statusRef.current.sources = 'idle';
       setSourcesStatus('idle');
+    }
+    if (statusRef.current.stories === 'error') {
+      statusRef.current.stories = 'idle';
+      setStoriesStatus('idle');
+    }
+    if (statusRef.current.landmarks === 'error') {
+      statusRef.current.landmarks = 'idle';
+      setLandmarksStatus('idle');
     }
     setDatasetRetryTick((prev) => prev + 1);
   }, []);
@@ -521,15 +495,75 @@ export default function SavedCollectionDrawer({
           inFlightRef.current.sources = false;
         });
     }
-  }, [open, needsPlates, needsComparisons, needsSources, datasetRetryTick]);
+
+    if (needsStories && statusRef.current.stories === 'idle' && !inFlightRef.current.stories) {
+      inFlightRef.current.stories = true;
+      statusRef.current.stories = 'loading';
+      setStoriesStatus('loading');
+      void loadStoryById()
+        .then((map) => {
+          statusRef.current.stories = 'loaded';
+          if (mountedRef.current) {
+            setStoryById(map);
+            setStoriesStatus('loaded');
+          }
+        })
+        .catch(() => {
+          statusRef.current.stories = 'error';
+          if (mountedRef.current) {
+            setStoriesStatus('error');
+          }
+        })
+        .finally(() => {
+          inFlightRef.current.stories = false;
+        });
+    }
+
+    if (
+      needsLandmarks &&
+      statusRef.current.landmarks === 'idle' &&
+      !inFlightRef.current.landmarks
+    ) {
+      inFlightRef.current.landmarks = true;
+      statusRef.current.landmarks = 'loading';
+      setLandmarksStatus('loading');
+      void loadLandmarkById()
+        .then((map) => {
+          statusRef.current.landmarks = 'loaded';
+          if (mountedRef.current) {
+            setLandmarkById(map);
+            setLandmarksStatus('loaded');
+          }
+        })
+        .catch(() => {
+          statusRef.current.landmarks = 'error';
+          if (mountedRef.current) {
+            setLandmarksStatus('error');
+          }
+        })
+        .finally(() => {
+          inFlightRef.current.landmarks = false;
+        });
+    }
+  }, [
+    open,
+    needsPlates,
+    needsComparisons,
+    needsSources,
+    needsStories,
+    needsLandmarks,
+    datasetRetryTick,
+  ]);
 
   const validationSets = useMemo(
     () => ({
       validPlates: galleryByFile ? new Set<string>(galleryByFile.keys()) : undefined,
       validComparisons: comparisonById ? new Set<string>(comparisonById.keys()) : undefined,
       validSources: sourcesById ? new Set<string>(Object.keys(sourcesById)) : undefined,
+      validStories: storyById ? new Set<string>(storyById.keys()) : undefined,
+      validLandmarks: landmarkById ? new Set<string>(landmarkById.keys()) : undefined,
     }),
-    [galleryByFile, comparisonById, sourcesById]
+    [galleryByFile, comparisonById, sourcesById, storyById, landmarkById]
   );
 
   const decodedShared = useMemo(() => {
@@ -563,43 +597,13 @@ export default function SavedCollectionDrawer({
     [activeCollection.plates, galleryByFile]
   );
 
-  const resolvedComparisons = useMemo(() => {
-    if (!comparisonById) return [];
-    const out: ComparisonPair[] = [];
-    for (const id of activeCollection.comparisons) {
-      const curated = comparisonById.get(id);
-      if (curated) {
-        out.push(curated);
-        continue;
-      }
-      const parsedCustom = parseCustomComparisonId(id);
-      if (parsedCustom && galleryByFile) {
-        const beforeItem = galleryByFile.get(parsedCustom.beforeFile);
-        const afterItem = galleryByFile.get(parsedCustom.afterFile);
-        if (beforeItem && afterItem) {
-          const sourceIds = Array.from(
-            new Set(
-              [beforeItem.sourceId, afterItem.sourceId].filter(
-                (srcId): srcId is NonNullable<typeof srcId> => Boolean(srcId)
-              )
-            )
-          );
-          out.push({
-            id,
-            title: `Custom: ${beforeItem.date} vs ${afterItem.date}`,
-            location: 'Custom Two-Plate Comparison',
-            beforeLabel: beforeItem.date,
-            beforeFile: parsedCustom.beforeFile,
-            afterLabel: afterItem.date,
-            afterFile: parsedCustom.afterFile,
-            notes: `${beforeItem.caption} compared with ${afterItem.caption}.`,
-            sourceIds,
-          });
-        }
-      }
-    }
-    return out;
-  }, [activeCollection.comparisons, comparisonById, galleryByFile]);
+  const resolvedComparisons = useMemo(
+    () =>
+      comparisonById
+        ? resolveSavedComparisons(activeCollection.comparisons, comparisonById, galleryByFile)
+        : [],
+    [activeCollection.comparisons, comparisonById, galleryByFile]
+  );
 
   const resolvedSources = useMemo(
     () =>
@@ -611,8 +615,32 @@ export default function SavedCollectionDrawer({
     [activeCollection.sources, sourcesById]
   );
 
+  const resolvedStories = useMemo(
+    () =>
+      storyById
+        ? (activeCollection.stories ?? [])
+            .map((id) => storyById.get(id))
+            .filter((story): story is LocalStorySummary => Boolean(story))
+        : [],
+    [activeCollection.stories, storyById]
+  );
+
+  const resolvedLandmarks = useMemo(
+    () =>
+      landmarkById
+        ? (activeCollection.landmarks ?? [])
+            .map((id) => landmarkById.get(id))
+            .filter((lm): lm is LandmarkIndexEntry => Boolean(lm))
+        : [],
+    [activeCollection.landmarks, landmarkById]
+  );
+
   const activeTotalCount =
-    resolvedPlates.length + resolvedComparisons.length + resolvedSources.length;
+    resolvedPlates.length +
+    resolvedComparisons.length +
+    resolvedSources.length +
+    resolvedStories.length +
+    resolvedLandmarks.length;
 
   useEffect(() => {
     setDraftTitle(localCollection.title ?? '');
@@ -671,8 +699,22 @@ export default function SavedCollectionDrawer({
     [resolvedSources, matchesTagFilter]
   );
 
+  const filteredStories = useMemo(
+    () => resolvedStories.filter((story) => matchesTagFilter('story', story.id)),
+    [resolvedStories, matchesTagFilter]
+  );
+
+  const filteredLandmarks = useMemo(
+    () => resolvedLandmarks.filter((lm) => matchesTagFilter('landmark', lm.id)),
+    [resolvedLandmarks, matchesTagFilter]
+  );
+
   const filteredTotalCount =
-    filteredPlates.length + filteredComparisons.length + filteredSources.length;
+    filteredPlates.length +
+    filteredComparisons.length +
+    filteredSources.length +
+    filteredStories.length +
+    filteredLandmarks.length;
 
   useEffect(() => {
     if (!open || activeCollection.plates.length === 0 || landmarksByFile) return;
@@ -685,22 +727,25 @@ export default function SavedCollectionDrawer({
       });
   }, [open, activeCollection.plates.length, landmarksByFile]);
 
-  const plottedLandmarkIds = useMemo(() => {
-    const ids = new Set<string>();
-    if (landmarksByFile) {
-      for (const file of activeCollection.plates) {
-        for (const lmId of landmarksByFile.get(file) ?? []) {
-          ids.add(lmId);
-        }
-      }
-    }
-    for (const pair of resolvedComparisons) {
-      if (pair.landmarkId) {
-        ids.add(pair.landmarkId);
-      }
-    }
-    return Array.from(ids);
-  }, [activeCollection.plates, landmarksByFile, resolvedComparisons]);
+  const plottedLandmarkIds = useMemo(
+    () =>
+      collectPackMappedLandmarkIds({
+        plates: resolvedPlates,
+        comparisons: resolvedComparisons,
+        storyLandmarkIds: resolvedStories
+          .map((story) => story.landmarkId)
+          .filter((id): id is string => Boolean(id)),
+        landmarkIds: activeCollection.landmarks,
+        landmarksByGalleryFile: landmarksByFile ?? new Map(),
+      }),
+    [
+      resolvedPlates,
+      activeCollection.landmarks,
+      landmarksByFile,
+      resolvedComparisons,
+      resolvedStories,
+    ]
+  );
 
   const handleImportFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -710,10 +755,12 @@ export default function SavedCollectionDrawer({
     setPendingImport(null);
     try {
       const text = await file.text();
-      const [gMap, cMap, sRec] = await Promise.all([
+      const [gMap, cMap, sRec, stMap, lmMap] = await Promise.all([
         galleryByFile ? Promise.resolve(galleryByFile) : loadGalleryByFile(),
         comparisonById ? Promise.resolve(comparisonById) : loadComparisonById(),
         sourcesById ? Promise.resolve(sourcesById) : loadSourcesRecord(),
+        storyById ? Promise.resolve(storyById) : loadStoryById(),
+        landmarkById ? Promise.resolve(landmarkById) : loadLandmarkById(),
       ]);
       if (mountedRef.current) {
         if (!galleryByFile) {
@@ -731,11 +778,23 @@ export default function SavedCollectionDrawer({
           setSourcesStatus('loaded');
           statusRef.current.sources = 'loaded';
         }
+        if (!storyById) {
+          setStoryById(stMap);
+          setStoriesStatus('loaded');
+          statusRef.current.stories = 'loaded';
+        }
+        if (!landmarkById) {
+          setLandmarkById(lmMap);
+          setLandmarksStatus('loaded');
+          statusRef.current.landmarks = 'loaded';
+        }
       }
       const result = parseCollectionImportJson(text, {
         validPlates: new Set(gMap.keys()),
         validComparisons: new Set(cMap.keys()),
         validSources: new Set(Object.keys(sRec)),
+        validStories: new Set(stMap.keys()),
+        validLandmarks: new Set(lmMap.keys()),
       });
       if (!result.ok) {
         setImportError(result.error ?? 'Could not import this Research Pack file.');
@@ -750,23 +809,28 @@ export default function SavedCollectionDrawer({
     }
   };
 
+  const snapshotLocalCollection = (): SavedCollectionState => ({
+    plates: [...localCollection.plates],
+    comparisons: [...localCollection.comparisons],
+    sources: [...localCollection.sources],
+    ...(localCollection.stories?.length ? { stories: [...localCollection.stories] } : {}),
+    ...(localCollection.landmarks?.length ? { landmarks: [...localCollection.landmarks] } : {}),
+    ...(localCollection.title ? { title: localCollection.title } : {}),
+    ...(localCollection.description ? { description: localCollection.description } : {}),
+    ...(localCollection.notes ? { notes: { ...localCollection.notes } } : {}),
+    ...(localCollection.tags ? { tags: { ...localCollection.tags } } : {}),
+  });
+
   const handleApplyImportedPack = (mode: 'merge' | 'replace') => {
     if (!pendingImport?.ok) return;
     if (mode === 'replace') {
-      const previousSnapshot: SavedCollectionState = {
-        plates: [...localCollection.plates],
-        comparisons: [...localCollection.comparisons],
-        sources: [...localCollection.sources],
-        ...(localCollection.title ? { title: localCollection.title } : {}),
-        ...(localCollection.description ? { description: localCollection.description } : {}),
-        ...(localCollection.notes ? { notes: { ...localCollection.notes } } : {}),
-        ...(localCollection.tags ? { tags: { ...localCollection.tags } } : {}),
-      };
+      const previousSnapshot = snapshotLocalCollection();
       replaceCollection(pendingImport.collection, validationSets);
-      scheduleUndoBanner(
-        previousSnapshot,
-        `Replaced your collection with ${pendingImport.validCount} imported ${pendingImport.validCount === 1 ? 'item' : 'items'}.`
-      );
+      scheduleUndoBanner({
+        kind: 'collection',
+        previous: previousSnapshot,
+        message: `Replaced your collection with ${pendingImport.validCount} imported ${pendingImport.validCount === 1 ? 'item' : 'items'}.`,
+      });
       setLiveNotice(`Replaced your collection with ${pendingImport.validCount} imported items`);
     } else {
       mergeCollection(pendingImport.collection, validationSets);
@@ -828,12 +892,18 @@ export default function SavedCollectionDrawer({
       lines.push(formatGalleryCitation(plate, citationStyle));
     }
     for (const pair of resolvedComparisons) {
-      lines.push(
-        `${pair.title} (${pair.beforeLabel} vs ${pair.afterLabel}), ${pair.location} — 962 Leek Road & Bucknall Local History Archive.`
-      );
+      lines.push(formatComparisonCitation(pair, citationStyle));
     }
     for (const src of resolvedSources) {
       lines.push(formatSourceCitation(src, citationStyle));
+    }
+    for (const story of resolvedStories) {
+      lines.push(`${story.title} (${story.era}), 962 Leek Road & Bucknall Local History Archive.`);
+    }
+    for (const lm of resolvedLandmarks) {
+      lines.push(
+        `${lm.shortTitle} (${lm.lat.toFixed(5)}°N, ${Math.abs(lm.lon).toFixed(5)}°W), 962 Leek Road & Bucknall Local History Archive.`
+      );
     }
     if (lines.length === 0) return;
     const ok = await copyTextToClipboard(lines.join('\n'));
@@ -862,6 +932,16 @@ export default function SavedCollectionDrawer({
         plates: resolvedPlates,
         comparisons: resolvedComparisons,
         sources: resolvedSources,
+        stories: resolvedStories,
+        landmarks: resolvedLandmarks.map((lm) => ({
+          id: lm.id,
+          title: lm.shortTitle,
+          lat: lm.lat,
+          lon: lm.lon,
+          era: '',
+          gridRef: '',
+          summary: '',
+        })),
         title: activeCollection.title,
         description: activeCollection.description,
         notes: activeCollection.notes,
@@ -879,39 +959,61 @@ export default function SavedCollectionDrawer({
 
   const handleReplaceWithShared = () => {
     if (!decodedShared) return;
-    const previousSnapshot: SavedCollectionState = {
-      plates: [...localCollection.plates],
-      comparisons: [...localCollection.comparisons],
-      sources: [...localCollection.sources],
-      ...(localCollection.title ? { title: localCollection.title } : {}),
-      ...(localCollection.description ? { description: localCollection.description } : {}),
-      ...(localCollection.notes ? { notes: { ...localCollection.notes } } : {}),
-      ...(localCollection.tags ? { tags: { ...localCollection.tags } } : {}),
-    };
+    const previousSnapshot = snapshotLocalCollection();
     replaceCollection(decodedShared.collection, validationSets);
     setPendingAction(null);
-    scheduleUndoBanner(
-      previousSnapshot,
-      `Replaced your collection with ${decodedShared.totalValid} shared ${decodedShared.totalValid === 1 ? 'item' : 'items'}.`
-    );
+    scheduleUndoBanner({
+      kind: 'collection',
+      previous: previousSnapshot,
+      message: `Replaced your collection with ${decodedShared.totalValid} shared ${decodedShared.totalValid === 1 ? 'item' : 'items'}.`,
+    });
     setLiveNotice(`Replaced your collection with ${decodedShared.totalValid} shared items`);
     onDismissSharedPreview?.();
   };
 
   const handleConfirmClearAll = () => {
-    const previousSnapshot: SavedCollectionState = {
-      plates: [...localCollection.plates],
-      comparisons: [...localCollection.comparisons],
-      sources: [...localCollection.sources],
-      ...(localCollection.title ? { title: localCollection.title } : {}),
-      ...(localCollection.description ? { description: localCollection.description } : {}),
-      ...(localCollection.notes ? { notes: { ...localCollection.notes } } : {}),
-      ...(localCollection.tags ? { tags: { ...localCollection.tags } } : {}),
-    };
+    const previousSnapshot = snapshotLocalCollection();
     clearAll();
     setPendingAction(null);
-    scheduleUndoBanner(previousSnapshot, 'Cleared your saved collection.');
+    scheduleUndoBanner({
+      kind: 'collection',
+      previous: previousSnapshot,
+      message: 'Cleared your saved collection.',
+    });
     setLiveNotice('Cleared saved collection');
+  };
+
+  const handleCreatePack = () => {
+    const created = createPack();
+    if (!created) {
+      setLiveNotice(`Maximum of ${MAX_SAVED_PACKS} research packs reached`);
+      return;
+    }
+    setPendingAction(null);
+    setActiveTagFilter(null);
+    setLiveNotice(`Created and switched to ${created.collection.title || 'new research pack'}`);
+  };
+
+  const handleDuplicatePack = () => {
+    const duplicated = duplicatePack(activePackId);
+    if (!duplicated) {
+      setLiveNotice(`Maximum of ${MAX_SAVED_PACKS} research packs reached`);
+      return;
+    }
+    setPendingAction(null);
+    setLiveNotice(`Duplicated pack as ${duplicated.collection.title || 'copy'}`);
+  };
+
+  const handleConfirmDeletePack = () => {
+    const deleted = deletePack(activePackId);
+    setPendingAction(null);
+    if (!deleted) return;
+    scheduleUndoBanner({
+      kind: 'pack',
+      pack: deleted,
+      message: `Deleted pack "${deleted.collection.title || 'Saved Collection'}".`,
+    });
+    setLiveNotice(`Deleted pack ${deleted.collection.title || 'Saved Collection'}`);
   };
 
   const handleUndoLastAction = () => {
@@ -920,9 +1022,14 @@ export default function SavedCollectionDrawer({
       window.clearTimeout(undoTimerRef.current);
       undoTimerRef.current = null;
     }
-    replaceCollection(undoState.previous);
+    if (undoState.kind === 'pack') {
+      restorePack(undoState.pack);
+      setLiveNotice(`Restored pack ${undoState.pack.collection.title || 'Saved Collection'}`);
+    } else {
+      replaceCollection(undoState.previous);
+      setLiveNotice('Restored previous saved collection');
+    }
     setUndoState(null);
-    setLiveNotice('Restored previous saved collection');
   };
 
   if (!open || isInvalidSharedCol) return null;
@@ -967,7 +1074,101 @@ export default function SavedCollectionDrawer({
           </button>
         </div>
 
-        {/* 10-second Undo banner after Clear or Replace */}
+        {/* Multi-pack switcher & pack management controls */}
+        {!isPreviewMode && (
+          <div
+            data-testid="collection-pack-switcher"
+            className="shrink-0 px-4 py-2 border-b border-border-hairline bg-paper-bg/60 flex flex-wrap items-center gap-1.5"
+          >
+            <label htmlFor="collection-pack-select" className="sr-only">
+              Active research pack
+            </label>
+            <select
+              id="collection-pack-select"
+              data-testid="collection-pack-select"
+              value={activePackId}
+              onChange={(event) => {
+                switchPack(event.target.value);
+                setPendingAction(null);
+                setActiveTagFilter(null);
+              }}
+              className="flex-1 min-w-[140px] min-h-[36px] px-2.5 py-1 rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-primary focus:outline-hidden focus:border-blue-brick"
+            >
+              {packs.map((pack, index) => {
+                const count =
+                  pack.collection.plates.length +
+                  pack.collection.comparisons.length +
+                  pack.collection.sources.length +
+                  (pack.collection.stories?.length ?? 0) +
+                  (pack.collection.landmarks?.length ?? 0);
+                const label =
+                  pack.collection.title?.trim() ||
+                  (index === 0 ? 'Default Pack' : `Research Pack ${index + 1}`);
+                return (
+                  <option key={pack.id} value={pack.id}>
+                    {label} ({count})
+                  </option>
+                );
+              })}
+            </select>
+            <button
+              type="button"
+              onClick={handleCreatePack}
+              disabled={packs.length >= MAX_SAVED_PACKS}
+              aria-label="Create new research pack"
+              title={
+                packs.length >= MAX_SAVED_PACKS
+                  ? `Maximum ${MAX_SAVED_PACKS} packs reached`
+                  : 'Create new research pack'
+              }
+              className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors"
+            >
+              <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>New</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleDuplicatePack}
+              disabled={packs.length >= MAX_SAVED_PACKS}
+              aria-label="Duplicate active research pack"
+              title="Duplicate active research pack"
+              className="inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-lg border border-control-border bg-white text-ink-secondary hover:text-ink-primary hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors"
+            >
+              <Files className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+            {packs.length > 1 &&
+              (pendingAction === 'delete-pack' ? (
+                <div className="inline-flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={handleConfirmDeletePack}
+                    className="px-2 py-1 min-h-[36px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer"
+                  >
+                    Delete pack
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPendingAction(null)}
+                    className="px-2 py-1 min-h-[36px] rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-secondary hover:bg-surface-muted cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setPendingAction('delete-pack')}
+                  aria-label="Delete active research pack"
+                  title="Delete active research pack"
+                  className="inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-lg border border-control-border bg-white text-potteries-brick hover:bg-surface-muted cursor-pointer transition-colors"
+                >
+                  <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              ))}
+          </div>
+        )}
+
+        {/* 10-second Undo banner after Clear, Replace, or Delete Pack */}
         {undoState && (
           <div
             role="status"
@@ -1122,6 +1323,7 @@ export default function SavedCollectionDrawer({
                 label="Export pack"
                 itemCount={hasIncompleteRequiredData ? 0 : activeTotalCount}
                 filenamePrefix="962-leek-road-collection"
+                formats={PACK_EXPORT_FORMATS}
                 buildContent={handleBuildExport}
                 align="left"
               />
@@ -1239,7 +1441,7 @@ export default function SavedCollectionDrawer({
               <div
                 role="group"
                 aria-label="Collection citation style"
-                className="inline-flex items-center rounded-lg bg-surface-muted p-0.5 border border-control-border"
+                className="inline-flex flex-wrap items-center gap-0.5 rounded-lg bg-surface-muted p-0.5 border border-control-border"
               >
                 {CITATION_STYLES.map((style) => {
                   const active = citationStyle === style.id;
@@ -1333,8 +1535,8 @@ export default function SavedCollectionDrawer({
               <Bookmark className="w-8 h-8 text-ink-secondary/50 mx-auto" aria-hidden="true" />
               <p className="text-sm font-semibold text-ink-primary">No saved items yet</p>
               <p className="text-xs text-ink-secondary max-w-xs mx-auto leading-relaxed">
-                Click <strong>Save</strong> on any picture, Then &amp; Now comparison, or
-                bibliography source to build an exportable, shareable research pack.
+                Click <strong>Save</strong> on any picture, Then &amp; Now comparison, bibliography
+                source, story, or corridor landmark to build an exportable, shareable research pack.
               </p>
               {!isPreviewMode && (
                 <button
@@ -1499,14 +1701,14 @@ export default function SavedCollectionDrawer({
                     <span>Pictures ({filteredPlates.length})</span>
                   </h3>
                   <ul className="space-y-2">
-                    {filteredPlates.map((plate) => {
+                    {filteredPlates.map((plate, index) => {
                       const itemKey = getSavedItemKey('plate', plate.file);
                       return (
                         <li
                           key={plate.file}
                           className="p-2 rounded-xl border border-border-hairline bg-paper-bg/70 hover:border-control-border transition-colors"
                         >
-                          <div className="flex items-start gap-2.5">
+                          <div className="flex items-start gap-2">
                             <button
                               type="button"
                               onClick={() => {
@@ -1536,14 +1738,38 @@ export default function SavedCollectionDrawer({
                               </span>
                             </button>
                             {!isPreviewMode && (
-                              <button
-                                type="button"
-                                onClick={() => removeItem('plate', plate.file)}
-                                aria-label={`Remove ${plate.caption} from saved collection`}
-                                className="shrink-0 inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-potteries-brick transition-colors cursor-pointer"
-                              >
-                                <X className="w-3.5 h-3.5" aria-hidden="true" />
-                              </button>
+                              <div className="shrink-0 flex items-center gap-0.5">
+                                {!activeTagFilter && filteredPlates.length > 1 && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      disabled={index === 0}
+                                      onClick={() => moveItem('plate', plate.file, 'up')}
+                                      aria-label={`Move ${plate.caption} up`}
+                                      className="inline-flex items-center justify-center min-w-[28px] min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                                    >
+                                      <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      disabled={index === filteredPlates.length - 1}
+                                      onClick={() => moveItem('plate', plate.file, 'down')}
+                                      aria-label={`Move ${plate.caption} down`}
+                                      className="inline-flex items-center justify-center min-w-[28px] min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                                    >
+                                      <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+                                    </button>
+                                  </>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => removeItem('plate', plate.file)}
+                                  aria-label={`Remove ${plate.caption} from saved collection`}
+                                  className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-potteries-brick transition-colors cursor-pointer"
+                                >
+                                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                                </button>
+                              </div>
                             )}
                           </div>
                           <SavedItemAnnotations
@@ -1570,7 +1796,7 @@ export default function SavedCollectionDrawer({
                     <span>Then &amp; Now Comparisons ({filteredComparisons.length})</span>
                   </h3>
                   <ul className="space-y-2">
-                    {filteredComparisons.map((pair) => {
+                    {filteredComparisons.map((pair, index) => {
                       const itemKey = getSavedItemKey('comparison', pair.id);
                       return (
                         <li
@@ -1594,14 +1820,38 @@ export default function SavedCollectionDrawer({
                               </span>
                             </button>
                             {!isPreviewMode && (
-                              <button
-                                type="button"
-                                onClick={() => removeItem('comparison', pair.id)}
-                                aria-label={`Remove ${pair.title} from saved collection`}
-                                className="shrink-0 inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-potteries-brick transition-colors cursor-pointer"
-                              >
-                                <X className="w-3.5 h-3.5" aria-hidden="true" />
-                              </button>
+                              <div className="shrink-0 flex items-center gap-0.5">
+                                {!activeTagFilter && filteredComparisons.length > 1 && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      disabled={index === 0}
+                                      onClick={() => moveItem('comparison', pair.id, 'up')}
+                                      aria-label={`Move ${pair.title} up`}
+                                      className="inline-flex items-center justify-center min-w-[28px] min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                                    >
+                                      <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      disabled={index === filteredComparisons.length - 1}
+                                      onClick={() => moveItem('comparison', pair.id, 'down')}
+                                      aria-label={`Move ${pair.title} down`}
+                                      className="inline-flex items-center justify-center min-w-[28px] min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                                    >
+                                      <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+                                    </button>
+                                  </>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => removeItem('comparison', pair.id)}
+                                  aria-label={`Remove ${pair.title} from saved collection`}
+                                  className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-potteries-brick transition-colors cursor-pointer"
+                                >
+                                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                                </button>
+                              </div>
                             )}
                           </div>
                           <SavedItemAnnotations
@@ -1628,7 +1878,7 @@ export default function SavedCollectionDrawer({
                     <span>Bibliography Sources ({filteredSources.length})</span>
                   </h3>
                   <ul className="space-y-2">
-                    {filteredSources.map((src) => {
+                    {filteredSources.map((src, index) => {
                       const itemKey = getSavedItemKey('source', src.id);
                       return (
                         <li
@@ -1652,14 +1902,38 @@ export default function SavedCollectionDrawer({
                               </span>
                             </button>
                             {!isPreviewMode && (
-                              <button
-                                type="button"
-                                onClick={() => removeItem('source', src.id)}
-                                aria-label={`Remove ${src.label} from saved collection`}
-                                className="shrink-0 inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-potteries-brick transition-colors cursor-pointer"
-                              >
-                                <X className="w-3.5 h-3.5" aria-hidden="true" />
-                              </button>
+                              <div className="shrink-0 flex items-center gap-0.5">
+                                {!activeTagFilter && filteredSources.length > 1 && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      disabled={index === 0}
+                                      onClick={() => moveItem('source', src.id, 'up')}
+                                      aria-label={`Move ${src.label} up`}
+                                      className="inline-flex items-center justify-center min-w-[28px] min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                                    >
+                                      <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      disabled={index === filteredSources.length - 1}
+                                      onClick={() => moveItem('source', src.id, 'down')}
+                                      aria-label={`Move ${src.label} down`}
+                                      className="inline-flex items-center justify-center min-w-[28px] min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                                    >
+                                      <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+                                    </button>
+                                  </>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => removeItem('source', src.id)}
+                                  aria-label={`Remove ${src.label} from saved collection`}
+                                  className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-potteries-brick transition-colors cursor-pointer"
+                                >
+                                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                                </button>
+                              </div>
                             )}
                           </div>
                           <SavedItemAnnotations
@@ -1671,6 +1945,173 @@ export default function SavedCollectionDrawer({
                             readOnly={isPreviewMode}
                             onSaveNote={(val) => setItemNote('source', src.id, val)}
                             onSaveTags={(val) => setItemTags('source', src.id, val)}
+                          />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              )}
+
+              {filteredStories.length > 0 && (
+                <section aria-label="Saved local stories" className="space-y-2">
+                  <h3 className="flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider text-ink-secondary">
+                    <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Stories ({filteredStories.length})</span>
+                  </h3>
+                  <ul className="space-y-2">
+                    {filteredStories.map((story, index) => {
+                      const itemKey = getSavedItemKey('story', story.id);
+                      return (
+                        <li
+                          key={story.id}
+                          className="p-2.5 rounded-xl border border-border-hairline bg-paper-bg/70 hover:border-control-border transition-colors"
+                        >
+                          <div className="flex items-start gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onJumpToStory?.(story.id);
+                                onClose();
+                              }}
+                              className="flex-1 min-w-0 text-left space-y-0.5 cursor-pointer group"
+                            >
+                              <span className="block text-xs font-mono-ref text-potteries-brick font-semibold">
+                                {story.era}
+                              </span>
+                              <span className="block text-xs font-semibold text-ink-primary group-hover:text-potteries-brick transition-colors leading-snug">
+                                {story.title}
+                              </span>
+                              <span className="block text-xs text-ink-secondary line-clamp-2">
+                                {story.hook}
+                              </span>
+                            </button>
+                            {!isPreviewMode && (
+                              <div className="shrink-0 flex items-center gap-0.5">
+                                {!activeTagFilter && filteredStories.length > 1 && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      disabled={index === 0}
+                                      onClick={() => moveItem('story', story.id, 'up')}
+                                      aria-label={`Move ${story.title} up`}
+                                      className="inline-flex items-center justify-center min-w-[28px] min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                                    >
+                                      <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      disabled={index === filteredStories.length - 1}
+                                      onClick={() => moveItem('story', story.id, 'down')}
+                                      aria-label={`Move ${story.title} down`}
+                                      className="inline-flex items-center justify-center min-w-[28px] min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                                    >
+                                      <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+                                    </button>
+                                  </>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => removeItem('story', story.id)}
+                                  aria-label={`Remove ${story.title} from saved collection`}
+                                  className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-potteries-brick transition-colors cursor-pointer"
+                                >
+                                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                          <SavedItemAnnotations
+                            kind="story"
+                            id={story.id}
+                            itemLabel={story.title}
+                            note={activeCollection.notes?.[itemKey] ?? ''}
+                            tags={activeCollection.tags?.[itemKey] ?? []}
+                            readOnly={isPreviewMode}
+                            onSaveNote={(val) => setItemNote('story', story.id, val)}
+                            onSaveTags={(val) => setItemTags('story', story.id, val)}
+                          />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              )}
+
+              {filteredLandmarks.length > 0 && (
+                <section aria-label="Saved corridor landmarks" className="space-y-2">
+                  <h3 className="flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider text-ink-secondary">
+                    <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Landmarks ({filteredLandmarks.length})</span>
+                  </h3>
+                  <ul className="space-y-2">
+                    {filteredLandmarks.map((lm, index) => {
+                      const itemKey = getSavedItemKey('landmark', lm.id);
+                      return (
+                        <li
+                          key={lm.id}
+                          className="p-2.5 rounded-xl border border-border-hairline bg-paper-bg/70 hover:border-control-border transition-colors"
+                        >
+                          <div className="flex items-start gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onJumpToLandmark?.(lm.id);
+                                onClose();
+                              }}
+                              className="flex-1 min-w-0 text-left space-y-0.5 cursor-pointer group"
+                            >
+                              <span className="block text-xs font-mono-ref text-blue-brick font-semibold">
+                                {lm.lat.toFixed(5)}°N, {Math.abs(lm.lon).toFixed(5)}°W
+                              </span>
+                              <span className="block text-xs font-semibold text-ink-primary group-hover:text-potteries-brick transition-colors leading-snug">
+                                {lm.shortTitle}
+                              </span>
+                            </button>
+                            {!isPreviewMode && (
+                              <div className="shrink-0 flex items-center gap-0.5">
+                                {!activeTagFilter && filteredLandmarks.length > 1 && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      disabled={index === 0}
+                                      onClick={() => moveItem('landmark', lm.id, 'up')}
+                                      aria-label={`Move ${lm.shortTitle} up`}
+                                      className="inline-flex items-center justify-center min-w-[28px] min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                                    >
+                                      <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      disabled={index === filteredLandmarks.length - 1}
+                                      onClick={() => moveItem('landmark', lm.id, 'down')}
+                                      aria-label={`Move ${lm.shortTitle} down`}
+                                      className="inline-flex items-center justify-center min-w-[28px] min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                                    >
+                                      <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+                                    </button>
+                                  </>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => removeItem('landmark', lm.id)}
+                                  aria-label={`Remove ${lm.shortTitle} from saved collection`}
+                                  className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-potteries-brick transition-colors cursor-pointer"
+                                >
+                                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                          <SavedItemAnnotations
+                            kind="landmark"
+                            id={lm.id}
+                            itemLabel={lm.shortTitle}
+                            note={activeCollection.notes?.[itemKey] ?? ''}
+                            tags={activeCollection.tags?.[itemKey] ?? []}
+                            readOnly={isPreviewMode}
+                            onSaveNote={(val) => setItemNote('landmark', lm.id, val)}
+                            onSaveTags={(val) => setItemTags('landmark', lm.id, val)}
                           />
                         </li>
                       );

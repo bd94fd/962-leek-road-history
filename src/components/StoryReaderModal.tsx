@@ -1,4 +1,5 @@
 import {
+  Bookmark,
   BookOpen,
   Check,
   ChevronDown,
@@ -28,6 +29,7 @@ import {
   useAudioTour,
   useAudioTourOptional,
 } from '../contexts/AudioTourContext';
+import { formatAudioTime } from '../contexts/audioTourTypes';
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE } from '../data/galleryData';
@@ -44,6 +46,7 @@ import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { copyTextToClipboard } from '../utils/citationFormat';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { DESKTOP_MODAL_RADIUS_CLASS } from '../utils/overlayPrimitives';
+import { toggleSavedStory, useIsSavedItem } from '../utils/savedCollection';
 import { useWalkPassport } from '../utils/walkPassport';
 import { CitationList } from './CitationList';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
@@ -178,6 +181,7 @@ function StoryReaderModalInner({
 
   const { isSpotted, toggleSpotted } = useWalkPassport();
   const spotted = isSpotted(story.id);
+  const isStorySaved = useIsSavedItem('story', story.id);
 
   // Persistent app-level read-aloud audio tour state
   const audioTour = useAudioTour();
@@ -187,6 +191,9 @@ function StoryReaderModalInner({
   const isPaused = isCurrentStoryAudio && audioTour.isPaused;
   const speechRate = audioTour.speechRate;
   const currentSegmentIndex = isCurrentStoryAudio ? audioTour.currentSegmentIndex : 0;
+  const currentTimeSec = isCurrentStoryAudio ? (audioTour.currentTimeSec ?? 0) : 0;
+  const durationSec = isCurrentStoryAudio ? (audioTour.durationSec ?? 0) : 0;
+  const playbackBackend = audioTour.playbackBackend ?? 'neural';
   const speechError = isCurrentStoryAudio ? audioTour.speechError : null;
   const autoAdvance = audioTour.autoAdvance;
   const segmentRefs = useRef<(HTMLElement | null)[]>([]);
@@ -381,7 +388,18 @@ function StoryReaderModalInner({
       if (event.key === 'Escape') {
         event.preventDefault();
         handleClose();
-      } else if (event.key === 'ArrowLeft' && prevStory) {
+        return;
+      }
+      const target = event.target;
+      if (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        (target instanceof HTMLElement && target.isContentEditable)
+      ) {
+        return;
+      }
+      if (event.key === 'ArrowLeft' && prevStory) {
         event.preventDefault();
         handleNavigate(prevStory);
       } else if (event.key === 'ArrowRight' && nextStory) {
@@ -462,6 +480,29 @@ function StoryReaderModalInner({
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <button
+                type="button"
+                data-testid="story-save-toggle"
+                aria-pressed={isStorySaved}
+                onClick={() => toggleSavedStory(story.id)}
+                aria-label={
+                  isStorySaved
+                    ? `Remove story from research pack: ${story.title}`
+                    : `Save story to research pack: ${story.title}`
+                }
+                className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
+                  isStorySaved
+                    ? 'bg-potteries-brick text-white border-potteries-brick hover:bg-potteries-brick-hover'
+                    : 'bg-surface-muted text-ink-primary hover:bg-white border-control-border'
+                }`}
+              >
+                <Bookmark
+                  className={`w-3.5 h-3.5 shrink-0 ${isStorySaved ? 'fill-current' : ''}`}
+                  aria-hidden="true"
+                />
+                <span className="hidden sm:inline">{isStorySaved ? 'Saved' : 'Save'}</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => void handleShareStory()}
@@ -721,20 +762,73 @@ function StoryReaderModalInner({
                       );
                     })()}
 
-                    {/* Canal Teal Progress Bar: full width on mobile, inline on sm+ */}
-                    <div
-                      role="progressbar"
-                      aria-label="Read-aloud progress"
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-valuenow={readAloudPercent}
-                      className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 h-2 w-full rounded-full bg-paper-bg border border-control-border overflow-hidden"
-                    >
+                    {/* Canal Teal Scrubbable Timeline: full width on mobile, inline on sm+ */}
+                    {isPlaying && playbackBackend === 'neural' && durationSec > 0 ? (
+                      <div className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 flex items-center gap-2">
+                        <span
+                          data-testid="story-audio-elapsed"
+                          className="text-xs font-mono-ref text-ink-secondary tabular-nums w-10 text-right shrink-0"
+                        >
+                          {formatAudioTime(currentTimeSec)}
+                        </span>
+                        <input
+                          type="range"
+                          data-testid="story-audio-scrubber"
+                          aria-label="Read-aloud timeline"
+                          aria-valuetext={`${formatAudioTime(currentTimeSec)} of ${formatAudioTime(durationSec)}`}
+                          min={0}
+                          max={Math.max(1, Math.ceil(durationSec))}
+                          step={1}
+                          value={Math.max(
+                            0,
+                            Math.min(
+                              Math.round(currentTimeSec),
+                              Math.max(1, Math.ceil(durationSec))
+                            )
+                          )}
+                          onChange={(e) => audioTour.seekToTime?.(Number(e.target.value))}
+                          className="flex-1 h-2 accent-[#1F5E5B] cursor-pointer"
+                        />
+                        <span
+                          data-testid="story-audio-duration"
+                          className="text-xs font-mono-ref text-ink-secondary tabular-nums w-10 shrink-0"
+                        >
+                          {formatAudioTime(durationSec)}
+                        </span>
+                      </div>
+                    ) : isPlaying && speechSegments.length > 1 ? (
+                      <div className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 flex items-center gap-2">
+                        <span className="text-xs font-mono-ref text-ink-secondary tabular-nums shrink-0">
+                          {currentSegmentIndex + 1}/{speechSegments.length}
+                        </span>
+                        <input
+                          type="range"
+                          data-testid="story-audio-scrubber"
+                          aria-label="Read-aloud timeline"
+                          aria-valuetext={`Segment ${currentSegmentIndex + 1} of ${speechSegments.length}`}
+                          min={0}
+                          max={speechSegments.length - 1}
+                          step={1}
+                          value={Math.min(currentSegmentIndex, speechSegments.length - 1)}
+                          onChange={(e) => audioTour.seekToSegment?.(Number(e.target.value))}
+                          className="flex-1 h-2 accent-[#1F5E5B] cursor-pointer"
+                        />
+                      </div>
+                    ) : (
                       <div
-                        className="h-full w-full origin-left bg-[#1F5E5B] transition-transform duration-300 motion-reduce:transition-none"
-                        style={{ transform: `scaleX(${readAloudPercent / 100})` }}
-                      />
-                    </div>
+                        role="progressbar"
+                        aria-label="Read-aloud progress"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={readAloudPercent}
+                        className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 h-2 w-full rounded-full bg-paper-bg border border-control-border overflow-hidden"
+                      >
+                        <div
+                          className="h-full w-full origin-left bg-[#1F5E5B] transition-transform duration-300 motion-reduce:transition-none"
+                          style={{ transform: `scaleX(${readAloudPercent / 100})` }}
+                        />
+                      </div>
+                    )}
                   </div>
                   {speechError ? (
                     <div

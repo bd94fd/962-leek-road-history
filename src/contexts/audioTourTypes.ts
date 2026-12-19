@@ -67,6 +67,7 @@ export interface ActiveGuidedStop {
   layerNote: string;
   narrative: string;
   landmarkId?: string;
+  imageFile?: string;
 }
 
 export interface AudioTourActionsContextValue {
@@ -82,6 +83,8 @@ export interface AudioTourActionsContextValue {
   setNarratorVoice?: (voice: NarratorVoice) => void;
   setPreferredVoice?: (voiceURI: string | null) => void;
   seekToSegment?: (index: number) => void;
+  seekToTime?: (seconds: number) => void;
+  seekBySeconds?: (deltaSeconds: number) => void;
   primeAudioForHandsFree?: () => void;
   skipPrevious: () => void;
   skipNext: () => void;
@@ -115,6 +118,8 @@ export interface AudioTourProgressContextValue {
   currentSegmentIndex: number;
   totalSegments: number;
   segments?: readonly string[];
+  currentTimeSec?: number;
+  durationSec?: number;
 }
 
 export interface AudioTourContextValue
@@ -157,6 +162,13 @@ export function isSpeechSynthesisSupported(): boolean {
 
 export function isAudioTourPlaybackSupported(): boolean {
   return isHtmlAudioSupported() || isSpeechSynthesisSupported();
+}
+
+export function formatAudioTime(seconds: number): string {
+  const safe = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${mins}:${String(secs).padStart(2, '0')}`;
 }
 
 export const AudioTourContext = createContext<AudioTourContextValue | null>(null);

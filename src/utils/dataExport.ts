@@ -15,7 +15,7 @@ import { computePricePerSqm } from './priceParsers';
  * and browser Blob download with URL cleanup.
  */
 
-export type ExportFormat = 'bib' | 'ris' | 'csv' | 'json';
+export type ExportFormat = 'bib' | 'ris' | 'csl' | 'md' | 'csv' | 'json';
 
 const FORMULA_TRIGGER_RE = /^[=+\-@\t\r]/;
 
@@ -408,25 +408,267 @@ export function buildGalleryRis(items: readonly GalleryItem[]): string {
   return `${entries.join('\r\n\r\n')}\r\n`;
 }
 
+export interface CollectionStoryExportItem {
+  id: string;
+  title: string;
+  era: string;
+  hook: string;
+  landmarkId: string;
+  landmarkTitle?: string;
+}
+
+export interface CollectionLandmarkExportItem {
+  id: string;
+  title: string;
+  era: string;
+  gridRef: string;
+  lat: number;
+  lon: number;
+  summary: string;
+}
+
 export interface CollectionExportInput {
   plates: readonly GalleryItem[];
   comparisons: readonly ComparisonPair[];
   sources: readonly SourceRecord[];
+  stories?: readonly CollectionStoryExportItem[];
+  landmarks?: readonly CollectionLandmarkExportItem[];
   title?: string;
   description?: string;
   notes?: Readonly<Record<string, string>>;
   tags?: Readonly<Record<string, readonly string[]>>;
 }
 
+function buildCslIssued(yearText: string | undefined): { 'date-parts': [[number]] } | undefined {
+  const yr = extractFourDigitYear(yearText);
+  if (!yr) return undefined;
+  const num = Number.parseInt(yr, 10);
+  if (!Number.isFinite(num)) return undefined;
+  return { 'date-parts': [[num]] };
+}
+
 export function buildCollectionExport(input: CollectionExportInput, format: ExportFormat): string {
   const { plates, comparisons, sources, notes, tags } = input;
+  const stories = input.stories ?? [];
+  const landmarks = input.landmarks ?? [];
   const packTitle = input.title?.trim() || '';
   const packDescription = input.description?.trim() || '';
 
-  const getItemNote = (kind: 'plate' | 'comparison' | 'source', id: string): string =>
-    notes?.[`${kind}:${id}`]?.trim() ?? '';
-  const getItemTags = (kind: 'plate' | 'comparison' | 'source', id: string): readonly string[] =>
-    tags?.[`${kind}:${id}`] ?? [];
+  const getItemNote = (
+    kind: 'plate' | 'comparison' | 'source' | 'story' | 'landmark',
+    id: string
+  ): string => notes?.[`${kind}:${id}`]?.trim() ?? '';
+  const getItemTags = (
+    kind: 'plate' | 'comparison' | 'source' | 'story' | 'landmark',
+    id: string
+  ): readonly string[] => tags?.[`${kind}:${id}`] ?? [];
+
+  if (format === 'csl') {
+    const cslItems: Record<string, unknown>[] = [];
+    for (const item of plates) {
+      const itemNote = getItemNote('plate', item.file);
+      const itemTags = getItemTags('plate', item.file);
+      const issued = buildCslIssued(item.date);
+      const noteParts = [
+        `Category: ${item.category}`,
+        item.archiveRef ? `Archive ref: ${item.archiveRef}` : null,
+        `Licence: ${item.license}`,
+        itemNote ? `Research note: ${itemNote}` : null,
+        itemTags.length > 0 ? `Tags: ${itemTags.join(', ')}` : null,
+      ].filter(Boolean);
+      cslItems.push({
+        id: `plate_${item.file}`,
+        type: 'graphic',
+        title: item.caption,
+        author: [{ literal: item.creator || item.source }],
+        publisher: item.source,
+        ...(issued ? { issued } : {}),
+        ...(item.archiveRef
+          ? { 'archive-place': item.source, archive_location: item.archiveRef }
+          : {}),
+        ...(item.sourceUrl ? { URL: item.sourceUrl } : {}),
+        ...(noteParts.length > 0 ? { note: noteParts.join('. ') } : {}),
+      });
+    }
+    for (const pair of comparisons) {
+      const itemNote = getItemNote('comparison', pair.id);
+      const itemTags = getItemTags('comparison', pair.id);
+      const issued = buildCslIssued(pair.beforeLabel) ?? buildCslIssued(pair.afterLabel);
+      const noteParts = [
+        `${pair.location}. ${pair.notes}`,
+        itemNote ? `Research note: ${itemNote}` : null,
+        itemTags.length > 0 ? `Tags: ${itemTags.join(', ')}` : null,
+      ].filter(Boolean);
+      cslItems.push({
+        id: `comparison_${pair.id}`,
+        type: 'graphic',
+        title: `${pair.title} (${pair.beforeLabel} vs ${pair.afterLabel})`,
+        author: [{ literal: '962 Leek Road & Bucknall Local History Archive' }],
+        publisher: '962 Leek Road & Bucknall Local History Archive',
+        ...(issued ? { issued } : {}),
+        note: noteParts.join(' '),
+      });
+    }
+    for (const src of sources) {
+      const itemNote = getItemNote('source', src.id);
+      const itemTags = getItemTags('source', src.id);
+      const issued = buildCslIssued(src.archiveRef) ?? buildCslIssued(src.label);
+      const noteParts = [
+        src.archiveRef ? `Archive ref: ${src.archiveRef}` : null,
+        `Source tier: ${src.sourceTier}`,
+        src.accessNote || null,
+        itemNote ? `Research note: ${itemNote}` : null,
+        itemTags.length > 0 ? `Tags: ${itemTags.join(', ')}` : null,
+      ].filter(Boolean);
+      cslItems.push({
+        id: `source_${src.id}`,
+        type: 'manuscript',
+        title: src.label,
+        author: [{ literal: src.repository }],
+        publisher: src.repository,
+        ...(issued ? { issued } : {}),
+        ...(src.archiveRef ? { archive_location: src.archiveRef } : {}),
+        ...(src.url ? { URL: src.url } : {}),
+        ...(noteParts.length > 0 ? { note: noteParts.join('. ') } : {}),
+      });
+    }
+    for (const story of stories) {
+      const itemNote = getItemNote('story', story.id);
+      const itemTags = getItemTags('story', story.id);
+      const issued = buildCslIssued(story.era);
+      const noteParts = [
+        story.hook,
+        itemNote ? `Research note: ${itemNote}` : null,
+        itemTags.length > 0 ? `Tags: ${itemTags.join(', ')}` : null,
+      ].filter(Boolean);
+      cslItems.push({
+        id: `story_${story.id}`,
+        type: 'webpage',
+        title: story.title,
+        author: [{ literal: '962 Leek Road & Bucknall Local History Archive' }],
+        'container-title': '962 Leek Road & Bucknall Local History Archive',
+        ...(issued ? { issued } : {}),
+        note: noteParts.join(' '),
+      });
+    }
+    for (const lm of landmarks) {
+      const itemNote = getItemNote('landmark', lm.id);
+      const itemTags = getItemTags('landmark', lm.id);
+      const issued = buildCslIssued(lm.era);
+      const noteParts = [
+        `OS Grid ${lm.gridRef} (${lm.lat.toFixed(5)}, ${lm.lon.toFixed(5)}). ${lm.summary}`,
+        itemNote ? `Research note: ${itemNote}` : null,
+        itemTags.length > 0 ? `Tags: ${itemTags.join(', ')}` : null,
+      ].filter(Boolean);
+      cslItems.push({
+        id: `landmark_${lm.id}`,
+        type: 'map',
+        title: lm.title,
+        author: [{ literal: '962 Leek Road & Bucknall Local History Archive' }],
+        ...(issued ? { issued } : {}),
+        note: noteParts.join(' '),
+      });
+    }
+    return toPrettyJson(cslItems);
+  }
+
+  if (format === 'md') {
+    const lines: string[] = [];
+    lines.push(`# ${packTitle || 'Saved Research Pack'}`);
+    lines.push('');
+    lines.push(
+      `> 962 Leek Road & Bucknall Local History Archive · Exported ${new Date().toISOString().slice(0, 10)}`
+    );
+    if (packDescription) {
+      lines.push('');
+      lines.push(packDescription);
+    }
+    lines.push('');
+    const total =
+      plates.length + comparisons.length + sources.length + stories.length + landmarks.length;
+    lines.push(
+      `**Summary:** ${total} ${total === 1 ? 'item' : 'items'} (${plates.length} plates · ${comparisons.length} comparisons · ${sources.length} sources · ${stories.length} stories · ${landmarks.length} landmarks)`
+    );
+
+    if (plates.length > 0) {
+      lines.push('', `## Archival Plates (${plates.length})`, '');
+      for (const item of plates) {
+        const itemNote = getItemNote('plate', item.file);
+        const itemTags = getItemTags('plate', item.file);
+        lines.push(`- **${item.caption}** (${item.date} · ${item.category})`);
+        lines.push(
+          `  - Source: ${item.source}${item.archiveRef ? ` [${item.archiveRef}]` : ''} · Licence: ${item.license}`
+        );
+        if (item.sourceUrl) lines.push(`  - URL: ${item.sourceUrl}`);
+        if (itemTags.length > 0)
+          lines.push(`  - Tags: ${itemTags.map((t) => `\`${t}\``).join(', ')}`);
+        if (itemNote) lines.push(`  - *Research note:* ${itemNote}`);
+      }
+    }
+
+    if (comparisons.length > 0) {
+      lines.push('', `## Then & Now Comparisons (${comparisons.length})`, '');
+      for (const pair of comparisons) {
+        const itemNote = getItemNote('comparison', pair.id);
+        const itemTags = getItemTags('comparison', pair.id);
+        lines.push(`- **${pair.title}** (${pair.beforeLabel} vs ${pair.afterLabel})`);
+        lines.push(`  - Location: ${pair.location}`);
+        lines.push(`  - ${pair.notes}`);
+        if (itemTags.length > 0)
+          lines.push(`  - Tags: ${itemTags.map((t) => `\`${t}\``).join(', ')}`);
+        if (itemNote) lines.push(`  - *Research note:* ${itemNote}`);
+      }
+    }
+
+    if (stories.length > 0) {
+      lines.push('', `## Local Stories (${stories.length})`, '');
+      for (const story of stories) {
+        const itemNote = getItemNote('story', story.id);
+        const itemTags = getItemTags('story', story.id);
+        lines.push(`- **${story.title}** (${story.era})`);
+        lines.push(`  - ${story.hook}`);
+        if (story.landmarkTitle) lines.push(`  - Landmark: ${story.landmarkTitle}`);
+        if (itemTags.length > 0)
+          lines.push(`  - Tags: ${itemTags.map((t) => `\`${t}\``).join(', ')}`);
+        if (itemNote) lines.push(`  - *Research note:* ${itemNote}`);
+      }
+    }
+
+    if (landmarks.length > 0) {
+      lines.push('', `## Corridor Landmarks (${landmarks.length})`, '');
+      for (const lm of landmarks) {
+        const itemNote = getItemNote('landmark', lm.id);
+        const itemTags = getItemTags('landmark', lm.id);
+        lines.push(`- **${lm.title}** (${lm.era})`);
+        lines.push(
+          `  - Coordinates: OS Grid ${lm.gridRef} (${lm.lat.toFixed(5)}, ${lm.lon.toFixed(5)})`
+        );
+        lines.push(`  - ${lm.summary}`);
+        if (itemTags.length > 0)
+          lines.push(`  - Tags: ${itemTags.map((t) => `\`${t}\``).join(', ')}`);
+        if (itemNote) lines.push(`  - *Research note:* ${itemNote}`);
+      }
+    }
+
+    if (sources.length > 0) {
+      lines.push('', `## Bibliography & Primary Sources (${sources.length})`, '');
+      for (const src of sources) {
+        const itemNote = getItemNote('source', src.id);
+        const itemTags = getItemTags('source', src.id);
+        lines.push(
+          `- **${src.label}** — ${src.repository}${src.archiveRef ? ` [${src.archiveRef}]` : ''}`
+        );
+        if (src.url) lines.push(`  - URL: ${src.url}`);
+        if (src.accessNote) lines.push(`  - Access note: ${src.accessNote}`);
+        if (itemTags.length > 0)
+          lines.push(`  - Tags: ${itemTags.map((t) => `\`${t}\``).join(', ')}`);
+        if (itemNote) lines.push(`  - *Research note:* ${itemNote}`);
+      }
+    }
+
+    lines.push('');
+    return lines.join('\n');
+  }
 
   if (format === 'json') {
     return toPrettyJson({
@@ -434,10 +676,13 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       ...(packTitle ? { packTitle } : {}),
       ...(packDescription ? { packDescription } : {}),
       counts: {
-        total: plates.length + comparisons.length + sources.length,
+        total:
+          plates.length + comparisons.length + sources.length + stories.length + landmarks.length,
         plates: plates.length,
         comparisons: comparisons.length,
         sources: sources.length,
+        ...(stories.length > 0 ? { stories: stories.length } : {}),
+        ...(landmarks.length > 0 ? { landmarks: landmarks.length } : {}),
       },
       plates: plates.map((item) => {
         const itemNote = getItemNote('plate', item.file);
@@ -494,6 +739,43 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
           ...(itemTags.length > 0 ? { tags: [...itemTags] } : {}),
         };
       }),
+      ...(stories.length > 0
+        ? {
+            stories: stories.map((story) => {
+              const itemNote = getItemNote('story', story.id);
+              const itemTags = getItemTags('story', story.id);
+              return {
+                id: story.id,
+                title: story.title,
+                era: story.era,
+                hook: story.hook,
+                landmarkId: story.landmarkId,
+                ...(story.landmarkTitle ? { landmarkTitle: story.landmarkTitle } : {}),
+                ...(itemNote ? { note: itemNote } : {}),
+                ...(itemTags.length > 0 ? { tags: [...itemTags] } : {}),
+              };
+            }),
+          }
+        : {}),
+      ...(landmarks.length > 0
+        ? {
+            landmarks: landmarks.map((lm) => {
+              const itemNote = getItemNote('landmark', lm.id);
+              const itemTags = getItemTags('landmark', lm.id);
+              return {
+                id: lm.id,
+                title: lm.title,
+                era: lm.era,
+                gridRef: lm.gridRef,
+                lat: lm.lat,
+                lon: lm.lon,
+                summary: lm.summary,
+                ...(itemNote ? { note: itemNote } : {}),
+                ...(itemTags.length > 0 ? { tags: [...itemTags] } : {}),
+              };
+            }),
+          }
+        : {}),
     });
   }
 
@@ -600,6 +882,56 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
       ]);
     }
+    for (const story of stories) {
+      rows.push([
+        'Local Story',
+        story.id,
+        story.title,
+        story.era,
+        '',
+        story.landmarkTitle ?? '',
+        story.hook,
+        '',
+        '',
+        '',
+        '',
+        getItemNote('story', story.id),
+        getItemTags('story', story.id).join('; '),
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        story.landmarkId,
+        '',
+      ]);
+    }
+    for (const lm of landmarks) {
+      rows.push([
+        'Corridor Landmark',
+        lm.id,
+        lm.title,
+        lm.era,
+        '',
+        `${lm.gridRef} (${lm.lat.toFixed(5)}, ${lm.lon.toFixed(5)})`,
+        lm.summary,
+        '',
+        '',
+        '',
+        '',
+        getItemNote('landmark', lm.id),
+        getItemTags('landmark', lm.id).join('; '),
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        lm.id,
+        '',
+      ]);
+    }
     return toCsv(headers, rows);
   }
 
@@ -667,6 +999,41 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
           ['howpublished', src.repository],
           ['url', src.url],
           ['note', noteParts.join('. ')],
+          ['keywords', itemTags.length > 0 ? itemTags.join(', ') : null],
+        ])
+      );
+    }
+    for (const story of stories) {
+      const year = extractFourDigitYear(story.era);
+      const itemNote = getItemNote('story', story.id);
+      const itemTags = getItemTags('story', story.id);
+      const noteParts = [story.hook, itemNote ? `Research note: ${itemNote}` : null].filter(
+        Boolean
+      );
+      blocks.push(
+        formatBibtexEntry('misc', toBibtexKey('story', story.id), [
+          ['title', story.title],
+          ['howpublished', '962 Leek Road & Bucknall Local History Archive'],
+          ['year', year],
+          ['note', noteParts.join(' ')],
+          ['keywords', itemTags.length > 0 ? itemTags.join(', ') : null],
+        ])
+      );
+    }
+    for (const lm of landmarks) {
+      const year = extractFourDigitYear(lm.era);
+      const itemNote = getItemNote('landmark', lm.id);
+      const itemTags = getItemTags('landmark', lm.id);
+      const noteParts = [
+        `OS Grid ${lm.gridRef} (${lm.lat.toFixed(5)}, ${lm.lon.toFixed(5)}). ${lm.summary}`,
+        itemNote ? `Research note: ${itemNote}` : null,
+      ].filter(Boolean);
+      blocks.push(
+        formatBibtexEntry('misc', toBibtexKey('landmark', lm.id), [
+          ['title', lm.title],
+          ['howpublished', '962 Leek Road & Bucknall Local History Archive'],
+          ['year', year],
+          ['note', noteParts.join(' ')],
           ['keywords', itemTags.length > 0 ? itemTags.join(', ') : null],
         ])
       );
@@ -740,6 +1107,43 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       fields.push(['KW', tag]);
     }
     blocks.push(formatRisRecord('MANSCPT', fields));
+  }
+  for (const story of stories) {
+    const year = extractFourDigitYear(story.era);
+    const itemNote = getItemNote('story', story.id);
+    const itemTags = getItemTags('story', story.id);
+    const fields: [string, string | null | undefined][] = [
+      ['ID', story.id],
+      ['TI', story.title],
+      ['PB', '962 Leek Road & Bucknall Local History Archive'],
+      ['PY', year],
+      ['N1', story.hook],
+      ['N1', itemNote || null],
+      ['N1', packTitle ? `Research Pack: ${packTitle}` : null],
+    ];
+    for (const tag of itemTags) {
+      fields.push(['KW', tag]);
+    }
+    blocks.push(formatRisRecord('ELEC', fields));
+  }
+  for (const lm of landmarks) {
+    const year = extractFourDigitYear(lm.era);
+    const itemNote = getItemNote('landmark', lm.id);
+    const itemTags = getItemTags('landmark', lm.id);
+    const fields: [string, string | null | undefined][] = [
+      ['ID', lm.id],
+      ['TI', lm.title],
+      ['PB', '962 Leek Road & Bucknall Local History Archive'],
+      ['PY', year],
+      ['CY', `${lm.gridRef} (${lm.lat.toFixed(5)}, ${lm.lon.toFixed(5)})`],
+      ['N1', lm.summary],
+      ['N1', itemNote || null],
+      ['N1', packTitle ? `Research Pack: ${packTitle}` : null],
+    ];
+    for (const tag of itemTags) {
+      fields.push(['KW', tag]);
+    }
+    blocks.push(formatRisRecord('MAP', fields));
   }
   return blocks.length > 0 ? `${blocks.join('\r\n\r\n')}\r\n` : '';
 }

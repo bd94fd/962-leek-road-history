@@ -1,9 +1,31 @@
-import { BookOpen, Compass, Eye, Footprints, Loader2, MapPin, Navigation, X } from 'lucide-react';
+import {
+  BookOpen,
+  Compass,
+  ExternalLink,
+  Eye,
+  Footprints,
+  Loader2,
+  MapPin,
+  Navigation,
+  Pause,
+  Play,
+  Volume2,
+  X,
+} from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
+import {
+  useAudioTourActionsOptional,
+  useAudioTourPlaybackOptional,
+} from '../contexts/audioTourTypes';
 import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
 import { getExploreMediaEntry } from '../utils/exploreMedia';
-import { getWalkingDistanceFromOrigin } from '../utils/walkingDistance';
+import {
+  buildWalkingDirectionsUrl,
+  computeBearingDegrees,
+  formatCardinalDirection,
+  getWalkingDistanceFromOrigin,
+} from '../utils/walkingDistance';
 import { ResponsivePicture } from './ResponsivePicture';
 
 interface LocalAnchor {
@@ -70,8 +92,6 @@ const LOCAL_ANCHORS: readonly LocalAnchor[] = [
   },
 ];
 
-const ALL_STORY_IDS: readonly string[] = ENRICHED_LOCAL_STORIES.map((story) => story.id);
-
 export interface LookAroundYouPanelProps {
   onOpenStory: (storyId: string, storyIds: readonly string[]) => void;
   onShowOnMap?: (landmarkId: string) => void;
@@ -89,6 +109,8 @@ export default function LookAroundYouPanel({
   const [gpsCoords, setGpsCoords] = useState<{ lat: number; lon: number } | null>(null);
   const [gpsLoading, setGpsLoading] = useState(false);
   const [gpsMessage, setGpsMessage] = useState<string | null>(null);
+  const audioPlayback = useAudioTourPlaybackOptional();
+  const audioActions = useAudioTourActionsOptional();
 
   const activeAnchor = useMemo(
     () => LOCAL_ANCHORS.find((anchor) => anchor.id === selectedAnchorId) ?? LOCAL_ANCHORS[0],
@@ -103,14 +125,26 @@ export default function LookAroundYouPanel({
     [gpsCoords, activeAnchor]
   );
 
-  const closestStories = useMemo(() => {
+  const sortedByProximity = useMemo(() => {
     return ENRICHED_LOCAL_STORIES.map((story) => {
       const walk = getWalkingDistanceFromOrigin(origin, story.landmark.lat, story.landmark.lon);
-      return { story, walk };
-    })
-      .sort((a, b) => a.walk.meters - b.walk.meters)
-      .slice(0, 3);
+      const bearingDeg = computeBearingDegrees(
+        origin.lat,
+        origin.lon,
+        story.landmark.lat,
+        story.landmark.lon
+      );
+      const cardinal = formatCardinalDirection(bearingDeg);
+      return { story, walk, bearingDeg, cardinal };
+    }).sort((a, b) => a.walk.meters - b.walk.meters);
   }, [origin]);
+
+  const proximityStoryIds = useMemo(
+    () => sortedByProximity.map(({ story }) => story.id),
+    [sortedByProximity]
+  );
+
+  const closestStories = useMemo(() => sortedByProximity.slice(0, 3), [sortedByProximity]);
 
   const handleUseMyLocation = useCallback(() => {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
@@ -242,8 +276,17 @@ export default function LookAroundYouPanel({
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {closestStories.map(({ story, walk }) => {
+          {closestStories.map(({ story, walk, bearingDeg, cardinal }) => {
             const photo = getExploreMediaEntry(story.heroImageFile);
+            const showCompass = walk.meters >= 40;
+            const isThisStoryActive =
+              audioPlayback?.activeStory?.id === story.id && Boolean(audioPlayback.isPlaying);
+            const isThisStoryPlaying = isThisStoryActive && !audioPlayback?.isPaused;
+            const directionsHref = buildWalkingDirectionsUrl(
+              story.landmark.lat,
+              story.landmark.lon,
+              origin
+            );
             return (
               <article
                 key={story.id}
@@ -263,10 +306,26 @@ export default function LookAroundYouPanel({
                       pictureClassName="block w-full h-full"
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/75 text-white text-xs font-semibold tabular-nums backdrop-blur-xs">
-                      <Footprints className="w-3 h-3 text-[#F4D39E]" aria-hidden="true" />
-                      <span>{walk.shortLabel}</span>
-                    </span>
+                    <div className="absolute bottom-2 left-2 flex flex-wrap items-center gap-1">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/75 text-white text-xs font-semibold tabular-nums backdrop-blur-xs">
+                        <Footprints className="w-3 h-3 text-[#F4D39E]" aria-hidden="true" />
+                        <span>{walk.shortLabel}</span>
+                      </span>
+                      {showCompass && (
+                        <span
+                          data-testid={`look-around-bearing-${story.id}`}
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-black/75 text-white text-xs font-semibold tabular-nums backdrop-blur-xs"
+                          title={`Bearing ${Math.round(bearingDeg)}° (${cardinal})`}
+                        >
+                          <Navigation
+                            className="w-3 h-3 text-[#F4D39E] transition-transform motion-reduce:transition-none"
+                            style={{ transform: `rotate(${Math.round(bearingDeg)}deg)` }}
+                            aria-hidden="true"
+                          />
+                          <span>{cardinal}</span>
+                        </span>
+                      )}
+                    </div>
                     <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-white/92 text-ink-primary text-xs font-semibold tabular-nums">
                       {story.era}
                     </span>
@@ -287,15 +346,57 @@ export default function LookAroundYouPanel({
                     <p className="text-xs text-[#1F3A26] leading-relaxed">{story.spotToday}</p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
                     <button
                       type="button"
-                      onClick={() => onOpenStory(story.id, ALL_STORY_IDS)}
+                      onClick={() => onOpenStory(story.id, proximityStoryIds)}
                       className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold transition-colors cursor-pointer"
                     >
                       <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>Read the story</span>
                     </button>
+                    {audioActions?.speechAvailable && audioPlayback && (
+                      <button
+                        type="button"
+                        data-testid={`look-around-listen-${story.id}`}
+                        aria-pressed={isThisStoryActive}
+                        aria-label={
+                          isThisStoryPlaying
+                            ? `Pause narration for ${story.title}`
+                            : isThisStoryActive
+                              ? `Resume narration for ${story.title}`
+                              : `Listen to ${story.title}`
+                        }
+                        onClick={() => audioActions.togglePlayPause(story, proximityStoryIds)}
+                        className={`inline-flex items-center justify-center gap-1 px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                          isThisStoryActive
+                            ? 'bg-ink-primary text-white border-ink-primary hover:bg-potteries-brick'
+                            : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        {isThisStoryPlaying ? (
+                          <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        ) : isThisStoryActive ? (
+                          <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        )}
+                        <span>
+                          {isThisStoryPlaying ? 'Pause' : isThisStoryActive ? 'Resume' : 'Listen'}
+                        </span>
+                      </button>
+                    )}
+                    <a
+                      href={directionsHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid={`look-around-directions-${story.id}`}
+                      aria-label={`Walking directions to ${story.title} (opens in new tab)`}
+                      className="inline-flex items-center justify-center gap-1 px-3 py-2 min-h-[44px] rounded-xl bg-paper-bg text-[#1F5E5B] border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors"
+                    >
+                      <span>Directions</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    </a>
                     {onShowOnMap && (
                       <button
                         type="button"

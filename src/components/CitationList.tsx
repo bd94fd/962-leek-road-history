@@ -2,7 +2,11 @@ import { BookOpen, Check, ChevronDown, Copy, ExternalLink, Info } from 'lucide-r
 import { memo, type KeyboardEvent as ReactKeyboardEvent, useContext, useId, useState } from 'react';
 import { OVERVIEW_SOURCES } from '../data/overviewSources';
 import type { SourceId, SourceRecord, SourceTier } from '../data/sources';
-import { copyTextToClipboard, formatSourceCitation } from '../utils/citationFormat';
+import {
+  copyTextToClipboard,
+  formatSourceCitation,
+  useCitationStyle,
+} from '../utils/citationFormat';
 import { useResolvedSources } from '../utils/lazySources';
 import { DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
 import { PrintModeContext } from './PrintModeContext';
@@ -71,13 +75,14 @@ export const CitationList = memo(function CitationList({
   const [showAllSources, setShowAllSources] = useState(false);
   const [isListExpanded, setIsListExpanded] = useState(!collapsible);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [citationStyle] = useCitationStyle();
 
   const toggleNote = (id: string) => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   const handleCopyCitation = async (src: SourceRecord) => {
-    const text = formatSourceCitation(src, 'bho');
+    const text = formatSourceCitation(src, citationStyle);
     const ok = await copyTextToClipboard(text);
     if (ok) {
       setCopiedId(src.id);

@@ -13,6 +13,7 @@ import {
   Pause,
   Play,
   Printer,
+  RotateCw,
   SlidersHorizontal,
   Volume2,
   WifiOff,
@@ -389,7 +390,11 @@ export interface ExploreBelowFoldProps {
   initialAdventureId: WalkingAdventureId | null;
   controlledAdventureId?: WalkingAdventureId | null;
   isOnline: boolean;
-  offlineTrailStatus: OfflineTrailStatus;
+  offlineTrailStatus: Omit<
+    OfflineTrailStatus,
+    'updateAvailableCount' | 'getTrailState' | 'hasTrailUpdate'
+  > &
+    Partial<Pick<OfflineTrailStatus, 'updateAvailableCount' | 'getTrailState' | 'hasTrailUpdate'>>;
   getTrailCount: (adventureId: WalkingAdventureId) => {
     spotted: number;
     total: number;
@@ -459,7 +464,15 @@ export default function ExploreBelowFold({
 
   const audioPlayback = useAudioTourPlaybackOptional();
   const audioActions = useAudioTourActionsOptional();
-  const { savingTrailId, offlineError, saveTrail, isTrailSaved } = offlineTrailStatus;
+  const {
+    savedTrailCount,
+    updateAvailableCount = 0,
+    savingTrailId,
+    offlineError,
+    saveTrail,
+    isTrailSaved,
+    hasTrailUpdate = () => false,
+  } = offlineTrailStatus;
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -1003,20 +1016,105 @@ export default function ExploreBelowFold({
                 : ''}
             </p>
           </div>
-          <button
-            type="button"
-            data-testid="trails-passport-toggle"
-            aria-expanded={trailsPassportOpen}
-            aria-controls="trails-passport-drawer-body"
-            onClick={() => setTrailsPassportOpen((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-full bg-white text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer shrink-0"
-          >
-            <span>{trailsPassportOpen ? 'Hide Trails & Passport' : 'Open Trails & Passport'}</span>
-            <ChevronDown
-              className={getRotatingChevronClass(trailsPassportOpen, 'w-4 h-4')}
-              aria-hidden="true"
-            />
-          </button>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {!trailsPassportOpen && (
+              <div
+                data-testid="trails-quick-action-bar"
+                className="flex flex-wrap items-center gap-1.5"
+              >
+                {audioActions?.speechAvailable &&
+                  audioPlayback &&
+                  (() => {
+                    const primaryAdventure = activeAdventureObj ?? WALKING_ADVENTURES_INDEX[0];
+                    const primaryStories = getStorySummariesForAdventure(primaryAdventure.id);
+                    const primaryStoryIds = primaryStories.map((s) => s.id);
+                    const isQuickActive =
+                      audioPlayback.activeStory?.adventureId === primaryAdventure.id &&
+                      audioPlayback.isPlaying;
+                    const isQuickPlaying = isQuickActive && !audioPlayback.isPaused;
+                    return (
+                      <button
+                        type="button"
+                        data-testid="quick-start-audio-tour"
+                        aria-pressed={isQuickActive}
+                        onClick={() => {
+                          if (isQuickActive) {
+                            audioActions.toggleMiniPlayPause();
+                            return;
+                          }
+                          if (primaryStoryIds.length === 0) return;
+                          audioActions.setAutoAdvance(true);
+                          void audioActions.playStoryById(primaryStoryIds[0], primaryStoryIds);
+                        }}
+                        className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                          isQuickActive
+                            ? 'bg-ink-primary text-white border-ink-primary hover:bg-potteries-brick'
+                            : 'bg-potteries-brick text-white border-potteries-brick hover:bg-potteries-brick-hover'
+                        }`}
+                      >
+                        {isQuickPlaying ? (
+                          <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        ) : isQuickActive ? (
+                          <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        )}
+                        <span>
+                          {isQuickPlaying
+                            ? 'Pause Audio Tour'
+                            : isQuickActive
+                              ? 'Resume Audio Tour'
+                              : 'Start Audio Tour'}
+                        </span>
+                      </button>
+                    );
+                  })()}
+                <button
+                  type="button"
+                  data-testid="quick-offline-trails-btn"
+                  onClick={() => setTrailsPassportOpen(true)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                    updateAvailableCount > 0
+                      ? 'bg-[#FDF3E7] text-potteries-brick border-potteries-brick/40 hover:bg-white'
+                      : savedTrailCount > 0
+                        ? 'bg-[#EEF4F0] text-[#2B593F] border-[#3E5C45]/35 hover:bg-white'
+                        : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                  }`}
+                >
+                  {updateAvailableCount > 0 ? (
+                    <RotateCw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  ) : savedTrailCount > 0 ? (
+                    <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <WifiOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  )}
+                  <span>
+                    {updateAvailableCount > 0
+                      ? `${updateAvailableCount} trail ${updateAvailableCount === 1 ? 'update' : 'updates'}`
+                      : savedTrailCount > 0
+                        ? `${savedTrailCount} saved offline`
+                        : 'Save trails offline'}
+                  </span>
+                </button>
+              </div>
+            )}
+            <button
+              type="button"
+              data-testid="trails-passport-toggle"
+              aria-expanded={trailsPassportOpen}
+              aria-controls="trails-passport-drawer-body"
+              onClick={() => setTrailsPassportOpen((prev) => !prev)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-full bg-white text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer shrink-0"
+            >
+              <span>
+                {trailsPassportOpen ? 'Hide Trails & Passport' : 'Open Trails & Passport'}
+              </span>
+              <ChevronDown
+                className={getRotatingChevronClass(trailsPassportOpen, 'w-4 h-4')}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
         </div>
 
         {trailsPassportOpen && (
@@ -1193,15 +1291,24 @@ export default function ExploreBelowFold({
                                 ? 'Trail complete ✓'
                                 : `${trailStats.spotted}/${trailStats.total} spotted`}
                             </span>
-                            {isTrailSaved(adventure.id) && (
-                              <span
-                                data-testid={`trail-saved-badge-${adventure.id}`}
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EEF4F0] text-[#2B593F] border border-[#3E5C45]/30 text-xs font-semibold"
-                              >
-                                <Check className="w-3 h-3" aria-hidden="true" />
-                                <span>Saved offline</span>
-                              </span>
-                            )}
+                            {isTrailSaved(adventure.id) &&
+                              (hasTrailUpdate(adventure.id) ? (
+                                <span
+                                  data-testid={`trail-update-badge-${adventure.id}`}
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FDF3E7] text-potteries-brick border border-potteries-brick/35 text-xs font-semibold"
+                                >
+                                  <RotateCw className="w-3 h-3" aria-hidden="true" />
+                                  <span>Update available</span>
+                                </span>
+                              ) : (
+                                <span
+                                  data-testid={`trail-saved-badge-${adventure.id}`}
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EEF4F0] text-[#2B593F] border border-[#3E5C45]/30 text-xs font-semibold"
+                                >
+                                  <Check className="w-3 h-3" aria-hidden="true" />
+                                  <span>Saved offline</span>
+                                </span>
+                              ))}
                           </span>
                           <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                             {audioActions?.speechAvailable &&
@@ -1285,6 +1392,7 @@ export default function ExploreBelowFold({
                             ? buildMultiStopWalkingDirectionsUrl(wt.stops)
                             : null;
                           const saved = isTrailSaved(adventure.id);
+                          const needsUpdate = saved && hasTrailUpdate(adventure.id);
                           const isSaving = savingTrailId === adventure.id;
                           const hasMoreActions = Boolean(onPrintTrail || wt || multiStopUrl);
                           const isMenuOpen = openTrailMenuId === adventure.id;
@@ -1296,22 +1404,30 @@ export default function ExploreBelowFold({
                                 aria-busy={isSaving || undefined}
                                 onClick={() => void saveTrail(adventure.id)}
                                 className={`relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
-                                  saved
-                                    ? 'bg-[#EEF4F0] text-[#2B593F] border-[#3E5C45]/40 hover:bg-white'
-                                    : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                                  needsUpdate
+                                    ? 'bg-[#FDF3E7] text-potteries-brick border-potteries-brick/45 hover:bg-white'
+                                    : saved
+                                      ? 'bg-[#EEF4F0] text-[#2B593F] border-[#3E5C45]/40 hover:bg-white'
+                                      : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
                                 }`}
                               >
-                                {saved ? (
+                                {needsUpdate ? (
+                                  <RotateCw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                ) : saved ? (
                                   <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                                 ) : (
                                   <WifiOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                                 )}
                                 <span>
                                   {isSaving
-                                    ? 'Saving…'
-                                    : saved
-                                      ? 'Saved offline'
-                                      : 'Save for offline'}
+                                    ? needsUpdate
+                                      ? 'Updating…'
+                                      : 'Saving…'
+                                    : needsUpdate
+                                      ? 'Update offline'
+                                      : saved
+                                        ? 'Saved offline'
+                                        : 'Save for offline'}
                                 </span>
                                 <span className="sr-only">— {adventure.title}</span>
                               </button>

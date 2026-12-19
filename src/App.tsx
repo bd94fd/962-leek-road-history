@@ -62,6 +62,7 @@ const loadHistoricMapTab = () => import('./components/HistoricMapTab');
 const loadPrintDossierView = () => import('./components/PrintDossierView');
 const loadTrailPrintSheet = () => import('./components/TrailPrintSheet');
 const loadCollectionPrintSheet = () => import('./components/CollectionPrintSheet');
+const loadHistoricMapPrintSummary = () => import('./components/HistoricMapPrintSummary');
 
 const audioTourMiniPlayerLazy = createRetryableLazy(loadAudioTourMiniPlayer);
 const secondaryTabPanelsLazy = createRetryableLazy(loadSecondaryTabPanels);
@@ -70,6 +71,7 @@ const historicMapLazy = createRetryableLazy(loadHistoricMapTab);
 const printDossierViewLazy = createRetryableLazy(loadPrintDossierView);
 const trailPrintLazy = createRetryableLazy(loadTrailPrintSheet);
 const collectionPrintLazy = createRetryableLazy(loadCollectionPrintSheet);
+const historicMapPrintLazy = createRetryableLazy(loadHistoricMapPrintSummary);
 
 const PRIMARY_TABS: {
   id: PrimaryNavId;
@@ -405,6 +407,11 @@ export default function App() {
   } | null>(null);
   const printCollectionRef = useRef(printCollection);
   printCollectionRef.current = printCollection;
+  const [printMapSnapshot, setPrintMapSnapshot] = useState<
+    import('./components/HistoricMapPrintSummary').HistoricMapPrintSummaryProps | null
+  >(null);
+  const printMapSnapshotRef = useRef(printMapSnapshot);
+  printMapSnapshotRef.current = printMapSnapshot;
   const [plottedPack, setPlottedPack] = useState<{
     landmarkIds: readonly string[];
     title: string;
@@ -433,6 +440,7 @@ export default function App() {
   const PrintDossierView = printDossierViewLazy.getComponent();
   const TrailPrintSheet = trailPrintLazy.getComponent();
   const CollectionPrintSheet = collectionPrintLazy.getComponent();
+  const HistoricMapPrintSummary = historicMapPrintLazy.getComponent();
 
   const isMountedRef = useRef(true);
   const topRef = useRef<HTMLDivElement | null>(null);
@@ -788,7 +796,7 @@ export default function App() {
   // Print dossier mode hooks (beforeprint/afterprint + matchMedia('print'))
   useEffect(() => {
     const handleBeforePrint = () => {
-      if (!printTrailIdRef.current && !printCollectionRef.current) {
+      if (!printTrailIdRef.current && !printCollectionRef.current && !printMapSnapshotRef.current) {
         import('./components/tabLoaders')
           .then(({ PRINT_TAB_LOADERS }) => {
             for (const loader of PRINT_TAB_LOADERS) {
@@ -803,9 +811,11 @@ export default function App() {
     const handleAfterPrint = () => {
       printTrailIdRef.current = null;
       printCollectionRef.current = null;
+      printMapSnapshotRef.current = null;
       setIsPrinting(false);
       setPrintTrailId(null);
       setPrintCollection(null);
+      setPrintMapSnapshot(null);
       setIsPreparingPrint(false);
     };
     window.addEventListener('beforeprint', handleBeforePrint);
@@ -818,9 +828,11 @@ export default function App() {
       } else {
         printTrailIdRef.current = null;
         printCollectionRef.current = null;
+        printMapSnapshotRef.current = null;
         setIsPrinting(false);
         setPrintTrailId(null);
         setPrintCollection(null);
+        setPrintMapSnapshot(null);
         setIsPreparingPrint(false);
       }
     };
@@ -836,9 +848,11 @@ export default function App() {
   const handleExitPrintView = useCallback(() => {
     printTrailIdRef.current = null;
     printCollectionRef.current = null;
+    printMapSnapshotRef.current = null;
     setIsPrinting(false);
     setPrintTrailId(null);
     setPrintCollection(null);
+    setPrintMapSnapshot(null);
     setIsPreparingPrint(false);
   }, []);
 
@@ -864,8 +878,10 @@ export default function App() {
         clearPrintTrailId: () => {
           printTrailIdRef.current = null;
           printCollectionRef.current = null;
+          printMapSnapshotRef.current = null;
           setPrintTrailId(null);
           setPrintCollection(null);
+          setPrintMapSnapshot(null);
         },
         setIsPrinting,
         setPrintError,
@@ -899,6 +915,45 @@ export default function App() {
           setPrintError,
           onRetry: () => {
             void handlePrintTrail(adventureId);
+          },
+        });
+      } finally {
+        if (isMountedRef.current) {
+          setIsPreparingPrint(false);
+        }
+      }
+    },
+    [isPreparingPrint]
+  );
+
+  const handlePrintMap = useCallback(
+    async (
+      snapshot: import('./components/HistoricMapPrintSummary').HistoricMapPrintSummaryProps
+    ) => {
+      if (isPreparingPrint) return;
+      setPrintError(null);
+      setIsPreparingPrint(true);
+      try {
+        const { runPrintMap } = await import('./utils/printWorkflow');
+        await runPrintMap({
+          loadMapPrintSummary: loadHistoricMapPrintSummary,
+          isMounted: () => isMountedRef.current,
+          applyMapSnapshot: () => {
+            printTrailIdRef.current = null;
+            printCollectionRef.current = null;
+            setPrintTrailId(null);
+            setPrintCollection(null);
+            printMapSnapshotRef.current = snapshot;
+            setPrintMapSnapshot(snapshot);
+          },
+          clearMapSnapshot: () => {
+            printMapSnapshotRef.current = null;
+            setPrintMapSnapshot(null);
+          },
+          setIsPrinting,
+          setPrintError,
+          onRetry: () => {
+            void handlePrintMap(snapshot);
           },
         });
       } finally {
@@ -2287,6 +2342,18 @@ export default function App() {
                         />
                       </Suspense>
                     </TabErrorBoundary>
+                  ) : printMapSnapshot ? (
+                    <TabErrorBoundary
+                      resetKey="print-map"
+                      onRetry={() => handleRetryLazy(historicMapPrintLazy)}
+                    >
+                      <Suspense
+                        key={`print-map-${lazyRetryTick}`}
+                        fallback={<TabLoadingFallback />}
+                      >
+                        <HistoricMapPrintSummary {...printMapSnapshot} />
+                      </Suspense>
+                    </TabErrorBoundary>
                   ) : printTrailId ? (
                     <TabErrorBoundary
                       resetKey={`print-trail-${printTrailId}`}
@@ -2422,6 +2489,7 @@ export default function App() {
                             onJumpToTimelineEvent={handleJumpToTimelineEvent}
                             onOpenStory={openStoryReader}
                             onPrintTrail={handlePrintTrail}
+                            onPrintMap={handlePrintMap}
                             isPreparingPrint={isPreparingPrint}
                             focusedItemId={activeTab === 'map' ? focusedItemId : null}
                             focusRequestNonce={activeTab === 'map' ? focusRequestNonce : 0}
@@ -2588,6 +2656,7 @@ export default function App() {
                         onJumpToCompare={handleJumpToCompare}
                         onJumpToGalleryQuery={handleJumpToGalleryQuery}
                         onJumpToSavedSource={handleJumpToSavedSource}
+                        onJumpToSavedStory={(storyId) => openStoryReader(storyId, [storyId])}
                         onPlotPackOnMap={handlePlotPackOnMap}
                         onPrintResearchBrief={handlePrintResearchBrief}
                         lightboxState={lightboxState}

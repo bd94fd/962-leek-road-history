@@ -45,6 +45,8 @@ export type PendingAudioAction =
   | { type: 'setNarratorVoice'; voice: NarratorVoice }
   | { type: 'setPreferredVoice'; voiceURI: string | null }
   | { type: 'seekToSegment'; index: number }
+  | { type: 'seekToTime'; seconds: number }
+  | { type: 'seekBySeconds'; deltaSeconds: number }
   | { type: 'primeAudioForHandsFree' };
 
 const audioTourEngineLazy = createRetryableLazy(() =>
@@ -55,6 +57,8 @@ const IDLE_PROGRESS_VALUE: AudioTourProgressContextValue = {
   currentSegmentIndex: 0,
   totalSegments: 0,
   segments: [],
+  currentTimeSec: 0,
+  durationSec: 0,
 };
 
 /**
@@ -146,6 +150,12 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
       },
       seekToSegment: (index) => {
         enqueueAction({ type: 'seekToSegment', index });
+      },
+      seekToTime: (seconds) => {
+        enqueueAction({ type: 'seekToTime', seconds });
+      },
+      seekBySeconds: (deltaSeconds) => {
+        enqueueAction({ type: 'seekBySeconds', deltaSeconds });
       },
       primeAudioForHandsFree: () => {
         enqueueAction({ type: 'primeAudioForHandsFree' });
