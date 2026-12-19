@@ -219,7 +219,7 @@ export default function ResidentsTab({
               label="Filter residents by surname, house number or trade"
               value={keyword}
               onChange={handleKeywordChange}
-              placeholder="Filter residents by surname, number or trade…"
+              placeholder="Filter residents…"
               clearLabel="Clear resident filter"
             />
             <span

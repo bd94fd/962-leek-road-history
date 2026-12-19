@@ -706,7 +706,7 @@ export default function GalleryMapView({
           <div className="flex flex-wrap items-center justify-between gap-2">
             {/* biome-ignore lint/a11y/useSemanticElements: segmented base map toggle uses ARIA group */}
             <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Base map">
-              <span className="text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary mr-1">
+              <span className="text-xs font-mono-ref uppercase tracking-wider text-ink-secondary mr-1">
                 Base:
               </span>
               {(
@@ -756,7 +756,7 @@ export default function GalleryMapView({
 
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="block text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary">
+              <span className="block text-xs font-mono-ref uppercase tracking-wider text-ink-secondary">
                 Historic Map Overlay (Old Maps &amp; Aerials)
               </span>
               {onJumpToMap && (
@@ -814,7 +814,7 @@ export default function GalleryMapView({
               })}
             </div>
             {historicFallbackActive && activeHistoricMeta && (
-              <p className="text-[11px] font-mono-ref text-ink-secondary">
+              <p className="text-xs font-mono-ref text-ink-secondary">
                 Showing bundled local archival map plate for {activeHistoricMeta.label} (offline
                 tile fallback).
               </p>
@@ -902,7 +902,7 @@ export default function GalleryMapView({
                     />
                   </span>
                   <span className="min-w-0 flex-1 space-y-0.5">
-                    <span className="block text-[11px] font-mono-ref font-semibold text-potteries-brick">
+                    <span className="block text-xs font-mono-ref font-semibold text-potteries-brick">
                       {plate.date}
                     </span>
                     <span className="block text-xs font-medium text-ink-primary line-clamp-2 leading-snug">
@@ -932,7 +932,7 @@ export default function GalleryMapView({
       {/* Accessible keyboard landmark quick-index below map */}
       {groups.length > 0 && (
         <div className="rounded-2xl bg-white border border-border-hairline p-3 shadow-card space-y-2">
-          <p className="text-[11px] font-mono-ref text-ink-secondary">
+          <p className="text-xs font-mono-ref text-ink-secondary">
             Select a map pin or landmark below to inspect its matching plates:
           </p>
           <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
@@ -959,7 +959,7 @@ export default function GalleryMapView({
                 >
                   <span>{landmark.shortTitle}</span>
                   <span
-                    className={`font-mono-ref text-[10px] px-1.5 py-0.5 rounded-full ${
+                    className={`font-mono-ref text-xs px-1.5 py-0.5 rounded-full ${
                       active ? 'bg-white/20 text-white' : 'bg-surface-muted text-ink-secondary'
                     }`}
                   >

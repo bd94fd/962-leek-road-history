@@ -89,7 +89,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     // Source attributions wrap to 2 lines instead of single-line truncate (licence badge removed in Wave 53)
     const firstCard = mapButtons[0].closest('figure');
     expect(firstCard).toBeTruthy();
-    const sourceLine = firstCard?.querySelector('figcaption p[title]');
+    const sourceLine = firstCard?.querySelector('figcaption p.text-copy-secondary[title]');
     if (sourceLine) {
       expect(sourceLine.className).toContain('line-clamp-2');
       expect(sourceLine.className).not.toContain('truncate');
@@ -185,7 +185,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     Element.prototype.scrollIntoView = scrollIntoViewMock;
 
     const { container } = render(
-      <HorizontalScrollStrip activeKey="b" nudgeLabel="test pills">
+      <HorizontalScrollStrip activeKey="b" mobileControls="flanking" nudgeLabel="test pills">
         <div className="flex flex-nowrap w-max">
           <button type="button" aria-pressed={false}>
             Alpha

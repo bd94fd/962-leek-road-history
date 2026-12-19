@@ -336,7 +336,7 @@ export function PrintableCorridorMap({
         </svg>
       </div>
 
-      <figcaption className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-secondary">
+      <figcaption className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-secondary">
         <span>
           <strong className="text-ink-primary">{title}:</strong> {caption ?? plate.label} (offline
           corridor plate — no external tiles required).

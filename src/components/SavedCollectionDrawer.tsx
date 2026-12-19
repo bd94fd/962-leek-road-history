@@ -157,7 +157,7 @@ function SavedItemAnnotations({
         {tags.map((tag) => (
           <span
             key={tag}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-muted border border-control-border text-[11px] font-medium text-ink-primary"
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-muted border border-control-border text-xs font-medium text-ink-primary"
           >
             <span>{tag}</span>
             {!readOnly && (
@@ -187,7 +187,7 @@ function SavedItemAnnotations({
               maxLength={MAX_SAVED_TAG_LENGTH}
               placeholder="Add tag…"
               aria-label={`Add tag for ${itemLabel}`}
-              className="w-24 px-2 py-0.5 rounded-md border border-control-border bg-white text-[11px] text-ink-primary placeholder:text-ink-secondary/70 focus:outline-hidden focus:border-blue-brick"
+              className="w-24 px-2 py-0.5 rounded-md border border-control-border bg-white text-xs text-ink-primary placeholder:text-ink-secondary/70 focus:outline-hidden focus:border-blue-brick"
             />
             <button
               type="button"
@@ -205,7 +205,7 @@ function SavedItemAnnotations({
       {/* Inline note */}
       {readOnly ? (
         note ? (
-          <p className="text-[11px] text-ink-secondary italic leading-relaxed">{note}</p>
+          <p className="text-xs text-ink-secondary italic leading-relaxed">{note}</p>
         ) : null
       ) : (
         <input
@@ -225,7 +225,7 @@ function SavedItemAnnotations({
           maxLength={MAX_SAVED_ITEM_NOTE_LENGTH}
           placeholder="Add research note…"
           aria-label={`Research note for ${itemLabel}`}
-          className="w-full px-2 py-1 rounded-md border border-border-hairline bg-white text-[11px] text-ink-primary placeholder:text-ink-secondary/70 focus:outline-hidden focus:border-blue-brick"
+          className="w-full px-2 py-1 rounded-md border border-border-hairline bg-white text-xs text-ink-primary placeholder:text-ink-secondary/70 focus:outline-hidden focus:border-blue-brick"
         />
       )}
     </div>
@@ -1187,10 +1187,10 @@ export default function SavedCollectionDrawer({
             </div>
 
             {copiedLinkNotice && (
-              <p className="text-[11px] font-mono-ref text-[#2B593F]">{copiedLinkNotice}</p>
+              <p className="text-xs font-mono-ref text-[#2B593F]">{copiedLinkNotice}</p>
             )}
             {copyLinkFailed && (
-              <p role="alert" className="text-[11px] font-medium text-potteries-brick">
+              <p role="alert" className="text-xs font-medium text-potteries-brick">
                 Clipboard access was unavailable. Try copying the URL from your browser address bar.
               </p>
             )}
@@ -1210,7 +1210,7 @@ export default function SavedCollectionDrawer({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setCitationStyle(style.id)}
-                      className={`px-2 py-1 min-h-[32px] rounded-md text-[11px] font-mono-ref font-semibold cursor-pointer transition-colors ${
+                      className={`px-2 py-1 min-h-[32px] rounded-md text-xs font-mono-ref font-semibold cursor-pointer transition-colors ${
                         active ? 'bg-blue-brick text-white' : 'text-ink-primary hover:bg-white/70'
                       }`}
                     >
@@ -1410,7 +1410,7 @@ export default function SavedCollectionDrawer({
                   aria-label="Filter saved items by tag"
                   className="flex flex-wrap items-center gap-1.5"
                 >
-                  <span className="inline-flex items-center gap-1 text-[11px] font-mono-ref text-ink-secondary mr-0.5">
+                  <span className="inline-flex items-center gap-1 text-xs font-mono-ref text-ink-secondary mr-0.5">
                     <Tag className="w-3 h-3" aria-hidden="true" />
                     <span>Tags:</span>
                   </span>
@@ -1418,7 +1418,7 @@ export default function SavedCollectionDrawer({
                     type="button"
                     aria-pressed={activeTagFilter === null}
                     onClick={() => setActiveTagFilter(null)}
-                    className={`px-2 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer transition-colors border ${
+                    className={`px-2 py-0.5 rounded-full text-xs font-semibold cursor-pointer transition-colors border ${
                       activeTagFilter === null
                         ? 'bg-blue-brick text-white border-blue-brick'
                         : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
@@ -1434,7 +1434,7 @@ export default function SavedCollectionDrawer({
                         type="button"
                         aria-pressed={active}
                         onClick={() => setActiveTagFilter(active ? null : tag)}
-                        className={`px-2 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer transition-colors border ${
+                        className={`px-2 py-0.5 rounded-full text-xs font-semibold cursor-pointer transition-colors border ${
                           active
                             ? 'bg-potteries-brick text-white border-potteries-brick'
                             : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
@@ -1490,7 +1490,7 @@ export default function SavedCollectionDrawer({
                                 />
                               </span>
                               <span className="min-w-0 flex-1 space-y-0.5">
-                                <span className="block text-[11px] font-mono-ref font-semibold text-potteries-brick">
+                                <span className="block text-xs font-mono-ref font-semibold text-potteries-brick">
                                   {plate.date}
                                 </span>
                                 <span className="block text-xs font-medium text-ink-primary group-hover:text-potteries-brick transition-colors line-clamp-2 leading-snug">
@@ -1552,7 +1552,7 @@ export default function SavedCollectionDrawer({
                               <span className="block text-xs font-semibold text-ink-primary group-hover:text-potteries-brick transition-colors">
                                 {pair.title}
                               </span>
-                              <span className="block text-[11px] text-ink-secondary truncate">
+                              <span className="block text-xs text-ink-secondary truncate">
                                 {pair.location} · {pair.beforeLabel} vs {pair.afterLabel}
                               </span>
                             </button>
@@ -1607,7 +1607,7 @@ export default function SavedCollectionDrawer({
                               }}
                               className="flex-1 min-w-0 text-left space-y-0.5 cursor-pointer group"
                             >
-                              <span className="block text-[11px] font-mono-ref text-blue-brick font-semibold">
+                              <span className="block text-xs font-mono-ref text-blue-brick font-semibold">
                                 {src.repository}
                               </span>
                               <span className="block text-xs font-medium text-ink-primary group-hover:text-potteries-brick transition-colors line-clamp-2 leading-snug">

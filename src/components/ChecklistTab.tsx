@@ -1420,7 +1420,7 @@ export default function ChecklistTab({
                 label="Filter archive checklist by keyword or reference"
                 value={keyword}
                 onChange={handleKeywordChange}
-                placeholder="Filter checklist by keyword, reference or notes…"
+                placeholder="Filter checklist…"
                 clearLabel="Clear checklist filter"
               />
               <span

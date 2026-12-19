@@ -741,6 +741,7 @@ export default function SourcesTab({
                             <button
                               key={link.id}
                               type="button"
+                              title={`${link.section} · ${link.label}`}
                               onClick={() =>
                                 onNavigateTab?.({
                                   tab: link.tab,
@@ -751,12 +752,14 @@ export default function SourcesTab({
                                   q: link.q ?? null,
                                 })
                               }
-                              className="inline-flex items-center gap-1 px-2 py-0.5 min-h-[28px] rounded-full bg-white border border-border-interactive text-xs text-blue-brick hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer max-w-full"
+                              className="inline-flex items-baseline gap-1.5 px-2.5 py-1 min-h-[28px] rounded-2xl sm:rounded-full bg-white border border-border-interactive text-xs text-blue-brick hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer max-w-full text-left"
                             >
                               <span className="font-mono-ref text-xs uppercase text-ink-secondary shrink-0">
                                 {link.section}
                               </span>
-                              <span className="truncate max-w-[220px]">{link.label}</span>
+                              <span className="truncate sm:max-w-[380px] lg:max-w-none lg:whitespace-normal lg:overflow-visible">
+                                {link.label}
+                              </span>
                             </button>
                           ))}
                           {backlinks.length > MAX_VISIBLE_BACKLINKS && (

@@ -132,7 +132,7 @@ const SearchSectionPillBar = memo(function SearchSectionPillBar({
           aria-pressed={selectedSection === 'all'}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => onSelectSection('all')}
-          className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums border transition-colors cursor-pointer ${
+          className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums border transition-colors cursor-pointer ${
             selectedSection === 'all'
               ? 'bg-blue-brick text-white border-blue-brick'
               : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
@@ -149,7 +149,7 @@ const SearchSectionPillBar = memo(function SearchSectionPillBar({
               aria-pressed={active}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => onSelectSection(group.providerId)}
-              className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums border transition-colors cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums border transition-colors cursor-pointer ${
                 active
                   ? 'bg-potteries-brick text-white border-potteries-brick'
                   : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
@@ -362,7 +362,7 @@ const ArchiveSearchPopover = memo(function ArchiveSearchPopover({
               {totalHits} {totalHits === 1 ? 'match' : 'matches'} for “{query.trim()}”
             </span>
             {!isCompactViewport && (
-              <span className="text-[11px] text-ink-secondary">
+              <span className="text-xs text-ink-secondary">
                 ↑↓ Navigate · Enter Open · Esc Close
               </span>
             )}

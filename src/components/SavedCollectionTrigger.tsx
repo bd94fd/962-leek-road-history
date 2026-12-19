@@ -35,7 +35,7 @@ export function SavedCollectionTrigger({
       <span className="sr-only sm:not-sr-only">Saved</span>{' '}
       <span
         data-testid="saved-collection-badge"
-        className={`inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 rounded-full text-[11px] tabular-nums font-semibold ${
+        className={`inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 rounded-full text-xs tabular-nums font-semibold ${
           hasSaved ? 'bg-white/20 text-white' : 'bg-surface-muted text-ink-secondary'
         }`}
       >
