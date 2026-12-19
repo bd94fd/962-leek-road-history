@@ -83,7 +83,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     await user.keyboard('{Escape}');
 
     // Residents keyword search (under Our House)
-    await user.click(screen.getByRole('tab', { name: 'Our House' }));
+    await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
     await user.click(await screen.findByRole('tab', { name: 'Residents' }, { timeout: 5000 }));
     await screen.findByLabelText(/Filter residents by surname/i);
     await user.type(screen.getByLabelText(/Filter residents by surname/i), 'Cooper');
@@ -108,7 +108,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('tab', { name: 'Our House' }));
+    await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
     await user.click(
       await screen.findByRole('tab', { name: 'Terrace (41 Bays)' }, { timeout: 5000 })
     );
@@ -166,7 +166,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     const user = userEvent.setup();
     const { unmount } = render(<App />);
 
-    await user.click(screen.getByRole('tab', { name: 'Our House' }));
+    await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
     await user.click(await screen.findByRole('tab', { name: 'Checklist' }, { timeout: 5000 }));
     expect(await screen.findByText(`0 / ${CHECKLIST.length} completed`)).toBeTruthy();
 
@@ -205,7 +205,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     // Unmount and re-mount to verify localStorage rehydration
     unmount();
     render(<App />);
-    await user.click(screen.getByRole('tab', { name: 'Our House' }));
+    await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
     await user.click(await screen.findByRole('tab', { name: 'Checklist' }, { timeout: 5000 }));
     expect(await screen.findByText(`1 / ${CHECKLIST.length} completed`)).toBeTruthy();
 
@@ -226,7 +226,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
       const user = userEvent.setup();
       render(<App />);
 
-      await user.click(screen.getByRole('tab', { name: 'Our House' }));
+      await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
       await user.click(await screen.findByRole('tab', { name: 'Checklist' }, { timeout: 5000 }));
       expect(await screen.findByText(`0 / ${CHECKLIST.length} completed`)).toBeTruthy();
       for (const item of CHECKLIST) {
@@ -239,7 +239,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('tab', { name: 'Our House' }));
+    await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
     await user.click(await screen.findByRole('tab', { name: 'Sold Prices' }, { timeout: 5000 }));
     const table = await screen.findByRole('table');
 

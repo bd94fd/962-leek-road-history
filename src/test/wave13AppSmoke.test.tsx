@@ -74,7 +74,7 @@ describe('Wave 13 App-level shell smoke tests', () => {
     ).toBeTruthy();
     const houseTablist = await screen.findByRole(
       'tablist',
-      { name: 'Our House sections' },
+      { name: '962 & Archive sections' },
       { timeout: 5000 }
     );
     expect(

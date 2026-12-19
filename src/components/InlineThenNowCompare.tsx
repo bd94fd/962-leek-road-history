@@ -1,0 +1,142 @@
+import { ArrowLeftRight, Columns2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { GALLERY_BY_FILE } from '../data/galleryData';
+import type { ComparisonPair } from '../data/types';
+import { ResponsivePicture } from './ResponsivePicture';
+
+interface InlineThenNowCompareProps {
+  pairId: string;
+  onOpenFullCompare?: (pairId: string) => void;
+}
+
+/**
+ * Lightweight, touch-friendly finger-swipe Then & Now comparison card embedded
+ * directly inside StoryReaderModal whenever a story has verified paired plates.
+ */
+export function InlineThenNowCompare({ pairId, onOpenFullCompare }: InlineThenNowCompareProps) {
+  const [pair, setPair] = useState<ComparisonPair | null>(null);
+  const [splitPercent, setSplitPercent] = useState(50);
+
+  useEffect(() => {
+    let active = true;
+    setSplitPercent(50);
+    import('../data/comparisonPairs')
+      .then(({ COMPARISON_PAIRS }) => {
+        if (!active) return;
+        const found = COMPARISON_PAIRS.find((entry) => entry.id === pairId) ?? null;
+        setPair(found);
+      })
+      .catch(() => {
+        if (active) setPair(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [pairId]);
+
+  if (!pair) return null;
+  const beforeItem = GALLERY_BY_FILE.get(pair.beforeFile);
+  const afterItem = GALLERY_BY_FILE.get(pair.afterFile);
+  if (!beforeItem || !afterItem) return null;
+
+  return (
+    <section
+      aria-label={`Then and Now comparison: ${pair.title}`}
+      data-testid="inline-then-now-compare"
+      className="rounded-2xl bg-white border border-border-hairline p-3.5 sm:p-4 space-y-3 shadow-card"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0">
+          <span className="inline-flex items-center gap-1.5 text-micro-label text-[#1F4E5F]">
+            <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Slide Then &amp; Now</span>
+          </span>
+          <h3 className="text-base font-semibold text-ink-primary leading-snug mt-0.5">
+            {pair.title}
+          </h3>
+        </div>
+        {onOpenFullCompare && (
+          <button
+            type="button"
+            onClick={() => onOpenFullCompare(pair.id)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted text-xs font-semibold cursor-pointer transition-colors shrink-0"
+          >
+            <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Full Compare</span>
+          </button>
+        )}
+      </div>
+
+      {/* Interactive Finger-Swipe Wipe Frame */}
+      <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#141210] select-none touch-pan-y">
+        {/* After (Today / Newer) Layer */}
+        <ResponsivePicture
+          file={afterItem.file}
+          alt={afterItem.alt}
+          variant={afterItem.variant}
+          mode="display"
+          sizes="(min-width: 768px) 620px, 95vw"
+          loading="lazy"
+          decoding="async"
+          pictureClassName="block absolute inset-0 w-full h-full"
+          className="w-full h-full object-cover"
+        />
+
+        {/* Before (Historic) Clipped Layer */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 overflow-hidden"
+          style={{ clipPath: `inset(0 ${100 - splitPercent}% 0 0)` }}
+        >
+          <ResponsivePicture
+            file={beforeItem.file}
+            alt=""
+            variant={beforeItem.variant}
+            mode="display"
+            sizes="(min-width: 768px) 620px, 95vw"
+            loading="lazy"
+            decoding="async"
+            pictureClassName="block absolute inset-0 w-full h-full"
+            className="w-full h-full object-cover"
+          />
+        </div>
+
+        {/* Vertical Divider Line & Handle */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-y-0 w-0.5 bg-white/95 shadow-card pointer-events-none"
+          style={{ left: `${splitPercent}%` }}
+        >
+          <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white text-ink-primary border border-control-border shadow-floating flex items-center justify-center">
+            <ArrowLeftRight className="w-4 h-4" />
+          </span>
+        </div>
+
+        {/* Corner Era Badges */}
+        <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/75 text-white text-xs font-semibold backdrop-blur-xs pointer-events-none">
+          {pair.beforeLabel}
+        </span>
+        <span className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/92 text-ink-primary text-xs font-semibold shadow-card pointer-events-none">
+          {pair.afterLabel}
+        </span>
+
+        {/* Accessible Full-Frame Range Input for Touch & Keyboard Dragging */}
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={splitPercent}
+          onChange={(e) => setSplitPercent(Number(e.target.value))}
+          aria-label={`Compare ${pair.beforeLabel} and ${pair.afterLabel} (${splitPercent}% historic view)`}
+          className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0"
+        />
+      </div>
+
+      <p className="text-xs text-ink-secondary leading-relaxed">
+        Drag across the photo to wipe between{' '}
+        <strong className="text-ink-primary">{pair.beforeLabel}</strong> and{' '}
+        <strong className="text-ink-primary">{pair.afterLabel}</strong>.
+      </p>
+    </section>
+  );
+}

@@ -58,11 +58,11 @@ describe('Wave 10 — Workstream 1: Overview Hero Spread & Slim HouseSubNav', ()
       />
     );
 
-    const subTablist = screen.getByRole('tablist', { name: /Our House/i });
-    expect(within(subTablist).getAllByRole('tab')).toHaveLength(6);
+    const subTablist = screen.getByRole('tablist', { name: /962 & Archive/i });
+    expect(within(subTablist).getAllByRole('tab')).toHaveLength(8);
     expect(screen.getByRole('button', { name: 'Print Dossier' })).toBeTruthy();
 
-    const brandLabel = screen.getByText('962 Leek Road');
+    const brandLabel = screen.getByText('962 & Archive');
     expect(brandLabel.tagName).toBe('SPAN');
   });
 });

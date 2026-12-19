@@ -3,13 +3,15 @@ import {
   BookBookmark,
   BookOpen,
   BuildingComplex,
+  Clock,
   House,
+  Image as ImageIcon,
   Printer,
   TrendingUp,
   Users,
 } from 'lucide-react';
 import type { RefObject } from 'react';
-import { SOURCES_COUNT } from '../data/landingData';
+import { GALLERY_COUNT, SOURCES_COUNT } from '../data/landingData';
 import type { HouseSubTabId, TabId } from '../utils/hashState';
 import { AccessibleTabList } from './AccessibleTabList';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
@@ -20,14 +22,21 @@ const HOUSE_SUB_TABS: {
   fullTitle: string;
   icon: typeof BookOpen;
 }[] = [
-  { id: 'overview', label: 'Overview', fullTitle: 'Overview', icon: BookOpen },
+  { id: 'overview', label: '962 Overview', fullTitle: '962 Leek Road Overview', icon: BookOpen },
   {
     id: 'terrace',
     label: 'Terrace (41 Bays)',
     fullTitle: 'Terrace & Architecture',
     icon: BuildingComplex,
   },
-  { id: 'residents', label: 'Residents', fullTitle: 'Residents', icon: Users },
+  { id: 'residents', label: 'Residents', fullTitle: 'Residents & Census', icon: Users },
+  {
+    id: 'gallery',
+    label: `Pictures (${GALLERY_COUNT})`,
+    fullTitle: `Archive Pictures (${GALLERY_COUNT} Images)`,
+    icon: ImageIcon,
+  },
+  { id: 'timeline', label: 'Timeline', fullTitle: 'Timeline (Deep Time–2026)', icon: Clock },
   { id: 'prices', label: 'Sold Prices', fullTitle: 'Sold Prices (1995–2026)', icon: TrendingUp },
   { id: 'checklist', label: 'Checklist', fullTitle: 'Archive Checklist', icon: Archive },
   {
@@ -55,7 +64,7 @@ export default function HouseSubNav({
 }: HouseSubNavProps) {
   return (
     <section
-      aria-label="Our House section navigation"
+      aria-label="962 & Archive section navigation"
       className="print-hidden bg-white rounded-2xl border border-border-hairline px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-card"
     >
       <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 lg:gap-3">
@@ -65,11 +74,11 @@ export default function HouseSubNav({
           </span>
           <div className="min-w-0">
             <span className="block text-sm font-bold text-ink-primary leading-tight tracking-tight whitespace-nowrap">
-              962 Leek Road
+              962 &amp; Archive
             </span>
             <p className="sr-only">
-              Our House: 962 Leek Road (formerly Trent Terrace) · ST1 6AT · OS Sheet XII.14 · 41-bay
-              terrace, residents, prices &amp; checklist
+              962 Leek Road (formerly Trent Terrace) · ST1 6AT · OS Sheet XII.14 · 41-bay terrace,
+              residents, pictures, timeline, sold prices, checklist &amp; sources
             </p>
           </div>
         </div>
@@ -79,7 +88,7 @@ export default function HouseSubNav({
           disabled={isPreparingPrint}
           aria-busy={isPreparingPrint || undefined}
           onClick={onPrintDossier}
-          className="print-hidden lg:order-3 shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl text-xs font-sans font-semibold bg-paper-bg text-blue-brick border border-control-border hover:bg-blue-brick hover:text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+          className="print-hidden lg:order-3 shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl text-xs font-sans font-semibold bg-paper-bg text-blue-brick border border-control-border hover:bg-blue-brick hover:text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
         >
           <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>{isPreparingPrint ? 'Preparing…' : 'Print Dossier'}</span>
@@ -89,20 +98,20 @@ export default function HouseSubNav({
           <HorizontalScrollStrip
             activeKey={activeHouseSubTab}
             surfaceColor="#FFFFFF"
-            nudgeLabel="Our House sections"
+            nudgeLabel="962 & Archive sections"
             className="w-full lg:w-auto lg:max-w-full"
           >
             <AccessibleTabList
               items={HOUSE_SUB_TABS}
               activeId={activeHouseSubTab}
               onSelect={onSelectTab}
-              ariaLabel="Our House sections"
+              ariaLabel="962 & Archive sections"
               idPrefix="house-tab-"
               panelIdPrefix="house-panel-"
               tabRefs={houseSubTabRefs}
               className="flex flex-nowrap gap-1.5 pb-0.5 lg:pb-0 w-max"
               getTabClassName={(active) =>
-                `inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-[40px] px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                `inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-[44px] sm:min-h-[40px] px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'bg-blue-brick text-white shadow-card'
                     : 'bg-paper-bg text-ink-secondary border border-control-border hover:bg-surface-muted hover:text-ink-primary'

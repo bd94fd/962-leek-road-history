@@ -1,4 +1,4 @@
-import { Clock, Compass, House, Image as ImageIcon, Map as MapIcon, Search, X } from 'lucide-react';
+import { BookOpen, House, Map as MapIcon, Search, X } from 'lucide-react';
 import { Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { AccessibleTabList } from './components/AccessibleTabList';
 import { ArchiveSearch } from './components/ArchiveSearch';
@@ -76,57 +76,43 @@ const PRIMARY_TABS: {
   label: string;
   mobileLabel: string;
   fullTitle: string;
-  icon: typeof Compass;
+  icon: typeof BookOpen;
 }[] = [
   {
     id: 'explore',
-    label: 'Explore',
-    mobileLabel: 'Explore',
-    fullTitle: 'Explore Local History Within Walking Distance',
-    icon: Compass,
+    label: 'Stories',
+    mobileLabel: 'Stories',
+    fullTitle: 'True Local Stories — Bucknall & the Caldon Canal',
+    icon: BookOpen,
   },
   {
     id: 'map',
     label: 'Map',
     mobileLabel: 'Map',
-    fullTitle: 'Interactive Historic Map',
+    fullTitle: 'Tap & See Historic Map',
     icon: MapIcon,
   },
   {
-    id: 'gallery',
-    label: `Pictures (${GALLERY_COUNT})`,
-    mobileLabel: 'Pictures',
-    fullTitle: `Archive Pictures (${GALLERY_COUNT} Images)`,
-    icon: ImageIcon,
-  },
-  {
-    id: 'timeline',
-    label: 'Timeline',
-    mobileLabel: 'Timeline',
-    fullTitle: 'Timeline (Deep Time–2026)',
-    icon: Clock,
-  },
-  {
     id: 'house',
-    label: 'Our House',
-    mobileLabel: 'House',
-    fullTitle: 'Our House — 962 Leek Road / Trent Terrace',
+    label: '962 & Archive',
+    mobileLabel: '962 & Archive',
+    fullTitle: '962 Leek Road Dossier, Pictures, Timeline & Archive',
     icon: House,
   },
 ];
 
 const TAB_TITLES: Record<TabId, string> = {
-  explore: 'Explore Local History Within Walking Distance',
-  map: 'Interactive Historic Map',
-  gallery: `Archive Pictures (${GALLERY_COUNT} Images)`,
-  timeline: 'Timeline (Deep Time–2026)',
-  house: 'Our House — Overview',
-  overview: 'Our House — Overview',
-  terrace: 'Our House — Terrace & Architecture',
-  residents: 'Our House — Residents',
-  prices: 'Our House — Sold Prices (1995–2026)',
-  checklist: 'Our House — Archive Checklist',
-  sources: `Our House — Archival Sources (${SOURCES_COUNT})`,
+  explore: 'True Local Stories Within Walking Distance',
+  map: 'Tap & See Historic Map',
+  gallery: `962 & Archive — Pictures (${GALLERY_COUNT} Images)`,
+  timeline: '962 & Archive — Timeline (Deep Time–2026)',
+  house: '962 & Archive — Overview',
+  overview: '962 & Archive — Overview',
+  terrace: '962 & Archive — Terrace & Architecture',
+  residents: '962 & Archive — Residents',
+  prices: '962 & Archive — Sold Prices (1995–2026)',
+  checklist: '962 & Archive — Archive Checklist',
+  sources: `962 & Archive — Archival Sources (${SOURCES_COUNT})`,
 };
 
 const ALL_STORY_IDS: readonly string[] = LOCAL_STORY_SUMMARIES.map((story) => story.id);
@@ -2159,7 +2145,7 @@ export default function App() {
                     }
                     renderTabContent={(item) => {
                       const fullItem = PRIMARY_TABS.find((t) => t.id === item.id);
-                      const Icon = fullItem?.icon ?? Compass;
+                      const Icon = fullItem?.icon ?? BookOpen;
                       return (
                         <>
                           <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -2456,7 +2442,7 @@ export default function App() {
               aria-label="Mobile navigation"
               className="print-hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-border-hairline shadow-[0_-2px_10px_rgba(30,28,26,0.06)] pb-[env(safe-area-inset-bottom)]"
             >
-              <div className="grid grid-cols-5 max-w-lg mx-auto">
+              <div className="grid grid-cols-3 max-w-lg mx-auto">
                 {PRIMARY_TABS.map(({ id, mobileLabel, fullTitle, icon: Icon }) => {
                   const active = activePrimaryNav === id;
                   return (

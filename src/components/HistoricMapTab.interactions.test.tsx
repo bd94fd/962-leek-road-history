@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { BGS_BOREHOLES, MAP_LANDMARKS, STATUTORY_HERITAGE_RECORDS } from '../data/mapData';
@@ -59,6 +59,8 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
   it('switches to Split Curtain mode with dynamic overlay/base labels, clip-path, and full keyboard/ARIA slider controls', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     const splitToggle = screen.getByRole('button', { name: 'Split Curtain' });
     await user.click(splitToggle);
@@ -108,6 +110,8 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     const onOpenStory = vi.fn();
 
     render(<HistoricMapTab onSelectImage={vi.fn()} onOpenStory={onOpenStory} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
     const trailBtn = screen.getByRole('button', { name: /Trains & Canal Walk \(5\)/i });
@@ -129,7 +133,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     await user.click(stampBtn);
     expect(within(inspector).getByRole('button', { name: /Spotted ✓/i })).toBeTruthy();
 
-    await user.click(within(inspector).getByRole('button', { name: /Read & Listen/i }));
+    await user.click(within(inspector).getByRole('button', { name: /Read the story/i }));
     expect(onOpenStory).toHaveBeenCalledTimes(1);
 
     await user.click(within(inspector).getByRole('button', { name: /Next Stop/i }));
@@ -148,6 +152,8 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
       });
 
       render(<HistoricMapTab onSelectImage={vi.fn()} />);
+      const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+      if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
       const locateBtn = screen.getByRole('button', { name: 'Locate me on the map' });
       await user.click(locateBtn);
       expect(screen.getByText(/Location isn’t available in this browser/i)).toBeTruthy();
@@ -187,6 +193,8 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
 
   it('supports keyboard activation (Enter/Space) and roving tabindex (ArrowRight/Home/End) on map markers without rebuilding markers', () => {
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     expect(markerInstances.length).toBe(MAP_LANDMARKS.length);
     expect(markerInstances[0].options.keyboard).toBe(false);
@@ -238,6 +246,8 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
   it('exposes pin filter group semantics and focuses landmark heading with live announcement when selecting from directory', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
     const pinGroup = screen.getByRole('group', { name: 'Map pin category filters' });
@@ -269,6 +279,8 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
   it('uses plain editorial map labels, aligned category pin counts summing to MAP_LANDMARKS.length, and inline keyword filtering', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
 
@@ -328,6 +340,8 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
       });
 
       render(<HistoricMapTab onSelectImage={vi.fn()} />);
+      const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+      if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
       // Locate Me positioned top-24 left-3 (below Leaflet zoom controls, away from attribution)
       const locateBtn = screen.getByRole('button', { name: 'Locate me on the map' });
@@ -431,6 +445,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     expect(dismissFocusBtn.className).toContain('min-h-[36px]');
 
     // Opacity preset buttons (inside Layers & Filters popover) and #time-travel-slider
+    await user.click(screen.getByRole('button', { name: /More map tools/i }));
     const timeSlider = document.getElementById('time-travel-slider');
     expect(timeSlider?.className).toContain('min-h-[36px]');
 
@@ -498,6 +513,8 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     }
 
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     const totalRefCount = BGS_BOREHOLES.length + STATUTORY_HERITAGE_RECORDS.length;
     const refToggle = screen.getByRole('button', {

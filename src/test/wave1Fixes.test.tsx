@@ -280,7 +280,7 @@ describe('Wave 1 — Area 4: Guided Tour 1-indexed deep links, Georgian era & UR
 
     // Story Reader -> Show on Map should commit a single history pushState entry
     const pushStateSpy = vi.spyOn(window.history, 'pushState');
-    await user.click(screen.getByRole('tab', { name: /^Explore$/i }));
+    await user.click(screen.getByRole('tab', { name: /^Stories$/i }));
     const readStoryBtn = (await screen.findAllByRole('button', { name: /Read story/i }))[0];
     await user.click(readStoryBtn);
     const showOnMapBtn = await screen.findByRole('button', { name: /Show on Map/i });

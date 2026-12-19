@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -12,7 +13,9 @@ import {
   Pause,
   Play,
   Repeat,
+  Share2,
   Stamp,
+  Users,
   Volume2,
   X,
 } from 'lucide-react';
@@ -27,19 +30,23 @@ import {
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE } from '../data/galleryData';
+import { findGlossaryTermsInText } from '../data/localGlossary';
 import {
   ENRICHED_LOCAL_STORIES,
   type EnrichedLocalStory,
   getAdventureById,
   type WalkingAdventureId,
 } from '../data/localStories';
-import type { GalleryItem } from '../data/types';
+import { RESIDENTS } from '../data/residentsData';
+import type { GalleryItem, ResidentRecord } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import { copyTextToClipboard } from '../utils/citationFormat';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { DESKTOP_MODAL_RADIUS_CLASS } from '../utils/overlayPrimitives';
 import { useWalkPassport } from '../utils/walkPassport';
 import { CitationList } from './CitationList';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
+import { InlineThenNowCompare } from './InlineThenNowCompare';
 import { ResponsivePicture } from './ResponsivePicture';
 
 function formatExtraPhotoCaption(date: string, caption: string): string {
@@ -57,6 +64,38 @@ function formatExtraPhotoCaption(date: string, caption: string): string {
 const ENRICHED_STORY_BY_ID = new Map<string, EnrichedLocalStory>(
   ENRICHED_LOCAL_STORIES.map((entry) => [entry.id, entry])
 );
+
+const STORY_RESIDENT_KEYWORDS: Record<string, readonly string[]> = {
+  'coal-miners-under-bucknall': ['miner', 'collier', 'coal', 'pit'],
+  'steam-trains-down-the-road': ['rail', 'engine', 'guard', 'driver', 'clerk', 'carter'],
+  'glowing-steel-ivy-house-foundry': ['iron', 'moulder', 'foundry', 'smith', 'engineer', 'fitter'],
+  'waterwheel-flint-mill': ['potter', 'miller', 'flint', 'crusher', 'clay', 'kiln'],
+  'narrowboats-caldon-canal': ['boat', 'canal', 'wharf', 'carter', 'labourer'],
+  'turnpike-road-and-buses': ['driver', 'carrier', 'grocer', 'shop', 'keeper', 'post'],
+};
+
+function selectVerifiedResidentsForStory(story: EnrichedLocalStory): readonly ResidentRecord[] {
+  const keywords = STORY_RESIDENT_KEYWORDS[story.id] ?? [];
+  const matched: ResidentRecord[] = [];
+  if (keywords.length > 0) {
+    for (const resident of RESIDENTS) {
+      const haystack = `${resident.tradeOrRole} ${resident.biography}`.toLowerCase();
+      if (keywords.some((kw) => haystack.includes(kw))) {
+        matched.push(resident);
+      }
+      if (matched.length >= 2) break;
+    }
+  }
+  if (matched.length < 2) {
+    for (const resident of RESIDENTS) {
+      if (!matched.includes(resident)) {
+        matched.push(resident);
+      }
+      if (matched.length >= 2) break;
+    }
+  }
+  return matched;
+}
 
 interface StoryReaderModalProps {
   story?: EnrichedLocalStory;
@@ -211,6 +250,72 @@ function StoryReaderModalInner({
   }, [audioTour]);
 
   const [sourcesExpanded, setSourcesExpanded] = useState(false);
+  const [shareStatus, setShareStatus] = useState<string | null>(null);
+  const [activeGlossaryTerm, setActiveGlossaryTerm] = useState<string | null>(null);
+  const sourcesDetailsRef = useRef<HTMLDetailsElement | null>(null);
+
+  const comparisonPairIds = useMemo(
+    () => findComparisonIdsForLandmark(story.landmarkId),
+    [story.landmarkId]
+  );
+
+  const glossaryMatches = useMemo(() => {
+    const combinedText = [
+      story.title,
+      story.hook,
+      ...story.paragraphs,
+      story.spotToday,
+      story.didYouKnow,
+    ].join(' ');
+    return findGlossaryTermsInText(combinedText);
+  }, [story]);
+
+  const storyResidents = useMemo(() => selectVerifiedResidentsForStory(story), [story]);
+
+  useEffect(() => {
+    if (!story.id) return;
+    setActiveGlossaryTerm(null);
+    setShareStatus(null);
+  }, [story.id]);
+
+  const handleShareStory = useCallback(async () => {
+    const shareUrl =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}${window.location.pathname}#tab=explore&story=${encodeURIComponent(story.id)}`
+        : `#tab=explore&story=${encodeURIComponent(story.id)}`;
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: `${story.title} — 962 Leek Road & Bucknall History`,
+          text: story.hook,
+          url: shareUrl,
+        });
+        setShareStatus('Story shared');
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          return;
+        }
+      }
+    }
+    const copied = await copyTextToClipboard(shareUrl);
+    setShareStatus(copied ? 'Story link copied' : 'Copy link from address bar');
+  }, [story.hook, story.id, story.title]);
+
+  useEffect(() => {
+    if (!shareStatus || typeof window === 'undefined') return;
+    const timer = window.setTimeout(() => setShareStatus(null), 2600);
+    return () => window.clearTimeout(timer);
+  }, [shareStatus]);
+
+  const handleJumpToSources = useCallback(() => {
+    setSourcesExpanded(true);
+    const detailsEl = sourcesDetailsRef.current;
+    if (detailsEl) {
+      detailsEl.open = true;
+      detailsEl.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, []);
 
   const heroGalleryItem = GALLERY_BY_FILE.get(story.heroImageFile) ?? null;
 
@@ -346,7 +451,21 @@ function StoryReaderModalInner({
               </p>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => void handleShareStory()}
+                aria-label={`Share story: ${story.title}`}
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full bg-surface-muted text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
+              >
+                {shareStatus ? (
+                  <Check className="w-3.5 h-3.5 shrink-0 text-[#3E5C45]" aria-hidden="true" />
+                ) : (
+                  <Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                )}
+                <span className="hidden sm:inline">{shareStatus ? 'Copied' : 'Share'}</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => {
@@ -385,9 +504,11 @@ function StoryReaderModalInner({
           </div>
         </header>
 
-        {/* Visually hidden polite announcer for stop changes */}
+        {/* Visually hidden polite announcer for stop changes and share status */}
         <div role="status" aria-live="polite" className="sr-only">
-          Stop {safeIndex + 1} of {stories.length}: {story.title}
+          {shareStatus
+            ? `${shareStatus}: ${story.title}`
+            : `Stop ${safeIndex + 1} of ${stories.length}: ${story.title}`}
         </div>
 
         {/* Scrollable Illustrated Story Body */}
@@ -507,14 +628,22 @@ function StoryReaderModalInner({
               <p className="font-serif italic font-normal text-base sm:text-lg text-ink-secondary leading-relaxed">
                 {story.hook}
               </p>
-              {(() => {
-                const comparisonPairIds = findComparisonIdsForLandmark(story.landmarkId);
-                if (!onJumpToCompare || comparisonPairIds.length === 0) return null;
-                const hasMultiple = comparisonPairIds.length > 1;
-                return (
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={handleJumpToSources}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-surface-muted text-ink-secondary hover:text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  <BookOpen
+                    className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
+                    aria-hidden="true"
+                  />
+                  <span>{story.sourceIds.length} verified sources</span>
+                </button>
+                {onJumpToCompare && comparisonPairIds.length > 0 && (
                   <div
                     data-testid="story-reader-compare-actions"
-                    className="flex flex-wrap items-center gap-2 pt-1"
+                    className="flex flex-wrap items-center gap-2"
                   >
                     {comparisonPairIds.map((pairId) => (
                       <button
@@ -525,15 +654,15 @@ function StoryReaderModalInner({
                       >
                         <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>
-                          {hasMultiple
+                          {comparisonPairIds.length > 1
                             ? `Compare: ${getComparisonPairLabel(pairId)}`
                             : 'Compare Then & Now'}
                         </span>
                       </button>
                     ))}
                   </div>
-                );
-              })()}
+                )}
+              </div>
             </div>
 
             {/* "Listen Together" Read-Aloud Audio Player */}
@@ -692,6 +821,14 @@ function StoryReaderModalInner({
               })}
             </div>
 
+            {/* Inline Finger-Swipe Then & Now Comparison */}
+            {comparisonPairIds.length > 0 && (
+              <InlineThenNowCompare
+                pairId={comparisonPairIds[0]}
+                onOpenFullCompare={onJumpToCompare}
+              />
+            )}
+
             {/* Interactive "Spot It on Your Walk" Ink-Stamp Card (Forest Moss) */}
             <section
               ref={(el) => {
@@ -739,7 +876,7 @@ function StoryReaderModalInner({
               </button>
             </section>
 
-            {/* Did You Know Callout */}
+            {/* Quick Fact · Show a Kid Callout */}
             <section
               ref={(el) => {
                 segmentRefs.current[didYouKnowSegmentIndex] = el;
@@ -753,10 +890,108 @@ function StoryReaderModalInner({
             >
               <div className="flex items-center gap-2 text-[#7A5714]">
                 <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <h3 className="text-micro-label font-sans">Did you know?</h3>
+                <h3 className="text-micro-label font-sans">Quick Fact · Show a Kid</h3>
               </div>
               <p className="text-copy-secondary text-[#3A2B12]">{story.didYouKnow}</p>
             </section>
+
+            {/* Factual Census & Directory Snapshot: Who Lived Nearby */}
+            {storyResidents.length > 0 && (
+              <section
+                aria-labelledby="who-lived-here-heading"
+                className="rounded-2xl bg-white border border-border-hairline p-4 sm:p-5 space-y-3 shadow-card"
+              >
+                <div className="flex items-center gap-2 text-[#1F4E5F]">
+                  <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <h3 id="who-lived-here-heading" className="text-micro-label font-sans">
+                    Who Lived Nearby? · Verified 1891–1932 Census &amp; Directories
+                  </h3>
+                </div>
+                <p className="text-xs text-ink-secondary">
+                  Real neighbours recorded in Trent Terrace along Leek Road in verified census
+                  returns and Kelly&apos;s trade directories:
+                </p>
+                <ul className="space-y-2.5">
+                  {storyResidents.map((resident) => (
+                    <li
+                      key={`${resident.oldNo}-${resident.name}`}
+                      className="rounded-xl bg-paper-bg border border-border-hairline p-3 space-y-1"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="text-sm font-semibold text-ink-primary">
+                          {resident.name}
+                        </span>
+                        <span className="text-xs font-semibold text-potteries-brick tabular-nums">
+                          {resident.oldNo}, Trent Terrace · {resident.dates}
+                        </span>
+                      </div>
+                      <p className="text-xs font-medium text-[#1F5E5B]">{resident.tradeOrRole}</p>
+                      <p className="text-xs text-ink-secondary leading-relaxed">
+                        {resident.biography}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {/* Local Words Explained (Potteries & North Staffordshire Glossary) */}
+            {glossaryMatches.length > 0 && (
+              <section
+                aria-labelledby="local-words-heading"
+                className="rounded-2xl bg-surface-muted border border-border-hairline p-4 sm:p-5 space-y-3"
+              >
+                <div className="space-y-0.5">
+                  <h3
+                    id="local-words-heading"
+                    className="text-micro-label text-potteries-brick font-sans"
+                  >
+                    Local Words Explained
+                  </h3>
+                  <p className="text-xs text-ink-secondary">
+                    Tap any Potteries or archive word to read what it means here in Bucknall.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {glossaryMatches.map((entry) => {
+                    const isOpen = activeGlossaryTerm === entry.term;
+                    return (
+                      <button
+                        key={entry.term}
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() =>
+                          setActiveGlossaryTerm((prev) => (prev === entry.term ? null : entry.term))
+                        }
+                        className={`px-3 py-1.5 min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                          isOpen
+                            ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
+                            : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                        }`}
+                      >
+                        {entry.term}
+                      </button>
+                    );
+                  })}
+                </div>
+                {activeGlossaryTerm &&
+                  (() => {
+                    const selected = glossaryMatches.find((e) => e.term === activeGlossaryTerm);
+                    if (!selected) return null;
+                    return (
+                      <section
+                        aria-label={`Meaning of ${selected.term}`}
+                        className="rounded-xl bg-white border border-border-hairline p-3 space-y-1 text-xs"
+                      >
+                        <p className="font-semibold text-ink-primary">{selected.term}</p>
+                        <p className="text-ink-secondary leading-relaxed">
+                          {selected.plainEnglish}
+                        </p>
+                      </section>
+                    );
+                  })()}
+              </section>
+            )}
 
             {/* Extra Archival Photographs Strip */}
             {extraPhotos.length > 0 && (
@@ -825,6 +1060,7 @@ function StoryReaderModalInner({
 
             {/* Quiet Collapsible Archive Sources Footer */}
             <details
+              ref={sourcesDetailsRef}
               className="group pt-4 border-t border-border-hairline text-xs"
               onToggle={(event) => {
                 if (event.currentTarget.open) {

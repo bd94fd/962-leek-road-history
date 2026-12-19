@@ -14,10 +14,17 @@ import {
 import type { CorridorLocality, SecondarySourceCategory } from '../data/secondaryLeadsData';
 import { type GalleryCategory, TIMELINE_ERAS, type TimelineEvent } from '../data/types';
 
-export type PrimaryNavId = 'explore' | 'map' | 'gallery' | 'timeline' | 'house';
+export type PrimaryNavId = 'explore' | 'map' | 'house';
 
 export type HouseSubTabId =
-  'overview' | 'terrace' | 'residents' | 'prices' | 'checklist' | 'sources';
+  | 'overview'
+  | 'terrace'
+  | 'residents'
+  | 'gallery'
+  | 'timeline'
+  | 'prices'
+  | 'checklist'
+  | 'sources';
 
 export type TabId =
   | 'explore'
@@ -189,6 +196,8 @@ export function isHouseTab(tab: TabId): boolean {
     tab === 'overview' ||
     tab === 'terrace' ||
     tab === 'residents' ||
+    tab === 'gallery' ||
+    tab === 'timeline' ||
     tab === 'prices' ||
     tab === 'checklist' ||
     tab === 'sources'
@@ -196,7 +205,7 @@ export function isHouseTab(tab: TabId): boolean {
 }
 
 export function getPrimaryNavId(tab: TabId): PrimaryNavId {
-  if (tab === 'explore' || tab === 'map' || tab === 'gallery' || tab === 'timeline') {
+  if (tab === 'explore' || tab === 'map') {
     return tab;
   }
   return 'house';
@@ -206,6 +215,8 @@ export function getHouseSubTab(tab: TabId): HouseSubTabId {
   if (
     tab === 'terrace' ||
     tab === 'residents' ||
+    tab === 'gallery' ||
+    tab === 'timeline' ||
     tab === 'prices' ||
     tab === 'checklist' ||
     tab === 'sources'
@@ -735,15 +746,22 @@ export function parseHashStateWithDiagnostics(
   const rawLeadCat = params.get('leadCat')?.trim() ?? null;
   const rawDir = params.get('dir')?.trim() ?? null;
 
-  if (rawTab !== null && rawTab.trim() !== '' && !isValidTab(rawTab)) {
-    diagnostics.push({ kind: 'invalid_tab', param: 'tab', rawValue: rawTab });
+  const normalizedRawTab =
+    rawTab === 'stories' ? 'explore' : rawTab === 'archive' ? 'overview' : rawTab;
+
+  if (
+    normalizedRawTab !== null &&
+    normalizedRawTab.trim() !== '' &&
+    !isValidTab(normalizedRawTab)
+  ) {
+    diagnostics.push({ kind: 'invalid_tab', param: 'tab', rawValue: rawTab ?? normalizedRawTab });
   }
 
   const bay = normalizeTerraceBayParam(rawBay);
 
   let normalizedTab: TabId;
-  if (isValidTab(rawTab)) {
-    normalizedTab = rawTab === 'house' ? 'overview' : rawTab;
+  if (isValidTab(normalizedRawTab)) {
+    normalizedTab = normalizedRawTab === 'house' ? 'overview' : normalizedRawTab;
   } else if (!rawTab || rawTab.trim() === '') {
     if (rawCompare && rawCompare.trim().length > 0) {
       normalizedTab = 'gallery';

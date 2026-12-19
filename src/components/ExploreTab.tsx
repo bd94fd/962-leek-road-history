@@ -2,6 +2,7 @@ import {
   Award,
   BookOpen,
   Check,
+  Compass,
   Footprints,
   Map as MapIcon,
   RotateCcw,
@@ -21,6 +22,7 @@ import { ResponsivePicture } from './ResponsivePicture';
 import { TabErrorBoundary } from './TabErrorBoundary';
 
 const exploreBelowFoldLazy = createRetryableLazy(() => import('./ExploreBelowFold'));
+const lookAroundYouLazy = createRetryableLazy(() => import('./LookAroundYouPanel'));
 
 type ProximityFilter = 'all' | WalkingProximityBand;
 
@@ -53,6 +55,7 @@ const ALL_STORY_IDS: readonly string[] = LOCAL_STORY_SUMMARIES.map((story) => st
 export default function ExploreTab({
   onSelectTab,
   onStartGuidedWalk,
+  onJumpToMapLandmark,
   onJumpToCompare,
   onWalkTrailOnMap,
   onPrintTrail,
@@ -100,6 +103,8 @@ export default function ExploreTab({
   const [confirmingReset, setConfirmingReset] = useState(false);
   const [undoSnapshot, setUndoSnapshot] = useState<string[] | null>(null);
   const [belowFoldRetryTick, setBelowFoldRetryTick] = useState(0);
+  const [lookAroundOpen, setLookAroundOpen] = useState(false);
+  const [lookAroundRetryTick, setLookAroundRetryTick] = useState(0);
   const undoTimerRef = useRef<number | null>(null);
   const passportHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const lastFocusedPassportKeyRef = useRef<string | null>(null);
@@ -249,7 +254,7 @@ export default function ExploreTab({
               distance.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={() => onOpenStory(featuredStory.id, ALL_STORY_IDS)}
@@ -257,6 +262,15 @@ export default function ExploreTab({
               >
                 <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Start a Story Walk</span>
+              </button>
+              <button
+                type="button"
+                aria-expanded={lookAroundOpen}
+                onClick={() => setLookAroundOpen((prev) => !prev)}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-2xl bg-[#1F5E5B] text-white hover:bg-[#174846] text-sm font-semibold transition-colors cursor-pointer shadow-card"
+              >
+                <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Look Around You</span>
               </button>
               <button
                 type="button"
@@ -270,6 +284,39 @@ export default function ExploreTab({
           </div>
         </div>
       </section>
+
+      {/* "Look Around You" 30-Second Local Compass (Lazy-Loaded on Demand) */}
+      {lookAroundOpen &&
+        (() => {
+          const LookAroundYouPanel = lookAroundYouLazy.getComponent();
+          return (
+            <TabErrorBoundary
+              variant="compact"
+              title="Could not load Look Around You"
+              description="Try again to see the 3 closest true stories around Bucknall and Leek Road."
+              resetKey={`look-around-explore-${lookAroundRetryTick}`}
+              onRetry={() => {
+                lookAroundYouLazy.retry();
+                setLookAroundRetryTick((prev) => prev + 1);
+              }}
+            >
+              <Suspense
+                key={lookAroundRetryTick}
+                fallback={
+                  <div className="rounded-2xl bg-surface-muted border border-border-hairline p-5 text-sm text-ink-secondary">
+                    Loading local landmarks…
+                  </div>
+                }
+              >
+                <LookAroundYouPanel
+                  onOpenStory={onOpenStory}
+                  onShowOnMap={onJumpToMapLandmark}
+                  onClose={() => setLookAroundOpen(false)}
+                />
+              </Suspense>
+            </TabErrorBoundary>
+          );
+        })()}
 
       {/* Family Walk Stamp Book ("Explorer Passport") */}
       <section

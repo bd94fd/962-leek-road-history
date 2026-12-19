@@ -47,6 +47,56 @@ import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 
 type ProximityFilter = 'all' | WalkingProximityBand;
+type StoryThemeId = 'all' | 'canal' | 'industry' | 'village' | 'corridor';
+
+const STORY_THEMES: readonly {
+  id: StoryThemeId;
+  label: string;
+  storyIds: readonly string[] | null;
+}[] = [
+  { id: 'all', label: 'All themes', storyIds: null },
+  {
+    id: 'canal',
+    label: 'Caldon Canal & Trent',
+    storyIds: [
+      'narrowboats-caldon-canal',
+      'canal-milemarker-winding-hole',
+      'statutory-heritage-caldon-and-abbey',
+      'young-river-trent',
+    ],
+  },
+  {
+    id: 'industry',
+    label: 'Railways, Coal & Foundry',
+    storyIds: [
+      'steam-trains-down-the-road',
+      'coal-miners-under-bucknall',
+      'glowing-steel-ivy-house-foundry',
+      'waterwheel-flint-mill',
+      'secret-wwi-gas-depot',
+    ],
+  },
+  {
+    id: 'village',
+    label: 'Bucknall Village & Abbey',
+    storyIds: [
+      'village-school-and-st-marys',
+      'monks-of-hulton-abbey',
+      'finney-gardens-brass-bands',
+      'bucknall-hospital-and-ash-hall',
+    ],
+  },
+  {
+    id: 'corridor',
+    label: 'Leek Road & Wartime',
+    storyIds: [
+      'turnpike-road-and-buses',
+      'when-bombs-fell-1942',
+      'secret-wwi-gas-depot',
+      'steam-trains-down-the-road',
+    ],
+  },
+];
 
 function StoryCompareMenu({
   storyId,
@@ -361,6 +411,7 @@ export default function ExploreBelowFold({
   onJumpToCompare,
 }: ExploreBelowFoldProps) {
   const [query, setQuery] = useState<string>(initialQuery ?? '');
+  const [themeFilter, setThemeFilter] = useState<StoryThemeId>('all');
   const [fullMatcher, setFullMatcher] = useState<FullStoryMatcher | null>(null);
   const [showAllFilms, setShowAllFilms] = useState(false);
   const [allFilms, setAllFilms] = useState<readonly VideoLink[] | null>(null);
@@ -500,9 +551,15 @@ export default function ExploreBelowFold({
     return fullMatcher(normalizedQuery);
   }, [normalizedQuery, fullMatcher]);
 
+  const activeThemeStoryIds = useMemo(() => {
+    const theme = STORY_THEMES.find((entry) => entry.id === themeFilter);
+    return theme?.storyIds ? new Set(theme.storyIds) : null;
+  }, [themeFilter]);
+
   const filteredStories = useMemo(() => {
     return LOCAL_STORY_SUMMARIES.filter((story) => {
       if (selectedAdventure && story.adventureId !== selectedAdventure) return false;
+      if (activeThemeStoryIds && !activeThemeStoryIds.has(story.id)) return false;
       if (proximityFilter !== 'all' && story.walk.band !== proximityFilter) return false;
       if (normalizedQuery) {
         if (matchedStoryIds) {
@@ -513,7 +570,7 @@ export default function ExploreBelowFold({
       }
       return true;
     });
-  }, [selectedAdventure, proximityFilter, normalizedQuery, matchedStoryIds]);
+  }, [selectedAdventure, activeThemeStoryIds, proximityFilter, normalizedQuery, matchedStoryIds]);
 
   const filteredStoryIds = useMemo(
     () => filteredStories.map((story) => story.id),
@@ -525,7 +582,7 @@ export default function ExploreBelowFold({
     : null;
 
   const hasActiveFilter = Boolean(
-    selectedAdventure || proximityFilter !== 'all' || normalizedQuery
+    selectedAdventure || themeFilter !== 'all' || proximityFilter !== 'all' || normalizedQuery
   );
 
   const handleQueryChange = (next: string) => {
@@ -535,6 +592,7 @@ export default function ExploreBelowFold({
 
   const handleResetFilters = () => {
     setSelectedAdventure(null);
+    setThemeFilter('all');
     setProximityFilter('all');
     setQuery('');
     onQueryChange?.('');
@@ -896,6 +954,33 @@ export default function ExploreBelowFold({
               );
             })}
           </div>
+        </div>
+
+        {/* Local Theme Pills for Quick Scanning */}
+        {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+        <div
+          className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
+          role="group"
+          aria-label="Filter stories by local theme"
+        >
+          {STORY_THEMES.map((theme) => {
+            const active = themeFilter === theme.id;
+            return (
+              <button
+                key={theme.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setThemeFilter(theme.id)}
+                className={`shrink-0 px-3.5 py-2 min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                  active
+                    ? 'bg-potteries-brick text-white border-potteries-brick'
+                    : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                }`}
+              >
+                {theme.label}
+              </button>
+            );
+          })}
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">

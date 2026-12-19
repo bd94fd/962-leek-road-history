@@ -110,6 +110,8 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
   it('Feature 1: jumps to OS grid references from #map-search (Enter) and LiveOsgbReadout Go-to form with dismissible pin card', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     const searchInput = screen.getByLabelText('Filter corridor landmarks');
     await user.type(searchInput, 'SJ 906 471{Enter}');
@@ -222,6 +224,8 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
 
     // Toolbar toggle & relocated Spyglass lens size presets in HistoricMapTab
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
     const spyglassBtn = screen.getByRole('button', { name: 'Spyglass Lens' });
     await user.click(spyglassBtn);
     expect(spyglassBtn.getAttribute('aria-pressed')).toBe('true');
@@ -384,7 +388,9 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
 
     // HistoricMapTab More menu exposes corridor pin GPX & GeoJSON downloads
     const { container: mapContainer } = render(<HistoricMapTab onSelectImage={vi.fn()} />);
-    await user.click(within(mapContainer).getByRole('button', { name: /More/i }));
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
+    await user.click(within(mapContainer).getByRole('button', { name: /^More$/i }));
     expect(screen.getByRole('menuitem', { name: /Export Pins \(GPX\)/i })).toBeTruthy();
     expect(screen.getByRole('menuitem', { name: /Export Pins \(GeoJSON\)/i })).toBeTruthy();
   });

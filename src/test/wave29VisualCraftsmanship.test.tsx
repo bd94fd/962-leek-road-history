@@ -92,6 +92,7 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
 
+    await user.click(screen.getByRole('button', { name: /More map tools/i }));
     await user.click(screen.getByRole('button', { name: 'Guided Era Tour' }));
 
     const tourAside = screen.getByRole('complementary', { name: 'Guided Era Tour' });

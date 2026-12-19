@@ -1,5 +1,14 @@
 import type L from 'leaflet';
-import { memo, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  memo,
+  Suspense,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import 'leaflet/dist/leaflet.css';
 import {
   useAudioTourActionsOptional,
@@ -40,6 +49,7 @@ import { prefersReducedMotion } from '../utils/motion';
 import { useOfflineTrailStatus } from '../utils/offlineTrailStatus';
 import { useOnlineStatus } from '../utils/onlineStatus';
 import type { ParsedCoordinateQuery } from '../utils/osgb';
+import { createRetryableLazy } from '../utils/retryableLazy';
 import {
   type ComparisonMode,
   type HistoricOverlayInstance,
@@ -85,7 +95,10 @@ import { usePrimaryMapSetup } from './map/usePrimaryMapSetup';
 import { useSideBySideRightMap } from './map/useSideBySideRightMap';
 import { useSpyglassViewport } from './map/useSpyglassViewport';
 import { PrintModeContext } from './PrintModeContext';
+import { TabErrorBoundary } from './TabErrorBoundary';
 import type { TabFocusQueryProps } from './tabFocusQueryProps';
+
+const lookAroundYouLazy = createRetryableLazy(() => import('./LookAroundYouPanel'));
 
 interface HistoricMapTabProps extends TabFocusQueryProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
@@ -276,6 +289,20 @@ function HistoricMapTab({
   const [researchToolsOpen, setResearchToolsOpen] = useState(false);
   const [externalLinksOpen, setExternalLinksOpen] = useState(false);
   const [referencePanelOpen, setReferencePanelOpen] = useState(false);
+  const [lookAroundOpen, setLookAroundOpen] = useState(false);
+  const [lookAroundRetryTick, setLookAroundRetryTick] = useState(0);
+  const [moreToolsOpen, setMoreToolsOpen] = useState<boolean>(() =>
+    Boolean(
+      initialMatchedTour ||
+        autoStartTour ||
+        (initialMapParams?.comparisonMode && initialMapParams.comparisonMode !== 'fade') ||
+        initialMapParams?.showBoreholes ||
+        initialMapParams?.showStatutoryHeritage ||
+        initialMapParams?.showAerialViews ||
+        (initialMapParams?.wms && initialMapParams.wms.length > 0) ||
+        initialQuery
+    )
+  );
   const [showAerialViews, setShowAerialViews] = useState<boolean>(
     initialMapParams?.showAerialViews ?? false
   );
@@ -1229,7 +1256,60 @@ function HistoricMapTab({
         showTerraceOutline={showTerraceOutline}
         setShowTerraceOutline={setShowTerraceOutline}
         openPlateByFilename={openPlateByFilename}
+        moreToolsOpen={moreToolsOpen}
+        onToggleMoreTools={() => setMoreToolsOpen((prev) => !prev)}
+        lookAroundOpen={lookAroundOpen}
+        onToggleLookAround={() => setLookAroundOpen((prev) => !prev)}
       />
+
+      {lookAroundOpen &&
+        (() => {
+          const LookAroundYouPanel = lookAroundYouLazy.getComponent();
+          return (
+            <TabErrorBoundary
+              variant="compact"
+              title="Could not load Look Around You"
+              description="Try again to see the 3 closest true stories around Bucknall and Leek Road."
+              resetKey={`look-around-map-${lookAroundRetryTick}`}
+              onRetry={() => {
+                lookAroundYouLazy.retry();
+                setLookAroundRetryTick((prev) => prev + 1);
+              }}
+            >
+              <Suspense
+                key={lookAroundRetryTick}
+                fallback={
+                  <div className="rounded-2xl bg-surface-muted border border-border-hairline p-4 text-sm text-ink-secondary">
+                    Loading local landmarks…
+                  </div>
+                }
+              >
+                <LookAroundYouPanel
+                  onOpenStory={(storyId, storyIds) => {
+                    if (!onOpenStory) return;
+                    void import('../data/localStories').then(({ ENRICHED_LOCAL_STORIES }) => {
+                      const target = ENRICHED_LOCAL_STORIES.find((s) => s.id === storyId);
+                      const queue = storyIds
+                        .map((id) => ENRICHED_LOCAL_STORIES.find((s) => s.id === id))
+                        .filter((s): s is EnrichedLocalStory => Boolean(s));
+                      if (target) {
+                        onOpenStory(target, queue.length > 0 ? queue : ENRICHED_LOCAL_STORIES);
+                      }
+                    });
+                  }}
+                  onShowOnMap={(landmarkId) => {
+                    const lm = LANDMARK_BY_ID.get(landmarkId);
+                    if (lm) {
+                      handleSelectLandmark(lm);
+                    }
+                    setLookAroundOpen(false);
+                  }}
+                  onClose={() => setLookAroundOpen(false)}
+                />
+              </Suspense>
+            </TabErrorBoundary>
+          );
+        })()}
 
       <HistoricMapBanners
         measureMode={measureMode}
@@ -1386,53 +1466,55 @@ function HistoricMapTab({
         />
       </div>
 
-      <HistoricMapDirectories
-        keyword={keyword}
-        q={filters.q}
-        onKeywordChange={handleKeywordChange}
-        parsedCoordinateQuery={filters.parsedCoordinateQuery}
-        onJumpToCoordinate={handleJumpToCoordinate}
-        totalMatchingLayersAndPlates={filters.totalMatchingLayersAndPlates}
-        matchingHistoricOverlays={filters.matchingHistoricOverlays}
-        matchingWmsOverlays={filters.matchingWmsOverlays}
-        matchingAerialViews={filters.matchingAerialViews}
-        matchingLocalPlates={filters.matchingLocalPlates}
-        historicLayerId={historicLayerId}
-        activeWmsIds={activeWmsIds}
-        comparisonMode={comparisonMode}
-        onActivateHistoricOverlay={(layerId) => {
-          setHistoricLayerId(layerId);
-          setHistoricOpacity((prev) => (prev === 0 ? 80 : prev));
-          setLiveStatus('Activated historic map overlay.');
-        }}
-        onActivateWmsOverlay={(layerId) => handleToggleWms(layerId)}
-        onActivateAerialView={(view: HistoricAerialView) => {
-          setShowAerialViews(true);
-          focusMapRecord(view.lat, view.lon, `Focused historic aerial view: ${view.title}.`, 16);
-        }}
-        onActivateLocalPlate={handleActivateLocalPlate}
-        filteredLandmarks={filters.filteredLandmarks}
-        selectedLandmarkId={filters.selectedLandmark.id}
-        userLocation={gps.userLocation}
-        selectedTrailId={selectedTrailId}
-        onSelectLandmark={handleSelectLandmark}
-        onResetFilters={() => {
-          handleKeywordChange('');
-          setPinFilter('All');
-          if (selectedTrailId) handleSelectTrailFilter(null);
-        }}
-        onSelectImage={onSelectImage}
-        filteredBoreholes={filters.filteredBoreholes}
-        filteredStatutoryHeritage={filters.filteredStatutoryHeritage}
-        focusedItemId={focusedItemId}
-        referenceSectionRef={referenceSectionRef}
-        referencePanelOpen={referencePanelOpen}
-        onToggleReferencePanel={() => setReferencePanelOpen((prev) => !prev)}
-        isReferenceRecordFocused={isReferenceRecordFocused}
-        isPrinting={isPrinting}
-        onFocusStatutoryHeritage={handleFocusStatutoryHeritage}
-        onFocusBorehole={handleFocusBorehole}
-      />
+      {(moreToolsOpen || Boolean(keyword) || isReferenceRecordFocused) && (
+        <HistoricMapDirectories
+          keyword={keyword}
+          q={filters.q}
+          onKeywordChange={handleKeywordChange}
+          parsedCoordinateQuery={filters.parsedCoordinateQuery}
+          onJumpToCoordinate={handleJumpToCoordinate}
+          totalMatchingLayersAndPlates={filters.totalMatchingLayersAndPlates}
+          matchingHistoricOverlays={filters.matchingHistoricOverlays}
+          matchingWmsOverlays={filters.matchingWmsOverlays}
+          matchingAerialViews={filters.matchingAerialViews}
+          matchingLocalPlates={filters.matchingLocalPlates}
+          historicLayerId={historicLayerId}
+          activeWmsIds={activeWmsIds}
+          comparisonMode={comparisonMode}
+          onActivateHistoricOverlay={(layerId) => {
+            setHistoricLayerId(layerId);
+            setHistoricOpacity((prev) => (prev === 0 ? 80 : prev));
+            setLiveStatus('Activated historic map overlay.');
+          }}
+          onActivateWmsOverlay={(layerId) => handleToggleWms(layerId)}
+          onActivateAerialView={(view: HistoricAerialView) => {
+            setShowAerialViews(true);
+            focusMapRecord(view.lat, view.lon, `Focused historic aerial view: ${view.title}.`, 16);
+          }}
+          onActivateLocalPlate={handleActivateLocalPlate}
+          filteredLandmarks={filters.filteredLandmarks}
+          selectedLandmarkId={filters.selectedLandmark.id}
+          userLocation={gps.userLocation}
+          selectedTrailId={selectedTrailId}
+          onSelectLandmark={handleSelectLandmark}
+          onResetFilters={() => {
+            handleKeywordChange('');
+            setPinFilter('All');
+            if (selectedTrailId) handleSelectTrailFilter(null);
+          }}
+          onSelectImage={onSelectImage}
+          filteredBoreholes={filters.filteredBoreholes}
+          filteredStatutoryHeritage={filters.filteredStatutoryHeritage}
+          focusedItemId={focusedItemId}
+          referenceSectionRef={referenceSectionRef}
+          referencePanelOpen={referencePanelOpen}
+          onToggleReferencePanel={() => setReferencePanelOpen((prev) => !prev)}
+          isReferenceRecordFocused={isReferenceRecordFocused}
+          isPrinting={isPrinting}
+          onFocusStatutoryHeritage={handleFocusStatutoryHeritage}
+          onFocusBorehole={handleFocusBorehole}
+        />
+      )}
     </div>
   );
 }

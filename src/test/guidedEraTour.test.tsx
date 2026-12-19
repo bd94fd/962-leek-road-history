@@ -146,6 +146,7 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     expect(screen.queryByRole('complementary', { name: 'Guided Era Tour' })).toBeNull();
 
     // Start the Guided Era Tour
+    await user.click(screen.getByRole('button', { name: /More map tools/i }));
     const tourToggleBtn = screen.getByRole('button', { name: 'Guided Era Tour' });
     await user.click(tourToggleBtn);
 
@@ -279,6 +280,7 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
 
+    await user.click(screen.getByRole('button', { name: /More map tools/i }));
     const tourToggleBtn = screen.getByRole('button', { name: 'Guided Era Tour' });
     await user.click(tourToggleBtn);
     expect(screen.getByRole('complementary', { name: 'Guided Era Tour' })).toBeTruthy();

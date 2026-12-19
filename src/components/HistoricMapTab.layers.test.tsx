@@ -154,6 +154,8 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     const user = userEvent.setup();
     const onSelectImage = vi.fn();
     render(<HistoricMapTab onSelectImage={onSelectImage} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     // 1. Layers & Filters popover opens and closes on Escape returning focus to trigger
     const layersBtn = screen.getByRole('button', { name: /Layers & Filters/i });
@@ -217,6 +219,8 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
   it('mounts all 10 NLS S3 overlays with verified maxNativeZoom, propagates tms: true only for nls-25k, provides local fallbacks, and round-trips URL hashes', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     const layersBtn = screen.getByRole('button', { name: /Layers & Filters/i });
     await user.click(layersBtn);
@@ -338,6 +342,8 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
   it('supports comparing any two historic or modern layers directly in header with Swap, TMS/mosaic/local-only base slot mounting, and SplitCurtainSlider label sync', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab isActive onSelectImage={vi.fn()} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     const leftSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
     const rightSelect = screen.getByLabelText(
@@ -391,6 +397,8 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
   it('anchors Layers & Filters popover with top-full mt-2 inside header, wraps mobile Fade slider, and supports WAI-ARIA More menu keyboard navigation', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab isActive onSelectImage={vi.fn()} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     // Fade slider wraps cleanly on mobile (basis-full sm:basis-auto sm:flex-1)
     const slider = screen.getByLabelText(/Time-Travel Opacity/i);
@@ -447,6 +455,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     );
 
     // Enable Split mode, Aerials, and Local Plates and verify Wave 2 params emitted
+    await user.click(screen.getByRole('button', { name: /More map tools/i }));
     await user.click(screen.getByRole('button', { name: 'Split Curtain' }));
     await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
     await user.click(screen.getByRole('button', { name: /1931–1937 Aerials/i }));
@@ -559,6 +568,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
       expect(renderCount - rendersAfterMount).toBeLessThanOrEqual(1);
 
       // 2. Rapid opacity slider drags apply Leaflet opacity immediately without firing onMapStateChange per tick
+      fireEvent.click(screen.getByRole('button', { name: /More map tools/i }));
       const opacitySlider = document.getElementById('time-travel-slider') as HTMLInputElement;
       expect(opacitySlider).toBeTruthy();
       fireEvent.change(opacitySlider, { target: { value: '50' } });
@@ -582,6 +592,8 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
   it('stacks mobile map layer selectors in a two-row grid, caps mobile canvas height, and uses editorial typography tokens on heritage and borehole cards', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     const dualBar = screen.getByTestId('map-dual-layer-bar');
     expect(dualBar.className).toContain('grid');
@@ -706,6 +718,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
 
     // Clicking esri-aerial local plate search chip sets baseLayerId and reveals under fade (opacity 0)
     const esriPlate = LOCAL_MAP_PLATES['esri-aerial'];
+    fireEvent.click(screen.getByRole('button', { name: /More map tools/i }));
     const searchInput = document.getElementById('map-search') as HTMLInputElement;
     expect(searchInput).toBeTruthy();
     await user.type(searchInput, esriPlate.label);

@@ -224,6 +224,7 @@ describe('Wave 39 — Visual Polish & Sync #11 1845 Tithe-Index Integration', ()
 
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    await user.click(screen.getByRole('button', { name: /More map tools/i }));
     const searchInput = document.getElementById('map-search') as HTMLInputElement;
     expect(searchInput).toBeTruthy();
     await user.type(searchInput, '1900');

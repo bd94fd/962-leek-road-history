@@ -148,8 +148,10 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
       const miniPlayer = await screen.findByTestId('audio-tour-mini-player');
       expect(miniPlayer).toBeTruthy();
 
-      // Switch to Timeline tab -> mini-player persists without resetting playback
-      await user.click(screen.getByRole('tab', { name: 'Timeline' }));
+      // Switch to 962 & Archive -> Timeline sub-tab -> mini-player persists without resetting playback
+      await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
+      const houseTablist = await screen.findByRole('tablist', { name: '962 & Archive sections' });
+      await user.click(within(houseTablist).getByRole('tab', { name: 'Timeline' }));
       expect(
         await screen.findByRole('heading', {
           level: 2,
@@ -372,8 +374,10 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
       const miniPlayer = await screen.findByTestId('audio-tour-mini-player', {}, { timeout: 5000 });
       expect(miniPlayer).toBeTruthy();
 
-      // Switch away to Timeline, then jump back via Open Stop
-      await user.click(screen.getByRole('tab', { name: 'Timeline' }));
+      // Switch away to 962 & Archive -> Timeline, then jump back via Open Stop
+      await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
+      const houseTablist = await screen.findByRole('tablist', { name: '962 & Archive sections' });
+      await user.click(within(houseTablist).getByRole('tab', { name: 'Timeline' }));
       expect(
         await screen.findByRole('heading', {
           level: 2,
