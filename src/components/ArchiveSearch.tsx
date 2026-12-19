@@ -454,7 +454,7 @@ export function ArchiveSearch({
             useCompactPlaceholder || isMobileOpen ? 'Search archive…' : 'Search archive… (Ctrl+K)'
           }
           autoComplete="off"
-          className="w-full min-h-[40px] pl-9 pr-9 py-1.5 rounded-lg bg-paper-bg border border-border-interactive text-sm text-ink-primary placeholder:text-ink-secondary"
+          className="w-full min-h-[40px] pl-9 pr-9 py-1.5 rounded-lg bg-paper-bg border border-control-border text-sm text-ink-primary placeholder:text-ink-secondary"
         />
         {hasQuery && (
           <button
@@ -488,7 +488,7 @@ export function ArchiveSearch({
       </div>
 
       {showResults && (
-        <div className="popover-reveal absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-[min(26rem,calc(100vw-2rem))] sm:w-[26rem] max-h-[min(68vh,26rem)] sm:max-h-[min(70vh,38rem)] flex flex-col overflow-hidden rounded-xl bg-white border border-border-interactive shadow-floating z-40 divide-y divide-border-hairline">
+        <div className="popover-reveal absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-[min(26rem,calc(100vw-2rem))] sm:w-[26rem] max-h-[min(68vh,26rem)] sm:max-h-[min(70vh,38rem)] flex flex-col overflow-hidden rounded-xl bg-white border border-control-border shadow-floating z-40 divide-y divide-border-hairline">
           <TabErrorBoundary
             resetKey={`${query}-${popoverRetryTick}`}
             title="Unable to load search results"

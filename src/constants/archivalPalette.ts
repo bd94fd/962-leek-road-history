@@ -14,9 +14,7 @@ export const ARCHIVAL_PALETTE = {
   blueBrickHover: '#1E2A36',
   brassGold: '#B08434',
   borderHairline: '#DFD8CC',
-  borderInteractive: '#8C8377',
   controlBorder: '#8C8377',
-  surfaceDivider: '#DFD8CC',
 } as const;
 
 /**

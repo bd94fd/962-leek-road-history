@@ -1,7 +1,6 @@
 import {
   AlertCircle,
   BookOpen,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
@@ -23,6 +22,7 @@ import {
   useAudioTourPlayback,
   useAudioTourProgress,
 } from '../contexts/audioTourTypes';
+import { getRotatingChevronClass } from '../utils/overlayPrimitives';
 
 export interface AudioTourMiniPlayerProps {
   onOpenStory: (storyId: string, queueStoryIds: readonly string[]) => void;
@@ -88,7 +88,7 @@ function MiniPlayerTranscriptDrawer() {
   return (
     <div
       data-testid="audio-tour-transcript-drawer"
-      className="mt-2 pt-2 border-t border-white/15 space-y-2"
+      className="popover-reveal-up mt-2 pt-2 border-t border-white/15 space-y-2"
     >
       {playbackBackend === 'tts' && availableVoices.length > 1 && (
         <div className="flex items-center justify-between gap-2 text-xs">
@@ -426,11 +426,10 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
                 >
                   <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span className="hidden sm:inline">Transcript</span>
-                  {transcriptOpen ? (
-                    <ChevronDown className="w-3 h-3 shrink-0" aria-hidden="true" />
-                  ) : (
-                    <ChevronUp className="w-3 h-3 shrink-0" aria-hidden="true" />
-                  )}
+                  <ChevronUp
+                    className={getRotatingChevronClass(transcriptOpen, 'w-3 h-3')}
+                    aria-hidden="true"
+                  />
                 </button>
 
                 {activeStory ? (

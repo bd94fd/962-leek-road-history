@@ -52,6 +52,7 @@ import {
 } from '../utils/galleryFilters';
 import type { HashGalleryViewMode, HashImageCompareMode } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
+import { DISCLOSURE_REVEAL_CLASS, MOBILE_SHEET_SCRIM_CLASS } from '../utils/overlayPrimitives';
 import {
   toggleSavedPlate,
   useIsSavedItem,
@@ -120,6 +121,8 @@ function cleanGallerySubject(rawSubject: string): string {
 function formatGalleryCardCaption(caption: string, date?: string): FormattedGalleryCardCaption {
   const trimmed = caption.trim();
   if (!trimmed) return { eyebrow: null, title: caption };
+  const normalizedDate = date?.trim() ?? '';
+  const hasItemDate = normalizedDate.length > 0;
 
   // 1. "<Month Year / Year> Bert Bentley ..."
   const bentleyMatch = trimmed.match(
@@ -129,7 +132,7 @@ function formatGalleryCardCaption(caption: string, date?: string): FormattedGall
     const subject = cleanGallerySubject(bentleyMatch[2]);
     if (subject.length >= MIN_GALLERY_SUBJECT_LENGTH) {
       return {
-        eyebrow: `${bentleyMatch[1].trim()} · Bert Bentley`,
+        eyebrow: hasItemDate ? 'Bert Bentley' : `${bentleyMatch[1].trim()} · Bert Bentley`,
         title: subject,
       };
     }
@@ -144,7 +147,8 @@ function formatGalleryCardCaption(caption: string, date?: string): FormattedGall
     if (subject.length >= MIN_GALLERY_SUBJECT_LENGTH) {
       const datePart = bfaMatch[1]?.trim();
       return {
-        eyebrow: datePart ? `Britain from Above · ${datePart}` : 'Britain from Above',
+        eyebrow:
+          !hasItemDate && datePart ? `Britain from Above · ${datePart}` : 'Britain from Above',
         title: subject,
       };
     }
@@ -158,14 +162,15 @@ function formatGalleryCardCaption(caption: string, date?: string): FormattedGall
     const subject = cleanGallerySubject(surveyMatch[3]);
     if (subject.length >= MIN_GALLERY_SUBJECT_LENGTH) {
       return {
-        eyebrow: `${surveyMatch[1].trim()} · ${surveyMatch[2].trim()}`,
+        eyebrow: hasItemDate
+          ? surveyMatch[2].trim()
+          : `${surveyMatch[1].trim()} · ${surveyMatch[2].trim()}`,
         title: subject,
       };
     }
   }
 
   // 4. Dated series prefix duplicating item.date (e.g. "May 1930 archival photograph of ...")
-  const normalizedDate = date?.trim();
   if (normalizedDate && trimmed.toLowerCase().startsWith(`${normalizedDate.toLowerCase()} `)) {
     const afterDate = trimmed.slice(normalizedDate.length).trim();
     const seriesMatch = afterDate.match(
@@ -175,7 +180,7 @@ function formatGalleryCardCaption(caption: string, date?: string): FormattedGall
       const subject = capitalizeLeadingChar(seriesMatch[2]);
       if (subject.length >= MIN_GALLERY_SUBJECT_LENGTH) {
         return {
-          eyebrow: `${normalizedDate} · ${capitalizeLeadingChar(seriesMatch[1])}`,
+          eyebrow: capitalizeLeadingChar(seriesMatch[1]),
           title: subject,
         };
       }
@@ -656,8 +661,11 @@ const GalleryView = memo(function GalleryView({
   return (
     <section className={isCompareMode ? 'space-y-2.5' : 'space-y-4'}>
       <div
+        data-testid="gallery-header-card"
         className={`relative bg-white rounded-2xl border border-border-hairline shadow-card ${
-          isCompareMode ? 'p-2 sm:px-3.5 sm:py-2.5 space-y-2' : 'p-3 sm:p-4 space-y-2.5'
+          isCompareMode
+            ? 'p-2 sm:px-3.5 sm:py-2.5 space-y-2'
+            : 'p-2.5 sm:p-4 space-y-2 sm:space-y-2.5'
         }`}
       >
         {/* Row 1: Compact heading, live count, mode switch, inline search & Filters & sort popover trigger */}
@@ -678,7 +686,9 @@ const GalleryView = memo(function GalleryView({
             </p>
             {!isCompareMode && (
               <span
-                className="text-xs font-mono-ref tabular-nums text-ink-secondary whitespace-nowrap"
+                className={`text-xs font-mono-ref tabular-nums text-ink-secondary whitespace-nowrap ${
+                  hasAnyResettableFilter ? '' : 'hidden sm:inline'
+                }`}
                 aria-live="polite"
                 role="status"
               >
@@ -740,7 +750,7 @@ const GalleryView = memo(function GalleryView({
             </div>
 
             {!isCompareMode && (
-              <div className="print-hidden flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto sm:flex-initial min-w-0">
+              <div className="print-hidden flex items-center gap-2 w-full sm:w-auto sm:flex-wrap sm:flex-initial min-w-0">
                 <SearchInput
                   id="gallery-search"
                   inputRef={searchInputRef}
@@ -749,16 +759,16 @@ const GalleryView = memo(function GalleryView({
                   onChange={handleKeywordChange}
                   placeholder="Search pictures…"
                   clearLabel="Clear gallery search"
-                  widthClass="w-full sm:w-48 md:w-56 md:max-w-sm"
+                  widthClass="flex-1 min-w-0 sm:flex-initial sm:w-48 md:w-56 md:max-w-sm"
                   variant="editorial"
                 />
 
-                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                <div className="flex items-center gap-2 shrink-0 sm:flex-wrap">
                   <button
                     type="button"
                     aria-pressed={savedOnly}
                     onClick={() => setSavedOnly(!savedOnly)}
-                    className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
+                    className={`hidden sm:inline-flex shrink-0 items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded-xl border text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
                       savedOnly
                         ? 'bg-potteries-brick text-white border-potteries-brick'
                         : 'bg-paper-bg border-control-border text-ink-primary hover:bg-surface-muted'
@@ -768,12 +778,14 @@ const GalleryView = memo(function GalleryView({
                     <SavedPlatesCountLabel />
                   </button>
 
-                  <ExportMenu
-                    label="Export"
-                    itemCount={filteredGallery.length}
-                    filenamePrefix="962-leek-road-gallery"
-                    buildContent={handleBuildGalleryExport}
-                  />
+                  <div className="hidden sm:block">
+                    <ExportMenu
+                      label="Export"
+                      itemCount={filteredGallery.length}
+                      filenamePrefix="962-leek-road-gallery"
+                      buildContent={handleBuildGalleryExport}
+                    />
+                  </div>
 
                   <button
                     ref={filtersToggleRef}
@@ -781,14 +793,15 @@ const GalleryView = memo(function GalleryView({
                     aria-expanded={filtersOpen}
                     aria-controls={`${galleryId}-secondary-filters`}
                     onClick={() => setFiltersOpen((prev) => !prev)}
-                    className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
-                      filtersOpen || activeSecondaryFilterCount > 0
+                    className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
+                      filtersOpen || activeSecondaryFilterCount > 0 || savedOnly
                         ? 'bg-blue-brick text-white border-blue-brick'
                         : 'bg-paper-bg border-control-border text-ink-primary hover:bg-surface-muted'
                     }`}
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Filters &amp; sort</span>
+                    <span className="sm:hidden">Filters</span>
+                    <span className="hidden sm:inline">Filters &amp; sort</span>
                     {activeSecondaryFilterCount > 0 && (
                       <span className="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-potteries-brick text-white text-xs font-mono-ref tabular-nums">
                         {activeSecondaryFilterCount}
@@ -815,7 +828,7 @@ const GalleryView = memo(function GalleryView({
               data-testid="gallery-filters-backdrop"
               aria-hidden="true"
               onClick={() => closeFiltersPanel(true)}
-              className="print-hidden backdrop-reveal fixed inset-0 z-40 bg-black/45 sm:hidden"
+              className={MOBILE_SHEET_SCRIM_CLASS}
             />
             {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: aria-modal is applied only when role="dialog" is active on mobile viewports */}
             <section
@@ -827,7 +840,7 @@ const GalleryView = memo(function GalleryView({
               aria-label={isMobileViewport ? undefined : 'Pictures secondary filters and sort'}
               className="print-hidden sheet-reveal sm:popover-reveal fixed inset-x-0 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px))] z-40 max-h-[min(78dvh,calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-env(safe-area-inset-bottom,0px)-1rem))] w-full rounded-t-2xl sm:rounded-2xl sm:inset-x-auto sm:bottom-auto sm:absolute sm:right-4 sm:top-full sm:mt-1.5 sm:z-20 sm:w-[min(calc(100vw-2rem),34rem)] sm:max-h-[min(75dvh,36rem)] bg-white border border-control-border shadow-modal sm:shadow-floating flex flex-col overflow-hidden"
             >
-              <div className="shrink-0 flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5 border-b border-surface-muted">
+              <div className="shrink-0 flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5 border-b border-border-hairline">
                 <span
                   id={`${galleryId}-filters-heading`}
                   className="text-micro-label text-ink-secondary"
@@ -874,7 +887,7 @@ const GalleryView = memo(function GalleryView({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-surface-muted">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-border-hairline">
                   <div className="space-y-1">
                     <label
                       htmlFor="gallery-decade-select"
@@ -959,7 +972,7 @@ const GalleryView = memo(function GalleryView({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-surface-muted">
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border-hairline">
                   <button
                     type="button"
                     aria-pressed={geoOnly}
@@ -974,9 +987,36 @@ const GalleryView = memo(function GalleryView({
                     <span>Georeferenced only ({georeferencedCount})</span>
                   </button>
                 </div>
+
+                {isMobileViewport && (
+                  <div
+                    data-testid="gallery-mobile-sheet-actions"
+                    className="sm:hidden flex flex-wrap items-center gap-2 pt-2 border-t border-border-hairline"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={savedOnly}
+                      onClick={() => setSavedOnly(!savedOnly)}
+                      className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl border text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
+                        savedOnly
+                          ? 'bg-potteries-brick text-white border-potteries-brick'
+                          : 'bg-paper-bg border-control-border text-ink-primary hover:bg-surface-muted'
+                      }`}
+                    >
+                      <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <SavedPlatesCountLabel />
+                    </button>
+                    <ExportMenu
+                      label="Export"
+                      itemCount={filteredGallery.length}
+                      filenamePrefix="962-leek-road-gallery"
+                      buildContent={handleBuildGalleryExport}
+                    />
+                  </div>
+                )}
               </div>
 
-              <div className="shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 border-t border-surface-muted bg-paper-bg">
+              <div className="shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 border-t border-border-hairline bg-paper-bg">
                 {hasAnyResettableFilter ? (
                   <button
                     type="button"
@@ -1004,7 +1044,7 @@ const GalleryView = memo(function GalleryView({
 
         {/* Row 2: Single non-wrapping category pill strip */}
         {!isCompareMode && (
-          <div className="print-hidden space-y-2 pt-2 border-t border-surface-muted">
+          <div className="print-hidden space-y-2 pt-2 border-t border-border-hairline">
             <HorizontalScrollStrip
               activeKey={galleryCategory}
               surfaceColor="#FFFFFF"
@@ -1063,7 +1103,7 @@ const GalleryView = memo(function GalleryView({
                 {selectedSource && (
                   <FilterChipButton
                     onClick={() => setSource(null)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#3E5C45] text-white hover:bg-[#2F4635] cursor-pointer transition-colors max-w-full"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#3E5C45] text-white hover:bg-[#2B593F] cursor-pointer transition-colors max-w-full"
                   >
                     <span className="truncate max-w-[220px]">Source: {selectedSource}</span>
                     <X className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -1226,7 +1266,7 @@ const GalleryView = memo(function GalleryView({
                                 isNarrowerThanFrame
                                   ? 'h-full w-auto max-w-full'
                                   : 'w-full h-auto max-h-full'
-                              } object-contain bg-card-surface p-0.5 border border-border-hairline shadow-card group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none`
+                              } object-contain bg-white p-0.5 border border-border-hairline shadow-card group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none`
                             : 'h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
                         }
                       />
@@ -1234,7 +1274,7 @@ const GalleryView = memo(function GalleryView({
                   </PlateTriggerButton>
                   <figcaption
                     id={captionId}
-                    className="flex-1 flex flex-col p-3 sm:p-3.5 gap-2 border-t border-surface-muted"
+                    className="flex-1 flex flex-col p-3 sm:p-3.5 gap-2 border-t border-border-hairline"
                   >
                     {(() => {
                       const { eyebrow, title: cardTitle } = formatGalleryCardCaption(
@@ -1244,12 +1284,12 @@ const GalleryView = memo(function GalleryView({
                       return (
                         <div className="space-y-1">
                           {eyebrow && (
-                            <p
+                            <span
                               data-testid="gallery-series-eyebrow"
-                              className="text-xs font-mono-ref font-semibold uppercase tracking-wide text-potteries-brick truncate"
+                              className="block text-xs font-mono-ref font-semibold uppercase tracking-wide text-potteries-brick truncate"
                             >
                               {eyebrow}
-                            </p>
+                            </span>
                           )}
                           <p
                             title={item.caption}
@@ -1372,7 +1412,7 @@ const GalleryView = memo(function GalleryView({
                     {!isPrinting && isMapPickerOpen && landmarkIds.length > 1 && onJumpToMap && (
                       <div
                         data-testid="gallery-multi-landmark-picker"
-                        className="print-hidden relative z-10 mt-1.5 pt-2 border-t border-border-hairline/70 flex flex-wrap gap-1.5"
+                        className={`${DISCLOSURE_REVEAL_CLASS} print-hidden relative z-10 mt-1.5 pt-2 border-t border-border-hairline/70 flex flex-wrap gap-1.5`}
                       >
                         {landmarkIds.map((lmId) => {
                           const shortTitle = LANDMARK_INDEX_BY_ID.get(lmId)?.shortTitle ?? lmId;

@@ -47,6 +47,7 @@ import {
 } from '../utils/lightboxViewport';
 import { useSavedCollection } from '../utils/savedCollection';
 import { matchesQueryText, normalizeQuery } from '../utils/searchPredicates';
+import ArchivalThumbnail from './ArchivalThumbnail';
 import { CitationList } from './CitationList';
 import { PrintModeContext } from './PrintModeContext';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -1800,21 +1801,21 @@ export default function ImageComparisonViewer({
                           : 'bg-paper-bg/70 border-control-border hover:border-potteries-brick hover:bg-white'
                       }`}
                     >
-                      <span className="w-16 h-12 rounded-lg overflow-hidden bg-surface-muted shrink-0 block">
-                        {thumbItem ? (
-                          <ResponsivePicture
-                            file={thumbItem.file}
-                            alt={thumbItem.alt}
-                            variant={thumbItem.variant}
-                            mode="thumbnail"
-                            sizes="64px"
-                            width={64}
-                            height={48}
-                            loading="lazy"
-                            className="w-full h-full object-cover"
-                          />
-                        ) : null}
-                      </span>
+                      {thumbItem ? (
+                        <ArchivalThumbnail
+                          file={thumbItem.file}
+                          alt={thumbItem.alt}
+                          variant={thumbItem.variant}
+                          sizes="64px"
+                          width={64}
+                          height={48}
+                          tone="light"
+                          loading="lazy"
+                          className="w-16 h-12 rounded-lg"
+                        />
+                      ) : (
+                        <span className="w-16 h-12 rounded-lg overflow-hidden bg-surface-muted shrink-0 block" />
+                      )}
                       <span className="min-w-0 flex-1 space-y-0.5">
                         <span className="block text-xs font-mono-ref font-semibold text-potteries-brick">
                           #{pairIdx + 1} · {pair.location}
@@ -2278,7 +2279,7 @@ export default function ImageComparisonViewer({
         )}
 
         {/* Alternate Plate Pickers & Custom 868-Plate Picker */}
-        <div className="print-hidden space-y-2.5 pt-2 border-t border-surface-muted">
+        <div className="print-hidden space-y-2.5 pt-2 border-t border-border-hairline">
           {!isCustomMode && (beforeAlternates.length > 1 || afterAlternates.length > 1) && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {beforeAlternates.length > 1 && (
@@ -2353,7 +2354,7 @@ export default function ImageComparisonViewer({
         </div>
 
         {/* Dual Provenance & Historical Context */}
-        <div className="space-y-2.5 pt-2 border-t border-surface-muted">
+        <div className="space-y-2.5 pt-2 border-t border-border-hairline">
           <p className="prose-measure text-sm text-ink-secondary">{activePair.notes}</p>
           {beforeItem && afterItem && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono-ref text-ink-secondary">

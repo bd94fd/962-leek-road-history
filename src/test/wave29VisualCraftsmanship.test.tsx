@@ -33,7 +33,7 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
       '--color-blue-brick: #2b3a4a;',
       '--color-brass-gold: #b08434;',
       '--color-border-hairline: #dfd8cc;',
-      '--color-border-interactive: #8c8377;',
+      '--color-control-border: #8c8377;',
       '--shadow-card:',
       '--shadow-floating:',
       '--shadow-modal:',

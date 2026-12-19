@@ -123,6 +123,12 @@ import {
   wgs84ToOsgb36GridRef,
 } from '../utils/osgb';
 import {
+  DISCLOSURE_REVEAL_CLASS,
+  DROPDOWN_MENU_SURFACE_CLASS,
+  MOBILE_DOCKED_SHEET_CLASS,
+  MOBILE_SHEET_SCRIM_CLASS,
+} from '../utils/overlayPrimitives';
+import {
   matchesBoreholeQuery,
   matchesGeologyWmsQuery,
   matchesHistoricAerialViewQuery,
@@ -408,7 +414,7 @@ function MeasureExportMenu({
           role="menu"
           aria-label="Export measurement"
           onKeyDown={handleMenuKeyDown}
-          className="popover-reveal absolute right-0 top-full mt-1 w-40 rounded-lg bg-white border border-control-border shadow-floating p-1 space-y-0.5 z-50"
+          className={`${DROPDOWN_MENU_SURFACE_CLASS} absolute right-0 top-full mt-1 w-40 p-1 space-y-0.5 z-50`}
         >
           <button
             type="button"
@@ -736,7 +742,7 @@ const LiveOsgbReadout = memo(function LiveOsgbReadout({
             event.preventDefault();
             handleSubmitGoto();
           }}
-          className="print-hidden w-full flex flex-wrap items-center gap-1.5 pt-1 border-t border-border-hairline"
+          className={`${DISCLOSURE_REVEAL_CLASS} print-hidden w-full flex flex-wrap items-center gap-1.5 pt-1 border-t border-border-hairline`}
         >
           <label htmlFor="osgb-goto-input" className="sr-only">
             OS grid reference or decimal coordinates
@@ -985,8 +991,8 @@ function createNumberedStopIcon(
 ): L.DivIcon {
   const size = isSelected ? 38 : 32;
   const ring = isSelected
-    ? `box-shadow:0 0 0 4px ${ARCHIVAL_PALETTE.paperBg}, 0 0 0 6px ${ARCHIVAL_PALETTE.inkPrimary}, 0 3px 8px rgba(31,28,24,0.45);`
-    : 'box-shadow:0 0 0 2.5px #FFFFFF, 0 2px 6px rgba(31,28,24,0.38);';
+    ? `box-shadow:0 0 0 4px ${ARCHIVAL_PALETTE.paperBg}, 0 0 0 6px ${ARCHIVAL_PALETTE.inkPrimary}, 0 3px 8px rgba(30,28,26,0.45);`
+    : 'box-shadow:0 0 0 2.5px #FFFFFF, 0 2px 6px rgba(30,28,26,0.38);';
   const checkBadge = isSpotted
     ? '<span style="position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:9999px;background:#3E5C45;color:#FFFFFF;display:flex;align-items:center;justify-content:center;border:1.5px solid #FFFFFF;"><svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4"/></svg></span>'
     : '';
@@ -1014,7 +1020,7 @@ function createUserLocationIcon(heading?: number | null): L.DivIcon {
     <div style="position:relative;width:28px;height:28px;display:flex;align-items:center;justify-content:center;">
       ${coneHtml}
       <span class="locate-pulse-ring" style="position:absolute;inset:2px;border-radius:9999px;background:rgba(31,94,91,0.35);"></span>
-      <span style="position:relative;width:14px;height:14px;border-radius:9999px;background:#1F5E5B;border:2.5px solid #FFFFFF;box-shadow:0 1px 5px rgba(0,0,0,0.4);"></span>
+      <span style="position:relative;width:14px;height:14px;border-radius:9999px;background:#1F5E5B;border:2.5px solid #FFFFFF;box-shadow:0 1px 5px rgba(30,28,26,0.4);"></span>
     </div>
   `;
   return L.divIcon({
@@ -2153,7 +2159,7 @@ function HistoricMapTab({
 
     const icon = L.divIcon({
       className: 'coordinate-lookup-pin',
-      html: `<div style="width:18px;height:18px;border-radius:9999px;background:${ARCHIVAL_PALETTE.potteriesBrick};border:3px solid ${ARCHIVAL_PALETTE.paperBg};box-shadow:0 2px 8px rgba(0,0,0,0.45);"></div>`,
+      html: `<div style="width:18px;height:18px;border-radius:9999px;background:${ARCHIVAL_PALETTE.potteriesBrick};border:3px solid ${ARCHIVAL_PALETTE.paperBg};box-shadow:0 2px 8px rgba(30,28,26,0.45);"></div>`,
       iconSize: [18, 18],
       iconAnchor: [9, 9],
     });
@@ -2802,6 +2808,44 @@ function HistoricMapTab({
     height: 480,
   });
 
+  const [spyglassBottomSafeInset, setSpyglassBottomSafeInset] = useState(0);
+  const [isStackedSideBySide, setIsStackedSideBySide] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(max-width: 639px)').matches
+      : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    const mql = window.matchMedia('(max-width: 639px)');
+    const syncStacked = () => setIsStackedSideBySide(mql.matches);
+    syncStacked();
+    mql.addEventListener?.('change', syncStacked);
+    window.addEventListener('resize', syncStacked);
+    return () => {
+      mql.removeEventListener?.('change', syncStacked);
+      window.removeEventListener('resize', syncStacked);
+    };
+  }, []);
+
+  const readLiveSpyglassBottomSafeInset = useCallback((): number => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return 0;
+    if (window.innerWidth >= 768) return 0;
+    const raw = getComputedStyle(document.documentElement)
+      .getPropertyValue('--mobile-bottom-nav-height')
+      .trim();
+    const parsed = Number.parseFloat(raw);
+    const navHeight = Number.isFinite(parsed) && parsed > 0 ? Math.ceil(parsed) : 0;
+    if (navHeight <= 0) return 0;
+    const rect = mapWrapperRef.current?.getBoundingClientRect();
+    if (rect && rect.height > 0) {
+      const visibleBottom = window.innerHeight - navHeight;
+      const overlap = Math.max(0, Math.ceil(rect.bottom - visibleBottom));
+      return Math.max(navHeight, overlap);
+    }
+    return navHeight;
+  }, []);
+
   useEffect(() => {
     const el = mapWrapperRef.current;
     if (!el || typeof window === 'undefined') return undefined;
@@ -2814,6 +2858,8 @@ function HistoricMapTab({
             : { width: Math.round(rect.width), height: Math.round(rect.height) }
         );
       }
+      const nextSafeInset = readLiveSpyglassBottomSafeInset();
+      setSpyglassBottomSafeInset((prev) => (prev === nextSafeInset ? prev : nextSafeInset));
     };
     syncSize();
     window.addEventListener('resize', syncSize);
@@ -2826,11 +2872,16 @@ function HistoricMapTab({
       window.removeEventListener('resize', syncSize);
       observer?.disconnect();
     };
-  }, []);
+  }, [readLiveSpyglassBottomSafeInset]);
 
   const spyglassPresets = useMemo(
-    () => getResponsiveSpyglassPresets(mapViewportSize.width, mapViewportSize.height),
-    [mapViewportSize.width, mapViewportSize.height]
+    () =>
+      getResponsiveSpyglassPresets(
+        mapViewportSize.width,
+        mapViewportSize.height,
+        spyglassBottomSafeInset
+      ),
+    [mapViewportSize.width, mapViewportSize.height, spyglassBottomSafeInset]
   );
 
   const handleSelectSpyglassPreset = useCallback(
@@ -2838,19 +2889,26 @@ function HistoricMapTab({
       const rect = mapWrapperRef.current?.getBoundingClientRect();
       const width = rect && rect.width > 0 ? rect.width : mapViewportSize.width;
       const height = rect && rect.height > 0 ? rect.height : mapViewportSize.height;
+      const bottomSafeInset = readLiveSpyglassBottomSafeInset();
       const next = clampSpyglassLens(
         {
           ...spyglassLensRef.current,
           radius,
         },
         width,
-        height
+        height,
+        bottomSafeInset
       );
       spyglassLensRef.current = next;
       setSpyglassLens(next);
       applyHistoricSplitClip(undefined, next);
     },
-    [applyHistoricSplitClip, mapViewportSize.height, mapViewportSize.width]
+    [
+      applyHistoricSplitClip,
+      mapViewportSize.height,
+      mapViewportSize.width,
+      readLiveSpyglassBottomSafeInset,
+    ]
   );
 
   const centerSpyglassLensInViewport = useCallback((): boolean => {
@@ -2860,7 +2918,8 @@ function HistoricMapTab({
     if (width <= 0 || height <= 0) {
       return false;
     }
-    const presets = getResponsiveSpyglassPresets(width, height);
+    const bottomSafeInset = readLiveSpyglassBottomSafeInset();
+    const presets = getResponsiveSpyglassPresets(width, height, bottomSafeInset);
     const mediumRadius = presets[1].radius;
     const currentRadius = spyglassLensRef.current.radius;
     const nextRadius =
@@ -2868,17 +2927,23 @@ function HistoricMapTab({
     const centered = clampSpyglassLens(
       {
         x: Math.round(width / 2),
-        y: Math.round(height / 2),
+        y: Math.round((height - bottomSafeInset) / 2),
         radius: nextRadius,
       },
       width,
-      height
+      height,
+      bottomSafeInset
     );
     spyglassLensRef.current = centered;
     setSpyglassLens(centered);
     applyHistoricSplitClip(undefined, centered);
     return rect !== undefined && rect.width > 0 && rect.height > 0;
-  }, [applyHistoricSplitClip, mapViewportSize.height, mapViewportSize.width]);
+  }, [
+    applyHistoricSplitClip,
+    mapViewportSize.height,
+    mapViewportSize.width,
+    readLiveSpyglassBottomSafeInset,
+  ]);
 
   const prevComparisonModeRef = useRef<ComparisonMode | null>(null);
   const pendingSpyglassCenterRef = useRef(false);
@@ -3394,7 +3459,7 @@ function HistoricMapTab({
     if (coordinatePin) {
       const pinIcon = L.divIcon({
         className: 'coordinate-lookup-pin',
-        html: `<div style="width:18px;height:18px;border-radius:9999px;background:${ARCHIVAL_PALETTE.potteriesBrick};border:3px solid ${ARCHIVAL_PALETTE.paperBg};box-shadow:0 2px 8px rgba(0,0,0,0.45);"></div>`,
+        html: `<div style="width:18px;height:18px;border-radius:9999px;background:${ARCHIVAL_PALETTE.potteriesBrick};border:3px solid ${ARCHIVAL_PALETTE.paperBg};box-shadow:0 2px 8px rgba(30,28,26,0.45);"></div>`,
         iconSize: [18, 18],
         iconAnchor: [9, 9],
       });
@@ -4795,9 +4860,13 @@ function HistoricMapTab({
                 data-testid="map-comparison-summary"
                 className="inline-flex flex-wrap items-baseline gap-x-1 gap-y-0.5 text-xs font-medium leading-snug text-ink-primary"
               >
-                <strong className="text-potteries-brick">Left: {activeHistoricBadgeLabel}</strong>
+                <strong className="text-potteries-brick">
+                  {isStackedSideBySide ? 'Top' : 'Left'}: {activeHistoricBadgeLabel}
+                </strong>
                 <span>vs</span>
-                <strong>Right: {activeBaseBadgeLabel}</strong>
+                <strong>
+                  {isStackedSideBySide ? 'Bottom' : 'Right'}: {activeBaseBadgeLabel}
+                </strong>
               </span>
             ) : (
               <span
@@ -5080,14 +5149,22 @@ function HistoricMapTab({
               className="w-14 sm:w-auto text-xs font-semibold text-potteries-brick whitespace-nowrap shrink-0"
             >
               <span aria-hidden="true">
-                {comparisonMode === 'split' || comparisonMode === 'side-by-side'
-                  ? 'Left:'
-                  : 'Overlay:'}
+                {comparisonMode === 'side-by-side'
+                  ? isStackedSideBySide
+                    ? 'Top:'
+                    : 'Left:'
+                  : comparisonMode === 'split'
+                    ? 'Left:'
+                    : 'Overlay:'}
               </span>
               <span className="sr-only">
-                {comparisonMode === 'split' || comparisonMode === 'side-by-side'
-                  ? 'Left comparison layer (Historic OS Map Overlay)'
-                  : 'Top overlay layer (Historic OS Map Overlay)'}
+                {comparisonMode === 'side-by-side'
+                  ? isStackedSideBySide
+                    ? 'Top comparison layer (Historic OS Map Overlay)'
+                    : 'Left comparison layer (Historic OS Map Overlay)'
+                  : comparisonMode === 'split'
+                    ? 'Left comparison layer (Historic OS Map Overlay)'
+                    : 'Top overlay layer (Historic OS Map Overlay)'}
               </span>
             </label>
             <select
@@ -5117,14 +5194,22 @@ function HistoricMapTab({
               className="w-14 sm:w-auto text-xs font-semibold text-blue-brick whitespace-nowrap shrink-0"
             >
               <span aria-hidden="true">
-                {comparisonMode === 'split' || comparisonMode === 'side-by-side'
-                  ? 'Right:'
-                  : 'Base:'}
+                {comparisonMode === 'side-by-side'
+                  ? isStackedSideBySide
+                    ? 'Bottom:'
+                    : 'Right:'
+                  : comparisonMode === 'split'
+                    ? 'Right:'
+                    : 'Base:'}
               </span>
               <span className="sr-only">
-                {comparisonMode === 'split' || comparisonMode === 'side-by-side'
-                  ? 'Right comparison layer'
-                  : 'Base map layer'}
+                {comparisonMode === 'side-by-side'
+                  ? isStackedSideBySide
+                    ? 'Bottom comparison layer'
+                    : 'Right comparison layer'
+                  : comparisonMode === 'split'
+                    ? 'Right comparison layer'
+                    : 'Base map layer'}
               </span>
             </label>
             <select
@@ -5140,430 +5225,450 @@ function HistoricMapTab({
 
         {/* Responsive Layers & Filters Sheet (viewport-safe bottom sheet on mobile, anchored panel on desktop) */}
         {layersPopoverOpen && (
-          <aside
-            ref={layersPopoverRef}
-            id="historic-map-layers-popover"
-            aria-label="Layers and Filters"
-            className="sheet-reveal sm:popover-reveal fixed inset-x-2 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px)+0.5rem)] max-h-[min(70dvh,calc(100dvh-7.5rem))] rounded-2xl sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-2 lg:right-36 sm:top-full sm:mt-2 sm:w-[380px] sm:max-w-[calc(100vw-2rem)] sm:max-h-[min(68vh,calc(100vh-14rem))] sm:rounded-xl z-40 overflow-y-auto overscroll-contain bg-white border border-control-border shadow-modal px-4 pb-4 pt-0 space-y-3.5"
-          >
-            <div className="sticky top-0 z-10 -mx-4 px-4 pt-3 pb-2 bg-white border-b border-border-hairline flex items-center justify-between gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-brick">
-                Layers &amp; Filters
-              </span>
-              <div className="flex items-center gap-1.5">
-                {activeLayerFilterCount > 0 && (
+          <>
+            <div
+              data-testid="historic-map-layers-backdrop"
+              aria-hidden="true"
+              onClick={() => {
+                setLayersPopoverOpen(false);
+                layersBtnRef.current?.focus();
+              }}
+              className={MOBILE_SHEET_SCRIM_CLASS}
+            />
+            <aside
+              ref={layersPopoverRef}
+              id="historic-map-layers-popover"
+              aria-label="Layers and Filters"
+              className={`${MOBILE_DOCKED_SHEET_CLASS} max-h-[min(70dvh,calc(100dvh-7.5rem))] sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-2 lg:right-36 sm:top-full sm:mt-2 sm:w-[380px] sm:max-w-[calc(100vw-2rem)] sm:max-h-[min(68vh,calc(100vh-14rem))] overflow-y-auto overscroll-contain bg-white border border-control-border px-4 pb-4 pt-0 space-y-3.5`}
+            >
+              <div className="sticky top-0 z-10 -mx-4 px-4 pt-3 pb-2 bg-white border-b border-border-hairline flex items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-brick">
+                  Layers &amp; Filters
+                </span>
+                <div className="flex items-center gap-1.5">
+                  {activeLayerFilterCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleResetAllLayersAndFilters}
+                      className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold text-potteries-brick hover:bg-paper-bg cursor-pointer"
+                    >
+                      Reset all
+                    </button>
+                  )}
                   <button
                     type="button"
-                    onClick={handleResetAllLayersAndFilters}
-                    className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold text-potteries-brick hover:bg-paper-bg cursor-pointer"
+                    onClick={() => {
+                      setLayersPopoverOpen(false);
+                      layersBtnRef.current?.focus();
+                    }}
+                    className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold text-ink-secondary hover:text-ink-primary hover:bg-paper-bg cursor-pointer"
                   >
-                    Reset all
+                    <span>Close</span>
+                    <X className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLayersPopoverOpen(false);
-                    layersBtnRef.current?.focus();
-                  }}
-                  className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold text-ink-secondary hover:text-ink-primary hover:bg-paper-bg cursor-pointer"
+                </div>
+              </div>
+
+              {/* Everyday Controls: Walking Trail Routes */}
+              <div className="space-y-1.5">
+                <span className="block text-xs font-semibold text-ink-secondary">
+                  Walking Trail Routes
+                </span>
+                {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+                <div
+                  role="group"
+                  aria-label="Walking trail routes"
+                  className="flex flex-wrap gap-1.5"
                 >
-                  <span>Close</span>
-                  <X className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            {/* Everyday Controls: Walking Trail Routes */}
-            <div className="space-y-1.5">
-              <span className="block text-xs font-semibold text-ink-secondary">
-                Walking Trail Routes
-              </span>
-              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-              <div
-                role="group"
-                aria-label="Walking trail routes"
-                className="flex flex-wrap gap-1.5"
-              >
-                <button
-                  type="button"
-                  aria-pressed={selectedTrailId === null}
-                  onClick={() => handleSelectTrailFilter(null)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-full text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                    selectedTrailId === null
-                      ? 'bg-ink-primary text-white border-ink-primary'
-                      : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                  }`}
-                >
-                  <span>All Stops ({MAP_LANDMARKS.length})</span>
-                </button>
-                {WALKING_ADVENTURES.map((adventure) => {
-                  const active = selectedTrailId === adventure.id;
-                  const stopCount = ADVENTURE_STOP_COUNTS.get(adventure.id) ?? 0;
-                  return (
-                    <button
-                      key={adventure.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => handleSelectTrailFilter(active ? null : adventure.id)}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-full text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                        active
-                          ? 'text-white border-transparent'
-                          : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                      }`}
-                      style={active ? { backgroundColor: adventure.accentColor } : undefined}
-                    >
-                      <span
-                        className="w-2 h-2 rounded-full shrink-0 border border-white/60"
-                        style={{ backgroundColor: active ? '#FFFFFF' : adventure.accentColor }}
-                        aria-hidden="true"
-                      />
-                      <span>
-                        {adventure.title} ({stopCount})
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Everyday Controls: Map Pin Category Filters */}
-            <div className="space-y-1.5 pt-2.5 border-t border-surface-muted">
-              <span className="block text-xs font-semibold text-ink-secondary">Map Pins</span>
-              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-              <div
-                role="group"
-                aria-label="Map pin category filters"
-                className="flex flex-wrap gap-1.5"
-              >
-                {PIN_FILTERS.map((filter) => {
-                  const active = pinFilter === filter;
-                  const count = PIN_FILTER_COUNTS[filter];
-                  return (
-                    <button
-                      key={filter}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => {
-                        if (selectedTrailId) {
-                          setSelectedTrailId(null);
-                          onSelectTrail?.(null);
-                        }
-                        setPinFilter(filter);
-                        setLiveStatus(
-                          `Showing ${count} ${filter === 'All' ? 'map pins' : `${filter} pins`}.`
-                        );
-                      }}
-                      className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
-                        active
-                          ? 'bg-potteries-brick text-white border-potteries-brick'
-                          : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
-                      }`}
-                    >
-                      {filter} ({count})
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Everyday Controls: 1931–1937 Aerials & Fade Opacity Presets */}
-            <div className="space-y-2.5 pt-2.5 border-t border-surface-muted">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-ink-secondary">1931–1937 Aerials</span>
-                <button
-                  type="button"
-                  aria-pressed={showAerialViews}
-                  onClick={() => {
-                    setShowAerialViews((prev) => {
-                      const next = !prev;
-                      setLiveStatus(
-                        next
-                          ? `Showing ${HISTORIC_AERIAL_VIEWS.length} 1931–1937 Britain from Above aerial viewpoints on the map.`
-                          : 'Hidden 1931–1937 aerial viewpoints.'
-                      );
-                      return next;
-                    });
-                  }}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                    showAerialViews
-                      ? 'bg-[#1F4E5F] text-white border-[#1F4E5F]'
-                      : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                  }`}
-                >
-                  <Camera className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>1931–1937 Aerials ({HISTORIC_AERIAL_VIEWS.length})</span>
-                </button>
-              </div>
-
-              {comparisonMode === 'fade' && (
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-ink-secondary">Opacity Presets</span>
-                  {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-                  <div
-                    className="flex items-center gap-1"
-                    role="group"
-                    aria-label="Opacity presets"
+                  <button
+                    type="button"
+                    aria-pressed={selectedTrailId === null}
+                    onClick={() => handleSelectTrailFilter(null)}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-full text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                      selectedTrailId === null
+                        ? 'bg-ink-primary text-white border-ink-primary'
+                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                    }`}
                   >
-                    {[
-                      { label: 'Modern 0%', value: 0 },
-                      { label: 'Split 50%', value: 50 },
-                      { label: 'Historic 100%', value: 100 },
-                    ].map((preset) => (
+                    <span>All Stops ({MAP_LANDMARKS.length})</span>
+                  </button>
+                  {WALKING_ADVENTURES.map((adventure) => {
+                    const active = selectedTrailId === adventure.id;
+                    const stopCount = ADVENTURE_STOP_COUNTS.get(adventure.id) ?? 0;
+                    return (
                       <button
-                        key={preset.value}
+                        key={adventure.id}
                         type="button"
-                        onClick={() => setHistoricOpacity(preset.value)}
-                        aria-pressed={historicOpacity === preset.value}
-                        className={`min-h-[36px] sm:min-h-[30px] px-2 py-1 rounded-full text-xs font-semibold border whitespace-nowrap cursor-pointer transition-colors ${
-                          historicOpacity === preset.value
+                        aria-pressed={active}
+                        onClick={() => handleSelectTrailFilter(active ? null : adventure.id)}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-full text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                          active
+                            ? 'text-white border-transparent'
+                            : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                        }`}
+                        style={active ? { backgroundColor: adventure.accentColor } : undefined}
+                      >
+                        <span
+                          className="w-2 h-2 rounded-full shrink-0 border border-white/60"
+                          style={{ backgroundColor: active ? '#FFFFFF' : adventure.accentColor }}
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {adventure.title} ({stopCount})
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Everyday Controls: Map Pin Category Filters */}
+              <div className="space-y-1.5 pt-2.5 border-t border-border-hairline">
+                <span className="block text-xs font-semibold text-ink-secondary">Map Pins</span>
+                {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+                <div
+                  role="group"
+                  aria-label="Map pin category filters"
+                  className="flex flex-wrap gap-1.5"
+                >
+                  {PIN_FILTERS.map((filter) => {
+                    const active = pinFilter === filter;
+                    const count = PIN_FILTER_COUNTS[filter];
+                    return (
+                      <button
+                        key={filter}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => {
+                          if (selectedTrailId) {
+                            setSelectedTrailId(null);
+                            onSelectTrail?.(null);
+                          }
+                          setPinFilter(filter);
+                          setLiveStatus(
+                            `Showing ${count} ${filter === 'All' ? 'map pins' : `${filter} pins`}.`
+                          );
+                        }}
+                        className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                          active
                             ? 'bg-potteries-brick text-white border-potteries-brick'
-                            : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
+                            : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
                         }`}
                       >
-                        {preset.label}
+                        {filter} ({count})
                       </button>
-                    ))}
-                  </div>
+                    );
+                  })}
                 </div>
-              )}
-            </div>
+              </div>
 
-            {/* Specialist Tier: Collapsed Research & GIS Tools Disclosure */}
-            <div className="pt-2.5 border-t border-border-hairline">
-              <button
-                type="button"
-                aria-expanded={researchToolsOpen}
-                aria-controls="historic-map-research-tools"
-                onClick={() => setResearchToolsOpen((prev) => !prev)}
-                className="w-full flex items-center justify-between gap-2 px-2.5 py-2 min-h-[36px] rounded-lg bg-paper-bg hover:bg-surface-muted border border-control-border text-xs font-semibold text-blue-brick cursor-pointer transition-colors"
-              >
-                <span className="inline-flex items-center gap-1.5">
-                  <Pickaxe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Research &amp; GIS Tools</span>
-                </span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 shrink-0 transition-transform ${researchToolsOpen ? 'rotate-180' : ''}`}
-                  aria-hidden="true"
-                />
-              </button>
+              {/* Everyday Controls: 1931–1937 Aerials & Fade Opacity Presets */}
+              <div className="space-y-2.5 pt-2.5 border-t border-border-hairline">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-ink-secondary">
+                    1931–1937 Aerials
+                  </span>
+                  <button
+                    type="button"
+                    aria-pressed={showAerialViews}
+                    onClick={() => {
+                      setShowAerialViews((prev) => {
+                        const next = !prev;
+                        setLiveStatus(
+                          next
+                            ? `Showing ${HISTORIC_AERIAL_VIEWS.length} 1931–1937 Britain from Above aerial viewpoints on the map.`
+                            : 'Hidden 1931–1937 aerial viewpoints.'
+                        );
+                        return next;
+                      });
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                      showAerialViews
+                        ? 'bg-[#1F4E5F] text-white border-[#1F4E5F]'
+                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                    }`}
+                  >
+                    <Camera className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>1931–1937 Aerials ({HISTORIC_AERIAL_VIEWS.length})</span>
+                  </button>
+                </div>
 
-              {researchToolsOpen && (
-                <div id="historic-map-research-tools" className="mt-2.5 space-y-3 pl-1">
-                  {/* Map Tile Source */}
+                {comparisonMode === 'fade' && (
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-ink-secondary">
-                      Map Tile Source
+                      Opacity Presets
                     </span>
-                    {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group */}
-                    <div className="flex gap-1" role="group" aria-label="Map tile source mode">
-                      <button
-                        type="button"
-                        aria-pressed={tileMode === 'live'}
-                        onClick={() => setTileMode('live')}
-                        className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                          tileMode === 'live'
-                            ? 'bg-blue-brick text-white border-blue-brick'
-                            : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
-                        }`}
-                      >
-                        Live Tiles
-                      </button>
-                      <button
-                        type="button"
-                        aria-pressed={tileMode === 'local'}
-                        onClick={() => setTileMode('local')}
-                        className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                          tileMode === 'local'
-                            ? 'bg-potteries-brick text-white border-potteries-brick'
-                            : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
-                        }`}
-                      >
-                        Local Plates
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Research Layers: BGS Boreholes (69) & Statutory Heritage (29) */}
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-border-hairline">
-                    <span className="text-xs font-semibold text-ink-secondary">
-                      Research Layers
-                    </span>
-                    {/* biome-ignore lint/a11y/useSemanticElements: research layer toggles use ARIA group */}
-                    <div
-                      className="flex flex-wrap justify-end gap-1"
-                      role="group"
-                      aria-label="Research map layers"
-                    >
-                      <button
-                        type="button"
-                        aria-pressed={showBoreholes}
-                        onClick={() => {
-                          setShowBoreholes((prev) => {
-                            const next = !prev;
-                            setLiveStatus(
-                              next
-                                ? `Showing ${BGS_BOREHOLES.length} geocoded BGS boreholes on the map.`
-                                : 'Hidden BGS boreholes layer.'
-                            );
-                            return next;
-                          });
-                        }}
-                        className={`px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                          showBoreholes
-                            ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                            : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                        }`}
-                      >
-                        Boreholes ({BGS_BOREHOLES.length})
-                      </button>
-                      <button
-                        type="button"
-                        aria-pressed={showStatutoryHeritage}
-                        onClick={() => {
-                          setShowStatutoryHeritage((prev) => {
-                            const next = !prev;
-                            setLiveStatus(
-                              next
-                                ? `Showing ${STATUTORY_HERITAGE_RECORDS.length} statutory heritage designations on the map.`
-                                : 'Hidden statutory heritage layer.'
-                            );
-                            return next;
-                          });
-                        }}
-                        className={`px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                          showStatutoryHeritage
-                            ? 'bg-[#6D28D9] text-white border-[#6D28D9]'
-                            : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                        }`}
-                      >
-                        Statutory Heritage ({STATUTORY_HERITAGE_RECORDS.length})
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Measure Tools */}
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-border-hairline">
-                    <span className="text-xs font-semibold text-ink-secondary">Measure on Map</span>
-                    {/* biome-ignore lint/a11y/useSemanticElements: measure mode toggle group uses ARIA group */}
-                    <div className="flex gap-1" role="group" aria-label="Map measurement tool">
-                      <button
-                        type="button"
-                        aria-pressed={measureMode === 'distance'}
-                        onClick={() => {
-                          const nextMode = measureMode === 'distance' ? 'off' : 'distance';
-                          setMeasureMode(nextMode);
-                          setMeasurePoints([]);
-                          if (nextMode !== 'off') {
-                            setLayersPopoverOpen(false);
-                          }
-                        }}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                          measureMode === 'distance'
-                            ? 'bg-potteries-brick text-white border-potteries-brick'
-                            : 'bg-paper-bg text-blue-brick border-control-border hover:bg-surface-muted'
-                        }`}
-                      >
-                        <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Distance</span>
-                      </button>
-                      <button
-                        type="button"
-                        aria-pressed={measureMode === 'area'}
-                        onClick={() => {
-                          const nextMode = measureMode === 'area' ? 'off' : 'area';
-                          setMeasureMode(nextMode);
-                          setMeasurePoints([]);
-                          if (nextMode !== 'off') {
-                            setLayersPopoverOpen(false);
-                          }
-                        }}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                          measureMode === 'area'
-                            ? 'bg-potteries-brick text-white border-potteries-brick'
-                            : 'bg-paper-bg text-blue-brick border-control-border hover:bg-surface-muted'
-                        }`}
-                      >
-                        <span>Area</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Underground Colliery, Geology & LiDAR Terrain Relief */}
-                  <div className="space-y-2 pt-2 border-t border-border-hairline">
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-brick">
-                      <Pickaxe className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Underground Colliery, Geology &amp; LiDAR Terrain Relief</span>
-                    </div>
                     {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
                     <div
-                      className="flex flex-wrap gap-1.5"
+                      className="flex items-center gap-1"
                       role="group"
-                      aria-label="Geology, mining, and LiDAR terrain relief overlays"
+                      aria-label="Opacity presets"
                     >
-                      {GEOLOGY_WMS_OVERLAYS.map((overlay) => {
-                        const enabled = activeWmsIds.includes(overlay.id);
-                        return (
-                          <button
-                            key={overlay.id}
-                            type="button"
-                            aria-pressed={enabled}
-                            onClick={() => handleToggleWms(overlay.id)}
-                            title={overlay.description}
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
-                              enabled
-                                ? 'bg-blue-brick text-white border-blue-brick'
-                                : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                            }`}
-                          >
-                            <span
-                              className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/60"
-                              style={{ backgroundColor: overlay.legendColor }}
-                              aria-hidden="true"
-                            />
-                            <span>{overlay.shortLabel}</span>
-                          </button>
-                        );
-                      })}
-
-                      <button
-                        type="button"
-                        aria-pressed={showTerraceOutline}
-                        onClick={() => setShowTerraceOutline((prev) => !prev)}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
-                          showTerraceOutline
-                            ? 'bg-potteries-brick text-white border-potteries-brick'
-                            : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                        }`}
-                      >
-                        <Layers className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Trent Terrace Footprint (21+20 Bays)</span>
-                      </button>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-1.5 text-xs pt-0.5">
-                      <button
-                        type="button"
-                        onClick={() => openPlateByFilename('coal_mine_entries_2026.png')}
-                        className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-potteries-brick hover:bg-potteries-brick/10 hover:underline font-medium cursor-pointer"
-                      >
-                        View 2026 Mining Remediation Authority Mine Entries Plate
-                      </button>
-                      <span aria-hidden="true" className="text-ink-secondary">
-                        ·
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => openPlateByFilename('coal_shallow_workings_2026.png')}
-                        className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-potteries-brick hover:bg-potteries-brick/10 hover:underline font-medium cursor-pointer"
-                      >
-                        View 2026 Shallow Workings Plate
-                      </button>
+                      {[
+                        { label: 'Modern 0%', value: 0 },
+                        { label: 'Split 50%', value: 50 },
+                        { label: 'Historic 100%', value: 100 },
+                      ].map((preset) => (
+                        <button
+                          key={preset.value}
+                          type="button"
+                          onClick={() => setHistoricOpacity(preset.value)}
+                          aria-pressed={historicOpacity === preset.value}
+                          className={`min-h-[36px] sm:min-h-[30px] px-2 py-1 rounded-full text-xs font-semibold border whitespace-nowrap cursor-pointer transition-colors ${
+                            historicOpacity === preset.value
+                              ? 'bg-potteries-brick text-white border-potteries-brick'
+                              : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
                     </div>
                   </div>
-                </div>
-              )}
-            </div>
-          </aside>
+                )}
+              </div>
+
+              {/* Specialist Tier: Collapsed Research & GIS Tools Disclosure */}
+              <div className="pt-2.5 border-t border-border-hairline">
+                <button
+                  type="button"
+                  aria-expanded={researchToolsOpen}
+                  aria-controls="historic-map-research-tools"
+                  onClick={() => setResearchToolsOpen((prev) => !prev)}
+                  className="w-full flex items-center justify-between gap-2 px-2.5 py-2 min-h-[36px] rounded-lg bg-paper-bg hover:bg-surface-muted border border-control-border text-xs font-semibold text-blue-brick cursor-pointer transition-colors"
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <Pickaxe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>Research &amp; GIS Tools</span>
+                  </span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 shrink-0 transition-transform ${researchToolsOpen ? 'rotate-180' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {researchToolsOpen && (
+                  <div
+                    id="historic-map-research-tools"
+                    className={`${DISCLOSURE_REVEAL_CLASS} mt-2.5 space-y-3 pl-1`}
+                  >
+                    {/* Map Tile Source */}
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-ink-secondary">
+                        Map Tile Source
+                      </span>
+                      {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group */}
+                      <div className="flex gap-1" role="group" aria-label="Map tile source mode">
+                        <button
+                          type="button"
+                          aria-pressed={tileMode === 'live'}
+                          onClick={() => setTileMode('live')}
+                          className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                            tileMode === 'live'
+                              ? 'bg-blue-brick text-white border-blue-brick'
+                              : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          Live Tiles
+                        </button>
+                        <button
+                          type="button"
+                          aria-pressed={tileMode === 'local'}
+                          onClick={() => setTileMode('local')}
+                          className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                            tileMode === 'local'
+                              ? 'bg-potteries-brick text-white border-potteries-brick'
+                              : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          Local Plates
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Research Layers: BGS Boreholes (69) & Statutory Heritage (29) */}
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-border-hairline">
+                      <span className="text-xs font-semibold text-ink-secondary">
+                        Research Layers
+                      </span>
+                      {/* biome-ignore lint/a11y/useSemanticElements: research layer toggles use ARIA group */}
+                      <div
+                        className="flex flex-wrap justify-end gap-1"
+                        role="group"
+                        aria-label="Research map layers"
+                      >
+                        <button
+                          type="button"
+                          aria-pressed={showBoreholes}
+                          onClick={() => {
+                            setShowBoreholes((prev) => {
+                              const next = !prev;
+                              setLiveStatus(
+                                next
+                                  ? `Showing ${BGS_BOREHOLES.length} geocoded BGS boreholes on the map.`
+                                  : 'Hidden BGS boreholes layer.'
+                              );
+                              return next;
+                            });
+                          }}
+                          className={`px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                            showBoreholes
+                              ? 'bg-[#2B593F] text-white border-[#2B593F]'
+                              : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          Boreholes ({BGS_BOREHOLES.length})
+                        </button>
+                        <button
+                          type="button"
+                          aria-pressed={showStatutoryHeritage}
+                          onClick={() => {
+                            setShowStatutoryHeritage((prev) => {
+                              const next = !prev;
+                              setLiveStatus(
+                                next
+                                  ? `Showing ${STATUTORY_HERITAGE_RECORDS.length} statutory heritage designations on the map.`
+                                  : 'Hidden statutory heritage layer.'
+                              );
+                              return next;
+                            });
+                          }}
+                          className={`px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                            showStatutoryHeritage
+                              ? 'bg-[#6D28D9] text-white border-[#6D28D9]'
+                              : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          Statutory Heritage ({STATUTORY_HERITAGE_RECORDS.length})
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Measure Tools */}
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-border-hairline">
+                      <span className="text-xs font-semibold text-ink-secondary">
+                        Measure on Map
+                      </span>
+                      {/* biome-ignore lint/a11y/useSemanticElements: measure mode toggle group uses ARIA group */}
+                      <div className="flex gap-1" role="group" aria-label="Map measurement tool">
+                        <button
+                          type="button"
+                          aria-pressed={measureMode === 'distance'}
+                          onClick={() => {
+                            const nextMode = measureMode === 'distance' ? 'off' : 'distance';
+                            setMeasureMode(nextMode);
+                            setMeasurePoints([]);
+                            if (nextMode !== 'off') {
+                              setLayersPopoverOpen(false);
+                            }
+                          }}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                            measureMode === 'distance'
+                              ? 'bg-potteries-brick text-white border-potteries-brick'
+                              : 'bg-paper-bg text-blue-brick border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Distance</span>
+                        </button>
+                        <button
+                          type="button"
+                          aria-pressed={measureMode === 'area'}
+                          onClick={() => {
+                            const nextMode = measureMode === 'area' ? 'off' : 'area';
+                            setMeasureMode(nextMode);
+                            setMeasurePoints([]);
+                            if (nextMode !== 'off') {
+                              setLayersPopoverOpen(false);
+                            }
+                          }}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                            measureMode === 'area'
+                              ? 'bg-potteries-brick text-white border-potteries-brick'
+                              : 'bg-paper-bg text-blue-brick border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          <span>Area</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Underground Colliery, Geology & LiDAR Terrain Relief */}
+                    <div className="space-y-2 pt-2 border-t border-border-hairline">
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-brick">
+                        <Pickaxe className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Underground Colliery, Geology &amp; LiDAR Terrain Relief</span>
+                      </div>
+                      {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+                      <div
+                        className="flex flex-wrap gap-1.5"
+                        role="group"
+                        aria-label="Geology, mining, and LiDAR terrain relief overlays"
+                      >
+                        {GEOLOGY_WMS_OVERLAYS.map((overlay) => {
+                          const enabled = activeWmsIds.includes(overlay.id);
+                          return (
+                            <button
+                              key={overlay.id}
+                              type="button"
+                              aria-pressed={enabled}
+                              onClick={() => handleToggleWms(overlay.id)}
+                              title={overlay.description}
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                                enabled
+                                  ? 'bg-blue-brick text-white border-blue-brick'
+                                  : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                              }`}
+                            >
+                              <span
+                                className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/60"
+                                style={{ backgroundColor: overlay.legendColor }}
+                                aria-hidden="true"
+                              />
+                              <span>{overlay.shortLabel}</span>
+                            </button>
+                          );
+                        })}
+
+                        <button
+                          type="button"
+                          aria-pressed={showTerraceOutline}
+                          onClick={() => setShowTerraceOutline((prev) => !prev)}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                            showTerraceOutline
+                              ? 'bg-potteries-brick text-white border-potteries-brick'
+                              : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Trent Terrace Footprint (21+20 Bays)</span>
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5 text-xs pt-0.5">
+                        <button
+                          type="button"
+                          onClick={() => openPlateByFilename('coal_mine_entries_2026.png')}
+                          className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-potteries-brick hover:bg-potteries-brick/10 hover:underline font-medium cursor-pointer"
+                        >
+                          View 2026 Mining Remediation Authority Mine Entries Plate
+                        </button>
+                        <span aria-hidden="true" className="text-ink-secondary">
+                          ·
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => openPlateByFilename('coal_shallow_workings_2026.png')}
+                          className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-potteries-brick hover:bg-potteries-brick/10 hover:underline font-medium cursor-pointer"
+                        >
+                          View 2026 Shallow Workings Plate
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </aside>
+          </>
         )}
       </section>
 
@@ -6009,7 +6114,7 @@ function HistoricMapTab({
         <div
           role="status"
           aria-live="polite"
-          className="flex items-start justify-between gap-3 p-3 rounded-lg bg-[#FDF3E7] border border-[#D4A373] text-xs text-[#5C3A14]"
+          className="flex items-start justify-between gap-3 p-3 rounded-lg bg-[#FDF3E7] border border-[#E7D09D] text-xs text-[#5C3A14]"
         >
           <div className="flex items-start gap-2">
             <TriangleExclamationPoint
@@ -6218,7 +6323,7 @@ function HistoricMapTab({
                 role="region"
                 aria-label={
                   isSideBySide
-                    ? `Left comparison map pane showing ${activeHistoricBadgeLabel}`
+                    ? `${isStackedSideBySide ? 'Top' : 'Left'} comparison map pane showing ${activeHistoricBadgeLabel}`
                     : 'Interactive corridor map canvas centred on 962 Leek Road'
                 }
                 className="w-full h-full relative z-10"
@@ -6228,7 +6333,7 @@ function HistoricMapTab({
                   data-testid="side-by-side-left-badge"
                   className="pointer-events-none absolute top-2 right-2 z-20 px-2.5 py-1 rounded-full bg-ink-primary/85 text-white text-xs font-mono-ref font-semibold shadow-card"
                 >
-                  Left: {activeHistoricBadgeLabel}
+                  {isStackedSideBySide ? 'Top' : 'Left'}: {activeHistoricBadgeLabel}
                 </span>
               )}
             </div>
@@ -6240,14 +6345,14 @@ function HistoricMapTab({
                   ref={rightMapContainerRef}
                   data-testid="historic-map-canvas-right"
                   role="region"
-                  aria-label={`Right comparison map pane showing ${activeBaseBadgeLabel}`}
+                  aria-label={`${isStackedSideBySide ? 'Bottom' : 'Right'} comparison map pane showing ${activeBaseBadgeLabel}`}
                   className="w-full h-full relative z-10"
                 />
                 <span
                   data-testid="side-by-side-right-badge"
                   className="pointer-events-none absolute top-2 right-2 z-20 px-2.5 py-1 rounded-full bg-blue-brick/90 text-white text-xs font-mono-ref font-semibold shadow-card"
                 >
-                  Right: {activeBaseBadgeLabel}
+                  {isStackedSideBySide ? 'Bottom' : 'Right'}: {activeBaseBadgeLabel}
                 </span>
               </div>
             )}
@@ -6273,6 +6378,7 @@ function HistoricMapTab({
                 containerRef={mapWrapperRef}
                 lensLabel={activeHistoricBadgeLabel}
                 baseLabel={activeBaseBadgeLabel}
+                bottomSafeInsetPx={spyglassBottomSafeInset}
               />
             )}
 
@@ -6285,7 +6391,11 @@ function HistoricMapTab({
               aria-pressed={isTrackingGps}
               aria-label={isTrackingGps ? 'Stop live GPS walking mode' : 'Locate me on the map'}
               title={isTrackingGps ? 'Stop live GPS tracking' : 'Locate Me (Live GPS)'}
-              className={`absolute top-24 left-3 z-30 w-12 h-12 rounded-full border shadow-floating flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60 ${
+              className={`absolute ${
+                isSideBySide
+                  ? 'top-14 right-3 left-auto sm:top-24 sm:left-3 sm:right-auto'
+                  : 'top-24 left-3'
+              } z-30 w-12 h-12 rounded-full border shadow-floating flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60 ${
                 isTrackingGps
                   ? 'bg-[#1F5E5B] text-white border-[#1F5E5B] hover:bg-[#174846]'
                   : 'bg-paper-bg text-[#1F5E5B] border-control-border hover:bg-white hover:border-[#1F5E5B]'
@@ -6343,7 +6453,7 @@ function HistoricMapTab({
           )}
 
           {/* Legend, Live OSGB36 Grid Reference & Attribution Strip */}
-          <div className="shrink-0 px-4 py-2.5 bg-paper-bg border-t border-surface-divider space-y-1.5 text-xs text-ink-secondary">
+          <div className="shrink-0 px-4 py-2.5 bg-paper-bg border-t border-border-hairline space-y-1.5 text-xs text-ink-secondary">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-1.5">
@@ -6395,12 +6505,12 @@ function HistoricMapTab({
         >
           {/* Consolidated Top Utility Row when Guided Era Tour is Active */}
           {tourActive && (
-            <div className="shrink-0 px-3 py-2 bg-paper-bg border-b border-surface-divider flex flex-wrap items-center justify-between gap-2">
+            <div className="shrink-0 px-3 py-2 bg-paper-bg border-b border-border-hairline flex flex-wrap items-center justify-between gap-2">
               {/* biome-ignore lint/a11y/useSemanticElements: compact rail mode toggle group uses ARIA group instead of fieldset */}
               <div
                 role="group"
                 aria-label="Side rail mode"
-                className="inline-flex items-center gap-0.5 p-0.5 bg-surface-muted rounded-lg border border-surface-divider shrink-0"
+                className="inline-flex items-center gap-0.5 p-0.5 bg-surface-muted rounded-lg border border-border-hairline shrink-0"
               >
                 <button
                   type="button"
@@ -6433,7 +6543,7 @@ function HistoricMapTab({
                   aria-label="Select guided tour"
                   value={activeTour.id}
                   onChange={(event) => applyTourStop(0, event.target.value as typeof activeTour.id)}
-                  className="w-full min-w-[200px] flex-1 pl-2.5 pr-8 py-1.5 min-h-[36px] rounded-lg bg-card-surface text-ink-primary border border-control-border text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+                  className="w-full min-w-[200px] flex-1 pl-2.5 pr-8 py-1.5 min-h-[36px] rounded-lg bg-white text-ink-primary border border-control-border text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
                 >
                   {GUIDED_TOURS.map((tour) => (
                     <option key={tour.id} value={tour.id}>
@@ -6456,7 +6566,7 @@ function HistoricMapTab({
               {/* Compact Pinned Stop Context Header */}
               <div
                 data-testid="guided-tour-header"
-                className="shrink-0 px-4 py-3 border-b border-surface-divider space-y-1.5 bg-card-surface"
+                className="shrink-0 px-4 py-3 border-b border-border-hairline space-y-1.5 bg-white"
               >
                 <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono-ref">
                   <span className="px-2 py-0.5 rounded-md bg-potteries-brick text-white font-semibold whitespace-nowrap">
@@ -6465,7 +6575,7 @@ function HistoricMapTab({
                   <span className="px-2 py-0.5 rounded-md bg-surface-muted text-blue-brick font-semibold">
                     {activeTourStop.era}
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-paper-bg border border-surface-divider text-blue-brick">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-paper-bg border border-border-hairline text-blue-brick">
                     <Footprints
                       className="w-3 h-3 text-potteries-brick shrink-0"
                       aria-hidden="true"
@@ -6518,7 +6628,7 @@ function HistoricMapTab({
                   key={`${activeTour.id}-${activeTourStop.id}`}
                   className="view-reveal space-y-3.5"
                 >
-                  <p className="text-xs font-mono-ref text-ink-secondary bg-paper-bg px-2.5 py-1.5 rounded-md border border-surface-divider">
+                  <p className="text-xs font-mono-ref text-ink-secondary bg-paper-bg px-2.5 py-1.5 rounded-md border border-border-hairline">
                     {activeTourStop.layerNote}
                   </p>
 
@@ -6607,7 +6717,7 @@ function HistoricMapTab({
 
                   {/* Linked Archival Photo Thumbnails (Uncropped object-contain) */}
                   {activeTourGalleryItems.length > 0 && (
-                    <div className="space-y-2 pt-2 border-t border-surface-divider">
+                    <div className="space-y-2 pt-2 border-t border-border-hairline">
                       <span className="block text-xs font-mono-ref uppercase tracking-wider text-ink-secondary">
                         Era Evidence Plates ({activeTourGalleryItems.length})
                       </span>
@@ -6640,7 +6750,7 @@ function HistoricMapTab({
                     </div>
                   )}
 
-                  <div className="pt-2 border-t border-surface-divider">
+                  <div className="pt-2 border-t border-border-hairline">
                     <CitationList sourceIds={activeTourStop.sourceIds} compact />
                   </div>
                 </div>
@@ -6649,7 +6759,7 @@ function HistoricMapTab({
               {/* Anchored Single-Row Bottom Tour Stepper Footer */}
               <div
                 data-testid="guided-tour-footer"
-                className="shrink-0 px-3 py-2 bg-paper-bg border-t border-surface-divider"
+                className="shrink-0 px-3 py-2 bg-paper-bg border-t border-border-hairline"
               >
                 <StepperControls
                   onPrev={() => applyTourStop(tourStepIndex - 1)}
@@ -6677,7 +6787,7 @@ function HistoricMapTab({
                             className={`w-7 h-7 min-h-[36px] rounded-md text-xs font-semibold font-mono-ref border transition-colors cursor-pointer flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                               isCurrent
                                 ? 'bg-potteries-brick text-white border-potteries-brick'
-                                : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
+                                : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
                             }`}
                           >
                             <span aria-hidden="true">{stop.stepNumber}</span>
@@ -6966,7 +7076,7 @@ function HistoricMapTab({
                       </div>
 
                       {/* Collapsed External Street & Map Links */}
-                      <div className="pt-3 border-t border-surface-divider">
+                      <div className="pt-3 border-t border-border-hairline">
                         <button
                           type="button"
                           aria-expanded={externalLinksOpen}
@@ -6986,7 +7096,7 @@ function HistoricMapTab({
                         {externalLinksOpen && (
                           <div
                             id="inspector-external-links"
-                            className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"
+                            className={`${DISCLOSURE_REVEAL_CLASS} mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs`}
                           >
                             <a
                               href={buildPanoramaxUrl(selectedLandmark.lat, selectedLandmark.lon)}
@@ -7104,7 +7214,7 @@ function HistoricMapTab({
                             onClick={() => onSelectImage(item, galleryDataMod.GALLERY_ITEMS)}
                             className="w-full text-left flex flex-col gap-2.5 p-2.5 rounded-lg bg-paper-bg border border-control-border hover:border-potteries-brick hover:bg-surface-muted/70 transition-colors cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
                           >
-                            <span className="w-full min-h-[112px] max-h-44 rounded-md bg-surface-muted p-1.5 flex items-center justify-center overflow-hidden border border-surface-divider">
+                            <span className="w-full min-h-[112px] max-h-44 rounded-md bg-surface-muted p-1.5 flex items-center justify-center overflow-hidden border border-border-hairline">
                               <ResponsivePicture
                                 file={item.file}
                                 alt=""
@@ -7415,7 +7525,7 @@ function HistoricMapTab({
             {isReferencePanelExpanded && (
               <div
                 id="historic-map-reference-panel"
-                className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start pt-2 border-t border-border-hairline"
+                className={`${DISCLOSURE_REVEAL_CLASS} grid grid-cols-1 lg:grid-cols-2 gap-5 items-start pt-2 border-t border-border-hairline`}
               >
                 {/* Statutory Heritage */}
                 <div className="space-y-3">
@@ -7533,7 +7643,7 @@ function HistoricMapTab({
                                 className={`text-xs font-semibold px-2 py-0.5 rounded ${
                                   bh.depthRecorded
                                     ? 'bg-[#2B593F]/12 text-[#2B593F]'
-                                    : 'bg-brass-gold/15 text-[#755318]'
+                                    : 'bg-brass-gold/15 text-[#7A5714]'
                                 }`}
                               >
                                 {bh.depthLabel}

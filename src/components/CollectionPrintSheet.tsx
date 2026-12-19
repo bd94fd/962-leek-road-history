@@ -11,8 +11,8 @@ import {
 } from '../utils/citationFormat';
 import { LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
 import { getSavedItemKey, type SavedCollectionState } from '../utils/savedCollection';
+import ArchivalThumbnail from './ArchivalThumbnail';
 import { PrintableCorridorMap } from './PrintableCorridorMap';
-import { ResponsivePicture } from './ResponsivePicture';
 
 export interface CollectionPrintSheetProps {
   collection: SavedCollectionState;
@@ -118,18 +118,16 @@ export default function CollectionPrintSheet({
                   key={plate.file}
                   className="print-avoid-break rounded-xl border border-border-hairline bg-paper-bg p-3.5 flex items-start gap-3"
                 >
-                  <div className="w-24 h-20 rounded-lg overflow-hidden bg-surface-muted shrink-0">
-                    <ResponsivePicture
-                      file={plate.file}
-                      alt={plate.alt}
-                      variant={plate.variant}
-                      mode="thumbnail"
-                      sizes="96px"
-                      width={96}
-                      height={80}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
+                  <ArchivalThumbnail
+                    file={plate.file}
+                    alt={plate.alt}
+                    variant={plate.variant}
+                    sizes="96px"
+                    width={96}
+                    height={80}
+                    tone="light"
+                    className="w-24 h-20 rounded-lg"
+                  />
                   <div className="min-w-0 flex-1 space-y-1">
                     <p className="text-xs font-mono-ref font-semibold text-potteries-brick">
                       {plate.date} · {plate.category}

@@ -16,7 +16,7 @@ export interface SearchInputProps {
 
 const INPUT_VARIANT_CLASSES: Record<NonNullable<SearchInputProps['variant']>, string> = {
   default:
-    'w-full min-h-[40px] pl-9 pr-8 py-1.5 rounded-lg bg-paper-bg border border-border-interactive text-sm text-ink-primary placeholder:text-ink-secondary',
+    'w-full min-h-[40px] pl-9 pr-8 py-1.5 rounded-lg bg-paper-bg border border-control-border text-sm text-ink-primary placeholder:text-ink-secondary',
   editorial:
     'w-full min-h-[42px] pl-9 pr-8 py-1.5 rounded-xl bg-paper-bg border border-control-border text-sm text-ink-primary placeholder:text-ink-secondary',
 };

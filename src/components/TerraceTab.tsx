@@ -429,7 +429,7 @@ export default function TerraceTab({
           <span className="inline-flex items-center gap-2">
             <span
               aria-hidden="true"
-              className="inline-flex items-center justify-center w-6 h-6 rounded bg-paper-bg text-ink-primary border border-border-interactive"
+              className="inline-flex items-center justify-center w-6 h-6 rounded bg-paper-bg text-ink-primary border border-control-border"
             >
               ·
             </span>
@@ -544,11 +544,11 @@ export default function TerraceTab({
                   role="separator"
                   aria-label="Central Passage between 978 and 980"
                 >
-                  <div className="h-px flex-1 bg-border-interactive/60" />
-                  <span className="text-xs font-mono-ref uppercase tracking-wider px-3 py-1 rounded-full bg-surface-muted text-blue-brick border border-border-interactive">
+                  <div className="h-px flex-1 bg-control-border/60" />
+                  <span className="text-xs font-mono-ref uppercase tracking-wider px-3 py-1 rounded-full bg-surface-muted text-blue-brick border border-control-border">
                     Central Passage · Between No. 978 &amp; No. 980
                   </span>
-                  <div className="h-px flex-1 bg-border-interactive/60" />
+                  <div className="h-px flex-1 bg-control-border/60" />
                 </div>
               </div>
 
@@ -593,7 +593,7 @@ export default function TerraceTab({
             <section
               aria-live="polite"
               aria-label="Selected terrace bay inspector"
-              className="rounded-xl bg-paper-bg border border-border-interactive p-5"
+              className="rounded-xl bg-paper-bg border border-control-border p-5"
             >
               <div key={selectedBay.displayLabel} className="view-reveal space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline pb-3">
@@ -862,7 +862,7 @@ export default function TerraceTab({
                             key={img.file}
                             type="button"
                             onClick={() => handleSelectPlateStub(img, selectedHouseImages)}
-                            className="group flex flex-col text-left bg-white rounded-lg border border-border-interactive overflow-hidden hover:border-potteries-brick transition-colors cursor-pointer"
+                            className="group flex flex-col text-left bg-white rounded-lg border border-control-border overflow-hidden hover:border-potteries-brick transition-colors cursor-pointer"
                           >
                             <div
                               data-terrace-plate-mode={useMatte ? 'matte' : 'cover'}

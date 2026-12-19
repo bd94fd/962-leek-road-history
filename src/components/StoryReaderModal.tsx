@@ -36,6 +36,7 @@ import {
 import type { GalleryItem } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
+import { DESKTOP_MODAL_RADIUS_CLASS } from '../utils/overlayPrimitives';
 import { useWalkPassport } from '../utils/walkPassport';
 import { CitationList } from './CitationList';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
@@ -314,7 +315,7 @@ function StoryReaderModalInner({
           handleClose();
         }
       }}
-      className="lightbox-dialog fixed inset-0 z-40 m-0 sm:m-auto w-full h-full max-w-none max-h-none sm:w-[calc(100%-2rem)] sm:max-w-3xl sm:h-[92dvh] sm:max-h-[92dvh] bg-paper-bg text-ink-primary p-0 sm:rounded-3xl shadow-modal overflow-hidden backdrop:bg-black/75 backdrop:backdrop-blur-xs"
+      className={`lightbox-dialog fixed inset-0 z-40 m-0 sm:m-auto w-full h-full max-w-none max-h-none sm:w-[calc(100%-2rem)] sm:max-w-3xl sm:h-[92dvh] sm:max-h-[92dvh] bg-paper-bg text-ink-primary p-0 ${DESKTOP_MODAL_RADIUS_CLASS} shadow-modal overflow-hidden backdrop:bg-black/75 backdrop:backdrop-blur-xs`}
     >
       <div className="lightbox-panel-reveal flex flex-col h-full w-full overflow-hidden">
         {/* Top Trail Progress Bar */}
@@ -707,7 +708,7 @@ function StoryReaderModalInner({
                     What to spot today · Spot it on your walk
                   </h3>
                 </div>
-                <p className="text-copy-secondary text-[#1E2E24]">{story.spotToday}</p>
+                <p className="text-copy-secondary text-[#1F3A26]">{story.spotToday}</p>
               </div>
 
               <button
@@ -716,7 +717,7 @@ function StoryReaderModalInner({
                 onClick={() => toggleSpotted(story.id)}
                 className={`shrink-0 self-center sm:self-auto w-24 h-24 rounded-full border-2 flex flex-col items-center justify-center text-center px-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer ${
                   spotted
-                    ? 'bg-[#3E5C45] text-white border-[#273E2C] shadow-floating stamp-pop'
+                    ? 'bg-[#3E5C45] text-white border-[#1F3A26] shadow-floating stamp-pop'
                     : 'bg-paper-bg text-[#3E5C45] border-dashed border-[#3E5C45] hover:bg-white'
                 }`}
               >
@@ -740,13 +741,13 @@ function StoryReaderModalInner({
                 segmentRefs.current[didYouKnowSegmentIndex] = el;
               }}
               data-active-segment={isDidYouKnowActive ? 'true' : undefined}
-              className={`rounded-2xl bg-[#FDF6E7] border p-4 sm:p-5 space-y-1.5 transition-[border-color,box-shadow] duration-200 ${
+              className={`rounded-2xl bg-[#FDF3E7] border p-4 sm:p-5 space-y-1.5 transition-[border-color,box-shadow] duration-200 ${
                 isDidYouKnowActive
                   ? 'border-[#E7D09D] border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
                   : 'border-[#E7D09D]'
               }`}
             >
-              <div className="flex items-center gap-2 text-[#7A5311]">
+              <div className="flex items-center gap-2 text-[#7A5714]">
                 <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <h3 className="text-micro-label font-sans">Did you know?</h3>
               </div>

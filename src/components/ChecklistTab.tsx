@@ -315,8 +315,8 @@ const ChecklistStepCard = memo(function ChecklistStepCard({
         isFocused
           ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
           : checked
-            ? 'bg-surface-muted border-border-interactive border-l-4 border-l-potteries-brick'
-            : 'bg-paper-bg border-border-interactive hover:border-potteries-brick'
+            ? 'bg-surface-muted border-control-border border-l-4 border-l-potteries-brick'
+            : 'bg-paper-bg border-control-border hover:border-potteries-brick'
       }`}
     >
       {/* biome-ignore lint/a11y/useSemanticElements: full-card interactive toggle preserves ARIA checkbox semantics */}
@@ -1488,7 +1488,7 @@ export default function ChecklistTab({
             <span
               aria-live="polite"
               role="status"
-              className="font-mono-ref text-xs px-3 py-1 rounded-full bg-surface-muted text-blue-brick border border-border-interactive"
+              className="font-mono-ref text-xs px-3 py-1 rounded-full bg-surface-muted text-blue-brick border border-control-border"
             >
               {completedCount} / {CHECKLIST.length} completed
             </span>
@@ -1518,7 +1518,7 @@ export default function ChecklistTab({
                 <button
                   type="button"
                   onClick={() => void handleCopyBackup()}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[28px] rounded bg-white border border-border-interactive text-blue-brick font-semibold hover:bg-surface-muted cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[28px] rounded bg-white border border-control-border text-blue-brick font-semibold hover:bg-surface-muted cursor-pointer"
                 >
                   {copiedBackup ? (
                     <>
@@ -1581,7 +1581,7 @@ export default function ChecklistTab({
                       className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                         active
                           ? 'bg-blue-brick text-white border-blue-brick'
-                          : 'bg-surface-muted text-ink-primary border-border-interactive hover:bg-border-hairline'
+                          : 'bg-surface-muted text-ink-primary border-control-border hover:bg-border-hairline'
                       }`}
                     >
                       {tab.label}

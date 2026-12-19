@@ -173,7 +173,6 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
       ['blueBrick', '--color-blue-brick'],
       ['blueBrickHover', '--color-blue-brick-hover'],
       ['borderHairline', '--color-border-hairline'],
-      ['borderInteractive', '--color-border-interactive'],
       ['controlBorder', '--color-control-border'],
     ];
 
