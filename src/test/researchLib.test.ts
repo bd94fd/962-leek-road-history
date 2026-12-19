@@ -67,6 +67,7 @@ describe('scripts/research/lib.mjs', () => {
     await expect(
       fetchJson('https://example.test/fail', {
         errorPrefix: 'TestAPI HTTP',
+        maxRetries: 0,
         fetchImpl: failingFetch,
       })
     ).rejects.toThrow('TestAPI HTTP 503');
@@ -75,9 +76,104 @@ describe('scripts/research/lib.mjs', () => {
       fetchJson('https://example.test/fail', {
         errorPrefix: 'TestAPI HTTP',
         includeErrorBody: true,
+        maxRetries: 0,
         fetchImpl: failingFetch,
       })
     ).rejects.toThrow('TestAPI HTTP 503: Upstream rate limit exceeded');
+  });
+
+  it('routes fetchJson through fetchWithGuard by default and rejects loopback and private-IP URLs with OutboundUrlError', async () => {
+    const { fetchJson } = await importScript('scripts/research/lib.mjs');
+    const { OutboundUrlError } = await importScript('scripts/lib/firecrawl-guard.mjs');
+    const neverFetch = vi.fn(async () => {
+      throw new Error('fetchImpl must not be called for blocked URLs');
+    }) as unknown as typeof fetch;
+
+    for (const blockedUrl of [
+      'http://127.0.0.1/secret',
+      'http://169.254.169.254/latest/meta-data/',
+      'https://10.0.0.1/internal',
+    ]) {
+      await expect(
+        fetchJson(blockedUrl, {
+          fetchImpl: neverFetch,
+          maxRetries: 0,
+        })
+      ).rejects.toBeInstanceOf(OutboundUrlError);
+    }
+    expect(neverFetch).not.toHaveBeenCalled();
+  });
+
+  it('rejects path-traversal and query-injected --model values in ocr-archival-scan.mjs while accepting valid owner/repo IDs', async () => {
+    const { parseArgs, validateHuggingFaceModelId, runHuggingFaceOcr } = await importScript(
+      'scripts/research/ocr-archival-scan.mjs'
+    );
+
+    expect(validateHuggingFaceModelId('microsoft/trocr-large-handwritten')).toBe(
+      'microsoft/trocr-large-handwritten'
+    );
+    expect(validateHuggingFaceModelId('Qwen/Qwen2.5-VL-72B-Instruct')).toBe(
+      'Qwen/Qwen2.5-VL-72B-Instruct'
+    );
+
+    expect(() => validateHuggingFaceModelId('')).toThrow(/Invalid --model/i);
+    const maliciousModels = [
+      '../../v1/trocr-canary?probe=1',
+      'microsoft/trocr#fragment',
+      'microsoft/trocr/extra',
+      '../evil/model',
+      'invalid-no-slash',
+      'owner/..',
+    ];
+    for (const badModel of maliciousModels) {
+      expect(() => validateHuggingFaceModelId(badModel)).toThrow(/Invalid --model/i);
+      expect(() => parseArgs(['--input', 'scan.png', '--model', badModel])).toThrow(
+        /Invalid --model/i
+      );
+    }
+
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ocr-model-guard-'));
+    tempDirs.push(tmp);
+    const dummyImg = path.join(tmp, 'scan.png');
+    fs.writeFileSync(dummyImg, Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+
+    const neverFetch = vi.fn(async () => {
+      throw new Error('fetchImpl must not be called for invalid model');
+    }) as unknown as typeof fetch;
+
+    await expect(
+      runHuggingFaceOcr(dummyImg, '../../v1/trocr-canary?probe=1', 'hf_test_token', {
+        fetchImpl: neverFetch,
+        maxRetries: 0,
+        sleep: async () => {},
+      })
+    ).rejects.toThrow(/Invalid --model/i);
+    expect(neverFetch).not.toHaveBeenCalled();
+
+    // Valid TrOCR model sends encoded request strictly to router.huggingface.co
+    const seenUrls: string[] = [];
+    const okFetch = vi.fn(async (url: string | URL | Request) => {
+      seenUrls.push(String(url));
+      return new Response(JSON.stringify([{ generated_text: 'Trent Terrace 1891' }]), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      });
+    }) as unknown as typeof fetch;
+
+    const ocrResult = await runHuggingFaceOcr(
+      dummyImg,
+      'microsoft/trocr-large-handwritten',
+      'hf_test_token',
+      {
+        fetchImpl: okFetch,
+        maxRetries: 0,
+        sleep: async () => {},
+      }
+    );
+    expect(ocrResult.text).toBe('Trent Terrace 1891');
+    expect(seenUrls).toEqual([
+      'https://router.huggingface.co/hf-inference/models/microsoft/trocr-large-handwritten',
+    ]);
   });
 
   it('writes pretty-printed JSON with trailing newline and creates parent directories', async () => {

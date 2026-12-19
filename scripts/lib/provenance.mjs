@@ -49,9 +49,34 @@ export function createDisallowedDomainUrlRegex() {
 }
 
 /**
+ * Extracts a quoted TypeScript string property value from an object literal block,
+ * supporting paired single/double quotes, inner apostrophes/quotes, escaped quotes,
+ * and line breaks after the colon.
+ *
+ * @param {string} block
+ * @param {string} fieldName
+ * @returns {string | null}
+ */
+export function extractQuotedField(block, fieldName) {
+  const regex = new RegExp(
+    `\\b${fieldName}\\s*:\\s*(?:'((?:\\\\.|[^'\\\\])*)'|"((?:\\\\.|[^"\\\\])*)")`
+  );
+  const match = block.match(regex);
+  if (!match) return null;
+  const raw = match[1] ?? match[2] ?? '';
+  return raw
+    .replace(/\\'/g, "'")
+    .replace(/\\"/g, '"')
+    .replace(/\\n/g, '\n')
+    .replace(/\\t/g, '\t')
+    .replace(/\\\\/g, '\\')
+    .trim();
+}
+
+/**
  * Parses a TypeScript source registry file (`src/data/sources.ts` or
  * `src/data/overviewSources.ts`) into defined SourceId keys and per-entry
- * metadata (`url`, `accessNote`, `archiveRef`).
+ * metadata (`label`, `url`, `accessNote`, `archiveRef`, `sourceTier`).
  *
  * @param {string} content
  * @param {string} [sourceLabel]
@@ -69,16 +94,15 @@ export function parseSourcesContent(content, sourceLabel = 'src/data/sources.ts'
     const id = idMatch[1];
     definedSourceIds.add(id);
 
-    const urlMatch = block.match(/\burl\s*:\s*['"]([^'"]+)['"]/);
-    const accessNoteMatch = block.match(/\baccessNote\s*:\s*['"]([^'"]+)['"]/);
-    const archiveRefMatch = block.match(/\barchiveRef\s*:\s*['"]([^'"]+)['"]/);
-    const sourceTierMatch = block.match(/\bsourceTier\s*:\s*['"](primary|official|secondary)['"]/);
-    const url = urlMatch ? urlMatch[1].trim() : null;
-    const accessNote = accessNoteMatch ? accessNoteMatch[1].trim() : null;
-    const archiveRef = archiveRefMatch ? archiveRefMatch[1].trim() : null;
-    const sourceTier = sourceTierMatch ? sourceTierMatch[1] : null;
+    const label = extractQuotedField(block, 'label');
+    const url = extractQuotedField(block, 'url');
+    const accessNote = extractQuotedField(block, 'accessNote');
+    const archiveRef = extractQuotedField(block, 'archiveRef');
+    const rawTier = extractQuotedField(block, 'sourceTier');
+    const sourceTier =
+      rawTier === 'primary' || rawTier === 'official' || rawTier === 'secondary' ? rawTier : null;
 
-    entries.set(id, { id, url, accessNote, archiveRef, sourceTier, sourceLabel });
+    entries.set(id, { id, label, url, accessNote, archiveRef, sourceTier, sourceLabel });
 
     if (url) {
       const existingIds = idsByUrl.get(url) ?? [];

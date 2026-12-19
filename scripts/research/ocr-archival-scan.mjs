@@ -18,10 +18,36 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs as nodeParseArgs } from 'node:util';
+import { OutboundUrlError } from '../lib/firecrawl-guard.mjs';
 import { loadDefinedSourceIds } from '../validate-records.mjs';
 import { fetchJson, runMain, USER_AGENT, writeJsonFile } from './lib.mjs';
 
 const DEFAULT_MODEL = 'Qwen/Qwen2.5-VL-7B-Instruct';
+const HF_ROUTER_HOST = 'router.huggingface.co';
+const HF_MODEL_ID_REGEX = /^[A-Za-z0-9][A-Za-z0-9._-]*\/[A-Za-z0-9][A-Za-z0-9._-]*$/;
+
+export function validateHuggingFaceModelId(model) {
+  const normalized = typeof model === 'string' ? model.trim() : '';
+  if (!HF_MODEL_ID_REGEX.test(normalized)) {
+    throw new RangeError(
+      `Invalid --model "${model}": must match "<owner>/<model>" using alphanumeric, dot, underscore, or hyphen characters`
+    );
+  }
+  const [owner, repo] = normalized.split('/');
+  if (owner === '..' || repo === '..' || normalized.includes('..')) {
+    throw new RangeError(`Invalid --model "${model}": path traversal segments are not allowed`);
+  }
+  return normalized;
+}
+
+function validateHuggingFaceRouterUrl(rawUrl, parsed) {
+  if (parsed.protocol !== 'https:' || parsed.hostname.toLowerCase() !== HF_ROUTER_HOST) {
+    throw new OutboundUrlError(
+      `Disallowed Hugging Face OCR target "${rawUrl}": expected https://${HF_ROUTER_HOST}`,
+      { code: 'DISALLOWED_HOST', url: rawUrl }
+    );
+  }
+}
 const OCR_USER_AGENT = USER_AGENT.replace('polite-research-script', 'archival-ocr-helper');
 const VALID_RECORD_TYPES = new Set([
   'resident_attestation',
@@ -114,10 +140,13 @@ export function parseArgs(argv) {
     ? values['source-id'].filter((id) => typeof id === 'string' && id.trim().length > 0)
     : [];
 
+  const rawModel = typeof values.model === 'string' && values.model ? values.model : DEFAULT_MODEL;
+  const model = validateHuggingFaceModelId(rawModel);
+
   return {
     input: typeof values.input === 'string' && values.input ? values.input : null,
     out: typeof values.out === 'string' && values.out ? values.out : null,
-    model: typeof values.model === 'string' && values.model ? values.model : DEFAULT_MODEL,
+    model,
     local: Boolean(values.local),
     archiveRef:
       typeof values['archive-ref'] === 'string' && values['archive-ref']
@@ -164,12 +193,15 @@ function runLocalTesseract(inputPath) {
   }
 }
 
-async function runHuggingFaceOcr(inputPath, model, token) {
+export async function runHuggingFaceOcr(inputPath, model, token, options = {}) {
+  const validatedModel = validateHuggingFaceModelId(model);
   const buffer = fs.readFileSync(inputPath);
   const mime = detectMimeType(inputPath);
+  const { fetchImpl, sleep, maxRetries } = options;
 
-  if (/trocr/i.test(model)) {
-    const url = `https://router.huggingface.co/hf-inference/models/${model}`;
+  if (/trocr/i.test(validatedModel)) {
+    const [owner, repo] = validatedModel.split('/');
+    const url = `https://${HF_ROUTER_HOST}/hf-inference/models/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
     const data = await fetchJson(url, {
       method: 'POST',
       headers: {
@@ -181,6 +213,10 @@ async function runHuggingFaceOcr(inputPath, model, token) {
       timeoutMs: 60_000,
       errorPrefix: 'HF Inference API HTTP',
       includeErrorBody: true,
+      validateUrl: validateHuggingFaceRouterUrl,
+      ...(fetchImpl ? { fetchImpl } : {}),
+      ...(sleep ? { sleep } : {}),
+      ...(maxRetries !== undefined ? { maxRetries } : {}),
     });
     const text = Array.isArray(data)
       ? data
@@ -188,12 +224,12 @@ async function runHuggingFaceOcr(inputPath, model, token) {
           .join('\n')
           .trim()
       : String(data?.generated_text ?? '').trim();
-    return { engine: `huggingface-inference:${model}`, text };
+    return { engine: `huggingface-inference:${validatedModel}`, text };
   }
 
   // Vision-Language Model via Hugging Face Router OpenAI-compatible chat completions endpoint
   const base64 = buffer.toString('base64');
-  const url = 'https://router.huggingface.co/v1/chat/completions';
+  const url = `https://${HF_ROUTER_HOST}/v1/chat/completions`;
   const data = await fetchJson(url, {
     method: 'POST',
     headers: {
@@ -202,7 +238,7 @@ async function runHuggingFaceOcr(inputPath, model, token) {
     },
     userAgent: OCR_USER_AGENT,
     body: JSON.stringify({
-      model,
+      model: validatedModel,
       max_tokens: 1500,
       messages: [
         {
@@ -223,9 +259,13 @@ async function runHuggingFaceOcr(inputPath, model, token) {
     timeoutMs: 90_000,
     errorPrefix: 'HF Vision API HTTP',
     includeErrorBody: true,
+    validateUrl: validateHuggingFaceRouterUrl,
+    ...(fetchImpl ? { fetchImpl } : {}),
+    ...(sleep ? { sleep } : {}),
+    ...(maxRetries !== undefined ? { maxRetries } : {}),
   });
   const text = String(data?.choices?.[0]?.message?.content ?? '').trim();
-  return { engine: `huggingface-vlm:${model}`, text };
+  return { engine: `huggingface-vlm:${validatedModel}`, text };
 }
 
 export function buildArchivalDraft({

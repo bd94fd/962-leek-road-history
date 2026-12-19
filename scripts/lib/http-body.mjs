@@ -5,6 +5,9 @@
  * cancels ReadableStream bodies the moment cumulative bytes exceed maxBytes.
  */
 
+export const DEFAULT_MAX_JSON_BYTES = 5 * 1024 * 1024;
+export const DEFAULT_MAX_ERROR_BODY_BYTES = 64 * 1024;
+
 /**
  * Reads an HTTP Response body into a Buffer while enforcing a hard `maxBytes` cap.
  *
@@ -58,13 +61,28 @@ export async function readBoundedResponseBuffer(res, maxBytes) {
     return Buffer.concat(chunks, totalBytes);
   }
 
-  const rawBuffer = Buffer.from(await res.arrayBuffer());
-  if (rawBuffer.byteLength > maxBytes) {
-    throw new Error(
-      `Downloaded payload (${rawBuffer.byteLength} bytes) exceeds maximum allowed (${maxBytes} bytes)`
-    );
+  if (typeof res.arrayBuffer === 'function') {
+    const rawBuffer = Buffer.from(await res.arrayBuffer());
+    if (rawBuffer.byteLength > maxBytes) {
+      throw new Error(
+        `Downloaded payload (${rawBuffer.byteLength} bytes) exceeds maximum allowed (${maxBytes} bytes)`
+      );
+    }
+    return rawBuffer;
   }
-  return rawBuffer;
+
+  if (typeof res.text === 'function') {
+    const rawText = await res.text();
+    const rawBuffer = Buffer.from(rawText, 'utf8');
+    if (rawBuffer.byteLength > maxBytes) {
+      throw new Error(
+        `Downloaded payload (${rawBuffer.byteLength} bytes) exceeds maximum allowed (${maxBytes} bytes)`
+      );
+    }
+    return rawBuffer;
+  }
+
+  throw new TypeError('Response object does not provide body, arrayBuffer(), or text()');
 }
 
 /**
@@ -77,4 +95,16 @@ export async function readBoundedResponseBuffer(res, maxBytes) {
 export async function readBoundedResponseText(res, maxBytes) {
   const buffer = await readBoundedResponseBuffer(res, maxBytes);
   return buffer.toString('utf8');
+}
+
+/**
+ * Reads an HTTP Response body as UTF-8 text within `maxBytes` and parses it as JSON.
+ *
+ * @param {Response} res
+ * @param {number} [maxBytes]
+ * @returns {Promise<unknown>}
+ */
+export async function readBoundedResponseJson(res, maxBytes = DEFAULT_MAX_JSON_BYTES) {
+  const text = await readBoundedResponseText(res, maxBytes);
+  return JSON.parse(text);
 }

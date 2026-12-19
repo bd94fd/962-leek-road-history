@@ -11,6 +11,7 @@
  *  - Fail-closed circuit breaker & bounded retry helper (immediate halt on HTTP 402;
  *    Retry-After / exponential backoff on HTTP 429 & 5xx up to 2 retries / 3 attempts)
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { mapWithConcurrency } from './concurrency.mjs';
@@ -33,6 +34,25 @@ export const DEFAULT_PER_RUN_EXTRACT_TOKENS = 1000;
 export const MAX_CRAWL_PAGES = 5;
 export const MAX_CRAWL_DEPTH = 1;
 const DEFAULT_LEDGER_PATH = path.join(REPO_ROOT, '.cache', 'firecrawl', 'quota-ledger.json');
+export const DEFAULT_LEDGER_LOCK_TIMEOUT_MS = 5_000;
+export const DEFAULT_LEDGER_LOCK_STALE_MS = 30_000;
+export const DEFAULT_RESERVATION_LEASE_MS = 5 * 60 * 1000;
+const LOCK_SLEEP_ARRAY = new Int32Array(new SharedArrayBuffer(4));
+
+function sleepSyncMs(ms) {
+  if (ms <= 0) return;
+  Atomics.wait(LOCK_SLEEP_ARRAY, 0, 0, ms);
+}
+
+function isPidAlive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (err) {
+    return err?.code !== 'ESRCH';
+  }
+}
 
 export const TRANSIENT_STATUSES = new Set([429, 500, 502, 503, 504]);
 
@@ -310,13 +330,133 @@ export function createQuotaLedger({
   maxRunExtractTokens = DEFAULT_PER_RUN_EXTRACT_TOKENS,
   safetyReserveCredits = 0,
   safetyReserveTokens = 0,
+  lockTimeoutMs = DEFAULT_LEDGER_LOCK_TIMEOUT_MS,
+  lockStaleMs = DEFAULT_LEDGER_LOCK_STALE_MS,
+  reservationLeaseMs = DEFAULT_RESERVATION_LEASE_MS,
   now = () => Date.now(),
 } = {}) {
   const resolvedPath = path.resolve(ledgerPath);
+  const lockPath = `${resolvedPath}.lock`;
   let runCreditsUsed = 0;
   let runExtractTokensUsed = 0;
-  let reservedCredits = 0;
-  let reservedExtractTokens = 0;
+  const localReservationIds = new Set();
+
+  function tryReclaimStaleLock(wallNowMs) {
+    try {
+      let stale = false;
+      let lockInfo = null;
+      try {
+        lockInfo = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+      } catch {
+        lockInfo = null;
+      }
+      if (lockInfo && typeof lockInfo === 'object') {
+        const ownerPid = lockInfo.pid;
+        const createdAt = lockInfo.createdAt;
+        if (Number.isInteger(ownerPid) && !isPidAlive(ownerPid)) {
+          stale = true;
+        } else if (Number.isFinite(createdAt) && wallNowMs - createdAt >= lockStaleMs) {
+          stale = true;
+        }
+      } else {
+        const stat = fs.statSync(lockPath);
+        if (wallNowMs - stat.mtimeMs >= lockStaleMs) {
+          stale = true;
+        }
+      }
+      if (stale) {
+        fs.unlinkSync(lockPath);
+        return true;
+      }
+    } catch (err) {
+      if (err?.code === 'ENOENT') {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function withLedgerLock(fn) {
+    fs.mkdirSync(path.dirname(resolvedPath), { recursive: true });
+    const startWallMs = Date.now();
+    let acquired = false;
+    let attempt = 0;
+
+    while (!acquired) {
+      try {
+        const fd = fs.openSync(lockPath, 'wx');
+        try {
+          fs.writeFileSync(fd, JSON.stringify({ pid: process.pid, createdAt: Date.now() }), 'utf8');
+        } finally {
+          fs.closeSync(fd);
+        }
+        acquired = true;
+      } catch (err) {
+        if (err?.code !== 'EEXIST') {
+          throw err;
+        }
+        const wallNowMs = Date.now();
+        if (tryReclaimStaleLock(wallNowMs)) {
+          continue;
+        }
+        if (wallNowMs - startWallMs >= lockTimeoutMs) {
+          throw new QuotaError(
+            `Timed out acquiring quota ledger lock (${lockPath}) after ${lockTimeoutMs}ms`,
+            { code: 'LEDGER_LOCK_TIMEOUT' }
+          );
+        }
+        attempt += 1;
+        const backoffMs = Math.min(5 + (attempt % 4) * 5, 25);
+        sleepSyncMs(backoffMs);
+      }
+    }
+
+    try {
+      return fn();
+    } finally {
+      try {
+        fs.unlinkSync(lockPath);
+      } catch (err) {
+        if (err?.code !== 'ENOENT') {
+          // Ignore cleanup errors if lock was already removed
+        }
+      }
+    }
+  }
+
+  function pruneReservations(rawReservations, nowMs) {
+    if (!Array.isArray(rawReservations)) return [];
+    const active = [];
+    for (const entry of rawReservations) {
+      if (!entry || typeof entry !== 'object') continue;
+      if (typeof entry.id !== 'string' || !entry.id) continue;
+      const expiresAt = Number(entry.expiresAt);
+      if (!Number.isFinite(expiresAt) || expiresAt <= nowMs) {
+        localReservationIds.delete(entry.id);
+        continue;
+      }
+      if (!isPidAlive(entry.pid)) {
+        localReservationIds.delete(entry.id);
+        continue;
+      }
+      active.push({
+        id: entry.id,
+        pid: entry.pid,
+        credits:
+          typeof entry.credits === 'number' && Number.isFinite(entry.credits) && entry.credits > 0
+            ? entry.credits
+            : 0,
+        extractTokens:
+          typeof entry.extractTokens === 'number' &&
+          Number.isFinite(entry.extractTokens) &&
+          entry.extractTokens > 0
+            ? entry.extractTokens
+            : 0,
+        expiresAt,
+      });
+    }
+    return active;
+  }
 
   function freshState(
     nowMs,
@@ -341,6 +481,7 @@ export function createQuotaLedger({
       monthlyExtractTokens: planTokens,
       creditsUsed: 0,
       extractTokensUsed: 0,
+      reservations: [],
       lastReconciledAt: null,
       updatedAt: new Date(nowMs).toISOString(),
     };
@@ -388,12 +529,15 @@ export function createQuotaLedger({
       return freshState(nowMs);
     }
 
+    const activeReservations = pruneReservations(state.reservations, nowMs);
+
     return {
       ...freshState(nowMs),
       ...state,
       billingPeriodSource: state.billingPeriodSource === 'live' ? 'live' : 'calendar',
       monthlyPlanCredits: effectivePlanCredits,
       monthlyExtractTokens: effectivePlanTokens,
+      reservations: activeReservations,
     };
   }
 
@@ -404,12 +548,24 @@ export function createQuotaLedger({
     });
   }
 
-  function getSummary() {
-    const state = loadState();
+  function buildSummary(state) {
     const effectivePlanCredits = state.monthlyPlanCredits ?? monthlyPlanCredits;
     const effectivePlanTokens = state.monthlyExtractTokens ?? monthlyExtractTokens;
     const effectiveMonthlyCredits = Math.max(0, effectivePlanCredits - safetyReserveCredits);
     const effectiveMonthlyTokens = Math.max(0, effectivePlanTokens - safetyReserveTokens);
+    const activeReservations = Array.isArray(state.reservations) ? state.reservations : [];
+    let totalReservedCredits = 0;
+    let totalReservedExtractTokens = 0;
+    let localReservedCredits = 0;
+    let localReservedExtractTokens = 0;
+    for (const res of activeReservations) {
+      totalReservedCredits += res.credits;
+      totalReservedExtractTokens += res.extractTokens;
+      if (localReservationIds.has(res.id)) {
+        localReservedCredits += res.credits;
+        localReservedExtractTokens += res.extractTokens;
+      }
+    }
     return {
       ledgerPath: resolvedPath,
       billingPeriodStart: state.billingPeriodStart,
@@ -420,87 +576,122 @@ export function createQuotaLedger({
       safetyReserveCredits,
       safetyReserveTokens,
       creditsUsed: state.creditsUsed,
-      reservedCredits,
-      creditsRemaining: Math.max(0, effectiveMonthlyCredits - state.creditsUsed - reservedCredits),
+      reservedCredits: totalReservedCredits,
+      creditsRemaining: Math.max(
+        0,
+        effectiveMonthlyCredits - state.creditsUsed - totalReservedCredits
+      ),
       extractTokensUsed: state.extractTokensUsed,
-      reservedExtractTokens,
+      reservedExtractTokens: totalReservedExtractTokens,
       extractTokensRemaining: Math.max(
         0,
-        effectiveMonthlyTokens - state.extractTokensUsed - reservedExtractTokens
+        effectiveMonthlyTokens - state.extractTokensUsed - totalReservedExtractTokens
       ),
       runCreditsUsed,
-      runCreditsRemaining: Math.max(0, maxRunCredits - runCreditsUsed - reservedCredits),
+      runCreditsRemaining: Math.max(0, maxRunCredits - runCreditsUsed - localReservedCredits),
       runExtractTokensUsed,
       runExtractTokensRemaining: Math.max(
         0,
-        maxRunExtractTokens - runExtractTokensUsed - reservedExtractTokens
+        maxRunExtractTokens - runExtractTokensUsed - localReservedExtractTokens
       ),
       lastReconciledAt: state.lastReconciledAt,
       updatedAt: state.updatedAt,
     };
   }
 
-  function checkBudget({ credits = 1, extractTokens = 0 } = {}) {
-    const summary = getSummary();
-    if (credits > 0 && runCreditsUsed + reservedCredits + credits > maxRunCredits) {
+  function getSummary() {
+    return buildSummary(loadState());
+  }
+
+  function checkBudgetFromSummary(summary, { credits = 1, extractTokens = 0 } = {}) {
+    if (credits > 0 && credits > summary.runCreditsRemaining) {
+      const localReserved = Math.max(
+        0,
+        maxRunCredits - runCreditsUsed - summary.runCreditsRemaining
+      );
       throw new QuotaError(
-        `Per-run credit cap exceeded: requested ${credits} credit(s), used ${runCreditsUsed} (+${reservedCredits} reserved)/${maxRunCredits} in this run`,
+        `Per-run credit cap exceeded: requested ${credits} credit(s), used ${runCreditsUsed} (+${localReserved} reserved)/${maxRunCredits} in this run`,
         { code: 'PER_RUN_CREDIT_CAP' }
       );
     }
     if (credits > 0 && credits > summary.creditsRemaining) {
       throw new QuotaError(
-        `Monthly free-tier credit budget exceeded: requested ${credits} credit(s), only ${summary.creditsRemaining} remaining (used ${summary.creditsUsed}, reserved ${reservedCredits}/${summary.monthlyPlanCredits}, safety reserve ${safetyReserveCredits})`,
+        `Monthly free-tier credit budget exceeded: requested ${credits} credit(s), only ${summary.creditsRemaining} remaining (used ${summary.creditsUsed}, reserved ${summary.reservedCredits}/${summary.monthlyPlanCredits}, safety reserve ${safetyReserveCredits})`,
         { code: 'MONTHLY_CREDIT_CAP' }
       );
     }
-    if (
-      extractTokens > 0 &&
-      runExtractTokensUsed + reservedExtractTokens + extractTokens > maxRunExtractTokens
-    ) {
+    if (extractTokens > 0 && extractTokens > summary.runExtractTokensRemaining) {
+      const localReservedTokens = Math.max(
+        0,
+        maxRunExtractTokens - runExtractTokensUsed - summary.runExtractTokensRemaining
+      );
       throw new QuotaError(
-        `Per-run extract token cap exceeded: requested ${extractTokens} token(s), used ${runExtractTokensUsed} (+${reservedExtractTokens} reserved)/${maxRunExtractTokens} in this run`,
+        `Per-run extract token cap exceeded: requested ${extractTokens} token(s), used ${runExtractTokensUsed} (+${localReservedTokens} reserved)/${maxRunExtractTokens} in this run`,
         { code: 'PER_RUN_TOKEN_CAP' }
       );
     }
     if (extractTokens > 0 && extractTokens > summary.extractTokensRemaining) {
       throw new QuotaError(
-        `Monthly extract token budget exceeded: requested ${extractTokens} token(s), only ${summary.extractTokensRemaining} remaining (used ${summary.extractTokensUsed}, reserved ${reservedExtractTokens}/${summary.monthlyExtractTokens}, safety reserve ${safetyReserveTokens})`,
+        `Monthly extract token budget exceeded: requested ${extractTokens} token(s), only ${summary.extractTokensRemaining} remaining (used ${summary.extractTokensUsed}, reserved ${summary.reservedExtractTokens}/${summary.monthlyExtractTokens}, safety reserve ${safetyReserveTokens})`,
         { code: 'MONTHLY_TOKEN_CAP' }
       );
     }
     return summary;
   }
 
+  function checkBudget({ credits = 1, extractTokens = 0 } = {}) {
+    return checkBudgetFromSummary(getSummary(), { credits, extractTokens });
+  }
+
   function recordUsage({ credits = 1, extractTokens = 0 } = {}) {
-    const state = loadState();
-    state.creditsUsed += credits;
-    state.extractTokensUsed += extractTokens;
-    runCreditsUsed += credits;
-    runExtractTokensUsed += extractTokens;
-    saveState(state);
-    return getSummary();
+    return withLedgerLock(() => {
+      const state = loadState();
+      state.creditsUsed += credits;
+      state.extractTokensUsed += extractTokens;
+      runCreditsUsed += credits;
+      runExtractTokensUsed += extractTokens;
+      saveState(state);
+      return buildSummary(state);
+    });
   }
 
   function reserve({ credits = 1, extractTokens = 0 } = {}) {
-    checkBudget({ credits, extractTokens });
-    reservedCredits += credits;
-    reservedExtractTokens += extractTokens;
+    const reservationId = crypto.randomUUID();
+    withLedgerLock(() => {
+      const state = loadState();
+      const summary = buildSummary(state);
+      checkBudgetFromSummary(summary, { credits, extractTokens });
+      const nowMs = now();
+      state.reservations = [
+        ...(Array.isArray(state.reservations) ? state.reservations : []),
+        {
+          id: reservationId,
+          pid: process.pid,
+          credits,
+          extractTokens,
+          expiresAt: nowMs + reservationLeaseMs,
+        },
+      ];
+      localReservationIds.add(reservationId);
+      saveState(state);
+    });
     let settled = false;
 
     function release() {
       if (settled) return getSummary();
       settled = true;
-      reservedCredits = Math.max(0, reservedCredits - credits);
-      reservedExtractTokens = Math.max(0, reservedExtractTokens - extractTokens);
-      return getSummary();
+      return withLedgerLock(() => {
+        const state = loadState();
+        state.reservations = state.reservations.filter((r) => r.id !== reservationId);
+        localReservationIds.delete(reservationId);
+        saveState(state);
+        return buildSummary(state);
+      });
     }
 
     function commit(actualUsage = {}) {
       if (settled) return getSummary();
       settled = true;
-      reservedCredits = Math.max(0, reservedCredits - credits);
-      reservedExtractTokens = Math.max(0, reservedExtractTokens - extractTokens);
       const actualCredits =
         typeof actualUsage.credits === 'number' && Number.isFinite(actualUsage.credits)
           ? actualUsage.credits
@@ -509,10 +700,21 @@ export function createQuotaLedger({
         typeof actualUsage.extractTokens === 'number' && Number.isFinite(actualUsage.extractTokens)
           ? actualUsage.extractTokens
           : extractTokens;
-      return recordUsage({ credits: actualCredits, extractTokens: actualTokens });
+      return withLedgerLock(() => {
+        const state = loadState();
+        state.reservations = state.reservations.filter((r) => r.id !== reservationId);
+        localReservationIds.delete(reservationId);
+        state.creditsUsed += actualCredits;
+        state.extractTokensUsed += actualTokens;
+        runCreditsUsed += actualCredits;
+        runExtractTokensUsed += actualTokens;
+        saveState(state);
+        return buildSummary(state);
+      });
     }
 
     return {
+      id: reservationId,
       credits,
       extractTokens,
       commit,
@@ -528,50 +730,55 @@ export function createQuotaLedger({
     billingPeriodStart,
     billingPeriodEnd,
   } = {}) {
-    const state = loadState();
+    return withLedgerLock(() => {
+      const state = loadState();
 
-    const parsedStartMs =
-      typeof billingPeriodStart === 'string' ? Date.parse(billingPeriodStart) : Number.NaN;
-    const parsedEndMs =
-      typeof billingPeriodEnd === 'string' ? Date.parse(billingPeriodEnd) : Number.NaN;
-    let periodChanged = false;
-    if (
-      Number.isFinite(parsedStartMs) &&
-      Number.isFinite(parsedEndMs) &&
-      parsedEndMs > parsedStartMs
-    ) {
-      const normalizedStart = new Date(parsedStartMs).toISOString();
-      const normalizedEnd = new Date(parsedEndMs).toISOString();
-      if (state.billingPeriodSource === 'live' && state.billingPeriodEnd !== normalizedEnd) {
-        periodChanged = true;
+      const parsedStartMs =
+        typeof billingPeriodStart === 'string' ? Date.parse(billingPeriodStart) : Number.NaN;
+      const parsedEndMs =
+        typeof billingPeriodEnd === 'string' ? Date.parse(billingPeriodEnd) : Number.NaN;
+      let periodChanged = false;
+      if (
+        Number.isFinite(parsedStartMs) &&
+        Number.isFinite(parsedEndMs) &&
+        parsedEndMs > parsedStartMs
+      ) {
+        const normalizedStart = new Date(parsedStartMs).toISOString();
+        const normalizedEnd = new Date(parsedEndMs).toISOString();
+        if (state.billingPeriodSource === 'live' && state.billingPeriodEnd !== normalizedEnd) {
+          periodChanged = true;
+        }
+        state.billingPeriodStart = normalizedStart;
+        state.billingPeriodEnd = normalizedEnd;
+        state.billingPeriodSource = 'live';
       }
-      state.billingPeriodStart = normalizedStart;
-      state.billingPeriodEnd = normalizedEnd;
-      state.billingPeriodSource = 'live';
-    }
 
-    if (typeof planCredits === 'number' && Number.isFinite(planCredits) && planCredits >= 0) {
-      state.monthlyPlanCredits = planCredits;
-    }
-    if (typeof planTokens === 'number' && Number.isFinite(planTokens) && planTokens >= 0) {
-      state.monthlyExtractTokens = planTokens;
-    }
+      if (periodChanged) {
+        state.creditsUsed = 0;
+        state.extractTokensUsed = 0;
+      }
 
-    if (typeof remainingCredits === 'number' && Number.isFinite(remainingCredits)) {
-      const effectivePlan = state.monthlyPlanCredits ?? monthlyPlanCredits;
-      const impliedUsed = Math.max(0, effectivePlan - remainingCredits);
-      state.creditsUsed = periodChanged ? impliedUsed : Math.max(state.creditsUsed, impliedUsed);
-    }
-    if (typeof remainingTokens === 'number' && Number.isFinite(remainingTokens)) {
-      const effectiveTokenPlan = state.monthlyExtractTokens ?? monthlyExtractTokens;
-      const impliedTokensUsed = Math.max(0, effectiveTokenPlan - remainingTokens);
-      state.extractTokensUsed = periodChanged
-        ? impliedTokensUsed
-        : Math.max(state.extractTokensUsed, impliedTokensUsed);
-    }
-    state.lastReconciledAt = new Date(now()).toISOString();
-    saveState(state);
-    return getSummary();
+      if (typeof planCredits === 'number' && Number.isFinite(planCredits) && planCredits >= 0) {
+        state.monthlyPlanCredits = planCredits;
+      }
+      if (typeof planTokens === 'number' && Number.isFinite(planTokens) && planTokens >= 0) {
+        state.monthlyExtractTokens = planTokens;
+      }
+
+      if (typeof remainingCredits === 'number' && Number.isFinite(remainingCredits)) {
+        const effectivePlan = state.monthlyPlanCredits ?? monthlyPlanCredits;
+        const impliedUsed = Math.max(0, effectivePlan - remainingCredits);
+        state.creditsUsed = Math.max(state.creditsUsed, impliedUsed);
+      }
+      if (typeof remainingTokens === 'number' && Number.isFinite(remainingTokens)) {
+        const effectiveTokenPlan = state.monthlyExtractTokens ?? monthlyExtractTokens;
+        const impliedTokensUsed = Math.max(0, effectiveTokenPlan - remainingTokens);
+        state.extractTokensUsed = Math.max(state.extractTokensUsed, impliedTokensUsed);
+      }
+      state.lastReconciledAt = new Date(now()).toISOString();
+      saveState(state);
+      return buildSummary(state);
+    });
   }
 
   return {
@@ -834,6 +1041,7 @@ export async function fetchWithGuard(
           );
         }
         if (throwOnRateLimit) {
+          await drainResponseBody(res);
           throw new QuotaError(
             `HTTP 429 Rate Limited after ${maxAttempts} attempts for ${currentUrl}`,
             {

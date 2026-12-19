@@ -142,4 +142,105 @@ describe('scripts/lib/tna-discovery.mjs — hierarchy resolution, retries, circu
     ).rejects.toThrow(/Circuit breaker open/i);
     expect(neverFetch).not.toHaveBeenCalled();
   });
+
+  it('rejects persistent HTTP 429 on parent lookup with QuotaError (RATE_LIMITED) and sets hierarchyError in enrichTnaSearchHits', async () => {
+    const { resolveTnaRecordHierarchy, enrichTnaSearchHits } = await importScript(
+      'scripts/lib/tna-discovery.mjs'
+    );
+    const { createCircuitBreaker, QuotaError } = await importScript(
+      'scripts/lib/firecrawl-guard.mjs'
+    );
+    const cacheDir = makeTempDir('tna-429-');
+
+    const persistent429Fetch = vi.fn(async (url: string) => {
+      if (url.endsWith('/C500')) {
+        return makeJsonResponse({
+          id: 'C500',
+          citableReference: 'LINCS 5/1',
+          title: 'Bucknall Parish Record',
+          parentId: 'C50',
+        });
+      }
+      return new Response('Rate limited', { status: 429, headers: { 'retry-after': '1' } });
+    });
+
+    const breaker = createCircuitBreaker();
+    await expect(
+      resolveTnaRecordHierarchy('C500', {
+        cacheDir,
+        circuitBreaker: breaker,
+        maxRetries: 1,
+        fetchImpl: persistent429Fetch,
+        sleep: async () => {},
+      })
+    ).rejects.toMatchObject({
+      name: 'QuotaError',
+      code: 'RATE_LIMITED',
+      status: 429,
+    });
+    expect(breaker.consecutiveRateLimits).toBeGreaterThanOrEqual(1);
+
+    // enrichTnaSearchHits catches the QuotaError and surfaces hierarchyError instead of false-passing homonym check
+    const enriched = await enrichTnaSearchHits([{ id: 'C500', title: 'Bucknall Parish Record' }], {
+      cacheDir: makeTempDir('tna-429-enrich-'),
+      maxRetries: 1,
+      fetchImpl: persistent429Fetch,
+      sleep: async () => {},
+    });
+    expect(enriched).toHaveLength(1);
+    expect(enriched[0].hierarchyError).toMatch(/429|rate/i);
+
+    // Transient 429 recovers on retry
+    let parentAttempts = 0;
+    const transient429Fetch = vi.fn(async (url: string) => {
+      if (url.endsWith('/C600')) {
+        return makeJsonResponse({
+          id: 'C600',
+          citableReference: 'IR 58/600',
+          title: 'Bucknall Field Book',
+          parentId: 'C60',
+        });
+      }
+      parentAttempts += 1;
+      if (parentAttempts === 1) {
+        return new Response('Rate limited', { status: 429 });
+      }
+      return makeJsonResponse({
+        id: 'C60',
+        citableReference: 'IR 58',
+        title: 'Valuation Office Field Books',
+      });
+    });
+
+    const recovered = await resolveTnaRecordHierarchy('C600', {
+      cacheDir: makeTempDir('tna-429-recover-'),
+      maxRetries: 2,
+      fetchImpl: transient429Fetch,
+      sleep: async () => {},
+    });
+    expect(recovered.parentChain).toHaveLength(1);
+    expect(recovered.parentChain[0].reference).toBe('IR 58');
+
+    // HTTP 404 on parent still stops gracefully without throwing QuotaError
+    const parent404Fetch = vi.fn(async (url: string) => {
+      if (url.endsWith('/C700')) {
+        return makeJsonResponse({
+          id: 'C700',
+          citableReference: 'IR 58/700',
+          title: 'Bucknall Field Book',
+          parentId: 'C70',
+        });
+      }
+      return makeJsonResponse({ error: 'Not found' }, 404);
+    });
+    const with404Parent = await resolveTnaRecordHierarchy('C700', {
+      cacheDir: makeTempDir('tna-404-parent-'),
+      maxRetries: 0,
+      fetchImpl: parent404Fetch,
+      sleep: async () => {},
+    });
+    expect(with404Parent.id).toBe('C700');
+    expect(with404Parent.parentChain).toEqual([]);
+    expect(QuotaError).toBeDefined();
+  });
 });

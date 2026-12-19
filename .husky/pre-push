@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+# Guardrail: reject direct pushes to refs/heads/main and validate structured archival records on feature-branch pushes.
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "ERROR: Direct push to refs/heads/main is blocked by .husky/pre-push." >&2
+    echo "Push to a feature branch and merge via a Pull Request with CI checks passing." >&2
+    exit 1
+  fi
+done
+
+npm run validate:records

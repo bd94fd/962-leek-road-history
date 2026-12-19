@@ -10,6 +10,7 @@ import {
   OutboundUrlError,
   TRANSIENT_STATUSES,
 } from './lib/firecrawl-guard.mjs';
+import { DEFAULT_MAX_JSON_BYTES, readBoundedResponseText } from './lib/http-body.mjs';
 import {
   isDisallowedUrl,
   isExcludedBankruptcyReference,
@@ -154,7 +155,149 @@ export function extractMarkdownHeadings(markdownContent) {
   return slugs;
 }
 
-export function scanMarkdownDocument({ filePath, label, validateExternalUrl, addError }) {
+function stripTrailingUrlPunctuation(rawUrl) {
+  let cleaned = String(rawUrl ?? '').trim();
+  while (/[.,;:!?]$/.test(cleaned)) {
+    cleaned = cleaned.slice(0, -1);
+  }
+  // Balance trailing closing parentheses not matched by an opening parenthesis
+  while (cleaned.endsWith(')')) {
+    const opens = (cleaned.match(/\(/g) ?? []).length;
+    const closes = (cleaned.match(/\)/g) ?? []).length;
+    if (closes > opens) {
+      cleaned = cleaned.slice(0, -1);
+    } else {
+      break;
+    }
+  }
+  return cleaned;
+}
+
+function loadSpaHashValidators(rootDir) {
+  const validTabs = new Set([
+    'explore',
+    'overview',
+    'timeline',
+    'terrace',
+    'residents',
+    'prices',
+    'gallery',
+    'map',
+    'checklist',
+    'sources',
+    'house',
+  ]);
+  const hashStatePath = path.join(rootDir, 'src', 'utils', 'hashState.ts');
+  if (fs.existsSync(hashStatePath)) {
+    const src = fs.readFileSync(hashStatePath, 'utf8');
+    const match = src.match(/const\s+VALID_TABS\b[\s\S]*?=\s*\[([\s\S]*?)\];/);
+    if (match) {
+      const parsedTabs = [...match[1].matchAll(/['"]([a-z0-9_-]+)['"]/gi)].map((m) => m[1]);
+      if (parsedTabs.length > 0) {
+        validTabs.clear();
+        for (const t of parsedTabs) validTabs.add(t);
+      }
+    }
+  }
+
+  const validImageFiles = new Set();
+  const manifestPath = path.join(rootDir, 'src', 'data', 'imageManifest.json');
+  if (fs.existsSync(manifestPath)) {
+    try {
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      if (Array.isArray(manifest)) {
+        for (const entry of manifest) {
+          if (typeof entry?.file === 'string' && entry.file.trim()) {
+            validImageFiles.add(entry.file.trim());
+          }
+        }
+      }
+    } catch {
+      // Handled elsewhere
+    }
+  }
+
+  const validStoryIds = new Set();
+  const storiesPath = path.join(rootDir, 'src', 'data', 'localStories.ts');
+  if (fs.existsSync(storiesPath)) {
+    const src = fs.readFileSync(storiesPath, 'utf8');
+    for (const m of src.matchAll(/\bid:\s*['"]([a-z0-9_-]+)['"]/gi)) {
+      validStoryIds.add(m[1]);
+    }
+  }
+
+  const validLandmarkIds = new Set();
+  for (const rel of ['src/data/landmarkIndex.ts', 'src/data/mapData.ts']) {
+    const p = path.join(rootDir, rel);
+    if (fs.existsSync(p)) {
+      const src = fs.readFileSync(p, 'utf8');
+      for (const m of src.matchAll(/\bid:\s*['"]([a-z0-9_-]+)['"]/gi)) {
+        validLandmarkIds.add(m[1]);
+      }
+    }
+  }
+
+  return { validTabs, validImageFiles, validStoryIds, validLandmarkIds };
+}
+
+function validateSpaHashRoute(dest, loc, spaValidators, addError) {
+  const fragment = dest.slice(1);
+  if (!/(?:^|&)(?:tab|img|story|landmark|item)=/i.test(fragment)) {
+    return false;
+  }
+  const params = new URLSearchParams(fragment);
+  const tab = params.get('tab');
+  if (tab !== null && spaValidators?.validTabs?.size > 0 && !spaValidators.validTabs.has(tab)) {
+    addError(`${loc}: invalid SPA hash route tab "${tab}" in "${dest}"`);
+  }
+  const img = params.get('img');
+  if (
+    img !== null &&
+    spaValidators?.validImageFiles?.size > 0 &&
+    !spaValidators.validImageFiles.has(img)
+  ) {
+    addError(`${loc}: invalid SPA hash route img "${img}" in "${dest}"`);
+  }
+  const story = params.get('story');
+  if (
+    story !== null &&
+    spaValidators?.validStoryIds?.size > 0 &&
+    !spaValidators.validStoryIds.has(story)
+  ) {
+    addError(`${loc}: invalid SPA hash route story "${story}" in "${dest}"`);
+  }
+  const landmark = params.get('landmark');
+  if (
+    landmark !== null &&
+    spaValidators?.validLandmarkIds?.size > 0 &&
+    !spaValidators.validLandmarkIds.has(landmark)
+  ) {
+    addError(`${loc}: invalid SPA hash route landmark "${landmark}" in "${dest}"`);
+  }
+  const item = params.get('item');
+  if (item !== null) {
+    const knownItem =
+      (spaValidators?.validImageFiles?.has(item) ?? false) ||
+      (spaValidators?.validStoryIds?.has(item) ?? false) ||
+      (spaValidators?.validLandmarkIds?.has(item) ?? false);
+    const hasAnyIds =
+      (spaValidators?.validImageFiles?.size ?? 0) > 0 ||
+      (spaValidators?.validStoryIds?.size ?? 0) > 0 ||
+      (spaValidators?.validLandmarkIds?.size ?? 0) > 0;
+    if (hasAnyIds && !knownItem) {
+      addError(`${loc}: invalid SPA hash route item "${item}" in "${dest}"`);
+    }
+  }
+  return true;
+}
+
+export function scanMarkdownDocument({
+  filePath,
+  label,
+  validateExternalUrl,
+  addError,
+  spaValidators = null,
+}) {
   if (!fs.existsSync(filePath)) {
     addError(`Missing ${label}`);
     return 0;
@@ -206,6 +349,9 @@ export function scanMarkdownDocument({ filePath, label, validateExternalUrl, add
       }
 
       if (dest.startsWith('#')) {
+        if (validateSpaHashRoute(dest, loc, spaValidators, addError)) {
+          continue;
+        }
         const anchor = decodeURIComponent(dest.slice(1)).toLowerCase();
         if (!ownHeadings.has(anchor)) {
           addError(`${loc}: broken internal heading anchor "${dest}"`);
@@ -243,11 +389,38 @@ export function scanMarkdownDocument({ filePath, label, validateExternalUrl, add
       }
     }
 
+    // Match markdown images ![alt](dest)
+    const mdImageRegex = /!\[([^\]]*)\]\(((?:[^()\\]|\\.|(?:\([^()]*\)))*)\)/g;
+    for (const match of line.matchAll(mdImageRegex)) {
+      const altText = match[1].trim();
+      const rawDest = match[2].trim();
+      // Strip optional markdown image title: ![alt](path "title")
+      const dest = rawDest.replace(/\s+(?:"[^"]*"|'[^']*')\s*$/, '').trim();
+      if (!dest) {
+        addError(`${loc}: markdown image "![${altText}]()" has empty destination`);
+        continue;
+      }
+      if (/^data:/i.test(dest)) continue;
+      if (/^https?:\/\//i.test(dest) || dest.startsWith('//')) {
+        urlCount += 1;
+        validateExternalUrl(dest, loc, { linkLabel: altText });
+        continue;
+      }
+      const targetWithoutQuery = dest.split('#')[0].split('?')[0];
+      const resolvedPath = path.resolve(
+        path.dirname(filePath),
+        decodeURIComponent(targetWithoutQuery)
+      );
+      if (!fs.existsSync(resolvedPath)) {
+        addError(`${loc}: broken markdown image "${dest}" (resolved to ${resolvedPath})`);
+      }
+    }
+
     const withoutMdLinks = line.replace(/!?\[[^\]]*\]\(((?:[^()\\]|\\.|(?:\([^()]*\)))*)\)/g, '');
     const bareUrlRegex = /\bhttps?:\/\/[^\s)>"'`]+/gi;
     for (const match of withoutMdLinks.matchAll(bareUrlRegex)) {
       urlCount += 1;
-      validateExternalUrl(match[0], loc);
+      validateExternalUrl(stripTrailingUrlPunctuation(match[0]), loc);
     }
   });
 
@@ -267,6 +440,27 @@ function collectNonTestTsFiles(dir, prefix) {
       /\.(?:ts|tsx)$/.test(entry.name) &&
       !/\.(?:test|spec)\.(?:ts|tsx)$/.test(entry.name)
     ) {
+      results.push([label, full]);
+    }
+  }
+  return results;
+}
+
+function collectDynamicDataFiles(dataDir, prefix = 'src/data') {
+  if (!fs.existsSync(dataDir)) return [];
+  const results = [];
+  for (const entry of fs.readdirSync(dataDir, { withFileTypes: true })) {
+    const full = path.join(dataDir, entry.name);
+    const label = `${prefix}/${entry.name}`;
+    if (entry.isDirectory()) {
+      results.push(...collectDynamicDataFiles(full, label));
+      continue;
+    }
+    if (!entry.isFile()) continue;
+    if (/\.(?:test|spec)\.(?:ts|tsx|mjs|js)$/.test(entry.name)) continue;
+    if (/\.schema\.json$/i.test(entry.name)) continue;
+    if (entry.name === 'imageVariants.json') continue;
+    if (/\.(?:ts|tsx|json)$/.test(entry.name)) {
       results.push([label, full]);
     }
   }
@@ -363,12 +557,15 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     });
   }
 
+  const spaValidators = loadSpaHashValidators(rootDir);
+
   // 1. Parse docs/962_leek_road_dossier.md, README.md, and DESIGN.md
   const dossierUrlCount = scanMarkdownDocument({
     filePath: dossierPath,
     label: 'docs/962_leek_road_dossier.md',
     validateExternalUrl,
     addError,
+    spaValidators,
   });
   let docsUrlCount = 0;
   if (fs.existsSync(readmePath)) {
@@ -377,6 +574,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       label: 'README.md',
       validateExternalUrl,
       addError,
+      spaValidators,
     });
   }
   if (fs.existsSync(designPath)) {
@@ -385,6 +583,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       label: 'DESIGN.md',
       validateExternalUrl,
       addError,
+      spaValidators,
     });
   }
   if (fs.existsSync(agentsPath)) {
@@ -393,6 +592,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       label: 'AGENTS.md',
       validateExternalUrl,
       addError,
+      spaValidators,
     });
   }
 
@@ -473,10 +673,22 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     const content = fs.readFileSync(filePath, 'utf8');
     const lines = content.split(/\r?\n/);
     const urlPropRegex = /\burl\s*:\s*['"`]([^'"`]*)['"`]/g;
+    const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>]+/gi;
     lines.forEach((line, idx) => {
+      const seenOnLine = new Set();
       for (const match of line.matchAll(urlPropRegex)) {
+        const candidate = match[1].trim();
+        seenOnLine.add(candidate);
         sourceUrlCount += 1;
-        validateExternalUrl(match[1], `${fileLabel}:${idx + 1}`);
+        validateExternalUrl(candidate, `${fileLabel}:${idx + 1}`);
+      }
+      for (const match of line.matchAll(literalUrlRegex)) {
+        const candidate = stripTrailingUrlPunctuation(match[0]);
+        if (candidate && !seenOnLine.has(candidate)) {
+          seenOnLine.add(candidate);
+          sourceUrlCount += 1;
+          validateExternalUrl(candidate, `${fileLabel}:${idx + 1}`);
+        }
       }
     });
 
@@ -685,6 +897,63 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     }
   }
 
+  // 4b. Dynamically discover and scan remaining non-test, non-schema modules in src/data/
+  const alreadyScannedDataLabels = new Set([
+    'src/data/overviewData.ts',
+    'src/data/landingData.ts',
+    'src/data/comparisonPairsIndex.ts',
+    'src/data/overviewSources.ts',
+    'src/data/mapData.ts',
+    'src/data/localStories.ts',
+    'src/data/sources.ts',
+    'src/data/imageManifest.json',
+    'src/data/heroManifest.json',
+    'src/data/exploreMedia.json',
+    'src/data/archivalRecords.json',
+    'src/data/secondaryLeads.json',
+    ...MEDIA_CATALOGS.map((c) => c.relativePath),
+  ]);
+  const dataDir = path.join(rootDir, 'src', 'data');
+  for (const [label, filePath] of collectDynamicDataFiles(dataDir, 'src/data')) {
+    if (alreadyScannedDataLabels.has(label)) continue;
+    if (label.endsWith('.json')) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+        const walkJson = (val, loc) => {
+          if (typeof val === 'string') {
+            for (const match of val.matchAll(/\bhttps?:\/\/[^\s'"`<>]+/gi)) {
+              const cleaned = stripTrailingUrlPunctuation(match[0]);
+              if (cleaned) validateExternalUrl(cleaned, loc);
+            }
+          } else if (Array.isArray(val)) {
+            val.forEach((item, idx) => {
+              walkJson(item, `${loc}[${idx}]`);
+            });
+          } else if (val && typeof val === 'object') {
+            for (const [key, child] of Object.entries(val)) {
+              walkJson(child, `${loc}.${key}`);
+            }
+          }
+        };
+        walkJson(parsed, label);
+      } catch (err) {
+        addError(`Failed to parse ${label}: ${err.message}`);
+      }
+    } else {
+      const content = fs.readFileSync(filePath, 'utf8');
+      const lines = content.split(/\r?\n/);
+      const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
+      lines.forEach((line, idx) => {
+        for (const match of line.matchAll(literalUrlRegex)) {
+          const cleaned = stripTrailingUrlPunctuation(match[0]);
+          if (cleaned) {
+            validateExternalUrl(cleaned, `${label}:${idx + 1}`, { normalizeTemplate: true });
+          }
+        }
+      });
+    }
+  }
+
   // 5. Parse src/App.tsx and non-test src/components/ for external links
   const appAndComponentTargets = [
     ['src/App.tsx', appPath],
@@ -798,6 +1067,7 @@ export async function probeTnaDiscoveryUrl(
     lookup,
     sleepFn = sleep,
     tnaCache = new Map(),
+    maxResponseBytes = DEFAULT_MAX_JSON_BYTES,
   } = options;
   if (isExcludedTnaId(recordId)) {
     return {
@@ -844,19 +1114,15 @@ export async function probeTnaDiscoveryUrl(
         await drainResponseBody(res);
         return { ok: false, status: res.status, error: `TNA API HTTP ${res.status} (${apiUrl})` };
       }
-      if (typeof res.text === 'function') {
-        const rawText = (await res.text()).trim();
-        if (!rawText) {
-          return {
-            ok: false,
-            status,
-            error: `TNA API returned empty response body for ${recordId} (${apiUrl})`,
-          };
-        }
-        data = JSON.parse(rawText);
-      } else {
-        data = await res.json();
+      const rawText = (await readBoundedResponseText(res, maxResponseBytes)).trim();
+      if (!rawText) {
+        return {
+          ok: false,
+          status,
+          error: `TNA API returned empty response body for ${recordId} (${apiUrl})`,
+        };
       }
+      data = JSON.parse(rawText);
       tnaCache.set(recordId, data);
     }
     const citableRef = String(data?.citableReference || '').trim();

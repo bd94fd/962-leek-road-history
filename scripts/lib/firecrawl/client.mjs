@@ -27,6 +27,7 @@ import {
   QuotaError,
   validateCrawlOptions,
 } from '../firecrawl-guard.mjs';
+import { readBoundedResponseText } from '../http-body.mjs';
 import { createHttpCache } from '../http-cache.mjs';
 import { isDisallowedUrl } from '../ingestion-gate.mjs';
 import { buildFirecrawlDraft } from './draft.mjs';
@@ -38,6 +39,7 @@ export const DEFAULT_FIRECRAWL_CACHE_DIR = path.join(REPO_ROOT, '.cache', 'firec
 export const DEFAULT_FIRECRAWL_TTL_HOURS = 168; // 7 days
 export const DEFAULT_FIRECRAWL_MAX_CREDITS = 10;
 export const DEFAULT_FIRECRAWL_TIMEOUT_MS = 30_000;
+export const DEFAULT_FIRECRAWL_MAX_RESPONSE_BYTES = 10 * 1024 * 1024;
 
 export const DEFAULT_CORRIDOR_EXTRACT_PROMPT =
   'Extract structured local history claims, dates, personal names, localities, and cited primary archive references relevant to the Stoke-on-Trent eastern corridor: 962 Leek Road / Trent Terrace (ST1 6AT), Bucknall, Hanley, Abbey Hulton, Caldon Canal, Milton, Birches Head, Carmountside, and Foxley. Strictly exclude Norton Green (Ball Lane, ST6 8PE) and Bucknall, Lincolnshire.';
@@ -114,14 +116,42 @@ function hashExtractSchema(schema) {
 }
 
 function isValidFirecrawlSuccessBody(body) {
-  return (
-    Boolean(body) &&
-    typeof body === 'object' &&
-    !Array.isArray(body) &&
-    body.success === true &&
-    body.data !== undefined &&
-    body.data !== null
-  );
+  if (
+    !body ||
+    typeof body !== 'object' ||
+    Array.isArray(body) ||
+    body.success !== true ||
+    body.data === undefined ||
+    body.data === null
+  ) {
+    return false;
+  }
+
+  const metadata =
+    typeof body.data === 'object' && !Array.isArray(body.data) ? body.data.metadata : null;
+  if (metadata && typeof metadata === 'object') {
+    if (metadata.error !== undefined && metadata.error !== null) {
+      const errorText = typeof metadata.error === 'string' ? metadata.error.trim() : metadata.error;
+      if (errorText) {
+        return false;
+      }
+    }
+    if (
+      metadata.statusCode !== undefined &&
+      metadata.statusCode !== null &&
+      metadata.statusCode !== ''
+    ) {
+      const statusCode =
+        typeof metadata.statusCode === 'number'
+          ? metadata.statusCode
+          : Number(String(metadata.statusCode).trim());
+      if (!Number.isFinite(statusCode) || statusCode < 200 || statusCode >= 300) {
+        return false;
+      }
+    }
+  }
+
+  return true;
 }
 
 /**
@@ -145,6 +175,7 @@ export function createFirecrawlClient({
   extractMaxPolls = 20,
   concurrency = FIRECRAWL_MAX_CONCURRENCY,
   timeoutMs = DEFAULT_FIRECRAWL_TIMEOUT_MS,
+  maxResponseBytes = DEFAULT_FIRECRAWL_MAX_RESPONSE_BYTES,
   maxRetries = 2,
   baseDelayMs = 500,
   fetchImpl = globalThis.fetch,
@@ -189,7 +220,7 @@ export function createFirecrawlClient({
 
   async function requestJson(
     endpointPath,
-    { method = 'POST', body = null, requireSuccess = false } = {}
+    { method = 'POST', body = null, requireSuccess = false, maxResponseBytes: reqMaxBytes } = {}
   ) {
     requireApiKey();
     const url = `${normalizedBaseUrl}${endpointPath}`;
@@ -218,7 +249,7 @@ export function createFirecrawlClient({
       }
     );
 
-    const text = await res.text();
+    const text = await readBoundedResponseText(res, reqMaxBytes ?? maxResponseBytes);
     let parsed = null;
     let parseFailed = false;
     try {

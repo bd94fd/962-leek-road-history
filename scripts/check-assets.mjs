@@ -32,7 +32,7 @@ const LOCAL_STORIES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'localStoriesInd
 const OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
 const LANDING_DATA_PATH = path.join(ROOT, 'src', 'data', 'landingData.ts');
 const OVERVIEW_EVIDENCE_PATH = path.join(ROOT, 'src', 'data', 'overviewEvidence.ts');
-const EVIDENCE_LINKS_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinks.ts');
+const EVIDENCE_LINK_FILES_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinkFiles.ts');
 const COMPONENTS_DIR = path.join(ROOT, 'src', 'components');
 const UTILS_DIR = path.join(ROOT, 'src', 'utils');
 const INDEX_HTML_PATH = path.join(ROOT, 'index.html');
@@ -320,6 +320,7 @@ async function runCheckAssets() {
   const manifestCaptionByFile = new Map();
   const seenArchiveRefs = new Map();
   let manifestEntries = [];
+  let manifestParsedOk = false;
   try {
     const raw = fs.readFileSync(MANIFEST_PATH, 'utf8');
     const parsed = JSON.parse(raw);
@@ -327,6 +328,7 @@ async function runCheckAssets() {
       addError(`src/data/imageManifest.json must be a JSON array`);
     } else {
       manifestEntries = parsed;
+      manifestParsedOk = true;
     }
   } catch (err) {
     addError(`Failed to read/parse src/data/imageManifest.json: ${err.message}`);
@@ -334,7 +336,7 @@ async function runCheckAssets() {
 
   if (!fs.existsSync(MANIFEST_SCHEMA_PATH)) {
     addError('Missing JSON Schema: src/data/imageManifest.schema.json');
-  } else if (manifestEntries.length > 0) {
+  } else if (manifestParsedOk) {
     try {
       const manifestSchema = JSON.parse(fs.readFileSync(MANIFEST_SCHEMA_PATH, 'utf8'));
       const schemaErrors = validateAgainstSchema(
@@ -1063,7 +1065,7 @@ async function runCheckAssets() {
   const staticScanTargets = [
     ['src/App.tsx', APP_PATH],
     ['src/data/overviewData.ts', OVERVIEW_DATA_PATH],
-    ['src/data/evidenceLinks.ts', EVIDENCE_LINKS_PATH],
+    ['src/data/evidenceLinkFiles.ts', EVIDENCE_LINK_FILES_PATH],
     ...collectNonTestComponentFiles(COMPONENTS_DIR, 'src/components'),
     ...collectNonTestComponentFiles(UTILS_DIR, 'src/utils'),
   ];
@@ -1083,7 +1085,15 @@ async function runCheckAssets() {
       const lineNum = idx + 1;
       for (const match of line.matchAll(staticImgPathRegex)) {
         const filename = match[1].trim();
-        if (filename.startsWith('optimized/')) continue;
+        if (filename.startsWith('optimized/')) {
+          const optimizedName = filename.slice('optimized/'.length);
+          if (optimizedName && !optimizedDiskFiles.has(optimizedName)) {
+            addError(
+              `${label}:${lineNum}: referenced "/images/${filename}" does not exist in public/images/optimized/`
+            );
+          }
+          continue;
+        }
         appReferencedFiles.add(filename);
         if (!diskFiles.has(filename)) {
           addError(
@@ -1110,7 +1120,7 @@ async function runCheckAssets() {
           );
         }
       }
-      if (label === 'src/data/evidenceLinks.ts' || label === 'src/utils/offlineTrails.ts') {
+      if (label === 'src/data/evidenceLinkFiles.ts' || label === 'src/utils/offlineTrails.ts') {
         for (const match of line.matchAll(evidenceFileLiteralRegex)) {
           const filename = match[1].trim();
           appReferencedFiles.add(filename);

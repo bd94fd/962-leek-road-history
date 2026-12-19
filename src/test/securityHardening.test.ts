@@ -441,6 +441,38 @@ describe('Security hardening — outbound URL & redirect SSRF guard, stream canc
         })
       ).rejects.toBeInstanceOf(QuotaError);
       expect(breaker402.isOpen).toBe(true);
+
+      // 4. Persistent HTTP 429 during parent traversal propagates QuotaError (RATE_LIMITED)
+      const breaker429 = createCircuitBreaker();
+      const parent429Fetch = vi.fn(async (url: string) => {
+        if (url.endsWith('/C20002')) {
+          return new Response(
+            JSON.stringify({
+              id: 'C20002',
+              citableReference: 'LINCS 1/20002',
+              title: 'Child Record',
+              parentId: 'C20003',
+            }),
+            { status: 200, headers: { 'content-type': 'application/json' } }
+          );
+        }
+        return new Response('Too Many Requests', { status: 429 });
+      });
+
+      await expect(
+        resolveTnaRecordHierarchy('C20002', {
+          circuitBreaker: breaker429,
+          fetchImpl: parent429Fetch,
+          maxRetries: 1,
+          timeoutMs: 250,
+          sleep: async () => {},
+        })
+      ).rejects.toMatchObject({
+        name: 'QuotaError',
+        code: 'RATE_LIMITED',
+        status: 429,
+      });
+      expect(breaker429.consecutiveRateLimits).toBeGreaterThanOrEqual(1);
     } finally {
       globalThis.fetch = originalFetch;
     }

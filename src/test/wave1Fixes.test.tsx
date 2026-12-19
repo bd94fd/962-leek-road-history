@@ -104,7 +104,7 @@ describe('Wave 1 — Area 3: Zero idle print prefetch & Print Dossier completene
     }
   });
 
-  it('renders all 158 gallery plates eagerly in print mode when category is All', () => {
+  it('renders all gallery plates eagerly in print mode when category is All', () => {
     render(
       <PrintModeContext value={true}>
         <GalleryView category="All" onCategoryChange={vi.fn()} onSelectImage={vi.fn()} />
@@ -120,7 +120,7 @@ describe('Wave 1 — Area 3: Zero idle print prefetch & Print Dossier completene
     expect(screen.queryByRole('button', { name: /Show 24 more/i })).toBeNull();
   });
 
-  it('opens all 44 timeline citation details elements in print mode', () => {
+  it('opens all timeline citation details elements in print mode', () => {
     const { container } = render(
       <PrintModeContext value={true}>
         <TimelineTab onSelectImage={vi.fn()} />
@@ -307,7 +307,7 @@ describe('Wave 1 — Area 5: Curated & paginated Gallery, era facets, CC BY 4.0 
 
     expect(screen.getAllByRole('figure')).toHaveLength(24);
 
-    // Clicking first card passes all 158 filtered items to Lightbox
+    // Clicking first card passes all filtered items to Lightbox
     const firstBtn = screen.getAllByRole('figure')[0].querySelector('button');
     await user.click(firstBtn as HTMLButtonElement);
     expect(onSelectImage).toHaveBeenCalledTimes(1);

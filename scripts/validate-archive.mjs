@@ -7,6 +7,7 @@ import { loadMediaCatalog, MEDIA_CATALOGS, resolveCatalogPath } from './lib/medi
 import {
   createDisallowedDomainUrlRegex,
   EXCLUDED_HOMONYM_RE,
+  extractQuotedField,
   parseSourceFiles,
   parseSourcesContent,
 } from './lib/provenance.mjs';
@@ -528,7 +529,7 @@ if (!mapLandmarksBlockMatch) {
     const gridRef = block.match(/\bgridRef:\s*'([^']+)'/)?.[1];
     const gridSquare = block.match(/\bgridSquare:\s*'([^']+)'/)?.[1];
     const era = block.match(/\bera:\s*'([^']+)'/)?.[1] ?? '';
-    const summary = block.match(/\bsummary:\s*\n?\s*'([^']*)'/)?.[1] ?? '';
+    const summary = extractQuotedField(block, 'summary') ?? '';
     const imageFile = block.match(/\bimageFile:\s*'([^']+)'/)?.[1] ?? indexed?.imageFile;
     parsedMapLandmarks.push({ id, lat, lon, gridRef, gridSquare, era, summary, imageFile });
 
@@ -2167,6 +2168,14 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
           );
         }
       }
+      const allPairIdSet = new Set(allPairIds);
+      for (const labelKey of labelKeys) {
+        if (!allPairIdSet.has(labelKey)) {
+          addError(
+            `src/data/comparisonPairsIndex.ts: COMPARISON_PAIR_SHORT_LABELS has stale key "${labelKey}" not in COMPARISON_PAIRS`
+          );
+        }
+      }
     }
   }
 
@@ -2427,6 +2436,107 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
 
   validateStubFile(OVERVIEW_EVIDENCE_PATH, 'src/data/overviewEvidence.ts');
   validateStubFile(HOUSE_PLATE_STUBS_PATH, 'src/data/housePlateStubs.ts');
+
+  // Deep variant parity for housePlateStubs.ts (all WebP/AVIF URLs, width, height, profile)
+  // and RESIDENT_EVIDENCE_STUBS parity against imageManifest.json and RESIDENT_EVIDENCE
+  if (fs.existsSync(HOUSE_PLATE_STUBS_PATH)) {
+    const [houseStubsMod, evidenceFilesMod] = await Promise.all([
+      loadTsModule(HOUSE_PLATE_STUBS_PATH),
+      loadTsModule(path.join(ROOT, 'src', 'data', 'evidenceLinkFiles.ts')),
+    ]);
+    const houseStubsSrc = fs.readFileSync(HOUSE_PLATE_STUBS_PATH, 'utf8');
+    const terraceStubKeys = [
+      ...houseStubsSrc.matchAll(/'([^']+\.(?:png|jpe?g))':\s*\{\s*\n\s*file:/g),
+    ].map((m) => m[1]);
+    const VARIANT_URL_KEYS = ['full', 'thumbNative', 'w480', 'w640', 'w800', 'w1200', 'w1600'];
+    const resolvedTerraceStubs =
+      typeof houseStubsMod.resolveTerracePlateStubs === 'function'
+        ? houseStubsMod.resolveTerracePlateStubs(terraceStubKeys)
+        : [];
+    if (resolvedTerraceStubs.length !== terraceStubKeys.length) {
+      addError(
+        `src/data/housePlateStubs.ts: expected ${terraceStubKeys.length} terrace plate stubs, resolved ${resolvedTerraceStubs.length}`
+      );
+    }
+    for (const stub of resolvedTerraceStubs) {
+      const expected = variantsByFile[stub.file];
+      if (!expected) {
+        addError(
+          `src/data/housePlateStubs.ts: "${stub.file}" missing from src/data/imageVariants.json`
+        );
+        continue;
+      }
+      const actual = stub.variant ?? {};
+      for (const dimKey of ['width', 'height', 'profile']) {
+        if (actual[dimKey] !== expected[dimKey]) {
+          addError(
+            `src/data/housePlateStubs.ts: variant.${dimKey} mismatch for "${stub.file}" (${actual[dimKey]} !== ${expected[dimKey]})`
+          );
+        }
+      }
+      for (const urlKey of VARIANT_URL_KEYS) {
+        if ((actual[urlKey] ?? undefined) !== (expected[urlKey] ?? undefined)) {
+          addError(
+            `src/data/housePlateStubs.ts: variant.${urlKey} mismatch for "${stub.file}" (${actual[urlKey]} !== ${expected[urlKey]})`
+          );
+        }
+        const actualAvif = actual.avif?.[urlKey] ?? undefined;
+        const expectedAvif = expected.avif?.[urlKey] ?? undefined;
+        if (actualAvif !== expectedAvif) {
+          addError(
+            `src/data/housePlateStubs.ts: variant.avif.${urlKey} mismatch for "${stub.file}" (${actualAvif} !== ${expectedAvif})`
+          );
+        }
+      }
+    }
+
+    const residentStubs = houseStubsMod.RESIDENT_EVIDENCE_STUBS ?? {};
+    const residentEvidence = evidenceFilesMod.RESIDENT_EVIDENCE ?? {};
+    for (const [residentKey, expectedFiles] of Object.entries(residentEvidence)) {
+      const stubList = residentStubs[residentKey];
+      if (!Array.isArray(stubList)) {
+        addError(
+          `src/data/housePlateStubs.ts: RESIDENT_EVIDENCE_STUBS is missing resident key "${residentKey}" from RESIDENT_EVIDENCE`
+        );
+        continue;
+      }
+      const actualFiles = stubList.map((s) => s.file);
+      if (
+        actualFiles.length !== expectedFiles.length ||
+        actualFiles.some((f, i) => f !== expectedFiles[i])
+      ) {
+        addError(
+          `src/data/housePlateStubs.ts: RESIDENT_EVIDENCE_STUBS["${residentKey}"] files (${actualFiles.join(', ')}) do not match RESIDENT_EVIDENCE (${expectedFiles.join(', ')})`
+        );
+      }
+      for (const stub of stubList) {
+        const manifestEntry = manifestByFile.get(stub.file);
+        if (!manifestEntry) {
+          addError(
+            `src/data/housePlateStubs.ts: RESIDENT_EVIDENCE_STUBS["${residentKey}"] file "${stub.file}" not found in src/data/imageManifest.json`
+          );
+          continue;
+        }
+        if (stub.caption !== manifestEntry.caption) {
+          addError(
+            `src/data/housePlateStubs.ts: RESIDENT_EVIDENCE_STUBS["${residentKey}"] caption mismatch for "${stub.file}"`
+          );
+        }
+        if (stub.archiveRef !== undefined && stub.archiveRef !== (manifestEntry.archiveRef ?? '')) {
+          addError(
+            `src/data/housePlateStubs.ts: RESIDENT_EVIDENCE_STUBS["${residentKey}"] archiveRef mismatch for "${stub.file}"`
+          );
+        }
+      }
+    }
+    for (const residentKey of Object.keys(residentStubs)) {
+      if (!(residentKey in residentEvidence)) {
+        addError(
+          `src/data/housePlateStubs.ts: RESIDENT_EVIDENCE_STUBS has stale resident key "${residentKey}" not in RESIDENT_EVIDENCE`
+        );
+      }
+    }
+  }
 }
 
 // 11. Wave 40/43 Discoverability & spatial provenance invariants: landmark plate resolution, proximity gate, Historic Photographs geo-coverage, and CRT timeline linkage
