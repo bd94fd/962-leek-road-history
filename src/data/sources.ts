@@ -11522,14 +11522,25 @@ export const SOURCES = {
     archiveRef: 'WSAS Vol. 4 (1883), pp. 66, 234–235 (IA collectionsforhi04staf)',
     url: 'https://archive.org/details/collectionsforhi04staf/page/234/mode/1up',
   },
+  wsas_1911_p48_final_concord_1293_buckenhale: {
+    id: 'wsas_1911_p48_final_concord_1293_buckenhale',
+    label:
+      'William Salt Archaeological Society / Staffordshire Record Society (Third Series, 1911), pp. 48–49 — Calendar of Final Concords (25 February 1293, 21 Edw. I, printed calendar of PRO transcripts): Cecil (Cecily) daughter of David de Newenham v. Robert de Buckenhale — 1 messuage, 50 acres land & 18 acres wood in Buckenhale (life grant back to Robert at 1 rose yearly rent; remainders to Thomas son of Cecily and Henry brother of Thomas; reversion to Cecily; does not style Robert "clerk" or call Cecily his wife)',
+    repository: 'William Salt Archaeological Society / Internet Archive',
+    sourceTier: 'primary',
+    archiveRef:
+      'Collections for a History of Staffordshire, Third Series (1911), pp. 48–49 (1911 printed calendar of PRO transcripts; no unverified CP 25/1 piece/item number assigned; IA collectionsfor1911stafuoft)',
+    url: 'https://archive.org/details/collectionsfor1911stafuoft/page/48/mode/2up',
+  },
   wsas_vol11_p26_de_banco_1330_bokenhale: {
     id: 'wsas_vol11_p26_de_banco_1330_bokenhale',
     label:
-      'William Salt Archaeological Society Vol. 11 (1890), pp. 26–27 — De Banco Plea Roll (4–5 Edw. III, 1330–1331): Hugh son of Cicely de Newenham recovers messuage, 50 acres land & 18 acres wood in Bokenhale',
+      'William Salt Archaeological Society Vol. 11 (1890), pp. 26–27 — De Banco Plea Roll m. 276d (4–5 Edw. III, 1330–1331): Hugh son of Cicely, daughter of David de Newenham, recovers seisin of the same estate (1 messuage, 50 acres land & 18 acres wood in Bokenhale) settled in the 25 February 1293 Final Concord',
     repository: 'William Salt Archaeological Society / Internet Archive',
     sourceTier: 'primary',
-    archiveRef: 'WSAS Vol. 11 (1890), pp. 26–27 (IA collectionsforhi11staf, leaf n34)',
-    url: 'https://archive.org/details/collectionsforhi11staf/page/n34/mode/1up',
+    archiveRef:
+      'WSAS Vol. 11 (1890), pp. 26–27, De Banco m. 276d (IA collectionsforhi11staf, pp. 26–27)',
+    url: 'https://archive.org/details/collectionsforhi11staf/page/26/mode/2up',
   },
   wsas_vol11_p133_verdun_concord_1331: {
     id: 'wsas_vol11_p133_verdun_concord_1331',

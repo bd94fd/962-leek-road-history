@@ -5741,7 +5741,7 @@
     {
       "id": "lead_bham_cadbury_xms489_7a_1293_buckenhale",
       "sourceCategory": "heritage_site",
-      "sourceTitle": "University of Birmingham Cadbury Research Library XMS489/7a — Exchange of premises in Buckenhale and Maplenhurst (26 August 1293)",
+      "sourceTitle": "University of Birmingham Cadbury Research Library XMS489/7a — Exchange of premises in Buckenhale and Maplenhurst (26 August 1293) & Quarantined 1291–1310 Shropshire/Flintshire Cross-References",
       "sourceUrl": "https://calmview.bham.ac.uk/Record.aspx?src=CalmView.Catalog&id=XMS489%2F7a",
       "retrievedDate": "2026-12-19",
       "verificationStatus": "unverified",
@@ -5749,21 +5749,40 @@
       "promotedRecordId": null,
       "claims": [
         "Medieval Latin deed dated Wednesday after St Bartholomew, 21 Edw. I (26 August 1293), endorsed 'Carta de Buckenall', recording an exchange of premises in Buckenhale and Maplenhurst by Robert de Buckenhale, clerk, to Henry son of Richard de Obylegh.",
-        "Describes land and a messuage formerly of John Duggel', held as Theobald de Verdon enfeoffed Robert, attested by six named witnesses."
+        "Describes land and a messuage formerly of John Duggel', held as Theobald de Verdon enfeoffed Robert, attested by six named witnesses.",
+        "Out-of-county comparative lead (Shropshire, 4 January 1291): Bridgnorth ('Bruges') gaol pardon for Robert de Buckenhale, found not guilty of the death of Roger de Brichehulle (Calendar of Patent Rolls, Edward I, 1281–1292, p. 412).",
+        "Out-of-county comparative lead (Shropshire, 25 November 1292): Shrewsbury Final Concord (CP 25/1/193/6, no. 67B) in which Robert de Buckenhale acquires 1 messuage in Shrewsbury for 1 sore sparrowhawk.",
+        "Out-of-county comparative lead (Flintshire, 1307 & 21 April 1308): Royal commitments of the manor and valley of Hope, Flintshire (Calendar of Fine Rolls, Vol. 2, 1307–1319, pp. 10, 21).",
+        "Out-of-county comparative lead (Shropshire, 1309–1310): Shrewsbury Abbey mortmain inquisition (TNA C 143/79/7) and Westminster Final Concord dated 29 May 1310 (CP 25/1/194/8, no. 18), whereby Robert de Buckenhale and Cecily his wife grant 3 messuages and 3 virgates of land in Albrighton Hussey and Harlescott (Shropshire) to William, abbot of St Peter, Shrewsbury, for £40 by command of the king.",
+        "Quarantine caveat: All four 1291–1310 comparative references are out-of-county (Shropshire/Flintshire) records and must NOT be promoted to primary Bucknall registries; identity between the 1293 Bucknall Robert de Buckenhale and Cecil (Cecily) daughter of David de Newenham (WSAS 1911, pp. 48–49) and the 1291–1310 Shropshire/Flintshire Robert de Buckenhale and Cecily his wife remains unproved."
       ],
       "dates": [
-        "1293-08-26"
+        "1291-01-04",
+        "1292-11-25",
+        "1293-08-26",
+        "1307",
+        "1308-04-21",
+        "1309–1310",
+        "1310-05-29"
       ],
       "personalNames": [
         "Robert de Buckenhale",
         "Henry son of Richard de Obylegh",
         "John Duggel'",
-        "Theobald de Verdon"
+        "Theobald de Verdon",
+        "Roger de Brichehulle",
+        "Cecily (wife of Robert de Buckenhale in 1309–1310 Shropshire records)",
+        "William, abbot of St Peter, Shrewsbury"
       ],
       "placeNames": [
         "Buckenhale",
         "Bucknall",
-        "Maplenhurst"
+        "Maplenhurst",
+        "Bridgnorth (Bruges, Shropshire)",
+        "Shrewsbury (Shropshire)",
+        "Hope (Flintshire)",
+        "Albrighton Hussey (Shropshire)",
+        "Harlescott (Shropshire)"
       ],
       "localityTags": [
         "Bucknall"
@@ -5773,9 +5792,29 @@
           "repository": "University of Birmingham, Cadbury Research Library",
           "reference": "XMS489/7a (Wednesday after St Bartholomew, 21 Edw. I = 26 Aug 1293; endorsed 'Carta de Buckenall')",
           "notes": "Catalogue unreachable from automated sandbox verifier; original deed uninspected. No-cost digital-access enquiry sent 19 Dec 2026."
+        },
+        {
+          "repository": "Calendar of Patent Rolls, Edward I, 1281–1292 (Internet Archive)",
+          "reference": "CPR Edward I, 1281–1292, p. 412 (4 January 1291 — Bridgnorth / 'Bruges' gaol pardon for Robert de Buckenhale, not guilty of the death of Roger de Brichehulle)",
+          "notes": "Independently verified at https://archive.org/details/calendarofpatent00grea_0/page/412/mode/2up. Strictly quarantined as an out-of-county (Shropshire) comparative lead; identity with the 1293 Bucknall Robert de Buckenhale remains unproved."
+        },
+        {
+          "repository": "The National Archives / Medieval Genealogy Feet of Fines Abstracts",
+          "reference": "CP 25/1/193/6, no. 67B (25 November 1292 — Shrewsbury Final Concord: Robert de Buckenhale acquires 1 messuage in Shrewsbury for 1 sore sparrowhawk)",
+          "notes": "Independently verified at https://www.medievalgenealogy.org.uk/fines/abstracts/CP_25_1_193_6.shtml. Strictly quarantined as an out-of-county (Shropshire) comparative lead; identity with the 1293 Bucknall Robert de Buckenhale remains unproved."
+        },
+        {
+          "repository": "Calendar of Fine Rolls, Vol. 2, 1307–1319 (Internet Archive)",
+          "reference": "CFR Vol. 2, 1307–1319, pp. 10, 21 (1307 & 21 April 1308 — commitments of the manor and valley of Hope, Flintshire)",
+          "notes": "Independently verified at https://archive.org/details/calendaroffinero02lond/page/10/mode/2up. Strictly quarantined as an out-of-county (Flintshire) comparative lead; identity with the 1293 Bucknall Robert de Buckenhale remains unproved."
+        },
+        {
+          "repository": "The National Archives / Medieval Genealogy Feet of Fines Abstracts",
+          "reference": "TNA C 143/79/7 (1309–1310 Shrewsbury Abbey mortmain inquisition) & CP 25/1/194/8, no. 18 (Westminster, 29 May 1310 Final Concord: Robert de Buckenhale and Cecily his wife grant 3 messuages and 3 virgates of land in Albrighton Hussey and Harlescott, Shropshire, to William, abbot of St Peter, Shrewsbury, for £40 by command of the king)",
+          "notes": "Independently verified at https://discovery.nationalarchives.gov.uk/details/r/C7570346 and https://www.medievalgenealogy.org.uk/fines/abstracts/CP_25_1_194_8.shtml. Strictly quarantined as out-of-county (Shropshire) comparative leads; identity between the 1293 Bucknall Robert/Cecil (who are NOT styled clerk or husband/wife in the 1293 Stafford fine) and the 1291–1310 Shropshire/Flintshire Robert/Cecily remains unproved."
         }
       ],
-      "notes": "Wave 71 (Notion Sync #22) quarantined medieval deed lead; catalogue unreachable from automated sandbox verifier and original deed uninspected (no-cost digital-access enquiry sent 19 Dec 2026)."
+      "notes": "Wave 71 (Notion Sync #22) quarantined medieval deed lead enriched in Wave 76 (Notion Sync #23) with four independently verified 1291–1310 Shropshire & Flintshire cross-references (CPR 1281–1292 p. 412; CP 25/1/193/6 no. 67B; CFR Vol. 2 pp. 10, 21; TNA C 143/79/7 & CP 25/1/194/8 no. 18). Kept strictly quarantined in secondaryLeads.json and NOT promoted to primary Bucknall registries: XMS489/7a remains uninspected (catalogue unreachable from automated sandbox verifier; digital-access enquiry sent 19 Dec 2026), the 1291–1310 comparative records are out-of-county (Shropshire/Flintshire), and identity between the 1293 Bucknall Robert/Cecil and the 1291–1310 Shropshire/Flintshire Robert/Cecily remains unproved."
     },
     {
       "id": "lead_hagger_1998_de_verdun_thesis_bucknall",
