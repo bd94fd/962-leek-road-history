@@ -167,6 +167,38 @@ export default function SecondaryTabPanels({
     [commitWithLightbox]
   );
 
+  const handleGalleryCustomCompareBeforeChange = useCallback(
+    (file: string) => {
+      commitWithLightbox({ compare: 'custom', cb: file }, 'replace');
+    },
+    [commitWithLightbox]
+  );
+
+  const handleGalleryCustomCompareAfterChange = useCallback(
+    (file: string) => {
+      commitWithLightbox({ compare: 'custom', ca: file }, 'replace');
+    },
+    [commitWithLightbox]
+  );
+
+  const handleGalleryComparePositionChange = useCallback(
+    (cpos: number) => {
+      const clamped = Math.max(0, Math.min(100, Math.round(cpos)));
+      commitWithLightbox({ cpos: clamped === 50 ? undefined : clamped }, 'replace');
+    },
+    [commitWithLightbox]
+  );
+
+  const handleStartCustomCompare = useCallback(
+    (beforeFile: string) => {
+      commitWithLightbox(
+        { compare: 'custom', cmode: 'wipe', cb: beforeFile, ca: undefined, cpos: undefined },
+        'push'
+      );
+    },
+    [commitWithLightbox]
+  );
+
   const handleGalleryViewModeChange = useCallback(
     (gview: HashGalleryViewMode) => {
       commitWithLightbox({ gview }, 'push');
@@ -176,7 +208,10 @@ export default function SecondaryTabPanels({
 
   const handleSwitchGalleryViewMode = useCallback(
     (gview: HashGalleryViewMode) => {
-      commitWithLightbox({ compare: null, cmode: 'wipe', cb: 0, ca: 0, gview }, 'push');
+      commitWithLightbox(
+        { compare: null, cmode: 'wipe', cb: 0, ca: 0, cpos: undefined, gview },
+        'push'
+      );
     },
     [commitWithLightbox]
   );
@@ -495,10 +530,17 @@ export default function SecondaryTabPanels({
                     onComparePairChange={handleGalleryCompareChange}
                     compareMode={urlState.cmode}
                     onCompareModeChange={handleGalleryCompareModeChange}
-                    compareBeforeIndex={urlState.cb}
+                    compareBeforeIndex={typeof urlState.cb === 'number' ? urlState.cb : 0}
                     onCompareBeforeIndexChange={handleGalleryCompareBeforeIndexChange}
-                    compareAfterIndex={urlState.ca}
+                    compareAfterIndex={typeof urlState.ca === 'number' ? urlState.ca : 0}
                     onCompareAfterIndexChange={handleGalleryCompareAfterIndexChange}
+                    customCompareBeforeFile={typeof urlState.cb === 'string' ? urlState.cb : null}
+                    customCompareAfterFile={typeof urlState.ca === 'string' ? urlState.ca : null}
+                    onCustomCompareBeforeFileChange={handleGalleryCustomCompareBeforeChange}
+                    onCustomCompareAfterFileChange={handleGalleryCustomCompareAfterChange}
+                    comparePosition={urlState.cpos}
+                    onComparePositionChange={handleGalleryComparePositionChange}
+                    onStartCustomCompare={handleStartCustomCompare}
                     viewMode={urlState.gview}
                     onViewModeChange={handleGalleryViewModeChange}
                     onSwitchViewMode={handleSwitchGalleryViewMode}

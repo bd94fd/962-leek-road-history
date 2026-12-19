@@ -103,6 +103,13 @@ interface GalleryViewProps {
   onCompareBeforeIndexChange?: (index: number) => void;
   compareAfterIndex?: number;
   onCompareAfterIndexChange?: (index: number) => void;
+  customCompareBeforeFile?: string | null;
+  customCompareAfterFile?: string | null;
+  onCustomCompareBeforeFileChange?: (file: string) => void;
+  onCustomCompareAfterFileChange?: (file: string) => void;
+  comparePosition?: number;
+  onComparePositionChange?: (pos: number) => void;
+  onStartCustomCompare?: (beforeFile: string) => void;
   viewMode?: HashGalleryViewMode;
   onViewModeChange?: (mode: HashGalleryViewMode) => void;
   onSwitchViewMode?: (mode: HashGalleryViewMode) => void;
@@ -167,6 +174,13 @@ const GalleryView = memo(function GalleryView({
   onCompareBeforeIndexChange,
   compareAfterIndex,
   onCompareAfterIndexChange,
+  customCompareBeforeFile,
+  customCompareAfterFile,
+  onCustomCompareBeforeFileChange,
+  onCustomCompareAfterFileChange,
+  comparePosition,
+  onComparePositionChange,
+  onStartCustomCompare,
   viewMode: controlledViewMode,
   onViewModeChange,
   onSwitchViewMode,
@@ -192,6 +206,9 @@ const GalleryView = memo(function GalleryView({
   const [internalComparePairId, setInternalComparePairId] = useState<string | null>(null);
   const [internalCompareBeforeIndex, setInternalCompareBeforeIndex] = useState<number>(0);
   const [internalCompareAfterIndex, setInternalCompareAfterIndex] = useState<number>(0);
+  const [internalCustomBeforeFile, setInternalCustomBeforeFile] = useState<string | null>(null);
+  const [internalCustomAfterFile, setInternalCustomAfterFile] = useState<string | null>(null);
+  const [internalComparePos, setInternalComparePos] = useState<number>(50);
   const [internalViewMode, setInternalViewMode] = useState<HashGalleryViewMode>('grid');
   const [internalSortOrder, setInternalSortOrder] = useState<GallerySortOrder>('archive');
   const [internalLicenceTier, setInternalLicenceTier] = useState<LicenceTier>('All');
@@ -989,6 +1006,14 @@ const GalleryView = memo(function GalleryView({
             onBeforeIndexChange={onCompareBeforeIndexChange ?? setInternalCompareBeforeIndex}
             afterIndex={compareAfterIndex ?? internalCompareAfterIndex}
             onAfterIndexChange={onCompareAfterIndexChange ?? setInternalCompareAfterIndex}
+            customBeforeFile={customCompareBeforeFile ?? internalCustomBeforeFile}
+            customAfterFile={customCompareAfterFile ?? internalCustomAfterFile}
+            onCustomBeforeFileChange={
+              onCustomCompareBeforeFileChange ?? setInternalCustomBeforeFile
+            }
+            onCustomAfterFileChange={onCustomCompareAfterFileChange ?? setInternalCustomAfterFile}
+            comparePosition={comparePosition ?? internalComparePos}
+            onComparePositionChange={onComparePositionChange ?? setInternalComparePos}
           />
         </Suspense>
       ) : isMapView ? (
@@ -1089,7 +1114,7 @@ const GalleryView = memo(function GalleryView({
                     {!isPrinting && (
                       <div className="print-hidden relative z-10 mt-auto pt-2 border-t border-border-hairline/80 flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-1 min-h-[36px] sm:min-h-[34px]">
                         <PlateSaveButton file={item.file} caption={item.caption} />
-                        {comparisonMatch && (
+                        {comparisonMatch ? (
                           <button
                             type="button"
                             onClick={(e) => {
@@ -1100,6 +1125,23 @@ const GalleryView = memo(function GalleryView({
                               });
                             }}
                             className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/75 hover:bg-potteries-brick hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                          >
+                            <SquareAxisVertical className="w-3 h-3 shrink-0" aria-hidden="true" />
+                            <span>Compare</span>
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (onStartCustomCompare) {
+                                onStartCustomCompare(item.file);
+                              } else {
+                                setInternalCustomBeforeFile(item.file);
+                                setComparePair('custom');
+                              }
+                            }}
+                            className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-paper-bg text-blue-brick border border-control-border hover:bg-blue-brick hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
                           >
                             <SquareAxisVertical className="w-3 h-3 shrink-0" aria-hidden="true" />
                             <span>Compare</span>

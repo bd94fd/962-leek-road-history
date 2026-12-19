@@ -32,7 +32,7 @@ import {
   useState,
 } from 'react';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
-import { GALLERY_BY_FILE } from '../data/galleryData';
+import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
 import type { ComparisonPair, GalleryItem } from '../data/types';
 import { copyTextToClipboard } from '../utils/citationFormat';
 import { computeComparisonStageAspect, getDefaultPlateFit } from '../utils/comparisonFraming';
@@ -66,6 +66,12 @@ interface ImageComparisonViewerProps {
   onBeforeIndexChange?: (index: number) => void;
   afterIndex?: number;
   onAfterIndexChange?: (index: number) => void;
+  customBeforeFile?: string | null;
+  customAfterFile?: string | null;
+  onCustomBeforeFileChange?: (file: string) => void;
+  onCustomAfterFileChange?: (file: string) => void;
+  comparePosition?: number;
+  onComparePositionChange?: (pos: number) => void;
 }
 
 const COMPARE_SIZES = '(min-width: 1200px) 1080px, (min-width: 768px) 90vw, 94vw';
@@ -257,6 +263,81 @@ function AlternatePlateSelect({
   );
 }
 
+function SearchablePlatePicker({
+  id,
+  label,
+  value,
+  curatedAlternates,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  curatedAlternates: readonly string[];
+  onChange: (nextFile: string) => void;
+}) {
+  const [query, setQuery] = useState('');
+  const curatedSet = useMemo(() => new Set(curatedAlternates), [curatedAlternates]);
+
+  const filteredItems = useMemo(() => {
+    const q = normalizeQuery(query);
+    const matches = q
+      ? GALLERY_ITEMS.filter((item) =>
+          matchesQueryText(
+            `${item.date} ${item.caption} ${item.category} ${item.source} ${item.file}`,
+            q
+          )
+        )
+      : GALLERY_ITEMS;
+    // Highlight curated alternates first, then keep archive order
+    const curatedFirst: GalleryItem[] = [];
+    const rest: GalleryItem[] = [];
+    for (const item of matches) {
+      if (curatedSet.has(item.file)) {
+        curatedFirst.push(item);
+      } else {
+        rest.push(item);
+      }
+    }
+    const combined = [...curatedFirst, ...rest];
+    // Ensure currently selected plate is always present in the options list
+    if (!combined.some((item) => item.file === value)) {
+      const current = GALLERY_BY_FILE.get(value);
+      if (current) combined.unshift(current);
+    }
+    return combined.slice(0, 120);
+  }, [query, curatedSet, value]);
+
+  return (
+    <div className="space-y-1.5" data-testid={`${id}-picker`}>
+      <label htmlFor={id} className="block text-xs font-mono-ref text-ink-secondary">
+        {label}
+      </label>
+      <input
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder={`Filter all ${GALLERY_ITEMS.length} plates by date, place, or caption…`}
+        aria-label={`Search ${label}`}
+        className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-white border border-control-border text-xs text-ink-primary placeholder:text-ink-secondary/70 focus:outline-hidden focus:border-blue-brick"
+      />
+      <select
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs text-ink-primary"
+      >
+        {filteredItems.map((entry) => (
+          <option key={entry.file} value={entry.file}>
+            {curatedSet.has(entry.file) ? '★ ' : ''}
+            {entry.date} — {entry.caption}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
 function PlateProvenanceCard({
   heading,
   headingClassName,
@@ -288,12 +369,70 @@ export default function ImageComparisonViewer({
   onBeforeIndexChange,
   afterIndex: controlledAfterIndex,
   onAfterIndexChange,
+  customBeforeFile: controlledCustomBeforeFile,
+  customAfterFile: controlledCustomAfterFile,
+  onCustomBeforeFileChange,
+  onCustomAfterFileChange,
+  comparePosition: controlledComparePosition,
+  onComparePositionChange,
 }: ImageComparisonViewerProps) {
   const isPrinting = useContext(PrintModeContext);
   const { isComparisonSaved, toggleComparison } = useSavedCollection();
-  const activeIndex = COMPARISON_PAIR_INDEX_BY_ID.get(selectedPairId) ?? 0;
+  const isCustomMode = selectedPairId === 'custom';
+  const activeIndex = isCustomMode ? -1 : (COMPARISON_PAIR_INDEX_BY_ID.get(selectedPairId) ?? 0);
 
-  const activePair: ComparisonPair = COMPARISON_PAIRS[activeIndex] ?? COMPARISON_PAIRS[0];
+  const defaultCustomBefore = GALLERY_ITEMS[0]?.file ?? COMPARISON_PAIRS[0].beforeFile;
+  const defaultCustomAfter =
+    GALLERY_ITEMS.find((item) => item.file !== defaultCustomBefore)?.file ??
+    COMPARISON_PAIRS[0].afterFile;
+
+  const [internalCustomBefore, setInternalCustomBefore] = useState<string>(
+    () =>
+      (controlledCustomBeforeFile && GALLERY_BY_FILE.has(controlledCustomBeforeFile)
+        ? controlledCustomBeforeFile
+        : null) ?? defaultCustomBefore
+  );
+  const [internalCustomAfter, setInternalCustomAfter] = useState<string>(
+    () =>
+      (controlledCustomAfterFile && GALLERY_BY_FILE.has(controlledCustomAfterFile)
+        ? controlledCustomAfterFile
+        : null) ?? defaultCustomAfter
+  );
+
+  const resolvedCustomBefore =
+    controlledCustomBeforeFile && GALLERY_BY_FILE.has(controlledCustomBeforeFile)
+      ? controlledCustomBeforeFile
+      : internalCustomBefore;
+  const resolvedCustomAfter =
+    controlledCustomAfterFile && GALLERY_BY_FILE.has(controlledCustomAfterFile)
+      ? controlledCustomAfterFile
+      : internalCustomAfter;
+
+  const activePair: ComparisonPair = useMemo(() => {
+    if (!isCustomMode) {
+      return COMPARISON_PAIRS[activeIndex] ?? COMPARISON_PAIRS[0];
+    }
+    const bItem = GALLERY_BY_FILE.get(resolvedCustomBefore);
+    const aItem = GALLERY_BY_FILE.get(resolvedCustomAfter);
+    const sourceIds = Array.from(
+      new Set(
+        [bItem?.sourceId, aItem?.sourceId].filter((id): id is NonNullable<typeof id> => Boolean(id))
+      )
+    );
+    return {
+      id: 'custom',
+      title: 'Custom Two-Plate Comparison',
+      location: '962 Leek Road & Bucknall Archive',
+      beforeLabel: bItem?.date ?? 'Historic Plate',
+      beforeFile: resolvedCustomBefore,
+      afterLabel: aItem?.date ?? 'Modern Plate',
+      afterFile: resolvedCustomAfter,
+      notes:
+        'Ad-hoc comparison of any two plates from the 868-plate archive. Pick any Historic (“Then”) and Modern (“Now”) plate below and share this exact split via Copy link.',
+      sourceIds,
+    };
+  }, [isCustomMode, activeIndex, resolvedCustomBefore, resolvedCustomAfter]);
+
   const totalPairs = COMPARISON_PAIRS.length;
 
   const beforeAlternates = useMemo(
@@ -318,40 +457,99 @@ export default function ImageComparisonViewer({
     [onCompareModeChange]
   );
 
-  const [sliderPos, setSliderPos] = useState(50);
-  const [fadeOpacity, setFadeOpacity] = useState(50);
+  const initialPos =
+    typeof controlledComparePosition === 'number' && Number.isFinite(controlledComparePosition)
+      ? clampPercent(controlledComparePosition)
+      : 50;
+  const [sliderPos, setSliderPos] = useState(initialPos);
+  const [fadeOpacity, setFadeOpacity] = useState(initialPos);
   const [showAfterInToggle, setShowAfterInToggle] = useState(false);
+  const [customPickerOpen, setCustomPickerOpen] = useState(false);
+
+  useEffect(() => {
+    if (
+      typeof controlledComparePosition === 'number' &&
+      Number.isFinite(controlledComparePosition)
+    ) {
+      const clamped = clampPercent(controlledComparePosition);
+      setSliderPos(clamped);
+      setFadeOpacity(clamped);
+    }
+  }, [controlledComparePosition]);
+
   const [internalBeforeFile, setInternalBeforeFile] = useState(() =>
     resolvePlateAtIndex(beforeAlternates, activePair.beforeFile, controlledBeforeIndex)
   );
   const [internalAfterFile, setInternalAfterFile] = useState(() =>
     resolvePlateAtIndex(afterAlternates, activePair.afterFile, controlledAfterIndex)
   );
-  const beforeFile =
-    controlledBeforeIndex !== undefined
+  const beforeFile = isCustomMode
+    ? resolvedCustomBefore
+    : controlledBeforeIndex !== undefined
       ? resolvePlateAtIndex(beforeAlternates, activePair.beforeFile, controlledBeforeIndex)
       : internalBeforeFile;
-  const afterFile =
-    controlledAfterIndex !== undefined
+  const afterFile = isCustomMode
+    ? resolvedCustomAfter
+    : controlledAfterIndex !== undefined
       ? resolvePlateAtIndex(afterAlternates, activePair.afterFile, controlledAfterIndex)
       : internalAfterFile;
 
   const setBeforeFile = useCallback(
     (nextFile: string) => {
+      if (isCustomMode) {
+        setInternalCustomBefore(nextFile);
+        onCustomBeforeFileChange?.(nextFile);
+        return;
+      }
       const idx = Math.max(0, beforeAlternates.indexOf(nextFile));
       setInternalBeforeFile(nextFile);
       onBeforeIndexChange?.(idx);
     },
-    [beforeAlternates, onBeforeIndexChange]
+    [isCustomMode, beforeAlternates, onBeforeIndexChange, onCustomBeforeFileChange]
   );
 
   const setAfterFile = useCallback(
     (nextFile: string) => {
+      if (isCustomMode) {
+        setInternalCustomAfter(nextFile);
+        onCustomAfterFileChange?.(nextFile);
+        return;
+      }
       const idx = Math.max(0, afterAlternates.indexOf(nextFile));
       setInternalAfterFile(nextFile);
       onAfterIndexChange?.(idx);
     },
-    [afterAlternates, onAfterIndexChange]
+    [isCustomMode, afterAlternates, onAfterIndexChange, onCustomAfterFileChange]
+  );
+
+  const handleSelectAnyPlate = useCallback(
+    (slot: 'before' | 'after', nextFile: string) => {
+      if (!isCustomMode) {
+        const nextBefore = slot === 'before' ? nextFile : beforeFile;
+        const nextAfter = slot === 'after' ? nextFile : afterFile;
+        setInternalCustomBefore(nextBefore);
+        setInternalCustomAfter(nextAfter);
+        onCustomBeforeFileChange?.(nextBefore);
+        onCustomAfterFileChange?.(nextAfter);
+        onSelectPair('custom');
+        return;
+      }
+      if (slot === 'before') {
+        setInternalCustomBefore(nextFile);
+        onCustomBeforeFileChange?.(nextFile);
+      } else {
+        setInternalCustomAfter(nextFile);
+        onCustomAfterFileChange?.(nextFile);
+      }
+    },
+    [
+      isCustomMode,
+      beforeFile,
+      afterFile,
+      onCustomBeforeFileChange,
+      onCustomAfterFileChange,
+      onSelectPair,
+    ]
   );
 
   const [browserOpen, setBrowserOpen] = useState(false);
@@ -760,17 +958,28 @@ export default function ImageComparisonViewer({
   }, [browserQuery]);
 
   const handleCopyComparisonLink = useCallback(async () => {
-    const currentBeforeIdx = Math.max(0, beforeAlternates.indexOf(beforeFile));
-    const currentAfterIdx = Math.max(0, afterAlternates.indexOf(afterFile));
-    const hash = buildHashState({
-      tab: 'gallery',
-      cat: 'All',
-      img: null,
-      compare: activePair.id,
-      cmode: mode !== 'wipe' ? mode : undefined,
-      cb: currentBeforeIdx > 0 ? currentBeforeIdx : undefined,
-      ca: currentAfterIdx > 0 ? currentAfterIdx : undefined,
-    });
+    const currentPos = mode === 'fade' ? fadeOpacity : sliderPos;
+    const hash = isCustomMode
+      ? buildHashState({
+          tab: 'gallery',
+          cat: 'All',
+          img: null,
+          compare: 'custom',
+          cmode: mode !== 'wipe' ? mode : undefined,
+          cb: beforeFile,
+          ca: afterFile,
+          cpos: currentPos !== 50 ? currentPos : undefined,
+        })
+      : buildHashState({
+          tab: 'gallery',
+          cat: 'All',
+          img: null,
+          compare: activePair.id,
+          cmode: mode !== 'wipe' ? mode : undefined,
+          cb: Math.max(0, beforeAlternates.indexOf(beforeFile)) || undefined,
+          ca: Math.max(0, afterAlternates.indexOf(afterFile)) || undefined,
+          cpos: currentPos !== 50 ? currentPos : undefined,
+        });
     const base =
       typeof window !== 'undefined'
         ? `${window.location.origin}${window.location.pathname}${window.location.search}`
@@ -782,7 +991,17 @@ export default function ImageComparisonViewer({
         setCopiedLink(false);
       }, 2000);
     }
-  }, [activePair.id, mode, beforeAlternates, afterAlternates, beforeFile, afterFile]);
+  }, [
+    isCustomMode,
+    activePair.id,
+    mode,
+    fadeOpacity,
+    sliderPos,
+    beforeAlternates,
+    afterAlternates,
+    beforeFile,
+    afterFile,
+  ]);
 
   const isSaved = isComparisonSaved(activePair.id);
 
@@ -873,8 +1092,9 @@ export default function ImageComparisonViewer({
       pendingPercentRef.current = pct;
       applyWipeDomPercent(pct);
       setSliderPos(pct);
+      onComparePositionChange?.(pct);
     },
-    [applyWipeDomPercent, cancelWipeRaf]
+    [applyWipeDomPercent, cancelWipeRaf, onComparePositionChange]
   );
 
   const startWipeDrag = useCallback(
@@ -919,8 +1139,9 @@ export default function ImageComparisonViewer({
       const finalPct = pendingPercentRef.current;
       applyWipeDomPercent(finalPct);
       setSliderPos(finalPct);
+      onComparePositionChange?.(finalPct);
     },
-    [applyWipeDomPercent, cancelWipeRaf]
+    [applyWipeDomPercent, cancelWipeRaf, onComparePositionChange]
   );
 
   const schedulePanDomTransform = useCallback(
@@ -1257,7 +1478,7 @@ export default function ImageComparisonViewer({
             <button
               type="button"
               onClick={handlePrevPair}
-              disabled={activeIndex === 0}
+              disabled={isCustomMode || activeIndex === 0}
               aria-label="Previous comparison site"
               className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
             >
@@ -1269,7 +1490,7 @@ export default function ImageComparisonViewer({
               data-testid="comparison-site-counter"
               className="px-2 py-1 rounded-lg bg-paper-bg border border-border-hairline text-xs font-mono-ref font-semibold text-ink-secondary tabular-nums whitespace-nowrap shrink-0"
             >
-              {activeIndex + 1} / {totalPairs}
+              {isCustomMode ? 'Custom' : `${activeIndex + 1} / ${totalPairs}`}
             </span>
 
             <label htmlFor="comparison-site-select" className="sr-only">
@@ -1281,6 +1502,7 @@ export default function ImageComparisonViewer({
               onChange={(e) => onSelectPair(e.target.value)}
               className="flex-1 min-w-[160px] min-h-[44px] sm:min-h-[36px] px-2.5 py-1 rounded-xl bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary cursor-pointer truncate"
             >
+              <option value="custom">Custom Two-Plate Comparison (Any 2 Plates)</option>
               {COMPARISON_PAIRS.map((pair, idx) => (
                 <option key={pair.id} value={pair.id}>
                   {idx + 1}. {pair.title}
@@ -1291,7 +1513,7 @@ export default function ImageComparisonViewer({
             <button
               type="button"
               onClick={handleNextPair}
-              disabled={activeIndex === totalPairs - 1}
+              disabled={isCustomMode || activeIndex === totalPairs - 1}
               aria-label="Next comparison site"
               className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
             >
@@ -2055,29 +2277,80 @@ export default function ImageComparisonViewer({
           </div>
         )}
 
-        {/* Alternate Plate Pickers */}
-        {(beforeAlternates.length > 1 || afterAlternates.length > 1) && (
-          <div className="print-hidden grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-surface-muted">
-            {beforeAlternates.length > 1 && (
-              <AlternatePlateSelect
-                id="compare-before-select"
-                label="Historic (“Then”) plate:"
-                value={beforeFile}
-                alternates={beforeAlternates}
-                onChange={setBeforeFile}
-              />
-            )}
-            {afterAlternates.length > 1 && (
-              <AlternatePlateSelect
-                id="compare-after-select"
-                label="Modern (“Now”) plate:"
-                value={afterFile}
-                alternates={afterAlternates}
-                onChange={setAfterFile}
-              />
-            )}
-          </div>
-        )}
+        {/* Alternate Plate Pickers & Custom 868-Plate Picker */}
+        <div className="print-hidden space-y-2.5 pt-2 border-t border-surface-muted">
+          {!isCustomMode && (beforeAlternates.length > 1 || afterAlternates.length > 1) && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {beforeAlternates.length > 1 && (
+                <AlternatePlateSelect
+                  id="compare-before-select"
+                  label="Historic (“Then”) plate:"
+                  value={beforeFile}
+                  alternates={beforeAlternates}
+                  onChange={setBeforeFile}
+                />
+              )}
+              {afterAlternates.length > 1 && (
+                <AlternatePlateSelect
+                  id="compare-after-select"
+                  label="Modern (“Now”) plate:"
+                  value={afterFile}
+                  alternates={afterAlternates}
+                  onChange={setAfterFile}
+                />
+              )}
+            </div>
+          )}
+
+          {isCustomMode || customPickerOpen ? (
+            <div
+              data-testid="custom-plate-pickers"
+              className="rounded-xl bg-paper-bg/70 border border-border-hairline p-3 space-y-2.5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-semibold text-ink-primary">
+                  Compare any two plates from the {GALLERY_ITEMS.length}-plate archive
+                </p>
+                {!isCustomMode && (
+                  <button
+                    type="button"
+                    onClick={() => setCustomPickerOpen(false)}
+                    className="text-xs font-semibold text-ink-secondary hover:text-ink-primary cursor-pointer"
+                  >
+                    Hide custom picker
+                  </button>
+                )}
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <SearchablePlatePicker
+                  id="compare-custom-before"
+                  label="Historic (“Then”) plate:"
+                  value={beforeFile}
+                  curatedAlternates={beforeAlternates}
+                  onChange={(file) => handleSelectAnyPlate('before', file)}
+                />
+                <SearchablePlatePicker
+                  id="compare-custom-after"
+                  label="Modern (“Now”) plate:"
+                  value={afterFile}
+                  curatedAlternates={afterAlternates}
+                  onChange={(file) => handleSelectAnyPlate('after', file)}
+                />
+              </div>
+            </div>
+          ) : (
+            <div className="flex items-center justify-end">
+              <button
+                type="button"
+                onClick={() => setCustomPickerOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-control-border bg-paper-bg text-xs font-semibold text-blue-brick hover:bg-surface-muted cursor-pointer transition-colors"
+              >
+                <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Compare any two of {GALLERY_ITEMS.length} plates…</span>
+              </button>
+            </div>
+          )}
+        </div>
 
         {/* Dual Provenance & Historical Context */}
         <div className="space-y-2.5 pt-2 border-t border-surface-muted">

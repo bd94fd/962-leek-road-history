@@ -25,3 +25,7 @@
 # Content-hashed responsive WebP and AVIF derivatives
 /images/optimized/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Pre-generated British Male & Female neural audio tour tracks
+/audio/*
+  Cache-Control: public, max-age=604800

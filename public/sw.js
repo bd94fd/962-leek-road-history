@@ -1,7 +1,9 @@
 const APP_CACHE = 'bucknall-archive-app-__BUILD_CACHE_VERSION__';
 const IMAGE_CACHE = 'bucknall-archive-images-v1';
+const AUDIO_CACHE = 'bucknall-archive-audio-v1';
 const SAVED_TRAIL_CACHE = 'bucknall-archive-saved-trails-v1';
 const MAX_IMAGE_CACHE_ENTRIES = 150;
+const MAX_AUDIO_CACHE_ENTRIES = 60;
 const SHELL_URLS = ['/index.html'];
 const CORE_CHUNK_URLS = /* __PRECACHE_CORE_CHUNKS__ */ [];
 const TRAIL_CODE_CHUNK_URLS = /* __PRECACHE_TRAIL_CHUNKS__ */ [];
@@ -33,7 +35,7 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  const activeCaches = new Set([APP_CACHE, IMAGE_CACHE, SAVED_TRAIL_CACHE]);
+  const activeCaches = new Set([APP_CACHE, IMAGE_CACHE, AUDIO_CACHE, SAVED_TRAIL_CACHE]);
   event.waitUntil(
     caches
       .keys()
@@ -127,8 +129,11 @@ self.addEventListener('message', (event) => {
         if (typeof raw !== 'string') return false;
         try {
           const parsed = new URL(raw, self.location.origin);
-          // Strict same-origin policy: only cache local optimized images & plates
-          return parsed.origin === self.location.origin && isOptimizedImageAsset(parsed.pathname);
+          // Strict same-origin policy: only cache local optimized images, plates, and audio tracks
+          return (
+            parsed.origin === self.location.origin &&
+            (isOptimizedImageAsset(parsed.pathname) || isAudioTourAsset(parsed.pathname))
+          );
         } catch {
           return false;
         }
@@ -239,6 +244,10 @@ function isHashedAppAsset(pathname) {
 
 function isOptimizedImageAsset(pathname) {
   return pathname.startsWith('/images/optimized/');
+}
+
+function isAudioTourAsset(pathname) {
+  return pathname.startsWith('/audio/');
 }
 
 function getOptimizedImageStemPrefix(pathname) {
@@ -384,6 +393,39 @@ self.addEventListener('fetch', (event) => {
                   headers: { 'Content-Type': 'text/plain; charset=utf-8' },
                 })
             );
+        })
+      )
+    );
+    return;
+  }
+
+  // Cache-first with FIFO entry cap for pre-generated audio tour tracks (avoiding 206 partial caching)
+  if (isAudioTourAsset(url.pathname)) {
+    const isRangeRequest = request.headers.has('range');
+    event.respondWith(
+      caches.open(SAVED_TRAIL_CACHE).then((savedCache) =>
+        savedCache.match(url.pathname).then((savedHit) => {
+          if (savedHit && !isRangeRequest) return savedHit;
+          return caches.open(AUDIO_CACHE).then((cache) =>
+            cache.match(url.pathname).then((cached) => {
+              if (cached && !isRangeRequest) return cached;
+              return fetch(request)
+                .then((response) => {
+                  if (response?.ok && response.status === 200) {
+                    const copy = response.clone();
+                    const cacheWrite = cache
+                      .put(url.pathname, copy)
+                      .then(() => trimCacheEntries(cache, MAX_AUDIO_CACHE_ENTRIES))
+                      .catch(() => {});
+                    if (typeof event.waitUntil === 'function') {
+                      event.waitUntil(cacheWrite);
+                    }
+                  }
+                  return response;
+                })
+                .catch(() => savedHit || cached || new Response('', { status: 504 }));
+            })
+          );
         })
       )
     );

@@ -48,6 +48,7 @@ export async function loadDeepLinkStoryFallback(
 }
 
 export async function hasDeepLinkComparePair(compareId: string): Promise<boolean> {
+  if (compareId === 'custom') return true;
   const { COMPARISON_PAIRS } = await import('../data/comparisonPairs');
   return COMPARISON_PAIRS.some((pair) => pair.id === compareId);
 }

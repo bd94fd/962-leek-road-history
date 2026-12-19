@@ -5,6 +5,8 @@ import {
 } from './savedCollectionCount';
 
 export const MAX_SHARED_COLLECTION_ITEMS = 50;
+export const MAX_SHARED_COLLECTION_URL_CHARS = 4000;
+export const MAX_COLLECTION_IMPORT_BYTES = 512 * 1024;
 export const MAX_COLLECTION_TITLE_LENGTH = 120;
 export const MAX_COLLECTION_DESCRIPTION_LENGTH = 500;
 export const MAX_SAVED_ITEM_NOTE_LENGTH = 500;
@@ -45,6 +47,15 @@ export interface EncodedCollectionResult {
   includedCount: number;
   totalCount: number;
   truncated: boolean;
+  metadataTrimmed?: boolean;
+}
+
+export interface CollectionImportResult {
+  ok: boolean;
+  error?: string;
+  collection: SavedCollectionState;
+  validCount: number;
+  skippedCount: number;
 }
 
 const EMPTY_COLLECTION: SavedCollectionState = Object.freeze({
@@ -406,9 +417,46 @@ function replaceSavedCollection(
   writeCollection(normalizeCollection(incoming, validation));
 }
 
+function toBase64Url(input: string): string {
+  const bytes = new TextEncoder().encode(input);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+
+function fromBase64Url(encoded: string): string | null {
+  try {
+    const base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+    const pad = base64.length % 4 === 0 ? '' : '='.repeat(4 - (base64.length % 4));
+    const binary = atob(base64 + pad);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    return new TextDecoder().decode(bytes);
+  } catch {
+    return null;
+  }
+}
+
+interface V2SharePayload {
+  v: 2;
+  p?: string[];
+  c?: string[];
+  s?: string[];
+  t?: string;
+  d?: string;
+  n?: Record<string, string>;
+  g?: Record<string, string[]>;
+}
+
 /**
- * Encodes a saved collection into a compact URL-safe token list (`p:<file>,c:<id>,s:<id>`),
- * enforcing MAX_SHARED_COLLECTION_ITEMS so share URLs stay reliable across browsers.
+ * Encodes a saved collection into a compact URL-safe parameter.
+ * - Uses v1 (`p:<file>,c:<id>,s:<id>`) when no pack metadata (title, description, notes, tags) is present.
+ * - Uses v2 (`v2:<base64url-json>`) when pack metadata is present, enforcing MAX_SHARED_COLLECTION_URL_CHARS
+ *   with deterministic priority trimming (IDs -> title/description -> tags -> notes).
  */
 export function encodeCollectionParam(
   state: SavedCollectionState,
@@ -416,28 +464,125 @@ export function encodeCollectionParam(
 ): EncodedCollectionResult {
   const tokens: string[] = [];
   const totalCount = getSavedCollectionCount(state);
+  const includedPlates: string[] = [];
+  const includedComparisons: string[] = [];
+  const includedSources: string[] = [];
 
   const pushToken = (prefix: 'p' | 'c' | 's', id: string) => {
     if (tokens.length >= maxItems) return;
     const trimmed = id.trim();
     if (!trimmed) return;
     tokens.push(`${prefix}:${encodeURIComponent(trimmed)}`);
+    if (prefix === 'p') includedPlates.push(trimmed);
+    else if (prefix === 'c') includedComparisons.push(trimmed);
+    else includedSources.push(trimmed);
   };
 
   for (const plate of state.plates) pushToken('p', plate);
   for (const comp of state.comparisons) pushToken('c', comp);
   for (const src of state.sources) pushToken('s', src);
 
+  const v1Param = tokens.join(',');
+  const includedKeys = buildValidItemKeys(includedPlates, includedComparisons, includedSources);
+
+  const cleanTitle = sanitizeText(state.title, MAX_COLLECTION_TITLE_LENGTH);
+  const cleanDescription = sanitizeText(state.description, MAX_COLLECTION_DESCRIPTION_LENGTH);
+  const cleanNotes = sanitizeNotesMap(state.notes, includedKeys);
+  const cleanTags = sanitizeTagsMap(state.tags, includedKeys);
+
+  const hasMetadata = Boolean(cleanTitle || cleanDescription || cleanNotes || cleanTags);
+  if (!hasMetadata || tokens.length === 0) {
+    return {
+      param: v1Param,
+      includedCount: tokens.length,
+      totalCount,
+      truncated: totalCount > tokens.length,
+      metadataTrimmed: false,
+    };
+  }
+
+  const encodePayload = (payload: V2SharePayload): string =>
+    `v2:${toBase64Url(JSON.stringify(payload))}`;
+
+  const basePayload: V2SharePayload = {
+    v: 2,
+    ...(includedPlates.length > 0 ? { p: includedPlates } : {}),
+    ...(includedComparisons.length > 0 ? { c: includedComparisons } : {}),
+    ...(includedSources.length > 0 ? { s: includedSources } : {}),
+  };
+
+  const fullPayload: V2SharePayload = {
+    ...basePayload,
+    ...(cleanTitle ? { t: cleanTitle } : {}),
+    ...(cleanDescription ? { d: cleanDescription } : {}),
+    ...(cleanNotes ? { n: { ...cleanNotes } } : {}),
+    ...(cleanTags
+      ? {
+          g: Object.fromEntries(Object.entries(cleanTags).map(([k, v]) => [k, [...v]])),
+        }
+      : {}),
+  };
+
+  const fullEncoded = encodePayload(fullPayload);
+  if (fullEncoded.length <= MAX_SHARED_COLLECTION_URL_CHARS) {
+    return {
+      param: fullEncoded,
+      includedCount: tokens.length,
+      totalCount,
+      truncated: totalCount > tokens.length,
+      metadataTrimmed: false,
+    };
+  }
+
+  // Priority trimming: keep IDs first, then title/description, then tags, then notes
+  const candidates: V2SharePayload[] = [
+    // 1. Drop notes, keep title + description + tags
+    {
+      ...basePayload,
+      ...(cleanTitle ? { t: cleanTitle } : {}),
+      ...(cleanDescription ? { d: cleanDescription } : {}),
+      ...(cleanTags
+        ? { g: Object.fromEntries(Object.entries(cleanTags).map(([k, v]) => [k, [...v]])) }
+        : {}),
+    },
+    // 2. Drop notes & tags, keep title + description
+    {
+      ...basePayload,
+      ...(cleanTitle ? { t: cleanTitle } : {}),
+      ...(cleanDescription ? { d: cleanDescription } : {}),
+    },
+    // 3. Keep only title + IDs
+    {
+      ...basePayload,
+      ...(cleanTitle ? { t: cleanTitle } : {}),
+    },
+  ];
+
+  for (const candidate of candidates) {
+    const encoded = encodePayload(candidate);
+    if (encoded.length <= MAX_SHARED_COLLECTION_URL_CHARS) {
+      return {
+        param: encoded,
+        includedCount: tokens.length,
+        totalCount,
+        truncated: totalCount > tokens.length,
+        metadataTrimmed: true,
+      };
+    }
+  }
+
+  // Final fallback: compact v1 token list
   return {
-    param: tokens.join(','),
+    param: v1Param,
     includedCount: tokens.length,
     totalCount,
     truncated: totalCount > tokens.length,
+    metadataTrimmed: true,
   };
 }
 
 /**
- * Decodes a compact `col` URL hash parameter into a validated SavedCollectionState.
+ * Decodes a compact `col` URL hash parameter (v1 token list or v2 base64url JSON) into a validated SavedCollectionState.
  * Silently drops unknown or malformed IDs and enforces MAX_SHARED_COLLECTION_ITEMS.
  */
 export function decodeCollectionParam(
@@ -454,6 +599,106 @@ export function decodeCollectionParam(
     };
   }
 
+  const trimmedRaw = raw.trim();
+
+  if (trimmedRaw.startsWith('v2:')) {
+    const decodedJson = fromBase64Url(trimmedRaw.slice(3));
+    if (!decodedJson) {
+      return {
+        collection: EMPTY_COLLECTION,
+        totalValid: 0,
+        droppedCount: 1,
+        truncated: false,
+      };
+    }
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(decodedJson);
+    } catch {
+      return {
+        collection: EMPTY_COLLECTION,
+        totalValid: 0,
+        droppedCount: 1,
+        truncated: false,
+      };
+    }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return {
+        collection: EMPTY_COLLECTION,
+        totalValid: 0,
+        droppedCount: 1,
+        truncated: false,
+      };
+    }
+    const obj = parsed as Record<string, unknown>;
+    const plates: string[] = [];
+    const comparisons: string[] = [];
+    const sources: string[] = [];
+    const seenPlates = new Set<string>();
+    const seenComparisons = new Set<string>();
+    const seenSources = new Set<string>();
+    let totalValid = 0;
+    let droppedCount = 0;
+    let truncated = false;
+
+    const consumeList = (
+      rawList: unknown,
+      target: string[],
+      seen: Set<string>,
+      validSet?: ReadonlySet<string>
+    ) => {
+      if (!Array.isArray(rawList)) return;
+      for (const entry of rawList) {
+        if (typeof entry !== 'string') {
+          droppedCount += 1;
+          continue;
+        }
+        const cleanId = entry.trim();
+        if (!cleanId) {
+          droppedCount += 1;
+          continue;
+        }
+        if (validSet && !validSet.has(cleanId)) {
+          droppedCount += 1;
+          continue;
+        }
+        if (seen.has(cleanId)) continue;
+        if (totalValid >= maxItems) {
+          truncated = true;
+          continue;
+        }
+        seen.add(cleanId);
+        target.push(cleanId);
+        totalValid += 1;
+      }
+    };
+
+    consumeList(obj.p, plates, seenPlates, validation?.validPlates);
+    consumeList(obj.c, comparisons, seenComparisons, validation?.validComparisons);
+    consumeList(obj.s, sources, seenSources, validation?.validSources);
+
+    const validKeys = buildValidItemKeys(plates, comparisons, sources);
+    const title = sanitizeText(obj.t, MAX_COLLECTION_TITLE_LENGTH);
+    const description = sanitizeText(obj.d, MAX_COLLECTION_DESCRIPTION_LENGTH);
+    const notes = sanitizeNotesMap(obj.n, validKeys);
+    const tags = sanitizeTagsMap(obj.g, validKeys);
+
+    return {
+      collection: Object.freeze({
+        plates: Object.freeze(plates),
+        comparisons: Object.freeze(comparisons),
+        sources: Object.freeze(sources),
+        ...(title ? { title } : {}),
+        ...(description ? { description } : {}),
+        ...(notes ? { notes } : {}),
+        ...(tags ? { tags } : {}),
+      }),
+      totalValid,
+      droppedCount,
+      truncated,
+    };
+  }
+
   const plates: string[] = [];
   const comparisons: string[] = [];
   const sources: string[] = [];
@@ -465,7 +710,7 @@ export function decodeCollectionParam(
   let droppedCount = 0;
   let truncated = false;
 
-  const rawTokens = raw.split(',');
+  const rawTokens = trimmedRaw.split(',');
   for (const rawToken of rawTokens) {
     const token = rawToken.trim();
     if (!token) continue;
@@ -540,6 +785,174 @@ export function decodeCollectionParam(
     totalValid,
     droppedCount,
     truncated,
+  };
+}
+
+/**
+ * Parses and validates an exported Research Pack JSON file (from `buildCollectionExport(..., 'json')`
+ * or a plain `SavedCollectionState` JSON backup), reporting valid and skipped item counts.
+ */
+export function parseCollectionImportJson(
+  rawText: string,
+  validation?: CollectionValidationSets
+): CollectionImportResult {
+  if (!rawText?.trim()) {
+    return {
+      ok: false,
+      error: 'The selected file is empty.',
+      collection: EMPTY_COLLECTION,
+      validCount: 0,
+      skippedCount: 0,
+    };
+  }
+
+  if (new TextEncoder().encode(rawText).length > MAX_COLLECTION_IMPORT_BYTES) {
+    return {
+      ok: false,
+      error: 'File exceeds the 512 KB Research Pack import limit.',
+      collection: EMPTY_COLLECTION,
+      validCount: 0,
+      skippedCount: 0,
+    };
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch {
+    return {
+      ok: false,
+      error: 'Invalid JSON syntax — please select a valid Research Pack .json file.',
+      collection: EMPTY_COLLECTION,
+      validCount: 0,
+      skippedCount: 0,
+    };
+  }
+
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return {
+      ok: false,
+      error: 'Research Pack JSON must be an object with plates, comparisons, or sources arrays.',
+      collection: EMPTY_COLLECTION,
+      validCount: 0,
+      skippedCount: 0,
+    };
+  }
+
+  const obj = parsed as Record<string, unknown>;
+  const plates: string[] = [];
+  const comparisons: string[] = [];
+  const sources: string[] = [];
+  const seenPlates = new Set<string>();
+  const seenComparisons = new Set<string>();
+  const seenSources = new Set<string>();
+  const extractedNotes: Record<string, string> = {};
+  const extractedTags: Record<string, readonly string[]> = {};
+  let skippedCount = 0;
+
+  const consumeEntries = (
+    rawList: unknown,
+    kind: SavedItemKind,
+    idField: 'file' | 'id',
+    target: string[],
+    seen: Set<string>,
+    validSet?: ReadonlySet<string>
+  ) => {
+    if (rawList === undefined) return;
+    if (!Array.isArray(rawList)) {
+      skippedCount += 1;
+      return;
+    }
+    for (const entry of rawList) {
+      let id: string | null = null;
+      let entryNote: unknown;
+      let entryTags: unknown;
+      if (typeof entry === 'string') {
+        id = entry.trim();
+      } else if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+        const rec = entry as Record<string, unknown>;
+        const rawId = rec[idField] ?? rec.id ?? rec.file;
+        if (typeof rawId === 'string') {
+          id = rawId.trim();
+        }
+        entryNote = rec.note;
+        entryTags = rec.tags;
+      }
+
+      if (!id || (validSet && !validSet.has(id))) {
+        skippedCount += 1;
+        continue;
+      }
+
+      if (!seen.has(id)) {
+        seen.add(id);
+        target.push(id);
+      }
+
+      const key = getSavedItemKey(kind, id);
+      const cleanNote = sanitizeText(entryNote, MAX_SAVED_ITEM_NOTE_LENGTH);
+      if (cleanNote) {
+        extractedNotes[key] = cleanNote;
+      }
+      const cleanTags = sanitizeTagList(entryTags);
+      if (cleanTags.length > 0) {
+        extractedTags[key] = cleanTags;
+      }
+    }
+  };
+
+  consumeEntries(obj.plates, 'plate', 'file', plates, seenPlates, validation?.validPlates);
+  consumeEntries(
+    obj.comparisons,
+    'comparison',
+    'id',
+    comparisons,
+    seenComparisons,
+    validation?.validComparisons
+  );
+  consumeEntries(obj.sources, 'source', 'id', sources, seenSources, validation?.validSources);
+
+  const validKeys = buildValidItemKeys(plates, comparisons, sources);
+
+  // Merge top-level notes/tags maps if present (plain SavedCollectionState backup format)
+  const topNotes = sanitizeNotesMap(obj.notes, validKeys);
+  const topTags = sanitizeTagsMap(obj.tags, validKeys);
+  const finalNotes = sanitizeNotesMap({ ...(topNotes ?? {}), ...extractedNotes }, validKeys);
+  const finalTags = sanitizeTagsMap({ ...(topTags ?? {}), ...extractedTags }, validKeys);
+
+  const title = sanitizeText(obj.packTitle ?? obj.title, MAX_COLLECTION_TITLE_LENGTH);
+  const description = sanitizeText(
+    obj.packDescription ?? obj.description,
+    MAX_COLLECTION_DESCRIPTION_LENGTH
+  );
+
+  const validCount = plates.length + comparisons.length + sources.length;
+  if (validCount === 0) {
+    return {
+      ok: false,
+      error:
+        skippedCount > 0
+          ? `No valid archive items were found in this file (${skippedCount} unrecognized ${skippedCount === 1 ? 'entry' : 'entries'} skipped).`
+          : 'This file does not contain any saved plates, comparisons, or sources.',
+      collection: EMPTY_COLLECTION,
+      validCount: 0,
+      skippedCount,
+    };
+  }
+
+  return {
+    ok: true,
+    collection: Object.freeze({
+      plates: Object.freeze(plates),
+      comparisons: Object.freeze(comparisons),
+      sources: Object.freeze(sources),
+      ...(title ? { title } : {}),
+      ...(description ? { description } : {}),
+      ...(finalNotes ? { notes: finalNotes } : {}),
+      ...(finalTags ? { tags: finalTags } : {}),
+    }),
+    validCount,
+    skippedCount,
   };
 }
 

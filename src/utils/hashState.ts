@@ -252,6 +252,8 @@ export interface MapUrlParams {
   lat?: number;
   lon?: number;
   zoom?: number;
+  pin?: { lat: number; lon: number } | null;
+  spyglass?: number;
 }
 
 export type HashDiagnosticKind =
@@ -292,8 +294,9 @@ export interface ArchiveUrlState {
   era?: HashEra;
   compare?: string | null;
   cmode?: HashImageCompareMode;
-  cb?: number;
-  ca?: number;
+  cb?: number | string;
+  ca?: number | string;
+  cpos?: number;
   gview?: HashGalleryViewMode;
   col?: string | null;
   sort?: HashGallerySort;
@@ -591,6 +594,51 @@ function parseMapParamsWithDiagnostics(
     }
   }
 
+  const rawPin = params.get('pin');
+  if (rawPin !== null && rawPin.trim() !== '') {
+    const parts = rawPin.trim().split(',');
+    if (parts.length === 2 && parts[0].trim() !== '' && parts[1].trim() !== '') {
+      const pinLat = Number(parts[0].trim());
+      const pinLon = Number(parts[1].trim());
+      if (
+        Number.isFinite(pinLat) &&
+        Number.isFinite(pinLon) &&
+        pinLat >= -90 &&
+        pinLat <= 90 &&
+        pinLon >= -180 &&
+        pinLon <= 180
+      ) {
+        result.pin = {
+          lat: Number(pinLat.toFixed(5)),
+          lon: Number(pinLon.toFixed(5)),
+        };
+        hasAny = true;
+      } else {
+        diagnostics.push({ kind: 'invalid_map_param', param: 'pin', rawValue: rawPin });
+      }
+    } else {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'pin', rawValue: rawPin });
+    }
+  }
+
+  const rawSpyglass = params.get('spyglass');
+  if (rawSpyglass !== null && rawSpyglass.trim() !== '') {
+    if (/^\d{1,4}$/.test(rawSpyglass.trim())) {
+      const parsedRadius = Number(rawSpyglass.trim());
+      if (Number.isFinite(parsedRadius) && parsedRadius > 0) {
+        const clamped = Math.max(60, Math.min(280, Math.round(parsedRadius)));
+        if (clamped !== 120) {
+          result.spyglass = clamped;
+          hasAny = true;
+        }
+      } else {
+        diagnostics.push({ kind: 'invalid_map_param', param: 'spyglass', rawValue: rawSpyglass });
+      }
+    } else {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'spyglass', rawValue: rawSpyglass });
+    }
+  }
+
   return { mapParams: hasAny ? result : undefined, diagnostics };
 }
 
@@ -641,6 +689,7 @@ export function parseHashStateWithDiagnostics(
   const rawCmode = params.get('cmode');
   const rawCb = params.get('cb');
   const rawCa = params.get('ca');
+  const rawCpos = params.get('cpos');
   const rawGview = params.get('gview');
   const rawCol = params.get('col');
   const rawSort = params.get('sort');
@@ -725,7 +774,7 @@ export function parseHashStateWithDiagnostics(
 
   if (rawCompare && rawCompare.trim().length > 0) {
     const trimmedCompare = rawCompare.trim();
-    if (!validCompareIds || validCompareIds.has(trimmedCompare)) {
+    if (trimmedCompare === 'custom' || !validCompareIds || validCompareIds.has(trimmedCompare)) {
       state.compare = trimmedCompare;
     } else {
       diagnostics.push({ kind: 'invalid_compare', param: 'compare', rawValue: trimmedCompare });
@@ -742,34 +791,68 @@ export function parseHashStateWithDiagnostics(
       diagnostics.push({ kind: 'invalid_compare_param', param: 'cmode', rawValue: rawCmode });
     }
   }
-  if (rawCb !== null && rawCb.trim() !== '') {
-    const trimmedCb = rawCb.trim();
-    if (/^\d+$/.test(trimmedCb)) {
-      const parsedCb = Number(trimmedCb);
-      if (Number.isSafeInteger(parsedCb)) {
-        if (state.compare && parsedCb > 0) {
-          state.cb = parsedCb;
+  if (state.compare === 'custom') {
+    if (rawCb !== null && rawCb.trim() !== '') {
+      const trimmedCb = rawCb.trim();
+      if (!validFiles || validFiles.has(trimmedCb)) {
+        state.cb = trimmedCb;
+      } else {
+        diagnostics.push({ kind: 'invalid_compare_param', param: 'cb', rawValue: rawCb });
+      }
+    }
+    if (rawCa !== null && rawCa.trim() !== '') {
+      const trimmedCa = rawCa.trim();
+      if (!validFiles || validFiles.has(trimmedCa)) {
+        state.ca = trimmedCa;
+      } else {
+        diagnostics.push({ kind: 'invalid_compare_param', param: 'ca', rawValue: rawCa });
+      }
+    }
+  } else {
+    if (rawCb !== null && rawCb.trim() !== '') {
+      const trimmedCb = rawCb.trim();
+      if (/^\d+$/.test(trimmedCb)) {
+        const parsedCb = Number(trimmedCb);
+        if (Number.isSafeInteger(parsedCb)) {
+          if (state.compare && parsedCb > 0) {
+            state.cb = parsedCb;
+          }
+        } else {
+          diagnostics.push({ kind: 'invalid_compare_param', param: 'cb', rawValue: rawCb });
         }
       } else {
         diagnostics.push({ kind: 'invalid_compare_param', param: 'cb', rawValue: rawCb });
       }
-    } else {
-      diagnostics.push({ kind: 'invalid_compare_param', param: 'cb', rawValue: rawCb });
     }
-  }
-  if (rawCa !== null && rawCa.trim() !== '') {
-    const trimmedCa = rawCa.trim();
-    if (/^\d+$/.test(trimmedCa)) {
-      const parsedCa = Number(trimmedCa);
-      if (Number.isSafeInteger(parsedCa)) {
-        if (state.compare && parsedCa > 0) {
-          state.ca = parsedCa;
+    if (rawCa !== null && rawCa.trim() !== '') {
+      const trimmedCa = rawCa.trim();
+      if (/^\d+$/.test(trimmedCa)) {
+        const parsedCa = Number(trimmedCa);
+        if (Number.isSafeInteger(parsedCa)) {
+          if (state.compare && parsedCa > 0) {
+            state.ca = parsedCa;
+          }
+        } else {
+          diagnostics.push({ kind: 'invalid_compare_param', param: 'ca', rawValue: rawCa });
         }
       } else {
         diagnostics.push({ kind: 'invalid_compare_param', param: 'ca', rawValue: rawCa });
       }
+    }
+  }
+  if (rawCpos !== null && rawCpos.trim() !== '') {
+    const trimmedCpos = rawCpos.trim();
+    if (/^\d{1,3}$/.test(trimmedCpos)) {
+      const parsedCpos = Number(trimmedCpos);
+      if (parsedCpos >= 0 && parsedCpos <= 100) {
+        if (state.compare && parsedCpos !== 50) {
+          state.cpos = parsedCpos;
+        }
+      } else {
+        diagnostics.push({ kind: 'invalid_compare_param', param: 'cpos', rawValue: rawCpos });
+      }
     } else {
-      diagnostics.push({ kind: 'invalid_compare_param', param: 'ca', rawValue: rawCa });
+      diagnostics.push({ kind: 'invalid_compare_param', param: 'cpos', rawValue: rawCpos });
     }
   }
   if (
@@ -943,12 +1026,23 @@ export function buildHashState(state: ArchiveUrlState): string {
       ? state.cmode
       : null;
   const cb =
-    compare && typeof state.cb === 'number' && Number.isInteger(state.cb) && state.cb > 0
-      ? String(state.cb)
-      : null;
+    compare === 'custom' && typeof state.cb === 'string' && state.cb.trim().length > 0
+      ? state.cb.trim()
+      : compare && typeof state.cb === 'number' && Number.isInteger(state.cb) && state.cb > 0
+        ? String(state.cb)
+        : null;
   const ca =
-    compare && typeof state.ca === 'number' && Number.isInteger(state.ca) && state.ca > 0
-      ? String(state.ca)
+    compare === 'custom' && typeof state.ca === 'string' && state.ca.trim().length > 0
+      ? state.ca.trim()
+      : compare && typeof state.ca === 'number' && Number.isInteger(state.ca) && state.ca > 0
+        ? String(state.ca)
+        : null;
+  const cpos =
+    compare && typeof state.cpos === 'number' && Number.isFinite(state.cpos)
+      ? (() => {
+          const clamped = Math.max(0, Math.min(100, Math.round(state.cpos)));
+          return clamped !== 50 ? String(clamped) : null;
+        })()
       : null;
   const gview = state.tab === 'gallery' && !compare && state.gview === 'map' ? 'map' : null;
   const col = state.col?.trim() ? state.col.trim() : null;
@@ -1053,6 +1147,20 @@ export function buildHashState(state: ArchiveUrlState): string {
       Number.isFinite(mapParams.zoom) &&
       Math.round(mapParams.zoom) !== CORRIDOR_CENTER.zoom
   );
+  const hasCustomPin = Boolean(
+    mapParams?.pin &&
+      Number.isFinite(mapParams.pin.lat) &&
+      Number.isFinite(mapParams.pin.lon) &&
+      mapParams.pin.lat >= -90 &&
+      mapParams.pin.lat <= 90 &&
+      mapParams.pin.lon >= -180 &&
+      mapParams.pin.lon <= 180
+  );
+  const clampedSpyglass =
+    mapParams?.spyglass !== undefined && Number.isFinite(mapParams.spyglass)
+      ? Math.max(60, Math.min(280, Math.round(mapParams.spyglass)))
+      : null;
+  const hasCustomSpyglass = clampedSpyglass !== null && clampedSpyglass !== 120;
   const hasMapOverrides = Boolean(
     mapParams &&
       ((mapParams.base && mapParams.base !== 'osm') ||
@@ -1073,7 +1181,9 @@ export function buildHashState(state: ArchiveUrlState): string {
         mapParams.trail ||
         mapParams.tour ||
         hasCustomCoords ||
-        hasCustomZoom)
+        hasCustomZoom ||
+        hasCustomPin ||
+        hasCustomSpyglass)
   );
 
   const effectiveTab: TabId = state.tab === 'house' ? 'overview' : state.tab;
@@ -1090,6 +1200,7 @@ export function buildHashState(state: ArchiveUrlState): string {
     cmode ||
     cb ||
     ca ||
+    cpos ||
     gview ||
     col ||
     sort ||
@@ -1123,6 +1234,9 @@ export function buildHashState(state: ArchiveUrlState): string {
   }
   if (ca) {
     params.set('ca', ca);
+  }
+  if (cpos) {
+    params.set('cpos', cpos);
   }
   if (gview) {
     params.set('gview', gview);
@@ -1252,6 +1366,12 @@ export function buildHashState(state: ArchiveUrlState): string {
       if (clampedZoom !== CORRIDOR_CENTER.zoom) {
         params.set('zoom', String(clampedZoom));
       }
+    }
+    if (hasCustomPin && mapParams.pin) {
+      params.set('pin', `${mapParams.pin.lat.toFixed(5)},${mapParams.pin.lon.toFixed(5)}`);
+    }
+    if (hasCustomSpyglass && clampedSpyglass !== null) {
+      params.set('spyglass', String(clampedSpyglass));
     }
   }
   if (state.img) {
