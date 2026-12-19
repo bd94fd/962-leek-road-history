@@ -366,11 +366,24 @@ describe('Secondary seed harvester, OCR draft schema alignment & secondaryLeads.
       expect(localities.has(loc)).toBe(true);
     }
 
-    // 100% quarantine compliance (no promoted leads in secondaryLeads.json)
+    // Quarantine & promotion compliance: all leads keep evidenceConfidence='unconfirmed';
+    // promoted leads must reference a valid snake_case record in archivalRecords.json,
+    // while non-promoted leads must have promotedRecordId === null.
+    const archivalData = JSON.parse(
+      fs.readFileSync(path.join(REPO_ROOT, 'src', 'data', 'archivalRecords.json'), 'utf8')
+    );
+    const archivalRecordIds = new Set(archivalData.transcriptions.map((t: { id: string }) => t.id));
     for (const lead of leadsData.leads) {
       expect(lead.evidenceConfidence).toBe('unconfirmed');
-      expect(['unverified', 'in_review', 'rejected']).toContain(lead.verificationStatus);
-      expect(lead.promotedRecordId ?? null).toBeNull();
+      expect(['unverified', 'in_review', 'rejected', 'promoted']).toContain(
+        lead.verificationStatus
+      );
+      if (lead.verificationStatus === 'promoted') {
+        expect(typeof lead.promotedRecordId).toBe('string');
+        expect(archivalRecordIds.has(lead.promotedRecordId)).toBe(true);
+      } else {
+        expect(lead.promotedRecordId ?? null).toBeNull();
+      }
     }
 
     // check-links scans scripts/research/secondary-seeds.json

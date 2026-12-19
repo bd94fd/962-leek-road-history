@@ -11,14 +11,14 @@ import { TIMELINE } from '../data/timelineData';
 
 describe('Wave 49 — Cohesive Integration of All 8 Historical Lead Bundles', () => {
   it('synchronizes canonical counts across gallery, sources, landmarks, statutory heritage, and timeline', () => {
-    expect(GALLERY_ITEMS).toHaveLength(868);
-    expect(GALLERY_COUNT).toBe(868);
+    expect(GALLERY_ITEMS).toHaveLength(1271);
+    expect(GALLERY_COUNT).toBe(1271);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(1275);
-    expect(MAP_LANDMARKS).toHaveLength(113);
-    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(29);
+    expect(MAP_LANDMARKS).toHaveLength(114);
+    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(30);
     expect(TIMELINE).toHaveLength(101);
-    expect(archivalRecords.excludedHomonyms).toHaveLength(46);
+    expect(archivalRecords.excludedHomonyms).toHaveLength(49);
   });
 
   it('integrates Sync #16 Keele Sneyd leads and Hob Hill / OS Sheet 72 provenance guardrails', () => {

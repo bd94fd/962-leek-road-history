@@ -552,7 +552,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     });
     await user.click(
       within(refSection).getByRole('button', {
-        name: /Geological Boreholes & Listed Heritage Records \(98\)/i,
+        name: /Geological Boreholes & Listed Heritage Records \(99\)/i,
       })
     );
     const heritageCards = refSection.querySelectorAll(

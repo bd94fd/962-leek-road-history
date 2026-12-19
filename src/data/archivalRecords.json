@@ -286,6 +286,24 @@
       "location": "Penshurst, Kent & Ham Common, Richmond, Surrey",
       "postcode": "TN11 / TW10",
       "reason": "Pre-1940 Kent and post-December 1947 Surrey Cassel Hospital premises files; kept strictly separate from the 1940–1947 wartime tenure at Ash Hall, Bucknall."
+    },
+    {
+      "name": "London Gazette Issue 54007 p. 5616 (13 April 1995) — Moated Site & Limekilns",
+      "location": "Norton Green, Stoke-on-Trent",
+      "postcode": "ST6 8PE",
+      "reason": "Visual PDF inspection confirmed this statutory notice designates a moated site and limekilns in Norton Green (ST6 8PE), not Hulton Abbey (NHLE 1021284) or Lawn Farm (NHLE 1011060)."
+    },
+    {
+      "name": "Rushton Grange (Yorkshire & Northamptonshire)",
+      "location": "Yorkshire / Northamptonshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county homonyms excluded from Staffordshire Rushton Grange (Burslem / Abbey Hulton) archival corpus."
+    },
+    {
+      "name": "Stanley Pool (Congo) & Stanley Reservoir (Mettur Dam, India)",
+      "location": "DR Congo / Tamil Nadu, India",
+      "postcode": "N/A",
+      "reason": "International homonyms excluded from Stanley Reservoir (Stanley Pool, Staffordshire Moorlands) Caldon Canal feeder records."
     }
   ],
   "archives": [
@@ -5042,6 +5060,178 @@
       ],
       "transcriptionText": "Open Government Licence v3.0 1-metre bare-earth LiDAR DTM hillshade WMS layer revealing the River Trent floodplain, Biddulph Valley Railway embankment, and Caldon Canal cutting across SJ 88–92 / 46–50.",
       "notes": "Live WMS 1.3.0 terrain-relief overlay integrated in HistoricMapTab alongside BGS 1:50,000 geology layers."
+    },
+    {
+      "id": "w63_caldon_johnson_bros_designs",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "BT 51/76/229050 (1894); BT 51/107/371877 (1901); London Gazette 43535 Supp p. 67 (1964) & 43953 Supp p. 4720 (1966)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "TNA BT 51/76/229050, BT 51/107/371877; London Gazette Issues 43535 (1964) & 43953 (1966).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C22061343",
+      "sourceIds": [
+        "tna_bt51_107_371877",
+        "tna_bt51_76_229050",
+        "gazette_1964_43535_p67_johnson_bros",
+        "gazette_1966_43953_p4720_johnson_bros"
+      ],
+      "transcriptionText": "Registered Design 229050 (14 March 1894) and Registered Design 371877 (22 March 1901) document Johnson Brothers (Hanley) Limited, Potters, at Trent Sanitary Works, Hanley, later holding Royal Warrant listings in the London Gazette (1964, 1966)."
+    },
+    {
+      "id": "w63_caldon_canal_act_bridges_stanley",
+      "recordType": "archive_slot",
+      "repositoryCode": "HANSARD",
+      "archiveReference": "YHL/PO/PU/1/1797/37G3n69 (1797); SRO D3191/1/6 & 4974/B/4/41 (1888); NWA 2022/1 (1956–1972); SI 1994/551, 1996/74, 1997/2621; Hansard 2007/2009/2010; London Gazette L-59690-1294977",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Parliamentary Archives 1797 Act; Staffs CRO; National Waterways Archive; UK Legislation SIs; Hansard 2007–2010; London Gazette 2011.",
+      "sourceUrl": "https://www.legislation.gov.uk/uksi/1994/551/made",
+      "sourceIds": [
+        "pa_yhl_1797_37g3n69",
+        "sro_d3191_1_6_caldon_plan6",
+        "sro_4974_b_4_41_river_dane",
+        "nwa_2022_1_btc_bw_repairs",
+        "uksi_1994_551_downfields_bridge",
+        "uksi_1996_74_lichfield_street_bridge",
+        "uksi_1997_2621_birches_head_footbridge",
+        "hansard_2007_03_27_stanley_reservoir",
+        "hansard_2009_11_30_caldon_leek_breach",
+        "hansard_2010_07_07_caldon_canal_hunt",
+        "gazette_2011_caldon_conservation_area",
+        "commons_2015_stanley_pool_tunnel_1840_4383673",
+        "commons_2020_stanley_dam_overflow_6414498",
+        "commons_2020_stanley_pool_6414494"
+      ],
+      "transcriptionText": "Primary statutory, engineering, and parliamentary dossier for the Caldon Canal and Stanley Reservoir feeder system: 1797 Act (37 Geo III c. 36), early 19th-century Plan No. 6, 1888 River Dane water supply record, 1956–1972 BTC/BW repairs notebook, Statutory Instruments authorising Downfields Bridge (1994), Lichfield Street Bridge (1996), and Birches Head Footbridge (1997), Hansard debates on Stanley Reservoir (2007), the Leek arm breach (2009), and Caldon Canal maintenance (2010), plus the 2011 Caldon Canal Conservation Area notice."
+    },
+    {
+      "id": "w63_hulton_abbey_rushton_grange_primary",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "SRO D(W)1721/1/1/141-142d (c.1250–1300); TNA REQ 2/6/139 (1492–1519); SC 2/202/63 (1538–1550); MH 13/40/86 (1850); OS 26/9577 (1851); SRO D3272/5/5/15 (1860); RG 10/2854 (1871)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "TNA Kew & Staffordshire Record Office medieval deeds, manorial court rolls, OS Boundary Remark Book, and 1871 census for Hulton Abbey & Rushton Grange.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C4934220",
+      "sourceIds": [
+        "sro_dw1721_1_1_141_142d",
+        "tna_req2_6_139",
+        "tna_sc2_202_63",
+        "tna_mh13_40_86",
+        "tna_os26_9577",
+        "sro_d3272_5_5_15_grange_estate",
+        "tna_rg10_2854"
+      ],
+      "transcriptionText": "Verified Staffordshire primary provenance for Hulton Abbey (Scheduled Monument NHLE 1021284, distinct from Lawn Farm moated site NHLE 1011060) and Rushton Grange (Burslem / Abbey Hulton): c.1250–1300 Audley deeds, 1492–1519 Court of Requests suit, 1538–1550 manorial court rolls, 1850 Edward Walley Board of Health letter, 1851 OS Boundary Remark Book for Burslem, 1860 Grange Estate record, and 1871 Census Burslem 3E."
+    },
+    {
+      "id": "w63_bucknall_inns_trades_gazette_sro",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette 19026 (1833) to 47795 (1979); SRO Q/SR/73 (1599–1600), D3272/5/20/2/47 (1863), D5272/1/3/5–12 (1882–1958); MS 917/1631 (1878)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "London Gazette (11 verified notices, 1833–1979), Staffordshire Record Office (7 records, 1599–1958), and Birmingham Archives MS 917/1631 (1878).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/22776/page/4788",
+      "sourceIds": [
+        "gazette_1833_19026_p444_charles_sherratt",
+        "gazette_1843_20275_p3510_joseph_beech",
+        "gazette_1847_20804_p4588_james_holdcroft",
+        "gazette_1863_22776_p4788_charles_billington",
+        "gazette_1870_23599_p1827_bucknall_foundry",
+        "gazette_1871_23805_p5591_benjamin_allen",
+        "gazette_1880_24837_p2703_thomas_austin",
+        "gazette_1881_24975_p2656_jacob_heath",
+        "gazette_1972_45827_p13460_bucknall_new_rd_tro",
+        "gazette_1975_46634_p9111_bucknall_streets_tro",
+        "gazette_1979_47795_p3582_bucknall_new_rd_tro",
+        "sro_d3272_5_20_2_47_bucknall_1863",
+        "sro_d5272_1_3_5_licensing_1882_1885",
+        "sro_d5272_1_3_6_licensing_1885_1889",
+        "sro_d5272_1_3_7_licensing_1896_1901",
+        "sro_d5272_1_3_9_licensing_1903_1907",
+        "sro_d5272_1_3_12_licensing_1939_1958",
+        "sro_q_sr_73_pirehill_victuallers_1599",
+        "birm_ms917_1631_96_bucknall_new_rd",
+        "commons_2017_red_lion_bucknall_5441386",
+        "commons_2017_ruxley_road_bucknall_attictapestry"
+      ],
+      "transcriptionText": "Verified primary record bundle for Bucknall village inns, early trades, and Bucknall New Road (Ivy House corridor): 1599–1600 Pirehill victuallers recognizances, 1833–1881 London Gazette notices naming Charles Sherratt (Metal-House), Joseph Beech, James Holdcroft (bootmaker and licensed ale retailer, 1835–1847), Charles Billington (Railway Inn, Bucknall, 1863), Bucknall Foundry Co. (1870), Benjamin Allen (blacksmith and beerseller, 1871), Thomas Austin (blacksmith and wheelwright, Bucknall New Road, 1880), and Jacob Heath (1881), 1863 Hanley-to-Cheadle road messuages mortgage, 1878 deed for 96 Bucknall New Road, 1882–1958 Pirehill North Registers of Licences, and 1972–1979 Traffic Regulation Orders."
+    },
+    {
+      "id": "w63_milton_st_philip_james_primary",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "HO 129/372/3 (1851); SRO D3383, D6210, D6874 (1865–2005); London Gazette 32280 p. 2657 (1921); LPL ICBS 13383 ff.44–56 (1963)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "TNA 1851 Religious Census HO 129/372/3; Staffs CRO parish records (1865–2005); London Gazette 32280 p. 2657 (1921); Lambeth Palace Library ICBS 13383 (1963).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C17370055",
+      "sourceIds": [
+        "tna_ho129_372_3_milton_1851",
+        "sro_milton_parish_d3383_d6210_d6874",
+        "gazette_1921_32280_p2657_milton_patronage",
+        "lpl_icbs_13383_milton_plans_1963"
+      ],
+      "transcriptionText": "Primary parish dossier for SS Philip and James, Milton, Staffordshire: 1851 Religious Census (HO 129/372/3, signed by Curate John Anderson) confirms erection/licensing in 1848 with attendance of 20 morning and 31 afternoon on 30 March 1851; Staffordshire CRO parish deposits (D3383, D6210, D6874) span 1865–2005; Order in Council (London Gazette 32280 p. 2657, 5 April 1921) records transfer of advowson patronage from Charles Leigh, Baron Norton; Lambeth Palace Library ICBS 13383 ff.44–56 holds 1963 architectural drawings signed by Forshaw, Greaves & Partners."
+    },
+    {
+      "id": "w63_norton_st_bartholomew_primary",
+      "recordType": "archive_slot",
+      "repositoryCode": "HE",
+      "archiveReference": "NHLE 1195835 (listed 1951); TNA HO 129/372/2 (1851), IR 29/32/162 & IR 30/32/162 (1843); SRO D3525–D6710 (1576–1993); London Gazette 24377 p. 5776 (1876)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Historic England NHLE 1195835; TNA 1843 Tithe & 1851 Religious Census; Staffs CRO N14498932 (1576–1993); London Gazette 24377 (1876).",
+      "sourceUrl": "https://www.planning.data.gov.uk/entity.json?dataset=listed-building&reference=1195835",
+      "sourceIds": [
+        "nhle_1195835_st_bartholomew_norton",
+        "tna_ho129_372_2_norton_1851",
+        "tna_ir29_32_162_norton_tithe_1843",
+        "tna_ir30_32_162_norton_tithe_map_1843",
+        "sro_norton_parish_d3525_d6710",
+        "gazette_1876_24377_p5776_norton_school_board",
+        "commons_2022_st_bartholomew_norton_7375703",
+        "commons_2006_st_bartholomew_norton_488691"
+      ],
+      "transcriptionText": "Primary parish and heritage dossier for Norton-in-the-Moors (SJ 893 514): Grade II listed Church of St Bartholomew (NHLE 1195835, listed 2 October 1951 at 53.060487, -2.159572), 1843 Tithe Apportionment and Map (IR 29/32/162, IR 30/32/162), 1851 Religious Census return (HO 129/372/2: erected before 1800, 96 morning / 131 afternoon attendance on 30 March 1851), Staffordshire CRO parish registers starting 1576 (D3525/D5080/D5355/D6126/D6710 — note 1576 archival start date vs GENUKI secondary mention of 1574), and 1876 School Board bye-laws (London Gazette 24377 p. 5776)."
+    },
+    {
+      "id": "w63_sneyd_green_parish_school_primary",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA C 54/10240/6 (1824–1825), C 54/16184/3 (1864), ED 21/16159 (1899–1914); SRO D6686 (1845–2000); LPL ECE/11/7/85/28 (1952)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "TNA Chancery Close Rolls & Education files; Staffs CRO D6686; Lambeth Palace Library ECE/11/7/85/28.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5088660",
+      "sourceIds": [
+        "tna_c54_10240_6_sneyd_green_methodists",
+        "tna_c54_16184_3_sneyd_green_primitive_methodist",
+        "tna_ed21_16159_sneyd_green_school",
+        "sro_sneyd_green_parish_d6686",
+        "lpl_ece_11_7_85_28_sneyd_green",
+        "commons_2010_leek_new_road_sneyd_green_2034183",
+        "commons_2013_hanley_road_sneyd_green_3579411",
+        "commons_2013_sneyd_arms_sneyd_green_3579375"
+      ],
+      "transcriptionText": "Primary civic and religious records for Sneyd Green: 1824–1825 Methodist trust deed (C 54/10240/6), 1864 Primitive Methodist Chapel and School deed (C 54/16184/3), 1845–2000 parish records (SRO D6686), 1899–1914 Sneyd Green Council School file (ED 21/16159), and 1952 St Andrew ecclesiastical boundary map (LPL ECE/11/7/85/28)."
+    },
+    {
+      "id": "w63_bfi_pre1960_potteries_films",
+      "recordType": "archive_slot",
+      "repositoryCode": "ACADEMIC",
+      "archiveReference": "BFI Player (c.1901–1947 Potteries moving-image records)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "British Film Institute (BFI Player) pre-1960 Potteries moving-image archive.",
+      "sourceUrl": "https://player.bfi.org.uk/free/film/watch-stoke-on-trent-city-status-ceremony-1925-online",
+      "sourceIds": [
+        "bfi_1925_stoke_on_trent_city_status_ceremony",
+        "bfi_1901_congregation_at_hanley_old_church"
+      ],
+      "transcriptionText": "Documentary BFI Player moving-image citations for Congregation at Hanley Old Church (c.1901) and Stoke-on-Trent City Status Ceremony (1925), retained as documentary source-only records because BFI Player serves only a fallback icon without a film still."
     }
   ],
   "followUpTasks": [
