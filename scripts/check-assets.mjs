@@ -88,6 +88,135 @@ const UK_ARCHIVAL_DATE_REGEX =
   /^(?:(?:[1-9]|[12][0-9]|3[01]) (?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[5-9][0-9]{2}|20[0-9]{2})|(?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[5-9][0-9]{2}|20[0-9]{2})|(?:1[5-9][0-9]{2}|20[0-9]{2})(?:–(?:1[5-9][0-9]{2}|20[0-9]{2}))?|c\.(?:1[5-9][0-9]{2}|20[0-9]{2})s?)$/;
 const MIN_ALT_LENGTH = 40;
 
+const STANDARD_CATALOG_PARITY_FIELDS = [
+  { catalogField: 'date' },
+  { catalogField: 'creator' },
+  { catalogField: 'license' },
+  { catalogField: 'archiveRef' },
+  { catalogField: 'sourceUrl' },
+];
+
+/**
+ * Validates a provider source catalog JSON file against `imageManifest.json`,
+ * checking file presence, JSON array shape, duplicate filenames, UK archival
+ * dates, field parity, trimmed `sourceId` parity, and reverse manifest coverage.
+ *
+ * @param {{
+ *   catalogPath: string,
+ *   catalogRelPath: string,
+ *   duplicateFileLabel: string,
+ *   dateField: string,
+ *   manifestPrefix: string,
+ *   providerLabel: string,
+ *   manifestFiles: Set<string>,
+ *   manifestByFile: Map<string, Record<string, unknown>>,
+ *   parityFields: Array<{ catalogField: string, manifestField?: string, requireString?: boolean }>,
+ *   addError: (msg: string) => void,
+ *   beforeManifestCheck?: (args: { entry: Record<string, unknown>, idx: number, ctx: string, file: string, addError: (msg: string) => void }) => void,
+ *   afterDateCheck?: (args: { entry: Record<string, unknown>, idx: number, ctx: string, file: string, addError: (msg: string) => void }) => void,
+ * }} options
+ * @returns {number}
+ */
+export function validateSourceCatalog({
+  catalogPath,
+  catalogRelPath,
+  duplicateFileLabel,
+  dateField,
+  manifestPrefix,
+  providerLabel,
+  manifestFiles,
+  manifestByFile,
+  parityFields,
+  addError,
+  beforeManifestCheck,
+  afterDateCheck,
+}) {
+  if (!fs.existsSync(catalogPath)) {
+    addError(`Missing catalog file: ${catalogRelPath}`);
+    return 0;
+  }
+
+  try {
+    const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    if (!Array.isArray(catalog)) {
+      addError(`${catalogRelPath} must be a JSON array`);
+      return 0;
+    }
+
+    const catalogFiles = new Set();
+    catalog.forEach((entry, idx) => {
+      const ctx = `${catalogRelPath}[${idx}]`;
+      const file = typeof entry?.file === 'string' ? entry.file.trim() : '';
+      if (!file) {
+        addError(`${ctx}: missing or empty "file"`);
+        return;
+      }
+      if (catalogFiles.has(file)) {
+        addError(`${ctx}: ${duplicateFileLabel} "${file}"`);
+      }
+      catalogFiles.add(file);
+
+      beforeManifestCheck?.({ entry, idx, ctx, file, addError });
+
+      if (!manifestFiles.has(file)) {
+        addError(`${ctx}: catalog file "${file}" is missing from src/data/imageManifest.json`);
+      }
+
+      const dateValue = entry[dateField];
+      if (typeof dateValue !== 'string' || !UK_ARCHIVAL_DATE_REGEX.test(dateValue.trim())) {
+        addError(`${ctx} (${file}): ${dateField} "${dateValue}" must match UkArchivalDate format`);
+      }
+
+      afterDateCheck?.({ entry, idx, ctx, file, addError });
+
+      const manifestEntry = manifestByFile.get(file);
+      if (manifestEntry) {
+        for (const {
+          catalogField,
+          manifestField = catalogField,
+          requireString = false,
+        } of parityFields) {
+          if (requireString && typeof entry[catalogField] !== 'string') {
+            continue;
+          }
+          if (entry[catalogField] !== manifestEntry[manifestField]) {
+            addError(
+              `${ctx} (${file}): ${catalogField} "${entry[catalogField]}" does not match imageManifest.json ${manifestField} "${manifestEntry[manifestField]}"`
+            );
+          }
+        }
+
+        const catalogSourceId =
+          typeof entry.sourceId === 'string' && entry.sourceId.trim()
+            ? entry.sourceId.trim()
+            : undefined;
+        const manifestSourceId =
+          typeof manifestEntry.sourceId === 'string' && manifestEntry.sourceId.trim()
+            ? manifestEntry.sourceId.trim()
+            : undefined;
+        if (catalogSourceId !== manifestSourceId) {
+          addError(
+            `${ctx} (${file}): sourceId "${catalogSourceId ?? 'undefined'}" does not match imageManifest.json sourceId "${manifestSourceId ?? 'undefined'}"`
+          );
+        }
+      }
+    });
+
+    for (const file of manifestFiles) {
+      if (file.startsWith(manifestPrefix) && !catalogFiles.has(file)) {
+        addError(
+          `${catalogRelPath}: missing catalog entry for ${providerLabel} manifest file "${file}"`
+        );
+      }
+    }
+
+    return catalog.length;
+  } catch (err) {
+    addError(`Failed to read/parse ${catalogRelPath}: ${err.message}`);
+    return 0;
+  }
+}
+
 /**
  * Scans `public/images/` for valid files and detects duplicate binaries using
  * `stat.size` bucketing so only size-collision buckets are read and SHA-256 hashed.
@@ -327,317 +456,118 @@ async function runCheckAssets() {
     }
   });
 
-  let commonsCatalogCount = 0;
-  let pastTrackCatalogCount = 0;
-  let crtCatalogCount = 0;
+  const manifestByFile = new Map(manifestEntries.map((e) => [e.file, e]));
 
   // 2a. Validate src/data/commonsSources.json parity with commons_* manifest files
-  if (!fs.existsSync(COMMONS_SOURCES_PATH)) {
-    addError('Missing catalog file: src/data/commonsSources.json');
-  } else {
-    try {
-      const commonsCatalog = JSON.parse(fs.readFileSync(COMMONS_SOURCES_PATH, 'utf8'));
-      if (!Array.isArray(commonsCatalog)) {
-        addError('src/data/commonsSources.json must be a JSON array');
-      } else {
-        commonsCatalogCount = commonsCatalog.length;
-        const manifestByFileForCommons = new Map(manifestEntries.map((e) => [e.file, e]));
-        const catalogFiles = new Set();
-        commonsCatalog.forEach((entry, idx) => {
-          const ctx = `src/data/commonsSources.json[${idx}]`;
-          const file = typeof entry?.file === 'string' ? entry.file.trim() : '';
-          if (!file) {
-            addError(`${ctx}: missing or empty "file"`);
-            return;
-          }
-          if (catalogFiles.has(file)) {
-            addError(`${ctx}: duplicate catalog entry "${file}"`);
-          }
-          catalogFiles.add(file);
-          if (!manifestFiles.has(file)) {
-            addError(`${ctx}: catalog file "${file}" is missing from src/data/imageManifest.json`);
-          }
-          if (
-            typeof entry.dateFallback !== 'string' ||
-            !UK_ARCHIVAL_DATE_REGEX.test(entry.dateFallback.trim())
-          ) {
-            addError(
-              `${ctx} (${file}): dateFallback "${entry.dateFallback}" must match UkArchivalDate format`
-            );
-          }
-          const expectedLicUrl =
-            typeof entry.licenseFallback === 'string'
-              ? CANONICAL_LICENSE_URLS.get(entry.licenseFallback.trim())
-              : undefined;
-          if (entry.licenseFallback === 'Public domain' && entry.licenseUrlFallback) {
-            addError(
-              `${ctx} (${file}): licenseFallback "Public domain" must omit licenseUrlFallback (got "${entry.licenseUrlFallback}")`
-            );
-          }
-          if (expectedLicUrl && entry.licenseUrlFallback !== expectedLicUrl) {
-            addError(
-              `${ctx} (${file}): licenseFallback "${entry.licenseFallback}" must use canonical licenseUrlFallback "${expectedLicUrl}" (got "${entry.licenseUrlFallback ?? 'undefined'}")`
-            );
-          }
-          if (
-            typeof entry.creatorFallback === 'string' &&
-            isRawCatalogCreatorString(entry.creatorFallback)
-          ) {
-            addError(
-              `${ctx} (${file}): raw library catalog string in creatorFallback "${entry.creatorFallback}"`
-            );
-          }
-          const manifestEntry = manifestByFileForCommons.get(file);
-          if (manifestEntry) {
-            if (entry.dateFallback !== manifestEntry.date) {
-              addError(
-                `${ctx} (${file}): dateFallback "${entry.dateFallback}" does not match imageManifest.json date "${manifestEntry.date}"`
-              );
-            }
-            if (
-              typeof entry.creatorFallback === 'string' &&
-              entry.creatorFallback !== manifestEntry.creator
-            ) {
-              addError(
-                `${ctx} (${file}): creatorFallback "${entry.creatorFallback}" does not match imageManifest.json creator "${manifestEntry.creator}"`
-              );
-            }
-            if (entry.licenseFallback !== manifestEntry.license) {
-              addError(
-                `${ctx} (${file}): licenseFallback "${entry.licenseFallback}" does not match imageManifest.json license "${manifestEntry.license}"`
-              );
-            }
-            const catalogSourceId =
-              typeof entry.sourceId === 'string' && entry.sourceId.trim()
-                ? entry.sourceId.trim()
-                : undefined;
-            const manifestSourceId =
-              typeof manifestEntry.sourceId === 'string' && manifestEntry.sourceId.trim()
-                ? manifestEntry.sourceId.trim()
-                : undefined;
-            if (catalogSourceId !== manifestSourceId) {
-              addError(
-                `${ctx} (${file}): sourceId "${catalogSourceId ?? 'undefined'}" does not match imageManifest.json sourceId "${manifestSourceId ?? 'undefined'}"`
-              );
-            }
-          }
-        });
-
-        for (const file of manifestFiles) {
-          if (file.startsWith('commons_') && !catalogFiles.has(file)) {
-            addError(
-              `src/data/commonsSources.json: missing catalog entry for commons manifest file "${file}"`
-            );
-          }
-        }
+  const commonsCatalogCount = validateSourceCatalog({
+    catalogPath: COMMONS_SOURCES_PATH,
+    catalogRelPath: 'src/data/commonsSources.json',
+    duplicateFileLabel: 'duplicate catalog entry',
+    dateField: 'dateFallback',
+    manifestPrefix: 'commons_',
+    providerLabel: 'commons',
+    manifestFiles,
+    manifestByFile,
+    parityFields: [
+      { catalogField: 'dateFallback', manifestField: 'date' },
+      { catalogField: 'creatorFallback', manifestField: 'creator', requireString: true },
+      { catalogField: 'licenseFallback', manifestField: 'license' },
+    ],
+    addError,
+    afterDateCheck: ({ entry, ctx, file }) => {
+      const expectedLicUrl =
+        typeof entry.licenseFallback === 'string'
+          ? CANONICAL_LICENSE_URLS.get(entry.licenseFallback.trim())
+          : undefined;
+      if (entry.licenseFallback === 'Public domain' && entry.licenseUrlFallback) {
+        addError(
+          `${ctx} (${file}): licenseFallback "Public domain" must omit licenseUrlFallback (got "${entry.licenseUrlFallback}")`
+        );
       }
-    } catch (err) {
-      addError(`Failed to read/parse src/data/commonsSources.json: ${err.message}`);
-    }
-  }
+      if (expectedLicUrl && entry.licenseUrlFallback !== expectedLicUrl) {
+        addError(
+          `${ctx} (${file}): licenseFallback "${entry.licenseFallback}" must use canonical licenseUrlFallback "${expectedLicUrl}" (got "${entry.licenseUrlFallback ?? 'undefined'}")`
+        );
+      }
+      if (
+        typeof entry.creatorFallback === 'string' &&
+        isRawCatalogCreatorString(entry.creatorFallback)
+      ) {
+        addError(
+          `${ctx} (${file}): raw library catalog string in creatorFallback "${entry.creatorFallback}"`
+        );
+      }
+    },
+  });
 
   // 2a-ii. Validate src/data/pastTrackSources.json parity with pasttrack_* manifest files
-  if (!fs.existsSync(PASTTRACK_SOURCES_PATH)) {
-    addError('Missing catalog file: src/data/pastTrackSources.json');
-  } else {
-    try {
-      const pastTrackCatalog = JSON.parse(fs.readFileSync(PASTTRACK_SOURCES_PATH, 'utf8'));
-      if (!Array.isArray(pastTrackCatalog)) {
-        addError('src/data/pastTrackSources.json must be a JSON array');
+  const ptResourceIds = new Set();
+  const pastTrackCatalogCount = validateSourceCatalog({
+    catalogPath: PASTTRACK_SOURCES_PATH,
+    catalogRelPath: 'src/data/pastTrackSources.json',
+    duplicateFileLabel: 'duplicate catalog file',
+    dateField: 'date',
+    manifestPrefix: 'pasttrack_',
+    providerLabel: 'pasttrack',
+    manifestFiles,
+    manifestByFile,
+    parityFields: STANDARD_CATALOG_PARITY_FIELDS,
+    addError,
+    beforeManifestCheck: ({ entry, ctx, file }) => {
+      const resourceId = typeof entry?.resourceId === 'string' ? entry.resourceId.trim() : '';
+      if (!resourceId) {
+        addError(`${ctx} (${file}): missing or empty "resourceId"`);
+      } else if (ptResourceIds.has(resourceId)) {
+        addError(`${ctx} (${file}): duplicate resourceId "${resourceId}"`);
       } else {
-        pastTrackCatalogCount = pastTrackCatalog.length;
-        const manifestByFileForPt = new Map(manifestEntries.map((e) => [e.file, e]));
-        const ptFiles = new Set();
-        const ptResourceIds = new Set();
-        pastTrackCatalog.forEach((entry, idx) => {
-          const ctx = `src/data/pastTrackSources.json[${idx}]`;
-          const file = typeof entry?.file === 'string' ? entry.file.trim() : '';
-          const resourceId = typeof entry?.resourceId === 'string' ? entry.resourceId.trim() : '';
-          if (!file) {
-            addError(`${ctx}: missing or empty "file"`);
-            return;
-          }
-          if (ptFiles.has(file)) {
-            addError(`${ctx}: duplicate catalog file "${file}"`);
-          }
-          ptFiles.add(file);
-          if (!resourceId) {
-            addError(`${ctx} (${file}): missing or empty "resourceId"`);
-          } else if (ptResourceIds.has(resourceId)) {
-            addError(`${ctx} (${file}): duplicate resourceId "${resourceId}"`);
-          } else {
-            ptResourceIds.add(resourceId);
-          }
-          if (!manifestFiles.has(file)) {
-            addError(`${ctx}: catalog file "${file}" is missing from src/data/imageManifest.json`);
-          }
-          if (typeof entry.date !== 'string' || !UK_ARCHIVAL_DATE_REGEX.test(entry.date.trim())) {
-            addError(`${ctx} (${file}): date "${entry.date}" must match UkArchivalDate format`);
-          }
-          validateOptionalHttpsUrl(entry.sourceUrl, 'sourceUrl', `${ctx} (${file})`);
-          if (!entry.sourceUrl) {
-            addError(`${ctx} (${file}): missing required "sourceUrl"`);
-          }
-          const manifestEntry = manifestByFileForPt.get(file);
-          if (manifestEntry) {
-            if (entry.date !== manifestEntry.date) {
-              addError(
-                `${ctx} (${file}): date "${entry.date}" does not match imageManifest.json date "${manifestEntry.date}"`
-              );
-            }
-            if (entry.creator !== manifestEntry.creator) {
-              addError(
-                `${ctx} (${file}): creator "${entry.creator}" does not match imageManifest.json creator "${manifestEntry.creator}"`
-              );
-            }
-            if (entry.license !== manifestEntry.license) {
-              addError(
-                `${ctx} (${file}): license "${entry.license}" does not match imageManifest.json license "${manifestEntry.license}"`
-              );
-            }
-            if (entry.archiveRef !== manifestEntry.archiveRef) {
-              addError(
-                `${ctx} (${file}): archiveRef "${entry.archiveRef}" does not match imageManifest.json archiveRef "${manifestEntry.archiveRef}"`
-              );
-            }
-            if (entry.sourceUrl !== manifestEntry.sourceUrl) {
-              addError(
-                `${ctx} (${file}): sourceUrl "${entry.sourceUrl}" does not match imageManifest.json sourceUrl "${manifestEntry.sourceUrl}"`
-              );
-            }
-            const catalogSourceId =
-              typeof entry.sourceId === 'string' && entry.sourceId.trim()
-                ? entry.sourceId.trim()
-                : undefined;
-            const manifestSourceId =
-              typeof manifestEntry.sourceId === 'string' && manifestEntry.sourceId.trim()
-                ? manifestEntry.sourceId.trim()
-                : undefined;
-            if (catalogSourceId !== manifestSourceId) {
-              addError(
-                `${ctx} (${file}): sourceId "${catalogSourceId ?? 'undefined'}" does not match imageManifest.json sourceId "${manifestSourceId ?? 'undefined'}"`
-              );
-            }
-          }
-        });
-
-        for (const file of manifestFiles) {
-          if (file.startsWith('pasttrack_') && !ptFiles.has(file)) {
-            addError(
-              `src/data/pastTrackSources.json: missing catalog entry for pasttrack manifest file "${file}"`
-            );
-          }
-        }
+        ptResourceIds.add(resourceId);
       }
-    } catch (err) {
-      addError(`Failed to read/parse src/data/pastTrackSources.json: ${err.message}`);
-    }
-  }
+    },
+    afterDateCheck: ({ entry, ctx, file }) => {
+      validateOptionalHttpsUrl(entry.sourceUrl, 'sourceUrl', `${ctx} (${file})`);
+      if (!entry.sourceUrl) {
+        addError(`${ctx} (${file}): missing required "sourceUrl"`);
+      }
+    },
+  });
 
   // 2a-iii. Validate src/data/canalRiverTrustSources.json parity with crt_* manifest files
-  if (!fs.existsSync(CRT_SOURCES_PATH)) {
-    addError('Missing catalog file: src/data/canalRiverTrustSources.json');
-  } else {
-    try {
-      const crtCatalog = JSON.parse(fs.readFileSync(CRT_SOURCES_PATH, 'utf8'));
-      if (!Array.isArray(crtCatalog)) {
-        addError('src/data/canalRiverTrustSources.json must be a JSON array');
-      } else {
-        crtCatalogCount = crtCatalog.length;
-        const manifestByFileForCrt = new Map(manifestEntries.map((e) => [e.file, e]));
-        const crtFiles = new Set();
-        const crtPlateKeys = new Set();
-        crtCatalog.forEach((entry, idx) => {
-          const ctx = `src/data/canalRiverTrustSources.json[${idx}]`;
-          const file = typeof entry?.file === 'string' ? entry.file.trim() : '';
-          const recordSlug = typeof entry?.recordSlug === 'string' ? entry.recordSlug.trim() : '';
-          const plateIndex = entry?.plateIndex;
-          if (!file) {
-            addError(`${ctx}: missing or empty "file"`);
-            return;
-          }
-          if (crtFiles.has(file)) {
-            addError(`${ctx}: duplicate catalog file "${file}"`);
-          }
-          crtFiles.add(file);
-          if (!recordSlug) {
-            addError(`${ctx} (${file}): missing or empty "recordSlug"`);
-          }
-          if (!Number.isInteger(plateIndex) || plateIndex < 0) {
-            addError(`${ctx} (${file}): invalid "plateIndex" (${plateIndex})`);
-          } else if (recordSlug) {
-            const plateKey = `${recordSlug}#${plateIndex}`;
-            if (crtPlateKeys.has(plateKey)) {
-              addError(`${ctx} (${file}): duplicate recordSlug/plateIndex "${plateKey}"`);
-            } else {
-              crtPlateKeys.add(plateKey);
-            }
-          }
-          if (!manifestFiles.has(file)) {
-            addError(`${ctx}: catalog file "${file}" is missing from src/data/imageManifest.json`);
-          }
-          if (typeof entry.date !== 'string' || !UK_ARCHIVAL_DATE_REGEX.test(entry.date.trim())) {
-            addError(`${ctx} (${file}): date "${entry.date}" must match UkArchivalDate format`);
-          }
-          validateOptionalHttpsUrl(entry.sourceUrl, 'sourceUrl', `${ctx} (${file})`);
-          if (!entry.sourceUrl) {
-            addError(`${ctx} (${file}): missing required "sourceUrl"`);
-          }
-          const manifestEntry = manifestByFileForCrt.get(file);
-          if (manifestEntry) {
-            if (entry.date !== manifestEntry.date) {
-              addError(
-                `${ctx} (${file}): date "${entry.date}" does not match imageManifest.json date "${manifestEntry.date}"`
-              );
-            }
-            if (entry.creator !== manifestEntry.creator) {
-              addError(
-                `${ctx} (${file}): creator "${entry.creator}" does not match imageManifest.json creator "${manifestEntry.creator}"`
-              );
-            }
-            if (entry.license !== manifestEntry.license) {
-              addError(
-                `${ctx} (${file}): license "${entry.license}" does not match imageManifest.json license "${manifestEntry.license}"`
-              );
-            }
-            if (entry.archiveRef !== manifestEntry.archiveRef) {
-              addError(
-                `${ctx} (${file}): archiveRef "${entry.archiveRef}" does not match imageManifest.json archiveRef "${manifestEntry.archiveRef}"`
-              );
-            }
-            if (entry.sourceUrl !== manifestEntry.sourceUrl) {
-              addError(
-                `${ctx} (${file}): sourceUrl "${entry.sourceUrl}" does not match imageManifest.json sourceUrl "${manifestEntry.sourceUrl}"`
-              );
-            }
-            const catalogSourceId =
-              typeof entry.sourceId === 'string' && entry.sourceId.trim()
-                ? entry.sourceId.trim()
-                : undefined;
-            const manifestSourceId =
-              typeof manifestEntry.sourceId === 'string' && manifestEntry.sourceId.trim()
-                ? manifestEntry.sourceId.trim()
-                : undefined;
-            if (catalogSourceId !== manifestSourceId) {
-              addError(
-                `${ctx} (${file}): sourceId "${catalogSourceId ?? 'undefined'}" does not match imageManifest.json sourceId "${manifestSourceId ?? 'undefined'}"`
-              );
-            }
-          }
-        });
-
-        for (const file of manifestFiles) {
-          if (file.startsWith('crt_') && !crtFiles.has(file)) {
-            addError(
-              `src/data/canalRiverTrustSources.json: missing catalog entry for crt manifest file "${file}"`
-            );
-          }
+  const crtPlateKeys = new Set();
+  const crtCatalogCount = validateSourceCatalog({
+    catalogPath: CRT_SOURCES_PATH,
+    catalogRelPath: 'src/data/canalRiverTrustSources.json',
+    duplicateFileLabel: 'duplicate catalog file',
+    dateField: 'date',
+    manifestPrefix: 'crt_',
+    providerLabel: 'crt',
+    manifestFiles,
+    manifestByFile,
+    parityFields: STANDARD_CATALOG_PARITY_FIELDS,
+    addError,
+    beforeManifestCheck: ({ entry, ctx, file }) => {
+      const recordSlug = typeof entry?.recordSlug === 'string' ? entry.recordSlug.trim() : '';
+      const plateIndex = entry?.plateIndex;
+      if (!recordSlug) {
+        addError(`${ctx} (${file}): missing or empty "recordSlug"`);
+      }
+      if (!Number.isInteger(plateIndex) || plateIndex < 0) {
+        addError(`${ctx} (${file}): invalid "plateIndex" (${plateIndex})`);
+      } else if (recordSlug) {
+        const plateKey = `${recordSlug}#${plateIndex}`;
+        if (crtPlateKeys.has(plateKey)) {
+          addError(`${ctx} (${file}): duplicate recordSlug/plateIndex "${plateKey}"`);
+        } else {
+          crtPlateKeys.add(plateKey);
         }
       }
-    } catch (err) {
-      addError(`Failed to read/parse src/data/canalRiverTrustSources.json: ${err.message}`);
-    }
-  }
+    },
+    afterDateCheck: ({ entry, ctx, file }) => {
+      validateOptionalHttpsUrl(entry.sourceUrl, 'sourceUrl', `${ctx} (${file})`);
+      if (!entry.sourceUrl) {
+        addError(`${ctx} (${file}): missing required "sourceUrl"`);
+      }
+    },
+  });
 
   // Check for orphaned files on disk not in manifest
   for (const file of diskFiles) {

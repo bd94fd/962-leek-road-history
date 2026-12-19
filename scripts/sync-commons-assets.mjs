@@ -1,28 +1,30 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  DEFAULT_DOWNLOAD_CONCURRENCY,
   DEFAULT_MAX_REDIRECTS,
   DEFAULT_REQUEST_TIMEOUT_MS,
+  downloadAndNormalizeAssetImage,
   fetchWithRetry as fetchWithRetryShared,
-  mergeAndWriteImageManifest,
+  loadCatalogAndManifest,
+  MANIFEST_PATH,
+  PUBLIC_IMAGES_DIR,
   readBoundedResponseBuffer as readBoundedResponseBufferShared,
-  validateAndNormalizeImageBuffer,
+  runAssetSync,
+  runAssetSyncCli,
   validateHttpsAllowlistedUrl,
 } from './lib/asset-sync.mjs';
 import { mapWithConcurrency } from './lib/concurrency.mjs';
-import { resolveSafeAssetPath } from './lib/safe-asset-path.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 const COMMONS_CATALOG_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json');
-const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
-const PUBLIC_IMAGES_DIR = path.join(ROOT, 'public', 'images');
 
 const DEFAULT_API_BASE_URL = 'https://commons.wikimedia.org/w/api.php';
 const MAX_EDGE_PX = 4096;
 const REQUEST_TIMEOUT_MS = DEFAULT_REQUEST_TIMEOUT_MS;
 export const MEDIAWIKI_MAX_TITLES_PER_QUERY = 50;
-export const DEFAULT_DOWNLOAD_CONCURRENCY = 4;
+export { DEFAULT_DOWNLOAD_CONCURRENCY };
 export const ALLOWED_API_HOSTS = new Set(['commons.wikimedia.org']);
 export const ALLOWED_IMAGE_HOSTS = new Set(['upload.wikimedia.org']);
 export const MAX_REDIRECTS = DEFAULT_MAX_REDIRECTS;
@@ -341,18 +343,18 @@ export async function downloadAndNormalizeImage(
   fetchImpl = fetch,
   { maxBytes = MAX_DOWNLOAD_BYTES, limitInputPixels = MAX_INPUT_PIXELS } = {}
 ) {
-  if (!Number.isInteger(limitInputPixels) || limitInputPixels <= 0) {
-    throw new RangeError('limitInputPixels must be a positive integer');
-  }
-  const res = await fetchWithRetry(imageUrl, 3, fetchImpl, { allowedHosts: ALLOWED_IMAGE_HOSTS });
-  const rawBuffer = await readBoundedResponseBuffer(res, maxBytes);
   const { originalWidth, originalHeight, finalWidth, finalHeight, resized, bytes } =
-    await validateAndNormalizeImageBuffer(rawBuffer, outputPath, {
-      sourceUrl: imageUrl,
+    await downloadAndNormalizeAssetImage(imageUrl, outputPath, fetchImpl, {
+      allowedHosts: ALLOWED_IMAGE_HOSTS,
+      maxBytes,
       limitInputPixels,
+      rejectEmpty: false,
       maxEdgePx: MAX_EDGE_PX,
       targetFormat: 'jpeg',
       jpegQuality: 88,
+      maxRedirects: MAX_REDIRECTS,
+      timeoutMs: REQUEST_TIMEOUT_MS,
+      validateUrl: validateWikimediaUrl,
     });
   return { originalWidth, originalHeight, finalWidth, finalHeight, resized, bytes };
 }
@@ -370,21 +372,13 @@ export async function syncCommonsAssets(options = {}) {
     silent = false,
   } = options;
 
-  const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
-  if (!Array.isArray(catalog) || catalog.length === 0) {
-    throw new Error('src/data/commonsSources.json must be a non-empty array');
-  }
-
-  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  if (!Array.isArray(manifest)) {
-    throw new Error('src/data/imageManifest.json must be a JSON array');
-  }
-
   // Validate ALL catalog filenames and directory containment fail-closed BEFORE any network fetch
-  const outputPathByFile = new Map();
-  for (const item of catalog) {
-    outputPathByFile.set(item.file, resolveSafeAssetPath(publicImagesDir, item.file));
-  }
+  const { catalog, manifest, outputPathByFile } = loadCatalogAndManifest(
+    catalogPath,
+    manifestPath,
+    publicImagesDir,
+    { catalogLabel: 'src/data/commonsSources.json' }
+  );
 
   await fs.promises.mkdir(publicImagesDir, { recursive: true });
 
@@ -432,6 +426,7 @@ export async function syncCommonsAssets(options = {}) {
 
     return {
       item,
+      outputPath: outputPathByFile.get(item.file),
       imageUrl: info.url,
       apiLicense,
       manifestEntry: {
@@ -455,58 +450,31 @@ export async function syncCommonsAssets(options = {}) {
     fs.writeFileSync(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
   }
 
-  // 3. Download and normalize images with bounded concurrency while preserving catalog order
-  let completedCount = 0;
-  const downloadedItems = await mapWithConcurrency(preparedItems, concurrency, async (prepared) => {
-    const outputPath =
-      outputPathByFile.get(prepared.item.file) ??
-      resolveSafeAssetPath(publicImagesDir, prepared.item.file);
-    if (skipExisting && fs.existsSync(outputPath) && fs.statSync(outputPath).size > 0) {
-      completedCount += 1;
-      if (!silent) {
-        console.log(
-          `[${completedCount}/${catalog.length}] ${prepared.item.file} (cached on disk) · ${prepared.apiLicense}`
-        );
-      }
-      return prepared.manifestEntry;
-    }
-    const dl = await downloadAndNormalizeImage(prepared.imageUrl, outputPath, fetchImpl);
-    completedCount += 1;
-    if (!silent) {
+  // 3. Download and normalize images with bounded concurrency and merge into imageManifest.json
+  return runAssetSync({
+    preparedItems,
+    manifest,
+    manifestPath,
+    publicImagesDir,
+    concurrency,
+    delayMs: 0,
+    skipExisting,
+    syncDossier,
+    silent,
+    providerLabel: 'Wikimedia Commons',
+    optimizeHint: 'Next step: run "npm run optimize:images" to regenerate WebP derivatives.',
+    downloadItem: (prepared) =>
+      downloadAndNormalizeImage(prepared.imageUrl, prepared.outputPath, fetchImpl),
+    formatCachedLog: ({ completedCount, totalCount, prepared }) =>
+      `[${completedCount}/${totalCount}] ${prepared.item.file} (cached on disk) · ${prepared.apiLicense}`,
+    formatDownloadedLog: ({ completedCount, totalCount, prepared, downloadResult: dl }) => {
       const resizeNote = dl.resized
         ? ` (downscaled ${dl.originalWidth}x${dl.originalHeight} -> ${dl.finalWidth}x${dl.finalHeight})`
         : ` (${dl.finalWidth}x${dl.finalHeight})`;
-      console.log(
-        `[${completedCount}/${catalog.length}] ${prepared.item.file}${resizeNote} · ${(dl.bytes / 1024).toFixed(0)} KiB · ${prepared.apiLicense}`
-      );
-    }
-    return prepared.manifestEntry;
-  });
-
-  // 4. Merge completed entries into imageManifest.json in original catalog order
-  const { dossierSync } = await mergeAndWriteImageManifest(
-    manifestPath,
-    manifest,
-    downloadedItems,
-    {
-      syncDossier,
-    }
-  );
-  if (!silent) {
-    console.log(
-      `Synced ${downloadedItems.length} Wikimedia Commons assets into public/images/, merged provenance into src/data/imageManifest.json (${manifest.length} total entries), and synced ${dossierSync.updatedCount} dossier caption(s).`
-    );
-    console.log('Next step: run "npm run optimize:images" to regenerate WebP derivatives.');
-  }
-  return { syncedCount: downloadedItems.length, manifest };
-}
-
-if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  const onlyMissing = process.argv.includes('--only-missing');
-  syncCommonsAssets({
-    skipExisting: onlyMissing,
-  }).catch((err) => {
-    console.error(`Commons asset sync failed: ${err.message}`);
-    process.exit(1);
+      return `[${completedCount}/${totalCount}] ${prepared.item.file}${resizeNote} · ${(dl.bytes / 1024).toFixed(0)} KiB · ${prepared.apiLicense}`;
+    },
+    buildManifestEntry: (prepared) => prepared.manifestEntry,
   });
 }
+
+runAssetSyncCli(import.meta.filename, syncCommonsAssets, 'Commons asset sync failed');

@@ -1,33 +1,35 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import {
   AssetUrlValidationError,
+  DEFAULT_DOWNLOAD_CONCURRENCY,
+  DEFAULT_MAX_DOWNLOAD_BYTES,
+  DEFAULT_MAX_INPUT_PIXELS,
+  DEFAULT_MAX_PAGE_HTML_BYTES,
   DEFAULT_MAX_REDIRECTS,
+  DEFAULT_REQUEST_DELAY_MS,
   DEFAULT_REQUEST_TIMEOUT_MS,
+  downloadAndNormalizeAssetImage,
   fetchWithRetry as fetchWithRetryShared,
-  mergeAndWriteImageManifest,
-  readBoundedResponseBuffer,
-  sleep,
-  validateAndNormalizeImageBuffer,
+  loadCatalogAndManifest,
+  MANIFEST_PATH,
+  PUBLIC_IMAGES_DIR,
+  runAssetSync,
+  runAssetSyncCli,
   validateHttpsAllowlistedUrl,
 } from './lib/asset-sync.mjs';
-import { mapWithConcurrency } from './lib/concurrency.mjs';
 import { readBoundedResponseText } from './lib/http-body.mjs';
-import { resolveSafeAssetPath } from './lib/safe-asset-path.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 export const CRT_CATALOG_PATH = path.join(ROOT, 'src', 'data', 'canalRiverTrustSources.json');
-export const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
-export const PUBLIC_IMAGES_DIR = path.join(ROOT, 'public', 'images');
+export { DEFAULT_DOWNLOAD_CONCURRENCY, MANIFEST_PATH, PUBLIC_IMAGES_DIR };
 
 export const ALLOWED_CRT_HOSTS = new Set(['collections.canalrivertrust.org.uk']);
-export const REQUEST_DELAY_MS = 350;
-export const DEFAULT_DOWNLOAD_CONCURRENCY = 4;
+export const REQUEST_DELAY_MS = DEFAULT_REQUEST_DELAY_MS;
 export const REQUEST_TIMEOUT_MS = DEFAULT_REQUEST_TIMEOUT_MS;
-export const MAX_DOWNLOAD_BYTES = 25 * 1024 * 1024;
-export const MAX_PAGE_HTML_BYTES = 2 * 1024 * 1024;
-export const MAX_INPUT_PIXELS = 100_000_000;
+export const MAX_DOWNLOAD_BYTES = DEFAULT_MAX_DOWNLOAD_BYTES;
+export const MAX_PAGE_HTML_BYTES = DEFAULT_MAX_PAGE_HTML_BYTES;
+export const MAX_INPUT_PIXELS = DEFAULT_MAX_INPUT_PIXELS;
 export const MAX_REDIRECTS = DEFAULT_MAX_REDIRECTS;
 
 class CrtUrlError extends AssetUrlValidationError {
@@ -115,22 +117,21 @@ export async function downloadCrtImage(
   fetchImpl = fetch,
   { maxBytes = MAX_DOWNLOAD_BYTES, limitInputPixels = MAX_INPUT_PIXELS } = {}
 ) {
-  const res = await fetchWithRetry(imageUrl, 3, fetchImpl, {
-    allowedHosts: ALLOWED_CRT_HOSTS,
-    requireImagePath: true,
-  });
-  const rawBuffer = await readBoundedResponseBuffer(res, maxBytes, {
-    rejectEmpty: true,
-    sourceUrl: imageUrl,
-  });
-  const { originalWidth, originalHeight, bytes, format } = await validateAndNormalizeImageBuffer(
-    rawBuffer,
+  const { originalWidth, originalHeight, bytes, format } = await downloadAndNormalizeAssetImage(
+    imageUrl,
     outputPath,
+    fetchImpl,
     {
-      sourceUrl: imageUrl,
+      allowedHosts: ALLOWED_CRT_HOSTS,
+      maxBytes,
       limitInputPixels,
+      rejectEmpty: true,
       targetFormat: 'auto',
       jpegQuality: 90,
+      maxRedirects: MAX_REDIRECTS,
+      timeoutMs: REQUEST_TIMEOUT_MS,
+      validateUrl: (raw, hosts) => validateCrtUrl(raw, hosts, { requireImagePath: true }),
+      isValidationError: (err) => err instanceof CrtUrlError,
     }
   );
   return {
@@ -154,18 +155,15 @@ export async function syncCrtAssets(options = {}) {
     silent = false,
   } = options;
 
-  const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
-  if (!Array.isArray(catalog) || catalog.length === 0) {
-    throw new Error('src/data/canalRiverTrustSources.json must be a non-empty array');
-  }
+  const { catalog, manifest, outputPathByFile } = loadCatalogAndManifest(
+    catalogPath,
+    manifestPath,
+    publicImagesDir,
+    { catalogLabel: 'src/data/canalRiverTrustSources.json' }
+  );
 
-  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  if (!Array.isArray(manifest)) {
-    throw new Error('src/data/imageManifest.json must be a JSON array');
-  }
-
-  // Validate ALL catalog URLs, plate indices, and filenames fail-closed BEFORE any fetch/write
-  const preparedCatalog = catalog.map((item) => {
+  // Validate ALL catalog URLs and plate indices fail-closed BEFORE any fetch/write
+  const preparedItems = catalog.map((item) => {
     const plateIndex = item.plateIndex ?? 0;
     if (!Number.isInteger(plateIndex) || plateIndex < 0) {
       throw new RangeError(`Invalid plateIndex for "${item.file}": ${plateIndex}`);
@@ -178,11 +176,9 @@ export async function syncCrtAssets(options = {}) {
       item,
       plateIndex,
       pageUrl,
-      outputPath: resolveSafeAssetPath(publicImagesDir, item.file),
+      outputPath: outputPathByFile.get(item.file),
     };
   });
-
-  await fs.promises.mkdir(publicImagesDir, { recursive: true });
 
   // Deduplicate HTML page fetches when multiple catalog entries reference plates on the same record page
   const pageHtmlPromises = new Map();
@@ -200,65 +196,39 @@ export async function syncCrtAssets(options = {}) {
     return promise;
   };
 
-  let completedCount = 0;
-  const syncedEntries = await mapWithConcurrency(
-    preparedCatalog,
+  return runAssetSync({
+    preparedItems,
+    manifest,
+    manifestPath,
+    publicImagesDir,
     concurrency,
-    async ({ item, plateIndex, pageUrl, outputPath }) => {
-      if (skipExisting && fs.existsSync(outputPath) && fs.statSync(outputPath).size > 0) {
-        completedCount += 1;
-        if (!silent) {
-          console.log(`[${completedCount}/${catalog.length}] ${item.file} (cached on disk)`);
-        }
-      } else {
-        const html = await getPageHtml(pageUrl);
-        const imageUrl = selectCrtPlateUrl(html, plateIndex);
-        const dl = await downloadCrtImage(imageUrl, outputPath, fetchImpl);
-        completedCount += 1;
-
-        if (!silent) {
-          console.log(
-            `[${completedCount}/${catalog.length}] ${item.file} (plate #${plateIndex}, ${dl.width}x${dl.height}) · ${(dl.bytes / 1024).toFixed(0)} KiB · ${imageUrl}`
-          );
-        }
-
-        if (delayMs > 0) {
-          await sleep(delayMs);
-        }
-      }
-
-      return {
-        file: item.file,
-        caption: item.caption,
-        alt: item.alt,
-        category: item.category ?? 'Historic Photographs',
-        source: item.source ?? 'Canal & River Trust Collections',
-        archiveRef: item.archiveRef,
-        ...(item.sourceId ? { sourceId: item.sourceId } : {}),
-        date: item.date,
-        creator: item.creator ?? 'British Waterways Archive / Canal & River Trust Collections',
-        license: item.license ?? 'Private archive copy (attributed)',
-        sourceUrl: pageUrl,
-      };
-    }
-  );
-
-  const { dossierSync } = await mergeAndWriteImageManifest(manifestPath, manifest, syncedEntries, {
+    delayMs,
+    skipExisting,
     syncDossier,
+    silent,
+    providerLabel: 'Canal & River Trust',
+    downloadItem: async ({ plateIndex, pageUrl, outputPath }) => {
+      const html = await getPageHtml(pageUrl);
+      const imageUrl = selectCrtPlateUrl(html, plateIndex);
+      const dl = await downloadCrtImage(imageUrl, outputPath, fetchImpl);
+      return { dl, imageUrl };
+    },
+    formatDownloadedLog: ({ completedCount, totalCount, prepared, downloadResult }) =>
+      `[${completedCount}/${totalCount}] ${prepared.item.file} (plate #${prepared.plateIndex}, ${downloadResult.dl.width}x${downloadResult.dl.height}) · ${(downloadResult.dl.bytes / 1024).toFixed(0)} KiB · ${downloadResult.imageUrl}`,
+    buildManifestEntry: ({ item, pageUrl }) => ({
+      file: item.file,
+      caption: item.caption,
+      alt: item.alt,
+      category: item.category ?? 'Historic Photographs',
+      source: item.source ?? 'Canal & River Trust Collections',
+      archiveRef: item.archiveRef,
+      ...(item.sourceId ? { sourceId: item.sourceId } : {}),
+      date: item.date,
+      creator: item.creator ?? 'British Waterways Archive / Canal & River Trust Collections',
+      license: item.license ?? 'Private archive copy (attributed)',
+      sourceUrl: pageUrl,
+    }),
   });
-  if (!silent) {
-    console.log(
-      `Synced ${syncedEntries.length} Canal & River Trust assets into public/images/, merged provenance into src/data/imageManifest.json (${manifest.length} total entries), and synced ${dossierSync.updatedCount} dossier caption(s).`
-    );
-    console.log('Next step: run "npm run optimize:images" to regenerate WebP/AVIF derivatives.');
-  }
-  return { syncedCount: syncedEntries.length, manifest };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  const onlyMissing = process.argv.includes('--only-missing');
-  syncCrtAssets({ skipExisting: onlyMissing }).catch((err) => {
-    console.error(`Canal & River Trust asset sync failed: ${err.message}`);
-    process.exit(1);
-  });
-}
+runAssetSyncCli(import.meta.filename, syncCrtAssets, 'Canal & River Trust asset sync failed');

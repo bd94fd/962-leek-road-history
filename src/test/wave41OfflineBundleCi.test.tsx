@@ -14,10 +14,46 @@ import { LOCAL_STORY_SUMMARIES, WALKING_ADVENTURES_INDEX } from '../data/localSt
 import { getExploreMediaVariant } from '../utils/exploreMedia';
 import { hydrateImageVariantsMap, type RawImageVariantEntry } from '../utils/imageVariantHydration';
 import {
-  collectTrailOfflineAssetUrls,
-  SAVED_TRAIL_CACHE_NAME,
+  type OfflineWalkthroughId,
+  saveTrailForOffline,
   verifyStoredOfflineTrails,
 } from '../utils/offlineTrails';
+
+const SAVED_TRAIL_CACHE_NAME = 'bucknall-archive-saved-trails-v1';
+
+async function captureTrailOfflineAssetUrls(
+  walkthroughId: OfflineWalkthroughId,
+  saveFn: typeof saveTrailForOffline = saveTrailForOffline
+): Promise<string[]> {
+  const capturedUrls: string[] = [];
+  const originalCaches = globalThis.caches;
+  const originalFetch = globalThis.fetch;
+  Object.defineProperty(globalThis, 'caches', {
+    configurable: true,
+    value: {
+      open: vi.fn(async () => ({
+        match: vi.fn(async () => undefined),
+        put: vi.fn(async (url: string) => {
+          capturedUrls.push(url);
+        }),
+      })),
+    },
+  });
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => ({ ok: true, clone: () => ({ ok: true }) }))
+  );
+  try {
+    await saveFn(walkthroughId);
+    return capturedUrls;
+  } finally {
+    Object.defineProperty(globalThis, 'caches', {
+      configurable: true,
+      value: originalCaches,
+    });
+    vi.stubGlobal('fetch', originalFetch);
+  }
+}
 
 const ROOT = process.cwd();
 const tempDirs: string[] = [];
@@ -70,7 +106,7 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
 
     const allCachedStoryUrls = new Set<string>();
     for (const adventure of WALKING_ADVENTURES_INDEX) {
-      const urls = await collectTrailOfflineAssetUrls(adventure.id);
+      const urls = await captureTrailOfflineAssetUrls(adventure.id);
       for (const plateUrl of expectedFullPlates) {
         expect(urls).toContain(plateUrl);
       }
@@ -292,10 +328,8 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     vi.resetModules();
 
     try {
-      const { collectTrailOfflineAssetUrls: collectWithAvif } = await import(
-        '../utils/offlineTrails'
-      );
-      const urls = await collectWithAvif('trains-canal');
+      const { saveTrailForOffline: saveWithAvif } = await import('../utils/offlineTrails');
+      const urls = await captureTrailOfflineAssetUrls('trains-canal', saveWithAvif);
       expect(urls.length).toBeGreaterThan(0);
       expect(urls.some((u) => u.endsWith('.avif'))).toBe(true);
       const variantsMap = hydrateImageVariantsMap(
@@ -631,9 +665,7 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
 
     // Guided tours collect all 13 local plates + stop photos
     for (const tour of GUIDED_TOURS) {
-      const urls = await collectTrailOfflineAssetUrls(
-        tour.id as import('../utils/offlineTrails').OfflineWalkthroughId
-      );
+      const urls = await captureTrailOfflineAssetUrls(tour.id as OfflineWalkthroughId);
       for (const plateUrl of expectedPlateUrls) {
         expect(urls).toContain(plateUrl);
       }
@@ -641,7 +673,7 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     }
 
     // Walking adventures also include mobile-sized story galleryImageFiles
-    const canalUrls = await collectTrailOfflineAssetUrls('trains-canal');
+    const canalUrls = await captureTrailOfflineAssetUrls('trains-canal');
     for (const plateUrl of expectedPlateUrls) {
       expect(canalUrls).toContain(plateUrl);
     }

@@ -6,16 +6,16 @@
  *
  * NOT run during offline CI (`npm run verify`).
  */
-import path from 'node:path';
-import { defaultFirecrawlPool, FIRECRAWL_MAX_CONCURRENCY } from '../lib/firecrawl-guard.mjs';
-import { DEFAULT_CACHE_TTL_SECONDS, DEFAULT_HTTP_CACHE_DIR } from '../lib/http-cache.mjs';
+import { FIRECRAWL_MAX_CONCURRENCY } from '../lib/firecrawl-guard.mjs';
 import { filterResearchRecords } from '../lib/ingestion-gate.mjs';
 import {
+  COMMON_RESEARCH_HELP_OPTIONS,
+  emitJsonOrSummary,
   fetchCachedJson,
   parseCommonResearchArgs,
+  parsePositiveIntFlag,
   runCachedBatchQueries,
-  runMain,
-  writeJsonFile,
+  runIfDirectExecution,
 } from './lib.mjs';
 
 const DEFAULT_QUERIES = [
@@ -37,11 +37,7 @@ returning direct BookReader and IIIF manifest URLs.
 Options:
   --query <phrase>     Add/override search query (repeatable; defaults to 4 corridor phrases)
   --rows <n>           Max hits per query (default: 15)
-  --no-cache           Bypass local disk cache (.cache/research-http/)
-  --cache-ttl <sec>    Disk cache TTL in seconds (default: ${DEFAULT_CACHE_TTL_SECONDS})
-  --json               Print full JSON output to stdout
-  --out <path>         Write structured JSON results to file
-  --help, -h           Show this help message
+${COMMON_RESEARCH_HELP_OPTIONS}
 
 Examples:
   npm run research:ia
@@ -59,11 +55,7 @@ export function parseArgs(argv) {
     ? values.query.filter((q) => typeof q === 'string' && q.length > 0)
     : [];
 
-  let rows = 15;
-  if (typeof values.rows === 'string') {
-    const parsed = Number.parseInt(values.rows, 10);
-    if (Number.isFinite(parsed) && parsed > 0) rows = parsed;
-  }
+  const rows = parsePositiveIntFlag(values.rows, 15);
 
   return {
     queries: customQueries.length > 0 ? customQueries : [...DEFAULT_QUERIES],
@@ -80,16 +72,7 @@ export async function searchInternetArchive(
   query,
   rows,
   apiBaseUrl = DEFAULT_API_BASE_URL,
-  {
-    cache = null,
-    cacheDir = DEFAULT_HTTP_CACHE_DIR,
-    noCache = false,
-    cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
-    now,
-    sleep,
-    circuitBreaker = null,
-    fetchImpl,
-  } = {}
+  fetchOptions = {}
 ) {
   const params = new URLSearchParams();
   params.set('q', `${query} AND mediatype:(texts)`);
@@ -110,15 +93,8 @@ export async function searchInternetArchive(
 
   const url = `${apiBaseUrl}?${params.toString()}`;
   const cachedRes = await fetchCachedJson(url, {
-    cache,
-    cacheDir,
-    noCache,
-    cacheTtlSeconds,
-    now,
+    ...fetchOptions,
     errorPrefix: `Internet Archive HTTP (${query})`,
-    circuitBreaker,
-    sleep,
-    fetchImpl,
   });
 
   const data = cachedRes.body;
@@ -153,29 +129,15 @@ export async function searchQueries(
   {
     apiBaseUrl = DEFAULT_API_BASE_URL,
     concurrency = INTERNET_ARCHIVE_CONCURRENCY,
-    cacheDir = DEFAULT_HTTP_CACHE_DIR,
-    noCache = false,
-    cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
-    now,
-    sleep,
-    pool = defaultFirecrawlPool,
-    circuitBreaker = null,
-    fetchImpl,
+    ...batchOptions
   } = {}
 ) {
   const { successes: groups, errors } = await runCachedBatchQueries(
     queries,
     (query, ctx) => searchInternetArchive(query, rows, apiBaseUrl, ctx),
     {
+      ...batchOptions,
       concurrency,
-      cacheDir,
-      noCache,
-      cacheTtlSeconds,
-      now,
-      sleep,
-      pool,
-      circuitBreaker,
-      fetchImpl,
       errorKey: 'query',
     }
   );
@@ -217,37 +179,27 @@ async function main() {
     items: [...deduped.values()],
   };
 
-  const savedPath = opts.out ? writeJsonFile(opts.out, payload) : null;
-
-  if (opts.json) {
-    console.log(JSON.stringify(payload, null, 2));
-    return;
-  }
-
-  console.log(`Internet Archive Corridor Search (${payload.queriedAt})`);
-  for (const q of payload.queries) {
-    console.log(`  - ${q.query}: ${q.numFound} total match(es) (fetched ${q.returned})`);
-  }
-  console.log(
-    `Total unique candidate texts: ${payload.totalUniqueItems} (${rejected.length} rejected by governance gate)`
-  );
-  if (payload.items.length > 0) {
-    console.log('\nTop candidate hits:');
-    for (const item of payload.items.slice(0, 10)) {
-      console.log(`  * [${item.year ?? 'n.d.'}] ${item.title} (${item.identifier})`);
-      console.log(`    BookReader: ${item.bookReaderSearchUrl}`);
-      console.log(`    IIIF:       ${item.iiifManifestUrl}`);
+  emitJsonOrSummary(payload, opts, () => {
+    console.log(`Internet Archive Corridor Search (${payload.queriedAt})`);
+    for (const q of payload.queries) {
+      console.log(`  - ${q.query}: ${q.numFound} total match(es) (fetched ${q.returned})`);
     }
-  }
-  if (errors.length > 0) {
-    console.error('\nWarnings/errors:');
-    for (const e of errors) console.error(`  ! ${e.query}: ${e.error}`);
-  }
-  if (savedPath) {
-    console.log(`\nSaved JSON report to ${savedPath}`);
-  }
+    console.log(
+      `Total unique candidate texts: ${payload.totalUniqueItems} (${rejected.length} rejected by governance gate)`
+    );
+    if (payload.items.length > 0) {
+      console.log('\nTop candidate hits:');
+      for (const item of payload.items.slice(0, 10)) {
+        console.log(`  * [${item.year ?? 'n.d.'}] ${item.title} (${item.identifier})`);
+        console.log(`    BookReader: ${item.bookReaderSearchUrl}`);
+        console.log(`    IIIF:       ${item.iiifManifestUrl}`);
+      }
+    }
+    if (errors.length > 0) {
+      console.error('\nWarnings/errors:');
+      for (const e of errors) console.error(`  ! ${e.query}: ${e.error}`);
+    }
+  });
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  runMain(main, 'Internet Archive query failed');
-}
+runIfDirectExecution(import.meta.filename, main, 'Internet Archive query failed');

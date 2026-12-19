@@ -1,33 +1,26 @@
 // @vitest-environment node
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   ASSET_SYNC_USER_AGENT,
   AssetUrlValidationError,
+  downloadAndNormalizeAssetImage,
   fetchWithRetry,
+  loadCatalogAndManifest,
   mergeAndWriteImageManifest,
   readBoundedResponseBuffer,
+  runAssetSync,
+  runAssetSyncCli,
   validateAndNormalizeImageBuffer,
   validateHttpsAllowlistedUrl,
 } from './asset-sync.mjs';
+import { createTempDirTracker, createTestJpegBuffer } from './asset-sync-test-helpers.mjs';
 
-const tempDirs = [];
+const { makeTempDir, cleanup } = createTempDirTracker('asset-sync-test-');
 
-function makeTempDir() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'asset-sync-test-'));
-  tempDirs.push(dir);
-  return dir;
-}
-
-afterEach(() => {
-  while (tempDirs.length > 0) {
-    const dir = tempDirs.pop();
-    fs.rmSync(dir, { recursive: true, force: true });
-  }
-});
+afterEach(cleanup);
 
 describe('scripts/lib/asset-sync.mjs', () => {
   const allowedHosts = new Set(['cdn.example.org', 'archive.example.org']);
@@ -262,5 +255,113 @@ describe('scripts/lib/asset-sync.mjs', () => {
 
     const written = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
     expect(written).toEqual(merged);
+  });
+
+  it('loads and validates catalog + manifest JSON via loadCatalogAndManifest', () => {
+    const dir = makeTempDir();
+    const imagesDir = path.join(dir, 'images');
+    const catalogPath = path.join(dir, 'catalog.json');
+    const manifestPath = path.join(dir, 'manifest.json');
+    fs.writeFileSync(catalogPath, JSON.stringify([{ file: 'sample.jpg' }]));
+    fs.writeFileSync(manifestPath, JSON.stringify([{ file: 'existing.jpg' }]));
+
+    const loaded = loadCatalogAndManifest(catalogPath, manifestPath, imagesDir);
+    expect(loaded.catalog).toEqual([{ file: 'sample.jpg' }]);
+    expect(loaded.manifest).toEqual([{ file: 'existing.jpg' }]);
+    expect(loaded.outputPathByFile.get('sample.jpg')).toBe(path.join(imagesDir, 'sample.jpg'));
+
+    fs.writeFileSync(catalogPath, JSON.stringify({ notAnArray: true }));
+    expect(() => loadCatalogAndManifest(catalogPath, manifestPath, imagesDir)).toThrow(
+      /must be a non-empty array/i
+    );
+  });
+
+  it('downloads and normalizes images to target format via downloadAndNormalizeAssetImage', async () => {
+    const dir = makeTempDir();
+    const jpegBuffer = await createTestJpegBuffer({ width: 20, height: 10 });
+    const mockFetch = async () => new Response(jpegBuffer, { status: 200 });
+
+    const pngOut = path.join(dir, 'normalized.png');
+    const result = await downloadAndNormalizeAssetImage(
+      'https://cdn.example.org/photo.jpg',
+      pngOut,
+      mockFetch,
+      { allowedHosts }
+    );
+
+    expect(result.format).toBe('png');
+    expect(result.finalWidth).toBe(20);
+    expect(result.finalHeight).toBe(10);
+    expect((await sharp(pngOut).metadata()).format).toBe('png');
+  });
+
+  it('orchestrates directory creation, bounded concurrency, deterministic order, and manifest merge in runAssetSync', async () => {
+    const dir = makeTempDir();
+    const imagesDir = path.join(dir, 'images');
+    const manifestPath = path.join(dir, 'manifest.json');
+    fs.writeFileSync(manifestPath, JSON.stringify([]));
+    const preparedItems = [
+      {
+        item: { file: 'alpha.jpg', caption: 'Alpha' },
+        outputPath: path.join(imagesDir, 'alpha.jpg'),
+      },
+      { item: { file: 'beta.jpg', caption: 'Beta' }, outputPath: path.join(imagesDir, 'beta.jpg') },
+    ];
+
+    const result = await runAssetSync({
+      preparedItems,
+      manifest: [],
+      manifestPath,
+      publicImagesDir: imagesDir,
+      concurrency: 2,
+      delayMs: 0,
+      syncDossier: false,
+      silent: true,
+      providerLabel: 'Test Provider',
+      downloadItem: async ({ outputPath }) => {
+        fs.writeFileSync(outputPath, Buffer.from([0xff, 0xd8, 0xff, 0xe0]));
+        return { bytes: 4 };
+      },
+      buildManifestEntry: ({ item }) => ({ file: item.file, caption: item.caption }),
+    });
+
+    expect(result.syncedCount).toBe(2);
+    expect(result.manifest.map((e) => e.file)).toEqual(['alpha.jpg', 'beta.jpg']);
+    expect(fs.existsSync(path.join(imagesDir, 'alpha.jpg'))).toBe(true);
+    expect(fs.existsSync(path.join(imagesDir, 'beta.jpg'))).toBe(true);
+  });
+
+  it('passes parsed --only-missing flag to syncFn in runAssetSyncCli and ignores non-matching entrypoints', async () => {
+    const received = [];
+    const fakeEntry = path.resolve('/tmp/fake-sync.mjs');
+
+    expect(
+      runAssetSyncCli(
+        fakeEntry,
+        async (opts) => {
+          received.push(opts);
+        },
+        'Test failed',
+        { argv: ['node', '/tmp/other-script.mjs'] }
+      )
+    ).toBeUndefined();
+
+    await runAssetSyncCli(
+      fakeEntry,
+      async (opts) => {
+        received.push(opts);
+      },
+      'Test failed',
+      { argv: ['node', fakeEntry, '--only-missing'] }
+    );
+    await runAssetSyncCli(
+      fakeEntry,
+      async (opts) => {
+        received.push(opts);
+      },
+      'Test failed',
+      { argv: ['node', fakeEntry] }
+    );
+    expect(received).toEqual([{ skipExisting: true }, { skipExisting: false }]);
   });
 });

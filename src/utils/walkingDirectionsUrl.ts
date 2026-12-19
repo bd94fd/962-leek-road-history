@@ -3,7 +3,7 @@ export interface GeoPoint {
   lon: number;
 }
 
-export const MAX_GOOGLE_MAPS_WAYPOINTS = 9;
+const MAX_GOOGLE_MAPS_WAYPOINTS = 9;
 
 /**
  * Builds an external walking directions URL (Google Maps walking mode) to a stop,

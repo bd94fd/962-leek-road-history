@@ -1,37 +1,39 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import {
   AssetUrlValidationError,
+  DEFAULT_DOWNLOAD_CONCURRENCY,
+  DEFAULT_MAX_DOWNLOAD_BYTES,
+  DEFAULT_MAX_INPUT_PIXELS,
+  DEFAULT_MAX_PAGE_HTML_BYTES,
   DEFAULT_MAX_REDIRECTS,
+  DEFAULT_REQUEST_DELAY_MS,
   DEFAULT_REQUEST_TIMEOUT_MS,
+  downloadAndNormalizeAssetImage,
   fetchWithRetry as fetchWithRetryShared,
-  mergeAndWriteImageManifest,
-  readBoundedResponseBuffer,
-  sleep,
-  validateAndNormalizeImageBuffer,
+  loadCatalogAndManifest,
+  MANIFEST_PATH,
+  PUBLIC_IMAGES_DIR,
+  runAssetSync,
+  runAssetSyncCli,
   validateHttpsAllowlistedUrl,
 } from './lib/asset-sync.mjs';
-import { mapWithConcurrency } from './lib/concurrency.mjs';
 import { readBoundedResponseText } from './lib/http-body.mjs';
-import { resolveSafeAssetPath } from './lib/safe-asset-path.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 export const PASTTRACK_CATALOG_PATH = path.join(ROOT, 'src', 'data', 'pastTrackSources.json');
-export const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
-export const PUBLIC_IMAGES_DIR = path.join(ROOT, 'public', 'images');
+export { DEFAULT_DOWNLOAD_CONCURRENCY, MANIFEST_PATH, PUBLIC_IMAGES_DIR };
 
 export const ALLOWED_PAGE_HOSTS = new Set([
   'www.search.staffspasttrack.org.uk',
   'potteries.staffspasttrack.org.uk',
 ]);
 export const ALLOWED_CDN_HOSTS = new Set(['cdn.staffordshire.gov.uk']);
-export const REQUEST_DELAY_MS = 350;
-export const DEFAULT_DOWNLOAD_CONCURRENCY = 4;
+export const REQUEST_DELAY_MS = DEFAULT_REQUEST_DELAY_MS;
 export const REQUEST_TIMEOUT_MS = DEFAULT_REQUEST_TIMEOUT_MS;
-export const MAX_DOWNLOAD_BYTES = 25 * 1024 * 1024;
-export const MAX_PAGE_HTML_BYTES = 2 * 1024 * 1024;
-export const MAX_INPUT_PIXELS = 100_000_000;
+export const MAX_DOWNLOAD_BYTES = DEFAULT_MAX_DOWNLOAD_BYTES;
+export const MAX_PAGE_HTML_BYTES = DEFAULT_MAX_PAGE_HTML_BYTES;
+export const MAX_INPUT_PIXELS = DEFAULT_MAX_INPUT_PIXELS;
 export const MAX_REDIRECTS = DEFAULT_MAX_REDIRECTS;
 
 class PastTrackUrlError extends AssetUrlValidationError {
@@ -87,19 +89,21 @@ export async function downloadPastTrackImage(
   fetchImpl = fetch,
   { maxBytes = MAX_DOWNLOAD_BYTES, limitInputPixels = MAX_INPUT_PIXELS } = {}
 ) {
-  const res = await fetchWithRetry(imageUrl, 3, fetchImpl, { allowedHosts: ALLOWED_CDN_HOSTS });
-  const rawBuffer = await readBoundedResponseBuffer(res, maxBytes, {
-    rejectEmpty: true,
-    sourceUrl: imageUrl,
-  });
-  const { originalWidth, originalHeight, bytes, format } = await validateAndNormalizeImageBuffer(
-    rawBuffer,
+  const { originalWidth, originalHeight, bytes, format } = await downloadAndNormalizeAssetImage(
+    imageUrl,
     outputPath,
+    fetchImpl,
     {
-      sourceUrl: imageUrl,
+      allowedHosts: ALLOWED_CDN_HOSTS,
+      maxBytes,
       limitInputPixels,
+      rejectEmpty: true,
       targetFormat: 'auto',
       jpegQuality: 90,
+      maxRedirects: MAX_REDIRECTS,
+      timeoutMs: REQUEST_TIMEOUT_MS,
+      validateUrl: validatePastTrackUrl,
+      isValidationError: (err) => err instanceof PastTrackUrlError,
     }
   );
   return {
@@ -123,90 +127,57 @@ export async function syncPastTrackAssets(options = {}) {
     silent = false,
   } = options;
 
-  const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
-  if (!Array.isArray(catalog) || catalog.length === 0) {
-    throw new Error('src/data/pastTrackSources.json must be a non-empty array');
-  }
+  const { catalog, manifest, outputPathByFile } = loadCatalogAndManifest(
+    catalogPath,
+    manifestPath,
+    publicImagesDir,
+    { catalogLabel: 'src/data/pastTrackSources.json' }
+  );
 
-  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  if (!Array.isArray(manifest)) {
-    throw new Error('src/data/imageManifest.json must be a JSON array');
-  }
-
-  // Validate ALL catalog filenames and directory containment fail-closed BEFORE any fetch/write
-  const preparedCatalog = catalog.map((item) => ({
+  const preparedItems = catalog.map((item) => ({
     item,
     pageUrl:
       item.sourceUrl ??
       `https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=${item.resourceId}`,
-    outputPath: resolveSafeAssetPath(publicImagesDir, item.file),
+    outputPath: outputPathByFile.get(item.file),
   }));
 
-  await fs.promises.mkdir(publicImagesDir, { recursive: true });
-
-  let completedCount = 0;
-  const syncedEntries = await mapWithConcurrency(
-    preparedCatalog,
+  return runAssetSync({
+    preparedItems,
+    manifest,
+    manifestPath,
+    publicImagesDir,
     concurrency,
-    async ({ item, pageUrl, outputPath }) => {
-      if (skipExisting && fs.existsSync(outputPath) && fs.statSync(outputPath).size > 0) {
-        completedCount += 1;
-        if (!silent) {
-          console.log(`[${completedCount}/${catalog.length}] ${item.file} (cached on disk)`);
-        }
-      } else {
-        const pageRes = await fetchWithRetry(pageUrl, 3, fetchImpl, {
-          allowedHosts: ALLOWED_PAGE_HOSTS,
-        });
-        const html = await readBoundedResponseText(pageRes, MAX_PAGE_HTML_BYTES);
-        const cdnUrl = extractOgImageUrl(html);
-
-        const dl = await downloadPastTrackImage(cdnUrl, outputPath, fetchImpl);
-        completedCount += 1;
-
-        if (!silent) {
-          console.log(
-            `[${completedCount}/${catalog.length}] ${item.file} (${dl.width}x${dl.height}) · ${(dl.bytes / 1024).toFixed(0)} KiB · ${cdnUrl}`
-          );
-        }
-
-        if (delayMs > 0) {
-          await sleep(delayMs);
-        }
-      }
-
-      return {
-        file: item.file,
-        caption: item.caption,
-        alt: item.alt,
-        category: item.category ?? 'Historic Photographs',
-        source: item.source ?? 'Stoke-on-Trent City Archives / Staffordshire Past Track',
-        archiveRef: item.archiveRef,
-        ...(item.sourceId ? { sourceId: item.sourceId } : {}),
-        date: item.date,
-        creator: item.creator ?? 'Bert Bentley',
-        license: item.license ?? 'Private archive copy (attributed)',
-        sourceUrl: pageUrl,
-      };
-    }
-  );
-
-  const { dossierSync } = await mergeAndWriteImageManifest(manifestPath, manifest, syncedEntries, {
+    delayMs,
+    skipExisting,
     syncDossier,
+    silent,
+    providerLabel: 'Staffordshire Past Track',
+    downloadItem: async ({ pageUrl, outputPath }) => {
+      const pageRes = await fetchWithRetry(pageUrl, 3, fetchImpl, {
+        allowedHosts: ALLOWED_PAGE_HOSTS,
+      });
+      const html = await readBoundedResponseText(pageRes, MAX_PAGE_HTML_BYTES);
+      const cdnUrl = extractOgImageUrl(html);
+      const dl = await downloadPastTrackImage(cdnUrl, outputPath, fetchImpl);
+      return { dl, cdnUrl };
+    },
+    formatDownloadedLog: ({ completedCount, totalCount, prepared, downloadResult }) =>
+      `[${completedCount}/${totalCount}] ${prepared.item.file} (${downloadResult.dl.width}x${downloadResult.dl.height}) · ${(downloadResult.dl.bytes / 1024).toFixed(0)} KiB · ${downloadResult.cdnUrl}`,
+    buildManifestEntry: ({ item, pageUrl }) => ({
+      file: item.file,
+      caption: item.caption,
+      alt: item.alt,
+      category: item.category ?? 'Historic Photographs',
+      source: item.source ?? 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+      archiveRef: item.archiveRef,
+      ...(item.sourceId ? { sourceId: item.sourceId } : {}),
+      date: item.date,
+      creator: item.creator ?? 'Bert Bentley',
+      license: item.license ?? 'Private archive copy (attributed)',
+      sourceUrl: pageUrl,
+    }),
   });
-  if (!silent) {
-    console.log(
-      `Synced ${syncedEntries.length} Staffordshire Past Track assets into public/images/, merged provenance into src/data/imageManifest.json (${manifest.length} total entries), and synced ${dossierSync.updatedCount} dossier caption(s).`
-    );
-    console.log('Next step: run "npm run optimize:images" to regenerate WebP/AVIF derivatives.');
-  }
-  return { syncedCount: syncedEntries.length, manifest };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  const onlyMissing = process.argv.includes('--only-missing');
-  syncPastTrackAssets({ skipExisting: onlyMissing }).catch((err) => {
-    console.error(`Past Track asset sync failed: ${err.message}`);
-    process.exit(1);
-  });
-}
+runAssetSyncCli(import.meta.filename, syncPastTrackAssets, 'Past Track asset sync failed');

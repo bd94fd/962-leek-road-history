@@ -1,6 +1,6 @@
 import {
-  type MutableRefObject,
   type ReactNode,
+  type RefObject,
   useCallback,
   useEffect,
   useMemo,
@@ -27,12 +27,7 @@ import {
   SPEECH_RATES,
   type SpeechRate,
   useAudioTour,
-  useAudioTourActions,
-  useAudioTourActionsOptional,
   useAudioTourOptional,
-  useAudioTourPlayback,
-  useAudioTourPlaybackOptional,
-  useAudioTourProgress,
 } from './audioTourTypes';
 
 export {
@@ -42,16 +37,9 @@ export {
   type AudioTourPlaybackContextValue,
   type AudioTourProgressContextValue,
   getSpeechRateMeta,
-  isSpeechSynthesisSupported,
-  SPEECH_RATES,
   type SpeechRate,
   useAudioTour,
-  useAudioTourActions,
-  useAudioTourActionsOptional,
   useAudioTourOptional,
-  useAudioTourPlayback,
-  useAudioTourPlaybackOptional,
-  useAudioTourProgress,
 };
 
 export function buildStorySpeechSegments(story: EnrichedLocalStory): string[] {
@@ -63,7 +51,7 @@ export function buildStorySpeechSegments(story: EnrichedLocalStory): string[] {
   ];
 }
 
-export function buildGuidedStopSpeechSegments(
+function buildGuidedStopSpeechSegments(
   stop: Pick<ActiveGuidedStop, 'stopTitle' | 'layerNote' | 'narrative'>
 ): string[] {
   return [stop.stopTitle, stop.layerNote, stop.narrative].filter((seg) => seg.trim().length > 0);
@@ -887,13 +875,13 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
 export function AudioTourProvider({ children }: { children: ReactNode }) {
   const bundle = useAudioTourEngineValue();
   return (
-    <AudioTourActionsContext.Provider value={bundle.actions}>
-      <AudioTourPlaybackContext.Provider value={bundle.playback}>
-        <AudioTourProgressContext.Provider value={bundle.progress}>
-          <AudioTourContext.Provider value={bundle.combined}>{children}</AudioTourContext.Provider>
-        </AudioTourProgressContext.Provider>
-      </AudioTourPlaybackContext.Provider>
-    </AudioTourActionsContext.Provider>
+    <AudioTourActionsContext value={bundle.actions}>
+      <AudioTourPlaybackContext value={bundle.playback}>
+        <AudioTourProgressContext value={bundle.progress}>
+          <AudioTourContext value={bundle.combined}>{children}</AudioTourContext>
+        </AudioTourProgressContext>
+      </AudioTourPlaybackContext>
+    </AudioTourActionsContext>
   );
 }
 
@@ -907,8 +895,8 @@ export function AudioTourEngine({
   initialAdvanceListenerRef,
 }: {
   onControllerChange: (bundle: AudioTourControllerBundle) => void;
-  pendingActionsRef: MutableRefObject<PendingAudioAction[]>;
-  initialAdvanceListenerRef: MutableRefObject<((storyId: string) => void) | null>;
+  pendingActionsRef: RefObject<PendingAudioAction[]>;
+  initialAdvanceListenerRef: RefObject<((storyId: string) => void) | null>;
 }) {
   const bundle = useAudioTourEngineValue();
   const valueRef = useRef(bundle.combined);

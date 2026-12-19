@@ -282,9 +282,9 @@ describe('Wave 27 performance improvements', () => {
 
       // PrintModeContext forces desktop table even on narrow viewport
       rerender(
-        <PrintModeContext.Provider value={true}>
+        <PrintModeContext value={true}>
           <PricesTab />
-        </PrintModeContext.Provider>
+        </PrintModeContext>
       );
       expect(screen.getByRole('table')).toBeTruthy();
       expect(screen.queryByLabelText('Sold price comparables cards')).toBeNull();

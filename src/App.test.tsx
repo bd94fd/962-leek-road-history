@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
-import { LightboxModal } from './components/LightboxModal';
+import LightboxModal from './components/LightboxModal';
 import { ARCHIVAL_DATASET, deriveBayNumberingBridge } from './data/deriveHistory';
 import { GALLERY_BY_FILE, GALLERY_ITEMS } from './data/galleryData';
 import {

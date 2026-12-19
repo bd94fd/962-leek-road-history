@@ -31,6 +31,7 @@ import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 import { SearchMatchBanner } from './SearchMatchBanner';
+import type { TabFocusQueryProps } from './tabFocusQueryProps';
 
 const ERAS: readonly TimelineEraFilter[] = ['All', ...TIMELINE_ERAS];
 
@@ -417,18 +418,12 @@ function TimelineSourcesDisclosure({
   );
 }
 
-interface TimelineTabProps {
+interface TimelineTabProps extends TabFocusQueryProps {
   onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
   onJumpToMap?: (landmarkId: string, mapOverrides?: Partial<MapUrlParams>) => void;
   onJumpToCompare?: (pairId: string) => void;
-  focusedItemId?: string | null;
-  focusRequestNonce?: number;
-  initialQuery?: string | null;
-  onQueryChange?: (query: string) => void;
   selectedEra?: TimelineEraFilter;
   onEraChange?: (era: TimelineEraFilter) => void;
-  onClearFocus?: () => void;
-  onReturnToSearch?: () => void;
 }
 
 export default function TimelineTab({

@@ -6,16 +6,16 @@
  *
  * NOT run during offline CI (`npm run verify`).
  */
-import path from 'node:path';
 import { canonicalizeUrl } from '../lib/canonical-url.mjs';
-import { defaultFirecrawlPool, FIRECRAWL_MAX_CONCURRENCY } from '../lib/firecrawl-guard.mjs';
-import { DEFAULT_CACHE_TTL_SECONDS, DEFAULT_HTTP_CACHE_DIR } from '../lib/http-cache.mjs';
+import { FIRECRAWL_MAX_CONCURRENCY } from '../lib/firecrawl-guard.mjs';
 import {
+  COMMON_RESEARCH_HELP_OPTIONS,
+  emitJsonOrSummary,
   fetchCachedJson,
   parseCommonResearchArgs,
+  parsePositiveIntFlag,
   runCachedBatchQueries,
-  runMain,
-  writeJsonFile,
+  runIfDirectExecution,
 } from './lib.mjs';
 
 const DEFAULT_SQUARES = ['SJ9047', 'SJ8947', 'SJ9046', 'SJ9048', 'SJ9147'];
@@ -31,11 +31,7 @@ across the Trent Terrace / Bucknall OS grid squares.
 Options:
   --squares <list>     Comma-separated OS 1km grid squares (default: ${DEFAULT_SQUARES.join(',')})
   --limit <n>          Max items per grid square (default: 20)
-  --no-cache           Bypass local disk cache (.cache/research-http/)
-  --cache-ttl <sec>    Disk cache TTL in seconds (default: ${DEFAULT_CACHE_TTL_SECONDS})
-  --json               Print full JSON output to stdout
-  --out <path>         Write structured JSON results to file
-  --help, -h           Show this help message
+${COMMON_RESEARCH_HELP_OPTIONS}
 
 Examples:
   npm run research:geograph
@@ -57,11 +53,7 @@ export function parseArgs(argv) {
       .filter(Boolean);
   }
 
-  let limit = 20;
-  if (typeof values.limit === 'string') {
-    const parsed = Number.parseInt(values.limit, 10);
-    if (Number.isFinite(parsed) && parsed > 0) limit = parsed;
-  }
+  const limit = parsePositiveIntFlag(values.limit, 20);
 
   return {
     squares,
@@ -78,29 +70,13 @@ export async function queryGridSquare(
   square,
   limit,
   apiBaseUrl = DEFAULT_API_BASE_URL,
-  {
-    cache = null,
-    cacheDir = DEFAULT_HTTP_CACHE_DIR,
-    noCache = false,
-    cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
-    now,
-    sleep,
-    circuitBreaker = null,
-    fetchImpl,
-  } = {}
+  fetchOptions = {}
 ) {
   const url = `${apiBaseUrl}?text=${encodeURIComponent(square)}&format=JSON`;
 
   const cachedRes = await fetchCachedJson(url, {
-    cache,
-    cacheDir,
-    noCache,
-    cacheTtlSeconds,
-    now,
+    ...fetchOptions,
     errorPrefix: `Geograph HTTP (${square})`,
-    circuitBreaker,
-    sleep,
-    fetchImpl,
   });
 
   const data = cachedRes.body;
@@ -146,32 +122,14 @@ export async function queryGridSquare(
 export async function querySquares(
   squares,
   limit,
-  {
-    apiBaseUrl = DEFAULT_API_BASE_URL,
-    concurrency = GEOGRAPH_CONCURRENCY,
-    cacheDir = DEFAULT_HTTP_CACHE_DIR,
-    noCache = false,
-    cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
-    now,
-    sleep,
-    pool = defaultFirecrawlPool,
-    circuitBreaker = null,
-    fetchImpl,
-  } = {}
+  { apiBaseUrl = DEFAULT_API_BASE_URL, concurrency = GEOGRAPH_CONCURRENCY, ...batchOptions } = {}
 ) {
   const { successes: results, errors } = await runCachedBatchQueries(
     squares,
     (square, ctx) => queryGridSquare(square, limit, apiBaseUrl, ctx),
     {
+      ...batchOptions,
       concurrency,
-      cacheDir,
-      noCache,
-      cacheTtlSeconds,
-      now,
-      sleep,
-      pool,
-      circuitBreaker,
-      fetchImpl,
       normalizeKey: (s) => String(s).trim().toUpperCase(),
       errorKey: 'square',
     }
@@ -218,34 +176,24 @@ async function main() {
     photos: [...deduped.values()],
   };
 
-  const savedPath = opts.out ? writeJsonFile(opts.out, payload) : null;
-
-  if (opts.json) {
-    console.log(JSON.stringify(payload, null, 2));
-    return;
-  }
-
-  console.log(`Geograph UK Corridor Discovery (${payload.queriedAt})`);
-  console.log(`Squares queried: ${opts.squares.join(', ')}`);
-  for (const row of payload.bySquare) {
-    console.log(`  - ${row.square}: ${row.count} photo(s)`);
-  }
-  console.log(`Total unique CC-licensed photos: ${payload.totalUniquePhotos}`);
-  if (payload.photos.length > 0) {
-    console.log('\nSample hits:');
-    for (const p of payload.photos.slice(0, 8)) {
-      console.log(`  * [${p.gridRef}] ${p.title} — ${p.author} (${p.pageUrl ?? 'no URL'})`);
+  emitJsonOrSummary(payload, opts, () => {
+    console.log(`Geograph UK Corridor Discovery (${payload.queriedAt})`);
+    console.log(`Squares queried: ${opts.squares.join(', ')}`);
+    for (const row of payload.bySquare) {
+      console.log(`  - ${row.square}: ${row.count} photo(s)`);
     }
-  }
-  if (errors.length > 0) {
-    console.error('\nWarnings/errors:');
-    for (const e of errors) console.error(`  ! ${e.square}: ${e.error}`);
-  }
-  if (savedPath) {
-    console.log(`\nSaved JSON report to ${savedPath}`);
-  }
+    console.log(`Total unique CC-licensed photos: ${payload.totalUniquePhotos}`);
+    if (payload.photos.length > 0) {
+      console.log('\nSample hits:');
+      for (const p of payload.photos.slice(0, 8)) {
+        console.log(`  * [${p.gridRef}] ${p.title} — ${p.author} (${p.pageUrl ?? 'no URL'})`);
+      }
+    }
+    if (errors.length > 0) {
+      console.error('\nWarnings/errors:');
+      for (const e of errors) console.error(`  ! ${e.square}: ${e.error}`);
+    }
+  });
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  runMain(main, 'Geograph query failed');
-}
+runIfDirectExecution(import.meta.filename, main, 'Geograph query failed');

@@ -293,6 +293,31 @@ export function parseCommonResearchArgs(argv, extraOptions = {}) {
 }
 
 /**
+ * Parses a positive integer CLI flag value, falling back to `defaultValue` for
+ * missing, non-numeric, zero, or negative inputs.
+ *
+ * @param {unknown} value
+ * @param {number} defaultValue
+ * @returns {number}
+ */
+export function parsePositiveIntFlag(value, defaultValue) {
+  if (typeof value !== 'string') return defaultValue;
+  const parsed = Number.parseInt(value, 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : defaultValue;
+}
+
+/**
+ * Shared CLI `--help` option lines common to all research query scripts.
+ */
+export const COMMON_RESEARCH_HELP_OPTIONS = [
+  '  --no-cache           Bypass local disk cache (.cache/research-http/)',
+  `  --cache-ttl <sec>    Disk cache TTL in seconds (default: ${DEFAULT_CACHE_TTL_SECONDS})`,
+  '  --json               Print full JSON output to stdout',
+  '  --out <path>         Write structured JSON results to file',
+  '  --help, -h           Show this help message',
+].join('\n');
+
+/**
  * Resolves the target file path, ensures parent directories exist, writes
  * pretty-printed JSON with a trailing newline, and returns the resolved path.
  *
@@ -305,6 +330,35 @@ export function writeJsonFile(targetPath, data) {
   fs.mkdirSync(path.dirname(resolved), { recursive: true });
   fs.writeFileSync(resolved, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
   return resolved;
+}
+
+/**
+ * Writes `--out` JSON if requested, then either prints `--json` output to stdout
+ * or invokes `printSummary` followed by the saved file notice.
+ *
+ * @param {unknown} payload
+ * @param {{ out?: string | null, json?: boolean }} options
+ * @param {(payload: any, savedPath: string | null) => void} printSummary
+ * @param {{ log?: (msg: string) => void }} [hooks]
+ * @returns {string | null}
+ */
+export function emitJsonOrSummary(
+  payload,
+  { out = null, json = false } = {},
+  printSummary,
+  hooks = {}
+) {
+  const log = hooks.log ?? console.log;
+  const savedPath = out ? writeJsonFile(out, payload) : null;
+  if (json) {
+    log(JSON.stringify(payload, null, 2));
+    return savedPath;
+  }
+  printSummary(payload, savedPath);
+  if (savedPath) {
+    log(`\nSaved JSON report to ${savedPath}`);
+  }
+  return savedPath;
 }
 
 /**
@@ -324,4 +378,21 @@ export function runMain(mainFn, errorPrefix, hooks = {}) {
       logError(`${errorPrefix}: ${err instanceof Error ? err.message : String(err)}`);
       exit(1);
     });
+}
+
+/**
+ * Invokes `runMain(mainFn, errorPrefix)` only when the script is executed
+ * directly via Node (`process.argv[1]` resolves to `importMetaFilename`).
+ *
+ * @param {string} importMetaFilename
+ * @param {() => Promise<void>} mainFn
+ * @param {string} errorPrefix
+ * @param {{ argv1?: string | undefined, error?: (msg: string) => void, exit?: (code: number) => void }} [hooks]
+ */
+export function runIfDirectExecution(importMetaFilename, mainFn, errorPrefix, hooks = {}) {
+  const argv1 = 'argv1' in hooks ? hooks.argv1 : process.argv[1];
+  if (argv1 && path.resolve(argv1) === importMetaFilename) {
+    return runMain(mainFn, errorPrefix, hooks);
+  }
+  return undefined;
 }

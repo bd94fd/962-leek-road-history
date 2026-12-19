@@ -2256,9 +2256,9 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       const hashContent = fs.readFileSync(hashStateFile, 'utf8');
       const usesCanonicalRegistry =
         hashContent.includes('WALKING_ADVENTURE_IDS') &&
-        hashContent.includes('export const VALID_WALKING_TRAIL_IDS');
+        /(?:export )?const VALID_WALKING_TRAIL_IDS/.test(hashContent);
       const validTrailsMatch = hashContent.match(
-        /export const VALID_WALKING_TRAIL_IDS(?::[^=]+)?\s*=\s*\[([\s\S]*?)\];/
+        /(?:export )?const VALID_WALKING_TRAIL_IDS(?::[^=]+)?\s*=\s*\[([\s\S]*?)\];/
       );
       if (!usesCanonicalRegistry && validTrailsMatch && indexAdvIds.length > 0) {
         const hashTrailIds = [...validTrailsMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);

@@ -40,7 +40,7 @@ import { CitationList } from './CitationList';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { ResponsivePicture } from './ResponsivePicture';
 
-export function formatExtraPhotoCaption(date: string, caption: string): string {
+function formatExtraPhotoCaption(date: string, caption: string): string {
   const trimmedDate = date.trim();
   const trimmedCaption = caption.trim();
   if (!trimmedDate) return trimmedCaption;
@@ -447,7 +447,7 @@ function StoryReaderModalInner({
                         aria-label={
                           useHeroMatte ? `Zoom photograph: ${heroGalleryItem.caption}` : undefined
                         }
-                        className="absolute inset-0 z-10 flex items-start sm:items-end justify-end p-3 cursor-pointer focus:outline-none"
+                        className="absolute inset-0 z-10 flex items-start sm:items-end justify-end p-3 cursor-pointer focus:outline-hidden"
                       >
                         {!useHeroMatte && (
                           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 text-white text-xs font-medium backdrop-blur-xs border border-white/15">

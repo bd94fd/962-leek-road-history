@@ -230,7 +230,7 @@ export interface ParsedCoordinateQuery {
  * using the inverse Airy 1830 Transverse Mercator projection and the negated 7-parameter
  * Helmert transformation.
  */
-export function osgb36EastNorthToWgs84(easting: number, northing: number): Wgs84Coords {
+function osgb36EastNorthToWgs84(easting: number, northing: number): Wgs84Coords {
   const e2Airy = 1 - (AIRY_B * AIRY_B) / (AIRY_A * AIRY_A);
   const n = (AIRY_A - AIRY_B) / (AIRY_A + AIRY_B);
   const n2 = n * n;
@@ -331,7 +331,7 @@ export function osgb36EastNorthToWgs84(easting: number, northing: number): Wgs84
  * into WGS84 coordinates centred at the midpoint of the grid square.
  * Rejects references containing the letter `I`, odd digit counts, or squares outside GB bounds.
  */
-export function parseOsgbGridRefToWgs84(raw: string): ParsedCoordinateQuery | null {
+function parseOsgbGridRefToWgs84(raw: string): ParsedCoordinateQuery | null {
   const compact = raw.trim().toUpperCase().replace(/\s+/g, '');
   const match = /^([A-HJ-Z])([A-HJ-Z])(\d{4}|\d{6}|\d{8}|\d{10})$/.exec(compact);
   if (!match) return null;
@@ -425,7 +425,7 @@ export function parseCoordinateQuery(raw: string): ParsedCoordinateQuery | null 
 /**
  * Haversine geodesic distance between two WGS84 points in metres.
  */
-export function haversineMeters(lat1: number, lon1: number, lat2: number, lon2: number): number {
+function haversineMeters(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const dLat = (lat2 - lat1) * DEG_TO_RAD;
   const dLon = (lon2 - lon1) * DEG_TO_RAD;
   const rLat1 = lat1 * DEG_TO_RAD;

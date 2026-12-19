@@ -69,8 +69,6 @@ export const HF_EXPORT_SPLIT_FILES = [
   'audit_corrections.jsonl',
 ] as const;
 
-export { EXCLUDED_HOMONYM_REGEX };
-
 function parseGbpAmount(rawPrice: string): number {
   const match = rawPrice.match(/£\s*([\d,]+)/);
   if (!match) {

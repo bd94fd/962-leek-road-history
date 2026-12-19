@@ -8,7 +8,7 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
-import type { MutableRefObject } from 'react';
+import type { RefObject } from 'react';
 import { SOURCES_COUNT } from '../data/landingData';
 import type { HouseSubTabId, TabId } from '../utils/hashState';
 import { AccessibleTabList } from './AccessibleTabList';
@@ -41,7 +41,7 @@ const HOUSE_SUB_TABS: {
 export interface HouseSubNavProps {
   activeHouseSubTab: HouseSubTabId;
   onSelectTab: (tab: TabId) => void;
-  houseSubTabRefs: MutableRefObject<Partial<Record<HouseSubTabId, HTMLButtonElement | null>>>;
+  houseSubTabRefs: RefObject<Partial<Record<HouseSubTabId, HTMLButtonElement | null>>>;
   isPreparingPrint: boolean;
   onPrintDossier: () => void;
 }

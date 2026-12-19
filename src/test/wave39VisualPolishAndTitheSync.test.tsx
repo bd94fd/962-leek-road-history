@@ -130,9 +130,9 @@ describe('Wave 39 — Visual Polish & Sync #11 1845 Tithe-Index Integration', ()
 
     // PrintMode auto-expands collapsible citations without requiring click
     const printRender = render(
-      <PrintModeContext.Provider value={true}>
+      <PrintModeContext value={true}>
         <CitationList sourceIds={['tna_ir58_valuation', 'epc_962']} collapsible />
-      </PrintModeContext.Provider>
+      </PrintModeContext>
     );
     expect(
       within(printRender.container).getAllByRole('button', { name: /Copy citation/i }).length

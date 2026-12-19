@@ -14,75 +14,28 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC_DIR = path.join(ROOT, 'src');
 const SCRIPTS_DIR = path.join(ROOT, 'scripts');
 
 const IGNORED_SRC_FILES = new Set(['src/main.tsx', 'src/vite-env.d.ts']);
 
 /**
- * Explicit allowlist for exports intentionally retained outside this check:
- * - Sibling-insight APIs preserved for other waves
- * - Public utility/state APIs and validator-referenced constants
+ * Explicit allowlist for exports intentionally retained outside static import analysis:
+ * - Constants validated via regex or loaded at build time by scripts using `loadTsModule`
  * Key format: `<posix-relative-path>:<exportName>`
  */
 const ALLOWED_UNUSED_EXPORTS = new Set([
-  // Sibling insight: lightboxViewport v1 API
-  'src/utils/lightboxViewport.ts:LIGHTBOX_MIN_SCALE',
-  'src/utils/lightboxViewport.ts:LIGHTBOX_MAX_SCALE',
-  'src/utils/lightboxViewport.ts:LIGHTBOX_ZOOM_STEP',
-  'src/utils/lightboxViewport.ts:LIGHTBOX_DOUBLE_CLICK_SCALE',
-  'src/utils/lightboxViewport.ts:clampLightboxScale',
-  'src/utils/lightboxViewport.ts:stepLightboxZoom',
-  'src/utils/lightboxViewport.ts:clampLightboxPan',
-  'src/utils/lightboxViewport.ts:getLightboxDownloadUrl',
-  'src/utils/lightboxViewport.ts:getLightboxDownloadFilename',
-  // Sibling insight: comparisonPairs lookup map
-  'src/data/comparisonPairs.ts:COMPARISON_BY_ID',
   // Referenced by scripts/validate-archive.mjs parity checks
   'src/data/comparisonPairsIndex.ts:COMPARISON_PAIR_ID_BY_LANDMARK',
   'src/data/comparisonPairsIndex.ts:COMPARISON_PAIR_IDS_BY_LANDMARK',
   'src/data/comparisonPairsIndex.ts:COMPARISON_PAIR_SHORT_LABELS',
-  // Public module APIs & constants outside Wave 35 encapsulation scope
-  'src/components/ExploreTab.tsx:shouldUseExploreCardMatte',
-  'src/components/SpyglassLensOverlay.tsx:SPYGLASS_RADIUS_PRESETS',
-  'src/contexts/AudioTourContext.tsx:SPEECH_RATES',
-  'src/contexts/AudioTourContext.tsx:isSpeechSynthesisSupported',
-  'src/data/evidenceLinks.ts:HOUSE_GALLERY_FILES',
-  'src/data/evidenceLinks.ts:RESIDENT_EVIDENCE',
-  'src/data/evidenceLinks.ts:TERRACE_EVIDENCE',
-  'src/utils/comparisonFraming.ts:AUTO_FILL_MAX_CROP_PERCENT',
-  'src/utils/comparisonFraming.ts:MAX_COMPARISON_ASPECT',
-  'src/utils/comparisonFraming.ts:MIN_COMPARISON_ASPECT',
-  'src/utils/comparisonFraming.ts:computePlateCropPercent',
-  'src/utils/comparisonFraming.ts:computeWorstCaseCropPercent',
-  'src/utils/hashState.ts:HOUSE_SUB_TABS',
-  'src/utils/hashState.ts:VALID_WALKING_TRAIL_IDS',
-  'src/utils/offlineTrails.ts:SAVED_TRAIL_CACHE_NAME',
-  'src/utils/offlineTrails.ts:collectTrailOfflineAssetUrls',
-  'src/utils/offlineTrails.ts:saveTrailForOffline',
-  'src/utils/offlineTrails.ts:verifyStoredOfflineTrails',
-  'src/utils/osgb.ts:haversineMeters',
-  'src/utils/osgb.ts:osgb36EastNorthToWgs84',
-  'src/utils/osgb.ts:parseOsgbGridRefToWgs84',
-  'src/utils/savedCollection.ts:SAVED_COLLECTION_STORAGE_KEY',
-  'src/utils/savedCollection.ts:clearSavedCollection',
-  'src/utils/savedCollection.ts:getSavedCollectionCount',
-  'src/utils/savedCollection.ts:mergeSavedCollection',
-  'src/utils/savedCollection.ts:readSavedCollection',
-  'src/utils/savedCollection.ts:removeSavedItem',
-  'src/utils/savedCollection.ts:replaceSavedCollection',
-  'src/utils/savedCollection.ts:toggleSavedComparison',
-  'src/utils/savedCollection.ts:toggleSavedItem',
-  'src/utils/savedCollection.ts:toggleSavedPlate',
-  'src/utils/savedCollection.ts:toggleSavedSource',
-  'src/utils/spatialExport.ts:escapeXml',
+  // Validated via regex parity checks in scripts/check-assets.mjs
+  'src/data/overviewData.ts:GALLERY_COUNT',
+  'src/data/overviewData.ts:HERO_FILE',
   // Consumed at build time by scripts/generate-storytelling-indexes.mjs (via esbuild loadTsModule)
   'src/utils/sourceBacklinks.ts:getSourceBacklinkIndex',
-  'src/utils/walkingDistance.ts:MAX_GOOGLE_MAPS_WAYPOINTS',
 ]);
 
 function toPosixRel(absPath) {
@@ -228,6 +181,103 @@ export function collectRuntimeExports(absPath, caches = null) {
   return exportedNames;
 }
 
+function parseDestructuredBindings(braceBody) {
+  const names = [];
+  let depth = 0;
+  let start = 0;
+  const parts = [];
+  for (let i = 0; i < braceBody.length; i += 1) {
+    const ch = braceBody[i];
+    if (ch === '{' || ch === '[' || ch === '(') depth += 1;
+    else if (ch === '}' || ch === ']' || ch === ')') depth -= 1;
+    else if (ch === ',' && depth === 0) {
+      parts.push(braceBody.slice(start, i));
+      start = i + 1;
+    }
+  }
+  parts.push(braceBody.slice(start));
+  for (const rawPart of parts) {
+    const part = rawPart.trim();
+    if (!part || part.startsWith('...')) continue;
+    const propMatch = part.match(/^([A-Za-z_$][\w$]*)\b/);
+    if (propMatch) {
+      names.push(propMatch[1]);
+    }
+  }
+  return names;
+}
+
+function findMatchingClose(str, openIdx, openChar, closeChar) {
+  let depth = 0;
+  for (let i = openIdx; i < str.length; i += 1) {
+    const ch = str[i];
+    if (ch === openChar) depth += 1;
+    else if (ch === closeChar) {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+function splitTopLevelCommas(str) {
+  const items = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < str.length; i += 1) {
+    const ch = str[i];
+    if (ch === '{' || ch === '[' || ch === '(') depth += 1;
+    else if (ch === '}' || ch === ']' || ch === ')') depth -= 1;
+    else if (ch === ',' && depth === 0) {
+      items.push(str.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  const tail = str.slice(start).trim();
+  if (tail) items.push(tail);
+  return items;
+}
+
+function markIdentifierMembers(source, varName, targetRel, markUsed) {
+  const memberRe = new RegExp(`\\b${varName}\\s*\\??\\.\\s*([A-Za-z_$][\\w$]*)\\b`, 'g');
+  for (const m of source.matchAll(memberRe)) {
+    markUsed(targetRel, m[1]);
+  }
+}
+
+function resolveDynamicExprTarget(expr, absPath, caches) {
+  const dynMatch = expr.match(/\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/);
+  if (dynMatch) {
+    return resolveImportTarget(absPath, dynMatch[1], caches);
+  }
+  const tsMatch = expr.match(/importTsModule\s*\(\s*path\.join\s*\(\s*ROOT\s*,([^)]+)\)\s*\)/);
+  if (tsMatch) {
+    const segments = [...tsMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
+    if (segments.length > 0) {
+      const targetAbs = path.join(ROOT, ...segments);
+      if (isExistingFile(targetAbs, caches)) {
+        return toPosixRel(targetAbs);
+      }
+    }
+  }
+  return null;
+}
+
+function applyBindingToTarget(binding, targetRel, searchScope, markUsed) {
+  const trimmed = binding.trim();
+  if (!trimmed) return;
+  if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+    for (const name of parseDestructuredBindings(trimmed.slice(1, -1))) {
+      markUsed(targetRel, name);
+    }
+    return;
+  }
+  const identMatch = trimmed.match(/^([A-Za-z_$][\w$]*)$/);
+  if (identMatch) {
+    markIdentifierMembers(searchScope, identMatch[1], targetRel, markUsed);
+  }
+}
+
 export function collectImports(absPath, usedByFile, wildcardFiles, caches = null) {
   const cleaned = getStrippedSource(absPath, caches);
 
@@ -275,27 +325,169 @@ export function collectImports(absPath, usedByFile, wildcardFiles, caches = null
     if (targetRel) wildcardFiles.add(targetRel);
   }
 
-  // Dynamic imports: `import('...')`
-  const dynImportRe = /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
-  for (const match of cleaned.matchAll(dynImportRe)) {
-    const targetRel = resolveImportTarget(absPath, match[1], caches);
-    if (targetRel) wildcardFiles.add(targetRel);
+  // Track character ranges handled by Promise.all([...]) so standalone dynamic import
+  // scanning does not re-process them.
+  const handledRanges = [];
+  const isInsideHandledRange = (idx) =>
+    handledRanges.some(([start, end]) => idx >= start && idx < end);
+
+  // 1. `const [a, b] = await Promise.all([...])` and `Promise.all([...]).then(([a, b]) => ...)`
+  const promiseAllRe = /Promise\.all\s*\(\s*\[/g;
+  for (const match of cleaned.matchAll(promiseAllRe)) {
+    const arrOpenIdx = match.index + match[0].length - 1;
+    const arrCloseIdx = findMatchingClose(cleaned, arrOpenIdx, '[', ']');
+    if (arrCloseIdx === -1) continue;
+    const exprs = splitTopLevelCommas(cleaned.slice(arrOpenIdx + 1, arrCloseIdx));
+    const targets = exprs.map((expr) => resolveDynamicExprTarget(expr, absPath, caches));
+    if (!targets.some(Boolean)) continue;
+
+    handledRanges.push([arrOpenIdx, arrCloseIdx + 1]);
+
+    // Check preceding `const|let|var [...] = await `
+    const before = cleaned.slice(Math.max(0, match.index - 2000), match.index);
+    const awaitAssignMatch = before.match(/=\s*await\s*$/);
+    if (awaitAssignMatch) {
+      const assignIdx = match.index - awaitAssignMatch[0].length;
+      const beforeAssign = cleaned.slice(Math.max(0, assignIdx - 2000), assignIdx).trimEnd();
+      if (beforeAssign.endsWith(']')) {
+        let depth = 0;
+        let bindOpenIdx = -1;
+        for (let i = beforeAssign.length - 1; i >= 0; i -= 1) {
+          const ch = beforeAssign[i];
+          if (ch === ']') depth += 1;
+          else if (ch === '[') {
+            depth -= 1;
+            if (depth === 0) {
+              bindOpenIdx = i;
+              break;
+            }
+          }
+        }
+        if (bindOpenIdx !== -1) {
+          const bindings = splitTopLevelCommas(beforeAssign.slice(bindOpenIdx + 1, -1));
+          const afterPromiseAll = cleaned.slice(arrCloseIdx + 1);
+          for (let i = 0; i < Math.min(bindings.length, targets.length); i += 1) {
+            if (targets[i]) {
+              applyBindingToTarget(bindings[i], targets[i], afterPromiseAll, markUsed);
+            }
+          }
+          continue;
+        }
+      }
+    }
+
+    // Check trailing `.then(([...]) => ...)`
+    const afterParenClose = cleaned.indexOf(')', arrCloseIdx + 1);
+    if (afterParenClose !== -1) {
+      const after = cleaned.slice(afterParenClose + 1);
+      const thenMatch = after.match(/^\s*\.then\s*\(\s*(?:async\s*)?\(\s*\[/);
+      if (thenMatch) {
+        const bindOpenIdx = afterParenClose + 1 + thenMatch[0].length - 1;
+        const bindCloseIdx = findMatchingClose(cleaned, bindOpenIdx, '[', ']');
+        if (bindCloseIdx !== -1) {
+          const bindings = splitTopLevelCommas(cleaned.slice(bindOpenIdx + 1, bindCloseIdx));
+          const thenOpenParenIdx =
+            afterParenClose + 1 + after.indexOf('(', thenMatch[0].indexOf('.then'));
+          const thenCloseParenIdx = findMatchingClose(cleaned, thenOpenParenIdx, '(', ')');
+          const callbackScope =
+            thenCloseParenIdx !== -1
+              ? cleaned.slice(bindCloseIdx + 1, thenCloseParenIdx)
+              : cleaned.slice(bindCloseIdx + 1);
+          for (let i = 0; i < Math.min(bindings.length, targets.length); i += 1) {
+            if (targets[i]) {
+              applyBindingToTarget(bindings[i], targets[i], callbackScope, markUsed);
+            }
+          }
+        }
+      }
+    }
   }
 
-  // Script helper dynamic TS imports: `importTsModule(path.join(ROOT, 'src', ...))`
+  // 2. Standalone dynamic imports: `import('...')` and `importTsModule(path.join(ROOT, ...))`
+  const standaloneDynamicCalls = [];
+  const dynImportRe = /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
+  for (const match of cleaned.matchAll(dynImportRe)) {
+    if (isInsideHandledRange(match.index)) continue;
+    const targetRel = resolveImportTarget(absPath, match[1], caches);
+    if (targetRel) {
+      standaloneDynamicCalls.push({
+        targetRel,
+        start: match.index,
+        end: match.index + match[0].length,
+      });
+    }
+  }
+
   const tsModuleImportRe = /importTsModule\s*\(\s*path\.join\s*\(\s*ROOT\s*,([^)]+)\)\s*\)/g;
   for (const match of cleaned.matchAll(tsModuleImportRe)) {
+    if (isInsideHandledRange(match.index)) continue;
     const segments = [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
     if (segments.length > 0) {
       const targetAbs = path.join(ROOT, ...segments);
       if (isExistingFile(targetAbs, caches)) {
-        wildcardFiles.add(toPosixRel(targetAbs));
+        standaloneDynamicCalls.push({
+          targetRel: toPosixRel(targetAbs),
+          start: match.index,
+          end: match.index + match[0].length,
+        });
       }
     }
   }
+
+  for (const { targetRel, start, end } of standaloneDynamicCalls) {
+    const before = cleaned.slice(Math.max(0, start - 600), start);
+    const after = cleaned.slice(end);
+
+    // Case A: `const { a, b } = await import(...)`
+    const destructAwaitMatch = before.match(/(?:const|let|var)\s*\{([\s\S]*?)\}\s*=\s*await\s*$/);
+    if (destructAwaitMatch) {
+      for (const name of parseDestructuredBindings(destructAwaitMatch[1])) {
+        markUsed(targetRel, name);
+      }
+      continue;
+    }
+
+    // Case B: `const mod = await import(...)`
+    const identAwaitMatch = before.match(/(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*await\s*$/);
+    if (identAwaitMatch) {
+      markIdentifierMembers(after, identAwaitMatch[1], targetRel, markUsed);
+      continue;
+    }
+
+    // Case C: `import(...).then(({ a, b }) => ...)`
+    const thenDestructMatch = after.match(/^\s*\.then\s*\(\s*(?:async\s*)?\(\s*\{([\s\S]*?)\}/);
+    if (thenDestructMatch) {
+      for (const name of parseDestructuredBindings(thenDestructMatch[1])) {
+        markUsed(targetRel, name);
+      }
+      continue;
+    }
+
+    // Case D: `import(...).then((mod) => ...)` or `.then(mod => ...)`
+    const thenIdentMatch = after.match(
+      /^\s*\.then\s*\(\s*(?:async\s*)?(?:\(\s*([A-Za-z_$][\w$]*)\s*\)|([A-Za-z_$][\w$]*))\s*=>/
+    );
+    if (thenIdentMatch) {
+      const varName = thenIdentMatch[1] ?? thenIdentMatch[2];
+      const thenParenIdx = end + after.indexOf('(');
+      const thenCloseIdx = findMatchingClose(cleaned, thenParenIdx, '(', ')');
+      const callbackScope = thenCloseIdx !== -1 ? cleaned.slice(thenParenIdx, thenCloseIdx) : after;
+      markIdentifierMembers(callbackScope, varName, targetRel, markUsed);
+      continue;
+    }
+
+    // Case E: Lazy component loader `() => import('./Component')`
+    if (/=>\s*$/.test(before)) {
+      markUsed(targetRel, 'default');
+      continue;
+    }
+
+    // Unrecognized dynamic import shape: fall back to wildcard so we don't produce false positives
+    wildcardFiles.add(targetRel);
+  }
 }
 
-export function runExportBoundaryCheck() {
+export function runExportBoundaryCheck({ allowedUnusedExports = ALLOWED_UNUSED_EXPORTS } = {}) {
   const allSrcFiles = walkFiles(SRC_DIR, ['.ts', '.tsx']);
   const allScriptFiles = walkFiles(SCRIPTS_DIR, ['.mjs', '.js', '.ts']);
 
@@ -323,31 +515,47 @@ export function runExportBoundaryCheck() {
   }
 
   const violations = [];
+  const exportsByFile = new Map();
   let totalExportsChecked = 0;
 
   for (const absPath of srcProdFiles) {
     const rel = toPosixRel(absPath);
     const exportedNames = collectRuntimeExports(absPath, caches);
+    exportsByFile.set(rel, exportedNames);
     const usedNames = usedByFile.get(rel) ?? new Set();
     const isWildcardImported = wildcardFiles.has(rel);
 
     for (const name of exportedNames) {
       totalExportsChecked += 1;
       if (isWildcardImported || usedNames.has(name)) continue;
-      if (ALLOWED_UNUSED_EXPORTS.has(`${rel}:${name}`)) continue;
+      if (allowedUnusedExports.has(`${rel}:${name}`)) continue;
       violations.push(`${rel}: ${name}`);
+    }
+  }
+
+  const staleAllowlist = [];
+  for (const entry of allowedUnusedExports) {
+    const colonIdx = entry.lastIndexOf(':');
+    const rel = entry.slice(0, colonIdx);
+    const name = entry.slice(colonIdx + 1);
+    const exportedNames = exportsByFile.get(rel);
+    if (!exportedNames?.has(name)) {
+      staleAllowlist.push(`${entry} (export does not exist)`);
+    } else if (wildcardFiles.has(rel) || usedByFile.get(rel)?.has(name)) {
+      staleAllowlist.push(`${entry} (export now has a production caller)`);
     }
   }
 
   return {
     violations,
+    staleAllowlist,
     totalExportsChecked,
     moduleCount: srcProdFiles.length,
   };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { violations, totalExportsChecked, moduleCount } = runExportBoundaryCheck();
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
+  const { violations, staleAllowlist, totalExportsChecked, moduleCount } = runExportBoundaryCheck();
 
   if (violations.length > 0) {
     console.error(
@@ -359,6 +567,21 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.error(
       '\nUn-export internal helpers, delete dead exports, or migrate test-only callers to public APIs.'
     );
+  }
+
+  if (staleAllowlist.length > 0) {
+    console.error(
+      `\nExport boundary check failed — ${staleAllowlist.length} stale ALLOWED_UNUSED_EXPORTS entr(y/ies):\n`
+    );
+    for (const entry of staleAllowlist.sort()) {
+      console.error(`  - ${entry}`);
+    }
+    console.error(
+      '\nRemove stale entries from ALLOWED_UNUSED_EXPORTS in scripts/check-exports.mjs.'
+    );
+  }
+
+  if (violations.length > 0 || staleAllowlist.length > 0) {
     process.exit(1);
   }
 

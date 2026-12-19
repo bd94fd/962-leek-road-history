@@ -286,14 +286,14 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       .getByRole('list', { name: /Archival and local films list/i })
       .querySelectorAll('li');
     expect(listItems.length).toBe(VIDEOS.length);
-    expect(listItems[0].className).not.toContain('hidden');
+    expect(listItems[0].classList.contains('hidden')).toBe(false);
     expect(listItems[6].className).toContain('hidden print:block');
 
     const toggleBtn = screen.getByRole('button', { name: `Show all ${VIDEOS.length} films` });
     expect(toggleBtn.getAttribute('aria-expanded')).toBe('false');
     await user.click(toggleBtn);
     expect(screen.getByRole('button', { name: 'Show fewer films' })).toBeTruthy();
-    expect(listItems[6].className).not.toContain('hidden');
+    expect(listItems[6].classList.contains('hidden')).toBe(false);
 
     // Deep-linking to a film beyond index 5 auto-expands
     cleanup();
@@ -732,9 +732,9 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
 
     // PrintMode renders all 13 Overview Geology and all 10 Terrace Comparable citations expanded
     const printOverview = render(
-      <PrintModeContext.Provider value={true}>
+      <PrintModeContext value={true}>
         <OverviewTab onSelectImage={vi.fn()} />
-      </PrintModeContext.Provider>
+      </PrintModeContext>
     );
     const geologyHeading = within(printOverview.container).getByRole('heading', {
       name: /Geology, Mining & Environmental Context/i,
@@ -744,9 +744,9 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     printOverview.unmount();
 
     const printTerrace = render(
-      <PrintModeContext.Provider value={true}>
+      <PrintModeContext value={true}>
         <TerraceTab />
-      </PrintModeContext.Provider>
+      </PrintModeContext>
     );
     const printComparablesHeading = within(printTerrace.container).getByRole('heading', {
       name: /Comparable Interior Layouts/i,

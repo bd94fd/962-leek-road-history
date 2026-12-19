@@ -9,19 +9,18 @@
  *
  * NOT run during offline CI (`npm run verify`).
  */
-import path from 'node:path';
 import { canonicalizeUrl } from '../lib/canonical-url.mjs';
 import { defaultFirecrawlPool, FIRECRAWL_MAX_CONCURRENCY } from '../lib/firecrawl-guard.mjs';
-import { DEFAULT_CACHE_TTL_SECONDS, DEFAULT_HTTP_CACHE_DIR } from '../lib/http-cache.mjs';
 import { filterResearchRecords } from '../lib/ingestion-gate.mjs';
 import { DEFAULT_TNA_DETAILS_BASE_URL, enrichTnaSearchHits } from '../lib/tna-discovery.mjs';
 import {
+  COMMON_RESEARCH_HELP_OPTIONS,
+  emitJsonOrSummary,
   fetchCachedJson,
   parseCommonResearchArgs,
   runCachedBatchQueries,
-  runMain,
+  runIfDirectExecution,
   USER_AGENT,
-  writeJsonFile,
 } from './lib.mjs';
 
 const CORRIDOR_LAT = 53.02656;
@@ -39,11 +38,7 @@ Queries free UK Government and public archival APIs for 962 Leek Road / ST1 6AT:
   - Optional GOV.UK EPC Open Data API (when EPC_API_EMAIL & EPC_API_KEY env vars are set)
 
 Options:
-  --no-cache           Bypass local disk cache (.cache/research-http/)
-  --cache-ttl <sec>    Disk cache TTL in seconds (default: ${DEFAULT_CACHE_TTL_SECONDS})
-  --json               Print full JSON output to stdout
-  --out <path>         Write structured JSON results to file
-  --help, -h           Show this help message
+${COMMON_RESEARCH_HELP_OPTIONS}
 
 Examples:
   npm run research:uk-gov
@@ -89,14 +84,8 @@ export async function queryTnaDiscovery({
   resolveHierarchy = true,
   queries = ['"Trent Terrace"', '"Hanley and Bucknall Colliery"', '"Bucknall Saw Mills"'],
   concurrency = UK_OPEN_DATA_CONCURRENCY,
-  cacheDir = DEFAULT_HTTP_CACHE_DIR,
-  noCache = false,
-  cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
-  now,
-  sleep,
   pool = defaultFirecrawlPool,
-  circuitBreaker = null,
-  fetchImpl,
+  ...batchOptions
 } = {}) {
   const { successes, errors } = await runCachedBatchQueries(
     queries,
@@ -115,15 +104,9 @@ export async function queryTnaDiscovery({
       }));
     },
     {
+      ...batchOptions,
       concurrency,
-      cacheDir,
-      noCache,
-      cacheTtlSeconds,
-      now,
-      sleep,
       pool,
-      circuitBreaker,
-      fetchImpl,
       errorKey: 'query',
     }
   );
@@ -133,16 +116,10 @@ export async function queryTnaDiscovery({
   const deduped = dedupeByStableKey(rawRecords, stableRecordKey);
   const enriched = resolveHierarchy
     ? await enrichTnaSearchHits(deduped, {
+        ...batchOptions,
         detailsBaseUrl,
         concurrency,
-        cacheDir,
-        noCache,
-        cacheTtlSeconds,
-        now,
         pool,
-        circuitBreaker,
-        sleep,
-        fetchImpl,
         userAgent: USER_AGENT,
       })
     : deduped;
@@ -154,14 +131,7 @@ export async function queryPlanningData({
   apiBaseUrl = 'https://www.planning.data.gov.uk/entity.json',
   datasets = ['brownfield-land', 'conservation-area', 'listed-building'],
   concurrency = UK_OPEN_DATA_CONCURRENCY,
-  cacheDir = DEFAULT_HTTP_CACHE_DIR,
-  noCache = false,
-  cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
-  now,
-  sleep,
-  pool = defaultFirecrawlPool,
-  circuitBreaker = null,
-  fetchImpl,
+  ...batchOptions
 } = {}) {
   const pointWkt = `POINT(${CORRIDOR_LON} ${CORRIDOR_LAT})`;
   const { successes, errors } = await runCachedBatchQueries(
@@ -180,15 +150,8 @@ export async function queryPlanningData({
       }));
     },
     {
+      ...batchOptions,
       concurrency,
-      cacheDir,
-      noCache,
-      cacheTtlSeconds,
-      now,
-      sleep,
-      pool,
-      circuitBreaker,
-      fetchImpl,
       errorKey: 'dataset',
     }
   );
@@ -206,14 +169,7 @@ export async function queryLondonGazette({
   apiBaseUrl = 'https://www.thegazette.co.uk/all-notices/notice/data.json',
   queries = ['"Trent Terrace"', '"Leek Road, Bucknall"'],
   concurrency = UK_OPEN_DATA_CONCURRENCY,
-  cacheDir = DEFAULT_HTTP_CACHE_DIR,
-  noCache = false,
-  cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
-  now,
-  sleep,
-  pool = defaultFirecrawlPool,
-  circuitBreaker = null,
-  fetchImpl,
+  ...batchOptions
 } = {}) {
   const { successes, errors } = await runCachedBatchQueries(
     queries,
@@ -232,15 +188,8 @@ export async function queryLondonGazette({
       }));
     },
     {
+      ...batchOptions,
       concurrency,
-      cacheDir,
-      noCache,
-      cacheTtlSeconds,
-      now,
-      sleep,
-      pool,
-      circuitBreaker,
-      fetchImpl,
       errorKey: 'query',
     }
   );
@@ -252,12 +201,7 @@ export async function queryLondonGazette({
   return { notices, rejected, errors };
 }
 
-async function queryOptionalEpc({
-  cacheDir = DEFAULT_HTTP_CACHE_DIR,
-  noCache = false,
-  cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
-  pool = defaultFirecrawlPool,
-} = {}) {
+async function queryOptionalEpc({ pool = defaultFirecrawlPool, ...cacheOptions } = {}) {
   const email = process.env.EPC_API_EMAIL;
   const apiKey = process.env.EPC_API_KEY;
   if (!email || !apiKey) {
@@ -273,10 +217,8 @@ async function queryOptionalEpc({
   try {
     const { body: data } = await pool.run(() =>
       fetchCachedJson(url, {
+        ...cacheOptions,
         headers: { authorization: `Basic ${auth}` },
-        cacheDir,
-        noCache,
-        cacheTtlSeconds,
       })
     );
     const rows = Array.isArray(data?.rows) ? data.rows : [];
@@ -326,44 +268,34 @@ async function main() {
     rejected,
   };
 
-  const savedPath = opts.out ? writeJsonFile(opts.out, payload) : null;
+  emitJsonOrSummary(payload, opts, () => {
+    console.log(`UK Gov & Public Open Data Corridor Report (${payload.queriedAt})`);
+    console.log(
+      `  - TNA Discovery API: ${tna.records.length} record(s) (${tna.rejected.length} rejected, ${tna.errors.length} error(s))`
+    );
+    console.log(
+      `  - Planning Data API: ${planning.entities.length} entity(ies) (${planning.errors.length} error(s))`
+    );
+    console.log(
+      `  - London Gazette:    ${gazette.notices.length} notice(s) (${gazette.rejected.length} rejected, ${gazette.errors.length} error(s))`
+    );
+    console.log(`  - GOV.UK EPC API:    ${epc.status}${epc.note ? ` (${epc.note})` : ''}`);
 
-  if (opts.json) {
-    console.log(JSON.stringify(payload, null, 2));
-    return;
-  }
-
-  console.log(`UK Gov & Public Open Data Corridor Report (${payload.queriedAt})`);
-  console.log(
-    `  - TNA Discovery API: ${tna.records.length} record(s) (${tna.rejected.length} rejected, ${tna.errors.length} error(s))`
-  );
-  console.log(
-    `  - Planning Data API: ${planning.entities.length} entity(ies) (${planning.errors.length} error(s))`
-  );
-  console.log(
-    `  - London Gazette:    ${gazette.notices.length} notice(s) (${gazette.rejected.length} rejected, ${gazette.errors.length} error(s))`
-  );
-  console.log(`  - GOV.UK EPC API:    ${epc.status}${epc.note ? ` (${epc.note})` : ''}`);
-
-  if (tna.records.length > 0) {
-    console.log('\nSample TNA Discovery hits:');
-    for (const r of tna.records.slice(0, 5)) {
-      console.log(
-        `  * [${r.reference ?? r.id}] ${r.title} (${r.coveringDates ?? 'n.d.'}) — ${r.url ?? ''}`
-      );
+    if (tna.records.length > 0) {
+      console.log('\nSample TNA Discovery hits:');
+      for (const r of tna.records.slice(0, 5)) {
+        console.log(
+          `  * [${r.reference ?? r.id}] ${r.title} (${r.coveringDates ?? 'n.d.'}) — ${r.url ?? ''}`
+        );
+      }
     }
-  }
-  if (gazette.notices.length > 0) {
-    console.log('\nSample London Gazette hits:');
-    for (const n of gazette.notices.slice(0, 5)) {
-      console.log(`  * [${n.published ?? 'n.d.'}] ${n.title} — ${n.url ?? ''}`);
+    if (gazette.notices.length > 0) {
+      console.log('\nSample London Gazette hits:');
+      for (const n of gazette.notices.slice(0, 5)) {
+        console.log(`  * [${n.published ?? 'n.d.'}] ${n.title} — ${n.url ?? ''}`);
+      }
     }
-  }
-  if (savedPath) {
-    console.log(`\nSaved JSON report to ${savedPath}`);
-  }
+  });
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  runMain(main, 'UK Open Data query failed');
-}
+runIfDirectExecution(import.meta.filename, main, 'UK Open Data query failed');

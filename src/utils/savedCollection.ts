@@ -4,7 +4,6 @@ import {
   SAVED_COLLECTION_STORAGE_KEY,
 } from './savedCollectionCount';
 
-export { SAVED_COLLECTION_STORAGE_KEY };
 export const MAX_SHARED_COLLECTION_ITEMS = 50;
 export const MAX_COLLECTION_TITLE_LENGTH = 120;
 export const MAX_COLLECTION_DESCRIPTION_LENGTH = 500;
@@ -256,7 +255,7 @@ function writeCollection(next: SavedCollectionState): void {
   notifyListeners();
 }
 
-export function readSavedCollection(): SavedCollectionState {
+function readSavedCollection(): SavedCollectionState {
   const state = readRawCollection();
   if (state === cachedSnapshot) {
     return cachedSnapshot;
@@ -270,11 +269,11 @@ export function readSavedCollection(): SavedCollectionState {
   return cachedSnapshot;
 }
 
-export function getSavedCollectionCount(state: SavedCollectionState): number {
+function getSavedCollectionCount(state: SavedCollectionState): number {
   return state.plates.length + state.comparisons.length + state.sources.length;
 }
 
-export function toggleSavedItem(kind: SavedItemKind, id: string): boolean {
+function toggleSavedItem(kind: SavedItemKind, id: string): boolean {
   const trimmed = id.trim();
   if (!trimmed) return false;
   const current = readRawCollection();
@@ -293,7 +292,7 @@ export function toggleSavedPlate(file: string): boolean {
   return toggleSavedItem('plate', file);
 }
 
-export function toggleSavedComparison(pairId: string): boolean {
+function toggleSavedComparison(pairId: string): boolean {
   return toggleSavedItem('comparison', pairId);
 }
 
@@ -301,7 +300,7 @@ export function toggleSavedSource(sourceId: string): boolean {
   return toggleSavedItem('source', sourceId);
 }
 
-export function removeSavedItem(kind: SavedItemKind, id: string): void {
+function removeSavedItem(kind: SavedItemKind, id: string): void {
   const trimmed = id.trim();
   if (!trimmed) return;
   const current = readRawCollection();
@@ -313,7 +312,7 @@ export function removeSavedItem(kind: SavedItemKind, id: string): void {
   });
 }
 
-export function clearSavedCollection(): void {
+function clearSavedCollection(): void {
   memoryFallback = EMPTY_COLLECTION;
   cachedRawState = EMPTY_COLLECTION;
   if (typeof window !== 'undefined') {
@@ -375,7 +374,7 @@ function setSavedItemTags(kind: SavedItemKind, id: string, tags: readonly string
   });
 }
 
-export function mergeSavedCollection(
+function mergeSavedCollection(
   incoming: SavedCollectionState,
   validation?: CollectionValidationSets
 ): void {
@@ -400,7 +399,7 @@ export function mergeSavedCollection(
   });
 }
 
-export function replaceSavedCollection(
+function replaceSavedCollection(
   incoming: SavedCollectionState,
   validation?: CollectionValidationSets
 ): void {

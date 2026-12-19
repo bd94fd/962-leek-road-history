@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import GalleryView from '../components/GalleryView';
@@ -23,23 +23,35 @@ import {
   buildSourcesRis,
 } from '../utils/dataExport';
 import {
-  clearSavedCollection,
   decodeCollectionParam,
   encodeCollectionParam,
   MAX_SHARED_COLLECTION_ITEMS,
-  mergeSavedCollection,
-  readSavedCollection,
-  replaceSavedCollection,
-  SAVED_COLLECTION_STORAGE_KEY,
-  toggleSavedComparison,
+  type SavedCollectionState,
   toggleSavedPlate,
   toggleSavedSource,
+  useSavedCollection,
 } from '../utils/savedCollection';
+import { SAVED_COLLECTION_STORAGE_KEY } from '../utils/savedCollectionCount';
+
+function readCollection(): SavedCollectionState {
+  const { result, unmount } = renderHook(() => useSavedCollection());
+  const snap = result.current.collection;
+  unmount();
+  return snap;
+}
+
+function clearCollection(): void {
+  const { result, unmount } = renderHook(() => useSavedCollection());
+  act(() => {
+    result.current.clearAll();
+  });
+  unmount();
+}
 
 describe('Wave 31 — Saved Collections, Data Export, Gallery Map, Lightbox Siblings & Sync #9', () => {
   beforeEach(() => {
     window.localStorage.clear();
-    clearSavedCollection();
+    clearCollection();
   });
 
   describe('savedCollection store & shareable encoding', () => {
@@ -48,11 +60,14 @@ describe('Wave 31 — Saved Collections, Data Export, Gallery Map, Lightbox Sibl
       const samplePair = COMPARISON_PAIRS[0].id;
       const sampleSource = 'stoke_caldon_canal_caa_2012';
 
-      toggleSavedPlate(samplePlate);
-      toggleSavedComparison(samplePair);
-      toggleSavedSource(sampleSource);
+      const { result, unmount } = renderHook(() => useSavedCollection());
+      act(() => {
+        toggleSavedPlate(samplePlate);
+        result.current.toggleComparison(samplePair);
+        toggleSavedSource(sampleSource);
+      });
 
-      const snap = readSavedCollection();
+      const snap = result.current.collection;
       expect(snap.plates).toEqual([samplePlate]);
       expect(snap.comparisons).toEqual([samplePair]);
       expect(snap.sources).toEqual([sampleSource]);
@@ -76,11 +91,14 @@ describe('Wave 31 — Saved Collections, Data Export, Gallery Map, Lightbox Sibl
           })
         );
       });
-      expect(readSavedCollection().plates).toEqual([GALLERY_ITEMS[1].file]);
+      expect(result.current.collection.plates).toEqual([GALLERY_ITEMS[1].file]);
 
       // Toggle off removes item
-      toggleSavedPlate(GALLERY_ITEMS[1].file);
-      expect(readSavedCollection().plates).toEqual([]);
+      act(() => {
+        toggleSavedPlate(GALLERY_ITEMS[1].file);
+      });
+      expect(result.current.collection.plates).toEqual([]);
+      unmount();
     });
 
     it('falls back to in-memory storage when localStorage throws', () => {
@@ -89,7 +107,7 @@ describe('Wave 31 — Saved Collections, Data Export, Gallery Map, Lightbox Sibl
       });
       try {
         toggleSavedPlate(GALLERY_ITEMS[0].file);
-        expect(readSavedCollection().plates).toContain(GALLERY_ITEMS[0].file);
+        expect(readCollection().plates).toContain(GALLERY_ITEMS[0].file);
       } finally {
         setItemSpy.mockRestore();
       }
@@ -203,7 +221,7 @@ describe('Wave 31 — Saved Collections, Data Export, Gallery Map, Lightbox Sibl
       // Save first plate and toggle Saved only filter
       const firstSaveBtn = screen.getAllByRole('button', { name: /^Save /i })[0];
       await user.click(firstSaveBtn);
-      expect(readSavedCollection().plates.length).toBe(1);
+      expect(readCollection().plates.length).toBe(1);
 
       const savedOnlyBtn = screen.getByRole('button', { name: /Saved only/i });
       await user.click(savedOnlyBtn);
@@ -255,7 +273,7 @@ describe('Wave 31 — Saved Collections, Data Export, Gallery Map, Lightbox Sibl
       const saveButtons = screen.getAllByRole('button', { name: /^Save$/i });
       expect(saveButtons.length).toBeGreaterThanOrEqual(1);
       await user.click(saveButtons[0]);
-      expect(readSavedCollection().plates).toContain(leadPlate?.file);
+      expect(readCollection().plates).toContain(leadPlate?.file);
 
       unmount();
 
@@ -289,7 +307,7 @@ describe('Wave 31 — Saved Collections, Data Export, Gallery Map, Lightbox Sibl
       const saveButtons = screen.getAllByRole('button', { name: /^Save /i });
       expect(saveButtons.length).toBeGreaterThan(0);
       await user.click(saveButtons[0]);
-      expect(readSavedCollection().sources.length).toBe(1);
+      expect(readCollection().sources.length).toBe(1);
 
       const savedOnlyToggle = screen.getByRole('button', { name: /Saved only/i });
       await user.click(savedOnlyToggle);
@@ -305,7 +323,12 @@ describe('Wave 31 — Saved Collections, Data Export, Gallery Map, Lightbox Sibl
       const sharedPlate = GALLERY_ITEMS[1].file;
       const sharedSource = 'stoke_caldon_canal_caa_2012';
 
-      replaceSavedCollection({ plates: [localPlate], comparisons: [], sources: [] });
+      const { result: storeHook, unmount: unmountStoreHook } = renderHook(() =>
+        useSavedCollection()
+      );
+      act(() => {
+        storeHook.current.replaceCollection({ plates: [localPlate], comparisons: [], sources: [] });
+      });
       const encoded = encodeCollectionParam({
         plates: [sharedPlate],
         comparisons: [],
@@ -327,17 +350,20 @@ describe('Wave 31 — Saved Collections, Data Export, Gallery Map, Lightbox Sibl
 
       // Shared preview banner appears, localStorage NOT overwritten yet
       expect(await screen.findByTestId('shared-collection-preview-banner')).toBeDefined();
-      expect(readSavedCollection().plates).toEqual([localPlate]);
+      expect(storeHook.current.collection.plates).toEqual([localPlate]);
 
       // Click Merge into my collection
       await user.click(screen.getByRole('button', { name: /Merge into my collection/i }));
       expect(onDismissSharedPreview).toHaveBeenCalledTimes(1);
-      expect(readSavedCollection().plates).toEqual([localPlate, sharedPlate]);
-      expect(readSavedCollection().sources).toEqual([sharedSource]);
+      expect(storeHook.current.collection.plates).toEqual([localPlate, sharedPlate]);
+      expect(storeHook.current.collection.sources).toEqual([sharedSource]);
 
       // Verify merge helper deduplicates cleanly
-      mergeSavedCollection({ plates: [localPlate], comparisons: [], sources: [] });
-      expect(readSavedCollection().plates).toEqual([localPlate, sharedPlate]);
+      act(() => {
+        storeHook.current.mergeCollection({ plates: [localPlate], comparisons: [], sources: [] });
+      });
+      expect(storeHook.current.collection.plates).toEqual([localPlate, sharedPlate]);
+      unmountStoreHook();
     });
   });
 

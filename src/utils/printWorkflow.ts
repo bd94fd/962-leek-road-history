@@ -1,7 +1,7 @@
 import type { WalkingAdventureId } from '../data/localStoriesIndex';
 import { loadAllSources } from './lazySources';
 
-export async function waitForPrintSectionsReady(
+async function waitForPrintSectionsReady(
   isMounted: () => boolean,
   expectedSections = 9
 ): Promise<boolean> {

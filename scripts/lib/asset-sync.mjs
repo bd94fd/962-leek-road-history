@@ -2,11 +2,23 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { syncDossierCaptions } from '../sync-dossier-captions.mjs';
+import { mapWithConcurrency } from './concurrency.mjs';
 import { readBoundedResponseBuffer as readBoundedResponseBufferBase } from './http-body.mjs';
+import { resolveSafeAssetPath } from './safe-asset-path.mjs';
+
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+
+export const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
+export const PUBLIC_IMAGES_DIR = path.join(ROOT, 'public', 'images');
 
 export const ASSET_SYNC_USER_AGENT =
   '962-leek-road-history-asset-sync/1.0 (+https://github.com/bd94fd/962-leek-road-history)';
+export const DEFAULT_DOWNLOAD_CONCURRENCY = 4;
+export const DEFAULT_REQUEST_DELAY_MS = 350;
 export const DEFAULT_REQUEST_TIMEOUT_MS = 30_000;
+export const DEFAULT_MAX_DOWNLOAD_BYTES = 25 * 1024 * 1024;
+export const DEFAULT_MAX_PAGE_HTML_BYTES = 2 * 1024 * 1024;
+export const DEFAULT_MAX_INPUT_PIXELS = 100_000_000;
 export const DEFAULT_MAX_REDIRECTS = 3;
 export const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
 export const RETRYABLE_STATUSES = new Set([429, 502, 503, 504]);
@@ -328,4 +340,171 @@ export async function mergeAndWriteImageManifest(
   await fs.promises.writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
   const dossierSync = syncDossier ? syncDossierCaptions() : { updatedCount: 0 };
   return { manifest, dossierSync };
+}
+
+/**
+ * Loads a provider source catalog and `imageManifest.json`, validating that
+ * both have valid array shapes and resolving every catalog `file` fail-closed
+ * via `resolveSafeAssetPath` before any network call or file write.
+ *
+ * @param {string} catalogPath
+ * @param {string} manifestPath
+ * @param {string} publicImagesDir
+ * @param {{ catalogLabel?: string }} [options]
+ */
+export function loadCatalogAndManifest(
+  catalogPath,
+  manifestPath,
+  publicImagesDir,
+  { catalogLabel = path.basename(catalogPath) } = {}
+) {
+  const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+  if (!Array.isArray(catalog) || catalog.length === 0) {
+    throw new Error(`${catalogLabel} must be a non-empty array`);
+  }
+
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  if (!Array.isArray(manifest)) {
+    throw new Error('src/data/imageManifest.json must be a JSON array');
+  }
+
+  const outputPathByFile = new Map();
+  for (const item of catalog) {
+    outputPathByFile.set(item.file, resolveSafeAssetPath(publicImagesDir, item.file));
+  }
+
+  return { catalog, manifest, outputPathByFile };
+}
+
+/**
+ * Fetches an image via `fetchImpl` with allowlist enforcement, reads the body
+ * within `maxBytes`, validates pixel bounds, normalizes format/dimensions, and
+ * writes the result to `outputPath`.
+ */
+export async function downloadAndNormalizeAssetImage(
+  imageUrl,
+  outputPath,
+  fetchImpl = fetch,
+  {
+    allowedHosts,
+    maxBytes = DEFAULT_MAX_DOWNLOAD_BYTES,
+    limitInputPixels = DEFAULT_MAX_INPUT_PIXELS,
+    rejectEmpty = true,
+    maxEdgePx = null,
+    targetFormat = 'auto',
+    jpegQuality = 90,
+    attempts = 3,
+    maxRedirects = DEFAULT_MAX_REDIRECTS,
+    timeoutMs = DEFAULT_REQUEST_TIMEOUT_MS,
+    validateUrl = validateHttpsAllowlistedUrl,
+    isValidationError = (err) => err instanceof AssetUrlValidationError,
+  } = {}
+) {
+  if (!Number.isInteger(limitInputPixels) || limitInputPixels <= 0) {
+    throw new RangeError('limitInputPixels must be a positive integer');
+  }
+  const res = await fetchWithRetry(imageUrl, attempts, fetchImpl, {
+    allowedHosts,
+    maxRedirects,
+    timeoutMs,
+    validateUrl,
+    isValidationError,
+  });
+  const rawBuffer = await readBoundedResponseBuffer(res, maxBytes, {
+    rejectEmpty,
+    sourceUrl: imageUrl,
+  });
+  return validateAndNormalizeImageBuffer(rawBuffer, outputPath, {
+    sourceUrl: imageUrl,
+    limitInputPixels,
+    maxEdgePx,
+    targetFormat,
+    jpegQuality,
+  });
+}
+
+/**
+ * Shared asset sync runner handling directory creation, bounded concurrency,
+ * `skipExisting` disk cache checks, optional request throttling, manifest
+ * merging, and summary logging.
+ */
+export async function runAssetSync({
+  preparedItems,
+  manifest,
+  manifestPath,
+  publicImagesDir,
+  concurrency = DEFAULT_DOWNLOAD_CONCURRENCY,
+  delayMs = 0,
+  skipExisting = false,
+  syncDossier = true,
+  silent = false,
+  providerLabel,
+  optimizeHint = 'Next step: run "npm run optimize:images" to regenerate WebP/AVIF derivatives.',
+  downloadItem,
+  buildManifestEntry,
+  formatCachedLog = ({ completedCount, totalCount, prepared }) =>
+    `[${completedCount}/${totalCount}] ${prepared.item.file} (cached on disk)`,
+  formatDownloadedLog,
+}) {
+  await fs.promises.mkdir(publicImagesDir, { recursive: true });
+
+  const totalCount = preparedItems.length;
+  let completedCount = 0;
+  const syncedEntries = await mapWithConcurrency(preparedItems, concurrency, async (prepared) => {
+    const outputPath = prepared.outputPath;
+    if (skipExisting && fs.existsSync(outputPath) && fs.statSync(outputPath).size > 0) {
+      completedCount += 1;
+      if (!silent) {
+        console.log(formatCachedLog({ completedCount, totalCount, prepared }));
+      }
+    } else {
+      const downloadResult = await downloadItem(prepared);
+      completedCount += 1;
+      if (!silent && formatDownloadedLog) {
+        console.log(formatDownloadedLog({ completedCount, totalCount, prepared, downloadResult }));
+      }
+      if (delayMs > 0) {
+        await sleep(delayMs);
+      }
+    }
+    return buildManifestEntry(prepared);
+  });
+
+  const { dossierSync } = await mergeAndWriteImageManifest(manifestPath, manifest, syncedEntries, {
+    syncDossier,
+  });
+  if (!silent) {
+    console.log(
+      `Synced ${syncedEntries.length} ${providerLabel} assets into public/images/, merged provenance into src/data/imageManifest.json (${manifest.length} total entries), and synced ${dossierSync.updatedCount} dossier caption(s).`
+    );
+    console.log(optimizeHint);
+  }
+  return { syncedCount: syncedEntries.length, manifest };
+}
+
+/**
+ * Shared CLI entrypoint guard for `sync-*-assets.mjs` scripts supporting
+ * `--only-missing` and provider-specific failure messages.
+ */
+export function runAssetSyncCli(
+  importMetaFilename,
+  syncFn,
+  failureLabel,
+  {
+    argv = process.argv,
+    buildOptions = ({ onlyMissing }) => ({ skipExisting: onlyMissing }),
+    error = console.error,
+    exit = (code) => process.exit(code),
+  } = {}
+) {
+  if (!argv[1] || path.resolve(argv[1]) !== importMetaFilename) {
+    return undefined;
+  }
+  const onlyMissing = argv.includes('--only-missing');
+  return Promise.resolve()
+    .then(() => syncFn(buildOptions({ onlyMissing })))
+    .catch((err) => {
+      error(`${failureLabel}: ${err instanceof Error ? err.message : String(err)}`);
+      exit(1);
+    });
 }

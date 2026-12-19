@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { memo, useMemo, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -24,11 +24,26 @@ import { SOURCES } from '../data/sources';
 import { TIMELINE_SPATIAL_PLATES_BY_FILE } from '../data/timelineSpatialPlatesIndex';
 import { searchArchive, warmSearchIndex } from '../utils/archiveSearch';
 import {
-  clearSavedCollection,
-  readSavedCollection,
+  type SavedCollectionState,
   toggleSavedPlate,
   useIsSavedItem,
+  useSavedCollection,
 } from '../utils/savedCollection';
+
+function readCollection(): SavedCollectionState {
+  const { result, unmount } = renderHook(() => useSavedCollection());
+  const snap = result.current.collection;
+  unmount();
+  return snap;
+}
+
+function clearCollection(): void {
+  const { result, unmount } = renderHook(() => useSavedCollection());
+  act(() => {
+    result.current.clearAll();
+  });
+  unmount();
+}
 
 function SavedItemProbe({
   label,
@@ -123,30 +138,30 @@ function SplitAudioTourHarness({
   );
 
   return (
-    <AudioTourActionsContext.Provider value={actionsValue}>
-      <AudioTourPlaybackContext.Provider value={playbackValue}>
-        <AudioTourProgressContext.Provider value={progressValue}>
+    <AudioTourActionsContext value={actionsValue}>
+      <AudioTourPlaybackContext value={playbackValue}>
+        <AudioTourProgressContext value={progressValue}>
           <button type="button" onClick={() => setSegmentIndex((n) => n + 1)}>
             Advance segment
           </button>
           <AudioActionsConsumer renders={renders} />
           <AudioPlaybackConsumer renders={renders} />
           <AudioProgressConsumer renders={renders} />
-        </AudioTourProgressContext.Provider>
-      </AudioTourPlaybackContext.Provider>
-    </AudioTourActionsContext.Provider>
+        </AudioTourProgressContext>
+      </AudioTourPlaybackContext>
+    </AudioTourActionsContext>
   );
 }
 
 describe('Wave 57 — Speed, Page-Load & Runtime Performance regressions', () => {
   beforeEach(() => {
     window.localStorage.clear();
-    clearSavedCollection();
+    clearCollection();
   });
 
   afterEach(() => {
     window.localStorage.clear();
-    clearSavedCollection();
+    clearCollection();
     vi.restoreAllMocks();
   });
 
@@ -191,12 +206,12 @@ describe('Wave 57 — Speed, Page-Load & Runtime Performance regressions', () =>
 
   describe('Saved collection caching, granular hooks & O(1) comparison index (Item 5)', () => {
     it('caches readSavedCollection snapshot identity until mutated and resolves comparisons in O(1)', () => {
-      const snap1 = readSavedCollection();
-      const snap2 = readSavedCollection();
+      const snap1 = readCollection();
+      const snap2 = readCollection();
       expect(snap1).toBe(snap2);
 
       toggleSavedPlate(GALLERY_ITEMS[0].file);
-      const snap3 = readSavedCollection();
+      const snap3 = readCollection();
       expect(snap3).not.toBe(snap1);
       expect(snap3.plates).toEqual([GALLERY_ITEMS[0].file]);
 

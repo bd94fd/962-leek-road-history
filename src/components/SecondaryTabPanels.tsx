@@ -1,4 +1,4 @@
-import { type MutableRefObject, type ReactNode, Suspense, useCallback } from 'react';
+import { type ReactNode, type RefObject, Suspense, useCallback } from 'react';
 import type { CanonicalUrlState } from '../App';
 import type { GalleryCategory, GalleryItem } from '../data/types';
 import {
@@ -21,6 +21,7 @@ import {
   type TabId,
 } from '../utils/hashState';
 import { TabErrorBoundary } from './TabErrorBoundary';
+import type { TabFocusQueryProps } from './tabFocusQueryProps';
 import {
   checklistLazy,
   galleryLazy,
@@ -39,8 +40,8 @@ interface RetryHandle {
 
 export interface SecondaryTabPanelsProps {
   urlState: CanonicalUrlState;
-  urlStateRef: MutableRefObject<CanonicalUrlState>;
-  lightboxFileRef: MutableRefObject<string | null>;
+  urlStateRef: RefObject<CanonicalUrlState>;
+  lightboxFileRef: RefObject<string | null>;
   commitUrlState: (
     patch: Partial<CanonicalUrlState>,
     historyMode?: 'push' | 'replace' | 'none'
@@ -51,7 +52,7 @@ export interface SecondaryTabPanelsProps {
   lazyRetryTick: number;
   fallback: ReactNode;
   onRetryLazy: (handle: RetryHandle) => void;
-  houseSubTabRefs: MutableRefObject<Partial<Record<HouseSubTabId, HTMLButtonElement | null>>>;
+  houseSubTabRefs: RefObject<Partial<Record<HouseSubTabId, HTMLButtonElement | null>>>;
   isPreparingPrint: boolean;
   onPrintDossier: () => void;
   onSelectTab: (tab: TabId) => void;
@@ -109,163 +110,173 @@ export default function SecondaryTabPanels({
   const timelineEra: HashTimelineEra = isHashTimelineEra(urlState.era) ? urlState.era : 'All';
   const galleryEra: HashGalleryEra = isHashGalleryEra(urlState.era) ? urlState.era : 'All';
 
-  const handleGalleryCategoryChange = useCallback(
-    (cat: 'All' | GalleryCategory) => {
-      commitUrlState({ cat, img: lightboxFileRef.current }, 'push');
+  const commitWithLightbox = useCallback(
+    (patch: Partial<CanonicalUrlState>, historyMode: 'push' | 'replace') => {
+      commitUrlState({ ...patch, img: lightboxFileRef.current }, historyMode);
     },
     [lightboxFileRef, commitUrlState]
   );
 
+  const commitReplace = useCallback(
+    (patch: Partial<CanonicalUrlState>) => {
+      commitUrlState(patch, 'replace');
+    },
+    [commitUrlState]
+  );
+
+  const handleGalleryCategoryChange = useCallback(
+    (cat: 'All' | GalleryCategory) => {
+      commitWithLightbox({ cat }, 'push');
+    },
+    [commitWithLightbox]
+  );
+
   const handleGalleryCompareChange = useCallback(
     (pairId: string | null, indices?: { beforeIndex?: number; afterIndex?: number }) => {
-      commitUrlState(
+      commitWithLightbox(
         {
           compare: pairId,
           cmode: pairId ? urlStateRef.current.cmode : 'wipe',
           cb: pairId ? Math.max(0, Math.floor(indices?.beforeIndex ?? 0)) : 0,
           ca: pairId ? Math.max(0, Math.floor(indices?.afterIndex ?? 0)) : 0,
-          img: lightboxFileRef.current,
         },
         'push'
       );
     },
-    [lightboxFileRef, commitUrlState, urlStateRef]
+    [commitWithLightbox, urlStateRef]
   );
 
   const handleGalleryCompareModeChange = useCallback(
     (cmode: HashImageCompareMode) => {
-      commitUrlState({ cmode, img: lightboxFileRef.current }, 'replace');
+      commitWithLightbox({ cmode }, 'replace');
     },
-    [lightboxFileRef, commitUrlState]
+    [commitWithLightbox]
   );
 
   const handleGalleryCompareBeforeIndexChange = useCallback(
     (cb: number) => {
-      commitUrlState({ cb: Math.max(0, Math.floor(cb)), img: lightboxFileRef.current }, 'replace');
+      commitWithLightbox({ cb: Math.max(0, Math.floor(cb)) }, 'replace');
     },
-    [lightboxFileRef, commitUrlState]
+    [commitWithLightbox]
   );
 
   const handleGalleryCompareAfterIndexChange = useCallback(
     (ca: number) => {
-      commitUrlState({ ca: Math.max(0, Math.floor(ca)), img: lightboxFileRef.current }, 'replace');
+      commitWithLightbox({ ca: Math.max(0, Math.floor(ca)) }, 'replace');
     },
-    [lightboxFileRef, commitUrlState]
+    [commitWithLightbox]
   );
 
   const handleGalleryViewModeChange = useCallback(
     (gview: HashGalleryViewMode) => {
-      commitUrlState({ gview, img: lightboxFileRef.current }, 'push');
+      commitWithLightbox({ gview }, 'push');
     },
-    [lightboxFileRef, commitUrlState]
+    [commitWithLightbox]
   );
 
   const handleSwitchGalleryViewMode = useCallback(
     (gview: HashGalleryViewMode) => {
-      commitUrlState(
-        { compare: null, cmode: 'wipe', cb: 0, ca: 0, gview, img: lightboxFileRef.current },
-        'push'
-      );
+      commitWithLightbox({ compare: null, cmode: 'wipe', cb: 0, ca: 0, gview }, 'push');
     },
-    [lightboxFileRef, commitUrlState]
+    [commitWithLightbox]
   );
 
   const handleGallerySavedOnlyChange = useCallback(
     (saved: boolean) => {
-      commitUrlState({ gallerySaved: saved, img: lightboxFileRef.current }, 'replace');
+      commitWithLightbox({ gallerySaved: saved }, 'replace');
     },
-    [lightboxFileRef, commitUrlState]
+    [commitWithLightbox]
   );
 
   const handleSourceTierChange = useCallback(
     (tier: HashSourceTier) => {
-      commitUrlState({ sourceTier: tier, sourcePage: 1 }, 'replace');
+      commitReplace({ sourceTier: tier, sourcePage: 1 });
     },
-    [commitUrlState]
+    [commitReplace]
   );
 
   const handleSourceRepoChange = useCallback(
     (repo: string | null) => {
-      commitUrlState({ sourceRepo: repo, sourcePage: 1 }, 'replace');
+      commitReplace({ sourceRepo: repo, sourcePage: 1 });
     },
-    [commitUrlState]
+    [commitReplace]
   );
 
   const handleSourceSavedChange = useCallback(
     (saved: boolean) => {
-      commitUrlState({ sourceSaved: saved, sourcePage: 1 }, 'replace');
+      commitReplace({ sourceSaved: saved, sourcePage: 1 });
     },
-    [commitUrlState]
+    [commitReplace]
   );
 
   const handleSourcePageChange = useCallback(
     (page: number) => {
-      commitUrlState({ sourcePage: Math.max(1, Math.floor(page)) }, 'replace');
+      commitReplace({ sourcePage: Math.max(1, Math.floor(page)) });
     },
-    [commitUrlState]
+    [commitReplace]
   );
 
   const handleChecklistStatusChange = useCallback(
     (status: HashChecklistStatus) => {
-      commitUrlState({ checklistStatus: status }, 'replace');
+      commitReplace({ checklistStatus: status });
     },
-    [commitUrlState]
+    [commitReplace]
   );
 
   const handleChecklistQueueChange = useCallback(
     (queue: HashChecklistQueue) => {
-      commitUrlState({ checklistQueue: queue }, 'replace');
+      commitReplace({ checklistQueue: queue });
     },
-    [commitUrlState]
+    [commitReplace]
   );
 
   const handleChecklistParishChange = useCallback(
     (parish: string | null) => {
-      commitUrlState({ checklistParish: parish }, 'replace');
+      commitReplace({ checklistParish: parish });
     },
-    [commitUrlState]
+    [commitReplace]
   );
 
   const handleChecklistRepoChange = useCallback(
     (repo: string | null) => {
-      commitUrlState({ checklistRepo: repo }, 'replace');
+      commitReplace({ checklistRepo: repo });
     },
-    [commitUrlState]
+    [commitReplace]
   );
 
   const handleResidentEraChange = useCallback(
     (era: HashResidentEra) => {
-      commitUrlState({ residentEra: era }, 'replace');
+      commitReplace({ residentEra: era });
     },
-    [commitUrlState]
+    [commitReplace]
   );
 
   const handlePriceSortChange = useCallback(
     (key: HashPriceSort, dir: HashSortDir) => {
-      commitUrlState({ priceSort: key, priceDir: dir }, 'replace');
+      commitReplace({ priceSort: key, priceDir: dir });
     },
-    [commitUrlState]
+    [commitReplace]
   );
 
   const handleGallerySortChange = useCallback(
     (sort: HashGallerySort) => {
-      commitUrlState({ sort, img: lightboxFileRef.current }, 'replace');
+      commitWithLightbox({ sort }, 'replace');
     },
-    [lightboxFileRef, commitUrlState]
+    [commitWithLightbox]
   );
 
   const handleGalleryLicenceChange = useCallback(
     (lic: HashLicenceTier) => {
-      commitUrlState({ lic, img: lightboxFileRef.current }, 'replace');
+      commitWithLightbox({ lic }, 'replace');
     },
-    [lightboxFileRef, commitUrlState]
+    [commitWithLightbox]
   );
 
   const handleGalleryGeoOnlyChange = useCallback(
     (geo: boolean) => {
-      commitUrlState({ geo, img: lightboxFileRef.current }, 'replace');
+      commitWithLightbox({ geo }, 'replace');
     },
-    [lightboxFileRef, commitUrlState]
+    [commitWithLightbox]
   );
 
   const handleGalleryEraChange = useCallback(
@@ -273,16 +284,9 @@ export default function SecondaryTabPanels({
       const currentDecade = urlStateRef.current.decade;
       const shouldClearDecade =
         era !== 'All' && currentDecade && !isDecadeCompatibleWithEra(currentDecade, era);
-      commitUrlState(
-        {
-          era,
-          ...(shouldClearDecade ? { decade: null } : {}),
-          img: lightboxFileRef.current,
-        },
-        'replace'
-      );
+      commitWithLightbox({ era, ...(shouldClearDecade ? { decade: null } : {}) }, 'replace');
     },
-    [lightboxFileRef, commitUrlState, urlStateRef]
+    [commitWithLightbox, urlStateRef]
   );
 
   const handleGalleryDecadeChange = useCallback(
@@ -293,27 +297,20 @@ export default function SecondaryTabPanels({
         isHashGalleryEra(currentEra) &&
         currentEra !== 'All' &&
         !isDecadeCompatibleWithEra(decade, currentEra);
-      commitUrlState(
-        {
-          decade,
-          ...(shouldClearEra ? { era: 'All' as const } : {}),
-          img: lightboxFileRef.current,
-        },
-        'replace'
-      );
+      commitWithLightbox({ decade, ...(shouldClearEra ? { era: 'All' as const } : {}) }, 'replace');
     },
-    [lightboxFileRef, commitUrlState, urlStateRef]
+    [commitWithLightbox, urlStateRef]
   );
 
   const handleGallerySourceChange = useCallback(
     (source: string | null) => {
-      commitUrlState({ source, img: lightboxFileRef.current }, 'replace');
+      commitWithLightbox({ source }, 'replace');
     },
-    [lightboxFileRef, commitUrlState]
+    [commitWithLightbox]
   );
 
   const handleResetGalleryFilters = useCallback(() => {
-    commitUrlState(
+    commitWithLightbox(
       {
         cat: 'All',
         era: 'All',
@@ -324,18 +321,26 @@ export default function SecondaryTabPanels({
         source: null,
         gallerySaved: false,
         sort: 'archive',
-        img: lightboxFileRef.current,
       },
       'replace'
     );
-  }, [lightboxFileRef, commitUrlState]);
+  }, [commitWithLightbox]);
 
   const handleTimelineEraChange = useCallback(
     (era: HashTimelineEra) => {
-      commitUrlState({ era, img: lightboxFileRef.current }, 'replace');
+      commitWithLightbox({ era }, 'replace');
     },
-    [lightboxFileRef, commitUrlState]
+    [commitWithLightbox]
   );
+
+  const sharedTabFocusQueryProps: TabFocusQueryProps = {
+    focusedItemId,
+    focusRequestNonce,
+    initialQuery: sectionQuery,
+    onQueryChange: onSectionQueryChange,
+    onClearFocus,
+    onReturnToSearch,
+  };
 
   const HouseSubNav = houseSubNavLazy.getComponent();
   const OverviewTab = overviewLazy.getComponent();
@@ -394,12 +399,7 @@ export default function SecondaryTabPanels({
                   {(activeTab === 'overview' || activeTab === 'house') && (
                     <OverviewTab
                       onSelectImage={openLightbox}
-                      focusedItemId={focusedItemId}
-                      focusRequestNonce={focusRequestNonce}
-                      initialQuery={sectionQuery}
-                      onQueryChange={onSectionQueryChange}
-                      onClearFocus={onClearFocus}
-                      onReturnToSearch={onReturnToSearch}
+                      {...sharedTabFocusQueryProps}
                       onJumpToTerraceBay13={() => onSelectTerraceBay('962')}
                       onJumpToChecklist={() => onSelectTab('checklist')}
                     />
@@ -409,24 +409,14 @@ export default function SecondaryTabPanels({
                       onSelectImage={openLightbox}
                       selectedHouse={selectedBay}
                       onSelectHouse={onSelectTerraceBay}
-                      focusedItemId={focusedItemId}
-                      focusRequestNonce={focusRequestNonce}
-                      initialQuery={sectionQuery}
-                      onQueryChange={onSectionQueryChange}
-                      onClearFocus={onClearFocus}
-                      onReturnToSearch={onReturnToSearch}
+                      {...sharedTabFocusQueryProps}
                       onNavigateTab={onNavigateFromTerrace}
                     />
                   )}
                   {activeTab === 'residents' && (
                     <ResidentsTab
                       onSelectImage={openLightbox}
-                      focusedItemId={focusedItemId}
-                      focusRequestNonce={focusRequestNonce}
-                      initialQuery={sectionQuery}
-                      onQueryChange={onSectionQueryChange}
-                      onClearFocus={onClearFocus}
-                      onReturnToSearch={onReturnToSearch}
+                      {...sharedTabFocusQueryProps}
                       eraFilter={urlState.residentEra}
                       onEraFilterChange={handleResidentEraChange}
                       onInspectHouse={onInspectHouseFromPrices}
@@ -434,12 +424,7 @@ export default function SecondaryTabPanels({
                   )}
                   {activeTab === 'prices' && (
                     <PricesTab
-                      focusedItemId={focusedItemId}
-                      focusRequestNonce={focusRequestNonce}
-                      initialQuery={sectionQuery}
-                      onQueryChange={onSectionQueryChange}
-                      onClearFocus={onClearFocus}
-                      onReturnToSearch={onReturnToSearch}
+                      {...sharedTabFocusQueryProps}
                       onInspectHouse={onInspectHouseFromPrices}
                       sortKey={urlState.priceSort}
                       sortDir={urlState.priceDir}
@@ -448,12 +433,7 @@ export default function SecondaryTabPanels({
                   )}
                   {activeTab === 'checklist' && (
                     <ChecklistTab
-                      focusedItemId={focusedItemId}
-                      focusRequestNonce={focusRequestNonce}
-                      initialQuery={sectionQuery}
-                      onQueryChange={onSectionQueryChange}
-                      onClearFocus={onClearFocus}
-                      onReturnToSearch={onReturnToSearch}
+                      {...sharedTabFocusQueryProps}
                       statusFilter={urlState.checklistStatus}
                       onStatusFilterChange={handleChecklistStatusChange}
                       queueTypeFilter={urlState.checklistQueue}
@@ -466,12 +446,7 @@ export default function SecondaryTabPanels({
                   )}
                   {activeTab === 'sources' && (
                     <SourcesTab
-                      focusedItemId={focusedItemId}
-                      focusRequestNonce={focusRequestNonce}
-                      initialQuery={sectionQuery}
-                      onQueryChange={onSectionQueryChange}
-                      onClearFocus={onClearFocus}
-                      onReturnToSearch={onReturnToSearch}
+                      {...sharedTabFocusQueryProps}
                       tierFilter={urlState.sourceTier}
                       onTierFilterChange={handleSourceTierChange}
                       repositoryFilter={urlState.sourceRepo}
@@ -502,14 +477,9 @@ export default function SecondaryTabPanels({
                     onSelectImage={openLightbox}
                     onJumpToMap={onJumpToMapLandmark}
                     onJumpToCompare={onJumpToCompare}
-                    focusedItemId={focusedItemId}
-                    focusRequestNonce={focusRequestNonce}
-                    initialQuery={sectionQuery}
-                    onQueryChange={onSectionQueryChange}
+                    {...sharedTabFocusQueryProps}
                     selectedEra={timelineEra}
                     onEraChange={handleTimelineEraChange}
-                    onClearFocus={onClearFocus}
-                    onReturnToSearch={onReturnToSearch}
                   />
                 )}
                 {activeTab === 'gallery' && (

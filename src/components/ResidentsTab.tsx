@@ -19,6 +19,7 @@ import { EmptyFilterState } from './EmptyFilterState';
 import { EvidencePills } from './EvidencePills';
 import { SearchInput } from './SearchInput';
 import { SearchMatchBanner } from './SearchMatchBanner';
+import type { TabFocusQueryProps } from './tabFocusQueryProps';
 
 type ResidentEraFilter = 'all' | 'pre-1950s' | 'post-1950s';
 
@@ -32,14 +33,8 @@ type DisplayResident =
       data: ModernResidentRecord;
     };
 
-interface ResidentsTabProps {
+interface ResidentsTabProps extends TabFocusQueryProps {
   onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
-  focusedItemId?: string | null;
-  focusRequestNonce?: number;
-  initialQuery?: string | null;
-  onQueryChange?: (query: string) => void;
-  onClearFocus?: () => void;
-  onReturnToSearch?: () => void;
   eraFilter?: ResidentEraFilter;
   onEraFilterChange?: (era: ResidentEraFilter) => void;
   onInspectHouse?: (houseNo: string) => void;

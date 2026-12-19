@@ -91,22 +91,13 @@ const VALID_TABS: readonly TabId[] = [
   'house',
 ];
 
-export const HOUSE_SUB_TABS: readonly HouseSubTabId[] = [
-  'overview',
-  'terrace',
-  'residents',
-  'prices',
-  'checklist',
-  'sources',
-];
-
 const VALID_MAP_LAYERS: readonly HashMapLayerId[] = ALL_MAP_LAYER_IDS;
 const VALID_BASE_LAYERS: readonly HashBaseLayerId[] = VALID_MAP_LAYERS;
 const VALID_HISTORIC_LAYERS: readonly HashHistoricLayerId[] = VALID_MAP_LAYERS;
 export const DEFAULT_SPLIT_PERCENT = 50;
 const VALID_WMS_IDS: readonly HashWmsId[] = WMS_LAYER_IDS;
 const VALID_PIN_FILTERS: readonly HashPinFilter[] = MAP_PIN_FILTER_IDS;
-export const VALID_WALKING_TRAIL_IDS: readonly HashWalkingTrailId[] = WALKING_ADVENTURE_IDS;
+const VALID_WALKING_TRAIL_IDS: readonly HashWalkingTrailId[] = WALKING_ADVENTURE_IDS;
 const VALID_WALK_PROXIMITIES: readonly HashWalkProximity[] = [
   'all',
   'doorstep',

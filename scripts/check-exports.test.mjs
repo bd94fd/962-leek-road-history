@@ -96,10 +96,57 @@ describe('scripts/check-exports.mjs', () => {
     expect(statSpy.mock.calls.length).toBe(callsAfterFirst);
   });
 
-  it('passes export boundary check on the repository with zero violations', () => {
+  it('tracks named member accesses on dynamic import() instead of blanket-wildcarding', () => {
+    const dir = makeTempDir();
+    const targetFile = path.join(dir, 'lazyUtil.ts');
+    const callerFile = path.join(dir, 'caller.ts');
+    fs.writeFileSync(
+      targetFile,
+      'export function usedViaAwait() {}\nexport function usedViaThen() {}\nexport function unusedHelper() {}\nexport default function LazyComp() {}\n'
+    );
+    fs.writeFileSync(
+      callerFile,
+      [
+        "async function run() { const { usedViaAwait } = await import('./lazyUtil'); return usedViaAwait; }",
+        "void import('./lazyUtil').then((m) => m.usedViaThen());",
+        "const loadComp = () => import('./lazyUtil');",
+      ].join('\n')
+    );
+
+    const usedByFile = new Map();
+    const wildcardFiles = new Set();
+    collectImports(callerFile, usedByFile, wildcardFiles);
+
+    const targetRel = path
+      .relative(path.resolve(import.meta.dirname, '..'), targetFile)
+      .split(path.sep)
+      .join('/');
+    expect(wildcardFiles.has(targetRel)).toBe(false);
+    expect([...(usedByFile.get(targetRel) ?? [])].sort()).toEqual([
+      'default',
+      'usedViaAwait',
+      'usedViaThen',
+    ]);
+  });
+
+  it('passes export boundary check on the repository with zero violations and zero stale allowlist entries', () => {
     const result = runExportBoundaryCheck();
     expect(result.violations).toEqual([]);
+    expect(result.staleAllowlist).toEqual([]);
     expect(result.totalExportsChecked).toBeGreaterThan(100);
     expect(result.moduleCount).toBeGreaterThan(50);
+  });
+
+  it('flags stale ALLOWED_UNUSED_EXPORTS entries for missing or now-used exports', () => {
+    const result = runExportBoundaryCheck({
+      allowedUnusedExports: new Set([
+        'src/utils/printWorkflow.ts:nonExistentExport',
+        'src/utils/printWorkflow.ts:runPrintDossier',
+      ]),
+    });
+    expect(result.staleAllowlist).toEqual([
+      'src/utils/printWorkflow.ts:nonExistentExport (export does not exist)',
+      'src/utils/printWorkflow.ts:runPrintDossier (export now has a production caller)',
+    ]);
   });
 });

@@ -19,9 +19,11 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import {
+  type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type TouchEvent as ReactTouchEvent,
+  type RefObject,
   useCallback,
   useContext,
   useEffect,
@@ -87,6 +89,192 @@ function resolvePlateAtIndex(
     return alternates[idx];
   }
   return fallbackFile;
+}
+
+function ExteriorLabelBar({
+  stageWidthStyle,
+  beforeDisplayLabel,
+  afterDisplayLabel,
+}: {
+  stageWidthStyle: CSSProperties;
+  beforeDisplayLabel: string;
+  afterDisplayLabel: string;
+}) {
+  return (
+    <div
+      data-testid="comparison-exterior-labels"
+      style={stageWidthStyle}
+      className="w-full mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-xs font-mono-ref"
+    >
+      <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
+        <span className="px-1.5 py-0.5 rounded bg-potteries-brick text-white text-xs font-semibold uppercase tracking-wider shrink-0">
+          Then
+        </span>
+        <span className="font-semibold">{beforeDisplayLabel}</span>
+      </span>
+      <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
+        <span className="px-1.5 py-0.5 rounded bg-blue-brick text-white text-xs font-semibold uppercase tracking-wider shrink-0">
+          Now
+        </span>
+        <span className="font-semibold">{afterDisplayLabel}</span>
+      </span>
+    </div>
+  );
+}
+
+function TransformedStageImage({
+  item,
+  transformRef,
+  transformStyle,
+  wrapperClassName,
+  pictureClassName,
+  imgClassName,
+  sizes,
+  eager = false,
+}: {
+  item: GalleryItem;
+  transformRef: RefObject<HTMLDivElement | null>;
+  transformStyle: CSSProperties;
+  wrapperClassName: string;
+  pictureClassName: string;
+  imgClassName: string;
+  sizes: string;
+  eager?: boolean;
+}) {
+  return (
+    <div ref={transformRef} className={wrapperClassName} style={transformStyle}>
+      <ResponsivePicture
+        file={item.file}
+        alt={item.alt}
+        variant={item.variant}
+        mode="display"
+        sizes={sizes}
+        loading={eager ? 'eager' : undefined}
+        decoding={eager ? 'async' : undefined}
+        fetchPriority={eager ? 'high' : undefined}
+        pictureClassName={pictureClassName}
+        className={imgClassName}
+      />
+    </div>
+  );
+}
+
+function FullScreenPlateButton({
+  item,
+  contextItems,
+  tone,
+  onSelectImage,
+  compact = false,
+}: {
+  item: GalleryItem;
+  contextItems: GalleryItem[];
+  tone: 'then' | 'now';
+  onSelectImage: (item: GalleryItem, contextItems: GalleryItem[]) => void;
+  compact?: boolean;
+}) {
+  const isThen = tone === 'then';
+  return (
+    <button
+      type="button"
+      onClick={() => onSelectImage(item, contextItems)}
+      className={`inline-flex items-center gap-1 ${compact ? 'px-2 shrink-0' : 'px-2.5'} py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer`}
+    >
+      <Expand
+        className={`w-3.5 h-3.5 ${isThen ? 'text-potteries-brick' : 'text-blue-brick'}`}
+        aria-hidden="true"
+      />
+      <span>{isThen ? 'Full screen Then' : 'Full screen Now'}</span>
+      <span className="sr-only">
+        {compact ? '' : ' '}— open full-screen {isThen ? 'historic' : 'modern'} plate:{' '}
+        {item.caption}
+      </span>
+    </button>
+  );
+}
+
+function DualFullScreenTriggers({
+  beforeItem,
+  afterItem,
+  onSelectImage,
+}: {
+  beforeItem: GalleryItem;
+  afterItem: GalleryItem;
+  onSelectImage: (item: GalleryItem, contextItems: GalleryItem[]) => void;
+}) {
+  const pairContext = [beforeItem, afterItem];
+  return (
+    <div className="flex items-center gap-1.5 shrink-0">
+      <FullScreenPlateButton
+        item={beforeItem}
+        contextItems={pairContext}
+        tone="then"
+        onSelectImage={onSelectImage}
+      />
+      <FullScreenPlateButton
+        item={afterItem}
+        contextItems={pairContext}
+        tone="now"
+        onSelectImage={onSelectImage}
+      />
+    </div>
+  );
+}
+
+function AlternatePlateSelect({
+  id,
+  label,
+  value,
+  alternates,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  alternates: readonly string[];
+  onChange: (nextFile: string) => void;
+}) {
+  return (
+    <div className="space-y-1">
+      <label htmlFor={id} className="block text-xs font-mono-ref text-ink-secondary">
+        {label}
+      </label>
+      <select
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs text-ink-primary"
+      >
+        {alternates.map((file) => {
+          const entry = GALLERY_BY_FILE.get(file);
+          return (
+            <option key={file} value={file}>
+              {entry ? `${entry.date} — ${entry.caption}` : file}
+            </option>
+          );
+        })}
+      </select>
+    </div>
+  );
+}
+
+function PlateProvenanceCard({
+  heading,
+  headingClassName,
+  item,
+}: {
+  heading: string;
+  headingClassName: string;
+  item: GalleryItem;
+}) {
+  return (
+    <div className="rounded-lg bg-paper-bg border border-border-hairline p-3 space-y-0.5">
+      <div className={`font-semibold ${headingClassName}`}>{heading}</div>
+      <div className="text-ink-primary">{item.caption}</div>
+      <div>
+        {item.source} · {item.license}
+      </div>
+    </div>
+  );
 }
 
 export default function ImageComparisonViewer({
@@ -1002,6 +1190,20 @@ export default function ImageComparisonViewer({
   );
 
   const isZoomed = scale > LIGHTBOX_MIN_SCALE;
+  const panCursorClass = isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : '';
+  const panStageInteractionProps = {
+    onPointerDown: startPanDrag,
+    onPointerMove: movePanDrag,
+    onPointerUp: endPanDrag,
+    onPointerCancel: endPanDrag,
+    onTouchStart: handleStageTouchStart,
+    onTouchMove: handleStageTouchMove,
+    onTouchEnd: handleStageTouchEnd,
+    onTouchCancel: handleStageTouchEnd,
+    onKeyDown: handleStageKeyDown,
+    onDoubleClick: handleStageDoubleClick,
+  };
+  const panStageTouchClass = `${isZoomed ? 'touch-none' : 'touch-pan-y'} ${panCursorClass}`;
 
   return (
     <div className="space-y-2.5">
@@ -1406,24 +1608,11 @@ export default function ImageComparisonViewer({
             {mode === 'wipe' && (
               <div className="space-y-2">
                 {/* Exterior Then / Now Label Bar (untruncated on mobile & desktop) */}
-                <div
-                  data-testid="comparison-exterior-labels"
-                  style={stageWidthStyle}
-                  className="w-full mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-xs font-mono-ref"
-                >
-                  <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
-                    <span className="px-1.5 py-0.5 rounded bg-potteries-brick text-white text-xs font-semibold uppercase tracking-wider shrink-0">
-                      Then
-                    </span>
-                    <span className="font-semibold">{beforeDisplayLabel}</span>
-                  </span>
-                  <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
-                    <span className="px-1.5 py-0.5 rounded bg-blue-brick text-white text-xs font-semibold uppercase tracking-wider shrink-0">
-                      Now
-                    </span>
-                    <span className="font-semibold">{afterDisplayLabel}</span>
-                  </span>
-                </div>
+                <ExteriorLabelBar
+                  stageWidthStyle={stageWidthStyle}
+                  beforeDisplayLabel={beforeDisplayLabel}
+                  afterDisplayLabel={afterDisplayLabel}
+                />
 
                 <div
                   ref={wipeStageRef}
@@ -1449,29 +1638,21 @@ export default function ImageComparisonViewer({
                   onDoubleClick={handleStageDoubleClick}
                   style={stageBoundsStyle}
                   className={`relative ${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline select-none touch-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${
-                    isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-ew-resize'
+                    isZoomed ? panCursorClass : 'cursor-ew-resize'
                   }`}
                 >
                   {/* After (Right / Base) */}
                   <div className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden">
-                    <div
-                      ref={panAfterTransformRef}
-                      className="w-full h-full"
-                      style={imageTransformStyle}
-                    >
-                      <ResponsivePicture
-                        file={afterItem.file}
-                        alt={afterItem.alt}
-                        variant={afterItem.variant}
-                        mode="display"
-                        sizes={COMPARE_SIZES}
-                        loading="eager"
-                        decoding="async"
-                        fetchPriority="high"
-                        pictureClassName="w-full h-full block"
-                        className={`w-full h-full ${plateFitClass} pointer-events-none`}
-                      />
-                    </div>
+                    <TransformedStageImage
+                      item={afterItem}
+                      transformRef={panAfterTransformRef}
+                      transformStyle={imageTransformStyle}
+                      wrapperClassName="w-full h-full"
+                      pictureClassName="w-full h-full block"
+                      imgClassName={`w-full h-full ${plateFitClass} pointer-events-none`}
+                      sizes={COMPARE_SIZES}
+                      eager
+                    />
                   </div>
                   {/* Before (Left / Clipped Overlay) */}
                   <div
@@ -1479,24 +1660,16 @@ export default function ImageComparisonViewer({
                     className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden"
                     style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
                   >
-                    <div
-                      ref={panBeforeTransformRef}
-                      className="w-full h-full"
-                      style={imageTransformStyle}
-                    >
-                      <ResponsivePicture
-                        file={beforeItem.file}
-                        alt={beforeItem.alt}
-                        variant={beforeItem.variant}
-                        mode="display"
-                        sizes={COMPARE_SIZES}
-                        loading="eager"
-                        decoding="async"
-                        fetchPriority="high"
-                        pictureClassName="w-full h-full block"
-                        className={`w-full h-full ${plateFitClass} pointer-events-none`}
-                      />
-                    </div>
+                    <TransformedStageImage
+                      item={beforeItem}
+                      transformRef={panBeforeTransformRef}
+                      transformStyle={imageTransformStyle}
+                      wrapperClassName="w-full h-full"
+                      pictureClassName="w-full h-full block"
+                      imgClassName={`w-full h-full ${plateFitClass} pointer-events-none`}
+                      sizes={COMPARE_SIZES}
+                      eager
+                    />
                   </div>
 
                   {/* Crisp Vertical Dividing Line */}
@@ -1555,32 +1728,11 @@ export default function ImageComparisonViewer({
                     {sliderPos}%
                   </span>
                   {onSelectImage && (
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => onSelectImage(beforeItem, [beforeItem, afterItem])}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer"
-                      >
-                        <Expand className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
-                        <span>Full screen Then</span>
-                        <span className="sr-only">
-                          {' '}
-                          — open full-screen historic plate: {beforeItem.caption}
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onSelectImage(afterItem, [beforeItem, afterItem])}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer"
-                      >
-                        <Expand className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
-                        <span>Full screen Now</span>
-                        <span className="sr-only">
-                          {' '}
-                          — open full-screen modern plate: {afterItem.caption}
-                        </span>
-                      </button>
-                    </div>
+                    <DualFullScreenTriggers
+                      beforeItem={beforeItem}
+                      afterItem={afterItem}
+                      onSelectImage={onSelectImage}
+                    />
                   )}
                 </div>
               </div>
@@ -1589,24 +1741,11 @@ export default function ImageComparisonViewer({
             {mode === 'fade' && (
               <div className="space-y-2">
                 {/* Exterior Then / Now Label Bar (untruncated on mobile & desktop) */}
-                <div
-                  data-testid="comparison-exterior-labels"
-                  style={stageWidthStyle}
-                  className="w-full mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-xs font-mono-ref"
-                >
-                  <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
-                    <span className="px-1.5 py-0.5 rounded bg-potteries-brick text-white text-xs font-semibold uppercase tracking-wider shrink-0">
-                      Then
-                    </span>
-                    <span className="font-semibold">{beforeDisplayLabel}</span>
-                  </span>
-                  <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
-                    <span className="px-1.5 py-0.5 rounded bg-blue-brick text-white text-xs font-semibold uppercase tracking-wider shrink-0">
-                      Now
-                    </span>
-                    <span className="font-semibold">{afterDisplayLabel}</span>
-                  </span>
-                </div>
+                <ExteriorLabelBar
+                  stageWidthStyle={stageWidthStyle}
+                  beforeDisplayLabel={beforeDisplayLabel}
+                  afterDisplayLabel={afterDisplayLabel}
+                />
 
                 <div
                   ref={activeStageRef}
@@ -1620,41 +1759,22 @@ export default function ImageComparisonViewer({
                       ? `${activePair.title} fade comparison stage, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan and Home to centre.`
                       : `${activePair.title} fade comparison stage`
                   }
-                  onPointerDown={startPanDrag}
-                  onPointerMove={movePanDrag}
-                  onPointerUp={endPanDrag}
-                  onPointerCancel={endPanDrag}
-                  onTouchStart={handleStageTouchStart}
-                  onTouchMove={handleStageTouchMove}
-                  onTouchEnd={handleStageTouchEnd}
-                  onTouchCancel={handleStageTouchEnd}
-                  onKeyDown={handleStageKeyDown}
-                  onDoubleClick={handleStageDoubleClick}
+                  {...panStageInteractionProps}
                   style={stageBoundsStyle}
-                  className={`relative ${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${
-                    isZoomed ? 'touch-none' : 'touch-pan-y'
-                  } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
+                  className={`relative ${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${panStageTouchClass}`}
                 >
                   {/* Historic (Base) */}
                   <div className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden">
-                    <div
-                      ref={panBeforeTransformRef}
-                      className="w-full h-full"
-                      style={imageTransformStyle}
-                    >
-                      <ResponsivePicture
-                        file={beforeItem.file}
-                        alt={beforeItem.alt}
-                        variant={beforeItem.variant}
-                        mode="display"
-                        sizes={COMPARE_SIZES}
-                        loading="eager"
-                        decoding="async"
-                        fetchPriority="high"
-                        pictureClassName="w-full h-full block"
-                        className={`w-full h-full ${plateFitClass} pointer-events-none`}
-                      />
-                    </div>
+                    <TransformedStageImage
+                      item={beforeItem}
+                      transformRef={panBeforeTransformRef}
+                      transformStyle={imageTransformStyle}
+                      wrapperClassName="w-full h-full"
+                      pictureClassName="w-full h-full block"
+                      imgClassName={`w-full h-full ${plateFitClass} pointer-events-none`}
+                      sizes={COMPARE_SIZES}
+                      eager
+                    />
                   </div>
                   {/* Modern (Crossfaded Overlay) */}
                   <div
@@ -1663,24 +1783,16 @@ export default function ImageComparisonViewer({
                     className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden"
                     style={{ opacity: fadeOpacity / 100 }}
                   >
-                    <div
-                      ref={panAfterTransformRef}
-                      className="w-full h-full"
-                      style={imageTransformStyle}
-                    >
-                      <ResponsivePicture
-                        file={afterItem.file}
-                        alt={afterItem.alt}
-                        variant={afterItem.variant}
-                        mode="display"
-                        sizes={COMPARE_SIZES}
-                        loading="eager"
-                        decoding="async"
-                        fetchPriority="high"
-                        pictureClassName="w-full h-full block"
-                        className={`w-full h-full ${plateFitClass} pointer-events-none`}
-                      />
-                    </div>
+                    <TransformedStageImage
+                      item={afterItem}
+                      transformRef={panAfterTransformRef}
+                      transformStyle={imageTransformStyle}
+                      wrapperClassName="w-full h-full"
+                      pictureClassName="w-full h-full block"
+                      imgClassName={`w-full h-full ${plateFitClass} pointer-events-none`}
+                      sizes={COMPARE_SIZES}
+                      eager
+                    />
                   </div>
                 </div>
 
@@ -1716,32 +1828,11 @@ export default function ImageComparisonViewer({
                     {fadeOpacity}%
                   </span>
                   {onSelectImage && (
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => onSelectImage(beforeItem, [beforeItem, afterItem])}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer"
-                      >
-                        <Expand className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
-                        <span>Full screen Then</span>
-                        <span className="sr-only">
-                          {' '}
-                          — open full-screen historic plate: {beforeItem.caption}
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onSelectImage(afterItem, [beforeItem, afterItem])}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer"
-                      >
-                        <Expand className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
-                        <span>Full screen Now</span>
-                        <span className="sr-only">
-                          {' '}
-                          — open full-screen modern plate: {afterItem.caption}
-                        </span>
-                      </button>
-                    </div>
+                    <DualFullScreenTriggers
+                      beforeItem={beforeItem}
+                      afterItem={afterItem}
+                      onSelectImage={onSelectImage}
+                    />
                   )}
                 </div>
               </div>
@@ -1749,134 +1840,79 @@ export default function ImageComparisonViewer({
 
             {mode === 'side-by-side' && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <figure className="rounded-xl border border-border-hairline overflow-hidden bg-paper-bg">
-                  <div
-                    ref={activeStageRef}
-                    data-testid="comparison-side-before-stage"
-                    role="application"
-                    // biome-ignore lint/a11y/noNoninteractiveTabindex: zoomed comparison stage supports Arrow-key and Home panning when magnified
-                    tabIndex={0}
-                    aria-label={
-                      isZoomed
-                        ? `${activePair.title} historic plate, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan and Home to centre.`
-                        : `${activePair.title} historic plate`
-                    }
-                    onPointerDown={startPanDrag}
-                    onPointerMove={movePanDrag}
-                    onPointerUp={endPanDrag}
-                    onPointerCancel={endPanDrag}
-                    onTouchStart={handleStageTouchStart}
-                    onTouchMove={handleStageTouchMove}
-                    onTouchEnd={handleStageTouchEnd}
-                    onTouchCancel={handleStageTouchEnd}
-                    onKeyDown={handleStageKeyDown}
-                    onDoubleClick={handleStageDoubleClick}
-                    className={`relative w-full aspect-[4/3] overflow-hidden bg-surface-muted select-none p-2 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${
-                      isZoomed ? 'touch-none' : 'touch-pan-y'
-                    } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
+                {(
+                  [
+                    {
+                      tone: 'then' as const,
+                      stageRef: activeStageRef,
+                      transformRef: panBeforeTransformRef,
+                      testId: 'comparison-side-before-stage',
+                      roleLabel: 'historic plate',
+                      item: beforeItem,
+                      displayLabel: beforeDisplayLabel,
+                      labelText: `Then · ${beforeDisplayLabel}`,
+                      labelClassName: 'text-potteries-brick',
+                    },
+                    {
+                      tone: 'now' as const,
+                      stageRef: secondaryStageRef,
+                      transformRef: panAfterTransformRef,
+                      testId: 'comparison-side-after-stage',
+                      roleLabel: 'modern plate',
+                      item: afterItem,
+                      displayLabel: afterDisplayLabel,
+                      labelText: `Now · ${afterDisplayLabel}`,
+                      labelClassName: 'text-blue-brick',
+                    },
+                  ] as const
+                ).map((plate) => (
+                  <figure
+                    key={plate.tone}
+                    className="rounded-xl border border-border-hairline overflow-hidden bg-paper-bg"
                   >
                     <div
-                      ref={panBeforeTransformRef}
-                      className="w-full h-full flex items-center justify-center"
-                      style={imageTransformStyle}
+                      ref={plate.stageRef}
+                      data-testid={plate.testId}
+                      role="application"
+                      // biome-ignore lint/a11y/noNoninteractiveTabindex: zoomed comparison stage supports Arrow-key and Home panning when magnified
+                      tabIndex={0}
+                      aria-label={
+                        isZoomed
+                          ? `${activePair.title} ${plate.roleLabel}, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan and Home to centre.`
+                          : `${activePair.title} ${plate.roleLabel}`
+                      }
+                      {...panStageInteractionProps}
+                      className={`relative w-full aspect-[4/3] overflow-hidden bg-surface-muted select-none p-2 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${panStageTouchClass}`}
                     >
-                      <ResponsivePicture
-                        file={beforeItem.file}
-                        alt={beforeItem.alt}
-                        variant={beforeItem.variant}
-                        mode="display"
-                        sizes="(min-width: 1200px) 560px, (min-width: 768px) 46vw, 92vw"
+                      <TransformedStageImage
+                        item={plate.item}
+                        transformRef={plate.transformRef}
+                        transformStyle={imageTransformStyle}
+                        wrapperClassName="w-full h-full flex items-center justify-center"
                         pictureClassName="w-full h-full flex items-center justify-center"
-                        className="max-h-full max-w-full object-contain pointer-events-none"
+                        imgClassName="max-h-full max-w-full object-contain pointer-events-none"
+                        sizes="(min-width: 1200px) 560px, (min-width: 768px) 46vw, 92vw"
                       />
                     </div>
-                  </div>
-                  <figcaption className="p-3 text-xs space-y-1 border-t border-border-hairline">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-ref font-semibold text-potteries-brick">
-                        Then · {beforeDisplayLabel}
-                      </span>
-                      {onSelectImage && (
-                        <button
-                          type="button"
-                          onClick={() => onSelectImage(beforeItem, [beforeItem, afterItem])}
-                          className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer shrink-0"
-                        >
-                          <Expand className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
-                          <span>Full screen Then</span>
-                          <span className="sr-only">
-                            — open full-screen historic plate: {beforeItem.caption}
-                          </span>
-                        </button>
-                      )}
-                    </div>
-                    <p className="text-ink-primary">{beforeItem.caption}</p>
-                  </figcaption>
-                </figure>
-                <figure className="rounded-xl border border-border-hairline overflow-hidden bg-paper-bg">
-                  <div
-                    ref={secondaryStageRef}
-                    data-testid="comparison-side-after-stage"
-                    role="application"
-                    // biome-ignore lint/a11y/noNoninteractiveTabindex: zoomed comparison stage supports Arrow-key and Home panning when magnified
-                    tabIndex={0}
-                    aria-label={
-                      isZoomed
-                        ? `${activePair.title} modern plate, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan and Home to centre.`
-                        : `${activePair.title} modern plate`
-                    }
-                    onPointerDown={startPanDrag}
-                    onPointerMove={movePanDrag}
-                    onPointerUp={endPanDrag}
-                    onPointerCancel={endPanDrag}
-                    onTouchStart={handleStageTouchStart}
-                    onTouchMove={handleStageTouchMove}
-                    onTouchEnd={handleStageTouchEnd}
-                    onTouchCancel={handleStageTouchEnd}
-                    onKeyDown={handleStageKeyDown}
-                    onDoubleClick={handleStageDoubleClick}
-                    className={`relative w-full aspect-[4/3] overflow-hidden bg-surface-muted select-none p-2 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${
-                      isZoomed ? 'touch-none' : 'touch-pan-y'
-                    } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
-                  >
-                    <div
-                      ref={panAfterTransformRef}
-                      className="w-full h-full flex items-center justify-center"
-                      style={imageTransformStyle}
-                    >
-                      <ResponsivePicture
-                        file={afterItem.file}
-                        alt={afterItem.alt}
-                        variant={afterItem.variant}
-                        mode="display"
-                        sizes="(min-width: 1200px) 560px, (min-width: 768px) 46vw, 92vw"
-                        pictureClassName="w-full h-full flex items-center justify-center"
-                        className="max-h-full max-w-full object-contain pointer-events-none"
-                      />
-                    </div>
-                  </div>
-                  <figcaption className="p-3 text-xs space-y-1 border-t border-border-hairline">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-ref font-semibold text-blue-brick">
-                        Now · {afterDisplayLabel}
-                      </span>
-                      {onSelectImage && (
-                        <button
-                          type="button"
-                          onClick={() => onSelectImage(afterItem, [beforeItem, afterItem])}
-                          className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer shrink-0"
-                        >
-                          <Expand className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
-                          <span>Full screen Now</span>
-                          <span className="sr-only">
-                            — open full-screen modern plate: {afterItem.caption}
-                          </span>
-                        </button>
-                      )}
-                    </div>
-                    <p className="text-ink-primary">{afterItem.caption}</p>
-                  </figcaption>
-                </figure>
+                    <figcaption className="p-3 text-xs space-y-1 border-t border-border-hairline">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={`font-mono-ref font-semibold ${plate.labelClassName}`}>
+                          {plate.labelText}
+                        </span>
+                        {onSelectImage && (
+                          <FullScreenPlateButton
+                            item={plate.item}
+                            contextItems={[beforeItem, afterItem]}
+                            tone={plate.tone}
+                            onSelectImage={onSelectImage}
+                            compact
+                          />
+                        )}
+                      </div>
+                      <p className="text-ink-primary">{plate.item.caption}</p>
+                    </figcaption>
+                  </figure>
+                ))}
               </div>
             )}
 
@@ -1939,36 +1975,19 @@ export default function ImageComparisonViewer({
                       ? `${activePair.title} toggle comparison stage, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan and Home to centre.`
                       : `${activePair.title} toggle comparison stage`
                   }
-                  onPointerDown={startPanDrag}
-                  onPointerMove={movePanDrag}
-                  onPointerUp={endPanDrag}
-                  onPointerCancel={endPanDrag}
-                  onTouchStart={handleStageTouchStart}
-                  onTouchMove={handleStageTouchMove}
-                  onTouchEnd={handleStageTouchEnd}
-                  onTouchCancel={handleStageTouchEnd}
-                  onKeyDown={handleStageKeyDown}
-                  onDoubleClick={handleStageDoubleClick}
+                  {...panStageInteractionProps}
                   style={stageBoundsStyle}
-                  className={`${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline p-2 flex items-center justify-center select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${
-                    isZoomed ? 'touch-none' : 'touch-pan-y'
-                  } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
+                  className={`${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline p-2 flex items-center justify-center select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${panStageTouchClass}`}
                 >
-                  <div
-                    ref={panBeforeTransformRef}
-                    className="w-full h-full flex items-center justify-center"
-                    style={imageTransformStyle}
-                  >
-                    <ResponsivePicture
-                      file={(showAfterInToggle ? afterItem : beforeItem).file}
-                      alt={(showAfterInToggle ? afterItem : beforeItem).alt}
-                      variant={(showAfterInToggle ? afterItem : beforeItem).variant}
-                      mode="display"
-                      sizes={COMPARE_SIZES}
-                      pictureClassName="w-full h-full flex items-center justify-center"
-                      className="max-h-full max-w-full object-contain pointer-events-none"
-                    />
-                  </div>
+                  <TransformedStageImage
+                    item={showAfterInToggle ? afterItem : beforeItem}
+                    transformRef={panBeforeTransformRef}
+                    transformStyle={imageTransformStyle}
+                    wrapperClassName="w-full h-full flex items-center justify-center"
+                    pictureClassName="w-full h-full flex items-center justify-center"
+                    imgClassName="max-h-full max-w-full object-contain pointer-events-none"
+                    sizes={COMPARE_SIZES}
+                  />
                 </div>
               </div>
             )}
@@ -2009,54 +2028,22 @@ export default function ImageComparisonViewer({
         {(beforeAlternates.length > 1 || afterAlternates.length > 1) && (
           <div className="print-hidden grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-surface-muted">
             {beforeAlternates.length > 1 && (
-              <div className="space-y-1">
-                <label
-                  htmlFor="compare-before-select"
-                  className="block text-xs font-mono-ref text-ink-secondary"
-                >
-                  Historic (“Then”) plate:
-                </label>
-                <select
-                  id="compare-before-select"
-                  value={beforeFile}
-                  onChange={(e) => setBeforeFile(e.target.value)}
-                  className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs text-ink-primary"
-                >
-                  {beforeAlternates.map((file) => {
-                    const entry = GALLERY_BY_FILE.get(file);
-                    return (
-                      <option key={file} value={file}>
-                        {entry ? `${entry.date} — ${entry.caption}` : file}
-                      </option>
-                    );
-                  })}
-                </select>
-              </div>
+              <AlternatePlateSelect
+                id="compare-before-select"
+                label="Historic (“Then”) plate:"
+                value={beforeFile}
+                alternates={beforeAlternates}
+                onChange={setBeforeFile}
+              />
             )}
             {afterAlternates.length > 1 && (
-              <div className="space-y-1">
-                <label
-                  htmlFor="compare-after-select"
-                  className="block text-xs font-mono-ref text-ink-secondary"
-                >
-                  Modern (“Now”) plate:
-                </label>
-                <select
-                  id="compare-after-select"
-                  value={afterFile}
-                  onChange={(e) => setAfterFile(e.target.value)}
-                  className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs text-ink-primary"
-                >
-                  {afterAlternates.map((file) => {
-                    const entry = GALLERY_BY_FILE.get(file);
-                    return (
-                      <option key={file} value={file}>
-                        {entry ? `${entry.date} — ${entry.caption}` : file}
-                      </option>
-                    );
-                  })}
-                </select>
-              </div>
+              <AlternatePlateSelect
+                id="compare-after-select"
+                label="Modern (“Now”) plate:"
+                value={afterFile}
+                alternates={afterAlternates}
+                onChange={setAfterFile}
+              />
             )}
           </div>
         )}
@@ -2066,24 +2053,16 @@ export default function ImageComparisonViewer({
           <p className="prose-measure text-sm text-ink-secondary">{activePair.notes}</p>
           {beforeItem && afterItem && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono-ref text-ink-secondary">
-              <div className="rounded-lg bg-paper-bg border border-border-hairline p-3 space-y-0.5">
-                <div className="font-semibold text-potteries-brick">
-                  Historic Plate ({beforeDisplayLabel})
-                </div>
-                <div className="text-ink-primary">{beforeItem.caption}</div>
-                <div>
-                  {beforeItem.source} · {beforeItem.license}
-                </div>
-              </div>
-              <div className="rounded-lg bg-paper-bg border border-border-hairline p-3 space-y-0.5">
-                <div className="font-semibold text-blue-brick">
-                  Modern Plate ({afterDisplayLabel})
-                </div>
-                <div className="text-ink-primary">{afterItem.caption}</div>
-                <div>
-                  {afterItem.source} · {afterItem.license}
-                </div>
-              </div>
+              <PlateProvenanceCard
+                heading={`Historic Plate (${beforeDisplayLabel})`}
+                headingClassName="text-potteries-brick"
+                item={beforeItem}
+              />
+              <PlateProvenanceCard
+                heading={`Modern Plate (${afterDisplayLabel})`}
+                headingClassName="text-blue-brick"
+                item={afterItem}
+              />
             </div>
           )}
           <CitationList sourceIds={activePair.sourceIds} compact />

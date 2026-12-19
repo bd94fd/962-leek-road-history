@@ -1,13 +1,13 @@
 import { Move } from 'lucide-react';
 import {
   type KeyboardEvent as ReactKeyboardEvent,
-  type PointerEvent as ReactPointerEvent,
   type RefObject,
   useCallback,
   useEffect,
   useRef,
   useState,
 } from 'react';
+import { useRafPointerDrag } from '../hooks/useRafPointerDrag';
 import type { SpyglassLensCoords } from '../utils/splitClip';
 
 export interface SpyglassRadiusPreset {
@@ -111,18 +111,10 @@ export function SpyglassLensOverlay({
 }: SpyglassLensOverlayProps) {
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
-  const isDraggingRef = useRef(false);
-  const dragRectRef = useRef<{ left: number; top: number; width: number; height: number } | null>(
-    null
-  );
   const grabOffsetRef = useRef<{ dx: number; dy: number }>({ dx: 0, dy: 0 });
-  const rafIdRef = useRef<number | null>(null);
-  const pendingRef = useRef<SpyglassLensCoords>(value);
   const prevRadiusRef = useRef<number>(value.radius);
-  const onCommitRef = useRef(onCommit);
   const onPreviewRef = useRef(onPreview);
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
-  onCommitRef.current = onCommit;
   onPreviewRef.current = onPreview;
 
   const getContainerBounds = useCallback(() => {
@@ -168,17 +160,48 @@ export function SpyglassLensOverlay({
     onPreviewRef.current?.(lens);
   }, []);
 
-  // Keep DOM synced when value changes externally, and announce preset radius changes
+  const { handlePointerDown, handlePointerMove, finishDrag, commitImmediate, pendingRef } =
+    useRafPointerDrag<
+      SpyglassLensCoords,
+      { left: number; top: number; width: number; height: number }
+    >({
+      value,
+      applyDom: applyDomLens,
+      onCommit,
+      captureBounds: getContainerBounds,
+      onDragStart: (event, bounds, current) => {
+        if (!bounds) return;
+        const pointerX = event.clientX - bounds.left;
+        const pointerY = event.clientY - bounds.top;
+        grabOffsetRef.current = {
+          dx: pointerX - current.x,
+          dy: pointerY - current.y,
+        };
+      },
+      onDragEnd: () => {
+        grabOffsetRef.current = { dx: 0, dy: 0 };
+      },
+      computeValue: (event, bounds, current) => {
+        if (bounds.width <= 0 || bounds.height <= 0) return null;
+        return clampSpyglassLens(
+          {
+            x: event.clientX - bounds.left - grabOffsetRef.current.dx,
+            y: event.clientY - bounds.top - grabOffsetRef.current.dy,
+            radius: current.radius,
+          },
+          bounds.width,
+          bounds.height
+        );
+      },
+    });
+
+  // Announce external preset radius changes
   useEffect(() => {
-    if (!isDraggingRef.current) {
-      pendingRef.current = value;
-      applyDomLens(value);
-    }
     if (value.radius !== prevRadiusRef.current) {
       prevRadiusRef.current = value.radius;
       announceLensChange(value, 'resized');
     }
-  }, [value, applyDomLens, announceLensChange]);
+  }, [value, announceLensChange]);
 
   // Clamp lens center & radius inside container on window or container resize
   useEffect(() => {
@@ -190,9 +213,7 @@ export function SpyglassLensOverlay({
         clamped.y !== pendingRef.current.y ||
         clamped.radius !== pendingRef.current.radius
       ) {
-        pendingRef.current = clamped;
-        applyDomLens(clamped);
-        onCommitRef.current(clamped);
+        commitImmediate(clamped);
       }
     };
     window.addEventListener('resize', handleResize);
@@ -206,95 +227,7 @@ export function SpyglassLensOverlay({
       window.removeEventListener('resize', handleResize);
       observer?.disconnect();
     };
-  }, [clampLensToViewport, applyDomLens, containerRef]);
-
-  // Flush pending rAF on unmount
-  useEffect(() => {
-    return () => {
-      if (rafIdRef.current !== null && typeof window !== 'undefined') {
-        window.cancelAnimationFrame?.(rafIdRef.current);
-        rafIdRef.current = null;
-      }
-      if (isDraggingRef.current) {
-        isDraggingRef.current = false;
-        onCommitRef.current(pendingRef.current);
-      }
-    };
-  }, []);
-
-  const computeLensFromClient = useCallback((clientX: number, clientY: number) => {
-    const cached = dragRectRef.current;
-    if (!cached || cached.width <= 0 || cached.height <= 0) return null;
-    return clampSpyglassLens(
-      {
-        x: clientX - cached.left - grabOffsetRef.current.dx,
-        y: clientY - cached.top - grabOffsetRef.current.dy,
-        radius: pendingRef.current.radius,
-      },
-      cached.width,
-      cached.height
-    );
-  }, []);
-
-  const handlePointerDown = useCallback(
-    (event: ReactPointerEvent<Element>) => {
-      event.preventDefault();
-      event.stopPropagation();
-      const bounds = getContainerBounds();
-      dragRectRef.current = bounds;
-      const pointerX = event.clientX - bounds.left;
-      const pointerY = event.clientY - bounds.top;
-      grabOffsetRef.current = {
-        dx: pointerX - pendingRef.current.x,
-        dy: pointerY - pendingRef.current.y,
-      };
-      isDraggingRef.current = true;
-      event.currentTarget.setPointerCapture?.(event.pointerId);
-    },
-    [getContainerBounds]
-  );
-
-  const handlePointerMove = useCallback(
-    (event: ReactPointerEvent<Element>) => {
-      if (!isDraggingRef.current) return;
-      event.preventDefault();
-      event.stopPropagation();
-
-      const next = computeLensFromClient(event.clientX, event.clientY);
-      if (!next) return;
-      pendingRef.current = next;
-
-      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-        if (rafIdRef.current === null) {
-          rafIdRef.current = window.requestAnimationFrame(() => {
-            rafIdRef.current = null;
-            applyDomLens(pendingRef.current);
-          });
-        }
-      } else {
-        applyDomLens(next);
-      }
-    },
-    [computeLensFromClient, applyDomLens]
-  );
-
-  const finishDrag = useCallback(
-    (event: ReactPointerEvent<Element>) => {
-      if (!isDraggingRef.current) return;
-      isDraggingRef.current = false;
-      dragRectRef.current = null;
-      grabOffsetRef.current = { dx: 0, dy: 0 };
-      if (rafIdRef.current !== null && typeof window !== 'undefined') {
-        window.cancelAnimationFrame?.(rafIdRef.current);
-        rafIdRef.current = null;
-      }
-      event.currentTarget.releasePointerCapture?.(event.pointerId);
-      const finalLens = pendingRef.current;
-      applyDomLens(finalLens);
-      onCommitRef.current(finalLens);
-    },
-    [applyDomLens]
-  );
+  }, [clampLensToViewport, commitImmediate, containerRef, pendingRef]);
 
   const handleKeyDown = useCallback(
     (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -326,14 +259,12 @@ export function SpyglassLensOverlay({
 
       if (next && action) {
         event.preventDefault();
-        pendingRef.current = next;
         prevRadiusRef.current = next.radius;
-        applyDomLens(next);
-        onCommitRef.current(next);
+        commitImmediate(next);
         announceLensChange(next, action);
       }
     },
-    [clampLensToViewport, applyDomLens, announceLensChange]
+    [clampLensToViewport, commitImmediate, announceLensChange, pendingRef]
   );
 
   return (

@@ -309,6 +309,7 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
     expect(circleTargets.length).toBeGreaterThan(0);
     for (const circle of circleTargets) {
       expect(circle.getAttribute('class')).not.toContain('focus:outline-none');
+      expect(circle.getAttribute('class')).not.toContain('focus:outline-hidden');
     }
     unmountPrices();
 
@@ -357,7 +358,7 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
     unmountStory();
   });
 
-  it('Workstream 6b: enforces WCAG 2.2 non-text contrast (border-control-border / border-white/60) and omits focus:outline-none on Checklist textareas', async () => {
+  it('Workstream 6b: enforces WCAG 2.2 non-text contrast (border-control-border / border-white/60) and omits focus:outline-none and focus:outline-hidden on Checklist textareas', async () => {
     const user = userEvent.setup();
     // ChecklistTab textareas must use border-control-border and never suppress focus outline
     const { container: checklistContainer, unmount: unmountChecklist } = render(<ChecklistTab />);
@@ -367,6 +368,7 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
       const cls = ta.getAttribute('class') ?? '';
       expect(cls).toContain('border-control-border');
       expect(cls).not.toContain('focus:outline-none');
+      expect(cls).not.toContain('focus:outline-hidden');
     }
     unmountChecklist();
 

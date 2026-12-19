@@ -1,12 +1,11 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   type KeyboardEvent as ReactKeyboardEvent,
-  type PointerEvent as ReactPointerEvent,
   type RefObject,
   useCallback,
-  useEffect,
   useRef,
 } from 'react';
+import { useRafPointerDrag } from '../hooks/useRafPointerDrag';
 
 export interface SplitCurtainSliderProps {
   value: number;
@@ -32,14 +31,7 @@ export function SplitCurtainSlider({
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const lineRef = useRef<HTMLDivElement | null>(null);
   const handleRef = useRef<HTMLDivElement | null>(null);
-
-  const isDraggingRef = useRef(false);
-  const dragRectRef = useRef<{ left: number; width: number } | null>(null);
-  const rafIdRef = useRef<number | null>(null);
-  const pendingPercentRef = useRef<number>(value);
-  const onCommitRef = useRef(onCommit);
   const onPreviewRef = useRef(onPreview);
-  onCommitRef.current = onCommit;
   onPreviewRef.current = onPreview;
 
   const applyDomPercent = useCallback(
@@ -63,95 +55,32 @@ export function SplitCurtainSlider({
     [leftLabel, rightLabel]
   );
 
-  // Keep refs synced when value or labels change externally (e.g. keyboard, layer switch, or reset)
-  useEffect(() => {
-    if (!isDraggingRef.current) {
-      pendingPercentRef.current = value;
-      applyDomPercent(value);
-    }
-  }, [value, applyDomPercent]);
+  const captureBounds = useCallback(() => {
+    const container = containerRef.current;
+    if (!container) return null;
+    const rect = container.getBoundingClientRect();
+    return { left: rect.left, width: rect.width };
+  }, [containerRef]);
 
-  // Flush any pending rAF on unmount
-  useEffect(() => {
-    return () => {
-      if (rafIdRef.current !== null && typeof window !== 'undefined') {
-        window.cancelAnimationFrame?.(rafIdRef.current);
-        rafIdRef.current = null;
-      }
-      if (isDraggingRef.current) {
-        isDraggingRef.current = false;
-        onCommitRef.current(pendingPercentRef.current);
-      }
-    };
-  }, []);
-
-  const computePercentFromClientX = useCallback((clientX: number): number | null => {
-    const cached = dragRectRef.current;
-    if (!cached || cached.width <= 0) return null;
-    return clampPercent(((clientX - cached.left) / cached.width) * 100);
-  }, []);
-
-  const handlePointerDown = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
-      event.preventDefault();
-      event.stopPropagation();
-      const container = containerRef.current;
-      if (container) {
-        const rect = container.getBoundingClientRect();
-        dragRectRef.current = { left: rect.left, width: rect.width };
-      }
-      isDraggingRef.current = true;
-      event.currentTarget.setPointerCapture?.(event.pointerId);
-
-      const pct = computePercentFromClientX(event.clientX);
-      if (pct !== null) {
-        pendingPercentRef.current = pct;
-        applyDomPercent(pct);
-      }
+  const computePercent = useCallback(
+    (event: { clientX: number }, bounds: { left: number; width: number }): number | null => {
+      if (bounds.width <= 0) return null;
+      return clampPercent(((event.clientX - bounds.left) / bounds.width) * 100);
     },
-    [containerRef, computePercentFromClientX, applyDomPercent]
+    []
   );
 
-  const handlePointerMove = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (!isDraggingRef.current) return;
-      event.preventDefault();
-      event.stopPropagation();
-
-      const pct = computePercentFromClientX(event.clientX);
-      if (pct === null) return;
-      pendingPercentRef.current = pct;
-
-      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-        if (rafIdRef.current === null) {
-          rafIdRef.current = window.requestAnimationFrame(() => {
-            rafIdRef.current = null;
-            applyDomPercent(pendingPercentRef.current);
-          });
-        }
-      } else {
-        applyDomPercent(pct);
-      }
-    },
-    [computePercentFromClientX, applyDomPercent]
-  );
-
-  const finishDrag = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (!isDraggingRef.current) return;
-      isDraggingRef.current = false;
-      dragRectRef.current = null;
-      if (rafIdRef.current !== null && typeof window !== 'undefined') {
-        window.cancelAnimationFrame?.(rafIdRef.current);
-        rafIdRef.current = null;
-      }
-      event.currentTarget.releasePointerCapture?.(event.pointerId);
-      const finalPercent = pendingPercentRef.current;
-      applyDomPercent(finalPercent);
-      onCommitRef.current(finalPercent);
-    },
-    [applyDomPercent]
-  );
+  const { handlePointerDown, handlePointerMove, finishDrag, commitImmediate } = useRafPointerDrag<
+    number,
+    { left: number; width: number }
+  >({
+    value,
+    applyDom: applyDomPercent,
+    onCommit,
+    captureBounds,
+    computeValue: computePercent,
+    applyOnPointerDown: true,
+  });
 
   const handleKeyDown = useCallback(
     (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -172,12 +101,10 @@ export function SplitCurtainSlider({
 
       if (next !== null) {
         event.preventDefault();
-        pendingPercentRef.current = next;
-        applyDomPercent(next);
-        onCommitRef.current(next);
+        commitImmediate(next);
       }
     },
-    [value, applyDomPercent]
+    [value, commitImmediate]
   );
 
   return (

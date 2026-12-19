@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, renderHook, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -12,14 +12,29 @@ import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import {
-  clearSavedCollection,
-  readSavedCollection,
+  type SavedCollectionState,
   toggleSavedPlate,
+  useSavedCollection,
 } from '../utils/savedCollection';
+
+function readCollection(): SavedCollectionState {
+  const { result, unmount } = renderHook(() => useSavedCollection());
+  const snap = result.current.collection;
+  unmount();
+  return snap;
+}
+
+function clearCollection(): void {
+  const { result, unmount } = renderHook(() => useSavedCollection());
+  act(() => {
+    result.current.clearAll();
+  });
+  unmount();
+}
 
 afterEach(() => {
   cleanup();
-  clearSavedCollection();
+  clearCollection();
   window.localStorage.clear();
   vi.restoreAllMocks();
 });
@@ -34,10 +49,10 @@ describe('Wave 53 — Visual Craftsmanship & Product Excellence', () => {
     try {
       const added = toggleSavedPlate(GALLERY_ITEMS[0].file);
       expect(added).toBe(true);
-      expect(readSavedCollection().plates).toContain(GALLERY_ITEMS[0].file);
+      expect(readCollection().plates).toContain(GALLERY_ITEMS[0].file);
 
-      clearSavedCollection();
-      expect(readSavedCollection().plates).toHaveLength(0);
+      clearCollection();
+      expect(readCollection().plates).toHaveLength(0);
     } finally {
       setItemSpy.mockRestore();
     }
@@ -58,22 +73,22 @@ describe('Wave 53 — Visual Craftsmanship & Product Excellence', () => {
       />
     );
 
-    expect(readSavedCollection().plates).toHaveLength(2);
+    expect(readCollection().plates).toHaveLength(2);
 
     // First click reveals inline confirmation rather than immediately wiping saved items
     await user.click(await screen.findByRole('button', { name: /^Clear$/i }));
-    expect(readSavedCollection().plates).toHaveLength(2);
+    expect(readCollection().plates).toHaveLength(2);
     expect(screen.getByRole('button', { name: /^Confirm$/i })).toBeTruthy();
 
     // Confirming clears items and exposes Undo banner
     await user.click(screen.getByRole('button', { name: /^Confirm$/i }));
-    expect(readSavedCollection().plates).toHaveLength(0);
+    expect(readCollection().plates).toHaveLength(0);
     const undoBtn = screen.getByRole('button', { name: /^Undo$/i });
     expect(undoBtn).toBeTruthy();
 
     // Clicking Undo restores the 2 saved items
     await user.click(undoBtn);
-    expect(readSavedCollection().plates).toHaveLength(2);
+    expect(readCollection().plates).toHaveLength(2);
   });
 
   it('hides the Parish filter on ChecklistTab Open Checks and shows it on Leads to Check', async () => {
