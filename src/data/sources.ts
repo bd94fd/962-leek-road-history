@@ -21156,6 +21156,1966 @@ export const SOURCES = {
     archiveRef: 'WSAS Vol. 10, Pt. 1 (1889), pp. 87–102 (BHO double-rekeyed printed transcript)',
     url: 'https://www.british-history.ac.uk/staffs-hist-collection/vol10/pt1/pp87-102',
   },
+  pasttrack_21370: {
+    id: 'pasttrack_21370',
+    label:
+      '2 April 1871 — Extract from the Census Return for Bucknall 1871 (Bucknall, Past Track 21370)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 21370',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21370',
+  },
+  pasttrack_12888: {
+    id: 'pasttrack_12888',
+    label:
+      '2 April 1871 — Extract from the Census Return for Abbey Hulton 1871 (Abbey Hulton, Past Track 12888)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 12888',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=12888',
+  },
+  pasttrack_21473: {
+    id: 'pasttrack_21473',
+    label:
+      '2 April 1871 — Extract from the census return for Milton, 1871 (Milton, Past Track 21473)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 21473',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21473',
+  },
+  pasttrack_16823: {
+    id: 'pasttrack_16823',
+    label:
+      '2 March 1790 — Who should pay for repairs to the Leek Road? A document from the Enoch Wood Scrapbook (Leek Road Corridor, Past Track 16823)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 16823',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=16823',
+  },
+  pasttrack_15943: {
+    id: 'pasttrack_15943',
+    label:
+      '1 July 1796 — An Address to the Public in Answer to the Case of the Trent and Mersey Canal Company - Pamphlet from the Enoch Wood scrapbook (Caldon Canal, Past Track 15943)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 15943',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=15943',
+  },
+  pasttrack_10809: {
+    id: 'pasttrack_10809',
+    label: '1910–1920 — Charles Lynam (Hulton Abbey, Past Track 10809)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 10809',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=10809',
+  },
+  pasttrack_6632: {
+    id: 'pasttrack_6632',
+    label: '1929–1930 — George Barber, Mayor of Stoke-on-Trent (Milton, Past Track 6632)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6632',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6632',
+  },
+  pasttrack_21969: {
+    id: 'pasttrack_21969',
+    label: '1950–1959 — Millfield Junction, Longton (Bucknall / Mineral Branch, Past Track 21969)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 21969',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21969',
+  },
+  pasttrack_21970: {
+    id: 'pasttrack_21970',
+    label: '1950–1959 — Millfield Junction, Longton (Bucknall / Mineral Branch, Past Track 21970)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 21970',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21970',
+  },
+  pasttrack_38658: {
+    id: 'pasttrack_38658',
+    label:
+      'Parkhall Colliery — captured February 1963 by Bert Bentley (distinguishing the 1963 survey date from the 1860–1962 colliery working dates) (Past Track 38658)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38658',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38658',
+  },
+  pasttrack_33075: {
+    id: 'pasttrack_33075',
+    label:
+      'June 1965 — View from Carmount Head, near Bagnall, Stoke-on-Trent (Carmountside, Past Track 33075)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33075',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33075',
+  },
+  pasttrack_33218: {
+    id: 'pasttrack_33218',
+    label:
+      'August 1965 — Greenway Hall and farm buildings, Stoke-on-Trent (Abbey Hulton / Hulton Abbey, Past Track 33218)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33218',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33218',
+  },
+  pasttrack_33387: {
+    id: 'pasttrack_33387',
+    label:
+      'June 1964 — Brocklehurst Way, Sneyd Green, Stoke-on-Trent (Milton / Sneyd Green, Past Track 33387)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33387',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33387',
+  },
+  pasttrack_33388: {
+    id: 'pasttrack_33388',
+    label:
+      'June 1964 — Two spoil tips from Sneyd Green, Stoke-on-Trent (Milton / Sneyd Green, Past Track 33388)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33388',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33388',
+  },
+  pasttrack_33442: {
+    id: 'pasttrack_33442',
+    label:
+      'Holden Lane High School, Sneyd Green, Stoke-on-Trent — captured June 1964 by Bert Bentley (distinguishing the 1964 survey date from the 1963 school opening date) (Past Track 33442)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33442',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33442',
+  },
+  pasttrack_33584: {
+    id: 'pasttrack_33584',
+    label: 'August 1965 — Recycling shraff, Stoke-on-Trent (Milton, Past Track 33584)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33584',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33584',
+  },
+  pasttrack_38507: {
+    id: 'pasttrack_38507',
+    label:
+      'Old Fire Station, Hanley — captured October 1963 by Bert Bentley (distinguishing the 1963 survey date from the 1921 fire station and 1880s Webberleys building dates) (Past Track 38507)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38507',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38507',
+  },
+  pasttrack_35799: {
+    id: 'pasttrack_35799',
+    label:
+      'Bedford Pottery Works, Shelton — captured c. 1967–1969 by Bert Bentley (distinguishing the 1960s survey date from the 1866 pottery works and 1843 chapel construction dates) (Past Track 35799)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35799',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35799',
+  },
+  pasttrack_35802: {
+    id: 'pasttrack_35802',
+    label:
+      "W.Podmore & Sons, Potters' Millers, Shelton — captured September 1963 by Bert Bentley (distinguishing the 1963 survey date from the 1919 mill and 1950s facade construction dates) (Past Track 35802)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35802',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35802',
+  },
+  pasttrack_35783: {
+    id: 'pasttrack_35783',
+    label:
+      "October 1963 — Howlett's Fireclay pit, Cobridge (Northwood / Hanley Deep Pit, Past Track 35783)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35783',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35783',
+  },
+  pasttrack_49087: {
+    id: 'pasttrack_49087',
+    label:
+      '1965–1968 — Shelton Bar and Hanley, Stoke-on-Trent (Northwood / Hanley Deep Pit, Past Track 49087)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49087',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49087',
+  },
+  pasttrack_49090: {
+    id: 'pasttrack_49090',
+    label:
+      '1965–1968 — Shelton Bar and Hanley, Stoke-on-Trent (Northwood / Hanley Deep Pit, Past Track 49090)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49090',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49090',
+  },
+  pasttrack_49095: {
+    id: 'pasttrack_49095',
+    label:
+      '1965–1968 — Shelton Bar and Hanley, Stoke-on-Trent (Northwood / Hanley Deep Pit, Past Track 49095)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49095',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49095',
+  },
+  flickr_50157675748: {
+    id: 'flickr_50157675748',
+    label:
+      'Hanley Sewage Works — c.1970s (works opened c.1905) — Leek Road / Hanley (SJ8946) photograph by Gordon Edgar (Flickr 50157675748)',
+    repository: 'Flickr / Openverse Archival Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 50157675748',
+    url: 'https://www.flickr.com/photos/12a_kingmoor_klickr/50157675748/',
+  },
+  flickr_29126218976: {
+    id: 'flickr_29126218976',
+    label:
+      'North Staffordshire Railway Milton Junction Signal Box (1975) — Milton (SJ9050) photograph by David Hancox (Flickr 29126218976)',
+    repository: 'Flickr / Openverse Archival Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 29126218976',
+    url: 'https://www.flickr.com/photos/124087962@N08/29126218976/',
+  },
+  flickr_37670809095: {
+    id: 'flickr_37670809095',
+    label:
+      'Milton Junction (23 March 1976) — Milton (SJ9050) photograph by David Blower (Flickr 37670809095)',
+    repository: 'Flickr / Openverse Archival Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 37670809095',
+    url: 'https://www.flickr.com/photos/90214143@N04/37670809095/',
+  },
+  flickr_38527073342: {
+    id: 'flickr_38527073342',
+    label:
+      'Milton Junction (23 March 1976) — Milton (SJ9050) photograph by David Blower (Flickr 38527073342)',
+    repository: 'Flickr / Openverse Archival Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 38527073342',
+    url: 'https://www.flickr.com/photos/90214143@N04/38527073342/',
+  },
+  flickr_7217997550: {
+    id: 'flickr_7217997550',
+    label:
+      'Roadliner meets railway bridge. (c.1960s) — Abbey Hulton / Limekiln Bank (SJ9048) photograph by Martyn Hearson (Flickr 7217997550)',
+    repository: 'Flickr / Openverse Archival Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 7217997550',
+    url: 'https://www.flickr.com/photos/22455491@N02/7217997550/',
+  },
+  flickr_27613421059: {
+    id: 'flickr_27613421059',
+    label:
+      'Pottery by narrow boat (c.1980s) — Hanley–Milton Caldon Canal (SJ8947) photograph by John Stein (Flickr 27613421059)',
+    repository: 'Flickr / Openverse Archival Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 27613421059',
+    url: 'https://www.flickr.com/photos/65480188@N07/27613421059/',
+  },
+  flickr_40336415595: {
+    id: 'flickr_40336415595',
+    label:
+      'Commercial Traffic on Caldon Canal (c.1980s) — Caldon Canal Milton Maid (SJ9050) photograph by Starcrossjim (Flickr 40336415595)',
+    repository: 'Flickr / Openverse Archival Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 40336415595',
+    url: 'https://www.flickr.com/photos/77045446@N08/40336415595/',
+  },
+  flickr_14952632061: {
+    id: 'flickr_14952632061',
+    label:
+      'BW - HANLEY - NORTHWOOD PARK 1995 1 03 (1995) — Northwood Park (SJ8948) photograph by Robert Laynton (Flickr 14952632061)',
+    repository: 'Flickr / Openverse Archival Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 14952632061',
+    url: 'https://www.flickr.com/photos/robert_laynton/14952632061/',
+  },
+  flickr_2297060800: {
+    id: 'flickr_2297060800',
+    label:
+      'Past and Future? in the Potteries (2007) — Hanley / Botteslow Street (SJ8947) photograph by Dave Joynson (Flickr 2297060800)',
+    repository: 'Flickr / Openverse Archival Collection',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 2297060800',
+    url: 'https://www.flickr.com/photos/mountainman2007/2297060800/',
+  },
+  flickr_1496456940: {
+    id: 'flickr_1496456940',
+    label:
+      "St Marys Church (Bucknall) ST2 (February 2007) — Bucknall St Mary's Church (SJ9047) photograph by ST Photos (Flickr 1496456940)",
+    repository: 'Flickr / Openverse Archival Collection',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 1496456940',
+    url: 'https://www.flickr.com/photos/st-photos/1496456940/',
+  },
+  flickr_1496456952: {
+    id: 'flickr_1496456952',
+    label:
+      "St Marys Church (Bucknall) ST2 (February 2007) — Bucknall St Mary's Church (SJ9047) photograph by ST Photos (Flickr 1496456952)",
+    repository: 'Flickr / Openverse Archival Collection',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 1496456952',
+    url: 'https://www.flickr.com/photos/st-photos/1496456952/',
+  },
+  flickr_11338069463: {
+    id: 'flickr_11338069463',
+    label:
+      'A constant whilst all around seems to change. (2013) — Ivy House / Botteslow Street (SJ8947) photograph by Gary Sheldon (Flickr 11338069463)',
+    repository: 'Flickr / Openverse Archival Collection',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 11338069463',
+    url: 'https://www.flickr.com/photos/64109888@N02/11338069463/',
+  },
+  flickr_6443592735: {
+    id: 'flickr_6443592735',
+    label:
+      'A more positive look at housing in Hanley. (2011) — Ivy House Caldon Canal & Lift Bridge (SJ8947) photograph by Gary Sheldon (Flickr 6443592735)',
+    repository: 'Flickr / Openverse Archival Collection',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 6443592735',
+    url: 'https://www.flickr.com/photos/64109888@N02/6443592735/',
+  },
+  flickr_53413828477: {
+    id: 'flickr_53413828477',
+    label:
+      'Half way to being a citadel. — 2023 (building 1903) — Northwood / Hanley border (SJ8947) photograph by Gary Sheldon (Flickr 53413828477)',
+    repository: 'Flickr / Openverse Archival Collection',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 53413828477',
+    url: 'https://www.flickr.com/photos/64109888@N02/53413828477/',
+  },
+  flickr_39205757732: {
+    id: 'flickr_39205757732',
+    label:
+      'Carmountside WW2 Fallen Memorial (Cremations) (2017) — Carmountside WW2 Memorial (SJ9049) photograph by The fallen and other military (Flickr 39205757732)',
+    repository: 'Flickr / Openverse Archival Collection',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 39205757732',
+    url: 'https://www.flickr.com/photos/34476320@N02/39205757732/',
+  },
+  geograph_3690: {
+    id: 'geograph_3690',
+    label: 'SJ9046 : Berry Hill (13 July 2004, Berry Hill (SJ9046)) — Geograph 3690',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3690',
+    url: 'https://www.geograph.org.uk/photo/3690',
+  },
+  geograph_327425: {
+    id: 'geograph_327425',
+    label: 'SJ9046 : Breaking the Mould (17 January 2006, Berry Hill (SJ9046)) — Geograph 327425',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 327425',
+    url: 'https://www.geograph.org.uk/photo/327425',
+  },
+  geograph_591183: {
+    id: 'geograph_591183',
+    label:
+      'SJ9048 : Caldon Canal, Abbey Hulton, Staffordshire (16 October 2007, Abbey Hulton Caldon Canal (SJ9048)) — Geograph 591183',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 591183',
+    url: 'https://www.geograph.org.uk/photo/591183',
+  },
+  geograph_598136: {
+    id: 'geograph_598136',
+    label:
+      'SJ8947 : Caldon Canal, Hanley, Staffordshire (16 October 2007, Hanley / Ivy House Caldon Canal (SJ8947)) — Geograph 598136',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 598136',
+    url: 'https://www.geograph.org.uk/photo/598136',
+  },
+  geograph_598133: {
+    id: 'geograph_598133',
+    label:
+      'SJ8947 : Industrial Buildings, Caldon Canal, Hanley, Staffordshire (16 October 2007, Hanley / Ivy House (SJ8947)) — Geograph 598133',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 598133',
+    url: 'https://www.geograph.org.uk/photo/598133',
+  },
+  geograph_341304: {
+    id: 'geograph_341304',
+    label:
+      'SJ9050 : Cottages, Milton (15 February 2007, Milton Cottages (SJ9050)) — Geograph 341304',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 341304',
+    url: 'https://www.geograph.org.uk/photo/341304',
+  },
+  geograph_341307: {
+    id: 'geograph_341307',
+    label:
+      'SJ9050 : Frontage of Baptist Church, Milton (15 February 2007, Milton Baptist Church (SJ9050)) — Geograph 341307',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 341307',
+    url: 'https://www.geograph.org.uk/photo/341307',
+  },
+  geograph_339288: {
+    id: 'geograph_339288',
+    label:
+      'SJ9050 : Millrise Road, Milton (15 February 2007, Milton Millrise Road (SJ9050)) — Geograph 339288',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 339288',
+    url: 'https://www.geograph.org.uk/photo/339288',
+  },
+  geograph_361767: {
+    id: 'geograph_361767',
+    label:
+      'SJ9149 : Woodhead Farm (8 March 2007, Abbey Hulton Woodhead Farm (SJ9149)) — Geograph 361767',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 361767',
+    url: 'https://www.geograph.org.uk/photo/361767',
+  },
+  geograph_6088572: {
+    id: 'geograph_6088572',
+    label:
+      'SJ8947 : Ivy House Lift Bridge near Hanley, Stoke-on-Trent (1 September 2009, Ivy House Lift Bridge (SJ8947)) — Geograph 6088572',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6088572',
+    url: 'https://www.geograph.org.uk/photo/6088572',
+  },
+  geograph_6088563: {
+    id: 'geograph_6088563',
+    label:
+      'SJ8947 : Ivy House Lift Bridge near Hanley, Stoke-on-Trent (1 September 2009, Ivy House Lift Bridge (SJ8947)) — Geograph 6088563',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6088563',
+    url: 'https://www.geograph.org.uk/photo/6088563',
+  },
+  geograph_1421605: {
+    id: 'geograph_1421605',
+    label:
+      'SJ9048 : Railway Bridge over the Caldon Canal (25 July 2009, Bucknall / Abbey Hulton (SJ9048)) — Geograph 1421605',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1421605',
+    url: 'https://www.geograph.org.uk/photo/1421605',
+  },
+  geograph_1479086: {
+    id: 'geograph_1479086',
+    label:
+      'SJ8948 : The Caldon Canal at Northwood, Stoke-on-Trent (1 September 2009, Northwood Caldon Canal (SJ8948)) — Geograph 1479086',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1479086',
+    url: 'https://www.geograph.org.uk/photo/1479086',
+  },
+  geograph_1479094: {
+    id: 'geograph_1479094',
+    label:
+      'SJ8948 : The Caldon Canal near Northwood, Stoke-on-Trent (1 September 2009, Northwood Caldon Canal (SJ8948)) — Geograph 1479094',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1479094',
+    url: 'https://www.geograph.org.uk/photo/1479094',
+  },
+  geograph_1486782: {
+    id: 'geograph_1486782',
+    label:
+      'SJ9050 : The Millrace (12 September 2009, Milton The Millrace (SJ9050)) — Geograph 1486782',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1486782',
+    url: 'https://www.geograph.org.uk/photo/1486782',
+  },
+  geograph_1498007: {
+    id: 'geograph_1498007',
+    label:
+      'SJ9050 : Weir on the River Trent (20 September 2009, Milton Weir on River Trent (SJ9050)) — Geograph 1498007',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1498007',
+    url: 'https://www.geograph.org.uk/photo/1498007',
+  },
+  geograph_1500024: {
+    id: 'geograph_1500024',
+    label:
+      'SJ9050 : River Trent downstream of Milton (20 September 2009, Milton River Trent downstream (SJ9050)) — Geograph 1500024',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1500024',
+    url: 'https://www.geograph.org.uk/photo/1500024',
+  },
+  geograph_6108655: {
+    id: 'geograph_6108655',
+    label:
+      'SJ9050 : The Foxley near Milton in Stoke-on-Trent (4 September 2009, Milton The Foxley (SJ9050)) — Geograph 6108655',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6108655',
+    url: 'https://www.geograph.org.uk/photo/6108655',
+  },
+  geograph_6108641: {
+    id: 'geograph_6108641',
+    label:
+      'SJ9050 : Caldon Canal near Milton, Stoke-on-Trent (4 September 2009, Milton Caldon Canal (SJ9050)) — Geograph 6108641',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6108641',
+    url: 'https://www.geograph.org.uk/photo/6108641',
+  },
+  geograph_2483646: {
+    id: 'geograph_2483646',
+    label:
+      'SJ9048 : Caldon Canal north of Bucknall, Stoke-on-Trent (27 May 2011, Bucknall Caldon Canal (SJ9048)) — Geograph 2483646',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2483646',
+    url: 'https://www.geograph.org.uk/photo/2483646',
+  },
+  geograph_2488493: {
+    id: 'geograph_2488493',
+    label:
+      'SJ9050 : Disused railway near Milton, Stoke-on-Trent (27 May 2011, Milton Disused Railway (SJ9050)) — Geograph 2488493',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2488493',
+    url: 'https://www.geograph.org.uk/photo/2488493',
+  },
+  geograph_2488515: {
+    id: 'geograph_2488515',
+    label:
+      'SJ9050 : Disused railway and canal near Milton, Stoke-on-Trent (27 May 2011, Milton Disused Railway & Canal (SJ9050)) — Geograph 2488515',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2488515',
+    url: 'https://www.geograph.org.uk/photo/2488515',
+  },
+  geograph_2487965: {
+    id: 'geograph_2487965',
+    label:
+      'SJ9050 : Downfield Bridge at Milton, Stoke-on-Trent (27 May 2011, Milton Downfield Bridge (SJ9050)) — Geograph 2487965',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2487965',
+    url: 'https://www.geograph.org.uk/photo/2487965',
+  },
+  geograph_2487288: {
+    id: 'geograph_2487288',
+    label:
+      'SJ9050 : Milton Bridge near Stoke-on-Trent (27 May 2011, Milton Bridge (SJ9050)) — Geograph 2487288',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2487288',
+    url: 'https://www.geograph.org.uk/photo/2487288',
+  },
+  geograph_2485899: {
+    id: 'geograph_2485899',
+    label:
+      'SJ9049 : Bridge No 15 south of Milton, Stoke-on-Trent (27 May 2011, Abbey Hulton / Milton Bridge No 15 (SJ9049)) — Geograph 2485899',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2485899',
+    url: 'https://www.geograph.org.uk/photo/2485899',
+  },
+  geograph_2629454: {
+    id: 'geograph_2629454',
+    label: 'SJ8947 : Ivy House Mill (1 October 2011, Ivy House Mill (SJ8947)) — Geograph 2629454',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2629454',
+    url: 'https://www.geograph.org.uk/photo/2629454',
+  },
+  geograph_2482221: {
+    id: 'geograph_2482221',
+    label:
+      'SJ8947 : Old factory buildings near Hanley, Stoke-on-Trent (27 May 2011, Hanley / Ivy House (SJ8947)) — Geograph 2482221',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2482221',
+    url: 'https://www.geograph.org.uk/photo/2482221',
+  },
+  commons_2000_old_milepost_a5009: {
+    id: 'commons_2000_old_milepost_a5009',
+    label:
+      'Old Milepost by the A5009, Leek Road, Stoke on Trent Parish (geograph 6044141) (1 January 2000, Abbey Hulton / Leek Road (SJ9048))',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6044141',
+    url: 'https://commons.wikimedia.org/wiki/File:Old_Milepost_by_the_A5009,_Leek_Road,_Stoke_on_Trent_Parish_(geograph_6044141).jpg',
+  },
+  commons_2004_demolishing_johnson_brothers_potte: {
+    id: 'commons_2004_demolishing_johnson_brothers_potte',
+    label:
+      'Demolishing Johnson Brothers Pottery - geograph.org.uk - 330942 (June 2004, Hanley / Northwood Eastwood (SJ8947))',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 330942',
+    url: 'https://commons.wikimedia.org/wiki/File:Demolishing_Johnson_Brothers_Pottery_-_geograph.org.uk_-_330942.jpg',
+  },
+  commons_2017_st_marys_church_bucknall_2: {
+    id: 'commons_2017_st_marys_church_bucknall_2',
+    label: "St Mary's Church, Bucknall 2 (19 June 2017, Bucknall St Mary's Church (SJ9047))",
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: "Commons St Mary's Church, Bucknall 2.jpg",
+    url: 'https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church,_Bucknall_2.jpg',
+  },
+  commons_2006_milton_baptist_church: {
+    id: 'commons_2006_milton_baptist_church',
+    label: 'Milton baptist church (20 May 2006, Milton Baptist Church (SJ9050))',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons Milton baptist church.JPG',
+    url: 'https://commons.wikimedia.org/wiki/File:Milton_baptist_church.JPG',
+  },
+  commons_2017_millrise_road_milton: {
+    id: 'commons_2017_millrise_road_milton',
+    label: 'Millrise Road, Milton (25 May 2017, Milton Millrise Road (SJ9050))',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons Millrise Road, Milton.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Millrise_Road,_Milton.jpg',
+  },
+  commons_2018_lawn_farm_moated_site: {
+    id: 'commons_2018_lawn_farm_moated_site',
+    label:
+      'Lawn Farm Moated Site, Berryhill Fields (geograph 5770179) (25 April 2018, Berry Hill Lawn Farm Moated Site (SJ9046))',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5770179',
+    url: 'https://commons.wikimedia.org/wiki/File:Lawn_Farm_Moated_Site,_Berryhill_Fields_(geograph_5770179).jpg',
+  },
+  potteries_ash_hall_new_houses: {
+    id: 'potteries_ash_hall_new_houses',
+    label:
+      '1930s Housing on the Ash Hall Estate, Ash Bank / Bucknall (c.2000s, Ash Hall / Ash Bank (SJ9247)) — ThePotteries.org',
+    repository: 'ThePotteries.org Local Archive (Steven Birks)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org ash_hall/new_houses.jpg',
+    url: 'https://www.thepotteries.org/walks/ash_hall/11.htm',
+  },
+  potteries_loop_line_shelton_1924: {
+    id: 'potteries_loop_line_shelton_1924',
+    label:
+      'Shelton Bar Iron & Steel Works at Night (Potteries Loop Line Walk) (c.1924, Potteries Loop Line / Hanley–Shelton (SJ8747)) — ThePotteries.org',
+    repository: 'ThePotteries.org Local Archive (Steven Birks)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org loop_line/shelton_1924.jpg',
+    url: 'https://www.thepotteries.org/walks/lost_roads/28_loop.htm',
+  },
+  crt_20022_0745: {
+    id: 'crt_20022_0745',
+    label: 'Horse Drawn Narrow Boat (c.1960, Caldon Canal / Stoke-on-Trent) (20022.0745)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: '20022.0745',
+    url: 'https://collections.canalrivertrust.org.uk/20022.0745',
+  },
+  crt_992_0752: {
+    id: 'crt_992_0752',
+    label:
+      'Caldon Canal Uttoxeter Branch unpowered narrow boat at Cheddleton (c.1911, Hazlehurst / Cheddleton) (992.0752)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: '992.0752',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE15042',
+  },
+  crt_992_0753: {
+    id: 'crt_992_0753',
+    label:
+      'Caldon Canal Uttoxeter Branch Paper Mill at Cheddleton (Undated, Hazlehurst / Cheddleton) (992.0753)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: '992.0753',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE15041',
+  },
+  crt_992_0754: {
+    id: 'crt_992_0754',
+    label:
+      'Caldon Canal Uttoxeter Branch unpowered narrow boat at Churnet Valley Consall (Undated, Caldon Canal / Stoke-on-Trent) (992.0754)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: '992.0754',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE15040',
+  },
+  crt_d5528: {
+    id: 'crt_d5528',
+    label: 'Caldon Canal main line/ being loaded at Froghall Wharf (1905, Froghall) (D5528)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'D5528',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE9940',
+  },
+  crt_d5529: {
+    id: 'crt_d5529',
+    label: 'Caldon Canal main line/ Froghall Wharf (1905, Froghall) (D5529)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'D5529',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE9939',
+  },
+  crt_r0390: {
+    id: 'crt_r0390',
+    label: 'Caldon Canal/ Froghall/ limestone transhipped (Undated, Froghall) (R0390)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R0390',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE2657',
+  },
+  crt_r0391: {
+    id: 'crt_r0391',
+    label: 'Caldon Canal/ launch (Undated, Caldon Canal / Stoke-on-Trent) (R0391)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R0391',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE2656',
+  },
+  crt_r0392: {
+    id: 'crt_r0392',
+    label: 'Caldon Canal/ Froghall (Undated, Froghall) (R0392)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R0392',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE2655',
+  },
+  crt_r0393: {
+    id: 'crt_r0393',
+    label: 'Caldon Canal/ Froghall (Undated, Froghall) (R0393)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R0393',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE2654',
+  },
+  crt_r0394: {
+    id: 'crt_r0394',
+    label:
+      "Caldon Canal/ horse drawn narrow boat 'Perseverance' at Chaddleton (Undated, Caldon Canal / Stoke-on-Trent) (R0394)",
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R0394',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE2653',
+  },
+  crt_r0395: {
+    id: 'crt_r0395',
+    label:
+      'Caldon Canal/ Consall bridge horse drawn narrow boat flood lock gates visible (Undated, Caldon Canal / Stoke-on-Trent) (R0395)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R0395',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE2652',
+  },
+  crt_r0400: {
+    id: 'crt_r0400',
+    label: 'Caldon Canal/ lock at Chaddleton (Undated, Caldon Canal / Stoke-on-Trent) (R0400)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R0400',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE2647',
+  },
+  crt_r0401: {
+    id: 'crt_r0401',
+    label:
+      'Caldon Canal/ old canal bridge in Oakamoor/ after canal & tramway closed (1950, Caldon Canal / Stoke-on-Trent) (R0401)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R0401',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE2646',
+  },
+  crt_r0404: {
+    id: 'crt_r0404',
+    label: 'Caldon Canal/ Froghall wharf unpowered narrow boat (1910, Froghall) (R0404)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R0404',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE2643',
+  },
+  crt_r0405: {
+    id: 'crt_r0405',
+    label: 'Caldon Canal/ Froghall (1910, Froghall) (R0405)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R0405',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE2642',
+  },
+  crt_r0406: {
+    id: 'crt_r0406',
+    label:
+      'Caldon Canal/ icebreaker & inspection launch at Cheddleton (Undated, Hazlehurst / Cheddleton) (R0406)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R0406',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE2641',
+  },
+  crt_r0407: {
+    id: 'crt_r0407',
+    label: "Caldon Canal/ Froghall/ limestone loaded onto boat.nu.'Ellen' (1910, Froghall) (R0407)",
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R0407',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE2640',
+  },
+  crt_r0408: {
+    id: 'crt_r0408',
+    label: 'Caldon Canal/ between Froghall & Consall Ford (Undated, Froghall) (R0408)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R0408',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE2639',
+  },
+  crt_r0409: {
+    id: 'crt_r0409',
+    label:
+      'Caldon Canal/ Mile Post on River Churnet/ Etruria 20 miles.Uttoxeter 10 miles (1958, Etruria Junction / Caldon Canal) (R0409)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R0409',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE2638',
+  },
+  crt_r0410: {
+    id: 'crt_r0410',
+    label:
+      'Caldon Canal/ steam engine at Churnet Valley Consall (Undated, Caldon Canal / Stoke-on-Trent) (R0410)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R0410',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE2637',
+  },
+  crt_r2633: {
+    id: 'crt_r2633',
+    label: "Caldon Canal/ Froghall/ limestone loaded/ boat.nu.'Dorothy' (1910, Froghall) (R2633)",
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R2633',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE414',
+  },
+  crt_bw200_1_18_17: {
+    id: 'crt_bw200_1_18_17',
+    label: 'The Caldon Canal bridges near Froghall (June 1971, Froghall) (BW200/1/18/17)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/18/17',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.18.17',
+  },
+  crt_bw200_1_18_15: {
+    id: 'crt_bw200_1_18_15',
+    label:
+      'The Caldon Canal near Flint Mill (June 1971, Caldon Canal / Stoke-on-Trent) (BW200/1/18/15)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/18/15',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.18.15',
+  },
+  crt_bw200_1_18_14: {
+    id: 'crt_bw200_1_18_14',
+    label: 'Caldon Canal mileposts (1969, Etruria Junction / Caldon Canal) (BW200/1/18/14)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/18/14',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.18.14',
+  },
+  crt_bw200_1_18_13: {
+    id: 'crt_bw200_1_18_13',
+    label: 'The Caldon Canal near Cheddleton (1969, Hazlehurst / Cheddleton) (BW200/1/18/13)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/18/13',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.18.13',
+  },
+  crt_bw200_1_18_1: {
+    id: 'crt_bw200_1_18_1',
+    label: 'The Caldon Canal near Froghall (1958, Froghall) (BW200/1/18/1)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/18/1',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.18.1',
+  },
+  crt_bw197_2_11_25: {
+    id: 'crt_bw197_2_11_25',
+    label: '"T&M Caldon 11/68" (November 1968, Froghall) (BW197/2/11/25)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW197/2/11/25',
+    url: 'https://collections.canalrivertrust.org.uk/bw197.2.11.25',
+  },
+  crt_bw200_1_18_7: {
+    id: 'crt_bw200_1_18_7',
+    label: 'The Caldon Canal Leek Branch at Leek (1962, Leek Branch) (BW200/1/18/7)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/18/7',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.18.7',
+  },
+  crt_bw200_1_18_6: {
+    id: 'crt_bw200_1_18_6',
+    label:
+      'The Caldon Canal near Hazelhurst [Hazlehurst] Junction (1962, Hazlehurst / Cheddleton) (BW200/1/18/6)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/18/6',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.18.6',
+  },
+  crt_bw200_1_18_5: {
+    id: 'crt_bw200_1_18_5',
+    label:
+      'The Caldon Canal near Hazelhurst [Hazlehurst] (1958, Hazlehurst / Cheddleton) (BW200/1/18/5)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/18/5',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.18.5',
+  },
+  crt_bw200_1_18_3: {
+    id: 'crt_bw200_1_18_3',
+    label: 'The Caldon Canal Leek Branch (1958, Leek Branch) (BW200/1/18/3)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/18/3',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.18.3',
+  },
+  crt_bw200_1_18_19: {
+    id: 'crt_bw200_1_18_19',
+    label: 'A river bridge near Cheddleton (June 1970, Hazlehurst / Cheddleton) (BW200/1/18/19)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/18/19',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.18.19',
+  },
+  crt_bw200_1_18_2: {
+    id: 'crt_bw200_1_18_2',
+    label: 'The Caldon Canal near Cheddleton (1958, Hazlehurst / Cheddleton) (BW200/1/18/2)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/18/2',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.18.2',
+  },
+  crt_bw192_3_1_23_1_1: {
+    id: 'crt_bw192_3_1_23_1_1',
+    label:
+      'Narrowboat loaded with limestone on the Caldon Canal near Cheddleton (c.1900, Hazlehurst / Cheddleton) (BW192/3/1/23/1/1)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/1/23/1/1',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.1.23.1.1',
+  },
+  crt_bw197_2_21_32: {
+    id: 'crt_bw197_2_21_32',
+    label: '"T&M aqueduct feeder" (1978, Hazlehurst / Cheddleton) (BW197/2/21/32)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW197/2/21/32',
+    url: 'https://collections.canalrivertrust.org.uk/bw197.2.21.32',
+  },
+  crt_20022_0663: {
+    id: 'crt_20022_0663',
+    label: 'Trent & Mersey / Boothen / Stoke on Trent (c.1910, Stoke Locks / Boothen) (20022.0663)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: '20022.0663',
+    url: 'https://collections.canalrivertrust.org.uk/20022.0663',
+  },
+  crt_d0835_3: {
+    id: 'crt_d0835_3',
+    label: 'Crate Shed Burslem Sections (7 July 1869, Burslem / Trent & Mersey) (D0835/3)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'D0835/3',
+    url: 'https://collections.canalrivertrust.org.uk/d0835.3',
+  },
+  crt_d0835_2: {
+    id: 'crt_d0835_2',
+    label: 'Crate Shed Burslem North Elevation (7 July 1869, Burslem / Trent & Mersey) (D0835/2)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'D0835/2',
+    url: 'https://collections.canalrivertrust.org.uk/d0835.2',
+  },
+  crt_d0835_1: {
+    id: 'crt_d0835_1',
+    label: 'Crate Shed Burslem Ground Floor (7 July 1869, Burslem / Trent & Mersey) (D0835/1)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'D0835/1',
+    url: 'https://collections.canalrivertrust.org.uk/d0835.1',
+  },
+  crt_d0573: {
+    id: 'crt_d0573',
+    label:
+      "Trent & Mersey Canal unpowered narrow boat 'Keppel' carrier BW at Stoke on Trent (Undated, Stoke Locks) (D0573)",
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'D0573',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE13884',
+  },
+  crt_r2038: {
+    id: 'crt_r2038',
+    label:
+      'Trent & Mersey Canal (T&M)/ Boothen/ Stoke-on-Trent/ school (Undated, Boothen / Stoke-on-Trent) (R2038)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R2038',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE1009',
+  },
+  crt_r2076: {
+    id: 'crt_r2076',
+    label:
+      'Trent & Mersey Canal (T&M)/ Stoke-on-Trent/ derelict buildings (Undated, Stoke-on-Trent) (R2076)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R2076',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE971',
+  },
+  crt_bw197_2_21_24: {
+    id: 'crt_bw197_2_21_24',
+    label:
+      '"T&M S on T 8/66" (motorboat Prince passing Shelton steelworks) (August 1966, Stoke / Shelton) (BW197/2/21/24)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW197/2/21/24',
+    url: 'https://collections.canalrivertrust.org.uk/bw197.2.21.24',
+  },
+  crt_bw197_2_11_36: {
+    id: 'crt_bw197_2_11_36',
+    label: '"T&M New Hope" (1959, Stoke-on-Trent) (BW197/2/11/36)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW197/2/11/36',
+    url: 'https://collections.canalrivertrust.org.uk/bw197.2.11.36',
+  },
+  crt_bw192_3_2_1_30_95: {
+    id: 'crt_bw192_3_2_1_30_95',
+    label:
+      'Loading narrowboats on the Trent and Mersey Canal (14 June 1954, Trent & Mersey Canal) (BW192/3/2/1/30/95)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/95',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.95',
+  },
+  crt_bw197_2_11_19: {
+    id: 'crt_bw197_2_11_19',
+    label: '"Stoke Rally T&M 8/60" (August 1960, Stoke-on-Trent) (BW197/2/11/19)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW197/2/11/19',
+    url: 'https://collections.canalrivertrust.org.uk/bw197.2.11.19',
+  },
+  crt_bw197_2_11_16: {
+    id: 'crt_bw197_2_11_16',
+    label:
+      '"T&M 8/59" (motorboat Effingham passing Stoke wharf) (August 1959, Stoke-on-Trent) (BW197/2/11/16)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW197/2/11/16',
+    url: 'https://collections.canalrivertrust.org.uk/bw197.2.11.16',
+  },
+  crt_bw192_3_2_1_30_66: {
+    id: 'crt_bw192_3_2_1_30_66',
+    label:
+      'Repairs in Harecastle Tunnel on the Trent and Mersey Canal (c.1970s, Harecastle Tunnel) (BW192/3/2/1/30/66)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/66',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.66',
+  },
+  crt_bw192_3_2_1_30_65: {
+    id: 'crt_bw192_3_2_1_30_65',
+    label:
+      'Diversion and realignment of the Trent and Mersey Canal at Stoke on Trent (c.1970s, Stoke Locks) (BW192/3/2/1/30/65)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/65',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.65',
+  },
+  crt_bw192_3_2_1_30_56: {
+    id: 'crt_bw192_3_2_1_30_56',
+    label:
+      'New lock filling with water at Stoke on Trent on the Trent and Mersey Canal (26 June 1973, Stoke Locks) (BW192/3/2/1/30/56)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/56',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.56',
+  },
+  crt_bw192_3_2_1_30_55: {
+    id: 'crt_bw192_3_2_1_30_55',
+    label:
+      'Foam under City Road Bridge in Stoke on Trent on the Trent and Mersey Canal (17 December 1975, Stoke Locks) (BW192/3/2/1/30/55)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/55',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.55',
+  },
+  crt_bw192_3_2_1_30_54: {
+    id: 'crt_bw192_3_2_1_30_54',
+    label:
+      'Bottom lock at Stoke on Trent on the Trent and Mersey Canal (30 July 1971, Stoke Locks) (BW192/3/2/1/30/54)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/54',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.54',
+  },
+  crt_bw192_3_2_1_30_53: {
+    id: 'crt_bw192_3_2_1_30_53',
+    label:
+      'Construction of a diversion at Stoke on Trent on the Trent and Mersey Canal (21 August 1976, Stoke Locks) (BW192/3/2/1/30/53)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/53',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.53',
+  },
+  crt_bw192_3_2_1_30_52: {
+    id: 'crt_bw192_3_2_1_30_52',
+    label:
+      'Construction of a diversion at Stoke on Trent on the Trent and Mersey Canal (21 August 1976, Stoke Locks) (BW192/3/2/1/30/52)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/52',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.52',
+  },
+  crt_bw192_3_2_1_30_51: {
+    id: 'crt_bw192_3_2_1_30_51',
+    label:
+      'Stoke on Trent old bottom lock on the Trent and Mersey Canal (10 September 1973, Stoke Locks) (BW192/3/2/1/30/51)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/51',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.51',
+  },
+  crt_bw192_3_2_1_30_49: {
+    id: 'crt_bw192_3_2_1_30_49',
+    label:
+      'Diversion at Stoke on Trent on the Trent and Mersey Canal (15 September 1976, Stoke Locks) (BW192/3/2/1/30/49)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/49',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.49',
+  },
+  crt_bw192_3_2_1_30_48: {
+    id: 'crt_bw192_3_2_1_30_48',
+    label:
+      'Pleasure boats moored at Stoke on Trent on the Trent and Mersey Canal (30 July 1971, Stoke Locks) (BW192/3/2/1/30/48)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/48',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.48',
+  },
+  crt_bw192_3_2_1_30_44: {
+    id: 'crt_bw192_3_2_1_30_44',
+    label:
+      'Harecastle tunnel portal, fan-house and plaque on the Trent and Mersey Canal (1966, Harecastle Tunnel) (BW192/3/2/1/30/44)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/44',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.44',
+  },
+  crt_bw192_3_2_1_30_11: {
+    id: 'crt_bw192_3_2_1_30_11',
+    label:
+      'Trent and Mersey Canal committee members at Stoke on Trent (c.1910, Stoke Locks) (BW192/3/2/1/30/11)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/11',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.11',
+  },
+  crt_bw192_3_1_23_7_1: {
+    id: 'crt_bw192_3_1_23_7_1',
+    label: '"The Canal and London Road, Stoke-on-Trent" (c.1900, Stoke Locks) (BW192/3/1/23/7/1)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/1/23/7/1',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.1.23.7.1',
+  },
+  crt_bw192_3_1_23_5_12: {
+    id: 'crt_bw192_3_1_23_5_12',
+    label: '"Stoke on Trent Aug 10th 1911" (10 August 1911, Stoke Locks) (BW192/3/1/23/5/12)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/1/23/5/12',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.1.23.5.12',
+  },
+  crt_bw192_3_1_23_5_2: {
+    id: 'crt_bw192_3_1_23_5_2',
+    label: '"It\'s a Pretty Thing - Stoke-on-Trent!" (c.1900, Stoke Locks) (BW192/3/1/23/5/2)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/1/23/5/2',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.1.23.5.2',
+  },
+  crt_bw152_12_5: {
+    id: 'crt_bw152_12_5',
+    label:
+      'Map of Stoke on Trent with warehouses and stables of LNWR and Shropshire Union Railways and Canal marked (c.1890, Stoke Locks) (BW152/12/5)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW152/12/5',
+    url: 'https://collections.canalrivertrust.org.uk/bw152.12.5',
+  },
+  crt_bw122_1: {
+    id: 'crt_bw122_1',
+    label:
+      '"Certificate of Registration of Canal Boat" (Silver Jubilee No 968) (1 July 1948, Stoke Locks) (BW122/1)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW122/1',
+    url: 'https://collections.canalrivertrust.org.uk/bw122.1',
+  },
+  rail_online_p1670081546: {
+    id: 'rail_online_p1670081546',
+    label:
+      '75010 1955-09-06 Stoke on Trent station (6 September 1955, Stoke-on-Trent Station) — Rail-Online Photographic Archive (p1670081546)',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p1670081546',
+    url: 'https://www.rail-online.co.uk/p265322570/e638B6C0A',
+  },
+  rail_online_p182571781: {
+    id: 'rail_online_p182571781',
+    label:
+      '75xxx 44680 92xxx 48131 1967 Stoke shed (1967, Stoke Shed (MPD)) — Rail-Online Photographic Archive (p182571781)',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p182571781',
+    url: 'https://www.rail-online.co.uk/p600875790/eAE1D305',
+  },
+  rail_online_p3623475975: {
+    id: 'rail_online_p3623475975',
+    label:
+      '75062 1966-10-01 Stoke (1 October 1966, Stoke-on-Trent Station) — Rail-Online Photographic Archive (p3623475975)',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p3623475975',
+    url: 'https://www.rail-online.co.uk/p600875790/eD7F9DB07',
+  },
+  rail_online_p2810789140: {
+    id: 'rail_online_p2810789140',
+    label:
+      '75071 1967-06-18 Stoke (18 June 1967, Stoke-on-Trent Station) — Rail-Online Photographic Archive (p2810789140)',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p2810789140',
+    url: 'https://www.rail-online.co.uk/p600875790/eA7893D14',
+  },
+  rail_online_p2810789151: {
+    id: 'rail_online_p2810789151',
+    label:
+      '75071 1967-06-18 Stoke (18 June 1967, Stoke-on-Trent Station) — Rail-Online Photographic Archive (p2810789151)',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p2810789151',
+    url: 'https://www.rail-online.co.uk/p600875790/eA7893D1F',
+  },
+  rail_online_p3569264527: {
+    id: 'rail_online_p3569264527',
+    label:
+      '76099 1965-05-04 Stoke (4 May 1965, Stoke-on-Trent Station) — Rail-Online Photographic Archive (p3569264527)',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p3569264527',
+    url: 'https://www.rail-online.co.uk/p557772082/eD4BEA78F',
+  },
+  rail_online_p605777699: {
+    id: 'rail_online_p605777699',
+    label:
+      '78017 1966-09-25 Stoke (25 September 1966, Stoke-on-Trent Station) — Rail-Online Photographic Archive (p605777699)',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p605777699',
+    url: 'https://www.rail-online.co.uk/p645313931/e241B6F23',
+  },
+  rail_online_p657641096: {
+    id: 'rail_online_p657641096',
+    label:
+      '45060 1964-10-07 Stoke (7 October 1964, Stoke-on-Trent Station) — Rail-Online Photographic Archive (p657641096)',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p657641096',
+    url: 'https://www.rail-online.co.uk/p129376112/e2732CE88',
+  },
+  rail_online_p805277352: {
+    id: 'rail_online_p805277352',
+    label:
+      '45307 1960s Stoke Shed (c.1960s, Stoke Shed (MPD)) — Rail-Online Photographic Archive (p805277352)',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p805277352',
+    url: 'https://www.rail-online.co.uk/p129376112/e2FFF8EA8',
+  },
+  rail_online_p1372228262: {
+    id: 'rail_online_p1372228262',
+    label:
+      '45375 1966-09-25 Stoke (25 September 1966, Stoke-on-Trent Station) — Rail-Online Photographic Archive (p1372228262)',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p1372228262',
+    url: 'https://www.rail-online.co.uk/p129376112/e51CA8AA6',
+  },
+  rail_online_p2553388352: {
+    id: 'rail_online_p2553388352',
+    label:
+      '48286 1950s Stoke (c.1950s, Stoke-on-Trent Station) — Rail-Online Photographic Archive (p2553388352)',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p2553388352',
+    url: 'https://www.rail-online.co.uk/p77103013/e98319D40',
+  },
+  rail_online_p3432857111: {
+    id: 'rail_online_p3432857111',
+    label:
+      '48452 1965-05-04 Stoke (4 May 1965, Stoke-on-Trent Station) — Rail-Online Photographic Archive (p3432857111)',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p3432857111',
+    url: 'https://www.rail-online.co.uk/p77103013/eCC9D3E17',
+  },
+  rail_online_p1069907984: {
+    id: 'rail_online_p1069907984',
+    label:
+      '42443 1960s Stoke (c.1960s, Stoke-on-Trent Station) — Rail-Online Photographic Archive (p1069907984)',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p1069907984',
+    url: 'https://www.rail-online.co.uk/p816524277/e3FC58010',
+  },
+  rail_online_p2876671307: {
+    id: 'rail_online_p2876671307',
+    label:
+      '42603 1963-04-07 Stoke (7 April 1963, Stoke-on-Trent Station) — Rail-Online Photographic Archive (p2876671307)',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p2876671307',
+    url: 'https://www.rail-online.co.uk/p816524277/eAB76854B',
+  },
+  rail_online_p543245061: {
+    id: 'rail_online_p543245061',
+    label:
+      '42668 1962-01-27 Leek (27 January 1962, Leek (NSR Churnet Valley)) — Rail-Online Photographic Archive (p543245061)',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p543245061',
+    url: 'https://www.rail-online.co.uk/p816524277/e20614305',
+  },
+  smg_co8011451: {
+    id: 'smg_co8011451',
+    label:
+      'The Potteries from Basford (19th century railway scene print, R178) (c.1850s, Basford / The Potteries) — Science Museum Group / NRM (1978-352/2)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'official',
+    archiveRef: 'SMG 1978-352/2 (co8011451)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8011451',
+  },
+  smg_co206792: {
+    id: 'smg_co206792',
+    label:
+      'Locomotive Worksplate, Henry Hughes & Co, Loughborough (NSR type) (c.1870s, North Staffordshire Railway) — Science Museum Group / NRM (1976-8102)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'official',
+    archiveRef: 'SMG 1976-8102 (co206792)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co206792',
+  },
+  smg_co430815: {
+    id: 'smg_co430815',
+    label:
+      'Model private-owner railway wagon: Madeley Collieries Ltd, Stoke-on-Trent, No. 56 (1906, Madeley / Stoke-on-Trent) — Science Museum Group / NRM (1997-8381)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'official',
+    archiveRef: 'SMG 1997-8381 (co430815)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co430815',
+  },
+  smg_co8412314: {
+    id: 'smg_co8412314',
+    label:
+      "Commemorative plate: Sixty Years of Lancashire and North Staffordshire Miners' Convalescent Home (1988, North Staffordshire Coalfield) — Science Museum Group / NRM (Y2002.19.390.2)",
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'official',
+    archiveRef: 'SMG Y2002.19.390.2 (co8412314)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8412314',
+  },
+  smg_co217174: {
+    id: 'smg_co217174',
+    label:
+      'LMS Hotels ceramic side dish made by Cauldon Potteries Ltd, Hanley (1923–1947, Hanley / Cauldon Potteries) — Science Museum Group / NRM (1984-8841)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'official',
+    archiveRef: 'SMG 1984-8841 (co217174)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co217174',
+  },
+  smg_co8664940: {
+    id: 'smg_co8664940',
+    label:
+      'LMS Hotels ceramic breakfast cup made by Cauldon Potteries Ltd, Stoke-on-Trent (1923–1947, Stoke-on-Trent (Cauldon Potteries)) — Science Museum Group / NRM (1992-7825/1)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'official',
+    archiveRef: 'SMG 1992-7825/1 (co8664940)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8664940',
+  },
+  smg_co216578: {
+    id: 'smg_co216578',
+    label:
+      'GWR Refreshment Department ceramic plate made by Wedgwood & Co Ltd, Etruria (1900–1947, Etruria, Stoke-on-Trent) — Science Museum Group / NRM (1994-7677)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'official',
+    archiveRef: 'SMG 1994-7677 (co216578)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co216578',
+  },
+  smg_co225222: {
+    id: 'smg_co225222',
+    label:
+      'Carlton China crested ceramic Locomotion No 1 ornament by W & R, Stoke-on-Trent (1900–1930, Stoke-on-Trent) — Science Museum Group / NRM (1994-7388)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'official',
+    archiveRef: 'SMG 1994-7388 (co225222)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co225222',
+  },
+  smg_co8058313: {
+    id: 'smg_co8058313',
+    label:
+      'Unused ceramic kiln temperature indicator cone (Seger cone 5, 1060°C) by Wengers Ltd (1925–1931, Etruria / Stoke-on-Trent) — Science Museum Group / NRM (1931-613/2)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'official',
+    archiveRef: 'SMG 1931-613/2 (co8058313)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8058313',
+  },
+  smg_co2751: {
+    id: 'smg_co2751',
+    label:
+      'Three fired Seger kiln temperature indicator cones in socket stand by Wengers Ltd (1925–1931, Etruria / Stoke-on-Trent) — Science Museum Group / NRM (1931-612)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'official',
+    archiveRef: 'SMG 1931-612 (co2751)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co2751',
+  },
+  smg_co425965: {
+    id: 'smg_co425965',
+    label:
+      'Unused giant fire clay kiln temperature indicator cone (1220°C) by Wengers Ltd (1925–1931, Etruria / Stoke-on-Trent) — Science Museum Group / NRM (1931-614 Pt1)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'official',
+    archiveRef: 'SMG 1931-614 Pt1 (co425965)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co425965',
+  },
+  va_o1061765: {
+    id: 'va_o1061765',
+    label:
+      'Evening in Burslem (Photograph) by Bill Brandt (c.1930s, Burslem, Stoke-on-Trent) — Victoria and Albert Museum (O1061765)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'official',
+    archiveRef: 'V&A O1061765',
+    url: 'https://collections.vam.ac.uk/item/O1061765/',
+  },
+  va_o596454: {
+    id: 'va_o596454',
+    label:
+      'Wedgwood Works, Etruria (Watercolour) by Louisa Puller (1943, Etruria, Stoke-on-Trent) — Victoria and Albert Museum (O596454)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'official',
+    archiveRef: 'V&A O596454',
+    url: 'https://collections.vam.ac.uk/item/O596454/',
+  },
+  va_o596446: {
+    id: 'va_o596446',
+    label:
+      'General view of Hanley and Burslem, from near Wolstanton (Watercolour) by Louisa Puller (1943, Hanley and Burslem, Stoke-on-Trent) — Victoria and Albert Museum (O596446)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'official',
+    archiveRef: 'V&A O596446',
+    url: 'https://collections.vam.ac.uk/item/O596446/',
+  },
+  va_o17245: {
+    id: 'va_o17245',
+    label:
+      'Bethesda Methodist Chapel and Churchyard, Hanley, Staffordshire (Watercolour) by Louisa Puller (1943, Hanley, Stoke-on-Trent) — Victoria and Albert Museum (O17245)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'official',
+    archiveRef: 'V&A O17245',
+    url: 'https://collections.vam.ac.uk/item/O17245/',
+  },
+  va_o17240: {
+    id: 'va_o17240',
+    label:
+      'The Potteries, Stoke-on-Trent, Staffordshire (Watercolour) by Alan Ian Ronald (1937, The Potteries, Stoke-on-Trent) — Victoria and Albert Museum (O17240)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'official',
+    archiveRef: 'V&A O17240',
+    url: 'https://collections.vam.ac.uk/item/O17240/',
+  },
+  va_o1271166: {
+    id: 'va_o1271166',
+    label:
+      'Stoke-on-Trent but Shell on the Road (Print) by Edward Bawden (c.1935, Stoke-on-Trent) — Victoria and Albert Museum (O1271166)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'official',
+    archiveRef: 'V&A O1271166',
+    url: 'https://collections.vam.ac.uk/item/O1271166/',
+  },
+  wellcome_hcb634vq: {
+    id: 'wellcome_hcb634vq',
+    label:
+      'Hanley, Stoke & Fenton Joint Infectious Diseases Hospital, Staffordshire: floor plan. Photoprint, 1902. — primary Wellcome Collection catalogue plate (hcb634vq / V0047600)',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome hcb634vq (V0047600)',
+    url: 'https://wellcomecollection.org/works/hcb634vq',
+  },
+  bfa_eaw001880: {
+    id: 'bfa_eaw001880',
+    label:
+      'Britain from Above 12 July 1946 EAW001880 — The Sneyd Colliery and Brick Works and the surrounding area, Burslem, 1946 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EAW001880',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW001880',
+  },
+  bfa_eaw001881: {
+    id: 'bfa_eaw001881',
+    label:
+      'Britain from Above 12 July 1946 EAW001881 — The Sneyd Colliery and Brick Works and the surrounding area, Burslem, 1946 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EAW001881',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW001881',
+  },
+  bfa_eaw008516: {
+    id: 'bfa_eaw008516',
+    label:
+      'Britain from Above 22 July 1947 EAW008516 — The Elder Earthenware Works, Cobridge, 1947 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EAW008516',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW008516',
+  },
+  bfa_eaw008527: {
+    id: 'bfa_eaw008527',
+    label:
+      'Britain from Above 22 July 1947 EAW008527 — The Elder Earthenware Works, Cobridge, 1947 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EAW008527',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW008527',
+  },
+  bfa_eaw038486: {
+    id: 'bfa_eaw038486',
+    label:
+      'Britain from Above 1 August 1951 EAW038486 — The Albany and Harvey Potteries alongside Sneyd Colliery, Burslem, 1951 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EAW038486',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW038486',
+  },
+  bfa_eaw045901: {
+    id: 'bfa_eaw045901',
+    label:
+      'Britain from Above 14 August 1952 EAW045901 — The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EAW045901',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW045901',
+  },
+  bfa_eaw046079: {
+    id: 'bfa_eaw046079',
+    label:
+      'Britain from Above 25 August 1952 EAW046079 — The Campbell Tile Works and London Road, Stoke-on-Trent, 1952 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EAW046079',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW046079',
+  },
+  bfa_epw020066: {
+    id: 'bfa_epw020066',
+    label:
+      'Britain from Above November 1927 EPW020066 — Middleport, Burslem, from the west, 1927 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW020066',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW020066',
+  },
+  bfa_epw028092: {
+    id: 'bfa_epw028092',
+    label:
+      'Britain from Above July 1929 EPW028092 — The Etruria Tileries, Newcastle-under-Lyme, 1929 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW028092',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW028092',
+  },
+  bfa_epw028095: {
+    id: 'bfa_epw028095',
+    label:
+      'Britain from Above July 1929 EPW028095 — The Etruria Tileries, Newcastle-under-Lyme, 1929 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW028095',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW028095',
+  },
+  bfa_epw034084: {
+    id: 'bfa_epw034084',
+    label:
+      'Britain from Above July 1930 EPW034084 — The Sneyd Colliery and Brick Works, Burslem Park and environs, Burslem, 1930 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW034084',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW034084',
+  },
+  bfa_epw034086: {
+    id: 'bfa_epw034086',
+    label:
+      'Britain from Above July 1930 EPW034086 — The Sneyd Colliery and Brick Works, Burslem Park and surroundings, Burslem, from the south-west, 1930 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW034086',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW034086',
+  },
+  bfa_epw034088: {
+    id: 'bfa_epw034088',
+    label:
+      'Britain from Above July 1930 EPW034088 — The Sneyd Colliery and Brick Works, housing by Moorland Road and Burslem Cemetery, Burslem, 1930 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW034088',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW034088',
+  },
+  bfa_epw034090: {
+    id: 'bfa_epw034090',
+    label:
+      'Britain from Above July 1930 EPW034090 — The Sneyd Colliery and Brick Works, Cobridge Park and surroundings, Burslem, 1930 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW034090',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW034090',
+  },
+  bfa_epw034091: {
+    id: 'bfa_epw034091',
+    label:
+      'Britain from Above July 1930 EPW034091 — The Sneyd Colliery and Brick Works and Earthenware Works along Nile Street, Burslem, 1930 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW034091',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW034091',
+  },
+  bfa_epw036081: {
+    id: 'bfa_epw036081',
+    label:
+      'Britain from Above July 1931 EPW036081 — Trent Vale, Stoke-on-Trent, 1931 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW036081',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW036081',
+  },
+  bfa_epw036083: {
+    id: 'bfa_epw036083',
+    label:
+      'Britain from Above July 1931 EPW036083 — Trent Vale, Stoke-on-Trent, 1931 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW036083',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW036083',
+  },
+  bfa_epw036112: {
+    id: 'bfa_epw036112',
+    label:
+      'Britain from Above July 1931 EPW036112 — The Royal Doulton Works and environs, Burslem, 1931 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW036112',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW036112',
+  },
+  bfa_epw038482: {
+    id: 'bfa_epw038482',
+    label:
+      'Britain from Above June 1932 EPW038482 — The Basford Tileries, the Etruria Pottery Works and environs, Stoke-on-Trent, 1932 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW038482',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW038482',
+  },
+  bfa_epw038490: {
+    id: 'bfa_epw038490',
+    label:
+      'Britain from Above June 1932 EPW038490 — The Wengers Ltd Ceramic Colour and Chemical Works and the Etruria Pottery Works, Stoke-on-Trent, 1932 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW038490',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW038490',
+  },
+  bfa_epw041800: {
+    id: 'bfa_epw041800',
+    label:
+      'Britain from Above June 1933 EPW041800 — Potteries and Tile Works around Booth Street and the London Road, Stoke-on-Trent, 1933 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW041800',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW041800',
+  },
+  bfa_epw041802: {
+    id: 'bfa_epw041802',
+    label:
+      'Britain from Above June 1933 EPW041802 — Potteries and Tile Works either side of the London Road, Stoke-on-Trent, 1933 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW041802',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW041802',
+  },
+  bfa_epw045340: {
+    id: 'bfa_epw045340',
+    label:
+      "Britain from Above July 1934 EPW045340 — St John's Church, the T and R Boote Ltd Potteries and Burslem Park, Burslem, 1934 (wider Potteries western corridor west of OS Easting 389000)",
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW045340',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW045340',
+  },
+  bfa_epw046752: {
+    id: 'bfa_epw046752',
+    label:
+      'Britain from Above March 1935 EPW046752 — The Campbell Tile Company Tile Works and environs, Stoke-on-Trent, 1935 (wider Potteries western corridor west of OS Easting 389000)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW046752',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW046752',
+  },
+  bfa_epw053360: {
+    id: 'bfa_epw053360',
+    label:
+      "Britain from Above 30 May 1937 EPW053360 — The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (wider Potteries western corridor west of OS Easting 389000)",
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW053360',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW053360',
+  },
+  bfa_epw053363: {
+    id: 'bfa_epw053363',
+    label:
+      "Britain from Above 30 May 1937 EPW053363 — The Elder Works (Earthenware), St Peter's Roman Catholic Church and Christ Church, Cobridge, 1937 (wider Potteries western corridor west of OS Easting 389000)",
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'official',
+    archiveRef: 'EPW053363',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW053363',
+  },
+  bfi_1945_worker_and_war_front_no_18: {
+    id: 'bfi_1945_worker_and_war_front_no_18',
+    label:
+      'Worker and War Front No. 18 (1945, Stoke-on-Trent) — archival moving-image film still (BFI Player)',
+    repository: 'British Film Institute (BFI Player)',
+    sourceTier: 'primary',
+    archiveRef: 'BFI Player: watch-worker-and-war-front-no-18-1945-online',
+    url: 'https://player.bfi.org.uk/free/film/watch-worker-and-war-front-no-18-1945-online',
+  },
+  bfi_1960_mining_review_13th_year_no_12: {
+    id: 'bfi_1960_mining_review_13th_year_no_12',
+    label:
+      'Mining Review 13th Year No.12 (1960, Stoke-on-Trent) — archival moving-image film still (BFI Player)',
+    repository: 'British Film Institute (BFI Player)',
+    sourceTier: 'primary',
+    archiveRef: 'BFI Player: watch-mining-review-13th-year-no12-1960-online',
+    url: 'https://player.bfi.org.uk/free/film/watch-mining-review-13th-year-no12-1960-online',
+  },
+  bfi_1961_back_to_back: {
+    id: 'bfi_1961_back_to_back',
+    label: 'Back to Back (1961, Leek / Hanley) — archival moving-image film still (BFI Player)',
+    repository: 'British Film Institute (BFI Player)',
+    sourceTier: 'primary',
+    archiveRef: 'BFI Player: watch-back-to-back-1961-online',
+    url: 'https://player.bfi.org.uk/free/film/watch-back-to-back-1961-online',
+  },
+  bfi_1962_mining_review_15th_year_no_8: {
+    id: 'bfi_1962_mining_review_15th_year_no_8',
+    label:
+      'Mining Review 15th Year No. 8 (1962, Stoke-on-Trent) — archival moving-image film still (BFI Player)',
+    repository: 'British Film Institute (BFI Player)',
+    sourceTier: 'primary',
+    archiveRef: 'BFI Player: watch-mining-review-15th-year-no-8-1962-online',
+    url: 'https://player.bfi.org.uk/free/film/watch-mining-review-15th-year-no-8-1962-online',
+  },
+  bfi_1964_midland_montage_30_07_1964_wakes: {
+    id: 'bfi_1964_midland_montage_30_07_1964_wakes',
+    label:
+      'Midland Montage: 30.07.1964: Wakes Fortnight (1964, Stoke-on-Trent) — archival moving-image film still (BFI Player)',
+    repository: 'British Film Institute (BFI Player)',
+    sourceTier: 'primary',
+    archiveRef: 'BFI Player: watch-midland-montage-30071964-wakes-fortnight-1964-online',
+    url: 'https://player.bfi.org.uk/free/film/watch-midland-montage-30071964-wakes-fortnight-1964-online',
+  },
+  bfi_1969_bob_boote: {
+    id: 'bfi_1969_bob_boote',
+    label: 'Bob Boote (1969, Stoke-on-Trent) — archival moving-image film still (BFI Player)',
+    repository: 'British Film Institute (BFI Player)',
+    sourceTier: 'primary',
+    archiveRef: 'BFI Player: watch-bob-boote-1969-online',
+    url: 'https://player.bfi.org.uk/free/film/watch-bob-boote-1969-online',
+  },
+  bfi_1982_mauing_the_saggar: {
+    id: 'bfi_1982_mauing_the_saggar',
+    label: "Mau'ing the Saggar (1982, Longton) — archival moving-image film still (BFI Player)",
+    repository: 'British Film Institute (BFI Player)',
+    sourceTier: 'primary',
+    archiveRef: 'BFI Player: watch-mauing-the-saggar-1982-online',
+    url: 'https://player.bfi.org.uk/free/film/watch-mauing-the-saggar-1982-online',
+  },
+  mace_1925_king_george_v_and_queen_mary_vis: {
+    id: 'mace_1925_king_george_v_and_queen_mary_vis',
+    label:
+      'King George V and Queen Mary visit Stoke-on-Trent 5th June 1925 (5 June 1925, Stoke-on-Trent / Hartshill) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: king-george-v-and-queen-mary-visit-stoke-trent-5th-june-1925',
+    url: 'https://www.macearchive.org/films/king-george-v-and-queen-mary-visit-stoke-trent-5th-june-1925',
+  },
+  mace_1945_chamberlain_motorcycle_racing_an: {
+    id: 'mace_1945_chamberlain_motorcycle_racing_an',
+    label:
+      'Chamberlain: Motorcycle Racing and VE Day (1945, Fenton) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: chamberlain-motorcycle-racing-and-ve-day',
+    url: 'https://www.macearchive.org/films/chamberlain-motorcycle-racing-and-ve-day',
+  },
+  mace_1950_clay_and_skill: {
+    id: 'mace_1950_clay_and_skill',
+    label: 'Clay and Skill (c.1950s, Stoke-on-Trent) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: clay-and-skill',
+    url: 'https://www.macearchive.org/films/clay-and-skill',
+  },
+  mace_1950_santa_claus_arriving_train_stoke: {
+    id: 'mace_1950_santa_claus_arriving_train_stoke',
+    label:
+      'Santa Claus Arriving by Train at Stoke Station (c.1950s, Stoke Station / Hanley) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: santa-claus-arriving-train-stoke-station',
+    url: 'https://www.macearchive.org/films/santa-claus-arriving-train-stoke-station',
+  },
+  mace_1957_midlands_news_00041957_stations: {
+    id: 'mace_1957_midlands_news_00041957_stations',
+    label:
+      'Midlands News: 00.04.1957: Stations of the Cross, St Judes (April 1957, Shelton) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-00041957-stations-cross-st-judes',
+    url: 'https://www.macearchive.org/films/midlands-news-00041957-stations-cross-st-judes',
+  },
+  mace_1959_midlands_news_19101959_first_aid: {
+    id: 'mace_1959_midlands_news_19101959_first_aid',
+    label:
+      'Midlands News: 19.10.1959: First aid competition at Town Hall, Stoke-on-Trent (19 October 1959, Stoke-on-Trent Town Hall) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-19101959-first-aid-competition-town-hall-stoke-trent',
+    url: 'https://www.macearchive.org/films/midlands-news-19101959-first-aid-competition-town-hall-stoke-trent',
+  },
+  mace_1965_atv_today_26021965_consall_villa: {
+    id: 'mace_1965_atv_today_26021965_consall_villa',
+    label:
+      'ATV Today: 26.02.1965: Consall Village (26 February 1965, Consall Forge / Caldon Canal) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-26021965-consall-village',
+    url: 'https://www.macearchive.org/films/atv-today-26021965-consall-village',
+  },
+  mace_1970_atv_today_04021970_stoke_trent_e: {
+    id: 'mace_1970_atv_today_04021970_stoke_trent_e',
+    label:
+      'ATV Today: 04.02.1970: Stoke-on-Trent Earth Tremors (4 February 1970, Fenton / Stoke-on-Trent) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-04021970-stoke-trent-earth-tremors',
+    url: 'https://www.macearchive.org/films/atv-today-04021970-stoke-trent-earth-tremors',
+  },
+  mace_1972_atv_today_28061972_veteran_spitf: {
+    id: 'mace_1972_atv_today_28061972_veteran_spitf',
+    label:
+      'ATV Today: 28.06.1972: Veteran Spitfire presented to Stoke-on-Trent (28 June 1972, Stoke-on-Trent / Hanley) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-28061972-veteran-spitfire-presented-stoke-trent',
+    url: 'https://www.macearchive.org/films/atv-today-28061972-veteran-spitfire-presented-stoke-trent',
+  },
+  mace_1975_atv_today_23071975_another_earth: {
+    id: 'mace_1975_atv_today_23071975_another_earth',
+    label:
+      'ATV Today: 23.07.1975: Another Earth Tremor in Stoke-on-Trent (23 July 1975, Trent Vale / Stoke-on-Trent) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-23071975-another-earth-tremor-stoke-trent',
+    url: 'https://www.macearchive.org/films/atv-today-23071975-another-earth-tremor-stoke-trent',
+  },
+  mace_1975_atv_today_16091975_shelton_steel: {
+    id: 'mace_1975_atv_today_16091975_shelton_steel',
+    label:
+      'ATV Today: 16.09.1975: Shelton Steelworks Vote Against Dispute (16 September 1975, Shelton / Etruria Steelworks) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-16091975-shelton-steelworks-vote-against-dispute',
+    url: 'https://www.macearchive.org/films/atv-today-16091975-shelton-steelworks-vote-against-dispute',
+  },
+  mace_1978_atv_today_23101978_arthur_berry: {
+    id: 'mace_1978_atv_today_23101978_arthur_berry',
+    label:
+      'ATV Today: 23.10.1978: Arthur Berry from Hanley (23 October 1978, Hanley) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-23101978-arthur-berry-hanley',
+    url: 'https://www.macearchive.org/films/atv-today-23101978-arthur-berry-hanley',
+  },
+  mace_1981_atv_today_24081981_unemployment: {
+    id: 'mace_1981_atv_today_24081981_unemployment',
+    label:
+      'ATV Today: 24.08.1981: Unemployment Survey (24 August 1981, Stoke-on-Trent / Sneyd) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-24081981-unemployment-survey',
+    url: 'https://www.macearchive.org/films/atv-today-24081981-unemployment-survey',
+  },
+  mace_1983_central_news_30031983_stanley_ma: {
+    id: 'mace_1983_central_news_30031983_stanley_ma',
+    label:
+      'Central News: 30.03.1983: Stanley Matthews (30 March 1983, Hanley) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: central-news-30031983-stanley-matthews',
+    url: 'https://www.macearchive.org/films/central-news-30031983-stanley-matthews',
+  },
+  commons_2023_aerial_photograph_of_stoke_on_tren: {
+    id: 'commons_2023_aerial_photograph_of_stoke_on_tren',
+    label:
+      'Aerial photograph of Stoke on Trent (9 May 2023, Hanley / Fenton / Stoke-on-Trent) — modern aerial photograph',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons Aerial photograph of Stoke on Trent.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Stoke_on_Trent.jpg',
+  },
+  commons_2024_aerial_view_of_fenton_park: {
+    id: 'commons_2024_aerial_view_of_fenton_park',
+    label:
+      'Aerial view of Fenton Park Stoke-on-Trent (5 September 2024, Fenton Park) — modern aerial photograph',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons Aerial view of Fenton Park Stoke-on-Trent.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Fenton_Park_Stoke-on-Trent.jpg',
+  },
+  commons_2024_aerial_view_of_hanley_bus_station: {
+    id: 'commons_2024_aerial_view_of_hanley_bus_station',
+    label:
+      'Aerial view of Hanley bust station Stoke-on-Trent (12 September 2024, Hanley) — modern aerial photograph',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons Aerial view of Hanley bust station Stoke-on-Trent.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Hanley_bust_station_Stoke-on-Trent.jpg',
+  },
+  commons_2024_aerial_view_of_potteries_museum: {
+    id: 'commons_2024_aerial_view_of_potteries_museum',
+    label:
+      'Aerial view of Potteries Museum and Art Gallery Stoke-on-Trent (27 September 2024, Hanley) — modern aerial photograph',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons Aerial view of Potteries Museum and Art Gallery Stoke-on-Trent.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Potteries_Museum_and_Art_Gallery_Stoke-on-Trent.jpg',
+  },
+  commons_2025_aerial_view_of_stoke_on_trent_rail: {
+    id: 'commons_2025_aerial_view_of_stoke_on_trent_rail',
+    label:
+      'Aerial view of Stoke-on-Trent Railway Station (14 April 2025, Stoke-on-Trent Station) — modern aerial photograph',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons Aerial view of Stoke-on-Trent Railway Station.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Stoke-on-Trent_Railway_Station.jpg',
+  },
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;
