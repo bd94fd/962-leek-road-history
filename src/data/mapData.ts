@@ -2599,7 +2599,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '1802–1948 / 2007–2015 (Wellcome, PMC & Geograph)',
     summary:
-      'Former residence of potter Job Meigh (1837; 1929 Ash Hall Golf Hotel) which served from 1940 to December 1947 as the wartime evacuated home of the Cassel Hospital for Functional Nervous Disorders under Medical Directors C. H. Rogerson and T. F. Main, documented in Wellcome reports (uhtgrsuz, wxkv7hsb), eight PubMed Central articles, and PETA CASSEL archives.',
+      'Former residence of potter Job Meigh (1837; 1929 Ash Hall Golf Hotel) off Ash Bank Road / Werrington Road—distinct from Bucknall Hospital’s Edwardian fever-hospital pavilion wards off Eaves Lane. Following evacuation from Swaylands, Penshurst, Kent on 12 November 1940 and early-1941 structural alterations, Ash Hall served until December 1947 as the temporary wartime home of the Cassel Hospital for Functional Nervous Disorders (30–34 wartime beds; 90 discharges in 1941), with co-authoring physician Berta Andratschke alongside Medical Directors C. H. Rogerson and T. F. Main, documented in Wellcome reports (uhtgrsuz, sa6wzjjn, dnjvbe35, wxkv7hsb), eight PubMed Central articles, and PETA CASSEL archives.',
     sourceIds: [
       'commons_2007_ash_hall_bucknall_335671',
       'commons_2015_ash_bank_road_a52_4578302',

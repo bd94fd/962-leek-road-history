@@ -523,7 +523,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     paragraphs: [
       'Built on airy high ground off Eaves Lane to serve Hanley, Stoke, and Fenton, Bucknall Hospital was designed around detached brick pavilion wards so fresh hillside air could circulate between patients with scarlet fever, diphtheria, and typhoid. The 1902 Wellcome Collection architectural block plan (V0047600) maps every ward, administrative block, and laundry yard on the ridge.',
       'In October 1964, local photographer Bert Bentley recorded the hospital’s stone gateposts and long single-storey wards still standing in active NHS use—the very same month he photographed Trent Terrace and Bucknall village. Modern redevelopment replaced the wards after 2013, leaving the archival photographs and 1902 block plan as a vivid record of local public health.',
-      'Bucknall’s medical story also reaches a short distance east to Ash Hall, which during the Second World War became the evacuated home of the Cassel Hospital for Functional Nervous Disorders (relocated from Penshurst, Kent). Documented from its 1940 evacuation (Wellcome uhtgrsuz) through its November 1947 lease expiry and December 1947 move to Ham Common (Wellcome wxkv7hsb), plus eight wartime BMJ and Mental Health articles under Medical Directors C. H. Rogerson and therapeutic-community pioneer T. F. Main, Ash Hall gave Bucknall a quiet but pioneering role in twentieth-century British psychiatric care.',
+      'Bucknall’s medical story also reaches east to Ash Hall—potter Job Meigh’s 1837 mansion off Ash Bank Road and Werrington Road, a completely separate site from Bucknall Hospital’s detached fever-hospital pavilion wards off Eaves Lane. During the Second World War, Ash Hall became the temporary evacuated home of the Cassel Hospital for Functional Nervous Disorders: patients were evacuated from Swaylands, Penshurst, Kent on 12 November 1940, with structural alterations completed in early 1941. In its General Committee Report dated 23 April 1942 (signed Sir Felix Cassel; Wellcome sa6wzjjn / b30299093), the committee described Ash Hall as temporary premises with unavoidably curtailed scope, where available beds rose from 30 at the start of 1941 to 34 during the year (averaging 30.72 occupied beds, with 90 patients discharged in 1941). According to the hospital’s own 1941 Annual Report, daily routine included an occupational therapy workshop (making comforts for the forces alongside a weekly Red Cross knitting party), patient-tended flower and vegetable gardens dug from derelict ground, a patient-run library, weekly cinema shows, weekly country dancing, and twice-weekly “Keep Fit” classes for women patients. Documented across its 1940–1946 annual reports (including the 1944 medical director’s report co-authored by Berta Andratschke alongside C. H. Rogerson, Wellcome dnjvbe35 / b30299196, before therapeutic-community pioneer T. F. Main) and eight wartime BMJ and Mental Health articles through the November 1947 Ash Hall lease expiry and December 1947 move to Ham Common (Wellcome wxkv7hsb / b30299226), Ash Hall gave Bucknall a quiet but pioneering role in twentieth-century British psychiatric care.',
     ],
     spotToday:
       'Walk up Eaves Lane from Bucknall village toward the former hospital ridge overlooking the Trent Valley, and open the Historic Map tab to toggle the 1902 Bucknall Hospital Block Plan overlay directly over modern streets.',
@@ -537,6 +537,10 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2007_ash_hall_bucknall_335671',
       'wellcome_cassel_ash_hall',
       'wellcome_uhtgrsuz_cassel_1940',
+      'wellcome_tbmmrb6c',
+      'wellcome_p9uqmacr_cassel_1943',
+      'wellcome_dnjvbe35',
+      'wellcome_kfptadws_cassel_1945',
       'wellcome_wxkv7hsb_cassel_1946_1948',
       'pmc_5092785_cassel_ash_hall',
       'peta_cassel_hospital_archive',

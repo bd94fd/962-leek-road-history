@@ -36903,6 +36903,20 @@
   ],
   "wellcome_dnjvbe35": [
     {
+      "id": "timeline-1941-cassel-hospital-ash-hall",
+      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Bucknall (1940–1948)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1941-cassel-hospital-ash-hall"
+    },
+    {
+      "id": "story-bucknall-hospital-and-ash-hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bucknall-hospital-and-ash-hall"
+    },
+    {
       "id": "gallery-wellcome_1944_cassel_hospital_ash_hall.jpg",
       "label": "1944 · 1944 Annual Report of the Cassel Hospital at Ash Hall, Bucknall, Stoke-on-Trent (completing the 1941–1945 wartime sequence, Wellcome dnjvbe35 / b13040996)",
       "section": "Gallery",
@@ -37011,6 +37025,13 @@
   ],
   "wellcome_kfptadws_cassel_1945": [
     {
+      "id": "story-bucknall-hospital-and-ash-hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bucknall-hospital-and-ash-hall"
+    },
+    {
       "id": "gallery-wellcome_1945_cassel_hospital_ash_hall.jpg",
       "label": "1945 · 1945 annual report cover of the Cassel Hospital for Functional Nervous Disorders at Ash Hall, Bucknall (Wellcome kfptadws)",
       "section": "Gallery",
@@ -37115,6 +37136,13 @@
     }
   ],
   "wellcome_p9uqmacr_cassel_1943": [
+    {
+      "id": "story-bucknall-hospital-and-ash-hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bucknall-hospital-and-ash-hall"
+    },
     {
       "id": "gallery-wellcome_1943_cassel_hospital_ash_hall.jpg",
       "label": "1943 · 1943 annual report cover of the Cassel Hospital at Ash Hall, Bucknall, bearing Ministry of Health Library stamp (Wellcome p9uqmacr)",
@@ -37393,6 +37421,20 @@
     }
   ],
   "wellcome_tbmmrb6c": [
+    {
+      "id": "timeline-1941-cassel-hospital-ash-hall",
+      "label": "1940–1948 · Cassel Hospital Wartime Evacuation to Ash Hall, Bucknall (1940–1948)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1941-cassel-hospital-ash-hall"
+    },
+    {
+      "id": "story-bucknall-hospital-and-ash-hall",
+      "label": "Pavilion Wards at Bucknall Hospital & Ash Hall",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bucknall-hospital-and-ash-hall"
+    },
     {
       "id": "gallery-wellcome_1942_cassel_hospital_ash_hall.jpg",
       "label": "1942 · 1942 Annual Report of the Cassel Hospital evacuated to Ash Hall, Bucknall, Stoke-on-Trent (completing the 1941–1945 wartime sequence, Wellcome tbmmrb6c / b13040935)",

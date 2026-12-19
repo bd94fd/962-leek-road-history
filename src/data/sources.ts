@@ -15245,7 +15245,7 @@ export const SOURCES = {
   wellcome_tbmmrb6c: {
     id: 'wellcome_tbmmrb6c',
     label:
-      'Wellcome Collection — tbmmrb6c (b13040935): Medical and general reports and accounts for the year ended 31st December, 1942 : (from Swaylands, Penshurst, Kent.) Pre',
+      'Wellcome Collection — Cassel Hospital for Functional Nervous Disorders at Ash Hall, Bucknall (1942 Annual Medical and General Report)',
     repository: 'Wellcome Collection',
     sourceTier: 'primary',
     archiveRef: 'Wellcome tbmmrb6c (b13040935)',
@@ -15254,7 +15254,7 @@ export const SOURCES = {
   wellcome_dnjvbe35: {
     id: 'wellcome_dnjvbe35',
     label:
-      'Wellcome Collection — dnjvbe35 (b13040996): Medical and general reports and accounts for the year ended 31st December, 1944 : Present Address: Ash Hall, Bucknall, S',
+      'Wellcome Collection — Cassel Hospital for Functional Nervous Disorders at Ash Hall, Bucknall (1944 Annual Medical and General Report, co-authored by Berta Andratschke & C. H. Rogerson)',
     repository: 'Wellcome Collection',
     sourceTier: 'primary',
     archiveRef: 'Wellcome dnjvbe35 (b13040996)',
