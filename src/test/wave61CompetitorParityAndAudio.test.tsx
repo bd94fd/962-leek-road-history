@@ -5,6 +5,7 @@ import CollectionPrintSheet from '../components/CollectionPrintSheet';
 import GalleryView from '../components/GalleryView';
 import HistoricMapPrintSummary from '../components/HistoricMapPrintSummary';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
+import { buildStorySpeechSegments } from '../contexts/AudioTourContext';
 import {
   readPersistedAudioTourState,
   writePersistedAudioTourState,
@@ -404,9 +405,9 @@ describe('Wave 61 — Competitor Parity & Natural British Audio Tours', () => {
   // Item 7: Natural British Male/Female Neural Audio & Live Transcript
   // -------------------------------------------------------------------------
   describe('Item 7: Natural British Male/Female neural voices, persistence & Live Transcript', () => {
-    it('has a complete audioManifest covering all 20 stories and 7 guided tour stops in both British Male and Female voices', () => {
-      expect(audioManifest.voices.male.engine).toBe('en-GB-RyanNeural');
-      expect(audioManifest.voices.female.engine).toBe('en-GB-SoniaNeural');
+    it('has a complete audioManifest covering all 23 stories and 12 guided tour stops in both British Male and Female voices', () => {
+      expect(audioManifest.voices.male.engine).toBe('en-GB-OliverNeural');
+      expect(audioManifest.voices.female.engine).toBe('en-GB-HollieNeural');
 
       const tracks = audioManifest.tracks as Record<
         string,
@@ -428,17 +429,18 @@ describe('Wave 61 — Competitor Parity & Natural British Audio Tours', () => {
         ENRICHED_LOCAL_STORIES.length +
         GUIDED_TOURS.reduce((sum, tour) => sum + tour.stops.length, 0);
       expect(Object.keys(tracks).length).toBe(expectedTrackCount);
-      expect(Object.keys(tracks).length).toBeGreaterThanOrEqual(27);
+      expect(Object.keys(tracks).length).toBeGreaterThanOrEqual(35);
 
       for (const story of ENRICHED_LOCAL_STORIES) {
         const key = `story:${story.id}`;
+        const expectedSegmentCount = buildStorySpeechSegments(story).length;
         expect(tracks[key]).toBeDefined();
         expect(tracks[key].male.src).toMatch(/^\/audio\/male\/story-/);
         expect(tracks[key].female.src).toMatch(/^\/audio\/female\/story-/);
         expect(tracks[key].male.durationSec).toBeGreaterThan(5);
         expect(tracks[key].female.durationSec).toBeGreaterThan(5);
-        expect(tracks[key].male.segments.length).toBeGreaterThan(0);
-        expect(tracks[key].female.segments.length).toBeGreaterThan(0);
+        expect(tracks[key].male.segments.length).toBe(expectedSegmentCount);
+        expect(tracks[key].female.segments.length).toBe(expectedSegmentCount);
       }
 
       for (const tour of GUIDED_TOURS) {
