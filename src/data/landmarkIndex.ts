@@ -613,6 +613,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2014_dividy_road_bucknall_4068649.jpg',
       'commons_2013_gladwyn_street_bucknall_3568463.jpg',
       'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
+      'commons_2000_old_milepost_a5009.jpg',
     ],
   },
   {
@@ -738,6 +739,9 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'pasttrack_bucknall_church_sepia_drawing_7497.jpg',
       'pasttrack_font_in_bucknall_church_sepia_drawin_7498.jpg',
       'pasttrack_st_mary_s_church_bucknall_30214.jpg',
+      'flickr_1496456940.jpg',
+      'flickr_1496456952.jpg',
+      'commons_2017_st_marys_church_bucknall_2.jpg',
     ],
   },
   {
@@ -897,6 +901,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2012_bucknall_hospital_4255275.jpg',
       'commons_2012_bucknall_hospital_4255312.jpg',
       'commons_2015_bucknall_hospital_wall_4397935.jpg',
+      'wellcome_1902_bucknall_hospital_plan_hcb634vq.jpg',
     ],
   },
   {
@@ -1062,6 +1067,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2015_monsal_grove_northwood_5579831.jpg',
       'commons_2014_eaton_street_northwood_4279971.jpg',
       'bfa_1937_epw053359_broom_street_northwood.jpg',
+      'flickr_14952632061.jpg',
     ],
   },
   {
@@ -1189,6 +1195,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     secondaryImageFiles: [
       'commons_2019_carmountside_cemetery_6040357.jpg',
       'commons_2006_carmountside_cemetery_197894.jpg',
+      'flickr_39205757732.jpg',
     ],
   },
   {
@@ -1231,6 +1238,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'crt_1962_bw200_1_18_10_foxley_milton_4.jpg',
       'crt_1971_bw200_1_18_18_foxley_lift_bridge_1.jpg',
       'crt_1971_bw200_1_18_18_foxley_lift_bridge_2.jpg',
+      'geograph_6108655_milton_the_foxley.jpg',
     ],
   },
   {
@@ -1249,6 +1257,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2015_pipe_bridge_caldon_canal_milton_6868635.jpg',
       'commons_2015_pipe_bridge_caldon_canal_milton_6868628.jpg',
       'commons_2015_caldon_canal_south_milton_6868601.jpg',
+      'geograph_2485899_abbey_hulton_milton_bridge_n.jpg',
     ],
   },
   {
@@ -1724,6 +1733,10 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.0496,
     lon: -2.1417,
     imageFile: 'commons_2007_baptist_church_milton_339283.jpg',
+    secondaryImageFiles: [
+      'geograph_341307_milton_baptist_church.jpg',
+      'commons_2006_milton_baptist_church.jpg',
+    ],
   },
   {
     id: 'carmountside-caldon-canal-reach',
@@ -1743,6 +1756,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2024_bridge_18_caldon_canal_7770328.jpg',
       'commons_2023_milton_bridge_caldon_canal_7637895.jpg',
       'commons_2011_milton_bridge_caldon_canal_2486980.jpg',
+      'geograph_2487288_milton_bridge.jpg',
     ],
   },
   {
