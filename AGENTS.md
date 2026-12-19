@@ -53,3 +53,4 @@ npm run verify
 - `npm run sync:pasttrack` — Fetch unwatermarked Staffordshire Past Track `og:image` images from `src/data/pastTrackSources.json` (rate-limited, strict host allowlist, watermark rejection, `--only-missing` supported).
 - `npm run sync:crt` — Fetch verified Caldon Canal photographs and engineering plans from `src/data/canalRiverTrustSources.json` (rate-limited, strict HTTPS CRT host allowlist, multi-plate selection, `--only-missing` supported).
 - `npm run research:geograph`, `npm run research:ia`, `npm run research:uk-gov`, `npm run research:ocr`, `npm run research:firecrawl`, `npm run research:secondary` — On-demand archival research CLI helpers under `scripts/research/`.
+- `npm run generate:audio` — On-demand neural TTS audio generator (`scripts/generate-audio-tours.py`) producing British Male & Female MP3 tracks under `public/audio/` and `src/data/audioManifest.json`.

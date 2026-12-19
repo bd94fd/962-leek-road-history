@@ -59,6 +59,7 @@ const loadAppModals = () => import('./components/AppModals');
 const loadHistoricMapTab = () => import('./components/HistoricMapTab');
 const loadPrintDossierView = () => import('./components/PrintDossierView');
 const loadTrailPrintSheet = () => import('./components/TrailPrintSheet');
+const loadCollectionPrintSheet = () => import('./components/CollectionPrintSheet');
 
 const audioTourMiniPlayerLazy = createRetryableLazy(loadAudioTourMiniPlayer);
 const secondaryTabPanelsLazy = createRetryableLazy(loadSecondaryTabPanels);
@@ -66,6 +67,7 @@ const appModalsLazy = createRetryableLazy(loadAppModals);
 const historicMapLazy = createRetryableLazy(loadHistoricMapTab);
 const printDossierViewLazy = createRetryableLazy(loadPrintDossierView);
 const trailPrintLazy = createRetryableLazy(loadTrailPrintSheet);
+const collectionPrintLazy = createRetryableLazy(loadCollectionPrintSheet);
 
 const PRIMARY_TABS: {
   id: PrimaryNavId;
@@ -195,8 +197,9 @@ export interface CanonicalUrlState {
   walk: HashWalkProximity;
   compare: string | null;
   cmode: HashImageCompareMode;
-  cb: number;
-  ca: number;
+  cb: number | string;
+  ca: number | string;
+  cpos?: number;
   gview: HashGalleryViewMode;
   col: string | null;
   sort: HashGallerySort;
@@ -235,6 +238,7 @@ function normalizeUrlState(parsed: ArchiveUrlState): CanonicalUrlState {
     cmode: parsed.cmode ?? 'wipe',
     cb: parsed.cb ?? 0,
     ca: parsed.ca ?? 0,
+    cpos: parsed.cpos,
     gview: parsed.gview ?? 'grid',
     col: parsed.col ?? null,
     sort: parsed.sort ?? 'archive',
@@ -399,6 +403,16 @@ export default function App() {
   const [printTrailId, setPrintTrailId] = useState<WalkingAdventureId | 'all' | null>(null);
   const printTrailIdRef = useRef<WalkingAdventureId | 'all' | null>(null);
   printTrailIdRef.current = printTrailId;
+  const [printCollection, setPrintCollection] = useState<{
+    collection: import('./utils/savedCollection').SavedCollectionState;
+    citationStyle: import('./utils/citationFormat').CitationStyle;
+  } | null>(null);
+  const printCollectionRef = useRef(printCollection);
+  printCollectionRef.current = printCollection;
+  const [plottedPack, setPlottedPack] = useState<{
+    landmarkIds: readonly string[];
+    title: string;
+  } | null>(null);
   const [isPreparingPrint, setIsPreparingPrint] = useState(false);
   const [printError, setPrintError] = useState<{ message: string; retry: () => void } | null>(null);
   const [routeNotice, setRouteNotice] = useState<{
@@ -422,6 +436,7 @@ export default function App() {
   const HistoricMapTab = historicMapLazy.getComponent();
   const PrintDossierView = printDossierViewLazy.getComponent();
   const TrailPrintSheet = trailPrintLazy.getComponent();
+  const CollectionPrintSheet = collectionPrintLazy.getComponent();
 
   const isMountedRef = useRef(true);
   const topRef = useRef<HTMLDivElement | null>(null);
@@ -777,7 +792,7 @@ export default function App() {
   // Print dossier mode hooks (beforeprint/afterprint + matchMedia('print'))
   useEffect(() => {
     const handleBeforePrint = () => {
-      if (!printTrailIdRef.current) {
+      if (!printTrailIdRef.current && !printCollectionRef.current) {
         import('./components/tabLoaders')
           .then(({ PRINT_TAB_LOADERS }) => {
             for (const loader of PRINT_TAB_LOADERS) {
@@ -791,8 +806,10 @@ export default function App() {
     };
     const handleAfterPrint = () => {
       printTrailIdRef.current = null;
+      printCollectionRef.current = null;
       setIsPrinting(false);
       setPrintTrailId(null);
+      setPrintCollection(null);
       setIsPreparingPrint(false);
     };
     window.addEventListener('beforeprint', handleBeforePrint);
@@ -804,8 +821,10 @@ export default function App() {
         handleBeforePrint();
       } else {
         printTrailIdRef.current = null;
+        printCollectionRef.current = null;
         setIsPrinting(false);
         setPrintTrailId(null);
+        setPrintCollection(null);
         setIsPreparingPrint(false);
       }
     };
@@ -820,8 +839,10 @@ export default function App() {
 
   const handleExitPrintView = useCallback(() => {
     printTrailIdRef.current = null;
+    printCollectionRef.current = null;
     setIsPrinting(false);
     setPrintTrailId(null);
+    setPrintCollection(null);
     setIsPreparingPrint(false);
   }, []);
 
@@ -846,7 +867,9 @@ export default function App() {
         isMounted: () => isMountedRef.current,
         clearPrintTrailId: () => {
           printTrailIdRef.current = null;
+          printCollectionRef.current = null;
           setPrintTrailId(null);
+          setPrintCollection(null);
         },
         setIsPrinting,
         setPrintError,
@@ -889,6 +912,91 @@ export default function App() {
       }
     },
     [isPreparingPrint]
+  );
+
+  const handlePrintResearchBrief = useCallback(
+    async (
+      collection: import('./utils/savedCollection').SavedCollectionState,
+      citationStyle: import('./utils/citationFormat').CitationStyle
+    ) => {
+      if (isPreparingPrint) return;
+      setPrintError(null);
+      setIsPreparingPrint(true);
+      try {
+        await loadCollectionPrintSheet();
+        if (!isMountedRef.current) return;
+        printTrailIdRef.current = null;
+        setPrintTrailId(null);
+        const nextPrint = { collection, citationStyle };
+        printCollectionRef.current = nextPrint;
+        setPrintCollection(nextPrint);
+        setIsPrinting(true);
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            if (isMountedRef.current && typeof window.print === 'function') {
+              window.print();
+            }
+          });
+        });
+      } catch {
+        if (isMountedRef.current) {
+          setPrintError({
+            message: 'Could not prepare the Research Brief for printing.',
+            retry: () => {
+              void handlePrintResearchBrief(collection, citationStyle);
+            },
+          });
+        }
+      } finally {
+        if (isMountedRef.current) {
+          setIsPreparingPrint(false);
+        }
+      }
+    },
+    [isPreparingPrint]
+  );
+
+  const handlePlotPackOnMap = useCallback(
+    (landmarkIds: readonly string[], packTitle: string) => {
+      if (landmarkIds.length === 0) return;
+      setPlottedPack({ landmarkIds: [...landmarkIds], title: packTitle });
+      setHasVisitedMap(true);
+      commitUrlState(
+        {
+          ...urlStateRef.current,
+          tab: 'map',
+          item: landmarkIds[0],
+          map: {
+            ...urlStateRef.current.map,
+            trail: null,
+            tour: null,
+            tourStep: null,
+          },
+        },
+        'push'
+      );
+    },
+    [commitUrlState]
+  );
+
+  const handleLightboxCustomCompare = useCallback(
+    (beforeFile: string) => {
+      setLightboxState(null);
+      commitUrlState(
+        {
+          ...urlStateRef.current,
+          tab: 'gallery',
+          img: null,
+          compare: 'custom',
+          cmode: 'wipe',
+          cb: beforeFile,
+          ca: 0,
+          cpos: undefined,
+        },
+        'push'
+      );
+    },
+    [commitUrlState]
   );
 
   // Sync CSS custom property --sticky-nav-height with sticky navigation bar height (WCAG 2.4.11)
@@ -2054,7 +2162,22 @@ export default function App() {
                       Exit print view
                     </button>
                   </div>
-                  {printTrailId ? (
+                  {printCollection ? (
+                    <TabErrorBoundary
+                      resetKey="print-collection"
+                      onRetry={() => handleRetryLazy(collectionPrintLazy)}
+                    >
+                      <Suspense
+                        key={`print-collection-${lazyRetryTick}`}
+                        fallback={<TabLoadingFallback />}
+                      >
+                        <CollectionPrintSheet
+                          collection={printCollection.collection}
+                          citationStyle={printCollection.citationStyle}
+                        />
+                      </Suspense>
+                    </TabErrorBoundary>
+                  ) : printTrailId ? (
                     <TabErrorBoundary
                       resetKey={`print-trail-${printTrailId}`}
                       onRetry={() => handleRetryLazy(trailPrintLazy)}
@@ -2198,6 +2321,9 @@ export default function App() {
                             onSelectLandmarkId={handleSelectMapLandmarkId}
                             onTileModeChange={setMapTileMode}
                             forceLocalPlatesNonce={forceLocalPlatesNonce}
+                            plottedPackLandmarkIds={plottedPack?.landmarkIds ?? null}
+                            plottedPackTitle={plottedPack?.title ?? null}
+                            onClearPlottedPack={() => setPlottedPack(null)}
                           />
                         </Suspense>
                       </TabErrorBoundary>
@@ -2348,11 +2474,14 @@ export default function App() {
                         onJumpToSavedPlate={handleJumpToSavedPlate}
                         onJumpToCompare={handleJumpToCompare}
                         onJumpToSavedSource={handleJumpToSavedSource}
+                        onPlotPackOnMap={handlePlotPackOnMap}
+                        onPrintResearchBrief={handlePrintResearchBrief}
                         lightboxState={lightboxState}
                         onNavigateLightbox={navigateLightbox}
                         onCloseLightbox={closeLightbox}
                         onLightboxViewOnMap={handleLightboxViewOnMap}
                         onLightboxCompare={handleLightboxCompare}
+                        onLightboxCustomCompare={handleLightboxCustomCompare}
                       />
                     </Suspense>
                   </TabErrorBoundary>

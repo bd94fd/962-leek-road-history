@@ -5,13 +5,16 @@ import {
   Copy,
   Image as ImageIcon,
   LinkHorizontal,
+  MapPin,
   Plus,
+  Printer,
   RotateCcw,
   SquareAxisVertical,
   Tag,
   Trash2,
   TriangleExclamationPoint,
   Undo2,
+  Upload,
   X,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -27,6 +30,7 @@ import {
 import { buildCollectionExport, type ExportFormat } from '../utils/dataExport';
 import { buildHashState } from '../utils/hashState';
 import {
+  type CollectionImportResult,
   decodeCollectionParam,
   encodeCollectionParam,
   getSavedItemKey,
@@ -36,6 +40,7 @@ import {
   MAX_SAVED_ITEM_TAGS,
   MAX_SAVED_TAG_LENGTH,
   MAX_SHARED_COLLECTION_ITEMS,
+  parseCollectionImportJson,
   type SavedCollectionState,
   type SavedItemKind,
   useSavedCollection,
@@ -46,6 +51,14 @@ import { ResponsivePicture } from './ResponsivePicture';
 let cachedGalleryByFile: ReadonlyMap<string, GalleryItem> | null = null;
 let cachedComparisonById: ReadonlyMap<string, ComparisonPair> | null = null;
 let cachedSourcesById: Readonly<Record<string, SourceRecord>> | null = null;
+let cachedLandmarksByGalleryFile: ReadonlyMap<string, readonly string[]> | null = null;
+
+async function loadLandmarksByGalleryFile(): Promise<ReadonlyMap<string, readonly string[]>> {
+  if (cachedLandmarksByGalleryFile) return cachedLandmarksByGalleryFile;
+  const { LANDMARKS_BY_GALLERY_FILE } = await import('../utils/galleryFilters');
+  cachedLandmarksByGalleryFile = LANDMARKS_BY_GALLERY_FILE;
+  return LANDMARKS_BY_GALLERY_FILE;
+}
 
 async function loadGalleryByFile(): Promise<ReadonlyMap<string, GalleryItem>> {
   if (cachedGalleryByFile) return cachedGalleryByFile;
@@ -84,6 +97,8 @@ export interface SavedCollectionDrawerProps {
   onJumpToPlate: (item: GalleryItem, contextItems?: GalleryItem[]) => void;
   onJumpToComparison: (pairId: string) => void;
   onJumpToSource: (sourceId: string) => void;
+  onPlotPackOnMap?: (landmarkIds: readonly string[], packTitle: string) => void;
+  onPrintResearchBrief?: (collection: SavedCollectionState, citationStyle: CitationStyle) => void;
 }
 
 interface SavedItemAnnotationsProps {
@@ -226,6 +241,8 @@ export default function SavedCollectionDrawer({
   onJumpToPlate,
   onJumpToComparison,
   onJumpToSource,
+  onPlotPackOnMap,
+  onPrintResearchBrief,
 }: SavedCollectionDrawerProps) {
   const {
     collection: localCollection,
@@ -252,6 +269,13 @@ export default function SavedCollectionDrawer({
     message: string;
   } | null>(null);
   const [liveNotice, setLiveNotice] = useState('');
+  const [importError, setImportError] = useState<string | null>(null);
+  const [pendingImport, setPendingImport] = useState<CollectionImportResult | null>(null);
+  const [landmarksByFile, setLandmarksByFile] = useState<ReadonlyMap<
+    string,
+    readonly string[]
+  > | null>(() => cachedLandmarksByGalleryFile);
+  const importInputRef = useRef<HTMLInputElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
   const undoTimerRef = useRef<number | null>(null);
 
@@ -611,6 +635,108 @@ export default function SavedCollectionDrawer({
   const filteredTotalCount =
     filteredPlates.length + filteredComparisons.length + filteredSources.length;
 
+  useEffect(() => {
+    if (!open || activeCollection.plates.length === 0 || landmarksByFile) return;
+    void loadLandmarksByGalleryFile()
+      .then((map) => {
+        if (mountedRef.current) setLandmarksByFile(map);
+      })
+      .catch(() => {
+        // Non-fatal; Plot on Map will remain disabled if unavailable
+      });
+  }, [open, activeCollection.plates.length, landmarksByFile]);
+
+  const plottedLandmarkIds = useMemo(() => {
+    const ids = new Set<string>();
+    if (landmarksByFile) {
+      for (const file of activeCollection.plates) {
+        for (const lmId of landmarksByFile.get(file) ?? []) {
+          ids.add(lmId);
+        }
+      }
+    }
+    for (const pair of resolvedComparisons) {
+      if (pair.landmarkId) {
+        ids.add(pair.landmarkId);
+      }
+    }
+    return Array.from(ids);
+  }, [activeCollection.plates, landmarksByFile, resolvedComparisons]);
+
+  const handleImportFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    setImportError(null);
+    setPendingImport(null);
+    try {
+      const text = await file.text();
+      const [gMap, cMap, sRec] = await Promise.all([
+        galleryByFile ? Promise.resolve(galleryByFile) : loadGalleryByFile(),
+        comparisonById ? Promise.resolve(comparisonById) : loadComparisonById(),
+        sourcesById ? Promise.resolve(sourcesById) : loadSourcesRecord(),
+      ]);
+      if (mountedRef.current) {
+        if (!galleryByFile) {
+          setGalleryByFile(gMap);
+          setGalleryStatus('loaded');
+          statusRef.current.gallery = 'loaded';
+        }
+        if (!comparisonById) {
+          setComparisonById(cMap);
+          setComparisonStatus('loaded');
+          statusRef.current.comparisons = 'loaded';
+        }
+        if (!sourcesById) {
+          setSourcesById(sRec);
+          setSourcesStatus('loaded');
+          statusRef.current.sources = 'loaded';
+        }
+      }
+      const result = parseCollectionImportJson(text, {
+        validPlates: new Set(gMap.keys()),
+        validComparisons: new Set(cMap.keys()),
+        validSources: new Set(Object.keys(sRec)),
+      });
+      if (!result.ok) {
+        setImportError(result.error ?? 'Could not import this Research Pack file.');
+        return;
+      }
+      setPendingImport(result);
+      setLiveNotice(
+        `Loaded Research Pack preview with ${result.validCount} valid ${result.validCount === 1 ? 'item' : 'items'}.`
+      );
+    } catch {
+      setImportError('Could not read the selected file.');
+    }
+  };
+
+  const handleApplyImportedPack = (mode: 'merge' | 'replace') => {
+    if (!pendingImport?.ok) return;
+    if (mode === 'replace') {
+      const previousSnapshot: SavedCollectionState = {
+        plates: [...localCollection.plates],
+        comparisons: [...localCollection.comparisons],
+        sources: [...localCollection.sources],
+        ...(localCollection.title ? { title: localCollection.title } : {}),
+        ...(localCollection.description ? { description: localCollection.description } : {}),
+        ...(localCollection.notes ? { notes: { ...localCollection.notes } } : {}),
+        ...(localCollection.tags ? { tags: { ...localCollection.tags } } : {}),
+      };
+      replaceCollection(pendingImport.collection, validationSets);
+      scheduleUndoBanner(
+        previousSnapshot,
+        `Replaced your collection with ${pendingImport.validCount} imported ${pendingImport.validCount === 1 ? 'item' : 'items'}.`
+      );
+      setLiveNotice(`Replaced your collection with ${pendingImport.validCount} imported items`);
+    } else {
+      mergeCollection(pendingImport.collection, validationSets);
+      setLiveNotice(`Merged ${pendingImport.validCount} imported items into your collection`);
+    }
+    setPendingImport(null);
+    setImportError(null);
+  };
+
   const handleCopyShareLink = async () => {
     const encoded = encodeCollectionParam(activeCollection, MAX_SHARED_COLLECTION_ITEMS);
     if (!encoded.param) return;
@@ -628,9 +754,20 @@ export default function SavedCollectionDrawer({
     const ok = await copyTextToClipboard(fullUrl);
     if (ok) {
       setCopyLinkFailed(false);
-      const msg = encoded.truncated
-        ? `Copied link with first ${encoded.includedCount} of ${encoded.totalCount} items (50-item share cap)`
-        : `Copied shareable collection link (${encoded.includedCount} ${encoded.includedCount === 1 ? 'item' : 'items'})`;
+      const parts: string[] = [];
+      if (encoded.truncated) {
+        parts.push(
+          `Copied link with first ${encoded.includedCount} of ${encoded.totalCount} items (50-item share cap)`
+        );
+      } else {
+        parts.push(
+          `Copied shareable collection link (${encoded.includedCount} ${encoded.includedCount === 1 ? 'item' : 'items'})`
+        );
+      }
+      if (encoded.metadataTrimmed) {
+        parts.push('some notes/tags trimmed to fit URL limit');
+      }
+      const msg = parts.join(' — ');
       setCopiedLinkNotice(msg);
       setLiveNotice(msg);
       window.setTimeout(() => {
@@ -868,7 +1005,77 @@ export default function SavedCollectionDrawer({
           </div>
         )}
 
-        {/* Toolbar: Export, Copy link, Copy all citations */}
+        {/* Hidden file input for JSON Research Pack import */}
+        <input
+          ref={importInputRef}
+          type="file"
+          accept=".json,application/json"
+          onChange={(e) => void handleImportFileChange(e)}
+          aria-label="Import Research Pack JSON file"
+          data-testid="collection-import-file-input"
+          className="sr-only"
+        />
+
+        {/* Inline JSON import error or preview confirmation banner */}
+        {importError && (
+          <div
+            role="alert"
+            data-testid="collection-import-error"
+            className="shrink-0 px-4 py-2.5 bg-[#FDF3E7] border-b border-potteries-brick/40 flex items-start justify-between gap-2 text-xs text-potteries-brick"
+          >
+            <span>{importError}</span>
+            <button
+              type="button"
+              onClick={() => setImportError(null)}
+              aria-label="Dismiss import error"
+              className="shrink-0 text-ink-secondary hover:text-ink-primary cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
+        {pendingImport?.ok && (
+          <div
+            role="status"
+            data-testid="collection-import-preview"
+            className="shrink-0 px-4 py-3 bg-[#FDF6E7] border-b border-[#E7D09D] space-y-2 text-xs text-[#3A2B12]"
+          >
+            <p className="font-semibold">
+              Import preview:{' '}
+              {pendingImport.collection.title ? `"${pendingImport.collection.title}" — ` : ''}
+              {pendingImport.validCount} valid {pendingImport.validCount === 1 ? 'item' : 'items'}
+              {pendingImport.skippedCount > 0
+                ? ` (${pendingImport.skippedCount} unrecognized skipped)`
+                : ''}
+            </p>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => handleApplyImportedPack('merge')}
+                className="px-3 py-1.5 min-h-[36px] sm:min-h-[32px] rounded-lg bg-blue-brick text-white hover:bg-blue-brick-hover font-semibold cursor-pointer transition-colors"
+              >
+                Merge into pack
+              </button>
+              <button
+                type="button"
+                onClick={() => handleApplyImportedPack('replace')}
+                className="px-3 py-1.5 min-h-[36px] sm:min-h-[32px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover font-semibold cursor-pointer transition-colors"
+              >
+                Replace pack
+              </button>
+              <button
+                type="button"
+                onClick={() => setPendingImport(null)}
+                className="px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded-lg bg-white border border-control-border text-ink-secondary hover:bg-surface-muted font-semibold cursor-pointer transition-colors"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Toolbar: Export, Import, Copy link, Plot on Map, Print Brief, Copy all citations */}
         {activeTotalCount > 0 && (
           <div className="shrink-0 px-4 py-2.5 border-b border-border-hairline bg-white space-y-2">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -879,6 +1086,16 @@ export default function SavedCollectionDrawer({
                 buildContent={handleBuildExport}
                 align="left"
               />
+              {!isPreviewMode && (
+                <button
+                  type="button"
+                  onClick={() => importInputRef.current?.click()}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-paper-bg text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer transition-colors"
+                >
+                  <Upload className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Import pack</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => void handleCopyShareLink()}
@@ -901,6 +1118,44 @@ export default function SavedCollectionDrawer({
                       : 'Copy collection link'}
                 </span>
               </button>
+              {onPlotPackOnMap && (
+                <button
+                  type="button"
+                  disabled={plottedLandmarkIds.length === 0}
+                  title={
+                    plottedLandmarkIds.length > 0
+                      ? `Plot ${plottedLandmarkIds.length} mapped corridor ${plottedLandmarkIds.length === 1 ? 'stop' : 'stops'} on the Historic Map`
+                      : 'No saved plates or comparisons in this pack have mapped corridor locations yet'
+                  }
+                  onClick={() => {
+                    if (plottedLandmarkIds.length === 0) return;
+                    onPlotPackOnMap(
+                      plottedLandmarkIds,
+                      activeCollection.title?.trim() || 'Saved Collection'
+                    );
+                    onClose();
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-white text-blue-brick hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer transition-colors"
+                >
+                  <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Plot pack on Map</span>
+                </button>
+              )}
+              {onPrintResearchBrief && (
+                <button
+                  type="button"
+                  disabled={hasIncompleteRequiredData}
+                  onClick={() => {
+                    if (hasIncompleteRequiredData) return;
+                    onPrintResearchBrief(activeCollection, citationStyle);
+                    onClose();
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-white text-ink-primary hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer transition-colors"
+                >
+                  <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Print Research Brief</span>
+                </button>
+              )}
               {!isPreviewMode &&
                 (pendingAction === 'clear' ? (
                   <div className="ml-auto inline-flex items-center gap-1.5">
@@ -1035,13 +1290,23 @@ export default function SavedCollectionDrawer({
               </button>
             </div>
           ) : activeTotalCount === 0 ? (
-            <div className="py-10 text-center space-y-2">
+            <div className="py-10 text-center space-y-3">
               <Bookmark className="w-8 h-8 text-ink-secondary/50 mx-auto" aria-hidden="true" />
               <p className="text-sm font-semibold text-ink-primary">No saved items yet</p>
               <p className="text-xs text-ink-secondary max-w-xs mx-auto leading-relaxed">
                 Click <strong>Save</strong> on any picture, Then &amp; Now comparison, or
                 bibliography source to build an exportable, shareable research pack.
               </p>
+              {!isPreviewMode && (
+                <button
+                  type="button"
+                  onClick={() => importInputRef.current?.click()}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-paper-bg text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer transition-colors"
+                >
+                  <Upload className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Import pack (.json)</span>
+                </button>
+              )}
             </div>
           ) : (
             <>

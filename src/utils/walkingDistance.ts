@@ -40,6 +40,38 @@ function toRadians(deg: number): number {
   return (deg * Math.PI) / 180;
 }
 
+export type CardinalDirection = 'N' | 'NE' | 'E' | 'SE' | 'S' | 'SW' | 'W' | 'NW';
+
+const CARDINAL_POINTS: readonly CardinalDirection[] = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+
+/**
+ * Computes initial great-circle forward azimuth (bearing) in degrees [0, 360)
+ * from (lat1, lon1) to (lat2, lon2), where 0° is due North and 90° is due East.
+ */
+export function computeBearingDegrees(
+  lat1: number,
+  lon1: number,
+  lat2: number,
+  lon2: number
+): number {
+  const phi1 = toRadians(lat1);
+  const phi2 = toRadians(lat2);
+  const dLambda = toRadians(lon2 - lon1);
+  const y = Math.sin(dLambda) * Math.cos(phi2);
+  const x = Math.cos(phi1) * Math.sin(phi2) - Math.sin(phi1) * Math.cos(phi2) * Math.cos(dLambda);
+  const theta = (Math.atan2(y, x) * 180) / Math.PI;
+  return (theta + 360) % 360;
+}
+
+/**
+ * Formats a bearing in degrees into an 8-point compass cardinal label (N, NE, E, SE, S, SW, W, NW).
+ */
+export function formatCardinalDirection(bearingDegrees: number): CardinalDirection {
+  const normalized = ((bearingDegrees % 360) + 360) % 360;
+  const idx = Math.round(normalized / 45) % 8;
+  return CARDINAL_POINTS[idx];
+}
+
 /**
  * Computes great-circle distance in metres between two WGS84 coordinates using the Haversine formula.
  */

@@ -7,12 +7,14 @@ import {
   useRef,
   useState,
 } from 'react';
+import audioManifestData from '../data/audioManifest.json';
 import type { EnrichedLocalStory } from '../data/localStories';
 import { getStorySummariesForAdventure, WALKING_ADVENTURES_INDEX } from '../data/localStoriesIndex';
 import { getExploreMediaVariant } from '../utils/exploreMedia';
 import type { PendingAudioAction } from './AudioTourShellProvider';
 import {
   type ActiveGuidedStop,
+  type AudioPlaybackBackend,
   AudioTourActionsContext,
   type AudioTourActionsContextValue,
   AudioTourContext,
@@ -23,11 +25,17 @@ import {
   AudioTourProgressContext,
   type AudioTourProgressContextValue,
   getSpeechRateMeta,
+  isAudioTourPlaybackSupported,
+  isHtmlAudioSupported,
   isSpeechSynthesisSupported,
+  type NarratorVoice,
+  type PersistedAudioTourSession,
+  readPersistedAudioTourState,
   SPEECH_RATES,
   type SpeechRate,
   useAudioTour,
   useAudioTourOptional,
+  writePersistedAudioTourState,
 } from './audioTourTypes';
 
 export {
@@ -41,6 +49,28 @@ export {
   useAudioTour,
   useAudioTourOptional,
 };
+
+interface ManifestSegmentTiming {
+  startSec: number;
+  endSec: number;
+}
+
+interface ManifestTrackEntry {
+  src: string;
+  durationSec: number;
+  segments: ManifestSegmentTiming[];
+}
+
+interface AudioManifest {
+  version: number;
+  tracks: Record<string, Partial<Record<NarratorVoice, ManifestTrackEntry>>>;
+}
+
+const AUDIO_MANIFEST = audioManifestData as AudioManifest;
+
+// Minimal valid 1-sample silent WAV data URI for priming mobile HTML5 audio on user gesture
+const SILENT_WAV_DATA_URI =
+  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
 export function buildStorySpeechSegments(story: EnrichedLocalStory): string[] {
   return [
@@ -57,22 +87,55 @@ function buildGuidedStopSpeechSegments(
   return [stop.stopTitle, stop.layerNote, stop.narrative].filter((seg) => seg.trim().length > 0);
 }
 
-function selectPreferredVoice(): SpeechSynthesisVoice | null {
+function getEnglishVoices(): SpeechSynthesisVoice[] {
   if (!isSpeechSynthesisSupported() || typeof window.speechSynthesis.getVoices !== 'function') {
-    return null;
+    return [];
   }
   try {
     const voices = window.speechSynthesis.getVoices();
-    if (!voices || voices.length === 0) return null;
-    return (
-      voices.find((voice) => voice.lang.toLowerCase() === 'en-gb') ??
-      voices.find((voice) => voice.lang.toLowerCase().startsWith('en-gb')) ??
-      voices.find((voice) => voice.lang.toLowerCase().startsWith('en')) ??
-      null
-    );
+    if (!voices || voices.length === 0) return [];
+    const english = voices.filter((v) => v.lang.toLowerCase().startsWith('en'));
+    return english.sort((a, b) => {
+      const aGb = a.lang.toLowerCase().startsWith('en-gb') ? 0 : 1;
+      const bGb = b.lang.toLowerCase().startsWith('en-gb') ? 0 : 1;
+      if (aGb !== bGb) return aGb - bGb;
+      return a.name.localeCompare(b.name);
+    });
   } catch {
-    return null;
+    return [];
   }
+}
+
+function selectPreferredVoice(preferredURI?: string | null): SpeechSynthesisVoice | null {
+  const voices = getEnglishVoices();
+  if (voices.length === 0) return null;
+  if (preferredURI) {
+    const exact = voices.find((v) => v.voiceURI === preferredURI || v.name === preferredURI);
+    if (exact) return exact;
+  }
+  return (
+    voices.find((voice) => voice.lang.toLowerCase() === 'en-gb') ??
+    voices.find((voice) => voice.lang.toLowerCase().startsWith('en-gb')) ??
+    voices[0] ??
+    null
+  );
+}
+
+function lookupNeuralTrack(trackKey: string, voice: NarratorVoice): ManifestTrackEntry | null {
+  return AUDIO_MANIFEST.tracks?.[trackKey]?.[voice] ?? null;
+}
+
+function resolveSegmentIndexForTime(
+  timings: readonly ManifestSegmentTiming[],
+  currentTime: number
+): number {
+  if (timings.length === 0) return 0;
+  for (let i = timings.length - 1; i >= 0; i -= 1) {
+    if (currentTime >= timings[i].startSec - 0.08) {
+      return i;
+    }
+  }
+  return 0;
 }
 
 interface WakeLockSentinelLike {
@@ -81,22 +144,44 @@ interface WakeLockSentinelLike {
 }
 
 function useAudioTourEngineValue(): AudioTourControllerBundle {
-  const speechAvailable = isSpeechSynthesisSupported();
+  const speechAvailable = isAudioTourPlaybackSupported();
+  const initialPersisted = useMemo(() => readPersistedAudioTourState(), []);
+
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
-  const [speechRate, setSpeechRate] = useState<SpeechRate>(1);
+  const [speechRate, setSpeechRate] = useState<SpeechRate>(initialPersisted.prefs.speechRate);
   const [currentSegmentIndex, setCurrentSegmentIndex] = useState(0);
-  const [totalSegments, setTotalSegments] = useState(0);
+  const [segments, setSegments] = useState<readonly string[]>([]);
   const [speechError, setSpeechError] = useState<string | null>(null);
   const [activeStory, setActiveStory] = useState<EnrichedLocalStory | null>(null);
   const [activeGuidedStop, setActiveGuidedStop] = useState<ActiveGuidedStop | null>(null);
   const [queueStoryIds, setQueueStoryIds] = useState<readonly string[]>([]);
   const [guidedStopQueue, setGuidedStopQueue] = useState<readonly ActiveGuidedStop[]>([]);
-  const [autoAdvance, setAutoAdvanceState] = useState(false);
+  const [autoAdvance, setAutoAdvanceState] = useState(initialPersisted.prefs.autoAdvance);
+  const [narratorVoice, setNarratorVoiceState] = useState<NarratorVoice>(
+    initialPersisted.prefs.narratorVoice
+  );
+  const [playbackBackend, setPlaybackBackend] = useState<AudioPlaybackBackend>(
+    isHtmlAudioSupported() ? 'neural' : 'tts'
+  );
+  const [availableVoices, setAvailableVoices] = useState<readonly SpeechSynthesisVoice[]>(() =>
+    getEnglishVoices()
+  );
+  const [preferredVoiceURI, setPreferredVoiceURIState] = useState<string | null>(
+    initialPersisted.prefs.preferredVoiceURI
+  );
 
-  const preferredVoiceRef = useRef<SpeechSynthesisVoice | null>(null);
+  const preferredVoiceRef = useRef<SpeechSynthesisVoice | null>(
+    selectPreferredVoice(initialPersisted.prefs.preferredVoiceURI)
+  );
+  const preferredVoiceURIRef = useRef<string | null>(initialPersisted.prefs.preferredVoiceURI);
+  preferredVoiceURIRef.current = preferredVoiceURI;
+  const narratorVoiceRef = useRef<NarratorVoice>(initialPersisted.prefs.narratorVoice);
+  narratorVoiceRef.current = narratorVoice;
+  const playbackBackendRef = useRef<AudioPlaybackBackend>(playbackBackend);
+  playbackBackendRef.current = playbackBackend;
   const speechSessionRef = useRef(0);
-  const speechRateRef = useRef<SpeechRate>(1);
+  const speechRateRef = useRef<SpeechRate>(initialPersisted.prefs.speechRate);
   speechRateRef.current = speechRate;
   const speechErrorRef = useRef<string | null>(null);
   speechErrorRef.current = speechError;
@@ -108,7 +193,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
   queueStoryIdsRef.current = queueStoryIds;
   const guidedStopQueueRef = useRef<readonly ActiveGuidedStop[]>([]);
   guidedStopQueueRef.current = guidedStopQueue;
-  const autoAdvanceRef = useRef(false);
+  const autoAdvanceRef = useRef(initialPersisted.prefs.autoAdvance);
   autoAdvanceRef.current = autoAdvance;
   const isPlayingRef = useRef(false);
   isPlayingRef.current = isPlaying;
@@ -116,26 +201,106 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
   isPausedRef.current = isPaused;
   const currentSegmentIndexRef = useRef(0);
   currentSegmentIndexRef.current = currentSegmentIndex;
+  const segmentsRef = useRef<readonly string[]>([]);
+  segmentsRef.current = segments;
   const storyCacheRef = useRef<Map<string, EnrichedLocalStory>>(new Map());
   const storyAdvanceListenerRef = useRef<((storyId: string) => void) | null>(null);
   const wakeLockRef = useRef<WakeLockSentinelLike | null>(null);
 
-  // Sync preferred en-GB voice when voices load asynchronously
+  // HTML5 <audio> state refs
+  const audioElRef = useRef<HTMLAudioElement | null>(null);
+  const activeNeuralTrackKeyRef = useRef<string | null>(null);
+  const activeNeuralVoiceRef = useRef<NarratorVoice | null>(null);
+  const activeNeuralTimingsRef = useRef<readonly ManifestSegmentTiming[]>([]);
+  const restoredSessionRef = useRef(false);
+
+  const persistState = useCallback(
+    (overrides?: {
+      speechRate?: SpeechRate;
+      autoAdvance?: boolean;
+      narratorVoice?: NarratorVoice;
+      preferredVoiceURI?: string | null;
+      session?: PersistedAudioTourSession | null;
+    }) => {
+      const nextRate = overrides?.speechRate ?? speechRateRef.current;
+      const nextAuto = overrides?.autoAdvance ?? autoAdvanceRef.current;
+      const nextNarrator = overrides?.narratorVoice ?? narratorVoiceRef.current;
+      const nextVoiceURI =
+        overrides && 'preferredVoiceURI' in overrides
+          ? (overrides.preferredVoiceURI ?? null)
+          : preferredVoiceURIRef.current;
+
+      let nextSession: PersistedAudioTourSession | null;
+      if (overrides && 'session' in overrides) {
+        nextSession = overrides.session ?? null;
+      } else if (activeStoryRef.current && isPlayingRef.current) {
+        nextSession = {
+          kind: 'story',
+          storyId: activeStoryRef.current.id,
+          queueStoryIds: [...queueStoryIdsRef.current],
+          segmentIndex: currentSegmentIndexRef.current,
+        };
+      } else if (activeGuidedStopRef.current && isPlayingRef.current) {
+        nextSession = {
+          kind: 'guided',
+          tourId: activeGuidedStopRef.current.tourId,
+          stopId: activeGuidedStopRef.current.stopId,
+          segmentIndex: currentSegmentIndexRef.current,
+        };
+      } else {
+        nextSession = null;
+      }
+
+      writePersistedAudioTourState({
+        version: 1,
+        prefs: {
+          speechRate: nextRate,
+          autoAdvance: nextAuto,
+          narratorVoice: nextNarrator,
+          preferredVoiceURI: nextVoiceURI,
+        },
+        session: nextSession,
+      });
+    },
+    []
+  );
+
+  const stopAudioElement = useCallback(() => {
+    const audio = audioElRef.current;
+    if (audio) {
+      audio.onended = null;
+      audio.onerror = null;
+      audio.ontimeupdate = null;
+      audio.onloadedmetadata = null;
+      try {
+        audio.pause();
+      } catch {
+        // Ignore pause errors
+      }
+    }
+    activeNeuralTrackKeyRef.current = null;
+    activeNeuralVoiceRef.current = null;
+    activeNeuralTimingsRef.current = [];
+  }, []);
+
+  // Sync available English voices when voices load asynchronously
   useEffect(() => {
-    if (!speechAvailable) return undefined;
+    if (!isSpeechSynthesisSupported()) return undefined;
     const synth = window.speechSynthesis;
-    const syncVoice = () => {
-      preferredVoiceRef.current = selectPreferredVoice();
+    const syncVoices = () => {
+      const list = getEnglishVoices();
+      setAvailableVoices(list);
+      preferredVoiceRef.current = selectPreferredVoice(preferredVoiceURIRef.current);
     };
-    syncVoice();
+    syncVoices();
     if (typeof synth.addEventListener === 'function') {
-      synth.addEventListener('voiceschanged', syncVoice);
+      synth.addEventListener('voiceschanged', syncVoices);
       return () => {
-        synth.removeEventListener?.('voiceschanged', syncVoice);
+        synth.removeEventListener?.('voiceschanged', syncVoices);
       };
     }
     return undefined;
-  }, [speechAvailable]);
+  }, []);
 
   const releaseWakeLock = useCallback(() => {
     const sentinel = wakeLockRef.current;
@@ -214,6 +379,95 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
     []
   );
 
+  // Restore any saved active session into a PAUSED state on mount (never auto-speaking!)
+  useEffect(() => {
+    if (restoredSessionRef.current) return;
+    restoredSessionRef.current = true;
+    const saved = initialPersisted.session;
+    if (!saved) return;
+
+    let cancelled = false;
+    if (saved.kind === 'story') {
+      void resolveStoryById(saved.storyId).then((story) => {
+        if (cancelled) return;
+        // Do not overwrite if user already started playback before restore resolved
+        if (activeStoryRef.current || activeGuidedStopRef.current) return;
+        if (!story) {
+          persistState({ session: null });
+          return;
+        }
+        const segs = buildStorySpeechSegments(story);
+        const clampedIdx = Math.max(0, Math.min(saved.segmentIndex, Math.max(0, segs.length - 1)));
+        const validQueue =
+          saved.queueStoryIds.length > 0 && saved.queueStoryIds.includes(story.id)
+            ? saved.queueStoryIds
+            : getStorySummariesForAdventure(story.adventureId).map((s) => s.id);
+        setActiveStory(story);
+        activeStoryRef.current = story;
+        setQueueStoryIds(validQueue);
+        queueStoryIdsRef.current = validQueue;
+        setSegments(segs);
+        segmentsRef.current = segs;
+        setCurrentSegmentIndex(clampedIdx);
+        currentSegmentIndexRef.current = clampedIdx;
+        setIsPlaying(true);
+        isPlayingRef.current = true;
+        setIsPaused(true);
+        isPausedRef.current = true;
+      });
+    } else if (saved.kind === 'guided') {
+      void import('../data/mapData')
+        .then(({ GUIDED_TOURS }) => {
+          if (cancelled) return;
+          if (activeStoryRef.current || activeGuidedStopRef.current) return;
+          const tour = GUIDED_TOURS.find((entry) => entry.id === saved.tourId);
+          if (!tour) {
+            persistState({ session: null });
+            return;
+          }
+          const queue: ActiveGuidedStop[] = tour.stops.map((stop, idx) => ({
+            tourId: tour.id,
+            tourTitle: tour.title,
+            stopId: stop.id,
+            stepNumber: idx + 1,
+            stopTitle: stop.title,
+            layerNote: stop.layerNote,
+            narrative: stop.narrative,
+            landmarkId: stop.landmarkId,
+          }));
+          const target = queue.find((entry) => entry.stopId === saved.stopId);
+          if (!target) {
+            persistState({ session: null });
+            return;
+          }
+          const segs = buildGuidedStopSpeechSegments(target);
+          const clampedIdx = Math.max(
+            0,
+            Math.min(saved.segmentIndex, Math.max(0, segs.length - 1))
+          );
+          setActiveGuidedStop(target);
+          activeGuidedStopRef.current = target;
+          setGuidedStopQueue(queue);
+          guidedStopQueueRef.current = queue;
+          setSegments(segs);
+          segmentsRef.current = segs;
+          setCurrentSegmentIndex(clampedIdx);
+          currentSegmentIndexRef.current = clampedIdx;
+          setIsPlaying(true);
+          isPlayingRef.current = true;
+          setIsPaused(true);
+          isPausedRef.current = true;
+        })
+        .catch(() => {
+          persistState({ session: null });
+        });
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialPersisted.session, persistState, resolveStoryById]);
+
   const failedRequestRef = useRef<
     | { kind: 'story'; storyId: string; queueIds?: readonly string[] }
     | { kind: 'guidedStop'; tourId: string; stopId: string }
@@ -223,6 +477,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
   const stopSpeech = useCallback(() => {
     speechSessionRef.current += 1;
     failedRequestRef.current = null;
+    stopAudioElement();
     if (isSpeechSynthesisSupported()) {
       try {
         window.speechSynthesis.cancel();
@@ -232,22 +487,29 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
     }
     releaseWakeLock();
     setIsPlaying(false);
+    isPlayingRef.current = false;
     setIsPaused(false);
+    isPausedRef.current = false;
     setSpeechError(null);
     setCurrentSegmentIndex(0);
-    setTotalSegments(0);
+    currentSegmentIndexRef.current = 0;
+    setSegments([]);
+    segmentsRef.current = [];
     setActiveStory(null);
     activeStoryRef.current = null;
     setActiveGuidedStop(null);
     activeGuidedStopRef.current = null;
     setGuidedStopQueue([]);
     guidedStopQueueRef.current = [];
-  }, [releaseWakeLock]);
+    // Clear active session in localStorage while retaining preferences
+    persistState({ session: null });
+  }, [persistState, releaseWakeLock, stopAudioElement]);
 
-  // Clean up speech & wake lock on provider unmount
+  // Clean up audio, speech & wake lock on provider unmount
   useEffect(() => {
     return () => {
       speechSessionRef.current += 1;
+      stopAudioElement();
       if (isSpeechSynthesisSupported()) {
         try {
           window.speechSynthesis.cancel();
@@ -257,16 +519,219 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       }
       releaseWakeLock();
     };
-  }, [releaseWakeLock]);
+  }, [releaseWakeLock, stopAudioElement]);
+
+  const speakSegmentsWithTts = useCallback(
+    (
+      segs: readonly string[],
+      startIndex: number,
+      rate: SpeechRate,
+      sessionId: number,
+      onComplete: () => void,
+      errorMessage: string
+    ) => {
+      if (!isSpeechSynthesisSupported()) {
+        setIsPlaying(false);
+        isPlayingRef.current = false;
+        setIsPaused(false);
+        isPausedRef.current = false;
+        setSpeechError(errorMessage);
+        return;
+      }
+
+      setPlaybackBackend('tts');
+      playbackBackendRef.current = 'tts';
+
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // Ignore cancel errors
+      }
+
+      const speakNext = (idx: number) => {
+        if (speechSessionRef.current !== sessionId) return;
+        if (idx >= segs.length) {
+          onComplete();
+          return;
+        }
+
+        setCurrentSegmentIndex(idx);
+        currentSegmentIndexRef.current = idx;
+        persistState();
+
+        const utterance = new SpeechSynthesisUtterance(segs[idx]);
+        utterance.lang = 'en-GB';
+        utterance.rate = rate;
+        const preferredVoice =
+          preferredVoiceRef.current ?? selectPreferredVoice(preferredVoiceURIRef.current);
+        if (preferredVoice) {
+          preferredVoiceRef.current = preferredVoice;
+          utterance.voice = preferredVoice;
+        }
+        utterance.onend = () => {
+          if (speechSessionRef.current === sessionId) {
+            speakNext(idx + 1);
+          }
+        };
+        utterance.onerror = (event) => {
+          if (speechSessionRef.current !== sessionId) return;
+          const errorCode = (event as SpeechSynthesisErrorEvent | undefined)?.error;
+          setIsPlaying(false);
+          isPlayingRef.current = false;
+          setIsPaused(false);
+          isPausedRef.current = false;
+          if (errorCode !== 'canceled' && errorCode !== 'interrupted') {
+            setSpeechError(errorMessage);
+          }
+        };
+        try {
+          window.speechSynthesis.speak(utterance);
+        } catch {
+          setIsPlaying(false);
+          isPlayingRef.current = false;
+          setIsPaused(false);
+          isPausedRef.current = false;
+          setSpeechError(errorMessage);
+        }
+      };
+
+      speakNext(startIndex);
+    },
+    [persistState]
+  );
+
+  const playNeuralOrFallback = useCallback(
+    (
+      trackKey: string,
+      segs: readonly string[],
+      startIndex: number,
+      rate: SpeechRate,
+      voice: NarratorVoice,
+      sessionId: number,
+      onComplete: () => void,
+      errorMessage: string
+    ) => {
+      const clampedStart = Math.max(0, Math.min(startIndex, Math.max(0, segs.length - 1)));
+      setCurrentSegmentIndex(clampedStart);
+      currentSegmentIndexRef.current = clampedStart;
+      persistState();
+
+      const track = isHtmlAudioSupported() ? lookupNeuralTrack(trackKey, voice) : null;
+      if (!track) {
+        stopAudioElement();
+        speakSegmentsWithTts(segs, clampedStart, rate, sessionId, onComplete, errorMessage);
+        return;
+      }
+
+      if (isSpeechSynthesisSupported()) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {
+          // Ignore
+        }
+      }
+
+      const audio = audioElRef.current ?? new window.Audio();
+      audioElRef.current = audio;
+      audio.onended = null;
+      audio.onerror = null;
+      audio.ontimeupdate = null;
+      audio.onloadedmetadata = null;
+
+      const startSec = track.segments[clampedStart]?.startSec ?? 0;
+      const isSameLoadedTrack =
+        activeNeuralTrackKeyRef.current === trackKey && activeNeuralVoiceRef.current === voice;
+
+      activeNeuralTrackKeyRef.current = trackKey;
+      activeNeuralVoiceRef.current = voice;
+      activeNeuralTimingsRef.current = track.segments;
+      setPlaybackBackend('neural');
+      playbackBackendRef.current = 'neural';
+
+      const fallbackToTts = () => {
+        if (speechSessionRef.current !== sessionId) return;
+        stopAudioElement();
+        speakSegmentsWithTts(
+          segs,
+          currentSegmentIndexRef.current,
+          speechRateRef.current,
+          sessionId,
+          onComplete,
+          errorMessage
+        );
+      };
+
+      audio.playbackRate = rate;
+      audio.ontimeupdate = () => {
+        if (speechSessionRef.current !== sessionId) return;
+        const nextIdx = resolveSegmentIndexForTime(track.segments, audio.currentTime);
+        if (nextIdx !== currentSegmentIndexRef.current) {
+          setCurrentSegmentIndex(nextIdx);
+          currentSegmentIndexRef.current = nextIdx;
+          persistState();
+        }
+      };
+      audio.onended = () => {
+        if (speechSessionRef.current !== sessionId) return;
+        onComplete();
+      };
+      audio.onerror = () => {
+        fallbackToTts();
+      };
+
+      if (!isSameLoadedTrack) {
+        audio.src = track.src;
+        if (startSec > 0) {
+          const seekOnMeta = () => {
+            if (speechSessionRef.current !== sessionId) return;
+            try {
+              audio.currentTime = startSec;
+            } catch {
+              // Ignore seek errors
+            }
+          };
+          audio.onloadedmetadata = seekOnMeta;
+          try {
+            audio.currentTime = startSec;
+          } catch {
+            // Will seek once metadata loads
+          }
+        }
+      } else {
+        try {
+          audio.currentTime = startSec;
+        } catch {
+          // Ignore seek errors
+        }
+      }
+
+      try {
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          void playPromise.catch((err: unknown) => {
+            if (speechSessionRef.current !== sessionId) return;
+            if (err && typeof err === 'object' && 'name' in err && err.name === 'AbortError') {
+              return;
+            }
+            fallbackToTts();
+          });
+        }
+      } catch {
+        fallbackToTts();
+      }
+    },
+    [persistState, speakSegmentsWithTts, stopAudioElement]
+  );
 
   const speakStoryFromIndex = useCallback(
     (
       story: EnrichedLocalStory,
       startIndex: number,
       rate: SpeechRate,
-      queueIdsOverride?: readonly string[]
+      queueIdsOverride?: readonly string[],
+      voiceOverride?: NarratorVoice
     ) => {
-      if (!isSpeechSynthesisSupported()) return;
+      if (!isAudioTourPlaybackSupported()) return;
 
       storyCacheRef.current.set(story.id, story);
       const nextQueue =
@@ -285,101 +750,71 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       setQueueStoryIds(nextQueue);
       queueStoryIdsRef.current = nextQueue;
 
-      const segments = buildStorySpeechSegments(story);
-      setTotalSegments(segments.length);
+      const segs = buildStorySpeechSegments(story);
+      setSegments(segs);
+      segmentsRef.current = segs;
       const sessionId = ++speechSessionRef.current;
       setSpeechError(null);
-      try {
-        window.speechSynthesis.cancel();
-      } catch {
-        // Ignore cancel errors
-      }
+      setIsPlaying(true);
+      isPlayingRef.current = true;
+      setIsPaused(false);
+      isPausedRef.current = false;
 
-      const speakNext = (idx: number) => {
+      const onComplete = () => {
         if (speechSessionRef.current !== sessionId) return;
-        if (idx >= segments.length) {
-          if (autoAdvanceRef.current) {
-            const currentQueue = queueStoryIdsRef.current;
-            const currentPos = currentQueue.indexOf(story.id);
-            const nextStoryId =
-              currentPos >= 0 && currentPos < currentQueue.length - 1
-                ? currentQueue[currentPos + 1]
-                : null;
-            if (nextStoryId) {
-              const cachedNext = storyCacheRef.current.get(nextStoryId);
-              if (cachedNext) {
-                storyAdvanceListenerRef.current?.(cachedNext.id);
-                speakStoryFromIndex(cachedNext, 0, speechRateRef.current, currentQueue);
-                return;
-              }
-              void resolveStoryById(nextStoryId).then((loadedNext) => {
-                if (speechSessionRef.current !== sessionId) {
-                  return;
-                }
-                if (!loadedNext) {
-                  setIsPlaying(false);
-                  setIsPaused(false);
-                  setSpeechError(
-                    'Could not load the next story while offline. Tap Retry or try again when reconnected.'
-                  );
-                  return;
-                }
-                storyAdvanceListenerRef.current?.(loadedNext.id);
-                speakStoryFromIndex(loadedNext, 0, speechRateRef.current, currentQueue);
-              });
+        if (autoAdvanceRef.current) {
+          const currentQueue = queueStoryIdsRef.current;
+          const currentPos = currentQueue.indexOf(story.id);
+          const nextStoryId =
+            currentPos >= 0 && currentPos < currentQueue.length - 1
+              ? currentQueue[currentPos + 1]
+              : null;
+          if (nextStoryId) {
+            const cachedNext = storyCacheRef.current.get(nextStoryId);
+            if (cachedNext) {
+              storyAdvanceListenerRef.current?.(cachedNext.id);
+              speakStoryFromIndex(cachedNext, 0, speechRateRef.current, currentQueue);
               return;
             }
+            void resolveStoryById(nextStoryId).then((loadedNext) => {
+              if (speechSessionRef.current !== sessionId) return;
+              if (!loadedNext) {
+                setIsPlaying(false);
+                isPlayingRef.current = false;
+                setIsPaused(false);
+                isPausedRef.current = false;
+                setSpeechError(
+                  'Could not load the next story while offline. Tap Retry or try again when reconnected.'
+                );
+                return;
+              }
+              storyAdvanceListenerRef.current?.(loadedNext.id);
+              speakStoryFromIndex(loadedNext, 0, speechRateRef.current, currentQueue);
+            });
+            return;
           }
-          setIsPlaying(false);
-          setIsPaused(false);
-          setCurrentSegmentIndex(0);
-          return;
         }
-
-        setCurrentSegmentIndex(idx);
-        currentSegmentIndexRef.current = idx;
-        const utterance = new SpeechSynthesisUtterance(segments[idx]);
-        utterance.lang = 'en-GB';
-        utterance.rate = rate;
-        const preferredVoice = preferredVoiceRef.current ?? selectPreferredVoice();
-        if (preferredVoice) {
-          preferredVoiceRef.current = preferredVoice;
-          utterance.voice = preferredVoice;
-        }
-        utterance.onend = () => {
-          if (speechSessionRef.current === sessionId) {
-            speakNext(idx + 1);
-          }
-        };
-        utterance.onerror = (event) => {
-          if (speechSessionRef.current !== sessionId) return;
-          const errorCode = (event as SpeechSynthesisErrorEvent | undefined)?.error;
-          setIsPlaying(false);
-          setIsPaused(false);
-          if (errorCode !== 'canceled' && errorCode !== 'interrupted') {
-            setSpeechError(
-              'Read-aloud could not start on this device. Tap play to try again or read the story below.'
-            );
-          }
-        };
-        try {
-          window.speechSynthesis.speak(utterance);
-        } catch {
-          setIsPlaying(false);
-          setIsPaused(false);
-          setSpeechError(
-            'Read-aloud could not start on this device. Tap play to try again or read the story below.'
-          );
-        }
+        setIsPlaying(false);
+        isPlayingRef.current = false;
+        setIsPaused(false);
+        isPausedRef.current = false;
+        setCurrentSegmentIndex(0);
+        currentSegmentIndexRef.current = 0;
+        persistState({ session: null });
       };
 
-      setIsPlaying(true);
-      setIsPaused(false);
-      isPlayingRef.current = true;
-      isPausedRef.current = false;
-      speakNext(startIndex);
+      playNeuralOrFallback(
+        `story:${story.id}`,
+        segs,
+        startIndex,
+        rate,
+        voiceOverride ?? narratorVoiceRef.current,
+        sessionId,
+        onComplete,
+        'Read-aloud could not start on this device. Tap play to try again or read the story below.'
+      );
     },
-    [resolveStoryById]
+    [persistState, playNeuralOrFallback, resolveStoryById]
   );
 
   const playStory = useCallback(
@@ -391,12 +826,14 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
 
   const playStoryById = useCallback(
     async (storyId: string, queueIds?: readonly string[]): Promise<boolean> => {
-      if (!isSpeechSynthesisSupported()) return false;
+      if (!isAudioTourPlaybackSupported()) return false;
       const story = await resolveStoryById(storyId);
       if (!story) {
         failedRequestRef.current = { kind: 'story', storyId, queueIds };
         setIsPlaying(false);
+        isPlayingRef.current = false;
         setIsPaused(false);
+        isPausedRef.current = false;
         setSpeechError(
           'Could not load that story for read-aloud. Check your connection and try again.'
         );
@@ -414,9 +851,10 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       stop: ActiveGuidedStop,
       startIndex: number,
       rate: SpeechRate,
-      queue: readonly ActiveGuidedStop[]
+      queue: readonly ActiveGuidedStop[],
+      voiceOverride?: NarratorVoice
     ) => {
-      if (!isSpeechSynthesisSupported()) return;
+      if (!isAudioTourPlaybackSupported()) return;
 
       setActiveStory(null);
       activeStoryRef.current = null;
@@ -427,93 +865,65 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       setGuidedStopQueue(queue);
       guidedStopQueueRef.current = queue;
 
-      const segments = buildGuidedStopSpeechSegments(stop);
-      setTotalSegments(segments.length);
+      const segs = buildGuidedStopSpeechSegments(stop);
+      setSegments(segs);
+      segmentsRef.current = segs;
       const sessionId = ++speechSessionRef.current;
       setSpeechError(null);
-      try {
-        window.speechSynthesis.cancel();
-      } catch {
-        // Ignore cancel errors
-      }
+      setIsPlaying(true);
+      isPlayingRef.current = true;
+      setIsPaused(false);
+      isPausedRef.current = false;
 
-      const speakNext = (idx: number) => {
+      const onComplete = () => {
         if (speechSessionRef.current !== sessionId) return;
-        if (idx >= segments.length) {
-          if (autoAdvanceRef.current) {
-            const currentQueue = guidedStopQueueRef.current;
-            const currentPos = currentQueue.findIndex((entry) => entry.stopId === stop.stopId);
-            const nextStop =
-              currentPos >= 0 && currentPos < currentQueue.length - 1
-                ? currentQueue[currentPos + 1]
-                : null;
-            if (nextStop) {
-              speakGuidedStopFromIndex(nextStop, 0, speechRateRef.current, currentQueue);
-              return;
-            }
+        if (autoAdvanceRef.current) {
+          const currentQueue = guidedStopQueueRef.current;
+          const currentPos = currentQueue.findIndex((entry) => entry.stopId === stop.stopId);
+          const nextStop =
+            currentPos >= 0 && currentPos < currentQueue.length - 1
+              ? currentQueue[currentPos + 1]
+              : null;
+          if (nextStop) {
+            speakGuidedStopFromIndex(nextStop, 0, speechRateRef.current, currentQueue);
+            return;
           }
-          setIsPlaying(false);
-          setIsPaused(false);
-          setCurrentSegmentIndex(0);
-          return;
         }
-
-        setCurrentSegmentIndex(idx);
-        currentSegmentIndexRef.current = idx;
-        const utterance = new SpeechSynthesisUtterance(segments[idx]);
-        utterance.lang = 'en-GB';
-        utterance.rate = rate;
-        const preferredVoice = preferredVoiceRef.current ?? selectPreferredVoice();
-        if (preferredVoice) {
-          preferredVoiceRef.current = preferredVoice;
-          utterance.voice = preferredVoice;
-        }
-        utterance.onend = () => {
-          if (speechSessionRef.current === sessionId) {
-            speakNext(idx + 1);
-          }
-        };
-        utterance.onerror = (event) => {
-          if (speechSessionRef.current !== sessionId) return;
-          const errorCode = (event as SpeechSynthesisErrorEvent | undefined)?.error;
-          setIsPlaying(false);
-          setIsPaused(false);
-          if (errorCode !== 'canceled' && errorCode !== 'interrupted') {
-            setSpeechError(
-              'Read-aloud could not start on this device. Tap play to try again or read the stop notes below.'
-            );
-          }
-        };
-        try {
-          window.speechSynthesis.speak(utterance);
-        } catch {
-          setIsPlaying(false);
-          setIsPaused(false);
-          setSpeechError(
-            'Read-aloud could not start on this device. Tap play to try again or read the stop notes below.'
-          );
-        }
+        setIsPlaying(false);
+        isPlayingRef.current = false;
+        setIsPaused(false);
+        isPausedRef.current = false;
+        setCurrentSegmentIndex(0);
+        currentSegmentIndexRef.current = 0;
+        persistState({ session: null });
       };
 
-      setIsPlaying(true);
-      setIsPaused(false);
-      isPlayingRef.current = true;
-      isPausedRef.current = false;
-      speakNext(startIndex);
+      playNeuralOrFallback(
+        `guided:${stop.tourId}:${stop.stopId}`,
+        segs,
+        startIndex,
+        rate,
+        voiceOverride ?? narratorVoiceRef.current,
+        sessionId,
+        onComplete,
+        'Read-aloud could not start on this device. Tap play to try again or read the stop notes below.'
+      );
     },
-    []
+    [persistState, playNeuralOrFallback]
   );
 
   const playGuidedStop = useCallback(
     async (tourId: string, stopId: string): Promise<boolean> => {
-      if (!isSpeechSynthesisSupported()) return false;
+      if (!isAudioTourPlaybackSupported()) return false;
       try {
         const { GUIDED_TOURS } = await import('../data/mapData');
         const tour = GUIDED_TOURS.find((entry) => entry.id === tourId);
         if (!tour) {
           failedRequestRef.current = { kind: 'guidedStop', tourId, stopId };
           setIsPlaying(false);
+          isPlayingRef.current = false;
           setIsPaused(false);
+          isPausedRef.current = false;
           setSpeechError('Could not load that guided tour stop for read-aloud. Please try again.');
           return false;
         }
@@ -531,7 +941,9 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
         if (!target) {
           failedRequestRef.current = { kind: 'guidedStop', tourId, stopId };
           setIsPlaying(false);
+          isPlayingRef.current = false;
           setIsPaused(false);
+          isPausedRef.current = false;
           setSpeechError('Could not load that guided tour stop for read-aloud. Please try again.');
           return false;
         }
@@ -541,7 +953,9 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       } catch {
         failedRequestRef.current = { kind: 'guidedStop', tourId, stopId };
         setIsPlaying(false);
+        isPlayingRef.current = false;
         setIsPaused(false);
+        isPausedRef.current = false;
         setSpeechError('Could not load that guided tour stop for read-aloud. Please try again.');
         return false;
       }
@@ -581,17 +995,96 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
   }, [playGuidedStop, playStoryById, speakGuidedStopFromIndex, speakStoryFromIndex]);
 
   const pauseCurrentSpeech = useCallback(() => {
-    speechSessionRef.current += 1;
-    if (isSpeechSynthesisSupported()) {
+    if (
+      playbackBackendRef.current === 'neural' &&
+      audioElRef.current &&
+      activeNeuralTrackKeyRef.current
+    ) {
       try {
-        window.speechSynthesis.cancel();
+        audioElRef.current.pause();
       } catch {
         // Ignore
+      }
+    } else {
+      speechSessionRef.current += 1;
+      if (isSpeechSynthesisSupported()) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {
+          // Ignore
+        }
       }
     }
     setIsPaused(true);
     isPausedRef.current = true;
-  }, []);
+    persistState();
+  }, [persistState]);
+
+  const resumeCurrentPlayback = useCallback(() => {
+    const current = activeStoryRef.current;
+    const guided = activeGuidedStopRef.current;
+    const expectedKey = current
+      ? `story:${current.id}`
+      : guided
+        ? `guided:${guided.tourId}:${guided.stopId}`
+        : null;
+
+    if (
+      expectedKey &&
+      playbackBackendRef.current === 'neural' &&
+      audioElRef.current &&
+      activeNeuralTrackKeyRef.current === expectedKey &&
+      activeNeuralVoiceRef.current === narratorVoiceRef.current
+    ) {
+      const audio = audioElRef.current;
+      audio.playbackRate = speechRateRef.current;
+      setIsPaused(false);
+      isPausedRef.current = false;
+      try {
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          void playPromise.catch(() => {
+            if (current) {
+              speakStoryFromIndex(
+                current,
+                currentSegmentIndexRef.current,
+                speechRateRef.current,
+                queueStoryIdsRef.current
+              );
+            } else if (guided) {
+              speakGuidedStopFromIndex(
+                guided,
+                currentSegmentIndexRef.current,
+                speechRateRef.current,
+                guidedStopQueueRef.current
+              );
+            }
+          });
+        }
+        return;
+      } catch {
+        // Fall through to full restart
+      }
+    }
+
+    if (current) {
+      speakStoryFromIndex(
+        current,
+        currentSegmentIndexRef.current,
+        speechRateRef.current,
+        queueStoryIdsRef.current
+      );
+      return;
+    }
+    if (guided) {
+      speakGuidedStopFromIndex(
+        guided,
+        currentSegmentIndexRef.current,
+        speechRateRef.current,
+        guidedStopQueueRef.current
+      );
+    }
+  }, [speakGuidedStopFromIndex, speakStoryFromIndex]);
 
   const togglePlayPause = useCallback(
     (story: EnrichedLocalStory, queueIds?: readonly string[]) => {
@@ -604,7 +1097,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       }
 
       if (sameStory && isPlayingRef.current && isPausedRef.current) {
-        speakStoryFromIndex(story, currentSegmentIndexRef.current, speechRateRef.current, queueIds);
+        resumeCurrentPlayback();
         return;
       }
 
@@ -615,7 +1108,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
 
       speakStoryFromIndex(story, 0, speechRateRef.current, queueIds);
     },
-    [speechAvailable, pauseCurrentSpeech, speakStoryFromIndex]
+    [speechAvailable, pauseCurrentSpeech, resumeCurrentPlayback, speakStoryFromIndex]
   );
 
   const toggleMiniPlayPause = useCallback(() => {
@@ -630,19 +1123,69 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       pauseCurrentSpeech();
       return;
     }
-    speakGuidedStopFromIndex(
-      guided,
-      currentSegmentIndexRef.current,
-      speechRateRef.current,
-      guidedStopQueueRef.current
-    );
-  }, [togglePlayPause, speechAvailable, pauseCurrentSpeech, speakGuidedStopFromIndex]);
+    resumeCurrentPlayback();
+  }, [togglePlayPause, speechAvailable, pauseCurrentSpeech, resumeCurrentPlayback]);
+
+  const seekToSegment = useCallback(
+    (index: number) => {
+      const segs = segmentsRef.current;
+      if (segs.length === 0) return;
+      const clamped = Math.max(0, Math.min(Math.floor(index), segs.length - 1));
+      setCurrentSegmentIndex(clamped);
+      currentSegmentIndexRef.current = clamped;
+      persistState();
+
+      const activelyPlaying = isPlayingRef.current && !isPausedRef.current;
+      if (
+        playbackBackendRef.current === 'neural' &&
+        audioElRef.current &&
+        activeNeuralTrackKeyRef.current
+      ) {
+        const targetSec = activeNeuralTimingsRef.current[clamped]?.startSec ?? 0;
+        try {
+          audioElRef.current.currentTime = targetSec;
+        } catch {
+          // Ignore seek errors before metadata
+        }
+        return;
+      }
+
+      if (activelyPlaying) {
+        const current = activeStoryRef.current;
+        if (current) {
+          speakStoryFromIndex(current, clamped, speechRateRef.current, queueStoryIdsRef.current);
+          return;
+        }
+        const guided = activeGuidedStopRef.current;
+        if (guided) {
+          speakGuidedStopFromIndex(
+            guided,
+            clamped,
+            speechRateRef.current,
+            guidedStopQueueRef.current
+          );
+        }
+      }
+    },
+    [persistState, speakGuidedStopFromIndex, speakStoryFromIndex]
+  );
 
   const cycleSpeechRate = useCallback(() => {
     const currentIdx = SPEECH_RATES.indexOf(speechRateRef.current);
     const nextRate: SpeechRate = SPEECH_RATES[(currentIdx + 1) % SPEECH_RATES.length];
     setSpeechRate(nextRate);
     speechRateRef.current = nextRate;
+    persistState({ speechRate: nextRate });
+
+    if (
+      playbackBackendRef.current === 'neural' &&
+      audioElRef.current &&
+      activeNeuralTrackKeyRef.current
+    ) {
+      audioElRef.current.playbackRate = nextRate;
+      return;
+    }
+
     const current = activeStoryRef.current;
     if (current && isPlayingRef.current && !isPausedRef.current) {
       speakStoryFromIndex(
@@ -662,20 +1205,133 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
         guidedStopQueueRef.current
       );
     }
-  }, [speakStoryFromIndex, speakGuidedStopFromIndex]);
+  }, [persistState, speakStoryFromIndex, speakGuidedStopFromIndex]);
 
-  const setAutoAdvance = useCallback((enabled: boolean) => {
-    setAutoAdvanceState(enabled);
-    autoAdvanceRef.current = enabled;
+  const setNarratorVoice = useCallback(
+    (voice: NarratorVoice) => {
+      if (voice === narratorVoiceRef.current) return;
+      setNarratorVoiceState(voice);
+      narratorVoiceRef.current = voice;
+      persistState({ narratorVoice: voice });
+
+      if (isPlayingRef.current && !isPausedRef.current) {
+        const current = activeStoryRef.current;
+        if (current) {
+          speakStoryFromIndex(
+            current,
+            currentSegmentIndexRef.current,
+            speechRateRef.current,
+            queueStoryIdsRef.current,
+            voice
+          );
+          return;
+        }
+        const guided = activeGuidedStopRef.current;
+        if (guided) {
+          speakGuidedStopFromIndex(
+            guided,
+            currentSegmentIndexRef.current,
+            speechRateRef.current,
+            guidedStopQueueRef.current,
+            voice
+          );
+        }
+      }
+    },
+    [persistState, speakGuidedStopFromIndex, speakStoryFromIndex]
+  );
+
+  const setPreferredVoice = useCallback(
+    (voiceURI: string | null) => {
+      setPreferredVoiceURIState(voiceURI);
+      preferredVoiceURIRef.current = voiceURI;
+      preferredVoiceRef.current = selectPreferredVoice(voiceURI);
+      persistState({ preferredVoiceURI: voiceURI });
+
+      if (playbackBackendRef.current === 'tts' && isPlayingRef.current && !isPausedRef.current) {
+        const current = activeStoryRef.current;
+        if (current) {
+          speakStoryFromIndex(
+            current,
+            currentSegmentIndexRef.current,
+            speechRateRef.current,
+            queueStoryIdsRef.current
+          );
+          return;
+        }
+        const guided = activeGuidedStopRef.current;
+        if (guided) {
+          speakGuidedStopFromIndex(
+            guided,
+            currentSegmentIndexRef.current,
+            speechRateRef.current,
+            guidedStopQueueRef.current
+          );
+        }
+      }
+    },
+    [persistState, speakGuidedStopFromIndex, speakStoryFromIndex]
+  );
+
+  const primeAudioForHandsFree = useCallback(() => {
+    // Prime HTML5 <audio> on the user gesture that enables Hands-Free Audio
+    if (isHtmlAudioSupported()) {
+      try {
+        const audio = audioElRef.current ?? new window.Audio();
+        audioElRef.current = audio;
+        if (!activeNeuralTrackKeyRef.current) {
+          audio.src = SILENT_WAV_DATA_URI;
+          audio.muted = true;
+          const p = audio.play();
+          if (p && typeof p.then === 'function') {
+            void p
+              .then(() => {
+                audio.pause();
+                audio.muted = false;
+              })
+              .catch(() => {
+                audio.muted = false;
+              });
+          } else {
+            audio.pause();
+            audio.muted = false;
+          }
+        }
+      } catch {
+        // Ignore priming errors
+      }
+    }
+
+    // Prime Web Speech API synthesis as well for fallback mode
+    if (isSpeechSynthesisSupported()) {
+      try {
+        const silentUtterance = new SpeechSynthesisUtterance('');
+        silentUtterance.volume = 0;
+        silentUtterance.lang = 'en-GB';
+        window.speechSynthesis.speak(silentUtterance);
+      } catch {
+        // Ignore priming errors
+      }
+    }
   }, []);
+
+  const setAutoAdvance = useCallback(
+    (enabled: boolean) => {
+      setAutoAdvanceState(enabled);
+      autoAdvanceRef.current = enabled;
+      persistState({ autoAdvance: enabled });
+    },
+    [persistState]
+  );
 
   const toggleAutoAdvance = useCallback(() => {
     setAutoAdvanceState((prev) => {
       const next = !prev;
       autoAdvanceRef.current = next;
+      persistState({ autoAdvance: next });
       return next;
     });
-  }, []);
+  }, [persistState]);
 
   const currentQueueIndex = activeStory
     ? queueStoryIds.indexOf(activeStory.id)
@@ -706,7 +1362,9 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
             if (speechSessionRef.current !== sessionId) return;
             if (!loaded) {
               setIsPlaying(false);
+              isPlayingRef.current = false;
               setIsPaused(false);
+              isPausedRef.current = false;
               setSpeechError(
                 'Could not load that story while offline. Tap Retry or try again when reconnected.'
               );
@@ -781,25 +1439,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
 
       if (typeof ms.setActionHandler === 'function') {
         ms.setActionHandler('play', () => {
-          const current = activeStoryRef.current;
-          if (current) {
-            speakStoryFromIndex(
-              current,
-              currentSegmentIndexRef.current,
-              speechRateRef.current,
-              queueStoryIdsRef.current
-            );
-            return;
-          }
-          const guided = activeGuidedStopRef.current;
-          if (guided) {
-            speakGuidedStopFromIndex(
-              guided,
-              currentSegmentIndexRef.current,
-              speechRateRef.current,
-              guidedStopQueueRef.current
-            );
-          }
+          resumeCurrentPlayback();
         });
         ms.setActionHandler('pause', () => {
           pauseCurrentSpeech();
@@ -835,10 +1475,9 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
     hasPrev,
     hasNext,
     pauseCurrentSpeech,
+    resumeCurrentPlayback,
     skipNext,
     skipPrevious,
-    speakStoryFromIndex,
-    speakGuidedStopFromIndex,
     stopSpeech,
   ]);
 
@@ -853,6 +1492,10 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       cycleSpeechRate,
       toggleAutoAdvance,
       setAutoAdvance,
+      setNarratorVoice,
+      setPreferredVoice,
+      seekToSegment,
+      primeAudioForHandsFree,
       skipPrevious,
       skipNext,
       retryLastSpeech,
@@ -869,6 +1512,10 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       cycleSpeechRate,
       toggleAutoAdvance,
       setAutoAdvance,
+      setNarratorVoice,
+      setPreferredVoice,
+      seekToSegment,
+      primeAudioForHandsFree,
       skipPrevious,
       skipNext,
       retryLastSpeech,
@@ -888,6 +1535,10 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       activeGuidedStop,
       queueStoryIds,
       autoAdvance,
+      narratorVoice,
+      playbackBackend,
+      availableVoices,
+      preferredVoiceURI,
       hasPrev,
       hasNext,
     }),
@@ -901,6 +1552,10 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       activeGuidedStop,
       queueStoryIds,
       autoAdvance,
+      narratorVoice,
+      playbackBackend,
+      availableVoices,
+      preferredVoiceURI,
       hasPrev,
       hasNext,
     ]
@@ -909,9 +1564,10 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
   const progress = useMemo<AudioTourProgressContextValue>(
     () => ({
       currentSegmentIndex,
-      totalSegments,
+      totalSegments: segments.length,
+      segments,
     }),
-    [currentSegmentIndex, totalSegments]
+    [currentSegmentIndex, segments]
   );
 
   const combined = useMemo<AudioTourContextValue>(
@@ -944,7 +1600,7 @@ export function AudioTourProvider({ children }: { children: ReactNode }) {
 
 /**
  * Headless audio engine mounted lazily inside `AudioTourShellProvider` when a visitor
- * initiates playback or configures audio controls.
+ * initiates playback, configures audio controls, or has a saved audio session.
  */
 export function AudioTourEngine({
   onControllerChange,
@@ -994,6 +1650,18 @@ export function AudioTourEngine({
           break;
         case 'setAutoAdvance':
           ctrl.setAutoAdvance(action.enabled);
+          break;
+        case 'setNarratorVoice':
+          ctrl.setNarratorVoice?.(action.voice);
+          break;
+        case 'setPreferredVoice':
+          ctrl.setPreferredVoice?.(action.voiceURI);
+          break;
+        case 'seekToSegment':
+          ctrl.seekToSegment?.(action.index);
+          break;
+        case 'primeAudioForHandsFree':
+          ctrl.primeAudioForHandsFree?.();
           break;
       }
     }

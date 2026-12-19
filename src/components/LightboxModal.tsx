@@ -71,6 +71,7 @@ interface LightboxModalProps {
   onNavigate?: (item: GalleryItem) => void;
   onViewOnMap?: (landmarkId: string) => void;
   onCompare?: (pairId: string, indices?: { beforeIndex?: number; afterIndex?: number }) => void;
+  onCustomCompare?: (beforeFile: string) => void;
   onClose: () => void;
 }
 
@@ -129,6 +130,7 @@ const LightboxModal = memo(function LightboxModal({
   onNavigate,
   onViewOnMap,
   onCompare,
+  onCustomCompare,
   onClose,
 }: LightboxModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
@@ -1377,7 +1379,7 @@ const LightboxModal = memo(function LightboxModal({
                       </button>
                     );
                   })}
-                {comparisonMatch && onCompare && (
+                {comparisonMatch && onCompare ? (
                   <button
                     type="button"
                     onClick={() =>
@@ -1391,6 +1393,17 @@ const LightboxModal = memo(function LightboxModal({
                     <Columns2 className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Compare Then &amp; Now</span>
                   </button>
+                ) : (
+                  onCustomCompare && (
+                    <button
+                      type="button"
+                      onClick={() => onCustomCompare(item.file)}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold cursor-pointer transition-colors"
+                    >
+                      <Columns2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Compare with another plate</span>
+                    </button>
+                  )
                 )}
                 {item.sourceUrl && (
                   <a

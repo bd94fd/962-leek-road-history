@@ -1,4 +1,4 @@
-import { type ReactNode, Suspense, useCallback, useMemo, useRef, useState } from 'react';
+import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TabErrorBoundary } from '../components/TabErrorBoundary';
 import type { EnrichedLocalStory } from '../data/localStories';
 import { createRetryableLazy } from '../utils/retryableLazy';
@@ -12,7 +12,11 @@ import {
   type AudioTourPlaybackContextValue,
   AudioTourProgressContext,
   type AudioTourProgressContextValue,
-  isSpeechSynthesisSupported,
+  hasSavedAudioTourSession,
+  isAudioTourPlaybackSupported,
+  isHtmlAudioSupported,
+  type NarratorVoice,
+  readPersistedAudioTourState,
 } from './audioTourTypes';
 
 export type PendingAudioAction =
@@ -37,7 +41,11 @@ export type PendingAudioAction =
   | { type: 'togglePlayPause'; story: EnrichedLocalStory; queueIds?: readonly string[] }
   | { type: 'cycleSpeechRate' }
   | { type: 'toggleAutoAdvance' }
-  | { type: 'setAutoAdvance'; enabled: boolean };
+  | { type: 'setAutoAdvance'; enabled: boolean }
+  | { type: 'setNarratorVoice'; voice: NarratorVoice }
+  | { type: 'setPreferredVoice'; voiceURI: string | null }
+  | { type: 'seekToSegment'; index: number }
+  | { type: 'primeAudioForHandsFree' };
 
 const audioTourEngineLazy = createRetryableLazy(() =>
   import('./AudioTourContext').then((mod) => ({ default: mod.AudioTourEngine }))
@@ -46,6 +54,7 @@ const audioTourEngineLazy = createRetryableLazy(() =>
 const IDLE_PROGRESS_VALUE: AudioTourProgressContextValue = {
   currentSegmentIndex: 0,
   totalSegments: 0,
+  segments: [],
 };
 
 /**
@@ -53,7 +62,8 @@ const IDLE_PROGRESS_VALUE: AudioTourProgressContextValue = {
  *
  * Keeps `<AudioTourContext>` and its split providers mounted at a stable tree
  * position (so `<App />` never remounts when audio starts) while deferring the full
- * `AudioTourContext.tsx` playback engine until a visitor starts or configures audio playback.
+ * `AudioTourContext.tsx` playback engine until a visitor starts playback or has a
+ * saved active audio session in `localStorage`.
  */
 export function AudioTourShellProvider({ children }: { children: ReactNode }) {
   const [controller, setController] = useState<AudioTourControllerBundle | null>(null);
@@ -61,6 +71,13 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
   const [engineRetryTick, setEngineRetryTick] = useState(0);
   const pendingActionsRef = useRef<PendingAudioAction[]>([]);
   const advanceListenerRef = useRef<((storyId: string) => void) | null>(null);
+
+  // Only load the lazy engine on mount if a saved active session exists in localStorage
+  useEffect(() => {
+    if (hasSavedAudioTourSession()) {
+      setEngineRequested(true);
+    }
+  }, []);
 
   const enqueueAction = useCallback((action: PendingAudioAction) => {
     pendingActionsRef.current.push(action);
@@ -83,7 +100,8 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
     setEngineRequested(false);
   }, []);
 
-  const speechAvailable = isSpeechSynthesisSupported();
+  const speechAvailable = isAudioTourPlaybackSupported();
+  const initialPrefs = useMemo(() => readPersistedAudioTourState().prefs, []);
 
   const idleActionsValue = useMemo<AudioTourActionsContextValue>(
     () => ({
@@ -92,13 +110,13 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
         enqueueAction({ type: 'playStory', story, queueIds, startIndex });
       },
       playStoryById: (storyId, queueIds) => {
-        if (!isSpeechSynthesisSupported()) return Promise.resolve(false);
+        if (!isAudioTourPlaybackSupported()) return Promise.resolve(false);
         return new Promise<boolean>((resolve) => {
           enqueueAction({ type: 'playStoryById', storyId, queueIds, resolve });
         });
       },
       playGuidedStop: (tourId, stopId) => {
-        if (!isSpeechSynthesisSupported()) return Promise.resolve(false);
+        if (!isAudioTourPlaybackSupported()) return Promise.resolve(false);
         return new Promise<boolean>((resolve) => {
           enqueueAction({ type: 'playGuidedStop', tourId, stopId, resolve });
         });
@@ -116,6 +134,18 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
       setAutoAdvance: (enabled) => {
         enqueueAction({ type: 'setAutoAdvance', enabled });
       },
+      setNarratorVoice: (voice) => {
+        enqueueAction({ type: 'setNarratorVoice', voice });
+      },
+      setPreferredVoice: (voiceURI) => {
+        enqueueAction({ type: 'setPreferredVoice', voiceURI });
+      },
+      seekToSegment: (index) => {
+        enqueueAction({ type: 'seekToSegment', index });
+      },
+      primeAudioForHandsFree: () => {
+        enqueueAction({ type: 'primeAudioForHandsFree' });
+      },
       skipPrevious: () => {},
       skipNext: () => {},
       retryLastSpeech: () => Promise.resolve(false),
@@ -132,16 +162,20 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
       speechAvailable,
       isPlaying: false,
       isPaused: false,
-      speechRate: 1,
+      speechRate: initialPrefs.speechRate,
       speechError: null,
       activeStory: null,
       activeGuidedStop: null,
       queueStoryIds: [],
-      autoAdvance: false,
+      autoAdvance: initialPrefs.autoAdvance,
+      narratorVoice: initialPrefs.narratorVoice,
+      playbackBackend: isHtmlAudioSupported() ? 'neural' : 'tts',
+      availableVoices: [],
+      preferredVoiceURI: initialPrefs.preferredVoiceURI,
       hasPrev: false,
       hasNext: false,
     }),
-    [speechAvailable]
+    [speechAvailable, initialPrefs]
   );
 
   const idleCombinedValue = useMemo<AudioTourContextValue>(

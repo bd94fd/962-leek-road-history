@@ -1,8 +1,10 @@
 import { X } from 'lucide-react';
 import { Suspense } from 'react';
 import type { GalleryItem } from '../data/types';
+import type { CitationStyle } from '../utils/citationFormat';
 import type { MapUrlParams } from '../utils/hashState';
 import { createRetryableLazy } from '../utils/retryableLazy';
+import type { SavedCollectionState } from '../utils/savedCollection';
 import { TabErrorBoundary } from './TabErrorBoundary';
 
 const savedCollectionDrawerLazy = createRetryableLazy(() => import('./SavedCollectionDrawer'));
@@ -56,11 +58,14 @@ export interface AppModalsProps {
   onJumpToSavedPlate: (item: GalleryItem, items?: GalleryItem[]) => void;
   onJumpToCompare: (pairId: string) => void;
   onJumpToSavedSource: (sourceId: string) => void;
+  onPlotPackOnMap?: (landmarkIds: readonly string[], packTitle: string) => void;
+  onPrintResearchBrief?: (collection: SavedCollectionState, citationStyle: CitationStyle) => void;
   lightboxState: { item: GalleryItem; items?: GalleryItem[] } | null;
   onNavigateLightbox: (item: GalleryItem) => void;
   onCloseLightbox: () => void;
   onLightboxViewOnMap: (landmarkId: string) => void;
   onLightboxCompare: (pairId: string) => void;
+  onLightboxCustomCompare?: (beforeFile: string) => void;
 }
 
 export default function AppModals({
@@ -79,11 +84,14 @@ export default function AppModals({
   onJumpToSavedPlate,
   onJumpToCompare,
   onJumpToSavedSource,
+  onPlotPackOnMap,
+  onPrintResearchBrief,
   lightboxState,
   onNavigateLightbox,
   onCloseLightbox,
   onLightboxViewOnMap,
   onLightboxCompare,
+  onLightboxCustomCompare,
 }: AppModalsProps) {
   const SavedCollectionDrawer = savedCollectionDrawerLazy.getComponent();
   const LightboxModal = lightboxLazy.getComponent();
@@ -147,6 +155,8 @@ export default function AppModals({
               onJumpToPlate={onJumpToSavedPlate}
               onJumpToComparison={onJumpToCompare}
               onJumpToSource={onJumpToSavedSource}
+              onPlotPackOnMap={onPlotPackOnMap}
+              onPrintResearchBrief={onPrintResearchBrief}
             />
           </Suspense>
         </TabErrorBoundary>
@@ -174,6 +184,7 @@ export default function AppModals({
               onClose={onCloseLightbox}
               onViewOnMap={onLightboxViewOnMap}
               onCompare={onLightboxCompare}
+              onCustomCompare={onLightboxCustomCompare}
             />
           </Suspense>
         </TabErrorBoundary>
