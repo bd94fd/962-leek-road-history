@@ -105,7 +105,7 @@ describe('Wave 60 — Product Excellence & Web Accessibility', () => {
     expect(document.body.style.overflow).toBe('');
   });
 
-  it('Item 9: splits Explore Passport into labeled Story Filters and Guided Map Tours with persistent map cues', () => {
+  it('Item 9: splits Explore Passport into labeled Story Filters and Guided Map Tours with persistent map cues', async () => {
     const audioMock = createAudioMock();
     // Mark all stops of the first trail spotted to test completed state too
     const firstTourStoryIds = ENRICHED_LOCAL_STORIES.filter(
@@ -131,6 +131,7 @@ describe('Wave 60 — Product Excellence & Web Accessibility', () => {
       </AudioTourContext>
     );
 
+    fireEvent.click(await screen.findByTestId('trails-passport-toggle'));
     expect(screen.getByText('Story Filters')).toBeTruthy();
     expect(screen.getByText('Guided Map Tours')).toBeTruthy();
 
@@ -214,6 +215,7 @@ describe('Wave 60 — Product Excellence & Web Accessibility', () => {
   it('Item 12 & 13: TimelineTab mobile Era Map Drawer traps focus and passes axe-core label-content-name-mismatch', async () => {
     const user = userEvent.setup();
     const { container } = render(<TimelineTab onSelectImage={vi.fn()} onJumpToMap={vi.fn()} />);
+    await user.click(screen.getByTestId('timeline-full-chronology-btn'));
 
     const openMapBtns = screen.getAllByRole('button', { name: /Era Map/i });
     const firstTrigger = openMapBtns[0];

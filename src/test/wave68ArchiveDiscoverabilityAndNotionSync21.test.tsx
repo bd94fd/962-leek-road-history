@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import ChecklistTab from '../components/ChecklistTab';
@@ -236,8 +236,11 @@ describe('Wave 68 — Archive Discoverability & Notion Sync #21', () => {
         focusedItemId="family-stamp-book-heading"
       />
     );
-    const heading = document.getElementById('family-stamp-book-heading');
-    expect(heading).toBeTruthy();
+    const heading = await waitFor(() => {
+      const el = document.getElementById('family-stamp-book-heading');
+      expect(el).toBeTruthy();
+      return el;
+    });
     expect(heading?.getAttribute('tabindex')).toBe('-1');
   });
 

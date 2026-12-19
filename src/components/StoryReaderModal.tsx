@@ -402,8 +402,8 @@ function StoryReaderModalInner({
     });
   }, [isPlaying, currentSegmentIndex]);
 
-  const spotItSegmentIndex = story.paragraphs.length + 1;
-  const didYouKnowSegmentIndex = story.paragraphs.length + 2;
+  const didYouKnowSegmentIndex = 1;
+  const spotItSegmentIndex = 2;
   const isSpotItActive = isPlaying && currentSegmentIndex === spotItSegmentIndex;
   const isDidYouKnowActive = isPlaying && currentSegmentIndex === didYouKnowSegmentIndex;
 
@@ -601,7 +601,7 @@ function StoryReaderModalInner({
                         <button
                           type="button"
                           onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-ink-primary text-white hover:bg-potteries-brick text-xs font-medium transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-ink-primary text-white hover:bg-potteries-brick text-xs font-medium transition-colors cursor-pointer"
                         >
                           <Expand className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Tap to zoom</span>
@@ -632,7 +632,7 @@ function StoryReaderModalInner({
                 <button
                   type="button"
                   onClick={handleJumpToSources}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-surface-muted text-ink-secondary hover:text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-surface-muted text-ink-secondary hover:text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <BookOpen
                     className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
@@ -735,7 +735,7 @@ function StoryReaderModalInner({
                       <button
                         type="button"
                         onClick={() => audioTour.playStory(story, queueIds, currentSegmentIndex)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
                       >
                         Retry
                       </button>
@@ -780,60 +780,32 @@ function StoryReaderModalInner({
               )}
             </section>
 
-            {/* Read-Aloud Story Paragraphs */}
-            <div className="space-y-3 text-[16.5px] sm:text-[17px] leading-[1.72] text-[#2B2723]">
-              {story.paragraphs.map((paragraph, idx) => {
-                const segIdx = idx + 1;
-                const isActiveSegment =
-                  (isPlaying || Boolean(speechError)) && currentSegmentIndex === segIdx;
-                return (
-                  <div
-                    key={paragraph}
-                    ref={(el) => {
-                      segmentRefs.current[segIdx] = el;
-                    }}
-                    aria-current={isActiveSegment ? 'true' : undefined}
-                    data-active-segment={isActiveSegment ? 'true' : undefined}
-                    className={`flex items-start gap-2.5 rounded-r-xl border-l-4 transition-[background-color,border-color] duration-200 ${
-                      isActiveSegment
-                        ? 'border-[#1F5E5B] bg-[#1F5E5B]/8 pl-3.5 pr-2.5 py-2 text-ink-primary'
-                        : 'border-transparent pl-0 py-0.5'
-                    }`}
-                  >
-                    <p className="flex-1 min-w-0 m-0">{paragraph}</p>
-                    {speechAvailable && (
-                      <button
-                        type="button"
-                        onClick={() => audioTour.playStory(story, queueIds, segIdx)}
-                        aria-label={`Read aloud from paragraph ${idx + 1}`}
-                        title={`Listen from paragraph ${idx + 1}`}
-                        className={`shrink-0 mt-0.5 inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors cursor-pointer ${
-                          isActiveSegment
-                            ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
-                            : 'bg-surface-muted text-[#1F5E5B] border-control-border hover:bg-[#1F5E5B] hover:text-white'
-                        }`}
-                      >
-                        <Volume2 className="w-4 h-4" aria-hidden="true" />
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+            {/* Quick Fact · Show a Kid Callout (above paragraph 1 for immediate family sharing) */}
+            <section
+              ref={(el) => {
+                segmentRefs.current[didYouKnowSegmentIndex] = el;
+              }}
+              aria-current={isDidYouKnowActive ? 'true' : undefined}
+              data-active-segment={isDidYouKnowActive ? 'true' : undefined}
+              className={`rounded-2xl bg-[#FDF3E7] border p-4 sm:p-5 space-y-1.5 transition-[border-color,box-shadow] duration-200 ${
+                isDidYouKnowActive
+                  ? 'border-[#E7D09D] border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
+                  : 'border-[#E7D09D]'
+              }`}
+            >
+              <div className="flex items-center gap-2 text-[#7A5714]">
+                <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <h3 className="text-micro-label font-sans">Quick Fact · Show a Kid</h3>
+              </div>
+              <p className="text-copy-secondary text-[#3A2B12]">{story.didYouKnow}</p>
+            </section>
 
-            {/* Inline Finger-Swipe Then & Now Comparison */}
-            {comparisonPairIds.length > 0 && (
-              <InlineThenNowCompare
-                pairId={comparisonPairIds[0]}
-                onOpenFullCompare={onJumpToCompare}
-              />
-            )}
-
-            {/* Interactive "Spot It on Your Walk" Ink-Stamp Card (Forest Moss) */}
+            {/* Interactive "Look for this today" Ink-Stamp Card (above paragraph 1) */}
             <section
               ref={(el) => {
                 segmentRefs.current[spotItSegmentIndex] = el;
               }}
+              aria-current={isSpotItActive ? 'true' : undefined}
               data-active-segment={isSpotItActive ? 'true' : undefined}
               aria-labelledby="spot-it-heading"
               className={`rounded-2xl bg-[#EEF4F0] border-2 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-card transition-[border-color,box-shadow] duration-200 ${
@@ -846,7 +818,7 @@ function StoryReaderModalInner({
                 <div className="flex items-center gap-2 text-[#3E5C45]">
                   <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <h3 id="spot-it-heading" className="text-micro-label font-sans">
-                    What to spot today · Spot it on your walk
+                    Look for this today · Spot it on your walk
                   </h3>
                 </div>
                 <p className="text-copy-secondary text-[#1F3A26]">{story.spotToday}</p>
@@ -876,24 +848,54 @@ function StoryReaderModalInner({
               </button>
             </section>
 
-            {/* Quick Fact · Show a Kid Callout */}
-            <section
-              ref={(el) => {
-                segmentRefs.current[didYouKnowSegmentIndex] = el;
-              }}
-              data-active-segment={isDidYouKnowActive ? 'true' : undefined}
-              className={`rounded-2xl bg-[#FDF3E7] border p-4 sm:p-5 space-y-1.5 transition-[border-color,box-shadow] duration-200 ${
-                isDidYouKnowActive
-                  ? 'border-[#E7D09D] border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
-                  : 'border-[#E7D09D]'
-              }`}
-            >
-              <div className="flex items-center gap-2 text-[#7A5714]">
-                <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <h3 className="text-micro-label font-sans">Quick Fact · Show a Kid</h3>
-              </div>
-              <p className="text-copy-secondary text-[#3A2B12]">{story.didYouKnow}</p>
-            </section>
+            {/* Read-Aloud Story Paragraphs */}
+            <div className="space-y-3 text-[16.5px] sm:text-[17px] leading-[1.72] text-[#2B2723]">
+              {story.paragraphs.map((paragraph, idx) => {
+                const segIdx = idx + 3;
+                const isActiveSegment =
+                  (isPlaying || Boolean(speechError)) && currentSegmentIndex === segIdx;
+                return (
+                  <div
+                    key={paragraph}
+                    ref={(el) => {
+                      segmentRefs.current[segIdx] = el;
+                    }}
+                    aria-current={isActiveSegment ? 'true' : undefined}
+                    data-active-segment={isActiveSegment ? 'true' : undefined}
+                    className={`flex items-start gap-2.5 rounded-r-xl border-l-4 transition-[background-color,border-color] duration-200 ${
+                      isActiveSegment
+                        ? 'border-[#1F5E5B] bg-[#1F5E5B]/8 pl-3.5 pr-2.5 py-2 text-ink-primary'
+                        : 'border-transparent pl-0 py-0.5'
+                    }`}
+                  >
+                    <p className="flex-1 min-w-0 m-0">{paragraph}</p>
+                    {speechAvailable && (
+                      <button
+                        type="button"
+                        onClick={() => audioTour.playStory(story, queueIds, segIdx)}
+                        aria-label={`Read aloud from paragraph ${idx + 1}`}
+                        title={`Listen from paragraph ${idx + 1}`}
+                        className={`shrink-0 mt-0.5 inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border transition-colors cursor-pointer ${
+                          isActiveSegment
+                            ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
+                            : 'bg-surface-muted text-[#1F5E5B] border-control-border hover:bg-[#1F5E5B] hover:text-white'
+                        }`}
+                      >
+                        <Volume2 className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Inline Finger-Swipe Then & Now Comparison */}
+            {comparisonPairIds.length > 0 && (
+              <InlineThenNowCompare
+                pairId={comparisonPairIds[0]}
+                onOpenFullCompare={onJumpToCompare}
+              />
+            )}
 
             {/* Factual Census & Directory Snapshot: Who Lived Nearby */}
             {storyResidents.length > 0 && (
@@ -963,7 +965,7 @@ function StoryReaderModalInner({
                         onClick={() =>
                           setActiveGlossaryTerm((prev) => (prev === entry.term ? null : entry.term))
                         }
-                        className={`px-3 py-1.5 min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                        className={`px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                           isOpen
                             ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
                             : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
@@ -1068,7 +1070,7 @@ function StoryReaderModalInner({
                 }
               }}
             >
-              <summary className="list-none flex items-center justify-between gap-2 text-ink-secondary hover:text-ink-primary font-medium cursor-pointer py-1">
+              <summary className="list-none flex items-center justify-between gap-2 min-h-[44px] text-ink-secondary hover:text-ink-primary font-medium cursor-pointer py-1">
                 <span>Archive sources ({story.sourceIds.length})</span>
                 <ChevronDown
                   className="w-4 h-4 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -245,6 +245,7 @@ describe('Wave 39 — Visual Polish & Sync #11 1845 Tithe-Index Integration', ()
     expect(stripRender.container.querySelectorAll('button[aria-label^="Scroll"]').length).toBe(0);
 
     const timelineRender = render(<TimelineTab onSelectImage={vi.fn()} onJumpToMap={vi.fn()} />);
+    fireEvent.click(within(timelineRender.container).getByTestId('timeline-full-chronology-btn'));
     const spatialHeading = within(timelineRender.container).getByText(/Era Spatial Context/i);
     expect(spatialHeading.parentElement?.className ?? '').toContain('text-xs');
 

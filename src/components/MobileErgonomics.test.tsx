@@ -402,6 +402,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
   it('renders TimelineTab era maps with adaptive framing, circular CSS dots, and mobile numbered badges + legend strip', async () => {
     const user = userEvent.setup();
     render(<TimelineTab onSelectImage={vi.fn()} onJumpToMap={vi.fn()} />);
+    await user.click(screen.getByTestId('timeline-full-chronology-btn'));
 
     const eraPanel = screen.getByRole('complementary', { name: 'Synchronized Era Map Panel' });
     const mapFrame = within(eraPanel).getByTestId('timeline-era-map-frame');
@@ -597,7 +598,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     expect(epcLink.querySelector('.truncate')).toBeNull();
   });
 
-  it('establishes relative containing blocks on Walking Adventures carousel, cards, and footer sr-only controls', () => {
+  it('establishes relative containing blocks on Walking Adventures carousel, cards, and footer sr-only controls', async () => {
     render(
       <ExploreTab
         onSelectTab={vi.fn()}
@@ -608,6 +609,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       />
     );
 
+    fireEvent.click(await screen.findByTestId('trails-passport-toggle'));
     const adventuresHeading = screen.getByRole('heading', { name: /Walking Adventures/i });
     const adventuresSection = adventuresHeading.closest('section') as HTMLElement;
     const carousel = adventuresSection.querySelector('.overflow-x-auto') as HTMLElement;

@@ -42,13 +42,13 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
 
     cleanup();
 
-    // Legacy #tab=timeline deep-link still opens Timeline inside 962 & Archive
+    // Legacy #tab=timeline deep-link still opens Timeline inside 962 & Archive (defaulting to Story Chapters by Era)
     window.history.replaceState(null, '', '/#tab=timeline');
     render(<App />);
     expect(
       await screen.findByRole('heading', {
         level: 2,
-        name: 'Chronological History: Deep Time–2026',
+        name: 'Story Chapters by Era',
       })
     ).toBeTruthy();
     const houseTablist = await screen.findByRole('tablist', { name: '962 & Archive sections' });
@@ -210,5 +210,77 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
         value: originalGeo,
       });
     }
+  });
+
+  it('Polish items 1, 2, 4 & 5: story-first cards with plain-English photo counts, 9-chapter Timeline browser, Quick Fact & Look for this today above paragraph 1, and clean narrative prose', async () => {
+    const user = userEvent.setup();
+
+    // Item 4: Narrative prose & didYouKnow of the 4 cleaned stories are free of raw archival catalogue codes while preserving sourceIds
+    const cleanedIds = [
+      'coal-miners-under-bucknall',
+      'village-school-and-st-marys',
+      'bucknall-hospital-and-ash-hall',
+      'statutory-heritage-caldon-and-abbey',
+    ];
+    const rawCodePattern =
+      /\b(BT\s*31\/|SJ94NE\/|v0047600|1195823|1204508|1038007|1005926|MH\s*12\/)\b/i;
+    for (const id of cleanedIds) {
+      const story = ENRICHED_LOCAL_STORIES.find((s) => s.id === id);
+      expect(story).toBeDefined();
+      expect(story?.sourceIds.length).toBeGreaterThan(0);
+      expect(rawCodePattern.test(story?.didYouKnow ?? '')).toBe(false);
+      for (const p of story?.paragraphs ?? []) {
+        expect(rawCodePattern.test(p)).toBe(false);
+      }
+    }
+
+    // Item 4: Quick Fact & Look for this today appear in DOM before paragraph 1 in StoryReaderModal
+    const firstStory = ENRICHED_LOCAL_STORIES[0];
+    const { unmount: unmountModal } = render(
+      <StoryReaderModal
+        story={firstStory}
+        stories={ENRICHED_LOCAL_STORIES}
+        onClose={vi.fn()}
+        onShowOnMap={vi.fn()}
+        onSelectImage={vi.fn()}
+      />
+    );
+    const dialog = screen.getByRole('dialog');
+    const quickFactEl = within(dialog).getByText(/Quick Fact · Show a Kid/i);
+    const spotTodayEl = within(dialog).getByText(/Look for this today/i);
+    const firstParaEl = within(dialog).getByText(firstStory.paragraphs[0]);
+    expect(
+      quickFactEl.compareDocumentPosition(firstParaEl) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      spotTodayEl.compareDocumentPosition(firstParaEl) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    unmountModal();
+
+    // Item 1: Explore landing puts Stories Around Every Corner first, uses plain-English "photos" (not "plates"), and collapses Trails & Passport
+    render(<App />);
+    const storiesHeading = await screen.findByRole('heading', {
+      level: 2,
+      name: /Stories Around Every Corner/i,
+    });
+    const trailsToggle = await screen.findByTestId('trails-passport-toggle');
+    expect(trailsToggle.getAttribute('aria-expanded')).toBe('false');
+    expect(
+      storiesHeading.compareDocumentPosition(trailsToggle) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(screen.queryByText(/\b\d+\s+plates?\b/i)).toBeNull();
+    expect(screen.getAllByText(/\b\d+\s+photos?\b/i).length).toBeGreaterThan(0);
+
+    // Item 2: Timeline defaults to 9-chapter Story Chapters by Era browser; tapping Victorian opens era + matching stories
+    await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
+    const houseTablist = await screen.findByRole('tablist', { name: '962 & Archive sections' });
+    await user.click(within(houseTablist).getByRole('tab', { name: 'Timeline' }));
+    const chaptersGrid = await screen.findByTestId('timeline-story-chapters');
+    expect(within(chaptersGrid).getAllByRole('article')).toHaveLength(9);
+
+    await user.click(within(chaptersGrid).getByRole('button', { name: /Victorian/i }));
+    expect(await screen.findByTestId('timeline-chapter-stories')).toBeTruthy();
+    await user.click(screen.getByTestId('timeline-back-to-chapters-btn'));
+    expect(await screen.findByTestId('timeline-story-chapters')).toBeTruthy();
   });
 });

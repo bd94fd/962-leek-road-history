@@ -155,7 +155,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
       expect(
         await screen.findByRole('heading', {
           level: 2,
-          name: 'Chronological History: Deep Time–2026',
+          name: 'Story Chapters by Era',
         })
       ).toBeTruthy();
       expect(screen.getByTestId('audio-tour-mini-player')).toBeTruthy();
@@ -381,7 +381,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
       expect(
         await screen.findByRole('heading', {
           level: 2,
-          name: 'Chronological History: Deep Time–2026',
+          name: 'Story Chapters by Era',
         })
       ).toBeTruthy();
 

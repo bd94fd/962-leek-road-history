@@ -217,6 +217,7 @@ describe('Wave 27 performance improvements', () => {
     const walkSpy = vi.spyOn(walkingDistance, 'getWalkingDistanceFromHome');
 
     render(<TimelineTab onSelectImage={vi.fn()} />);
+    fireEvent.click(screen.getByTestId('timeline-full-chronology-btn'));
 
     // Reset counts after initial mount (module-level precomputation already ran at import time)
     evidenceSpy.mockClear();

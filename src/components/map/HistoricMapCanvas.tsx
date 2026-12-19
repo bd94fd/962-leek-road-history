@@ -77,7 +77,7 @@ export function HistoricMapCanvas({
   return (
     <section
       aria-label="Interactive corridor map"
-      className="lg:col-span-8 bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(480px,calc(100dvh-18rem),646px)]"
+      className="lg:col-span-8 -mx-3.5 sm:mx-0 bg-white sm:rounded-2xl border-y sm:border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(480px,calc(100dvh-18rem),646px)]"
     >
       {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
       <a
@@ -97,19 +97,13 @@ export function HistoricMapCanvas({
       <div
         ref={mapWrapperRef}
         data-comparison-mode={comparisonMode}
-        className={`relative isolate z-0 w-full h-[clamp(360px,56svh,490px)] sm:h-[500px] lg:h-auto lg:flex-1 lg:min-h-0 ${
+        className={`relative isolate z-0 w-full h-[76svh] min-h-[640px] sm:h-[520px] sm:min-h-0 lg:h-auto lg:flex-1 lg:min-h-0 ${
           isSideBySide
             ? 'grid grid-cols-1 grid-rows-2 sm:grid-cols-2 sm:grid-rows-1 gap-1 bg-border-hairline'
             : 'bg-surface-muted'
         }`}
       >
-        <div
-          className={
-            isSideBySide
-              ? 'relative w-full h-full min-h-0'
-              : 'relative w-full h-[clamp(360px,56svh,490px)] sm:h-[520px] md:h-[560px] min-h-0'
-          }
-        >
+        <div className="relative w-full h-full min-h-0">
           {/* biome-ignore lint/a11y/useSemanticElements: Leaflet map container div exposes ARIA region landmark */}
           <div
             ref={mapContainerRef}

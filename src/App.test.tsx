@@ -85,12 +85,10 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(epcCitationLink.getAttribute('rel')).toContain('noopener');
     expect(epcCitationLink.textContent).toContain('(opens in new tab)');
 
-    expect(
-      screen.getByRole('heading', {
-        level: 2,
-        name: 'What the Archive Found: Early Assumptions vs Verified Records',
-      })
-    ).toBeTruthy();
+    const auditDisclosure = screen.getByTestId('overview-how-we-verified') as HTMLDetailsElement;
+    expect(auditDisclosure.open).toBe(false);
+    expect(screen.getByText(/How we verified this/i)).toBeTruthy();
+    fireEvent.click(auditDisclosure.querySelector('summary') as HTMLElement);
     for (const row of AUDIT_CORRECTIONS) {
       expect(screen.getByText(row.premise)).toBeTruthy();
     }
@@ -235,7 +233,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       },
       {
         tabName: 'Timeline',
-        heading: 'Chronological History: Deep Time–2026',
+        heading: 'Story Chapters by Era',
         content: /Deep Time/i,
       },
       {
@@ -720,14 +718,15 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     const user = userEvent.setup();
     render(<App />);
 
-    // Default landing view is Explore with editorial local-history hero & Walking Adventures
+    // Default landing view is Explore with editorial local-history hero & Stories Around Every Corner
     expect(
       screen.getByRole('heading', { level: 2, name: /Walks Through Time in Bucknall & Hanley/i })
     ).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 2, name: /Walking Adventures/i })).toBeTruthy();
     expect(
       screen.getByRole('heading', { level: 2, name: /Stories Around Every Corner/i })
     ).toBeTruthy();
+    await user.click(screen.getByTestId('trails-passport-toggle'));
+    expect(screen.getByRole('heading', { level: 2, name: /Walking Adventures/i })).toBeTruthy();
 
     // Mobile bottom nav bar renders all 3 primary destinations
     const mobileNav = screen.getByRole('navigation', { name: 'Mobile navigation' });
@@ -748,7 +747,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     await user.click(readStoryButtons[0]);
 
     const dialog = await screen.findByRole('dialog');
-    expect(within(dialog).getByText(/What to spot today/i)).toBeTruthy();
+    expect(within(dialog).getByText(/Look for this today/i)).toBeTruthy();
     expect(within(dialog).getByText(/Quick Fact · Show a Kid/i)).toBeTruthy();
     expect(within(dialog).getByText(/Archive sources/i)).toBeTruthy();
 
@@ -776,9 +775,10 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(
       await screen.findByRole('heading', {
         level: 2,
-        name: 'Chronological History: Deep Time–2026',
+        name: 'Story Chapters by Era',
       })
     ).toBeTruthy();
+    await user.click(screen.getByTestId('timeline-full-chronology-btn'));
     expect(screen.getAllByRole('button', { name: /Show on Map/i }).length).toBeGreaterThan(0);
   });
 

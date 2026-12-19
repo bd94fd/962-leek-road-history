@@ -220,6 +220,10 @@ describe('Wave 9 bundle isolation, prerender checks, and media performance', () 
     const { container: timelineContainer } = render(
       <TimelineTab onSelectImage={vi.fn()} onJumpToMap={vi.fn()} />
     );
+    const fullChronologyBtn = timelineContainer.querySelector(
+      '[data-testid="timeline-full-chronology-btn"]'
+    ) as HTMLElement | null;
+    if (fullChronologyBtn) fireEvent.click(fullChronologyBtn);
     const leadSources = timelineContainer.querySelectorAll(
       'source[sizes="(min-width: 768px) 176px, 92vw"]'
     );

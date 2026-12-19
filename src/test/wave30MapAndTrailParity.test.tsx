@@ -374,6 +374,7 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
     );
 
     // Every trail card exposes GPX, GeoJSON, and Google Maps walking directions inside its More menu
+    await user.click(await screen.findByTestId('trails-passport-toggle'));
     const trailMoreButtons = await screen.findAllByRole('button', { name: /^More/i });
     expect(trailMoreButtons.length).toBeGreaterThanOrEqual(3);
     for (const moreBtn of trailMoreButtons.slice(0, 3)) {

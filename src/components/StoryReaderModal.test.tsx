@@ -104,12 +104,12 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     expect(spokenUtterances[0].voice?.lang).toBe('en-GB');
     expect(spokenUtterances[0].rate).toBe(1);
 
-    // Advance first segment via onend
+    // Advance first segment via onend -> Quick Fact · Show a Kid (above paragraph 1)
     act(() => {
       spokenUtterances[0].onend?.(new Event('end'));
     });
     expect(speakMock).toHaveBeenCalledTimes(2);
-    expect(spokenUtterances[1].text).toBe(trailStories[0].paragraphs[0]);
+    expect(spokenUtterances[1].text).toBe(`Quick fact: ${trailStories[0].didYouKnow}`);
 
     // Pause and resume (uses resilient cancel + restart at current segment index)
     cancelMock.mockClear();
@@ -119,7 +119,17 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
 
     await user.click(screen.getByRole('button', { name: 'Play read-aloud' }));
     expect(speakMock).toHaveBeenCalledTimes(3);
-    expect(spokenUtterances[2].text).toBe(trailStories[0].paragraphs[0]);
+    expect(spokenUtterances[2].text).toBe(`Quick fact: ${trailStories[0].didYouKnow}`);
+
+    // Advance through Look for this today -> paragraph 1
+    act(() => {
+      spokenUtterances[2].onend?.(new Event('end'));
+    });
+    expect(spokenUtterances[3].text).toBe(`Look for this today: ${trailStories[0].spotToday}`);
+    act(() => {
+      spokenUtterances[3].onend?.(new Event('end'));
+    });
+    expect(spokenUtterances[4].text).toBe(trailStories[0].paragraphs[0]);
 
     // Toggle speed to Slow 0.85x (restarts current segment at 0.85x)
     const speedBtn = screen.getByRole('button', { name: /Read-aloud speed/i });
