@@ -2779,6 +2779,91 @@
       "q": "archive-slot:rec-lillydale-colliery-disasters-1881-1883"
     }
   ],
+  "cced_loc_12008_bucknall_chapelry_school_1639": [
+    {
+      "id": "timeline-1584-bucknall-clergy-succession-pcc-wills",
+      "label": "1584–1818 · Bucknall Chapelry-to-Rectory Clergy Succession, Schools & Hanley PCC Wills",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1584-bucknall-clergy-succession-pcc-wills"
+    },
+    {
+      "id": "archive-slot-w69_track_c_cced_clergy_parish_boundaries_1540_1865",
+      "label": "ACADEMIC · CCEd Location IDs 3031, 2874, 2937, 12008, 3114 (Diocese of Coventry & Lichfield, 1540–1835); London Gazette 20435 p. 206 & 23014 p. 4464 (1845, 1865)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-cced_loc_12008_bucknall_chapelry_school_1639",
+      "q": "archive-slot:w69_track_c_cced_clergy_parish_boundaries_1540_1865"
+    }
+  ],
+  "cced_loc_2874_bucknall_parish_1716_1835": [
+    {
+      "id": "timeline-1584-bucknall-clergy-succession-pcc-wills",
+      "label": "1584–1818 · Bucknall Chapelry-to-Rectory Clergy Succession, Schools & Hanley PCC Wills",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1584-bucknall-clergy-succession-pcc-wills"
+    },
+    {
+      "id": "archive-slot-w69_track_c_cced_clergy_parish_boundaries_1540_1865",
+      "label": "ACADEMIC · CCEd Location IDs 3031, 2874, 2937, 12008, 3114 (Diocese of Coventry & Lichfield, 1540–1835); London Gazette 20435 p. 206 & 23014 p. 4464 (1845, 1865)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-cced_loc_2874_bucknall_parish_1716_1835",
+      "q": "archive-slot:w69_track_c_cced_clergy_parish_boundaries_1540_1865"
+    }
+  ],
+  "cced_loc_2937_hanley_st_john_1740_1835": [
+    {
+      "id": "timeline-1584-bucknall-clergy-succession-pcc-wills",
+      "label": "1584–1818 · Bucknall Chapelry-to-Rectory Clergy Succession, Schools & Hanley PCC Wills",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1584-bucknall-clergy-succession-pcc-wills"
+    },
+    {
+      "id": "archive-slot-w69_track_c_cced_clergy_parish_boundaries_1540_1865",
+      "label": "ACADEMIC · CCEd Location IDs 3031, 2874, 2937, 12008, 3114 (Diocese of Coventry & Lichfield, 1540–1835); London Gazette 20435 p. 206 & 23014 p. 4464 (1845, 1865)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-cced_loc_2937_hanley_st_john_1740_1835",
+      "q": "archive-slot:w69_track_c_cced_clergy_parish_boundaries_1540_1865"
+    }
+  ],
+  "cced_loc_3031_bucknall_chapel_1540_1716": [
+    {
+      "id": "timeline-1584-bucknall-clergy-succession-pcc-wills",
+      "label": "1584–1818 · Bucknall Chapelry-to-Rectory Clergy Succession, Schools & Hanley PCC Wills",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1584-bucknall-clergy-succession-pcc-wills"
+    },
+    {
+      "id": "archive-slot-w69_track_c_cced_clergy_parish_boundaries_1540_1865",
+      "label": "ACADEMIC · CCEd Location IDs 3031, 2874, 2937, 12008, 3114 (Diocese of Coventry & Lichfield, 1540–1835); London Gazette 20435 p. 206 & 23014 p. 4464 (1845, 1865)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-cced_loc_3031_bucknall_chapel_1540_1716",
+      "q": "archive-slot:w69_track_c_cced_clergy_parish_boundaries_1540_1865"
+    }
+  ],
+  "cced_loc_3114_bucknall_school_1767": [
+    {
+      "id": "timeline-1584-bucknall-clergy-succession-pcc-wills",
+      "label": "1584–1818 · Bucknall Chapelry-to-Rectory Clergy Succession, Schools & Hanley PCC Wills",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1584-bucknall-clergy-succession-pcc-wills"
+    },
+    {
+      "id": "archive-slot-w69_track_c_cced_clergy_parish_boundaries_1540_1865",
+      "label": "ACADEMIC · CCEd Location IDs 3031, 2874, 2937, 12008, 3114 (Diocese of Coventry & Lichfield, 1540–1835); London Gazette 20435 p. 206 & 23014 p. 4464 (1845, 1865)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-cced_loc_3114_bucknall_school_1767",
+      "q": "archive-slot:w69_track_c_cced_clergy_parish_boundaries_1540_1865"
+    }
+  ],
   "charles_close_os_old_series_72": [
     {
       "id": "timeline-1630-keele-sneyd-deeds-sync16",
@@ -10078,6 +10163,40 @@
       "q": "archive-slot:w63_bucknall_inns_trades_gazette_sro"
     }
   ],
+  "gazette_1839_19792_p2316_corridor_railway_notice": [
+    {
+      "id": "timeline-1919-hanley-milton-omnibus-route-3",
+      "label": "1919 · Stoke-on-Trent Corporation Omnibus Route No. 3 via Leek Road Junction",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1919-hanley-milton-omnibus-route-3"
+    },
+    {
+      "id": "archive-slot-w69_track_d_gazette_corridor_transport_parish_1839_1937",
+      "label": "GAZETTE · London Gazette Issues 19792, 22787, 22790, 26684, 31656, 32360, 34448 (1839–1937)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1839_19792_p2316_corridor_railway_notice",
+      "q": "archive-slot:w69_track_d_gazette_corridor_transport_parish_1839_1937"
+    }
+  ],
+  "gazette_1842_20129_p2211_royal_proclamation": [
+    {
+      "id": "timeline-1842-aug-hanley-crown-bank-riots",
+      "label": "13–15 Aug 1842 · Royal Proclamation & Hanley Crown Bank Chartist Riots",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-aug-hanley-crown-bank-riots"
+    },
+    {
+      "id": "archive-slot-w69_track_a_gazette_hansard_1842_1843",
+      "label": "HANSARD · London Gazette Issue 20129 p. 2211 (13 Aug 1842); HC Deb Vols. 64–68 (Jul 1842–May 1843)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1842_20129_p2211_royal_proclamation",
+      "q": "archive-slot:w69_track_a_gazette_hansard_1842_1843"
+    }
+  ],
   "gazette_1843_20275_p3510_joseph_beech": [
     {
       "id": "archive-slot-w63_bucknall_inns_trades_gazette_sro",
@@ -10086,6 +10205,23 @@
       "tab": "sources",
       "item": "source-gazette_1843_20275_p3510_joseph_beech",
       "q": "archive-slot:w63_bucknall_inns_trades_gazette_sro"
+    }
+  ],
+  "gazette_1845_20435_p206_cobridge_bucknall_boundary": [
+    {
+      "id": "timeline-1584-bucknall-clergy-succession-pcc-wills",
+      "label": "1584–1818 · Bucknall Chapelry-to-Rectory Clergy Succession, Schools & Hanley PCC Wills",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1584-bucknall-clergy-succession-pcc-wills"
+    },
+    {
+      "id": "archive-slot-w69_track_c_cced_clergy_parish_boundaries_1540_1865",
+      "label": "ACADEMIC · CCEd Location IDs 3031, 2874, 2937, 12008, 3114 (Diocese of Coventry & Lichfield, 1540–1835); London Gazette 20435 p. 206 & 23014 p. 4464 (1845, 1865)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1845_20435_p206_cobridge_bucknall_boundary",
+      "q": "archive-slot:w69_track_c_cced_clergy_parish_boundaries_1540_1865"
     }
   ],
   "gazette_1847_20804_p4588_james_holdcroft": [
@@ -10106,6 +10242,57 @@
       "tab": "sources",
       "item": "source-gazette_1863_22776_p4788_charles_billington",
       "q": "archive-slot:w63_bucknall_inns_trades_gazette_sro"
+    }
+  ],
+  "gazette_1863_22787_p5315_pirehill_highway_district": [
+    {
+      "id": "timeline-1919-hanley-milton-omnibus-route-3",
+      "label": "1919 · Stoke-on-Trent Corporation Omnibus Route No. 3 via Leek Road Junction",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1919-hanley-milton-omnibus-route-3"
+    },
+    {
+      "id": "archive-slot-w69_track_d_gazette_corridor_transport_parish_1839_1937",
+      "label": "GAZETTE · London Gazette Issues 19792, 22787, 22790, 26684, 31656, 32360, 34448 (1839–1937)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1863_22787_p5315_pirehill_highway_district",
+      "q": "archive-slot:w69_track_d_gazette_corridor_transport_parish_1839_1937"
+    }
+  ],
+  "gazette_1863_22790_p5614_abbey_hulton_canal_rail": [
+    {
+      "id": "timeline-1919-hanley-milton-omnibus-route-3",
+      "label": "1919 · Stoke-on-Trent Corporation Omnibus Route No. 3 via Leek Road Junction",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1919-hanley-milton-omnibus-route-3"
+    },
+    {
+      "id": "archive-slot-w69_track_d_gazette_corridor_transport_parish_1839_1937",
+      "label": "GAZETTE · London Gazette Issues 19792, 22787, 22790, 26684, 31656, 32360, 34448 (1839–1937)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1863_22790_p5614_abbey_hulton_canal_rail",
+      "q": "archive-slot:w69_track_d_gazette_corridor_transport_parish_1839_1937"
+    }
+  ],
+  "gazette_1865_23014_p4464_cobridge_bucknall_boundary": [
+    {
+      "id": "timeline-1584-bucknall-clergy-succession-pcc-wills",
+      "label": "1584–1818 · Bucknall Chapelry-to-Rectory Clergy Succession, Schools & Hanley PCC Wills",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1584-bucknall-clergy-succession-pcc-wills"
+    },
+    {
+      "id": "archive-slot-w69_track_c_cced_clergy_parish_boundaries_1540_1865",
+      "label": "ACADEMIC · CCEd Location IDs 3031, 2874, 2937, 12008, 3114 (Diocese of Coventry & Lichfield, 1540–1835); London Gazette 20435 p. 206 & 23014 p. 4464 (1845, 1865)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1865_23014_p4464_cobridge_bucknall_boundary",
+      "q": "archive-slot:w69_track_c_cced_clergy_parish_boundaries_1540_1865"
     }
   ],
   "gazette_1870_23599_p1827_bucknall_foundry": [
@@ -10158,6 +10345,91 @@
       "q": "archive-slot:w63_bucknall_inns_trades_gazette_sro"
     }
   ],
+  "gazette_1894_26583_p7649_stoke_union_order": [
+    {
+      "id": "timeline-1834-stoke-poor-law-union-sanitary-orders",
+      "label": "1834–1894 · Stoke-upon-Trent Poor Law Union, Sanitary Papers & 1909–1912 Workhouse Orders",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1834-stoke-poor-law-union-sanitary-orders"
+    },
+    {
+      "id": "archive-slot-w69_track_c_poor_law_board_of_health_1834_1912",
+      "label": "TNA · TNA MH 12 (Stoke-on-Trent 425: 11458–11459, 11503–11504), MH 32/22, MH 13/84/64 & 136; London Gazette 26583, 28252, 28671 (1834–1912)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1894_26583_p7649_stoke_union_order",
+      "q": "archive-slot:w69_track_c_poor_law_board_of_health_1834_1912"
+    }
+  ],
+  "gazette_1895_26684_p6922_botteslow_tramways": [
+    {
+      "id": "timeline-1919-hanley-milton-omnibus-route-3",
+      "label": "1919 · Stoke-on-Trent Corporation Omnibus Route No. 3 via Leek Road Junction",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1919-hanley-milton-omnibus-route-3"
+    },
+    {
+      "id": "archive-slot-w69_track_d_gazette_corridor_transport_parish_1839_1937",
+      "label": "GAZETTE · London Gazette Issues 19792, 22787, 22790, 26684, 31656, 32360, 34448 (1839–1937)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1895_26684_p6922_botteslow_tramways",
+      "q": "archive-slot:w69_track_d_gazette_corridor_transport_parish_1839_1937"
+    }
+  ],
+  "gazette_1909_28252_p3767_workhouse_stocktaker": [
+    {
+      "id": "timeline-1834-stoke-poor-law-union-sanitary-orders",
+      "label": "1834–1894 · Stoke-upon-Trent Poor Law Union, Sanitary Papers & 1909–1912 Workhouse Orders",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1834-stoke-poor-law-union-sanitary-orders"
+    },
+    {
+      "id": "archive-slot-w69_track_c_poor_law_board_of_health_1834_1912",
+      "label": "TNA · TNA MH 12 (Stoke-on-Trent 425: 11458–11459, 11503–11504), MH 32/22, MH 13/84/64 & 136; London Gazette 26583, 28252, 28671 (1834–1912)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1909_28252_p3767_workhouse_stocktaker",
+      "q": "archive-slot:w69_track_c_poor_law_board_of_health_1834_1912"
+    }
+  ],
+  "gazette_1912_28671_p9486_workhouse_nurses": [
+    {
+      "id": "timeline-1834-stoke-poor-law-union-sanitary-orders",
+      "label": "1834–1894 · Stoke-upon-Trent Poor Law Union, Sanitary Papers & 1909–1912 Workhouse Orders",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1834-stoke-poor-law-union-sanitary-orders"
+    },
+    {
+      "id": "archive-slot-w69_track_c_poor_law_board_of_health_1834_1912",
+      "label": "TNA · TNA MH 12 (Stoke-on-Trent 425: 11458–11459, 11503–11504), MH 32/22, MH 13/84/64 & 136; London Gazette 26583, 28252, 28671 (1834–1912)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1912_28671_p9486_workhouse_nurses",
+      "q": "archive-slot:w69_track_c_poor_law_board_of_health_1834_1912"
+    }
+  ],
+  "gazette_1919_31656_p14444_omnibus_route_3": [
+    {
+      "id": "timeline-1919-hanley-milton-omnibus-route-3",
+      "label": "1919 · Stoke-on-Trent Corporation Omnibus Route No. 3 via Leek Road Junction",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1919-hanley-milton-omnibus-route-3"
+    },
+    {
+      "id": "archive-slot-w69_track_d_gazette_corridor_transport_parish_1839_1937",
+      "label": "GAZETTE · London Gazette Issues 19792, 22787, 22790, 26684, 31656, 32360, 34448 (1839–1937)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1919_31656_p14444_omnibus_route_3",
+      "q": "archive-slot:w69_track_d_gazette_corridor_transport_parish_1839_1937"
+    }
+  ],
   "gazette_1921_32280_p2657_milton_patronage": [
     {
       "id": "archive-slot-w63_milton_st_philip_james_primary",
@@ -10166,6 +10438,108 @@
       "tab": "sources",
       "item": "source-gazette_1921_32280_p2657_milton_patronage",
       "q": "archive-slot:w63_milton_st_philip_james_primary"
+    }
+  ],
+  "gazette_1921_32360_p4818_st_jude_hanley_boundary": [
+    {
+      "id": "timeline-1919-hanley-milton-omnibus-route-3",
+      "label": "1919 · Stoke-on-Trent Corporation Omnibus Route No. 3 via Leek Road Junction",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1919-hanley-milton-omnibus-route-3"
+    },
+    {
+      "id": "archive-slot-w69_track_d_gazette_corridor_transport_parish_1839_1937",
+      "label": "GAZETTE · London Gazette Issues 19792, 22787, 22790, 26684, 31656, 32360, 34448 (1839–1937)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1921_32360_p4818_st_jude_hanley_boundary",
+      "q": "archive-slot:w69_track_d_gazette_corridor_transport_parish_1839_1937"
+    }
+  ],
+  "gazette_1932_33829_p3414_pottery_silicosis_regs": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950",
+      "label": "UKLA · 27 & 28 Vict. c. 48 (1864); S.I. 1950/65; London Gazette 33829, 38097, 38518, 38822 (1932–1950); HC Deb 1913, 1948, 1949, 1950",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1932_33829_p3414_pottery_silicosis_regs",
+      "q": "archive-slot:w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950"
+    }
+  ],
+  "gazette_1937_34448_p6743_abbey_hulton_curacy": [
+    {
+      "id": "timeline-1919-hanley-milton-omnibus-route-3",
+      "label": "1919 · Stoke-on-Trent Corporation Omnibus Route No. 3 via Leek Road Junction",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1919-hanley-milton-omnibus-route-3"
+    },
+    {
+      "id": "archive-slot-w69_track_d_gazette_corridor_transport_parish_1839_1937",
+      "label": "GAZETTE · London Gazette Issues 19792, 22787, 22790, 26684, 31656, 32360, 34448 (1839–1937)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1937_34448_p6743_abbey_hulton_curacy",
+      "q": "archive-slot:w69_track_d_gazette_corridor_transport_parish_1839_1937"
+    }
+  ],
+  "gazette_1947_38097_p4807_pottery_health_regs": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950",
+      "label": "UKLA · 27 & 28 Vict. c. 48 (1864); S.I. 1950/65; London Gazette 33829, 38097, 38518, 38822 (1932–1950); HC Deb 1913, 1948, 1949, 1950",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1947_38097_p4807_pottery_health_regs",
+      "q": "archive-slot:w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950"
+    }
+  ],
+  "gazette_1949_38518_p388_draft_pottery_welfare_regs": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950",
+      "label": "UKLA · 27 & 28 Vict. c. 48 (1864); S.I. 1950/65; London Gazette 33829, 38097, 38518, 38822 (1932–1950); HC Deb 1913, 1948, 1949, 1950",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1949_38518_p388_draft_pottery_welfare_regs",
+      "q": "archive-slot:w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950"
+    }
+  ],
+  "gazette_1950_38822_p417_pottery_welfare_regs": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950",
+      "label": "UKLA · 27 & 28 Vict. c. 48 (1864); S.I. 1950/65; London Gazette 33829, 38097, 38518, 38822 (1932–1950); HC Deb 1913, 1948, 1949, 1950",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-gazette_1950_38822_p417_pottery_welfare_regs",
+      "q": "archive-slot:w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950"
     }
   ],
   "gazette_1964_43535_p67_johnson_bros": [
@@ -10260,6 +10634,108 @@
       "tab": "sources",
       "item": "source-hansard_1839_04_25_fourdriniers_claim",
       "q": "archive-slot:rec-ivy-house-paper-mill-1827-2012"
+    }
+  ],
+  "hansard_1842_07_01_vol64_c876_potteries_distress": [
+    {
+      "id": "timeline-1842-july-hanley-colliery-stoppages",
+      "label": "Jul 1842 · July 1842 Potteries Colliery Stoppages Within Ten Miles of Hanley",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-july-hanley-colliery-stoppages"
+    },
+    {
+      "id": "archive-slot-w69_track_a_gazette_hansard_1842_1843",
+      "label": "HANSARD · London Gazette Issue 20129 p. 2211 (13 Aug 1842); HC Deb Vols. 64–68 (Jul 1842–May 1843)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_1842_07_01_vol64_c876_potteries_distress",
+      "q": "archive-slot:w69_track_a_gazette_hansard_1842_1843"
+    }
+  ],
+  "hansard_1842_07_21_vol65_c433_hanley_collieries": [
+    {
+      "id": "timeline-1842-july-hanley-colliery-stoppages",
+      "label": "Jul 1842 · July 1842 Potteries Colliery Stoppages Within Ten Miles of Hanley",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-july-hanley-colliery-stoppages"
+    },
+    {
+      "id": "archive-slot-w69_track_a_gazette_hansard_1842_1843",
+      "label": "HANSARD · London Gazette Issue 20129 p. 2211 (13 Aug 1842); HC Deb Vols. 64–68 (Jul 1842–May 1843)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_1842_07_21_vol65_c433_hanley_collieries",
+      "q": "archive-slot:w69_track_a_gazette_hansard_1842_1843"
+    }
+  ],
+  "hansard_1843_02_21_vol66_c1040_tindal_stafford": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_gazette_hansard_1842_1843",
+      "label": "HANSARD · London Gazette Issue 20129 p. 2211 (13 Aug 1842); HC Deb Vols. 64–68 (Jul 1842–May 1843)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_1843_02_21_vol66_c1040_tindal_stafford",
+      "q": "archive-slot:w69_track_a_gazette_hansard_1842_1843"
+    }
+  ],
+  "hansard_1843_02_28_vol67_c73_ashley_potteries": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_gazette_hansard_1842_1843",
+      "label": "HANSARD · London Gazette Issue 20129 p. 2211 (13 Aug 1842); HC Deb Vols. 64–68 (Jul 1842–May 1843)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_1843_02_28_vol67_c73_ashley_potteries",
+      "q": "archive-slot:w69_track_a_gazette_hansard_1842_1843"
+    }
+  ],
+  "hansard_1843_03_28_vol68_c80_stafford_trial": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_gazette_hansard_1842_1843",
+      "label": "HANSARD · London Gazette Issue 20129 p. 2211 (13 Aug 1842); HC Deb Vols. 64–68 (Jul 1842–May 1843)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_1843_03_28_vol68_c80_stafford_trial",
+      "q": "archive-slot:w69_track_a_gazette_hansard_1842_1843"
+    }
+  ],
+  "hansard_1843_05_01_vol68_c1132_special_commission_costs": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_gazette_hansard_1842_1843",
+      "label": "HANSARD · London Gazette Issue 20129 p. 2211 (13 Aug 1842); HC Deb Vols. 64–68 (Jul 1842–May 1843)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_1843_05_01_vol68_c1132_special_commission_costs",
+      "q": "archive-slot:w69_track_a_gazette_hansard_1842_1843"
     }
   ],
   "hansard_1855_06_27_formation_of_parishes": [
@@ -10380,6 +10856,23 @@
       "tab": "sources",
       "item": "source-hansard_1907_03_27_coal_mines_eight_hours_bucknall",
       "q": "archive-slot:rec-hansard-corridor-debates-1855-2020"
+    }
+  ],
+  "hansard_1913_05_01_vol52_potteries_lead_poisoning": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950",
+      "label": "UKLA · 27 & 28 Vict. c. 48 (1864); S.I. 1950/65; London Gazette 33829, 38097, 38518, 38822 (1932–1950); HC Deb 1913, 1948, 1949, 1950",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_1913_05_01_vol52_potteries_lead_poisoning",
+      "q": "archive-slot:w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950"
     }
   ],
   "hansard_1923_07_31_stoke_corporation_clause_107": [
@@ -10665,6 +11158,23 @@
       "q": "archive-slot:cat-berry-hill-colliery-brickworks-1803-1977"
     }
   ],
+  "hansard_1948_05_11_vol450_stoke_silicosis": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950",
+      "label": "UKLA · 27 & 28 Vict. c. 48 (1864); S.I. 1950/65; London Gazette 33829, 38097, 38518, 38822 (1932–1950); HC Deb 1913, 1948, 1949, 1950",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_1948_05_11_vol450_stoke_silicosis",
+      "q": "archive-slot:w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950"
+    }
+  ],
   "hansard_1948_05_12_river_board_trent": [
     {
       "id": "timeline-1947-timmis-clean-air-leadership-1961-exit",
@@ -10704,6 +11214,57 @@
       "tab": "sources",
       "item": "source-hansard_1948_11_15_shelton_steel",
       "q": "archive-slot:rec-hanley-deep-pit-and-shelton-colliery"
+    }
+  ],
+  "hansard_1949_02_01_vol460_north_staffs_pneumoconiosis": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950",
+      "label": "UKLA · 27 & 28 Vict. c. 48 (1864); S.I. 1950/65; London Gazette 33829, 38097, 38518, 38822 (1932–1950); HC Deb 1913, 1948, 1949, 1950",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_1949_02_01_vol460_north_staffs_pneumoconiosis",
+      "q": "archive-slot:w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950"
+    }
+  ],
+  "hansard_1949_03_22_vol463_remploy_leek_road": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_hansard_leek_road_remploy_clean_air_1949_2020",
+      "label": "HANSARD · HC Deb 22 Mar 1949 vol. 463; 22 Jul 1959 vol. 609; 20 Oct 2020 vol. 682",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_1949_03_22_vol463_remploy_leek_road",
+      "q": "archive-slot:w69_track_d_hansard_leek_road_remploy_clean_air_1949_2020"
+    }
+  ],
+  "hansard_1950_07_13_vol477_north_staffs_disabled_men": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950",
+      "label": "UKLA · 27 & 28 Vict. c. 48 (1864); S.I. 1950/65; London Gazette 33829, 38097, 38518, 38822 (1932–1950); HC Deb 1913, 1948, 1949, 1950",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_1950_07_13_vol477_north_staffs_disabled_men",
+      "q": "archive-slot:w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950"
     }
   ],
   "hansard_1956_bucknall_hospital": [
@@ -10886,6 +11447,23 @@
       "q": "archive-slot:rec-wave50-b5-staffs-potteries-waterworks"
     }
   ],
+  "hansard_1959_07_22_vol609_stoke_milton_road": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_hansard_leek_road_remploy_clean_air_1949_2020",
+      "label": "HANSARD · HC Deb 22 Mar 1949 vol. 463; 22 Jul 1959 vol. 609; 20 Oct 2020 vol. 682",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_1959_07_22_vol609_stoke_milton_road",
+      "q": "archive-slot:w69_track_d_hansard_leek_road_remploy_clean_air_1949_2020"
+    }
+  ],
   "hansard_1960_06_19_water_board_tenders": [
     {
       "id": "timeline-1959-water-board-tenders-bucknall-chest-ward",
@@ -11038,6 +11616,23 @@
       "tab": "sources",
       "item": "source-hansard_2020_10_07_flooding_staffordshire_bucknall",
       "q": "archive-slot:rec-hansard-corridor-debates-1855-2020"
+    }
+  ],
+  "hansard_2020_10_20_vol682_local_clean_air_bucknall": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_hansard_leek_road_remploy_clean_air_1949_2020",
+      "label": "HANSARD · HC Deb 22 Mar 1949 vol. 463; 22 Jul 1959 vol. 609; 20 Oct 2020 vol. 682",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_2020_10_20_vol682_local_clean_air_bucknall",
+      "q": "archive-slot:w69_track_d_hansard_leek_road_remploy_clean_air_1949_2020"
     }
   ],
   "hansard_2021_stoke_leek_rail": [
@@ -12252,6 +12847,23 @@
       "q": "archive-slot:rec-eagle-pottery-ivy-house-1859-2004"
     }
   ],
+  "ia_ceramic_society_vol17_1918_p21_preston": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_ia_periodicals_wsas_1355_1918",
+      "label": "IA · Pottery Gazette Vol. 35 p. 312; Ceramic Society Vol. 17 p. 21; VCH Stafford Vol. 1 pp. 64 & 338; WSAS Vols. III, XV, 1913, 1916, 1917",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-ia_ceramic_society_vol17_1918_p21_preston",
+      "q": "archive-slot:w69_track_d_ia_periodicals_wsas_1355_1918"
+    }
+  ],
   "ia_chetwynd_1679_pirehill_wsas_1909": [
     {
       "id": "timeline-1504-bucknall-tudor-stuart-deeds-wills",
@@ -12688,6 +13300,23 @@
       "item": "followup-followup-brereton-vital-records"
     }
   ],
+  "ia_life_of_thomas_cooper_1872_crown_bank": [
+    {
+      "id": "timeline-1842-aug-hanley-crown-bank-riots",
+      "label": "13–15 Aug 1842 · Royal Proclamation & Hanley Crown Bank Chartist Riots",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-aug-hanley-crown-bank-riots"
+    },
+    {
+      "id": "archive-slot-w69_track_a_ia_state_trials_cooper_1842",
+      "label": "IA · State Trials, New Series, Vol. IV (1892), cols. 1249–1318 & App. E; Life of Thomas Cooper (1872), Ch. XVIII, pp. 186–196",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-ia_life_of_thomas_cooper_1872_crown_bank",
+      "q": "archive-slot:w69_track_a_ia_state_trials_cooper_1842"
+    }
+  ],
   "ia_marketing_survey_1948": [
     {
       "id": "timeline-1948-a52-bridge-sawmills-sidings",
@@ -12944,6 +13573,23 @@
       "q": "archive-slot:rec-eagle-pottery-ivy-house-1859-2004"
     }
   ],
+  "ia_pottery_gazette_vol35_1910_p312_ashworth": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_ia_periodicals_wsas_1355_1918",
+      "label": "IA · Pottery Gazette Vol. 35 p. 312; Ceramic Society Vol. 17 p. 21; VCH Stafford Vol. 1 pp. 64 & 338; WSAS Vols. III, XV, 1913, 1916, 1917",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-ia_pottery_gazette_vol35_1910_p312_ashworth",
+      "q": "archive-slot:w69_track_d_ia_periodicals_wsas_1355_1918"
+    }
+  ],
   "ia_shaw_1829_history_staffs_potteries_bucknall": [
     {
       "id": "timeline-1813-turnpike-trust-bridge-directories",
@@ -13009,6 +13655,23 @@
       "q": "archive-slot:rec-bucknall-parish-chapels-religious-census-1629-1964"
     }
   ],
+  "ia_state_trials_ns_vol4_1892_cooper_tindal": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_ia_state_trials_cooper_1842",
+      "label": "IA · State Trials, New Series, Vol. IV (1892), cols. 1249–1318 & App. E; Life of Thomas Cooper (1872), Ch. XVIII, pp. 186–196",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-ia_state_trials_ns_vol4_1892_cooper_tindal",
+      "q": "archive-slot:w69_track_a_ia_state_trials_cooper_1842"
+    }
+  ],
   "ia_the_builder_1919_v117_cylinder_depot": [
     {
       "id": "timeline-1917-wwi-gas-cylinder-depot",
@@ -13055,6 +13718,23 @@
       "tab": "sources",
       "item": "source-ia_the_engineer_1920_v129_cylinder_depot",
       "q": "archive-slot:rec-wwi-cylinder-depot-trade-journals-1919-1920"
+    }
+  ],
+  "ia_vch_stafford_vol1_1908_p64_p338": [
+    {
+      "id": "timeline-1355-bucknall-inquisition-post-mortem",
+      "label": "28 Oct 1355 · Bucknall Inquisition Post Mortem & Medieval Corridor Pedigrees",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1355-bucknall-inquisition-post-mortem"
+    },
+    {
+      "id": "archive-slot-w69_track_d_ia_periodicals_wsas_1355_1918",
+      "label": "IA · Pottery Gazette Vol. 35 p. 312; Ceramic Society Vol. 17 p. 21; VCH Stafford Vol. 1 pp. 64 & 338; WSAS Vols. III, XV, 1913, 1916, 1917",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-ia_vch_stafford_vol1_1908_p64_p338",
+      "q": "archive-slot:w69_track_d_ia_periodicals_wsas_1355_1918"
     }
   ],
   "ia_whites_1834_staffs": [
@@ -13114,6 +13794,91 @@
       "tab": "sources",
       "item": "source-ia_wilson_1870_imperial_gazetteer_bucknall",
       "q": "archive-slot:rec-staffs-gazetteers-1817-1904-bucknall"
+    }
+  ],
+  "ia_wsas_1913_p367_bucknall_ipm_1355": [
+    {
+      "id": "timeline-1355-bucknall-inquisition-post-mortem",
+      "label": "28 Oct 1355 · Bucknall Inquisition Post Mortem & Medieval Corridor Pedigrees",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1355-bucknall-inquisition-post-mortem"
+    },
+    {
+      "id": "archive-slot-w69_track_d_ia_periodicals_wsas_1355_1918",
+      "label": "IA · Pottery Gazette Vol. 35 p. 312; Ceramic Society Vol. 17 p. 21; VCH Stafford Vol. 1 pp. 64 & 338; WSAS Vols. III, XV, 1913, 1916, 1917",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-ia_wsas_1913_p367_bucknall_ipm_1355",
+      "q": "archive-slot:w69_track_d_ia_periodicals_wsas_1355_1918"
+    }
+  ],
+  "ia_wsas_1916_p111_badecanwell_bucknall": [
+    {
+      "id": "timeline-1355-bucknall-inquisition-post-mortem",
+      "label": "28 Oct 1355 · Bucknall Inquisition Post Mortem & Medieval Corridor Pedigrees",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1355-bucknall-inquisition-post-mortem"
+    },
+    {
+      "id": "archive-slot-w69_track_d_ia_periodicals_wsas_1355_1918",
+      "label": "IA · Pottery Gazette Vol. 35 p. 312; Ceramic Society Vol. 17 p. 21; VCH Stafford Vol. 1 pp. 64 & 338; WSAS Vols. III, XV, 1913, 1916, 1917",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-ia_wsas_1916_p111_badecanwell_bucknall",
+      "q": "archive-slot:w69_track_d_ia_periodicals_wsas_1355_1918"
+    }
+  ],
+  "ia_wsas_1917_p154_stephen_de_ireton": [
+    {
+      "id": "timeline-1355-bucknall-inquisition-post-mortem",
+      "label": "28 Oct 1355 · Bucknall Inquisition Post Mortem & Medieval Corridor Pedigrees",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1355-bucknall-inquisition-post-mortem"
+    },
+    {
+      "id": "archive-slot-w69_track_d_ia_periodicals_wsas_1355_1918",
+      "label": "IA · Pottery Gazette Vol. 35 p. 312; Ceramic Society Vol. 17 p. 21; VCH Stafford Vol. 1 pp. 64 & 338; WSAS Vols. III, XV, 1913, 1916, 1917",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-ia_wsas_1917_p154_stephen_de_ireton",
+      "q": "archive-slot:w69_track_d_ia_periodicals_wsas_1355_1918"
+    }
+  ],
+  "ia_wsas_vol15_1894_p365_p391_final_concords": [
+    {
+      "id": "timeline-1355-bucknall-inquisition-post-mortem",
+      "label": "28 Oct 1355 · Bucknall Inquisition Post Mortem & Medieval Corridor Pedigrees",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1355-bucknall-inquisition-post-mortem"
+    },
+    {
+      "id": "archive-slot-w69_track_d_ia_periodicals_wsas_1355_1918",
+      "label": "IA · Pottery Gazette Vol. 35 p. 312; Ceramic Society Vol. 17 p. 21; VCH Stafford Vol. 1 pp. 64 & 338; WSAS Vols. III, XV, 1913, 1916, 1917",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-ia_wsas_vol15_1894_p365_p391_final_concords",
+      "q": "archive-slot:w69_track_d_ia_periodicals_wsas_1355_1918"
+    }
+  ],
+  "ia_wsas_vol3_1882_p323_subsidy_1583": [
+    {
+      "id": "timeline-1355-bucknall-inquisition-post-mortem",
+      "label": "28 Oct 1355 · Bucknall Inquisition Post Mortem & Medieval Corridor Pedigrees",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1355-bucknall-inquisition-post-mortem"
+    },
+    {
+      "id": "archive-slot-w69_track_d_ia_periodicals_wsas_1355_1918",
+      "label": "IA · Pottery Gazette Vol. 35 p. 312; Ceramic Society Vol. 17 p. 21; VCH Stafford Vol. 1 pp. 64 & 338; WSAS Vols. III, XV, 1913, 1916, 1917",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-ia_wsas_vol3_1882_p323_subsidy_1583",
+      "q": "archive-slot:w69_track_d_ia_periodicals_wsas_1355_1918"
     }
   ],
   "iwm_memorial_13561_nsr_arch": [
@@ -16561,6 +17326,23 @@
       "section": "Map",
       "tab": "map",
       "item": "st-john-church-abbey-hulton"
+    }
+  ],
+  "lpl_cc_arch_4_20_11_bucknall_church_hall_1956": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_tna_lpl_military_church_1805_1956",
+      "label": "TNA · TNA WO 416/353/151, ADM 363/588/141, WO 69/1/387, ADM 158/53/5/35, WO 69/150/103, ADM 188 (7 files), ADM 157/3052/11; LPL CC/ARCH/4/20/11 (1805–1956)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lpl_cc_arch_4_20_11_bucknall_church_hall_1956",
+      "q": "archive-slot:w69_track_d_tna_lpl_military_church_1805_1956"
     }
   ],
   "lpl_cc_arch_4_20_6": [
@@ -24821,6 +25603,22 @@
       "item": "bridge-15-milton-canal-reach"
     }
   ],
+  "sca_sd4842_1_61_pottery_silicosis_registers": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_sca_sd4842_silicosis_registers",
+      "label": "SCA · Stoke-on-Trent City Archives SD4842/1/61 (1930s–1940s)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-sca_sd4842_1_61_pottery_silicosis_registers"
+    }
+  ],
   "sca_sd4842_11_1_149": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
@@ -29725,6 +30523,23 @@
       "q": "archive-slot:rec-bucknall-military-pow-service-files"
     }
   ],
+  "tna_adm157_3052_11_james_smith_rm_1897": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_tna_lpl_military_church_1805_1956",
+      "label": "TNA · TNA WO 416/353/151, ADM 363/588/141, WO 69/1/387, ADM 158/53/5/35, WO 69/150/103, ADM 188 (7 files), ADM 157/3052/11; LPL CC/ARCH/4/20/11 (1805–1956)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_adm157_3052_11_james_smith_rm_1897",
+      "q": "archive-slot:w69_track_d_tna_lpl_military_church_1805_1956"
+    }
+  ],
   "tna_adm157_3497_6": [
     {
       "id": "timeline-1914-corridor-war-memorials-rmlc",
@@ -29773,6 +30588,91 @@
       "q": "archive-slot:cat-tna-wwi-northwood-rmlc-1914-1919"
     }
   ],
+  "tna_adm158_53_5_35_thomas_keeling_rm": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_tna_lpl_military_church_1805_1956",
+      "label": "TNA · TNA WO 416/353/151, ADM 363/588/141, WO 69/1/387, ADM 158/53/5/35, WO 69/150/103, ADM 188 (7 files), ADM 157/3052/11; LPL CC/ARCH/4/20/11 (1805–1956)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_adm158_53_5_35_thomas_keeling_rm",
+      "q": "archive-slot:w69_track_d_tna_lpl_military_church_1805_1956"
+    }
+  ],
+  "tna_adm188_1063_22583_thomas_hodgkinson_1916": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_tna_lpl_military_church_1805_1956",
+      "label": "TNA · TNA WO 416/353/151, ADM 363/588/141, WO 69/1/387, ADM 158/53/5/35, WO 69/150/103, ADM 188 (7 files), ADM 157/3052/11; LPL CC/ARCH/4/20/11 (1805–1956)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_adm188_1063_22583_thomas_hodgkinson_1916",
+      "q": "archive-slot:w69_track_d_tna_lpl_military_church_1805_1956"
+    }
+  ],
+  "tna_adm188_1095_1491_john_newbrooks_1905": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_tna_lpl_military_church_1805_1956",
+      "label": "TNA · TNA WO 416/353/151, ADM 363/588/141, WO 69/1/387, ADM 158/53/5/35, WO 69/150/103, ADM 188 (7 files), ADM 157/3052/11; LPL CC/ARCH/4/20/11 (1805–1956)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_adm188_1095_1491_john_newbrooks_1905",
+      "q": "archive-slot:w69_track_d_tna_lpl_military_church_1805_1956"
+    }
+  ],
+  "tna_adm188_1107_101045_jesse_best_1904": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_tna_lpl_military_church_1805_1956",
+      "label": "TNA · TNA WO 416/353/151, ADM 363/588/141, WO 69/1/387, ADM 158/53/5/35, WO 69/150/103, ADM 188 (7 files), ADM 157/3052/11; LPL CC/ARCH/4/20/11 (1805–1956)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_adm188_1107_101045_jesse_best_1904",
+      "q": "archive-slot:w69_track_d_tna_lpl_military_church_1805_1956"
+    }
+  ],
+  "tna_adm188_186_135800_james_kay_1885": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_tna_lpl_military_church_1805_1956",
+      "label": "TNA · TNA WO 416/353/151, ADM 363/588/141, WO 69/1/387, ADM 158/53/5/35, WO 69/150/103, ADM 188 (7 files), ADM 157/3052/11; LPL CC/ARCH/4/20/11 (1805–1956)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_adm188_186_135800_james_kay_1885",
+      "q": "archive-slot:w69_track_d_tna_lpl_military_church_1805_1956"
+    }
+  ],
   "tna_adm188_287_174684_arthur_oates": [
     {
       "id": "timeline-1917-wwi-gas-cylinder-depot",
@@ -29805,6 +30705,40 @@
       "tab": "sources",
       "item": "source-tna_adm188_304_182357_joseph_oates",
       "q": "archive-slot:rec-bucknall-military-pow-service-files"
+    }
+  ],
+  "tna_adm188_344_198600_john_bayley_1898": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_tna_lpl_military_church_1805_1956",
+      "label": "TNA · TNA WO 416/353/151, ADM 363/588/141, WO 69/1/387, ADM 158/53/5/35, WO 69/150/103, ADM 188 (7 files), ADM 157/3052/11; LPL CC/ARCH/4/20/11 (1805–1956)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_adm188_344_198600_john_bayley_1898",
+      "q": "archive-slot:w69_track_d_tna_lpl_military_church_1805_1956"
+    }
+  ],
+  "tna_adm188_913_23065_jesse_best_1914": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_tna_lpl_military_church_1805_1956",
+      "label": "TNA · TNA WO 416/353/151, ADM 363/588/141, WO 69/1/387, ADM 158/53/5/35, WO 69/150/103, ADM 188 (7 files), ADM 157/3052/11; LPL CC/ARCH/4/20/11 (1805–1956)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_adm188_913_23065_jesse_best_1914",
+      "q": "archive-slot:w69_track_d_tna_lpl_military_church_1805_1956"
     }
   ],
   "tna_adm188_95_89210_charles_dutton": [
@@ -29841,6 +30775,23 @@
       "q": "archive-slot:rec-bucknall-military-pow-service-files"
     }
   ],
+  "tna_adm188_98_90830_joseph_trickett_1875": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_tna_lpl_military_church_1805_1956",
+      "label": "TNA · TNA WO 416/353/151, ADM 363/588/141, WO 69/1/387, ADM 158/53/5/35, WO 69/150/103, ADM 188 (7 files), ADM 157/3052/11; LPL CC/ARCH/4/20/11 (1805–1956)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_adm188_98_90830_joseph_trickett_1875",
+      "q": "archive-slot:w69_track_d_tna_lpl_military_church_1805_1956"
+    }
+  ],
   "tna_adm362_55_110_samuel_barlow": [
     {
       "id": "timeline-1917-wwi-gas-cylinder-depot",
@@ -29856,6 +30807,23 @@
       "tab": "sources",
       "item": "source-tna_adm362_55_110_samuel_barlow",
       "q": "archive-slot:rec-bucknall-military-pow-service-files"
+    }
+  ],
+  "tna_adm363_588_141_samuel_barlow_rn": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_tna_lpl_military_church_1805_1956",
+      "label": "TNA · TNA WO 416/353/151, ADM 363/588/141, WO 69/1/387, ADM 158/53/5/35, WO 69/150/103, ADM 188 (7 files), ADM 157/3052/11; LPL CC/ARCH/4/20/11 (1805–1956)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_adm363_588_141_samuel_barlow_rn",
+      "q": "archive-slot:w69_track_d_tna_lpl_military_church_1805_1956"
     }
   ],
   "tna_an155_182": [
@@ -29937,6 +30905,23 @@
       "section": "Archive",
       "tab": "sources",
       "item": "source-tna_an155_334"
+    }
+  ],
+  "tna_assi6_6_hanley_special_commission_1842": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_assi6_6_hanley_special_commission_1842",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
     }
   ],
   "tna_ast7_586_sneyd_1942": [
@@ -30521,6 +31506,23 @@
       "q": "archive-slot:w63_caldon_johnson_bros_designs"
     }
   ],
+  "tna_c1_1058_64_65_rowley_v_cradoke_1538": [
+    {
+      "id": "timeline-1537-hulton-abbey-ministers-accounts-chancery",
+      "label": "1537–1540 · Hulton Abbey Dissolution Accounts & Tudor-to-Stuart Chancery and Duchy Rolls",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1537-hulton-abbey-ministers-accounts-chancery"
+    },
+    {
+      "id": "archive-slot-w69_track_c_chancery_monastic_duchy_1504_1853",
+      "label": "TNA · TNA C 1/277/30, 374/73, 1058/64-65, 1236/6-7; C 2/Eliz/M9/44; C 3/185/3; C 11/846/152, 2260/32; C 54/14621/6; SC 6/HENVIII/7428, 3353; DL 30/240/1 (1504–1853)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_c1_1058_64_65_rowley_v_cradoke_1538",
+      "q": "archive-slot:w69_track_c_chancery_monastic_duchy_1504_1853"
+    }
+  ],
   "tna_c1_1159_60_62_eaves_1544": [
     {
       "id": "timeline-1544-eaves-farm-chancery",
@@ -30543,6 +31545,23 @@
       "tab": "sources",
       "item": "source-tna_c1_1159_60_62_eaves_1544",
       "q": "archive-slot:rec-ash-hall-cassel-hospital-and-farmsteads"
+    }
+  ],
+  "tna_c1_1236_6_7_hanley_v_bolde_1544": [
+    {
+      "id": "timeline-1537-hulton-abbey-ministers-accounts-chancery",
+      "label": "1537–1540 · Hulton Abbey Dissolution Accounts & Tudor-to-Stuart Chancery and Duchy Rolls",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1537-hulton-abbey-ministers-accounts-chancery"
+    },
+    {
+      "id": "archive-slot-w69_track_c_chancery_monastic_duchy_1504_1853",
+      "label": "TNA · TNA C 1/277/30, 374/73, 1058/64-65, 1236/6-7; C 2/Eliz/M9/44; C 3/185/3; C 11/846/152, 2260/32; C 54/14621/6; SC 6/HENVIII/7428, 3353; DL 30/240/1 (1504–1853)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_c1_1236_6_7_hanley_v_bolde_1544",
+      "q": "archive-slot:w69_track_c_chancery_monastic_duchy_1504_1853"
     }
   ],
   "tna_c1_1402_86_89": [
@@ -30592,6 +31611,23 @@
       "q": "archive-slot:rec-ash-hall-cassel-hospital-and-farmsteads"
     }
   ],
+  "tna_c1_277_30_alleyn_v_abbot_hulton_1504": [
+    {
+      "id": "timeline-1537-hulton-abbey-ministers-accounts-chancery",
+      "label": "1537–1540 · Hulton Abbey Dissolution Accounts & Tudor-to-Stuart Chancery and Duchy Rolls",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1537-hulton-abbey-ministers-accounts-chancery"
+    },
+    {
+      "id": "archive-slot-w69_track_c_chancery_monastic_duchy_1504_1853",
+      "label": "TNA · TNA C 1/277/30, 374/73, 1058/64-65, 1236/6-7; C 2/Eliz/M9/44; C 3/185/3; C 11/846/152, 2260/32; C 54/14621/6; SC 6/HENVIII/7428, 3353; DL 30/240/1 (1504–1853)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_c1_277_30_alleyn_v_abbot_hulton_1504",
+      "q": "archive-slot:w69_track_c_chancery_monastic_duchy_1504_1853"
+    }
+  ],
   "tna_c1_344_67_bucknall_chancery_1504": [
     {
       "id": "timeline-1504-bucknall-tudor-stuart-deeds-wills",
@@ -30607,6 +31643,23 @@
       "tab": "sources",
       "item": "source-tna_c1_344_67_bucknall_chancery_1504",
       "q": "archive-slot:rec-bucknall-early-deeds-chancery-1504-1856"
+    }
+  ],
+  "tna_c1_374_73_walkelate_v_neke_1504": [
+    {
+      "id": "timeline-1537-hulton-abbey-ministers-accounts-chancery",
+      "label": "1537–1540 · Hulton Abbey Dissolution Accounts & Tudor-to-Stuart Chancery and Duchy Rolls",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1537-hulton-abbey-ministers-accounts-chancery"
+    },
+    {
+      "id": "archive-slot-w69_track_c_chancery_monastic_duchy_1504_1853",
+      "label": "TNA · TNA C 1/277/30, 374/73, 1058/64-65, 1236/6-7; C 2/Eliz/M9/44; C 3/185/3; C 11/846/152, 2260/32; C 54/14621/6; SC 6/HENVIII/7428, 3353; DL 30/240/1 (1504–1853)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_c1_374_73_walkelate_v_neke_1504",
+      "q": "archive-slot:w69_track_c_chancery_monastic_duchy_1504_1853"
     }
   ],
   "tna_c1_822_58_59_bucknall_chancery_1533": [
@@ -30660,6 +31713,40 @@
       "q": "archive-slot:rec-bucknall-early-deeds-chancery-1504-1856"
     }
   ],
+  "tna_c11_2260_32_colclough_v_sudell_1740": [
+    {
+      "id": "timeline-1537-hulton-abbey-ministers-accounts-chancery",
+      "label": "1537–1540 · Hulton Abbey Dissolution Accounts & Tudor-to-Stuart Chancery and Duchy Rolls",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1537-hulton-abbey-ministers-accounts-chancery"
+    },
+    {
+      "id": "archive-slot-w69_track_c_chancery_monastic_duchy_1504_1853",
+      "label": "TNA · TNA C 1/277/30, 374/73, 1058/64-65, 1236/6-7; C 2/Eliz/M9/44; C 3/185/3; C 11/846/152, 2260/32; C 54/14621/6; SC 6/HENVIII/7428, 3353; DL 30/240/1 (1504–1853)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_c11_2260_32_colclough_v_sudell_1740",
+      "q": "archive-slot:w69_track_c_chancery_monastic_duchy_1504_1853"
+    }
+  ],
+  "tna_c11_846_152_boulton_v_prichard_1715": [
+    {
+      "id": "timeline-1537-hulton-abbey-ministers-accounts-chancery",
+      "label": "1537–1540 · Hulton Abbey Dissolution Accounts & Tudor-to-Stuart Chancery and Duchy Rolls",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1537-hulton-abbey-ministers-accounts-chancery"
+    },
+    {
+      "id": "archive-slot-w69_track_c_chancery_monastic_duchy_1504_1853",
+      "label": "TNA · TNA C 1/277/30, 374/73, 1058/64-65, 1236/6-7; C 2/Eliz/M9/44; C 3/185/3; C 11/846/152, 2260/32; C 54/14621/6; SC 6/HENVIII/7428, 3353; DL 30/240/1 (1504–1853)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_c11_846_152_boulton_v_prichard_1715",
+      "q": "archive-slot:w69_track_c_chancery_monastic_duchy_1504_1853"
+    }
+  ],
   "tna_c16_1018_ivy_house_v_cox_1875": [
     {
       "id": "timeline-1869-hanley-bucknall-colliery-goodwin",
@@ -30689,6 +31776,40 @@
       "tab": "sources",
       "item": "source-tna_c16_1018_ivy_house_v_cox_1875",
       "q": "archive-slot:rec-wave50-b4-bucknall-colliery-inspectorate"
+    }
+  ],
+  "tna_c2_eliz_m9_44_machem_v_cradock_bucknall": [
+    {
+      "id": "timeline-1537-hulton-abbey-ministers-accounts-chancery",
+      "label": "1537–1540 · Hulton Abbey Dissolution Accounts & Tudor-to-Stuart Chancery and Duchy Rolls",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1537-hulton-abbey-ministers-accounts-chancery"
+    },
+    {
+      "id": "archive-slot-w69_track_c_chancery_monastic_duchy_1504_1853",
+      "label": "TNA · TNA C 1/277/30, 374/73, 1058/64-65, 1236/6-7; C 2/Eliz/M9/44; C 3/185/3; C 11/846/152, 2260/32; C 54/14621/6; SC 6/HENVIII/7428, 3353; DL 30/240/1 (1504–1853)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_c2_eliz_m9_44_machem_v_cradock_bucknall",
+      "q": "archive-slot:w69_track_c_chancery_monastic_duchy_1504_1853"
+    }
+  ],
+  "tna_c3_185_3_vyse_v_egerton_botteslow": [
+    {
+      "id": "timeline-1537-hulton-abbey-ministers-accounts-chancery",
+      "label": "1537–1540 · Hulton Abbey Dissolution Accounts & Tudor-to-Stuart Chancery and Duchy Rolls",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1537-hulton-abbey-ministers-accounts-chancery"
+    },
+    {
+      "id": "archive-slot-w69_track_c_chancery_monastic_duchy_1504_1853",
+      "label": "TNA · TNA C 1/277/30, 374/73, 1058/64-65, 1236/6-7; C 2/Eliz/M9/44; C 3/185/3; C 11/846/152, 2260/32; C 54/14621/6; SC 6/HENVIII/7428, 3353; DL 30/240/1 (1504–1853)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_c3_185_3_vyse_v_egerton_botteslow",
+      "q": "archive-slot:w69_track_c_chancery_monastic_duchy_1504_1853"
     }
   ],
   "tna_c54_10240_6_sneyd_green_methodists": [
@@ -30723,6 +31844,23 @@
       "tab": "sources",
       "item": "source-tna_c54_10698_1_chapel_trust_deed",
       "q": "archive-slot:rec-corridor-nonconformist-chapels-and-charities"
+    }
+  ],
+  "tna_c54_14621_6_botteslow_pilkington_charity_1853": [
+    {
+      "id": "timeline-1537-hulton-abbey-ministers-accounts-chancery",
+      "label": "1537–1540 · Hulton Abbey Dissolution Accounts & Tudor-to-Stuart Chancery and Duchy Rolls",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1537-hulton-abbey-ministers-accounts-chancery"
+    },
+    {
+      "id": "archive-slot-w69_track_c_chancery_monastic_duchy_1504_1853",
+      "label": "TNA · TNA C 1/277/30, 374/73, 1058/64-65, 1236/6-7; C 2/Eliz/M9/44; C 3/185/3; C 11/846/152, 2260/32; C 54/14621/6; SC 6/HENVIII/7428, 3353; DL 30/240/1 (1504–1853)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_c54_14621_6_botteslow_pilkington_charity_1853",
+      "q": "archive-slot:w69_track_c_chancery_monastic_duchy_1504_1853"
     }
   ],
   "tna_c54_15235_1": [
@@ -32378,6 +33516,23 @@
       "tab": "sources",
       "item": "source-tna_dl25_3761_shelton_coal",
       "q": "archive-slot:rec-hanley-deep-pit-and-shelton-colliery"
+    }
+  ],
+  "tna_dl30_240_1_duchy_court_rolls_1649_1650": [
+    {
+      "id": "timeline-1537-hulton-abbey-ministers-accounts-chancery",
+      "label": "1537–1540 · Hulton Abbey Dissolution Accounts & Tudor-to-Stuart Chancery and Duchy Rolls",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1537-hulton-abbey-ministers-accounts-chancery"
+    },
+    {
+      "id": "archive-slot-w69_track_c_chancery_monastic_duchy_1504_1853",
+      "label": "TNA · TNA C 1/277/30, 374/73, 1058/64-65, 1236/6-7; C 2/Eliz/M9/44; C 3/185/3; C 11/846/152, 2260/32; C 54/14621/6; SC 6/HENVIII/7428, 3353; DL 30/240/1 (1504–1853)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_dl30_240_1_duchy_court_rolls_1649_1650",
+      "q": "archive-slot:w69_track_c_chancery_monastic_duchy_1504_1853"
     }
   ],
   "tna_dl43_30_5_hanley_deep": [
@@ -34140,6 +35295,159 @@
       "q": "archive-slot:rec-corridor-nonconformist-chapels-and-charities"
     }
   ],
+  "tna_ho18_116_13_charles_simpson_1843": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho18_mh12_1842_petitions",
+      "label": "TNA · TNA HO 18/89/62, 90/27, 94/18, 95/22, 95/41, 116/13, 118/18, 129/34, 131/51 & MH 12/11196/302, 317 (1842–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho18_116_13_charles_simpson_1843",
+      "q": "archive-slot:w69_track_a_tna_ho18_mh12_1842_petitions"
+    }
+  ],
+  "tna_ho18_118_18_joseph_capper_1843_1844": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho18_mh12_1842_petitions",
+      "label": "TNA · TNA HO 18/89/62, 90/27, 94/18, 95/22, 95/41, 116/13, 118/18, 129/34, 131/51 & MH 12/11196/302, 317 (1842–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho18_118_18_joseph_capper_1843_1844",
+      "q": "archive-slot:w69_track_a_tna_ho18_mh12_1842_petitions"
+    }
+  ],
+  "tna_ho18_129_34_henry_gibson_1844": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho18_mh12_1842_petitions",
+      "label": "TNA · TNA HO 18/89/62, 90/27, 94/18, 95/22, 95/41, 116/13, 118/18, 129/34, 131/51 & MH 12/11196/302, 317 (1842–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho18_129_34_henry_gibson_1844",
+      "q": "archive-slot:w69_track_a_tna_ho18_mh12_1842_petitions"
+    }
+  ],
+  "tna_ho18_131_51_george_nixon_1844": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho18_mh12_1842_petitions",
+      "label": "TNA · TNA HO 18/89/62, 90/27, 94/18, 95/22, 95/41, 116/13, 118/18, 129/34, 131/51 & MH 12/11196/302, 317 (1842–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho18_131_51_george_nixon_1844",
+      "q": "archive-slot:w69_track_a_tna_ho18_mh12_1842_petitions"
+    }
+  ],
+  "tna_ho18_89_62_james_slack_1842": [
+    {
+      "id": "timeline-1842-aug-hanley-crown-bank-riots",
+      "label": "13–15 Aug 1842 · Royal Proclamation & Hanley Crown Bank Chartist Riots",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-aug-hanley-crown-bank-riots"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho18_mh12_1842_petitions",
+      "label": "TNA · TNA HO 18/89/62, 90/27, 94/18, 95/22, 95/41, 116/13, 118/18, 129/34, 131/51 & MH 12/11196/302, 317 (1842–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho18_89_62_james_slack_1842",
+      "q": "archive-slot:w69_track_a_tna_ho18_mh12_1842_petitions"
+    }
+  ],
+  "tna_ho18_90_27_william_spilsbury_1842": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho18_mh12_1842_petitions",
+      "label": "TNA · TNA HO 18/89/62, 90/27, 94/18, 95/22, 95/41, 116/13, 118/18, 129/34, 131/51 & MH 12/11196/302, 317 (1842–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho18_90_27_william_spilsbury_1842",
+      "q": "archive-slot:w69_track_a_tna_ho18_mh12_1842_petitions"
+    }
+  ],
+  "tna_ho18_94_18_jervis_phillips_1842": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho18_mh12_1842_petitions",
+      "label": "TNA · TNA HO 18/89/62, 90/27, 94/18, 95/22, 95/41, 116/13, 118/18, 129/34, 131/51 & MH 12/11196/302, 317 (1842–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho18_94_18_jervis_phillips_1842",
+      "q": "archive-slot:w69_track_a_tna_ho18_mh12_1842_petitions"
+    }
+  ],
+  "tna_ho18_95_22_daniel_steele_1842": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho18_mh12_1842_petitions",
+      "label": "TNA · TNA HO 18/89/62, 90/27, 94/18, 95/22, 95/41, 116/13, 118/18, 129/34, 131/51 & MH 12/11196/302, 317 (1842–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho18_95_22_daniel_steele_1842",
+      "q": "archive-slot:w69_track_a_tna_ho18_mh12_1842_petitions"
+    }
+  ],
+  "tna_ho18_95_41_joseph_whiston_1842": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho18_mh12_1842_petitions",
+      "label": "TNA · TNA HO 18/89/62, 90/27, 94/18, 95/22, 95/41, 116/13, 118/18, 129/34, 131/51 & MH 12/11196/302, 317 (1842–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho18_95_41_joseph_whiston_1842",
+      "q": "archive-slot:w69_track_a_tna_ho18_mh12_1842_petitions"
+    }
+  ],
   "tna_ho187_1671": [
     {
       "id": "timeline-1947-stoke-postwar-fire-service",
@@ -34310,6 +35618,57 @@
       "q": "archive-slot:cat-tna-wwii-stoke-shelters-gallantry-fire-1939-1949"
     }
   ],
+  "tna_ho41_16_disturbance_entry_book_1840_1842": [
+    {
+      "id": "timeline-1842-aug-hanley-crown-bank-riots",
+      "label": "13–15 Aug 1842 · Royal Proclamation & Hanley Crown Bank Chartist Riots",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-aug-hanley-crown-bank-riots"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho41_16_disturbance_entry_book_1840_1842",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
+    }
+  ],
+  "tna_ho41_17_disturbance_entry_book_1842_1843": [
+    {
+      "id": "timeline-1842-aug-hanley-crown-bank-riots",
+      "label": "13–15 Aug 1842 · Royal Proclamation & Hanley Crown Bank Chartist Riots",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-aug-hanley-crown-bank-riots"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho41_17_disturbance_entry_book_1842_1843",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
+    }
+  ],
+  "tna_ho45_10420_r69_lead_poisoning_return": [
+    {
+      "id": "timeline-1893-potteries-lead-poisoning-inquiry",
+      "label": "1893–1899 · Potteries Lead Poisoning Inquiry (C.7240), Arlidge & Trade Glaze Assays",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1893-potteries-lead-poisoning-inquiry"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_ho45_potteries_lead_1864_1906",
+      "label": "TNA · TNA HO 45/7570, HO 45/9851–9853/B12393E, HO 45/9933/B26610, HO 45/9988/X74420, HO 45/10420/R69 (1864–1906)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho45_10420_r69_lead_poisoning_return",
+      "q": "archive-slot:w69_track_b_tna_ho45_potteries_lead_1864_1906"
+    }
+  ],
   "tna_ho45_10625_stoke_public_health_byelaws_1910": [
     {
       "id": "timeline-1910-lloyd-george-valuation",
@@ -34357,6 +35716,57 @@
       "section": "Map",
       "tab": "map",
       "item": "carmountside-crematorium-cemetery"
+    }
+  ],
+  "tna_ho45_260_staffs_1842_disturbances": [
+    {
+      "id": "timeline-1842-aug-hanley-crown-bank-riots",
+      "label": "13–15 Aug 1842 · Royal Proclamation & Hanley Crown Bank Chartist Riots",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-aug-hanley-crown-bank-riots"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho45_260_staffs_1842_disturbances",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
+    }
+  ],
+  "tna_ho45_260a_staffs_1842_chartist_leader": [
+    {
+      "id": "timeline-1842-aug-hanley-crown-bank-riots",
+      "label": "13–15 Aug 1842 · Royal Proclamation & Hanley Crown Bank Chartist Riots",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-aug-hanley-crown-bank-riots"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho45_260a_staffs_1842_chartist_leader",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
+    }
+  ],
+  "tna_ho45_270a_staffs_1842_strikes": [
+    {
+      "id": "timeline-1842-aug-hanley-crown-bank-riots",
+      "label": "13–15 Aug 1842 · Royal Proclamation & Hanley Crown Bank Chartist Riots",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-aug-hanley-crown-bank-riots"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho45_270a_staffs_1842_strikes",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
     }
   ],
   "tna_ho45_3493": [
@@ -34414,6 +35824,23 @@
       "item": "northwood-park-hanley"
     }
   ],
+  "tna_ho45_431_staffs_1843_disturbances": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho45_431_staffs_1843_disturbances",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
+    }
+  ],
   "tna_ho45_6463_hanley_incorporation_1857": [
     {
       "id": "timeline-1851-hanley-charter-incorporation",
@@ -34429,6 +35856,23 @@
       "tab": "sources",
       "item": "source-tna_ho45_6463_hanley_incorporation_1857",
       "q": "archive-slot:rec-wave50-b3-medieval-rolls-canal-municipal"
+    }
+  ],
+  "tna_ho45_647_staffs_1844_coal_miners": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho45_647_staffs_1844_coal_miners",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
     }
   ],
   "tna_ho45_6577_hanley_commission_peace_1858_59": [
@@ -34448,6 +35892,74 @@
       "q": "archive-slot:rec-wave50-b3-medieval-rolls-canal-municipal"
     }
   ],
+  "tna_ho45_7570_potteries_factory_acts_1864_1866": [
+    {
+      "id": "timeline-1864-potteries-factory-acts-extension",
+      "label": "1864 · Factory Acts Extension Act 1864 for Potteries Trades & Arlidge Mortality Study",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1864-potteries-factory-acts-extension"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_ho45_potteries_lead_1864_1906",
+      "label": "TNA · TNA HO 45/7570, HO 45/9851–9853/B12393E, HO 45/9933/B26610, HO 45/9988/X74420, HO 45/10420/R69 (1864–1906)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho45_7570_potteries_factory_acts_1864_1866",
+      "q": "archive-slot:w69_track_b_tna_ho45_potteries_lead_1864_1906"
+    }
+  ],
+  "tna_ho45_9851_b12393e_potteries_lead_vol1": [
+    {
+      "id": "timeline-1893-potteries-lead-poisoning-inquiry",
+      "label": "1893–1899 · Potteries Lead Poisoning Inquiry (C.7240), Arlidge & Trade Glaze Assays",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1893-potteries-lead-poisoning-inquiry"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_ho45_potteries_lead_1864_1906",
+      "label": "TNA · TNA HO 45/7570, HO 45/9851–9853/B12393E, HO 45/9933/B26610, HO 45/9988/X74420, HO 45/10420/R69 (1864–1906)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho45_9851_b12393e_potteries_lead_vol1",
+      "q": "archive-slot:w69_track_b_tna_ho45_potteries_lead_1864_1906"
+    }
+  ],
+  "tna_ho45_9852_b12393e_potteries_lead_vol2": [
+    {
+      "id": "timeline-1893-potteries-lead-poisoning-inquiry",
+      "label": "1893–1899 · Potteries Lead Poisoning Inquiry (C.7240), Arlidge & Trade Glaze Assays",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1893-potteries-lead-poisoning-inquiry"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_ho45_potteries_lead_1864_1906",
+      "label": "TNA · TNA HO 45/7570, HO 45/9851–9853/B12393E, HO 45/9933/B26610, HO 45/9988/X74420, HO 45/10420/R69 (1864–1906)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho45_9852_b12393e_potteries_lead_vol2",
+      "q": "archive-slot:w69_track_b_tna_ho45_potteries_lead_1864_1906"
+    }
+  ],
+  "tna_ho45_9853_b12393e_potteries_lead_vol3": [
+    {
+      "id": "timeline-1893-potteries-lead-poisoning-inquiry",
+      "label": "1893–1899 · Potteries Lead Poisoning Inquiry (C.7240), Arlidge & Trade Glaze Assays",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1893-potteries-lead-poisoning-inquiry"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_ho45_potteries_lead_1864_1906",
+      "label": "TNA · TNA HO 45/7570, HO 45/9851–9853/B12393E, HO 45/9933/B26610, HO 45/9988/X74420, HO 45/10420/R69 (1864–1906)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho45_9853_b12393e_potteries_lead_vol3",
+      "q": "archive-slot:w69_track_b_tna_ho45_potteries_lead_1864_1906"
+    }
+  ],
   "tna_ho45_9899_b18902_hanley_wards_1895": [
     {
       "id": "timeline-1895-wellington-ward-hanley",
@@ -34463,6 +35975,40 @@
       "tab": "sources",
       "item": "source-tna_ho45_9899_b18902_hanley_wards_1895",
       "q": "archive-slot:rec-wave50-b3-medieval-rolls-canal-municipal"
+    }
+  ],
+  "tna_ho45_9933_b26610_potteries_lady_inspector": [
+    {
+      "id": "timeline-1893-potteries-lead-poisoning-inquiry",
+      "label": "1893–1899 · Potteries Lead Poisoning Inquiry (C.7240), Arlidge & Trade Glaze Assays",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1893-potteries-lead-poisoning-inquiry"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_ho45_potteries_lead_1864_1906",
+      "label": "TNA · TNA HO 45/7570, HO 45/9851–9853/B12393E, HO 45/9933/B26610, HO 45/9988/X74420, HO 45/10420/R69 (1864–1906)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho45_9933_b26610_potteries_lady_inspector",
+      "q": "archive-slot:w69_track_b_tna_ho45_potteries_lead_1864_1906"
+    }
+  ],
+  "tna_ho45_9988_x74420_potteries_lead_inquests": [
+    {
+      "id": "timeline-1893-potteries-lead-poisoning-inquiry",
+      "label": "1893–1899 · Potteries Lead Poisoning Inquiry (C.7240), Arlidge & Trade Glaze Assays",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1893-potteries-lead-poisoning-inquiry"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_ho45_potteries_lead_1864_1906",
+      "label": "TNA · TNA HO 45/7570, HO 45/9851–9853/B12393E, HO 45/9933/B26610, HO 45/9988/X74420, HO 45/10420/R69 (1864–1906)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ho45_9988_x74420_potteries_lead_inquests",
+      "q": "archive-slot:w69_track_b_tna_ho45_potteries_lead_1864_1906"
     }
   ],
   "tna_ir102_205_bucknall_tithe_1920": [
@@ -34866,6 +36412,74 @@
       "item": "source-tna_j90_556"
     }
   ],
+  "tna_lab14_1014_pottery_welfare_inquiry_1949": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_pin12_lab_silicosis_1923_1959",
+      "label": "TNA · TNA PIN 12/25–26, PIN 12/82, LAB 2/2152/SHW529084 (8, 28, 31), LAB 62/36, LAB 14/270, 1014, 577, 653 (1923–1959)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_lab14_1014_pottery_welfare_inquiry_1949",
+      "q": "archive-slot:w69_track_b_tna_pin12_lab_silicosis_1923_1959"
+    }
+  ],
+  "tna_lab14_270_draft_pottery_welfare_1938_1947": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_pin12_lab_silicosis_1923_1959",
+      "label": "TNA · TNA PIN 12/25–26, PIN 12/82, LAB 2/2152/SHW529084 (8, 28, 31), LAB 62/36, LAB 14/270, 1014, 577, 653 (1923–1959)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_lab14_270_draft_pottery_welfare_1938_1947",
+      "q": "archive-slot:w69_track_b_tna_pin12_lab_silicosis_1923_1959"
+    }
+  ],
+  "tna_lab14_577_pottery_jsc_1954_1959": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_pin12_lab_silicosis_1923_1959",
+      "label": "TNA · TNA PIN 12/25–26, PIN 12/82, LAB 2/2152/SHW529084 (8, 28, 31), LAB 62/36, LAB 14/270, 1014, 577, 653 (1923–1959)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_lab14_577_pottery_jsc_1954_1959",
+      "q": "archive-slot:w69_track_b_tna_pin12_lab_silicosis_1923_1959"
+    }
+  ],
+  "tna_lab14_653_pottery_pilot_survey_1956_1958": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_pin12_lab_silicosis_1923_1959",
+      "label": "TNA · TNA PIN 12/25–26, PIN 12/82, LAB 2/2152/SHW529084 (8, 28, 31), LAB 62/36, LAB 14/270, 1014, 577, 653 (1923–1959)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_lab14_653_pottery_pilot_survey_1956_1958",
+      "q": "archive-slot:w69_track_b_tna_pin12_lab_silicosis_1923_1959"
+    }
+  ],
   "tna_lab2_100_ic6054_pet_arbitration_1916_17": [
     {
       "id": "timeline-1900-potteries-tramway-railway-no4",
@@ -34881,6 +36495,57 @@
       "tab": "sources",
       "item": "source-tna_lab2_100_ic6054_pet_arbitration_1916_17",
       "q": "archive-slot:rec-wave50-b5-potteries-tramways-electric-traction"
+    }
+  ],
+  "tna_lab2_2152_shw529084_28_bpmf_silicosis_1931": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_pin12_lab_silicosis_1923_1959",
+      "label": "TNA · TNA PIN 12/25–26, PIN 12/82, LAB 2/2152/SHW529084 (8, 28, 31), LAB 62/36, LAB 14/270, 1014, 577, 653 (1923–1959)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_lab2_2152_shw529084_28_bpmf_silicosis_1931",
+      "q": "archive-slot:w69_track_b_tna_pin12_lab_silicosis_1923_1959"
+    }
+  ],
+  "tna_lab2_2152_shw529084_31_silicosis_agreement_1932": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_pin12_lab_silicosis_1923_1959",
+      "label": "TNA · TNA PIN 12/25–26, PIN 12/82, LAB 2/2152/SHW529084 (8, 28, 31), LAB 62/36, LAB 14/270, 1014, 577, 653 (1923–1959)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_lab2_2152_shw529084_31_silicosis_agreement_1932",
+      "q": "archive-slot:w69_track_b_tna_pin12_lab_silicosis_1923_1959"
+    }
+  ],
+  "tna_lab2_2152_shw529084_8_silicosis_draft_1930": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_pin12_lab_silicosis_1923_1959",
+      "label": "TNA · TNA PIN 12/25–26, PIN 12/82, LAB 2/2152/SHW529084 (8, 28, 31), LAB 62/36, LAB 14/270, 1014, 577, 653 (1923–1959)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_lab2_2152_shw529084_8_silicosis_draft_1930",
+      "q": "archive-slot:w69_track_b_tna_pin12_lab_silicosis_1923_1959"
     }
   ],
   "tna_lab36_318_meakin_1967_68": [
@@ -34905,6 +36570,23 @@
       "tab": "sources",
       "item": "source-tna_lab36_318_meakin_1967_68",
       "q": "archive-slot:rec-eagle-pottery-ivy-house-1859-2004"
+    }
+  ],
+  "tna_lab62_36_silicosis_pottery_1942_1943": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_pin12_lab_silicosis_1923_1959",
+      "label": "TNA · TNA PIN 12/25–26, PIN 12/82, LAB 2/2152/SHW529084 (8, 28, 31), LAB 62/36, LAB 14/270, 1014, 577, 653 (1923–1959)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_lab62_36_silicosis_pottery_1942_1943",
+      "q": "archive-slot:w69_track_b_tna_pin12_lab_silicosis_1923_1959"
     }
   ],
   "tna_maf48_807_birches_head_allotments": [
@@ -34958,6 +36640,40 @@
       "q": "archive-slot:rec-wave50-b3-medieval-rolls-canal-municipal"
     }
   ],
+  "tna_mh12_11196_302_stoke_1842_aug": [
+    {
+      "id": "timeline-1842-july-hanley-colliery-stoppages",
+      "label": "Jul 1842 · July 1842 Potteries Colliery Stoppages Within Ten Miles of Hanley",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-july-hanley-colliery-stoppages"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho18_mh12_1842_petitions",
+      "label": "TNA · TNA HO 18/89/62, 90/27, 94/18, 95/22, 95/41, 116/13, 118/18, 129/34, 131/51 & MH 12/11196/302, 317 (1842–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_mh12_11196_302_stoke_1842_aug",
+      "q": "archive-slot:w69_track_a_tna_ho18_mh12_1842_petitions"
+    }
+  ],
+  "tna_mh12_11196_317_weale_lowndes_1842_sep": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho18_mh12_1842_petitions",
+      "label": "TNA · TNA HO 18/89/62, 90/27, 94/18, 95/22, 95/41, 116/13, 118/18, 129/34, 131/51 & MH 12/11196/302, 317 (1842–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_mh12_11196_317_weale_lowndes_1842_sep",
+      "q": "archive-slot:w69_track_a_tna_ho18_mh12_1842_petitions"
+    }
+  ],
   "tna_mh12_11200_343_carmountside": [
     {
       "id": "timeline-1930-carmountside-estates-school-crematorium",
@@ -34980,6 +36696,40 @@
       "tab": "sources",
       "item": "source-tna_mh12_11200_343_carmountside",
       "q": "archive-slot:cat-carmountside-primary-1861-1973"
+    }
+  ],
+  "tna_mh12_11458_stoke_union_1834_1838": [
+    {
+      "id": "timeline-1834-stoke-poor-law-union-sanitary-orders",
+      "label": "1834–1894 · Stoke-upon-Trent Poor Law Union, Sanitary Papers & 1909–1912 Workhouse Orders",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1834-stoke-poor-law-union-sanitary-orders"
+    },
+    {
+      "id": "archive-slot-w69_track_c_poor_law_board_of_health_1834_1912",
+      "label": "TNA · TNA MH 12 (Stoke-on-Trent 425: 11458–11459, 11503–11504), MH 32/22, MH 13/84/64 & 136; London Gazette 26583, 28252, 28671 (1834–1912)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_mh12_11458_stoke_union_1834_1838",
+      "q": "archive-slot:w69_track_c_poor_law_board_of_health_1834_1912"
+    }
+  ],
+  "tna_mh12_11459_stoke_union_1839_1841": [
+    {
+      "id": "timeline-1834-stoke-poor-law-union-sanitary-orders",
+      "label": "1834–1894 · Stoke-upon-Trent Poor Law Union, Sanitary Papers & 1909–1912 Workhouse Orders",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1834-stoke-poor-law-union-sanitary-orders"
+    },
+    {
+      "id": "archive-slot-w69_track_c_poor_law_board_of_health_1834_1912",
+      "label": "TNA · TNA MH 12 (Stoke-on-Trent 425: 11458–11459, 11503–11504), MH 32/22, MH 13/84/64 & 136; London Gazette 26583, 28252, 28671 (1834–1912)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_mh12_11459_stoke_union_1839_1841",
+      "q": "archive-slot:w69_track_c_poor_law_board_of_health_1834_1912"
     }
   ],
   "tna_mh12_11499": [
@@ -35006,6 +36756,40 @@
       "q": "archive-slot:cat-bucknall-hospital-statutory-foundation-1880-1921"
     }
   ],
+  "tna_mh12_11503_hanley_sanitary_1893_1896": [
+    {
+      "id": "timeline-1834-stoke-poor-law-union-sanitary-orders",
+      "label": "1834–1894 · Stoke-upon-Trent Poor Law Union, Sanitary Papers & 1909–1912 Workhouse Orders",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1834-stoke-poor-law-union-sanitary-orders"
+    },
+    {
+      "id": "archive-slot-w69_track_c_poor_law_board_of_health_1834_1912",
+      "label": "TNA · TNA MH 12 (Stoke-on-Trent 425: 11458–11459, 11503–11504), MH 32/22, MH 13/84/64 & 136; London Gazette 26583, 28252, 28671 (1834–1912)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_mh12_11503_hanley_sanitary_1893_1896",
+      "q": "archive-slot:w69_track_c_poor_law_board_of_health_1834_1912"
+    }
+  ],
+  "tna_mh12_11504_hanley_sanitary_1897_1900": [
+    {
+      "id": "timeline-1834-stoke-poor-law-union-sanitary-orders",
+      "label": "1834–1894 · Stoke-upon-Trent Poor Law Union, Sanitary Papers & 1909–1912 Workhouse Orders",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1834-stoke-poor-law-union-sanitary-orders"
+    },
+    {
+      "id": "archive-slot-w69_track_c_poor_law_board_of_health_1834_1912",
+      "label": "TNA · TNA MH 12 (Stoke-on-Trent 425: 11458–11459, 11503–11504), MH 32/22, MH 13/84/64 & 136; London Gazette 26583, 28252, 28671 (1834–1912)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_mh12_11504_hanley_sanitary_1897_1900",
+      "q": "archive-slot:w69_track_c_poor_law_board_of_health_1834_1912"
+    }
+  ],
   "tna_mh12_11508": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
@@ -35028,6 +36812,23 @@
       "tab": "sources",
       "item": "source-tna_mh12_11508",
       "q": "archive-slot:cat-bucknall-hospital-statutory-foundation-1880-1921"
+    }
+  ],
+  "tna_mh12_stoke_425_subseries": [
+    {
+      "id": "timeline-1834-stoke-poor-law-union-sanitary-orders",
+      "label": "1834–1894 · Stoke-upon-Trent Poor Law Union, Sanitary Papers & 1909–1912 Workhouse Orders",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1834-stoke-poor-law-union-sanitary-orders"
+    },
+    {
+      "id": "archive-slot-w69_track_c_poor_law_board_of_health_1834_1912",
+      "label": "TNA · TNA MH 12 (Stoke-on-Trent 425: 11458–11459, 11503–11504), MH 32/22, MH 13/84/64 & 136; London Gazette 26583, 28252, 28671 (1834–1912)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_mh12_stoke_425_subseries",
+      "q": "archive-slot:w69_track_c_poor_law_board_of_health_1834_1912"
     }
   ],
   "tna_mh13_189_78_hanley_sewage": [
@@ -35058,6 +36859,23 @@
       "tab": "sources",
       "item": "source-tna_mh13_40_86",
       "q": "archive-slot:w63_hulton_abbey_rushton_grange_primary"
+    }
+  ],
+  "tna_mh13_84_136_gbh_stoke_hanley_1854": [
+    {
+      "id": "timeline-1834-stoke-poor-law-union-sanitary-orders",
+      "label": "1834–1894 · Stoke-upon-Trent Poor Law Union, Sanitary Papers & 1909–1912 Workhouse Orders",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1834-stoke-poor-law-union-sanitary-orders"
+    },
+    {
+      "id": "archive-slot-w69_track_c_poor_law_board_of_health_1834_1912",
+      "label": "TNA · TNA MH 12 (Stoke-on-Trent 425: 11458–11459, 11503–11504), MH 32/22, MH 13/84/64 & 136; London Gazette 26583, 28252, 28671 (1834–1912)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_mh13_84_136_gbh_stoke_hanley_1854",
+      "q": "archive-slot:w69_track_c_poor_law_board_of_health_1834_1912"
     }
   ],
   "tna_mh13_84_179_hanley_sanitary": [
@@ -35122,6 +36940,40 @@
       "tab": "sources",
       "item": "source-tna_mh13_84_53_hanley_burial",
       "q": "archive-slot:rec-hanley-cemetery-and-municipal-utilities"
+    }
+  ],
+  "tna_mh13_84_64_gbh_stoke_hanley_1853": [
+    {
+      "id": "timeline-1834-stoke-poor-law-union-sanitary-orders",
+      "label": "1834–1894 · Stoke-upon-Trent Poor Law Union, Sanitary Papers & 1909–1912 Workhouse Orders",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1834-stoke-poor-law-union-sanitary-orders"
+    },
+    {
+      "id": "archive-slot-w69_track_c_poor_law_board_of_health_1834_1912",
+      "label": "TNA · TNA MH 12 (Stoke-on-Trent 425: 11458–11459, 11503–11504), MH 32/22, MH 13/84/64 & 136; London Gazette 26583, 28252, 28671 (1834–1912)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_mh13_84_64_gbh_stoke_hanley_1853",
+      "q": "archive-slot:w69_track_c_poor_law_board_of_health_1834_1912"
+    }
+  ],
+  "tna_mh32_22_farnall_midland_1848_1852": [
+    {
+      "id": "timeline-1834-stoke-poor-law-union-sanitary-orders",
+      "label": "1834–1894 · Stoke-upon-Trent Poor Law Union, Sanitary Papers & 1909–1912 Workhouse Orders",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1834-stoke-poor-law-union-sanitary-orders"
+    },
+    {
+      "id": "archive-slot-w69_track_c_poor_law_board_of_health_1834_1912",
+      "label": "TNA · TNA MH 12 (Stoke-on-Trent 425: 11458–11459, 11503–11504), MH 32/22, MH 13/84/64 & 136; London Gazette 26583, 28252, 28671 (1834–1912)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_mh32_22_farnall_midland_1848_1852",
+      "q": "archive-slot:w69_track_c_poor_law_board_of_health_1834_1912"
     }
   ],
   "tna_mh48_311": [
@@ -35806,6 +37658,57 @@
       "q": "archive-slot:rec-hanley-park-and-joiners-square-gateway"
     }
   ],
+  "tna_pin12_25_diseases_pottery_workers": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_pin12_lab_silicosis_1923_1959",
+      "label": "TNA · TNA PIN 12/25–26, PIN 12/82, LAB 2/2152/SHW529084 (8, 28, 31), LAB 62/36, LAB 14/270, 1014, 577, 653 (1923–1959)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_pin12_25_diseases_pottery_workers",
+      "q": "archive-slot:w69_track_b_tna_pin12_lab_silicosis_1923_1959"
+    }
+  ],
+  "tna_pin12_26_silicosis_committee_pottery": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_pin12_lab_silicosis_1923_1959",
+      "label": "TNA · TNA PIN 12/25–26, PIN 12/82, LAB 2/2152/SHW529084 (8, 28, 31), LAB 62/36, LAB 14/270, 1014, 577, 653 (1923–1959)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_pin12_26_silicosis_committee_pottery",
+      "q": "archive-slot:w69_track_b_tna_pin12_lab_silicosis_1923_1959"
+    }
+  ],
+  "tna_pin12_82_silicosis_medical_scheme_pottery": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_tna_pin12_lab_silicosis_1923_1959",
+      "label": "TNA · TNA PIN 12/25–26, PIN 12/82, LAB 2/2152/SHW529084 (8, 28, 31), LAB 62/36, LAB 14/270, 1014, 577, 653 (1923–1959)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_pin12_82_silicosis_medical_scheme_pottery",
+      "q": "archive-slot:w69_track_b_tna_pin12_lab_silicosis_1923_1959"
+    }
+  ],
   "tna_pl31_375_3": [
     {
       "id": "timeline-1869-hanley-bucknall-colliery-goodwin",
@@ -36146,6 +38049,57 @@
       "item": "hulton-abbey-scheduled-monument"
     }
   ],
+  "tna_prob11_1508_20_george_taylor_hanley_1810": [
+    {
+      "id": "timeline-1584-bucknall-clergy-succession-pcc-wills",
+      "label": "1584–1818 · Bucknall Chapelry-to-Rectory Clergy Succession, Schools & Hanley PCC Wills",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1584-bucknall-clergy-succession-pcc-wills"
+    },
+    {
+      "id": "archive-slot-w69_track_c_hanley_pcc_wills_1810_1849",
+      "label": "TNA · TNA PROB 11/1508/20, 1622/359, 1939/320, 2015/243, 2092/154 (1810–1849)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_prob11_1508_20_george_taylor_hanley_1810",
+      "q": "archive-slot:w69_track_c_hanley_pcc_wills_1810_1849"
+    }
+  ],
+  "tna_prob11_1622_359_john_mare_hanley_1819": [
+    {
+      "id": "timeline-1584-bucknall-clergy-succession-pcc-wills",
+      "label": "1584–1818 · Bucknall Chapelry-to-Rectory Clergy Succession, Schools & Hanley PCC Wills",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1584-bucknall-clergy-succession-pcc-wills"
+    },
+    {
+      "id": "archive-slot-w69_track_c_hanley_pcc_wills_1810_1849",
+      "label": "TNA · TNA PROB 11/1508/20, 1622/359, 1939/320, 2015/243, 2092/154 (1810–1849)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_prob11_1622_359_john_mare_hanley_1819",
+      "q": "archive-slot:w69_track_c_hanley_pcc_wills_1810_1849"
+    }
+  ],
+  "tna_prob11_1939_320_ralph_leigh_hanley_1841": [
+    {
+      "id": "timeline-1584-bucknall-clergy-succession-pcc-wills",
+      "label": "1584–1818 · Bucknall Chapelry-to-Rectory Clergy Succession, Schools & Hanley PCC Wills",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1584-bucknall-clergy-succession-pcc-wills"
+    },
+    {
+      "id": "archive-slot-w69_track_c_hanley_pcc_wills_1810_1849",
+      "label": "TNA · TNA PROB 11/1508/20, 1622/359, 1939/320, 2015/243, 2092/154 (1810–1849)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_prob11_1939_320_ralph_leigh_hanley_1841",
+      "q": "archive-slot:w69_track_c_hanley_pcc_wills_1810_1849"
+    }
+  ],
   "tna_prob11_1951_135_hannah_empson_1841": [
     {
       "id": "timeline-1841-bucknall-cum-bagnall-censuses",
@@ -36161,6 +38115,40 @@
       "tab": "sources",
       "item": "source-tna_prob11_1951_135_hannah_empson_1841",
       "q": "archive-slot:rec-bucknall-probate-wills-1651-1841"
+    }
+  ],
+  "tna_prob11_2015_243_thomas_cox_hanley_1845": [
+    {
+      "id": "timeline-1584-bucknall-clergy-succession-pcc-wills",
+      "label": "1584–1818 · Bucknall Chapelry-to-Rectory Clergy Succession, Schools & Hanley PCC Wills",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1584-bucknall-clergy-succession-pcc-wills"
+    },
+    {
+      "id": "archive-slot-w69_track_c_hanley_pcc_wills_1810_1849",
+      "label": "TNA · TNA PROB 11/1508/20, 1622/359, 1939/320, 2015/243, 2092/154 (1810–1849)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_prob11_2015_243_thomas_cox_hanley_1845",
+      "q": "archive-slot:w69_track_c_hanley_pcc_wills_1810_1849"
+    }
+  ],
+  "tna_prob11_2092_154_rev_aitkens_hanley_1849": [
+    {
+      "id": "timeline-1584-bucknall-clergy-succession-pcc-wills",
+      "label": "1584–1818 · Bucknall Chapelry-to-Rectory Clergy Succession, Schools & Hanley PCC Wills",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1584-bucknall-clergy-succession-pcc-wills"
+    },
+    {
+      "id": "archive-slot-w69_track_c_hanley_pcc_wills_1810_1849",
+      "label": "TNA · TNA PROB 11/1508/20, 1622/359, 1939/320, 2015/243, 2092/154 (1810–1849)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_prob11_2092_154_rev_aitkens_hanley_1849",
+      "q": "archive-slot:w69_track_c_hanley_pcc_wills_1810_1849"
     }
   ],
   "tna_prob11_217_647_george_fenton_1651": [
@@ -36535,6 +38523,40 @@
       "q": "archive-slot:w63_hulton_abbey_rushton_grange_primary"
     }
   ],
+  "tna_sc6_henviii_3353_hulton_abbey_1538_1540": [
+    {
+      "id": "timeline-1537-hulton-abbey-ministers-accounts-chancery",
+      "label": "1537–1540 · Hulton Abbey Dissolution Accounts & Tudor-to-Stuart Chancery and Duchy Rolls",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1537-hulton-abbey-ministers-accounts-chancery"
+    },
+    {
+      "id": "archive-slot-w69_track_c_chancery_monastic_duchy_1504_1853",
+      "label": "TNA · TNA C 1/277/30, 374/73, 1058/64-65, 1236/6-7; C 2/Eliz/M9/44; C 3/185/3; C 11/846/152, 2260/32; C 54/14621/6; SC 6/HENVIII/7428, 3353; DL 30/240/1 (1504–1853)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_sc6_henviii_3353_hulton_abbey_1538_1540",
+      "q": "archive-slot:w69_track_c_chancery_monastic_duchy_1504_1853"
+    }
+  ],
+  "tna_sc6_henviii_7428_hulton_abbey_1537_1539": [
+    {
+      "id": "timeline-1537-hulton-abbey-ministers-accounts-chancery",
+      "label": "1537–1540 · Hulton Abbey Dissolution Accounts & Tudor-to-Stuart Chancery and Duchy Rolls",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1537-hulton-abbey-ministers-accounts-chancery"
+    },
+    {
+      "id": "archive-slot-w69_track_c_chancery_monastic_duchy_1504_1853",
+      "label": "TNA · TNA C 1/277/30, 374/73, 1058/64-65, 1236/6-7; C 2/Eliz/M9/44; C 3/185/3; C 11/846/152, 2260/32; C 54/14621/6; SC 6/HENVIII/7428, 3353; DL 30/240/1 (1504–1853)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_sc6_henviii_7428_hulton_abbey_1537_1539",
+      "q": "archive-slot:w69_track_c_chancery_monastic_duchy_1504_1853"
+    }
+  ],
   "tna_sd4842_42_72": [
     {
       "id": "timeline-1869-hanley-bucknall-colliery-goodwin",
@@ -36755,6 +38777,142 @@
       "q": "archive-slot:rec-bucknall-tithe-1845-whites-1851"
     }
   ],
+  "tna_ts11_596_staffs_riots_1842": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ts11_596_staffs_riots_1842",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
+    }
+  ],
+  "tna_ts11_597_1955_staffs_riots_1842": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ts11_597_1955_staffs_riots_1842",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
+    }
+  ],
+  "tna_ts11_597_1956_staffs_riots_1842": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ts11_597_1956_staffs_riots_1842",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
+    }
+  ],
+  "tna_ts11_598_staffs_riots_1842": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ts11_598_staffs_riots_1842",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
+    }
+  ],
+  "tna_ts11_599_staffs_riots_1842": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ts11_599_staffs_riots_1842",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
+    }
+  ],
+  "tna_ts11_600_staffs_riots_1842": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ts11_600_staffs_riots_1842",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
+    }
+  ],
+  "tna_ts11_601_staffs_riots_1842": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ts11_601_staffs_riots_1842",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
+    }
+  ],
+  "tna_ts11_602_1961_staffs_riots_1842": [
+    {
+      "id": "timeline-1842-oct-stafford-special-commission",
+      "label": "Oct 1842–1844 · Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1842-oct-stafford-special-commission"
+    },
+    {
+      "id": "archive-slot-w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "label": "TNA · TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_ts11_602_1961_staffs_riots_1842",
+      "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
+    }
+  ],
   "tna_wdb86_9_27_mawson_hanley_park": [
     {
       "id": "timeline-1897-hanley-park-opening",
@@ -36818,6 +38976,23 @@
       "q": "archive-slot:rec-hm-cylinder-depot-pringle-2026-shufflebotham-1920"
     }
   ],
+  "tna_wo416_353_151_gilbert_talbot_pow": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_tna_lpl_military_church_1805_1956",
+      "label": "TNA · TNA WO 416/353/151, ADM 363/588/141, WO 69/1/387, ADM 158/53/5/35, WO 69/150/103, ADM 188 (7 files), ADM 157/3052/11; LPL CC/ARCH/4/20/11 (1805–1956)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_wo416_353_151_gilbert_talbot_pow",
+      "q": "archive-slot:w69_track_d_tna_lpl_military_church_1805_1956"
+    }
+  ],
   "tna_wo416_60_359_george_caton_pow": [
     {
       "id": "timeline-1917-wwi-gas-cylinder-depot",
@@ -36833,6 +39008,40 @@
       "tab": "sources",
       "item": "source-tna_wo416_60_359_george_caton_pow",
       "q": "archive-slot:rec-bucknall-military-pow-service-files"
+    }
+  ],
+  "tna_wo69_1_387_william_buxton_rha_1805": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_tna_lpl_military_church_1805_1956",
+      "label": "TNA · TNA WO 416/353/151, ADM 363/588/141, WO 69/1/387, ADM 158/53/5/35, WO 69/150/103, ADM 188 (7 files), ADM 157/3052/11; LPL CC/ARCH/4/20/11 (1805–1956)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_wo69_1_387_william_buxton_rha_1805",
+      "q": "archive-slot:w69_track_d_tna_lpl_military_church_1805_1956"
+    }
+  ],
+  "tna_wo69_150_103_robert_proctor_ra_1847": [
+    {
+      "id": "timeline-1959-leek-road-widening-safety-debate",
+      "label": "1959 (1938–1959 plan) · Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1959-leek-road-widening-safety-debate"
+    },
+    {
+      "id": "archive-slot-w69_track_d_tna_lpl_military_church_1805_1956",
+      "label": "TNA · TNA WO 416/353/151, ADM 363/588/141, WO 69/1/387, ADM 158/53/5/35, WO 69/150/103, ADM 188 (7 files), ADM 157/3052/11; LPL CC/ARCH/4/20/11 (1805–1956)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_wo69_150_103_robert_proctor_ra_1847",
+      "q": "archive-slot:w69_track_d_tna_lpl_military_church_1805_1956"
     }
   ],
   "tna_yhl_po_pb_1891_hanley_electric": [
@@ -37545,6 +39754,23 @@
       "q": "archive-slot:rec-wave50-b3-medieval-rolls-canal-municipal"
     }
   ],
+  "ukpga_1864_c48_factory_acts_extension": [
+    {
+      "id": "timeline-1864-potteries-factory-acts-extension",
+      "label": "1864 · Factory Acts Extension Act 1864 for Potteries Trades & Arlidge Mortality Study",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1864-potteries-factory-acts-extension"
+    },
+    {
+      "id": "archive-slot-w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950",
+      "label": "UKLA · 27 & 28 Vict. c. 48 (1864); S.I. 1950/65; London Gazette 33829, 38097, 38518, 38822 (1932–1950); HC Deb 1913, 1948, 1949, 1950",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-ukpga_1864_c48_factory_acts_extension",
+      "q": "archive-slot:w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950"
+    }
+  ],
   "ukpga_1885_redistribution_of_seats_hanley": [
     {
       "id": "timeline-1851-hanley-charter-incorporation",
@@ -37576,6 +39802,23 @@
       "section": "Map",
       "tab": "map",
       "item": "stockton-brook-top-lock-group"
+    }
+  ],
+  "uksi_1950_65_pottery_health_welfare_regs": [
+    {
+      "id": "timeline-1932-potteries-silicosis-welfare-regulations",
+      "label": "1932–1950 · Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1932-potteries-silicosis-welfare-regulations"
+    },
+    {
+      "id": "archive-slot-w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950",
+      "label": "UKLA · 27 & 28 Vict. c. 48 (1864); S.I. 1950/65; London Gazette 33829, 38097, 38518, 38822 (1932–1950); HC Deb 1913, 1948, 1949, 1950",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-uksi_1950_65_pottery_health_welfare_regs",
+      "q": "archive-slot:w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950"
     }
   ],
   "uksi_1993_2635_nsch_trust": [
@@ -38556,6 +40799,23 @@
       "img": "wellcome_1943_cassel_hospital_ash_hall.jpg"
     }
   ],
+  "wellcome_px3u7h7w_1893_potteries_inquiry_c7240": [
+    {
+      "id": "timeline-1893-potteries-lead-poisoning-inquiry",
+      "label": "1893–1899 · Potteries Lead Poisoning Inquiry (C.7240), Arlidge & Trade Glaze Assays",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1893-potteries-lead-poisoning-inquiry"
+    },
+    {
+      "id": "archive-slot-w69_track_b_wellcome_potteries_health_reports_1843_1899",
+      "label": "WELLCOME · Wellcome qf2g94xt (1843), ue2au54w (1863–1864), x8jwujfw (1864), yb4b65uj (1892), px3u7h7w / C.7240 (1893), tfgdgda4 (1899)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-wellcome_px3u7h7w_1893_potteries_inquiry_c7240",
+      "q": "archive-slot:w69_track_b_wellcome_potteries_health_reports_1843_1899"
+    }
+  ],
   "wellcome_qddrct9t": [
     {
       "id": "gallery-wellcome_1859_basford_hall_fete_engraving.jpg",
@@ -38563,6 +40823,23 @@
       "section": "Gallery",
       "tab": "gallery",
       "img": "wellcome_1859_basford_hall_fete_engraving.jpg"
+    }
+  ],
+  "wellcome_qf2g94xt_1843_childrens_employment": [
+    {
+      "id": "timeline-1864-potteries-factory-acts-extension",
+      "label": "1864 · Factory Acts Extension Act 1864 for Potteries Trades & Arlidge Mortality Study",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1864-potteries-factory-acts-extension"
+    },
+    {
+      "id": "archive-slot-w69_track_b_wellcome_potteries_health_reports_1843_1899",
+      "label": "WELLCOME · Wellcome qf2g94xt (1843), ue2au54w (1863–1864), x8jwujfw (1864), yb4b65uj (1892), px3u7h7w / C.7240 (1893), tfgdgda4 (1899)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-wellcome_qf2g94xt_1843_childrens_employment",
+      "q": "archive-slot:w69_track_b_wellcome_potteries_health_reports_1843_1899"
     }
   ],
   "wellcome_smokeless_air_1949": [
@@ -38855,6 +41132,40 @@
       "img": "wellcome_1942_cassel_hospital_ash_hall.jpg"
     }
   ],
+  "wellcome_tfgdgda4_1899_burton_lead_pottery": [
+    {
+      "id": "timeline-1893-potteries-lead-poisoning-inquiry",
+      "label": "1893–1899 · Potteries Lead Poisoning Inquiry (C.7240), Arlidge & Trade Glaze Assays",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1893-potteries-lead-poisoning-inquiry"
+    },
+    {
+      "id": "archive-slot-w69_track_b_wellcome_potteries_health_reports_1843_1899",
+      "label": "WELLCOME · Wellcome qf2g94xt (1843), ue2au54w (1863–1864), x8jwujfw (1864), yb4b65uj (1892), px3u7h7w / C.7240 (1893), tfgdgda4 (1899)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-wellcome_tfgdgda4_1899_burton_lead_pottery",
+      "q": "archive-slot:w69_track_b_wellcome_potteries_health_reports_1843_1899"
+    }
+  ],
+  "wellcome_ue2au54w_1863_childrens_employment": [
+    {
+      "id": "timeline-1864-potteries-factory-acts-extension",
+      "label": "1864 · Factory Acts Extension Act 1864 for Potteries Trades & Arlidge Mortality Study",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1864-potteries-factory-acts-extension"
+    },
+    {
+      "id": "archive-slot-w69_track_b_wellcome_potteries_health_reports_1843_1899",
+      "label": "WELLCOME · Wellcome qf2g94xt (1843), ue2au54w (1863–1864), x8jwujfw (1864), yb4b65uj (1892), px3u7h7w / C.7240 (1893), tfgdgda4 (1899)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-wellcome_ue2au54w_1863_childrens_employment",
+      "q": "archive-slot:w69_track_b_wellcome_potteries_health_reports_1843_1899"
+    }
+  ],
   "wellcome_uhtgrsuz_cassel_1940": [
     {
       "id": "timeline-1941-cassel-hospital-ash-hall",
@@ -38915,6 +41226,40 @@
       "tab": "sources",
       "item": "source-wellcome_wxkv7hsb_cassel_1946_1948",
       "q": "archive-slot:rec-ash-hall-cassel-hospital-and-farmsteads"
+    }
+  ],
+  "wellcome_x8jwujfw_1864_arlidge_stoke_mortality": [
+    {
+      "id": "timeline-1864-potteries-factory-acts-extension",
+      "label": "1864 · Factory Acts Extension Act 1864 for Potteries Trades & Arlidge Mortality Study",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1864-potteries-factory-acts-extension"
+    },
+    {
+      "id": "archive-slot-w69_track_b_wellcome_potteries_health_reports_1843_1899",
+      "label": "WELLCOME · Wellcome qf2g94xt (1843), ue2au54w (1863–1864), x8jwujfw (1864), yb4b65uj (1892), px3u7h7w / C.7240 (1893), tfgdgda4 (1899)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-wellcome_x8jwujfw_1864_arlidge_stoke_mortality",
+      "q": "archive-slot:w69_track_b_wellcome_potteries_health_reports_1843_1899"
+    }
+  ],
+  "wellcome_yb4b65uj_1892_arlidge_occupations": [
+    {
+      "id": "timeline-1893-potteries-lead-poisoning-inquiry",
+      "label": "1893–1899 · Potteries Lead Poisoning Inquiry (C.7240), Arlidge & Trade Glaze Assays",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1893-potteries-lead-poisoning-inquiry"
+    },
+    {
+      "id": "archive-slot-w69_track_b_wellcome_potteries_health_reports_1843_1899",
+      "label": "WELLCOME · Wellcome qf2g94xt (1843), ue2au54w (1863–1864), x8jwujfw (1864), yb4b65uj (1892), px3u7h7w / C.7240 (1893), tfgdgda4 (1899)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-wellcome_yb4b65uj_1892_arlidge_occupations",
+      "q": "archive-slot:w69_track_b_wellcome_potteries_health_reports_1843_1899"
     }
   ],
   "wheelton_hind_1894": [

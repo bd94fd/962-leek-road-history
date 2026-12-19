@@ -1226,6 +1226,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'left',
       },
       {
+        landmarkId: 'a5009-a52-bucknall-junction',
+        label: 'Leek Rd Jct',
+        xPercent: 40,
+        yPercent: 64,
+        labelPlacement: 'left',
+      },
+      {
         landmarkId: 'bucknall-saw-mills-gas-depot',
         label: 'Saw Mills',
         xPercent: 64,
@@ -1407,6 +1414,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         label: 'St John Church',
         xPercent: 68,
         yPercent: 24,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'a5009-a52-bucknall-junction',
+        label: 'Leek Rd Jct',
+        xPercent: 40,
+        yPercent: 64,
         labelPlacement: 'left',
       },
       {
