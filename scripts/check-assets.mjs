@@ -590,7 +590,26 @@ export function validateAudioManifest({
     }
   }
 
+  const PREVIEW_AUDIO_FILES = new Set([
+    'preview/steam-trains-stuart-bell.mp3',
+    'preview/steam-trains-caro-davy.mp3',
+    'preview/when-bombs-fell-1942-stuart-bell.mp3',
+    'preview/when-bombs-fell-1942-caro-davy.mp3',
+  ]);
+
   if (fs.existsSync(publicAudioDir) && fs.statSync(publicAudioDir).isDirectory()) {
+    const previewDir = path.join(publicAudioDir, 'preview');
+    if (fs.existsSync(previewDir) && fs.statSync(previewDir).isDirectory()) {
+      for (const relPreview of PREVIEW_AUDIO_FILES) {
+        const previewPath = path.join(publicAudioDir, relPreview);
+        if (!fs.existsSync(previewPath) || !fs.statSync(previewPath).isFile()) {
+          addError(`Missing expected preview MP3 file at public/audio/${relPreview}`);
+        } else if (fs.statSync(previewPath).size === 0) {
+          addError(`Empty (0-byte) preview MP3 file at public/audio/${relPreview}`);
+        }
+      }
+    }
+
     const walkPublicAudio = (dir, prefix = '') => {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
         const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
@@ -598,7 +617,7 @@ export function validateAudioManifest({
         if (entry.isDirectory()) {
           walkPublicAudio(full, rel);
         } else if (entry.isFile() && entry.name.endsWith('.mp3')) {
-          if (!referencedAudioFiles.has(rel)) {
+          if (!referencedAudioFiles.has(rel) && !PREVIEW_AUDIO_FILES.has(rel)) {
             addError(
               `public/audio/${rel}: orphaned MP3 file not referenced in src/data/audioManifest.json`
             );

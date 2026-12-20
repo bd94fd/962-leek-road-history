@@ -165,9 +165,8 @@ describe('Wave 13 cohesive rollout — all 8 workstreams', () => {
     expect(decadeSelect.value).toBe(decades[0].value);
   });
 
-  it('WS6: supports 4 audio playback speeds (1.0x, 0.85x, 1.25x, 1.5x) and paragraph tap-to-seek in StoryReaderModal', async () => {
-    const user = userEvent.setup();
-    const spoken: Array<{ text: string; rate: number }> = [];
+  it('WS6: hides legacy audio playback speed and paragraph tap-to-seek controls in StoryReaderModal while AUDIO_NARRATION_ENABLED is false', async () => {
+    const speakMock = vi.fn();
     const originalSpeech = window.speechSynthesis;
     const originalUtterance = globalThis.SpeechSynthesisUtterance;
 
@@ -186,9 +185,7 @@ describe('Wave 13 cohesive rollout — all 8 workstreams', () => {
     Object.defineProperty(window, 'speechSynthesis', {
       configurable: true,
       value: {
-        speak: vi.fn((u: FakeUtterance) => {
-          spoken.push({ text: u.text, rate: u.rate });
-        }),
+        speak: speakMock,
         cancel: vi.fn(),
         pause: vi.fn(),
         resume: vi.fn(),
@@ -211,23 +208,11 @@ describe('Wave 13 cohesive rollout — all 8 workstreams', () => {
         />
       );
 
-      await user.click(screen.getByRole('button', { name: 'Play read-aloud' }));
-      expect(spoken[0]?.rate).toBe(1);
-
-      // Cycle speeds: 1.0 -> 0.85 -> 1.25 -> 1.5
-      const speedBtn = screen.getByRole('button', { name: /Read-aloud speed/i });
-      await user.click(speedBtn);
-      expect(spoken[spoken.length - 1]?.rate).toBe(0.85);
-      await user.click(speedBtn);
-      expect(spoken[spoken.length - 1]?.rate).toBe(1.25);
-      await user.click(speedBtn);
-      expect(spoken[spoken.length - 1]?.rate).toBe(1.5);
-
-      // Paragraph tap-to-seek button seeks directly to that paragraph
-      const seekButtons = screen.getAllByRole('button', { name: /Read aloud from paragraph/i });
-      expect(seekButtons.length).toBeGreaterThanOrEqual(story.paragraphs.length);
-      await user.click(seekButtons[0]);
-      expect(spoken[spoken.length - 1]?.text).toBe(story.paragraphs[0]);
+      expect(screen.queryByRole('button', { name: 'Play read-aloud' })).toBeNull();
+      expect(screen.queryByRole('button', { name: /Read-aloud speed/i })).toBeNull();
+      expect(screen.queryByRole('button', { name: /Read aloud from paragraph/i })).toBeNull();
+      expect(screen.getByText(story.paragraphs[0])).toBeTruthy();
+      expect(speakMock).not.toHaveBeenCalled();
     } finally {
       Object.defineProperty(window, 'speechSynthesis', {
         configurable: true,

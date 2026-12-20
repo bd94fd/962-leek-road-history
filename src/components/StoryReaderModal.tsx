@@ -22,6 +22,7 @@ import {
   X,
 } from 'lucide-react';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AUDIO_NARRATION_ENABLED } from '../constants/featureFlags';
 import {
   AudioTourProvider,
   buildStorySpeechSegments,
@@ -910,114 +911,118 @@ function StoryReaderModalInner({
             </div>
 
             {/* "Listen Together" Read-Aloud Audio Player */}
-            <section
-              aria-label="Listen Together read-aloud player"
-              className="rounded-2xl bg-surface-muted border border-border-hairline p-3.5 sm:p-4 space-y-2.5"
-            >
-              {speechAvailable ? (
-                <>
-                  <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2.5 sm:gap-y-1">
-                    <button
-                      type="button"
-                      onClick={handleTogglePlayPause}
-                      aria-label={isPlaying && !isPaused ? 'Pause read-aloud' : 'Play read-aloud'}
-                      className="col-start-1 row-start-1 sm:row-span-2 inline-flex items-center justify-center w-12 h-12 rounded-full bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0 shadow-card"
-                    >
-                      {isPlaying && !isPaused ? (
-                        <Pause className="w-5 h-5" aria-hidden="true" />
-                      ) : (
-                        <Play className="w-5 h-5 translate-x-0.5" aria-hidden="true" />
-                      )}
-                    </button>
+            {AUDIO_NARRATION_ENABLED && (
+              <section
+                aria-label="Listen Together read-aloud player"
+                className="rounded-2xl bg-surface-muted border border-border-hairline p-3.5 sm:p-4 space-y-2.5"
+              >
+                {speechAvailable ? (
+                  <>
+                    <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2.5 sm:gap-y-1">
+                      <button
+                        type="button"
+                        onClick={handleTogglePlayPause}
+                        aria-label={isPlaying && !isPaused ? 'Pause read-aloud' : 'Play read-aloud'}
+                        className="col-start-1 row-start-1 sm:row-span-2 inline-flex items-center justify-center w-12 h-12 rounded-full bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0 shadow-card"
+                      >
+                        {isPlaying && !isPaused ? (
+                          <Pause className="w-5 h-5" aria-hidden="true" />
+                        ) : (
+                          <Play className="w-5 h-5 translate-x-0.5" aria-hidden="true" />
+                        )}
+                      </button>
 
-                    <div className="col-start-2 row-start-1 min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-ink-primary whitespace-nowrap">
-                        <Volume2 className="w-4 h-4 text-[#1F5E5B] shrink-0" aria-hidden="true" />
-                        <span>Listen Together</span>
-                      </span>
-                      <span className="text-xs font-medium text-ink-secondary whitespace-nowrap">
-                        ~{estimatedMinutes} min read
-                      </span>
+                      <div className="col-start-2 row-start-1 min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-sm font-bold text-ink-primary whitespace-nowrap">
+                          <Volume2 className="w-4 h-4 text-[#1F5E5B] shrink-0" aria-hidden="true" />
+                          <span>Listen Together</span>
+                        </span>
+                        <span className="text-xs font-medium text-ink-secondary whitespace-nowrap">
+                          ~{estimatedMinutes} min read
+                        </span>
+                      </div>
+
+                      {(() => {
+                        const rateMeta = getSpeechRateMeta(speechRate);
+                        return (
+                          <button
+                            type="button"
+                            onClick={handleToggleSpeed}
+                            aria-label={`Read-aloud speed: ${rateMeta.prefix}${rateMeta.badge}. Tap to cycle speed.`}
+                            className="col-start-3 row-start-1 sm:row-span-2 px-3 py-2 min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-white text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0 tabular-nums"
+                          >
+                            <span className="hidden sm:inline">{rateMeta.prefix}</span>
+                            <span>{rateMeta.badge}</span>
+                          </button>
+                        );
+                      })()}
+
+                      {/* Canal Teal Scrubbable Timeline: full width on mobile, inline on sm+ */}
+                      <StoryAudioTimeline
+                        isCurrentStoryAudio={isCurrentStoryAudio}
+                        isPlaying={isPlaying}
+                        playbackBackend={playbackBackend}
+                        currentSegmentIndex={currentSegmentIndex}
+                        speechSegmentsLength={speechSegments.length}
+                        readAloudPercent={readAloudPercent}
+                      />
                     </div>
-
-                    {(() => {
-                      const rateMeta = getSpeechRateMeta(speechRate);
-                      return (
+                    {speechError ? (
+                      <div
+                        role="alert"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-potteries-brick/10 border border-potteries-brick/35 px-3 py-2 text-xs text-potteries-brick"
+                      >
+                        <span className="font-medium">{speechError}</span>
                         <button
                           type="button"
-                          onClick={handleToggleSpeed}
-                          aria-label={`Read-aloud speed: ${rateMeta.prefix}${rateMeta.badge}. Tap to cycle speed.`}
-                          className="col-start-3 row-start-1 sm:row-span-2 px-3 py-2 min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-white text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0 tabular-nums"
+                          onClick={() =>
+                            audioActions.playStory(story, queueIds, currentSegmentIndex)
+                          }
+                          className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
                         >
-                          <span className="hidden sm:inline">{rateMeta.prefix}</span>
-                          <span>{rateMeta.badge}</span>
+                          Retry
                         </button>
-                      );
-                    })()}
-
-                    {/* Canal Teal Scrubbable Timeline: full width on mobile, inline on sm+ */}
-                    <StoryAudioTimeline
-                      isCurrentStoryAudio={isCurrentStoryAudio}
-                      isPlaying={isPlaying}
-                      playbackBackend={playbackBackend}
-                      currentSegmentIndex={currentSegmentIndex}
-                      speechSegmentsLength={speechSegments.length}
-                      readAloudPercent={readAloudPercent}
-                    />
+                      </div>
+                    ) : (
+                      <div className="flex flex-wrap items-center justify-between gap-2 sm:pl-15">
+                        <p
+                          role="status"
+                          aria-live="polite"
+                          className="text-copy-secondary text-ink-secondary"
+                        >
+                          {isPlaying
+                            ? isPaused
+                              ? 'Paused — tap play to continue reading aloud.'
+                              : `Reading aloud (${currentSegmentIndex + 1} of ${speechSegments.length})…`
+                            : 'Reads the story, spot-it clue, and fact aloud together.'}
+                        </p>
+                        <button
+                          type="button"
+                          aria-pressed={autoAdvance}
+                          onClick={audioActions.toggleAutoAdvance}
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
+                            autoAdvance
+                              ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
+                              : 'bg-paper-bg text-ink-primary border-control-border hover:bg-white'
+                          }`}
+                        >
+                          <Repeat className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>Auto-advance {autoAdvance ? 'on' : 'off'}</span>
+                        </button>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="flex items-start gap-2.5 text-copy-secondary text-ink-secondary">
+                    <Volume2 className="w-4 h-4 text-[#1F5E5B] shrink-0 mt-1" aria-hidden="true" />
+                    <span>
+                      <strong className="text-ink-primary">Listen Together:</strong> Read-aloud
+                      audio is unavailable in this browser, but you can read the full story below.
+                    </span>
                   </div>
-                  {speechError ? (
-                    <div
-                      role="alert"
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-potteries-brick/10 border border-potteries-brick/35 px-3 py-2 text-xs text-potteries-brick"
-                    >
-                      <span className="font-medium">{speechError}</span>
-                      <button
-                        type="button"
-                        onClick={() => audioActions.playStory(story, queueIds, currentSegmentIndex)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
-                      >
-                        Retry
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="flex flex-wrap items-center justify-between gap-2 sm:pl-15">
-                      <p
-                        role="status"
-                        aria-live="polite"
-                        className="text-copy-secondary text-ink-secondary"
-                      >
-                        {isPlaying
-                          ? isPaused
-                            ? 'Paused — tap play to continue reading aloud.'
-                            : `Reading aloud (${currentSegmentIndex + 1} of ${speechSegments.length})…`
-                          : 'Reads the story, spot-it clue, and fact aloud together.'}
-                      </p>
-                      <button
-                        type="button"
-                        aria-pressed={autoAdvance}
-                        onClick={audioActions.toggleAutoAdvance}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
-                          autoAdvance
-                            ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
-                            : 'bg-paper-bg text-ink-primary border-control-border hover:bg-white'
-                        }`}
-                      >
-                        <Repeat className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>Auto-advance {autoAdvance ? 'on' : 'off'}</span>
-                      </button>
-                    </div>
-                  )}
-                </>
-              ) : (
-                <div className="flex items-start gap-2.5 text-copy-secondary text-ink-secondary">
-                  <Volume2 className="w-4 h-4 text-[#1F5E5B] shrink-0 mt-1" aria-hidden="true" />
-                  <span>
-                    <strong className="text-ink-primary">Listen Together:</strong> Read-aloud audio
-                    is unavailable in this browser, but you can read the full story below.
-                  </span>
-                </div>
-              )}
-            </section>
+                )}
+              </section>
+            )}
 
             {/* Quick Fact · Show a Kid Callout (above paragraph 1 for immediate family sharing) */}
             <section

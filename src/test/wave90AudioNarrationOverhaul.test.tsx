@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import { act, render, waitFor } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AudioTourProvider, useAudioTour } from '../contexts/AudioTourContext';
 import audioManifest from '../data/audioManifest.json';
@@ -195,7 +195,7 @@ describe('Wave 90 — Edge Neural British Voices, v4 SW Cache Busting & Playback
     });
   });
 
-  it('queues seeks until loadedmetadata/canplay instead of setting audio.currentTime prematurely and appends ?v=3', () => {
+  it('blocks playStory, playStoryById, playGuidedStop, and speechSynthesis fallback when AUDIO_NARRATION_ENABLED is false', async () => {
     const { instances } = createMockAudioHarness();
     const speakSpy = vi.fn();
     vi.stubGlobal('speechSynthesis', {
@@ -222,135 +222,18 @@ describe('Wave 90 — Edge Neural British Voices, v4 SW Cache Busting & Playback
     );
 
     const story = ENRICHED_LOCAL_STORIES[0];
+    expect(ctxBox.current?.speechAvailable).toBe(false);
+
     act(() => {
       ctxBox.current?.playStory(story, [story.id], 2);
     });
+    const startedById = await ctxBox.current?.playStoryById(story.id, [story.id]);
+    const startedGuided = await ctxBox.current?.playGuidedStop('chronological-era', 'stop-1');
 
-    const player = instances.find((inst) => inst.src.length > 0);
-    expect(player).toBeDefined();
-    expect(player?.src).toMatch(/\?v=3$/);
-    // Must NOT have written currentTime synchronously before loadedmetadata
-    expect(player?.currentTimeWrites).toEqual([]);
-
-    // Now simulate loadedmetadata with readyState >= 1
-    act(() => {
-      if (player) {
-        player.readyState = 1;
-        player.onloadedmetadata?.();
-      }
-    });
-
-    expect(player?.currentTimeWrites.length).toBe(1);
-    expect(player?.currentTimeWrites[0]).toBeGreaterThan(0);
-    expect(speakSpy).not.toHaveBeenCalled();
-  });
-
-  it('pauses cleanly on NotAllowedError without falling back to robotic window.speechSynthesis', async () => {
-    const notAllowed = new Error('Autoplay blocked');
-    notAllowed.name = 'NotAllowedError';
-    createMockAudioHarness(() => Promise.reject(notAllowed));
-
-    const speakSpy = vi.fn();
-    vi.stubGlobal('speechSynthesis', {
-      speak: speakSpy,
-      cancel: vi.fn(),
-      getVoices: () => [],
-    });
-    vi.stubGlobal(
-      'SpeechSynthesisUtterance',
-      class {
-        text: string;
-        constructor(t: string) {
-          this.text = t;
-        }
-      }
-    );
-
-    const ctxBox: { current: ReturnType<typeof useAudioTour> | null } = { current: null };
-
-    render(
-      <AudioTourProvider>
-        <AudioTourHarness ctxBox={ctxBox} />
-      </AudioTourProvider>
-    );
-
-    const story = ENRICHED_LOCAL_STORIES[0];
-    act(() => {
-      ctxBox.current?.playStory(story, [story.id], 0);
-    });
-
-    await waitFor(() => {
-      expect(ctxBox.current?.isPaused).toBe(true);
-    });
-    expect(ctxBox.current?.playbackBackend).toBe('neural');
-    expect(speakSpy).not.toHaveBeenCalled();
-  });
-
-  it('ignores AbortError and stale/empty-src/MEDIA_ERR_ABORTED onerror events without falling back to speechSynthesis', async () => {
-    const abortErr = new Error('The play() request was interrupted');
-    abortErr.name = 'AbortError';
-    const { instances } = createMockAudioHarness(() => Promise.reject(abortErr));
-
-    const speakSpy = vi.fn();
-    vi.stubGlobal('speechSynthesis', {
-      speak: speakSpy,
-      cancel: vi.fn(),
-      getVoices: () => [],
-    });
-    vi.stubGlobal(
-      'SpeechSynthesisUtterance',
-      class {
-        text: string;
-        constructor(t: string) {
-          this.text = t;
-        }
-      }
-    );
-
-    const ctxBox: { current: ReturnType<typeof useAudioTour> | null } = { current: null };
-
-    render(
-      <AudioTourProvider>
-        <AudioTourHarness ctxBox={ctxBox} />
-      </AudioTourProvider>
-    );
-
-    const story = ENRICHED_LOCAL_STORIES[0];
-    act(() => {
-      ctxBox.current?.playStory(story, [story.id], 0);
-    });
-
-    const player = instances.find((inst) => inst.src.length > 0);
-    expect(player).toBeDefined();
-
-    // 1. MEDIA_ERR_ABORTED (code 1) should be ignored
-    act(() => {
-      if (player) {
-        player.error = { code: 1 };
-        player.onerror?.();
-      }
-    });
-
-    // 2. Empty src reset onerror should be ignored
-    act(() => {
-      if (player) {
-        player.error = { code: 4 };
-        player.src = '';
-        player.onerror?.();
-      }
-    });
-
-    // 3. Superseded src onerror should be ignored
-    act(() => {
-      if (player) {
-        player.src = '/audio/female/some-other-track.mp3?v=3';
-        player.onerror?.();
-      }
-    });
-
-    await waitFor(() => {
-      expect(ctxBox.current?.playbackBackend).toBe('neural');
-    });
+    expect(startedById).toBe(false);
+    expect(startedGuided).toBe(false);
+    expect(ctxBox.current?.isPlaying).toBe(false);
+    expect(instances.filter((inst) => inst.src.length > 0)).toHaveLength(0);
     expect(speakSpy).not.toHaveBeenCalled();
   });
 });

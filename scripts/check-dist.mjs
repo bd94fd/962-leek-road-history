@@ -668,7 +668,24 @@ export function verifyDistDirectory({
             }
           }
         }
+        const previewAudioFiles = new Set([
+          'preview/steam-trains-stuart-bell.mp3',
+          'preview/steam-trains-caro-davy.mp3',
+          'preview/when-bombs-fell-1942-stuart-bell.mp3',
+          'preview/when-bombs-fell-1942-caro-davy.mp3',
+        ]);
         if (fs.existsSync(distAudioDir) && fs.statSync(distAudioDir).isDirectory()) {
+          const distPreviewDir = path.join(distAudioDir, 'preview');
+          if (fs.existsSync(distPreviewDir) && fs.statSync(distPreviewDir).isDirectory()) {
+            for (const relPreview of previewAudioFiles) {
+              const distPreviewFile = path.join(distAudioDir, relPreview);
+              if (!fs.existsSync(distPreviewFile) || !fs.statSync(distPreviewFile).isFile()) {
+                errors.push(`Missing expected preview MP3 in dist/audio/: ${relPreview}`);
+              } else if (fs.statSync(distPreviewFile).size === 0) {
+                errors.push(`Empty (0-byte) preview MP3 in dist/audio/: ${relPreview}`);
+              }
+            }
+          }
           const walkAudioMp3s = (dir, prefix = '') => {
             for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
               const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
@@ -676,7 +693,7 @@ export function verifyDistDirectory({
               if (entry.isDirectory()) {
                 walkAudioMp3s(full, rel);
               } else if (entry.isFile() && entry.name.endsWith('.mp3')) {
-                if (!expectedAudioFiles.has(rel)) {
+                if (!expectedAudioFiles.has(rel) && !previewAudioFiles.has(rel)) {
                   errors.push(`Unexpected extra orphan MP3 in dist/audio/: ${rel}`);
                 }
               }

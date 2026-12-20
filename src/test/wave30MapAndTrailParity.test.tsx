@@ -12,7 +12,7 @@ import ExploreTab from '../components/ExploreTab';
 import { OfflineStatusBanner } from '../components/OfflineStatusBanner';
 import { SpyglassLensOverlay } from '../components/SpyglassLensOverlay';
 import StoryReaderModal from '../components/StoryReaderModal';
-import { AudioTourProvider, buildStorySpeechSegments } from '../contexts/AudioTourContext';
+import { AudioTourProvider } from '../contexts/AudioTourContext';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
 import { MAP_LANDMARKS } from '../data/mapData';
 import { buildHashState, parseHashState } from '../utils/hashState';
@@ -559,16 +559,8 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
     expect(bannerText).not.toMatch(/saved trails.*ready/i);
   });
 
-  it('Feature 5: persists audio tour across modal close, auto-advances stops, wires mediaSession/wakeLock, and shows 45m GPS arrival banner with 75m hysteresis', async () => {
-    // Mock speechSynthesis + SpeechSynthesisUtterance
-    const spokenUtterances: Array<{
-      text: string;
-      onend: ((ev: Event) => void) | null;
-      onerror: ((ev: Event) => void) | null;
-    }> = [];
-    const speakMock = vi.fn((utt) => {
-      spokenUtterances.push(utt);
-    });
+  it('Feature 5: keeps legacy audio controls hidden while preserving 45m GPS arrival banner with 75m hysteresis', async () => {
+    const speakMock = vi.fn();
     const cancelMock = vi.fn();
 
     class MockUtterance {
@@ -594,23 +586,6 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
       },
     });
 
-    // Mock navigator.mediaSession and navigator.wakeLock
-    const setActionHandlerMock = vi.fn();
-    Object.defineProperty(navigator, 'mediaSession', {
-      configurable: true,
-      value: {
-        metadata: null,
-        playbackState: 'none',
-        setActionHandler: setActionHandlerMock,
-      },
-    });
-    const wakeLockReleaseMock = vi.fn(async () => {});
-    const wakeLockRequestMock = vi.fn(async () => ({ release: wakeLockReleaseMock }));
-    Object.defineProperty(navigator, 'wakeLock', {
-      configurable: true,
-      value: { request: wakeLockRequestMock },
-    });
-
     const user = userEvent.setup();
     const trailStories = ENRICHED_LOCAL_STORIES.filter((s) => s.adventureId === 'trains-canal');
     const onOpenStory = vi.fn();
@@ -624,16 +599,10 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
         onOpenStory={onOpenStory}
       />
     );
-    await user.click(screen.getByRole('button', { name: 'Play read-aloud' }));
-    expect(speakMock).toHaveBeenCalledTimes(1);
-    expect(setActionHandlerMock).toHaveBeenCalledWith('play', expect.any(Function));
-    expect(wakeLockRequestMock).toHaveBeenCalledWith('screen');
+    expect(screen.queryByRole('button', { name: 'Play read-aloud' })).toBeNull();
+    expect(speakMock).not.toHaveBeenCalled();
 
-    // Close modal -> speech must NOT be cancelled; mini-player takes over
-    cancelMock.mockClear();
     await user.click(screen.getByRole('button', { name: 'Close story' }));
-    expect(cancelMock).not.toHaveBeenCalled();
-
     rerender(
       <PersistentAudioHarness
         modalOpen={false}
@@ -642,23 +611,7 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
         onOpenStory={onOpenStory}
       />
     );
-    const miniPlayer = screen.getByTestId('audio-tour-mini-player');
-    expect(miniPlayer.textContent).toContain(trailStories[0].title);
-
-    // Enable Auto-advance and finish every segment of stop 1 -> should auto-advance to stop 2
-    await user.click(screen.getByRole('button', { name: 'Auto-advance off' }));
-    const totalSegments = buildStorySpeechSegments(trailStories[0]).length;
-    for (let i = 0; i < totalSegments; i += 1) {
-      act(() => {
-        spokenUtterances[spokenUtterances.length - 1].onend?.(new Event('end'));
-      });
-    }
-
-    await waitFor(() => {
-      expect(screen.getByTestId('audio-tour-mini-player').textContent).toContain(
-        trailStories[1].title
-      );
-    });
+    expect(screen.queryByTestId('audio-tour-mini-player')).toBeNull();
 
     // Test 45m GPS arrival banner with 75m hysteresis in HistoricMapTab
     let geoSuccessCb: ((pos: GeolocationPosition) => void) | null = null;
@@ -703,7 +656,7 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
 
     const arrivalBanner = await screen.findByTestId('gps-arrival-banner');
     expect(arrivalBanner.textContent).toContain(targetLandmark.shortTitle);
-    expect(screen.getByRole('button', { name: /Play Audio/i })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Play Audio/i })).toBeNull();
     expect(screen.getByRole('button', { name: /Stamp Passport/i })).toBeTruthy();
 
     // Dismiss banner; staying within 75m should NOT re-trigger banner

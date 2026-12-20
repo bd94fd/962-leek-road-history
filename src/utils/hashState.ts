@@ -1480,3 +1480,14 @@ export function buildHashState(state: ArchiveUrlState): string {
   const serialized = params.toString();
   return serialized ? `#${serialized}` : '';
 }
+
+/**
+ * Returns true when the URL hash targets the unlisted `#/audio-preview` comparison route.
+ */
+export function isAudioPreviewHash(hash: string): boolean {
+  const cleaned = hash.replace(/^#/, '').trim();
+  if (!cleaned) return false;
+  const [pathPart] = cleaned.split('?');
+  const normalized = pathPart.replace(/^\/+|\/+$/g, '').toLowerCase();
+  return normalized === 'audio-preview';
+}
