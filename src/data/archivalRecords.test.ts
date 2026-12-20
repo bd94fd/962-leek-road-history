@@ -664,11 +664,13 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
     expect(RESIDENT_SUMMARY.maxYear).toBe(Math.max(...years));
     expect(RESIDENT_SUMMARY.minYear).toBe(1911);
     expect(RESIDENT_SUMMARY.maxYear).toBe(1960);
-    expect(verifiedPost1950sResidents).toHaveLength(3);
+    expect(verifiedPost1950sResidents).toHaveLength(5);
     expect(verifiedPost1950sResidents.map((r) => r.modernAddress?.modernHouseNo).sort()).toEqual([
       '964',
       '978',
       '980',
+      '984',
+      '984',
     ]);
   });
 

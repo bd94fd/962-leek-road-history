@@ -136,7 +136,7 @@ describe('Wave 87: Speed & Performance Optimization regressions', () => {
       expect(overviewKeys.length + coreKeys.length + nationalKeys.length + mediaKeys.length).toBe(
         allKeys.length
       );
-      expect(allKeys.length).toBe(3030);
+      expect(allKeys.length).toBe(3034);
 
       // Every source has a tier entry in the lightweight sourceTierIndex
       for (const id of allKeys.slice(0, 50)) {

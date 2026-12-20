@@ -1052,6 +1052,73 @@
       "transcriptionText": "CHELL, Arthur Bratt, 980 Leek Road, Hanley, Stoke-on-Trent, Retired Painter and Decorator. Died 21st February 1967 (London Gazette Issue 44280, p. 3677, 31 March 1967)."
     },
     {
+      "id": "res-984-bradshaw-2001",
+      "recordType": "resident_attestation",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "The London Gazette, Notices 4587698 (Issue 64354, p. 6140, 25 Mar 2024) and 4631906 (Issue 64410, p. 10574, 30 May 2024) — County Court at Stoke-on-Trent Nos. 18 and 19 of 2001",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Notice of Intended Dividend notices 4587698 (Issue 64354, p. 6140, 25 March 2024) and 4631906 (Issue 64410, p. 10574, 30 May 2024): bankruptcy orders dated 17 January 2001 against Anthony Bradshaw, Scaffolder, born 11 December 1963, and Judith Bradshaw, Staff Nurse, born 20 September 1965, both of 984 Leek Road, Stoke-on-Trent, ST1 6AT.",
+      "sourceUrl": "https://www.thegazette.co.uk/notice/4587698",
+      "sourceIds": [
+        "gazette_2024_64354_p6140_bradshaw_984",
+        "gazette_2024_64410_p10574_bradshaw_984"
+      ],
+      "modernAddress": {
+        "modernHouseNo": "984",
+        "bayIndexFromRiver": 24,
+        "addressAsRecorded": "984 Leek Road, Stoke-on-Trent, ST1 6AT",
+        "parish": "Stoke-on-Trent",
+        "postcode": "ST1 6AT"
+      },
+      "resident": {
+        "name": "Anthony & Judith Bradshaw",
+        "surnameVariants": [
+          "Bradshaw"
+        ],
+        "attestedDateDisplay": "17 Jan 2001 (dividend notices 2024)",
+        "earliestAttested": "2001-01-17",
+        "latestAttested": "2001-01-17",
+        "tradeOrRole": "Scaffolder & Staff Nurse · Bay 24",
+        "biography": "Two London Gazette notices record separate bankruptcy orders made at the County Court at Stoke-on-Trent on 17 January 2001 (matters 18 and 19 of 2001) against Anthony Bradshaw, scaffolder, born 11 December 1963, and Judith Bradshaw, staff nurse, born 20 September 1965, both of 984 Leek Road, Stoke-on-Trent, ST1 6AT. The notices were published on 25 March 2024 (notice 4587698) and 30 May 2024 (notice 4631906) to declare intended dividends, and each carries the official caveat that the person was discharged from the proceedings and may no longer have a connection with the address listed. No. 984 is Bay 24 from the River Trent bridge.",
+        "highlight": "Bay 24 (984) — 2001 bankruptcy orders"
+      },
+      "transcriptionText": "BRADSHAW, Anthony, 984 Leek Road, Stoke-on-trent ST1 6AT, Scaffolder, born 11 December 1963; and BRADSHAW, Judith, 984 Leek Road, Stoke-on-trent ST1 6AT, Staff Nurse, born 20 September 1965. Bankruptcy orders 17 January 2001 (County Court at Stoke-on-Trent Nos. 18 and 19 of 2001; London Gazette notices 4587698 and 4631906, 2024)."
+    },
+    {
+      "id": "res-984-condliffe-2009",
+      "recordType": "resident_attestation",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "The London Gazette, Notice L-59089-842500 (Issue 59089, 12 Jun 2009) — Preston County Court No. 503 of 2009",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Bankruptcy Orders notice L-59089-842500 (Issue 59089, 12 June 2009): Emma Louise Condliffe, soldier, of 10 Chindits Way, Preston PR2 8DG, previously 984 Leek Road, Bucknall, Stoke-on-Trent, ST1 6AT; bankruptcy order dated 9 June 2009 (Preston County Court No. 503 of 2009).",
+      "sourceUrl": "https://www.thegazette.co.uk/notice/L-59089-842500",
+      "sourceIds": [
+        "gazette_2009_59089_condliffe_984"
+      ],
+      "modernAddress": {
+        "modernHouseNo": "984",
+        "bayIndexFromRiver": 24,
+        "addressAsRecorded": "984 Leek Road, Bucknall, Stoke-on-Trent, ST1 6AT",
+        "parish": "Bucknall",
+        "postcode": "ST1 6AT"
+      },
+      "resident": {
+        "name": "Emma Louise Condliffe",
+        "surnameVariants": [
+          "Condliffe"
+        ],
+        "attestedDateDisplay": "Formerly of 984 before 9 Jun 2009",
+        "earliestAttested": "2009-06-09",
+        "latestAttested": "2009-06-09",
+        "tradeOrRole": "Soldier · Former occupant of Bay 24",
+        "biography": "The London Gazette Bankruptcy Orders notice L-59089-842500 (Issue 59089, 12 June 2009) records Emma Louise Condliffe, soldier, then of 10 Chindits Way, Preston, Lancashire, as previously of 984 Leek Road, Bucknall, Stoke-on-Trent, ST1 6AT, with a bankruptcy order dated 9 June 2009 (Preston County Court No. 503 of 2009). The wording attests 984 Leek Road as a former address before June 2009; it does not establish occupation at the date of publication. No. 984 is Bay 24 from the River Trent bridge.",
+        "highlight": "Bay 24 (984) — former occupant by 2009"
+      },
+      "transcriptionText": "CONDLIFFE, Emma Louise, soldier, of 10 Chindits Way, Preston, PR2 8DG, Lancashire, previously 984 Leek Road, Bucknall, Stoke-on-trent, ST1 6AT. Bankruptcy order 9 June 2009 (Preston County Court No. 503 of 2009; London Gazette Issue 59089, notice L-59089-842500, 12 June 2009)."
+    },
+    {
       "id": "slot-tna-ir58-hanley-north",
       "recordType": "archive_slot",
       "repositoryCode": "TNA",
@@ -6081,6 +6148,20 @@
         "tna_d4452_1_1"
       ],
       "notes": "Pringle et al. (2026) Figs. 4 & 7 (OS Staffordshire XII.14 1880/1900/1924 panels at ~389740, 347520) and Past Track 35675 (Sept 1963 travelling-crane legs behind Bucknall Station) place a Bucknall Saw Mill immediately behind Bucknall Station (~600 m south-west of the current 53.0291, -2.1489 pin). Inspect original Staffs RO D4452/2/3/1/1 July 1917 Cadman lease plan and full OS XII.14 sheets before moving any map marker."
+    },
+    {
+      "id": "followup-d4452-1-29-moss-simpson-house-bundles",
+      "subject": "Moss & Simpson builder-estate house bundles (Staffs RO D4452/1/29) — search the wider D4452/1 series for Abbey Road / Trent Terrace house deeds",
+      "repositoryCode": "SRO",
+      "archiveReference": "D4452/1/29/1/10 and siblings D4452/1/29/1/1–16",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Staffordshire Record Office D4452/1/29/1/10, 'Papers relating to 6 houses in Leek Road, Hanley (No.s 112, 114, 116, 118, 120 and 122)', 1900–1907; catalogue description read through The National Archives Discovery on 20 December 2026.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/fd2cfa3b-fd7a-4cfc-9b16-fd4b530f56f0",
+      "sourceIds": [
+        "tna_d4452_1_29_1_10_leek_road_hanley"
+      ],
+      "notes": "D4452/1/29/1 is the house-deed bundle series of the Cobridge builder-landlords Thomas Moss and Samuel Johnson Simpson. Item /10 covers six messuages on Leek Road, Hanley (Nos. 112–122) conveyed to S J Simpson on 29 January 1900, with an Alfred Henry Cook / Robert Audley trust schedule of 1907: evidence of speculative Leek Road house-building by the Moss/Simpson partnership at the turn of the twentieth century. The sibling items name Hamilton Road (Birches Head), Percy Street (Hanley), Abbey Street (Cobridge), Harold Street (Smallthorne), Macclesfield Street (Burslem) and the Jackfield Estate (Burslem), but no item in this series names Abbey Road, Bucknall, or Trent Terrace. Next step: search the wider D4452/1 catalogue (not only the /29 branch) for Abbey Road or Leek Road, Bucknall house bundles, and compare the /10 plan and schedule for any builder or surveyor name that recurs on the Trent Terrace deeds. This is a catalogue-level result only; no original document has been inspected."
     }
   ]
 }
