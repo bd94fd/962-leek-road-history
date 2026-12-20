@@ -161,27 +161,32 @@ function makeMockAudioContext(narratorVoice: 'male' | 'female'): AudioTourContex
 }
 
 describe('Wave 85 — Kokoro-82M Audio Upgrade & Service Worker Cache Busting', () => {
-  it('bumps AUDIO_CACHE to bucknall-archive-audio-v3 and purges stale v1 audio cache on SW activate', async () => {
+  it('bumps AUDIO_CACHE to bucknall-archive-audio-v4 and purges stale v1/v2/v3 audio caches on SW activate', async () => {
     const swSource = fs.readFileSync(path.resolve(process.cwd(), 'public', 'sw.js'), 'utf8');
-    expect(swSource).toContain("const AUDIO_CACHE = 'bucknall-archive-audio-v3';");
+    expect(swSource).toContain("const AUDIO_CACHE = 'bucknall-archive-audio-v4';");
 
     const harness = createSwHarness();
     harness.store.set(
       'bucknall-archive-audio-v1',
-      new Map([['/audio/male/story-trent-terrace.mp3', new Response('stale')]])
+      new Map([['/audio/male/story-trent-terrace.mp3', new Response('stale-v1')]])
     );
     harness.store.set(
       'bucknall-archive-audio-v3',
-      new Map([['/audio/male/story-trent-terrace.mp3?v=2', new Response('fresh')]])
+      new Map([['/audio/male/story-trent-terrace.mp3?v=2', new Response('stale-v3')]])
+    );
+    harness.store.set(
+      'bucknall-archive-audio-v4',
+      new Map([['/audio/male/story-trent-terrace.mp3?v=3', new Response('fresh')]])
     );
 
     await harness.dispatchActivate();
 
     expect(harness.store.has('bucknall-archive-audio-v1')).toBe(false);
-    expect(harness.store.has('bucknall-archive-audio-v3')).toBe(true);
+    expect(harness.store.has('bucknall-archive-audio-v3')).toBe(false);
+    expect(harness.store.has('bucknall-archive-audio-v4')).toBe(true);
   });
 
-  it('caches and slices Range requests for versioned ?v=2 audio URLs without hitting stale unversioned SAVED_TRAIL_CACHE entries', async () => {
+  it('caches and slices Range requests for versioned ?v=3 audio URLs without hitting stale unversioned SAVED_TRAIL_CACHE entries', async () => {
     const freshBytes = new Uint8Array([9, 8, 7, 6, 5, 4]);
     const harness = createSwHarness(async (req) => {
       const range = typeof req === 'string' ? null : req.headers?.get('Range');
@@ -209,22 +214,22 @@ describe('Wave 85 — Kokoro-82M Audio Upgrade & Service Worker Cache Busting', 
     );
 
     const res = await harness.dispatchFetch({
-      url: 'https://example.test/audio/female/story-trent-terrace.mp3?v=2',
+      url: 'https://example.test/audio/female/story-trent-terrace.mp3?v=3',
       headers: new Headers({ Range: 'bytes=0-1' }),
     });
     expect(res?.status).toBe(206);
     expect(Array.from(new Uint8Array(await (res as Response).arrayBuffer()))).toEqual([9, 8]);
 
-    const v2Bucket = harness.store.get('bucknall-archive-audio-v3');
-    expect(v2Bucket?.has('/audio/female/story-trent-terrace.mp3?v=2')).toBe(true);
+    const v4Bucket = harness.store.get('bucknall-archive-audio-v4');
+    expect(v4Bucket?.has('/audio/female/story-trent-terrace.mp3?v=3')).toBe(true);
   });
 
-  it('publishes Kokoro-82M v2 audioManifest metadata covering all stories and guided stops with monotonic timings', () => {
-    expect(audioManifest.version).toBeGreaterThanOrEqual(2);
-    expect(audioManifest.voices.male.engine).toBe('kokoro-v1.0:bm_george');
-    expect(audioManifest.voices.female.engine).toBe('kokoro-v1.0:bf_emma');
-    expect(audioManifest.voices.male.label).toBe('British Male (George)');
-    expect(audioManifest.voices.female.label).toBe('British Female (Emma)');
+  it('publishes edge-tts v3 audioManifest metadata covering all stories and guided stops with monotonic timings', () => {
+    expect(audioManifest.version).toBeGreaterThanOrEqual(3);
+    expect(audioManifest.voices.male.engine).toBe('edge-tts:en-GB-RyanNeural');
+    expect(audioManifest.voices.female.engine).toBe('edge-tts:en-GB-SoniaNeural');
+    expect(audioManifest.voices.male.label).toBe('British Male (Ryan)');
+    expect(audioManifest.voices.female.label).toBe('British Female (Sonia)');
 
     const expectedCount =
       ENRICHED_LOCAL_STORIES.length +
@@ -255,19 +260,19 @@ describe('Wave 85 — Kokoro-82M Audio Upgrade & Service Worker Cache Busting', 
     }
   });
 
-  it('displays British Female (Emma) and British Male (George) narrator labels in AudioTourMiniPlayer', () => {
+  it('displays British Female (Sonia) and British Male (Ryan) narrator labels in AudioTourMiniPlayer', () => {
     const { rerender } = render(
       <AudioTourContext value={makeMockAudioContext('female')}>
         <AudioTourMiniPlayer onOpenStory={vi.fn()} />
       </AudioTourContext>
     );
-    expect(screen.getByText(/British Female \(Emma\)/i)).toBeTruthy();
+    expect(screen.getByText(/British Female \(Sonia\)/i)).toBeTruthy();
 
     rerender(
       <AudioTourContext value={makeMockAudioContext('male')}>
         <AudioTourMiniPlayer onOpenStory={vi.fn()} />
       </AudioTourContext>
     );
-    expect(screen.getByText(/British Male \(George\)/i)).toBeTruthy();
+    expect(screen.getByText(/British Male \(Ryan\)/i)).toBeTruthy();
   });
 });

@@ -287,8 +287,8 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
   const narratorBadge =
     playbackBackend === 'neural'
       ? narratorVoice === 'male'
-        ? 'British Male (George)'
-        : 'British Female (Emma)'
+        ? 'British Male (Ryan)'
+        : 'British Female (Sonia)'
       : 'Device voice';
 
   return (

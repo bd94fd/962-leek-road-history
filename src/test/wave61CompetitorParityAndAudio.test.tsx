@@ -406,8 +406,8 @@ describe('Wave 61 — Competitor Parity & Natural British Audio Tours', () => {
   // -------------------------------------------------------------------------
   describe('Item 7: Natural British Male/Female neural voices, persistence & Live Transcript', () => {
     it('has a complete audioManifest covering all 23 stories and 12 guided tour stops in both British Male and Female voices', () => {
-      expect(audioManifest.voices.male.engine).toBe('kokoro-v1.0:bm_george');
-      expect(audioManifest.voices.female.engine).toBe('kokoro-v1.0:bf_emma');
+      expect(audioManifest.voices.male.engine).toBe('edge-tts:en-GB-RyanNeural');
+      expect(audioManifest.voices.female.engine).toBe('edge-tts:en-GB-SoniaNeural');
 
       const tracks = audioManifest.tracks as Record<
         string,

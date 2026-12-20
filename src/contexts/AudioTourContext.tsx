@@ -130,6 +130,28 @@ function withAudioCacheVersion(src: string): string {
   return src;
 }
 
+function isMatchingAudioSrc(audio: HTMLAudioElement, expectedSrc: string): boolean {
+  const actualSrc = audio.src;
+  if (!actualSrc) return false;
+  if (actualSrc === expectedSrc || actualSrc.endsWith(expectedSrc)) return true;
+  if (typeof window === 'undefined') return false;
+  try {
+    return (
+      new URL(actualSrc, window.location.href).href ===
+      new URL(expectedSrc, window.location.href).href
+    );
+  } catch {
+    return false;
+  }
+}
+
+function getPlaybackRejectionName(err: unknown): string | null {
+  if (err && typeof err === 'object' && 'name' in err && typeof err.name === 'string') {
+    return err.name;
+  }
+  return null;
+}
+
 function lookupNeuralTrack(trackKey: string, voice: NarratorVoice): ManifestTrackEntry | null {
   return AUDIO_MANIFEST.tracks?.[trackKey]?.[voice] ?? null;
 }
@@ -243,6 +265,7 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
   const activeNeuralTrackKeyRef = useRef<string | null>(null);
   const activeNeuralVoiceRef = useRef<NarratorVoice | null>(null);
   const activeNeuralTimingsRef = useRef<readonly ManifestSegmentTiming[]>([]);
+  const pendingSeekSecRef = useRef<number | null>(null);
   const restoredSessionRef = useRef(false);
 
   const persistState = useCallback(
@@ -303,6 +326,7 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
       audio.onerror = null;
       audio.ontimeupdate = null;
       audio.onloadedmetadata = null;
+      audio.oncanplay = null;
       try {
         audio.pause();
       } catch {
@@ -312,6 +336,7 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
     activeNeuralTrackKeyRef.current = null;
     activeNeuralVoiceRef.current = null;
     activeNeuralTimingsRef.current = [];
+    pendingSeekSecRef.current = null;
     setCurrentTimeSec(0);
     setDurationSec(0);
     lastMediaSessionPosRef.current = null;
@@ -766,6 +791,8 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
       audio.onerror = null;
       audio.ontimeupdate = null;
       audio.onloadedmetadata = null;
+      audio.oncanplay = null;
+      pendingSeekSecRef.current = null;
 
       const manifestDurationSec =
         Number.isFinite(track.durationSec) && track.durationSec > 0
@@ -835,63 +862,88 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
           persistState();
         }
       };
+      const expectedSrc = withAudioCacheVersion(track.src);
+      const applyPendingSeek = () => {
+        const pending = pendingSeekSecRef.current;
+        if (pending === null) return;
+        if (typeof audio.readyState === 'number' && audio.readyState < 1) return;
+        pendingSeekSecRef.current = null;
+        try {
+          audio.currentTime = pending;
+        } catch {
+          // Ignore seek errors
+        }
+      };
+
       audio.onended = () => {
         if (speechSessionRef.current !== sessionId) return;
         onComplete();
       };
       audio.onerror = () => {
+        if (speechSessionRef.current !== sessionId) return;
+        if (!isMatchingAudioSrc(audio, expectedSrc)) return;
+        // Ignore MEDIA_ERR_ABORTED (code 1) from superseded loads or rapid switching
+        if (audio.error && audio.error.code === 1) return;
         fallbackToTts();
       };
 
-      if (!isSameLoadedTrack) {
-        audio.src = withAudioCacheVersion(track.src);
-        audio.onloadedmetadata = () => {
-          if (speechSessionRef.current !== sessionId) return;
-          const metaDur =
-            Number.isFinite(audio.duration) && audio.duration > 0
-              ? audio.duration
-              : manifestDurationSec;
-          if (metaDur > 0) {
-            setDurationSec(metaDur);
-            durationSecRef.current = metaDur;
-          }
-          if (startSec > 0) {
-            try {
-              audio.currentTime = startSec;
-            } catch {
-              // Ignore seek errors
-            }
-          }
-          syncMediaSessionPositionState(startSec, metaDur, audio.playbackRate);
-        };
-        if (startSec > 0) {
-          try {
-            audio.currentTime = startSec;
-          } catch {
-            // Will seek once metadata loads
-          }
+      const handleMediaReady = () => {
+        if (speechSessionRef.current !== sessionId) return;
+        const metaDur =
+          Number.isFinite(audio.duration) && audio.duration > 0
+            ? audio.duration
+            : manifestDurationSec;
+        if (metaDur > 0) {
+          setDurationSec(metaDur);
+          durationSecRef.current = metaDur;
         }
+        applyPendingSeek();
+        const effectivePos = Number.isFinite(audio.currentTime)
+          ? audio.currentTime
+          : currentTimeSecRef.current;
+        syncMediaSessionPositionState(effectivePos, metaDur, audio.playbackRate);
+      };
+
+      audio.onloadedmetadata = handleMediaReady;
+      audio.oncanplay = handleMediaReady;
+
+      if (!isSameLoadedTrack) {
+        // Queue seek until loadedmetadata/canplay — never set currentTime before metadata on Safari/iOS
+        pendingSeekSecRef.current = startSec > 0 ? startSec : null;
+        audio.src = expectedSrc;
+      } else if (typeof audio.readyState === 'number' && audio.readyState < 1) {
+        pendingSeekSecRef.current = startSec;
       } else {
         try {
           audio.currentTime = startSec;
         } catch {
-          // Ignore seek errors
+          pendingSeekSecRef.current = startSec;
         }
       }
+
+      const handlePlayRejection = (err: unknown) => {
+        if (speechSessionRef.current !== sessionId) return;
+        const errName = getPlaybackRejectionName(err);
+        if (errName === 'AbortError') {
+          return;
+        }
+        if (errName === 'NotAllowedError') {
+          // Autoplay blocked on mobile/Safari — pause cleanly awaiting user tap instead of robotic TTS
+          setIsPaused(true);
+          isPausedRef.current = true;
+          persistState();
+          return;
+        }
+        fallbackToTts();
+      };
 
       try {
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.catch === 'function') {
-          void playPromise.catch((err: unknown) => {
-            if (speechSessionRef.current !== sessionId) return;
-            if (err && typeof err === 'object' && 'name' in err && err.name === 'AbortError') {
-              return;
-            }
-            fallbackToTts();
-          });
+          void playPromise.catch(handlePlayRejection);
         }
-      } catch {
-        fallbackToTts();
+      } catch (err: unknown) {
+        handlePlayRejection(err);
       }
     },
     [
@@ -1228,26 +1280,41 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
       activeNeuralVoiceRef.current === narratorVoiceRef.current
     ) {
       const audio = audioElRef.current;
+      const resumeSessionId = speechSessionRef.current;
       audio.playbackRate = speechRateRef.current;
       setIsPaused(false);
       isPausedRef.current = false;
       try {
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.catch === 'function') {
-          void playPromise.catch(() => {
+          void playPromise.catch((err: unknown) => {
+            if (speechSessionRef.current !== resumeSessionId) return;
+            const errName = getPlaybackRejectionName(err);
+            if (errName === 'AbortError') return;
+            if (errName === 'NotAllowedError') {
+              setIsPaused(true);
+              isPausedRef.current = true;
+              persistState();
+              return;
+            }
+            const resumeSec = currentTimeSecRef.current > 0 ? currentTimeSecRef.current : undefined;
             if (current) {
               speakStoryFromIndex(
                 current,
                 currentSegmentIndexRef.current,
                 speechRateRef.current,
-                queueStoryIdsRef.current
+                queueStoryIdsRef.current,
+                undefined,
+                resumeSec
               );
             } else if (guided) {
               speakGuidedStopFromIndex(
                 guided,
                 currentSegmentIndexRef.current,
                 speechRateRef.current,
-                guidedStopQueueRef.current
+                guidedStopQueueRef.current,
+                undefined,
+                resumeSec
               );
             }
           });
@@ -1288,7 +1355,7 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
         resumeTimeOverride
       );
     }
-  }, [speakGuidedStopFromIndex, speakStoryFromIndex]);
+  }, [persistState, speakGuidedStopFromIndex, speakStoryFromIndex]);
 
   const togglePlayPause = useCallback(
     (story: EnrichedLocalStory, queueIds?: readonly string[]) => {
@@ -1345,11 +1412,17 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
         audioElRef.current &&
         activeNeuralTrackKeyRef.current
       ) {
+        const audio = audioElRef.current;
         const targetSec = activeNeuralTimingsRef.current[clamped]?.startSec ?? 0;
-        try {
-          audioElRef.current.currentTime = targetSec;
-        } catch {
-          // Ignore seek errors before metadata
+        if (typeof audio.readyState === 'number' && audio.readyState < 1) {
+          pendingSeekSecRef.current = targetSec;
+        } else {
+          pendingSeekSecRef.current = null;
+          try {
+            audio.currentTime = targetSec;
+          } catch {
+            pendingSeekSecRef.current = targetSec;
+          }
         }
         setCurrentTimeSec(targetSec);
         currentTimeSecRef.current = targetSec;
@@ -1395,10 +1468,15 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
         const clamped =
           maxDuration > 0 ? Math.max(0, Math.min(seconds, maxDuration)) : Math.max(0, seconds);
         if (audio) {
-          try {
-            audio.currentTime = clamped;
-          } catch {
-            // Ignore seek errors before metadata
+          if (typeof audio.readyState === 'number' && audio.readyState < 1) {
+            pendingSeekSecRef.current = clamped;
+          } else {
+            pendingSeekSecRef.current = null;
+            try {
+              audio.currentTime = clamped;
+            } catch {
+              pendingSeekSecRef.current = clamped;
+            }
           }
         }
         setCurrentTimeSec(clamped);
@@ -1547,6 +1625,7 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
         const audio = audioElRef.current ?? new window.Audio();
         audioElRef.current = audio;
         if (!activeNeuralTrackKeyRef.current) {
+          audio.onerror = null;
           audio.src = SILENT_WAV_DATA_URI;
           audio.muted = true;
           const p = audio.play();
