@@ -1,4 +1,4 @@
-import { createContext, use, useContext } from 'react';
+import { createContext, use, useContext, useMemo, useSyncExternalStore } from 'react';
 import type { EnrichedLocalStory } from '../data/localStories';
 
 export type SpeechRate = 0.85 | 1 | 1.25 | 1.5;
@@ -118,14 +118,53 @@ export interface AudioTourProgressContextValue {
   currentSegmentIndex: number;
   totalSegments: number;
   segments?: readonly string[];
-  currentTimeSec?: number;
-  durationSec?: number;
+}
+
+export interface AudioTourTimeContextValue {
+  currentTimeSec: number;
+  durationSec: number;
+}
+
+export interface AudioTourTimeStore {
+  getSnapshot: () => AudioTourTimeContextValue;
+  subscribe: (listener: () => void) => () => void;
+  setTime: (currentTimeSec: number, durationSec: number) => void;
+}
+
+const IDLE_TIME_SNAPSHOT: AudioTourTimeContextValue = {
+  currentTimeSec: 0,
+  durationSec: 0,
+};
+
+export function createAudioTourTimeStore(): AudioTourTimeStore {
+  let snapshot: AudioTourTimeContextValue = IDLE_TIME_SNAPSHOT;
+  const listeners = new Set<() => void>();
+
+  return {
+    getSnapshot: () => snapshot,
+    subscribe: (listener) => {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    setTime: (currentTimeSec, durationSec) => {
+      if (snapshot.currentTimeSec === currentTimeSec && snapshot.durationSec === durationSec) {
+        return;
+      }
+      snapshot = { currentTimeSec, durationSec };
+      for (const listener of listeners) {
+        listener();
+      }
+    },
+  };
 }
 
 export interface AudioTourContextValue
   extends AudioTourActionsContextValue,
     AudioTourPlaybackContextValue,
-    AudioTourProgressContextValue {}
+    AudioTourProgressContextValue,
+    Partial<AudioTourTimeContextValue> {}
 
 export interface AudioTourControllerBundle {
   actions: AudioTourActionsContextValue;
@@ -175,9 +214,30 @@ export const AudioTourContext = createContext<AudioTourContextValue | null>(null
 export const AudioTourActionsContext = createContext<AudioTourActionsContextValue | null>(null);
 export const AudioTourPlaybackContext = createContext<AudioTourPlaybackContextValue | null>(null);
 export const AudioTourProgressContext = createContext<AudioTourProgressContextValue | null>(null);
+export const AudioTourTimeStoreContext = createContext<AudioTourTimeStore | null>(null);
 
-export function useAudioTourOptional(): AudioTourContextValue | null {
-  return useContext(AudioTourContext);
+const NOOP_TIME_SUBSCRIBE = () => () => {};
+const GET_IDLE_TIME_SNAPSHOT = () => IDLE_TIME_SNAPSHOT;
+
+export function useAudioTourTime(): AudioTourTimeContextValue {
+  const store = useContext(AudioTourTimeStoreContext);
+  const legacyCtx = useContext(AudioTourContext);
+  const storeSnapshot = useSyncExternalStore(
+    store ? store.subscribe : NOOP_TIME_SUBSCRIBE,
+    store ? store.getSnapshot : GET_IDLE_TIME_SNAPSHOT,
+    GET_IDLE_TIME_SNAPSHOT
+  );
+  if (store !== null) return storeSnapshot;
+  if (
+    legacyCtx &&
+    (typeof legacyCtx.currentTimeSec === 'number' || typeof legacyCtx.durationSec === 'number')
+  ) {
+    return {
+      currentTimeSec: legacyCtx.currentTimeSec ?? 0,
+      durationSec: legacyCtx.durationSec ?? 0,
+    };
+  }
+  return IDLE_TIME_SNAPSHOT;
 }
 
 export function useAudioTour(): AudioTourContextValue {
@@ -185,7 +245,8 @@ export function useAudioTour(): AudioTourContextValue {
   if (!ctx) {
     throw new Error('useAudioTour must be used within an AudioTourProvider');
   }
-  return ctx;
+  const time = useAudioTourTime();
+  return useMemo(() => ({ ...ctx, ...time }), [ctx, time]);
 }
 
 export function useAudioTourActionsOptional(): AudioTourActionsContextValue | null {

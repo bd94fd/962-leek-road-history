@@ -1,5 +1,5 @@
 import { LocateFixed } from 'lucide-react';
-import type { RefObject } from 'react';
+import { memo, type RefObject } from 'react';
 import type { GuidedTourStop } from '../../data/mapData';
 import { prefersReducedMotion } from '../../utils/motion';
 import type { ParsedCoordinateQuery } from '../../utils/osgb';
@@ -42,7 +42,7 @@ export interface HistoricMapCanvasProps {
   onJumpToCoordinate: (parsed: ParsedCoordinateQuery) => void;
 }
 
-export function HistoricMapCanvas({
+export const HistoricMapCanvas = memo(function HistoricMapCanvas({
   mapWrapperRef,
   mapContainerRef,
   rightMapContainerRef,
@@ -266,4 +266,4 @@ export function HistoricMapCanvas({
       </div>
     </section>
   );
-}
+});

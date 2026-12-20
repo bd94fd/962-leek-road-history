@@ -22,6 +22,7 @@ import {
   useAudioTourActions,
   useAudioTourPlayback,
   useAudioTourProgress,
+  useAudioTourTime,
 } from '../contexts/audioTourTypes';
 import { getRotatingChevronClass } from '../utils/overlayPrimitives';
 
@@ -36,12 +37,8 @@ export interface AudioTourMiniPlayerProps {
 }
 
 function MiniPlayerTimelineScrubber() {
-  const {
-    currentSegmentIndex,
-    totalSegments,
-    currentTimeSec = 0,
-    durationSec = 0,
-  } = useAudioTourProgress();
+  const { currentSegmentIndex, totalSegments } = useAudioTourProgress();
+  const { currentTimeSec, durationSec } = useAudioTourTime();
   const { seekToTime, seekToSegment } = useAudioTourActions();
   const { playbackBackend = 'neural' } = useAudioTourPlayback();
 

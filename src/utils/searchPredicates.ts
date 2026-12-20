@@ -44,7 +44,20 @@ export interface GallerySearchableItem {
  * - Folds curly double quotes (U+201C, U+201D) to ASCII `"`
  * - Lowercases, maps standalone whitespace-bounded `&` to `and`, and trims/collapses whitespace
  */
+function isPureAscii(text: string): boolean {
+  for (let i = 0; i < text.length; i += 1) {
+    if (text.charCodeAt(i) > 0x7f) return false;
+  }
+  return true;
+}
+
 export function normalizeSearchText(text: string): string {
+  if (!text) return '';
+  if (isPureAscii(text)) {
+    const lower = text.toLowerCase();
+    const folded = lower.includes('&') ? lower.replace(/(^|\s)&(?=\s|$)/g, '$1and') : lower;
+    return folded.trim().replace(/\s+/g, ' ');
+  }
   return text
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')

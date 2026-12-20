@@ -36,6 +36,10 @@ const ALLOWED_UNUSED_EXPORTS = new Set([
   'src/data/overviewData.ts:HERO_FILE',
   // Consumed at build time by scripts/generate-storytelling-indexes.mjs (via esbuild loadTsModule)
   'src/utils/sourceBacklinks.ts:getSourceBacklinkIndex',
+  // Public combined audio hook retained for backwards compatibility after Wave 87 split context migration
+  'src/contexts/AudioTourContext.tsx:useAudioTour',
+  // Retained gallery resolver utility covered by evidenceLinks.test.ts and wave27Performance.test.tsx
+  'src/data/evidenceLinks.ts:resolveEvidenceItems',
 ]);
 
 function toPosixRel(absPath) {

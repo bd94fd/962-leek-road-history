@@ -26,13 +26,16 @@ import {
   AudioTourProvider,
   buildStorySpeechSegments,
   getSpeechRateMeta,
-  useAudioTour,
-  useAudioTourOptional,
 } from '../contexts/AudioTourContext';
-import { formatAudioTime } from '../contexts/audioTourTypes';
+import {
+  formatAudioTime,
+  useAudioTourActions,
+  useAudioTourActionsOptional,
+  useAudioTourPlayback,
+  useAudioTourProgress,
+  useAudioTourTime,
+} from '../contexts/audioTourTypes';
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
-import { resolveEvidenceItems } from '../data/evidenceLinks';
-import { GALLERY_BY_FILE } from '../data/galleryData';
 import { findGlossaryTermsInText } from '../data/localGlossary';
 import {
   ENRICHED_LOCAL_STORIES,
@@ -40,7 +43,8 @@ import {
   getAdventureById,
   type WalkingAdventureId,
 } from '../data/localStories';
-import { RESIDENTS } from '../data/residentsData';
+import { resolveStoryPlateItems, STORY_PLATES_BY_FILE } from '../data/storyPlatesIndex';
+import { STORY_RESIDENTS_BY_STORY_ID } from '../data/storyResidentsIndex';
 import type { GalleryItem, ResidentRecord } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { copyTextToClipboard } from '../utils/citationFormat';
@@ -69,43 +73,8 @@ const ENRICHED_STORY_BY_ID = new Map<string, EnrichedLocalStory>(
   ENRICHED_LOCAL_STORIES.map((entry) => [entry.id, entry])
 );
 
-const STORY_RESIDENT_KEYWORDS: Record<string, readonly string[]> = {
-  'coal-miners-under-bucknall': ['miner', 'collier', 'coal', 'pit'],
-  'deep-pit-sneyd-and-mossfield-disasters': ['miner', 'collier', 'coal', 'pit'],
-  'steam-trains-down-the-road': ['rail', 'engine', 'guard', 'driver', 'clerk', 'carter'],
-  'northwood-park-schools-and-loop-line': ['rail', 'clerk', 'potter', 'teacher', 'northwood'],
-  'glowing-steel-ivy-house-foundry': ['iron', 'moulder', 'foundry', 'smith', 'engineer', 'fitter'],
-  'waterwheel-flint-mill': ['potter', 'miller', 'flint', 'crusher', 'clay', 'kiln'],
-  'narrowboats-caldon-canal': ['boat', 'canal', 'wharf', 'carter', 'labourer'],
-  'milton-canal-wharves-and-station': ['boat', 'canal', 'wharf', 'rail', 'carter', 'labourer'],
-  'turnpike-road-and-buses': ['driver', 'carrier', 'grocer', 'shop', 'keeper', 'post'],
-  'corridor-inns-and-pubs': ['inn', 'publican', 'licensed', 'grocer', 'keeper', 'shop'],
-  'potteries-unrest-1842-and-clean-air': ['timmis', 'alderman', 'mayor', 'smoke', 'potter'],
-  'hanley-park-and-joiners-square': ['potter', 'hanley', 'clerk', 'painter', 'glazer'],
-  'carmountside-and-bucknall-war-memorials': ['soldier', 'war', 'army', 'alderman', 'bucknall'],
-};
-
 function selectVerifiedResidentsForStory(story: EnrichedLocalStory): readonly ResidentRecord[] {
-  const keywords = STORY_RESIDENT_KEYWORDS[story.id] ?? [];
-  const matched: ResidentRecord[] = [];
-  if (keywords.length > 0) {
-    for (const resident of RESIDENTS) {
-      const haystack = `${resident.tradeOrRole} ${resident.biography}`.toLowerCase();
-      if (keywords.some((kw) => haystack.includes(kw))) {
-        matched.push(resident);
-      }
-      if (matched.length >= 2) break;
-    }
-  }
-  if (matched.length < 2) {
-    for (const resident of RESIDENTS) {
-      if (!matched.includes(resident)) {
-        matched.push(resident);
-      }
-      if (matched.length >= 2) break;
-    }
-  }
-  return matched;
+  return STORY_RESIDENTS_BY_STORY_ID[story.id] ?? [];
 }
 
 interface StoryReaderModalProps {
@@ -123,9 +92,101 @@ interface StoryReaderModalProps {
   isLightboxOpen?: boolean;
 }
 
+function StoryAudioTimeline({
+  isCurrentStoryAudio,
+  isPlaying,
+  playbackBackend,
+  currentSegmentIndex,
+  speechSegmentsLength,
+  readAloudPercent,
+}: {
+  isCurrentStoryAudio: boolean;
+  isPlaying: boolean;
+  playbackBackend: 'neural' | 'tts';
+  currentSegmentIndex: number;
+  speechSegmentsLength: number;
+  readAloudPercent: number;
+}) {
+  const { currentTimeSec: rawCurrentTimeSec, durationSec: rawDurationSec } = useAudioTourTime();
+  const { seekToTime, seekToSegment } = useAudioTourActions();
+
+  const currentTimeSec = isCurrentStoryAudio ? rawCurrentTimeSec : 0;
+  const durationSec = isCurrentStoryAudio ? rawDurationSec : 0;
+
+  if (isPlaying && playbackBackend === 'neural' && durationSec > 0) {
+    const maxSec = Math.max(1, Math.ceil(durationSec));
+    return (
+      <div className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 flex items-center gap-2">
+        <span
+          data-testid="story-audio-elapsed"
+          className="text-xs font-mono-ref text-ink-secondary tabular-nums w-10 text-right shrink-0"
+        >
+          {formatAudioTime(currentTimeSec)}
+        </span>
+        <input
+          type="range"
+          data-testid="story-audio-scrubber"
+          aria-label="Read-aloud timeline"
+          aria-valuetext={`${formatAudioTime(currentTimeSec)} of ${formatAudioTime(durationSec)}`}
+          min={0}
+          max={maxSec}
+          step={1}
+          value={Math.max(0, Math.min(Math.round(currentTimeSec), maxSec))}
+          onChange={(e) => seekToTime?.(Number(e.target.value))}
+          className="flex-1 h-2 accent-[#1F5E5B] cursor-pointer"
+        />
+        <span
+          data-testid="story-audio-duration"
+          className="text-xs font-mono-ref text-ink-secondary tabular-nums w-10 shrink-0"
+        >
+          {formatAudioTime(durationSec)}
+        </span>
+      </div>
+    );
+  }
+
+  if (isPlaying && speechSegmentsLength > 1) {
+    return (
+      <div className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 flex items-center gap-2">
+        <span className="text-xs font-mono-ref text-ink-secondary tabular-nums shrink-0">
+          {currentSegmentIndex + 1}/{speechSegmentsLength}
+        </span>
+        <input
+          type="range"
+          data-testid="story-audio-scrubber"
+          aria-label="Read-aloud timeline"
+          aria-valuetext={`Segment ${currentSegmentIndex + 1} of ${speechSegmentsLength}`}
+          min={0}
+          max={speechSegmentsLength - 1}
+          step={1}
+          value={Math.min(currentSegmentIndex, speechSegmentsLength - 1)}
+          onChange={(e) => seekToSegment?.(Number(e.target.value))}
+          className="flex-1 h-2 accent-[#1F5E5B] cursor-pointer"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      role="progressbar"
+      aria-label="Read-aloud progress"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={readAloudPercent}
+      className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 h-2 w-full rounded-full bg-paper-bg border border-control-border overflow-hidden"
+    >
+      <div
+        className="h-full w-full origin-left bg-[#1F5E5B] transition-transform duration-300 motion-reduce:transition-none"
+        style={{ transform: `scaleX(${readAloudPercent / 100})` }}
+      />
+    </div>
+  );
+}
+
 export default function StoryReaderModal(props: StoryReaderModalProps) {
-  const existingAudioTour = useAudioTourOptional();
-  if (existingAudioTour) {
+  const existingAudioActions = useAudioTourActionsOptional();
+  if (existingAudioActions) {
     return <StoryReaderModalInner {...props} hasExternalAudioProvider />;
   }
   return (
@@ -183,19 +244,19 @@ function StoryReaderModalInner({
   const spotted = isSpotted(story.id);
   const isStorySaved = useIsSavedItem('story', story.id);
 
-  // Persistent app-level read-aloud audio tour state
-  const audioTour = useAudioTour();
-  const speechAvailable = audioTour.speechAvailable;
-  const isCurrentStoryAudio = audioTour.activeStory?.id === story.id;
-  const isPlaying = isCurrentStoryAudio && audioTour.isPlaying;
-  const isPaused = isCurrentStoryAudio && audioTour.isPaused;
-  const speechRate = audioTour.speechRate;
-  const currentSegmentIndex = isCurrentStoryAudio ? audioTour.currentSegmentIndex : 0;
-  const currentTimeSec = isCurrentStoryAudio ? (audioTour.currentTimeSec ?? 0) : 0;
-  const durationSec = isCurrentStoryAudio ? (audioTour.durationSec ?? 0) : 0;
-  const playbackBackend = audioTour.playbackBackend ?? 'neural';
-  const speechError = isCurrentStoryAudio ? audioTour.speechError : null;
-  const autoAdvance = audioTour.autoAdvance;
+  // Persistent app-level read-aloud audio tour state (split contexts avoid per-second modal re-renders)
+  const audioActions = useAudioTourActions();
+  const audioPlayback = useAudioTourPlayback();
+  const audioProgress = useAudioTourProgress();
+  const speechAvailable = audioPlayback.speechAvailable;
+  const isCurrentStoryAudio = audioPlayback.activeStory?.id === story.id;
+  const isPlaying = isCurrentStoryAudio && audioPlayback.isPlaying;
+  const isPaused = isCurrentStoryAudio && audioPlayback.isPaused;
+  const speechRate = audioPlayback.speechRate;
+  const currentSegmentIndex = isCurrentStoryAudio ? audioProgress.currentSegmentIndex : 0;
+  const playbackBackend = audioPlayback.playbackBackend ?? 'neural';
+  const speechError = isCurrentStoryAudio ? audioPlayback.speechError : null;
+  const autoAdvance = audioPlayback.autoAdvance;
   const segmentRefs = useRef<(HTMLElement | null)[]>([]);
 
   const queueIds = useMemo(() => stories.map((entry) => entry.id), [stories]);
@@ -223,40 +284,41 @@ function StoryReaderModalInner({
   }, [speechSegments]);
 
   const handleTogglePlayPause = useCallback(() => {
-    audioTour.togglePlayPause(story, queueIds);
-  }, [audioTour, story, queueIds]);
+    audioActions.togglePlayPause(story, queueIds);
+  }, [audioActions, story, queueIds]);
 
   const handleToggleSpeed = useCallback(() => {
-    audioTour.cycleSpeechRate();
-  }, [audioTour]);
+    audioActions.cycleSpeechRate();
+  }, [audioActions]);
 
   const handleClose = useCallback(() => {
     // Keep audio playing in the persistent mini-player when mounted inside App's AudioTourProvider.
     // When rendered standalone without an outer provider, stop speech so audio is not orphaned.
     if (!hasExternalAudioProvider) {
-      audioTour.stopSpeech();
+      audioActions.stopSpeech();
     }
     onCloseRef.current();
-  }, [audioTour, hasExternalAudioProvider]);
+  }, [audioActions, hasExternalAudioProvider]);
 
   const handleNavigate = useCallback(
     (target: EnrichedLocalStory) => {
       if (isCurrentStoryAudio) {
-        if (audioTour.isPlaying && !audioTour.isPaused) {
-          audioTour.playStory(target, queueIds);
+        if (audioPlayback.isPlaying && !audioPlayback.isPaused) {
+          audioActions.playStory(target, queueIds);
         } else {
-          audioTour.stopSpeech();
+          audioActions.stopSpeech();
         }
       }
       onNavigateRef.current?.(target);
       onNavigateIdRef.current?.(target.id);
     },
-    [audioTour, isCurrentStoryAudio, queueIds]
+    [audioActions, audioPlayback.isPaused, audioPlayback.isPlaying, isCurrentStoryAudio, queueIds]
   );
 
   // Sync modal stop view when auto-advance or Media Session skips to another stop
+  const registerStoryAdvanceListener = audioActions.registerStoryAdvanceListener;
   useEffect(() => {
-    audioTour.registerStoryAdvanceListener((nextStoryId) => {
+    registerStoryAdvanceListener((nextStoryId) => {
       const target = ENRICHED_STORY_BY_ID.get(nextStoryId);
       if (target) {
         onNavigateRef.current?.(target);
@@ -264,9 +326,9 @@ function StoryReaderModalInner({
       onNavigateIdRef.current?.(nextStoryId);
     });
     return () => {
-      audioTour.registerStoryAdvanceListener(null);
+      registerStoryAdvanceListener(null);
     };
-  }, [audioTour]);
+  }, [registerStoryAdvanceListener]);
 
   const [sourcesExpanded, setSourcesExpanded] = useState(false);
   const [shareStatus, setShareStatus] = useState<string | null>(null);
@@ -336,11 +398,11 @@ function StoryReaderModalInner({
     }
   }, []);
 
-  const heroGalleryItem = GALLERY_BY_FILE.get(story.heroImageFile) ?? null;
+  const heroGalleryItem = STORY_PLATES_BY_FILE.get(story.heroImageFile) ?? null;
 
   const storyPhotos = useMemo(() => {
     const files = [story.heroImageFile, ...(story.galleryImageFiles ?? [])];
-    return resolveEvidenceItems(Array.from(new Set(files)));
+    return resolveStoryPlateItems(Array.from(new Set(files)));
   }, [story.heroImageFile, story.galleryImageFiles]);
 
   const extraPhotos = useMemo(
@@ -765,72 +827,14 @@ function StoryReaderModalInner({
                     })()}
 
                     {/* Canal Teal Scrubbable Timeline: full width on mobile, inline on sm+ */}
-                    {isPlaying && playbackBackend === 'neural' && durationSec > 0 ? (
-                      <div className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 flex items-center gap-2">
-                        <span
-                          data-testid="story-audio-elapsed"
-                          className="text-xs font-mono-ref text-ink-secondary tabular-nums w-10 text-right shrink-0"
-                        >
-                          {formatAudioTime(currentTimeSec)}
-                        </span>
-                        <input
-                          type="range"
-                          data-testid="story-audio-scrubber"
-                          aria-label="Read-aloud timeline"
-                          aria-valuetext={`${formatAudioTime(currentTimeSec)} of ${formatAudioTime(durationSec)}`}
-                          min={0}
-                          max={Math.max(1, Math.ceil(durationSec))}
-                          step={1}
-                          value={Math.max(
-                            0,
-                            Math.min(
-                              Math.round(currentTimeSec),
-                              Math.max(1, Math.ceil(durationSec))
-                            )
-                          )}
-                          onChange={(e) => audioTour.seekToTime?.(Number(e.target.value))}
-                          className="flex-1 h-2 accent-[#1F5E5B] cursor-pointer"
-                        />
-                        <span
-                          data-testid="story-audio-duration"
-                          className="text-xs font-mono-ref text-ink-secondary tabular-nums w-10 shrink-0"
-                        >
-                          {formatAudioTime(durationSec)}
-                        </span>
-                      </div>
-                    ) : isPlaying && speechSegments.length > 1 ? (
-                      <div className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 flex items-center gap-2">
-                        <span className="text-xs font-mono-ref text-ink-secondary tabular-nums shrink-0">
-                          {currentSegmentIndex + 1}/{speechSegments.length}
-                        </span>
-                        <input
-                          type="range"
-                          data-testid="story-audio-scrubber"
-                          aria-label="Read-aloud timeline"
-                          aria-valuetext={`Segment ${currentSegmentIndex + 1} of ${speechSegments.length}`}
-                          min={0}
-                          max={speechSegments.length - 1}
-                          step={1}
-                          value={Math.min(currentSegmentIndex, speechSegments.length - 1)}
-                          onChange={(e) => audioTour.seekToSegment?.(Number(e.target.value))}
-                          className="flex-1 h-2 accent-[#1F5E5B] cursor-pointer"
-                        />
-                      </div>
-                    ) : (
-                      <div
-                        role="progressbar"
-                        aria-label="Read-aloud progress"
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-valuenow={readAloudPercent}
-                        className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 h-2 w-full rounded-full bg-paper-bg border border-control-border overflow-hidden"
-                      >
-                        <div
-                          className="h-full w-full origin-left bg-[#1F5E5B] transition-transform duration-300 motion-reduce:transition-none"
-                          style={{ transform: `scaleX(${readAloudPercent / 100})` }}
-                        />
-                      </div>
-                    )}
+                    <StoryAudioTimeline
+                      isCurrentStoryAudio={isCurrentStoryAudio}
+                      isPlaying={isPlaying}
+                      playbackBackend={playbackBackend}
+                      currentSegmentIndex={currentSegmentIndex}
+                      speechSegmentsLength={speechSegments.length}
+                      readAloudPercent={readAloudPercent}
+                    />
                   </div>
                   {speechError ? (
                     <div
@@ -840,7 +844,7 @@ function StoryReaderModalInner({
                       <span className="font-medium">{speechError}</span>
                       <button
                         type="button"
-                        onClick={() => audioTour.playStory(story, queueIds, currentSegmentIndex)}
+                        onClick={() => audioActions.playStory(story, queueIds, currentSegmentIndex)}
                         className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
                       >
                         Retry
@@ -862,7 +866,7 @@ function StoryReaderModalInner({
                       <button
                         type="button"
                         aria-pressed={autoAdvance}
-                        onClick={audioTour.toggleAutoAdvance}
+                        onClick={audioActions.toggleAutoAdvance}
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
                           autoAdvance
                             ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
@@ -978,7 +982,7 @@ function StoryReaderModalInner({
                     {speechAvailable && (
                       <button
                         type="button"
-                        onClick={() => audioTour.playStory(story, queueIds, segIdx)}
+                        onClick={() => audioActions.playStory(story, queueIds, segIdx)}
                         aria-label={`Read aloud from paragraph ${idx + 1}`}
                         title={`Listen from paragraph ${idx + 1}`}
                         className={`shrink-0 mt-0.5 inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border transition-colors cursor-pointer ${

@@ -25,6 +25,9 @@ import {
   type AudioTourPlaybackContextValue,
   AudioTourProgressContext,
   type AudioTourProgressContextValue,
+  type AudioTourTimeStore,
+  AudioTourTimeStoreContext,
+  createAudioTourTimeStore,
   getSpeechRateMeta,
   isAudioTourPlaybackSupported,
   isHtmlAudioSupported,
@@ -34,7 +37,6 @@ import {
   SPEECH_RATES,
   type SpeechRate,
   useAudioTour,
-  useAudioTourOptional,
 } from './audioTourTypes';
 
 export {
@@ -46,7 +48,6 @@ export {
   getSpeechRateMeta,
   type SpeechRate,
   useAudioTour,
-  useAudioTourOptional,
 };
 
 interface ManifestSegmentTiming {
@@ -151,7 +152,7 @@ interface WakeLockSentinelLike {
   release: () => Promise<void>;
 }
 
-function useAudioTourEngineValue(): AudioTourControllerBundle {
+function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourControllerBundle {
   const speechAvailable = isAudioTourPlaybackSupported();
   const initialPersisted = useMemo(() => readPersistedAudioTourState(), []);
 
@@ -160,8 +161,6 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
   const [speechRate, setSpeechRate] = useState<SpeechRate>(initialPersisted.prefs.speechRate);
   const [currentSegmentIndex, setCurrentSegmentIndex] = useState(0);
   const [segments, setSegments] = useState<readonly string[]>([]);
-  const [currentTimeSec, setCurrentTimeSec] = useState(0);
-  const [durationSec, setDurationSec] = useState(0);
   const [speechError, setSpeechError] = useState<string | null>(null);
   const [activeStory, setActiveStory] = useState<EnrichedLocalStory | null>(null);
   const [activeGuidedStop, setActiveGuidedStop] = useState<ActiveGuidedStop | null>(null);
@@ -214,9 +213,26 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
   const segmentsRef = useRef<readonly string[]>([]);
   segmentsRef.current = segments;
   const currentTimeSecRef = useRef(0);
-  currentTimeSecRef.current = currentTimeSec;
+  const publishedTimeSecRef = useRef(0);
   const durationSecRef = useRef(0);
-  durationSecRef.current = durationSec;
+  const lastMediaSessionPosRef = useRef<{ sec: number; dur: number; rate: number } | null>(null);
+
+  const setCurrentTimeSec = useCallback(
+    (next: number) => {
+      currentTimeSecRef.current = next;
+      publishedTimeSecRef.current = next;
+      timeStore.setTime(next, durationSecRef.current);
+    },
+    [timeStore]
+  );
+
+  const setDurationSec = useCallback(
+    (next: number) => {
+      durationSecRef.current = next;
+      timeStore.setTime(publishedTimeSecRef.current, next);
+    },
+    [timeStore]
+  );
   const storyCacheRef = useRef<Map<string, EnrichedLocalStory>>(new Map());
   const storyAdvanceListenerRef = useRef<((storyId: string) => void) | null>(null);
   const guidedAdvanceListenerRef = useRef<((tourId: string, stopId: string) => void) | null>(null);
@@ -297,13 +313,17 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
     activeNeuralVoiceRef.current = null;
     activeNeuralTimingsRef.current = [];
     setCurrentTimeSec(0);
-    currentTimeSecRef.current = 0;
     setDurationSec(0);
-    durationSecRef.current = 0;
-  }, []);
+    lastMediaSessionPosRef.current = null;
+  }, [setCurrentTimeSec, setDurationSec]);
 
   const syncMediaSessionPositionState = useCallback(
-    (positionOverride?: number, durationOverride?: number, rateOverride?: number) => {
+    (
+      positionOverride?: number,
+      durationOverride?: number,
+      rateOverride?: number,
+      force = false
+    ) => {
       if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
       const ms = navigator.mediaSession;
       if (!ms || typeof ms.setPositionState !== 'function') return;
@@ -314,10 +334,27 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
         ? Math.max(0, Math.min(rawPosition, rawDuration))
         : 0;
       const rate = rateOverride ?? speechRateRef.current;
+      const effectiveRate = Number.isFinite(rate) && rate > 0 ? rate : 1;
+      const quantizedSec = Math.floor(clampedPosition);
+      const last = lastMediaSessionPosRef.current;
+      if (
+        !force &&
+        last !== null &&
+        last.sec === quantizedSec &&
+        last.dur === rawDuration &&
+        last.rate === effectiveRate
+      ) {
+        return;
+      }
+      lastMediaSessionPosRef.current = {
+        sec: quantizedSec,
+        dur: rawDuration,
+        rate: effectiveRate,
+      };
       try {
         ms.setPositionState({
           duration: rawDuration,
-          playbackRate: Number.isFinite(rate) && rate > 0 ? rate : 1,
+          playbackRate: effectiveRate,
           position: clampedPosition,
         });
       } catch {
@@ -556,7 +593,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
     return () => {
       cancelled = true;
     };
-  }, [initialPersisted.session, persistState, resolveStoryById]);
+  }, [initialPersisted.session, persistState, resolveStoryById, setCurrentTimeSec, setDurationSec]);
 
   const failedRequestRef = useRef<
     | { kind: 'story'; storyId: string; queueIds?: readonly string[] }
@@ -776,16 +813,20 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       audio.ontimeupdate = () => {
         if (speechSessionRef.current !== sessionId) return;
         const pos = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+        const quantizedPos = Math.max(0, Math.floor(pos));
         const dur =
           Number.isFinite(audio.duration) && audio.duration > 0
             ? audio.duration
             : durationSecRef.current;
-        if (dur > 0 && dur !== durationSecRef.current) {
-          setDurationSec(dur);
+        currentTimeSecRef.current = pos;
+        const durationChanged = dur > 0 && dur !== durationSecRef.current;
+        if (durationChanged) {
           durationSecRef.current = dur;
         }
-        setCurrentTimeSec(pos);
-        currentTimeSecRef.current = pos;
+        if (durationChanged || quantizedPos !== publishedTimeSecRef.current) {
+          publishedTimeSecRef.current = quantizedPos;
+          timeStore.setTime(quantizedPos, durationSecRef.current);
+        }
         syncMediaSessionPositionState(pos, dur, audio.playbackRate);
         const nextIdx = resolveSegmentIndexForTime(track.segments, pos);
         if (nextIdx !== currentSegmentIndexRef.current) {
@@ -853,7 +894,15 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
         fallbackToTts();
       }
     },
-    [persistState, speakSegmentsWithTts, stopAudioElement, syncMediaSessionPositionState]
+    [
+      persistState,
+      setCurrentTimeSec,
+      setDurationSec,
+      speakSegmentsWithTts,
+      stopAudioElement,
+      syncMediaSessionPositionState,
+      timeStore,
+    ]
   );
 
   const speakStoryFromIndex = useCallback(
@@ -1325,7 +1374,13 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
         }
       }
     },
-    [persistState, speakGuidedStopFromIndex, speakStoryFromIndex, syncMediaSessionPositionState]
+    [
+      persistState,
+      setCurrentTimeSec,
+      speakGuidedStopFromIndex,
+      speakStoryFromIndex,
+      syncMediaSessionPositionState,
+    ]
   );
 
   const seekToTime = useCallback(
@@ -1360,7 +1415,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
         syncMediaSessionPositionState(clamped, maxDuration > 0 ? maxDuration : undefined);
       }
     },
-    [persistState, syncMediaSessionPositionState]
+    [persistState, setCurrentTimeSec, syncMediaSessionPositionState]
   );
 
   const seekBySeconds = useCallback(
@@ -1831,10 +1886,8 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       currentSegmentIndex,
       totalSegments: segments.length,
       segments,
-      currentTimeSec,
-      durationSec,
     }),
-    [currentSegmentIndex, segments, currentTimeSec, durationSec]
+    [currentSegmentIndex, segments]
   );
 
   const combined = useMemo<AudioTourContextValue>(
@@ -1853,15 +1906,18 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
 }
 
 export function AudioTourProvider({ children }: { children: ReactNode }) {
-  const bundle = useAudioTourEngineValue();
+  const timeStore = useMemo(() => createAudioTourTimeStore(), []);
+  const bundle = useAudioTourEngineValue(timeStore);
   return (
-    <AudioTourActionsContext value={bundle.actions}>
-      <AudioTourPlaybackContext value={bundle.playback}>
-        <AudioTourProgressContext value={bundle.progress}>
-          <AudioTourContext value={bundle.combined}>{children}</AudioTourContext>
-        </AudioTourProgressContext>
-      </AudioTourPlaybackContext>
-    </AudioTourActionsContext>
+    <AudioTourTimeStoreContext value={timeStore}>
+      <AudioTourActionsContext value={bundle.actions}>
+        <AudioTourPlaybackContext value={bundle.playback}>
+          <AudioTourProgressContext value={bundle.progress}>
+            <AudioTourContext value={bundle.combined}>{children}</AudioTourContext>
+          </AudioTourProgressContext>
+        </AudioTourPlaybackContext>
+      </AudioTourActionsContext>
+    </AudioTourTimeStoreContext>
   );
 }
 
@@ -1870,17 +1926,19 @@ export function AudioTourProvider({ children }: { children: ReactNode }) {
  * initiates playback, configures audio controls, or has a saved audio session.
  */
 export function AudioTourEngine({
+  timeStore,
   onControllerChange,
   pendingActionsRef,
   initialAdvanceListenerRef,
   initialGuidedAdvanceListenerRef,
 }: {
+  timeStore: AudioTourTimeStore;
   onControllerChange: (bundle: AudioTourControllerBundle) => void;
   pendingActionsRef: RefObject<PendingAudioAction[]>;
   initialAdvanceListenerRef: RefObject<((storyId: string) => void) | null>;
   initialGuidedAdvanceListenerRef?: RefObject<((tourId: string, stopId: string) => void) | null>;
 }) {
-  const bundle = useAudioTourEngineValue();
+  const bundle = useAudioTourEngineValue(timeStore);
   const valueRef = useRef(bundle.combined);
   valueRef.current = bundle.combined;
   const flushedRef = useRef(false);

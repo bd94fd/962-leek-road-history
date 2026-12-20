@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { memo, useMemo, useState } from 'react';
@@ -19,7 +21,6 @@ import { CHECKLIST } from '../data/checklistData';
 import { COMPARISON_PAIRS, findComparisonForFile } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
 import { MAP_PLATES_BY_FILE } from '../data/mapPlatesIndex';
-import sourceBacklinks from '../data/sourceBacklinks.json';
 import { SOURCES } from '../data/sources';
 import { TIMELINE_SPATIAL_PLATES_BY_FILE } from '../data/timelineSpatialPlatesIndex';
 import { searchArchive, warmSearchIndex } from '../utils/archiveSearch';
@@ -167,11 +168,22 @@ describe('Wave 57 — Speed, Page-Load & Runtime Performance regressions', () =>
   });
 
   describe('Precomputed data indexes (Items 4 & 13)', () => {
-    it('keeps sourceBacklinks.json aligned with registered SOURCES keys and valid entries', () => {
+    it('keeps sharded sourceBacklinks aligned with registered SOURCES keys and valid entries', () => {
       const sourceKeys = new Set(Object.keys(SOURCES));
-      const backlinkEntries = Object.entries(
-        sourceBacklinks as Record<string, Array<{ tab: string; label: string }>>
-      );
+      const dir = path.resolve(import.meta.dirname, '..', 'data', 'sourceBacklinks');
+      const backlinkEntries: [string, Array<{ tab: string; label: string }>][] = [];
+      for (const file of fs
+        .readdirSync(dir)
+        .filter((f) => /^b\d+\.json$/.test(f))
+        .sort()) {
+        const payload = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as {
+          t: Array<{ tab: string; label: string }>;
+          m: Record<string, number[]>;
+        };
+        for (const [sid, indices] of Object.entries(payload.m)) {
+          backlinkEntries.push([sid, indices.map((idx) => payload.t[idx])]);
+        }
+      }
       expect(backlinkEntries.length).toBeGreaterThan(200);
       for (const [sourceId, refs] of backlinkEntries) {
         expect(sourceKeys.has(sourceId)).toBe(true);

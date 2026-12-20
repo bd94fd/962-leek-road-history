@@ -20,7 +20,7 @@ import {
   Stamp,
   WifiOff,
 } from 'lucide-react';
-import { type KeyboardEvent, type RefObject, useMemo } from 'react';
+import { type KeyboardEvent, memo, type RefObject, useMemo } from 'react';
 import {
   findComparisonIdsForLandmark,
   getComparisonPairLabel,
@@ -135,7 +135,7 @@ export interface HistoricMapRightRailProps {
   secondaryGalleryItems: readonly GalleryItem[];
 }
 
-export function HistoricMapRightRail({
+export const HistoricMapRightRail = memo(function HistoricMapRightRail({
   inspectorCardRef,
   inspectorHeadingRef,
   inspectorTabRefs,
@@ -1125,4 +1125,4 @@ export function HistoricMapRightRail({
       )}
     </aside>
   );
-}
+});

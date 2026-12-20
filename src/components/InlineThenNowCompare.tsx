@@ -1,6 +1,6 @@
 import { ArrowLeftRight, Columns2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { GALLERY_BY_FILE } from '../data/galleryData';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { COMPARISON_PLATES_BY_FILE } from '../data/comparisonPlatesIndex';
 import type { ComparisonPair } from '../data/types';
 import { ResponsivePicture } from './ResponsivePicture';
 
@@ -21,8 +21,58 @@ export function InlineThenNowCompare({ pairId, onOpenFullCompare }: InlineThenNo
   const [pair, setPair] = useState<ComparisonPair | null>(null);
   const [splitPercent, setSplitPercent] = useState(50);
 
+  const beforeOverlayRef = useRef<HTMLDivElement | null>(null);
+  const dividerRef = useRef<HTMLDivElement | null>(null);
+  const rangeInputRef = useRef<HTMLInputElement | null>(null);
+  const rafIdRef = useRef<number | null>(null);
+  const pendingSplitRef = useRef(50);
+  const isPointerDraggingRef = useRef(false);
+
+  const cancelPendingRaf = useCallback(() => {
+    if (rafIdRef.current !== null && typeof window !== 'undefined') {
+      window.cancelAnimationFrame?.(rafIdRef.current);
+      rafIdRef.current = null;
+    }
+  }, []);
+
+  const applySplitDom = useCallback(
+    (nextSplit: number) => {
+      if (beforeOverlayRef.current) {
+        beforeOverlayRef.current.style.clipPath = `inset(0 ${100 - nextSplit}% 0 0)`;
+      }
+      if (dividerRef.current) {
+        dividerRef.current.style.left = `${nextSplit}%`;
+      }
+      if (rangeInputRef.current && pair) {
+        rangeInputRef.current.setAttribute(
+          'aria-label',
+          `Compare ${pair.beforeLabel} and ${pair.afterLabel} (${nextSplit}% historic view)`
+        );
+      }
+    },
+    [pair]
+  );
+
+  useEffect(() => {
+    return () => {
+      cancelPendingRaf();
+    };
+  }, [cancelPendingRaf]);
+
+  useEffect(() => {
+    if (!isPointerDraggingRef.current) {
+      pendingSplitRef.current = splitPercent;
+      if (rangeInputRef.current && rangeInputRef.current.value !== String(splitPercent)) {
+        rangeInputRef.current.value = String(splitPercent);
+      }
+    }
+  }, [splitPercent]);
+
   useEffect(() => {
     let active = true;
+    cancelPendingRaf();
+    isPointerDraggingRef.current = false;
+    pendingSplitRef.current = 50;
     setSplitPercent(50);
     import('../data/comparisonPairs')
       .then(({ COMPARISON_PAIRS }) => {
@@ -36,11 +86,19 @@ export function InlineThenNowCompare({ pairId, onOpenFullCompare }: InlineThenNo
     return () => {
       active = false;
     };
-  }, [pairId]);
+  }, [pairId, cancelPendingRaf]);
+
+  const commitPointerDrag = useCallback(() => {
+    if (!isPointerDraggingRef.current) return;
+    isPointerDraggingRef.current = false;
+    cancelPendingRaf();
+    applySplitDom(pendingSplitRef.current);
+    setSplitPercent(pendingSplitRef.current);
+  }, [applySplitDom, cancelPendingRaf]);
 
   if (!pair) return null;
-  const beforeItem = GALLERY_BY_FILE.get(pair.beforeFile);
-  const afterItem = GALLERY_BY_FILE.get(pair.afterFile);
+  const beforeItem = COMPARISON_PLATES_BY_FILE.get(pair.beforeFile);
+  const afterItem = COMPARISON_PLATES_BY_FILE.get(pair.afterFile);
   if (!beforeItem || !afterItem) return null;
 
   return (
@@ -88,6 +146,7 @@ export function InlineThenNowCompare({ pairId, onOpenFullCompare }: InlineThenNo
 
         {/* Before (Historic) Clipped Layer */}
         <div
+          ref={beforeOverlayRef}
           aria-hidden="true"
           className="absolute inset-0 overflow-hidden"
           style={{ clipPath: `inset(0 ${100 - splitPercent}% 0 0)` }}
@@ -107,6 +166,7 @@ export function InlineThenNowCompare({ pairId, onOpenFullCompare }: InlineThenNo
 
         {/* Vertical Divider Line & Handle */}
         <div
+          ref={dividerRef}
           aria-hidden="true"
           className="absolute inset-y-0 w-0.5 bg-white/95 shadow-card pointer-events-none"
           style={{ left: `${splitPercent}%` }}
@@ -137,11 +197,40 @@ export function InlineThenNowCompare({ pairId, onOpenFullCompare }: InlineThenNo
 
         {/* Accessible Full-Frame Range Input for Touch & Keyboard Dragging */}
         <input
+          ref={rangeInputRef}
           type="range"
           min={0}
           max={100}
-          value={splitPercent}
-          onChange={(e) => setSplitPercent(Number(e.target.value))}
+          defaultValue={splitPercent}
+          onPointerDown={() => {
+            isPointerDraggingRef.current = true;
+          }}
+          onChange={(e) => {
+            const next = Number(e.target.value);
+            pendingSplitRef.current = next;
+            if (isPointerDraggingRef.current) {
+              if (
+                typeof window !== 'undefined' &&
+                typeof window.requestAnimationFrame === 'function'
+              ) {
+                if (rafIdRef.current === null) {
+                  rafIdRef.current = window.requestAnimationFrame(() => {
+                    rafIdRef.current = null;
+                    applySplitDom(pendingSplitRef.current);
+                  });
+                }
+              } else {
+                applySplitDom(next);
+              }
+            } else {
+              cancelPendingRaf();
+              applySplitDom(next);
+              setSplitPercent(next);
+            }
+          }}
+          onPointerUp={commitPointerDrag}
+          onPointerCancel={commitPointerDrag}
+          onBlur={commitPointerDrag}
           aria-label={`Compare ${pair.beforeLabel} and ${pair.afterLabel} (${splitPercent}% historic view)`}
           className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0"
         />

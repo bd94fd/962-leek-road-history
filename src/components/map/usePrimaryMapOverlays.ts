@@ -1,5 +1,5 @@
 import L from 'leaflet';
-import { type RefObject, useEffect } from 'react';
+import { type RefObject, useEffect, useRef } from 'react';
 import { ARCHIVAL_PALETTE } from '../../constants/archivalPalette';
 import type {
   EnrichedLocalStory,
@@ -205,6 +205,9 @@ export function usePrimaryMapOverlays({
   setRailMode,
   setLiveStatus,
 }: UsePrimaryMapOverlaysOptions): void {
+  const userLocationRef = useRef<GeoPoint | null>(userLocation);
+  userLocationRef.current = userLocation;
+
   // Unified Walkthrough Route Polyline
   useEffect(() => {
     const group = walkthroughRouteLayerRef.current;
@@ -652,11 +655,12 @@ export function usePrimaryMapOverlays({
       const trailInfo = selectedTrailId ? trailStoryByLandmarkId.get(landmark.id) : undefined;
       const trailAccentColor = activeAdventure?.accentColor;
       const spotted = trailInfo ? spottedIdsRef.current.has(trailInfo.story.id) : false;
-      const walk = userLocation
-        ? getWalkingDistanceFromOrigin(userLocation, landmark.lat, landmark.lon)
+      const currentUserLocation = userLocationRef.current;
+      const walk = currentUserLocation
+        ? getWalkingDistanceFromOrigin(currentUserLocation, landmark.lat, landmark.lon)
         : (LANDMARK_WALK_BY_ID.get(landmark.id) ??
           getWalkingDistanceFromHome(landmark.lat, landmark.lon));
-      const walkText = userLocation ? `${walk.label} from you` : walk.shortLabel;
+      const walkText = currentUserLocation ? `${walk.label} from you` : walk.shortLabel;
       const tooltipLabel = trailInfo
         ? `Stop ${trailInfo.stopNumber}: ${landmark.shortTitle} · ${walkText}`
         : `${landmark.shortTitle} (${landmark.era}) · ${walkText}`;
@@ -1092,7 +1096,6 @@ export function usePrimaryMapOverlays({
     activeAdventure,
     mapZoom,
     expandedClusterId,
-    userLocation,
     updateRovingMarkerId,
     markersLayerRef,
     spiderfyLayerRef,
@@ -1113,6 +1116,27 @@ export function usePrimaryMapOverlays({
     setRailMode,
     setLiveStatus,
   ]);
+
+  // Update mounted landmark marker tooltips in place on GPS location updates without reclustering
+  useEffect(() => {
+    if (isPrinting) return;
+    for (const entry of markerByIdRef.current.values()) {
+      const { landmark } = entry;
+      const trailInfo = selectedTrailId ? trailStoryByLandmarkId.get(landmark.id) : undefined;
+      const walk = userLocation
+        ? getWalkingDistanceFromOrigin(userLocation, landmark.lat, landmark.lon)
+        : (LANDMARK_WALK_BY_ID.get(landmark.id) ??
+          getWalkingDistanceFromHome(landmark.lat, landmark.lon));
+      const walkText = userLocation ? `${walk.label} from you` : walk.shortLabel;
+      const nextTooltipLabel = trailInfo
+        ? `Stop ${trailInfo.stopNumber}: ${landmark.shortTitle} · ${walkText}`
+        : `${landmark.shortTitle} (${landmark.era}) · ${walkText}`;
+      if (entry.tooltipLabel !== nextTooltipLabel) {
+        entry.marker.setTooltipContent?.(nextTooltipLabel);
+        entry.tooltipLabel = nextTooltipLabel;
+      }
+    }
+  }, [userLocation, isPrinting, selectedTrailId, trailStoryByLandmarkId, markerByIdRef]);
 
   // Update only previously-selected and newly-selected markers in place on selection change
   useEffect(() => {

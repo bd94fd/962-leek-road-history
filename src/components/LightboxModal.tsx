@@ -31,8 +31,9 @@ import {
 } from 'react';
 import { AERIAL_INDEX, AERIAL_INDEX_BY_FILE } from '../data/aerialIndex';
 import { findComparisonForFile } from '../data/comparisonPairs';
-import { GALLERY_BY_FILE } from '../data/galleryData';
 import { LANDMARK_INDEX, LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
+import { MAP_PLATES_BY_FILE } from '../data/mapPlatesIndex';
+import { STORY_PLATES_BY_FILE } from '../data/storyPlatesIndex';
 import type { GalleryItem } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { detectAvifSupport, getCachedAvifSupport, markAvifSupported } from '../utils/avifSupport';
@@ -161,6 +162,18 @@ const LightboxModal = memo(function LightboxModal({
   const [brightness, setBrightness] = useState<number>(LIGHTBOX_DEFAULT_BRIGHTNESS);
   const [contrast, setContrast] = useState<number>(LIGHTBOX_DEFAULT_CONTRAST);
   const [inverted, setInverted] = useState(false);
+  const brightnessRef = useRef<number>(LIGHTBOX_DEFAULT_BRIGHTNESS);
+  const contrastRef = useRef<number>(LIGHTBOX_DEFAULT_CONTRAST);
+  const invertedRef = useRef<boolean>(false);
+  const brightnessInputRef = useRef<HTMLInputElement | null>(null);
+  const contrastInputRef = useRef<HTMLInputElement | null>(null);
+  const brightnessReadoutRef = useRef<HTMLSpanElement | null>(null);
+  const contrastReadoutRef = useRef<HTMLSpanElement | null>(null);
+  const filterRafIdRef = useRef<number | null>(null);
+  const isDraggingFilterRef = useRef(false);
+  const pinchRafIdRef = useRef<number | null>(null);
+  const pendingPinchScaleRef = useRef<number>(1);
+  const isPinchingRef = useRef(false);
   const [adjustPanelOpen, setAdjustPanelOpen] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [loadedFile, setLoadedFile] = useState<string | null>(null);
@@ -206,6 +219,20 @@ const LightboxModal = memo(function LightboxModal({
     }
   }, []);
 
+  const cancelPendingFilterFrame = useCallback(() => {
+    if (filterRafIdRef.current !== null && typeof window !== 'undefined') {
+      window.cancelAnimationFrame?.(filterRafIdRef.current);
+      filterRafIdRef.current = null;
+    }
+  }, []);
+
+  const cancelPendingPinchFrame = useCallback(() => {
+    if (pinchRafIdRef.current !== null && typeof window !== 'undefined') {
+      window.cancelAnimationFrame?.(pinchRafIdRef.current);
+      pinchRafIdRef.current = null;
+    }
+  }, []);
+
   const applyPanDomTransform = useCallback((nextPan: LightboxPan, activeScale: number) => {
     const wrapper = transformWrapperRef.current;
     if (wrapper) {
@@ -213,11 +240,30 @@ const LightboxModal = memo(function LightboxModal({
     }
   }, []);
 
+  const applyFilterDom = useCallback(
+    (nextBrightness: number, nextContrast: number, nextInverted: boolean) => {
+      const wrapper = transformWrapperRef.current;
+      if (wrapper) {
+        wrapper.style.filter =
+          buildLightboxFilter(nextBrightness, nextContrast, nextInverted) ?? '';
+      }
+      if (brightnessReadoutRef.current) {
+        brightnessReadoutRef.current.textContent = `${nextBrightness}%`;
+      }
+      if (contrastReadoutRef.current) {
+        contrastReadoutRef.current.textContent = `${nextContrast}%`;
+      }
+    },
+    []
+  );
+
   useEffect(() => {
     return () => {
       cancelPendingPanFrame();
+      cancelPendingFilterFrame();
+      cancelPendingPinchFrame();
     };
-  }, [cancelPendingPanFrame]);
+  }, [cancelPendingPanFrame, cancelPendingFilterFrame, cancelPendingPinchFrame]);
 
   useEffect(() => {
     if (!dragOriginRef.current) {
@@ -225,13 +271,42 @@ const LightboxModal = memo(function LightboxModal({
     }
   }, [pan]);
 
+  useEffect(() => {
+    if (!isDraggingFilterRef.current) {
+      brightnessRef.current = brightness;
+      contrastRef.current = contrast;
+      invertedRef.current = inverted;
+      if (brightnessInputRef.current && brightnessInputRef.current.value !== String(brightness)) {
+        brightnessInputRef.current.value = String(brightness);
+      }
+      if (contrastInputRef.current && contrastInputRef.current.value !== String(contrast)) {
+        contrastInputRef.current.value = String(contrast);
+      }
+    }
+  }, [brightness, contrast, inverted]);
+
+  const commitFilterDrag = useCallback(() => {
+    if (!isDraggingFilterRef.current) return;
+    isDraggingFilterRef.current = false;
+    cancelPendingFilterFrame();
+    applyFilterDom(brightnessRef.current, contrastRef.current, invertedRef.current);
+    setBrightness(brightnessRef.current);
+    setContrast(contrastRef.current);
+  }, [applyFilterDom, cancelPendingFilterFrame]);
+
   const resetAdjustments = useCallback(() => {
+    cancelPendingFilterFrame();
+    isDraggingFilterRef.current = false;
     rotationRef.current = 0;
+    brightnessRef.current = LIGHTBOX_DEFAULT_BRIGHTNESS;
+    contrastRef.current = LIGHTBOX_DEFAULT_CONTRAST;
+    invertedRef.current = false;
+    applyFilterDom(LIGHTBOX_DEFAULT_BRIGHTNESS, LIGHTBOX_DEFAULT_CONTRAST, false);
     setRotation(0);
     setBrightness(LIGHTBOX_DEFAULT_BRIGHTNESS);
     setContrast(LIGHTBOX_DEFAULT_CONTRAST);
     setInverted(false);
-  }, []);
+  }, [applyFilterDom, cancelPendingFilterFrame]);
 
   const rotateBy = useCallback(() => {
     setRotation((prev) => {
@@ -243,9 +318,18 @@ const LightboxModal = memo(function LightboxModal({
 
   const resetViewport = useCallback(() => {
     cancelPendingPanFrame();
+    cancelPendingFilterFrame();
+    cancelPendingPinchFrame();
+    isDraggingFilterRef.current = false;
+    isPinchingRef.current = false;
+    pendingPinchScaleRef.current = 1;
     pendingPanRef.current = { x: 0, y: 0 };
     rotationRef.current = 0;
+    brightnessRef.current = LIGHTBOX_DEFAULT_BRIGHTNESS;
+    contrastRef.current = LIGHTBOX_DEFAULT_CONTRAST;
+    invertedRef.current = false;
     applyPanDomTransform({ x: 0, y: 0 }, 1);
+    applyFilterDom(LIGHTBOX_DEFAULT_BRIGHTNESS, LIGHTBOX_DEFAULT_CONTRAST, false);
     setScale(1);
     setPan({ x: 0, y: 0 });
     setRotation(0);
@@ -256,7 +340,13 @@ const LightboxModal = memo(function LightboxModal({
     setMobileToolsOpen(false);
     setIsDragging(false);
     dragOriginRef.current = null;
-  }, [applyPanDomTransform, cancelPendingPanFrame]);
+  }, [
+    applyFilterDom,
+    applyPanDomTransform,
+    cancelPendingFilterFrame,
+    cancelPendingPanFrame,
+    cancelPendingPinchFrame,
+  ]);
 
   const applyScale = useCallback(
     (nextRaw: number) => {
@@ -725,21 +815,53 @@ const LightboxModal = memo(function LightboxModal({
       setCopiedLink(false);
       setCopiedCitation(false);
       setMobileDetailsOpen(false);
+      cancelPendingFilterFrame();
+      cancelPendingPinchFrame();
+      isDraggingFilterRef.current = false;
+      isPinchingRef.current = false;
       rotationRef.current = 0;
+      brightnessRef.current = LIGHTBOX_DEFAULT_BRIGHTNESS;
+      contrastRef.current = LIGHTBOX_DEFAULT_CONTRAST;
+      invertedRef.current = false;
       setRotation(0);
       setBrightness(LIGHTBOX_DEFAULT_BRIGHTNESS);
       setContrast(LIGHTBOX_DEFAULT_CONTRAST);
       setInverted(false);
       setAdjustPanelOpen(false);
     }
-  }, [item?.file]);
+  }, [item?.file, cancelPendingFilterFrame, cancelPendingPinchFrame]);
+
+  const [lazyGalleryByFile, setLazyGalleryByFile] = useState<ReadonlyMap<
+    string,
+    GalleryItem
+  > | null>(null);
+
+  const callerItemsByFile = useMemo(() => {
+    const map = new Map<string, GalleryItem>();
+    if (item) map.set(item.file, item);
+    if (items) {
+      for (const entry of items) {
+        map.set(entry.file, entry);
+      }
+    }
+    return map;
+  }, [item, items]);
+
+  const resolvePlateByFile = useCallback(
+    (file: string): GalleryItem | undefined =>
+      callerItemsByFile.get(file) ??
+      MAP_PLATES_BY_FILE.get(file) ??
+      STORY_PLATES_BY_FILE.get(file) ??
+      lazyGalleryByFile?.get(file),
+    [callerItemsByFile, lazyGalleryByFile]
+  );
 
   const { collection, isPlateSaved, togglePlate, setItemNote, setItemTags } = useSavedCollection();
   const landmarkIds = useMemo(
     () => (item ? (LANDMARKS_BY_GALLERY_FILE.get(item.file) ?? []) : []),
     [item]
   );
-  const siblingPlates = useMemo(() => {
+  const siblingFiles = useMemo(() => {
     if (landmarkIds.length === 0) return [];
     const files: string[] = [];
     const seen = new Set<string>();
@@ -759,14 +881,40 @@ const LightboxModal = memo(function LightboxModal({
         }
       }
     }
-    if (files.length < 2) return [];
+    return files.length >= 2 ? files : [];
+  }, [landmarkIds]);
+
+  useEffect(() => {
+    if (lazyGalleryByFile || siblingFiles.length < 2) return;
+    const hasUnindexed = siblingFiles.some(
+      (file) =>
+        !callerItemsByFile.has(file) &&
+        !MAP_PLATES_BY_FILE.has(file) &&
+        !STORY_PLATES_BY_FILE.has(file)
+    );
+    if (!hasUnindexed) return;
+    let active = true;
+    void import('../data/galleryData')
+      .then((mod) => {
+        if (active) setLazyGalleryByFile(mod.GALLERY_BY_FILE);
+      })
+      .catch(() => {
+        // Non-fatal: already-indexed sibling plates remain visible
+      });
+    return () => {
+      active = false;
+    };
+  }, [callerItemsByFile, lazyGalleryByFile, siblingFiles]);
+
+  const siblingPlates = useMemo(() => {
+    if (siblingFiles.length < 2) return [];
     const resolved: GalleryItem[] = [];
-    for (const file of files) {
-      const entry = GALLERY_BY_FILE.get(file);
+    for (const file of siblingFiles) {
+      const entry = resolvePlateByFile(file);
       if (entry) resolved.push(entry);
     }
     return resolved.length >= 2 ? resolved : [];
-  }, [landmarkIds]);
+  }, [resolvePlateByFile, siblingFiles]);
 
   const nearbyPlates = useMemo(() => {
     if (!item || siblingPlates.length >= 2) return [];
@@ -790,7 +938,7 @@ const LightboxModal = memo(function LightboxModal({
 
     const consider = (file: string, lat: number, lon: number) => {
       if (!file || seen.has(file)) return;
-      const galleryItem = GALLERY_BY_FILE.get(file);
+      const galleryItem = resolvePlateByFile(file);
       if (!galleryItem) return;
       seen.add(file);
       const meters = computeDistanceMeters(origin.lat, origin.lon, lat, lon);
@@ -812,7 +960,7 @@ const LightboxModal = memo(function LightboxModal({
 
     candidates.sort((a, b) => a.meters - b.meters);
     return candidates.slice(0, 6);
-  }, [item, landmarkIds, siblingPlates.length]);
+  }, [item, landmarkIds, resolvePlateByFile, siblingPlates.length]);
 
   if (!item) return null;
 
@@ -1149,30 +1297,98 @@ const LightboxModal = memo(function LightboxModal({
             <label className="inline-flex items-center gap-2 min-h-[36px]">
               <span className="text-border-hairline">Brightness</span>
               <input
+                ref={brightnessInputRef}
                 type="range"
                 min={LIGHTBOX_MIN_FILTER}
                 max={LIGHTBOX_MAX_FILTER}
                 step={5}
-                value={brightness}
+                defaultValue={brightness}
                 aria-label="Brightness"
-                onChange={(e) => setBrightness(Number(e.target.value))}
+                onPointerDown={() => {
+                  isDraggingFilterRef.current = true;
+                }}
+                onChange={(e) => {
+                  const next = Number(e.target.value);
+                  brightnessRef.current = next;
+                  if (isDraggingFilterRef.current) {
+                    if (
+                      typeof window !== 'undefined' &&
+                      typeof window.requestAnimationFrame === 'function'
+                    ) {
+                      if (filterRafIdRef.current === null) {
+                        filterRafIdRef.current = window.requestAnimationFrame(() => {
+                          filterRafIdRef.current = null;
+                          applyFilterDom(
+                            brightnessRef.current,
+                            contrastRef.current,
+                            invertedRef.current
+                          );
+                        });
+                      }
+                    } else {
+                      applyFilterDom(next, contrastRef.current, invertedRef.current);
+                    }
+                  } else {
+                    cancelPendingFilterFrame();
+                    setBrightness(next);
+                  }
+                }}
+                onPointerUp={commitFilterDrag}
+                onPointerCancel={commitFilterDrag}
+                onBlur={commitFilterDrag}
                 className="w-24 sm:w-28 accent-potteries-brick cursor-pointer"
               />
-              <span className="w-10 text-right tabular-nums text-white">{brightness}%</span>
+              <span ref={brightnessReadoutRef} className="w-10 text-right tabular-nums text-white">
+                {brightness}%
+              </span>
             </label>
             <label className="inline-flex items-center gap-2 min-h-[36px]">
               <span className="text-border-hairline">Contrast</span>
               <input
+                ref={contrastInputRef}
                 type="range"
                 min={LIGHTBOX_MIN_FILTER}
                 max={LIGHTBOX_MAX_FILTER}
                 step={5}
-                value={contrast}
+                defaultValue={contrast}
                 aria-label="Contrast"
-                onChange={(e) => setContrast(Number(e.target.value))}
+                onPointerDown={() => {
+                  isDraggingFilterRef.current = true;
+                }}
+                onChange={(e) => {
+                  const next = Number(e.target.value);
+                  contrastRef.current = next;
+                  if (isDraggingFilterRef.current) {
+                    if (
+                      typeof window !== 'undefined' &&
+                      typeof window.requestAnimationFrame === 'function'
+                    ) {
+                      if (filterRafIdRef.current === null) {
+                        filterRafIdRef.current = window.requestAnimationFrame(() => {
+                          filterRafIdRef.current = null;
+                          applyFilterDom(
+                            brightnessRef.current,
+                            contrastRef.current,
+                            invertedRef.current
+                          );
+                        });
+                      }
+                    } else {
+                      applyFilterDom(brightnessRef.current, next, invertedRef.current);
+                    }
+                  } else {
+                    cancelPendingFilterFrame();
+                    setContrast(next);
+                  }
+                }}
+                onPointerUp={commitFilterDrag}
+                onPointerCancel={commitFilterDrag}
+                onBlur={commitFilterDrag}
                 className="w-24 sm:w-28 accent-potteries-brick cursor-pointer"
               />
-              <span className="w-10 text-right tabular-nums text-white">{contrast}%</span>
+              <span ref={contrastReadoutRef} className="w-10 text-right tabular-nums text-white">
+                {contrast}%
+              </span>
             </label>
             <button
               type="button"
@@ -1229,10 +1445,13 @@ const LightboxModal = memo(function LightboxModal({
             onPointerCancel={handlePointerUp}
             onTouchStart={(e) => {
               if (e.touches.length === 2) {
+                cancelPendingPinchFrame();
                 const dx = e.touches[0].clientX - e.touches[1].clientX;
                 const dy = e.touches[0].clientY - e.touches[1].clientY;
                 pinchStartDistRef.current = Math.hypot(dx, dy);
                 pinchStartScaleRef.current = scale;
+                pendingPinchScaleRef.current = scale;
+                isPinchingRef.current = true;
                 touchStartXRef.current = null;
               } else if (!zoomed && hasGalleryNav && e.touches.length === 1) {
                 touchStartXRef.current = e.touches[0].clientX;
@@ -1244,13 +1463,53 @@ const LightboxModal = memo(function LightboxModal({
                 const dy = e.touches[0].clientY - e.touches[1].clientY;
                 const dist = Math.hypot(dx, dy);
                 if (dist > 0) {
-                  applyScale((pinchStartScaleRef.current * dist) / pinchStartDistRef.current);
+                  const nextScale = clampLightboxScale(
+                    (pinchStartScaleRef.current * dist) / pinchStartDistRef.current
+                  );
+                  pendingPinchScaleRef.current = nextScale;
+                  if (
+                    typeof window !== 'undefined' &&
+                    typeof window.requestAnimationFrame === 'function'
+                  ) {
+                    if (pinchRafIdRef.current === null) {
+                      pinchRafIdRef.current = window.requestAnimationFrame(() => {
+                        pinchRafIdRef.current = null;
+                        const wrapper = transformWrapperRef.current;
+                        if (wrapper) {
+                          wrapper.style.transition = 'none';
+                          wrapper.style.transform = buildLightboxTransform(
+                            pendingPanRef.current,
+                            pendingPinchScaleRef.current,
+                            rotationRef.current
+                          );
+                        }
+                      });
+                    }
+                  } else {
+                    const wrapper = transformWrapperRef.current;
+                    if (wrapper) {
+                      wrapper.style.transition = 'none';
+                      wrapper.style.transform = buildLightboxTransform(
+                        pendingPanRef.current,
+                        nextScale,
+                        rotationRef.current
+                      );
+                    }
+                  }
                 }
               }
             }}
             onTouchEnd={(e) => {
               if (e.touches.length < 2) {
                 pinchStartDistRef.current = null;
+                if (isPinchingRef.current) {
+                  isPinchingRef.current = false;
+                  cancelPendingPinchFrame();
+                  if (transformWrapperRef.current) {
+                    transformWrapperRef.current.style.transition = '';
+                  }
+                  applyScale(pendingPinchScaleRef.current);
+                }
               }
               if (
                 !zoomed &&
@@ -1265,6 +1524,20 @@ const LightboxModal = memo(function LightboxModal({
               } else {
                 touchStartXRef.current = null;
               }
+            }}
+            onTouchCancel={(e) => {
+              if (e.touches.length < 2) {
+                pinchStartDistRef.current = null;
+                if (isPinchingRef.current) {
+                  isPinchingRef.current = false;
+                  cancelPendingPinchFrame();
+                  if (transformWrapperRef.current) {
+                    transformWrapperRef.current.style.transition = '';
+                  }
+                  applyScale(pendingPinchScaleRef.current);
+                }
+              }
+              touchStartXRef.current = null;
             }}
             className={`flex-1 min-h-0 w-full overflow-hidden flex px-0 py-2 sm:px-16 sm:py-4 focus-visible:outline-2 focus-visible:outline-paper-bg focus-visible:outline-offset-[-2px] ${
               zoomed ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''

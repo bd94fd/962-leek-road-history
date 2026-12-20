@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import {
   checkHomonymExclusion,
   DISALLOWED_DOMAIN_REGEX,
@@ -10,6 +11,32 @@ import {
   isExcludedTnaId,
   isModernPersonalBankruptcy,
 } from './ingestion-gate.mjs';
+
+const SOURCE_SHARD_FILENAMES = ['sourcesCore.ts', 'sourcesNational.ts', 'sourcesMedia.ts'];
+
+/**
+ * Reads a TypeScript source registry file from disk. When given `src/data/sources.ts`
+ * and its sibling domain shard files exist, concatenates all shard contents so
+ * offline validators and link checkers inspect the complete registry seamlessly.
+ *
+ * @param {string} filePath
+ * @returns {string}
+ */
+export function readSourcesRegistryContent(filePath) {
+  const baseContent = fs.readFileSync(filePath, 'utf8');
+  if (path.basename(filePath) !== 'sources.ts') {
+    return baseContent;
+  }
+  const dir = path.dirname(filePath);
+  const parts = [baseContent];
+  for (const shardName of SOURCE_SHARD_FILENAMES) {
+    const shardPath = path.join(dir, shardName);
+    if (fs.existsSync(shardPath)) {
+      parts.push(fs.readFileSync(shardPath, 'utf8'));
+    }
+  }
+  return parts.join('\n');
+}
 
 export {
   checkHomonymExclusion,
@@ -132,7 +159,7 @@ export function parseSourcesContent(content, sourceLabel = 'src/data/sources.ts'
  * @param {string} [sourceLabel]
  */
 function parseSourcesFile(filePath, sourceLabel = filePath) {
-  const content = fs.readFileSync(filePath, 'utf8');
+  const content = readSourcesRegistryContent(filePath);
   return parseSourcesContent(content, sourceLabel);
 }
 

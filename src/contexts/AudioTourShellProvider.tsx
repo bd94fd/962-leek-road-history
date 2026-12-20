@@ -13,6 +13,8 @@ import {
   type AudioTourPlaybackContextValue,
   AudioTourProgressContext,
   type AudioTourProgressContextValue,
+  AudioTourTimeStoreContext,
+  createAudioTourTimeStore,
   DEFAULT_AUDIO_PREFS,
   isAudioTourPlaybackSupported,
   isHtmlAudioSupported,
@@ -57,8 +59,6 @@ const IDLE_PROGRESS_VALUE: AudioTourProgressContextValue = {
   currentSegmentIndex: 0,
   totalSegments: 0,
   segments: [],
-  currentTimeSec: 0,
-  durationSec: 0,
 };
 
 /**
@@ -73,6 +73,7 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
   const [controller, setController] = useState<AudioTourControllerBundle | null>(null);
   const [engineRequested, setEngineRequested] = useState(false);
   const [engineRetryTick, setEngineRetryTick] = useState(0);
+  const timeStore = useMemo(() => createAudioTourTimeStore(), []);
   const pendingActionsRef = useRef<PendingAudioAction[]>([]);
   const advanceListenerRef = useRef<((storyId: string) => void) | null>(null);
   const guidedAdvanceListenerRef = useRef<((tourId: string, stopId: string) => void) | null>(null);
@@ -205,37 +206,40 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <AudioTourActionsContext value={controller?.actions ?? idleActionsValue}>
-      <AudioTourPlaybackContext value={controller?.playback ?? idlePlaybackValue}>
-        <AudioTourProgressContext value={controller?.progress ?? IDLE_PROGRESS_VALUE}>
-          <AudioTourContext value={controller?.combined ?? idleCombinedValue}>
-            {engineRequested &&
-              (() => {
-                const AudioTourEngine = audioTourEngineLazy.getComponent();
-                return (
-                  <TabErrorBoundary
-                    variant="compact"
-                    title="Could not load the audio tour player"
-                    description="The narration engine could not load right now. Check your connection and try again."
-                    resetKey={`audio-tour-engine-${engineRetryTick}`}
-                    onRetry={handleRetryEngine}
-                    onClose={handleCloseEngineError}
-                  >
-                    <Suspense key={engineRetryTick} fallback={null}>
-                      <AudioTourEngine
-                        onControllerChange={setController}
-                        pendingActionsRef={pendingActionsRef}
-                        initialAdvanceListenerRef={advanceListenerRef}
-                        initialGuidedAdvanceListenerRef={guidedAdvanceListenerRef}
-                      />
-                    </Suspense>
-                  </TabErrorBoundary>
-                );
-              })()}
-            {children}
-          </AudioTourContext>
-        </AudioTourProgressContext>
-      </AudioTourPlaybackContext>
-    </AudioTourActionsContext>
+    <AudioTourTimeStoreContext value={timeStore}>
+      <AudioTourActionsContext value={controller?.actions ?? idleActionsValue}>
+        <AudioTourPlaybackContext value={controller?.playback ?? idlePlaybackValue}>
+          <AudioTourProgressContext value={controller?.progress ?? IDLE_PROGRESS_VALUE}>
+            <AudioTourContext value={controller?.combined ?? idleCombinedValue}>
+              {engineRequested &&
+                (() => {
+                  const AudioTourEngine = audioTourEngineLazy.getComponent();
+                  return (
+                    <TabErrorBoundary
+                      variant="compact"
+                      title="Could not load the audio tour player"
+                      description="The narration engine could not load right now. Check your connection and try again."
+                      resetKey={`audio-tour-engine-${engineRetryTick}`}
+                      onRetry={handleRetryEngine}
+                      onClose={handleCloseEngineError}
+                    >
+                      <Suspense key={engineRetryTick} fallback={null}>
+                        <AudioTourEngine
+                          timeStore={timeStore}
+                          onControllerChange={setController}
+                          pendingActionsRef={pendingActionsRef}
+                          initialAdvanceListenerRef={advanceListenerRef}
+                          initialGuidedAdvanceListenerRef={guidedAdvanceListenerRef}
+                        />
+                      </Suspense>
+                    </TabErrorBoundary>
+                  );
+                })()}
+              {children}
+            </AudioTourContext>
+          </AudioTourProgressContext>
+        </AudioTourPlaybackContext>
+      </AudioTourActionsContext>
+    </AudioTourTimeStoreContext>
   );
 }

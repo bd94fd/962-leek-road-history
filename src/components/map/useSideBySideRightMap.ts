@@ -150,6 +150,34 @@ export function useSideBySideRightMap({
 }: UseSideBySideRightMapOptions): void {
   const rightMarkersGroupRef = useRef<L.LayerGroup | null>(null);
   const rightSpiderfyGroupRef = useRef<L.LayerGroup | null>(null);
+  const rightBoreholesGroupRef = useRef<L.LayerGroup | null>(null);
+  const rightHeritageGroupRef = useRef<L.LayerGroup | null>(null);
+  const rightAerialGroupRef = useRef<L.LayerGroup | null>(null);
+  const rightOutlineGroupRef = useRef<L.LayerGroup | null>(null);
+  const rightMeasureGroupRef = useRef<L.LayerGroup | null>(null);
+  const rightCoordPinGroupRef = useRef<L.LayerGroup | null>(null);
+  const rightUserLocGroupRef = useRef<L.LayerGroup | null>(null);
+  const rightRouteGroupRef = useRef<L.LayerGroup | null>(null);
+
+  const rightSelectedIdRef = useRef<string>(selectedLandmarkId);
+  rightSelectedIdRef.current = selectedLandmarkId;
+  const rightPrevSelectedIdRef = useRef<string | null>(null);
+  const rightMarkerByIdRef = useRef<
+    Map<
+      string,
+      {
+        marker: L.Marker;
+        landmark: MapLandmark;
+        trailStopNumber?: number;
+        trailAccentColor?: string;
+        spotted: boolean;
+        isSelected: boolean;
+      }
+    >
+  >(new Map());
+  const rightClusterByLandmarkIdRef = useRef<
+    Map<string, { id: string; marker: L.Marker; count: number; hasSelected: boolean }>
+  >(new Map());
 
   // Lazily mount & bidirectionally sync secondary Leaflet map when Side-by-Side mode is active
   useEffect(() => {
@@ -188,10 +216,26 @@ export function useSideBySideRightMap({
     const overlaysGroup = L.layerGroup().addTo(rightMap);
     const markersGroup = L.layerGroup().addTo(rightMap);
     const spiderfyGroup = L.layerGroup().addTo(rightMap);
+    const boreholesGroup = L.layerGroup().addTo(rightMap);
+    const heritageGroup = L.layerGroup().addTo(rightMap);
+    const aerialGroup = L.layerGroup().addTo(rightMap);
+    const outlineGroup = L.layerGroup().addTo(rightMap);
+    const measureGroup = L.layerGroup().addTo(rightMap);
+    const coordPinGroup = L.layerGroup().addTo(rightMap);
+    const userLocGroup = L.layerGroup().addTo(rightMap);
+    const routeGroup = L.layerGroup().addTo(rightMap);
     rightMapInstanceRef.current = rightMap;
     rightOverlaysGroupRef.current = overlaysGroup;
     rightMarkersGroupRef.current = markersGroup;
     rightSpiderfyGroupRef.current = spiderfyGroup;
+    rightBoreholesGroupRef.current = boreholesGroup;
+    rightHeritageGroupRef.current = heritageGroup;
+    rightAerialGroupRef.current = aerialGroup;
+    rightOutlineGroupRef.current = outlineGroup;
+    rightMeasureGroupRef.current = measureGroup;
+    rightCoordPinGroupRef.current = coordPinGroup;
+    rightUserLocGroupRef.current = userLocGroup;
+    rightRouteGroupRef.current = routeGroup;
     setRightMapReady(true);
 
     const createCrosshairMarker = (targetMap: L.Map) => {
@@ -305,6 +349,17 @@ export function useSideBySideRightMap({
       rightOverlaysGroupRef.current = null;
       rightMarkersGroupRef.current = null;
       rightSpiderfyGroupRef.current = null;
+      rightBoreholesGroupRef.current = null;
+      rightHeritageGroupRef.current = null;
+      rightAerialGroupRef.current = null;
+      rightOutlineGroupRef.current = null;
+      rightMeasureGroupRef.current = null;
+      rightCoordPinGroupRef.current = null;
+      rightUserLocGroupRef.current = null;
+      rightRouteGroupRef.current = null;
+      rightMarkerByIdRef.current.clear();
+      rightClusterByLandmarkIdRef.current.clear();
+      rightPrevSelectedIdRef.current = null;
       rightMap.remove();
       rightMapInstanceRef.current = null;
       setRightMapReady(false);
@@ -357,16 +412,18 @@ export function useSideBySideRightMap({
     rightBaseTileRef,
   ]);
 
-  // Mirror active corridor overlays, clustered landmarks, routes & WMS layers onto rightMap
+  // 1. Landmark & clustered pin markers (excludes selectedLandmarkId; selection updates in place)
   useEffect(() => {
     const rightMap = rightMapInstanceRef.current;
-    const group = rightOverlaysGroupRef.current;
     const markersGroup = rightMarkersGroupRef.current;
     const spiderfyGroup = rightSpiderfyGroupRef.current;
-    if (!isSideBySide || !rightMapReady || !rightMap || !group || !markersGroup || !spiderfyGroup) {
+    if (!isSideBySide || !rightMapReady || !rightMap || !markersGroup || !spiderfyGroup) {
       return;
     }
-    group.clearLayers();
+
+    rightMarkerByIdRef.current.clear();
+    rightClusterByLandmarkIdRef.current.clear();
+    const activeSelectedId = rightSelectedIdRef.current;
 
     if (selectedTrailId) {
       markersGroup.clearLayers();
@@ -374,7 +431,7 @@ export function useSideBySideRightMap({
       const trailAccentColor =
         activeAdventure?.accentColor ?? getAdventureById(selectedTrailId)?.accentColor;
       for (const lm of filteredLandmarks) {
-        const isSelected = selectedLandmarkId === lm.id;
+        const isSelected = activeSelectedId === lm.id;
         const trailInfo = trailStoryByLandmarkId?.get(lm.id);
         const spotted = trailInfo ? Boolean(spottedIds?.has(trailInfo.story.id)) : false;
         const icon =
@@ -389,6 +446,14 @@ export function useSideBySideRightMap({
         });
         marker.on('click', () => onSelectLandmark(lm, { scrollAndFocus: false }));
         marker.addTo(markersGroup);
+        rightMarkerByIdRef.current.set(lm.id, {
+          marker,
+          landmark: lm,
+          trailStopNumber: trailInfo?.stopNumber,
+          trailAccentColor,
+          spotted,
+          isSelected,
+        });
       }
     } else {
       renderClusteredLeafletPins({
@@ -398,7 +463,7 @@ export function useSideBySideRightMap({
         spiderfyLayer: spiderfyGroup,
         expandedClusterId,
         zoom: mapZoom,
-        selectedId: selectedLandmarkId,
+        selectedId: activeSelectedId,
         renderSingleMarker: (lm, latLng, { isSelected }) => {
           const marker = L.marker(latLng, {
             icon: createPinIcon(lm, isSelected),
@@ -407,10 +472,16 @@ export function useSideBySideRightMap({
             zIndexOffset: isSelected ? 500 : lm.isTarget ? 450 : 200,
           });
           marker.on('click', () => onSelectLandmark(lm, { scrollAndFocus: false }));
+          rightMarkerByIdRef.current.set(lm.id, {
+            marker,
+            landmark: lm,
+            spotted: false,
+            isSelected,
+          });
           return marker;
         },
         renderClusterMarker: (cluster) => {
-          const hasSelected = cluster.pins.some((p) => p.id === selectedLandmarkId);
+          const hasSelected = cluster.pins.some((p) => p.id === activeSelectedId);
           const marker = L.marker([cluster.lat, cluster.lon], {
             icon: createClusterIcon(cluster.pins.length, hasSelected),
             title: `${cluster.pins.length} landmarks clustered`,
@@ -424,147 +495,277 @@ export function useSideBySideRightMap({
               setMapView(rightMap, cluster.lat, cluster.lon, Math.min(18, mapZoom + 2));
             }
           });
+          const clusterEntry = {
+            id: cluster.id,
+            marker,
+            count: cluster.pins.length,
+            hasSelected,
+          };
+          for (const pin of cluster.pins) {
+            rightClusterByLandmarkIdRef.current.set(pin.id, clusterEntry);
+          }
           return marker;
         },
       });
     }
 
-    if (showBoreholes) {
-      for (const bh of filteredBoreholes) {
-        const marker = L.marker([bh.lat, bh.lon], {
-          icon: createBoreholeIcon(bh.depthRecorded),
-          title: `${bh.id} (${bh.year})`,
-          zIndexOffset: 360,
-        });
-        const scanLink = bh.scanUrl
-          ? `<br/><a href="${bh.scanUrl}" target="_blank" rel="noopener noreferrer" style="color:${ARCHIVAL_PALETTE.potteriesBrick};font-weight:600;text-decoration:underline;">Open BGS PDF Scan ↗</a>`
-          : `<br/><a href="https://shop.bgs.ac.uk/GeoRecords/" target="_blank" rel="noopener noreferrer" style="color:${ARCHIVAL_PALETTE.blueBrick};font-weight:600;text-decoration:underline;">Request via BGS GeoRecords ↗</a>`;
-        marker.bindPopup?.(
-          `<div style="font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.4;"><strong>${bh.id} (${bh.year})</strong><br/>${bh.series}<br/><span style="color:#57524C;">${bh.depthLabel}</span>${scanLink}</div>`
+    rightPrevSelectedIdRef.current =
+      rightMarkerByIdRef.current.has(activeSelectedId) ||
+      rightClusterByLandmarkIdRef.current.has(activeSelectedId)
+        ? activeSelectedId
+        : null;
+  }, [
+    isSideBySide,
+    rightMapReady,
+    filteredLandmarks,
+    onSelectLandmark,
+    mapZoom,
+    expandedClusterId,
+    setExpandedClusterId,
+    selectedTrailId,
+    activeAdventure,
+    trailStoryByLandmarkId,
+    spottedIds,
+    rightMapInstanceRef,
+  ]);
+
+  // 1b. Update only previously-selected and newly-selected right-map markers/clusters in place
+  useEffect(() => {
+    if (!isSideBySide || !rightMapReady) return;
+    const prevId = rightPrevSelectedIdRef.current;
+    const nextId = selectedLandmarkId;
+    if (prevId === nextId) return;
+
+    if (prevId) {
+      const prevEntry = rightMarkerByIdRef.current.get(prevId);
+      if (prevEntry) {
+        prevEntry.marker.setIcon(
+          prevEntry.trailStopNumber && prevEntry.trailAccentColor
+            ? createNumberedStopIcon(
+                prevEntry.trailStopNumber,
+                prevEntry.trailAccentColor,
+                false,
+                prevEntry.spotted
+              )
+            : createPinIcon(prevEntry.landmark, false)
         );
-        marker.bindTooltip?.(`${bh.id} (${bh.year}) · ${bh.series}`, {
-          direction: 'top',
-          offset: [0, -10],
-        });
-        marker.addTo(group);
+        prevEntry.marker.setZIndexOffset(prevEntry.landmark.isTarget ? 450 : 200);
+        prevEntry.isSelected = false;
       }
     }
 
-    if (showStatutoryHeritage) {
-      for (const rec of filteredStatutoryHeritage) {
-        const marker = L.marker([rec.lat, rec.lon], {
-          icon: createStatutoryHeritageIcon(rec.designation),
-          title: `${rec.reference} — ${rec.name}`,
-          zIndexOffset: 380,
-        });
-        marker.bindPopup?.(
-          `<div style="font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.4;"><strong>${rec.name}</strong><br/><span style="color:${ARCHIVAL_PALETTE.inkSecondary};">${rec.designation} · ${rec.reference}</span><br/><a href="${rec.url}" target="_blank" rel="noopener noreferrer" style="color:${ARCHIVAL_PALETTE.potteriesBrick};font-weight:600;text-decoration:underline;">Official Record (${rec.authority}) ↗</a></div>`
-        );
-        marker.bindTooltip?.(`${rec.reference}: ${rec.name}`, {
-          direction: 'top',
-          offset: [0, -14],
-        });
-        marker.addTo(group);
-      }
+    const prevCluster = prevId ? rightClusterByLandmarkIdRef.current.get(prevId) : undefined;
+    const nextCluster = rightClusterByLandmarkIdRef.current.get(nextId);
+
+    if (prevCluster && prevCluster !== nextCluster && prevCluster.hasSelected) {
+      prevCluster.marker.setIcon(createClusterIcon(prevCluster.count, false));
+      prevCluster.marker.setZIndexOffset(250);
+      prevCluster.hasSelected = false;
     }
 
-    if (showAerialViews) {
-      for (const view of HISTORIC_AERIAL_VIEWS) {
-        const marker = L.marker([view.lat, view.lon], {
-          icon: createAerialCameraIcon(view),
-          title: `${view.archiveRef} (${view.year}) — ${view.title}`,
-          alt: `${view.archiveRef} (${view.year}) aerial viewpoint`,
-          zIndexOffset: 420,
-        });
-        marker.bindTooltip?.(
-          `<strong>${view.archiveRef} (${view.year})</strong><br/>${view.title}<br/><em>${view.viewDirection}</em>`,
-          { direction: 'top', offset: [0, -18] }
-        );
-        marker.on('click', () => {
-          openPlateByFilename(view.imageFile);
-          setLiveStatus(`Opened ${view.archiveRef} (${view.year}) aerial view plate.`);
-        });
-        marker.addTo(group);
+    const nextEntry = rightMarkerByIdRef.current.get(nextId);
+    if (nextEntry) {
+      nextEntry.marker.setIcon(
+        nextEntry.trailStopNumber && nextEntry.trailAccentColor
+          ? createNumberedStopIcon(
+              nextEntry.trailStopNumber,
+              nextEntry.trailAccentColor,
+              true,
+              nextEntry.spotted
+            )
+          : createPinIcon(nextEntry.landmark, true)
+      );
+      nextEntry.marker.setZIndexOffset(500);
+      nextEntry.isSelected = true;
+      rightPrevSelectedIdRef.current = nextId;
+    } else if (nextCluster) {
+      if (!nextCluster.hasSelected) {
+        nextCluster.marker.setIcon(createClusterIcon(nextCluster.count, true));
+        nextCluster.marker.setZIndexOffset(450);
+        nextCluster.hasSelected = true;
       }
+      rightPrevSelectedIdRef.current = nextId;
+    } else {
+      rightPrevSelectedIdRef.current = null;
     }
+  }, [selectedLandmarkId, isSideBySide, rightMapReady]);
 
-    if (showTerraceOutline) {
-      for (const hl of CORRIDOR_HIGHLIGHTS) {
-        const line = L.polyline(hl.coordinates, {
-          color: hl.color,
-          weight: 5,
-          opacity: 0.78,
-        });
-        line.bindTooltip?.(hl.label, { sticky: true });
-        line.addTo(group);
-      }
-    }
-
-    if (measureMode !== 'off' && measurePoints.length > 0) {
-      for (const [lat, lon] of measurePoints) {
-        if (typeof L.circleMarker === 'function') {
-          L.circleMarker([lat, lon], {
-            radius: 5,
-            color: '#FFFFFF',
-            weight: 2,
-            fillColor: ARCHIVAL_PALETTE.potteriesBrick,
-            fillOpacity: 1,
-          }).addTo(group);
-        }
-      }
-      if (measureMode === 'area' && measurePoints.length >= 3 && typeof L.polygon === 'function') {
-        L.polygon([...measurePoints], {
-          color: ARCHIVAL_PALETTE.potteriesBrick,
-          weight: 2.5,
-          fillColor: ARCHIVAL_PALETTE.potteriesBrick,
-          fillOpacity: 0.18,
-        }).addTo(group);
-      } else if (measurePoints.length >= 2) {
-        L.polyline([...measurePoints], {
-          color: ARCHIVAL_PALETTE.potteriesBrick,
-          weight: 3,
-          dashArray: '6 4',
-        }).addTo(group);
-      }
-    }
-
-    if (coordinatePin) {
-      const pinIcon = L.divIcon({
-        className: 'coordinate-lookup-pin',
-        html: `<div style="width:18px;height:18px;border-radius:9999px;background:${ARCHIVAL_PALETTE.potteriesBrick};border:3px solid ${ARCHIVAL_PALETTE.paperBg};box-shadow:0 2px 8px rgba(30,28,26,0.45);"></div>`,
-        iconSize: [18, 18],
-        iconAnchor: [9, 9],
+  // 2. BGS Boreholes on rightMap
+  useEffect(() => {
+    const group = rightBoreholesGroupRef.current;
+    if (!isSideBySide || !rightMapReady || !group) return;
+    group.clearLayers();
+    if (!showBoreholes) return;
+    for (const bh of filteredBoreholes) {
+      const marker = L.marker([bh.lat, bh.lon], {
+        icon: createBoreholeIcon(bh.depthRecorded),
+        title: `${bh.id} (${bh.year})`,
+        zIndexOffset: 360,
       });
-      L.marker([coordinatePin.lat, coordinatePin.lon], {
-        icon: pinIcon,
-        title: `Pinned location: ${coordinatePin.displayLabel}`,
-        zIndexOffset: 650,
-      }).addTo(group);
+      const scanLink = bh.scanUrl
+        ? `<br/><a href="${bh.scanUrl}" target="_blank" rel="noopener noreferrer" style="color:${ARCHIVAL_PALETTE.potteriesBrick};font-weight:600;text-decoration:underline;">Open BGS PDF Scan ↗</a>`
+        : `<br/><a href="https://shop.bgs.ac.uk/GeoRecords/" target="_blank" rel="noopener noreferrer" style="color:${ARCHIVAL_PALETTE.blueBrick};font-weight:600;text-decoration:underline;">Request via BGS GeoRecords ↗</a>`;
+      marker.bindPopup?.(
+        `<div style="font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.4;"><strong>${bh.id} (${bh.year})</strong><br/>${bh.series}<br/><span style="color:#57524C;">${bh.depthLabel}</span>${scanLink}</div>`
+      );
+      marker.bindTooltip?.(`${bh.id} (${bh.year}) · ${bh.series}`, {
+        direction: 'top',
+        offset: [0, -10],
+      });
+      marker.addTo(group);
     }
+  }, [isSideBySide, rightMapReady, showBoreholes, filteredBoreholes]);
 
-    if (userLocation) {
-      if (
-        typeof userLocation.accuracy === 'number' &&
-        Number.isFinite(userLocation.accuracy) &&
-        userLocation.accuracy > 0 &&
-        typeof L.circle === 'function'
-      ) {
-        L.circle([userLocation.lat, userLocation.lon], {
-          radius: Math.min(userLocation.accuracy, 1500),
-          color: '#1F5E5B',
-          weight: 1.5,
-          fillColor: '#1F5E5B',
-          fillOpacity: 0.14,
+  // 3. Statutory Heritage on rightMap
+  useEffect(() => {
+    const group = rightHeritageGroupRef.current;
+    if (!isSideBySide || !rightMapReady || !group) return;
+    group.clearLayers();
+    if (!showStatutoryHeritage) return;
+    for (const rec of filteredStatutoryHeritage) {
+      const marker = L.marker([rec.lat, rec.lon], {
+        icon: createStatutoryHeritageIcon(rec.designation),
+        title: `${rec.reference} — ${rec.name}`,
+        zIndexOffset: 380,
+      });
+      marker.bindPopup?.(
+        `<div style="font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.4;"><strong>${rec.name}</strong><br/><span style="color:${ARCHIVAL_PALETTE.inkSecondary};">${rec.designation} · ${rec.reference}</span><br/><a href="${rec.url}" target="_blank" rel="noopener noreferrer" style="color:${ARCHIVAL_PALETTE.potteriesBrick};font-weight:600;text-decoration:underline;">Official Record (${rec.authority}) ↗</a></div>`
+      );
+      marker.bindTooltip?.(`${rec.reference}: ${rec.name}`, {
+        direction: 'top',
+        offset: [0, -14],
+      });
+      marker.addTo(group);
+    }
+  }, [isSideBySide, rightMapReady, showStatutoryHeritage, filteredStatutoryHeritage]);
+
+  // 4. Historic Aerial Views on rightMap
+  useEffect(() => {
+    const group = rightAerialGroupRef.current;
+    if (!isSideBySide || !rightMapReady || !group) return;
+    group.clearLayers();
+    if (!showAerialViews) return;
+    for (const view of HISTORIC_AERIAL_VIEWS) {
+      const marker = L.marker([view.lat, view.lon], {
+        icon: createAerialCameraIcon(view),
+        title: `${view.archiveRef} (${view.year}) — ${view.title}`,
+        alt: `${view.archiveRef} (${view.year}) aerial viewpoint`,
+        zIndexOffset: 420,
+      });
+      marker.bindTooltip?.(
+        `<strong>${view.archiveRef} (${view.year})</strong><br/>${view.title}<br/><em>${view.viewDirection}</em>`,
+        { direction: 'top', offset: [0, -18] }
+      );
+      marker.on('click', () => {
+        openPlateByFilename(view.imageFile);
+        setLiveStatus(`Opened ${view.archiveRef} (${view.year}) aerial view plate.`);
+      });
+      marker.addTo(group);
+    }
+  }, [isSideBySide, rightMapReady, showAerialViews, openPlateByFilename, setLiveStatus]);
+
+  // 5. Trent Terrace Corridor Outlines on rightMap
+  useEffect(() => {
+    const group = rightOutlineGroupRef.current;
+    if (!isSideBySide || !rightMapReady || !group) return;
+    group.clearLayers();
+    if (!showTerraceOutline) return;
+    for (const hl of CORRIDOR_HIGHLIGHTS) {
+      const line = L.polyline(hl.coordinates, {
+        color: hl.color,
+        weight: 5,
+        opacity: 0.78,
+      });
+      line.bindTooltip?.(hl.label, { sticky: true });
+      line.addTo(group);
+    }
+  }, [isSideBySide, rightMapReady, showTerraceOutline]);
+
+  // 6. Measure Tool Geometry on rightMap
+  useEffect(() => {
+    const group = rightMeasureGroupRef.current;
+    if (!isSideBySide || !rightMapReady || !group) return;
+    group.clearLayers();
+    if (measureMode === 'off' || measurePoints.length === 0) return;
+    for (const [lat, lon] of measurePoints) {
+      if (typeof L.circleMarker === 'function') {
+        L.circleMarker([lat, lon], {
+          radius: 5,
+          color: '#FFFFFF',
+          weight: 2,
+          fillColor: ARCHIVAL_PALETTE.potteriesBrick,
+          fillOpacity: 1,
         }).addTo(group);
       }
-      L.marker([userLocation.lat, userLocation.lon], {
-        icon: createUserLocationIcon(userLocation.heading),
-        title: 'You are here',
-        alt: 'You are here',
-        zIndexOffset: 700,
+    }
+    if (measureMode === 'area' && measurePoints.length >= 3 && typeof L.polygon === 'function') {
+      L.polygon([...measurePoints], {
+        color: ARCHIVAL_PALETTE.potteriesBrick,
+        weight: 2.5,
+        fillColor: ARCHIVAL_PALETTE.potteriesBrick,
+        fillOpacity: 0.18,
+      }).addTo(group);
+    } else if (measurePoints.length >= 2) {
+      L.polyline([...measurePoints], {
+        color: ARCHIVAL_PALETTE.potteriesBrick,
+        weight: 3,
+        dashArray: '6 4',
       }).addTo(group);
     }
+  }, [isSideBySide, rightMapReady, measureMode, measurePoints]);
 
+  // 7. Coordinate Lookup Pin on rightMap
+  useEffect(() => {
+    const group = rightCoordPinGroupRef.current;
+    if (!isSideBySide || !rightMapReady || !group) return;
+    group.clearLayers();
+    if (!coordinatePin) return;
+    const pinIcon = L.divIcon({
+      className: 'coordinate-lookup-pin',
+      html: `<div style="width:18px;height:18px;border-radius:9999px;background:${ARCHIVAL_PALETTE.potteriesBrick};border:3px solid ${ARCHIVAL_PALETTE.paperBg};box-shadow:0 2px 8px rgba(30,28,26,0.45);"></div>`,
+      iconSize: [18, 18],
+      iconAnchor: [9, 9],
+    });
+    L.marker([coordinatePin.lat, coordinatePin.lon], {
+      icon: pinIcon,
+      title: `Pinned location: ${coordinatePin.displayLabel}`,
+      zIndexOffset: 650,
+    }).addTo(group);
+  }, [isSideBySide, rightMapReady, coordinatePin]);
+
+  // 8. GPS User Location on rightMap
+  useEffect(() => {
+    const group = rightUserLocGroupRef.current;
+    if (!isSideBySide || !rightMapReady || !group) return;
+    group.clearLayers();
+    if (!userLocation) return;
+    if (
+      typeof userLocation.accuracy === 'number' &&
+      Number.isFinite(userLocation.accuracy) &&
+      userLocation.accuracy > 0 &&
+      typeof L.circle === 'function'
+    ) {
+      L.circle([userLocation.lat, userLocation.lon], {
+        radius: Math.min(userLocation.accuracy, 1500),
+        color: '#1F5E5B',
+        weight: 1.5,
+        fillColor: '#1F5E5B',
+        fillOpacity: 0.14,
+      }).addTo(group);
+    }
+    L.marker([userLocation.lat, userLocation.lon], {
+      icon: createUserLocationIcon(userLocation.heading),
+      title: 'You are here',
+      alt: 'You are here',
+      zIndexOffset: 700,
+    }).addTo(group);
+  }, [isSideBySide, rightMapReady, userLocation]);
+
+  // 9. Active Tour / Trail Route Polyline on rightMap
+  useEffect(() => {
+    const group = rightRouteGroupRef.current;
+    if (!isSideBySide || !rightMapReady || !group) return;
+    group.clearLayers();
     const activeRoutePoints: [number, number][] = [];
     let routeColor: string = ARCHIVAL_PALETTE.potteriesBrick;
     let routeDashed = true;
@@ -591,42 +792,29 @@ export function useSideBySideRightMap({
         opacity: 0.85,
       }).addTo(group);
     }
-
-    const effectiveWmsIds = isOnline && tileMode !== 'local' ? activeWmsIds : [];
-    syncWmsOverlays(rightMap, effectiveWmsIds, rightWmsLayersRef);
   }, [
     isSideBySide,
     rightMapReady,
-    filteredLandmarks,
-    selectedLandmarkId,
-    onSelectLandmark,
-    mapZoom,
-    expandedClusterId,
-    setExpandedClusterId,
-    showBoreholes,
-    filteredBoreholes,
-    showStatutoryHeritage,
-    filteredStatutoryHeritage,
-    showAerialViews,
-    openPlateByFilename,
-    setLiveStatus,
-    showTerraceOutline,
-    measureMode,
-    measurePoints,
-    coordinatePin,
     tourActive,
     activeTour,
     activeTourStops,
     selectedTrailId,
     activeAdventure,
-    trailStoryByLandmarkId,
-    spottedIds,
-    userLocation,
+  ]);
+
+  // 10. WMS Overlays on rightMap
+  useEffect(() => {
+    const rightMap = rightMapInstanceRef.current;
+    if (!isSideBySide || !rightMapReady || !rightMap) return;
+    const effectiveWmsIds = isOnline && tileMode !== 'local' ? activeWmsIds : [];
+    syncWmsOverlays(rightMap, effectiveWmsIds, rightWmsLayersRef);
+  }, [
+    isSideBySide,
+    rightMapReady,
     isOnline,
     tileMode,
     activeWmsIds,
     rightMapInstanceRef,
-    rightOverlaysGroupRef,
     rightWmsLayersRef,
   ]);
 }

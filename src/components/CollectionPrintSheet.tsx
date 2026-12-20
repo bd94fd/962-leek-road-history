@@ -3,7 +3,7 @@ import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
 import { MAP_LANDMARKS } from '../data/mapData';
-import { SOURCES, type SourceRecord } from '../data/sources';
+import type { SourceId, SourceRecord } from '../data/sources';
 import type { ComparisonPair, GalleryItem } from '../data/types';
 import {
   type CitationStyle,
@@ -13,6 +13,7 @@ import {
 } from '../utils/citationFormat';
 import { collectPackMappedLandmarkIds, resolveSavedComparisons } from '../utils/comparisonResolver';
 import { LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
+import { useResolvedSources } from '../utils/lazySources';
 import { getSavedItemKey, type SavedCollectionState } from '../utils/savedCollection';
 import ArchivalThumbnail from './ArchivalThumbnail';
 import { PrintableCorridorMap } from './PrintableCorridorMap';
@@ -51,8 +52,9 @@ export default function CollectionPrintSheet({
     COMPARISON_BY_ID,
     GALLERY_BY_FILE
   );
+  const resolvedSourcesMap = useResolvedSources(collection.sources as SourceId[]);
   const sources: SourceRecord[] = collection.sources
-    .map((id) => (SOURCES as Record<string, SourceRecord | undefined>)[id])
+    .map((id) => resolvedSourcesMap[id as SourceId])
     .filter((src): src is SourceRecord => Boolean(src));
   const stories = (collection.stories ?? [])
     .map((id) => STORY_BY_ID.get(id))
