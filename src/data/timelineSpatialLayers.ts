@@ -50,7 +50,19 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     summary:
       'Select any era filter or hover/click a timeline event to synchronise the archival map layer, Bucknall landmarks, and era evidence plates.',
     eraPlateFiles: [
+      'commons_1671_hollar_blome_staffordshire.jpg',
+      'commons_1686_robert_plot_staffordshire.jpg',
+      'commons_1724_moll_staffordshire.jpg',
+      'commons_1742_badeslade_toms_staffordshire.jpg',
+      'commons_1749_hinton_staffordshire.jpg',
       'commons_1775_yates_north_staffordshire.jpg',
+      'commons_1800_aikin_staffordshire.jpg',
+      'commons_1824_gray_staffordshire.jpg',
+      'commons_1836_osd_329_betley.jpg',
+      'commons_1836_osd_333_sandon.jpg',
+      'commons_1837_osd_351_macclesfield.jpg',
+      'commons_1843_dugdale_staffordshire.jpg',
+      'commons_1868_national_gazetteer_staffordshire.jpg',
       'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
       'potteries_1900_os_abbey_hulton.jpg',
       'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png',
@@ -501,10 +513,16 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     heading: 'Tudor & Stuart Dissolution, Water-Mills & Estates (1485–1714)',
     mapFile: 'commons_1775_yates_north_staffordshire.jpg',
     mapLabel: 'William Yates Map of North Staffordshire (1775)',
-    alternateMapFiles: ['commons_1818_1819_greenwood_walker_staffordshire.jpg'],
+    alternateMapFiles: [
+      'commons_1671_hollar_blome_staffordshire.jpg',
+      'commons_1686_robert_plot_staffordshire.jpg',
+      'commons_1818_1819_greenwood_walker_staffordshire.jpg',
+    ],
     summary:
       'Following the 1538 Dissolution of Hulton Abbey and 1543 Aston grant, Tudor and Stuart deeds document Bucknall water-mills, Trent Hay Farm, Houldin Farm, and Sneyd manorial estates.',
     eraPlateFiles: [
+      'commons_1671_hollar_blome_staffordshire.jpg',
+      'commons_1686_robert_plot_staffordshire.jpg',
       'commons_1775_yates_north_staffordshire.jpg',
       'commons_2017_hulton_abbey_5487625.jpg',
       'pasttrack_1964_george_edwards_flint_mill_38984.jpg',
@@ -600,6 +618,14 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       showAerialViews: false,
     },
     mapHandoffByFile: {
+      'commons_1671_hollar_blome_staffordshire.jpg': {
+        historic: 'nls-1inch',
+        opacity: 75,
+      },
+      'commons_1686_robert_plot_staffordshire.jpg': {
+        historic: 'nls-1inch',
+        opacity: 75,
+      },
       'commons_1818_1819_greenwood_walker_staffordshire.jpg': {
         historic: 'nls-1inch',
         opacity: 75,
@@ -612,21 +638,37 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     mapFile: 'commons_1775_yates_north_staffordshire.jpg',
     mapLabel: 'William Yates Map of North Staffordshire (1775)',
     alternateMapFiles: [
+      'commons_1724_moll_staffordshire.jpg',
+      'commons_1742_badeslade_toms_staffordshire.jpg',
+      'commons_1749_hinton_staffordshire.jpg',
       'commons_1771_grand_canal_trent_mersey.jpg',
+      'commons_1800_aikin_staffordshire.jpg',
       'commons_1818_1819_greenwood_walker_staffordshire.jpg',
+      'commons_1824_gray_staffordshire.jpg',
       'commons_1828_smith_geological_inland_navigation.jpg',
+      'commons_1836_osd_329_betley.jpg',
+      'commons_1836_osd_333_sandon.jpg',
       'commons_1836_osd_346_stoke.jpg',
       'commons_1837_osd_347_cheadle.jpg',
+      'commons_1837_osd_351_macclesfield.jpg',
     ],
     summary:
       'During the Georgian period, William Shallcross endowed Bucknall School (1719), the Caldon Canal corridor opened parallel to the Hanley–Bucknall road (1779), and the 1798 Land Tax mapped parish freeholds ahead of the 1840 turnpike.',
     eraPlateFiles: [
+      'commons_1724_moll_staffordshire.jpg',
+      'commons_1742_badeslade_toms_staffordshire.jpg',
+      'commons_1749_hinton_staffordshire.jpg',
       'commons_1771_grand_canal_trent_mersey.jpg',
       'commons_1775_yates_north_staffordshire.jpg',
+      'commons_1800_aikin_staffordshire.jpg',
       'commons_1818_1819_greenwood_walker_staffordshire.jpg',
+      'commons_1824_gray_staffordshire.jpg',
       'commons_1828_smith_geological_inland_navigation.jpg',
+      'commons_1836_osd_329_betley.jpg',
+      'commons_1836_osd_333_sandon.jpg',
       'commons_1836_osd_346_stoke.jpg',
       'commons_1837_osd_347_cheadle.jpg',
+      'commons_1837_osd_351_macclesfield.jpg',
     ],
     landmarks: [
       {
@@ -811,11 +853,31 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       showAerialViews: false,
     },
     mapHandoffByFile: {
+      'commons_1724_moll_staffordshire.jpg': {
+        historic: 'nls-1inch',
+        opacity: 75,
+      },
+      'commons_1742_badeslade_toms_staffordshire.jpg': {
+        historic: 'nls-1inch',
+        opacity: 75,
+      },
+      'commons_1749_hinton_staffordshire.jpg': {
+        historic: 'nls-1inch',
+        opacity: 75,
+      },
       'commons_1771_grand_canal_trent_mersey.jpg': {
         historic: 'nls-1inch',
         opacity: 75,
       },
+      'commons_1800_aikin_staffordshire.jpg': {
+        historic: 'nls-1inch',
+        opacity: 75,
+      },
       'commons_1818_1819_greenwood_walker_staffordshire.jpg': {
+        historic: 'nls-1inch',
+        opacity: 75,
+      },
+      'commons_1824_gray_staffordshire.jpg': {
         historic: 'nls-1inch',
         opacity: 75,
       },
@@ -824,12 +886,24 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         opacity: 70,
         wms: ['bgs-bedrock'],
       },
+      'commons_1836_osd_329_betley.jpg': {
+        historic: 'bl-osd-346-stoke-1836',
+        opacity: 80,
+      },
+      'commons_1836_osd_333_sandon.jpg': {
+        historic: 'bl-osd-346-stoke-1836',
+        opacity: 80,
+      },
       'commons_1836_osd_346_stoke.jpg': {
         historic: 'nls-6inch-1st',
         opacity: 80,
       },
       'commons_1837_osd_347_cheadle.jpg': {
         historic: 'nls-6inch-1st',
+        opacity: 80,
+      },
+      'commons_1837_osd_351_macclesfield.jpg': {
+        historic: 'bl-osd-346-stoke-1836',
         opacity: 80,
       },
     },
@@ -847,6 +921,8 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
       'commons_1836_osd_346_stoke.jpg',
       'commons_1837_osd_347_cheadle.jpg',
+      'commons_1843_dugdale_staffordshire.jpg',
+      'commons_1868_national_gazetteer_staffordshire.jpg',
       'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
       'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
       'potteries_1880_os_hanley_bucknall_colliery.png',
@@ -859,6 +935,8 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     eraPlateFiles: [
       'commons_1836_osd_346_stoke.jpg',
       'commons_1837_osd_347_cheadle.jpg',
+      'commons_1843_dugdale_staffordshire.jpg',
+      'commons_1868_national_gazetteer_staffordshire.jpg',
       'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
       'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
       'potteries_1880_os_hanley_bucknall_colliery.png',
@@ -1286,6 +1364,14 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'commons_1837_osd_347_cheadle.jpg': {
         historic: 'nls-6inch-1st',
         opacity: 80,
+      },
+      'commons_1843_dugdale_staffordshire.jpg': {
+        historic: 'nls-1inch',
+        opacity: 75,
+      },
+      'commons_1868_national_gazetteer_staffordshire.jpg': {
+        historic: 'nls-1inch',
+        opacity: 75,
       },
       'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png': {
         historic: 'nls-6inch-1st',

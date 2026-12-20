@@ -43,8 +43,8 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
   },
   'bucknall-northwood-station': {
     shortTitle: 'Bucknall & Northwood Station',
-    lat: 53.0243,
-    lon: -2.1536,
+    lat: 53.0227,
+    lon: -2.1557,
   },
   'bucknall-saw-mills-gas-depot': {
     shortTitle: 'Bucknall Saw Mills (1917 Gas Depot)',

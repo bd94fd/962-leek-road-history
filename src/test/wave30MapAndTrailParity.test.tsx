@@ -392,8 +392,8 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
     const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
     if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
     await user.click(within(mapContainer).getByRole('button', { name: /^More$/i }));
-    expect(screen.getByRole('menuitem', { name: /Export Pins \(GPX\)/i })).toBeTruthy();
-    expect(screen.getByRole('menuitem', { name: /Export Pins \(GeoJSON\)/i })).toBeTruthy();
+    expect(screen.getByRole('menuitem', { name: /Download GPS Walk Pins \(GPX\)/i })).toBeTruthy();
+    expect(screen.getByRole('menuitem', { name: /Download Map Data \(GeoJSON\)/i })).toBeTruthy();
   });
 
   it('Feature 4: splits app-shell and trail-code chunks in vite.config, caches trail images + code chunks in sw.js PRECACHE_TRAIL, and renders truthful offline banner', async () => {

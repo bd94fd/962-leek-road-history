@@ -6,6 +6,7 @@ import {
 } from '../data/localStories';
 import {
   ALL_MAP_LAYERS,
+  ARCGIS_GEOJSON_OVERLAYS,
   BGS_BOREHOLES,
   type BgsBoreholeRecord,
   CORRIDOR_CENTER,
@@ -127,7 +128,12 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
     (measureMode !== 'off' && measurePoints.length > 0);
 
   const activeWmsLabels = activeWmsIds
-    .map((id) => GEOLOGY_WMS_OVERLAYS.find((w) => w.id === id)?.label ?? id)
+    .map(
+      (id) =>
+        GEOLOGY_WMS_OVERLAYS.find((w) => w.id === id)?.label ??
+        ARCGIS_GEOJSON_OVERLAYS.find((g) => g.id === id)?.label ??
+        id
+    )
     .filter(Boolean);
 
   const extraPins: PrintableMapPin[] = [
@@ -179,7 +185,7 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
   })();
 
   const activeLayerToggleLabels = [
-    showBoreholes ? `BGS Boreholes (${visibleBoreholes.length})` : null,
+    showBoreholes ? `Ground Boreholes (BGS, ${visibleBoreholes.length})` : null,
     showStatutoryHeritage ? `Statutory Heritage (${visibleStatutoryHeritage.length})` : null,
     showAerialViews ? `Historic Aerials (${HISTORIC_AERIAL_VIEWS.length})` : null,
     showTerraceOutline ? 'Trent Terrace Footprint' : null,
@@ -333,7 +339,7 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
           )}
           {activeWmsLabels.length > 0 && (
             <span>
-              <strong>Geology WMS:</strong> {activeWmsLabels.join(', ')}
+              <strong>Geological &amp; Research Map Layers:</strong> {activeWmsLabels.join(', ')}
             </span>
           )}
           {activeLayerToggleLabels.length > 0 && (

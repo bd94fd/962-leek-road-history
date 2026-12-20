@@ -34,9 +34,9 @@ describe('walkingDistance utility', () => {
     if (!station) throw new Error('Expected bucknall-northwood-station landmark');
     const stationWalk = getWalkingDistanceFromHome(station.lat, station.lon);
     expect(stationWalk.meters).toBeGreaterThan(200);
-    expect(stationWalk.meters).toBeLessThan(350);
+    expect(stationWalk.meters).toBeLessThan(550);
     expect(stationWalk.minutes).toBeGreaterThanOrEqual(3);
-    expect(stationWalk.minutes).toBeLessThanOrEqual(6);
+    expect(stationWalk.minutes).toBeLessThanOrEqual(8);
     expect(stationWalk.label).toMatch(/\d+ min walk · \d+ m/);
 
     const hultonAbbey = MAP_LANDMARKS.find((l) => l.id === 'hulton-abbey-scheduled-monument');

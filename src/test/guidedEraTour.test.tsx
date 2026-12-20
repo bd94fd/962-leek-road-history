@@ -195,7 +195,7 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     ).toBeTruthy();
     expect(slider.value).toBe('75');
     await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-    await user.click(screen.getByRole('button', { name: /Research & GIS Tools/i }));
+    await user.click(screen.getByRole('button', { name: /Research & Map Layers/i }));
     expect((screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement).value).toBe(
       'nls-6inch'
     );

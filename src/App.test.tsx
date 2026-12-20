@@ -228,8 +228,8 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       },
       {
         tabName: /^Pictures \(/,
-        heading: `Verified Archive Gallery (${GALLERY_ITEMS.length} Images)`,
-        content: /Verified Archive Gallery/i,
+        heading: `Verified Archive Pictures (${GALLERY_ITEMS.length})`,
+        content: /Verified Archive Pictures/i,
       },
       {
         tabName: 'Timeline',
@@ -243,7 +243,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       },
       {
         tabName: 'Checklist',
-        heading: 'Decisive Offline Archive Checklist',
+        heading: 'Key Evidence & Records for 962 Leek Road',
         content: /Order TNA 1910 Valuation Survey/i,
       },
       {
@@ -279,7 +279,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(
       await screen.findByRole('heading', {
         level: 2,
-        name: `Verified Archive Gallery (${GALLERY_ITEMS.length} Images)`,
+        name: `Verified Archive Pictures (${GALLERY_ITEMS.length})`,
       })
     ).toBeTruthy();
     const archiveRecordsCount = GALLERY_ITEMS.filter(

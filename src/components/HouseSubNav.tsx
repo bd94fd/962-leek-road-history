@@ -3,6 +3,7 @@ import {
   BookBookmark,
   BookOpen,
   BuildingComplex,
+  ChevronDown,
   Clock,
   House,
   Image as ImageIcon,
@@ -10,11 +11,11 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
-import type { RefObject } from 'react';
+import { type RefObject, useEffect, useId, useRef, useState } from 'react';
+import { ARCHIVE_MEDIA_LABELS, PRIMARY_NAV_LABELS } from '../constants/navigationLabels';
 import { GALLERY_COUNT, SOURCES_COUNT } from '../data/landingData';
 import type { HouseSubTabId, TabId } from '../utils/hashState';
 import { AccessibleTabList } from './AccessibleTabList';
-import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 
 const HOUSE_SUB_TABS: {
   id: HouseSubTabId;
@@ -32,8 +33,8 @@ const HOUSE_SUB_TABS: {
   { id: 'residents', label: 'Residents', fullTitle: 'Residents & Census', icon: Users },
   {
     id: 'gallery',
-    label: `Pictures (${GALLERY_COUNT})`,
-    fullTitle: `Archive Pictures (${GALLERY_COUNT} Images)`,
+    label: `${ARCHIVE_MEDIA_LABELS.pluralTitle} (${GALLERY_COUNT})`,
+    fullTitle: `Archive ${ARCHIVE_MEDIA_LABELS.pluralTitle} (${GALLERY_COUNT} ${ARCHIVE_MEDIA_LABELS.pluralTitle})`,
     icon: ImageIcon,
   },
   { id: 'timeline', label: 'Timeline', fullTitle: 'Timeline (Deep Time–2026)', icon: Clock },
@@ -62,19 +63,46 @@ export default function HouseSubNav({
   isPreparingPrint,
   onPrintDossier,
 }: HouseSubNavProps) {
+  const [mobilePickerOpen, setMobilePickerOpen] = useState(false);
+  const mobilePickerId = useId();
+  const mobilePickerTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const activeItem = HOUSE_SUB_TABS.find((t) => t.id === activeHouseSubTab) ?? HOUSE_SUB_TABS[0];
+  const ActiveIcon = activeItem.icon;
+
+  useEffect(() => {
+    if (!mobilePickerOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setMobilePickerOpen(false);
+        mobilePickerTriggerRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobilePickerOpen]);
+
+  const handleMobileSelect = (tabId: HouseSubTabId) => {
+    onSelectTab(tabId);
+    setMobilePickerOpen(false);
+    mobilePickerTriggerRef.current?.focus();
+  };
+
   return (
     <section
-      aria-label="962 & Archive section navigation"
-      className="print-hidden bg-white rounded-2xl border border-border-hairline px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-card"
+      aria-label={`${PRIMARY_NAV_LABELS.house} section navigation`}
+      className="print-hidden bg-white rounded-2xl border border-border-hairline px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-card space-y-2.5"
     >
-      <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 lg:gap-3">
-        <div className="flex items-center gap-2 min-w-0 shrink-0">
+      {/* Tier 1: Section identity + Print Dossier */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
           <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/15 shrink-0">
             <House className="w-4 h-4" aria-hidden="true" />
           </span>
           <div className="min-w-0">
             <span className="block text-sm font-bold text-ink-primary leading-tight tracking-tight whitespace-nowrap">
-              962 &amp; Archive
+              {PRIMARY_NAV_LABELS.house}
             </span>
             <p className="sr-only">
               962 Leek Road (formerly Trent Terrace) · ST1 6AT · OS Sheet XII.14 · 41-bay terrace,
@@ -88,49 +116,95 @@ export default function HouseSubNav({
           disabled={isPreparingPrint}
           aria-busy={isPreparingPrint || undefined}
           onClick={onPrintDossier}
-          className="print-hidden lg:order-3 shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl text-xs font-sans font-semibold bg-paper-bg text-blue-brick border border-control-border hover:bg-blue-brick hover:text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+          className="print-hidden shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl text-xs font-sans font-semibold bg-paper-bg text-blue-brick border border-control-border hover:bg-blue-brick hover:text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
         >
           <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>{isPreparingPrint ? 'Preparing…' : 'Print Dossier'}</span>
         </button>
+      </div>
 
-        <div className="w-full lg:w-auto lg:order-2 lg:flex-1 lg:min-w-0 lg:flex lg:justify-center">
-          <HorizontalScrollStrip
-            activeKey={activeHouseSubTab}
-            surfaceColor="#FFFFFF"
-            nudgeLabel="962 & Archive sections"
-            alwaysScrollable
-            className="w-full lg:w-auto lg:max-w-full"
-          >
-            <AccessibleTabList
-              items={HOUSE_SUB_TABS}
-              activeId={activeHouseSubTab}
-              onSelect={onSelectTab}
-              ariaLabel="962 & Archive sections"
-              idPrefix="house-tab-"
-              panelIdPrefix="house-panel-"
-              tabRefs={houseSubTabRefs}
-              className="flex flex-nowrap gap-1.5 pb-0.5 lg:pb-0 w-max"
-              getTabClassName={(active) =>
-                `inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-[44px] sm:min-h-[40px] px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-blue-brick text-white shadow-card'
-                    : 'bg-paper-bg text-ink-secondary border border-control-border hover:bg-surface-muted hover:text-ink-primary'
-                }`
-              }
-              renderTabContent={(item) => {
-                const fullItem = HOUSE_SUB_TABS.find((t) => t.id === item.id);
-                const Icon = fullItem?.icon ?? BookOpen;
-                return (
-                  <>
-                    <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{item.label}</span>
-                  </>
-                );
-              }}
+      {/* Tier 2a: Mobile (<sm) 1-tap section picker */}
+      <div className="sm:hidden">
+        <button
+          ref={mobilePickerTriggerRef}
+          type="button"
+          aria-expanded={mobilePickerOpen}
+          aria-controls={mobilePickerId}
+          onClick={() => setMobilePickerOpen((prev) => !prev)}
+          className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-paper-bg border border-control-border text-ink-primary flex items-center justify-between gap-2 text-xs font-semibold hover:bg-surface-muted transition-colors cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-2 min-w-0">
+            <ActiveIcon className="w-4 h-4 text-blue-brick shrink-0" aria-hidden="true" />
+            <span className="truncate">{activeItem.label}</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 shrink-0 text-xs font-medium text-ink-secondary">
+            <span>{HOUSE_SUB_TABS.length} sections</span>
+            <ChevronDown
+              className={`w-4 h-4 transition-transform duration-200 ${mobilePickerOpen ? 'rotate-180' : ''}`}
+              aria-hidden="true"
             />
-          </HorizontalScrollStrip>
-        </div>
+          </span>
+        </button>
+
+        {mobilePickerOpen && (
+          <fieldset
+            id={mobilePickerId}
+            aria-label={`${PRIMARY_NAV_LABELS.house} section picker`}
+            className="mt-2 grid grid-cols-2 gap-1.5 pt-1 border-0 p-0 m-0"
+          >
+            {HOUSE_SUB_TABS.map((item) => {
+              const Icon = item.icon;
+              const isActive = item.id === activeHouseSubTab;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => handleMobileSelect(item.id)}
+                  className={`inline-flex items-center gap-1.5 min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-blue-brick text-white shadow-card'
+                      : 'bg-paper-bg text-ink-secondary border border-control-border hover:bg-surface-muted hover:text-ink-primary'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span className="leading-tight break-words">{item.label}</span>
+                </button>
+              );
+            })}
+          </fieldset>
+        )}
+      </div>
+
+      {/* Tier 2b: Desktop & Tablet (sm+) full-width wrapping tablist */}
+      <div className="hidden sm:block w-full">
+        <AccessibleTabList
+          items={HOUSE_SUB_TABS}
+          activeId={activeHouseSubTab}
+          onSelect={onSelectTab}
+          ariaLabel={`${PRIMARY_NAV_LABELS.house} sections`}
+          idPrefix="house-tab-"
+          panelIdPrefix="house-panel-"
+          tabRefs={houseSubTabRefs}
+          className="flex flex-wrap items-center gap-1.5 w-full"
+          getTabClassName={(active) =>
+            `inline-flex items-center gap-1.5 whitespace-nowrap min-h-[40px] px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+              active
+                ? 'bg-blue-brick text-white shadow-card'
+                : 'bg-paper-bg text-ink-secondary border border-control-border hover:bg-surface-muted hover:text-ink-primary'
+            }`
+          }
+          renderTabContent={(item) => {
+            const fullItem = HOUSE_SUB_TABS.find((t) => t.id === item.id);
+            const Icon = fullItem?.icon ?? BookOpen;
+            return (
+              <>
+                <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{item.label}</span>
+              </>
+            );
+          }}
+        />
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import { buildNavSectionLabel } from '../constants/navigationLabels';
 import audioManifest from '../data/audioManifest.json';
 import {
   CHECKLIST,
@@ -233,7 +234,7 @@ function createTerraceProvider(): IndexedProvider {
   }
   return {
     id: 'terrace',
-    section: 'Our House · Terrace',
+    section: buildNavSectionLabel('house', 'Terrace'),
     tab: 'terrace',
     overflowMode: 'section-filter',
     entries: [
@@ -259,7 +260,7 @@ function createTerraceProvider(): IndexedProvider {
         return createIndexedEntry(
           {
             id: getTerraceBayRecordId(bay.displayLabel),
-            section: 'Our House · Terrace',
+            section: buildNavSectionLabel('house', 'Terrace'),
             tab: 'terrace',
             title: `No. ${postalJoined} Leek Road`,
             subtitle: `${blockLabel} · Bay ${bay.bayIndexFromRiver} of 41`,
@@ -270,7 +271,7 @@ function createTerraceProvider(): IndexedProvider {
       createIndexedEntry(
         {
           id: TERRACE_PASSAGE_RECORD_ID,
-          section: 'Our House · Terrace',
+          section: buildNavSectionLabel('house', 'Terrace'),
           tab: 'terrace',
           title: 'Central Passage (Between No. 978 & No. 980)',
           subtitle: 'Pedestrian passage dividing Southern (21 bays) & Northern (20 bays) blocks',
@@ -310,7 +311,7 @@ function advanceSearchIndexChunk(): boolean {
     case 0:
       state.providers.push({
         id: 'stories',
-        section: 'Explore · Stories',
+        section: buildNavSectionLabel('explore', 'Stories'),
         tab: 'explore',
         overflowMode: 'section-filter',
         entries: ENRICHED_LOCAL_STORIES.map((story) => {
@@ -322,7 +323,7 @@ function advanceSearchIndexChunk(): boolean {
           return createIndexedEntry(
             {
               id: getStoryRecordId(story.id),
-              section: 'Explore · Stories',
+              section: buildNavSectionLabel('explore', 'Stories'),
               tab: 'explore',
               title: story.title,
               subtitle: `${story.era} · ${story.landmark.shortTitle}${audioSubtitle}`,
@@ -337,7 +338,7 @@ function advanceSearchIndexChunk(): boolean {
     case 1:
       state.providers.push({
         id: 'walking-trails',
-        section: 'Explore · Walking Trails',
+        section: buildNavSectionLabel('explore', 'Walking Trails'),
         tab: 'explore',
         overflowMode: 'section-filter',
         entries: [
@@ -354,7 +355,7 @@ function advanceSearchIndexChunk(): boolean {
               return createIndexedEntry(
                 {
                   id: `trail-${wt.id}`,
-                  section: 'Explore · Walking Trails',
+                  section: buildNavSectionLabel('explore', 'Walking Trails'),
                   tab: 'explore',
                   title: wt.title,
                   subtitle: `${wt.subtitle}${wt.durationLabel ? ` · ${wt.durationLabel}` : ''} · ${wt.stops.length} stops${audioSubtitle}`,
@@ -368,7 +369,7 @@ function advanceSearchIndexChunk(): boolean {
             {
               id: 'family-stamp-book-heading',
               focusTargetId: 'family-stamp-book-heading',
-              section: 'Explore · Walking Trails',
+              section: buildNavSectionLabel('explore', 'Walking Trails'),
               tab: 'explore',
               title: 'Explorer Passport — Family Walk Stamp Book',
               subtitle: 'Track spotted clues across walking adventures and guided map tours',
@@ -382,7 +383,7 @@ function advanceSearchIndexChunk(): boolean {
     case 2:
       state.providers.push({
         id: 'overview',
-        section: 'Our House · Overview',
+        section: buildNavSectionLabel('house', 'Overview'),
         tab: 'overview',
         overflowMode: 'section-filter',
         entries: [
@@ -390,10 +391,10 @@ function advanceSearchIndexChunk(): boolean {
             createIndexedEntry(
               {
                 id: getOverviewFactId(fact.label),
-                section: 'Our House · Overview',
+                section: buildNavSectionLabel('house', 'Overview'),
                 tab: 'overview',
                 title: `${fact.label}: ${fact.value}`,
-                subtitle: 'Our House · Key Fact',
+                subtitle: buildNavSectionLabel('house', 'Key Fact'),
               },
               `${fact.label} ${fact.value}`
             )
@@ -402,7 +403,7 @@ function advanceSearchIndexChunk(): boolean {
             createIndexedEntry(
               {
                 id: getOverviewAuditId(audit.premise),
-                section: 'Our House · Overview',
+                section: buildNavSectionLabel('house', 'Overview'),
                 tab: 'overview',
                 title: `${audit.verdict}: ${audit.premise}`,
                 subtitle: audit.reality,
@@ -414,7 +415,7 @@ function advanceSearchIndexChunk(): boolean {
             createIndexedEntry(
               {
                 id: getOverviewContextId(ctx.id),
-                section: 'Our House · Overview',
+                section: buildNavSectionLabel('house', 'Overview'),
                 tab: 'overview',
                 title: ctx.heading,
                 subtitle: ctx.searchText,
@@ -426,7 +427,7 @@ function advanceSearchIndexChunk(): boolean {
             createIndexedEntry(
               {
                 id: getOverviewVideoId(video.url),
-                section: 'Our House · Overview',
+                section: buildNavSectionLabel('house', 'Overview'),
                 tab: 'overview',
                 title: video.title,
                 subtitle: `${video.channel} · ${video.description}`,
@@ -466,7 +467,7 @@ function advanceSearchIndexChunk(): boolean {
     case 5:
       state.providers.push({
         id: 'residents',
-        section: 'Our House · Residents',
+        section: buildNavSectionLabel('house', 'Residents'),
         tab: 'residents',
         overflowMode: 'section-filter',
         entries: [
@@ -474,7 +475,7 @@ function advanceSearchIndexChunk(): boolean {
             createIndexedEntry(
               {
                 id: getResidentRecordId(r.oldNo, r.name),
-                section: 'Our House · Residents',
+                section: buildNavSectionLabel('house', 'Residents'),
                 tab: 'residents',
                 title: `${r.oldNo} Trent Terrace — ${r.name}`,
                 subtitle: `${r.dates} · ${r.tradeOrRole}`,
@@ -486,7 +487,7 @@ function advanceSearchIndexChunk(): boolean {
             createIndexedEntry(
               {
                 id: getResidentRecordId(`${r.modernHouseNo} Leek Road`, r.name),
-                section: 'Our House · Residents',
+                section: buildNavSectionLabel('house', 'Residents'),
                 tab: 'residents',
                 title: `${r.modernHouseNo} Leek Road (Bay ${r.bayIndexFromRiver}) — ${r.name}`,
                 subtitle: `${r.dates} · ${r.tradeOrRole}`,
@@ -501,7 +502,7 @@ function advanceSearchIndexChunk(): boolean {
     case 6:
       state.providers.push({
         id: 'prices',
-        section: 'Our House · Sold Prices',
+        section: buildNavSectionLabel('house', 'Sold Prices'),
         tab: 'prices',
         overflowMode: 'section-filter',
         entries: [
@@ -509,7 +510,7 @@ function advanceSearchIndexChunk(): boolean {
             createIndexedEntry(
               {
                 id: getSoldPrice962RecordId(record.date),
-                section: 'Our House · Sold Prices',
+                section: buildNavSectionLabel('house', 'Sold Prices'),
                 tab: 'prices',
                 title: `962 Leek Road — ${record.price} (${record.date})`,
                 subtitle: record.note,
@@ -521,7 +522,7 @@ function advanceSearchIndexChunk(): boolean {
             createIndexedEntry(
               {
                 id: getPriceRecordId(row.houseNo),
-                section: 'Our House · Sold Prices',
+                section: buildNavSectionLabel('house', 'Sold Prices'),
                 tab: 'prices',
                 title: `${row.houseNo} Leek Road (${row.area})`,
                 subtitle: `Latest: ${row.latest} · ${row.notes}`,
@@ -533,7 +534,7 @@ function advanceSearchIndexChunk(): boolean {
             createIndexedEntry(
               {
                 id: getEpcOnlyRecordId(entry.houseNo),
-                section: 'Our House · Sold Prices',
+                section: buildNavSectionLabel('house', 'Sold Prices'),
                 tab: 'prices',
                 title: `No. ${entry.houseNo} Leek Road (EPC-only · ${entry.area})`,
                 subtitle: `EPC ${entry.epc} (${entry.epcRef}) · ${entry.notes}`,
@@ -755,14 +756,14 @@ function advanceSearchIndexChunk(): boolean {
     case 11:
       state.providers.push({
         id: 'checklist',
-        section: 'Our House · Checklist',
+        section: buildNavSectionLabel('house', 'Checklist'),
         tab: 'checklist',
         overflowMode: 'section-filter',
         entries: CHECKLIST.map((item) =>
           createIndexedEntry(
             {
               id: getChecklistRecordId(item.id),
-              section: 'Our House · Checklist',
+              section: buildNavSectionLabel('house', 'Checklist'),
               tab: 'checklist',
               title: item.title,
               subtitle: `${item.priority} · ${item.reference}`,
@@ -776,7 +777,7 @@ function advanceSearchIndexChunk(): boolean {
     case 12:
       state.providers.push({
         id: 'unverified-leads',
-        section: 'Our House · Leads to Check',
+        section: buildNavSectionLabel('house', 'Research Leads to Check'),
         tab: 'checklist',
         overflowMode: 'section-filter',
         entries: [
@@ -784,7 +785,7 @@ function advanceSearchIndexChunk(): boolean {
             createIndexedEntry(
               {
                 id: getLeadRecordId(lead.id),
-                section: 'Our House · Leads to Check',
+                section: buildNavSectionLabel('house', 'Research Leads to Check'),
                 tab: 'checklist',
                 title: lead.title,
                 subtitle: `Lead to check · ${lead.repositoryCode} · ${lead.archiveReference}`,
@@ -796,7 +797,7 @@ function advanceSearchIndexChunk(): boolean {
             createIndexedEntry(
               {
                 id: getFollowUpRecordId(task.id),
-                section: 'Our House · Leads to Check',
+                section: buildNavSectionLabel('house', 'Research Leads to Check'),
                 tab: 'checklist',
                 title: task.subject,
                 subtitle: `Archive follow-up · ${task.repositoryCode} · ${task.archiveReference}`,
@@ -811,14 +812,14 @@ function advanceSearchIndexChunk(): boolean {
     case 13:
       state.providers.push({
         id: 'excluded-homonyms',
-        section: 'Our House · Excluded Homonyms',
+        section: buildNavSectionLabel('house', 'Excluded Lookalike Places'),
         tab: 'checklist',
         overflowMode: 'section-filter',
         entries: EXCLUDED_HOMONYMS.map((homonym) =>
           createIndexedEntry(
             {
               id: getExcludedHomonymRecordId(homonym.name),
-              section: 'Our House · Excluded Homonyms',
+              section: buildNavSectionLabel('house', 'Excluded Lookalike Places'),
               tab: 'checklist',
               title: homonym.name,
               subtitle: `Excluded homonym · ${homonym.location}${homonym.postcode ? ` (${homonym.postcode})` : ''}`,
@@ -832,14 +833,14 @@ function advanceSearchIndexChunk(): boolean {
     case 14:
       state.providers.push({
         id: 'secondary-leads',
-        section: 'Our House · Secondary Leads',
+        section: buildNavSectionLabel('house', 'Unverified Community Leads'),
         tab: 'checklist',
         overflowMode: 'section-filter',
         entries: SECONDARY_LEADS.map((lead) =>
           createIndexedEntry(
             {
               id: getSecondaryLeadRecordId(lead.id),
-              section: 'Our House · Secondary Leads',
+              section: buildNavSectionLabel('house', 'Unverified Community Leads'),
               tab: 'checklist',
               title: lead.sourceTitle,
               subtitle: `Unverified secondary lead · ${SECONDARY_LEAD_CATEGORY_LABELS[lead.sourceCategory]} · ${lead.localityTags.join(', ')}`,
@@ -854,7 +855,7 @@ function advanceSearchIndexChunk(): boolean {
       const archiveSlotRecords = deriveArchiveSlots();
       state.providers.push({
         id: 'archival-transcriptions',
-        section: 'Our House · Archival Transcriptions',
+        section: buildNavSectionLabel('house', 'Archival Transcriptions'),
         tab: 'sources',
         overflowMode: 'inline-expand',
         entries: archiveSlotRecords.map((rec) =>
@@ -862,7 +863,7 @@ function advanceSearchIndexChunk(): boolean {
             {
               id: `archive-slot-${rec.id}`,
               focusTargetId: getSourceRecordId(rec.sourceIds[0]),
-              section: 'Our House · Archival Transcriptions',
+              section: buildNavSectionLabel('house', 'Archival Transcriptions'),
               tab: 'sources',
               title: rec.archiveReference,
               subtitle: `${rec.repositoryCode} · ${rec.transcriptionText}`,
@@ -884,7 +885,7 @@ function advanceSearchIndexChunk(): boolean {
           createIndexedEntry(
             {
               id: getSourceRecordId(src.id),
-              section: 'Our House · Sources',
+              section: buildNavSectionLabel('house', 'Sources'),
               tab: 'sources',
               title: src.label,
               subtitle: `${src.repository}${ref ? ` · ${ref}` : ''}`,
@@ -897,7 +898,7 @@ function advanceSearchIndexChunk(): boolean {
       if (state.sourceCursor >= state.sourceItems.length) {
         state.providers.push({
           id: 'archival-sources',
-          section: 'Our House · Sources',
+          section: buildNavSectionLabel('house', 'Sources'),
           tab: 'sources',
           overflowMode: 'section-filter',
           entries: state.sourceEntries,
@@ -1079,7 +1080,21 @@ function searchIndexedProviderRanked(
   };
 }
 
-export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {
+const RESEARCH_NOTE_PROVIDER_IDS: ReadonlySet<string> = new Set([
+  'unverified-leads',
+  'excluded-homonyms',
+  'secondary-leads',
+]);
+
+export interface ArchiveSearchOptions {
+  includeResearchNotes?: boolean;
+}
+
+export function searchArchive(
+  rawQuery: string,
+  options?: ArchiveSearchOptions
+): ArchiveSearchGroup[] {
+  const includeResearchNotes = options?.includeResearchNotes ?? false;
   const q = normalizeQuery(rawQuery);
   if (!q) return [];
   const tokens = tokenizeQuery(q);
@@ -1095,6 +1110,7 @@ export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {
 
   for (let i = 0; i < index.length; i += 1) {
     const provider = index[i];
+    if (!includeResearchNotes && RESEARCH_NOTE_PROVIDER_IDS.has(provider.id)) continue;
     const { hits, bestScore } = searchIndexedProviderRanked(provider, q, tokens);
     if (hits.length > 0) {
       scoredGroups.push({

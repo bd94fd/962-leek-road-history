@@ -37,8 +37,8 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
       { timeout: 5000 }
     );
     expect(await within(resultsListbox).findByText('Timeline')).toBeTruthy();
-    expect(within(resultsListbox).getByText('Our House · Residents')).toBeTruthy();
-    expect(within(resultsListbox).getByText('Our House · Sold Prices')).toBeTruthy();
+    expect(within(resultsListbox).getByText('962 & Archive · Residents')).toBeTruthy();
+    expect(within(resultsListbox).getByText('962 & Archive · Sold Prices')).toBeTruthy();
     expect(within(resultsListbox).getByText('Pictures')).toBeTruthy();
 
     // Selecting a Timeline hit jumps straight to Timeline tab and highlights the record

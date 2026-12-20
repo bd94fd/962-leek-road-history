@@ -63,6 +63,7 @@ describe('comparisonPairsIndex', () => {
       'caldon-canal-milton-narrowboats',
       'millrise-road-milton',
       'bagnall-road-milton-corridor',
+      'milton-crossroads-leek-road',
     ]);
     expect(findComparisonIdsForLandmark('unknown-landmark')).toEqual([]);
     expect(findComparisonIdsForLandmark('toString')).toEqual([]);

@@ -180,7 +180,7 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
       />
     );
 
-    const heading = screen.getByRole('heading', { name: /Archive Gallery/i });
+    const heading = screen.getByRole('heading', { name: /Archive Pictures/i });
     expect(heading.closest('div')?.className).toContain('hidden sm:block');
   });
 

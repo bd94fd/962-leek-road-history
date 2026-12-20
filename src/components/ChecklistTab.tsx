@@ -429,8 +429,11 @@ const ChecklistStepCard = memo(function ChecklistStepCard({
               {item.title}
             </span>
           </div>
-          <p className="text-copy-meta font-mono-ref text-potteries-brick">{item.reference}</p>
           <p className="prose-measure text-ink-secondary">{item.detail}</p>
+          <p className="text-xs text-ink-secondary">
+            <span className="font-semibold text-ink-primary">Archive reference:</span>{' '}
+            <span className="font-mono-ref text-potteries-brick">{item.reference}</span>
+          </p>
         </div>
       </button>
       <div className="px-4 pt-1.5 pb-3 pl-12 flex items-center gap-1.5 flex-wrap min-w-0">
@@ -1566,10 +1569,12 @@ export default function ChecklistTab({
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-2xl font-semibold">Decisive Offline Archive Checklist</h2>
+              <h2 className="text-2xl font-semibold">
+                Key Evidence &amp; Records for 962 Leek Road
+              </h2>
               <p className="prose-measure text-ink-secondary">
-                Tick off steps as you obtain the 1910 Valuation Survey, 1950s renumbering schedule,
-                and £7 HMLR Title Register.
+                See what each key historical record proves about 962 Leek Road and track any records
+                you have reviewed or obtained.
               </p>
             </div>
             <span

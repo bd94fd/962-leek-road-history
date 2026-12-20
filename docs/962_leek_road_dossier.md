@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**1725 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **411 entries** in `src/data/commonsSources.json`, **395 entries** in `src/data/pastTrackSources.json`, **161 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**1748 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **434 entries** in `src/data/commonsSources.json`, **395 entries** in `src/data/pastTrackSources.json`, **161 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -2324,6 +2324,52 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Lock entering Froghall Basin at the eastern terminus of the Caldon Canal (Geograph 2449527)](../public/images/commons_2011_froghall_basin_lock_geograph_2449527.jpg)
 
 ![Leek Tunnel East Portal on the Caldon Canal Leek Branch authorized by 37 Geo. 3 c. 36 (Geograph 6426552)](../public/images/commons_2020_leek_tunnel_east_portal_geograph_6426552.jpg)
+
+![Former Nelson Pottery works on the Caldon Canal at Hanley (Geograph 331447)](../public/images/commons_2005_nelson_pottery_hanley_geograph_331447.jpg)
+
+![Johnson Brothers Sanitary Ware Factory at Eastwood Works, Hanley (Geograph 343831)](../public/images/commons_2005_johnson_brothers_sanitary_ware_geograph_343831.jpg)
+
+![Surviving bottle kilns at the former Johnson Brothers Hanley Pottery works (Geograph 343832)](../public/images/commons_2005_johnson_brothers_bottle_kilns_geograph_343832.jpg)
+
+![Beverley Drive, Bentilee post-war municipal estate east of Bucknall (Geograph 3562856)](../public/images/commons_2013_beverley_drive_bentilee_geograph_3562856.jpg)
+
+![Bethesda Methodist Chapel frontage on Albion Street, Hanley (Geograph 5614250)](../public/images/commons_2017_bethesda_chapel_albion_street_geograph_5614250.jpg)
+
+![Birches Head Road Bridge (Bridge 15) crossing the Caldon Canal north-east of Stoke-on-Trent (Geograph 6372222)](../public/images/commons_2019_birches_head_road_bridge_geograph_6372222.jpg)
+
+![Lichfield Street corridor approaching Joiners Square in Hanley (Geograph 5546632)](../public/images/commons_2017_lichfield_street_hanley_geograph_5546632.jpg)
+
+![Shops along Millrise Road at Milton crossroads on the Leek Road corridor (Geograph 4518112)](../public/images/commons_2015_millrise_road_shops_milton_geograph_4518112.jpg)
+
+![Eastwood Road Bridge spanning the Caldon Canal south-east of Hanley (Geograph 6368682)](../public/images/commons_2019_eastwood_road_bridge_hanley_geograph_6368682.jpg)
+
+![Dividy Road (A5272) linking Bucknall and Bentilee east of Trent Terrace (Geograph 4068653)](../public/images/commons_2014_dividy_road_a5272_geograph_4068653.jpg)
+
+![Caldon Canal reach passing Northwood and Ivy House near Bucknall (Geograph 3030347)](../public/images/commons_2012_caldon_canal_northwood_geograph_3030347.jpg)
+
+![1671 A Mapp of Staffordshire with its Hundreds engraved by Wenceslaus Hollar for Richard Blome (BM 1864,1114.39)](../public/images/commons_1671_hollar_blome_staffordshire.jpg)
+
+![Full county map of Staffordshire from Robert Plot’s Natural History of Staffordshire (1682–1686) showing Pirehill Hundred and Bucknall](../public/images/commons_1686_robert_plot_staffordshire.jpg)
+
+![1724 county map of Stafford Shire by Herman Moll Geographer showing North Staffordshire roads and hundreds (BnF btv1b53056263d)](../public/images/commons_1724_moll_staffordshire.jpg)
+
+![1742 Chorographia Britanniae map of Stafford Shire by Thomas Badeslade and William Henry Toms (BnF btv1b53056856m)](../public/images/commons_1742_badeslade_toms_staffordshire.jpg)
+
+![1749 County of Stafford divided into hundreds published by John Hinton for the Universal Magazine](../public/images/commons_1749_hinton_staffordshire.jpg)
+
+![1800 map of Staffordshire from John Aikin’s England Delineated (p. 165) showing the early Potteries canal network](../public/images/commons_1800_aikin_staffordshire.jpg)
+
+![1824 county road map of Staffordshire from George Carrington Gray’s New Book of Roads showing turnpikes through Newcastle, Hanley, and Leek](../public/images/commons_1824_gray_staffordshire.jpg)
+
+![1836 British Library Ordnance Survey Drawing OSD 329 (Betley), adjoining North Staffordshire sheet west of the Potteries corridor](../public/images/commons_1836_osd_329_betley.jpg)
+
+![1836 British Library Ordnance Survey Drawing OSD 333 (Sandon), adjoining Trent Valley sheet immediately south of Stoke-on-Trent](../public/images/commons_1836_osd_333_sandon.jpg)
+
+![1837 British Library Ordnance Survey Drawing OSD 351 (Macclesfield), adjoining sheet north of the Biddulph Valley and North Staffordshire coalfield](../public/images/commons_1837_osd_351_macclesfield.jpg)
+
+![c.1843 Staffordshire county map from Thomas Dugdale’s England and Wales Delineated (engraved by John Archer, British Library)](../public/images/commons_1843_dugdale_staffordshire.jpg)
+
+![1868 Staffordshire county railway and canal map from The National Gazetteer of Great Britain and Ireland showing the Biddulph Valley line](../public/images/commons_1868_national_gazetteer_staffordshire.jpg)
 
 ## 5. Videos & Archival Films
 

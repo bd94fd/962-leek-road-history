@@ -6,13 +6,13 @@ import type {
 } from '../../contexts/audioTourTypes';
 import { getStoryForLandmark, type WalkingAdventureId } from '../../data/localStories';
 import {
-  type GeologyWmsOverlay,
   GUIDED_TOURS,
   type GuidedTour,
   MAP_LANDMARKS,
   type MapComparisonLayerId,
 } from '../../data/mapData';
 import { resolveMapPlateItems } from '../../data/mapPlatesIndex';
+import type { CanonicalWmsId } from '../../data/mapRegistry';
 import { prefersReducedMotion } from '../../utils/motion';
 import { LANDMARK_BY_ID, type MeasureMode, type PinFilter } from './mapLeafletIcons';
 
@@ -37,7 +37,7 @@ export interface UseHistoricMapTourParams {
   setBaseLayerId: (id: MapComparisonLayerId) => void;
   setHistoricLayerId: (id: MapComparisonLayerId) => void;
   setHistoricOpacity: (opacity: number) => void;
-  setActiveWmsIds: (ids: GeologyWmsOverlay['id'][]) => void;
+  setActiveWmsIds: (ids: CanonicalWmsId[]) => void;
   setShowTerraceOutline: (show: boolean) => void;
   mapInstanceRef: MutableRefObject<L.Map | null>;
   tourToggleBtnRef: MutableRefObject<HTMLButtonElement | null>;

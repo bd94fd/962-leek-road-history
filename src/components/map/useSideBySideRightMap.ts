@@ -12,7 +12,6 @@ import {
   type BgsBoreholeRecord,
   CORRIDOR_CENTER,
   CORRIDOR_HIGHLIGHTS,
-  type GeologyWmsOverlay,
   type GuidedTour,
   type GuidedTourStop,
   HISTORIC_AERIAL_VIEWS,
@@ -20,8 +19,14 @@ import {
   type MapLandmark,
   type StatutoryHeritageRecord,
 } from '../../data/mapData';
+import type { CanonicalWmsId } from '../../data/mapRegistry';
 import { renderClusteredLeafletPins } from '../../hooks/useLeafletClusteredPins';
-import { ensureComparisonPanes, syncWmsOverlays } from '../../utils/leafletLayerHelper';
+import {
+  ensureComparisonPanes,
+  type MountedGeoJsonOverlayEntry,
+  syncGeoJsonOverlays,
+  syncWmsOverlays,
+} from '../../utils/leafletLayerHelper';
 import type { ParsedCoordinateQuery } from '../../utils/osgb';
 import type { HistoricOverlayInstance } from '../../utils/splitClip';
 import type { LiveOsgbReadoutHandle } from './HistoricMapWidgets';
@@ -96,7 +101,7 @@ export interface UseSideBySideRightMapOptions {
   userLocation?: { lat: number; lon: number; accuracy?: number; heading?: number | null } | null;
   isOnline: boolean;
   tileMode: 'live' | 'local';
-  activeWmsIds: readonly GeologyWmsOverlay['id'][];
+  activeWmsIds: readonly CanonicalWmsId[];
 }
 
 export function useSideBySideRightMap({
@@ -802,12 +807,15 @@ export function useSideBySideRightMap({
     activeAdventure,
   ]);
 
-  // 10. WMS Overlays on rightMap
+  const rightGeoJsonLayersRef = useRef<Map<string, MountedGeoJsonOverlayEntry>>(new Map());
+
+  // 10. WMS & ArcGIS GeoJSON Overlays on rightMap
   useEffect(() => {
     const rightMap = rightMapInstanceRef.current;
     if (!isSideBySide || !rightMapReady || !rightMap) return;
-    const effectiveWmsIds = isOnline && tileMode !== 'local' ? activeWmsIds : [];
-    syncWmsOverlays(rightMap, effectiveWmsIds, rightWmsLayersRef);
+    const effectiveOverlayIds = isOnline && tileMode !== 'local' ? activeWmsIds : [];
+    syncWmsOverlays(rightMap, effectiveOverlayIds, rightWmsLayersRef);
+    syncGeoJsonOverlays(rightMap, effectiveOverlayIds, rightGeoJsonLayersRef);
   }, [
     isSideBySide,
     rightMapReady,
@@ -817,4 +825,18 @@ export function useSideBySideRightMap({
     rightMapInstanceRef,
     rightWmsLayersRef,
   ]);
+
+  useEffect(() => {
+    return () => {
+      const rightMap = rightMapInstanceRef.current;
+      if (rightMap) {
+        syncGeoJsonOverlays(rightMap, [], rightGeoJsonLayersRef);
+      } else {
+        for (const entry of rightGeoJsonLayersRef.current.values()) {
+          entry.controller.abort();
+        }
+        rightGeoJsonLayersRef.current.clear();
+      }
+    };
+  }, [rightMapInstanceRef]);
 }

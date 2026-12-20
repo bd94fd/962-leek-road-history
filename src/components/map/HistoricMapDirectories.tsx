@@ -23,6 +23,7 @@ import {
   type StatutoryHeritageRecord,
 } from '../../data/mapData';
 import { MAP_PLATES_BY_FILE } from '../../data/mapPlatesIndex';
+import type { CanonicalWmsId } from '../../data/mapRegistry';
 import type { GalleryItem } from '../../data/types';
 import type { ParsedCoordinateQuery } from '../../utils/osgb';
 import { DISCLOSURE_REVEAL_CLASS } from '../../utils/overlayPrimitives';
@@ -54,10 +55,10 @@ export interface HistoricMapDirectoriesProps {
   matchingAerialViews: readonly HistoricAerialView[];
   matchingLocalPlates: readonly LocalMapPlate[];
   historicLayerId: MapComparisonLayerId;
-  activeWmsIds: readonly GeologyWmsOverlay['id'][];
+  activeWmsIds: readonly CanonicalWmsId[];
   comparisonMode: ComparisonMode;
   onActivateHistoricOverlay: (layerId: MapComparisonLayerId) => void;
-  onActivateWmsOverlay: (layerId: GeologyWmsOverlay['id']) => void;
+  onActivateWmsOverlay: (layerId: CanonicalWmsId) => void;
   onActivateAerialView: (view: HistoricAerialView) => void;
   onActivateLocalPlate: (plate: LocalMapPlate) => void;
   filteredLandmarks: readonly MapLandmark[];

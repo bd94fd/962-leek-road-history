@@ -248,7 +248,7 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
       expect(figcaption).toBeTruthy();
       const footer = figcaption.lastElementChild as HTMLElement;
       expect(footer.className).toContain('mt-auto');
-      if (footer.textContent?.includes('View plate')) {
+      if (footer.textContent?.includes('View picture')) {
         viewPlateCount += 1;
       }
       if (

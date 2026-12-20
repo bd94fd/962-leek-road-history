@@ -7,6 +7,7 @@ interface TabErrorBoundaryProps {
   title?: string;
   description?: string;
   retryLabel?: string;
+  closeLabel?: string;
   variant?: 'inline' | 'modal' | 'compact';
   children: ReactNode;
 }
@@ -50,6 +51,7 @@ export class TabErrorBoundary extends Component<TabErrorBoundaryProps, TabErrorB
         title = 'Unable to load archive section',
         description = 'A network or module error interrupted loading this section. Please try again.',
         retryLabel = 'Retry section',
+        closeLabel = 'Close',
         variant = 'inline',
       } = this.props;
 
@@ -76,7 +78,7 @@ export class TabErrorBoundary extends Component<TabErrorBoundaryProps, TabErrorB
                 onClick={onClose}
                 className="inline-flex items-center px-2.5 py-1 min-h-[32px] rounded-lg font-semibold bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
               >
-                Close
+                {closeLabel}
               </button>
             )}
           </div>
@@ -113,7 +115,7 @@ export class TabErrorBoundary extends Component<TabErrorBoundaryProps, TabErrorB
                 onClick={onClose}
                 className="inline-flex items-center px-4 py-2 min-h-[40px] rounded-lg text-sm font-medium bg-white text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
               >
-                Close
+                {closeLabel}
               </button>
             )}
           </div>

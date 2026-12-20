@@ -142,14 +142,6 @@ export const PORTAL_CHROME_CROPS = Object.freeze({
     width: 900,
     height: 1045,
   }),
-  'osm_corridor_overview.png': Object.freeze({
-    expectedWidth: 1280,
-    expectedHeight: 712,
-    left: 0,
-    top: 108,
-    width: 1230,
-    height: 560,
-  }),
   'osm_terrace_blocks_zoom.png': Object.freeze({
     expectedWidth: 1280,
     expectedHeight: 712,

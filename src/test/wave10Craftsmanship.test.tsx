@@ -44,7 +44,7 @@ describe('Wave 10 — Workstream 1: Overview Hero Spread & Slim HouseSubNav', ()
     ]);
   });
 
-  it('renders HouseSubNav as a single slim desktop bar with alwaysScrollable overflow cues and Print Dossier button', () => {
+  it('renders HouseSubNav as a two-tier wrapping desktop bar with mobile section picker and Print Dossier button', () => {
     const houseSubTabRefs = {
       current: {} as Partial<Record<HouseSubTabId, HTMLButtonElement | null>>,
     };
@@ -65,38 +65,11 @@ describe('Wave 10 — Workstream 1: Overview Hero Spread & Slim HouseSubNav', ()
     const brandLabel = screen.getByText('962 & Archive');
     expect(brandLabel.tagName).toBe('SPAN');
 
-    // Wave 80: scroller stays overflow-x-auto on desktop (omits sm:overflow-visible) and exposes desktop flanking scroll cues when overflowing
-    const scroller = container.querySelector('.overflow-x-auto') as HTMLDivElement;
-    expect(scroller).toBeTruthy();
-    expect(scroller.className).not.toContain('sm:overflow-visible');
-
-    Object.defineProperty(scroller, 'scrollWidth', { configurable: true, value: 960 });
-    Object.defineProperty(scroller, 'clientWidth', { configurable: true, value: 480 });
-    Object.defineProperty(scroller, 'scrollLeft', {
-      configurable: true,
-      writable: true,
-      value: 0,
-    });
-    fireEvent.scroll(scroller);
-
-    const leftCue = screen.getByTestId('scroll-cue-left');
-    const rightCue = screen.getByTestId('scroll-cue-right');
-    expect(leftCue.className).toContain('hidden sm:flex');
-    expect(rightCue.className).toContain('hidden sm:flex');
-    expect(
-      (
-        within(leftCue).getByRole('button', {
-          name: 'Scroll 962 & Archive sections left',
-        }) as HTMLButtonElement
-      ).disabled
-    ).toBe(true);
-    expect(
-      (
-        within(rightCue).getByRole('button', {
-          name: 'Scroll 962 & Archive sections right',
-        }) as HTMLButtonElement
-      ).disabled
-    ).toBe(false);
+    // Wave 88: wraps cleanly without horizontal overflow clipping and provides a mobile section select
+    expect(subTablist.className).toContain('flex-wrap');
+    expect(container.querySelector('.overflow-x-auto')).toBeNull();
+    const mobilePickerBtn = screen.getByRole('button', { name: /8 sections/i });
+    expect(mobilePickerBtn.getAttribute('aria-expanded')).toBe('false');
   });
 });
 

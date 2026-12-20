@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Suspense, useEffect, useRef, useState } from 'react';
+import { PRIMARY_NAV_LABELS } from '../constants/navigationLabels';
 import landingHeroMediaJson from '../data/landingHeroMedia.json';
 import { LOCAL_STORY_SUMMARIES, type WalkingAdventureId } from '../data/localStoriesIndex';
 import type { ExploreMediaEntry } from '../utils/exploreMedia';
@@ -646,7 +647,7 @@ export default function ExploreTab({
           return (
             <TabErrorBoundary
               variant="compact"
-              title="Could not load Explore trails and stories"
+              title={`Could not load ${PRIMARY_NAV_LABELS.explore} trails and stories`}
               description="The walking trails and stories list could not load right now. Check your connection and try again."
               resetKey={`explore-below-fold-${belowFoldRetryTick}`}
               onRetry={() => {

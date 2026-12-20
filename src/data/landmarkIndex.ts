@@ -78,8 +78,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'bucknall-northwood-station',
     shortTitle: 'Bucknall & Northwood Station',
-    lat: 53.0243,
-    lon: -2.1536,
+    lat: 53.0227,
+    lon: -2.1557,
     imageFile: 'commons_1962_bucknall_northwood_station.jpg',
     secondaryImageFiles: [
       'pasttrack_1963_bucknall_station_35675.png',
@@ -2344,6 +2344,57 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.0871,
     lon: -2.0365,
     imageFile: 'commons_2020_leek_tunnel_east_portal_geograph_6426552.jpg',
+  },
+  {
+    id: 'falcon-works-hanley',
+    shortTitle: 'Falcon Works (J. H. Weatherby), Hanley',
+    lat: 53.03,
+    lon: -2.1732,
+    imageFile: 'pasttrack_j_h_weatherby_s_falcon_pottery_hanle_32786.jpg',
+    secondaryImageFiles: ['commons_2010_falcon_works_hanley_1992584.jpg'],
+  },
+  {
+    id: 'bethesda-methodist-chapel-hanley',
+    shortTitle: 'Bethesda Methodist Chapel, Hanley',
+    lat: 53.0236,
+    lon: -2.1772,
+    imageFile: 'commons_2017_bethesda_chapel_albion_street_geograph_5614250.jpg',
+    secondaryImageFiles: [
+      'va_o17245_bethesda_methodist_chapel.jpg',
+      'pasttrack_1964_exhibition_details_38286.jpg',
+      'commons_2012_bethesda_methodist_church_hanley.jpg',
+    ],
+  },
+  {
+    id: 'moorcroft-pottery-cobridge',
+    shortTitle: 'Moorcroft Pottery & Cobridge Station',
+    lat: 53.0391,
+    lon: -2.185,
+    imageFile: 'commons_2018_moorcroft_pottery_cobridge_5867574.jpg',
+    secondaryImageFiles: ['pasttrack_1963_cobridge_station_moorcroft_pottery_35746.jpg'],
+  },
+  {
+    id: 'dividy-road-bucknall',
+    shortTitle: 'Dividy Road (A5272), Bucknall',
+    lat: 53.0202,
+    lon: -2.1446,
+    imageFile: 'commons_2014_dividy_road_a5272_geograph_4068653.jpg',
+    secondaryImageFiles: [
+      'commons_2014_dividy_road_bucknall_4068649.jpg',
+      'flickr_1963_35912081763_dividy.jpg',
+      'flickr_1985_7421473346_depressingly_dull_day_in_dividy.jpg',
+    ],
+  },
+  {
+    id: 'beverley-drive-bentilee',
+    shortTitle: 'Beverley Drive, Bentilee',
+    lat: 53.0199,
+    lon: -2.1337,
+    imageFile: 'commons_2013_beverley_drive_bentilee_geograph_3562856.jpg',
+    secondaryImageFiles: [
+      'pasttrack_beverley_drive_bentilee_stoke_on_tre_28415.jpg',
+      'pasttrack_beverley_drive_willfield_bentilee_28417.jpg',
+    ],
   },
 ];
 

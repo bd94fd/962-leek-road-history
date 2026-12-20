@@ -140,7 +140,7 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
     const sourceGroups = searchArchive('Historic England');
     const sourcesGroup = sourceGroups.find((g) => g.providerId === 'archival-sources');
     expect(sourcesGroup).toBeTruthy();
-    expect(sourcesGroup?.section).toBe('Our House · Sources');
+    expect(sourcesGroup?.section).toBe('962 & Archive · Sources');
     expect(sourcesGroup?.overflowMode).toBe('section-filter');
     expect(sourcesGroup?.hits[0].tab).toBe('sources');
   });
@@ -166,7 +166,8 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
     // Raw filename row is hidden
     expect(screen.queryByText(heroItem.file)).toBeNull();
 
-    // Citation format segmented control is grouped
+    // Citation format segmented control is revealed on Cite photo click and grouped
+    await user.click(screen.getByRole('button', { name: /Cite photo/i }));
     expect(screen.getByRole('group', { name: 'Citation format' })).toBeTruthy();
 
     // Cross-links work (Wave 73 links facade_966_964_962_leek_road.png to both 962-leek-road and bentley-1964-front)

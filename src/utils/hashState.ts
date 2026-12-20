@@ -14,6 +14,17 @@ import {
 import type { CorridorLocality, SecondarySourceCategory } from '../data/secondaryLeadsData';
 import { type GalleryCategory, TIMELINE_ERAS, type TimelineEvent } from '../data/types';
 
+export const DEFAULT_CUSTOM_BEFORE_FILE = 'epc_962_leek_road.png';
+export const DEFAULT_CUSTOM_AFTER_FILE = 'pasttrack_1964_trent_terrace_front.png';
+
+export function resolveDistinctCustomFallback(
+  otherFile: string,
+  preferred: string,
+  alternate: string
+): string {
+  return otherFile === preferred ? alternate : preferred;
+}
+
 export type PrimaryNavId = 'explore' | 'map' | 'house';
 
 export type HouseSubTabId =
@@ -1079,13 +1090,21 @@ export function buildHashState(state: ArchiveUrlState): string {
   const cb =
     compare === 'custom' && typeof state.cb === 'string' && state.cb.trim().length > 0
       ? state.cb.trim()
-      : compare && typeof state.cb === 'number' && Number.isInteger(state.cb) && state.cb > 0
+      : compare &&
+          compare !== 'custom' &&
+          typeof state.cb === 'number' &&
+          Number.isInteger(state.cb) &&
+          state.cb > 0
         ? String(state.cb)
         : null;
   const ca =
     compare === 'custom' && typeof state.ca === 'string' && state.ca.trim().length > 0
       ? state.ca.trim()
-      : compare && typeof state.ca === 'number' && Number.isInteger(state.ca) && state.ca > 0
+      : compare &&
+          compare !== 'custom' &&
+          typeof state.ca === 'number' &&
+          Number.isInteger(state.ca) &&
+          state.ca > 0
         ? String(state.ca)
         : null;
   const cpos =

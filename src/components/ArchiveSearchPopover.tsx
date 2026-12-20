@@ -41,6 +41,8 @@ export interface ArchiveSearchPopoverProps {
   allGroups: ArchiveSearchGroup[];
   selectedSection: string;
   onSelectSection: (section: string) => void;
+  includeResearchNotes?: boolean;
+  onToggleResearchNotes?: () => void;
   onSelectSuggestion: (suggestion: string) => void;
   expandedProviders: ReadonlySet<string>;
   totalHits: number;
@@ -313,6 +315,8 @@ const ArchiveSearchPopover = memo(function ArchiveSearchPopover({
   allGroups,
   selectedSection,
   onSelectSection,
+  includeResearchNotes = false,
+  onToggleResearchNotes,
   onSelectSuggestion,
   expandedProviders,
   totalHits,
@@ -361,11 +365,28 @@ const ArchiveSearchPopover = memo(function ArchiveSearchPopover({
             <span>
               {totalHits} {totalHits === 1 ? 'match' : 'matches'} for “{query.trim()}”
             </span>
-            {!isCompactViewport && (
-              <span className="text-xs text-ink-secondary">
-                ↑↓ Navigate · Enter Open · Esc Close
-              </span>
-            )}
+            <div className="flex items-center gap-2">
+              {onToggleResearchNotes && (
+                <button
+                  type="button"
+                  aria-pressed={includeResearchNotes}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={onToggleResearchNotes}
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 min-h-[28px] rounded-full text-xs font-sans font-semibold border transition-colors cursor-pointer ${
+                    includeResearchNotes
+                      ? 'bg-blue-brick text-white border-blue-brick'
+                      : 'bg-white text-ink-secondary border-control-border hover:bg-paper-bg hover:text-ink-primary'
+                  }`}
+                >
+                  <span>Include research notes</span>
+                </button>
+              )}
+              {!isCompactViewport && (
+                <span className="text-xs text-ink-secondary">
+                  ↑↓ Navigate · Enter Open · Esc Close
+                </span>
+              )}
+            </div>
           </div>
 
           <SearchSectionPillBar

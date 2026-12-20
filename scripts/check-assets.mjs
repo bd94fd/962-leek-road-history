@@ -657,6 +657,8 @@ async function runCheckAssets() {
     ['ThePotteries.org / Stoke Sentinel Archive (Bert Bentley)', 'ThePotteries.org'],
   ]);
   const ANNOTATED_FILENAME_YEAR_EXCEPTIONS = new Set([
+    // Filename preserves thepotteries.org source slug (1670); Plot's Natural History of Staffordshire map was surveyed 1682–1686.
+    'potteries_walks_abbey_hulton_plot_1670.jpg',
     'commons_2007_ivy_house_road_lift_bridge_hanley_geograph_34457.jpg',
     'commons_2019_old_milemarker_by_the_caldon_canal_milton_geogra.jpg',
     'commons_2019_replica_milemarker_by_the_caldon_canal_stoke_on.jpg',

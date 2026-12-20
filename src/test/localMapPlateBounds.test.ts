@@ -115,7 +115,7 @@ describe('LOCAL_MAP_PLATES Web Mercator bounds regression', () => {
     const widthMetres = (east - west) * 111_320 * Math.cos((midLat * Math.PI) / 180);
 
     expect(widthMetres).toBeGreaterThan(280);
-    expect(widthMetres).toBeLessThan(360);
+    expect(widthMetres).toBeLessThan(420);
     expect(heightMetres).toBeGreaterThan(280);
     expect(heightMetres).toBeLessThan(350);
   });

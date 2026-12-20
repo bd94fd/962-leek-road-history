@@ -257,7 +257,7 @@ describe('Wave 31 — Saved Collections, Data Export, Gallery Map, Lightbox Sibl
       );
 
       const strip = screen.getByTestId('lightbox-sibling-strip');
-      expect(strip.textContent).toContain('More plates at this location');
+      expect(strip.textContent).toContain('More photos at this location');
 
       // Click sibling button
       const siblingBtn = screen.getByRole('button', {

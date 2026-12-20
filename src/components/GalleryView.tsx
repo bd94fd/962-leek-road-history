@@ -8,7 +8,6 @@ import {
   X,
 } from 'lucide-react';
 import {
-  lazy,
   memo,
   Suspense,
   startTransition,
@@ -19,6 +18,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { ARCHIVE_MEDIA_LABELS } from '../constants/navigationLabels';
 import { COMPARISON_PAIRS, findComparisonForFile } from '../data/comparisonPairs';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import { LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
@@ -53,6 +53,7 @@ import {
 import type { HashGalleryViewMode, HashImageCompareMode } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { DISCLOSURE_REVEAL_CLASS, MOBILE_SHEET_SCRIM_CLASS } from '../utils/overlayPrimitives';
+import { createRetryableLazy } from '../utils/retryableLazy';
 import {
   toggleSavedPlate,
   useIsSavedItem,
@@ -75,9 +76,10 @@ import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { PlateTriggerButton } from './PlateTriggerButton';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
+import { TabErrorBoundary } from './TabErrorBoundary';
 
-const ImageComparisonViewer = lazy(() => import('./ImageComparisonViewer'));
-const GalleryMapView = lazy(() => import('./GalleryMapView'));
+const imageComparisonViewerLazy = createRetryableLazy(() => import('./ImageComparisonViewer'));
+const galleryMapViewLazy = createRetryableLazy(() => import('./GalleryMapView'));
 
 let galleryHaystackCache: Map<string, string> | null = null;
 function getGalleryHaystackMap(): Map<string, string> {
@@ -350,6 +352,8 @@ const GalleryView = memo(function GalleryView({
   const [internalCustomAfterFile, setInternalCustomAfterFile] = useState<string | null>(null);
   const [internalComparePos, setInternalComparePos] = useState<number>(50);
   const [internalViewMode, setInternalViewMode] = useState<HashGalleryViewMode>('grid');
+  const [compareRetryTick, setCompareRetryTick] = useState(0);
+  const [mapRetryTick, setMapRetryTick] = useState(0);
   const [internalSortOrder, setInternalSortOrder] = useState<GallerySortOrder>('archive');
   const [internalLicenceTier, setInternalLicenceTier] = useState<LicenceTier>('All');
   const [internalGeoOnly, setInternalGeoOnly] = useState(false);
@@ -730,7 +734,7 @@ const GalleryView = memo(function GalleryView({
             }
           >
             <h2 className="text-lg sm:text-xl font-semibold text-ink-primary leading-tight sm:whitespace-nowrap">
-              Verified Archive Gallery ({GALLERY_ITEMS.length} Images)
+              Verified Archive {ARCHIVE_MEDIA_LABELS.pluralTitle} ({GALLERY_ITEMS.length})
             </h2>
             <p className="sr-only prose-measure">
               Tap any photograph, historic map, or aerial view to zoom full-screen and swipe through
@@ -767,7 +771,7 @@ const GalleryView = memo(function GalleryView({
                     : 'text-ink-primary hover:bg-white/70'
                 }`}
               >
-                All Plates ({GALLERY_ITEMS.length})
+                All {ARCHIVE_MEDIA_LABELS.pluralTitle} ({GALLERY_ITEMS.length})
               </button>
               <button
                 type="button"
@@ -1213,53 +1217,93 @@ const GalleryView = memo(function GalleryView({
       </div>
 
       {isCompareMode && activeComparePairId ? (
-        <Suspense
-          fallback={
-            <div className="rounded-2xl border border-border-hairline bg-white p-8 text-center text-sm text-ink-secondary">
-              Loading Then &amp; Now comparison viewer…
-            </div>
-          }
-        >
-          <ImageComparisonViewer
-            selectedPairId={activeComparePairId}
-            onSelectPair={(pairId, options) => setComparePair(pairId, options)}
-            onSelectImage={onSelectImage}
-            onJumpToMap={onJumpToMap}
-            onJumpToTimelineEvent={onJumpToTimelineEvent}
-            onOpenStory={onOpenStory}
-            compareMode={compareMode}
-            onCompareModeChange={onCompareModeChange}
-            beforeIndex={compareBeforeIndex ?? internalCompareBeforeIndex}
-            onBeforeIndexChange={onCompareBeforeIndexChange ?? setInternalCompareBeforeIndex}
-            afterIndex={compareAfterIndex ?? internalCompareAfterIndex}
-            onAfterIndexChange={onCompareAfterIndexChange ?? setInternalCompareAfterIndex}
-            customBeforeFile={customCompareBeforeFile ?? internalCustomBeforeFile}
-            customAfterFile={customCompareAfterFile ?? internalCustomAfterFile}
-            onCustomBeforeFileChange={
-              onCustomCompareBeforeFileChange ?? setInternalCustomBeforeFile
-            }
-            onCustomAfterFileChange={onCustomCompareAfterFileChange ?? setInternalCustomAfterFile}
-            comparePosition={comparePosition ?? internalComparePos}
-            onComparePositionChange={onComparePositionChange ?? setInternalComparePos}
-          />
-        </Suspense>
+        (() => {
+          const ImageComparisonViewer = imageComparisonViewerLazy.getComponent();
+          return (
+            <TabErrorBoundary
+              resetKey={`gallery-compare:${activeComparePairId}:${compareRetryTick}`}
+              title="Unable to load Then & Now comparison viewer"
+              description="A network or module error interrupted loading the comparison viewer. You can retry or return to the picture grid."
+              retryLabel="Retry comparison"
+              closeLabel="Back to grid"
+              onRetry={() => {
+                imageComparisonViewerLazy.retry();
+                setCompareRetryTick((t) => t + 1);
+              }}
+              onClose={() => switchViewMode('grid')}
+            >
+              <Suspense
+                key={`gallery-compare-suspense:${compareRetryTick}`}
+                fallback={
+                  <div className="rounded-2xl border border-border-hairline bg-white p-8 text-center text-sm text-ink-secondary">
+                    Loading Then &amp; Now comparison viewer…
+                  </div>
+                }
+              >
+                <ImageComparisonViewer
+                  selectedPairId={activeComparePairId}
+                  onSelectPair={(pairId, options) => setComparePair(pairId, options)}
+                  onSelectImage={onSelectImage}
+                  onJumpToMap={onJumpToMap}
+                  onJumpToTimelineEvent={onJumpToTimelineEvent}
+                  onOpenStory={onOpenStory}
+                  compareMode={compareMode}
+                  onCompareModeChange={onCompareModeChange}
+                  beforeIndex={compareBeforeIndex ?? internalCompareBeforeIndex}
+                  onBeforeIndexChange={onCompareBeforeIndexChange ?? setInternalCompareBeforeIndex}
+                  afterIndex={compareAfterIndex ?? internalCompareAfterIndex}
+                  onAfterIndexChange={onCompareAfterIndexChange ?? setInternalCompareAfterIndex}
+                  customBeforeFile={customCompareBeforeFile ?? internalCustomBeforeFile}
+                  customAfterFile={customCompareAfterFile ?? internalCustomAfterFile}
+                  onCustomBeforeFileChange={
+                    onCustomCompareBeforeFileChange ?? setInternalCustomBeforeFile
+                  }
+                  onCustomAfterFileChange={
+                    onCustomCompareAfterFileChange ?? setInternalCustomAfterFile
+                  }
+                  comparePosition={comparePosition ?? internalComparePos}
+                  onComparePositionChange={onComparePositionChange ?? setInternalComparePos}
+                />
+              </Suspense>
+            </TabErrorBoundary>
+          );
+        })()
       ) : isMapView ? (
-        <Suspense
-          fallback={
-            <div className="rounded-2xl border border-border-hairline bg-white p-8 text-center text-sm text-ink-secondary">
-              Loading gallery map view…
-            </div>
-          }
-        >
-          <GalleryMapView
-            items={filteredGallery}
-            eraFacet={eraFacet}
-            selectedDecade={selectedDecade ?? 'All'}
-            onSelectImage={onSelectImage}
-            onJumpToMap={onJumpToMap}
-            onSwitchToGrid={() => setViewMode('grid')}
-          />
-        </Suspense>
+        (() => {
+          const GalleryMapView = galleryMapViewLazy.getComponent();
+          return (
+            <TabErrorBoundary
+              resetKey={`gallery-map:${mapRetryTick}`}
+              title="Unable to load picture map view"
+              description="A network or module error interrupted loading the picture map. You can retry or return to the picture grid."
+              retryLabel="Retry map view"
+              closeLabel="Back to grid"
+              onRetry={() => {
+                galleryMapViewLazy.retry();
+                setMapRetryTick((t) => t + 1);
+              }}
+              onClose={() => switchViewMode('grid')}
+            >
+              <Suspense
+                key={`gallery-map-suspense:${mapRetryTick}`}
+                fallback={
+                  <div className="rounded-2xl border border-border-hairline bg-white p-8 text-center text-sm text-ink-secondary">
+                    Loading gallery map view…
+                  </div>
+                }
+              >
+                <GalleryMapView
+                  items={filteredGallery}
+                  eraFacet={eraFacet}
+                  selectedDecade={selectedDecade ?? 'All'}
+                  onSelectImage={onSelectImage}
+                  onJumpToMap={onJumpToMap}
+                  onSwitchToGrid={() => setViewMode('grid')}
+                />
+              </Suspense>
+            </TabErrorBoundary>
+          );
+        })()
       ) : filteredGallery.length === 0 ? (
         <EmptyFilterState
           message="No pictures match the current category, era, decade, source, licence, and search filters."
@@ -1458,7 +1502,7 @@ const GalleryView = memo(function GalleryView({
                             aria-hidden="true"
                             className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-ink-secondary group-hover:text-potteries-brick transition-colors pointer-events-none"
                           >
-                            <span>View plate</span>
+                            <span>View {ARCHIVE_MEDIA_LABELS.singular}</span>
                           </span>
                         )}
                       </div>
@@ -1506,7 +1550,8 @@ const GalleryView = memo(function GalleryView({
                   onClick={() => setVisibleCount((prev) => prev + GALLERY_PAGE_SIZE)}
                   className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-xl bg-ink-primary text-white hover:bg-potteries-brick text-xs font-semibold tabular-nums cursor-pointer transition-colors"
                 >
-                  Show {Math.min(GALLERY_PAGE_SIZE, remainingCount)} more plates
+                  Show {Math.min(GALLERY_PAGE_SIZE, remainingCount)} more{' '}
+                  {ARCHIVE_MEDIA_LABELS.plural}
                 </button>
                 <button
                   type="button"
