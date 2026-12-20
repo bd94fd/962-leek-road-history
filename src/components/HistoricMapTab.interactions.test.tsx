@@ -456,7 +456,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     }
 
     // Expand Research & GIS Tools for 2026 MRA plate buttons
-    await user.click(screen.getByRole('button', { name: /Research & GIS Tools/i }));
+    await user.click(screen.getByRole('button', { name: /Research & Map Layers/i }));
     const mineEntriesBtn = screen.getByRole('button', {
       name: 'View 2026 Mining Remediation Authority Mine Entries Plate',
     });
@@ -472,7 +472,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
       tileLayerInstances[0]?.handlers.tileerror?.[0]?.();
       tileLayerInstances[0]?.handlers.tileerror?.[0]?.();
     });
-    const useLocalBtn = await screen.findByRole('button', { name: 'Use Local Plates' });
+    const useLocalBtn = await screen.findByRole('button', { name: 'Use Offline Map Scans' });
     expect(useLocalBtn.className).toContain('min-h-[36px]');
     const tileBanner = useLocalBtn.closest('[role="status"]') as HTMLElement;
     const dismissTileBtn = within(tileBanner).getByRole('button', { name: 'Dismiss' });

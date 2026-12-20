@@ -183,7 +183,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
       name: 'Selected map landmark details',
     });
     const heroPlateBtn = within(initialInspector).getByRole('button', {
-      name: /^Inspect Plate\s*:/i,
+      name: /^Inspect Photo\s*:/i,
     });
     expect(heroPlateBtn.hasAttribute('aria-label')).toBe(false);
     expect(heroPlateBtn.querySelector('img')?.getAttribute('alt')).toBe('');
@@ -218,7 +218,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     expect(tileLayerInstances.some((t) => t.url.includes('1inch_2nd_ed'))).toBe(true);
 
     // Expand Research & GIS Tools disclosure and toggle BGS Bedrock WMS overlay
-    await user.click(screen.getByRole('button', { name: /Research & GIS Tools/i }));
+    await user.click(screen.getByRole('button', { name: /Research & Map Layers/i }));
     const bedrockBtn = screen.getByRole('button', { name: /Bedrock \(Coal Measures\)/i });
     await user.click(bedrockBtn);
     expect(bedrockBtn.getAttribute('aria-pressed')).toBe('true');
@@ -297,7 +297,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     }
 
     // Expand Research & GIS Tools to verify 2026 MRA plate buttons and middot separator
-    await user.click(screen.getByRole('button', { name: /Research & GIS Tools/i }));
+    await user.click(screen.getByRole('button', { name: /Research & Map Layers/i }));
     const mineEntriesBtn = screen.getByRole('button', {
       name: 'View 2026 Mining Remediation Authority Mine Entries Plate',
     });
@@ -311,7 +311,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
       name: 'Selected map landmark details',
     });
     const heroPlateBtn = within(inspector).getByRole('button', {
-      name: /^Inspect Plate\s*:/i,
+      name: /^Inspect Photo\s*:/i,
     });
     expect(heroPlateBtn.className).toContain('bg-surface-muted');
     const heroImg = heroPlateBtn.querySelector('img');
@@ -339,7 +339,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     // Default landmark (962 Leek Road) has secondary plates and sources
     const tablist = within(inspector).getByRole('tablist', { name: 'Landmark inspector sections' });
     const overviewTab = within(tablist).getByRole('tab', { name: 'Overview' });
-    const platesTab = within(tablist).getByRole('tab', { name: /^Plates \(\d+\)$/ });
+    const platesTab = within(tablist).getByRole('tab', { name: /^Photos \(\d+\)$/ });
     const sourcesTab = within(tablist).getByRole('tab', { name: /^Sources \(\d+\)$/ });
 
     expect(overviewTab.getAttribute('aria-selected')).toBe('true');
@@ -499,7 +499,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
 
     // Enable BGS Bedrock WMS overlay inside Layers & Filters > Research & GIS Tools so a WMS layer is mounted
     await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-    await user.click(screen.getByRole('button', { name: /Research & GIS Tools/i }));
+    await user.click(screen.getByRole('button', { name: /Research & Map Layers/i }));
     await user.click(screen.getByRole('button', { name: /Bedrock \(Coal Measures\)/i }));
 
     expect(tileLayerInstances.length).toBeGreaterThanOrEqual(2);
@@ -528,7 +528,8 @@ describe('HistoricMapTab component — core controls & inspector', () => {
 
     const alertText = screen.getByText(/Affected layer\(s\):/i);
     expect(alertText.textContent).toContain(BASE_LAYERS[0].label);
-    expect(alertText.textContent).toContain(HISTORIC_OVERLAYS[0].label);
+    const defaultHistoricOverlay = HISTORIC_OVERLAYS.find((o) => o.id === 'nls-6inch');
+    expect(alertText.textContent).toContain(defaultHistoricOverlay?.label ?? 'OS 6-inch');
     expect(alertText.textContent).toContain(GEOLOGY_WMS_OVERLAYS[0].label);
     // Deduplication: base layer label should appear only once
     const occurrences = alertText.textContent?.split(BASE_LAYERS[0].label).length ?? 0;
@@ -547,7 +548,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     // Enter Guided Era Tour mode first (docked rail switches from landmark inspector to tour panel)
     await user.click(screen.getByRole('button', { name: 'Guided Era Tour' }));
     const tourAside = screen.getByRole('complementary', { name: 'Guided Era Tour' });
-    expect(within(tourAside).getByText(/Era Evidence Plates/i)).toBeTruthy();
+    expect(within(tourAside).getByText(/Era Evidence Photos/i)).toBeTruthy();
 
     // Trigger Leaflet marker click on the 3rd landmark directly
     const targetIndex = 2;
@@ -561,7 +562,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     const inspector = screen.getByRole('complementary', {
       name: 'Selected map landmark details',
     });
-    expect(within(inspector).queryByText(/Era Evidence Plates/i)).toBeNull();
+    expect(within(inspector).queryByText(/Era Evidence Photos/i)).toBeNull();
     expect(
       within(inspector).getByRole('heading', { level: 3, name: targetLandmark.title })
     ).toBeTruthy();

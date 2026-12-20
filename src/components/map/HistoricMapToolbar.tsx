@@ -19,12 +19,12 @@ import {
 import { type KeyboardEvent, memo, type RefObject } from 'react';
 import { WALKING_ADVENTURES, type WalkingAdventureId } from '../../data/localStories';
 import {
+  ARCGIS_GEOJSON_OVERLAYS,
   BGS_BOREHOLES,
   type BgsBoreholeRecord,
   buildNlsSideBySideUrl,
   CORRIDOR_CENTER,
   GEOLOGY_WMS_OVERLAYS,
-  type GeologyWmsOverlay,
   type GuidedTour,
   HISTORIC_AERIAL_VIEWS,
   type LocalMapPlate,
@@ -34,6 +34,7 @@ import {
   STATUTORY_HERITAGE_RECORDS,
   type StatutoryHeritageRecord,
 } from '../../data/mapData';
+import type { CanonicalWmsId } from '../../data/mapRegistry';
 import { WALKTHROUGH_SUMMARIES } from '../../data/walkthroughsIndex';
 import { downloadTextFile } from '../../utils/dataExport';
 import {
@@ -137,8 +138,8 @@ export interface HistoricMapToolbarProps {
   measureMode: MeasureMode;
   setMeasureMode: (mode: MeasureMode) => void;
   setMeasurePoints: (pts: []) => void;
-  activeWmsIds: readonly GeologyWmsOverlay['id'][];
-  onToggleWms: (id: GeologyWmsOverlay['id']) => void;
+  activeWmsIds: readonly CanonicalWmsId[];
+  onToggleWms: (id: CanonicalWmsId) => void;
   showTerraceOutline: boolean;
   setShowTerraceOutline: (updater: (prev: boolean) => boolean) => void;
   openPlateByFilename: (filename: string) => void;
@@ -753,8 +754,8 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                     <SpatialExportButtons
                       role="menuitem"
                       disabled={totalExportableFeatures === 0}
-                      gpxLabel="Export Pins (GPX)"
-                      geojsonLabel="Export Pins (GeoJSON)"
+                      gpxLabel="Download GPS Walk Pins (GPX)"
+                      geojsonLabel="Download Map Data (GeoJSON)"
                       className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
                       iconClassName="w-3.5 h-3.5 shrink-0 text-ink-secondary"
                       onExportGpx={() => {
@@ -777,8 +778,8 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                     {activeWalkthroughSummary && (
                       <SpatialExportButtons
                         role="menuitem"
-                        gpxLabel={`Export ${walkthroughExportLabel} (GPX)`}
-                        geojsonLabel={`Export ${walkthroughExportLabel} (GeoJSON)`}
+                        gpxLabel={`Download ${walkthroughExportLabel} for GPS (GPX)`}
+                        geojsonLabel={`Download ${walkthroughExportLabel} Map Data (GeoJSON)`}
                         className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg cursor-pointer transition-colors"
                         iconClassName="w-3.5 h-3.5 shrink-0 text-ink-secondary"
                         onExportGpx={() => {
@@ -1156,7 +1157,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   >
                     <span className="inline-flex items-center gap-1.5">
                       <Pickaxe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>Research &amp; GIS Tools</span>
+                      <span>Research &amp; Map Layers</span>
                     </span>
                     <ChevronDown
                       className={`w-3.5 h-3.5 shrink-0 transition-transform ${researchToolsOpen ? 'rotate-180' : ''}`}
@@ -1198,7 +1199,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                                 : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
                             }`}
                           >
-                            Local Plates
+                            Offline Map Scans
                           </button>
                         </div>
                       </div>
@@ -1234,7 +1235,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                                 : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                             }`}
                           >
-                            Boreholes ({BGS_BOREHOLES.length})
+                            Ground Boreholes ({BGS_BOREHOLES.length})
                           </button>
                           <button
                             type="button"
@@ -1323,6 +1324,31 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                           aria-label="Geology, mining, and LiDAR terrain relief overlays"
                         >
                           {GEOLOGY_WMS_OVERLAYS.map((overlay) => {
+                            const enabled = activeWmsIds.includes(overlay.id);
+                            return (
+                              <button
+                                key={overlay.id}
+                                type="button"
+                                aria-pressed={enabled}
+                                onClick={() => onToggleWms(overlay.id)}
+                                title={overlay.description}
+                                className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                                  enabled
+                                    ? 'bg-blue-brick text-white border-blue-brick'
+                                    : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                                }`}
+                              >
+                                <span
+                                  className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/60"
+                                  style={{ backgroundColor: overlay.legendColor }}
+                                  aria-hidden="true"
+                                />
+                                <span>{overlay.shortLabel}</span>
+                              </button>
+                            );
+                          })}
+
+                          {ARCGIS_GEOJSON_OVERLAYS.map((overlay) => {
                             const enabled = activeWmsIds.includes(overlay.id);
                             return (
                               <button

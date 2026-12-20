@@ -8810,4 +8810,251 @@ export const MEDIA_SOURCES = {
     url: 'https://commons.wikimedia.org/wiki/File:Leek_Tunnel_East_Portal_,_Caldon_Canal_Leek_Branch_-_geograph.org.uk_-_6426552.jpg',
   },
   // Wave 86 verified primary leads (PET/PMT, Botteslow/Fenton, Bagnall & Churches, Upper Caldon & Cheddleton Flint Mill)
+  // Wave 88 verified Geograph views, county/BL OSD maps & unique local map extract citations
+  commons_w88_geograph_331447: {
+    id: 'commons_w88_geograph_331447',
+    label:
+      'Wikimedia Commons / Geograph — Former Nelson Pottery works on the Caldon Canal at Hanley (Geograph 331447, July 2005, Steven Birks)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 331447 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Previous_Nelson_Pottery_-_geograph.org.uk_-_331447.jpg',
+  },
+  commons_w88_geograph_343831: {
+    id: 'commons_w88_geograph_343831',
+    label:
+      'Wikimedia Commons / Geograph — Johnson Brothers Sanitary Ware Factory at Eastwood Works, Hanley (Geograph 343831, December 2005, Steven Birks)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 343831 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Johnson_Brothers_Sanitary_Ware_Factory_-_geograph.org.uk_-_343831.jpg',
+  },
+  commons_w88_geograph_343832: {
+    id: 'commons_w88_geograph_343832',
+    label:
+      'Wikimedia Commons / Geograph — Surviving bottle kilns at the former Johnson Brothers Hanley Pottery works (Geograph 343832, July 2005, Steven Birks)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 343832 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Bottle_Kilns_at_old_Johnson_Brother_Works_-_geograph.org.uk_-_343832.jpg',
+  },
+  commons_w88_geograph_3562856: {
+    id: 'commons_w88_geograph_3562856',
+    label:
+      'Wikimedia Commons / Geograph — Beverley Drive, Bentilee post-war municipal estate east of Bucknall (Geograph 3562856, 18 July 2013, David Weston)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3562856 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Beverley_Drive,_Bentilee_-_geograph.org.uk_-_3562856.jpg',
+  },
+  commons_w88_geograph_5614250: {
+    id: 'commons_w88_geograph_5614250',
+    label:
+      'Wikimedia Commons / Geograph — Bethesda Methodist Chapel frontage on Albion Street, Hanley (Geograph 5614250, 28 November 2017, John M)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5614250 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Bethesda_Chapel_-_Albion_Street_-_geograph.org.uk_-_5614250.jpg',
+  },
+  commons_w88_geograph_6372222: {
+    id: 'commons_w88_geograph_6372222',
+    label:
+      'Wikimedia Commons / Geograph — Birches Head Road Bridge (Bridge 15) crossing the Caldon Canal (Geograph 6372222, 12 September 2019, Roger D Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6372222 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Birches_Head_Road_Bridge_north-east_of_Stoke-on-Trent_-_geograph.org.uk_-_6372222.jpg',
+  },
+  commons_w88_geograph_5546632: {
+    id: 'commons_w88_geograph_5546632',
+    label:
+      'Wikimedia Commons / Geograph — Lichfield Street corridor approaching Joiners Square in Hanley (Geograph 5546632, 18 September 2017, Steve Daniels)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5546632 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Lichfield_Street_in_Hanley_-_geograph.org.uk_-_5546632.jpg',
+  },
+  commons_w88_geograph_4518112: {
+    id: 'commons_w88_geograph_4518112',
+    label:
+      'Wikimedia Commons / Geograph — Shops along Millrise Road at Milton crossroads on the Leek Road corridor (Geograph 4518112, 10 June 2015, David Weston)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4518112 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Shops_on_Millrise_Road,_Milton_-_geograph.org.uk_-_4518112.jpg',
+  },
+  commons_w88_geograph_6368682: {
+    id: 'commons_w88_geograph_6368682',
+    label:
+      'Wikimedia Commons / Geograph — Eastwood Road Bridge spanning the Caldon Canal south-east of Hanley (Geograph 6368682, 12 September 2019, Roger D Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6368682 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Eastwood_Road_Bridge_south-east_of_Hanley,_Stoke-on-Trent_-_geograph.org.uk_-_6368682.jpg',
+  },
+  commons_w88_geograph_4068653: {
+    id: 'commons_w88_geograph_4068653',
+    label:
+      'Wikimedia Commons / Geograph — Dividy Road (A5272) linking Bucknall and Bentilee east of Trent Terrace (Geograph 4068653, 12 July 2014, JThomas)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4068653 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Dividy_Road_(A5272)_-_geograph.org.uk_-_4068653.jpg',
+  },
+  commons_w88_geograph_3030347: {
+    id: 'commons_w88_geograph_3030347',
+    label:
+      'Wikimedia Commons / Geograph — Caldon Canal reach passing Northwood and Ivy House near Bucknall (Geograph 3030347, 27 June 2012, Stephen McKay)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3030347 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal,_Northwood_-_geograph.org.uk_-_3030347.jpg',
+  },
+  commons_w88_map_hollar_blome_1671: {
+    id: 'commons_w88_map_hollar_blome_1671',
+    label:
+      'Wikimedia Commons / British Museum — A Mapp of Staffordshire with its Hundreds (Wenceslaus Hollar & Richard Blome, 1671)',
+    repository: 'British Museum / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'BM 1864,1114.39 (Hollar / Blome 1671)',
+    url: 'https://commons.wikimedia.org/wiki/File:A_Mapp_of_Staffordshire_with_its_Hundreds_(BM_1864,1114.39).jpg',
+  },
+  commons_w88_map_plot_1686: {
+    id: 'commons_w88_map_plot_1686',
+    label:
+      'Wikimedia Commons — Full County Map of Staffordshire from Robert Plot’s Natural History of Staffordshire (1682–1686)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Robert Plot Natural History of Staffordshire (1682–1686)',
+    url: 'https://commons.wikimedia.org/wiki/File:PlotStaffs.jpg',
+  },
+  commons_w88_map_moll_1724: {
+    id: 'commons_w88_map_moll_1724',
+    label: 'Wikimedia Commons / BnF Gallica — Stafford Shire by Herman Moll Geographer (1724)',
+    repository: 'BnF Gallica / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'BnF btv1b53056263d (Herman Moll 1724)',
+    url: 'https://commons.wikimedia.org/wiki/File:Stafford_Shire_-_By_H._Moll_Geographer_-_btv1b53056263d.jpg',
+  },
+  commons_w88_map_badeslade_toms_1742: {
+    id: 'commons_w88_map_badeslade_toms_1742',
+    label:
+      'Wikimedia Commons / BnF Gallica — A Map of Stafford Shire by Thomas Badeslade & William Henry Toms (1742)',
+    repository: 'BnF Gallica / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'BnF btv1b53056856m (Badeslade & Toms 1742)',
+    url: 'https://commons.wikimedia.org/wiki/File:A_Map_of_Stafford_Shire_-_North_West_from_London_-_T._Badeslade_delin._;_W._H._Toms_sculpt._-_btv1b53056856m.jpg',
+  },
+  commons_w88_map_hinton_1749: {
+    id: 'commons_w88_map_hinton_1749',
+    label:
+      'Wikimedia Commons — County of Stafford divided into hundreds (John Hinton, Universal Magazine, 1749)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Universal Magazine (John Hinton 1749)',
+    url: 'https://commons.wikimedia.org/wiki/File:County_of_Stafford_divided_into_hundreds_-_1749.jpg',
+  },
+  commons_w88_map_aikin_1800: {
+    id: 'commons_w88_map_aikin_1800',
+    label: 'Wikimedia Commons — Staffordshire from John Aikin’s England Delineated (1800, p. 165)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'John Aikin England Delineated (1800, p. 165)',
+    url: 'https://commons.wikimedia.org/wiki/File:Aikin(1800)_p165_-_Staffordshire.jpg',
+  },
+  commons_w88_map_gray_1824: {
+    id: 'commons_w88_map_gray_1824',
+    label:
+      'Wikimedia Commons — Staffordshire county road map from George Carrington Gray’s New Book of Roads (1824)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'George Carrington Gray New Book of Roads (1824)',
+    url: 'https://commons.wikimedia.org/wiki/File:Gray1824.staffs.jpg',
+  },
+  commons_w88_map_osd_329_betley: {
+    id: 'commons_w88_map_osd_329_betley',
+    label:
+      'British Library / Wikimedia Commons — 1836 Ordnance Survey Drawing OSD 329 (Betley, North Staffordshire)',
+    repository: 'British Library / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'British Library OSD 329 (Betley, 1836)',
+    url: 'https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Betley_(OSD_329).jpg',
+  },
+  commons_w88_map_osd_333_sandon: {
+    id: 'commons_w88_map_osd_333_sandon',
+    label:
+      'British Library / Wikimedia Commons — 1836 Ordnance Survey Drawing OSD 333 (Sandon, Trent Valley)',
+    repository: 'British Library / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'British Library OSD 333 (Sandon, 1836)',
+    url: 'https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Sandon_(OSD_333).jpg',
+  },
+  commons_w88_map_osd_351_macclesfield: {
+    id: 'commons_w88_map_osd_351_macclesfield',
+    label:
+      'British Library / Wikimedia Commons — 1837 Ordnance Survey Drawing OSD 351 (Macclesfield / North Coalfield)',
+    repository: 'British Library / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'British Library OSD 351 (Macclesfield, 1837)',
+    url: 'https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Macclesfield_(OSD_351).jpg',
+  },
+  commons_w88_map_dugdale_1843: {
+    id: 'commons_w88_map_dugdale_1843',
+    label:
+      'British Library / Wikimedia Commons — Staffordshire County Map from Thomas Dugdale’s England and Wales Delineated (c.1843)',
+    repository: 'British Library / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'British Library Flickr 11032366643 (Dugdale c.1843)',
+    url: "https://commons.wikimedia.org/wiki/File:82_of_'England_and_Wales_Delineated,_etc'_(11032366643).jpg",
+  },
+  commons_w88_map_national_gazetteer_1868: {
+    id: 'commons_w88_map_national_gazetteer_1868',
+    label:
+      'British Library / Wikimedia Commons — Staffordshire County Map from The National Gazetteer of Great Britain and Ireland (1868)',
+    repository: 'British Library / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'British Library Flickr 11085869205 (National Gazetteer 1868)',
+    url: "https://commons.wikimedia.org/wiki/File:572_of_'The_National_Gazetteer_of_Great_Britain_and_Ireland._(Edited_by_N._E._S._A._H.)'_(11085869205).jpg",
+  },
+  potteries_maps_ivy_house_1890: {
+    id: 'potteries_maps_ivy_house_1890',
+    label: 'ThePotteries.org — c.1890 OS 6-inch Staffs XII.SW Extract (Ivy House & Bucknall)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'OS 6-inch Staffs XII.SW (c.1890) — ThePotteries.org',
+    url: 'https://www.thepotteries.org/maps/ivy_house.htm',
+  },
+  potteries_maps_ivy_house_1848: {
+    id: 'potteries_maps_ivy_house_1848',
+    label: 'ThePotteries.org — 1848 Ivy House, Hanley & Bucknall Corridor Map Extract',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: '1848 Ivy House & Bucknall Plan — ThePotteries.org',
+    url: 'https://www.thepotteries.org/maps/ivy_house.htm#1848',
+  },
+  potteries_districts_abbey_hulton_map_ng_1967: {
+    id: 'potteries_districts_abbey_hulton_map_ng_1967',
+    label: 'ThePotteries.org — 1967 OS 1:10,560 National Grid Extract (Abbey Hulton & Bucknall)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'OS 1:10,560 National Grid SJ94NW / SJ84NE (1967)',
+    url: 'https://www.thepotteries.org/districts/abbey_hulton.htm',
+  },
+  potteries_walks_abbey_hulton_saxton_1577: {
+    id: 'potteries_walks_abbey_hulton_saxton_1577',
+    label: 'ThePotteries.org — 1577 Christopher Saxton Map Extract (Abbey Hulton & Bucknall)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'Saxton 1577 Staffordshire Extract — ThePotteries.org',
+    url: 'https://www.thepotteries.org/walks/abbey_hulton/index.htm',
+  },
+  potteries_walks_abbey_hulton_plot_1686: {
+    id: 'potteries_walks_abbey_hulton_plot_1686',
+    label:
+      'ThePotteries.org — 1682–1686 Robert Plot Natural History of Staffordshire Map Extract (Abbey Hulton & Bucknall)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'Plot 1682–1686 Staffordshire Extract — ThePotteries.org',
+    url: 'https://www.thepotteries.org/walks/11_abbey_rushton.htm#plot-1686',
+  },
 } as const satisfies Record<string, SourceRecord>;

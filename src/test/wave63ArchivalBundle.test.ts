@@ -12,7 +12,7 @@ describe('Wave 63 — Historic Photos, Aerials & Primary Corridor Records', () =
     expect(GALLERY_ITEMS).toHaveLength(GALLERY_COUNT);
     expect(GALLERY_COUNT).toBeGreaterThanOrEqual(1271);
     expect(Object.keys(SOURCES)).toHaveLength(SOURCES_COUNT);
-    expect(MAP_LANDMARKS).toHaveLength(122);
+    expect(MAP_LANDMARKS).toHaveLength(127);
     expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(65);
   });
 

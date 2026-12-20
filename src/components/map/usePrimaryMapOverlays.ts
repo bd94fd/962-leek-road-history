@@ -9,7 +9,6 @@ import type {
 import {
   type BgsBoreholeRecord,
   CORRIDOR_HIGHLIGHTS,
-  type GeologyWmsOverlay,
   type GuidedTour,
   type GuidedTourStop,
   HISTORIC_AERIAL_VIEWS,
@@ -17,7 +16,12 @@ import {
   type MapLandmark,
   type StatutoryHeritageRecord,
 } from '../../data/mapData';
-import { syncWmsOverlays } from '../../utils/leafletLayerHelper';
+import type { CanonicalWmsId } from '../../data/mapRegistry';
+import {
+  type MountedGeoJsonOverlayEntry,
+  syncGeoJsonOverlays,
+  syncWmsOverlays,
+} from '../../utils/leafletLayerHelper';
 import {
   clusterProjectedPins,
   computeSpiderfyPositions,
@@ -125,7 +129,7 @@ export interface UsePrimaryMapOverlaysOptions {
   openPlateByFilename: (filename: string) => void;
   measureMode: MeasureMode;
   measurePoints: readonly [number, number][];
-  activeWmsIds: readonly GeologyWmsOverlay['id'][];
+  activeWmsIds: readonly CanonicalWmsId[];
   isOnline: boolean;
   tileMode: 'live' | 'local';
   recordTileError: (key: string, label: string) => void;
@@ -519,16 +523,23 @@ export function usePrimaryMapOverlays({
     }
   }, [measureMode, measurePoints, measureLayerRef]);
 
-  // Sync BGS Geology & Colliery WMS overlays via shared helper
+  const geoJsonLayersRef = useRef<Map<string, MountedGeoJsonOverlayEntry>>(new Map());
+
+  // Sync BGS Geology, EA LiDAR/Flood WMS & ArcGIS GeoJSON overlays via shared helpers
   useEffect(() => {
     const map = mapInstanceRef.current;
     if (!map) return;
 
-    const effectiveWmsIds = isOnline && tileMode !== 'local' ? activeWmsIds : [];
-    syncWmsOverlays(map, effectiveWmsIds, wmsLayersRef, {
+    const effectiveOverlayIds = isOnline && tileMode !== 'local' ? activeWmsIds : [];
+    syncWmsOverlays(map, effectiveOverlayIds, wmsLayersRef, {
       onTileLoad: (id) => clearTileError(`wms-${id}`),
       onTileError: (id, label) => recordTileError(`wms-${id}`, label),
       onRemoved: (id) => clearTileError(`wms-${id}`),
+    });
+    syncGeoJsonOverlays(map, effectiveOverlayIds, geoJsonLayersRef, {
+      onLayerLoad: (id) => clearTileError(`geojson-${id}`),
+      onLayerError: (id, label) => recordTileError(`geojson-${id}`, label),
+      onRemoved: (id) => clearTileError(`geojson-${id}`),
     });
   }, [
     activeWmsIds,
@@ -539,6 +550,20 @@ export function usePrimaryMapOverlays({
     mapInstanceRef,
     wmsLayersRef,
   ]);
+
+  useEffect(() => {
+    return () => {
+      const map = mapInstanceRef.current;
+      if (map) {
+        syncGeoJsonOverlays(map, [], geoJsonLayersRef);
+      } else {
+        for (const entry of geoJsonLayersRef.current.values()) {
+          entry.controller.abort();
+        }
+        geoJsonLayersRef.current.clear();
+      }
+    };
+  }, [mapInstanceRef]);
 
   // Sync Trent Terrace corridor footprint lines
   useEffect(() => {

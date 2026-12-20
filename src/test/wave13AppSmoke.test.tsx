@@ -114,7 +114,7 @@ describe('Wave 13 App-level shell smoke tests', () => {
     expect(
       await screen.findByRole('heading', {
         level: 2,
-        name: /Verified Archive Gallery/i,
+        name: /Verified Archive Pictures/i,
       })
     ).toBeTruthy();
 

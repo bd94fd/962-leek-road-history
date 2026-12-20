@@ -15,13 +15,13 @@ describe('SourcesTab — citation toolbar layout and accessible labels (WCAG 2.2
 
     const searchInput = screen.getByRole('searchbox');
     const repoSelect = screen.getByLabelText('Filter by repository');
-    const searchGrid = searchInput.closest('.grid');
-    expect(searchGrid).toBeTruthy();
-    expect(searchGrid?.className).toContain('md:grid-cols-12');
-    expect(searchGrid?.contains(repoSelect)).toBe(true);
+    const filtersPanel = document.getElementById('sources-filters-panel');
+    expect(filtersPanel).toBeTruthy();
+    expect(filtersPanel?.contains(searchInput)).toBe(false);
+    expect(filtersPanel?.contains(repoSelect)).toBe(true);
 
     const citationGroup = screen.getByRole('group', { name: 'Citation style' });
-    expect(searchGrid?.contains(citationGroup)).toBe(false);
+    expect(filtersPanel?.contains(citationGroup)).toBe(true);
     expect(citationGroup.className).toContain('flex-wrap');
     expect(citationGroup.className).toContain('gap-0.5');
     expect(citationGroup.parentElement?.className).toContain('flex-wrap');

@@ -13,7 +13,7 @@ export interface ExportMenuProps {
   align?: 'left' | 'right';
 }
 
-const DEFAULT_FORMATS: readonly ExportFormat[] = ['bib', 'ris', 'csv', 'json'];
+const DEFAULT_FORMATS: readonly ExportFormat[] = ['csv', 'json', 'bib', 'ris'];
 
 const FORMAT_OPTIONS: readonly {
   format: ExportFormat;
@@ -23,46 +23,46 @@ const FORMAT_OPTIONS: readonly {
   detail: string;
 }[] = [
   {
-    format: 'bib',
-    label: 'BibTeX (.bib)',
-    ext: 'bib',
-    mime: 'application/x-bibtex;charset=utf-8',
-    detail: 'Zotero / JabRef / LaTeX',
-  },
-  {
-    format: 'ris',
-    label: 'RIS (.ris)',
-    ext: 'ris',
-    mime: 'application/x-research-info-systems;charset=utf-8',
-    detail: 'EndNote / Zotero / Mendeley',
-  },
-  {
-    format: 'csl',
-    label: 'CSL-JSON (.csl.json)',
-    ext: 'csl.json',
-    mime: 'application/vnd.citationstyles.csl+json;charset=utf-8',
-    detail: 'Zotero / Pandoc / Citation Style Language',
-  },
-  {
     format: 'md',
     label: 'Markdown Brief (.md)',
     ext: 'md',
     mime: 'text/markdown;charset=utf-8',
-    detail: 'Obsidian / Notion / readable notes',
+    detail: 'Readable notes for Obsidian / Notion',
   },
   {
     format: 'csv',
     label: 'CSV (.csv)',
     ext: 'csv',
     mime: 'text/csv;charset=utf-8',
-    detail: 'Excel / LibreOffice spreadsheet',
+    detail: 'Spreadsheet for Excel / LibreOffice',
   },
   {
     format: 'json',
     label: 'JSON (.json)',
     ext: 'json',
     mime: 'application/json;charset=utf-8',
-    detail: 'Structured archive metadata',
+    detail: 'Structured archive data',
+  },
+  {
+    format: 'bib',
+    label: 'BibTeX (.bib)',
+    ext: 'bib',
+    mime: 'application/x-bibtex;charset=utf-8',
+    detail: 'Citation manager: Zotero / JabRef / LaTeX',
+  },
+  {
+    format: 'ris',
+    label: 'RIS (.ris)',
+    ext: 'ris',
+    mime: 'application/x-research-info-systems;charset=utf-8',
+    detail: 'Citation manager: EndNote / Zotero / Mendeley',
+  },
+  {
+    format: 'csl',
+    label: 'CSL-JSON (.csl.json)',
+    ext: 'csl.json',
+    mime: 'application/vnd.citationstyles.csl+json;charset=utf-8',
+    detail: 'Citation manager: Zotero / Pandoc / CSL',
   },
 ];
 

@@ -11,6 +11,8 @@ const BASE_LAYER_IDS = ['osm', 'esri-aerial'] as const;
 export type BaseLayerId = (typeof BASE_LAYER_IDS)[number];
 
 const HISTORIC_OVERLAY_IDS = [
+  'bl-osd-346-stoke-1836',
+  'ivy-house-bucknall-1848',
   'nls-6inch',
   'nls-6inch-1st',
   'nls-25inch',
@@ -36,12 +38,20 @@ export type HistoricOverlayId = (typeof HISTORIC_OVERLAY_IDS)[number];
 
 export const ALL_MAP_LAYER_IDS = [...HISTORIC_OVERLAY_IDS, ...BASE_LAYER_IDS] as const;
 
+const GEOJSON_OVERLAY_IDS = ['coal-authority-dev-high-risk', 'historic-england-nhle'] as const;
+export type CanonicalGeoJsonOverlayId = (typeof GEOJSON_OVERLAY_IDS)[number];
+
 export const WMS_LAYER_IDS = [
   'bgs-bedrock',
   'bgs-superficial',
   'bgs-linear',
   'bgs-artificial',
   'ea-lidar-dtm-1m-hillshade',
+  'ea-lidar-dsm-1m-hillshade',
+  'ea-flood-zones-2-3',
+  'ea-surface-water-1in100',
+  'bgs-borehole-records',
+  ...GEOJSON_OVERLAY_IDS,
 ] as const;
 
 export const COMPOSITE_MAP_PIN_FILTERS = {

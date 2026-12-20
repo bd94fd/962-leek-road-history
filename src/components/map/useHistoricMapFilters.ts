@@ -200,7 +200,7 @@ export function useHistoricMapFilters({
       { id: 'overview', label: 'Overview' },
     ];
     if (secondaryImageFiles.length > 0) {
-      tabs.push({ id: 'plates', label: `Plates (${secondaryImageFiles.length})` });
+      tabs.push({ id: 'plates', label: `Photos (${secondaryImageFiles.length})` });
     }
     tabs.push({ id: 'sources', label: `Sources (${selectedLandmark.sourceIds.length})` });
     return tabs;

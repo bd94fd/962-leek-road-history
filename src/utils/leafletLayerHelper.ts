@@ -1,5 +1,7 @@
 import L from 'leaflet';
 import {
+  ARCGIS_GEOJSON_OVERLAYS,
+  type ArcGisGeoJsonOverlay,
   BASE_LAYERS,
   GEOLOGY_WMS_OVERLAYS,
   HISTORIC_OVERLAYS,
@@ -90,6 +92,7 @@ export function syncWmsOverlays(
       layers: def.layers,
       format: 'image/png',
       transparent: true,
+      ...(def.version ? { version: def.version } : {}),
       opacity: options?.opacity ?? def.defaultOpacity,
       attribution: def.attribution,
       maxZoom: 20,
@@ -103,6 +106,173 @@ export function syncWmsOverlays(
     }
     wmsLayer.addTo(map);
     mountedRef.current.set(id, wmsLayer);
+  }
+}
+
+const DEFAULT_CORRIDOR_BBOX = '-2.185,53.010,-2.120,53.055';
+const geoJsonResponseCache = new Map<string, GeoJSON.GeoJsonObject>();
+
+function escapeGeoJsonHtml(value: unknown): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function resolveCorridorBbox(map: L.Map): string {
+  if (typeof map.getBounds !== 'function') return DEFAULT_CORRIDOR_BBOX;
+  const bounds = map.getBounds();
+  if (!bounds || typeof bounds.getWest !== 'function') return DEFAULT_CORRIDOR_BBOX;
+  const west = Math.min(-2.185, Number(bounds.getWest().toFixed(3)));
+  const south = Math.min(53.01, Number(bounds.getSouth().toFixed(3)));
+  const east = Math.max(-2.12, Number(bounds.getEast().toFixed(3)));
+  const north = Math.max(53.055, Number(bounds.getNorth().toFixed(3)));
+  return `${west},${south},${east},${north}`;
+}
+
+function buildFeaturePopupHtml(
+  overlay: ArcGisGeoJsonOverlay,
+  sublayerLabel: string,
+  props: Record<string, unknown> | null | undefined
+): { title: string; html: string } {
+  const name =
+    props?.Name ??
+    props?.NAME ??
+    props?.FEATURE_TYPE ??
+    props?.DESCRIPTIO ??
+    props?.DEV_RISK ??
+    sublayerLabel;
+  const grade = props?.Grade ?? props?.GRADE;
+  const listEntry = props?.ListEntry ?? props?.LISTENTRY;
+  const hyperlink =
+    typeof props?.hyperlink === 'string' && props.hyperlink.startsWith('https://')
+      ? props.hyperlink
+      : null;
+
+  const title = String(name || sublayerLabel);
+  const metaParts: string[] = [escapeGeoJsonHtml(sublayerLabel)];
+  if (grade) metaParts.push(`Grade ${escapeGeoJsonHtml(grade)}`);
+  if (listEntry) metaParts.push(`List Entry ${escapeGeoJsonHtml(listEntry)}`);
+
+  const linkHtml = hyperlink
+    ? `<br/><a href="${escapeGeoJsonHtml(hyperlink)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Open official record ↗</a>`
+    : '';
+  const html = `<div style="font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.45;"><strong>${escapeGeoJsonHtml(title)}</strong><br/><span style="color:#57524C;">${metaParts.join(' · ')}</span>${linkHtml}<br/><span style="font-size:12px;color:#57524C;">${overlay.attribution}</span></div>`;
+  return { title, html };
+}
+
+export interface MountedGeoJsonOverlayEntry {
+  group: L.LayerGroup;
+  controller: AbortController;
+}
+
+/**
+ * Synchronizes active CORS-enabled ArcGIS FeatureServer GeoJSON overlays on a Leaflet map
+ * with in-memory bbox caching, accessible tooltips/popups, and clean teardown when disabled.
+ */
+export function syncGeoJsonOverlays(
+  map: L.Map,
+  activeIds: readonly string[],
+  mountedRef: { current: Map<string, MountedGeoJsonOverlayEntry> },
+  options?: {
+    pane?: string;
+    cache?: Map<string, GeoJSON.GeoJsonObject>;
+    fetchImpl?: typeof fetch;
+    onLayerLoad?: (id: string) => void;
+    onLayerError?: (id: string, label: string) => void;
+    onRemoved?: (id: string) => void;
+  }
+): void {
+  ensureComparisonPanes(map);
+  const pane = options?.pane ?? COMPARISON_WMS_PANE;
+  const cache = options?.cache ?? geoJsonResponseCache;
+  const fetchFn = options?.fetchImpl ?? (typeof fetch === 'function' ? fetch : undefined);
+  const activeSet = new Set(activeIds);
+
+  for (const [id, entry] of Array.from(mountedRef.current.entries())) {
+    if (!activeSet.has(id)) {
+      entry.controller.abort();
+      if (typeof map.hasLayer !== 'function' || map.hasLayer(entry.group)) {
+        map.removeLayer?.(entry.group);
+      }
+      mountedRef.current.delete(id);
+      options?.onRemoved?.(id);
+    }
+  }
+
+  for (const id of activeIds) {
+    if (mountedRef.current.has(id)) continue;
+    const def = ARCGIS_GEOJSON_OVERLAYS.find((o) => o.id === id);
+    if (!def || !fetchFn || typeof L.layerGroup !== 'function') continue;
+
+    const controller = new AbortController();
+    const group = L.layerGroup();
+    group.addTo(map);
+    mountedRef.current.set(id, { group, controller });
+
+    const bbox = resolveCorridorBbox(map);
+
+    void Promise.all(
+      def.sublayers.map(async (sub) => {
+        const cacheKey = `${sub.featureServerUrl}|${bbox}`;
+        let geojson = cache.get(cacheKey);
+        if (!geojson) {
+          const queryUrl = `${sub.featureServerUrl}/query?where=1%3D1&geometry=${encodeURIComponent(
+            bbox
+          )}&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson`;
+          const response = await fetchFn(queryUrl, { signal: controller.signal });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status} for ${sub.label}`);
+          }
+          geojson = (await response.json()) as GeoJSON.GeoJsonObject;
+          cache.set(cacheKey, geojson);
+        }
+        return { sub, geojson };
+      })
+    )
+      .then((results) => {
+        if (controller.signal.aborted || !mountedRef.current.has(id)) return;
+        for (const { sub, geojson } of results) {
+          if (typeof L.geoJSON !== 'function') continue;
+          const layer = L.geoJSON(geojson, {
+            pane,
+            attribution: def.attribution,
+            style: () => ({
+              color: sub.color,
+              weight: 2,
+              fillColor: sub.color,
+              fillOpacity: sub.fillOpacity ?? 0.25,
+            }),
+            pointToLayer: (_feature, latlng) =>
+              L.circleMarker(latlng, {
+                radius: 5,
+                color: '#FFFFFF',
+                weight: 1.5,
+                fillColor: sub.color,
+                fillOpacity: sub.fillOpacity ?? 0.85,
+                pane,
+              }),
+            onEachFeature: (feature, featureLayer) => {
+              const { title, html } = buildFeaturePopupHtml(
+                def,
+                sub.label,
+                feature?.properties as Record<string, unknown> | null | undefined
+              );
+              featureLayer.bindTooltip?.(`${title} (${sub.label})`, { sticky: true });
+              featureLayer.bindPopup?.(html);
+            },
+          });
+          layer.addTo(group);
+        }
+        options?.onLayerLoad?.(id);
+      })
+      .catch((err: unknown) => {
+        if (controller.signal.aborted) return;
+        if (err instanceof Error && err.name === 'AbortError') return;
+        options?.onLayerError?.(id, def.label);
+      });
   }
 }
 

@@ -1198,6 +1198,35 @@
     }
   },
   {
+    "file": "commons_2013_beverley_drive_bentilee_geograph_3562856.jpg",
+    "caption": "Beverley Drive, Bentilee post-war municipal estate east of Bucknall (Geograph 3562856)",
+    "alt": "18 July 2013 documentary photograph: Beverley Drive, Bentilee post-war municipal estate east of Bucknall (Geograph 3562856)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 3562856 (Wikimedia Commons)",
+    "sourceId": "commons_w88_geograph_3562856",
+    "date": "18 July 2013",
+    "creator": "David Weston",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beverley_Drive,_Bentilee_-_geograph.org.uk_-_3562856.jpg",
+    "v": {
+      "480": "2815d3d2",
+      "800": "f97e8dd8",
+      "1200": "7a317313",
+      "w": 1600,
+      "h": 1200,
+      "p": "p",
+      "f": "a36d9b21",
+      "a": {
+        "480": "300a572a",
+        "800": "22dee389",
+        "1200": "1e0a0c6e",
+        "f": "774e9eef"
+      }
+    }
+  },
+  {
     "file": "commons_2013_st_maria_goretti_bentilee_geograph_3562832.jpg",
     "caption": "St Maria Goretti Roman Catholic Church, Bentilee (registered for marriages 1961, Geograph 3562832)",
     "alt": "18 July 2013 documentary photograph: St Maria Goretti Roman Catholic Church, Bentilee (registered for marriages 1961, Geograph 3562832)",
@@ -1329,6 +1358,31 @@
       "a": {
         "480": "ce5dc29c",
         "f": "b6ea0af2"
+      }
+    }
+  },
+  {
+    "file": "commons_2014_dividy_road_a5272_geograph_4068653.jpg",
+    "caption": "Dividy Road (A5272) linking Bucknall and Bentilee east of Trent Terrace (Geograph 4068653)",
+    "alt": "12 July 2014 documentary photograph: Dividy Road (A5272) linking Bucknall and Bentilee east of Trent Terrace (Geograph 4068653)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 4068653 (Wikimedia Commons)",
+    "sourceId": "commons_w88_geograph_4068653",
+    "date": "12 July 2014",
+    "creator": "JThomas",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dividy_Road_(A5272)_-_geograph.org.uk_-_4068653.jpg",
+    "v": {
+      "480": "527ea410",
+      "w": 640,
+      "h": 480,
+      "p": "p",
+      "f": "c2b30967",
+      "a": {
+        "480": "8d308cc6",
+        "f": "8d0ce12d"
       }
     }
   },
@@ -1771,6 +1825,33 @@
     }
   },
   {
+    "file": "commons_2017_bethesda_chapel_albion_street_geograph_5614250.jpg",
+    "caption": "Bethesda Methodist Chapel frontage on Albion Street, Hanley (Geograph 5614250)",
+    "alt": "28 November 2017 documentary photograph: Bethesda Methodist Chapel frontage on Albion Street, Hanley (Geograph 5614250)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 5614250 (Wikimedia Commons)",
+    "sourceId": "commons_w88_geograph_5614250",
+    "date": "28 November 2017",
+    "creator": "John M",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bethesda_Chapel_-_Albion_Street_-_geograph.org.uk_-_5614250.jpg",
+    "v": {
+      "480": "0f72bd8a",
+      "800": "1dfacdf0",
+      "w": 1200,
+      "h": 1600,
+      "p": "p",
+      "f": "60569df1",
+      "a": {
+        "480": "9cf7c8d5",
+        "800": "df61e5f8",
+        "f": "794a6b4c"
+      }
+    }
+  },
+  {
     "file": "commons_2017_hulton_abbey_5487625.jpg",
     "caption": "Hulton Abbey Cistercian monastery ruins adjacent to Leek Road, Abbey Hulton — Scheduled Monument 1021284 (Geograph 5487625)",
     "alt": "Colour photograph taken in July 2017 showing the low stone foundation walls and grassy grounds of the medieval Cistercian Hulton Abbey ruins beside Leek Road in Abbey Hulton",
@@ -1827,6 +1908,31 @@
         "800": "d61ca9da",
         "1200": "867f7ef0",
         "f": "b35c0e13"
+      }
+    }
+  },
+  {
+    "file": "commons_2018_moorcroft_pottery_cobridge_5867574.jpg",
+    "caption": "Moorcroft Pottery beside the former Cobridge Station site on Sandbach Road (1 August 2018, Geograph 5867574)",
+    "alt": "2018 colour photograph of Moorcroft Pottery on Sandbach Road immediately north of the former Cobridge Station site, Stoke-on-Trent (SJ 876 490)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 5867574 (Wikimedia Commons)",
+    "sourceId": "commons_2018_moorcroft_pottery_cobridge_5867574",
+    "date": "1 August 2018",
+    "creator": "Philip Halling",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moorcroft_Pottery_-_geograph.org.uk_-_5867574.jpg",
+    "v": {
+      "480": "753edd59",
+      "w": 768,
+      "h": 1024,
+      "p": "p",
+      "f": "77d37369",
+      "a": {
+        "480": "d2b3e24a",
+        "f": "52416c9f"
       }
     }
   },
@@ -3291,18 +3397,18 @@
     "licenseUrl": "https://www.openstreetmap.org/copyright",
     "sourceUrl": "https://www.openstreetmap.org/#map=16/53.0265/-2.1528",
     "v": {
-      "480": "f094873e",
-      "800": "8831b7ac",
-      "1200": "4a6b8b1f",
-      "w": 1230,
-      "h": 560,
+      "480": "4a7be81b",
+      "800": "f4a1f41a",
+      "1200": "a6da3dcf",
+      "w": 1280,
+      "h": 1024,
       "p": "p",
-      "f": "5a6a55d5",
+      "f": "2e5ddf2e",
       "a": {
-        "480": "75af21ec",
-        "800": "e430c85f",
-        "1200": "31276378",
-        "f": "f092b8a9"
+        "480": "fb8a095d",
+        "800": "8f50c82c",
+        "1200": "30ae3b6d",
+        "f": "3ed60455"
       }
     }
   },
@@ -4315,6 +4421,30 @@
     }
   },
   {
+    "file": "pasttrack_j_h_weatherby_s_falcon_pottery_hanle_32786.jpg",
+    "caption": "October 1963 — J H Weatherby's Falcon Pottery, Hanley (Past Track 32786)",
+    "alt": "Archival photograph from Staffordshire Past Track showing J H Weatherby's Falcon Pottery, Hanley in the Stoke-on-Trent and Bucknall corridor",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 32786 (SD1480/184-14)",
+    "sourceId": "pasttrack_32786",
+    "date": "October 1963",
+    "creator": "Bert Bentley",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32786",
+    "v": {
+      "480": "263a53a6",
+      "w": 720,
+      "h": 480,
+      "p": "p",
+      "f": "4b51cfe3",
+      "a": {
+        "480": "8888e581",
+        "f": "5ee7271a"
+      }
+    }
+  },
+  {
     "file": "potteries_1880_os_hanley_bucknall_colliery.png",
     "caption": "1880 OS XII.14 extract: Hanley & Bucknall Colliery and Fellbrook",
     "alt": "Monochrome 1880 Ordnance Survey 25-inch map extract showing Hanley and Bucknall Colliery shafts, mineral sidings and Fellbrook before Trent Terrace was constructed",
@@ -4346,7 +4476,7 @@
     "alt": "Monochrome 1898 Ordnance Survey map extract depicting the landscaped grounds of Finney Gardens beside the Biddulph Valley railway and Bucknall and Northwood station",
     "category": "Maps & Aerials",
     "source": "Ordnance Survey / ThePotteries.org",
-    "archiveRef": "OS 1898 Finney Gardens extract",
+    "archiveRef": "OS 25-inch Staffs XII.14 (1898) — ThePotteries.org",
     "sourceId": "thepotteries_hanley_bucknall",
     "date": "1898",
     "creator": "Ordnance Survey",
@@ -4533,6 +4663,32 @@
       "a": {
         "480": "c372e8dd",
         "f": "f90ac9a0"
+      }
+    }
+  },
+  {
+    "file": "potteries_maps_ivy_house_1848.jpg",
+    "caption": "Historic 1848 map extract — Ivy House, Hanley and Bucknall corridor",
+    "alt": "Archival local-history map or plan of maps ivy house 1848 from ThePotteries.org documenting the Bucknall, Abbey Hulton and Hanley corridor",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org maps/ivy_house_1848.jpg",
+    "sourceId": "potteries_maps_ivy_house_1848",
+    "creator": "ThePotteries.org / Steven Birks",
+    "date": "1848",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/maps/ivy_house.htm#1848",
+    "v": {
+      "480": "98cb5c08",
+      "800": "ad06be5f",
+      "w": 957,
+      "h": 1008,
+      "p": "p",
+      "f": "b2f79352",
+      "a": {
+        "480": "5ced0f62",
+        "800": "49f838fa",
+        "f": "f4fcd82c"
       }
     }
   },

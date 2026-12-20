@@ -1,12 +1,8 @@
 import type L from 'leaflet';
 import { type RefObject, useCallback, useEffect, useRef } from 'react';
 import type { WalkingAdventureId } from '../../data/localStories';
-import {
-  CORRIDOR_CENTER,
-  type GeologyWmsOverlay,
-  GUIDED_TOURS,
-  type MapComparisonLayerId,
-} from '../../data/mapData';
+import { CORRIDOR_CENTER, GUIDED_TOURS, type MapComparisonLayerId } from '../../data/mapData';
+import type { CanonicalWmsId } from '../../data/mapRegistry';
 import {
   DEFAULT_HISTORIC_OPACITY,
   DEFAULT_SPLIT_PERCENT,
@@ -42,8 +38,8 @@ export interface UseHistoricMapUrlSyncOptions {
   setShowStatutoryHeritage: (v: boolean) => void;
   tileMode: 'live' | 'local';
   setTileMode: (mode: 'live' | 'local') => void;
-  activeWmsIds: GeologyWmsOverlay['id'][];
-  setActiveWmsIds: (ids: GeologyWmsOverlay['id'][]) => void;
+  activeWmsIds: CanonicalWmsId[];
+  setActiveWmsIds: (ids: CanonicalWmsId[]) => void;
   showTerraceOutline: boolean;
   setShowTerraceOutline: (v: boolean) => void;
   pinFilter: PinFilter;

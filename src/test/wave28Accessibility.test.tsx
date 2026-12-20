@@ -286,7 +286,8 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
         expect(btn.getAttribute('tabindex')).toBeNull();
       }
 
-      // Tab from input -> clear button -> first section filter chip
+      // Tab from input -> clear button -> Include research notes toggle -> first section filter chip
+      await user.tab();
       await user.tab();
       await user.tab();
       expect(document.activeElement).toBe(filterButtons[0]);
@@ -555,7 +556,7 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
       await user.click(items[0]);
       expect(screen.queryByRole('menu')).toBeNull();
       expect(document.activeElement).toBe(trigger);
-      expect(screen.getByRole('status').textContent).toContain('BibTeX (.bib)');
+      expect(screen.getByRole('status').textContent).toContain('CSV (.csv)');
 
       // ArrowUp on closed trigger opens menu and focuses last item (JSON)
       fireEvent.keyDown(trigger, { key: 'ArrowUp' });
@@ -589,6 +590,8 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
           onJumpToSource={vi.fn()}
         />
       );
+      const packToolsToggle = await screen.findByTestId('collection-pack-tools-toggle');
+      await user.click(packToolsToggle);
       const exportPackBtn = await screen.findByRole('button', { name: /Export pack/i });
       await user.click(exportPackBtn);
       await screen.findByRole('menu', { name: /Export pack format options/i });

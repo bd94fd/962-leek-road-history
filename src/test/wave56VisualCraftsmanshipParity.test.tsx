@@ -467,6 +467,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
       />
     );
 
+    await user.click(await screen.findByTestId('collection-edit-details-toggle'));
     const titleInput = await screen.findByTestId('collection-pack-title-input');
     await user.type(titleInput, 'Bucknall Colliery 1898');
     fireEvent.blur(titleInput);

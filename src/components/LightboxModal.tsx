@@ -183,6 +183,7 @@ const LightboxModal = memo(function LightboxModal({
   const [citationStyle, setCitationStyle] = useCitationStyle();
   const [copiedCitation, setCopiedCitation] = useState(false);
   const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
+  const [citePanelOpen, setCitePanelOpen] = useState(false);
   const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
@@ -1564,7 +1565,7 @@ const LightboxModal = memo(function LightboxModal({
                     aria-hidden="true"
                   />
                   <p className="text-base font-semibold text-white">
-                    Unable to load archival plate
+                    Unable to load archival photo
                   </p>
                   <p className="text-sm text-border-hairline">
                     The image file <span className="font-mono-ref">{item.file}</span> could not be
@@ -1748,7 +1749,7 @@ const LightboxModal = memo(function LightboxModal({
                       className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold cursor-pointer transition-colors"
                     >
                       <Columns2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Compare with another plate</span>
+                      <span>Compare with another photo</span>
                     </button>
                   )
                 )}
@@ -1764,51 +1765,74 @@ const LightboxModal = memo(function LightboxModal({
                     <span className="sr-only"> (opens in new tab)</span>
                   </a>
                 )}
-                <div className="inline-flex items-center gap-1 rounded bg-white/10 p-0.5">
-                  {/* biome-ignore lint/a11y/useSemanticElements: compact segmented citation format control uses ARIA group */}
+                <button
+                  type="button"
+                  aria-expanded={citePanelOpen}
+                  aria-controls="lightbox-citation-panel"
+                  onClick={() => setCitePanelOpen((prev) => !prev)}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                    citePanelOpen
+                      ? 'bg-potteries-brick text-white'
+                      : 'bg-white/15 hover:bg-white/25 text-white'
+                  }`}
+                >
+                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Cite photo</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform ${citePanelOpen ? 'rotate-180' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+                {citePanelOpen && (
                   <div
-                    role="group"
-                    aria-label="Citation format"
-                    className="inline-flex items-center gap-0.5"
+                    id="lightbox-citation-panel"
+                    className="inline-flex flex-wrap items-center gap-1 rounded bg-white/10 p-1"
                   >
-                    {CITATION_STYLES.map((style) => (
-                      <button
-                        key={style.id}
-                        type="button"
-                        aria-pressed={citationStyle === style.id}
-                        onClick={() => setCitationStyle(style.id)}
-                        className={`px-2 py-0.5 min-h-[24px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
-                          citationStyle === style.id
-                            ? 'bg-potteries-brick text-white'
-                            : 'text-border-hairline hover:text-white'
-                        }`}
-                      >
-                        {style.label}
-                      </button>
-                    ))}
+                    {/* biome-ignore lint/a11y/useSemanticElements: compact segmented citation format control uses ARIA group */}
+                    <div
+                      role="group"
+                      aria-label="Citation format"
+                      className="inline-flex flex-wrap items-center gap-0.5"
+                    >
+                      {CITATION_STYLES.map((style) => (
+                        <button
+                          key={style.id}
+                          type="button"
+                          aria-pressed={citationStyle === style.id}
+                          onClick={() => setCitationStyle(style.id)}
+                          className={`px-2 py-0.5 min-h-[24px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
+                            citationStyle === style.id
+                              ? 'bg-potteries-brick text-white'
+                              : 'text-border-hairline hover:text-white'
+                          }`}
+                        >
+                          {style.label}
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyCitation()}
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 min-h-[24px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
+                        copiedCitation
+                          ? 'bg-[#2B593F] text-white'
+                          : 'bg-white/15 text-white hover:bg-white/25'
+                      }`}
+                    >
+                      {copiedCitation ? (
+                        <>
+                          <Check className="w-3 h-3" aria-hidden="true" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3 h-3" aria-hidden="true" />
+                          <span>Copy citation</span>
+                        </>
+                      )}
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => void handleCopyCitation()}
-                    className={`inline-flex items-center gap-1 px-2 py-0.5 min-h-[24px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
-                      copiedCitation
-                        ? 'bg-[#2B593F] text-white'
-                        : 'bg-white/15 text-white hover:bg-white/25'
-                    }`}
-                  >
-                    {copiedCitation ? (
-                      <>
-                        <Check className="w-3 h-3" aria-hidden="true" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3 h-3" aria-hidden="true" />
-                        <span>Copy citation</span>
-                      </>
-                    )}
-                  </button>
-                </div>
+                )}
               </div>
 
               <span className="hidden sm:inline text-xs font-mono-ref text-border-hairline/80">
@@ -1855,10 +1879,10 @@ const LightboxModal = memo(function LightboxModal({
                 className="pt-2 border-t border-white/15 space-y-1.5"
               >
                 <p className="text-xs font-mono-ref uppercase tracking-wider text-border-hairline">
-                  More plates at this location ({siblingPlates.length})
+                  More photos at this location ({siblingPlates.length})
                 </p>
                 <ul
-                  aria-label="More plates at this location"
+                  aria-label="More photos at this location"
                   className="flex items-stretch gap-2 overflow-x-auto pb-1 list-none m-0 p-0"
                 >
                   {siblingPlates.map((sibling) => {
@@ -1912,10 +1936,10 @@ const LightboxModal = memo(function LightboxModal({
                 className="pt-2 border-t border-white/15 space-y-1.5"
               >
                 <p className="text-xs font-mono-ref uppercase tracking-wider text-border-hairline">
-                  Nearby georeferenced plates ({nearbyPlates.length})
+                  Nearby photos ({nearbyPlates.length})
                 </p>
                 <ul
-                  aria-label="Nearby georeferenced plates"
+                  aria-label="Nearby photos"
                   className="flex items-stretch gap-2 overflow-x-auto pb-1 list-none m-0 p-0"
                 >
                   {nearbyPlates.map(({ item: nearby, distanceBadge }) => (

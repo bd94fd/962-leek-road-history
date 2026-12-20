@@ -2,6 +2,8 @@ import { type ReactNode, type RefObject, Suspense, useCallback } from 'react';
 import type { CanonicalUrlState } from '../App';
 import type { GalleryCategory, GalleryItem } from '../data/types';
 import {
+  DEFAULT_CUSTOM_AFTER_FILE,
+  DEFAULT_CUSTOM_BEFORE_FILE,
   type HashChecklistCategory,
   type HashChecklistLocality,
   type HashChecklistQueue,
@@ -20,6 +22,7 @@ import {
   isDecadeCompatibleWithEra,
   isHashGalleryEra,
   isHashTimelineEra,
+  resolveDistinctCustomFallback,
   type TabId,
 } from '../utils/hashState';
 import { TabErrorBoundary } from './TabErrorBoundary';
@@ -35,17 +38,6 @@ import {
   terraceLazy,
   timelineLazy,
 } from './tabLoaders';
-
-const DEFAULT_CUSTOM_BEFORE_FILE = 'epc_962_leek_road.png';
-const DEFAULT_CUSTOM_AFTER_FILE = 'pasttrack_1964_trent_terrace_front.png';
-
-function resolveDistinctCustomFallback(
-  otherFile: string,
-  preferred: string,
-  alternate: string
-): string {
-  return otherFile === preferred ? alternate : preferred;
-}
 
 interface RetryHandle {
   retry: () => void;
@@ -493,7 +485,7 @@ export default function SecondaryTabPanels({
             fallback={
               <div
                 aria-hidden="true"
-                className="print-hidden h-[58px] bg-white rounded-2xl border border-border-hairline"
+                className="print-hidden h-[106px] sm:h-[98px] bg-white rounded-2xl border border-border-hairline"
               />
             }
           >

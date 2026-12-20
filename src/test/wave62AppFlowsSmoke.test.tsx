@@ -220,6 +220,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
       render(<App />);
 
       const drawer = await screen.findByTestId('saved-collection-drawer', {}, { timeout: 5000 });
+      await user.click(within(drawer).getByTestId('collection-pack-tools-toggle'));
       const printBtn = await within(drawer).findByRole(
         'button',
         { name: /Print Research Brief/i },
@@ -266,6 +267,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
     render(<App />);
 
     const drawer = await screen.findByTestId('saved-collection-drawer', {}, { timeout: 5000 });
+    await user.click(within(drawer).getByTestId('collection-pack-tools-toggle'));
     const plotBtn = await within(drawer).findByRole(
       'button',
       { name: /Plot pack on Map/i },
@@ -321,7 +323,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
     const dialog = await screen.findByRole('dialog', {}, { timeout: 5000 });
     const customCompareBtn = await within(dialog).findByRole(
       'button',
-      { name: /Compare with another plate/i },
+      { name: /Compare with another photo/i },
       { timeout: 5000 }
     );
     await user.click(customCompareBtn);

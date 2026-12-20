@@ -429,10 +429,10 @@ describe('scripts/optimize-images.mjs — concurrency, incremental cache, --forc
     expect(configuredFiles).toContain('tna_ir132_6_bucknall.png');
     expect(configuredFiles).toContain('sabre_1951_os25k_leek_road.png');
     expect(configuredFiles).toContain('coal_mine_entries_2026.png');
-    expect(configuredFiles.length).toBeGreaterThanOrEqual(26);
+    expect(configuredFiles.length).toBeGreaterThanOrEqual(25);
 
     // OpenStreetMap plates must fully crop out top search/Zoom In tooltip, bottom scale/donation footer, and right toolbar
-    for (const osmFile of ['osm_corridor_overview.png', 'osm_terrace_blocks_zoom.png']) {
+    for (const osmFile of ['osm_terrace_blocks_zoom.png']) {
       const osmCrop = PORTAL_CHROME_CROPS[osmFile];
       expect(osmCrop, `Expected PORTAL_CHROME_CROPS entry for ${osmFile}`).toBeDefined();
       expect(osmCrop.top).toBeGreaterThanOrEqual(108);

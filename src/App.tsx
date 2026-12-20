@@ -8,6 +8,7 @@ import { PrintModeContext } from './components/PrintModeContext';
 import { SavedCollectionTrigger } from './components/SavedCollectionTrigger';
 import { SourceNavigationContext } from './components/SourceNavigationContext';
 import { TabErrorBoundary } from './components/TabErrorBoundary';
+import { ARCHIVE_MEDIA_LABELS, PRIMARY_NAV_LABELS } from './constants/navigationLabels';
 import { AudioTourShellProvider } from './contexts/AudioTourShellProvider';
 import { useAudioTourPlaybackOptional } from './contexts/audioTourTypes';
 import { GALLERY_COUNT, SOURCES_COUNT } from './data/landingData';
@@ -23,6 +24,8 @@ import type { ArchiveSearchHit } from './utils/archiveSearch';
 import {
   type ArchiveUrlState,
   buildHashState,
+  DEFAULT_CUSTOM_AFTER_FILE,
+  DEFAULT_CUSTOM_BEFORE_FILE,
   getHouseSubTab,
   getPrimaryNavId,
   type HashChecklistCategory,
@@ -46,6 +49,7 @@ import {
   type MapUrlParams,
   type PrimaryNavId,
   parseHashStateWithDiagnostics,
+  resolveDistinctCustomFallback,
   type TabId,
 } from './utils/hashState';
 import { isEditableTarget, isGlobalSearchShortcut } from './utils/keyboardShortcuts';
@@ -82,22 +86,22 @@ const PRIMARY_TABS: {
 }[] = [
   {
     id: 'explore',
-    label: 'Stories',
-    mobileLabel: 'Stories',
+    label: PRIMARY_NAV_LABELS.explore,
+    mobileLabel: PRIMARY_NAV_LABELS.explore,
     fullTitle: 'True Local Stories — Bucknall & the Caldon Canal',
     icon: BookOpen,
   },
   {
     id: 'map',
-    label: 'Map',
-    mobileLabel: 'Map',
+    label: PRIMARY_NAV_LABELS.map,
+    mobileLabel: PRIMARY_NAV_LABELS.map,
     fullTitle: 'Tap & See Historic Map',
     icon: MapIcon,
   },
   {
     id: 'house',
-    label: '962 & Archive',
-    mobileLabel: '962 & Archive',
+    label: PRIMARY_NAV_LABELS.house,
+    mobileLabel: PRIMARY_NAV_LABELS.house,
     fullTitle: '962 Leek Road Dossier, Pictures, Timeline & Archive',
     icon: House,
   },
@@ -106,15 +110,15 @@ const PRIMARY_TABS: {
 const TAB_TITLES: Record<TabId, string> = {
   explore: 'True Local Stories Within Walking Distance',
   map: 'Tap & See Historic Map',
-  gallery: `962 & Archive — Pictures (${GALLERY_COUNT} Images)`,
-  timeline: '962 & Archive — Timeline (Deep Time–2026)',
-  house: '962 & Archive — Overview',
-  overview: '962 & Archive — Overview',
-  terrace: '962 & Archive — Terrace & Architecture',
-  residents: '962 & Archive — Residents',
-  prices: '962 & Archive — Sold Prices (1995–2026)',
-  checklist: '962 & Archive — Archive Checklist',
-  sources: `962 & Archive — Archival Sources (${SOURCES_COUNT})`,
+  gallery: `${PRIMARY_NAV_LABELS.house} — ${ARCHIVE_MEDIA_LABELS.pluralTitle} (${GALLERY_COUNT})`,
+  timeline: `${PRIMARY_NAV_LABELS.house} — Timeline (Deep Time–2026)`,
+  house: `${PRIMARY_NAV_LABELS.house} — Overview`,
+  overview: `${PRIMARY_NAV_LABELS.house} — Overview`,
+  terrace: `${PRIMARY_NAV_LABELS.house} — Terrace & Architecture`,
+  residents: `${PRIMARY_NAV_LABELS.house} — Residents`,
+  prices: `${PRIMARY_NAV_LABELS.house} — Sold Prices (1995–2026)`,
+  checklist: `${PRIMARY_NAV_LABELS.house} — Archive Checklist`,
+  sources: `${PRIMARY_NAV_LABELS.house} — Archival Sources (${SOURCES_COUNT})`,
 };
 
 const ALL_STORY_IDS: readonly string[] = LOCAL_STORY_SUMMARIES.map((story) => story.id);
@@ -138,7 +142,7 @@ function describeHashDiagnostics(diagnostics: HashDiagnostic[]): string {
   if (!first) return '';
   switch (first.kind) {
     case 'invalid_tab':
-      return `That section link (“${first.rawValue}”) was not recognised. Showing Explore instead.`;
+      return `That section link (“${first.rawValue}”) was not recognised. Showing ${PRIMARY_NAV_LABELS.explore} instead.`;
     case 'invalid_img':
       return 'That photograph could not be found in the archive. Showing the Pictures gallery instead.';
     case 'invalid_compare':
@@ -629,8 +633,8 @@ export default function App() {
               commitUrlState({ story: null }, 'replace');
             }
             setRouteNotice({
-              message: 'That story could not be found in the archive. Showing Explore instead.',
-              actionLabel: 'Browse Explore',
+              message: `That story could not be found in the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
+              actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
               actionTab: 'explore',
             });
             return;
@@ -645,7 +649,7 @@ export default function App() {
           }
           setRouteNotice({
             message: 'That story could not be loaded from the archive.',
-            actionLabel: 'Browse Explore',
+            actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
             actionTab: 'explore',
           });
         });
@@ -1023,26 +1027,6 @@ export default function App() {
             tour: null,
             tourStep: null,
           },
-        },
-        'push'
-      );
-    },
-    [commitUrlState]
-  );
-
-  const handleLightboxCustomCompare = useCallback(
-    (beforeFile: string) => {
-      setLightboxState(null);
-      commitUrlState(
-        {
-          ...urlStateRef.current,
-          tab: 'gallery',
-          img: null,
-          compare: 'custom',
-          cmode: 'wipe',
-          cb: beforeFile,
-          ca: 0,
-          cpos: undefined,
         },
         'push'
       );
@@ -2035,6 +2019,18 @@ export default function App() {
     [handleJumpToCompare]
   );
 
+  const handleLightboxCustomCompare = useCallback(
+    (beforeFile: string) => {
+      const afterFile = resolveDistinctCustomFallback(
+        beforeFile,
+        DEFAULT_CUSTOM_AFTER_FILE,
+        DEFAULT_CUSTOM_BEFORE_FILE
+      );
+      handleJumpToCompare(`custom:${beforeFile}|${afterFile}`);
+    },
+    [handleJumpToCompare]
+  );
+
   const openStoryReader = useCallback(
     (storyOrId: string | { id: string }, listOrIds: readonly (string | { id: string })[]) => {
       const storyId = typeof storyOrId === 'string' ? storyOrId : storyOrId.id;
@@ -2084,6 +2080,14 @@ export default function App() {
       'push'
     );
   }, [commitUrlState]);
+
+  const handleJumpToSavedStory = useCallback(
+    (storyId: string) => {
+      const resolved = resolveStoryIdsForHash(storyId);
+      openStoryReader(storyId, resolved ? resolved.storyIds : [storyId]);
+    },
+    [openStoryReader]
+  );
 
   const isOnline = useOnlineStatus();
   const offlineTrailStatus = useOfflineTrailStatus();
@@ -2397,7 +2401,7 @@ export default function App() {
                     <div key="explore" className={hasNavigatedTab ? 'view-reveal' : undefined}>
                       <TabErrorBoundary
                         resetKey="explore"
-                        title="Unable to load Explore section"
+                        title={`Unable to load ${PRIMARY_NAV_LABELS.explore} section`}
                         retryLabel="Retry section"
                       >
                         <ExploreTab
@@ -2657,7 +2661,7 @@ export default function App() {
                         onJumpToCompare={handleJumpToCompare}
                         onJumpToGalleryQuery={handleJumpToGalleryQuery}
                         onJumpToSavedSource={handleJumpToSavedSource}
-                        onJumpToSavedStory={(storyId) => openStoryReader(storyId, [storyId])}
+                        onJumpToSavedStory={handleJumpToSavedStory}
                         onPlotPackOnMap={handlePlotPackOnMap}
                         onPrintResearchBrief={handlePrintResearchBrief}
                         lightboxState={lightboxState}

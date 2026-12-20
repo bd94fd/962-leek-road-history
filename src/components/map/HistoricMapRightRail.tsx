@@ -461,7 +461,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
               {activeTourGalleryItems.length > 0 && (
                 <div className="space-y-2 pt-2 border-t border-border-hairline">
                   <span className="block text-xs font-mono-ref uppercase tracking-wider text-ink-secondary">
-                    Era Evidence Plates ({activeTourGalleryItems.length})
+                    Era Evidence Photos ({activeTourGalleryItems.length})
                   </span>
                   <div className="grid grid-cols-2 gap-2.5">
                     {activeTourGalleryItems.map((item) => (
@@ -736,7 +736,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                     />
                     <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ink-primary/85 text-paper-bg text-xs font-medium">
                       <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Inspect Plate</span>
+                      <span>Inspect Photo</span>
                     </span>
                   </PlateTriggerButton>
                 )}
@@ -877,7 +877,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                       {linkedBoreholes.length > 0 && (
                         <div className="space-y-1">
                           <span className="text-xs font-semibold text-blue-brick">
-                            BGS Boreholes ({linkedBoreholes.length})
+                            Ground Boreholes (BGS, {linkedBoreholes.length})
                           </span>
                           <div className="flex flex-wrap gap-1.5">
                             {linkedBoreholes.slice(0, 6).map((bh) => (
@@ -1049,7 +1049,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                 className="p-4 space-y-2.5"
               >
                 <p className="text-micro-label font-mono-ref text-ink-secondary">
-                  Linked Archival Plates ({secondaryImageFiles.length})
+                  Linked Archival Photos ({secondaryImageFiles.length})
                 </p>
                 {secondaryPlatesError ? (
                   <div

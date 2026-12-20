@@ -177,9 +177,9 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
 
     // 3. Switching to Local Plates mounts the stitched OS 6-inch corridor plate
     await user.click(layersBtn);
-    await user.click(screen.getByRole('button', { name: /Research & GIS Tools/i }));
+    await user.click(screen.getByRole('button', { name: /Research & Map Layers/i }));
     imageOverlayInstances.length = 0;
-    await user.click(screen.getByRole('button', { name: 'Local Plates' }));
+    await user.click(screen.getByRole('button', { name: 'Offline Map Scans' }));
     const osPlates = imageOverlayInstances.filter((img) =>
       img.url.includes('nls_1888_1913_os_six_inch_2nd_ed_corridor')
     );
@@ -459,8 +459,8 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     await user.click(screen.getByRole('button', { name: 'Split Curtain' }));
     await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
     await user.click(screen.getByRole('button', { name: /1931–1937 Aerials/i }));
-    await user.click(screen.getByRole('button', { name: /Research & GIS Tools/i }));
-    await user.click(screen.getByRole('button', { name: 'Local Plates' }));
+    await user.click(screen.getByRole('button', { name: /Research & Map Layers/i }));
+    await user.click(screen.getByRole('button', { name: 'Offline Map Scans' }));
 
     const lastEmit = onMapStateChange.mock.calls[onMapStateChange.mock.calls.length - 1]?.[0];
     expect(lastEmit).toMatchObject({

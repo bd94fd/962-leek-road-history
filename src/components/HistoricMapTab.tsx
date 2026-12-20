@@ -23,7 +23,6 @@ import {
 import {
   type BgsBoreholeRecord,
   CORRIDOR_CENTER,
-  type GeologyWmsOverlay,
   GUIDED_TOURS,
   type HistoricAerialView,
   type LocalMapPlate,
@@ -33,6 +32,7 @@ import {
   type StatutoryHeritageRecord,
 } from '../data/mapData';
 import { MAP_PLATE_ITEMS, MAP_PLATES_BY_FILE } from '../data/mapPlatesIndex';
+import type { CanonicalWmsId } from '../data/mapRegistry';
 import type { GalleryItem } from '../data/types';
 import type { WalkthroughId } from '../data/walkthroughsIndex';
 import { useActionMenu } from '../hooks/useActionMenu';
@@ -260,7 +260,7 @@ function HistoricMapTab({
   const [showStatutoryHeritage, setShowStatutoryHeritage] = useState<boolean>(
     initialMapParams?.showStatutoryHeritage ?? false
   );
-  const [activeWmsIds, setActiveWmsIds] = useState<GeologyWmsOverlay['id'][]>(
+  const [activeWmsIds, setActiveWmsIds] = useState<CanonicalWmsId[]>(
     initialMapParams?.wms ?? (initialActiveTourStop ? [...initialActiveTourStop.activeWmsIds] : [])
   );
   const [showTerraceOutline, setShowTerraceOutline] = useState<boolean>(
@@ -717,7 +717,7 @@ function HistoricMapTab({
     [filters.selectedLandmark.id, buildCurrentMapUrlParams, copyWithFeedback]
   );
 
-  const handleToggleWms = useCallback((id: GeologyWmsOverlay['id']) => {
+  const handleToggleWms = useCallback((id: CanonicalWmsId) => {
     setActiveWmsIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );

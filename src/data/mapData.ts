@@ -4,6 +4,7 @@ import { CORRIDOR_CENTER } from './corridorCenter';
 import { LANDMARK_INDEX_BY_ID } from './landmarkIndex';
 import type {
   BaseLayerId,
+  CanonicalGeoJsonOverlayId,
   CanonicalMapLayerId,
   CanonicalPinFilterId,
   CanonicalWmsId,
@@ -65,7 +66,7 @@ export interface HistoricAerialView {
 }
 
 export interface GeologyWmsOverlay {
-  id: CanonicalWmsId;
+  id: Exclude<CanonicalWmsId, CanonicalGeoJsonOverlayId>;
   label: string;
   shortLabel: string;
   description: string;
@@ -75,6 +76,23 @@ export interface GeologyWmsOverlay {
   attribution: string;
   legendColor: string;
   defaultOpacity: number;
+}
+
+export interface ArcGisGeoJsonSublayer {
+  label: string;
+  featureServerUrl: string;
+  color: string;
+  fillOpacity?: number;
+}
+
+export interface ArcGisGeoJsonOverlay {
+  id: CanonicalGeoJsonOverlayId;
+  label: string;
+  shortLabel: string;
+  description: string;
+  attribution: string;
+  legendColor: string;
+  sublayers: readonly ArcGisGeoJsonSublayer[];
 }
 
 export interface MapLandmark {
@@ -114,7 +132,7 @@ export interface GuidedTourStop {
   baseLayerId: MapBaseLayer['id'];
   historicLayerId: HistoricOverlayLayer['id'];
   historicOpacity: number;
-  activeWmsIds: GeologyWmsOverlay['id'][];
+  activeWmsIds: CanonicalWmsId[];
   showTerraceOutline: boolean;
   narrative: string;
   layerNote: string;
@@ -153,8 +171,26 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     label: 'Local OpenStreetMap Corridor Plate (Dec 2026)',
     imageFile: 'osm_corridor_overview.png',
     bounds: [
-      [53.0202, -2.1645],
-      [53.0332, -2.1412],
+      [53.021392, -2.164307],
+      [53.034607, -2.136841],
+    ],
+  },
+  'bl-osd-346-stoke-1836': {
+    layerId: 'bl-osd-346-stoke-1836',
+    label: '1836 British Library Ordnance Survey Drawing (OSD 346 Stoke)',
+    imageFile: 'commons_1836_osd_346_stoke.jpg',
+    bounds: [
+      [53.0025, -2.182554],
+      [53.0505, -2.123046],
+    ],
+  },
+  'ivy-house-bucknall-1848': {
+    layerId: 'ivy-house-bucknall-1848',
+    label: '1848 Ivy House, Hanley & Bucknall Corridor Plan',
+    imageFile: 'potteries_maps_ivy_house_1848.jpg',
+    bounds: [
+      [53.0195, -2.17055],
+      [53.0335, -2.14845],
     ],
   },
   'esri-aerial': {
@@ -261,8 +297,8 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     label: '1902 Bucknall Hospital Architectural Block Plan (Wellcome V0047600)',
     imageFile: 'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
     bounds: [
-      [53.027, -2.1368],
-      [53.0298, -2.132],
+      [53.027, -2.137332],
+      [53.0298, -2.131468],
     ],
   },
   'nls-1inch-revised-colour': {
@@ -297,8 +333,8 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     label: '1890–1947 Caldon Canal Strip Plans (CRT BW109/1/2/6 Sheets 1–3)',
     imageFile: 'crt_1890_1947_bw109_1_2_6_caldon_sheet2_hanley_bucknall.png',
     bounds: [
-      [53.014, -2.178],
-      [53.053, -2.134],
+      [53.0155, -2.179422],
+      [53.04925, -2.130938],
     ],
     sheetMode: 'mosaic',
     sheets: [
@@ -306,35 +342,36 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
         imageFile: 'crt_1890_1947_bw109_1_2_6_caldon_sheet1_shelton_hanley.png',
         label: 'BW109/1/2/6 Sheet 1 — Shelton & Hanley',
         bounds: [
-          [53.014, -2.178],
-          [53.0245, -2.162],
+          [53.0155, -2.179422],
+          [53.023, -2.160578],
         ],
       },
       {
         imageFile: 'crt_1890_1947_bw109_1_2_6_caldon_sheet2_hanley_bucknall.png',
         label: 'BW109/1/2/6 Sheet 2 — Hanley, Ivy House & Bucknall',
         bounds: [
-          [53.0235, -2.164],
-          [53.0385, -2.15],
+          [53.0255, -2.167366],
+          [53.0345, -2.144634],
         ],
       },
       {
         imageFile: 'crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.png',
         label: 'BW109/1/2/6 Sheet 3 — Carmountside & Milton',
         bounds: [
-          [53.038, -2.154],
-          [53.053, -2.134],
+          [53.03975, -2.155062],
+          [53.04925, -2.130938],
         ],
       },
     ],
   },
   'crt-fowler-caldon-1932': {
     layerId: 'crt-fowler-caldon-1932',
-    label: '1932 Fowler Caldon Canal Survey Plans (CRT BW109/1/2/5 Sheets 1 & 8)',
+    label:
+      '1932 Fowler Caldon Canal Survey Plans (CRT BW109/1/2/5 Sheets 1 & 8; 890m un-digitized gap over 962 Leek Road)',
     imageFile: 'crt_1932_bw109_1_2_5_fowler_caldon_survey_sheet1.jpg',
     bounds: [
-      [53.015, -2.178],
-      [53.052, -2.136],
+      [53.01675, -2.178446],
+      [53.048, -2.133399],
     ],
     sheetMode: 'mosaic',
     sheets: [
@@ -342,27 +379,28 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
         imageFile: 'crt_1932_bw109_1_2_5_fowler_caldon_survey_sheet1.jpg',
         label: '1932 Fowler Survey Sheet 1 — Etruria to Hanley',
         bounds: [
-          [53.015, -2.178],
-          [53.026, -2.16],
+          [53.01675, -2.178446],
+          [53.02425, -2.159554],
         ],
       },
       {
         imageFile: 'crt_1932_bw109_1_2_5_fowler_caldon_survey_sheet8.jpg',
         label: '1932 Fowler Survey Sheet 8 — Bucknall to Milton',
         bounds: [
-          [53.034, -2.156],
-          [53.052, -2.136],
+          [53.038, -2.158601],
+          [53.048, -2.133399],
         ],
       },
     ],
   },
   'crt-cauldon-bridge-1900': {
     layerId: 'crt-cauldon-bridge-1900',
-    label: 'c.1900 Cauldon Bridge Engineering Cross-Section (CRT D4099/1)',
+    label:
+      'c.1900 Cauldon Bridge Engineering Cross-Section (CRT D4099/1 — elevation anchored in true proportion)',
     imageFile: 'crt_1900_d4099_1_cauldon_bridge_cross_section.jpg',
     bounds: [
-      [53.0235, -2.1605],
-      [53.0247, -2.1585],
+      [53.0235, -2.162844],
+      [53.0247, -2.156156],
     ],
   },
   'ash-hall-os-1899': {
@@ -370,8 +408,8 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     label: '1899 OS Map Extract — Ash Hall & Werrington Road, Bucknall',
     imageFile: 'thepotteries_maps_1899_ash_p1.jpg',
     bounds: [
-      [53.0195, -2.136],
-      [53.0275, -2.121],
+      [53.0195, -2.133258],
+      [53.0275, -2.123742],
     ],
   },
   'ash-hall-os-1937': {
@@ -379,8 +417,8 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     label: '1937 OS Map Extract — Ash Hall & Werrington Road, Bucknall',
     imageFile: 'thepotteries_maps_1937_ash_p1.jpg',
     bounds: [
-      [53.0195, -2.136],
-      [53.0275, -2.121],
+      [53.0203, -2.136088],
+      [53.0267, -2.120912],
     ],
   },
   'hanley-park-plans-1897': {
@@ -388,8 +426,8 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     label: 'c.1897–1900 Thomas Mawson Hanley Park Plans (2 Archival Sheets)',
     imageFile: 'flickr_29333544505_mawson_plan_hanley_park.jpg',
     bounds: [
-      [53.0135, -2.1815],
-      [53.0215, -2.1685],
+      [53.01325, -2.181793],
+      [53.02175, -2.168207],
     ],
     sheetMode: 'exclusive',
     sheets: [
@@ -397,16 +435,16 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
         imageFile: 'flickr_29333544505_mawson_plan_hanley_park.jpg',
         label: 'c.1897 Thomas Mawson Landscape Plan of Hanley Park',
         bounds: [
-          [53.0135, -2.1815],
-          [53.0215, -2.1685],
+          [53.01325, -2.179685],
+          [53.02175, -2.170315],
         ],
       },
       {
         imageFile: 'flickr_8149094138_map_of_hanley_park.jpg',
         label: 'c.1900 Archival Map of Hanley Park',
         bounds: [
-          [53.0135, -2.1815],
-          [53.0215, -2.1685],
+          [53.0141, -2.181793],
+          [53.0209, -2.168207],
         ],
       },
     ],
@@ -435,6 +473,30 @@ export const BASE_LAYERS: readonly MapBaseLayer[] = [
 ];
 
 export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
+  {
+    id: 'bl-osd-346-stoke-1836',
+    label: '1836 Ordnance Survey Drawing (BL OSD 346 Stoke)',
+    shortLabel: '1836 Pre-OS Drawing (OSD 346)',
+    era: '1836',
+    description:
+      'Original 1836 British Library Ordnance Survey manuscript drawing (OSD 346 Stoke) showing pre-railway Bucknall, Leek Road, and the Caldon Canal before the 1874 6-inch survey.',
+    attribution:
+      'Pre-OS Drawing: <a href="https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Stoke_(OSD_346).jpg" target="_blank" rel="noopener noreferrer">British Library / Wikimedia Commons<span class="sr-only"> (opens in new tab)</span></a> (OSD 346, Public Domain)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
+  },
+  {
+    id: 'ivy-house-bucknall-1848',
+    label: '1848 Ivy House & Bucknall Corridor Plan',
+    shortLabel: '1848 Ivy House & Bucknall Plan',
+    era: '1848',
+    description:
+      'Mid-19th-century pre-OS corridor plan of Ivy House, Hanley, and Bucknall showing the Caldon Canal, Leek Road, and fields decades before Trent Terrace was built.',
+    attribution:
+      'Archival Plan: <a href="https://www.thepotteries.org/maps/ivy_house.htm" target="_blank" rel="noopener noreferrer">ThePotteries.org<span class="sr-only"> (opens in new tab)</span></a> (1848 Ivy House Map)',
+    maxZoom: 19,
+    maxNativeZoom: 17,
+  },
   {
     id: 'nls-6inch',
     label: 'OS 6-inch 2nd Ed. (1888–1913)',
@@ -642,7 +704,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     shortLabel: '1932 Fowler Canal Survey',
     era: '1932',
     description:
-      'Two-sheet 1932 Fowler engineering survey of the Caldon Canal (BW109/1/2/5 Sheets 1 & 8) documenting locks, bridges, and waterside wharves between Etruria and Milton.',
+      'Two-sheet 1932 Fowler engineering survey of the Caldon Canal (BW109/1/2/5 Sheets 1 & 8) documenting locks, bridges, and waterside wharves between Etruria and Milton. Note: Sheets 2–7 are not digitized in the CRT online archive, leaving an ~890m gap over 962 Leek Road (use the 1890–1947 Caldon Strip Plans Sheet 2 for the intervening Bucknall reach).',
     attribution:
       'Canal Survey: <a href="https://collections.canalrivertrust.org.uk/bw109.1.2.5" target="_blank" rel="noopener noreferrer">Canal &amp; River Trust Collections<span class="sr-only"> (opens in new tab)</span></a> (BW109/1/2/5)',
     maxZoom: 19,
@@ -651,10 +713,10 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
   {
     id: 'crt-cauldon-bridge-1900',
     label: 'c.1900 Cauldon Bridge Cross-Section (CRT D4099/1)',
-    shortLabel: 'c.1900 Cauldon Bridge Plan',
+    shortLabel: 'c.1900 Cauldon Bridge Elevation',
     era: 'c.1900',
     description:
-      'Archival engineering cross-section of Cauldon Bridge on the Caldon Canal (CRT D4099/1), anchored to the bridge crossing near Ivy House.',
+      'Archival engineering cross-section elevation of Cauldon Bridge on the Caldon Canal (CRT D4099/1), anchored in true 3.35:1 aspect proportion at the bridge crossing near Ivy House (not a plan-view map).',
     attribution:
       'Bridge Drawing: <a href="https://collections.canalrivertrust.org.uk/d4099.1" target="_blank" rel="noopener noreferrer">Canal &amp; River Trust Collections<span class="sr-only"> (opens in new tab)</span></a> (D4099/1)',
     maxZoom: 19,
@@ -853,7 +915,7 @@ export const GEOLOGY_WMS_OVERLAYS: readonly GeologyWmsOverlay[] = [
   {
     id: 'ea-lidar-dtm-1m-hillshade',
     label: 'Environment Agency 1m LiDAR DTM Hillshade',
-    shortLabel: '1m LiDAR Terrain Relief',
+    shortLabel: 'Ground Relief (1m Terrain)',
     description:
       'Environment Agency 1-metre bare-earth Digital Terrain Model (DTM) hillshade revealing the River Trent channel, Biddulph Valley Railway embankment, and Caldon Canal cutting.',
     wmsUrl:
@@ -864,6 +926,118 @@ export const GEOLOGY_WMS_OVERLAYS: readonly GeologyWmsOverlay[] = [
       '&copy; <a href="https://www.data.gov.uk/" target="_blank" rel="noopener noreferrer">Environment Agency<span class="sr-only"> (opens in new tab)</span></a> copyright and/or database right (OGL v3.0)',
     legendColor: MAP_DOMAIN_ACCENTS.forestGreen,
     defaultOpacity: 0.65,
+  },
+  {
+    id: 'ea-lidar-dsm-1m-hillshade',
+    label: 'Environment Agency 1m LiDAR DSM Hillshade (Roofs & Trees)',
+    shortLabel: 'Rooftop & Tree Relief (1m Surface)',
+    description:
+      'Environment Agency 1-metre Digital Surface Model (DSM) hillshade showing individual Trent Terrace rooflines, garden walls, chimneys, and valley tree canopy.',
+    wmsUrl:
+      'https://environment.data.gov.uk/spatialdata/lidar-composite-digital-surface-model-last-return-dsm-1m/wms',
+    layers: 'Lidar_Composite_Hillshade_LZ_DSM_1m',
+    version: '1.3.0',
+    attribution:
+      '&copy; <a href="https://www.data.gov.uk/" target="_blank" rel="noopener noreferrer">Environment Agency<span class="sr-only"> (opens in new tab)</span></a> copyright and/or database right (OGL v3.0)',
+    legendColor: MAP_DOMAIN_ACCENTS.forestGreen,
+    defaultOpacity: 0.6,
+  },
+  {
+    id: 'ea-flood-zones-2-3',
+    label: 'Environment Agency River Flood Zones (Zones 2 & 3)',
+    shortLabel: 'River Flood Zones (2 & 3)',
+    description:
+      'Environment Agency Flood Map for Planning showing River Trent Flood Zones 2 and 3 along the valley floor beside Trent Terrace.',
+    wmsUrl: 'https://environment.data.gov.uk/spatialdata/flood-map-for-planning-flood-zones/wms',
+    layers: 'Flood_Zones_2_3_Rivers_and_Sea',
+    version: '1.3.0',
+    attribution:
+      '&copy; <a href="https://www.data.gov.uk/" target="_blank" rel="noopener noreferrer">Environment Agency<span class="sr-only"> (opens in new tab)</span></a> copyright and/or database right (OGL v3.0)',
+    legendColor: ARCHIVAL_PALETTE.blueBrick,
+    defaultOpacity: 0.55,
+  },
+  {
+    id: 'ea-surface-water-1in100',
+    label: 'Environment Agency Surface Water Flood Risk (1-in-100 & 1-in-1000)',
+    shortLabel: 'Surface Water Flood Risk',
+    description:
+      'Environment Agency spatial planning surface-water runoff extents (1-in-100 and 1-in-1000 annual probability) along Leek Road and Bucknall New Road.',
+    wmsUrl: 'https://environment.data.gov.uk/spatialdata/fmfp-surface_water-extents/wms',
+    layers: 'Surface_Water_Spatial_Planning_1in100_1in1000',
+    version: '1.3.0',
+    attribution:
+      '&copy; <a href="https://www.data.gov.uk/" target="_blank" rel="noopener noreferrer">Environment Agency<span class="sr-only"> (opens in new tab)</span></a> copyright and/or database right (OGL v3.0)',
+    legendColor: MAP_DOMAIN_ACCENTS.canalTeal,
+    defaultOpacity: 0.55,
+  },
+  {
+    id: 'bgs-borehole-records',
+    label: 'British Geological Survey Onshore Borehole Records',
+    shortLabel: 'Live Borehole Survey Dots',
+    description:
+      'Live British Geological Survey GeoIndex onshore borehole record markers across the Bucknall and Trent valley corridor.',
+    wmsUrl: 'https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/boreholes/MapServer/WmsServer',
+    layers: 'Borehole.records',
+    version: '1.3.0',
+    attribution:
+      'Contains <a href="https://www.bgs.ac.uk/" target="_blank" rel="noopener noreferrer">British Geological Survey<span class="sr-only"> (opens in new tab)</span></a> materials &copy; UKRI (OGL v3.0)',
+    legendColor: MAP_DOMAIN_ACCENTS.miningEarth,
+    defaultOpacity: 0.85,
+  },
+];
+
+export const ARCGIS_GEOJSON_OVERLAYS: readonly ArcGisGeoJsonOverlay[] = [
+  {
+    id: 'coal-authority-dev-high-risk',
+    label: 'Coal Authority Development High Risk Area (Live Vector)',
+    shortLabel: 'Coal Mining High Risk Zones',
+    description:
+      'Live Coal Authority Development High Risk Area polygons showing recorded shallow coal mining and mine-entry risk zones across the corridor, including directly over 962 Leek Road.',
+    attribution:
+      'Contains <a href="https://www.gov.uk/government/organisations/the-coal-authority" target="_blank" rel="noopener noreferrer">Mining Remediation Authority / Coal Authority<span class="sr-only"> (opens in new tab)</span></a> data &copy; Crown copyright (OGL v3.0)',
+    legendColor: ARCHIVAL_PALETTE.potteriesBrick,
+    sublayers: [
+      {
+        label: 'Development High Risk Area',
+        featureServerUrl:
+          'https://services-eu1.arcgis.com/Qn4lKcPDVHNivEyr/arcgis/rest/services/DevelopmentHighRiskArea/FeatureServer/0',
+        color: ARCHIVAL_PALETTE.potteriesBrick,
+        fillOpacity: 0.24,
+      },
+    ],
+  },
+  {
+    id: 'historic-england-nhle',
+    label: 'Historic England National Heritage List (Live Vector)',
+    shortLabel: 'Listed Buildings & Scheduled Sites (Live)',
+    description:
+      'Live Historic England National Heritage List for England (NHLE) features: Listed Buildings, Scheduled Monuments (including Hulton Abbey), and Registered Parks & Gardens (including Hanley Park).',
+    attribution:
+      '&copy; <a href="https://historicengland.org.uk/listing/the-list/" target="_blank" rel="noopener noreferrer">Historic England<span class="sr-only"> (opens in new tab)</span></a> (NHLE v02, OGL v3.0)',
+    legendColor: MAP_DOMAIN_ACCENTS.heritagePurple,
+    sublayers: [
+      {
+        label: 'Listed Building',
+        featureServerUrl:
+          'https://services-eu1.arcgis.com/ZOdPfBS3aqqDYPUQ/arcgis/rest/services/National_Heritage_List_for_England_NHLE_v02_VIEW/FeatureServer/0',
+        color: MAP_DOMAIN_ACCENTS.heritagePurple,
+        fillOpacity: 0.75,
+      },
+      {
+        label: 'Scheduled Monument',
+        featureServerUrl:
+          'https://services-eu1.arcgis.com/ZOdPfBS3aqqDYPUQ/arcgis/rest/services/National_Heritage_List_for_England_NHLE_v02_VIEW/FeatureServer/6',
+        color: ARCHIVAL_PALETTE.brassGold,
+        fillOpacity: 0.28,
+      },
+      {
+        label: 'Registered Park & Garden',
+        featureServerUrl:
+          'https://services-eu1.arcgis.com/ZOdPfBS3aqqDYPUQ/arcgis/rest/services/National_Heritage_List_for_England_NHLE_v02_VIEW/FeatureServer/7',
+        color: MAP_DOMAIN_ACCENTS.forestGreen,
+        fillOpacity: 0.22,
+      },
+    ],
   },
 ];
 
@@ -3269,6 +3443,60 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'commons_w86_geograph_6426552',
     ],
   },
+  {
+    id: 'falcon-works-hanley',
+    title: 'Falcon Works (J. H. Weatherby & Sons), Hanley',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1891–2026',
+    summary:
+      'Grade II listed pottery manufactory on Town Road / High Street, Hanley, operated by J. H. Weatherby & Sons from 1891 and photographed by Bert Bentley in October 1963.',
+    sourceIds: ['nls_os_25inch_staffs', 'vch_staffs_vol8'],
+  },
+  {
+    id: 'bethesda-methodist-chapel-hanley',
+    title: 'Bethesda Methodist Chapel, Albion Street, Hanley',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1819–2026',
+    summary:
+      'Grade II* listed Methodist New Connexion chapel ("Cathedral of the Potteries") on Albion Street, Hanley, erected in 1819 and painted in 1943.',
+    sourceIds: [
+      'nls_os_25inch_staffs',
+      'vch_staffs_vol8_hanley_churches',
+      'commons_w88_geograph_5614250',
+    ],
+  },
+  {
+    id: 'moorcroft-pottery-cobridge',
+    title: 'Moorcroft Pottery & Former Cobridge Station',
+    category: 'Railway & Transport',
+    isCoreLandmark: false,
+    era: '1913–2026',
+    summary:
+      'Art-pottery factory built in 1913 by William Moorcroft beside the Potteries Loop Line at Cobridge Station on Sandbach Road.',
+    sourceIds: ['nls_os_25inch_staffs', 'vch_staffs_vol8'],
+  },
+  {
+    id: 'dividy-road-bucknall',
+    title: 'Dividy Road (A5272), Bucknall & Bentilee',
+    category: 'Railway & Transport',
+    isCoreLandmark: false,
+    era: '1950s–2026',
+    summary:
+      'Arterial corridor (renamed from Longton Road) linking Bucknall village south-eastwards past Bentilee and Fenton Park towards Longton.',
+    sourceIds: ['nls_os_natgrid_10k', 'commons_w88_geograph_4068653'],
+  },
+  {
+    id: 'beverley-drive-bentilee',
+    title: 'Beverley Drive, Bentilee Estate',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1951–2026',
+    summary:
+      'Central boulevard of Stoke-on-Trent’s post-war Bentilee municipal housing estate built east of Bucknall in the early 1950s.',
+    sourceIds: ['nls_os_natgrid_10k', 'commons_w88_geograph_3562856'],
+  },
 ];
 
 export const MAP_LANDMARKS: readonly MapLandmark[] = RAW_MAP_LANDMARKS.map((landmark) => {
@@ -4967,6 +5195,8 @@ const NLS_LAYER_CODE: Record<MapComparisonLayerId, string> = {
   'ash-hall-os-1899': '168',
   'ash-hall-os-1937': '170',
   'hanley-park-plans-1897': '168',
+  'bl-osd-346-stoke-1836': '1',
+  'ivy-house-bucknall-1848': '6',
   osm: 'OSM',
   'esri-aerial': 'ESRIWorld',
 };

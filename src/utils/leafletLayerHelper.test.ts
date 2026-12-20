@@ -1,0 +1,182 @@
+import path from 'node:path';
+import L from 'leaflet';
+import sharp from 'sharp';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { GEOLOGY_WMS_OVERLAYS, LOCAL_MAP_PLATES } from '../data/mapData';
+import {
+  type MountedGeoJsonOverlayEntry,
+  syncGeoJsonOverlays,
+  syncWmsOverlays,
+} from './leafletLayerHelper';
+
+function createMockMap() {
+  const layers = new Set<unknown>();
+  return {
+    getPane: vi.fn(() => ({ style: { zIndex: '' } })),
+    createPane: vi.fn(() => ({ style: { zIndex: '' } })),
+    hasLayer: vi.fn((layer: unknown) => layers.has(layer)),
+    removeLayer: vi.fn((layer: unknown) => {
+      layers.delete(layer);
+    }),
+    getBounds: vi.fn(() => ({
+      getWest: () => -2.165,
+      getSouth: () => 53.021,
+      getEast: () => -2.136,
+      getNorth: () => 53.035,
+    })),
+    _layers: layers,
+  } as unknown as L.Map & { _layers: Set<unknown> };
+}
+
+describe('leafletLayerHelper', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('forwards version: 1.3.0 to L.tileLayer.wms for all WMS 1.3.0 overlays', () => {
+    const map = createMockMap();
+    const wmsSpy = vi.spyOn(L.tileLayer, 'wms').mockImplementation(() => {
+      const layer = {
+        on: vi.fn(),
+        off: vi.fn(),
+        addTo: vi.fn(function (this: unknown, m: L.Map & { _layers?: Set<unknown> }) {
+          m._layers?.add(this);
+          return this;
+        }),
+      };
+      return layer as unknown as L.TileLayer.WMS;
+    });
+
+    const mountedRef = { current: new Map<string, L.TileLayer.WMS>() };
+    const v130Ids = GEOLOGY_WMS_OVERLAYS.filter((o) => o.version === '1.3.0').map((o) => o.id);
+    expect(v130Ids).toEqual(
+      expect.arrayContaining([
+        'ea-lidar-dtm-1m-hillshade',
+        'ea-lidar-dsm-1m-hillshade',
+        'ea-flood-zones-2-3',
+        'ea-surface-water-1in100',
+        'bgs-borehole-records',
+      ])
+    );
+
+    syncWmsOverlays(map, v130Ids, mountedRef);
+    expect(wmsSpy).toHaveBeenCalledTimes(v130Ids.length);
+    for (const call of wmsSpy.mock.calls) {
+      expect(call[1]?.version).toBe('1.3.0');
+    }
+
+    // Switching to empty list removes all mounted WMS layers
+    syncWmsOverlays(map, [], mountedRef);
+    expect(mountedRef.current.size).toBe(0);
+    expect(map.removeLayer).toHaveBeenCalledTimes(v130Ids.length);
+  });
+
+  it('fetches, caches, renders, and cleans up ArcGIS FeatureServer GeoJSON overlays', async () => {
+    const map = createMockMap();
+    const groupAddToSpy = vi.fn(function (this: unknown, m: L.Map & { _layers?: Set<unknown> }) {
+      m._layers?.add(this);
+      return this;
+    });
+    const geoJsonAddToSpy = vi.fn();
+    vi.spyOn(L, 'layerGroup').mockImplementation(
+      () => ({ addTo: groupAddToSpy }) as unknown as L.LayerGroup
+    );
+    const geoJsonSpy = vi.spyOn(L, 'geoJSON').mockImplementation((_data, opts) => {
+      const fakeFeatureLayer = {
+        bindTooltip: vi.fn(),
+        bindPopup: vi.fn(),
+      } as unknown as L.Layer;
+      opts?.onEachFeature?.(
+        {
+          type: 'Feature',
+          properties: { Name: 'Hulton Abbey', Grade: 'SM', ListEntry: '1014690' },
+          geometry: { type: 'Point', coordinates: [-2.14, 53.03] },
+        },
+        fakeFeatureLayer
+      );
+      return { addTo: geoJsonAddToSpy } as unknown as L.GeoJSON;
+    });
+
+    const mockFetch = vi.fn(
+      async () =>
+        ({
+          ok: true,
+          json: async () => ({ type: 'FeatureCollection', features: [] }),
+        }) as unknown as Response
+    );
+
+    const cache = new Map<string, GeoJSON.GeoJsonObject>();
+    const mountedRef = { current: new Map<string, MountedGeoJsonOverlayEntry>() };
+    const onLoad = vi.fn();
+    const onRemoved = vi.fn();
+
+    syncGeoJsonOverlays(map, ['coal-authority-dev-high-risk'], mountedRef, {
+      cache,
+      fetchImpl: mockFetch,
+      onLayerLoad: onLoad,
+      onRemoved,
+    });
+
+    await vi.waitFor(() => {
+      expect(onLoad).toHaveBeenCalledWith('coal-authority-dev-high-risk');
+    });
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(geoJsonSpy).toHaveBeenCalledTimes(1);
+    expect(geoJsonAddToSpy).toHaveBeenCalledTimes(1);
+
+    // Toggle off (e.g. offline or local plate mode) removes layer cleanly
+    syncGeoJsonOverlays(map, [], mountedRef, {
+      cache,
+      fetchImpl: mockFetch,
+      onLayerLoad: onLoad,
+      onRemoved,
+    });
+    expect(mountedRef.current.size).toBe(0);
+    expect(onRemoved).toHaveBeenCalledWith('coal-authority-dev-high-risk');
+
+    // Re-enabling hits memory cache without re-fetching
+    syncGeoJsonOverlays(map, ['coal-authority-dev-high-risk'], mountedRef, {
+      cache,
+      fetchImpl: mockFetch,
+      onLayerLoad: onLoad,
+      onRemoved,
+    });
+    await vi.waitFor(() => {
+      expect(onLoad).toHaveBeenCalledTimes(2);
+    });
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps all calibrated LOCAL_MAP_PLATES within 1.05x Mercator aspect-ratio tolerance', async () => {
+    const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+    const mercRatio = ([[s, w], [n, e]]: readonly [
+      readonly [number, number],
+      readonly [number, number],
+    ]) => ((e - w) * Math.PI) / 180 / (mercY(n) - mercY(s));
+
+    for (const plate of Object.values(LOCAL_MAP_PLATES)) {
+      const entries =
+        plate.sheets && plate.sheets.length > 0
+          ? plate.sheets.map((s) => ({
+              label: `${plate.layerId}:${s.imageFile}`,
+              file: s.imageFile,
+              bounds: s.bounds,
+            }))
+          : [{ label: plate.layerId, file: plate.imageFile, bounds: plate.bounds }];
+
+      for (const entry of entries) {
+        const meta = await sharp(
+          path.resolve(process.cwd(), 'public', 'images', entry.file)
+        ).metadata();
+        expect(meta.width && meta.height).toBeTruthy();
+        const imgAspect = (meta.width ?? 1) / (meta.height ?? 1);
+        const mapAspect = mercRatio(entry.bounds);
+        const distortion = Math.max(mapAspect / imgAspect, imgAspect / mapAspect);
+        expect(
+          distortion,
+          `${entry.label} distortion ${distortion.toFixed(3)}x exceeds 1.05x`
+        ).toBeLessThanOrEqual(1.05);
+      }
+    }
+  });
+});

@@ -10,7 +10,11 @@ import {
   useState,
 } from 'react';
 import type { GalleryItem } from '../data/types';
-import type { ArchiveSearchGroup, ArchiveSearchHit } from '../utils/archiveSearch';
+import type {
+  ArchiveSearchGroup,
+  ArchiveSearchHit,
+  ArchiveSearchOptions,
+} from '../utils/archiveSearch';
 import type { TabId } from '../utils/hashState';
 import { createRetryableLazy } from '../utils/retryableLazy';
 import type { FlatSearchOption } from './ArchiveSearchPopover';
@@ -18,7 +22,7 @@ import { TabErrorBoundary } from './TabErrorBoundary';
 
 const archiveSearchPopoverLazy = createRetryableLazy(() => import('./ArchiveSearchPopover'));
 
-type SearchArchiveFn = (rawQuery: string) => ArchiveSearchGroup[];
+type SearchArchiveFn = (rawQuery: string, options?: ArchiveSearchOptions) => ArchiveSearchGroup[];
 
 interface ArchiveSearchProps {
   onSelectHit: (hit: ArchiveSearchHit) => void;
@@ -41,6 +45,7 @@ export function ArchiveSearch({
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const [selectedSection, setSelectedSection] = useState<string>('all');
+  const [includeResearchNotes, setIncludeResearchNotes] = useState(false);
   const [expandedProviders, setExpandedProviders] = useState<ReadonlySet<string>>(() => new Set());
   const [searchFn, setSearchFn] = useState<SearchArchiveFn | null>(null);
   const [isLoadingSearch, setIsLoadingSearch] = useState(false);
@@ -160,8 +165,8 @@ export function ArchiveSearch({
 
   const deferredQuery = useDeferredValue(query);
   const groups = useMemo(
-    () => (searchFn ? searchFn(deferredQuery) : []),
-    [searchFn, deferredQuery]
+    () => (searchFn ? searchFn(deferredQuery, { includeResearchNotes }) : []),
+    [searchFn, deferredQuery, includeResearchNotes]
   );
   const totalHits = useMemo(
     () => groups.reduce((sum, group) => sum + group.hits.length, 0),
@@ -541,6 +546,11 @@ export function ArchiveSearch({
                 allGroups={groups}
                 selectedSection={effectiveSection}
                 onSelectSection={handleSelectSection}
+                includeResearchNotes={includeResearchNotes}
+                onToggleResearchNotes={() => {
+                  setIncludeResearchNotes((prev) => !prev);
+                  setSelectedSection('all');
+                }}
                 onSelectSuggestion={handleSelectSuggestion}
                 expandedProviders={expandedProviders}
                 totalHits={totalHits}

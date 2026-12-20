@@ -594,6 +594,7 @@ describe('Wave 8 UI components', () => {
     await user.click(screen.getByRole('button', { name: 'Zoom in' }));
     expect(screen.getByText('150%')).toBeTruthy();
 
+    await user.click(screen.getByRole('button', { name: /Cite photo/i }));
     await user.click(screen.getByRole('button', { name: 'Chicago' }));
     expect(screen.getByRole('button', { name: /Copy citation/i })).toBeTruthy();
   });

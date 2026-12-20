@@ -2,7 +2,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BASE_LAYERS, GEOLOGY_WMS_OVERLAYS, HISTORIC_OVERLAYS } from './mapData';
+import {
+  ARCGIS_GEOJSON_OVERLAYS,
+  BASE_LAYERS,
+  GEOLOGY_WMS_OVERLAYS,
+  HISTORIC_OVERLAYS,
+} from './mapData';
 
 function extractGlobalHeadersBlock(content: string): Map<string, string> {
   const lines = content.split(/\r?\n/);
@@ -67,7 +72,14 @@ function assertValidHeadersFile(filePath: string): void {
   expect(directives.get('script-src')).toEqual(["'self'"]);
   expect(directives.get('style-src')).toEqual(["'self'", "'unsafe-inline'"]);
   expect(directives.get('font-src')).toEqual(["'self'"]);
-  expect(directives.get('connect-src')).toEqual(["'self'"]);
+  const expectedConnectOrigins = [
+    ...new Set(
+      ARCGIS_GEOJSON_OVERLAYS.flatMap((overlay) =>
+        overlay.sublayers.map((sub) => new URL(sub.featureServerUrl).origin)
+      )
+    ),
+  ].sort();
+  expect(directives.get('connect-src')).toEqual(["'self'", ...expectedConnectOrigins]);
   expect(directives.get('object-src')).toEqual(["'none'"]);
   expect(directives.get('base-uri')).toEqual(["'self'"]);
   expect(directives.get('form-action')).toEqual(["'self'"]);

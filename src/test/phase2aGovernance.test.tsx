@@ -50,16 +50,24 @@ describe('Phase 2A — OSGB36 grid conversion, quarantined leads UI, Firecrawl c
     expect(titles).toContain('Matthews');
     expect(titles).toContain('Proctor');
 
-    const proctorGroups = searchArchive('Proctor');
-    expect(proctorGroups.some((g) => g.section === 'Our House · Residents')).toBe(false);
-    const leadGroup = proctorGroups.find((g) => g.section === 'Our House · Leads to Check');
+    // Default search hides unverified research notes; opting in surfaces them under checklist
+    expect(searchArchive('Proctor').some((g) => g.section === '962 & Archive · Residents')).toBe(
+      false
+    );
+    const proctorGroups = searchArchive('Proctor', { includeResearchNotes: true });
+    expect(proctorGroups.some((g) => g.section === '962 & Archive · Residents')).toBe(false);
+    const leadGroup = proctorGroups.find(
+      (g) => g.section === '962 & Archive · Research Leads to Check'
+    );
     expect(leadGroup).toBeDefined();
     expect(leadGroup?.tab).toBe('checklist');
     expect(leadGroup?.hits.length).toBeGreaterThan(0);
 
-    const matthewsGroups = searchArchive('Matthews');
-    expect(matthewsGroups.some((g) => g.section === 'Our House · Residents')).toBe(false);
-    expect(matthewsGroups.some((g) => g.section === 'Our House · Leads to Check')).toBe(true);
+    const matthewsGroups = searchArchive('Matthews', { includeResearchNotes: true });
+    expect(matthewsGroups.some((g) => g.section === '962 & Archive · Residents')).toBe(false);
+    expect(
+      matthewsGroups.some((g) => g.section === '962 & Archive · Research Leads to Check')
+    ).toBe(true);
   });
 
   it('renders quarantined Unverified Leads & Follow-Up Queue inside ChecklistTab with type filters and badges', async () => {
@@ -111,12 +119,14 @@ describe('Phase 2A — OSGB36 grid conversion, quarantined leads UI, Firecrawl c
       Math.min(24, foxleyCount)
     );
 
-    // Archive search surfaces Secondary Leads under checklist tab only
-    const secondarySearch = searchArchive('Velodromes');
-    const secondaryGroup = secondarySearch.find((g) => g.section === 'Our House · Secondary Leads');
+    // Archive search surfaces Secondary Leads under checklist tab only when research notes are enabled
+    const secondarySearch = searchArchive('Velodromes', { includeResearchNotes: true });
+    const secondaryGroup = secondarySearch.find(
+      (g) => g.section === '962 & Archive · Unverified Community Leads'
+    );
     expect(secondaryGroup).toBeDefined();
     expect(secondaryGroup?.tab).toBe('checklist');
-    expect(secondarySearch.some((g) => g.section === 'Our House · Residents')).toBe(false);
+    expect(secondarySearch.some((g) => g.section === '962 & Archive · Residents')).toBe(false);
     expect(secondarySearch.some((g) => g.section === 'Timeline')).toBe(false);
 
     // Physical isolation from verified datasets and HF export

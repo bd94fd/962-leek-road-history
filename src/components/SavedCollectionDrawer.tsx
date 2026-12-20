@@ -5,14 +5,17 @@ import {
   Bookmark,
   BookOpen,
   Check,
+  ChevronDown,
   Copy,
   Files,
   Image as ImageIcon,
   LinkHorizontal,
   MapPin,
+  Pencil,
   Plus,
   Printer,
   RotateCcw,
+  SlidersHorizontal,
   SquareAxisVertical,
   Tag,
   Trash2,
@@ -26,6 +29,7 @@ import type { LandmarkIndexEntry } from '../data/landmarkIndex';
 import type { LocalStorySummary } from '../data/localStoriesIndex';
 import type { SourceRecord } from '../data/sources';
 import type { ComparisonPair, GalleryItem } from '../data/types';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import {
   CITATION_STYLES,
@@ -115,7 +119,7 @@ async function loadLandmarkById(): Promise<ReadonlyMap<string, LandmarkIndexEntr
   return LANDMARK_INDEX_BY_ID;
 }
 
-const PACK_EXPORT_FORMATS: readonly ExportFormat[] = ['bib', 'ris', 'csl', 'md', 'csv', 'json'];
+const PACK_EXPORT_FORMATS: readonly ExportFormat[] = ['md', 'csv', 'json', 'bib', 'ris', 'csl'];
 
 export interface SavedCollectionDrawerProps {
   open: boolean;
@@ -167,6 +171,15 @@ export default function SavedCollectionDrawer({
 
   const [citationStyle, setCitationStyle] = useCitationStyle();
   const [activeTagFilter, setActiveTagFilter] = useState<string | null>(null);
+  const [packToolsOpen, setPackToolsOpen] = useState(false);
+  const [editingPackDetails, setEditingPackDetails] = useState(false);
+
+  useEffect(() => {
+    if (!open) {
+      setPackToolsOpen(false);
+      setEditingPackDetails(false);
+    }
+  }, [open]);
   const [draftTitle, setDraftTitle] = useState(localCollection.title ?? '');
   const [draftDescription, setDraftDescription] = useState(localCollection.description ?? '');
   const [copiedLinkNotice, setCopiedLinkNotice] = useState<string | null>(null);
@@ -579,6 +592,8 @@ export default function SavedCollectionDrawer({
   const isInvalidSharedCol = Boolean(
     sharedColParam && !isLoadingRequiredData && !hasDatasetErrors && !decodedShared
   );
+
+  useBodyScrollLock(open && !isInvalidSharedCol);
 
   useEffect(() => {
     if (open && isInvalidSharedCol) {
@@ -1057,120 +1072,88 @@ export default function SavedCollectionDrawer({
         data-testid="saved-collection-drawer"
         className="drawer-reveal relative z-10 w-full max-w-md h-full bg-white border-l border-control-border shadow-modal flex flex-col"
       >
-        <div className="shrink-0 flex items-center justify-between gap-2 px-4 py-3.5 border-b border-border-hairline bg-paper-bg">
-          <div className="flex items-center gap-2 min-w-0">
-            <Bookmark className="w-4 h-4 text-potteries-brick shrink-0" aria-hidden="true" />
-            <h2
-              id="saved-collection-heading"
-              className="text-base font-semibold text-ink-primary truncate"
-            >
-              {isPreviewMode ? 'Shared Collection Preview' : 'Saved Collection'} ({activeTotalCount}
-              )
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close saved collection"
-            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary transition-colors cursor-pointer"
-          >
-            <X className="w-4 h-4" aria-hidden="true" />
-          </button>
-        </div>
-
-        {/* Multi-pack switcher & pack management controls */}
-        {!isPreviewMode && (
-          <div
-            data-testid="collection-pack-switcher"
-            className="shrink-0 px-4 py-2 border-b border-border-hairline bg-paper-bg/60 flex flex-wrap items-center gap-1.5"
-          >
-            <label htmlFor="collection-pack-select" className="sr-only">
-              Active research pack
-            </label>
-            <select
-              id="collection-pack-select"
-              data-testid="collection-pack-select"
-              value={activePackId}
-              onChange={(event) => {
-                switchPack(event.target.value);
-                setPendingAction(null);
-                setActiveTagFilter(null);
-              }}
-              className="flex-1 min-w-[140px] min-h-[36px] px-2.5 py-1 rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-primary focus:outline-hidden focus:border-blue-brick"
-            >
-              {packs.map((pack, index) => {
-                const count =
-                  pack.collection.plates.length +
-                  pack.collection.comparisons.length +
-                  pack.collection.sources.length +
-                  (pack.collection.stories?.length ?? 0) +
-                  (pack.collection.landmarks?.length ?? 0);
-                const label =
-                  pack.collection.title?.trim() ||
-                  (index === 0 ? 'Default Pack' : `Research Pack ${index + 1}`);
-                return (
-                  <option key={pack.id} value={pack.id}>
-                    {label} ({count})
-                  </option>
-                );
-              })}
-            </select>
-            <button
-              type="button"
-              onClick={handleCreatePack}
-              disabled={packs.length >= MAX_SAVED_PACKS}
-              aria-label="Create new research pack"
-              title={
-                packs.length >= MAX_SAVED_PACKS
-                  ? `Maximum ${MAX_SAVED_PACKS} packs reached`
-                  : 'Create new research pack'
-              }
-              className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors"
-            >
-              <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>New</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleDuplicatePack}
-              disabled={packs.length >= MAX_SAVED_PACKS}
-              aria-label="Duplicate active research pack"
-              title="Duplicate active research pack"
-              className="inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-lg border border-control-border bg-white text-ink-secondary hover:text-ink-primary hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors"
-            >
-              <Files className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
-            {packs.length > 1 &&
-              (pendingAction === 'delete-pack' ? (
-                <div className="inline-flex items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={handleConfirmDeletePack}
-                    className="px-2 py-1 min-h-[36px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer"
-                  >
-                    Delete pack
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPendingAction(null)}
-                    className="px-2 py-1 min-h-[36px] rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-secondary hover:bg-surface-muted cursor-pointer"
-                  >
-                    Cancel
-                  </button>
-                </div>
-              ) : (
+        <div className="shrink-0 px-4 py-3 border-b border-border-hairline bg-paper-bg space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <Bookmark className="w-4 h-4 text-potteries-brick shrink-0" aria-hidden="true" />
+              <h2
+                id="saved-collection-heading"
+                className="text-base font-semibold text-ink-primary truncate"
+              >
+                {isPreviewMode ? 'Shared Collection Preview' : 'Saved Collection'} (
+                {activeTotalCount})
+              </h2>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              {(!isPreviewMode || activeTotalCount > 0) && (
                 <button
                   type="button"
-                  onClick={() => setPendingAction('delete-pack')}
-                  aria-label="Delete active research pack"
-                  title="Delete active research pack"
-                  className="inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-lg border border-control-border bg-white text-potteries-brick hover:bg-surface-muted cursor-pointer transition-colors"
+                  aria-expanded={packToolsOpen}
+                  aria-controls="saved-collection-pack-tools"
+                  data-testid="collection-pack-tools-toggle"
+                  onClick={() => setPackToolsOpen((prev) => !prev)}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
+                    packToolsOpen
+                      ? 'bg-blue-brick text-white border-blue-brick'
+                      : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                  }`}
                 >
-                  <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Pack tools</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 shrink-0 transition-transform ${packToolsOpen ? 'rotate-180' : ''}`}
+                    aria-hidden="true"
+                  />
                 </button>
-              ))}
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close saved collection"
+                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
-        )}
+
+          {/* Compact pack selector pinned in header */}
+          {!isPreviewMode && (
+            <div data-testid="collection-pack-switcher" className="flex items-center gap-1.5">
+              <label htmlFor="collection-pack-select" className="sr-only">
+                Active research pack
+              </label>
+              <select
+                id="collection-pack-select"
+                data-testid="collection-pack-select"
+                value={activePackId}
+                onChange={(event) => {
+                  switchPack(event.target.value);
+                  setPendingAction(null);
+                  setActiveTagFilter(null);
+                }}
+                className="flex-1 min-w-0 min-h-[36px] px-2.5 py-1 rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-primary focus:outline-hidden focus:border-blue-brick"
+              >
+                {packs.map((pack, index) => {
+                  const count =
+                    pack.collection.plates.length +
+                    pack.collection.comparisons.length +
+                    pack.collection.sources.length +
+                    (pack.collection.stories?.length ?? 0) +
+                    (pack.collection.landmarks?.length ?? 0);
+                  const label =
+                    pack.collection.title?.trim() ||
+                    (index === 0 ? 'Default Pack' : `Research Pack ${index + 1}`);
+                  return (
+                    <option key={pack.id} value={pack.id}>
+                      {label} ({count})
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+          )}
+        </div>
 
         {/* 10-second Undo banner after Clear, Replace, or Delete Pack */}
         {undoState && (
@@ -1319,179 +1302,265 @@ export default function SavedCollectionDrawer({
           </div>
         )}
 
-        {/* Toolbar: Export, Import, Copy link, Plot on Map, Print Brief, Copy all citations */}
-        {activeTotalCount > 0 && (
-          <div className="shrink-0 px-4 py-2.5 border-b border-border-hairline bg-white space-y-2">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <ExportMenu
-                label="Export pack"
-                itemCount={hasIncompleteRequiredData ? 0 : activeTotalCount}
-                filenamePrefix="962-leek-road-collection"
-                formats={PACK_EXPORT_FORMATS}
-                buildContent={handleBuildExport}
-                align="left"
-              />
-              {!isPreviewMode && (
+        {/* Collapsible Pack tools drawer: Pack management, Export, Import, Share, Plot, Print, Citations */}
+        {packToolsOpen && (!isPreviewMode || activeTotalCount > 0) && (
+          <div
+            id="saved-collection-pack-tools"
+            data-testid="collection-pack-tools-panel"
+            className="shrink-0 px-4 py-2.5 border-b border-border-hairline bg-white space-y-2.5 max-h-[55vh] overflow-y-auto"
+          >
+            {!isPreviewMode && (
+              <div className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-border-hairline">
+                <span className="text-xs font-semibold text-ink-secondary mr-1">Manage packs:</span>
                 <button
                   type="button"
-                  onClick={() => importInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-paper-bg text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer transition-colors"
-                >
-                  <Upload className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Import pack</span>
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => void handleCopyShareLink()}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
-                  copyLinkFailed
-                    ? 'border-potteries-brick bg-[#FDF3E7] text-potteries-brick'
-                    : 'border-control-border bg-paper-bg text-ink-primary hover:bg-surface-muted'
-                }`}
-              >
-                {copiedLinkNotice ? (
-                  <Check className="w-3.5 h-3.5 text-[#2B593F] shrink-0" aria-hidden="true" />
-                ) : (
-                  <LinkHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                )}
-                <span>
-                  {copyLinkFailed
-                    ? 'Copy failed'
-                    : copiedLinkNotice
-                      ? 'Link copied'
-                      : 'Copy collection link'}
-                </span>
-              </button>
-              {onPlotPackOnMap && (
-                <button
-                  type="button"
-                  disabled={plottedLandmarkIds.length === 0}
+                  onClick={handleCreatePack}
+                  disabled={packs.length >= MAX_SAVED_PACKS}
+                  aria-label="Create new research pack"
                   title={
-                    plottedLandmarkIds.length > 0
-                      ? `Plot ${plottedLandmarkIds.length} mapped corridor ${plottedLandmarkIds.length === 1 ? 'stop' : 'stops'} on the Historic Map`
-                      : 'No saved plates or comparisons in this pack have mapped corridor locations yet'
+                    packs.length >= MAX_SAVED_PACKS
+                      ? `Maximum ${MAX_SAVED_PACKS} packs reached`
+                      : 'Create new research pack'
                   }
-                  onClick={() => {
-                    if (plottedLandmarkIds.length === 0) return;
-                    onPlotPackOnMap(
-                      plottedLandmarkIds,
-                      activeCollection.title?.trim() || 'Saved Collection'
-                    );
-                    onClose();
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-white text-blue-brick hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[36px] rounded-lg border border-control-border bg-paper-bg text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors"
                 >
-                  <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Plot pack on Map</span>
+                  <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>New</span>
                 </button>
-              )}
-              {onPrintResearchBrief && (
                 <button
                   type="button"
-                  disabled={hasIncompleteRequiredData}
-                  onClick={() => {
-                    if (hasIncompleteRequiredData) return;
-                    onPrintResearchBrief(activeCollection, citationStyle);
-                    onClose();
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-white text-ink-primary hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer transition-colors"
+                  onClick={handleDuplicatePack}
+                  disabled={packs.length >= MAX_SAVED_PACKS}
+                  aria-label="Duplicate active research pack"
+                  title="Duplicate active research pack"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[36px] rounded-lg border border-control-border bg-paper-bg text-xs font-semibold text-ink-secondary hover:text-ink-primary hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors"
                 >
-                  <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Print Research Brief</span>
+                  <Files className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Duplicate</span>
                 </button>
-              )}
-              {!isPreviewMode &&
-                (pendingAction === 'clear' ? (
-                  <div className="ml-auto inline-flex items-center gap-1.5">
+                {packs.length > 1 &&
+                  (pendingAction === 'delete-pack' ? (
+                    <div className="inline-flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={handleConfirmDeletePack}
+                        className="px-2.5 py-1 min-h-[44px] sm:min-h-[36px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer"
+                      >
+                        Delete pack
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPendingAction(null)}
+                        className="px-2.5 py-1 min-h-[44px] sm:min-h-[36px] rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-secondary hover:bg-surface-muted cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  ) : (
                     <button
                       type="button"
-                      onClick={handleConfirmClearAll}
-                      className="inline-flex items-center px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
+                      onClick={() => setPendingAction('delete-pack')}
+                      aria-label="Delete active research pack"
+                      title="Delete active research pack"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[36px] rounded-lg border border-control-border bg-white text-xs font-semibold text-potteries-brick hover:bg-surface-muted cursor-pointer transition-colors"
                     >
-                      Confirm
+                      <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Delete</span>
                     </button>
+                  ))}
+              </div>
+            )}
+
+            {activeTotalCount > 0 ? (
+              <>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <ExportMenu
+                    label="Export pack"
+                    itemCount={hasIncompleteRequiredData ? 0 : activeTotalCount}
+                    filenamePrefix="962-leek-road-collection"
+                    formats={PACK_EXPORT_FORMATS}
+                    buildContent={handleBuildExport}
+                    align="left"
+                  />
+                  {!isPreviewMode && (
                     <button
                       type="button"
-                      onClick={() => setPendingAction(null)}
-                      className="inline-flex items-center px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-white text-xs font-semibold text-ink-secondary hover:bg-surface-muted cursor-pointer transition-colors"
+                      onClick={() => importInputRef.current?.click()}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-paper-bg text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer transition-colors"
                     >
-                      Cancel
+                      <Upload className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Import pack</span>
                     </button>
-                  </div>
-                ) : (
+                  )}
                   <button
                     type="button"
-                    onClick={() => setPendingAction('clear')}
-                    className="ml-auto inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-white text-xs font-semibold text-potteries-brick hover:bg-surface-muted cursor-pointer transition-colors"
+                    onClick={() => void handleCopyShareLink()}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                      copyLinkFailed
+                        ? 'border-potteries-brick bg-[#FDF3E7] text-potteries-brick'
+                        : 'border-control-border bg-paper-bg text-ink-primary hover:bg-surface-muted'
+                    }`}
                   >
-                    <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Clear</span>
+                    {copiedLinkNotice ? (
+                      <Check className="w-3.5 h-3.5 text-[#2B593F] shrink-0" aria-hidden="true" />
+                    ) : (
+                      <LinkHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    )}
+                    <span>
+                      {copyLinkFailed
+                        ? 'Copy failed'
+                        : copiedLinkNotice
+                          ? 'Link copied'
+                          : 'Copy collection link'}
+                    </span>
                   </button>
-                ))}
-            </div>
-
-            {copiedLinkNotice && (
-              <p className="text-xs font-mono-ref text-[#2B593F]">{copiedLinkNotice}</p>
-            )}
-            {copyLinkFailed && (
-              <p role="alert" className="text-xs font-medium text-potteries-brick">
-                Clipboard access was unavailable. Try copying the URL from your browser address bar.
-              </p>
-            )}
-
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-border-hairline">
-              {/* biome-ignore lint/a11y/useSemanticElements: segmented citation style toggle uses ARIA group */}
-              <div
-                role="group"
-                aria-label="Collection citation style"
-                className="inline-flex flex-wrap items-center gap-0.5 rounded-lg bg-surface-muted p-0.5 border border-control-border"
-              >
-                {CITATION_STYLES.map((style) => {
-                  const active = citationStyle === style.id;
-                  return (
+                  {onPlotPackOnMap && (
                     <button
-                      key={style.id}
                       type="button"
-                      aria-pressed={active}
-                      onClick={() => setCitationStyle(style.id)}
-                      className={`px-2 py-1 min-h-[32px] rounded-md text-xs font-mono-ref font-semibold cursor-pointer transition-colors ${
-                        active ? 'bg-blue-brick text-white' : 'text-ink-primary hover:bg-white/70'
-                      }`}
+                      disabled={plottedLandmarkIds.length === 0}
+                      title={
+                        plottedLandmarkIds.length > 0
+                          ? `Plot ${plottedLandmarkIds.length} mapped corridor ${plottedLandmarkIds.length === 1 ? 'stop' : 'stops'} on the Historic Map`
+                          : 'No saved photos or comparisons in this pack have mapped corridor locations yet'
+                      }
+                      onClick={() => {
+                        if (plottedLandmarkIds.length === 0) return;
+                        onPlotPackOnMap(
+                          plottedLandmarkIds,
+                          activeCollection.title?.trim() || 'Saved Collection'
+                        );
+                        onClose();
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-white text-blue-brick hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer transition-colors"
                     >
-                      {style.label}
+                      <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Plot pack on Map</span>
                     </button>
-                  );
-                })}
-              </div>
-              <button
-                type="button"
-                disabled={hasIncompleteRequiredData}
-                onClick={() => {
-                  if (hasIncompleteRequiredData) return;
-                  void handleCopyAllCitations();
-                }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg border text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed transition-colors ${
-                  copyCitationsFailed
-                    ? 'bg-[#FDF3E7] text-potteries-brick border-potteries-brick'
-                    : copiedCitations
-                      ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                      : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
-                }`}
-              >
-                {copiedCitations ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Copied all</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{copyCitationsFailed ? 'Copy failed' : 'Copy all citations'}</span>
-                  </>
+                  )}
+                  {onPrintResearchBrief && (
+                    <button
+                      type="button"
+                      disabled={hasIncompleteRequiredData}
+                      onClick={() => {
+                        if (hasIncompleteRequiredData) return;
+                        onPrintResearchBrief(activeCollection, citationStyle);
+                        onClose();
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-white text-ink-primary hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer transition-colors"
+                    >
+                      <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Print Research Brief</span>
+                    </button>
+                  )}
+                  {!isPreviewMode &&
+                    (pendingAction === 'clear' ? (
+                      <div className="ml-auto inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={handleConfirmClearAll}
+                          className="inline-flex items-center px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
+                        >
+                          Confirm
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPendingAction(null)}
+                          className="inline-flex items-center px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-white text-xs font-semibold text-ink-secondary hover:bg-surface-muted cursor-pointer transition-colors"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setPendingAction('clear')}
+                        className="ml-auto inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-white text-xs font-semibold text-potteries-brick hover:bg-surface-muted cursor-pointer transition-colors"
+                      >
+                        <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>Clear</span>
+                      </button>
+                    ))}
+                </div>
+
+                {copiedLinkNotice && (
+                  <p className="text-xs font-mono-ref text-[#2B593F]">{copiedLinkNotice}</p>
                 )}
-              </button>
-            </div>
+                {copyLinkFailed && (
+                  <p role="alert" className="text-xs font-medium text-potteries-brick">
+                    Clipboard access was unavailable. Try copying the URL from your browser address
+                    bar.
+                  </p>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border-hairline">
+                  {/* biome-ignore lint/a11y/useSemanticElements: segmented citation style toggle uses ARIA group */}
+                  <div
+                    role="group"
+                    aria-label="Collection citation style"
+                    className="inline-flex flex-wrap items-center gap-0.5 rounded-lg bg-surface-muted p-0.5 border border-control-border"
+                  >
+                    {CITATION_STYLES.map((style) => {
+                      const active = citationStyle === style.id;
+                      return (
+                        <button
+                          key={style.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setCitationStyle(style.id)}
+                          className={`px-2 py-1 min-h-[32px] rounded-md text-xs font-mono-ref font-semibold cursor-pointer transition-colors ${
+                            active
+                              ? 'bg-blue-brick text-white'
+                              : 'text-ink-primary hover:bg-white/70'
+                          }`}
+                        >
+                          {style.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <button
+                    type="button"
+                    disabled={hasIncompleteRequiredData}
+                    onClick={() => {
+                      if (hasIncompleteRequiredData) return;
+                      void handleCopyAllCitations();
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg border text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed transition-colors ${
+                      copyCitationsFailed
+                        ? 'bg-[#FDF3E7] text-potteries-brick border-potteries-brick'
+                        : copiedCitations
+                          ? 'bg-[#2B593F] text-white border-[#2B593F]'
+                          : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
+                    }`}
+                  >
+                    {copiedCitations ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>Copied all</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{copyCitationsFailed ? 'Copy failed' : 'Copy all citations'}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </>
+            ) : (
+              !isPreviewMode && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => importInputRef.current?.click()}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-paper-bg text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    <Upload className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>Import pack</span>
+                  </button>
+                </div>
+              )
+            )}
           </div>
         )}
 
@@ -1589,42 +1658,69 @@ export default function SavedCollectionDrawer({
                   </button>
                 </div>
               )}
-              {/* Named Research Pack metadata (title + description) */}
+              {/* Named Research Pack metadata (1-line summary + Edit details toggle) */}
               {!isPreviewMode ? (
                 <section
                   aria-label="Research pack details"
-                  className="p-3 rounded-xl border border-border-hairline bg-paper-bg/70 space-y-2"
+                  className="px-3 py-2.5 rounded-xl border border-border-hairline bg-paper-bg/70 space-y-2"
                 >
-                  <input
-                    type="text"
-                    data-testid="collection-pack-title-input"
-                    value={draftTitle}
-                    onChange={(event) => setDraftTitle(event.target.value)}
-                    onBlur={() => {
-                      if (draftTitle.trim() !== (localCollection.title ?? '')) {
-                        setMeta({ title: draftTitle });
-                      }
-                    }}
-                    maxLength={MAX_COLLECTION_TITLE_LENGTH}
-                    placeholder="Name this research pack (e.g. Bucknall Colliery 1898)…"
-                    aria-label="Research pack title"
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-primary placeholder:font-normal placeholder:text-ink-secondary/75 focus:outline-hidden focus:border-blue-brick"
-                  />
-                  <textarea
-                    rows={2}
-                    data-testid="collection-pack-description-input"
-                    value={draftDescription}
-                    onChange={(event) => setDraftDescription(event.target.value)}
-                    onBlur={() => {
-                      if (draftDescription.trim() !== (localCollection.description ?? '')) {
-                        setMeta({ description: draftDescription });
-                      }
-                    }}
-                    maxLength={MAX_COLLECTION_DESCRIPTION_LENGTH}
-                    placeholder="Add a brief research summary or question…"
-                    aria-label="Research pack description"
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-control-border bg-white text-xs text-ink-primary placeholder:text-ink-secondary/75 resize-none focus:outline-hidden focus:border-blue-brick"
-                  />
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-semibold text-ink-primary truncate">
+                        {localCollection.title?.trim() || 'Untitled research pack'}
+                      </p>
+                      {localCollection.description?.trim() && !editingPackDetails && (
+                        <p className="text-xs text-ink-secondary truncate">
+                          {localCollection.description.trim()}
+                        </p>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      aria-expanded={editingPackDetails}
+                      aria-controls="saved-collection-pack-details-form"
+                      data-testid="collection-edit-details-toggle"
+                      onClick={() => setEditingPackDetails((prev) => !prev)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-primary hover:bg-surface-muted cursor-pointer transition-colors shrink-0"
+                    >
+                      <Pencil className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      <span>{editingPackDetails ? 'Done' : 'Edit details'}</span>
+                    </button>
+                  </div>
+                  {editingPackDetails && (
+                    <div id="saved-collection-pack-details-form" className="space-y-2 pt-1">
+                      <input
+                        type="text"
+                        data-testid="collection-pack-title-input"
+                        value={draftTitle}
+                        onChange={(event) => setDraftTitle(event.target.value)}
+                        onBlur={() => {
+                          if (draftTitle.trim() !== (localCollection.title ?? '')) {
+                            setMeta({ title: draftTitle });
+                          }
+                        }}
+                        maxLength={MAX_COLLECTION_TITLE_LENGTH}
+                        placeholder="Name this research pack (e.g. Bucknall Colliery 1898)…"
+                        aria-label="Research pack title"
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-primary placeholder:font-normal placeholder:text-ink-secondary/75 focus:outline-hidden focus:border-blue-brick"
+                      />
+                      <textarea
+                        rows={2}
+                        data-testid="collection-pack-description-input"
+                        value={draftDescription}
+                        onChange={(event) => setDraftDescription(event.target.value)}
+                        onBlur={() => {
+                          if (draftDescription.trim() !== (localCollection.description ?? '')) {
+                            setMeta({ description: draftDescription });
+                          }
+                        }}
+                        maxLength={MAX_COLLECTION_DESCRIPTION_LENGTH}
+                        placeholder="Add a brief research summary or question…"
+                        aria-label="Research pack description"
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-control-border bg-white text-xs text-ink-primary placeholder:text-ink-secondary/75 resize-none focus:outline-hidden focus:border-blue-brick"
+                      />
+                    </div>
+                  )}
                 </section>
               ) : (
                 (activeCollection.title || activeCollection.description) && (

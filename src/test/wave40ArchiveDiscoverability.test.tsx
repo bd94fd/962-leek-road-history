@@ -110,8 +110,10 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
   });
 
   it('Part 3 & 5: indexes excluded homonyms, source accessNotes, inline-expands transcriptions, and ranks all-token title matches', () => {
-    const homonymGroups = searchArchive('Lincolnshire');
-    const homonymGroup = homonymGroups.find((g) => g.section === 'Our House · Excluded Homonyms');
+    const homonymGroups = searchArchive('Lincolnshire', { includeResearchNotes: true });
+    const homonymGroup = homonymGroups.find(
+      (g) => g.section === '962 & Archive · Excluded Lookalike Places'
+    );
     expect(homonymGroup).toBeDefined();
     expect(homonymGroup?.hits.length).toBeGreaterThan(0);
     expect(EXCLUDED_HOMONYMS.length).toBeGreaterThan(0);
@@ -119,7 +121,7 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
     const transcriptionGroups = searchArchive('census');
     const transGroup = transcriptionGroups.find((g) => g.providerId === 'archival-transcriptions');
     expect(transGroup).toBeDefined();
-    expect(transGroup?.section).toBe('Our House · Archival Transcriptions');
+    expect(transGroup?.section).toBe('962 & Archive · Archival Transcriptions');
     expect(transGroup?.overflowMode).toBe('inline-expand');
 
     const titleGroups = searchArchive('Bucknall Station');
@@ -919,7 +921,7 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
     if (moreBtn) {
       await user.click(moreBtn);
     }
-    const comparePill = await screen.findByRole('button', { name: /^Compare /i });
+    const comparePill = await screen.findByRole('button', { name: /^Then & Now /i });
     await user.click(comparePill);
     expect(onNavigateCompare).toHaveBeenCalledWith(
       expect.objectContaining({

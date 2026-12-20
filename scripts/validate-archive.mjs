@@ -2819,10 +2819,13 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       `src/data/mapRegistry.ts: ALL_MAP_LAYER_IDS [${mapRegistryMod.ALL_MAP_LAYER_IDS.join(', ')}] !== mapData.ts ALL_MAP_LAYERS [${declaredMapLayers.join(', ')}]`
     );
   }
-  const declaredWmsLayers = mapDataMod.GEOLOGY_WMS_OVERLAYS.map((layer) => layer.id);
+  const declaredWmsLayers = [
+    ...mapDataMod.GEOLOGY_WMS_OVERLAYS,
+    ...mapDataMod.ARCGIS_GEOJSON_OVERLAYS,
+  ].map((layer) => layer.id);
   if (declaredWmsLayers.join(',') !== mapRegistryMod.WMS_LAYER_IDS.join(',')) {
     addError(
-      `src/data/mapRegistry.ts: WMS_LAYER_IDS [${mapRegistryMod.WMS_LAYER_IDS.join(', ')}] !== mapData.ts GEOLOGY_WMS_OVERLAYS [${declaredWmsLayers.join(', ')}]`
+      `src/data/mapRegistry.ts: WMS_LAYER_IDS [${mapRegistryMod.WMS_LAYER_IDS.join(', ')}] !== mapData.ts GEOLOGY_WMS_OVERLAYS + ARCGIS_GEOJSON_OVERLAYS [${declaredWmsLayers.join(', ')}]`
     );
   }
   const declaredAdventures = localStoriesIndexMod.WALKING_ADVENTURES_INDEX.map((adv) => adv.id);

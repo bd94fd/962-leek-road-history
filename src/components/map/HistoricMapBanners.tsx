@@ -456,7 +456,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
 
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-ink-secondary mb-1">
-                    Nearest BGS Boreholes
+                    Nearest Ground Boreholes (BGS)
                   </p>
                   <ul className="space-y-1">
                     {nearestBoreholes.map(({ bh, meters }) => (
@@ -658,7 +658,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                 onClick={() => setTileMode('local')}
                 className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-3 py-1.5 rounded bg-potteries-brick text-white text-xs font-semibold hover:bg-potteries-brick-hover cursor-pointer"
               >
-                Use Local Plates
+                Use Offline Map Scans
               </button>
             )}
             <button

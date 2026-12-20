@@ -5013,6 +5013,62 @@
     }
   },
   {
+    "file": "commons_1671_hollar_blome_staffordshire.jpg",
+    "caption": "1671 A Mapp of Staffordshire with its Hundreds engraved by Wenceslaus Hollar for Richard Blome (BM 1864,1114.39)",
+    "alt": "1671 historic county map: A Mapp of Staffordshire with its Hundreds by Wenceslaus Hollar and Richard Blome",
+    "category": "Maps & Aerials",
+    "source": "Wikimedia Commons / British Museum",
+    "archiveRef": "BM 1864,1114.39 (Hollar / Blome 1671)",
+    "sourceId": "commons_w88_map_hollar_blome_1671",
+    "date": "1671",
+    "creator": "Wenceslaus Hollar & Richard Blome",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Mapp_of_Staffordshire_with_its_Hundreds_(BM_1864,1114.39).jpg",
+    "v": {
+      "480": "4556e0f9",
+      "800": "6517b23c",
+      "1200": "00f80481",
+      "1600": "a38f7acc",
+      "w": 2500,
+      "h": 1750,
+      "p": "p",
+      "f": "b5a6829c",
+      "a": {
+        "480": "6be829fc",
+        "800": "cc92a213",
+        "1200": "2069851f",
+        "1600": "30678cd8",
+        "f": "9fd4f7f8"
+      }
+    }
+  },
+  {
+    "file": "commons_1686_robert_plot_staffordshire.jpg",
+    "caption": "Full county map of Staffordshire from Robert Plot’s Natural History of Staffordshire (1682–1686) showing Pirehill Hundred and Bucknall",
+    "alt": "1682–1686 historic county map: Full Staffordshire map from Robert Plot Natural History of Staffordshire",
+    "category": "Maps & Aerials",
+    "source": "Wikimedia Commons",
+    "archiveRef": "Robert Plot Natural History of Staffordshire (1682–1686)",
+    "sourceId": "commons_w88_map_plot_1686",
+    "date": "1682–1686",
+    "creator": "Robert Plot & Joseph Browne",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PlotStaffs.jpg",
+    "v": {
+      "480": "f0cc8d1a",
+      "800": "54a68e4d",
+      "w": 1041,
+      "h": 1068,
+      "p": "p",
+      "f": "7126f8a5",
+      "a": {
+        "480": "92d19260",
+        "800": "dd82d120",
+        "f": "e3f7c6a1"
+      }
+    }
+  },
+  {
     "file": "commons_1695_morden_staffordshire_map.jpg",
     "caption": "1695 Robert Morden county map of Staffordshire from Edmund Gibson’s edition of Camden’s Britannia",
     "alt": "1695 engraved map of Staffordshire by Robert Morden showing north Staffordshire villages and roads",
@@ -5039,6 +5095,96 @@
         "1200": "4a2be3b7",
         "1600": "1d2805bc",
         "f": "a18d52ea"
+      }
+    }
+  },
+  {
+    "file": "commons_1724_moll_staffordshire.jpg",
+    "caption": "1724 county map of Stafford Shire by Herman Moll Geographer showing North Staffordshire roads and hundreds (BnF btv1b53056263d)",
+    "alt": "1724 historic county map: Stafford Shire by Herman Moll Geographer",
+    "category": "Maps & Aerials",
+    "source": "Wikimedia Commons / BnF Gallica",
+    "archiveRef": "BnF btv1b53056263d (Herman Moll 1724)",
+    "sourceId": "commons_w88_map_moll_1724",
+    "date": "1724",
+    "creator": "Herman Moll",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stafford_Shire_-_By_H._Moll_Geographer_-_btv1b53056263d.jpg",
+    "v": {
+      "480": "c1d88de4",
+      "800": "6e4cccd6",
+      "1200": "e6cafc9c",
+      "1600": "b9b9c228",
+      "w": 1932,
+      "h": 2800,
+      "p": "p",
+      "f": "05873d60",
+      "a": {
+        "480": "e4c5d7ad",
+        "800": "decb8c22",
+        "1200": "5d9c57af",
+        "1600": "723f9e86",
+        "f": "37b08e2a"
+      }
+    }
+  },
+  {
+    "file": "commons_1742_badeslade_toms_staffordshire.jpg",
+    "caption": "1742 Chorographia Britanniae map of Stafford Shire by Thomas Badeslade and William Henry Toms (BnF btv1b53056856m)",
+    "alt": "1742 historic county map: A Map of Stafford Shire by Thomas Badeslade and William Henry Toms",
+    "category": "Maps & Aerials",
+    "source": "Wikimedia Commons / BnF Gallica",
+    "archiveRef": "BnF btv1b53056856m (Badeslade & Toms 1742)",
+    "sourceId": "commons_w88_map_badeslade_toms_1742",
+    "date": "1742",
+    "creator": "Thomas Badeslade & William Henry Toms",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Map_of_Stafford_Shire_-_North_West_from_London_-_T._Badeslade_delin._;_W._H._Toms_sculpt._-_btv1b53056856m.jpg",
+    "v": {
+      "480": "ba1661c9",
+      "800": "14783eab",
+      "1200": "de328c55",
+      "1600": "1f3681b1",
+      "w": 2336,
+      "h": 2240,
+      "p": "p",
+      "f": "a0fcb4ce",
+      "a": {
+        "480": "e9f29068",
+        "800": "b87e1db1",
+        "1200": "f1f43690",
+        "1600": "058cbfde",
+        "f": "6fd8a921"
+      }
+    }
+  },
+  {
+    "file": "commons_1749_hinton_staffordshire.jpg",
+    "caption": "1749 County of Stafford divided into hundreds published by John Hinton for the Universal Magazine",
+    "alt": "1749 historic county map: County of Stafford divided into hundreds published by John Hinton",
+    "category": "Maps & Aerials",
+    "source": "Wikimedia Commons",
+    "archiveRef": "Universal Magazine (John Hinton 1749)",
+    "sourceId": "commons_w88_map_hinton_1749",
+    "date": "1749",
+    "creator": "John Hinton (Universal Magazine)",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:County_of_Stafford_divided_into_hundreds_-_1749.jpg",
+    "v": {
+      "480": "2ae8e09c",
+      "800": "f5fb6895",
+      "1200": "3c912d2f",
+      "1600": "e352443b",
+      "w": 2129,
+      "h": 2800,
+      "p": "p",
+      "f": "1db0fe2b",
+      "a": {
+        "480": "d19c3992",
+        "800": "54048e08",
+        "1200": "ac4fc8f7",
+        "1600": "fb85a503",
+        "f": "73471b97"
       }
     }
   },
@@ -5123,6 +5269,32 @@
       "a": {
         "480": "c4358109",
         "f": "230d9d9f"
+      }
+    }
+  },
+  {
+    "file": "commons_1800_aikin_staffordshire.jpg",
+    "caption": "1800 map of Staffordshire from John Aikin’s England Delineated (p. 165) showing the early Potteries canal network",
+    "alt": "1800 historic county map: Staffordshire from John Aikin England Delineated",
+    "category": "Maps & Aerials",
+    "source": "Wikimedia Commons",
+    "archiveRef": "John Aikin England Delineated (1800, p. 165)",
+    "sourceId": "commons_w88_map_aikin_1800",
+    "date": "1800",
+    "creator": "John Aikin",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aikin(1800)_p165_-_Staffordshire.jpg",
+    "v": {
+      "480": "27b34e08",
+      "800": "10d2024f",
+      "w": 1070,
+      "h": 1900,
+      "p": "p",
+      "f": "817e0c6d",
+      "a": {
+        "480": "1890d78a",
+        "800": "c657793b",
+        "f": "d588e524"
       }
     }
   },
@@ -5217,6 +5389,32 @@
     }
   },
   {
+    "file": "commons_1824_gray_staffordshire.jpg",
+    "caption": "1824 county road map of Staffordshire from George Carrington Gray’s New Book of Roads showing turnpikes through Newcastle, Hanley, and Leek",
+    "alt": "1824 historic county map: Staffordshire from George Carrington Gray New Book of Roads",
+    "category": "Maps & Aerials",
+    "source": "Wikimedia Commons",
+    "archiveRef": "George Carrington Gray New Book of Roads (1824)",
+    "sourceId": "commons_w88_map_gray_1824",
+    "date": "1824",
+    "creator": "George Carrington Gray",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray1824.staffs.jpg",
+    "v": {
+      "480": "378f24dc",
+      "800": "d610fc4b",
+      "w": 811,
+      "h": 979,
+      "p": "p",
+      "f": "6c92c79e",
+      "a": {
+        "480": "054db48d",
+        "800": "27d9abf9",
+        "f": "87bd760a"
+      }
+    }
+  },
+  {
     "file": "commons_1828_smith_geological_inland_navigation.jpg",
     "caption": "1828 William Smith Geological & Inland Navigation Map exhibiting coal districts and mineral tonnage (including North Staffordshire Coalfield)",
     "alt": "Hand-coloured 1828 geological and inland navigation map of England and Wales by William Smith and John Cary showing coalfield strata and canal routes across North Staffordshire",
@@ -5243,6 +5441,68 @@
         "1200": "93b5f6a4",
         "1600": "ec98abdb",
         "f": "0f3cc9fe"
+      }
+    }
+  },
+  {
+    "file": "commons_1836_osd_329_betley.jpg",
+    "caption": "1836 British Library Ordnance Survey Drawing OSD 329 (Betley), adjoining North Staffordshire sheet west of the Potteries corridor",
+    "alt": "1836 historic map: British Library Ordnance Survey Drawing OSD 329 Betley",
+    "category": "Maps & Aerials",
+    "source": "British Library / Wikimedia Commons",
+    "archiveRef": "British Library OSD 329 (Betley)",
+    "sourceId": "commons_w88_map_osd_329_betley",
+    "date": "1836",
+    "creator": "Ordnance Survey (British Library)",
+    "license": "Open Government Licence v1.0",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Betley_(OSD_329).jpg",
+    "v": {
+      "480": "bab40dde",
+      "800": "ffb183d3",
+      "1200": "fbd051e2",
+      "1600": "68ed0834",
+      "w": 2685,
+      "h": 2800,
+      "p": "p",
+      "f": "02738a45",
+      "a": {
+        "480": "628a4805",
+        "800": "46a5f692",
+        "1200": "773ffead",
+        "1600": "2902510f",
+        "f": "43763094"
+      }
+    }
+  },
+  {
+    "file": "commons_1836_osd_333_sandon.jpg",
+    "caption": "1836 British Library Ordnance Survey Drawing OSD 333 (Sandon), adjoining Trent Valley sheet immediately south of Stoke-on-Trent",
+    "alt": "1836 historic map: British Library Ordnance Survey Drawing OSD 333 Sandon",
+    "category": "Maps & Aerials",
+    "source": "British Library / Wikimedia Commons",
+    "archiveRef": "British Library OSD 333 (Sandon)",
+    "sourceId": "commons_w88_map_osd_333_sandon",
+    "date": "1836",
+    "creator": "Henry Stevens (Draughtsman)",
+    "license": "Open Government Licence v1.0",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Sandon_(OSD_333).jpg",
+    "v": {
+      "480": "291ce282",
+      "800": "a918d771",
+      "1200": "917ed1d7",
+      "1600": "fa9c4fb5",
+      "w": 2800,
+      "h": 2101,
+      "p": "p",
+      "f": "696412f9",
+      "a": {
+        "480": "3c01cf69",
+        "800": "d3bf2f5c",
+        "1200": "a19cdc5e",
+        "1600": "d8843c2d",
+        "f": "a521ab72"
       }
     }
   },
@@ -5309,6 +5569,37 @@
     }
   },
   {
+    "file": "commons_1837_osd_351_macclesfield.jpg",
+    "caption": "1837 British Library Ordnance Survey Drawing OSD 351 (Macclesfield), adjoining sheet north of the Biddulph Valley and North Staffordshire coalfield",
+    "alt": "1837 historic map: British Library Ordnance Survey Drawing OSD 351 Macclesfield",
+    "category": "Maps & Aerials",
+    "source": "British Library / Wikimedia Commons",
+    "archiveRef": "British Library OSD 351 (Macclesfield)",
+    "sourceId": "commons_w88_map_osd_351_macclesfield",
+    "date": "1837",
+    "creator": "Ordnance Survey (British Library)",
+    "license": "Open Government Licence v1.0",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Macclesfield_(OSD_351).jpg",
+    "v": {
+      "480": "5b03cb7b",
+      "800": "3f69143b",
+      "1200": "30bfdc5e",
+      "1600": "3b1ce963",
+      "w": 2800,
+      "h": 2314,
+      "p": "p",
+      "f": "fd2c9dd6",
+      "a": {
+        "480": "ff1b7af0",
+        "800": "2fd2ee6c",
+        "1200": "3b4dfe34",
+        "1600": "94a0b648",
+        "f": "0d3c7fee"
+      }
+    }
+  },
+  {
     "file": "commons_1842_pigot_staffordshire_map.jpg",
     "caption": "1842 Pigot & Co. engraved map of Staffordshire (p. 2.380) showing the early railway era across the Potteries",
     "alt": "1842 Pigot and Co county map of Staffordshire showing towns, canals, and early railways in north Staffordshire",
@@ -5333,6 +5624,68 @@
         "800": "46f3ad4b",
         "1200": "2dfd3501",
         "f": "5d2fc034"
+      }
+    }
+  },
+  {
+    "file": "commons_1843_dugdale_staffordshire.jpg",
+    "caption": "c.1843 Staffordshire county map from Thomas Dugdale’s England and Wales Delineated (engraved by John Archer, British Library)",
+    "alt": "c.1843 historic county map: Staffordshire from Thomas Dugdale England and Wales Delineated",
+    "category": "Maps & Aerials",
+    "source": "British Library / Wikimedia Commons",
+    "archiveRef": "British Library Flickr 11032366643 (Dugdale c.1843)",
+    "sourceId": "commons_w88_map_dugdale_1843",
+    "date": "c.1843",
+    "creator": "Thomas Dugdale & John Archer",
+    "license": "No restrictions",
+    "licenseUrl": "https://www.flickr.com/commons/usage/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:82_of_'England_and_Wales_Delineated,_etc'_(11032366643).jpg",
+    "v": {
+      "480": "082e5c0a",
+      "800": "38178abc",
+      "1200": "914ce8f4",
+      "1600": "1935e6d7",
+      "w": 2384,
+      "h": 1453,
+      "p": "p",
+      "f": "f2857cad",
+      "a": {
+        "480": "327df107",
+        "800": "c6f5ddba",
+        "1200": "b043a04d",
+        "1600": "0472b625",
+        "f": "a56578d6"
+      }
+    }
+  },
+  {
+    "file": "commons_1868_national_gazetteer_staffordshire.jpg",
+    "caption": "1868 Staffordshire county railway and canal map from The National Gazetteer of Great Britain and Ireland showing the Biddulph Valley line",
+    "alt": "1868 historic county map: Staffordshire from The National Gazetteer of Great Britain and Ireland",
+    "category": "Maps & Aerials",
+    "source": "British Library / Wikimedia Commons",
+    "archiveRef": "British Library Flickr 11085869205 (National Gazetteer 1868)",
+    "sourceId": "commons_w88_map_national_gazetteer_1868",
+    "date": "1868",
+    "creator": "William Hughes (Virtue & Co., National Gazetteer)",
+    "license": "No restrictions",
+    "licenseUrl": "https://www.flickr.com/commons/usage/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:572_of_'The_National_Gazetteer_of_Great_Britain_and_Ireland._(Edited_by_N._E._S._A._H.)'_(11085869205).jpg",
+    "v": {
+      "480": "1ff4e3f8",
+      "800": "38fe393d",
+      "1200": "95e81f0a",
+      "1600": "257c3d18",
+      "w": 2800,
+      "h": 1768,
+      "p": "p",
+      "f": "6021bd19",
+      "a": {
+        "480": "9e980b87",
+        "800": "8c998551",
+        "1200": "f2c02186",
+        "1600": "338a86bb",
+        "f": "6feca748"
       }
     }
   },
@@ -7343,18 +7696,18 @@
     "licenseUrl": "https://www.openstreetmap.org/copyright",
     "sourceUrl": "https://www.openstreetmap.org/#map=16/53.0265/-2.1528",
     "v": {
-      "480": "f094873e",
-      "800": "8831b7ac",
-      "1200": "4a6b8b1f",
-      "w": 1230,
-      "h": 560,
+      "480": "4a7be81b",
+      "800": "f4a1f41a",
+      "1200": "a6da3dcf",
+      "w": 1280,
+      "h": 1024,
       "p": "p",
-      "f": "5a6a55d5",
+      "f": "2e5ddf2e",
       "a": {
-        "480": "75af21ec",
-        "800": "e430c85f",
-        "1200": "31276378",
-        "f": "f092b8a9"
+        "480": "fb8a095d",
+        "800": "8f50c82c",
+        "1200": "30ae3b6d",
+        "f": "3ed60455"
       }
     }
   },
@@ -7619,7 +7972,7 @@
     "alt": "Monochrome 1898 Ordnance Survey map extract depicting the landscaped grounds of Finney Gardens beside the Biddulph Valley railway and Bucknall and Northwood station",
     "category": "Maps & Aerials",
     "source": "Ordnance Survey / ThePotteries.org",
-    "archiveRef": "OS 1898 Finney Gardens extract",
+    "archiveRef": "OS 25-inch Staffs XII.14 (1898) — ThePotteries.org",
     "sourceId": "thepotteries_hanley_bucknall",
     "date": "1898",
     "creator": "Ordnance Survey",
@@ -7846,11 +8199,11 @@
     "category": "Maps & Aerials",
     "source": "ThePotteries.org",
     "archiveRef": "ThePotteries.org maps/ivy_house_1848.jpg",
-    "sourceId": "potteries_maps_yates_abbey",
+    "sourceId": "potteries_maps_ivy_house_1848",
     "creator": "ThePotteries.org / Steven Birks",
     "date": "1848",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.thepotteries.org/maps/index.htm",
+    "sourceUrl": "https://www.thepotteries.org/maps/ivy_house.htm#1848",
     "v": {
       "480": "98cb5c08",
       "800": "ad06be5f",
@@ -7871,12 +8224,12 @@
     "alt": "Archival local-history map or plan of maps ivy house 1890 from ThePotteries.org documenting the Bucknall, Abbey Hulton and Hanley corridor",
     "category": "Maps & Aerials",
     "source": "ThePotteries.org",
-    "archiveRef": "ThePotteries.org maps/ivy_house_1890.jpg",
-    "sourceId": "potteries_maps_yates_abbey",
+    "archiveRef": "OS 6-inch Staffs XII.SW (c.1890) — ThePotteries.org",
+    "sourceId": "potteries_maps_ivy_house_1890",
     "creator": "ThePotteries.org / Steven Birks",
     "date": "1890",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.thepotteries.org/maps/index.htm",
+    "sourceUrl": "https://www.thepotteries.org/maps/ivy_house.htm",
     "v": {
       "480": "90a7f4f9",
       "w": 692,
@@ -7992,11 +8345,11 @@
     "category": "Maps & Aerials",
     "source": "ThePotteries.org",
     "archiveRef": "ThePotteries.org walks/abbey_hulton/plot_1670.jpg",
-    "sourceId": "potteries_listed_st_peters_ruins_arches",
+    "sourceId": "potteries_walks_abbey_hulton_plot_1686",
     "creator": "ThePotteries.org / Steven Birks",
-    "date": "1670",
+    "date": "1682–1686",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.thepotteries.org/walks/11_abbey_rushton.htm",
+    "sourceUrl": "https://www.thepotteries.org/walks/11_abbey_rushton.htm#plot-1686",
     "v": {
       "w": 433,
       "h": 274,

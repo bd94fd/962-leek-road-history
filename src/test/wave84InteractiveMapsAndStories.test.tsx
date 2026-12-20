@@ -193,7 +193,7 @@ describe('Wave 84 — Area 4: Side-by-side map & print view parity', () => {
     // All 20 filtered landmarks should be listed (no silent 12-pin cap)
     expect(screen.getByText(twentyLandmarks[19].title)).toBeTruthy();
     // Filtered borehole & heritage counts should match the passed filtered arrays (2, not full catalog)
-    expect(screen.getByText(/BGS Boreholes \(2\)/i)).toBeTruthy();
+    expect(screen.getByText(/Ground Boreholes \(BGS, 2\)/i)).toBeTruthy();
     expect(screen.getByText(/Statutory Heritage \(2\)/i)).toBeTruthy();
     // Spyglass should render dual map plates (both comparison and base maps)
     expect(screen.getAllByTestId('printable-corridor-map')).toHaveLength(2);

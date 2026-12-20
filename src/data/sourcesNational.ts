@@ -5923,13 +5923,13 @@ export const NATIONAL_SOURCES = {
   os_25inch_staffs_xii_14_1937: {
     id: 'os_25inch_staffs_xii_14_1937',
     label:
-      'Ordnance Survey 25-inch Staffordshire Sheet XII.14 (Revised 1937, Published 1938 — Interwar Abbey Hulton & Leek Road Corridor)',
+      'Ordnance Survey 25-inch Staffordshire Sheet XII.14 (Revised 1937, Published 1938 — Interwar Abbey Hulton & Leek Road Corridor; NLS County Index)',
     repository: 'National Library of Scotland / Ordnance Survey',
     sourceTier: 'primary',
-    archiveRef: 'OS 25-inch Staffs XII.14 (1937 revision)',
+    archiveRef: 'OS 25-inch Staffs XII.14 (1937 revision — county index reference)',
     url: 'https://maps.nls.uk/os/25inch-england-and-wales/staffordshire/',
     accessNote:
-      'Standalone 1937 1:2,500 revision of Staffordshire Sheet XII.14 capturing interwar Abbey Hulton council housing and Trent Terrace prior to post-war street renumbering.',
+      'NLS Staffordshire 25-inch county index entry for the 1937 1:2,500 revision of Sheet XII.14; standalone digitized visual plate for Trent Terrace is not yet published on NLS (offline reference at TNA / British Library).',
   },
   tna_os67_24898_sj9047: {
     id: 'tna_os67_24898_sj9047',
@@ -9448,5 +9448,102 @@ export const NATIONAL_SOURCES = {
     sourceTier: 'official',
     archiveRef: 'NHLE 1021002 (Scheduled Monument)',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1021002',
+  },
+  // Wave 88 BGS/MRA Colliery Abandonment Plan Sets (15 sheets) & TNA Discovery Cartography Records
+  bgs_w88_mra_2716_hanley_bucknall: {
+    id: 'bgs_w88_mra_2716_hanley_bucknall',
+    label:
+      'BGS / MRA 2716 (1891) — Hanley and Bucknall Colliery Abandonment Plans (7 Sheets: Bowling Alley, Holly Lane, Hardmine, Banbury & Bullhurst Seams)',
+    repository: 'British Geological Survey / Mining Remediation Authority',
+    sourceTier: 'primary',
+    archiveRef: 'MRA 2716 (7 sheets: BGS IDs 21925146–21925147, 21925324–21925328)',
+    url: 'https://ogcapi.bgs.ac.uk/collections/mine_plans/items?mra_catalogue_number=2716',
+    accessNote:
+      '7-sheet statutory abandonment plan set for Hanley and Bucknall Colliery (abandoned 1891, Staffordshire), opposite 962 Leek Road.',
+  },
+  bgs_w88_mra_wm789_bucknall: {
+    id: 'bgs_w88_mra_wm789_bucknall',
+    label:
+      'BGS / MRA WM789 (1880) — Bucknall Colliery Abandonment Plans (6 Sheets: Winpenny, Cockshead, Bricklin & Bullhurst Seams)',
+    repository: 'British Geological Survey / Mining Remediation Authority',
+    sourceTier: 'primary',
+    archiveRef: 'MRA WM789 (6 sheets: BGS IDs 21829933–21829938)',
+    url: 'https://ogcapi.bgs.ac.uk/collections/mine_plans/items?mra_catalogue_number=WM789',
+    accessNote:
+      '6-sheet statutory abandonment plan set for Bucknall Colliery (abandoned 1880, Staffordshire) documenting deep seams under the Bucknall corridor.',
+  },
+  bgs_w88_mra_13412_bucknall: {
+    id: 'bgs_w88_mra_13412_bucknall',
+    label:
+      'BGS / MRA 13412 (1869) — Bucknall Colliery Abandonment Plans (2 Sheets: Bullhurst / Sudden Seam)',
+    repository: 'British Geological Survey / Mining Remediation Authority',
+    sourceTier: 'primary',
+    archiveRef: 'MRA 13412 (2 sheets: BGS IDs 21936069–21936070)',
+    url: 'https://ogcapi.bgs.ac.uk/collections/mine_plans/items?mra_catalogue_number=13412',
+    accessNote:
+      '2-sheet early statutory abandonment plan set for Bucknall Colliery (abandoned 1869, Staffordshire).',
+  },
+  tna_w88_os26_9576_burslem_abbey_hulton: {
+    id: 'tna_w88_os26_9576_burslem_abbey_hulton',
+    label:
+      'TNA Discovery OS 26/9576 (1851) — Staffordshire: Burslem Boundary Remark Book with Strip Maps (Abbey Hulton, Chell & Norton)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'OS 26/9576 (C4934221)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4934221',
+  },
+  tna_w88_os26_9751_hanley_boundary: {
+    id: 'tna_w88_os26_9751_hanley_boundary',
+    label:
+      'TNA Discovery OS 26/9751 (1864) — Staffordshire: Municipal Borough of Hanley, Stoke-upon-Trent Parish Boundary Remark Book with Strip Maps',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'OS 26/9751 (C4934337)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4934337',
+  },
+  tna_w88_os26_9600_stoke_boundary: {
+    id: 'tna_w88_os26_9600_stoke_boundary',
+    label:
+      'TNA Discovery OS 26/9600 (1874) — Staffordshire: Stoke-upon-Trent Parish Boundary Remark Book with Strip Maps',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'OS 26/9600 (C4934336)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4934336',
+  },
+  tna_w88_ir30_32_112_hanley_shelton_tithe: {
+    id: 'tna_w88_ir30_32_112_hanley_shelton_tithe',
+    label:
+      'TNA Discovery IR 30/32/112 (1850) — Tithe Map of Hanley and Shelton Township, Stoke-on-Trent Parish, Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'IR 30/32/112 (C2306511)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2306511',
+  },
+  tna_w88_rail1031_122_trent_mersey_caldon: {
+    id: 'tna_w88_rail1031_122_trent_mersey_caldon',
+    label:
+      'TNA Discovery RAIL 1031/122 (Late 19th c.) — Plan of the Navigation from the River Trent to the River Mersey and Caldon Branch',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RAIL 1031/122 (C3426459)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3426459',
+  },
+  tna_w88_rail532_32_leek_caldon_low: {
+    id: 'tna_w88_rail532_32_leek_caldon_low',
+    label:
+      'TNA Discovery RAIL 532/32 (1900) — Contract Plans: Leek, Caldon Low and Hartington Light Railways',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RAIL 532/32 (C1843429)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1843429',
+  },
+  tna_w88_os69_10528_caldon_trig: {
+    id: 'tna_w88_os69_10528_caldon_trig',
+    label:
+      'TNA Discovery OS 69/10528 (1935–2008) — Triangulation Station SJ/95/T102 (Caldon Canal Tertiary Mark)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'OS 69/10528 (C13377209)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C13377209',
   },
 } as const satisfies Record<string, SourceRecord>;

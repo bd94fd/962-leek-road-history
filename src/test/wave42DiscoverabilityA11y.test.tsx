@@ -205,6 +205,10 @@ describe('Wave 42 — Discoverability, Deep-Link History & Accessibility', () =>
     render(<App />);
     const searchInput = screen.getByRole('combobox', { name: /Search entire archive/i });
     await user.type(searchInput, 'false positive');
+    const researchNotesToggle = await screen.findByRole('button', {
+      name: /Include research notes/i,
+    });
+    await user.click(researchNotesToggle);
     const viewAllBtn = await screen.findByText(
       new RegExp(`View all ${EXCLUDED_HOMONYMS.length} matches in`, 'i')
     );

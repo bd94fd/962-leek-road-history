@@ -75,7 +75,8 @@ describe('Wave 53 — Visual Craftsmanship & Product Excellence', () => {
 
     expect(readCollection().plates).toHaveLength(2);
 
-    // First click reveals inline confirmation rather than immediately wiping saved items
+    // Open Pack tools, then first click reveals inline confirmation rather than immediately wiping saved items
+    await user.click(screen.getByTestId('collection-pack-tools-toggle'));
     await user.click(await screen.findByRole('button', { name: /^Clear$/i }));
     expect(readCollection().plates).toHaveLength(2);
     expect(screen.getByRole('button', { name: /^Confirm$/i })).toBeTruthy();
