@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import archivalRecords from '../data/archivalRecords.json';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';

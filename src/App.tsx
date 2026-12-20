@@ -2301,7 +2301,9 @@ export default function App() {
                         key={`print-map-${lazyRetryTick}`}
                         fallback={<TabLoadingFallback />}
                       >
-                        <HistoricMapPrintSummary {...printMapSnapshot} />
+                        <div className="print-section">
+                          <HistoricMapPrintSummary {...printMapSnapshot} />
+                        </div>
                       </Suspense>
                     </TabErrorBoundary>
                   ) : printTrailId ? (

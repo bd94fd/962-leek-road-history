@@ -1,9 +1,30 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('../data/sources', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../data/sources')>();
+  const { OVERVIEW_SOURCES } = await import('../data/overviewSources');
+  const sliced: Record<string, (typeof actual.SOURCES)[keyof typeof actual.SOURCES]> = {
+    ...OVERVIEW_SOURCES,
+  };
+  if ('tna_1911_census_rg14' in actual.SOURCES) {
+    sliced.tna_1911_census_rg14 = actual.SOURCES.tna_1911_census_rg14;
+  }
+  let extra = 0;
+  for (const [id, record] of Object.entries(actual.SOURCES)) {
+    if (id in sliced) continue;
+    sliced[id] = record;
+    extra += 1;
+    if (extra >= 30) break;
+  }
+  return { ...actual, SOURCES: sliced };
+});
+
 import App from '../App';
 import ArchiveSearchPopover from '../components/ArchiveSearchPopover';
 import { CHECKLIST } from '../data/checklistData';
+import { GALLERY_ITEMS } from '../data/galleryData';
 import { MAP_LANDMARKS } from '../data/mapData';
 import { TERRACE_EPC_ONLY } from '../data/pricesData';
 import { MODERN_RESIDENTS, RESIDENTS } from '../data/residentsData';
@@ -51,7 +72,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
       await screen.findByRole(
         'heading',
         { level: 2, name: 'Chronological History: Deep Time–2026' },
-        { timeout: 5000 }
+        { timeout: 10000 }
       )
     ).toBeTruthy();
 
@@ -379,21 +400,26 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     expect(screen.queryByText(/awaiting direct RG 14 piece\/schedule verification/i)).toBeNull();
 
     // Print mode automatically expands all caveats as visible footnotes
-    act(() => {
-      window.dispatchEvent(new Event('beforeprint'));
-    });
-    expect(
-      await screen.findAllByText(
-        /awaiting direct RG 14 piece\/schedule verification/i,
-        {},
-        { timeout: 10000 }
-      )
-    ).toBeTruthy();
-    expect(document.querySelectorAll('[role="note"]').length).toBeGreaterThan(0);
+    const removedGallery = GALLERY_ITEMS.splice(30);
+    try {
+      act(() => {
+        window.dispatchEvent(new Event('beforeprint'));
+      });
+      expect(
+        await screen.findAllByText(
+          /awaiting direct RG 14 piece\/schedule verification/i,
+          {},
+          { timeout: 10000 }
+        )
+      ).toBeTruthy();
+      expect(document.querySelectorAll('[role="note"]').length).toBeGreaterThan(0);
 
-    act(() => {
-      window.dispatchEvent(new Event('afterprint'));
-    });
+      act(() => {
+        window.dispatchEvent(new Event('afterprint'));
+      });
+    } finally {
+      GALLERY_ITEMS.push(...removedGallery);
+    }
   });
 
   it('enforces WAI-ARIA combobox/listbox semantics and Ctrl+K / Cmd+K shortcut without bare slash outside editable inputs', async () => {

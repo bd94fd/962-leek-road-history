@@ -140,11 +140,15 @@ if (parsedSources.definedSourceIds.size === 0) {
 if (parsedOverviewSources.definedSourceIds.size === 0) {
   addError('src/data/overviewSources.ts: no SourceId entries found in OVERVIEW_SOURCES');
 }
-// 1b. Reject duplicate SourceId definitions across overviewSources.ts and sources.ts
+// 1b. Reject duplicate SourceId definitions within or across overviewSources.ts and sources.ts shards
 for (const dup of mergedSources.duplicateIds) {
-  addError(
-    `Duplicate SourceId "${dup.id}" defined in both ${dup.firstSource} and ${dup.duplicateSource}`
-  );
+  if (dup.firstSource === dup.duplicateSource) {
+    addError(`Duplicate SourceId "${dup.id}" defined multiple times in ${dup.firstSource}`);
+  } else {
+    addError(
+      `Duplicate SourceId "${dup.id}" defined in both ${dup.firstSource} and ${dup.duplicateSource}`
+    );
+  }
 }
 
 // 2. Verify every SourceId referenced in data modules and terraceLedger.ts exists in SOURCES
@@ -3583,6 +3587,9 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     localStoriesIndexMod,
     mapDataMod,
     timelineMod,
+    overviewDataMod,
+    pricesDataMod,
+    comparisonPairsMod,
   ] = await Promise.all([
     loadTsModule(path.join(ROOT, 'src', 'data', 'sources.ts')),
     loadTsModule(path.join(ROOT, 'src', 'data', 'overviewSources.ts')),
@@ -3590,6 +3597,9 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     loadTsModule(path.join(ROOT, 'src', 'data', 'localStoriesIndex.ts')),
     loadTsModule(MAP_DATA_PATH),
     loadTsModule(path.join(ROOT, 'src', 'data', 'timelineData.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'overviewData.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'pricesData.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'comparisonPairs.ts')),
   ]);
 
   const manifestEntriesW86 = JSON.parse(manifestContent);
@@ -3599,27 +3609,47 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   ];
 
   // 13a. Offline TNA Discovery UUID parity between dossier and sources.ts
+  const normalizeTnaCallNumber = (raw) =>
+    String(raw ?? '')
+      .trim()
+      .toUpperCase()
+      .replace(/[–—]/g, '-')
+      .replace(/\s+/g, ' ')
+      .replace(/\s*\/\s*/g, '/');
+  const tnaCallNumberRegex = /\b([A-Z]{1,4}\s+\d+\/[A-Z0-9/_-]+|[A-Z][A-Z0-9()]*\/[A-Z0-9/_-]+)\b/g;
   const tnaUuidByRef = new Map();
+  const addTnaUuidForRef = (rawRef, uuid) => {
+    const key = normalizeTnaCallNumber(rawRef);
+    if (!key) return;
+    let set = tnaUuidByRef.get(key);
+    if (!set) {
+      set = new Set();
+      tnaUuidByRef.set(key, set);
+    }
+    set.add(uuid);
+  };
   for (const src of combinedSources) {
     const m = String(src.url ?? '').match(
       /^https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\/([A-Za-z0-9-]+)\/?$/
     );
     if (m && src.archiveRef) {
-      const refKey = String(src.archiveRef).trim().toUpperCase();
-      tnaUuidByRef.set(refKey, m[1]);
+      addTnaUuidForRef(src.archiveRef, m[1]);
+      for (const tokenMatch of String(src.archiveRef).toUpperCase().matchAll(tnaCallNumberRegex)) {
+        addTnaUuidForRef(tokenMatch[1], m[1]);
+      }
     }
   }
   const dossierTnaLinkRegex =
     /\[([^\]]+)\]\(https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\/([A-Za-z0-9-]+)\/?\)/g;
   for (const match of dossierContent.matchAll(dossierTnaLinkRegex)) {
     const [, linkText, uuid] = match;
-    const refMatch = linkText.match(/\b([A-Z]{1,4}\/[A-Z0-9/_-]+)\b/);
-    if (refMatch) {
-      const refKey = refMatch[1].toUpperCase();
-      const expectedUuid = tnaUuidByRef.get(refKey);
-      if (expectedUuid && expectedUuid !== uuid) {
+    const normalizedLinkText = linkText.toUpperCase().replace(/[–—]/g, '-');
+    for (const refMatch of normalizedLinkText.matchAll(tnaCallNumberRegex)) {
+      const refKey = normalizeTnaCallNumber(refMatch[1]);
+      const validUuids = tnaUuidByRef.get(refKey);
+      if (validUuids && !validUuids.has(uuid)) {
         addError(
-          `docs/962_leek_road_dossier.md: TNA Discovery link for "${refKey}" uses UUID "${uuid}", expected "${expectedUuid}" from src/data/sources.ts`
+          `docs/962_leek_road_dossier.md: TNA Discovery link for "${refKey}" uses UUID "${uuid}", expected one of [${[...validUuids].join(', ')}] from src/data/sources.ts`
         );
       }
     }
@@ -3735,26 +3765,86 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   // 13f. Cross-registry unverified secondaryLeads URL leak check
   const secondaryLeadsPath = path.join(ROOT, 'src', 'data', 'secondaryLeads.json');
   if (fs.existsSync(secondaryLeadsPath)) {
+    const normalizeLeadUrl = (raw) => {
+      const trimmed = String(raw ?? '').trim();
+      if (!trimmed) return '';
+      try {
+        const parsed = new URL(trimmed);
+        parsed.hash = '';
+        const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+        const pathname = parsed.pathname.replace(/\/+$/, '');
+        return `${parsed.protocol}//${host}${pathname}${parsed.search}`;
+      } catch {
+        return trimmed.toLowerCase();
+      }
+    };
     const leadsDoc = JSON.parse(fs.readFileSync(secondaryLeadsPath, 'utf8'));
     const unverifiedLeadUrls = new Map();
     for (const lead of leadsDoc.leads || []) {
       if (lead.verificationStatus === 'unverified' && lead.sourceUrl) {
-        unverifiedLeadUrls.set(lead.sourceUrl, lead.id);
+        const normUrl = normalizeLeadUrl(lead.sourceUrl);
+        if (normUrl) unverifiedLeadUrls.set(normUrl, lead.id);
       }
     }
     const activelyCitedSourceIds = new Set();
-    for (const ev of timelineMod.TIMELINE || []) {
-      for (const sid of ev.sourceIds || []) activelyCitedSourceIds.add(sid);
+    const collectSourceIdsFrom = (items) => {
+      for (const item of items || []) {
+        for (const sid of item?.sourceIds || []) activelyCitedSourceIds.add(sid);
+        if (typeof item?.sourceId === 'string') activelyCitedSourceIds.add(item.sourceId);
+      }
+    };
+    collectSourceIdsFrom(timelineMod.TIMELINE);
+    collectSourceIdsFrom(localStoriesMod.ENRICHED_LOCAL_STORIES);
+    collectSourceIdsFrom(mapDataMod.MAP_LANDMARKS);
+    collectSourceIdsFrom(overviewDataMod.KEY_FACTS);
+    collectSourceIdsFrom(overviewDataMod.AUDIT_CORRECTIONS);
+    collectSourceIdsFrom(overviewDataMod.OVERVIEW_CONTEXT_ITEMS);
+    for (const sid of overviewDataMod.GEOLOGY_SOURCE_IDS || []) activelyCitedSourceIds.add(sid);
+    collectSourceIdsFrom(pricesDataMod.SOLD_PRICES_962);
+    collectSourceIdsFrom(pricesDataMod.TERRACE_SALES);
+    collectSourceIdsFrom(pricesDataMod.TERRACE_EPC_ONLY);
+    collectSourceIdsFrom(comparisonPairsMod.COMPARISON_PAIRS);
+
+    const archivalRecordsPathW86 = path.join(ROOT, 'src', 'data', 'archivalRecords.json');
+    if (fs.existsSync(archivalRecordsPathW86)) {
+      const archivalDoc = JSON.parse(fs.readFileSync(archivalRecordsPathW86, 'utf8'));
+      for (const rec of archivalDoc.transcriptions || []) {
+        if (rec?.recordType === 'unconfirmed_lead') continue;
+        for (const sid of rec?.sourceIds || []) activelyCitedSourceIds.add(sid);
+        if (rec?.sourceUrl) {
+          const normUrl = normalizeLeadUrl(rec.sourceUrl);
+          if (normUrl && unverifiedLeadUrls.has(normUrl)) {
+            addError(
+              `Cross-registry lead leak: non-lead archivalRecords.json entry "${rec.id}" uses URL "${rec.sourceUrl}" marked "unverified" in secondaryLeads.json (${unverifiedLeadUrls.get(normUrl)})`
+            );
+          }
+        }
+      }
     }
-    for (const st of localStoriesMod.ENRICHED_LOCAL_STORIES || []) {
-      for (const sid of st.sourceIds || []) activelyCitedSourceIds.add(sid);
+    for (const entry of manifestEntriesW86) {
+      if (!entry?.sourceUrl) continue;
+      const normUrl = normalizeLeadUrl(entry.sourceUrl);
+      if (normUrl && unverifiedLeadUrls.has(normUrl)) {
+        // Preserve documented private-archive / local heritage image attributions without flagging
+        const isDocumentedPrivateArchive =
+          typeof entry.license === 'string' && /private|all rights reserved/i.test(entry.license);
+        if (!isDocumentedPrivateArchive) {
+          addError(
+            `Cross-registry lead leak: src/data/imageManifest.json ("${entry.file}") uses URL "${entry.sourceUrl}" marked "unverified" in secondaryLeads.json (${unverifiedLeadUrls.get(normUrl)})`
+          );
+        }
+      }
     }
+    const allSourcesById = { ...overviewSourcesMod.OVERVIEW_SOURCES, ...sourcesMod.SOURCES };
     for (const sid of activelyCitedSourceIds) {
-      const src = sourcesMod.SOURCES[sid];
-      if (src?.url && unverifiedLeadUrls.has(src.url)) {
-        addError(
-          `Cross-registry lead leak: active citation "${sid}" uses URL "${src.url}" marked "unverified" in secondaryLeads.json (${unverifiedLeadUrls.get(src.url)})`
-        );
+      const src = allSourcesById[sid];
+      if (src?.url) {
+        const normUrl = normalizeLeadUrl(src.url);
+        if (normUrl && unverifiedLeadUrls.has(normUrl)) {
+          addError(
+            `Cross-registry lead leak: active citation "${sid}" uses URL "${src.url}" marked "unverified" in secondaryLeads.json (${unverifiedLeadUrls.get(normUrl)})`
+          );
+        }
       }
     }
   }
@@ -3768,7 +3858,7 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   const story5 = (localStoriesMod.ENRICHED_LOCAL_STORIES || []).find(
     (s) => s.id === 'statutory-heritage-caldon-and-abbey'
   );
-  const story5Summary = (localStoriesIndexMod.LOCAL_STORIES_INDEX || []).find(
+  const story5Summary = (localStoriesIndexMod.LOCAL_STORY_SUMMARIES || []).find(
     (s) => s.id === 'statutory-heritage-caldon-and-abbey'
   );
   if (story5) {

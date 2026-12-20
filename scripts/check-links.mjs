@@ -96,6 +96,16 @@ export function buildUniqueLinksMap(links) {
       if (label && !existing.linkLabels.includes(label)) {
         existing.linkLabels.push(label);
       }
+      if (!existing.expectedDate && item.expectedDate) {
+        existing.expectedDate = item.expectedDate;
+      }
+      if (Array.isArray(item.expectedKeywords) && item.expectedKeywords.length > 0) {
+        const merged = new Set([
+          ...(Array.isArray(existing.expectedKeywords) ? existing.expectedKeywords : []),
+          ...item.expectedKeywords,
+        ]);
+        existing.expectedKeywords = [...merged];
+      }
     }
   }
   return uniqueByUrl;
@@ -376,19 +386,38 @@ export function loadSpaHashValidators(rootDir) {
 
   const validTrailIds = new Set();
   const validTourIds = new Set();
+  const validMapLayers = new Set();
+  const validWmsIds = new Set();
+  const validPinFilters = new Set();
   const mapRegistryPath = path.join(rootDir, 'src', 'data', 'mapRegistry.ts');
   if (fs.existsSync(mapRegistryPath)) {
     const src = fs.readFileSync(mapRegistryPath, 'utf8');
-    const trailBlock = extractConstArrayBlock(src, 'WALKING_ADVENTURE_IDS');
-    if (trailBlock) {
-      for (const m of trailBlock.matchAll(/['"]([a-z0-9_-]+)['"]/gi)) {
-        validTrailIds.add(m[1]);
+    const extractStringLiterals = (constName, targetSet) => {
+      const block = extractConstArrayBlock(src, constName);
+      if (block) {
+        for (const m of block.matchAll(/['"]([^'"]+)['"]/g)) {
+          targetSet.add(m[1]);
+        }
       }
-    }
-    const tourBlock = extractConstArrayBlock(src, 'GUIDED_TOUR_IDS');
-    if (tourBlock) {
-      for (const m of tourBlock.matchAll(/['"]([a-z0-9_-]+)['"]/gi)) {
-        validTourIds.add(m[1]);
+    };
+    extractStringLiterals('WALKING_ADVENTURE_IDS', validTrailIds);
+    extractStringLiterals('GUIDED_TOUR_IDS', validTourIds);
+    extractStringLiterals('BASE_LAYER_IDS', validMapLayers);
+    extractStringLiterals('HISTORIC_OVERLAY_IDS', validMapLayers);
+    extractStringLiterals('ALL_MAP_LAYER_IDS', validMapLayers);
+    extractStringLiterals('WMS_LAYER_IDS', validWmsIds);
+    extractStringLiterals('GEOJSON_OVERLAY_IDS', validWmsIds);
+    extractStringLiterals('MAP_PIN_FILTER_IDS', validPinFilters);
+  }
+
+  const validTimelineEras = new Set();
+  const typesPath = path.join(rootDir, 'src', 'data', 'types.ts');
+  if (fs.existsSync(typesPath)) {
+    const src = fs.readFileSync(typesPath, 'utf8');
+    const eraBlock = extractConstArrayBlock(src, 'TIMELINE_ERAS');
+    if (eraBlock) {
+      for (const m of eraBlock.matchAll(/['"]([^'"]+)['"]/g)) {
+        validTimelineEras.add(m[1]);
       }
     }
   }
@@ -424,29 +453,131 @@ export function loadSpaHashValidators(rootDir) {
     validLandmarkIds,
     validTrailIds,
     validTourIds,
+    validMapLayers,
+    validWmsIds,
+    validPinFilters,
+    validTimelineEras,
     validCompareIds,
     validSourceIds,
   };
 }
 
+const SPA_HASH_KNOWN_PARAM_RE =
+  /(?:^|&)(?:tab|cat|category|img|image|file|story|landmark|item|q|bay|house|era|compare|cmode|cb|ca|cpos|gview|col|sort|lic|geo|decade|source|trail|walk|saved|tier|repo|page|status|queue|parish|locality|leadCat|dir|layer|base|historic|overlay|opacity|mapMode|mode|split|aerial|boreholes|heritage|tiles|wms|outline|pinFilter|tour|tourStep|lat|lon|lng|zoom|pin|spyglass)=/i;
+
+const VALID_GALLERY_CATEGORIES_SET = new Set([
+  'All',
+  'Architecture & 962',
+  'Historic Photographs',
+  'Maps & Aerials',
+  'Archive Records',
+  'Geology & Mining',
+]);
+const VALID_GALLERY_ERAS_SET = new Set([
+  'All',
+  'pre-1900',
+  '1900-1949',
+  '1950s-1960s',
+  '1970s-1990s',
+  '2000s-2020s',
+]);
+const VALID_RESIDENT_ERAS_SET = new Set(['all', 'pre-1950s', 'post-1950s']);
+const VALID_IMAGE_COMPARE_MODES_SET = new Set(['wipe', 'fade', 'side-by-side', 'toggle']);
+const VALID_MAP_COMPARE_MODES_SET = new Set(['fade', 'split', 'spyglass', 'side-by-side']);
+const VALID_GALLERY_VIEW_MODES_SET = new Set(['grid', 'map']);
+const VALID_GALLERY_SORTS_SET = new Set(['archive', 'date-asc', 'date-desc', 'caption-asc']);
+const VALID_PRICE_SORTS_SET = new Set([
+  'house',
+  'area',
+  'earliest',
+  'latest',
+  'latestDate',
+  'pricePerSqm',
+]);
+const VALID_SORT_DIRS_SET = new Set(['asc', 'desc']);
+const VALID_LICENCE_TIERS_SET = new Set(['All', 'open', 'public-domain', 'private']);
+const VALID_SOURCE_TIERS_SET = new Set(['all', 'primary', 'official', 'secondary']);
+const VALID_CHECKLIST_STATUSES_SET = new Set(['all', 'remaining', 'completed']);
+const VALID_CHECKLIST_QUEUES_SET = new Set([
+  'all',
+  'leads',
+  'leads-and-followups',
+  'followups',
+  'homonyms',
+  'secondary',
+]);
+const VALID_CHECKLIST_LOCALITIES_SET = new Set([
+  '962 Leek Road',
+  'Trent Terrace',
+  'Milton',
+  'Abbey Hulton',
+  'Bucknall',
+  'Birches Head',
+  'Carmountside',
+  'Foxley',
+  'Caldon Canal',
+]);
+const VALID_CHECKLIST_CATEGORIES_SET = new Set([
+  'local_blog',
+  'heritage_site',
+  'parish_page',
+  'society_page',
+  'regional_article',
+]);
+const VALID_WALK_PROXIMITIES_SET = new Set(['all', 'doorstep', 'short', 'adventure']);
+const VALID_TILE_MODES_SET = new Set(['live', 'local']);
+const VALID_BOOL_VALUES_SET = new Set(['0', '1', 'true', 'false']);
+
+function isValidTerraceBayParam(raw) {
+  const trimmed = String(raw ?? '')
+    .trim()
+    .toLowerCase();
+  if (!trimmed) return false;
+  if (trimmed === '938' || trimmed === '938a' || trimmed === '938/a' || trimmed === '938/938a') {
+    return true;
+  }
+  if (/^\d+$/.test(trimmed)) {
+    const num = Number(trimmed);
+    return num >= 940 && num <= 1018 && num % 2 === 0;
+  }
+  return false;
+}
+
 export function validateSpaHashRoute(dest, loc, spaValidators, addError) {
   const fragment = dest.slice(1);
-  if (!/(?:^|&)(?:tab|img|story|landmark|item|pin|trail|tour|compare|source)=/i.test(fragment)) {
+  if (!SPA_HASH_KNOWN_PARAM_RE.test(fragment)) {
     return false;
   }
   const params = new URLSearchParams(fragment);
-  const tab = params.get('tab');
-  if (tab !== null && spaValidators?.validTabs?.size > 0 && !spaValidators.validTabs.has(tab)) {
-    addError(`${loc}: invalid SPA hash route tab "${tab}" in "${dest}"`);
-  }
-  const img = params.get('img');
+  const rawTab = params.get('tab');
+  const normalizedTab =
+    rawTab === 'stories' ? 'explore' : rawTab === 'archive' ? 'overview' : rawTab;
   if (
-    img !== null &&
-    spaValidators?.validImageFiles?.size > 0 &&
-    !spaValidators.validImageFiles.has(img)
+    normalizedTab !== null &&
+    spaValidators?.validTabs?.size > 0 &&
+    !spaValidators.validTabs.has(normalizedTab)
   ) {
-    addError(`${loc}: invalid SPA hash route img "${img}" in "${dest}"`);
+    addError(`${loc}: invalid SPA hash route tab "${rawTab}" in "${dest}"`);
   }
+
+  for (const catKey of ['cat', 'category']) {
+    const cat = params.get(catKey);
+    if (cat !== null && !VALID_GALLERY_CATEGORIES_SET.has(cat)) {
+      addError(`${loc}: invalid SPA hash route ${catKey} "${cat}" in "${dest}"`);
+    }
+  }
+
+  for (const imgKey of ['img', 'image', 'file']) {
+    const img = params.get(imgKey);
+    if (
+      img !== null &&
+      spaValidators?.validImageFiles?.size > 0 &&
+      !spaValidators.validImageFiles.has(img)
+    ) {
+      addError(`${loc}: invalid SPA hash route ${imgKey} "${img}" in "${dest}"`);
+    }
+  }
+
   const story = params.get('story');
   if (
     story !== null &&
@@ -455,6 +586,7 @@ export function validateSpaHashRoute(dest, loc, spaValidators, addError) {
   ) {
     addError(`${loc}: invalid SPA hash route story "${story}" in "${dest}"`);
   }
+
   const landmark = params.get('landmark');
   if (
     landmark !== null &&
@@ -463,6 +595,7 @@ export function validateSpaHashRoute(dest, loc, spaValidators, addError) {
   ) {
     addError(`${loc}: invalid SPA hash route landmark "${landmark}" in "${dest}"`);
   }
+
   const pin = params.get('pin');
   if (pin !== null) {
     const parts = pin.trim().split(',');
@@ -480,6 +613,7 @@ export function validateSpaHashRoute(dest, loc, spaValidators, addError) {
       addError(`${loc}: invalid SPA hash route pin "${pin}" in "${dest}"`);
     }
   }
+
   const trail = params.get('trail');
   if (
     trail !== null &&
@@ -488,6 +622,7 @@ export function validateSpaHashRoute(dest, loc, spaValidators, addError) {
   ) {
     addError(`${loc}: invalid SPA hash route trail "${trail}" in "${dest}"`);
   }
+
   const tour = params.get('tour');
   if (
     tour !== null &&
@@ -496,6 +631,15 @@ export function validateSpaHashRoute(dest, loc, spaValidators, addError) {
   ) {
     addError(`${loc}: invalid SPA hash route tour "${tour}" in "${dest}"`);
   }
+
+  const tourStep = params.get('tourStep');
+  if (tourStep !== null) {
+    const stepNum = /^\d+$/.test(tourStep.trim()) ? Number(tourStep.trim()) : Number.NaN;
+    if (!Number.isInteger(stepNum) || stepNum < 1 || stepNum > 20) {
+      addError(`${loc}: invalid SPA hash route tourStep "${tourStep}" in "${dest}"`);
+    }
+  }
+
   const compare = params.get('compare');
   if (
     compare !== null &&
@@ -504,6 +648,233 @@ export function validateSpaHashRoute(dest, loc, spaValidators, addError) {
   ) {
     addError(`${loc}: invalid SPA hash route compare "${compare}" in "${dest}"`);
   }
+
+  const cmode = params.get('cmode');
+  if (cmode !== null && !VALID_IMAGE_COMPARE_MODES_SET.has(cmode.trim())) {
+    addError(`${loc}: invalid SPA hash route cmode "${cmode}" in "${dest}"`);
+  }
+
+  for (const idxKey of ['cb', 'ca']) {
+    const val = params.get(idxKey);
+    if (val !== null) {
+      const trimmed = val.trim();
+      if (compare === 'custom') {
+        if (
+          spaValidators?.validImageFiles?.size > 0 &&
+          !spaValidators.validImageFiles.has(trimmed)
+        ) {
+          addError(`${loc}: invalid SPA hash route ${idxKey} "${val}" in "${dest}"`);
+        }
+      } else if (!/^\d+$/.test(trimmed) || !Number.isSafeInteger(Number(trimmed))) {
+        addError(`${loc}: invalid SPA hash route ${idxKey} "${val}" in "${dest}"`);
+      }
+    }
+  }
+
+  const cpos = params.get('cpos');
+  if (cpos !== null) {
+    const n = /^\d{1,3}$/.test(cpos.trim()) ? Number(cpos.trim()) : Number.NaN;
+    if (!Number.isInteger(n) || n < 0 || n > 100) {
+      addError(`${loc}: invalid SPA hash route cpos "${cpos}" in "${dest}"`);
+    }
+  }
+
+  const gview = params.get('gview');
+  if (gview !== null && !VALID_GALLERY_VIEW_MODES_SET.has(gview.trim())) {
+    addError(`${loc}: invalid SPA hash route gview "${gview}" in "${dest}"`);
+  }
+
+  const sort = params.get('sort');
+  if (sort !== null) {
+    const validForTab =
+      normalizedTab === 'prices'
+        ? VALID_PRICE_SORTS_SET.has(sort)
+        : VALID_GALLERY_SORTS_SET.has(sort) || VALID_PRICE_SORTS_SET.has(sort);
+    if (!validForTab) {
+      addError(`${loc}: invalid SPA hash route sort "${sort}" in "${dest}"`);
+    }
+  }
+
+  const dir = params.get('dir');
+  if (dir !== null && !VALID_SORT_DIRS_SET.has(dir.trim())) {
+    addError(`${loc}: invalid SPA hash route dir "${dir}" in "${dest}"`);
+  }
+
+  const lic = params.get('lic');
+  if (lic !== null && !VALID_LICENCE_TIERS_SET.has(lic)) {
+    addError(`${loc}: invalid SPA hash route lic "${lic}" in "${dest}"`);
+  }
+
+  const decade = params.get('decade');
+  if (decade !== null && !/^\d{4}s$/.test(decade.trim())) {
+    addError(`${loc}: invalid SPA hash route decade "${decade}" in "${dest}"`);
+  }
+
+  for (const bayKey of ['bay', 'house']) {
+    const bayVal = params.get(bayKey);
+    if (bayVal !== null && !isValidTerraceBayParam(bayVal)) {
+      addError(`${loc}: invalid SPA hash route ${bayKey} "${bayVal}" in "${dest}"`);
+    }
+  }
+
+  const era = params.get('era');
+  if (era !== null && era !== 'All' && era !== 'all') {
+    const validEra =
+      normalizedTab === 'gallery'
+        ? VALID_GALLERY_ERAS_SET.has(era)
+        : normalizedTab === 'residents'
+          ? VALID_RESIDENT_ERAS_SET.has(era)
+          : (spaValidators?.validTimelineEras?.size > 0 &&
+              spaValidators.validTimelineEras.has(era)) ||
+            VALID_GALLERY_ERAS_SET.has(era) ||
+            VALID_RESIDENT_ERAS_SET.has(era);
+    if (!validEra) {
+      addError(`${loc}: invalid SPA hash route era "${era}" in "${dest}"`);
+    }
+  }
+
+  const walk = params.get('walk');
+  if (walk !== null && !VALID_WALK_PROXIMITIES_SET.has(walk.trim())) {
+    addError(`${loc}: invalid SPA hash route walk "${walk}" in "${dest}"`);
+  }
+
+  const tier = params.get('tier');
+  if (tier !== null && !VALID_SOURCE_TIERS_SET.has(tier.trim())) {
+    addError(`${loc}: invalid SPA hash route tier "${tier}" in "${dest}"`);
+  }
+
+  const page = params.get('page');
+  if (page !== null) {
+    const pNum = /^\d+$/.test(page.trim()) ? Number(page.trim()) : Number.NaN;
+    if (!Number.isSafeInteger(pNum) || pNum < 1) {
+      addError(`${loc}: invalid SPA hash route page "${page}" in "${dest}"`);
+    }
+  }
+
+  const status = params.get('status');
+  if (status !== null && !VALID_CHECKLIST_STATUSES_SET.has(status.trim())) {
+    addError(`${loc}: invalid SPA hash route status "${status}" in "${dest}"`);
+  }
+
+  const queue = params.get('queue');
+  if (queue !== null && !VALID_CHECKLIST_QUEUES_SET.has(queue.trim())) {
+    addError(`${loc}: invalid SPA hash route queue "${queue}" in "${dest}"`);
+  }
+
+  const locality = params.get('locality');
+  if (locality !== null && !VALID_CHECKLIST_LOCALITIES_SET.has(locality.trim())) {
+    addError(`${loc}: invalid SPA hash route locality "${locality}" in "${dest}"`);
+  }
+
+  const leadCat = params.get('leadCat');
+  if (leadCat !== null && !VALID_CHECKLIST_CATEGORIES_SET.has(leadCat.trim())) {
+    addError(`${loc}: invalid SPA hash route leadCat "${leadCat}" in "${dest}"`);
+  }
+
+  for (const boolKey of ['geo', 'saved', 'aerial', 'boreholes', 'heritage', 'outline']) {
+    const bVal = params.get(boolKey);
+    if (bVal !== null && !VALID_BOOL_VALUES_SET.has(bVal.trim())) {
+      addError(`${loc}: invalid SPA hash route ${boolKey} "${bVal}" in "${dest}"`);
+    }
+  }
+
+  if (params.has('layer')) {
+    addError(
+      `${loc}: deprecated SPA hash route param layer "${params.get('layer')}" in "${dest}" (use base/historic)`
+    );
+  }
+  if (params.has('lng')) {
+    addError(
+      `${loc}: invalid SPA hash route param lng "${params.get('lng')}" in "${dest}" (use lon)`
+    );
+  }
+
+  for (const layerKey of ['base', 'historic', 'overlay']) {
+    const layerVal = params.get(layerKey);
+    if (
+      layerVal !== null &&
+      spaValidators?.validMapLayers?.size > 0 &&
+      !spaValidators.validMapLayers.has(layerVal)
+    ) {
+      addError(`${loc}: invalid SPA hash route ${layerKey} "${layerVal}" in "${dest}"`);
+    }
+  }
+
+  for (const pctKey of ['opacity', 'split']) {
+    const pctVal = params.get(pctKey);
+    if (pctVal !== null) {
+      const n = /^\d{1,3}$/.test(pctVal.trim()) ? Number(pctVal.trim()) : Number.NaN;
+      if (!Number.isInteger(n) || n < 0 || n > 100) {
+        addError(`${loc}: invalid SPA hash route ${pctKey} "${pctVal}" in "${dest}"`);
+      }
+    }
+  }
+
+  for (const modeKey of ['mapMode', 'mode']) {
+    const modeVal = params.get(modeKey);
+    if (modeVal !== null && !VALID_MAP_COMPARE_MODES_SET.has(modeVal.trim())) {
+      addError(`${loc}: invalid SPA hash route ${modeKey} "${modeVal}" in "${dest}"`);
+    }
+  }
+
+  const tiles = params.get('tiles');
+  if (tiles !== null && !VALID_TILE_MODES_SET.has(tiles.trim())) {
+    addError(`${loc}: invalid SPA hash route tiles "${tiles}" in "${dest}"`);
+  }
+
+  const wms = params.get('wms');
+  if (wms !== null && spaValidators?.validWmsIds?.size > 0) {
+    const tokens = wms
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (tokens.length === 0 || tokens.some((t) => !spaValidators.validWmsIds.has(t))) {
+      addError(`${loc}: invalid SPA hash route wms "${wms}" in "${dest}"`);
+    }
+  }
+
+  const pinFilter = params.get('pinFilter');
+  if (
+    pinFilter !== null &&
+    spaValidators?.validPinFilters?.size > 0 &&
+    !spaValidators.validPinFilters.has(pinFilter)
+  ) {
+    addError(`${loc}: invalid SPA hash route pinFilter "${pinFilter}" in "${dest}"`);
+  }
+
+  const rawLat = params.get('lat');
+  const rawLon = params.get('lon');
+  if (rawLat !== null || rawLon !== null) {
+    if (rawLat === null || rawLon === null || rawLat.trim() === '' || rawLon.trim() === '') {
+      addError(`${loc}: SPA hash route requires both lat and lon together in "${dest}"`);
+    } else {
+      const lat = Number(rawLat);
+      const lon = Number(rawLon);
+      if (!Number.isFinite(lat) || lat < -90 || lat > 90) {
+        addError(`${loc}: invalid SPA hash route lat "${rawLat}" in "${dest}"`);
+      }
+      if (!Number.isFinite(lon) || lon < -180 || lon > 180) {
+        addError(`${loc}: invalid SPA hash route lon "${rawLon}" in "${dest}"`);
+      }
+    }
+  }
+
+  const zoom = params.get('zoom');
+  if (zoom !== null) {
+    const zNum = /^\d{1,2}$/.test(zoom.trim()) ? Number(zoom.trim()) : Number.NaN;
+    if (!Number.isInteger(zNum) || zNum < 13 || zNum > 20) {
+      addError(`${loc}: invalid SPA hash route zoom "${zoom}" in "${dest}"`);
+    }
+  }
+
+  const spyglass = params.get('spyglass');
+  if (spyglass !== null) {
+    const sNum = /^\d{1,4}$/.test(spyglass.trim()) ? Number(spyglass.trim()) : Number.NaN;
+    if (!Number.isFinite(sNum) || sNum <= 0) {
+      addError(`${loc}: invalid SPA hash route spyglass "${spyglass}" in "${dest}"`);
+    }
+  }
+
   const source = params.get('source');
   if (
     source !== null &&
@@ -512,6 +883,7 @@ export function validateSpaHashRoute(dest, loc, spaValidators, addError) {
   ) {
     addError(`${loc}: invalid SPA hash route source "${source}" in "${dest}"`);
   }
+
   const item = params.get('item');
   if (item !== null) {
     const knownItem =
@@ -914,8 +1286,142 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     });
   }
 
-  // 2b. Parse src/data/overviewSources.ts (URLs + archiveRef mappings)
+  // 2b. Parse src/data/overviewSources.ts (URLs + archiveRef mappings + Gazette metadata)
   let sourceUrlCount = 0;
+  const gazetteMetaByUrl = new Map();
+  const GAZETTE_MONTH_MAP = {
+    january: '01',
+    jan: '01',
+    february: '02',
+    feb: '02',
+    march: '03',
+    mar: '03',
+    april: '04',
+    apr: '04',
+    may: '05',
+    june: '06',
+    jun: '06',
+    july: '07',
+    jul: '07',
+    august: '08',
+    aug: '08',
+    september: '09',
+    sept: '09',
+    sep: '09',
+    october: '10',
+    oct: '10',
+    november: '11',
+    nov: '11',
+    december: '12',
+    dec: '12',
+  };
+  const GAZETTE_STOPWORDS = new Set([
+    'london',
+    'edinburgh',
+    'belfast',
+    'gazette',
+    'issue',
+    'issues',
+    'page',
+    'pages',
+    'supplement',
+    'notice',
+    'notices',
+    'archive',
+    'official',
+    'record',
+    'records',
+    'entry',
+    'entries',
+    'from',
+    'with',
+    'that',
+    'this',
+    'near',
+    'over',
+    'into',
+    'under',
+    'about',
+    'between',
+    'staffordshire',
+    'england',
+    'wales',
+    'britain',
+    'british',
+    'united',
+    'kingdom',
+    'january',
+    'february',
+    'march',
+    'april',
+    'june',
+    'july',
+    'august',
+    'september',
+    'october',
+    'november',
+    'december',
+  ]);
+  function extractGazetteDateFromText(text) {
+    const s = String(text ?? '');
+    const isoMatch = s.match(/\b((?:1[6-9]|20)\d{2}-\d{2}-\d{2})\b/);
+    if (isoMatch) return isoMatch[1];
+    const dmyMatch = s.match(
+      /\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+((?:1[6-9]|20)\d{2})\b/i
+    );
+    if (dmyMatch) {
+      const day = dmyMatch[1].padStart(2, '0');
+      const month = GAZETTE_MONTH_MAP[dmyMatch[2].toLowerCase()];
+      const year = dmyMatch[3];
+      if (month) return `${year}-${month}-${day}`;
+    }
+    return null;
+  }
+  function extractGazetteKeywordsFromText(text) {
+    const cleaned = String(text ?? '')
+      .replace(/https?:\/\/\S+/gi, ' ')
+      .replace(/[^A-Za-z0-9\s'-]/g, ' ');
+    const tokens = [];
+    for (const rawTok of cleaned.split(/\s+/)) {
+      const tok = rawTok.replace(/^['-]+|['-]+$/g, '');
+      if (tok.length < 4) continue;
+      if (/^\d+$/.test(tok)) continue;
+      const lower = tok.toLowerCase();
+      if (GAZETTE_STOPWORDS.has(lower)) continue;
+      if (!tokens.includes(tok)) tokens.push(tok);
+      if (tokens.length >= 6) break;
+    }
+    return tokens;
+  }
+  function recordGazetteMeta(url, text) {
+    if (!url || !text) return;
+    let host = '';
+    let canonicalKey;
+    try {
+      const u = new URL(String(url).trim());
+      host = u.hostname.replace(/^www\./, '').toLowerCase();
+      canonicalKey = canonicalizeUrl(url);
+    } catch {
+      return;
+    }
+    if (host !== 'thegazette.co.uk') return;
+    const expectedDate = extractGazetteDateFromText(text);
+    const expectedKeywords = extractGazetteKeywordsFromText(text);
+    if (!expectedDate && expectedKeywords.length === 0) return;
+    const existing = gazetteMetaByUrl.get(canonicalKey) ?? {
+      expectedDate: null,
+      expectedKeywords: [],
+    };
+    if (!existing.expectedDate && expectedDate) {
+      existing.expectedDate = expectedDate;
+    }
+    for (const kw of expectedKeywords) {
+      if (!existing.expectedKeywords.includes(kw)) {
+        existing.expectedKeywords.push(kw);
+      }
+    }
+    gazetteMetaByUrl.set(canonicalKey, existing);
+  }
   function scanSourceRegistryFile(filePath, fileLabel, { required = false } = {}) {
     if (!fs.existsSync(filePath)) {
       if (required) addError(`Missing ${fileLabel}`);
@@ -943,6 +1449,11 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     });
 
     const parsed = parseSourcesContent(content, fileLabel);
+    for (const meta of parsed.entries.values()) {
+      if (meta?.url && meta?.label) {
+        recordGazetteMeta(meta.url, meta.label);
+      }
+    }
     for (const [urlKey, refs] of parsed.archiveRefsByUrl.entries()) {
       let canonicalKey;
       try {
@@ -1166,6 +1677,13 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     'src/data/mapData.ts',
     'src/data/localStories.ts',
     'src/data/sources.ts',
+    'src/data/sourcesCore.ts',
+    'src/data/sourcesNational.ts',
+    'src/data/sourcesMedia.ts',
+    'src/data/comparisonPlatesIndex.json',
+    'src/data/mapPlatesIndex.json',
+    'src/data/storyPlatesIndex.json',
+    'src/data/timelineSpatialPlatesIndex.json',
     'src/data/imageManifest.json',
     'src/data/heroManifest.json',
     'src/data/exploreMedia.json',
@@ -1255,6 +1773,33 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
         const isOriginHint = /\brel\s*=\s*["'](?:dns-prefetch|preconnect)["']/i.test(match[0]);
         validateExternalUrl(href, 'index.html', { skipLive: isOriginHint });
       }
+    }
+  }
+
+  // Enrich thegazette.co.uk entries with expectedDate and expectedKeywords for probeGazetteUrl
+  for (const item of externalLinks) {
+    const bareHost = String(item.hostname ?? '')
+      .replace(/^www\./, '')
+      .toLowerCase();
+    if (bareHost !== 'thegazette.co.uk') continue;
+    let canonicalKey;
+    try {
+      canonicalKey = canonicalizeUrl(item.url);
+    } catch {
+      canonicalKey = String(item.url).trim();
+    }
+    const sourceMeta = gazetteMetaByUrl.get(canonicalKey);
+    const labelDate = item.linkLabel ? extractGazetteDateFromText(item.linkLabel) : null;
+    const labelKeywords = item.linkLabel ? extractGazetteKeywordsFromText(item.linkLabel) : [];
+    const expectedDate = sourceMeta?.expectedDate ?? labelDate;
+    const mergedKeywords = [
+      ...new Set([...(sourceMeta?.expectedKeywords ?? []), ...labelKeywords]),
+    ];
+    if (expectedDate) {
+      item.expectedDate = expectedDate;
+    }
+    if (mergedKeywords.length > 0) {
+      item.expectedKeywords = mergedKeywords;
     }
   }
 

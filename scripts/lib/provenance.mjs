@@ -110,6 +110,7 @@ export function extractQuotedField(block, fieldName) {
  */
 export function parseSourcesContent(content, sourceLabel = 'src/data/sources.ts') {
   const definedSourceIds = new Set();
+  const duplicateIds = [];
   const entries = new Map();
   const idsByUrl = new Map();
   const archiveRefsByUrl = new Map();
@@ -119,6 +120,13 @@ export function parseSourcesContent(content, sourceLabel = 'src/data/sources.ts'
     const idMatch = block.match(/^([a-z0-9_]+)\s*:/);
     if (!idMatch) continue;
     const id = idMatch[1];
+    if (definedSourceIds.has(id)) {
+      duplicateIds.push({
+        id,
+        firstSource: entries.get(id)?.sourceLabel ?? sourceLabel,
+        duplicateSource: sourceLabel,
+      });
+    }
     definedSourceIds.add(id);
 
     const label = extractQuotedField(block, 'label');
@@ -146,27 +154,38 @@ export function parseSourcesContent(content, sourceLabel = 'src/data/sources.ts'
 
   return {
     definedSourceIds,
+    duplicateIds,
     entries,
     idsByUrl,
     archiveRefsByUrl,
   };
 }
 
-/**
- * Reads and parses a single TypeScript source registry file from disk.
- *
- * @param {string} filePath
- * @param {string} [sourceLabel]
- */
-function parseSourcesFile(filePath, sourceLabel = filePath) {
-  const content = readSourcesRegistryContent(filePath);
-  return parseSourcesContent(content, sourceLabel);
+function expandSourceFileSpecs(fileSpecs) {
+  const expanded = [];
+  for (const spec of fileSpecs) {
+    const filePath = typeof spec === 'string' ? spec : spec.path;
+    const label = typeof spec === 'string' ? spec : (spec.label ?? spec.path);
+    expanded.push({ path: filePath, label });
+    if (path.basename(filePath) === 'sources.ts') {
+      const dir = path.dirname(filePath);
+      const labelDir = path.posix.dirname(String(label).replace(/\\/g, '/'));
+      for (const shardName of SOURCE_SHARD_FILENAMES) {
+        const shardPath = path.join(dir, shardName);
+        if (fs.existsSync(shardPath)) {
+          const shardLabel = labelDir && labelDir !== '.' ? `${labelDir}/${shardName}` : shardPath;
+          expanded.push({ path: shardPath, label: shardLabel });
+        }
+      }
+    }
+  }
+  return expanded;
 }
 
 /**
  * Reads and merges multiple TypeScript source registry files (e.g.,
- * `src/data/overviewSources.ts` and `src/data/sources.ts`), tracking any
- * duplicate SourceId keys defined in more than one file.
+ * `src/data/overviewSources.ts` and `src/data/sources.ts` plus its sibling
+ * shards), tracking any intra-file or cross-shard duplicate SourceId keys.
  *
  * @param {Array<string | { path: string, label?: string }>} fileSpecs
  */
@@ -177,12 +196,13 @@ export function parseSourceFiles(fileSpecs) {
   const idsByUrl = new Map();
   const archiveRefsByUrl = new Map();
 
-  for (const spec of fileSpecs) {
-    const filePath = typeof spec === 'string' ? spec : spec.path;
-    const label = typeof spec === 'string' ? spec : (spec.label ?? spec.path);
+  for (const { path: filePath, label } of expandSourceFileSpecs(fileSpecs)) {
     if (!fs.existsSync(filePath)) continue;
 
-    const parsed = parseSourcesFile(filePath, label);
+    const parsed = parseSourcesContent(fs.readFileSync(filePath, 'utf8'), label);
+    for (const intraDup of parsed.duplicateIds) {
+      duplicateIds.push(intraDup);
+    }
     for (const [id, meta] of parsed.entries.entries()) {
       if (definedSourceIds.has(id)) {
         duplicateIds.push({

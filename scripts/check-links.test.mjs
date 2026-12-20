@@ -456,4 +456,120 @@ describe('check-links markdown & allowlist helpers', () => {
     expect(dateMismatch.ok).toBe(false);
     expect(dateMismatch.error).toMatch(/expectedDate|1918-03-21/i);
   });
+
+  it('populates expectedDate and expectedKeywords on Gazette links and deduplicates source shards and plate indexes', () => {
+    const repoRoot = path.resolve(import.meta.dirname, '..');
+    const collected = collectRepoExternalLinks(repoRoot);
+    expect(collected.errors).toEqual([]);
+
+    const gazetteLinks = collected.externalLinks.filter(
+      (item) => item.hostname === 'www.thegazette.co.uk' || item.hostname === 'thegazette.co.uk'
+    );
+    expect(gazetteLinks.length).toBeGreaterThan(0);
+    expect(gazetteLinks.some((item) => Boolean(item.expectedDate))).toBe(true);
+    expect(
+      gazetteLinks.some(
+        (item) => Array.isArray(item.expectedKeywords) && item.expectedKeywords.length > 0
+      )
+    ).toBe(true);
+
+    // Ensure shard files and generated plate indexes are not double-scanned by step 4b
+    const dupShardLinks = collected.externalLinks.filter((item) =>
+      /src\/data\/(?:sourcesCore|sourcesNational|sourcesMedia)\.ts|PlatesIndex\.json/.test(
+        String(item.location)
+      )
+    );
+    expect(dupShardLinks).toEqual([]);
+
+    // Confirm buildUniqueLinksMap preserves expectedDate & expectedKeywords across duplicate URLs
+    const merged = buildUniqueLinksMap([
+      {
+        url: 'https://www.thegazette.co.uk/London/issue/24822/page/2018',
+        hostname: 'www.thegazette.co.uk',
+        location: 'docs/962_leek_road_dossier.md:10',
+      },
+      {
+        url: 'https://www.thegazette.co.uk/London/issue/24822/page/2018',
+        hostname: 'www.thegazette.co.uk',
+        location: 'src/data/sources.ts:10',
+        expectedDate: '1880-03-12',
+        expectedKeywords: ['Bucknall', 'Colliery'],
+      },
+    ]);
+    const entry = [...merged.values()][0];
+    expect(entry.expectedDate).toBe('1880-03-12');
+    expect(entry.expectedKeywords).toEqual(['Bucknall', 'Colliery']);
+  });
+
+  it('validates extended hashState.ts query parameters in validateSpaHashRoute', () => {
+    const repoRoot = path.resolve(import.meta.dirname, '..');
+    const validators = loadSpaHashValidators(repoRoot);
+    expect(validators.validMapLayers.size).toBeGreaterThan(0);
+    expect(validators.validWmsIds.size).toBeGreaterThan(0);
+    expect(validators.validPinFilters.size).toBeGreaterThan(0);
+    expect(validators.validTimelineEras.size).toBeGreaterThan(0);
+
+    const okErrors = [];
+    validateSpaHashRoute(
+      '#tab=map&zoom=16&opacity=65&split=50&lat=53.0285&lon=-2.1422&tourStep=2&aerial=1&tiles=live&mapMode=split',
+      'TEST.md',
+      validators,
+      (msg) => okErrors.push(msg)
+    );
+    validateSpaHashRoute(
+      '#tab=gallery&decade=1960s&geo=1&gview=map&sort=date-asc&lic=open&cpos=40&cmode=fade',
+      'TEST.md',
+      validators,
+      (msg) => okErrors.push(msg)
+    );
+    validateSpaHashRoute('#tab=terrace&bay=962', 'TEST.md', validators, (msg) =>
+      okErrors.push(msg)
+    );
+    validateSpaHashRoute(
+      '#tab=sources&tier=primary&page=2&saved=true',
+      'TEST.md',
+      validators,
+      (msg) => okErrors.push(msg)
+    );
+    expect(okErrors).toEqual([]);
+
+    const badErrors = [];
+    validateSpaHashRoute(
+      '#tab=map&zoom=25&opacity=150&split=200&lat=95&lon=200&lng=-2.1&layer=old&tourStep=99&aerial=maybe&tiles=bogus&base=nonexistent',
+      'TEST.md',
+      validators,
+      (msg) => badErrors.push(msg)
+    );
+    validateSpaHashRoute(
+      '#tab=gallery&decade=1960&cpos=120&cmode=invalid&bay=961&page=0&walk=mars&queue=bogus',
+      'TEST.md',
+      validators,
+      (msg) => badErrors.push(msg)
+    );
+    for (const token of [
+      'zoom',
+      'opacity',
+      'split',
+      'lat',
+      'lon',
+      'lng',
+      'layer',
+      'tourStep',
+      'aerial',
+      'tiles',
+      'base',
+      'decade',
+      'cpos',
+      'cmode',
+      'bay',
+      'page',
+      'walk',
+      'queue',
+    ]) {
+      expect(
+        badErrors.some((e) => e.includes(token)),
+        `expected validation error for "${token}"`
+      ).toBe(true);
+    }
+  });
 });

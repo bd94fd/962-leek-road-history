@@ -7,6 +7,7 @@ import {
   validateDocDerivativeSubCounts,
   validateDocImageCountMentions,
   validateGalleryMetadataHygiene,
+  validateLandingHeroMedia,
   validateSourceCatalog,
 } from './check-assets.mjs';
 
@@ -145,8 +146,16 @@ describe('check-assets Wave 91 guardrails', () => {
           version: 3,
           tracks: {
             'story:test': {
-              male: { src: '/audio/male/t.mp3', durationSec: 10, segments: [] },
-              female: { src: '/audio/female/t.mp3', durationSec: 10, segments: [] },
+              male: {
+                src: '/audio/male/t.mp3',
+                durationSec: 10,
+                segments: [{ startSec: 0, endSec: 10 }],
+              },
+              female: {
+                src: '/audio/female/t.mp3',
+                durationSec: 10,
+                segments: [{ startSec: 0, endSec: 10 }],
+              },
             },
           },
         })
@@ -170,6 +179,154 @@ describe('check-assets Wave 91 guardrails', () => {
         )
       ).toBe(true);
       expect(errors.some((e) => e.includes('AUDIO_CACHE=v2 lags behind'))).toBe(true);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('rejects omitted/empty segments, negative or non-finite timestamps, and orphan MP3s anywhere under public/audio/', () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-assets-audio-hardened-'));
+    try {
+      const audioDir = path.join(tmpDir, 'audio');
+      fs.mkdirSync(path.join(audioDir, 'male'), { recursive: true });
+      fs.mkdirSync(path.join(audioDir, 'female'), { recursive: true });
+      fs.mkdirSync(path.join(audioDir, 'extra-subdir'), { recursive: true });
+      fs.writeFileSync(path.join(audioDir, 'male', 'a.mp3'), Buffer.from('not-an-mp3-placeholder'));
+      fs.writeFileSync(
+        path.join(audioDir, 'female', 'a.mp3'),
+        Buffer.from('not-an-mp3-placeholder')
+      );
+      fs.writeFileSync(path.join(audioDir, 'male', 'b.mp3'), Buffer.from('not-an-mp3-placeholder'));
+      fs.writeFileSync(
+        path.join(audioDir, 'female', 'b.mp3'),
+        Buffer.from('not-an-mp3-placeholder')
+      );
+      // Stray orphan MP3s at root and in unexpected subdirectory
+      fs.writeFileSync(path.join(audioDir, 'stray-root.mp3'), Buffer.from('ID3'));
+      fs.writeFileSync(path.join(audioDir, 'extra-subdir', 'stray-sub.mp3'), Buffer.from('ID3'));
+
+      const manifestPath = path.join(tmpDir, 'audioManifest.json');
+      fs.writeFileSync(
+        manifestPath,
+        JSON.stringify({
+          version: 3,
+          tracks: {
+            'story:omitted-and-empty': {
+              male: { src: '/audio/male/a.mp3', durationSec: 10 },
+              female: { src: '/audio/female/a.mp3', durationSec: 10, segments: [] },
+            },
+            'story:bad-timestamps': {
+              male: {
+                src: '/audio/male/b.mp3',
+                durationSec: 10,
+                segments: [{ startSec: -1, endSec: 5 }],
+              },
+              female: {
+                src: '/audio/female/b.mp3',
+                durationSec: 10,
+                segments: [{ startSec: null, endSec: 5 }],
+              },
+            },
+          },
+        })
+      );
+
+      const errors = [];
+      validateAudioManifest({
+        audioManifestPath: manifestPath,
+        publicAudioDir: audioDir,
+        addError: (msg) => errors.push(msg),
+      });
+
+      expect(
+        errors.some(
+          (e) =>
+            e.includes('story:omitted-and-empty.male') &&
+            e.includes('missing or empty segments array')
+        )
+      ).toBe(true);
+      expect(
+        errors.some(
+          (e) =>
+            e.includes('story:omitted-and-empty.female') &&
+            e.includes('missing or empty segments array')
+        )
+      ).toBe(true);
+      expect(
+        errors.some(
+          (e) =>
+            e.includes('story:bad-timestamps.male.segments[0]') &&
+            e.includes('non-monotonic or out-of-range timestamps')
+        )
+      ).toBe(true);
+      expect(
+        errors.some(
+          (e) =>
+            e.includes('story:bad-timestamps.female.segments[0]') &&
+            e.includes('non-monotonic or out-of-range timestamps')
+        )
+      ).toBe(true);
+      expect(errors.some((e) => e.includes('public/audio/stray-root.mp3'))).toBe(true);
+      expect(errors.some((e) => e.includes('public/audio/extra-subdir/stray-sub.mp3'))).toBe(true);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('validates landingHeroMedia.json parity against STORY_SUMMARY_BASES[0], imageManifest, and hydrated imageVariants', () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-assets-landing-hero-'));
+    try {
+      const landingHeroPath = path.join(tmpDir, 'landingHeroMedia.json');
+      const expectedFile = 'hero_story.jpg';
+      const expectedVariant = {
+        width: 800,
+        height: 500,
+        profile: 'photo',
+        full: '/images/optimized/hero_story.full.webp',
+        avif: { full: '/images/optimized/hero_story.full.avif' },
+      };
+      const manifestByFile = new Map([
+        [expectedFile, { file: expectedFile, alt: 'Canonical alt' }],
+      ]);
+      const variantsMap = { [expectedFile]: expectedVariant };
+
+      // Clean case
+      fs.writeFileSync(
+        landingHeroPath,
+        JSON.stringify({ file: expectedFile, alt: 'Canonical alt', variant: expectedVariant })
+      );
+      const cleanErrors = [];
+      validateLandingHeroMedia({
+        landingHeroMediaPath: landingHeroPath,
+        expectedHeroFile: expectedFile,
+        manifestByFile,
+        variantsMap,
+        addError: (msg) => cleanErrors.push(msg),
+      });
+      expect(cleanErrors).toEqual([]);
+
+      // Drift case (stale file, alt, and variant)
+      fs.writeFileSync(
+        landingHeroPath,
+        JSON.stringify({
+          file: 'wrong_hero.jpg',
+          alt: 'Stale alt',
+          variant: { ...expectedVariant, width: 640 },
+        })
+      );
+      const driftErrors = [];
+      validateLandingHeroMedia({
+        landingHeroMediaPath: landingHeroPath,
+        expectedHeroFile: expectedFile,
+        manifestByFile,
+        variantsMap,
+        addError: (msg) => driftErrors.push(msg),
+      });
+      expect(driftErrors.some((e) => e.includes('does not match STORY_SUMMARY_BASES[0]'))).toBe(
+        true
+      );
+      expect(driftErrors.some((e) => e.includes('alt is out of sync'))).toBe(true);
+      expect(driftErrors.some((e) => e.includes('variant is out of sync'))).toBe(true);
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
