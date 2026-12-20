@@ -161,7 +161,7 @@ export function shouldUseCompactDesktopPins(pins: readonly SpatialLandmarkPin[])
   return false;
 }
 
-export interface EraMapPlateStageProps {
+interface EraMapPlateStageProps {
   activeMapItem: GalleryItem;
   activePlatePins: readonly SpatialLandmarkPin[];
   highlightedLandmarkId?: string | null;
@@ -332,7 +332,7 @@ export function EraMapPlateStage({
   );
 }
 
-export interface EraMapPlateNoticesProps {
+interface EraMapPlateNoticesProps {
   isAlternatePlateWithoutPins: boolean;
   isHighlightedLandmarkUnpinned: boolean;
   highlightedLandmark: LandmarkIndexEntry | null;

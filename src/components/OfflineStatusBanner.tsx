@@ -1,6 +1,6 @@
 import { WifiOff } from 'lucide-react';
 
-export interface OfflineStatusBannerProps {
+interface OfflineStatusBannerProps {
   message?: string;
   actionLabel?: string;
   onAction?: () => void;

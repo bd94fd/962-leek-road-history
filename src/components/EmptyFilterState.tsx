@@ -1,4 +1,4 @@
-export interface EmptyFilterStateProps {
+interface EmptyFilterStateProps {
   message: string;
   resetLabel?: string;
   onReset?: () => void;

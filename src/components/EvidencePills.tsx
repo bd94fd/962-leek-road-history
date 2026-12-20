@@ -1,7 +1,7 @@
 import { ChevronDown, Image as ImageIcon } from 'lucide-react';
 import { useState } from 'react';
 
-export interface EvidencePillItem {
+interface EvidencePillItem {
   file: string;
   caption: string;
   archiveRef?: string;

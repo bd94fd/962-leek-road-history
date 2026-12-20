@@ -265,10 +265,73 @@ export async function runCachedBatchQueries(
  *   values: Record<string, any>;
  * }}
  */
-export function parseCommonResearchArgs(argv, extraOptions = {}) {
-  const { values } = nodeParseArgs({
+/**
+ * Parses a bounded integer CLI flag value, throwing a `RangeError` on
+ * non-integer or out-of-range inputs.
+ *
+ * @param {string} flagName
+ * @param {unknown} value
+ * @param {{ min?: number, max?: number }} [bounds]
+ * @returns {number}
+ */
+export function parseBoundedIntFlag(
+  flagName,
+  value,
+  { min = Number.MIN_SAFE_INTEGER, max = Number.MAX_SAFE_INTEGER } = {}
+) {
+  const raw = typeof value === 'string' ? value.trim() : '';
+  if (!/^-?\d+$/.test(raw)) {
+    throw new RangeError(`Invalid ${flagName} value "${value}": expected an integer`);
+  }
+  const parsed = Number.parseInt(raw, 10);
+  if (!Number.isSafeInteger(parsed) || parsed < min || parsed > max) {
+    if (max === Number.MAX_SAFE_INTEGER) {
+      throw new RangeError(`Invalid ${flagName} value "${parsed}": expected integer >= ${min}`);
+    }
+    throw new RangeError(
+      `Invalid ${flagName} value "${parsed}": must be an integer between ${min} and ${max}`
+    );
+  }
+  return parsed;
+}
+
+/**
+ * Parses CLI flags shared across all research query scripts (`--help`/`-h`,
+ * `--json`, `--no-cache`, `--out <path>`, `--cache-ttl <seconds>`) plus any
+ * script-specific options passed via `extraOptions`.
+ *
+ * @param {string[]} argv
+ * @param {Record<string, import('node:util').ParseArgsOptionConfig>} [extraOptions]
+ * @param {{
+ *   strict?: boolean;
+ *   validateCacheTtl?: boolean;
+ *   tokens?: boolean;
+ *   defaultCacheTtlSeconds?: number;
+ * }} [config]
+ * @returns {{
+ *   help: boolean;
+ *   json: boolean;
+ *   noCache: boolean;
+ *   out: string | null;
+ *   cacheTtlSeconds: number;
+ *   values: Record<string, any>;
+ *   tokens?: import('node:util').Token[];
+ * }}
+ */
+export function parseCommonResearchArgs(
+  argv,
+  extraOptions = {},
+  {
+    strict = false,
+    validateCacheTtl = false,
+    tokens = false,
+    defaultCacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
+  } = {}
+) {
+  const parsedArgs = nodeParseArgs({
     args: argv,
-    strict: false,
+    strict,
+    tokens,
     options: {
       help: { type: 'boolean', short: 'h', default: false },
       json: { type: 'boolean', default: false },
@@ -278,11 +341,16 @@ export function parseCommonResearchArgs(argv, extraOptions = {}) {
       ...extraOptions,
     },
   });
+  const { values } = parsedArgs;
 
-  let cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS;
+  let cacheTtlSeconds = defaultCacheTtlSeconds;
   if (typeof values['cache-ttl'] === 'string') {
-    const parsed = Number.parseInt(values['cache-ttl'], 10);
-    if (Number.isFinite(parsed) && parsed >= 0) cacheTtlSeconds = parsed;
+    if (validateCacheTtl) {
+      cacheTtlSeconds = parseBoundedIntFlag('--cache-ttl', values['cache-ttl'], { min: 0 });
+    } else {
+      const parsed = Number.parseInt(values['cache-ttl'], 10);
+      if (Number.isFinite(parsed) && parsed >= 0) cacheTtlSeconds = parsed;
+    }
   }
 
   return {
@@ -292,6 +360,7 @@ export function parseCommonResearchArgs(argv, extraOptions = {}) {
     out: typeof values.out === 'string' && values.out ? values.out : null,
     cacheTtlSeconds,
     values,
+    ...(tokens ? { tokens: parsedArgs.tokens } : {}),
   };
 }
 

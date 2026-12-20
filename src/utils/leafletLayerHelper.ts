@@ -300,7 +300,7 @@ function resolveLocalPlateFileUrl(imageFile: string, preferAvif?: boolean): stri
   );
 }
 
-export interface ManagedLayerMountOptions {
+interface ManagedLayerMountOptions {
   map: L.Map;
   pane?: string;
   opacity?: number;
@@ -517,7 +517,7 @@ export function mountManagedMapLayer(
   };
 }
 
-export interface GalleryEraLayerSuggestion {
+interface GalleryEraLayerSuggestion {
   kind: 'historic' | 'base';
   layerId: HistoricOverlayLayer['id'] | MapBaseLayer['id'];
   label: string;

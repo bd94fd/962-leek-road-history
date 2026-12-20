@@ -362,6 +362,7 @@ describe('Security hardening — outbound URL & redirect SSRF guard, stream canc
 
       await expect(
         resolveTnaRecordHierarchy('C12345', {
+          cacheDir: null,
           circuitBreaker: trippedBreaker,
           fetchImpl: customFetch,
           timeoutMs: 250,
@@ -398,6 +399,7 @@ describe('Security hardening — outbound URL & redirect SSRF guard, stream canc
 
       const closedBreaker = createCircuitBreaker();
       const resolved = await resolveTnaRecordHierarchy('C12345', {
+        cacheDir: null,
         circuitBreaker: closedBreaker,
         fetchImpl: closedFetch,
         timeoutMs: 250,
@@ -434,6 +436,7 @@ describe('Security hardening — outbound URL & redirect SSRF guard, stream canc
 
       await expect(
         resolveTnaRecordHierarchy('C20001', {
+          cacheDir: null,
           circuitBreaker: breaker402,
           fetchImpl: parent402Fetch,
           timeoutMs: 250,
@@ -461,6 +464,7 @@ describe('Security hardening — outbound URL & redirect SSRF guard, stream canc
 
       await expect(
         resolveTnaRecordHierarchy('C20002', {
+          cacheDir: null,
           circuitBreaker: breaker429,
           fetchImpl: parent429Fetch,
           maxRetries: 1,

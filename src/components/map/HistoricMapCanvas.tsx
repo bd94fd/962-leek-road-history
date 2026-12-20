@@ -9,7 +9,7 @@ import { SpyglassLensOverlay } from '../SpyglassLensOverlay';
 import { StepperControls } from '../StepperControls';
 import { LiveOsgbReadout, type LiveOsgbReadoutHandle } from './HistoricMapWidgets';
 
-export interface HistoricMapCanvasProps {
+interface HistoricMapCanvasProps {
   mapWrapperRef: RefObject<HTMLDivElement | null>;
   mapContainerRef: RefObject<HTMLDivElement | null>;
   rightMapContainerRef: RefObject<HTMLDivElement | null>;

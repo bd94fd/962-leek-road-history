@@ -1,9 +1,10 @@
 /**
- * Static export boundary check for `src/**`.
+ * Static export boundary check for `src/**` and `scripts/lib/**`.
  *
- * Ensures every runtime value export in production `src/` modules has at least
- * one non-test production caller (in `src/`, `scripts/`, or `vite.config.ts`),
- * preventing dead or test-only exports from silently re-accumulating.
+ * Ensures every runtime value export in production `src/` and `scripts/lib/`
+ * modules has at least one non-test production caller (in `src/`, `scripts/`,
+ * or `vite.config.ts`), preventing dead or test-only exports from silently
+ * re-accumulating.
  *
  * Type-only exports (`export type`, `export interface`, `export { type Foo }`)
  * are ignored because they are erased at build time.
@@ -40,6 +41,40 @@ const ALLOWED_UNUSED_EXPORTS = new Set([
   'src/contexts/AudioTourContext.tsx:useAudioTour',
   // Retained gallery resolver utility covered by evidenceLinks.test.ts and wave27Performance.test.tsx
   'src/data/evidenceLinks.ts:resolveEvidenceItems',
+  // Public Node-side helper symmetric with src/utils/imageVariantHydration.ts, covered by unit tests
+  'scripts/lib/image-variant-hydration.mjs:hydrateImageVariant',
+  // Public SSRF IP-classification primitive covered by securityHardening.test.ts
+  'scripts/lib/outbound-url-guard.mjs:isPrivateOrReservedIp',
+  // Asset-sync primitives covered directly by scripts/lib/asset-sync.test.mjs
+  'scripts/lib/asset-sync.mjs:ASSET_SYNC_USER_AGENT',
+  'scripts/lib/asset-sync.mjs:DEFAULT_MAX_RETRY_DELAY_MS',
+  'scripts/lib/asset-sync.mjs:REDIRECT_STATUSES',
+  'scripts/lib/asset-sync.mjs:mergeAndWriteImageManifest',
+  'scripts/lib/asset-sync.mjs:parseRetryAfterMs',
+  'scripts/lib/asset-sync.mjs:sleep',
+  'scripts/lib/asset-sync.mjs:validateAndNormalizeImageBuffer',
+  // Geodesic helper exported alongside validateComparisonPairsGeoProximity
+  'scripts/lib/comparison-geo.mjs:haversineMeters',
+  // Public Firecrawl barrel facade re-exports consumed by tests and research tooling
+  'scripts/lib/firecrawl/index.mjs:CircuitBreakerOpenError',
+  'scripts/lib/firecrawl/index.mjs:DEFAULT_CORRIDOR_EXTRACT_PROMPT',
+  'scripts/lib/firecrawl/index.mjs:DEFAULT_CORRIDOR_EXTRACT_SCHEMA',
+  'scripts/lib/firecrawl/index.mjs:DEFAULT_FIRECRAWL_API_BASE_URL',
+  'scripts/lib/firecrawl/index.mjs:DEFAULT_FIRECRAWL_TIMEOUT_MS',
+  'scripts/lib/firecrawl/index.mjs:QuotaError',
+  'scripts/lib/firecrawl/index.mjs:UpstreamScrapeError',
+  'scripts/lib/firecrawl/index.mjs:buildFirecrawlDraft',
+  'scripts/lib/firecrawl/index.mjs:buildSecondaryLeadDraft',
+  'scripts/lib/firecrawl/index.mjs:createSlotPool',
+  'scripts/lib/firecrawl/index.mjs:formatStructuredExtraction',
+  'scripts/lib/firecrawl/index.mjs:inferRepositoryCode',
+  // Public provenance barrel facade re-exports from scripts/lib/ingestion-gate.mjs
+  'scripts/lib/provenance.mjs:DISALLOWED_DOMAINS',
+  'scripts/lib/provenance.mjs:EXCLUDED_TNA_IDS',
+  'scripts/lib/provenance.mjs:EXCLUDED_TNA_ID_REGEX',
+  'scripts/lib/provenance.mjs:HOMONYM_EXCLUSIONS',
+  'scripts/lib/provenance.mjs:checkHomonymExclusion',
+  'scripts/lib/provenance.mjs:isModernPersonalBankruptcy',
 ]);
 
 function toPosixRel(absPath) {
@@ -51,6 +86,7 @@ function isTestFile(relPath) {
     relPath.startsWith('src/test/') ||
     /\.test\.[cm]?[jt]sx?$/.test(relPath) ||
     /\.testUtils\.[cm]?[jt]sx?$/.test(relPath) ||
+    /-test-helpers\.[cm]?[jt]sx?$/.test(relPath) ||
     /\.spec\.[cm]?[jt]sx?$/.test(relPath)
   );
 }
@@ -254,7 +290,7 @@ function resolveDynamicExprTarget(expr, absPath, caches) {
   if (dynMatch) {
     return resolveImportTarget(absPath, dynMatch[1], caches);
   }
-  const tsMatch = expr.match(/importTsModule\s*\(\s*path\.join\s*\(\s*ROOT\s*,([^)]+)\)\s*\)/);
+  const tsMatch = expr.match(/loadTsModule\s*\(\s*path\.join\s*\(\s*ROOT\s*,([^)]+)\)\s*\)/);
   if (tsMatch) {
     const segments = [...tsMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
     if (segments.length > 0) {
@@ -407,22 +443,32 @@ export function collectImports(absPath, usedByFile, wildcardFiles, caches = null
     }
   }
 
-  // 2. Standalone dynamic imports: `import('...')` and `importTsModule(path.join(ROOT, ...))`
+  // 2. Standalone dynamic imports: `import('...')` and `loadTsModule(path.join(ROOT, ...))`
   const standaloneDynamicCalls = [];
   const dynImportRe = /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
   for (const match of cleaned.matchAll(dynImportRe)) {
     if (isInsideHandledRange(match.index)) continue;
+    const matchEnd = match.index + match[0].length;
+    const beforeSlice = cleaned.slice(Math.max(0, match.index - 24), match.index);
+    const afterSlice = cleaned.slice(matchEnd, matchEnd + 48);
+    // Skip TypeScript inline type queries such as `import('./mod').SomeType` or `typeof import('./mod')`
+    if (
+      /\btypeof\s+$/.test(beforeSlice) ||
+      /^\s*\.\s*(?!then\b|catch\b|finally\b)[A-Za-z_$][\w$]*/.test(afterSlice)
+    ) {
+      continue;
+    }
     const targetRel = resolveImportTarget(absPath, match[1], caches);
     if (targetRel) {
       standaloneDynamicCalls.push({
         targetRel,
         start: match.index,
-        end: match.index + match[0].length,
+        end: matchEnd,
       });
     }
   }
 
-  const tsModuleImportRe = /importTsModule\s*\(\s*path\.join\s*\(\s*ROOT\s*,([^)]+)\)\s*\)/g;
+  const tsModuleImportRe = /loadTsModule\s*\(\s*path\.join\s*\(\s*ROOT\s*,([^)]+)\)\s*\)/g;
   for (const match of cleaned.matchAll(tsModuleImportRe)) {
     if (isInsideHandledRange(match.index)) continue;
     const segments = [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
@@ -500,6 +546,13 @@ export function runExportBoundaryCheck({ allowedUnusedExports = ALLOWED_UNUSED_E
     return !isTestFile(rel) && !IGNORED_SRC_FILES.has(rel);
   });
 
+  const scriptLibFiles = allScriptFiles.filter((absPath) => {
+    const rel = toPosixRel(absPath);
+    return rel.startsWith('scripts/lib/') && !isTestFile(rel);
+  });
+
+  const checkedProdFiles = [...srcProdFiles, ...scriptLibFiles];
+
   const callerFiles = [
     ...allSrcFiles.filter((absPath) => !isTestFile(toPosixRel(absPath))),
     ...allScriptFiles.filter((absPath) => !isTestFile(toPosixRel(absPath))),
@@ -522,7 +575,7 @@ export function runExportBoundaryCheck({ allowedUnusedExports = ALLOWED_UNUSED_E
   const exportsByFile = new Map();
   let totalExportsChecked = 0;
 
-  for (const absPath of srcProdFiles) {
+  for (const absPath of checkedProdFiles) {
     const rel = toPosixRel(absPath);
     const exportedNames = collectRuntimeExports(absPath, caches);
     exportsByFile.set(rel, exportedNames);
@@ -554,7 +607,7 @@ export function runExportBoundaryCheck({ allowedUnusedExports = ALLOWED_UNUSED_E
     violations,
     staleAllowlist,
     totalExportsChecked,
-    moduleCount: srcProdFiles.length,
+    moduleCount: checkedProdFiles.length,
   };
 }
 

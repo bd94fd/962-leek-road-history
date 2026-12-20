@@ -100,6 +100,7 @@ describe('scripts/lib/http-body.mjs & bounded HTTP body reads across callers', (
 
     await expect(
       resolveTnaRecordHierarchy('C999999', {
+        cacheDir: null,
         fetchImpl: mockFetch,
         maxRetries: 0,
         maxResponseBytes: 256 * 1024,

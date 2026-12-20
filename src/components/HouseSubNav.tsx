@@ -48,7 +48,7 @@ const HOUSE_SUB_TABS: {
   },
 ];
 
-export interface HouseSubNavProps {
+interface HouseSubNavProps {
   activeHouseSubTab: HouseSubTabId;
   onSelectTab: (tab: TabId) => void;
   houseSubTabRefs: RefObject<Partial<Record<HouseSubTabId, HTMLButtonElement | null>>>;

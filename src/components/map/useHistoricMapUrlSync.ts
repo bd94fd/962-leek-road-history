@@ -12,7 +12,7 @@ import type { ParsedCoordinateQuery } from '../../utils/osgb';
 import type { ComparisonMode, SpyglassLensCoords } from '../../utils/splitClip';
 import { buildCoordinatePinFromLatLon, type PinFilter } from './mapLeafletIcons';
 
-export interface UseHistoricMapUrlSyncOptions {
+interface UseHistoricMapUrlSyncOptions {
   isActive: boolean;
   initialMapParams?: MapUrlParams;
   onMapStateChange?: (params: MapUrlParams, replaceHistory: boolean) => void;

@@ -21,7 +21,7 @@ import {
   TERRACE_PASSAGE_RECORD_ID,
 } from './recordIds';
 
-export interface DeepLinkImageResult {
+interface DeepLinkImageResult {
   item: GalleryItem;
   items: GalleryItem[];
 }

@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-export interface StepperControlsProps {
+interface StepperControlsProps {
   onPrev: () => void;
   onNext: () => void;
   canPrev: boolean;

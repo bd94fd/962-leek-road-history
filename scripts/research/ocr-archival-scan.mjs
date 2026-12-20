@@ -17,10 +17,15 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseArgs as nodeParseArgs } from 'node:util';
 import { OutboundUrlError } from '../lib/firecrawl-guard.mjs';
 import { loadDefinedSourceIds } from '../validate-records.mjs';
-import { fetchJson, runMain, USER_AGENT, writeJsonFile } from './lib.mjs';
+import {
+  fetchJson,
+  parseCommonResearchArgs,
+  runIfDirectExecution,
+  USER_AGENT,
+  writeJsonFile,
+} from './lib.mjs';
 
 const DEFAULT_MODEL = 'Qwen/Qwen2.5-VL-7B-Instruct';
 const HF_ROUTER_HOST = 'router.huggingface.co';
@@ -89,23 +94,17 @@ Examples:
 }
 
 export function parseArgs(argv) {
-  const { values } = nodeParseArgs({
-    args: argv,
-    strict: false,
-    options: {
-      help: { type: 'boolean', short: 'h', default: false },
-      local: { type: 'boolean', default: false },
-      input: { type: 'string' },
-      out: { type: 'string' },
-      model: { type: 'string' },
-      'archive-ref': { type: 'string' },
-      'record-type': { type: 'string' },
-      'repository-code': { type: 'string' },
-      'source-citation': { type: 'string' },
-      'source-id': { type: 'string', multiple: true },
-      parish: { type: 'string' },
-      'numeric-order': { type: 'string' },
-    },
+  const { help, out, values } = parseCommonResearchArgs(argv, {
+    local: { type: 'boolean', default: false },
+    input: { type: 'string' },
+    model: { type: 'string' },
+    'archive-ref': { type: 'string' },
+    'record-type': { type: 'string' },
+    'repository-code': { type: 'string' },
+    'source-citation': { type: 'string' },
+    'source-id': { type: 'string', multiple: true },
+    parish: { type: 'string' },
+    'numeric-order': { type: 'string' },
   });
 
   const recordType =
@@ -145,7 +144,7 @@ export function parseArgs(argv) {
 
   return {
     input: typeof values.input === 'string' && values.input ? values.input : null,
-    out: typeof values.out === 'string' && values.out ? values.out : null,
+    out,
     model,
     local: Boolean(values.local),
     archiveRef:
@@ -164,7 +163,7 @@ export function parseArgs(argv) {
     sourceIds: rawSourceIds.length > 0 ? rawSourceIds : ['stoke_archives_renumbering'],
     parish,
     numericOrder,
-    help: Boolean(values.help),
+    help,
   };
 }
 
@@ -390,6 +389,4 @@ async function main() {
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  runMain(main, 'Archival OCR failed');
-}
+runIfDirectExecution(import.meta.filename, main, 'Archival OCR failed');

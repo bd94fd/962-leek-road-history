@@ -24,7 +24,7 @@ import type {
 
 export type StoryAdventureMetadata = Pick<WalkingAdventure, 'title' | 'subtitle' | 'description'>;
 
-export interface GallerySearchableItem {
+interface GallerySearchableItem {
   caption: string;
   alt: string;
   category: string;

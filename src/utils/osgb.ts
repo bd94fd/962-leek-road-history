@@ -32,7 +32,7 @@ const LON0 = -2 * DEG_TO_RAD;
 const N0 = -100000;
 const E0 = 400000;
 
-export interface OsgbEastNorth {
+interface OsgbEastNorth {
   easting: number;
   northing: number;
 }
@@ -170,7 +170,7 @@ export function wgs84ToOsgb36GridRef(
   return formatOsgbGridRef(easting, northing, digits);
 }
 
-export interface OsGridResult {
+interface OsGridResult {
   gridRef: string;
   gridSquare: string;
   easting: number;
@@ -208,7 +208,7 @@ export function wgs84ToOsGrid(latDeg: number, lonDeg: number): OsGridResult {
   };
 }
 
-export interface Wgs84Coords {
+interface Wgs84Coords {
   lat: number;
   lon: number;
 }

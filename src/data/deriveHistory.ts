@@ -3,10 +3,9 @@ import { isExcludedHomonymText } from './homonymExclusions';
 import type { SourceId } from './sources';
 import type { ChecklistItem, ModernResidentRecord, ResidentRecord } from './types';
 
-export type TranscriptionStatus = 'pending' | 'transcribed' | 'verified';
-export type EvidenceConfidence = 'verified' | 'unconfirmed';
-export type BridgeArchiveType =
-  'tna_ir58_ir132' | 'stoke_renumbering_schedule' | 'hmlr_title_register';
+type TranscriptionStatus = 'pending' | 'transcribed' | 'verified';
+type EvidenceConfidence = 'verified' | 'unconfirmed';
+type BridgeArchiveType = 'tna_ir58_ir132' | 'stoke_renumbering_schedule' | 'hmlr_title_register';
 
 export type NumberingBridge =
   | {
@@ -21,7 +20,7 @@ export type NumberingBridge =
       sourceId: SourceId;
     };
 
-export interface HistoricAddress {
+interface HistoricAddress {
   pre1950sNumber?: string;
   numericOrder?: number;
   addressAsRecorded: string;
@@ -29,7 +28,7 @@ export interface HistoricAddress {
   postcode?: 'ST1 6AT';
 }
 
-export interface ModernAddress {
+interface ModernAddress {
   modernHouseNo: string;
   bayIndexFromRiver: number;
   addressAsRecorded: string;
@@ -37,13 +36,13 @@ export interface ModernAddress {
   postcode?: 'ST1 6AT';
 }
 
-export interface ModernBayLink {
+interface ModernBayLink {
   bayIndexFromRiver: number;
   modernAddress: string;
   bridgeArchiveType: BridgeArchiveType;
 }
 
-export interface ResidentTranscriptionFields {
+interface ResidentTranscriptionFields {
   name: string;
   surnameVariants: string[];
   attestedDateDisplay: string;
@@ -76,7 +75,7 @@ export interface TranscriptionRecord extends ArchivalProvenanceFields {
   notes?: string;
 }
 
-export interface ArchiveIngestionTemplate extends ArchivalProvenanceFields {
+interface ArchiveIngestionTemplate extends ArchivalProvenanceFields {
   id: string;
   priority: 'Priority 1' | 'Priority 2' | 'Priority 3';
   title: string;
@@ -132,7 +131,7 @@ export interface UnconfirmedLeadItem {
   notes?: string;
 }
 
-export interface ArchiveSlotRecord extends ArchivalProvenanceFields {
+interface ArchiveSlotRecord extends ArchivalProvenanceFields {
   id: string;
   transcriptionText: string;
   notes?: string;

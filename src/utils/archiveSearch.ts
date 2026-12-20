@@ -111,14 +111,6 @@ export interface ArchiveSearchGroup {
   hits: ArchiveSearchHit[];
 }
 
-export interface ArchiveSearchProvider {
-  id: string;
-  section: string;
-  tab: TabId;
-  overflowMode?: ArchiveSearchOverflowMode;
-  search: (normalizedQuery: string) => ArchiveSearchHit[];
-}
-
 interface ManifestSearchItem {
   file: string;
   caption: string;

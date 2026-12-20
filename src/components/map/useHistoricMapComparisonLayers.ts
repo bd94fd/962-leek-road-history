@@ -42,7 +42,7 @@ function getExclusivePlateForLayers(
   return null;
 }
 
-export interface UseHistoricMapComparisonLayersOptions {
+interface UseHistoricMapComparisonLayersOptions {
   isPrinting: boolean;
   mapInstanceRef: RefObject<L.Map | null>;
   baseTileRef: RefObject<HistoricOverlayInstance | null>;

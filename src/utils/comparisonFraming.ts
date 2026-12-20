@@ -5,7 +5,7 @@ const MIN_COMPARISON_ASPECT = 4 / 3;
 const MAX_COMPARISON_ASPECT = 16 / 9;
 const AUTO_FILL_MAX_CROP_PERCENT = 18;
 
-export type ComparisonPlateFit = 'contain' | 'cover';
+type ComparisonPlateFit = 'contain' | 'cover';
 
 /**
  * Computes an adaptive stage aspect ratio for a Then & Now plate pair from

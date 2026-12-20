@@ -6,7 +6,7 @@ import { type GalleryEraFacet, LANDMARKS_BY_GALLERY_FILE } from '../utils/galler
 import type { MapUrlParams } from '../utils/hashState';
 import { suggestLayerForGalleryFilter } from '../utils/leafletLayerHelper';
 
-export interface GalleryMapViewProps {
+interface GalleryMapViewProps {
   items: readonly GalleryItem[];
   eraFacet?: GalleryEraFacet;
   selectedDecade?: string;

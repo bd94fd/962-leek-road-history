@@ -257,16 +257,16 @@ describe('Wave 85 — Kokoro-82M Audio Upgrade & Service Worker Cache Busting', 
 
   it('displays British Female (Emma) and British Male (George) narrator labels in AudioTourMiniPlayer', () => {
     const { rerender } = render(
-      <AudioTourContext.Provider value={makeMockAudioContext('female')}>
+      <AudioTourContext value={makeMockAudioContext('female')}>
         <AudioTourMiniPlayer onOpenStory={vi.fn()} />
-      </AudioTourContext.Provider>
+      </AudioTourContext>
     );
     expect(screen.getByText(/British Female \(Emma\)/i)).toBeTruthy();
 
     rerender(
-      <AudioTourContext.Provider value={makeMockAudioContext('male')}>
+      <AudioTourContext value={makeMockAudioContext('male')}>
         <AudioTourMiniPlayer onOpenStory={vi.fn()} />
-      </AudioTourContext.Provider>
+      </AudioTourContext>
     );
     expect(screen.getByText(/British Male \(George\)/i)).toBeTruthy();
   });

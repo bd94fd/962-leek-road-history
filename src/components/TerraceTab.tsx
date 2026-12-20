@@ -20,8 +20,8 @@ import { TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
 import { MODERN_RESIDENTS } from '../data/residentsData';
 import { NORTH_BLOCK, SOUTH_BLOCK, TARGET_BAY, TERRACE_BAYS } from '../data/terraceLedger';
 import type { GalleryItem, TerraceEpcOnlyRecord, TerraceSale } from '../data/types';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
-import { copyTextToClipboard } from '../utils/citationFormat';
 import { buildHashState, type TabId } from '../utils/hashState';
 import { getVariantAspectRatio, shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
@@ -75,7 +75,7 @@ export default function TerraceTab({
     focusRequestNonce,
     onQueryChange,
   });
-  const [copiedBayLink, setCopiedBayLink] = useState(false);
+  const { copied: copiedBayLink, copy: copyBayLink } = useCopyFeedback({ successDurationMs: 1800 });
   const selectedHouse = controlledSelectedHouse ?? internalSelectedHouse;
   const bayButtonRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const southStripRef = useRef<HTMLDivElement | null>(null);
@@ -627,12 +627,7 @@ export default function TerraceTab({
                           bay: selectedBay.displayLabel,
                         });
                         const url = `${window.location.origin}${window.location.pathname}${hash}`;
-                        void copyTextToClipboard(url).then((ok) => {
-                          if (ok) {
-                            setCopiedBayLink(true);
-                            window.setTimeout(() => setCopiedBayLink(false), 1800);
-                          }
-                        });
+                        void copyBayLink(url);
                       }}
                       className={`print-hidden inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] rounded text-xs font-mono-ref border transition-colors cursor-pointer ${
                         copiedBayLink

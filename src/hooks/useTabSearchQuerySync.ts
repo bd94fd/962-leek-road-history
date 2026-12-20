@@ -7,7 +7,7 @@ import {
   useState,
 } from 'react';
 
-export interface UseTabSearchQuerySyncOptions {
+interface UseTabSearchQuerySyncOptions {
   initialQuery?: string | null;
   focusRequestNonce?: number;
   onQueryChange?: (query: string) => void;
@@ -16,7 +16,7 @@ export interface UseTabSearchQuerySyncOptions {
   onUserQueryChange?: (query: string) => void;
 }
 
-export interface UseTabSearchQuerySyncResult {
+interface UseTabSearchQuerySyncResult {
   keyword: string;
   setKeyword: Dispatch<SetStateAction<string>>;
   searchInputRef: RefObject<HTMLInputElement | null>;

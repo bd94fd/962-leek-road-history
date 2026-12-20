@@ -21,7 +21,7 @@ const VALID_STAMP_IDS = new Set<string>([
 const TOTAL_WALK_STORIES = LOCAL_STORY_SUMMARIES.length;
 const TOTAL_WALKTHROUGH_STAMPS = ALL_WALKTHROUGH_STAMP_IDS.length;
 
-export interface TrailProgress {
+interface TrailProgress {
   adventureId: WalkingAdventureId;
   title: string;
   shortTitle: string;
@@ -31,7 +31,7 @@ export interface TrailProgress {
   completed: boolean;
 }
 
-export interface WalkthroughProgress {
+interface WalkthroughProgress {
   walkthroughId: string;
   kind: WalkthroughKind;
   title: string;

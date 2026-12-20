@@ -1,7 +1,7 @@
 import { Search, X } from 'lucide-react';
 import type { KeyboardEvent, RefObject } from 'react';
 
-export interface SearchInputProps {
+interface SearchInputProps {
   id: string;
   label: string;
   value: string;

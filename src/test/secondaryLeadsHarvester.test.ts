@@ -500,4 +500,197 @@ describe('Secondary seed harvester, OCR draft schema alignment & secondaryLeads.
     expect(rssHomonym.accepted).toBe(false);
     expect(rssHomonym.reasons.some((r: string) => r.includes('excluded_homonym'))).toBe(true);
   });
+
+  it('hardens VCH bankruptcy scoping, word-boundary localities, Atom rel="alternate", emitted dedup, --dedupe-existing, and disabled-seed skipping (#14)', async () => {
+    const { buildQuarantinedLead, detectLocalities, extractFeedEntries, runSecondaryHarvester } =
+      await importScript('scripts/research/discover-secondary-leads.mjs');
+
+    // 1. Word-boundary locality detection ignores partial matches like "Hamilton"
+    expect(detectLocalities('Hamilton Road in Stoke')).toEqual([]);
+    expect(detectLocalities('Milton Wharf on the Caldon Canal')).toEqual([
+      'Milton',
+      'Caldon Canal',
+    ]);
+
+    // 2. Atom rel="alternate" link preference over rel="self"
+    const atomXml = `<?xml version="1.0" encoding="UTF-8"?>
+      <feed xmlns="http://www.w3.org/2005/Atom">
+        <entry>
+          <title>Bucknall Wharf Study</title>
+          <link rel="self" href="https://example-blog.org.uk/feed/entry/1" />
+          <link href="https://example-blog.org.uk/posts/bucknall-wharf" rel="alternate" />
+          <summary>Caldon Canal wharf notes at Bucknall.</summary>
+        </entry>
+      </feed>`;
+    const atomEntries = extractFeedEntries(atomXml);
+    expect(atomEntries).toHaveLength(1);
+    expect(atomEntries[0].link).toBe('https://example-blog.org.uk/posts/bucknall-wharf');
+
+    // 3. Curated VCH chapters with 18th/19th-century trade bankruptcy + 2026 BHO footer pass
+    const filler = 'Civic administration of Hanley and Bucknall in Staffordshire. '.repeat(6);
+    const vchLead = buildQuarantinedLead({
+      url: 'https://www.british-history.ac.uk/vch/staffs/vol8/pp142-173',
+      title: 'A History of the County of Stafford: Volume 8 — Hanley Local Government',
+      claims: [
+        'Hanley and Bucknall local government boundaries expanded along Leek Road in the nineteenth century.',
+      ],
+      bodyText: `A Hanley potter went bankrupt in 1817 during trade depression. ${filler} Cite this page: British History Online, accessed 2026.`,
+      sourceCategory: 'heritage_site',
+      curatedSeed: true,
+    });
+    expect(vchLead.accepted).toBe(true);
+
+    // 4. Emitted lead canonical-URL deduplication, --dedupe-existing, and disabled-seed skipping
+    const tmpDir = makeTempDir('secondary-harvester-w89-');
+    const seedsPath = path.join(tmpDir, 'seeds.json');
+    const existingPath = path.join(tmpDir, 'existing-leads.json');
+    fs.writeFileSync(
+      seedsPath,
+      JSON.stringify({
+        seeds: [
+          {
+            id: 'html_bucknall',
+            type: 'html',
+            url: 'https://example-heritage.org.uk/bucknall-wharf',
+            title: 'Bucknall Wharf Guide',
+            sourceCategory: 'heritage_site',
+            localities: ['Bucknall'],
+          },
+          {
+            id: 'rss_overlapping',
+            type: 'rss',
+            url: 'https://example-heritage.org.uk/feed.xml',
+            title: 'Overlapping Feed',
+            sourceCategory: 'local_blog',
+            localities: ['Bucknall'],
+          },
+          {
+            id: 'disabled_waf_seed',
+            type: 'rss',
+            url: 'https://blocked.example.org.uk/feed.xml',
+            title: 'Blocked WAF Feed',
+            sourceCategory: 'society_page',
+            localities: ['Bucknall'],
+            disabled: true,
+            disabledReason: 'HTTP 403 WAF',
+          },
+        ],
+      })
+    );
+    fs.writeFileSync(
+      existingPath,
+      JSON.stringify({
+        leads: [
+          {
+            id: 'existing_1',
+            sourceUrl: 'https://example-heritage.org.uk/already-cataloged/',
+          },
+        ],
+      })
+    );
+
+    const mockFetch = vi.fn(async (url: string) => {
+      if (url.includes('feed.xml')) {
+        return new Response(
+          `<?xml version="1.0"?><rss><channel>
+            <item>
+              <title>Bucknall Wharf Duplicate</title>
+              <link>https://example-heritage.org.uk/bucknall-wharf?utm_source=rss</link>
+              <description>Caldon Canal wharf at Bucknall in 1850.</description>
+            </item>
+            <item>
+              <title>Already Cataloged Article</title>
+              <link>https://example-heritage.org.uk/already-cataloged</link>
+              <description>Bucknall colliery railway notes.</description>
+            </item>
+          </channel></rss>`,
+          { status: 200, headers: { 'content-type': 'application/xml' } }
+        );
+      }
+      return new Response(
+        '<html><head><title>Bucknall Wharf</title></head><body><p>Caldon Canal wharf served Bucknall collieries from 1778.</p></body></html>',
+        { status: 200, headers: { 'content-type': 'text/html' } }
+      );
+    });
+
+    const report = await runSecondaryHarvester(['--dedupe-existing'], {
+      seedsPath,
+      existingLeadsPath: existingPath,
+      cacheDir: path.join(tmpDir, 'cache'),
+      fetchImpl: mockFetch,
+      silent: true,
+    });
+
+    // Disabled seed was skipped, duplicate canonical URL was removed, and existing lead was skipped
+    expect(report.seedCount).toBe(2);
+    expect(report.leadDuplicatesRemoved).toBe(1);
+    expect(report.existingDuplicatesSkipped).toBe(1);
+    expect(report.leads).toHaveLength(1);
+    expect(report.leads[0].sourceUrl).toBe('https://example-heritage.org.uk/bucknall-wharf');
+  });
+
+  it('tracks Wave 89 promotions (#12), disabled/updated seeds (#14), and 190-lead / 13-RSS-feed Wave 6 expansion (#15)', () => {
+    const leadsData = JSON.parse(
+      fs.readFileSync(path.join(REPO_ROOT, 'src', 'data', 'secondaryLeads.json'), 'utf8')
+    );
+    const seedsData = JSON.parse(
+      fs.readFileSync(path.join(REPO_ROOT, 'scripts', 'research', 'secondary-seeds.json'), 'utf8')
+    );
+
+    // #15: 190 unique leads and 13 RSS feeds
+    expect(leadsData.leads).toHaveLength(190);
+    expect(new Set(leadsData.leads.map((l: { id: string }) => l.id)).size).toBe(190);
+    const rssSeeds = seedsData.seeds.filter((s: { type: string }) => s.type === 'rss');
+    expect(rssSeeds).toHaveLength(13);
+
+    // #12: 8 promoted links and 7 quarantined unverified leads
+    const byId = new Map<string, { verificationStatus: string; promotedRecordId: string | null }>(
+      leadsData.leads.map(
+        (l: { id: string; verificationStatus: string; promotedRecordId: string | null }) => [
+          l.id,
+          l,
+        ]
+      )
+    );
+    const expectedPromotions: Record<string, string> = {
+      lead_red_haired_stokie_ivy_house_trough: 'w63_bucknall_inns_trades_gazette_sro',
+      lead_bucknall_online_past_present: 'w63_bucknall_inns_trades_gazette_sro',
+      lead_potteries_streets_bucknall: 'w63_bucknall_inns_trades_gazette_sro',
+      lead_cuct_caldon_chronology: 'w63_caldon_canal_act_bridges_stanley',
+      lead_bbc_stoke_caldon_canal_breach: 'w63_caldon_canal_act_bridges_stanley',
+      lead_bbc_stoke_caldon_bridge_2011: 'w63_caldon_canal_act_bridges_stanley',
+      lead_potteries_walk_abbey_rushton: 'w63_hulton_abbey_rushton_grange_primary',
+      lead_workhouses_stoke_upon_trent: 'w69_track_c_poor_law_board_of_health_1834_1912',
+    };
+    for (const [id, recordId] of Object.entries(expectedPromotions)) {
+      const lead = byId.get(id);
+      expect(lead?.verificationStatus).toBe('promoted');
+      expect(lead?.promotedRecordId).toBe(recordId);
+    }
+    for (const quarantinedId of [
+      'lead_cuct_cargo_boats',
+      'lead_potteries_streets_sneyd_green',
+      'lead_potteries_streets_norton',
+      'lead_fred_hughes_rushton_monks_route',
+      'lead_fred_hughes_ash_jack_hayes_milton',
+      'lead_bham_cadbury_xms489_7a_1293_buckenhale',
+      'lead_hagger_1998_de_verdun_thesis_bucknall',
+    ]) {
+      const lead = byId.get(quarantinedId);
+      expect(lead?.verificationStatus).toBe('unverified');
+      expect(lead?.promotedRecordId).toBeNull();
+    }
+
+    // #14: updated/disabled seed config
+    const seedById = new Map<string, { url: string; disabled?: boolean; disabledReason?: string }>(
+      seedsData.seeds.map(
+        (s: { id: string; url: string; disabled?: boolean; disabledReason?: string }) => [s.id, s]
+      )
+    );
+    expect(seedById.get('red_haired_stokie_rss')?.url).toBe(
+      'https://www.theredhairedstokie.co.uk/rss/'
+    );
+    expect(seedById.get('nmrs_rss')?.disabled).toBe(true);
+    expect(seedById.get('nsrsg_chronology')?.disabled).toBe(true);
+  });
 });

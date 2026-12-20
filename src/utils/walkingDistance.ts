@@ -40,7 +40,7 @@ function toRadians(deg: number): number {
   return (deg * Math.PI) / 180;
 }
 
-export type CardinalDirection = 'N' | 'NE' | 'E' | 'SE' | 'S' | 'SW' | 'W' | 'NW';
+type CardinalDirection = 'N' | 'NE' | 'E' | 'SE' | 'S' | 'SW' | 'W' | 'NW';
 
 const CARDINAL_POINTS: readonly CardinalDirection[] = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 
@@ -174,7 +174,7 @@ export function findNearestStop<T extends { id: string; lat: number; lon: number
   };
 }
 
-export interface LoopWalkingEstimate {
+interface LoopWalkingEstimate {
   /** Total chained loop straight-line distance in metres (home -> stops -> home) */
   meters: number;
   /** Estimated loop walking time in minutes at WALK_ROUTE_FACTOR / WALKING_METERS_PER_MIN */

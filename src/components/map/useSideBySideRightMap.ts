@@ -43,7 +43,7 @@ import {
   setMapView,
 } from './mapLeafletIcons';
 
-export interface UseSideBySideRightMapOptions {
+interface UseSideBySideRightMapOptions {
   isActive: boolean;
   isSideBySide: boolean;
   isPrinting: boolean;

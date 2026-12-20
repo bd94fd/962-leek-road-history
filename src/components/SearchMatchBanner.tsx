@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export interface SearchMatchBannerProps {
+interface SearchMatchBannerProps {
   children: ReactNode;
   onReturnToSearch?: () => void;
   onClearFocus?: () => void;

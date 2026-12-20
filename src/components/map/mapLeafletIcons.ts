@@ -374,7 +374,7 @@ export function syncMarkerA11y(
   el.setAttribute('aria-pressed', options.isSelected ? 'true' : 'false');
 }
 
-export type GpsArrivalTarget =
+type GpsArrivalTarget =
   | {
       kind: 'guided';
       tourId: string;

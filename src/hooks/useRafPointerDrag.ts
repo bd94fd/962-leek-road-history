@@ -6,7 +6,7 @@ import {
   useRef,
 } from 'react';
 
-export interface UseRafPointerDragOptions<T, B> {
+interface UseRafPointerDragOptions<T, B> {
   value: T;
   applyDom: (next: T) => void;
   onCommit: (next: T) => void;
@@ -17,7 +17,7 @@ export interface UseRafPointerDragOptions<T, B> {
   onDragEnd?: () => void;
 }
 
-export interface UseRafPointerDragResult<T> {
+interface UseRafPointerDragResult<T> {
   handlePointerDown: (event: ReactPointerEvent<Element>) => void;
   handlePointerMove: (event: ReactPointerEvent<Element>) => void;
   finishDrag: (event: ReactPointerEvent<Element>) => void;

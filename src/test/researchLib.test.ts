@@ -452,4 +452,45 @@ describe('research script parseArgs & CLI smoke tests', () => {
     });
     expect(ranMain).toHaveBeenCalledTimes(1);
   });
+
+  it('supports strict mode, validateCacheTtl, tokens ordering, and parseBoundedIntFlag in research/lib.mjs', async () => {
+    const { parseCommonResearchArgs, parseBoundedIntFlag } = await importScript(
+      'scripts/research/lib.mjs'
+    );
+
+    // Strict mode rejects unknown flags
+    expect(() => parseCommonResearchArgs(['--unknown-flag'], {}, { strict: true })).toThrow();
+
+    // validateCacheTtl throws RangeError on invalid/negative values
+    expect(() =>
+      parseCommonResearchArgs(['--cache-ttl=-5'], {}, { strict: true, validateCacheTtl: true })
+    ).toThrow(RangeError);
+    expect(() =>
+      parseCommonResearchArgs(['--cache-ttl', 'abc'], {}, { strict: true, validateCacheTtl: true })
+    ).toThrow(RangeError);
+    expect(
+      parseCommonResearchArgs(['--cache-ttl', '0'], {}, { strict: true, validateCacheTtl: true })
+        .cacheTtlSeconds
+    ).toBe(0);
+
+    // tokens option preserves flag ordering for last-flag-wins semantics
+    const parsedWithTokens = parseCommonResearchArgs(
+      ['--skip-live-quota-check', '--live-quota-check'],
+      {
+        'skip-live-quota-check': { type: 'boolean', default: false },
+        'live-quota-check': { type: 'boolean', default: false },
+      },
+      { strict: true, tokens: true }
+    );
+    const optionOrder = (parsedWithTokens.tokens ?? [])
+      .filter((t: { kind: string }) => t.kind === 'option')
+      .map((t: { name: string }) => t.name);
+    expect(optionOrder).toEqual(['skip-live-quota-check', 'live-quota-check']);
+
+    // parseBoundedIntFlag enforces integer and min/max bounds
+    expect(parseBoundedIntFlag('--max-pages', '3', { min: 1, max: 5 })).toBe(3);
+    expect(() => parseBoundedIntFlag('--max-pages', '0', { min: 1, max: 5 })).toThrow(RangeError);
+    expect(() => parseBoundedIntFlag('--max-pages', '6', { min: 1, max: 5 })).toThrow(RangeError);
+    expect(() => parseBoundedIntFlag('--max-pages', '2.5', { min: 1, max: 5 })).toThrow(RangeError);
+  });
 });

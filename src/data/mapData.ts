@@ -40,7 +40,7 @@ export interface HistoricOverlayLayer {
 
 export type MapComparisonLayerId = CanonicalMapLayerId;
 
-export interface MapComparisonLayer {
+interface MapComparisonLayer {
   id: MapComparisonLayerId;
   group: 'historic' | 'modern';
   label: string;
@@ -78,7 +78,7 @@ export interface GeologyWmsOverlay {
   defaultOpacity: number;
 }
 
-export interface ArcGisGeoJsonSublayer {
+interface ArcGisGeoJsonSublayer {
   label: string;
   featureServerUrl: string;
   color: string;
@@ -113,7 +113,7 @@ export interface MapLandmark {
   sourceIds: SourceId[];
 }
 
-export interface TerraceCorridorOutline {
+interface TerraceCorridorOutline {
   id: string;
   label: string;
   description: string;
@@ -150,7 +150,7 @@ export interface GuidedTour {
   stops: readonly GuidedTourStop[];
 }
 
-export interface LocalMapSheet {
+interface LocalMapSheet {
   imageFile: string;
   label: string;
   bounds: [[number, number], [number, number]];
@@ -5201,7 +5201,7 @@ const NLS_LAYER_CODE: Record<MapComparisonLayerId, string> = {
   'esri-aerial': 'ESRIWorld',
 };
 
-export interface NlsSideBySideUrlOptions {
+interface NlsSideBySideUrlOptions {
   zoom?: number;
   leftLayerId?: MapComparisonLayerId;
   rightLayerId?: MapComparisonLayerId;

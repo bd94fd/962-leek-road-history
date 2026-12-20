@@ -20,6 +20,8 @@ import {
 } from './data/localStoriesIndex';
 import { type CanonicalGuidedTourId, GUIDED_TOUR_IDS } from './data/mapRegistry';
 import type { GalleryCategory, GalleryItem } from './data/types';
+import { useCssHeightVar } from './hooks/useCssHeightVar';
+import { useMediaQuery } from './hooks/useMediaQuery';
 import type { ArchiveSearchHit } from './utils/archiveSearch';
 import {
   type ArchiveUrlState,
@@ -384,7 +386,8 @@ export default function App() {
   const [autoStartMapTour, setAutoStartMapTour] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [searchFocusTrigger, setSearchFocusTrigger] = useState(0);
-  const [isDesktopViewport, setIsDesktopViewport] = useState<boolean>(true);
+  // Track desktop (>= 768px) viewport so primary tabpanel avoids dangling aria-labelledby on mobile
+  const isDesktopViewport = useMediaQuery('(min-width: 768px)', { defaultValue: true });
   const [lightboxState, setLightboxState] = useState<{
     item: GalleryItem;
     items?: GalleryItem[];
@@ -481,20 +484,6 @@ export default function App() {
       cancelPendingQueryHashUpdate();
     };
   }, [cancelPendingQueryHashUpdate]);
-
-  // Track desktop (>= 768px) viewport so primary tabpanel avoids dangling aria-labelledby on mobile
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const mql = window.matchMedia('(min-width: 768px)');
-    setIsDesktopViewport(mql.matches);
-    const handleChange = (event: MediaQueryListEvent) => {
-      setIsDesktopViewport(event.matches);
-    };
-    mql.addEventListener?.('change', handleChange);
-    return () => {
-      mql.removeEventListener?.('change', handleChange);
-    };
-  }, []);
 
   useEffect(() => {
     if (activeTab === 'map') {
@@ -1034,61 +1023,9 @@ export default function App() {
     [commitUrlState]
   );
 
-  // Sync CSS custom property --sticky-nav-height with sticky navigation bar height (WCAG 2.4.11)
-  useEffect(() => {
-    const navWrapper = stickyNavRef.current;
-    if (!navWrapper || typeof document === 'undefined') return;
-
-    const syncStickyNavHeight = () => {
-      const measured = Math.ceil(navWrapper.getBoundingClientRect().height);
-      if (measured > 0) {
-        document.documentElement.style.setProperty('--sticky-nav-height', `${measured}px`);
-      }
-    };
-
-    syncStickyNavHeight();
-
-    let observer: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      observer = new ResizeObserver(syncStickyNavHeight);
-      observer.observe(navWrapper);
-    }
-    window.addEventListener('resize', syncStickyNavHeight);
-
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener('resize', syncStickyNavHeight);
-      document.documentElement.style.removeProperty('--sticky-nav-height');
-    };
-  }, []);
-
-  // Sync CSS custom property --mobile-bottom-nav-height with fixed mobile bottom nav (WCAG 2.4.11)
-  useEffect(() => {
-    const bottomNav = mobileBottomNavRef.current;
-    if (!bottomNav || typeof document === 'undefined') return;
-
-    const syncBottomNavHeight = () => {
-      const measured = Math.ceil(bottomNav.getBoundingClientRect().height);
-      if (measured > 0) {
-        document.documentElement.style.setProperty('--mobile-bottom-nav-height', `${measured}px`);
-      }
-    };
-
-    syncBottomNavHeight();
-
-    let observer: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      observer = new ResizeObserver(syncBottomNavHeight);
-      observer.observe(bottomNav);
-    }
-    window.addEventListener('resize', syncBottomNavHeight);
-
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener('resize', syncBottomNavHeight);
-      document.documentElement.style.removeProperty('--mobile-bottom-nav-height');
-    };
-  }, []);
+  // Sync CSS custom properties for sticky top nav & fixed mobile bottom nav (WCAG 2.4.11)
+  useCssHeightVar(stickyNavRef, '--sticky-nav-height');
+  useCssHeightVar(mobileBottomNavRef, '--mobile-bottom-nav-height');
 
   // Center active desktop tab smoothly when nav overflows on narrow viewports
   useEffect(() => {

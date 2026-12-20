@@ -6,7 +6,7 @@ import {
   Columns2,
   Footprints,
   Layers,
-  Link2,
+  LinkHorizontal,
   List,
   MapPin,
   X,
@@ -28,10 +28,12 @@ import {
   TIMELINE_SPATIAL_PLATES_BY_FILE,
 } from '../data/timelineSpatialPlatesIndex';
 import { type GalleryItem, TIMELINE_ERAS, type TimelineEvent } from '../data/types';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
+import { useCssHeightVar } from '../hooks/useCssHeightVar';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
-import { buildArchivePermalink, copyTextToClipboard } from '../utils/citationFormat';
+import { buildArchivePermalink } from '../utils/citationFormat';
 import { getExploreMediaEntry } from '../utils/exploreMedia';
 import { buildHashState, type MapUrlParams } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
@@ -316,20 +318,16 @@ const TimelineCardBody = memo(function TimelineCardBody({
 
   const showCompactToggle = (isCompactRow || isExpandedFromCompact) && !isFocused;
   const hasMultiplePairs = comparisonPairIds.length > 1;
-  const [copiedPermalink, setCopiedPermalink] = useState(false);
+  const { copied: copiedPermalink, copy: copyPermalink } = useCopyFeedback({
+    successDurationMs: 2000,
+  });
 
   const handleCopyPermalink = useCallback(async () => {
     const permalink = buildArchivePermalink(
       buildHashState({ tab: 'timeline', cat: 'All', img: null, item: meta.recordId })
     );
-    const ok = await copyTextToClipboard(permalink);
-    if (ok) {
-      setCopiedPermalink(true);
-      window.setTimeout(() => {
-        setCopiedPermalink(false);
-      }, 2000);
-    }
-  }, [meta.recordId]);
+    await copyPermalink(permalink);
+  }, [meta.recordId, copyPermalink]);
 
   return (
     <div
@@ -481,7 +479,7 @@ const TimelineCardBody = memo(function TimelineCardBody({
                 {copiedPermalink ? (
                   <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 ) : (
-                  <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <LinkHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 )}
                 <span>{copiedPermalink ? 'Link copied' : 'Copy link'}</span>
               </button>
@@ -1131,40 +1129,10 @@ export default function TimelineTab({
   const stickyEraBarRef = useRef<HTMLDivElement | null>(null);
 
   // Sync CSS custom property --sticky-subbar-height with sticky era bar height (WCAG 2.4.11)
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    if (isPrinting || showChapterBrowser) {
-      document.documentElement.style.removeProperty('--sticky-subbar-height');
-      return;
-    }
-
-    const bar = stickyEraBarRef.current;
-    if (!bar) return;
-
-    const syncStickySubbarHeight = () => {
-      const measured = Math.ceil(bar.getBoundingClientRect().height);
-      if (measured > 0) {
-        document.documentElement.style.setProperty('--sticky-subbar-height', `${measured}px`);
-      } else {
-        document.documentElement.style.removeProperty('--sticky-subbar-height');
-      }
-    };
-
-    syncStickySubbarHeight();
-
-    let observer: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      observer = new ResizeObserver(syncStickySubbarHeight);
-      observer.observe(bar);
-    }
-    window.addEventListener('resize', syncStickySubbarHeight);
-
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener('resize', syncStickySubbarHeight);
-      document.documentElement.style.removeProperty('--sticky-subbar-height');
-    };
-  }, [isPrinting, showChapterBrowser]);
+  useCssHeightVar(stickyEraBarRef, '--sticky-subbar-height', {
+    enabled: !isPrinting && !showChapterBrowser,
+    zeroHeightBehavior: 'remove',
+  });
 
   return (
     <section className="bg-white rounded-2xl border border-border-hairline shadow-card p-4 sm:p-6 space-y-5">

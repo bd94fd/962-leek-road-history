@@ -535,9 +535,9 @@ describe('Wave 61 — Competitor Parity & Natural British Audio Tours', () => {
       };
 
       render(
-        <AudioTourContext.Provider value={mockContext}>
+        <AudioTourContext value={mockContext}>
           <AudioTourMiniPlayer onOpenStory={vi.fn()} />
-        </AudioTourContext.Provider>
+        </AudioTourContext>
       );
 
       expect(screen.getByText(/British Female/i)).toBeTruthy();

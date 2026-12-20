@@ -40,7 +40,7 @@ const HERO_PRIMARY_FACTS = KEY_FACTS.filter((fact) => HERO_PRIMARY_FACT_LABELS.h
 const HERO_FOOTER_FACTS = KEY_FACTS.filter((fact) => !HERO_PRIMARY_FACT_LABELS.has(fact.label));
 const SHARED_FILM_SOURCE_IDS = Array.from(new Set(VIDEOS.flatMap((v) => v.sourceIds)));
 
-export interface OverviewTabProps extends TabFocusQueryProps {
+interface OverviewTabProps extends TabFocusQueryProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
   onJumpToTerraceBay13?: () => void;
   onJumpToChecklist?: () => void;

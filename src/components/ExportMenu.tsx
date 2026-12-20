@@ -3,13 +3,12 @@ import { useCallback, useEffect, useId, useState } from 'react';
 import { useActionMenu } from '../hooks/useActionMenu';
 import { downloadTextFile, type ExportFormat } from '../utils/dataExport';
 
-export interface ExportMenuProps {
+interface ExportMenuProps {
   label?: string;
   itemCount: number;
   filenamePrefix: string;
   buildContent: (format: ExportFormat) => string;
   formats?: readonly ExportFormat[];
-  buttonClassName?: string;
   align?: 'left' | 'right';
 }
 
@@ -72,7 +71,6 @@ export function ExportMenu({
   filenamePrefix,
   buildContent,
   formats = DEFAULT_FORMATS,
-  buttonClassName,
   align = 'right',
 }: ExportMenuProps) {
   const visibleOptions = FORMAT_OPTIONS.filter((opt) => formats.includes(opt.format));
@@ -168,10 +166,7 @@ export function ExportMenu({
         aria-haspopup="menu"
         onClick={toggleMenu}
         onKeyDown={handleTriggerKeyDown}
-        className={
-          buttonClassName ??
-          'inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-paper-bg text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors whitespace-nowrap'
-        }
+        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-paper-bg text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors whitespace-nowrap"
       >
         {exportedFormat ? (
           <Check className="w-3.5 h-3.5 text-[#2B593F] shrink-0" aria-hidden="true" />

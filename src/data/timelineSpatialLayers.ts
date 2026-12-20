@@ -3,9 +3,9 @@ import type { TimelineEvent } from './types';
 
 export type TimelineEraFilter = 'All' | TimelineEvent['era'];
 
-export type SpatialPinLabelPlacement = 'top' | 'bottom' | 'left' | 'right';
+type SpatialPinLabelPlacement = 'top' | 'bottom' | 'left' | 'right';
 
-export type TimelineMapHandoff = Pick<
+type TimelineMapHandoff = Pick<
   MapUrlParams,
   'base' | 'historic' | 'wms' | 'showAerialViews' | 'opacity'
 >;

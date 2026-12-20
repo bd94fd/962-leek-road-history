@@ -38,7 +38,7 @@ function getVisibleEnabledMenuItems(container: HTMLElement | null): HTMLElement[
   });
 }
 
-export interface UseActionMenuOptions {
+interface UseActionMenuOptions {
   /** Optional externally controlled open state (e.g. for multi-card menus where only one card menu can be open). */
   isOpen?: boolean;
   /** Callback when open state changes in controlled mode. */

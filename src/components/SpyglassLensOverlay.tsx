@@ -10,7 +10,7 @@ import {
 import { useRafPointerDrag } from '../hooks/useRafPointerDrag';
 import type { SpyglassLensCoords } from '../utils/splitClip';
 
-export interface SpyglassRadiusPreset {
+interface SpyglassRadiusPreset {
   id: 'small' | 'medium' | 'large';
   label: 'Small' | 'Medium' | 'Large';
   shortLabel: 'S' | 'M' | 'L';
@@ -30,7 +30,7 @@ const HANDLE_BOTTOM_OVERHANG_PX = 22;
 const KEYBOARD_MOVE_STEP = 16;
 const KEYBOARD_RADIUS_STEP = 15;
 
-export interface SpyglassLensOverlayProps {
+interface SpyglassLensOverlayProps {
   value: SpyglassLensCoords;
   onCommit: (next: SpyglassLensCoords) => void;
   onPreview?: (next: SpyglassLensCoords) => void;

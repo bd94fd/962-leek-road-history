@@ -2,12 +2,10 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '../utils/motion';
 
-export interface HorizontalScrollStripProps {
+interface HorizontalScrollStripProps {
   children: ReactNode;
   /** Key identifying the currently active item so it scrolls into view when overflowing. */
   activeKey?: string;
-  /** CSS selector (inside the strip) to find the active pill when activeKey changes. */
-  activeSelector?: string;
   /** Surface hex colour used for the edge fade gradients (default '#FFFFFF'). */
   surfaceColor?: string;
   /** Accessible label prefix for nudge chevron buttons (e.g. 'Our House sections'). */
@@ -23,11 +21,11 @@ export interface HorizontalScrollStripProps {
 }
 
 const SCROLL_TOLERANCE = 1;
+const ACTIVE_ITEM_SELECTOR = '[aria-selected="true"], [aria-pressed="true"], [aria-current="page"]';
 
 export function HorizontalScrollStrip({
   children,
   activeKey,
-  activeSelector = '[aria-selected="true"], [aria-pressed="true"], [aria-current="page"]',
   surfaceColor = '#FFFFFF',
   nudgeLabel = 'options',
   className = '',
@@ -88,7 +86,7 @@ export function HorizontalScrollStrip({
       return;
     }
 
-    const activeEl = el.querySelector<HTMLElement>(activeSelector);
+    const activeEl = el.querySelector<HTMLElement>(ACTIVE_ITEM_SELECTOR);
     if (activeEl) {
       const behavior: ScrollBehavior = isInitial || prefersReducedMotion() ? 'auto' : 'smooth';
       activeEl.scrollIntoView?.({
@@ -98,7 +96,7 @@ export function HorizontalScrollStrip({
       });
     }
     syncScrollCues();
-  }, [activeKey, activeSelector, syncScrollCues]);
+  }, [activeKey, syncScrollCues]);
 
   const handleNudge = (direction: -1 | 1) => {
     const el = scrollerRef.current;

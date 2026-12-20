@@ -35,7 +35,7 @@ export const EXCLUDED_HOMONYM_REGEX = new RegExp(HOMONYM_POLICY.homonymPatterns.
 export const EXCLUDED_TNA_IDS = Object.freeze(['C6284245', 'C5083351']);
 export const EXCLUDED_TNA_ID_REGEX = new RegExp(`\\b(?:${EXCLUDED_TNA_IDS.join('|')})\\b`, 'i');
 
-export const EXCLUDED_BANKRUPTCY_REGEX = new RegExp(
+const EXCLUDED_BANKRUPTCY_REGEX = new RegExp(
   HOMONYM_POLICY.excludedBankruptcyPatterns.join('|'),
   'i'
 );
@@ -106,6 +106,16 @@ export function isExcludedTnaId(value) {
  * @param {unknown} value
  * @returns {boolean}
  */
+const MODERN_BANKRUPTCY_PROXIMITY_CHARS = 160;
+const MODERN_PERSONAL_BANKRUPTCY_KEYWORD_GLOBAL_REGEX = new RegExp(
+  HOMONYM_POLICY.modernPersonalBankruptcyKeywords,
+  'gi'
+);
+const MODERN_PERSONAL_BANKRUPTCY_YEAR_GLOBAL_REGEX = new RegExp(
+  HOMONYM_POLICY.modernPersonalBankruptcyYearPattern,
+  'gi'
+);
+
 export function isModernPersonalBankruptcy(value) {
   if (typeof value !== 'string' || !value.trim()) {
     return false;
@@ -114,10 +124,38 @@ export function isModernPersonalBankruptcy(value) {
   if (MODERN_PERSONAL_BANKRUPTCY_INDICATOR_REGEX.test(normalized)) {
     return true;
   }
-  return (
-    MODERN_PERSONAL_BANKRUPTCY_KEYWORD_REGEX.test(normalized) &&
-    MODERN_PERSONAL_BANKRUPTCY_YEAR_REGEX.test(normalized)
-  );
+  if (
+    !MODERN_PERSONAL_BANKRUPTCY_KEYWORD_REGEX.test(normalized) ||
+    !MODERN_PERSONAL_BANKRUPTCY_YEAR_REGEX.test(normalized)
+  ) {
+    return false;
+  }
+  const sentences = normalized.split(/(?<=[.!?])\s+/);
+  for (const sentence of sentences) {
+    if (
+      MODERN_PERSONAL_BANKRUPTCY_KEYWORD_REGEX.test(sentence) &&
+      MODERN_PERSONAL_BANKRUPTCY_YEAR_REGEX.test(sentence)
+    ) {
+      return true;
+    }
+  }
+  const keywordSpans = [];
+  for (const m of normalized.matchAll(MODERN_PERSONAL_BANKRUPTCY_KEYWORD_GLOBAL_REGEX)) {
+    keywordSpans.push([m.index, m.index + m[0].length]);
+  }
+  const yearSpans = [];
+  for (const m of normalized.matchAll(MODERN_PERSONAL_BANKRUPTCY_YEAR_GLOBAL_REGEX)) {
+    yearSpans.push([m.index, m.index + m[0].length]);
+  }
+  for (const [kStart, kEnd] of keywordSpans) {
+    for (const [yStart, yEnd] of yearSpans) {
+      const distance = Math.max(0, Math.max(kStart - yEnd, yStart - kEnd));
+      if (distance <= MODERN_BANKRUPTCY_PROXIMITY_CHARS) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 /**
@@ -261,6 +299,9 @@ export function filterResearchRecords(records, options = {}) {
     }
 
     const reasons = [];
+    if (typeof record.hierarchyError === 'string' && record.hierarchyError.trim()) {
+      reasons.push(`unresolved_tna_hierarchy (hierarchyError): ${record.hierarchyError.trim()}`);
+    }
     const textEntries = collectStringValues(record, options.textFields);
     for (const [field, value] of textEntries) {
       if (isExcludedHomonym(value)) {

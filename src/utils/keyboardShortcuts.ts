@@ -1,4 +1,4 @@
-export type LightboxZoomAction = 'in' | 'out' | 'reset';
+type LightboxZoomAction = 'in' | 'out' | 'reset';
 
 /**
  * Returns true when an event target is an editable form control or contentEditable region.

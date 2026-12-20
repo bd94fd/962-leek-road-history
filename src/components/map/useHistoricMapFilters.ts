@@ -48,7 +48,7 @@ export function setCachedGalleryDataModule(mod: GalleryDataModule): void {
   cachedGalleryDataModule = mod;
 }
 
-export interface UseHistoricMapFiltersOptions {
+interface UseHistoricMapFiltersOptions {
   isPrinting: boolean;
   keyword: string;
   pinFilter: PinFilter;

@@ -7,7 +7,7 @@ import {
   type SavedItemKind,
 } from '../utils/savedCollection';
 
-export interface SavedItemAnnotationsProps {
+interface SavedItemAnnotationsProps {
   kind: SavedItemKind;
   id: string;
   itemLabel: string;

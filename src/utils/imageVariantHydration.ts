@@ -1,6 +1,6 @@
 import type { ImageAvifVariant, ImageVariant } from '../data/types';
 
-export interface CompactImageAvifVariant {
+interface CompactImageAvifVariant {
   f?: string;
   t?: string;
   '480'?: string;
@@ -10,7 +10,7 @@ export interface CompactImageAvifVariant {
   '1600'?: string;
 }
 
-export interface CompactImageVariant {
+interface CompactImageVariant {
   w: number;
   h: number;
   p: 'p' | 'd';

@@ -1,4 +1,4 @@
-export interface AerialIndexEntry {
+interface AerialIndexEntry {
   id: string;
   title: string;
   imageFile: string;

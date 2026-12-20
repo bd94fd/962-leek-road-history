@@ -7,7 +7,7 @@ import {
 import type { ImageVariant } from '../data/types';
 import { PrintModeContext } from './PrintModeContext';
 
-export type PictureMode = 'thumbnail' | 'responsive' | 'display' | 'full';
+type PictureMode = 'thumbnail' | 'responsive' | 'display' | 'full';
 
 export function buildWebpSrcSet(
   variant?: ImageVariant,

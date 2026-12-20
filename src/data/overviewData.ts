@@ -95,7 +95,7 @@ export const AUDIT_CORRECTIONS: AuditCorrection[] = [
   },
 ];
 
-export interface OverviewContextItem {
+interface OverviewContextItem {
   id: string;
   heading: string;
   searchText: string;

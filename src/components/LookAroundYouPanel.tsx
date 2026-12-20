@@ -4,7 +4,7 @@ import {
   ExternalLink,
   Eye,
   Footprints,
-  Loader2,
+  LoaderCircle,
   MapPin,
   Navigation,
   Pause,
@@ -92,7 +92,7 @@ const LOCAL_ANCHORS: readonly LocalAnchor[] = [
   },
 ];
 
-export interface LookAroundYouPanelProps {
+interface LookAroundYouPanelProps {
   onOpenStory: (storyId: string, storyIds: readonly string[]) => void;
   onShowOnMap?: (landmarkId: string) => void;
   onClose?: () => void;
@@ -242,7 +242,7 @@ export default function LookAroundYouPanel({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-white text-[#1F4E5F] border border-control-border hover:bg-paper-bg text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
           >
             {gpsLoading ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin motion-reduce:animate-none" />
+              <LoaderCircle className="w-3.5 h-3.5 animate-spin motion-reduce:animate-none" />
             ) : (
               <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             )}

@@ -197,7 +197,7 @@ function stripHostBracketsAndTrailingDot(hostname) {
  * @param {{ validateUrl?: ((url: string, parsed: URL) => boolean | void) | null }} [options]
  * @returns {URL}
  */
-export function validateOutboundUrlSyntax(rawUrl, { validateUrl = null } = {}) {
+function validateOutboundUrlSyntax(rawUrl, { validateUrl = null } = {}) {
   if (typeof rawUrl !== 'string' || !rawUrl.trim()) {
     throw new OutboundUrlError('Invalid outbound URL: expected a non-empty string', {
       code: 'INVALID_URL',

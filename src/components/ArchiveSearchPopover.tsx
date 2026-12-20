@@ -35,7 +35,7 @@ const ZERO_RESULT_SUGGESTIONS: readonly string[] = [
   'Bucknall 1930',
 ];
 
-export interface ArchiveSearchPopoverProps {
+interface ArchiveSearchPopoverProps {
   query: string;
   groups: ArchiveSearchGroup[];
   allGroups: ArchiveSearchGroup[];

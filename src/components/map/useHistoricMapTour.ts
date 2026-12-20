@@ -1,5 +1,5 @@
 import type L from 'leaflet';
-import { type MutableRefObject, useCallback, useEffect, useMemo, useRef } from 'react';
+import { type RefObject, useCallback, useEffect, useMemo, useRef } from 'react';
 import type {
   AudioTourActionsContextValue,
   AudioTourPlaybackContextValue,
@@ -16,7 +16,7 @@ import type { CanonicalWmsId } from '../../data/mapRegistry';
 import { prefersReducedMotion } from '../../utils/motion';
 import { LANDMARK_BY_ID, type MeasureMode, type PinFilter } from './mapLeafletIcons';
 
-export interface UseHistoricMapTourParams {
+interface UseHistoricMapTourParams {
   isActive: boolean;
   isPrinting: boolean;
   autoStartTour: boolean;
@@ -39,10 +39,10 @@ export interface UseHistoricMapTourParams {
   setHistoricOpacity: (opacity: number) => void;
   setActiveWmsIds: (ids: CanonicalWmsId[]) => void;
   setShowTerraceOutline: (show: boolean) => void;
-  mapInstanceRef: MutableRefObject<L.Map | null>;
-  tourToggleBtnRef: MutableRefObject<HTMLButtonElement | null>;
+  mapInstanceRef: RefObject<L.Map | null>;
+  tourToggleBtnRef: RefObject<HTMLButtonElement | null>;
   audioTour: AudioTourActionsContextValue | null;
-  audioPlaybackRef?: MutableRefObject<AudioTourPlaybackContextValue | null>;
+  audioPlaybackRef?: RefObject<AudioTourPlaybackContextValue | null>;
 }
 
 export function useHistoricMapTour({

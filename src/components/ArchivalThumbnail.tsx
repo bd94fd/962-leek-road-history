@@ -2,9 +2,9 @@ import type { ImageVariant } from '../data/types';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { ResponsivePicture } from './ResponsivePicture';
 
-export type ArchivalThumbnailTone = 'light' | 'dark';
+type ArchivalThumbnailTone = 'light' | 'dark';
 
-export interface ArchivalThumbnailProps {
+interface ArchivalThumbnailProps {
   file: string;
   alt: string;
   variant?: ImageVariant;

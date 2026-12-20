@@ -408,7 +408,7 @@ export function buildGalleryRis(items: readonly GalleryItem[]): string {
   return `${entries.join('\r\n\r\n')}\r\n`;
 }
 
-export interface CollectionStoryExportItem {
+interface CollectionStoryExportItem {
   id: string;
   title: string;
   era: string;
@@ -417,7 +417,7 @@ export interface CollectionStoryExportItem {
   landmarkTitle?: string;
 }
 
-export interface CollectionLandmarkExportItem {
+interface CollectionLandmarkExportItem {
   id: string;
   title: string;
   era: string;
@@ -427,7 +427,7 @@ export interface CollectionLandmarkExportItem {
   summary: string;
 }
 
-export interface CollectionExportInput {
+interface CollectionExportInput {
   plates: readonly GalleryItem[];
   comparisons: readonly ComparisonPair[];
   sources: readonly SourceRecord[];

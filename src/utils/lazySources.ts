@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { OVERVIEW_SOURCES, type SourceRecord } from '../data/overviewSources';
 import type { SourceId } from '../data/sources';
 
-export type SourceMap = Partial<Record<SourceId, SourceRecord>>;
+type SourceMap = Partial<Record<SourceId, SourceRecord>>;
 
 type SourceShardName = 'core' | 'national' | 'media';
 

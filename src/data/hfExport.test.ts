@@ -431,14 +431,23 @@ describe('Hugging Face open dataset export (offline)', () => {
     expect(EXCLUDED_HOMONYM_REGEX.test('Middle Hulton')).toBe(true);
     expect(EXCLUDED_HOMONYM_REGEX.test('Northwood, Shrewsbury')).toBe(true);
     expect(EXCLUDED_HOMONYM_REGEX.test('Northwood, Ruislip')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Northwood, Isle of Wight')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Northwood Park, Cowes')).toBe(true);
     expect(EXCLUDED_HOMONYM_REGEX.test('Mossfield, Oban')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Mossfield, Longton')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Co. Carlow')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Hulton, Lancashire')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Milton next Sittingbourne')).toBe(true);
     expect(EXCLUDED_HOMONYM_REGEX.test('Blakelow, Swynnerton')).toBe(true);
     expect(EXCLUDED_HOMONYM_REGEX.test('Blakelow, Cheshire')).toBe(true);
     expect(EXCLUDED_HOMONYM_REGEX.test('Milton, Staffordshire')).toBe(false);
     expect(EXCLUDED_HOMONYM_REGEX.test('Abbey Hulton')).toBe(false);
     expect(EXCLUDED_HOMONYM_REGEX.test('Hulton Abbey')).toBe(false);
     expect(EXCLUDED_HOMONYM_REGEX.test('Northwood, Hanley')).toBe(false);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Northwood Park, Hanley')).toBe(false);
     expect(EXCLUDED_HOMONYM_REGEX.test('Mossfield Colliery')).toBe(false);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Mossfield Colliery, Longton')).toBe(false);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Mossfield, Bucknall')).toBe(false);
     expect(EXCLUDED_HOMONYM_REGEX.test('Blakelow Farm')).toBe(false);
   });
 

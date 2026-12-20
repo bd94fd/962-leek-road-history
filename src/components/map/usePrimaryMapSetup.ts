@@ -28,7 +28,7 @@ import type {
   PrimaryLandmarkMarkerEntry,
 } from './usePrimaryMapOverlays';
 
-export interface UsePrimaryMapSetupOptions {
+interface UsePrimaryMapSetupOptions {
   isActive: boolean;
   isPrinting: boolean;
   focusedItemId?: string | null;

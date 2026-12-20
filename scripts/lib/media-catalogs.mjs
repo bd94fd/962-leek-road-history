@@ -17,7 +17,6 @@ export const MEDIA_CATALOGS = Object.freeze([
     label: 'Wikimedia Commons',
     relativePath: 'src/data/commonsSources.json',
     filePrefix: 'commons_',
-    uniqueKeyFields: Object.freeze(['commonsTitle']),
     requiredFields: Object.freeze([
       'file',
       'commonsTitle',
@@ -40,7 +39,6 @@ export const MEDIA_CATALOGS = Object.freeze([
     label: 'Staffordshire Past Track',
     relativePath: 'src/data/pastTrackSources.json',
     filePrefix: 'pasttrack_',
-    uniqueKeyFields: Object.freeze(['itemId']),
     requiredFields: Object.freeze([
       'file',
       'itemId',
@@ -63,7 +61,6 @@ export const MEDIA_CATALOGS = Object.freeze([
     label: 'Canal & River Trust',
     relativePath: 'src/data/canalRiverTrustSources.json',
     filePrefix: 'crt_',
-    uniqueKeyFields: Object.freeze(['recordSlug', 'plateIndex']),
     requiredFields: Object.freeze([
       'file',
       'recordSlug',
@@ -95,10 +92,6 @@ export function loadMediaCatalog(catalog, rootDir) {
   }
   const entries = JSON.parse(fs.readFileSync(absPath, 'utf8'));
   return { exists: true, absPath, entries };
-}
-
-export function getCatalogUniqueKey(catalog, entry) {
-  return catalog.uniqueKeyFields.map((field) => String(entry?.[field] ?? '')).join('::');
 }
 
 /**

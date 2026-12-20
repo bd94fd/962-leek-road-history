@@ -43,7 +43,7 @@ import {
   type PinFilter,
 } from './mapLeafletIcons';
 
-export interface HistoricMapDirectoriesProps {
+interface HistoricMapDirectoriesProps {
   keyword: string;
   q: string;
   onKeywordChange: (value: string) => void;
