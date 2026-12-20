@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { CHECKLIST } from '../data/checklistData';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_ITEMS } from '../data/galleryData';
@@ -13,6 +13,10 @@ import {
   buildGalleryJson,
   buildPricesCsv,
   buildPricesJson,
+  buildSourcesBibtex,
+  buildSourcesCsv,
+  buildSourcesJson,
+  buildSourcesRis,
 } from './dataExport';
 
 describe('Wave 58 client data export parity (CSV & JSON)', () => {
@@ -188,5 +192,86 @@ describe('Wave 58 client data export parity (CSV & JSON)', () => {
     const colRis = buildCollectionExport({ plates: [], comparisons: [pair], sources: [] }, 'ris');
     expect(colRis).toContain('TY  - COMP');
     expect(colRis).toContain('UR  - ');
+  });
+});
+
+const { archiveFixture } = vi.hoisted(() => ({ archiveFixture: new Map<string, unknown>() }));
+
+vi.mock('../data/sourceArchives', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../data/sourceArchives')>();
+  return {
+    ...actual,
+    getSourceArchiveById: (id: string) => archiveFixture.get(id) ?? { status: 'pending' },
+  };
+});
+
+describe('Source export archived-copy parity (Wayback snapshots)', () => {
+  const source: SourceRecord = {
+    id: 'archive_export_source',
+    label: 'Bucknall Colliery Plan',
+    repository: 'Staffordshire Archives',
+    sourceTier: 'primary',
+    archiveRef: 'D4452/2/3/1/1',
+    url: 'https://www.example.org/record/1',
+  };
+  const snapshot = 'https://web.archive.org/web/20241105042318/https://www.example.org/record/1';
+
+  it('includes archivedUrl and archivedAt in JSON and CSV', () => {
+    archiveFixture.set(source.id, {
+      status: 'captured',
+      timestamp: '20241105042318',
+      capturedAt: '2024-11-05',
+    });
+
+    const json = JSON.parse(buildSourcesJson([source])) as {
+      sources: Array<{ archivedUrl: string | null; archivedAt: string | null }>;
+    };
+    expect(json.sources[0].archivedUrl).toBe(snapshot);
+    expect(json.sources[0].archivedAt).toBe('2024-11-05');
+
+    const csv = buildSourcesCsv([source]);
+    const [header, row] = csv.trim().split('\r\n');
+    expect(header).toContain('Archived Copy');
+    expect(header).toContain('Archived At');
+    expect(row).toContain(snapshot);
+    expect(row).toContain('2024-11-05');
+  });
+
+  it('includes the snapshot in BibTeX notes and RIS L2 links', () => {
+    archiveFixture.set(source.id, {
+      status: 'captured',
+      timestamp: '20241105042318',
+      capturedAt: '2024-11-05',
+    });
+
+    const bibtex = buildSourcesBibtex([source]);
+    expect(bibtex).toContain(`Archived copy: ${snapshot} (captured 2024-11-05)`);
+
+    const ris = buildSourcesRis([source]);
+    expect(ris).toContain(`L2  - ${snapshot}`);
+  });
+
+  it('leaves archive columns empty when no snapshot is recorded', () => {
+    archiveFixture.clear();
+
+    const json = JSON.parse(buildSourcesJson([source])) as {
+      sources: Array<{ archivedUrl: string | null; archivedAt: string | null }>;
+    };
+    expect(json.sources[0].archivedUrl).toBeNull();
+    expect(json.sources[0].archivedAt).toBeNull();
+
+    const [header, row] = buildSourcesCsv([source]).trim().split('\r\n');
+    expect(header).toContain('Archived Copy');
+    expect(row).not.toContain('web.archive.org');
+    expect(buildSourcesBibtex([source])).not.toContain('Archived copy:');
+    expect(buildSourcesRis([source])).not.toContain('L2  -');
+  });
+
+  it('ignores exempt and pending entries', () => {
+    archiveFixture.set(source.id, { status: 'exempt', reason: 'Paywalled' });
+    const json = JSON.parse(buildSourcesJson([source])) as {
+      sources: Array<{ archivedUrl: string | null }>;
+    };
+    expect(json.sources[0].archivedUrl).toBeNull();
   });
 });

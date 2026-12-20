@@ -16,6 +16,7 @@ import type {
   TerraceCorridorOutline,
 } from './mapData';
 import type { OverviewContextItem } from './overviewData';
+import { buildWaybackUrl, getSourceArchiveById } from './sourceArchives';
 import type { SourceRecord } from './sources';
 import type { TerraceBay } from './terraceLedger';
 import type {
@@ -264,15 +265,27 @@ export function mapResidentRows(
 }
 
 export function mapSourceRows(sources: Record<string, SourceRecord>) {
-  return Object.values(sources).map((src) => ({
-    id: src.id,
-    label: src.label,
-    repository: src.repository,
-    source_tier: src.sourceTier,
-    archive_ref: src.archiveRef ?? null,
-    url: src.url ?? null,
-    access_note: src.accessNote ?? null,
-  }));
+  return Object.values(sources).map((src) => {
+    const archive = getSourceArchiveById(src.id);
+    const captured =
+      archive.status === 'captured' && src.url
+        ? {
+            archivedUrl: buildWaybackUrl(archive.timestamp, src.url),
+            capturedAt: archive.capturedAt,
+          }
+        : undefined;
+    return {
+      id: src.id,
+      label: src.label,
+      repository: src.repository,
+      source_tier: src.sourceTier,
+      archive_ref: src.archiveRef ?? null,
+      url: src.url ?? null,
+      archived_url: captured?.archivedUrl ?? null,
+      archived_at: captured?.capturedAt ?? null,
+      access_note: src.accessNote ?? null,
+    };
+  });
 }
 
 export function mapLandmarkRows(
