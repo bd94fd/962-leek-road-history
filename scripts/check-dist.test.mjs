@@ -122,9 +122,9 @@ describe('check-dist verifyDistDirectory', () => {
     fs.writeFileSync(path.join(iconsDir, 'icon-192.png'), Buffer.from('PNG192'));
     fs.writeFileSync(path.join(iconsDir, 'icon-512.png'), Buffer.from('PNG512'));
     const publicSwContent =
-      "const APP_CACHE = 'bucknall-archive-app-__BUILD_CACHE_VERSION__';\nconst SHELL_URLS = ['/index.html'];\nconst CORE_CHUNK_URLS = /* __PRECACHE_CORE_CHUNKS__ */ [];\n";
+      "const APP_CACHE = 'bucknall-archive-app-__BUILD_CACHE_VERSION__';\nconst SHELL_URLS = ['/index.html'];\nconst CORE_CHUNK_URLS = /* __PRECACHE_CORE_CHUNKS__ */ [];\nconst TRAIL_CODE_CHUNK_URLS = /* __PRECACHE_TRAIL_CHUNKS__ */ [];\n";
     const distSwContent =
-      'const APP_CACHE = \'bucknall-archive-app-0123456789ab\';\nconst SHELL_URLS = [\'/index.html\'];\nconst CORE_CHUNK_URLS = ["/assets/index.js", "/assets/index.css"];\n';
+      'const APP_CACHE = \'bucknall-archive-app-0123456789ab\';\nconst SHELL_URLS = [\'/index.html\'];\nconst CORE_CHUNK_URLS = ["/assets/index.js", "/assets/index.css"];\nconst TRAIL_CODE_CHUNK_URLS = ["/assets/index.js"];\n';
     const publicSwPath = path.join(root, 'public-sw.js');
     fs.writeFileSync(publicSwPath, publicSwContent);
     fs.writeFileSync(path.join(distDir, 'sw.js'), distSwContent);
@@ -787,5 +787,136 @@ describe('vite.config.ts filtered public copy', () => {
     expect(result.errors.some((e) => e.includes('SavedCollectionDrawer-'))).toBe(true);
     expect(result.errors.some((e) => e.includes('HistoricMapTab-'))).toBe(true);
     expect(result.errors.some((e) => e.includes('TimelineTab-'))).toBe(true);
+  });
+
+  it('traverses minified import and export-from static chunk closures to catch forbidden markers and gzip budget breaches', () => {
+    const { distDir, assetsDir, variantsPath } = createFixtureDist();
+    // Minified import without space before `from` + minified `export{...}from` chain
+    fs.writeFileSync(
+      path.join(assetsDir, 'SourcesTab-abc123.js'),
+      'import{a as b}from"./sharedBridge-111.js";console.log(b);'
+    );
+    fs.writeFileSync(
+      path.join(assetsDir, 'sharedBridge-111.js'),
+      'export{c as a}from"./mapData-222.js";'
+    );
+    fs.writeFileSync(path.join(assetsDir, 'mapData-222.js'), 'export const c="ok";');
+    fs.writeFileSync(
+      path.join(assetsDir, 'SavedCollectionDrawer-abc123.js'),
+      'import"./reexport-333.js";'
+    );
+    fs.writeFileSync(
+      path.join(assetsDir, 'reexport-333.js'),
+      'export*from"./leakedSources-444.js";'
+    );
+    fs.writeFileSync(
+      path.join(assetsDir, 'leakedSources-444.js'),
+      'export const s="GRO Marriage Certificate";'
+    );
+    // HistoricMapTab with landmarkIndex- exclusion passing, plus oversized payload exceeding 500 KiB gzipped
+    fs.writeFileSync(
+      path.join(assetsDir, 'HistoricMapTab-abc123.js'),
+      'import{x}from"./landmarkIndex-555.js";import{y}from"./hugeMap-666.js";console.log(x,y);'
+    );
+    fs.writeFileSync(
+      path.join(assetsDir, 'landmarkIndex-555.js'),
+      'export const x="property_940_leek_road_floorplan.jpg";'
+    );
+    // Incompressible pseudo-random payload > 512 KiB gzipped
+    const bigBuf = Buffer.alloc(700 * 1024);
+    let seed = 123456789;
+    for (let i = 0; i < bigBuf.length; i += 1) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      bigBuf[i] = 33 + (seed % 90);
+    }
+    fs.writeFileSync(
+      path.join(assetsDir, 'hugeMap-666.js'),
+      `export const y=${JSON.stringify(bigBuf.toString('ascii'))};`
+    );
+    fs.writeFileSync(path.join(assetsDir, 'TimelineTab-abc123.js'), 'export const t=1;');
+
+    const result = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      imageVariantsPath: variantsPath,
+      requireStaticChunkGuards: true,
+    });
+
+    expect(
+      result.errors.some((e) => e.includes('SourcesTab') && e.includes('mapData-222.js'))
+    ).toBe(true);
+    expect(
+      result.errors.some(
+        (e) => e.includes('SavedCollectionDrawer') && e.includes('leakedSources-444.js')
+      )
+    ).toBe(true);
+    expect(
+      result.errors.some(
+        (e) => e.includes('HistoricMapTab') && e.includes('exceeds the 500 KiB budget')
+      )
+    ).toBe(true);
+    // landmarkIndex- is excluded from secondary-only landmark plates check
+    expect(result.errors.some((e) => e.includes('secondary-only landmark plates'))).toBe(false);
+  });
+
+  it('rejects missing or empty TRAIL_CODE_CHUNK_URLS when requirePwaAssets is true', () => {
+    const { root, distDir, variantsPath } = createFixtureDist();
+    const iconsDir = path.join(distDir, 'icons');
+    fs.mkdirSync(iconsDir, { recursive: true });
+    fs.writeFileSync(path.join(iconsDir, 'icon-192.png'), Buffer.from('PNG192'));
+    fs.writeFileSync(
+      path.join(distDir, 'manifest.webmanifest'),
+      JSON.stringify({ name: 'Test', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] })
+    );
+    fs.writeFileSync(
+      path.join(distDir, 'index.html'),
+      '<!doctype html><html><head><link rel="stylesheet" href="/assets/index.css"></head><body><script type="module" src="/assets/index.js"></script></body></html>'
+    );
+
+    // Missing TRAIL_CODE_CHUNK_URLS
+    fs.writeFileSync(
+      path.join(distDir, 'sw.js'),
+      'const APP_CACHE = \'bucknall-archive-app-0123456789ab\';\nconst SHELL_URLS = [\'/index.html\'];\nconst CORE_CHUNK_URLS = ["/assets/index.js", "/assets/index.css"];\n'
+    );
+    const missingResult = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      imageVariantsPath: variantsPath,
+      requirePwaAssets: true,
+    });
+    expect(
+      missingResult.errors.some((e) => e.includes('missing non-empty TRAIL_CODE_CHUNK_URLS'))
+    ).toBe(true);
+
+    // Empty TRAIL_CODE_CHUNK_URLS
+    fs.writeFileSync(
+      path.join(distDir, 'sw.js'),
+      'const APP_CACHE = \'bucknall-archive-app-0123456789ab\';\nconst SHELL_URLS = [\'/index.html\'];\nconst CORE_CHUNK_URLS = ["/assets/index.js", "/assets/index.css"];\nconst TRAIL_CODE_CHUNK_URLS = [];\n'
+    );
+    const emptyResult = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      imageVariantsPath: variantsPath,
+      requirePwaAssets: true,
+    });
+    expect(
+      emptyResult.errors.some((e) => e.includes('TRAIL_CODE_CHUNK_URLS must be a non-empty array'))
+    ).toBe(true);
+    expect(root).toBeTruthy();
+  });
+
+  it('rejects empty audioManifest.tracks and missing dist/audio/ directory', () => {
+    const { root, distDir, variantsPath } = createFixtureDist();
+    const audioManifestPath = path.join(root, 'audioManifest.json');
+    fs.writeFileSync(audioManifestPath, JSON.stringify({ version: 3, tracks: {} }));
+
+    const result = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      imageVariantsPath: variantsPath,
+      audioManifestPath,
+    });
+    expect(result.errors.some((e) => e.includes('"tracks" object must not be empty'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('Missing production audio directory'))).toBe(true);
   });
 });

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import archivalRecords from '../data/archivalRecords.json';
 import { GALLERY_COUNT, SOURCES_COUNT } from '../data/landingData';

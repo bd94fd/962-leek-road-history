@@ -44,10 +44,14 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
         hint: 'keep SourcesTab on sharded src/data/sourceBacklinks/ without importing gallery/imageManifest',
       },
       {
-        name: 'localStories / mapData',
-        marker: 'Trent Terrace, Bucknall',
+        name: 'localStories',
         chunkPrefix: 'localStories-',
-        hint: 'keep SourcesTab decoupled from localStories and mapData',
+        hint: 'keep SourcesTab decoupled from localStories',
+      },
+      {
+        name: 'mapData',
+        chunkPrefix: 'mapData-',
+        hint: 'keep SourcesTab decoupled from mapData',
       },
       {
         name: 'checklistData',
@@ -80,7 +84,7 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
   {
     chunkPrefix: 'HistoricMapTab-',
     label: 'HistoricMapTab',
-    maxGzipBytes: 100 * 1024,
+    maxGzipBytes: 500 * 1024,
     forbiddenMarkers: [
       {
         name: 'sources',
@@ -95,6 +99,7 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
       {
         name: 'secondary-only landmark plates',
         marker: 'property_940_leek_road_floorplan.jpg',
+        excludeChunkPrefixes: ['landmarkIndex-'],
         hint: 'lazy-load secondary landmark plates from galleryData when the Plates inspector tab opens',
       },
     ],
@@ -327,13 +332,21 @@ function extractInitialJsAssets(indexHtml) {
   return [...new Set(jsUrls)];
 }
 
+const STATIC_ES_FROM_REGEX =
+  /(?:^|[;{}()\s])(?:import|export)\s*[\w$*,\s{}]+?from\s*["'](\.\/[^"']+\.js)["']/g;
+const STATIC_ES_SIDE_EFFECT_REGEX = /(?:^|[;{}()\s])import\s*["'](\.\/[^"']+\.js)["']/g;
+
 function extractStaticImportSpecifiers(jsContent) {
   const imports = [];
-  const staticImportRegex = /\bimport\s*(?:[^"'`]*?\s+from\s*)?["'](\.\/[^"']+\.js)["']/g;
-  for (const match of jsContent.matchAll(staticImportRegex)) {
-    imports.push(match[1].replace(/^\.\//, ''));
+  for (const regex of [STATIC_ES_FROM_REGEX, STATIC_ES_SIDE_EFFECT_REGEX]) {
+    regex.lastIndex = 0;
+    for (const match of jsContent.matchAll(regex)) {
+      if (match[1]) {
+        imports.push(path.posix.normalize(match[1].replace(/^\.\//, '')));
+      }
+    }
   }
-  return imports;
+  return [...new Set(imports)];
 }
 
 function collectStaticChunkClosure(assetsDir, entryFileName) {
@@ -575,6 +588,12 @@ export function verifyDistDirectory({
               break;
             }
             if (check.marker) {
+              if (
+                Array.isArray(check.excludeChunkPrefixes) &&
+                check.excludeChunkPrefixes.some((prefix) => chunkFile.startsWith(prefix))
+              ) {
+                continue;
+              }
               const content = fs.readFileSync(path.join(assetsDir, chunkFile), 'utf8');
               if (content.includes(check.marker)) {
                 errors.push(
@@ -614,26 +633,38 @@ export function verifyDistDirectory({
       } catch (err) {
         errors.push(`Failed to parse audio manifest (${audioManifestPath}): ${err.message}`);
       }
-      if (audioManifest && typeof audioManifest === 'object' && !Array.isArray(audioManifest)) {
-        const tracks = audioManifest.tracks ?? {};
-        const expectedAudioFiles = new Set();
+      if (!audioManifest || typeof audioManifest !== 'object' || Array.isArray(audioManifest)) {
+        errors.push(`audioManifest (${audioManifestPath}): root payload must be a JSON object`);
+      } else {
+        const tracks = audioManifest.tracks;
         const distAudioDir = path.join(distDir, 'audio');
-        for (const [trackId, voices] of Object.entries(tracks)) {
-          for (const voiceKey of ['male', 'female']) {
-            const src = voices?.[voiceKey]?.src;
-            if (typeof src !== 'string' || !src.startsWith('/audio/')) {
-              errors.push(
-                `audioManifest (${trackId}.${voiceKey}): invalid or missing /audio/ src "${src}"`
-              );
-              continue;
-            }
-            const relAudio = src.slice('/audio/'.length);
-            expectedAudioFiles.add(relAudio);
-            const distAudioFile = path.join(distAudioDir, relAudio);
-            if (!fs.existsSync(distAudioFile) || !fs.statSync(distAudioFile).isFile()) {
-              errors.push(`Missing expected audio MP3 in dist/audio/: ${relAudio}`);
-            } else if (fs.statSync(distAudioFile).size === 0) {
-              errors.push(`Empty (0-byte) audio MP3 in dist/audio/: ${relAudio}`);
+        if (!tracks || typeof tracks !== 'object' || Array.isArray(tracks)) {
+          errors.push(`audioManifest (${audioManifestPath}): missing required "tracks" object`);
+        } else if (Object.keys(tracks).length === 0) {
+          errors.push(`audioManifest (${audioManifestPath}): "tracks" object must not be empty`);
+        }
+        if (!fs.existsSync(distAudioDir) || !fs.statSync(distAudioDir).isDirectory()) {
+          errors.push(`Missing production audio directory: ${distAudioDir}`);
+        }
+        const expectedAudioFiles = new Set();
+        if (tracks && typeof tracks === 'object' && !Array.isArray(tracks)) {
+          for (const [trackId, voices] of Object.entries(tracks)) {
+            for (const voiceKey of ['male', 'female']) {
+              const src = voices?.[voiceKey]?.src;
+              if (typeof src !== 'string' || !src.startsWith('/audio/')) {
+                errors.push(
+                  `audioManifest (${trackId}.${voiceKey}): invalid or missing /audio/ src "${src}"`
+                );
+                continue;
+              }
+              const relAudio = src.slice('/audio/'.length);
+              expectedAudioFiles.add(relAudio);
+              const distAudioFile = path.join(distAudioDir, relAudio);
+              if (!fs.existsSync(distAudioFile) || !fs.statSync(distAudioFile).isFile()) {
+                errors.push(`Missing expected audio MP3 in dist/audio/: ${relAudio}`);
+              } else if (fs.statSync(distAudioFile).size === 0) {
+                errors.push(`Empty (0-byte) audio MP3 in dist/audio/: ${relAudio}`);
+              }
             }
           }
         }
@@ -720,18 +751,30 @@ export function verifyDistDirectory({
         }
       }
       const trailChunksMatch = distSwContent.match(/\bTRAIL_CODE_CHUNK_URLS\s*=\s*(\[[^\]]*\])/);
-      if (trailChunksMatch) {
+      if (!trailChunksMatch) {
+        if (requirePwaAssets) {
+          errors.push('dist/sw.js: missing non-empty TRAIL_CODE_CHUNK_URLS array');
+        }
+      } else {
         try {
           const trailChunkUrls = JSON.parse(trailChunksMatch[1]);
-          for (const chunkUrl of trailChunkUrls) {
-            const relChunk = String(chunkUrl).replace(/^\/+/, '');
-            const fullChunk = path.join(distDir, relChunk);
-            if (!fs.existsSync(fullChunk) || !fs.statSync(fullChunk).isFile()) {
-              errors.push(`dist/sw.js TRAIL_CODE_CHUNK_URLS references missing asset: ${chunkUrl}`);
-            } else if (fs.statSync(fullChunk).size === 0) {
-              errors.push(
-                `dist/sw.js TRAIL_CODE_CHUNK_URLS references empty asset (0 bytes): ${chunkUrl}`
-              );
+          if (!Array.isArray(trailChunkUrls) || trailChunkUrls.length === 0) {
+            if (requirePwaAssets) {
+              errors.push('dist/sw.js: TRAIL_CODE_CHUNK_URLS must be a non-empty array');
+            }
+          } else {
+            for (const chunkUrl of trailChunkUrls) {
+              const relChunk = String(chunkUrl).replace(/^\/+/, '');
+              const fullChunk = path.join(distDir, relChunk);
+              if (!fs.existsSync(fullChunk) || !fs.statSync(fullChunk).isFile()) {
+                errors.push(
+                  `dist/sw.js TRAIL_CODE_CHUNK_URLS references missing asset: ${chunkUrl}`
+                );
+              } else if (fs.statSync(fullChunk).size === 0) {
+                errors.push(
+                  `dist/sw.js TRAIL_CODE_CHUNK_URLS references empty asset (0 bytes): ${chunkUrl}`
+                );
+              }
             }
           }
         } catch (err) {

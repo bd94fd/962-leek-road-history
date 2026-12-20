@@ -1,9 +1,14 @@
 // @vitest-environment node
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { parseSourceFiles, parseSourcesContent } from './lib/provenance.mjs';
 import {
   DEFAULT_DATA_PATH,
+  DEFAULT_OVERVIEW_SOURCES_PATH,
   DEFAULT_SCHEMA_PATH,
+  DEFAULT_SOURCES_PATH,
   loadDefinedSourceIds,
   validateArchivalDataset,
 } from './validate-records.mjs';
@@ -12,6 +17,7 @@ describe('validate-records homonym checks', () => {
   const schema = JSON.parse(fs.readFileSync(DEFAULT_SCHEMA_PATH, 'utf8'));
   const baseDataset = JSON.parse(fs.readFileSync(DEFAULT_DATA_PATH, 'utf8'));
   const definedSourceIds = loadDefinedSourceIds();
+  const parsedSources = parseSourceFiles([DEFAULT_OVERVIEW_SOURCES_PATH, DEFAULT_SOURCES_PATH]);
 
   it('rejects excluded homonyms injected into record.resident.{name,biography,tradeOrRole,highlight}', () => {
     for (const [field, value] of [
@@ -43,5 +49,130 @@ describe('validate-records homonym checks', () => {
     expect(errors.some((e) => e.includes('.archiveReferences') && e.includes('homonym'))).toBe(
       true
     );
+  });
+
+  it('detects intra-shard and cross-shard duplicate SourceId keys in provenance.mjs', () => {
+    const intraContent = `export const SOURCES = {\n  dup_key: {\n    label: 'First',\n    url: 'https://example.org/1',\n    sourceTier: 'primary',\n  },\n  dup_key: {\n    label: 'Second',\n    url: 'https://example.org/2',\n    sourceTier: 'primary',\n  },\n};\n`;
+    const intraParsed = parseSourcesContent(intraContent, 'src/data/sourcesCore.ts');
+    expect(intraParsed.duplicateIds).toHaveLength(1);
+    expect(intraParsed.duplicateIds[0]).toEqual({
+      id: 'dup_key',
+      firstSource: 'src/data/sourcesCore.ts',
+      duplicateSource: 'src/data/sourcesCore.ts',
+    });
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'provenance-shards-'));
+    try {
+      const sourcesPath = path.join(tmpDir, 'sources.ts');
+      const corePath = path.join(tmpDir, 'sourcesCore.ts');
+      const mediaPath = path.join(tmpDir, 'sourcesMedia.ts');
+      fs.writeFileSync(sourcesPath, 'export const SOURCES = {};\n');
+      fs.writeFileSync(
+        corePath,
+        `export const SOURCES_CORE = {\n  shared_id: {\n    label: 'Core',\n    url: 'https://example.org/core',\n    sourceTier: 'primary',\n  },\n};\n`
+      );
+      fs.writeFileSync(
+        mediaPath,
+        `export const SOURCES_MEDIA = {\n  shared_id: {\n    label: 'Media',\n    url: 'https://example.org/media',\n    sourceTier: 'secondary',\n  },\n};\n`
+      );
+
+      const merged = parseSourceFiles([{ path: sourcesPath, label: 'src/data/sources.ts' }]);
+      expect(merged.duplicateIds).toHaveLength(1);
+      expect(merged.duplicateIds[0]).toEqual({
+        id: 'shared_id',
+        firstSource: 'src/data/sourcesCore.ts',
+        duplicateSource: 'src/data/sourcesMedia.ts',
+      });
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('dynamically rejects secondary-only web hosts on verified records while exempting curated scholarly portals backed by primary/official sourceIds', () => {
+    // Live dataset with full sourceMetaById should pass cleanly (including the 6 curated scholarly portal records)
+    const baselineErrors = validateArchivalDataset(
+      baseDataset,
+      schema,
+      definedSourceIds,
+      parsedSources.entries
+    );
+    expect(baselineErrors).toEqual([]);
+
+    // Inject a non-exempt secondary-only host (beyond the old 3 hardcoded hosts) on a verified record
+    const excludedHosts = new Set([
+      'oldvelodromes.co.uk',
+      'tandfonline.com',
+      'thepotteries.org',
+      'british-history.ac.uk',
+      'opendomesday.org',
+      'nmrs.org.uk',
+      'en.wikisource.org',
+    ]);
+    const hostTiers = new Map();
+    for (const m of parsedSources.entries.values()) {
+      if (!m.url || !m.sourceTier) continue;
+      try {
+        const host = new URL(m.url).hostname.replace(/^www\./, '').toLowerCase();
+        if (!hostTiers.has(host)) hostTiers.set(host, new Set());
+        hostTiers.get(host).add(m.sourceTier);
+      } catch {
+        // ignore
+      }
+    }
+    const secondaryOnlyMeta = [...parsedSources.entries.values()].find((m) => {
+      if (m.sourceTier !== 'secondary' || !m.url) return false;
+      try {
+        const host = new URL(m.url).hostname.replace(/^www\./, '').toLowerCase();
+        const tiers = hostTiers.get(host);
+        return !excludedHosts.has(host) && tiers?.size === 1 && tiers.has('secondary');
+      } catch {
+        return false;
+      }
+    });
+    expect(secondaryOnlyMeta).toBeDefined();
+
+    const cloneBad = structuredClone(baseDataset);
+    const verifiedRec = cloneBad.transcriptions.find(
+      (r) => r.transcriptionStatus === 'verified' && r.recordType === 'archive_slot'
+    );
+    expect(verifiedRec).toBeDefined();
+    verifiedRec.sourceUrl = secondaryOnlyMeta.url;
+
+    const badErrors = validateArchivalDataset(
+      cloneBad,
+      schema,
+      definedSourceIds,
+      parsedSources.entries
+    );
+    expect(
+      badErrors.some((e) => e.includes('verified record cannot use a secondary-tier web sourceUrl'))
+    ).toBe(true);
+
+    // A curated scholarly portal WITHOUT any primary/official sourceId must still be rejected
+    const cloneUnbackedPortal = structuredClone(baseDataset);
+    const bhoRec = cloneUnbackedPortal.transcriptions.find(
+      (r) =>
+        (r.transcriptionStatus === 'verified' || r.evidenceConfidence === 'verified') &&
+        typeof r.sourceUrl === 'string' &&
+        r.sourceUrl.includes('british-history.ac.uk')
+    );
+    expect(bhoRec).toBeDefined();
+    const secondaryOnlyIds = (bhoRec.sourceIds || []).filter(
+      (id) => parsedSources.entries.get(id)?.sourceTier === 'secondary'
+    );
+    expect(secondaryOnlyIds.length).toBeGreaterThan(0);
+    bhoRec.sourceIds = secondaryOnlyIds;
+
+    const unbackedErrors = validateArchivalDataset(
+      cloneUnbackedPortal,
+      schema,
+      definedSourceIds,
+      parsedSources.entries
+    );
+    expect(
+      unbackedErrors.some((e) =>
+        e.includes('verified record cannot use a secondary-tier web sourceUrl')
+      )
+    ).toBe(true);
   });
 });

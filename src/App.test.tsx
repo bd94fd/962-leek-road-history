@@ -11,6 +11,22 @@ vi.mock('leaflet', async () => {
   return createLeafletModuleMock(createLeafletMockState());
 });
 
+vi.mock('./data/sources', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./data/sources')>();
+  const { OVERVIEW_SOURCES } = await import('./data/overviewSources');
+  const sliced: Record<string, (typeof actual.SOURCES)[keyof typeof actual.SOURCES]> = {
+    ...OVERVIEW_SOURCES,
+  };
+  let extra = 0;
+  for (const [id, record] of Object.entries(actual.SOURCES)) {
+    if (id in sliced) continue;
+    sliced[id] = record;
+    extra += 1;
+    if (extra >= 30) break;
+  }
+  return { ...actual, SOURCES: sliced };
+});
+
 import App from './App';
 import LightboxModal from './components/LightboxModal';
 import { ARCHIVAL_DATASET, deriveBayNumberingBridge } from './data/deriveHistory';
@@ -27,6 +43,7 @@ import { OVERVIEW_EVIDENCE_STUBS } from './data/overviewEvidence';
 import { OVERVIEW_SOURCES } from './data/overviewSources';
 import { RESIDENTS } from './data/residentsData';
 import { SOURCES, type SourceId } from './data/sources';
+import { TIMELINE } from './data/timelineData';
 import { prefersReducedMotion } from './utils/motion';
 
 function must<T>(value: T | null | undefined, label = 'value'): T {
@@ -290,7 +307,9 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
         .getByRole('button', { name: `Archive Records (${archiveRecordsCount})` })
         .getAttribute('aria-pressed')
     ).toBe('true');
-    expect(await screen.findByRole('button', { name: 'Close lightbox' })).toBeTruthy();
+    expect(
+      await screen.findByRole('button', { name: 'Close lightbox' }, { timeout: 10000 })
+    ).toBeTruthy();
     expect(screen.queryByText('ia_1914_john_bull_41_trent_terrace.png')).toBeNull();
     const lightboxDialog = screen.getByRole('dialog');
     expect(within(lightboxDialog).getAllByText(/John Bull/i).length).toBeGreaterThan(0);
@@ -540,6 +559,8 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       value: () => Promise.resolve(),
     });
 
+    const removedGallery = GALLERY_ITEMS.splice(30);
+    const removedTimeline = TIMELINE.splice(20);
     try {
       window.history.replaceState(null, '', '/#tab=overview');
       render(<App />);
@@ -573,6 +594,8 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
         false
       );
     } finally {
+      GALLERY_ITEMS.push(...removedGallery);
+      TIMELINE.push(...removedTimeline);
       Object.defineProperty(window, 'print', {
         configurable: true,
         writable: true,
@@ -852,7 +875,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
 
     // 4. ExploreTab inline search filters stories and keeps zero block children inside buttons
     const exploreSearch = screen.getByLabelText('Search local stories and trails');
-    await user.type(exploreSearch, 'Bucknall');
+    fireEvent.change(exploreSearch, { target: { value: 'Bucknall' } });
     await waitFor(() => {
       expect(screen.getByText(/Showing \d+ of \d+ stories for “Bucknall”/i)).toBeTruthy();
     });

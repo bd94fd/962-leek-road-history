@@ -26,6 +26,7 @@ const VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const HERO_VARIANT_PATH = path.join(ROOT, 'src', 'data', 'heroVariant.json');
 const HERO_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'heroManifest.json');
 const EXPLORE_MEDIA_PATH = path.join(ROOT, 'src', 'data', 'exploreMedia.json');
+const LANDING_HERO_MEDIA_PATH = path.join(ROOT, 'src', 'data', 'landingHeroMedia.json');
 const EXPLORE_TAB_PATH = path.join(ROOT, 'src', 'components', 'ExploreTab.tsx');
 const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
 const LOCAL_STORIES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'localStoriesIndex.ts');
@@ -365,6 +366,69 @@ export function validateImageVariantDerivatives({
   }
 }
 
+export function validateLandingHeroMedia({
+  landingHeroMediaPath,
+  expectedHeroFile,
+  manifestByFile,
+  variantsMap,
+  addError,
+}) {
+  if (!fs.existsSync(landingHeroMediaPath)) {
+    addError('Missing required src/data/landingHeroMedia.json');
+    return;
+  }
+  let landingHeroMedia;
+  try {
+    landingHeroMedia = JSON.parse(fs.readFileSync(landingHeroMediaPath, 'utf8'));
+  } catch (err) {
+    addError(`Failed to validate src/data/landingHeroMedia.json: ${err.message}`);
+    return;
+  }
+  if (
+    !landingHeroMedia ||
+    typeof landingHeroMedia !== 'object' ||
+    Array.isArray(landingHeroMedia)
+  ) {
+    addError('src/data/landingHeroMedia.json must be a JSON object');
+    return;
+  }
+  if (!expectedHeroFile) {
+    addError(
+      'src/data/localStoriesIndex.ts: could not extract STORY_SUMMARY_BASES[0].heroImageFile for landingHeroMedia.json'
+    );
+    return;
+  }
+  if (landingHeroMedia.file !== expectedHeroFile) {
+    addError(
+      `src/data/landingHeroMedia.json: file "${landingHeroMedia.file}" does not match STORY_SUMMARY_BASES[0].heroImageFile "${expectedHeroFile}"`
+    );
+  }
+  const expectedManifest = manifestByFile.get(expectedHeroFile);
+  const expectedVariant = variantsMap?.[expectedHeroFile];
+  if (!expectedManifest) {
+    addError(
+      `src/data/landingHeroMedia.json: expected hero "${expectedHeroFile}" not found in src/data/imageManifest.json`
+    );
+    return;
+  }
+  if (!expectedVariant) {
+    addError(
+      `src/data/landingHeroMedia.json: expected hero "${expectedHeroFile}" not found in src/data/imageVariants.json`
+    );
+    return;
+  }
+  if (landingHeroMedia.alt !== expectedManifest.alt) {
+    addError(
+      `src/data/landingHeroMedia.json: alt is out of sync with src/data/imageManifest.json["${expectedHeroFile}"]`
+    );
+  }
+  if (JSON.stringify(landingHeroMedia.variant) !== JSON.stringify(expectedVariant)) {
+    addError(
+      `src/data/landingHeroMedia.json: variant is out of sync with hydrated src/data/imageVariants.json["${expectedHeroFile}"]`
+    );
+  }
+}
+
 export function validateAudioManifest({
   audioManifestPath,
   publicAudioDir,
@@ -493,40 +557,56 @@ export function validateAudioManifest({
           `src/data/audioManifest.json (${trackId}.${voiceKey}): durationSec must be a positive number`
         );
       }
-      if (Array.isArray(track.segments)) {
+      if (!Array.isArray(track.segments) || track.segments.length === 0) {
+        addError(
+          `src/data/audioManifest.json (${trackId}.${voiceKey}): missing or empty segments array`
+        );
+      } else {
         let prevEnd = -0.01;
         for (let sIdx = 0; sIdx < track.segments.length; sIdx += 1) {
           const seg = track.segments[sIdx];
+          const startSec = seg?.startSec;
+          const endSec = seg?.endSec;
           if (
-            typeof seg?.startSec !== 'number' ||
-            typeof seg?.endSec !== 'number' ||
-            seg.startSec < prevEnd - 0.05 ||
-            seg.endSec <= seg.startSec ||
-            seg.endSec > track.durationSec + 0.1
+            typeof startSec !== 'number' ||
+            !Number.isFinite(startSec) ||
+            startSec < 0 ||
+            typeof endSec !== 'number' ||
+            !Number.isFinite(endSec) ||
+            endSec < 0 ||
+            startSec < prevEnd - 0.05 ||
+            endSec <= startSec ||
+            endSec > track.durationSec + 0.1
           ) {
             addError(
-              `src/data/audioManifest.json (${trackId}.${voiceKey}.segments[${sIdx}]): non-monotonic or out-of-range timestamps (${seg?.startSec}..${seg?.endSec} vs duration ${track.durationSec})`
+              `src/data/audioManifest.json (${trackId}.${voiceKey}.segments[${sIdx}]): non-monotonic or out-of-range timestamps (${startSec}..${endSec} vs duration ${track.durationSec})`
             );
           }
-          prevEnd = seg?.endSec ?? prevEnd;
+          if (typeof endSec === 'number' && Number.isFinite(endSec)) {
+            prevEnd = endSec;
+          }
         }
       }
     }
   }
 
-  for (const voiceDir of ['male', 'female']) {
-    const fullVoiceDir = path.join(publicAudioDir, voiceDir);
-    if (fs.existsSync(fullVoiceDir)) {
-      for (const f of fs.readdirSync(fullVoiceDir)) {
-        if (!f.endsWith('.mp3')) continue;
-        const rel = `${voiceDir}/${f}`;
-        if (!referencedAudioFiles.has(rel)) {
-          addError(
-            `public/audio/${rel}: orphaned MP3 file not referenced in src/data/audioManifest.json`
-          );
+  if (fs.existsSync(publicAudioDir) && fs.statSync(publicAudioDir).isDirectory()) {
+    const walkPublicAudio = (dir, prefix = '') => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          walkPublicAudio(full, rel);
+        } else if (entry.isFile() && entry.name.endsWith('.mp3')) {
+          if (!referencedAudioFiles.has(rel)) {
+            addError(
+              `public/audio/${rel}: orphaned MP3 file not referenced in src/data/audioManifest.json`
+            );
+          }
         }
       }
-    }
+    };
+    walkPublicAudio(publicAudioDir);
   }
 }
 
@@ -1417,6 +1497,21 @@ async function runCheckAssets() {
     } catch (err) {
       addError(`Failed to validate src/data/exploreMedia.json: ${err.message}`);
     }
+
+    const storiesStartIdx = localStoriesIndexContent.indexOf('STORY_SUMMARY_BASES');
+    const firstLandingHeroFile =
+      storiesStartIdx >= 0
+        ? localStoriesIndexContent
+            .slice(storiesStartIdx)
+            .match(/heroImageFile:\s*['"]([^'"]+)['"]/)?.[1]
+        : null;
+    validateLandingHeroMedia({
+      landingHeroMediaPath: LANDING_HERO_MEDIA_PATH,
+      expectedHeroFile: firstLandingHeroFile,
+      manifestByFile,
+      variantsMap,
+      addError,
+    });
   }
 
   if (fs.existsSync(EXPLORE_TAB_PATH)) {

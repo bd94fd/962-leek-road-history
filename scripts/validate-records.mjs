@@ -210,6 +210,44 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
     }
   }
 
+  const CURATED_SCHOLARLY_PORTAL_HOSTS = new Set([
+    'british-history.ac.uk',
+    'opendomesday.org',
+    'nmrs.org.uk',
+    'en.wikisource.org',
+  ]);
+  const secondaryOnlyHosts = new Set();
+  const sourcesByCanonicalUrl = new Map();
+  if (sourceMetaById) {
+    const hostTiers = new Map();
+    for (const meta of sourceMetaById.values()) {
+      if (!meta?.url) continue;
+      const canonUrl = normalizeRecordSourceUrl(meta.url);
+      if (canonUrl) {
+        const list = sourcesByCanonicalUrl.get(canonUrl);
+        if (list) list.push(meta);
+        else sourcesByCanonicalUrl.set(canonUrl, [meta]);
+      }
+      if (!meta?.sourceTier) continue;
+      try {
+        const host = new URL(meta.url).hostname.replace(/^www\./, '').toLowerCase();
+        let tiers = hostTiers.get(host);
+        if (!tiers) {
+          tiers = new Set();
+          hostTiers.set(host, tiers);
+        }
+        tiers.add(meta.sourceTier);
+      } catch {
+        // Malformed URL handled elsewhere
+      }
+    }
+    for (const [host, tiers] of hostTiers.entries()) {
+      if (tiers.size === 1 && tiers.has('secondary')) {
+        secondaryOnlyHosts.add(host);
+      }
+    }
+  }
+
   // 3. Validate transcriptions
   if (Array.isArray(dataset.transcriptions)) {
     const recordIds = new Set();
@@ -309,21 +347,34 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
         }
         if (sourceMetaById && typeof record?.sourceUrl === 'string' && record.sourceUrl.trim()) {
           const normalizedRecordUrl = record.sourceUrl.trim();
-          const matchingSources = [...sourceMetaById.values()].filter(
-            (meta) => meta?.url === normalizedRecordUrl
-          );
-          const isSecondaryWebHost =
-            /^https?:\/\/(?:www\.)?(?:oldvelodromes\.co\.uk|tandfonline\.com|thepotteries\.org)\b/i.test(
-              normalizedRecordUrl
-            );
-          if (
-            isSecondaryWebHost &&
+          const canonicalRecordUrl = normalizeRecordSourceUrl(normalizedRecordUrl);
+          const matchingSources = canonicalRecordUrl
+            ? (sourcesByCanonicalUrl.get(canonicalRecordUrl) ?? [])
+            : [];
+          let recordHost = '';
+          try {
+            recordHost = new URL(normalizedRecordUrl).hostname.replace(/^www\./, '').toLowerCase();
+          } catch {
+            // Malformed URL handled by schema/link checks
+          }
+          const isSecondaryOnlyHost = Boolean(recordHost && secondaryOnlyHosts.has(recordHost));
+          const allMatchingSecondary =
             matchingSources.length > 0 &&
-            matchingSources.every((meta) => meta?.sourceTier === 'secondary')
-          ) {
-            errors.push(
-              `${loc}.sourceUrl: verified record cannot use a secondary-tier web sourceUrl ("${normalizedRecordUrl}")`
-            );
+            matchingSources.every((meta) => meta?.sourceTier === 'secondary');
+          if (isSecondaryOnlyHost || allMatchingSecondary) {
+            const hasPrimaryOrOfficialCitation =
+              Array.isArray(record?.sourceIds) &&
+              record.sourceIds.some((sid) => {
+                const tier = sourceMetaById.get(sid)?.sourceTier;
+                return tier === 'primary' || tier === 'official';
+              });
+            const isExemptScholarlyPortal =
+              CURATED_SCHOLARLY_PORTAL_HOSTS.has(recordHost) && hasPrimaryOrOfficialCitation;
+            if (!isExemptScholarlyPortal) {
+              errors.push(
+                `${loc}.sourceUrl: verified record cannot use a secondary-tier web sourceUrl ("${normalizedRecordUrl}")`
+              );
+            }
           }
         }
         if (
@@ -627,9 +678,13 @@ function runCli() {
   const definedSourceIds = parsedSources.definedSourceIds;
   const errors = validateArchivalDataset(dataset, schema, definedSourceIds, parsedSources.entries);
   for (const dup of parsedSources.duplicateIds) {
-    errors.push(
-      `Duplicate sourceId "${dup.id}" defined in both ${dup.firstSource} and ${dup.duplicateSource}`
-    );
+    if (dup.firstSource === dup.duplicateSource) {
+      errors.push(`Duplicate sourceId "${dup.id}" defined multiple times in ${dup.firstSource}`);
+    } else {
+      errors.push(
+        `Duplicate sourceId "${dup.id}" defined in both ${dup.firstSource} and ${dup.duplicateSource}`
+      );
+    }
   }
 
   let secondaryLeadCount = 0;

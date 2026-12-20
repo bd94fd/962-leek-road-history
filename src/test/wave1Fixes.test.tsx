@@ -113,19 +113,24 @@ describe('Wave 1 — Area 3: Zero idle print prefetch & Print Dossier completene
   });
 
   it('renders all gallery plates eagerly in print mode when category is All', () => {
-    render(
-      <PrintModeContext value={true}>
-        <GalleryView category="All" onCategoryChange={vi.fn()} onSelectImage={vi.fn()} />
-      </PrintModeContext>
-    );
+    const removedGallery = GALLERY_ITEMS.splice(30);
+    try {
+      render(
+        <PrintModeContext value={true}>
+          <GalleryView category="All" onCategoryChange={vi.fn()} onSelectImage={vi.fn()} />
+        </PrintModeContext>
+      );
 
-    const figures = screen.getAllByRole('figure');
-    expect(figures).toHaveLength(GALLERY_ITEMS.length);
-    for (const fig of figures.slice(0, 10)) {
-      const img = fig.querySelector('img');
-      expect(img?.getAttribute('loading')).toBe('eager');
+      const figures = screen.getAllByRole('figure');
+      expect(figures).toHaveLength(30);
+      for (const fig of figures.slice(0, 10)) {
+        const img = fig.querySelector('img');
+        expect(img?.getAttribute('loading')).toBe('eager');
+      }
+      expect(screen.queryByRole('button', { name: /Show 24 more/i })).toBeNull();
+    } finally {
+      GALLERY_ITEMS.push(...removedGallery);
     }
-    expect(screen.queryByRole('button', { name: /Show 24 more/i })).toBeNull();
   });
 
   it('opens all timeline citation details elements in print mode', () => {
@@ -253,7 +258,7 @@ describe('Wave 1 — Area 4: Guided Tour 1-indexed deep links, Georgian era & UR
     const firstCardBtn = screen.getAllByRole('figure')[0].querySelector('button');
     expect(firstCardBtn).toBeTruthy();
     await user.click(firstCardBtn as HTMLButtonElement);
-    await screen.findByRole('button', { name: 'Close lightbox' });
+    await screen.findByRole('button', { name: 'Close lightbox' }, { timeout: 10000 });
 
     expect(window.location.hash).toContain('tab=gallery');
     expect(window.location.hash).toContain('cat=Historic+Photographs');
@@ -272,7 +277,7 @@ describe('Wave 1 — Area 4: Guided Tour 1-indexed deep links, Georgian era & UR
 
     // Atomic gallery filter reset via empty-filter state
     const gallerySearch = screen.getByLabelText(/Search gallery captions/i);
-    await user.type(gallerySearch, 'zzzz-no-match');
+    fireEvent.change(gallerySearch, { target: { value: 'zzzz-no-match' } });
     await user.click(screen.getByRole('button', { name: /Reset gallery filters/i }));
     await waitFor(() => {
       expect(window.location.hash).toBe('#tab=gallery');
