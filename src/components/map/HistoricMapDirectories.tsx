@@ -8,7 +8,7 @@ import {
   MapPin,
   Pickaxe,
 } from 'lucide-react';
-import type { RefObject } from 'react';
+import { memo, type RefObject } from 'react';
 import type { WalkingAdventureId } from '../../data/localStories';
 import {
   BGS_BOREHOLES,
@@ -80,7 +80,7 @@ export interface HistoricMapDirectoriesProps {
   setPinFilter?: (filter: PinFilter) => void;
 }
 
-export function HistoricMapDirectories({
+export const HistoricMapDirectories = memo(function HistoricMapDirectories({
   keyword,
   q,
   onKeywordChange,
@@ -512,4 +512,4 @@ export function HistoricMapDirectories({
       </section>
     </>
   );
-}
+});

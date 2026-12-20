@@ -1,6 +1,7 @@
 import { BookBookmark, Bookmark, Check, Copy, ExternalLink } from 'lucide-react';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { deriveArchiveSlots } from '../data/deriveHistory';
+import { loadBacklinksForSourceIds } from '../data/sourceBacklinks';
 import { SOURCES, type SourceRecord, type SourceTier } from '../data/sources';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
@@ -26,7 +27,12 @@ import {
   useSavedKindCount,
   useSavedKindSet,
 } from '../utils/savedCollection';
-import { matchesQueryText, normalizeQuery } from '../utils/searchPredicates';
+import {
+  matchesPreNormalizedTokens,
+  normalizeQuery,
+  normalizeSearchText,
+  tokenizeQuery,
+} from '../utils/searchPredicates';
 import type { SourceBacklink } from '../utils/sourceBacklinks';
 import { EmptyFilterState } from './EmptyFilterState';
 import { ExportMenu } from './ExportMenu';
@@ -41,6 +47,24 @@ const ARCHIVE_SLOT_QUERY_PREFIX = 'archive-slot:';
 const ARCHIVE_SLOT_SOURCE_IDS: ReadonlyMap<string, ReadonlySet<string>> = new Map(
   deriveArchiveSlots().map((rec) => [rec.id.toLowerCase(), new Set<string>(rec.sourceIds)])
 );
+
+const sourceHaystackCache = new WeakMap<readonly SourceRecord[], ReadonlyMap<string, string>>();
+
+function getSourceHaystackMap(sources: readonly SourceRecord[]): ReadonlyMap<string, string> {
+  const cached = sourceHaystackCache.get(sources);
+  if (cached) return cached;
+  const map = new Map<string, string>();
+  for (const source of sources) {
+    map.set(
+      source.id,
+      normalizeSearchText(
+        `${source.id} ${source.label} ${source.repository} ${source.sourceTier} ${source.archiveRef ?? ''} ${source.accessNote ?? ''}`
+      )
+    );
+  }
+  sourceHaystackCache.set(sources, map);
+  return map;
+}
 
 const TIER_META: Record<SourceTier, { label: string; badgeClassName: string }> = {
   primary: {
@@ -58,19 +82,6 @@ const TIER_META: Record<SourceTier, { label: string; badgeClassName: string }> =
 };
 
 type TierFilter = 'all' | SourceTier;
-
-function matchesSourceQuery(source: SourceRecord, normalizedQuery: string): boolean {
-  if (!normalizedQuery) return true;
-  if (normalizedQuery.startsWith(ARCHIVE_SLOT_QUERY_PREFIX)) {
-    const slotId = normalizedQuery.slice(ARCHIVE_SLOT_QUERY_PREFIX.length).trim();
-    if (!slotId) return false;
-    return ARCHIVE_SLOT_SOURCE_IDS.get(slotId)?.has(source.id) ?? false;
-  }
-  return matchesQueryText(
-    `${source.id} ${source.label} ${source.repository} ${source.sourceTier} ${source.archiveRef ?? ''} ${source.accessNote ?? ''}`,
-    normalizedQuery
-  );
-}
 
 export interface SourcesTabProps extends TabFocusQueryProps {
   tierFilter?: HashSourceTier;
@@ -218,24 +229,6 @@ export default function SourcesTab({
     [onPageChange]
   );
 
-  useEffect(() => {
-    if (isPrinting) return;
-    let active = true;
-    import('../data/sourceBacklinks.json')
-      .then((mod) => {
-        if (active) {
-          const raw = (mod.default ?? mod) as Record<string, readonly SourceBacklink[]>;
-          setBacklinkIndex(new Map(Object.entries(raw)));
-        }
-      })
-      .catch(() => {
-        // Non-fatal: source cards remain usable without reverse-citation pills
-      });
-    return () => {
-      active = false;
-    };
-  }, [isPrinting]);
-
   const { keyword, setKeyword, searchInputRef, handleKeywordChange } = useTabSearchQuerySync({
     initialQuery,
     focusRequestNonce,
@@ -308,11 +301,23 @@ export default function SourcesTab({
   const filteredSources = useMemo(() => {
     if (isPrinting) return ALL_SOURCES;
     const q = normalizeQuery(keyword);
+    const isArchiveSlotQuery = q.startsWith(ARCHIVE_SLOT_QUERY_PREFIX);
+    const archiveSlotIds = isArchiveSlotQuery
+      ? ARCHIVE_SLOT_SOURCE_IDS.get(q.slice(ARCHIVE_SLOT_QUERY_PREFIX.length).trim())
+      : null;
+    const tokens = !isArchiveSlotQuery && q ? tokenizeQuery(q) : [];
+    const haystackById = tokens.length > 0 ? getSourceHaystackMap(ALL_SOURCES) : null;
     return ALL_SOURCES.filter((src) => {
       if (tierFilter !== 'all' && src.sourceTier !== tierFilter) return false;
       if (repositoryFilter !== 'all' && src.repository !== repositoryFilter) return false;
       if (savedOnly && !sourceSet.has(src.id)) return false;
-      return matchesSourceQuery(src, q);
+      if (!q) return true;
+      if (isArchiveSlotQuery) {
+        return archiveSlotIds?.has(src.id) ?? false;
+      }
+      return haystackById
+        ? matchesPreNormalizedTokens(haystackById.get(src.id) ?? '', tokens)
+        : true;
     });
   }, [isPrinting, keyword, tierFilter, repositoryFilter, savedOnly, sourceSet]);
 
@@ -324,6 +329,35 @@ export default function SourcesTab({
     const startIndex = (safePage - 1) * SOURCES_PER_PAGE;
     return filteredSources.slice(startIndex, startIndex + SOURCES_PER_PAGE);
   }, [isPrinting, filteredSources, safePage]);
+
+  const visibleSourceIdsKey = useMemo(
+    () => visibleSources.map((src) => src.id).join(','),
+    [visibleSources]
+  );
+
+  useEffect(() => {
+    if (isPrinting || !visibleSourceIdsKey) return;
+    let active = true;
+    const ids = visibleSourceIdsKey.split(',');
+    void loadBacklinksForSourceIds(ids)
+      .then((loaded) => {
+        if (active) {
+          setBacklinkIndex((prev) => {
+            const next = new Map(prev ?? []);
+            for (const [id, links] of loaded.entries()) {
+              next.set(id, links);
+            }
+            return next;
+          });
+        }
+      })
+      .catch(() => {
+        // Non-fatal: source cards remain usable without reverse-citation pills
+      });
+    return () => {
+      active = false;
+    };
+  }, [isPrinting, visibleSourceIdsKey]);
 
   const rangeStart = filteredSources.length === 0 ? 0 : (safePage - 1) * SOURCES_PER_PAGE + 1;
   const rangeEnd = Math.min(safePage * SOURCES_PER_PAGE, filteredSources.length);
@@ -355,7 +389,14 @@ export default function SourcesTab({
     }
     setKeyword((prev) => {
       const q = normalizeQuery(prev);
-      return q && !matchesSourceQuery(focusedSource, q) ? '' : prev;
+      if (!q) return prev;
+      if (q.startsWith(ARCHIVE_SLOT_QUERY_PREFIX)) {
+        const slotId = q.slice(ARCHIVE_SLOT_QUERY_PREFIX.length).trim();
+        return ARCHIVE_SLOT_SOURCE_IDS.get(slotId)?.has(focusedSource.id) ? prev : '';
+      }
+      const tokens = tokenizeQuery(q);
+      const haystack = getSourceHaystackMap(ALL_SOURCES).get(focusedSource.id) ?? '';
+      return matchesPreNormalizedTokens(haystack, tokens) ? prev : '';
     });
   }, [
     focusedItemId,

@@ -98,22 +98,54 @@ export function ArchiveSearch({
           if (typeof mod.warmSearchIndex === 'function' && typeof window !== 'undefined') {
             idleWarmupCleanupRef.current?.();
             const win = window as Window & {
-              requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+              requestIdleCallback?: (
+                cb: (deadline: { timeRemaining: () => number }) => void,
+                opts?: { timeout: number }
+              ) => number;
               cancelIdleCallback?: (id: number) => void;
             };
-            if (typeof win.requestIdleCallback === 'function') {
-              const id = win.requestIdleCallback(() => {
-                idleWarmupCleanupRef.current = null;
-                mod.warmSearchIndex();
-              });
-              idleWarmupCleanupRef.current = () => win.cancelIdleCallback?.(id);
-            } else {
-              const id = window.setTimeout(() => {
-                idleWarmupCleanupRef.current = null;
-                mod.warmSearchIndex();
-              }, 0);
-              idleWarmupCleanupRef.current = () => window.clearTimeout(id);
-            }
+            let cancelled = false;
+            let activeId: number | null = null;
+
+            const scheduleNextSlice = () => {
+              if (cancelled) return;
+              if (typeof win.requestIdleCallback === 'function') {
+                activeId = win.requestIdleCallback((deadline) => {
+                  activeId = null;
+                  if (cancelled) return;
+                  const done = mod.warmSearchIndex(deadline);
+                  if (!done) {
+                    scheduleNextSlice();
+                  } else {
+                    idleWarmupCleanupRef.current = null;
+                  }
+                });
+              } else {
+                activeId = window.setTimeout(() => {
+                  activeId = null;
+                  if (cancelled) return;
+                  const done = mod.warmSearchIndex({ timeRemaining: () => 0 });
+                  if (!done) {
+                    scheduleNextSlice();
+                  } else {
+                    idleWarmupCleanupRef.current = null;
+                  }
+                }, 0);
+              }
+            };
+
+            idleWarmupCleanupRef.current = () => {
+              cancelled = true;
+              if (activeId !== null) {
+                if (typeof win.cancelIdleCallback === 'function') {
+                  win.cancelIdleCallback(activeId);
+                } else {
+                  window.clearTimeout(activeId);
+                }
+                activeId = null;
+              }
+            };
+            scheduleNextSlice();
           }
           return mod.searchArchive;
         })

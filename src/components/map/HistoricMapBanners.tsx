@@ -16,7 +16,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
-import type { RefObject } from 'react';
+import { memo, type RefObject } from 'react';
 import type { AudioTourActionsContextValue } from '../../contexts/audioTourTypes';
 import { getStoriesForAdventure } from '../../data/localStories';
 import {
@@ -109,7 +109,7 @@ export interface HistoricMapBannersProps {
   onRecenterOnUser: () => void;
 }
 
-export function HistoricMapBanners({
+export const HistoricMapBanners = memo(function HistoricMapBanners({
   measureMode,
   measurePoints,
   setMeasurePoints,
@@ -798,4 +798,4 @@ export function HistoricMapBanners({
         })()}
     </>
   );
-}
+});

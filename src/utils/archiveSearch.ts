@@ -201,10 +201,23 @@ function createIndexedEntry(hit: ArchiveSearchHit, haystack: string): IndexedSea
   };
 }
 
-let cachedIndex: IndexedProvider[] | null = null;
+const INDEX_CHUNK_SIZE = 200;
 
-function buildSearchIndex(): IndexedProvider[] {
-  const archiveSlotRecords = deriveArchiveSlots();
+interface SearchIndexBuildState {
+  providers: IndexedProvider[];
+  stepIndex: number;
+  galleryItems: ManifestSearchItem[];
+  galleryCursor: number;
+  galleryEntries: IndexedSearchEntry[];
+  sourceItems: (typeof SOURCES)[keyof typeof SOURCES][];
+  sourceCursor: number;
+  sourceEntries: IndexedSearchEntry[];
+}
+
+let cachedIndex: IndexedProvider[] | null = null;
+let buildState: SearchIndexBuildState | null = null;
+
+function createTerraceProvider(): IndexedProvider {
   const epcOnlyByHouse = new Map<string, TerraceEpcOnlyRecord>(
     TERRACE_EPC_ONLY.map((entry) => [entry.houseNo, entry])
   );
@@ -218,593 +231,716 @@ function buildSearchIndex(): IndexedProvider[] {
       modernResidentsByHouse.set(resident.modernHouseNo, [resident]);
     }
   }
-
-  const providers: IndexedProvider[] = [
-    {
-      id: 'stories',
-      section: 'Explore · Stories',
-      tab: 'explore',
-      overflowMode: 'section-filter',
-      entries: ENRICHED_LOCAL_STORIES.map((story) => {
-        const adventure = ADVENTURE_BY_ID.get(story.adventureId);
-        const audioMeta = getAudioTrackMetadata(`story:${story.id}`);
-        const audioSubtitle = audioMeta.hasAudio
-          ? ` · Audio${audioMeta.durationLabel ? ` (${audioMeta.durationLabel})` : ''}`
+  return {
+    id: 'terrace',
+    section: 'Our House · Terrace',
+    tab: 'terrace',
+    overflowMode: 'section-filter',
+    entries: [
+      ...TERRACE_BAYS.map((bay) => {
+        const blockLabel = bay.block === 'south' ? 'Southern Block' : 'Northern Block';
+        const postalJoined = bay.postalAddresses.join(' / ');
+        const normalizedHouseNo = bay.displayLabel === '938/a' ? '938' : bay.displayLabel;
+        const epcOnly = epcOnlyByHouse.get(normalizedHouseNo);
+        const epcExtra = epcOnly
+          ? `EPC-only ${epcOnly.area} ${epcOnly.epc} ${epcOnly.epcStatus} ${epcOnly.epcRef} ${epcOnly.epcValidUntil ?? ''} ${epcOnly.wallConstruction ?? ''} ${epcOnly.notes}`
           : '';
+        const sale = salesByHouse.get(normalizedHouseNo);
+        const saleExtra = sale
+          ? `${sale.area} ${sale.epc} ${sale.epcStatus ?? ''} ${sale.epcValidUntil ?? ''} ${sale.earliest} ${sale.latest} ${sale.notes}`
+          : '';
+        const residents = modernResidentsByHouse.get(normalizedHouseNo) ?? [];
+        const residentsExtra = residents
+          .map(
+            (r) =>
+              `${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''} ${r.addressAsRecorded ?? ''}`
+          )
+          .join(' ');
         return createIndexedEntry(
           {
-            id: getStoryRecordId(story.id),
-            section: 'Explore · Stories',
-            tab: 'explore',
-            title: story.title,
-            subtitle: `${story.era} · ${story.landmark.shortTitle}${audioSubtitle}`,
-            story,
-          },
-          `${story.title} ${story.era} ${story.hook} ${story.paragraphs.join(' ')} ${story.spotToday} ${story.didYouKnow} ${story.landmark.title} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''} ${audioMeta.searchExtra}`
-        );
-      }),
-    },
-    {
-      id: 'walking-trails',
-      section: 'Explore · Walking Trails',
-      tab: 'explore',
-      overflowMode: 'section-filter',
-      entries: [
-        ...WALKTHROUGHS.filter((wt) => wt.kind === 'walking-trail' && wt.adventureId).map((wt) => {
-          const adventure = wt.adventureId ? ADVENTURE_BY_ID.get(wt.adventureId) : undefined;
-          const stopTitles = wt.stops.map((s) => `${s.title} ${s.shortTitle}`).join(' ');
-          const narratedStopCount = ENRICHED_LOCAL_STORIES.filter(
-            (story) =>
-              story.adventureId === wt.adventureId && Boolean(AUDIO_TRACKS[`story:${story.id}`])
-          ).length;
-          const audioSubtitle = narratedStopCount > 0 ? ' · Audio narration' : '';
-          const audioExtra = narratedStopCount > 0 ? AUDIO_NARRATION_KEYWORDS : '';
-          return createIndexedEntry(
-            {
-              id: `trail-${wt.id}`,
-              section: 'Explore · Walking Trails',
-              tab: 'explore',
-              title: wt.title,
-              subtitle: `${wt.subtitle}${wt.durationLabel ? ` · ${wt.durationLabel}` : ''} · ${wt.stops.length} stops${audioSubtitle}`,
-              adventureId: wt.adventureId,
-            },
-            `${wt.title} ${wt.subtitle} ${adventure?.description ?? ''} ${wt.durationLabel ?? ''} ${stopTitles} walkthrough trail ${audioExtra}`
-          );
-        }),
-        createIndexedEntry(
-          {
-            id: 'family-stamp-book-heading',
-            focusTargetId: 'family-stamp-book-heading',
-            section: 'Explore · Walking Trails',
-            tab: 'explore',
-            title: 'Explorer Passport — Family Walk Stamp Book',
-            subtitle: 'Track spotted clues across walking adventures and guided map tours',
-          },
-          'Explorer Passport Family Walk Stamp Book passport stamp book clues spotted walking adventures guided map tours'
-        ),
-      ],
-    },
-    {
-      id: 'overview',
-      section: 'Our House · Overview',
-      tab: 'overview',
-      overflowMode: 'section-filter',
-      entries: [
-        ...KEY_FACTS.map((fact) =>
-          createIndexedEntry(
-            {
-              id: getOverviewFactId(fact.label),
-              section: 'Our House · Overview',
-              tab: 'overview',
-              title: `${fact.label}: ${fact.value}`,
-              subtitle: 'Our House · Key Fact',
-            },
-            `${fact.label} ${fact.value}`
-          )
-        ),
-        ...AUDIT_CORRECTIONS.map((audit) =>
-          createIndexedEntry(
-            {
-              id: getOverviewAuditId(audit.premise),
-              section: 'Our House · Overview',
-              tab: 'overview',
-              title: `${audit.verdict}: ${audit.premise}`,
-              subtitle: audit.reality,
-            },
-            `${audit.verdict} ${audit.premise} ${audit.reality}`
-          )
-        ),
-        ...OVERVIEW_CONTEXT_ITEMS.map((ctx) =>
-          createIndexedEntry(
-            {
-              id: getOverviewContextId(ctx.id),
-              section: 'Our House · Overview',
-              tab: 'overview',
-              title: ctx.heading,
-              subtitle: ctx.searchText,
-            },
-            `${ctx.heading} ${ctx.searchText}`
-          )
-        ),
-        ...VIDEOS.map((video) =>
-          createIndexedEntry(
-            {
-              id: getOverviewVideoId(video.url),
-              section: 'Our House · Overview',
-              tab: 'overview',
-              title: video.title,
-              subtitle: `${video.channel} · ${video.description}`,
-            },
-            `${video.title} ${video.channel} ${video.description}`
-          )
-        ),
-      ],
-    },
-    {
-      id: 'terrace',
-      section: 'Our House · Terrace',
-      tab: 'terrace',
-      overflowMode: 'section-filter',
-      entries: [
-        ...TERRACE_BAYS.map((bay) => {
-          const blockLabel = bay.block === 'south' ? 'Southern Block' : 'Northern Block';
-          const postalJoined = bay.postalAddresses.join(' / ');
-          const normalizedHouseNo = bay.displayLabel === '938/a' ? '938' : bay.displayLabel;
-          const epcOnly = epcOnlyByHouse.get(normalizedHouseNo);
-          const epcExtra = epcOnly
-            ? `EPC-only ${epcOnly.area} ${epcOnly.epc} ${epcOnly.epcStatus} ${epcOnly.epcRef} ${epcOnly.epcValidUntil ?? ''} ${epcOnly.wallConstruction ?? ''} ${epcOnly.notes}`
-            : '';
-          const sale = salesByHouse.get(normalizedHouseNo);
-          const saleExtra = sale
-            ? `${sale.area} ${sale.epc} ${sale.epcStatus ?? ''} ${sale.epcValidUntil ?? ''} ${sale.earliest} ${sale.latest} ${sale.notes}`
-            : '';
-          const residents = modernResidentsByHouse.get(normalizedHouseNo) ?? [];
-          const residentsExtra = residents
-            .map(
-              (r) =>
-                `${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''} ${r.addressAsRecorded ?? ''}`
-            )
-            .join(' ');
-          return createIndexedEntry(
-            {
-              id: getTerraceBayRecordId(bay.displayLabel),
-              section: 'Our House · Terrace',
-              tab: 'terrace',
-              title: `No. ${postalJoined} Leek Road`,
-              subtitle: `${blockLabel} · Bay ${bay.bayIndexFromRiver} of 41`,
-            },
-            `No. ${postalJoined} ${bay.displayLabel} Leek Road ${blockLabel} Bay ${bay.bayIndexFromRiver} of 41 ${bay.isTarget ? 'target property 962' : ''} ${epcExtra} ${saleExtra} ${residentsExtra}`
-          );
-        }),
-        createIndexedEntry(
-          {
-            id: TERRACE_PASSAGE_RECORD_ID,
+            id: getTerraceBayRecordId(bay.displayLabel),
             section: 'Our House · Terrace',
             tab: 'terrace',
-            title: 'Central Passage (Between No. 978 & No. 980)',
-            subtitle: 'Pedestrian passage dividing Southern (21 bays) & Northern (20 bays) blocks',
+            title: `No. ${postalJoined} Leek Road`,
+            subtitle: `${blockLabel} · Bay ${bay.bayIndexFromRiver} of 41`,
           },
-          TERRACE_CENTRAL_PASSAGE_SEARCH_TEXT
-        ),
-      ],
-    },
-    {
-      id: 'timeline',
-      section: 'Timeline',
-      tab: 'timeline',
-      overflowMode: 'section-filter',
-      entries: TIMELINE.map((ev) =>
-        createIndexedEntry(
-          {
-            id: getTimelineRecordId(ev.id),
-            section: 'Timeline',
-            tab: 'timeline',
-            title: ev.title,
-            subtitle: `${ev.year} · ${ev.era}`,
-          },
-          `${ev.year} ${ev.era} ${ev.title} ${ev.detail}`
-        )
-      ),
-    },
-    {
-      id: 'residents',
-      section: 'Our House · Residents',
-      tab: 'residents',
-      overflowMode: 'section-filter',
-      entries: [
-        ...RESIDENTS.map((r) =>
-          createIndexedEntry(
-            {
-              id: getResidentRecordId(r.oldNo, r.name),
-              section: 'Our House · Residents',
-              tab: 'residents',
-              title: `${r.oldNo} Trent Terrace — ${r.name}`,
-              subtitle: `${r.dates} · ${r.tradeOrRole}`,
-            },
-            `${r.oldNo} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''}`
-          )
-        ),
-        ...MODERN_RESIDENTS.map((r) =>
-          createIndexedEntry(
-            {
-              id: getResidentRecordId(`${r.modernHouseNo} Leek Road`, r.name),
-              section: 'Our House · Residents',
-              tab: 'residents',
-              title: `${r.modernHouseNo} Leek Road (Bay ${r.bayIndexFromRiver}) — ${r.name}`,
-              subtitle: `${r.dates} · ${r.tradeOrRole}`,
-            },
-            `${r.modernHouseNo} Leek Road Bay ${r.bayIndexFromRiver} ${r.addressAsRecorded ?? ''} ${r.parish ?? ''} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''} post-1950s`
-          )
-        ),
-      ],
-    },
-    {
-      id: 'prices',
-      section: 'Our House · Sold Prices',
-      tab: 'prices',
-      overflowMode: 'section-filter',
-      entries: [
-        ...SOLD_PRICES_962.map((record) =>
-          createIndexedEntry(
-            {
-              id: getSoldPrice962RecordId(record.date),
-              section: 'Our House · Sold Prices',
-              tab: 'prices',
-              title: `962 Leek Road — ${record.price} (${record.date})`,
-              subtitle: record.note,
-            },
-            `962 Leek Road ${record.date} ${record.price} ${record.note} freehold sale`
-          )
-        ),
-        ...TERRACE_SALES.map((row) =>
-          createIndexedEntry(
-            {
-              id: getPriceRecordId(row.houseNo),
-              section: 'Our House · Sold Prices',
-              tab: 'prices',
-              title: `${row.houseNo} Leek Road (${row.area})`,
-              subtitle: `Latest: ${row.latest} · ${row.notes}`,
-            },
-            `${row.houseNo} ${row.area} ${row.epc} ${row.epcStatus ?? ''} ${row.epcValidUntil ?? ''} ${row.earliest} ${row.latest} ${row.notes}`
-          )
-        ),
-        ...TERRACE_EPC_ONLY.map((entry) =>
-          createIndexedEntry(
-            {
-              id: getEpcOnlyRecordId(entry.houseNo),
-              section: 'Our House · Sold Prices',
-              tab: 'prices',
-              title: `No. ${entry.houseNo} Leek Road (EPC-only · ${entry.area})`,
-              subtitle: `EPC ${entry.epc} (${entry.epcRef}) · ${entry.notes}`,
-            },
-            `${entry.houseNo} Leek Road ${entry.area} ${entry.epc} ${entry.epcStatus} ${entry.epcValidUntil ?? ''} ${entry.wallConstruction ?? ''} ${entry.epcRef} ${entry.notes} epc-only`
-          )
-        ),
-      ],
-    },
-    {
-      id: 'gallery',
-      section: 'Pictures',
-      tab: 'gallery',
-      overflowMode: 'section-filter',
-      entries: (imageManifest as ManifestSearchItem[]).map((item) => {
-        const linkedLandmarkTitles = LANDMARK_TITLES_BY_GALLERY_FILE.get(item.file);
-        return createIndexedEntry(
-          {
-            id: `gallery-${item.file}`,
-            section: 'Pictures',
-            tab: 'gallery',
-            title: item.caption,
-            subtitle: `${item.category} · ${item.date}`,
-            galleryFile: item.file,
-          },
-          getGallerySearchText(item, linkedLandmarkTitles)
+          `No. ${postalJoined} ${bay.displayLabel} Leek Road ${blockLabel} Bay ${bay.bayIndexFromRiver} of 41 ${bay.isTarget ? 'target property 962' : ''} ${epcExtra} ${saleExtra} ${residentsExtra}`
         );
       }),
-    },
-    {
-      id: 'then-and-now',
-      section: 'Pictures · Then & Now',
-      tab: 'gallery',
-      overflowMode: 'inline-expand',
-      entries: COMPARISON_PAIRS.map((pair) =>
-        createIndexedEntry(
-          {
-            id: `compare-${pair.id}`,
-            section: 'Pictures · Then & Now',
-            tab: 'gallery',
-            title: pair.title,
-            subtitle: `${pair.beforeLabel} vs ${pair.afterLabel} · ${pair.location}`,
-            comparePairId: pair.id,
-          },
-          `${pair.id} ${pair.title} ${pair.location} ${pair.beforeLabel} ${pair.afterLabel} ${pair.notes} ${pair.landmarkId ?? ''} then and now comparison`
-        )
+      createIndexedEntry(
+        {
+          id: TERRACE_PASSAGE_RECORD_ID,
+          section: 'Our House · Terrace',
+          tab: 'terrace',
+          title: 'Central Passage (Between No. 978 & No. 980)',
+          subtitle: 'Pedestrian passage dividing Southern (21 bays) & Northern (20 bays) blocks',
+        },
+        TERRACE_CENTRAL_PASSAGE_SEARCH_TEXT
       ),
-    },
-    {
-      id: 'map',
-      section: 'Map',
-      tab: 'map',
-      overflowMode: 'section-filter',
-      entries: [
-        ...MAP_LANDMARKS.map((landmark) =>
-          createIndexedEntry(
-            {
-              id: landmark.id,
-              section: 'Map',
-              tab: 'map',
-              title: landmark.title,
-              subtitle: `${landmark.era} · ${landmark.gridRef} · ${landmark.category}`,
-            },
-            `${landmark.title} ${landmark.shortTitle} ${landmark.category} ${landmark.gridRef} ${landmark.era} ${landmark.summary}`
-          )
-        ),
-        ...BGS_BOREHOLES.map((bh) =>
-          createIndexedEntry(
-            {
-              id: `bgs-borehole-${bh.id}`,
-              section: 'Map',
-              tab: 'map',
-              title: `BGS Borehole ${bh.id} — ${bh.series} (${bh.year})`,
-              subtitle: `${bh.depthLabel} · ${bh.location}`,
-            },
-            `${bh.id} ${bh.series} ${bh.year} ${bh.location} ${bh.depthLabel} ${bh.accessNote} borehole bgs`
-          )
-        ),
-        ...STATUTORY_HERITAGE_RECORDS.map((rec) =>
-          createIndexedEntry(
-            {
-              id: `statutory-heritage-${rec.id}`,
-              section: 'Map',
-              tab: 'map',
-              title: `${rec.name} (${rec.reference})`,
-              subtitle: `${rec.designation} · ${rec.distanceNote}`,
-            },
-            `${rec.id} ${rec.designation} ${rec.reference} ${rec.name} ${rec.distanceNote} ${rec.authority} ${rec.designatedDate ?? ''}`
-          )
-        ),
-        ...HISTORIC_OVERLAYS.map((layer) =>
-          createIndexedEntry(
-            {
-              id: `map-overlay-${layer.id}`,
-              section: 'Map',
-              tab: 'map',
-              title: layer.label,
-              subtitle: `Historic Map Overlay · ${layer.era}`,
-              historicLayerId: layer.id,
-            },
-            getHistoricOverlaySearchText(layer)
-          )
-        ),
-        ...GEOLOGY_WMS_OVERLAYS.map((wms) =>
-          createIndexedEntry(
-            {
-              id: `map-wms-${wms.id}`,
-              section: 'Map',
-              tab: 'map',
-              title: wms.label,
-              subtitle: `BGS Geology Layer · ${wms.shortLabel}`,
-              wmsLayerId: wms.id,
-            },
-            getGeologyWmsSearchText(wms)
-          )
-        ),
-        ...HISTORIC_AERIAL_VIEWS.map((view) =>
-          createIndexedEntry(
-            {
-              id: `map-aerial-${view.id}`,
-              section: 'Map',
-              tab: 'map',
-              title: `${view.title} (${view.year}, ${view.archiveRef})`,
-              subtitle: `1931–1937 Aerial View · ${view.viewDirection}`,
-              aerialViewId: view.id,
-            },
-            getHistoricAerialViewSearchText(view)
-          )
-        ),
-        ...Object.values(LOCAL_MAP_PLATES).map((plate) =>
-          createIndexedEntry(
-            {
-              id: `map-local-plate-${plate.layerId}`,
-              section: 'Map',
-              tab: 'map',
-              title: plate.label,
-              subtitle: `Local Map Plate · ${plate.imageFile}`,
-              localPlateLayerId: plate.layerId,
-            },
-            getLocalMapPlateSearchText(plate)
-          )
-        ),
-      ],
-    },
-    {
-      id: 'guided-tours',
-      section: 'Map · Guided Tours',
-      tab: 'map',
-      overflowMode: 'inline-expand',
-      entries: [
-        ...WALKTHROUGHS.filter((wt) => wt.kind === 'guided-tour' && wt.guidedTourId).map((wt) => {
-          const matchedTour = GUIDED_TOURS.find((tour) => tour.id === wt.guidedTourId);
-          const hasAudioStops = Boolean(
-            matchedTour?.stops.some((stop) =>
-              Boolean(AUDIO_TRACKS[`guided:${matchedTour.id}:${stop.id}`])
-            )
-          );
-          const audioSubtitle = hasAudioStops ? ' · Audio narration' : '';
-          const audioExtra = hasAudioStops ? AUDIO_NARRATION_KEYWORDS : '';
+    ],
+  };
+}
+
+function initBuildState(): SearchIndexBuildState {
+  if (!buildState) {
+    buildState = {
+      providers: [],
+      stepIndex: 0,
+      galleryItems: imageManifest as ManifestSearchItem[],
+      galleryCursor: 0,
+      galleryEntries: [],
+      sourceItems: Object.values(SOURCES),
+      sourceCursor: 0,
+      sourceEntries: [],
+    };
+  }
+  return buildState;
+}
+
+/**
+ * Advances incremental search-index construction by a single bounded unit of work
+ * (one small provider or a slice of `INDEX_CHUNK_SIZE` items for large providers).
+ * Returns `true` once the full index is built and cached.
+ */
+function advanceSearchIndexChunk(): boolean {
+  if (cachedIndex) return true;
+  const state = initBuildState();
+
+  switch (state.stepIndex) {
+    case 0:
+      state.providers.push({
+        id: 'stories',
+        section: 'Explore · Stories',
+        tab: 'explore',
+        overflowMode: 'section-filter',
+        entries: ENRICHED_LOCAL_STORIES.map((story) => {
+          const adventure = ADVENTURE_BY_ID.get(story.adventureId);
+          const audioMeta = getAudioTrackMetadata(`story:${story.id}`);
+          const audioSubtitle = audioMeta.hasAudio
+            ? ` · Audio${audioMeta.durationLabel ? ` (${audioMeta.durationLabel})` : ''}`
+            : '';
           return createIndexedEntry(
             {
-              id: `walkthrough-${wt.id}`,
-              section: 'Map · Guided Tours',
-              tab: 'map',
-              title: wt.title,
-              subtitle: `Guided Tour · ${wt.stops.length} stops${audioSubtitle} · ${wt.subtitle}`,
-              tourId: wt.guidedTourId,
-              tourStep: 1,
+              id: getStoryRecordId(story.id),
+              section: 'Explore · Stories',
+              tab: 'explore',
+              title: story.title,
+              subtitle: `${story.era} · ${story.landmark.shortTitle}${audioSubtitle}`,
+              story,
             },
-            `${wt.title} ${wt.shortTitle} ${wt.subtitle} guided tour walkthrough ${audioExtra}`
+            `${story.title} ${story.era} ${story.hook} ${story.paragraphs.join(' ')} ${story.spotToday} ${story.didYouKnow} ${story.landmark.title} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''} ${audioMeta.searchExtra}`
           );
         }),
-        ...GUIDED_TOURS.flatMap((tour) => {
-          const tourPrefix = `${tour.title} ${tour.shortTitle} ${tour.subtitle}`;
-          return tour.stops.map((stop) => {
-            const audioMeta = getAudioTrackMetadata(`guided:${tour.id}:${stop.id}`);
-            const audioSubtitle = audioMeta.hasAudio
-              ? ` · Audio${audioMeta.durationLabel ? ` (${audioMeta.durationLabel})` : ''}`
-              : '';
+      });
+      state.stepIndex += 1;
+      return false;
+    case 1:
+      state.providers.push({
+        id: 'walking-trails',
+        section: 'Explore · Walking Trails',
+        tab: 'explore',
+        overflowMode: 'section-filter',
+        entries: [
+          ...WALKTHROUGHS.filter((wt) => wt.kind === 'walking-trail' && wt.adventureId).map(
+            (wt) => {
+              const adventure = wt.adventureId ? ADVENTURE_BY_ID.get(wt.adventureId) : undefined;
+              const stopTitles = wt.stops.map((s) => `${s.title} ${s.shortTitle}`).join(' ');
+              const narratedStopCount = ENRICHED_LOCAL_STORIES.filter(
+                (story) =>
+                  story.adventureId === wt.adventureId && Boolean(AUDIO_TRACKS[`story:${story.id}`])
+              ).length;
+              const audioSubtitle = narratedStopCount > 0 ? ' · Audio narration' : '';
+              const audioExtra = narratedStopCount > 0 ? AUDIO_NARRATION_KEYWORDS : '';
+              return createIndexedEntry(
+                {
+                  id: `trail-${wt.id}`,
+                  section: 'Explore · Walking Trails',
+                  tab: 'explore',
+                  title: wt.title,
+                  subtitle: `${wt.subtitle}${wt.durationLabel ? ` · ${wt.durationLabel}` : ''} · ${wt.stops.length} stops${audioSubtitle}`,
+                  adventureId: wt.adventureId,
+                },
+                `${wt.title} ${wt.subtitle} ${adventure?.description ?? ''} ${wt.durationLabel ?? ''} ${stopTitles} walkthrough trail ${audioExtra}`
+              );
+            }
+          ),
+          createIndexedEntry(
+            {
+              id: 'family-stamp-book-heading',
+              focusTargetId: 'family-stamp-book-heading',
+              section: 'Explore · Walking Trails',
+              tab: 'explore',
+              title: 'Explorer Passport — Family Walk Stamp Book',
+              subtitle: 'Track spotted clues across walking adventures and guided map tours',
+            },
+            'Explorer Passport Family Walk Stamp Book passport stamp book clues spotted walking adventures guided map tours'
+          ),
+        ],
+      });
+      state.stepIndex += 1;
+      return false;
+    case 2:
+      state.providers.push({
+        id: 'overview',
+        section: 'Our House · Overview',
+        tab: 'overview',
+        overflowMode: 'section-filter',
+        entries: [
+          ...KEY_FACTS.map((fact) =>
+            createIndexedEntry(
+              {
+                id: getOverviewFactId(fact.label),
+                section: 'Our House · Overview',
+                tab: 'overview',
+                title: `${fact.label}: ${fact.value}`,
+                subtitle: 'Our House · Key Fact',
+              },
+              `${fact.label} ${fact.value}`
+            )
+          ),
+          ...AUDIT_CORRECTIONS.map((audit) =>
+            createIndexedEntry(
+              {
+                id: getOverviewAuditId(audit.premise),
+                section: 'Our House · Overview',
+                tab: 'overview',
+                title: `${audit.verdict}: ${audit.premise}`,
+                subtitle: audit.reality,
+              },
+              `${audit.verdict} ${audit.premise} ${audit.reality}`
+            )
+          ),
+          ...OVERVIEW_CONTEXT_ITEMS.map((ctx) =>
+            createIndexedEntry(
+              {
+                id: getOverviewContextId(ctx.id),
+                section: 'Our House · Overview',
+                tab: 'overview',
+                title: ctx.heading,
+                subtitle: ctx.searchText,
+              },
+              `${ctx.heading} ${ctx.searchText}`
+            )
+          ),
+          ...VIDEOS.map((video) =>
+            createIndexedEntry(
+              {
+                id: getOverviewVideoId(video.url),
+                section: 'Our House · Overview',
+                tab: 'overview',
+                title: video.title,
+                subtitle: `${video.channel} · ${video.description}`,
+              },
+              `${video.title} ${video.channel} ${video.description}`
+            )
+          ),
+        ],
+      });
+      state.stepIndex += 1;
+      return false;
+    case 3:
+      state.providers.push(createTerraceProvider());
+      state.stepIndex += 1;
+      return false;
+    case 4:
+      state.providers.push({
+        id: 'timeline',
+        section: 'Timeline',
+        tab: 'timeline',
+        overflowMode: 'section-filter',
+        entries: TIMELINE.map((ev) =>
+          createIndexedEntry(
+            {
+              id: getTimelineRecordId(ev.id),
+              section: 'Timeline',
+              tab: 'timeline',
+              title: ev.title,
+              subtitle: `${ev.year} · ${ev.era}`,
+            },
+            `${ev.year} ${ev.era} ${ev.title} ${ev.detail}`
+          )
+        ),
+      });
+      state.stepIndex += 1;
+      return false;
+    case 5:
+      state.providers.push({
+        id: 'residents',
+        section: 'Our House · Residents',
+        tab: 'residents',
+        overflowMode: 'section-filter',
+        entries: [
+          ...RESIDENTS.map((r) =>
+            createIndexedEntry(
+              {
+                id: getResidentRecordId(r.oldNo, r.name),
+                section: 'Our House · Residents',
+                tab: 'residents',
+                title: `${r.oldNo} Trent Terrace — ${r.name}`,
+                subtitle: `${r.dates} · ${r.tradeOrRole}`,
+              },
+              `${r.oldNo} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''}`
+            )
+          ),
+          ...MODERN_RESIDENTS.map((r) =>
+            createIndexedEntry(
+              {
+                id: getResidentRecordId(`${r.modernHouseNo} Leek Road`, r.name),
+                section: 'Our House · Residents',
+                tab: 'residents',
+                title: `${r.modernHouseNo} Leek Road (Bay ${r.bayIndexFromRiver}) — ${r.name}`,
+                subtitle: `${r.dates} · ${r.tradeOrRole}`,
+              },
+              `${r.modernHouseNo} Leek Road Bay ${r.bayIndexFromRiver} ${r.addressAsRecorded ?? ''} ${r.parish ?? ''} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''} post-1950s`
+            )
+          ),
+        ],
+      });
+      state.stepIndex += 1;
+      return false;
+    case 6:
+      state.providers.push({
+        id: 'prices',
+        section: 'Our House · Sold Prices',
+        tab: 'prices',
+        overflowMode: 'section-filter',
+        entries: [
+          ...SOLD_PRICES_962.map((record) =>
+            createIndexedEntry(
+              {
+                id: getSoldPrice962RecordId(record.date),
+                section: 'Our House · Sold Prices',
+                tab: 'prices',
+                title: `962 Leek Road — ${record.price} (${record.date})`,
+                subtitle: record.note,
+              },
+              `962 Leek Road ${record.date} ${record.price} ${record.note} freehold sale`
+            )
+          ),
+          ...TERRACE_SALES.map((row) =>
+            createIndexedEntry(
+              {
+                id: getPriceRecordId(row.houseNo),
+                section: 'Our House · Sold Prices',
+                tab: 'prices',
+                title: `${row.houseNo} Leek Road (${row.area})`,
+                subtitle: `Latest: ${row.latest} · ${row.notes}`,
+              },
+              `${row.houseNo} ${row.area} ${row.epc} ${row.epcStatus ?? ''} ${row.epcValidUntil ?? ''} ${row.earliest} ${row.latest} ${row.notes}`
+            )
+          ),
+          ...TERRACE_EPC_ONLY.map((entry) =>
+            createIndexedEntry(
+              {
+                id: getEpcOnlyRecordId(entry.houseNo),
+                section: 'Our House · Sold Prices',
+                tab: 'prices',
+                title: `No. ${entry.houseNo} Leek Road (EPC-only · ${entry.area})`,
+                subtitle: `EPC ${entry.epc} (${entry.epcRef}) · ${entry.notes}`,
+              },
+              `${entry.houseNo} Leek Road ${entry.area} ${entry.epc} ${entry.epcStatus} ${entry.epcValidUntil ?? ''} ${entry.wallConstruction ?? ''} ${entry.epcRef} ${entry.notes} epc-only`
+            )
+          ),
+        ],
+      });
+      state.stepIndex += 1;
+      return false;
+    case 7: {
+      const end = Math.min(state.galleryCursor + INDEX_CHUNK_SIZE, state.galleryItems.length);
+      for (let i = state.galleryCursor; i < end; i += 1) {
+        const item = state.galleryItems[i];
+        const linkedLandmarkTitles = LANDMARK_TITLES_BY_GALLERY_FILE.get(item.file);
+        state.galleryEntries.push(
+          createIndexedEntry(
+            {
+              id: `gallery-${item.file}`,
+              section: 'Pictures',
+              tab: 'gallery',
+              title: item.caption,
+              subtitle: `${item.category} · ${item.date}`,
+              galleryFile: item.file,
+            },
+            getGallerySearchText(item, linkedLandmarkTitles)
+          )
+        );
+      }
+      state.galleryCursor = end;
+      if (state.galleryCursor >= state.galleryItems.length) {
+        state.providers.push({
+          id: 'gallery',
+          section: 'Pictures',
+          tab: 'gallery',
+          overflowMode: 'section-filter',
+          entries: state.galleryEntries,
+        });
+        state.stepIndex += 1;
+      }
+      return false;
+    }
+    case 8:
+      state.providers.push({
+        id: 'then-and-now',
+        section: 'Pictures · Then & Now',
+        tab: 'gallery',
+        overflowMode: 'inline-expand',
+        entries: COMPARISON_PAIRS.map((pair) =>
+          createIndexedEntry(
+            {
+              id: `compare-${pair.id}`,
+              section: 'Pictures · Then & Now',
+              tab: 'gallery',
+              title: pair.title,
+              subtitle: `${pair.beforeLabel} vs ${pair.afterLabel} · ${pair.location}`,
+              comparePairId: pair.id,
+            },
+            `${pair.id} ${pair.title} ${pair.location} ${pair.beforeLabel} ${pair.afterLabel} ${pair.notes} ${pair.landmarkId ?? ''} then and now comparison`
+          )
+        ),
+      });
+      state.stepIndex += 1;
+      return false;
+    case 9:
+      state.providers.push({
+        id: 'map',
+        section: 'Map',
+        tab: 'map',
+        overflowMode: 'section-filter',
+        entries: [
+          ...MAP_LANDMARKS.map((landmark) =>
+            createIndexedEntry(
+              {
+                id: landmark.id,
+                section: 'Map',
+                tab: 'map',
+                title: landmark.title,
+                subtitle: `${landmark.era} · ${landmark.gridRef} · ${landmark.category}`,
+              },
+              `${landmark.title} ${landmark.shortTitle} ${landmark.category} ${landmark.gridRef} ${landmark.era} ${landmark.summary}`
+            )
+          ),
+          ...BGS_BOREHOLES.map((bh) =>
+            createIndexedEntry(
+              {
+                id: `bgs-borehole-${bh.id}`,
+                section: 'Map',
+                tab: 'map',
+                title: `BGS Borehole ${bh.id} — ${bh.series} (${bh.year})`,
+                subtitle: `${bh.depthLabel} · ${bh.location}`,
+              },
+              `${bh.id} ${bh.series} ${bh.year} ${bh.location} ${bh.depthLabel} ${bh.accessNote} borehole bgs`
+            )
+          ),
+          ...STATUTORY_HERITAGE_RECORDS.map((rec) =>
+            createIndexedEntry(
+              {
+                id: `statutory-heritage-${rec.id}`,
+                section: 'Map',
+                tab: 'map',
+                title: `${rec.name} (${rec.reference})`,
+                subtitle: `${rec.designation} · ${rec.distanceNote}`,
+              },
+              `${rec.id} ${rec.designation} ${rec.reference} ${rec.name} ${rec.distanceNote} ${rec.authority} ${rec.designatedDate ?? ''}`
+            )
+          ),
+          ...HISTORIC_OVERLAYS.map((layer) =>
+            createIndexedEntry(
+              {
+                id: `map-overlay-${layer.id}`,
+                section: 'Map',
+                tab: 'map',
+                title: layer.label,
+                subtitle: `Historic Map Overlay · ${layer.era}`,
+                historicLayerId: layer.id,
+              },
+              getHistoricOverlaySearchText(layer)
+            )
+          ),
+          ...GEOLOGY_WMS_OVERLAYS.map((wms) =>
+            createIndexedEntry(
+              {
+                id: `map-wms-${wms.id}`,
+                section: 'Map',
+                tab: 'map',
+                title: wms.label,
+                subtitle: `BGS Geology Layer · ${wms.shortLabel}`,
+                wmsLayerId: wms.id,
+              },
+              getGeologyWmsSearchText(wms)
+            )
+          ),
+          ...HISTORIC_AERIAL_VIEWS.map((view) =>
+            createIndexedEntry(
+              {
+                id: `map-aerial-${view.id}`,
+                section: 'Map',
+                tab: 'map',
+                title: `${view.title} (${view.year}, ${view.archiveRef})`,
+                subtitle: `1931–1937 Aerial View · ${view.viewDirection}`,
+                aerialViewId: view.id,
+              },
+              getHistoricAerialViewSearchText(view)
+            )
+          ),
+          ...Object.values(LOCAL_MAP_PLATES).map((plate) =>
+            createIndexedEntry(
+              {
+                id: `map-local-plate-${plate.layerId}`,
+                section: 'Map',
+                tab: 'map',
+                title: plate.label,
+                subtitle: `Local Map Plate · ${plate.imageFile}`,
+                localPlateLayerId: plate.layerId,
+              },
+              getLocalMapPlateSearchText(plate)
+            )
+          ),
+        ],
+      });
+      state.stepIndex += 1;
+      return false;
+    case 10:
+      state.providers.push({
+        id: 'guided-tours',
+        section: 'Map · Guided Tours',
+        tab: 'map',
+        overflowMode: 'inline-expand',
+        entries: [
+          ...WALKTHROUGHS.filter((wt) => wt.kind === 'guided-tour' && wt.guidedTourId).map((wt) => {
+            const matchedTour = GUIDED_TOURS.find((tour) => tour.id === wt.guidedTourId);
+            const hasAudioStops = Boolean(
+              matchedTour?.stops.some((stop) =>
+                Boolean(AUDIO_TRACKS[`guided:${matchedTour.id}:${stop.id}`])
+              )
+            );
+            const audioSubtitle = hasAudioStops ? ' · Audio narration' : '';
+            const audioExtra = hasAudioStops ? AUDIO_NARRATION_KEYWORDS : '';
             return createIndexedEntry(
               {
-                id: `tour-${tour.id}-${stop.id}`,
+                id: `walkthrough-${wt.id}`,
                 section: 'Map · Guided Tours',
                 tab: 'map',
-                title: `${tour.shortTitle} · Stop ${stop.stepNumber}: ${stop.title}`,
-                subtitle: `${stop.era}${audioSubtitle} · ${stop.layerNote}`,
-                tourId: tour.id,
-                tourStep: stop.stepNumber,
+                title: wt.title,
+                subtitle: `Guided Tour · ${wt.stops.length} stops${audioSubtitle} · ${wt.subtitle}`,
+                tourId: wt.guidedTourId,
+                tourStep: 1,
               },
-              `${tourPrefix} ${stop.era} ${stop.title} ${stop.shortTitle} ${stop.narrative} ${stop.layerNote} ${audioMeta.searchExtra}`
+              `${wt.title} ${wt.shortTitle} ${wt.subtitle} guided tour walkthrough ${audioExtra}`
             );
-          });
-        }),
-      ],
-    },
-    {
-      id: 'checklist',
-      section: 'Our House · Checklist',
-      tab: 'checklist',
-      overflowMode: 'section-filter',
-      entries: CHECKLIST.map((item) =>
-        createIndexedEntry(
-          {
-            id: getChecklistRecordId(item.id),
-            section: 'Our House · Checklist',
-            tab: 'checklist',
-            title: item.title,
-            subtitle: `${item.priority} · ${item.reference}`,
-          },
-          `${item.priority} ${item.title} ${item.reference} ${item.detail}`
-        )
-      ),
-    },
-    {
-      id: 'unverified-leads',
-      section: 'Our House · Leads to Check',
-      tab: 'checklist',
-      overflowMode: 'section-filter',
-      entries: [
-        ...UNCONFIRMED_LEADS.map((lead) =>
+          }),
+          ...GUIDED_TOURS.flatMap((tour) => {
+            const tourPrefix = `${tour.title} ${tour.shortTitle} ${tour.subtitle}`;
+            return tour.stops.map((stop) => {
+              const audioMeta = getAudioTrackMetadata(`guided:${tour.id}:${stop.id}`);
+              const audioSubtitle = audioMeta.hasAudio
+                ? ` · Audio${audioMeta.durationLabel ? ` (${audioMeta.durationLabel})` : ''}`
+                : '';
+              return createIndexedEntry(
+                {
+                  id: `tour-${tour.id}-${stop.id}`,
+                  section: 'Map · Guided Tours',
+                  tab: 'map',
+                  title: `${tour.shortTitle} · Stop ${stop.stepNumber}: ${stop.title}`,
+                  subtitle: `${stop.era}${audioSubtitle} · ${stop.layerNote}`,
+                  tourId: tour.id,
+                  tourStep: stop.stepNumber,
+                },
+                `${tourPrefix} ${stop.era} ${stop.title} ${stop.shortTitle} ${stop.narrative} ${stop.layerNote} ${audioMeta.searchExtra}`
+              );
+            });
+          }),
+        ],
+      });
+      state.stepIndex += 1;
+      return false;
+    case 11:
+      state.providers.push({
+        id: 'checklist',
+        section: 'Our House · Checklist',
+        tab: 'checklist',
+        overflowMode: 'section-filter',
+        entries: CHECKLIST.map((item) =>
           createIndexedEntry(
             {
-              id: getLeadRecordId(lead.id),
-              section: 'Our House · Leads to Check',
+              id: getChecklistRecordId(item.id),
+              section: 'Our House · Checklist',
               tab: 'checklist',
-              title: lead.title,
-              subtitle: `Lead to check · ${lead.repositoryCode} · ${lead.archiveReference}`,
+              title: item.title,
+              subtitle: `${item.priority} · ${item.reference}`,
             },
-            `${lead.title} ${lead.oldNo ?? ''} ${lead.parish} ${lead.repositoryCode} ${lead.archiveReference} ${lead.sourceCitation} ${lead.summary} ${lead.notes ?? ''}`
+            `${item.priority} ${item.title} ${item.reference} ${item.detail}`
           )
         ),
-        ...FOLLOW_UP_TASKS.map((task) =>
+      });
+      state.stepIndex += 1;
+      return false;
+    case 12:
+      state.providers.push({
+        id: 'unverified-leads',
+        section: 'Our House · Leads to Check',
+        tab: 'checklist',
+        overflowMode: 'section-filter',
+        entries: [
+          ...UNCONFIRMED_LEADS.map((lead) =>
+            createIndexedEntry(
+              {
+                id: getLeadRecordId(lead.id),
+                section: 'Our House · Leads to Check',
+                tab: 'checklist',
+                title: lead.title,
+                subtitle: `Lead to check · ${lead.repositoryCode} · ${lead.archiveReference}`,
+              },
+              `${lead.title} ${lead.oldNo ?? ''} ${lead.parish} ${lead.repositoryCode} ${lead.archiveReference} ${lead.sourceCitation} ${lead.summary} ${lead.notes ?? ''}`
+            )
+          ),
+          ...FOLLOW_UP_TASKS.map((task) =>
+            createIndexedEntry(
+              {
+                id: getFollowUpRecordId(task.id),
+                section: 'Our House · Leads to Check',
+                tab: 'checklist',
+                title: task.subject,
+                subtitle: `Archive follow-up · ${task.repositoryCode} · ${task.archiveReference}`,
+              },
+              `${task.subject} ${task.relatedOldNo ?? ''} ${task.repositoryCode} ${task.archiveReference} ${task.sourceCitation} ${task.notes}`
+            )
+          ),
+        ],
+      });
+      state.stepIndex += 1;
+      return false;
+    case 13:
+      state.providers.push({
+        id: 'excluded-homonyms',
+        section: 'Our House · Excluded Homonyms',
+        tab: 'checklist',
+        overflowMode: 'section-filter',
+        entries: EXCLUDED_HOMONYMS.map((homonym) =>
           createIndexedEntry(
             {
-              id: getFollowUpRecordId(task.id),
-              section: 'Our House · Leads to Check',
+              id: getExcludedHomonymRecordId(homonym.name),
+              section: 'Our House · Excluded Homonyms',
               tab: 'checklist',
-              title: task.subject,
-              subtitle: `Archive follow-up · ${task.repositoryCode} · ${task.archiveReference}`,
+              title: homonym.name,
+              subtitle: `Excluded homonym · ${homonym.location}${homonym.postcode ? ` (${homonym.postcode})` : ''}`,
             },
-            `${task.subject} ${task.relatedOldNo ?? ''} ${task.repositoryCode} ${task.archiveReference} ${task.sourceCitation} ${task.notes}`
+            getExcludedHomonymSearchText(homonym)
           )
         ),
-      ],
-    },
-    {
-      id: 'excluded-homonyms',
-      section: 'Our House · Excluded Homonyms',
-      tab: 'checklist',
-      overflowMode: 'section-filter',
-      entries: EXCLUDED_HOMONYMS.map((homonym) =>
-        createIndexedEntry(
-          {
-            id: getExcludedHomonymRecordId(homonym.name),
-            section: 'Our House · Excluded Homonyms',
-            tab: 'checklist',
-            title: homonym.name,
-            subtitle: `Excluded homonym · ${homonym.location}${homonym.postcode ? ` (${homonym.postcode})` : ''}`,
-          },
-          getExcludedHomonymSearchText(homonym)
-        )
-      ),
-    },
-    {
-      id: 'secondary-leads',
-      section: 'Our House · Secondary Leads',
-      tab: 'checklist',
-      overflowMode: 'section-filter',
-      entries: SECONDARY_LEADS.map((lead) =>
-        createIndexedEntry(
-          {
-            id: getSecondaryLeadRecordId(lead.id),
-            section: 'Our House · Secondary Leads',
-            tab: 'checklist',
-            title: lead.sourceTitle,
-            subtitle: `Unverified secondary lead · ${SECONDARY_LEAD_CATEGORY_LABELS[lead.sourceCategory]} · ${lead.localityTags.join(', ')}`,
-          },
-          getSecondaryLeadSearchText(lead)
-        )
-      ),
-    },
-    {
-      id: 'archival-transcriptions',
-      section: 'Our House · Archival Transcriptions',
-      tab: 'sources',
-      overflowMode: 'inline-expand',
-      entries: archiveSlotRecords.map((rec) =>
-        createIndexedEntry(
-          {
-            id: `archive-slot-${rec.id}`,
-            focusTargetId: getSourceRecordId(rec.sourceIds[0]),
-            section: 'Our House · Archival Transcriptions',
-            tab: 'sources',
-            title: rec.archiveReference,
-            subtitle: `${rec.repositoryCode} · ${rec.transcriptionText}`,
-          },
-          `${rec.id} ${rec.repositoryCode} ${rec.archiveReference} ${rec.sourceCitation} ${rec.transcriptionText} ${rec.notes ?? ''} ${rec.parish ?? ''} ${rec.addressAsRecorded ?? ''}`
-        )
-      ),
-    },
-    {
-      id: 'archival-sources',
-      section: 'Our House · Sources',
-      tab: 'sources',
-      overflowMode: 'section-filter',
-      entries: Object.values(SOURCES).map((src) => {
+      });
+      state.stepIndex += 1;
+      return false;
+    case 14:
+      state.providers.push({
+        id: 'secondary-leads',
+        section: 'Our House · Secondary Leads',
+        tab: 'checklist',
+        overflowMode: 'section-filter',
+        entries: SECONDARY_LEADS.map((lead) =>
+          createIndexedEntry(
+            {
+              id: getSecondaryLeadRecordId(lead.id),
+              section: 'Our House · Secondary Leads',
+              tab: 'checklist',
+              title: lead.sourceTitle,
+              subtitle: `Unverified secondary lead · ${SECONDARY_LEAD_CATEGORY_LABELS[lead.sourceCategory]} · ${lead.localityTags.join(', ')}`,
+            },
+            getSecondaryLeadSearchText(lead)
+          )
+        ),
+      });
+      state.stepIndex += 1;
+      return false;
+    case 15: {
+      const archiveSlotRecords = deriveArchiveSlots();
+      state.providers.push({
+        id: 'archival-transcriptions',
+        section: 'Our House · Archival Transcriptions',
+        tab: 'sources',
+        overflowMode: 'inline-expand',
+        entries: archiveSlotRecords.map((rec) =>
+          createIndexedEntry(
+            {
+              id: `archive-slot-${rec.id}`,
+              focusTargetId: getSourceRecordId(rec.sourceIds[0]),
+              section: 'Our House · Archival Transcriptions',
+              tab: 'sources',
+              title: rec.archiveReference,
+              subtitle: `${rec.repositoryCode} · ${rec.transcriptionText}`,
+            },
+            `${rec.id} ${rec.repositoryCode} ${rec.archiveReference} ${rec.sourceCitation} ${rec.transcriptionText} ${rec.notes ?? ''} ${rec.parish ?? ''} ${rec.addressAsRecorded ?? ''}`
+          )
+        ),
+      });
+      state.stepIndex += 1;
+      return false;
+    }
+    default: {
+      const end = Math.min(state.sourceCursor + INDEX_CHUNK_SIZE, state.sourceItems.length);
+      for (let i = state.sourceCursor; i < end; i += 1) {
+        const src = state.sourceItems[i];
         const ref = 'archiveRef' in src ? (src.archiveRef ?? '') : '';
         const accessNote = 'accessNote' in src ? (src.accessNote ?? '') : '';
-        return createIndexedEntry(
-          {
-            id: getSourceRecordId(src.id),
-            section: 'Our House · Sources',
-            tab: 'sources',
-            title: src.label,
-            subtitle: `${src.repository}${ref ? ` · ${ref}` : ''}`,
-          },
-          `${src.id} ${src.label} ${src.repository} ${ref} ${src.sourceTier} ${accessNote}`
+        state.sourceEntries.push(
+          createIndexedEntry(
+            {
+              id: getSourceRecordId(src.id),
+              section: 'Our House · Sources',
+              tab: 'sources',
+              title: src.label,
+              subtitle: `${src.repository}${ref ? ` · ${ref}` : ''}`,
+            },
+            `${src.id} ${src.label} ${src.repository} ${ref} ${src.sourceTier} ${accessNote}`
+          )
         );
-      }),
-    },
-  ];
-
-  cachedIndex = providers;
-  return providers;
+      }
+      state.sourceCursor = end;
+      if (state.sourceCursor >= state.sourceItems.length) {
+        state.providers.push({
+          id: 'archival-sources',
+          section: 'Our House · Sources',
+          tab: 'sources',
+          overflowMode: 'section-filter',
+          entries: state.sourceEntries,
+        });
+        cachedIndex = state.providers;
+        buildState = null;
+        return true;
+      }
+      return false;
+    }
+  }
 }
 
 function getSearchIndex(): IndexedProvider[] {
-  return cachedIndex ?? buildSearchIndex();
+  if (cachedIndex) return cachedIndex;
+  while (!advanceSearchIndexChunk()) {
+    // Finish remaining chunks synchronously when a query arrives mid-warmup
+  }
+  return cachedIndex ?? [];
 }
 
-export function warmSearchIndex(): void {
-  getSearchIndex();
+/**
+ * Incrementally warms the search index. When given an `IdleDeadline`-like
+ * budget object, processes bounded chunks while `timeRemaining() > 4` ms and
+ * returns `false` if more slices remain; when called without a deadline,
+ * finishes building synchronously and returns `true`.
+ */
+export function warmSearchIndex(deadline?: { timeRemaining: () => number }): boolean {
+  if (cachedIndex) return true;
+  if (!deadline) {
+    getSearchIndex();
+    return true;
+  }
+  let chunksRun = 0;
+  while (!cachedIndex) {
+    const done = advanceSearchIndexChunk();
+    chunksRun += 1;
+    if (done) return true;
+    if (chunksRun >= 1 && deadline.timeRemaining() <= 4) {
+      return false;
+    }
+  }
+  return true;
 }
 
 const PROVIDER_TIE_PRIORITY: Readonly<Record<string, number>> = {

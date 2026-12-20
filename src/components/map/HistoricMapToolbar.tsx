@@ -16,7 +16,7 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import type { KeyboardEvent, RefObject } from 'react';
+import { type KeyboardEvent, memo, type RefObject } from 'react';
 import { WALKING_ADVENTURES, type WalkingAdventureId } from '../../data/localStories';
 import {
   BGS_BOREHOLES,
@@ -162,7 +162,7 @@ const SIMPLE_MAP_THEMES: readonly {
   { id: 'Geology & Mining', label: 'Coal & Geology', dotColor: '#7A5714' },
 ];
 
-export function HistoricMapToolbar({
+export const HistoricMapToolbar = memo(function HistoricMapToolbar({
   comparisonMode,
   onSelectComparisonMode,
   historicOpacity,
@@ -1391,4 +1391,4 @@ export function HistoricMapToolbar({
       )}
     </section>
   );
-}
+});

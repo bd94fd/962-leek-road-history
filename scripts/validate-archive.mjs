@@ -11,6 +11,7 @@ import {
   extractQuotedField,
   parseSourceFiles,
   parseSourcesContent,
+  readSourcesRegistryContent,
 } from './lib/provenance.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -54,7 +55,7 @@ function addError(msg) {
   errors.push(msg);
 }
 
-const sourcesContent = fs.readFileSync(SOURCES_PATH, 'utf8');
+const sourcesContent = readSourcesRegistryContent(SOURCES_PATH);
 const overviewSourcesContent = fs.readFileSync(OVERVIEW_SOURCES_PATH, 'utf8');
 const overviewContent = fs.readFileSync(OVERVIEW_DATA_PATH, 'utf8');
 const timelineContent = fs.readFileSync(TIMELINE_DATA_PATH, 'utf8');
@@ -1344,8 +1345,21 @@ if (pastTrackSourcesContent) {
     manifestContent,
     fs.existsSync(ARCHIVAL_RECORDS_PATH) ? fs.readFileSync(ARCHIVAL_RECORDS_PATH, 'utf8') : '',
   ].join('\n');
+  const referencedQuotedTokens = new Set();
+  const quotedLiteralRe = /'([a-z0-9_]+)'|"([a-z0-9_]+)"/g;
+  for (
+    let match = quotedLiteralRe.exec(allCitationCorpus);
+    match !== null;
+    match = quotedLiteralRe.exec(allCitationCorpus)
+  ) {
+    referencedQuotedTokens.add(match[1] ?? match[2]);
+  }
+  const simpleSourceIdRe = /^[a-z0-9_]+$/;
   for (const id of definedSourceIds) {
-    if (!allCitationCorpus.includes(`'${id}'`) && !allCitationCorpus.includes(`"${id}"`)) {
+    const isReferenced = simpleSourceIdRe.test(id)
+      ? referencedQuotedTokens.has(id)
+      : allCitationCorpus.includes(`'${id}'`) || allCitationCorpus.includes(`"${id}"`);
+    if (!isReferenced) {
       addError(
         `src/data/sources.ts (${id}): unreferenced sourceId has 0 citations across data modules (wire or remove)`
       );
@@ -3165,10 +3179,9 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     }
   }
 
-  // 7) Wave 65: Archive backlink resolution in src/data/sourceBacklinks.json
-  const backlinksPath = path.join(ROOT, 'src', 'data', 'sourceBacklinks.json');
-  if (fs.existsSync(backlinksPath)) {
-    const backlinksJson = JSON.parse(fs.readFileSync(backlinksPath, 'utf8'));
+  // 7) Wave 65/87: Archive backlink resolution in sharded src/data/sourceBacklinks/b*.json
+  const backlinksDir = path.join(ROOT, 'src', 'data', 'sourceBacklinks');
+  if (fs.existsSync(backlinksDir)) {
     const archivalJson = JSON.parse(
       fs.readFileSync(path.join(ROOT, 'src', 'data', 'archivalRecords.json'), 'utf8')
     );
@@ -3177,24 +3190,33 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
         .filter((r) => r.recordType === 'archive_slot')
         .map((r) => [r.id.toLowerCase(), new Set(r.sourceIds ?? [])])
     );
-    for (const [sid, links] of Object.entries(backlinksJson)) {
-      for (const link of links ?? []) {
-        if (link.tab !== 'sources' || link.section !== 'Archive') continue;
-        const hasCanonicalItem = typeof link.item === 'string' && link.item.startsWith('source-');
-        const hasStructuredSlotQ =
-          typeof link.q === 'string' && link.q.toLowerCase().startsWith('archive-slot:');
-        if (!hasCanonicalItem && !hasStructuredSlotQ) {
-          addError(
-            `src/data/sourceBacklinks.json (${sid} -> ${link.id}): Archive backlink must use canonical item or archive-slot:<id> filter (got q="${link.q ?? ''}")`
-          );
-        }
-        if (hasStructuredSlotQ) {
-          const slotId = link.q.slice('archive-slot:'.length).trim().toLowerCase();
-          const slotSources = verifiedArchiveSlotMap.get(slotId);
-          if (!slotSources?.has(sid)) {
+    const bucketFiles = fs
+      .readdirSync(backlinksDir)
+      .filter((name) => /^b\d+\.json$/.test(name))
+      .sort();
+    for (const bucketFile of bucketFiles) {
+      const payload = JSON.parse(fs.readFileSync(path.join(backlinksDir, bucketFile), 'utf8'));
+      const targets = payload.t ?? [];
+      for (const [sid, indices] of Object.entries(payload.m ?? {})) {
+        for (const idx of indices ?? []) {
+          const link = targets[idx];
+          if (link?.tab !== 'sources' || link.section !== 'Archive') continue;
+          const hasCanonicalItem = typeof link.item === 'string' && link.item.startsWith('source-');
+          const hasStructuredSlotQ =
+            typeof link.q === 'string' && link.q.toLowerCase().startsWith('archive-slot:');
+          if (!hasCanonicalItem && !hasStructuredSlotQ) {
             addError(
-              `src/data/sourceBacklinks.json (${sid} -> ${link.id}): archive-slot query "${link.q}" does not resolve to source "${sid}"`
+              `src/data/sourceBacklinks/${bucketFile} (${sid} -> ${link.id}): Archive backlink must use canonical item or archive-slot:<id> filter (got q="${link.q ?? ''}")`
             );
+          }
+          if (hasStructuredSlotQ) {
+            const slotId = link.q.slice('archive-slot:'.length).trim().toLowerCase();
+            const slotSources = verifiedArchiveSlotMap.get(slotId);
+            if (!slotSources?.has(sid)) {
+              addError(
+                `src/data/sourceBacklinks/${bucketFile} (${sid} -> ${link.id}): archive-slot query "${link.q}" does not resolve to source "${sid}"`
+              );
+            }
           }
         }
       }

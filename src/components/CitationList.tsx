@@ -2,6 +2,7 @@ import { BookOpen, Check, ChevronDown, Copy, ExternalLink, Info } from 'lucide-r
 import { memo, type KeyboardEvent as ReactKeyboardEvent, useContext, useId, useState } from 'react';
 import { OVERVIEW_SOURCES } from '../data/overviewSources';
 import type { SourceId, SourceRecord, SourceTier } from '../data/sources';
+import { getSourceTierById } from '../data/sourceTierIndex';
 import {
   copyTextToClipboard,
   formatSourceCitation,
@@ -29,10 +30,10 @@ const TIER_META: Record<SourceTier, { label: string; className: string }> = {
   },
 };
 
-function summarizeTiers(records: SourceRecord[]): string {
+function summarizeTiersFromList(tiers: readonly SourceTier[]): string {
   const counts: Record<SourceTier, number> = { primary: 0, official: 0, secondary: 0 };
-  for (const rec of records) {
-    counts[rec.sourceTier] += 1;
+  for (const tier of tiers) {
+    counts[tier] += 1;
   }
   const parts: string[] = [];
   if (counts.primary > 0) parts.push(`${counts.primary} Primary`);
@@ -103,13 +104,23 @@ export const CitationList = memo(function CitationList({
     }
   };
 
-  const resolvedSources = useResolvedSources(sourceIds, sources);
+  const isExpandedList = !collapsible || isPrinting || isListExpanded;
+  const resolvedSources = useResolvedSources(sourceIds, sources, isExpandedList);
 
   const resolvedRecords = sourceIds
     .map((id) => resolvedSources[id])
     .filter((src): src is SourceRecord => Boolean(src));
 
-  const isExpandedList = !collapsible || isPrinting || isListExpanded;
+  const collapsedTiers: SourceTier[] = [];
+  let knownSourceCount = 0;
+  for (const id of sourceIds) {
+    const tier = resolvedSources[id]?.sourceTier ?? getSourceTierById(id);
+    if (tier) {
+      collapsedTiers.push(tier);
+      knownSourceCount += 1;
+    }
+  }
+  const summaryCount = isExpandedList ? resolvedRecords.length : knownSourceCount;
   const effectiveMaxVisible = isPrinting ? undefined : maxVisible;
   const hasOverflow =
     effectiveMaxVisible !== undefined && resolvedRecords.length > effectiveMaxVisible;
@@ -119,7 +130,9 @@ export const CitationList = memo(function CitationList({
       : resolvedRecords;
   const hiddenCount = resolvedRecords.length - displayedRecords.length;
   const listId = `${instanceId}-list`;
-  const tierSummary = summarizeTiers(resolvedRecords);
+  const tierSummary = summarizeTiersFromList(
+    isExpandedList ? resolvedRecords.map((rec) => rec.sourceTier) : collapsedTiers
+  );
 
   const visibleNotes = isExpandedList
     ? displayedRecords.filter((src): src is SourceRecord & { accessNote: string } =>
@@ -135,7 +148,7 @@ export const CitationList = memo(function CitationList({
         compact ? 'leading-snug' : 'leading-normal'
       } font-mono-ref text-ink-secondary`}
     >
-      {collapsible && !isPrinting && resolvedRecords.length > 0 && (
+      {collapsible && !isPrinting && summaryCount > 0 && (
         <button
           type="button"
           data-testid="citation-disclosure-toggle"
@@ -145,7 +158,7 @@ export const CitationList = memo(function CitationList({
           className="print-hidden self-start inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg bg-surface-muted/85 text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-sans font-semibold transition-colors cursor-pointer max-w-full"
         >
           <span className="truncate">
-            {resolvedRecords.length === 1 ? '1 source' : `${resolvedRecords.length} sources`}
+            {summaryCount === 1 ? '1 source' : `${summaryCount} sources`}
             {tierSummary ? ` · ${tierSummary}` : ''}
           </span>
           <ChevronDown

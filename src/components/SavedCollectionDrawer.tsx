@@ -88,11 +88,14 @@ async function loadComparisonById(): Promise<ReadonlyMap<string, ComparisonPair>
   return map;
 }
 
-async function loadSourcesRecord(): Promise<Readonly<Record<string, SourceRecord>>> {
-  if (cachedSourcesById) return cachedSourcesById;
-  const { SOURCES } = await import('../data/sources');
-  cachedSourcesById = SOURCES;
-  return SOURCES;
+async function loadSourcesRecord(
+  sourceIds?: readonly string[]
+): Promise<Readonly<Record<string, SourceRecord>>> {
+  const { loadAllSources, loadSourcesForIds } = await import('../utils/lazySources');
+  const map =
+    sourceIds && sourceIds.length > 0 ? await loadSourcesForIds(sourceIds) : await loadAllSources();
+  cachedSourcesById = map as Readonly<Record<string, SourceRecord>>;
+  return cachedSourcesById;
 }
 
 async function loadStoryById(): Promise<ReadonlyMap<string, LocalStorySummary>> {
@@ -477,7 +480,7 @@ export default function SavedCollectionDrawer({
       inFlightRef.current.sources = true;
       statusRef.current.sources = 'loading';
       setSourcesStatus('loading');
-      void loadSourcesRecord()
+      void loadSourcesRecord(expectedCollection.sources)
         .then((record) => {
           statusRef.current.sources = 'loaded';
           if (mountedRef.current) {
@@ -553,6 +556,7 @@ export default function SavedCollectionDrawer({
     needsStories,
     needsLandmarks,
     datasetRetryTick,
+    expectedCollection.sources,
   ]);
 
   const validationSets = useMemo(

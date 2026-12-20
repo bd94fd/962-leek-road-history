@@ -15,7 +15,11 @@
       "!dist",
       "!node_modules",
       "!.cache",
-      "!src/data/*.json"
+      "!src/data/*.json",
+      "!src/data/sourceBacklinks/*.json",
+      "!src/data/sourceBacklinks/index.ts",
+      "!src/data/storyResidentsIndex.ts",
+      "!src/data/landmarkTimelineIndex.ts"
     ]
   },
   "formatter": {

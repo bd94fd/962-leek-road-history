@@ -34,10 +34,11 @@ import {
   useState,
 } from 'react';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
-import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
+import { COMPARISON_PLATES_BY_FILE } from '../data/comparisonPlatesIndex';
+import { GALLERY_COUNT } from '../data/landingData';
+import { TIMELINE_EVENTS_BY_LANDMARK_ID } from '../data/landmarkTimelineIndex';
 import { STORY_SUMMARY_BASES } from '../data/localStoriesIndex';
-import { TIMELINE } from '../data/timelineData';
-import type { ComparisonPair, GalleryCategory, GalleryItem, TimelineEvent } from '../data/types';
+import type { ComparisonPair, GalleryCategory, GalleryItem } from '../data/types';
 import { copyTextToClipboard } from '../utils/citationFormat';
 import { computeComparisonStageAspect, getDefaultPlateFit } from '../utils/comparisonFraming';
 import { buildHashState, type HashImageCompareMode, type MapUrlParams } from '../utils/hashState';
@@ -50,7 +51,11 @@ import {
   stepLightboxZoom,
 } from '../utils/lightboxViewport';
 import { buildCustomComparisonId, useSavedCollection } from '../utils/savedCollection';
-import { matchesQueryText, normalizeQuery } from '../utils/searchPredicates';
+import {
+  matchesPreNormalizedTokens,
+  normalizeSearchText,
+  tokenizeQuery,
+} from '../utils/searchPredicates';
 import ArchivalThumbnail from './ArchivalThumbnail';
 import { CitationList } from './CitationList';
 import { PrintModeContext } from './PrintModeContext';
@@ -89,20 +94,6 @@ const COMPARISON_PAIR_INDEX_BY_ID = new Map<string, number>(
   COMPARISON_PAIRS.map((pair, idx) => [pair.id, idx])
 );
 
-const TIMELINE_EVENTS_BY_LANDMARK_ID = (() => {
-  const map = new Map<string, TimelineEvent[]>();
-  for (const ev of TIMELINE) {
-    if (!ev.landmarkId) continue;
-    const existing = map.get(ev.landmarkId);
-    if (existing) {
-      existing.push(ev);
-    } else {
-      map.set(ev.landmarkId, [ev]);
-    }
-  }
-  return map;
-})();
-
 const STORY_ID_BY_LANDMARK_ID = new Map<string, string>(
   STORY_SUMMARY_BASES.map((story) => [story.landmarkId, story.id])
 );
@@ -131,7 +122,7 @@ function resolveLinkedTimelineEventId(
 ): string | undefined {
   if (pair.timelineEventId) return pair.timelineEventId;
   if (!pair.landmarkId) return undefined;
-  const events = TIMELINE_EVENTS_BY_LANDMARK_ID.get(pair.landmarkId);
+  const events = TIMELINE_EVENTS_BY_LANDMARK_ID[pair.landmarkId];
   if (!events || events.length === 0) return undefined;
   if (events.length === 1) return events[0].id;
   const targetYear = extractCalendarYear(beforeDate) ?? extractCalendarYear(pair.beforeLabel);
@@ -330,7 +321,7 @@ function AlternatePlateSelect({
         className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs text-ink-primary"
       >
         {alternates.map((file) => {
-          const entry = GALLERY_BY_FILE.get(file);
+          const entry = COMPARISON_PLATES_BY_FILE.get(file);
           return (
             <option key={file} value={file}>
               {entry ? `${entry.date} — ${entry.caption}` : file}
@@ -342,17 +333,39 @@ function AlternatePlateSelect({
   );
 }
 
+const pickerHaystackCache = new WeakMap<readonly GalleryItem[], ReadonlyMap<string, string>>();
+
+function getPickerHaystackMap(items: readonly GalleryItem[]): ReadonlyMap<string, string> {
+  const cached = pickerHaystackCache.get(items);
+  if (cached) return cached;
+  const map = new Map<string, string>();
+  for (const item of items) {
+    map.set(
+      item.file,
+      normalizeSearchText(
+        `${item.date} ${item.caption} ${item.category} ${item.source} ${item.file}`
+      )
+    );
+  }
+  pickerHaystackCache.set(items, map);
+  return map;
+}
+
 function SearchablePlatePicker({
   id,
   label,
   value,
   curatedAlternates,
+  galleryItems,
+  galleryByFile,
   onChange,
 }: {
   id: string;
   label: string;
   value: string;
   curatedAlternates: readonly string[];
+  galleryItems: readonly GalleryItem[];
+  galleryByFile: ReadonlyMap<string, GalleryItem>;
   onChange: (nextFile: string) => void;
 }) {
   const [query, setQuery] = useState('');
@@ -361,19 +374,18 @@ function SearchablePlatePicker({
   const curatedSet = useMemo(() => new Set(curatedAlternates), [curatedAlternates]);
 
   const { visibleItems, totalMatches } = useMemo(() => {
-    const q = normalizeQuery(query);
+    const tokens = tokenizeQuery(query);
+    const haystackByFile = tokens.length > 0 ? getPickerHaystackMap(galleryItems) : null;
     const byCategory =
       categoryFilter === 'All'
-        ? GALLERY_ITEMS
-        : GALLERY_ITEMS.filter((item) => item.category === categoryFilter);
-    const matches = q
-      ? byCategory.filter((item) =>
-          matchesQueryText(
-            `${item.date} ${item.caption} ${item.category} ${item.source} ${item.file}`,
-            q
+        ? galleryItems
+        : galleryItems.filter((item) => item.category === categoryFilter);
+    const matches =
+      tokens.length > 0 && haystackByFile
+        ? byCategory.filter((item) =>
+            matchesPreNormalizedTokens(haystackByFile.get(item.file) ?? '', tokens)
           )
-        )
-      : byCategory;
+        : byCategory;
     // Highlight curated alternates first, then keep archive order
     const curatedFirst: GalleryItem[] = [];
     const rest: GalleryItem[] = [];
@@ -387,17 +399,18 @@ function SearchablePlatePicker({
     const combined = [...curatedFirst, ...rest];
     // Ensure currently selected plate is always present in the options list
     if (!combined.some((item) => item.file === value)) {
-      const current = GALLERY_BY_FILE.get(value);
+      const current = galleryByFile.get(value) ?? COMPARISON_PLATES_BY_FILE.get(value);
       if (current) combined.unshift(current);
     }
     return {
       visibleItems: combined.slice(0, visibleLimit),
       totalMatches: combined.length,
     };
-  }, [query, categoryFilter, visibleLimit, curatedSet, value]);
+  }, [query, categoryFilter, visibleLimit, curatedSet, value, galleryItems, galleryByFile]);
 
   const hasMore = totalMatches > visibleItems.length;
   const remainingCount = totalMatches - visibleItems.length;
+  const totalPlateCount = galleryItems.length > 0 ? galleryItems.length : GALLERY_COUNT;
 
   return (
     <div className="space-y-1.5" data-testid={`${id}-picker`}>
@@ -435,7 +448,7 @@ function SearchablePlatePicker({
           setQuery(e.target.value);
           setVisibleLimit(PICKER_PAGE_SIZE);
         }}
-        placeholder={`Filter all ${GALLERY_ITEMS.length} plates by date, place, or caption…`}
+        placeholder={`Filter all ${totalPlateCount} plates by date, place, or caption…`}
         aria-label={`Search ${label}`}
         className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-white border border-control-border text-xs text-ink-primary placeholder:text-ink-secondary/70 focus:outline-hidden focus:border-blue-brick"
       />
@@ -519,35 +532,61 @@ export default function ImageComparisonViewer({
   const isCustomMode = selectedPairId === 'custom';
   const activeIndex = isCustomMode ? -1 : (COMPARISON_PAIR_INDEX_BY_ID.get(selectedPairId) ?? 0);
 
-  const defaultCustomBefore = GALLERY_ITEMS[0]?.file ?? COMPARISON_PAIRS[0].beforeFile;
+  const [lazyGallery, setLazyGallery] = useState<{
+    items: readonly GalleryItem[];
+    byFile: ReadonlyMap<string, GalleryItem>;
+  } | null>(null);
+
+  const resolvePlate = useCallback(
+    (file: string): GalleryItem | undefined => {
+      const indexed = COMPARISON_PLATES_BY_FILE.get(file) ?? lazyGallery?.byFile.get(file);
+      if (indexed) return indexed;
+      if (!lazyGallery && file) {
+        return {
+          file,
+          caption: file,
+          alt: file,
+          category: 'Historic Photographs',
+          creator: 'Archive',
+          license: 'Open Government Licence v3.0',
+          source: 'Archive',
+          date: '',
+        };
+      }
+      return undefined;
+    },
+    [lazyGallery]
+  );
+
+  const hasPlate = useCallback(
+    (file: string): boolean =>
+      COMPARISON_PLATES_BY_FILE.has(file) || Boolean(lazyGallery?.byFile.has(file)),
+    [lazyGallery]
+  );
+
+  const defaultCustomBefore = lazyGallery?.items[0]?.file ?? COMPARISON_PAIRS[0].beforeFile;
   const defaultCustomAfter =
-    GALLERY_ITEMS.find((item) => item.file !== defaultCustomBefore)?.file ??
+    lazyGallery?.items.find((item) => item.file !== defaultCustomBefore)?.file ??
     COMPARISON_PAIRS[0].afterFile;
 
   const [internalCustomBefore, setInternalCustomBefore] = useState<string>(
-    () =>
-      (controlledCustomBeforeFile && GALLERY_BY_FILE.has(controlledCustomBeforeFile)
-        ? controlledCustomBeforeFile
-        : null) ?? defaultCustomBefore
+    () => controlledCustomBeforeFile ?? defaultCustomBefore
   );
   const [internalCustomAfter, setInternalCustomAfter] = useState<string>(
-    () =>
-      (controlledCustomAfterFile && GALLERY_BY_FILE.has(controlledCustomAfterFile)
-        ? controlledCustomAfterFile
-        : null) ?? defaultCustomAfter
+    () => controlledCustomAfterFile ?? defaultCustomAfter
   );
 
   const resolvedCustomBefore =
-    controlledCustomBeforeFile && GALLERY_BY_FILE.has(controlledCustomBeforeFile)
+    controlledCustomBeforeFile && (!lazyGallery || hasPlate(controlledCustomBeforeFile))
       ? controlledCustomBeforeFile
       : internalCustomBefore;
   const fallbackDistinctAfter =
     internalCustomAfter !== resolvedCustomBefore
       ? internalCustomAfter
-      : (GALLERY_ITEMS.find((item) => item.file !== resolvedCustomBefore)?.file ??
+      : (lazyGallery?.items.find((item) => item.file !== resolvedCustomBefore)?.file ??
         COMPARISON_PAIRS[0].afterFile);
   const resolvedCustomAfter =
-    controlledCustomAfterFile && GALLERY_BY_FILE.has(controlledCustomAfterFile)
+    controlledCustomAfterFile && (!lazyGallery || hasPlate(controlledCustomAfterFile))
       ? controlledCustomAfterFile
       : fallbackDistinctAfter;
 
@@ -555,8 +594,8 @@ export default function ImageComparisonViewer({
     if (!isCustomMode) {
       return COMPARISON_PAIRS[activeIndex] ?? COMPARISON_PAIRS[0];
     }
-    const bItem = GALLERY_BY_FILE.get(resolvedCustomBefore);
-    const aItem = GALLERY_BY_FILE.get(resolvedCustomAfter);
+    const bItem = resolvePlate(resolvedCustomBefore);
+    const aItem = resolvePlate(resolvedCustomAfter);
     const sourceIds = Array.from(
       new Set(
         [bItem?.sourceId, aItem?.sourceId].filter((id): id is NonNullable<typeof id> => Boolean(id))
@@ -570,10 +609,10 @@ export default function ImageComparisonViewer({
       beforeFile: resolvedCustomBefore,
       afterLabel: aItem?.date ?? 'Modern Plate',
       afterFile: resolvedCustomAfter,
-      notes: `Ad-hoc comparison of any two plates from the ${GALLERY_ITEMS.length.toLocaleString()}-plate archive. Pick any Historic (“Then”) and Modern (“Now”) plate below and share this exact split via Copy link.`,
+      notes: `Ad-hoc comparison of any two plates from the ${GALLERY_COUNT.toLocaleString()}-plate archive. Pick any Historic (“Then”) and Modern (“Now”) plate below and share this exact split via Copy link.`,
       sourceIds,
     };
-  }, [isCustomMode, activeIndex, resolvedCustomBefore, resolvedCustomAfter]);
+  }, [isCustomMode, activeIndex, resolvedCustomBefore, resolvedCustomAfter, resolvePlate]);
 
   const totalPairs = COMPARISON_PAIRS.length;
 
@@ -704,8 +743,8 @@ export default function ImageComparisonViewer({
   const moreMenuRef = useRef<HTMLDivElement | null>(null);
   const moreMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const moreMenuPanelRef = useRef<HTMLElement | null>(null);
-  const initialBeforeItem = GALLERY_BY_FILE.get(activePair.beforeFile);
-  const initialAfterItem = GALLERY_BY_FILE.get(activePair.afterFile);
+  const initialBeforeItem = resolvePlate(activePair.beforeFile);
+  const initialAfterItem = resolvePlate(activePair.afterFile);
   const initialStageAspect = computeComparisonStageAspect(
     initialBeforeItem?.variant,
     initialAfterItem?.variant
@@ -1046,8 +1085,33 @@ export default function ImageComparisonViewer({
     return () => window.removeEventListener('resize', clampCurrentPan);
   }, [mode, scale]);
 
-  const beforeItem = GALLERY_BY_FILE.get(beforeFile) ?? GALLERY_BY_FILE.get(activePair.beforeFile);
-  const afterItem = GALLERY_BY_FILE.get(afterFile) ?? GALLERY_BY_FILE.get(activePair.afterFile);
+  const needsFullGallery =
+    isCustomMode ||
+    customPickerOpen ||
+    Boolean(
+      controlledCustomBeforeFile && !COMPARISON_PLATES_BY_FILE.has(controlledCustomBeforeFile)
+    ) ||
+    Boolean(controlledCustomAfterFile && !COMPARISON_PLATES_BY_FILE.has(controlledCustomAfterFile));
+
+  useEffect(() => {
+    if (!needsFullGallery || lazyGallery) return;
+    let active = true;
+    void import('../data/galleryData')
+      .then((mod) => {
+        if (active) {
+          setLazyGallery({ items: mod.GALLERY_ITEMS, byFile: mod.GALLERY_BY_FILE });
+        }
+      })
+      .catch(() => {
+        // Non-fatal: curated comparison plates remain usable
+      });
+    return () => {
+      active = false;
+    };
+  }, [needsFullGallery, lazyGallery]);
+
+  const beforeItem = resolvePlate(beforeFile) ?? resolvePlate(activePair.beforeFile);
+  const afterItem = resolvePlate(afterFile) ?? resolvePlate(activePair.afterFile);
 
   const stageAspect = useMemo(
     () => computeComparisonStageAspect(beforeItem?.variant, afterItem?.variant),
@@ -1101,10 +1165,13 @@ export default function ImageComparisonViewer({
   const plateFitClass = plateFit === 'contain' ? 'object-contain' : 'object-cover';
 
   const filteredBrowserPairs = useMemo(() => {
-    const q = normalizeQuery(browserQuery);
-    if (!q) return COMPARISON_PAIRS;
+    const tokens = tokenizeQuery(browserQuery);
+    if (tokens.length === 0) return COMPARISON_PAIRS;
     return COMPARISON_PAIRS.filter((pair) =>
-      matchesQueryText(`${pair.title} ${pair.location} ${pair.notes}`, q)
+      matchesPreNormalizedTokens(
+        normalizeSearchText(`${pair.title} ${pair.location} ${pair.notes}`),
+        tokens
+      )
     );
   }, [browserQuery]);
 
@@ -1944,7 +2011,7 @@ export default function ImageComparisonViewer({
                 {filteredBrowserPairs.map((pair) => {
                   const pairIdx = COMPARISON_PAIR_INDEX_BY_ID.get(pair.id) ?? 0;
                   const isCurrent = pair.id === activePair.id;
-                  const thumbItem = GALLERY_BY_FILE.get(pair.beforeFile);
+                  const thumbItem = COMPARISON_PLATES_BY_FILE.get(pair.beforeFile);
                   return (
                     <button
                       key={pair.id}
@@ -2501,7 +2568,7 @@ export default function ImageComparisonViewer({
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-semibold text-ink-primary">
-                  Compare any two plates from the {GALLERY_ITEMS.length}-plate archive
+                  Compare any two plates from the {GALLERY_COUNT}-plate archive
                 </p>
                 {!isCustomMode && (
                   <button
@@ -2519,6 +2586,10 @@ export default function ImageComparisonViewer({
                   label="Historic (“Then”) plate:"
                   value={beforeFile}
                   curatedAlternates={beforeAlternates}
+                  galleryItems={
+                    lazyGallery?.items ?? Array.from(COMPARISON_PLATES_BY_FILE.values())
+                  }
+                  galleryByFile={lazyGallery?.byFile ?? COMPARISON_PLATES_BY_FILE}
                   onChange={(file) => handleSelectAnyPlate('before', file)}
                 />
                 <SearchablePlatePicker
@@ -2526,6 +2597,10 @@ export default function ImageComparisonViewer({
                   label="Modern (“Now”) plate:"
                   value={afterFile}
                   curatedAlternates={afterAlternates}
+                  galleryItems={
+                    lazyGallery?.items ?? Array.from(COMPARISON_PLATES_BY_FILE.values())
+                  }
+                  galleryByFile={lazyGallery?.byFile ?? COMPARISON_PLATES_BY_FILE}
                   onChange={(file) => handleSelectAnyPlate('after', file)}
                 />
               </div>
@@ -2538,7 +2613,7 @@ export default function ImageComparisonViewer({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-control-border bg-paper-bg text-xs font-semibold text-blue-brick hover:bg-surface-muted cursor-pointer transition-colors"
               >
                 <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Compare any two of {GALLERY_ITEMS.length} plates…</span>
+                <span>Compare any two of {GALLERY_COUNT} plates…</span>
               </button>
             </div>
           )}

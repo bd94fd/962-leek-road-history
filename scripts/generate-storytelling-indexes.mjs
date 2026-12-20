@@ -14,6 +14,9 @@ const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
 const LOCAL_STORIES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'localStoriesIndex.ts');
 const WALKTHROUGHS_INDEX_PATH = path.join(ROOT, 'src', 'data', 'walkthroughsIndex.ts');
 const TIMELINE_SPATIAL_LAYERS_PATH = path.join(ROOT, 'src', 'data', 'timelineSpatialLayers.ts');
+const TIMELINE_DATA_PATH = path.join(ROOT, 'src', 'data', 'timelineData.ts');
+const RESIDENTS_DATA_PATH = path.join(ROOT, 'src', 'data', 'residentsData.ts');
+const SOURCES_DATA_PATH = path.join(ROOT, 'src', 'data', 'sources.ts');
 const IMAGE_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 const IMAGE_VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const MAP_PLATES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'mapPlatesIndex.json');
@@ -23,8 +26,15 @@ const TIMELINE_SPATIAL_PLATES_INDEX_PATH = path.join(
   'data',
   'timelineSpatialPlatesIndex.json'
 );
+const STORY_PLATES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'storyPlatesIndex.json');
+const COMPARISON_PLATES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'comparisonPlatesIndex.json');
+const STORY_RESIDENTS_INDEX_PATH = path.join(ROOT, 'src', 'data', 'storyResidentsIndex.ts');
+const LANDMARK_TIMELINE_INDEX_PATH = path.join(ROOT, 'src', 'data', 'landmarkTimelineIndex.ts');
+const SOURCE_TIER_INDEX_PATH = path.join(ROOT, 'src', 'data', 'sourceTierIndex.json');
 const SOURCE_BACKLINKS_UTIL_PATH = path.join(ROOT, 'src', 'utils', 'sourceBacklinks.ts');
-const SOURCE_BACKLINKS_JSON_PATH = path.join(ROOT, 'src', 'data', 'sourceBacklinks.json');
+const SOURCE_BACKLINKS_DIR = path.join(ROOT, 'src', 'data', 'sourceBacklinks');
+const SOURCE_BACKLINKS_INDEX_TS_PATH = path.join(SOURCE_BACKLINKS_DIR, 'index.ts');
+export const BACKLINK_BUCKET_COUNT = 32;
 
 /**
  * Legacy guided-tour stop landmarks that must remain in WALKTHROUGH_LANDMARK_META.
@@ -365,7 +375,122 @@ function collectTimelineSpatialPlateFiles(timelineSpatialMod) {
   return [...files].sort((a, b) => a.localeCompare(b));
 }
 
-function buildScopedPlateIndexJson({ files, galleryByFile }) {
+function collectStoryPlateFiles(localStoriesMod) {
+  const files = new Set();
+  for (const story of localStoriesMod.LOCAL_STORIES ?? []) {
+    if (story?.heroImageFile) files.add(story.heroImageFile);
+    for (const file of story?.galleryImageFiles ?? []) {
+      if (file) files.add(file);
+    }
+  }
+  return [...files].sort((a, b) => a.localeCompare(b));
+}
+
+function collectComparisonPlateFiles(comparisonMod) {
+  const files = new Set();
+  for (const pair of comparisonMod.COMPARISON_PAIRS ?? []) {
+    if (pair?.beforeFile) files.add(pair.beforeFile);
+    if (pair?.afterFile) files.add(pair.afterFile);
+    for (const file of pair?.alternates?.before ?? []) {
+      if (file) files.add(file);
+    }
+    for (const file of pair?.alternates?.after ?? []) {
+      if (file) files.add(file);
+    }
+  }
+  return [...files].sort((a, b) => a.localeCompare(b));
+}
+
+const STORY_RESIDENT_KEYWORDS = {
+  'coal-miners-under-bucknall': ['miner', 'collier', 'coal', 'pit'],
+  'deep-pit-sneyd-and-mossfield-disasters': ['miner', 'collier', 'coal', 'pit'],
+  'steam-trains-down-the-road': ['rail', 'engine', 'guard', 'driver', 'clerk', 'carter'],
+  'northwood-park-schools-and-loop-line': ['rail', 'clerk', 'potter', 'teacher', 'northwood'],
+  'glowing-steel-ivy-house-foundry': ['iron', 'moulder', 'foundry', 'smith', 'engineer', 'fitter'],
+  'waterwheel-flint-mill': ['potter', 'miller', 'flint', 'crusher', 'clay', 'kiln'],
+  'narrowboats-caldon-canal': ['boat', 'canal', 'wharf', 'carter', 'labourer'],
+  'milton-canal-wharves-and-station': ['boat', 'canal', 'wharf', 'rail', 'carter', 'labourer'],
+  'turnpike-road-and-buses': ['driver', 'carrier', 'grocer', 'shop', 'keeper', 'post'],
+  'corridor-inns-and-pubs': ['inn', 'publican', 'licensed', 'grocer', 'keeper', 'shop'],
+  'potteries-unrest-1842-and-clean-air': ['timmis', 'alderman', 'mayor', 'smoke', 'potter'],
+  'hanley-park-and-joiners-square': ['potter', 'hanley', 'clerk', 'painter', 'glazer'],
+  'carmountside-and-bucknall-war-memorials': ['soldier', 'war', 'army', 'alderman', 'bucknall'],
+};
+
+function buildStoryResidentsIndexContent(localStories, residents) {
+  const mapObj = {};
+  for (const story of localStories) {
+    const keywords = STORY_RESIDENT_KEYWORDS[story.id] ?? [];
+    const matched = [];
+    if (keywords.length > 0) {
+      for (const resident of residents) {
+        const haystack = `${resident.tradeOrRole} ${resident.biography}`.toLowerCase();
+        if (keywords.some((kw) => haystack.includes(kw))) {
+          matched.push(resident);
+        }
+        if (matched.length >= 2) break;
+      }
+    }
+    if (matched.length < 2) {
+      for (const resident of residents) {
+        if (!matched.includes(resident)) {
+          matched.push(resident);
+        }
+        if (matched.length >= 2) break;
+      }
+    }
+    mapObj[story.id] = matched;
+  }
+
+  return `import type { ResidentRecord } from './types';
+
+/**
+ * Pre-derived story resident summaries keyed by story ID.
+ *
+ * Generated by \`npm run sync:storytelling-indexes\` from \`src/data/localStories.ts\`
+ * and \`src/data/residentsData.ts\` so StoryReaderModal never statically pulls
+ * \`deriveHistory.ts\` or \`archivalRecords.json\`.
+ */
+export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly ResidentRecord[]>> = ${JSON.stringify(mapObj, null, 2)};
+`;
+}
+
+function buildLandmarkTimelineIndexContent(timeline) {
+  const byLandmark = new Map();
+  for (const ev of timeline) {
+    if (!ev?.landmarkId) continue;
+    const list = byLandmark.get(ev.landmarkId) ?? [];
+    list.push({ id: ev.id, year: ev.year });
+    byLandmark.set(ev.landmarkId, list);
+  }
+  const obj = Object.fromEntries(byLandmark.entries());
+  return `/**
+ * Compact lookup mapping Historic Map landmark IDs to linked Timeline event IDs and years.
+ *
+ * Generated by \`npm run sync:storytelling-indexes\` from \`src/data/timelineData.ts\`
+ * so ImageComparisonViewer does not statically import the full 115-event timeline dataset.
+ */
+export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
+  Record<string, readonly { id: string; year: string }[]>
+> = ${JSON.stringify(obj, null, 2)};
+`;
+}
+
+function buildSourceTierIndexJson(sourcesMap) {
+  const p = [];
+  const o = [];
+  const s = [];
+  const sortedIds = Object.keys(sourcesMap).sort((a, b) => a.localeCompare(b));
+  for (const id of sortedIds) {
+    const tier = sourcesMap[id]?.sourceTier;
+    if (tier === 'primary') p.push(id);
+    else if (tier === 'official') o.push(id);
+    else if (tier === 'secondary') s.push(id);
+  }
+  return JSON.stringify({ p, o, s });
+}
+
+function buildScopedPlateIndexJson({ files, galleryByFile, minify = false }) {
   const items = files.map((file) => {
     const item = galleryByFile.get(file);
     if (!item) {
@@ -378,16 +503,162 @@ function buildScopedPlateIndexJson({ files, galleryByFile }) {
     };
   });
 
-  return `${JSON.stringify(items, null, 2)}\n`;
+  return minify ? JSON.stringify(items) : `${JSON.stringify(items, null, 2)}\n`;
 }
 
-export async function computeSourceBacklinksOutput() {
+function formatBucketFileName(index) {
+  return `b${String(index).padStart(2, '0')}.json`;
+}
+
+function buildSourceBacklinksIndexTs(maxKeys) {
+  const switchCases = maxKeys
+    .map(
+      (_, idx) =>
+        `    case ${idx}:\n      return import('./${formatBucketFileName(idx)}').then((m) => m.default as BacklinkBucketPayload);`
+    )
+    .join('\n');
+
+  return `import type { SourceBacklink } from '../../utils/sourceBacklinks';
+
+/**
+ * Generated by \`npm run sync:storytelling-indexes\`.
+ * Sharded deduplicated source backlinks loader (32 sorted-key-range buckets).
+ */
+interface BacklinkBucketPayload {
+  t: readonly SourceBacklink[];
+  m: Readonly<Record<string, readonly number[]>>;
+}
+
+const BACKLINK_BUCKET_MAX_KEYS: readonly string[] = ${JSON.stringify(maxKeys, null, 2)};
+
+function getBacklinkBucketIndex(sourceId: string): number {
+  let lo = 0;
+  let hi = BACKLINK_BUCKET_MAX_KEYS.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (sourceId.localeCompare(BACKLINK_BUCKET_MAX_KEYS[mid]) <= 0) {
+      hi = mid;
+    } else {
+      lo = mid + 1;
+    }
+  }
+  return lo;
+}
+
+function importBacklinkBucket(bucketIndex: number): Promise<BacklinkBucketPayload> {
+  switch (bucketIndex) {
+${switchCases}
+    default:
+      return Promise.resolve({ t: [], m: {} });
+  }
+}
+
+const resolvedBuckets = new Map<number, ReadonlyMap<string, readonly SourceBacklink[]>>();
+const inflightBuckets = new Map<number, Promise<ReadonlyMap<string, readonly SourceBacklink[]>>>();
+
+function decodeBucket(payload: BacklinkBucketPayload): ReadonlyMap<string, readonly SourceBacklink[]> {
+  const map = new Map<string, readonly SourceBacklink[]>();
+  const targets = payload.t ?? [];
+  for (const [sourceId, indices] of Object.entries(payload.m ?? {})) {
+    const links: SourceBacklink[] = [];
+    for (const idx of indices) {
+      const target = targets[idx];
+      if (target) links.push(target);
+    }
+    map.set(sourceId, links);
+  }
+  return map;
+}
+
+function getCachedBacklink(sourceId: string): readonly SourceBacklink[] | undefined {
+  const bucketIdx = getBacklinkBucketIndex(sourceId);
+  const bucket = resolvedBuckets.get(bucketIdx);
+  return bucket?.get(sourceId);
+}
+
+function loadBacklinkBucket(
+  bucketIndex: number
+): Promise<ReadonlyMap<string, readonly SourceBacklink[]>> {
+  const cached = resolvedBuckets.get(bucketIndex);
+  if (cached) return Promise.resolve(cached);
+  const existing = inflightBuckets.get(bucketIndex);
+  if (existing) return existing;
+  const promise = importBacklinkBucket(bucketIndex)
+    .then((payload) => {
+      const decoded = decodeBucket(payload);
+      resolvedBuckets.set(bucketIndex, decoded);
+      inflightBuckets.delete(bucketIndex);
+      return decoded;
+    })
+    .catch((err) => {
+      inflightBuckets.delete(bucketIndex);
+      throw err;
+    });
+  inflightBuckets.set(bucketIndex, promise);
+  return promise;
+}
+
+export async function loadBacklinksForSourceIds(
+  sourceIds: readonly string[]
+): Promise<ReadonlyMap<string, readonly SourceBacklink[]>> {
+  const neededBuckets = new Set<number>();
+  for (const id of sourceIds) {
+    const bucketIdx = getBacklinkBucketIndex(id);
+    if (!resolvedBuckets.has(bucketIdx)) {
+      neededBuckets.add(bucketIdx);
+    }
+  }
+  if (neededBuckets.size > 0) {
+    await Promise.allSettled(Array.from(neededBuckets, (idx) => loadBacklinkBucket(idx)));
+  }
+  const result = new Map<string, readonly SourceBacklink[]>();
+  for (const id of sourceIds) {
+    const links = getCachedBacklink(id);
+    if (links) result.set(id, links);
+  }
+  return result;
+}
+`;
+}
+
+export async function computeSourceBacklinksShards() {
   const backlinksMod = await loadTsModule(SOURCE_BACKLINKS_UTIL_PATH);
   const indexMap = backlinksMod.getSourceBacklinkIndex();
-  const sortedObj = Object.fromEntries(
-    [...indexMap.entries()].sort(([a], [b]) => a.localeCompare(b))
-  );
-  return `${JSON.stringify(sortedObj, null, 2)}\n`;
+  const sortedKeys = [...indexMap.keys()].sort((a, b) => a.localeCompare(b));
+  const perBucket = Math.max(1, Math.ceil(sortedKeys.length / BACKLINK_BUCKET_COUNT));
+  const buckets = [];
+  const maxKeys = [];
+
+  for (let i = 0; i < BACKLINK_BUCKET_COUNT; i += 1) {
+    const slice = sortedKeys.slice(i * perBucket, (i + 1) * perBucket);
+    const targets = [];
+    const targetIdxByKey = new Map();
+    const m = {};
+    for (const sourceId of slice) {
+      const links = indexMap.get(sourceId) ?? [];
+      m[sourceId] = links.map((link) => {
+        const key = JSON.stringify(link);
+        let idx = targetIdxByKey.get(key);
+        if (idx === undefined) {
+          idx = targets.length;
+          targets.push(link);
+          targetIdxByKey.set(key, idx);
+        }
+        return idx;
+      });
+    }
+    const maxKey = slice.length > 0 ? slice[slice.length - 1] : (maxKeys[i - 1] ?? '');
+    maxKeys.push(maxKey);
+    buckets.push({
+      fileName: formatBucketFileName(i),
+      content: JSON.stringify({ t: targets, m }),
+    });
+  }
+
+  return {
+    buckets,
+    indexTs: buildSourceBacklinksIndexTs(maxKeys),
+  };
 }
 
 /**
@@ -402,7 +673,10 @@ export async function computeStorytellingIndexOutputs() {
     localStoriesMod,
     storiesIndexMod,
     timelineSpatialMod,
-    sourceBacklinksJson,
+    timelineMod,
+    residentsMod,
+    sourcesMod,
+    sourceBacklinksShards,
   ] = await Promise.all([
     loadTsModule(COMPARISON_PAIRS_PATH),
     loadTsModule(LANDMARK_INDEX_PATH),
@@ -410,7 +684,10 @@ export async function computeStorytellingIndexOutputs() {
     loadTsModule(LOCAL_STORIES_PATH),
     loadTsModule(LOCAL_STORIES_INDEX_PATH),
     loadTsModule(TIMELINE_SPATIAL_LAYERS_PATH),
-    computeSourceBacklinksOutput(),
+    loadTsModule(TIMELINE_DATA_PATH),
+    loadTsModule(RESIDENTS_DATA_PATH),
+    loadTsModule(SOURCES_DATA_PATH),
+    computeSourceBacklinksShards(),
   ]);
 
   const galleryByFile = loadHydratedGalleryMap();
@@ -422,6 +699,22 @@ export async function computeStorytellingIndexOutputs() {
     files: collectTimelineSpatialPlateFiles(timelineSpatialMod),
     galleryByFile,
   });
+  const storyPlatesIndex = buildScopedPlateIndexJson({
+    files: collectStoryPlateFiles(localStoriesMod),
+    galleryByFile,
+    minify: true,
+  });
+  const comparisonPlatesIndex = buildScopedPlateIndexJson({
+    files: collectComparisonPlateFiles(comparisonMod),
+    galleryByFile,
+    minify: true,
+  });
+  const storyResidentsIndex = buildStoryResidentsIndexContent(
+    localStoriesMod.LOCAL_STORIES,
+    residentsMod.RESIDENTS
+  );
+  const landmarkTimelineIndex = buildLandmarkTimelineIndexContent(timelineMod.TIMELINE);
+  const sourceTierIndex = buildSourceTierIndexJson(sourcesMod.SOURCES);
 
   const comparisonPairsIndex = buildComparisonPairsIndexContent(comparisonMod.COMPARISON_PAIRS);
 
@@ -461,7 +754,12 @@ export async function computeStorytellingIndexOutputs() {
     localStoriesIndex,
     mapPlatesIndex,
     timelineSpatialPlatesIndex,
-    sourceBacklinksJson,
+    storyPlatesIndex,
+    comparisonPlatesIndex,
+    storyResidentsIndex,
+    landmarkTimelineIndex,
+    sourceTierIndex,
+    sourceBacklinksShards,
   };
 }
 
@@ -474,32 +772,66 @@ function readFileIfExists(filePath) {
  */
 export async function checkStorytellingIndexParity() {
   const expected = await computeStorytellingIndexOutputs();
-  const actualComparison = readFileIfExists(COMPARISON_PAIRS_INDEX_PATH);
-  const actualWalkthroughs = readFileIfExists(WALKTHROUGHS_INDEX_PATH);
-  const actualLocalStories = readFileIfExists(LOCAL_STORIES_INDEX_PATH);
-  const actualMapPlates = readFileIfExists(MAP_PLATES_INDEX_PATH);
-  const actualTimelineSpatialPlates = readFileIfExists(TIMELINE_SPATIAL_PLATES_INDEX_PATH);
-  const actualSourceBacklinks = readFileIfExists(SOURCE_BACKLINKS_JSON_PATH);
+  const checks = [
+    [
+      COMPARISON_PAIRS_INDEX_PATH,
+      expected.comparisonPairsIndex,
+      'src/data/comparisonPairsIndex.ts',
+    ],
+    [WALKTHROUGHS_INDEX_PATH, expected.walkthroughsIndex, 'src/data/walkthroughsIndex.ts'],
+    [LOCAL_STORIES_INDEX_PATH, expected.localStoriesIndex, 'src/data/localStoriesIndex.ts'],
+    [MAP_PLATES_INDEX_PATH, expected.mapPlatesIndex, 'src/data/mapPlatesIndex.json'],
+    [
+      TIMELINE_SPATIAL_PLATES_INDEX_PATH,
+      expected.timelineSpatialPlatesIndex,
+      'src/data/timelineSpatialPlatesIndex.json',
+    ],
+    [STORY_PLATES_INDEX_PATH, expected.storyPlatesIndex, 'src/data/storyPlatesIndex.json'],
+    [
+      COMPARISON_PLATES_INDEX_PATH,
+      expected.comparisonPlatesIndex,
+      'src/data/comparisonPlatesIndex.json',
+    ],
+    [STORY_RESIDENTS_INDEX_PATH, expected.storyResidentsIndex, 'src/data/storyResidentsIndex.ts'],
+    [
+      LANDMARK_TIMELINE_INDEX_PATH,
+      expected.landmarkTimelineIndex,
+      'src/data/landmarkTimelineIndex.ts',
+    ],
+    [SOURCE_TIER_INDEX_PATH, expected.sourceTierIndex, 'src/data/sourceTierIndex.json'],
+    [
+      SOURCE_BACKLINKS_INDEX_TS_PATH,
+      expected.sourceBacklinksShards.indexTs,
+      'src/data/sourceBacklinks/index.ts',
+    ],
+  ];
+  for (const bucket of expected.sourceBacklinksShards.buckets) {
+    checks.push([
+      path.join(SOURCE_BACKLINKS_DIR, bucket.fileName),
+      bucket.content,
+      `src/data/sourceBacklinks/${bucket.fileName}`,
+    ]);
+  }
+
   const drifted = [];
-  if (actualComparison !== expected.comparisonPairsIndex) {
-    drifted.push('src/data/comparisonPairsIndex.ts');
-  }
-  if (actualWalkthroughs !== expected.walkthroughsIndex) {
-    drifted.push('src/data/walkthroughsIndex.ts');
-  }
-  if (actualLocalStories !== expected.localStoriesIndex) {
-    drifted.push('src/data/localStoriesIndex.ts');
-  }
-  if (actualMapPlates !== expected.mapPlatesIndex) {
-    drifted.push('src/data/mapPlatesIndex.json');
-  }
-  if (actualTimelineSpatialPlates !== expected.timelineSpatialPlatesIndex) {
-    drifted.push('src/data/timelineSpatialPlatesIndex.json');
-  }
-  if (actualSourceBacklinks !== expected.sourceBacklinksJson) {
-    drifted.push('src/data/sourceBacklinks.json');
+  for (const [filePath, expectedContent, label] of checks) {
+    if (readFileIfExists(filePath) !== expectedContent) {
+      drifted.push(label);
+    }
   }
   return drifted;
+}
+
+function writeIfChanged(filePath, content) {
+  const dir = path.dirname(filePath);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  if (readFileIfExists(filePath) !== content) {
+    fs.writeFileSync(filePath, content, 'utf8');
+    return true;
+  }
+  return false;
 }
 
 async function main() {
@@ -507,10 +839,16 @@ async function main() {
   const backlinksOnly = process.argv.includes('--backlinks');
 
   if (backlinksOnly) {
-    const sourceBacklinksJson = await computeSourceBacklinksOutput();
-    if (readFileIfExists(SOURCE_BACKLINKS_JSON_PATH) !== sourceBacklinksJson) {
-      fs.writeFileSync(SOURCE_BACKLINKS_JSON_PATH, sourceBacklinksJson, 'utf8');
-      console.log('Generated src/data/sourceBacklinks.json.');
+    const shards = await computeSourceBacklinksShards();
+    let updated = 0;
+    if (writeIfChanged(SOURCE_BACKLINKS_INDEX_TS_PATH, shards.indexTs)) updated += 1;
+    for (const bucket of shards.buckets) {
+      if (writeIfChanged(path.join(SOURCE_BACKLINKS_DIR, bucket.fileName), bucket.content)) {
+        updated += 1;
+      }
+    }
+    if (updated > 0) {
+      console.log(`Generated sharded source backlinks (${updated} file(s) updated).`);
     }
     return;
   }
@@ -536,11 +874,19 @@ async function main() {
     [LOCAL_STORIES_INDEX_PATH, expected.localStoriesIndex],
     [MAP_PLATES_INDEX_PATH, expected.mapPlatesIndex],
     [TIMELINE_SPATIAL_PLATES_INDEX_PATH, expected.timelineSpatialPlatesIndex],
-    [SOURCE_BACKLINKS_JSON_PATH, expected.sourceBacklinksJson],
+    [STORY_PLATES_INDEX_PATH, expected.storyPlatesIndex],
+    [COMPARISON_PLATES_INDEX_PATH, expected.comparisonPlatesIndex],
+    [STORY_RESIDENTS_INDEX_PATH, expected.storyResidentsIndex],
+    [LANDMARK_TIMELINE_INDEX_PATH, expected.landmarkTimelineIndex],
+    [SOURCE_TIER_INDEX_PATH, expected.sourceTierIndex],
+    [SOURCE_BACKLINKS_INDEX_TS_PATH, expected.sourceBacklinksShards.indexTs],
+    ...expected.sourceBacklinksShards.buckets.map((bucket) => [
+      path.join(SOURCE_BACKLINKS_DIR, bucket.fileName),
+      bucket.content,
+    ]),
   ];
   for (const [filePath, content] of targets) {
-    if (readFileIfExists(filePath) !== content) {
-      fs.writeFileSync(filePath, content, 'utf8');
+    if (writeIfChanged(filePath, content)) {
       updated += 1;
     }
   }

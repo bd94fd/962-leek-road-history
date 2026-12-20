@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ARCHIVAL_PALETTE, MAP_DOMAIN_ACCENTS } from '../constants/archivalPalette';
-import { GALLERY_BY_FILE } from '../data/galleryData';
 import { LOCAL_MAP_PLATES, type LocalMapPlate } from '../data/mapData';
+import { MAP_PLATES_BY_FILE } from '../data/mapPlatesIndex';
 import { detectAvifSupport, getCachedAvifSupport } from '../utils/avifSupport';
 import { resolveLocalPlateVariantUrl } from '../utils/localPlateUrl';
 
@@ -66,7 +66,7 @@ function projectLatLonToSvg(
 }
 
 function resolveOfflinePlateUrl(imageFile: string, preferAvif: boolean): string {
-  const item = GALLERY_BY_FILE.get(imageFile);
+  const item = MAP_PLATES_BY_FILE.get(imageFile);
   return resolveLocalPlateVariantUrl(item?.variant, imageFile, preferAvif);
 }
 

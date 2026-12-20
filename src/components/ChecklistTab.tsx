@@ -50,13 +50,17 @@ import {
   getSecondaryLeadRecordId,
 } from '../utils/recordIds';
 import {
+  getExcludedHomonymSearchText,
+  getSecondaryLeadSearchText,
   matchesChecklistQuery,
   matchesExcludedHomonymQuery,
   matchesFollowUpTaskQuery,
-  matchesQueryText,
+  matchesPreNormalizedTokens,
   matchesSecondaryLeadQuery,
   matchesUnconfirmedLeadQuery,
   normalizeQuery,
+  normalizeSearchText,
+  tokenizeQuery,
 } from '../utils/searchPredicates';
 import { type AccessibleTabItem, AccessibleTabList } from './AccessibleTabList';
 import { CitationList, PrintModeContext } from './CitationList';
@@ -73,6 +77,75 @@ type ChecklistItem = (typeof CHECKLIST)[number];
 type UnconfirmedLead = (typeof UNCONFIRMED_LEADS)[number];
 type FollowUpTask = (typeof FOLLOW_UP_TASKS)[number];
 type SecondaryLead = (typeof SECONDARY_LEADS)[number];
+
+let checklistHaystackCache: Map<string, string> | null = null;
+function getChecklistHaystackMap(): Map<string, string> {
+  if (!checklistHaystackCache) {
+    checklistHaystackCache = new Map(
+      CHECKLIST.map((item) => [
+        item.id,
+        normalizeSearchText(`${item.priority} ${item.title} ${item.reference} ${item.detail}`),
+      ])
+    );
+  }
+  return checklistHaystackCache;
+}
+
+let unconfirmedLeadHaystackCache: Map<string, string> | null = null;
+function getUnconfirmedLeadHaystackMap(): Map<string, string> {
+  if (!unconfirmedLeadHaystackCache) {
+    unconfirmedLeadHaystackCache = new Map(
+      UNCONFIRMED_LEADS.map((lead) => [
+        lead.id,
+        normalizeSearchText(
+          `${lead.title} ${lead.oldNo ?? ''} ${lead.parish} ${lead.repositoryCode} ${lead.archiveReference} ${lead.sourceCitation} ${lead.summary} ${lead.notes ?? ''}`
+        ),
+      ])
+    );
+  }
+  return unconfirmedLeadHaystackCache;
+}
+
+let followUpTaskHaystackCache: Map<string, string> | null = null;
+function getFollowUpTaskHaystackMap(): Map<string, string> {
+  if (!followUpTaskHaystackCache) {
+    followUpTaskHaystackCache = new Map(
+      FOLLOW_UP_TASKS.map((task) => [
+        task.id,
+        normalizeSearchText(
+          `${task.subject} ${task.relatedOldNo ?? ''} ${task.repositoryCode} ${task.archiveReference} ${task.sourceCitation} ${task.notes}`
+        ),
+      ])
+    );
+  }
+  return followUpTaskHaystackCache;
+}
+
+let excludedHomonymHaystackCache: Map<string, string> | null = null;
+function getExcludedHomonymHaystackMap(): Map<string, string> {
+  if (!excludedHomonymHaystackCache) {
+    excludedHomonymHaystackCache = new Map(
+      EXCLUDED_HOMONYMS.map((homonym) => [
+        homonym.name,
+        normalizeSearchText(getExcludedHomonymSearchText(homonym)),
+      ])
+    );
+  }
+  return excludedHomonymHaystackCache;
+}
+
+let secondaryLeadHaystackCache: Map<string, string> | null = null;
+function getSecondaryLeadHaystackMap(): Map<string, string> {
+  if (!secondaryLeadHaystackCache) {
+    secondaryLeadHaystackCache = new Map(
+      SECONDARY_LEADS.map((lead) => [
+        lead.id,
+        normalizeSearchText(getSecondaryLeadSearchText(lead)),
+      ])
+    );
+  }
+  return secondaryLeadHaystackCache;
+}
 type ExcludedHomonym = (typeof EXCLUDED_HOMONYMS)[number];
 
 const CHECKLIST_BY_ID = new Map<string, ChecklistItem>(CHECKLIST.map((item) => [item.id, item]));
@@ -1058,21 +1131,29 @@ export default function ChecklistTab({
   const remainingCount = CHECKLIST.length - completedCount;
 
   const normalizedKeyword = useMemo(() => normalizeQuery(keyword), [keyword]);
+  const keywordTokens = useMemo(
+    () => (normalizedKeyword ? tokenizeQuery(normalizedKeyword) : []),
+    [normalizedKeyword]
+  );
   const notesForFiltering = normalizedKeyword ? notes : EMPTY_NOTES;
 
   const filteredItems = useMemo(() => {
+    const haystacks = keywordTokens.length > 0 ? getChecklistHaystackMap() : null;
     return CHECKLIST.filter((item) => {
       const checked = item.repositoryStatus === 'verified' || doneIdsSet.has(item.id);
       if (statusFilter === 'completed' && !checked) return false;
       if (statusFilter === 'remaining' && checked) return false;
-      if (!normalizedKeyword) return true;
+      if (keywordTokens.length === 0) return true;
+      if (matchesPreNormalizedTokens(haystacks?.get(item.id) ?? '', keywordTokens)) {
+        return true;
+      }
       const noteText = notesForFiltering[item.id] ?? '';
       return (
-        matchesChecklistQuery(item, normalizedKeyword) ||
-        matchesQueryText(noteText, normalizedKeyword)
+        noteText.length > 0 &&
+        matchesPreNormalizedTokens(normalizeSearchText(noteText), keywordTokens)
       );
     });
-  }, [doneIdsSet, notesForFiltering, statusFilter, normalizedKeyword]);
+  }, [doneIdsSet, notesForFiltering, statusFilter, keywordTokens]);
 
   const parishOptions = useMemo(() => {
     const set = new Set<string>();
@@ -1121,7 +1202,7 @@ export default function ChecklistTab({
     ) {
       return [];
     }
-    const q = normalizeQuery(keyword);
+    const haystacks = keywordTokens.length > 0 ? getUnconfirmedLeadHaystackMap() : null;
     return UNCONFIRMED_LEADS.filter((lead) => {
       if (parishFilter !== 'all' && lead.parish !== parishFilter) {
         return false;
@@ -1129,9 +1210,10 @@ export default function ChecklistTab({
       if (repoFilter !== 'all' && lead.repositoryCode !== repoFilter) {
         return false;
       }
-      return matchesUnconfirmedLeadQuery(lead, q);
+      if (keywordTokens.length === 0) return true;
+      return matchesPreNormalizedTokens(haystacks?.get(lead.id) ?? '', keywordTokens);
     });
-  }, [queueTypeFilter, parishFilter, repoFilter, keyword]);
+  }, [queueTypeFilter, parishFilter, repoFilter, keywordTokens]);
 
   const filteredFollowUps = useMemo(() => {
     if (
@@ -1142,14 +1224,15 @@ export default function ChecklistTab({
       return [];
     }
     if (parishFilter !== 'all') return [];
-    const q = normalizeQuery(keyword);
+    const haystacks = keywordTokens.length > 0 ? getFollowUpTaskHaystackMap() : null;
     return FOLLOW_UP_TASKS.filter((task) => {
       if (repoFilter !== 'all' && task.repositoryCode !== repoFilter) {
         return false;
       }
-      return matchesFollowUpTaskQuery(task, q);
+      if (keywordTokens.length === 0) return true;
+      return matchesPreNormalizedTokens(haystacks?.get(task.id) ?? '', keywordTokens);
     });
-  }, [queueTypeFilter, parishFilter, repoFilter, keyword]);
+  }, [queueTypeFilter, parishFilter, repoFilter, keywordTokens]);
 
   const filteredHomonyms = useMemo(() => {
     if (
@@ -1161,10 +1244,12 @@ export default function ChecklistTab({
       return [];
     }
     if (parishFilter !== 'all' || repoFilter !== 'all') return [];
-    const q = normalizeQuery(keyword);
-    if (!q) return EXCLUDED_HOMONYMS;
-    return EXCLUDED_HOMONYMS.filter((homonym) => matchesExcludedHomonymQuery(homonym, q));
-  }, [queueTypeFilter, parishFilter, repoFilter, keyword]);
+    if (keywordTokens.length === 0) return EXCLUDED_HOMONYMS;
+    const haystacks = getExcludedHomonymHaystackMap();
+    return EXCLUDED_HOMONYMS.filter((homonym) =>
+      matchesPreNormalizedTokens(haystacks.get(homonym.name) ?? '', keywordTokens)
+    );
+  }, [queueTypeFilter, parishFilter, repoFilter, keywordTokens]);
 
   const filteredSecondaryLeads = useMemo(() => {
     if (
@@ -1176,7 +1261,7 @@ export default function ChecklistTab({
       return [];
     }
     if (parishFilter !== 'all' || repoFilter !== 'all') return [];
-    const q = normalizeQuery(keyword);
+    const haystacks = keywordTokens.length > 0 ? getSecondaryLeadHaystackMap() : null;
     return SECONDARY_LEADS.filter((lead) => {
       if (
         secondaryLocalityFilter !== 'all' &&
@@ -1187,7 +1272,8 @@ export default function ChecklistTab({
       if (secondaryCategoryFilter !== 'all' && lead.sourceCategory !== secondaryCategoryFilter) {
         return false;
       }
-      return matchesSecondaryLeadQuery(lead, q);
+      if (keywordTokens.length === 0) return true;
+      return matchesPreNormalizedTokens(haystacks?.get(lead.id) ?? '', keywordTokens);
     });
   }, [
     queueTypeFilter,
@@ -1195,7 +1281,7 @@ export default function ChecklistTab({
     repoFilter,
     secondaryLocalityFilter,
     secondaryCategoryFilter,
-    keyword,
+    keywordTokens,
   ]);
 
   const totalSecondaryPages = Math.max(

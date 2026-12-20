@@ -17,7 +17,12 @@ import {
   isExcludedHomonym,
 } from './lib/ingestion-gate.mjs';
 import { loadMediaCatalog, MEDIA_CATALOGS } from './lib/media-catalogs.mjs';
-import { isDisallowedHostname, isExcludedTnaId, parseSourcesContent } from './lib/provenance.mjs';
+import {
+  isDisallowedHostname,
+  isExcludedTnaId,
+  parseSourcesContent,
+  readSourcesRegistryContent,
+} from './lib/provenance.mjs';
 import { resolveTnaRecordHierarchy } from './lib/tna-discovery.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -405,7 +410,7 @@ export function loadSpaHashValidators(rootDir) {
   for (const rel of ['src/data/overviewSources.ts', 'src/data/sources.ts']) {
     const p = path.join(rootDir, rel);
     if (fs.existsSync(p)) {
-      const parsed = parseSourcesContent(fs.readFileSync(p, 'utf8'), rel);
+      const parsed = parseSourcesContent(readSourcesRegistryContent(p), rel);
       for (const id of parsed.definedSourceIds) {
         validSourceIds.add(id);
       }
@@ -916,7 +921,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       if (required) addError(`Missing ${fileLabel}`);
       return;
     }
-    const content = fs.readFileSync(filePath, 'utf8');
+    const content = readSourcesRegistryContent(filePath);
     const lines = content.split(/\r?\n/);
     const urlPropRegex = /\burl\s*:\s*['"`]([^'"`]*)['"`]/g;
     lines.forEach((line, idx) => {

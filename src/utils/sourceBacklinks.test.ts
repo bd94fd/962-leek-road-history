@@ -1,12 +1,31 @@
 // @vitest-environment node
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ARCHIVAL_DATASET, deriveArchiveSlots } from '../data/deriveHistory';
 import { BGS_BOREHOLES } from '../data/mapData';
 import { OVERVIEW_SOURCES } from '../data/overviewSources';
 import secondaryLeadsJson from '../data/secondaryLeads.json';
-import sourceBacklinksJson from '../data/sourceBacklinks.json';
 import { SOURCES, type SourceRecord } from '../data/sources';
 import type { SourceBacklink } from './sourceBacklinks';
+
+function loadAllShardedBacklinks(): Record<string, SourceBacklink[]> {
+  const dir = path.resolve(import.meta.dirname, '..', 'data', 'sourceBacklinks');
+  const out: Record<string, SourceBacklink[]> = {};
+  for (const file of fs
+    .readdirSync(dir)
+    .filter((f) => /^b\d+\.json$/.test(f))
+    .sort()) {
+    const payload = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as {
+      t: SourceBacklink[];
+      m: Record<string, number[]>;
+    };
+    for (const [sid, indices] of Object.entries(payload.m)) {
+      out[sid] = indices.map((idx) => payload.t[idx]);
+    }
+  }
+  return out;
+}
 
 const TARGET_LAT = 53.02656;
 const TARGET_LON = -2.15276;
@@ -32,7 +51,7 @@ describe('Wave 65 Archive backlinks, source tiers, secondary leads, and borehole
       deriveArchiveSlots(ARCHIVAL_DATASET).map((slot) => [slot.id, slot])
     );
 
-    const backlinksBySource = sourceBacklinksJson as Record<string, SourceBacklink[]>;
+    const backlinksBySource = loadAllShardedBacklinks();
     const archivePills = Object.values(backlinksBySource).flatMap((pills) =>
       pills.filter((pill) => pill.section === 'Archive' && pill.tab === 'sources')
     );

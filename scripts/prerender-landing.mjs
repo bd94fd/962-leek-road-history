@@ -9,13 +9,41 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import * as esbuild from 'esbuild';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
-import { createServer } from 'vite';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DEFAULT_DIST_DIR = path.join(ROOT, 'dist');
 const ROOT_PLACEHOLDER = '<div id="root"></div>';
+
+const cssStubAndReactExternalPlugin = {
+  name: 'prerender-ssr-stubs',
+  setup(build) {
+    build.onResolve({ filter: /\.css(?:\?.*)?$/ }, (args) => ({
+      path: args.path,
+      namespace: 'css-stub',
+    }));
+    build.onLoad({ filter: /.*/, namespace: 'css-stub' }, () => ({
+      contents: '',
+      loader: 'js',
+    }));
+    build.onResolve({ filter: /^(?:react(?:-dom)?(?:\/.*)?|lucide-react)$/ }, (args) => ({
+      path: import.meta.resolve(args.path),
+      external: true,
+    }));
+    build.onResolve({ filter: /.*/ }, (args) => {
+      if (args.kind === 'dynamic-import') {
+        return { path: args.path, namespace: 'dynamic-import-stub' };
+      }
+      return null;
+    });
+    build.onLoad({ filter: /.*/, namespace: 'dynamic-import-stub' }, () => ({
+      contents: 'export default function DynamicImportStub() { return null; }',
+      loader: 'js',
+    }));
+  },
+};
 
 export async function prerenderLanding({ distDir = DEFAULT_DIST_DIR } = {}) {
   const indexHtmlPath = path.join(distDir, 'index.html');
@@ -28,24 +56,29 @@ export async function prerenderLanding({ distDir = DEFAULT_DIST_DIR } = {}) {
     throw new Error(`Expected ${ROOT_PLACEHOLDER} placeholder in ${indexHtmlPath}.`);
   }
 
-  const server = await createServer({
-    root: ROOT,
-    appType: 'custom',
-    logLevel: 'error',
-    server: { middlewareMode: true, hmr: false },
+  const buildResult = await esbuild.build({
+    entryPoints: [path.join(ROOT, 'src', 'App.tsx')],
+    bundle: true,
+    write: false,
+    platform: 'node',
+    format: 'esm',
+    jsx: 'automatic',
+    logLevel: 'silent',
+    plugins: [cssStubAndReactExternalPlugin],
   });
 
-  let renderedHtml = '';
-  try {
-    const mod = await server.ssrLoadModule('/src/App.tsx');
-    const App = mod.default;
-    if (typeof App !== 'function') {
-      throw new Error('Failed to load default export App component from /src/App.tsx');
-    }
-    renderedHtml = renderToString(createElement(App));
-  } finally {
-    await server.close();
+  const bundledCode = buildResult.outputFiles[0]?.text;
+  if (!bundledCode) {
+    throw new Error('esbuild produced empty SSR output for src/App.tsx');
   }
+
+  const dataUrl = `data:text/javascript;base64,${Buffer.from(bundledCode, 'utf8').toString('base64')}`;
+  const mod = await import(dataUrl);
+  const App = mod.default;
+  if (typeof App !== 'function') {
+    throw new Error('Failed to load default export App component from /src/App.tsx');
+  }
+  const renderedHtml = renderToString(createElement(App));
 
   if (!renderedHtml?.includes('<picture')) {
     throw new Error(

@@ -1193,13 +1193,91 @@ function HistoricMapTab({
     showAerialViews,
     showTerraceOutline,
   };
+  const currentPrintSnapshotRef = useRef(currentPrintSnapshot);
+  currentPrintSnapshotRef.current = currentPrintSnapshot;
+
+  const liveCenter = mapInstanceRef.current?.getCenter?.() ?? null;
+  const liveZoom = mapInstanceRef.current?.getZoom?.();
+  const liveCenterLat = liveCenter?.lat ?? null;
+  const liveCenterLng = liveCenter?.lng ?? null;
+
+  const stableLiveCenter = useMemo(
+    () =>
+      liveCenterLat !== null && liveCenterLng !== null
+        ? { lat: liveCenterLat, lng: liveCenterLng }
+        : null,
+    [liveCenterLat, liveCenterLng]
+  );
+
+  const handleCopyMapLinkToolbar = useCallback(() => {
+    return handleCopyMapLink();
+  }, [handleCopyMapLink]);
+
+  const handlePrintMapToolbar = useMemo(
+    () => (onPrintMap ? () => onPrintMap(currentPrintSnapshotRef.current) : undefined),
+    [onPrintMap]
+  );
+
+  const handleSelectPlateSheetIndex = useCallback(
+    (idx: number) => {
+      layers.setActivePlateSheetIndex(idx);
+      const sheet = layers.activeExclusivePlate?.sheets?.[idx];
+      if (sheet) setLiveStatus(`Switched local plate sheet to ${sheet.label}.`);
+    },
+    [layers.activeExclusivePlate, layers.setActivePlateSheetIndex]
+  );
+
+  const handleToggleMoreTools = useCallback(() => {
+    setMoreToolsOpen((prev) => !prev);
+  }, []);
+
+  const handleToggleLookAround = useCallback(() => {
+    setLookAroundOpen((prev) => !prev);
+  }, []);
+
+  const handleCopyMeasure = useCallback(
+    (summary: string) => {
+      void copyWithFeedback(
+        summary,
+        setCopiedMeasure,
+        setCopyMeasureFailed,
+        'Could not copy measurement to clipboard.'
+      );
+    },
+    [copyWithFeedback]
+  );
+
+  const handleClearTileErrors = useCallback(() => {
+    setTileErrors({});
+  }, []);
+
+  const handleActivateHistoricOverlay = useCallback((layerId: typeof historicLayerId) => {
+    setHistoricLayerId(layerId);
+    setHistoricOpacity((prev) => (prev === 0 ? 80 : prev));
+    setLiveStatus('Activated historic map overlay.');
+  }, []);
+
+  const handleActivateAerialView = useCallback(
+    (view: HistoricAerialView) => {
+      setShowAerialViews(true);
+      focusMapRecord(view.lat, view.lon, `Focused historic aerial view: ${view.title}.`, 16);
+    },
+    [focusMapRecord]
+  );
+
+  const handleResetDirectoryFilters = useCallback(() => {
+    handleKeywordChange('');
+    setPinFilter('All');
+    if (selectedTrailId) handleSelectTrailFilter(null);
+  }, [handleKeywordChange, selectedTrailId, handleSelectTrailFilter]);
+
+  const handleToggleReferencePanel = useCallback(() => {
+    setReferencePanelOpen((prev) => !prev);
+  }, []);
 
   if (isPrinting) {
     return <HistoricMapPrintSummary {...currentPrintSnapshot} />;
   }
-
-  const liveCenter = mapInstanceRef.current?.getCenter?.() ?? null;
-  const liveZoom = mapInstanceRef.current?.getZoom?.();
 
   return (
     <div className="space-y-3 relative">
@@ -1244,8 +1322,8 @@ function HistoricMapTab({
         handleMoreMenuKeyDown={handleMoreMenuKeyDown}
         copiedMapLink={copiedMapLink}
         copyMapLinkFailed={copyMapLinkFailed}
-        onCopyMapLink={() => handleCopyMapLink()}
-        onPrintMap={onPrintMap ? () => onPrintMap(currentPrintSnapshot) : undefined}
+        onCopyMapLink={handleCopyMapLinkToolbar}
+        onPrintMap={handlePrintMapToolbar}
         isPreparingPrint={isPreparingPrint}
         showBoreholes={showBoreholes}
         setShowBoreholes={setShowBoreholes}
@@ -1259,7 +1337,7 @@ function HistoricMapTab({
         selectedTrailId={selectedTrailId}
         onSelectTrailFilter={handleSelectTrailFilter}
         onSelectTrail={onSelectTrail}
-        liveCenter={liveCenter ? { lat: liveCenter.lat, lng: liveCenter.lng } : null}
+        liveCenter={stableLiveCenter}
         liveZoom={liveZoom}
         historicLayerId={historicLayerId}
         setHistoricLayerId={setHistoricLayerId}
@@ -1268,11 +1346,7 @@ function HistoricMapTab({
         onSwapComparisonLayers={layers.handleSwapComparisonLayers}
         activeExclusivePlate={layers.activeExclusivePlate}
         activePlateSheetIndex={layers.activePlateSheetIndex}
-        onSelectPlateSheetIndex={(idx) => {
-          layers.setActivePlateSheetIndex(idx);
-          const sheet = layers.activeExclusivePlate?.sheets?.[idx];
-          if (sheet) setLiveStatus(`Switched local plate sheet to ${sheet.label}.`);
-        }}
+        onSelectPlateSheetIndex={handleSelectPlateSheetIndex}
         onResetAllLayersAndFilters={handleResetAllLayersAndFilters}
         pinFilter={pinFilter}
         setPinFilter={setPinFilter}
@@ -1291,9 +1365,9 @@ function HistoricMapTab({
         setShowTerraceOutline={setShowTerraceOutline}
         openPlateByFilename={openPlateByFilename}
         moreToolsOpen={moreToolsOpen}
-        onToggleMoreTools={() => setMoreToolsOpen((prev) => !prev)}
+        onToggleMoreTools={handleToggleMoreTools}
         lookAroundOpen={lookAroundOpen}
-        onToggleLookAround={() => setLookAroundOpen((prev) => !prev)}
+        onToggleLookAround={handleToggleLookAround}
       />
 
       {lookAroundOpen &&
@@ -1353,14 +1427,7 @@ function HistoricMapTab({
         setMeasureMode={setMeasureMode}
         copiedMeasure={copiedMeasure}
         copyMeasureFailed={copyMeasureFailed}
-        onCopyMeasure={(summary) =>
-          void copyWithFeedback(
-            summary,
-            setCopiedMeasure,
-            setCopyMeasureFailed,
-            'Could not copy measurement to clipboard.'
-          )
-        }
+        onCopyMeasure={handleCopyMeasure}
         plottedPackLandmarkSet={filters.plottedPackLandmarkSet}
         plottedPackTitle={plottedPackTitle}
         filteredLandmarksCount={filters.filteredLandmarks.length}
@@ -1386,7 +1453,7 @@ function HistoricMapTab({
         tileErrorLabels={tileErrorLabels}
         tileMode={tileMode}
         setTileMode={setTileMode}
-        onClearTileErrors={() => setTileErrors({})}
+        onClearTileErrors={handleClearTileErrors}
         locationStatus={gps.locationStatus}
         setLocationStatus={gps.setLocationStatus}
         locateMeBtnRef={locateMeBtnRef}
@@ -1517,34 +1584,23 @@ function HistoricMapTab({
           historicLayerId={historicLayerId}
           activeWmsIds={activeWmsIds}
           comparisonMode={comparisonMode}
-          onActivateHistoricOverlay={(layerId) => {
-            setHistoricLayerId(layerId);
-            setHistoricOpacity((prev) => (prev === 0 ? 80 : prev));
-            setLiveStatus('Activated historic map overlay.');
-          }}
-          onActivateWmsOverlay={(layerId) => handleToggleWms(layerId)}
-          onActivateAerialView={(view: HistoricAerialView) => {
-            setShowAerialViews(true);
-            focusMapRecord(view.lat, view.lon, `Focused historic aerial view: ${view.title}.`, 16);
-          }}
+          onActivateHistoricOverlay={handleActivateHistoricOverlay}
+          onActivateWmsOverlay={handleToggleWms}
+          onActivateAerialView={handleActivateAerialView}
           onActivateLocalPlate={handleActivateLocalPlate}
           filteredLandmarks={filters.filteredLandmarks}
           selectedLandmarkId={filters.selectedLandmark.id}
           userLocation={gps.userLocation}
           selectedTrailId={selectedTrailId}
           onSelectLandmark={handleSelectLandmark}
-          onResetFilters={() => {
-            handleKeywordChange('');
-            setPinFilter('All');
-            if (selectedTrailId) handleSelectTrailFilter(null);
-          }}
+          onResetFilters={handleResetDirectoryFilters}
           onSelectImage={onSelectImage}
           filteredBoreholes={filters.filteredBoreholes}
           filteredStatutoryHeritage={filters.filteredStatutoryHeritage}
           focusedItemId={focusedItemId}
           referenceSectionRef={referenceSectionRef}
           referencePanelOpen={referencePanelOpen}
-          onToggleReferencePanel={() => setReferencePanelOpen((prev) => !prev)}
+          onToggleReferencePanel={handleToggleReferencePanel}
           isReferenceRecordFocused={isReferenceRecordFocused}
           isPrinting={isPrinting}
           onFocusStatutoryHeritage={handleFocusStatutoryHeritage}

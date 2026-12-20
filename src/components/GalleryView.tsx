@@ -59,7 +59,14 @@ import {
   useSavedKindCount,
   useSavedKindSet,
 } from '../utils/savedCollection';
-import { matchesGalleryQuery, normalizeQuery } from '../utils/searchPredicates';
+import {
+  getGallerySearchText,
+  matchesGalleryQuery,
+  matchesPreNormalizedTokens,
+  normalizeQuery,
+  normalizeSearchText,
+  tokenizeQuery,
+} from '../utils/searchPredicates';
 import { PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { ExportMenu } from './ExportMenu';
@@ -71,6 +78,21 @@ import { SearchInput } from './SearchInput';
 
 const ImageComparisonViewer = lazy(() => import('./ImageComparisonViewer'));
 const GalleryMapView = lazy(() => import('./GalleryMapView'));
+
+let galleryHaystackCache: Map<string, string> | null = null;
+function getGalleryHaystackMap(): Map<string, string> {
+  if (!galleryHaystackCache) {
+    galleryHaystackCache = new Map(
+      GALLERY_ITEMS.map((item) => [
+        item.file,
+        normalizeSearchText(
+          getGallerySearchText(item, LANDMARK_TITLES_BY_GALLERY_FILE.get(item.file))
+        ),
+      ])
+    );
+  }
+  return galleryHaystackCache;
+}
 
 const GALLERY_CATEGORIES: ('All' | GalleryCategory)[] = [
   'All',
@@ -543,6 +565,8 @@ const GalleryView = memo(function GalleryView({
 
   const filteredGallery = useMemo(() => {
     const q = normalizeQuery(keyword);
+    const tokens = q ? tokenizeQuery(q) : [];
+    const haystacks = tokens.length > 0 ? getGalleryHaystackMap() : null;
     const matched = GALLERY_ITEMS.filter((item) => {
       if (galleryCategory !== 'All' && item.category !== galleryCategory) return false;
       if (eraFacet !== 'All' && !matchesGalleryEra(item.date, eraFacet)) return false;
@@ -553,6 +577,11 @@ const GalleryView = memo(function GalleryView({
       if (licenceTier !== 'All' && getLicenceTier(item.license) !== licenceTier) return false;
       if (geoOnly && !LANDMARKS_BY_GALLERY_FILE.has(item.file)) return false;
       if (savedOnly && !plateSet.has(item.file)) return false;
+      if (tokens.length === 0) return true;
+      const preNormalized = haystacks?.get(item.file);
+      if (preNormalized !== undefined) {
+        return matchesPreNormalizedTokens(preNormalized, tokens);
+      }
       return matchesGalleryQuery(item, q, LANDMARK_TITLES_BY_GALLERY_FILE.get(item.file));
     });
     return sortGalleryItems(matched, sortOrder);

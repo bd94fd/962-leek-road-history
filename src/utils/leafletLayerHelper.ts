@@ -1,5 +1,4 @@
 import L from 'leaflet';
-import { GALLERY_BY_FILE } from '../data/galleryData';
 import {
   BASE_LAYERS,
   GEOLOGY_WMS_OVERLAYS,
@@ -9,6 +8,7 @@ import {
   type MapBaseLayer,
   type MapComparisonLayerId,
 } from '../data/mapData';
+import { MAP_PLATES_BY_FILE } from '../data/mapPlatesIndex';
 import { getCachedAvifSupport } from './avifSupport';
 import type { GalleryEraFacet } from './galleryFilters';
 import { resolveLocalPlateVariantUrl } from './localPlateUrl';
@@ -122,7 +122,7 @@ export function isPlateBoundsIntersectingMap(
 }
 
 function resolveLocalPlateFileUrl(imageFile: string, preferAvif?: boolean): string {
-  const item = GALLERY_BY_FILE.get(imageFile);
+  const item = MAP_PLATES_BY_FILE.get(imageFile);
   return resolveLocalPlateVariantUrl(
     item?.variant,
     imageFile,
