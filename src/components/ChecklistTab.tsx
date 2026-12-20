@@ -1457,12 +1457,12 @@ export default function ChecklistTab({
             ariaLabel="Checklist views"
             idPrefix="checklist-subtab-"
             panelIdPrefix="checklist-subpanel-"
-            className="inline-flex flex-wrap gap-1.5 rounded-xl bg-surface-muted p-1 border border-border-hairline"
+            className="inline-flex flex-wrap gap-1.5 rounded-xl bg-surface-muted p-1 border border-control-border"
             getTabClassName={(active) =>
               `px-3.5 py-2 min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                 active
-                  ? 'bg-white text-ink-primary shadow-card border border-border-hairline'
-                  : 'text-ink-secondary hover:text-ink-primary hover:bg-white/60 border border-transparent'
+                  ? 'bg-blue-brick text-white shadow-card border border-blue-brick'
+                  : 'bg-paper-bg text-ink-secondary border border-control-border hover:text-ink-primary hover:bg-white'
               }`
             }
             renderTabContent={(item) => <span>{item.label}</span>}

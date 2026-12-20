@@ -462,7 +462,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
                   type="button"
                   data-testid="mini-player-rate-btn"
                   onClick={cycleSpeechRate}
-                  aria-label={`Change playback speed (currently ${rateMeta.prefix.trim()} ${rateMeta.badge})`}
+                  aria-label={`${rateMeta.badge}, change playback speed, currently ${rateMeta.prefix.trim()}`}
                   title="Cycle narration speed"
                   className="inline-flex items-center justify-center px-2 min-w-[44px] min-h-[44px] md:min-w-[38px] md:min-h-[32px] rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-mono-ref font-semibold tabular-nums transition-colors cursor-pointer"
                 >
@@ -524,7 +524,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
                         activeGuidedStop.landmarkId
                       )
                     }
-                    aria-label="Open guided tour stop on Historic Map"
+                    aria-label="Open Stop on Historic Map"
                     className="inline-flex items-center justify-center gap-1.5 px-2.5 min-w-[44px] min-h-[44px] md:min-h-[32px] rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

@@ -72,7 +72,7 @@ export function InlineThenNowCompare({ pairId, onOpenFullCompare }: InlineThenNo
       </div>
 
       {/* Interactive Finger-Swipe Wipe Frame */}
-      <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#141210] select-none touch-pan-y">
+      <div className="group relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#141210] select-none touch-pan-y has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-brick">
         {/* After (Today / Newer) Layer */}
         <ResponsivePicture
           file={afterItem.file}
@@ -111,7 +111,7 @@ export function InlineThenNowCompare({ pairId, onOpenFullCompare }: InlineThenNo
           className="absolute inset-y-0 w-0.5 bg-white/95 shadow-card pointer-events-none"
           style={{ left: `${splitPercent}%` }}
         >
-          <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white text-ink-primary border border-control-border shadow-floating flex items-center justify-center">
+          <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white text-ink-primary border border-control-border shadow-floating flex items-center justify-center group-has-[:focus-visible]:ring-2 group-has-[:focus-visible]:ring-blue-brick group-has-[:focus-visible]:ring-offset-2 group-has-[:focus-visible]:ring-offset-white">
             <ArrowLeftRight className="w-4 h-4" />
           </span>
         </div>

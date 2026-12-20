@@ -1392,7 +1392,7 @@ const GalleryView = memo(function GalleryView({
                             <button
                               type="button"
                               aria-expanded={isMapPickerOpen}
-                              aria-label={`Map (${landmarkIds.length}) — choose a linked landmark`}
+                              aria-label={`Map ${landmarkIds.length}, choose a linked landmark`}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setOpenMapPickerFile((prev) =>

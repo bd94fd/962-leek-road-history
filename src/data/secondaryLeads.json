@@ -5753,8 +5753,10 @@
         "Out-of-county comparative lead (Shropshire, 4 January 1291): Bridgnorth ('Bruges') gaol pardon for Robert de Buckenhale, found not guilty of the death of Roger de Brichehulle (Calendar of Patent Rolls, Edward I, 1281–1292, p. 412).",
         "Out-of-county comparative lead (Shropshire, 25 November 1292): Shrewsbury Final Concord (CP 25/1/193/6, no. 67B) in which Robert de Buckenhale acquires 1 messuage in Shrewsbury for 1 sore sparrowhawk.",
         "Out-of-county comparative lead (Flintshire, 1307 & 21 April 1308): Royal commitments of the manor and valley of Hope, Flintshire (Calendar of Fine Rolls, Vol. 2, 1307–1319, pp. 10, 21).",
+        "Out-of-county comparative lead (Shropshire, 12 December 1309): Calendar of the Patent Rolls: Edward II, Vol. I (1307–1313) (1894), p. 202 (3 Edw. II, m. 26, Westminster) records a licence upon fine for alienation in mortmain by Robert de Buckenhale and Cicely his wife to the abbot and convent of Shrewsbury of 3 messuages and 3 virgates of land in Adbrygton, Husee, and Harlascote (Shropshire).",
         "Out-of-county comparative lead (Shropshire, 1309–1310): Shrewsbury Abbey mortmain inquisition (TNA C 143/79/7) and Westminster Final Concord dated 29 May 1310 (CP 25/1/194/8, no. 18), whereby Robert de Buckenhale and Cecily his wife grant 3 messuages and 3 virgates of land in Albrighton Hussey and Harlescott (Shropshire) to William, abbot of St Peter, Shrewsbury, for £40 by command of the king.",
-        "Quarantine caveat: All four 1291–1310 comparative references are out-of-county (Shropshire/Flintshire) records and must NOT be promoted to primary Bucknall registries; identity between the 1293 Bucknall Robert de Buckenhale and Cecil (Cecily) daughter of David de Newenham (WSAS 1911, pp. 48–49) and the 1291–1310 Shropshire/Flintshire Robert de Buckenhale and Cecily his wife remains unproved."
+        "Out-of-county secondary Shropshire tenancy context (Eyton, Antiquities of Shropshire, Vol. X, pp. 82–84; Shropshire Archaeological Transactions, Vol. 28 Pt. 1, 1905, p. 77, 1327 Lay Subsidy Roll): The 1310 inquest found no injury to the Crown and noted that Robert and Cecily held the Albrighton Hussey / Harlescott premises at 8s. 4d. rent under John Husee of Adbrighton (holding of the Earl of Arundel, of the King).",
+        "Quarantine caveat: All 1291–1327 comparative references are out-of-county (Shropshire/Flintshire) records and must NOT be promoted to primary Bucknall registries; identity between the 1293 Bucknall Robert de Buckenhale and Cecil (Cecily) daughter of David de Newenham (WSAS 1911, pp. 48–49) and the 1291–1310 Shropshire/Flintshire Robert de Buckenhale and Cecily his wife remains unproved."
       ],
       "dates": [
         "1291-01-04",
@@ -5762,8 +5764,10 @@
         "1293-08-26",
         "1307",
         "1308-04-21",
+        "1309-12-12",
         "1309–1310",
-        "1310-05-29"
+        "1310-05-29",
+        "1327"
       ],
       "personalNames": [
         "Robert de Buckenhale",
@@ -5772,7 +5776,9 @@
         "Theobald de Verdon",
         "Roger de Brichehulle",
         "Cecily (wife of Robert de Buckenhale in 1309–1310 Shropshire records)",
-        "William, abbot of St Peter, Shrewsbury"
+        "William, abbot of St Peter, Shrewsbury",
+        "John Husee of Adbrighton",
+        "Earl of Arundel"
       ],
       "placeNames": [
         "Buckenhale",
@@ -5782,6 +5788,7 @@
         "Shrewsbury (Shropshire)",
         "Hope (Flintshire)",
         "Albrighton Hussey (Shropshire)",
+        "Adbrygton / Adbrighton (Shropshire)",
         "Harlescott (Shropshire)"
       ],
       "localityTags": [
@@ -5809,12 +5816,22 @@
           "notes": "Independently verified at https://archive.org/details/calendaroffinero02lond/page/10/mode/2up. Strictly quarantined as an out-of-county (Flintshire) comparative lead; identity with the 1293 Bucknall Robert de Buckenhale remains unproved."
         },
         {
+          "repository": "Calendar of the Patent Rolls: Edward II, Vol. I (1307–1313) (1894) (Internet Archive)",
+          "reference": "CPR Edward II, Vol. I (1307–1313), p. 202 (3 Edw. II, m. 26, Westminster, 12 December 1309 — licence upon fine for alienation in mortmain by Robert de Buckenhale and Cicely his wife to the abbot and convent of Shrewsbury of 3 messuages and 3 virgates of land in Adbrygton, Husee, and Harlascote, Shropshire)",
+          "notes": "Independently verified at https://archive.org/details/calendarofpaten01grea (Edward II Vol. I, 1894, p. 202). Strictly quarantined as an out-of-county (Shropshire) comparative lead; identity between the 1293 Staffordshire Robert/Cecil and the 1309–1310 Shropshire Robert/Cicely remains unproved."
+        },
+        {
           "repository": "The National Archives / Medieval Genealogy Feet of Fines Abstracts",
           "reference": "TNA C 143/79/7 (1309–1310 Shrewsbury Abbey mortmain inquisition) & CP 25/1/194/8, no. 18 (Westminster, 29 May 1310 Final Concord: Robert de Buckenhale and Cecily his wife grant 3 messuages and 3 virgates of land in Albrighton Hussey and Harlescott, Shropshire, to William, abbot of St Peter, Shrewsbury, for £40 by command of the king)",
           "notes": "Independently verified at https://discovery.nationalarchives.gov.uk/details/r/C7570346 and https://www.medievalgenealogy.org.uk/fines/abstracts/CP_25_1_194_8.shtml. Strictly quarantined as out-of-county (Shropshire) comparative leads; identity between the 1293 Bucknall Robert/Cecil (who are NOT styled clerk or husband/wife in the 1293 Stafford fine) and the 1291–1310 Shropshire/Flintshire Robert/Cecily remains unproved."
+        },
+        {
+          "repository": "R. W. Eyton, Antiquities of Shropshire, Vol. X (melocki.org.uk) & Shropshire Archaeological Transactions, Vol. 28 Pt. 1 (1905)",
+          "reference": "Eyton, Antiquities of Shropshire, Vol. X, pp. 82–84 & Shropshire Archaeological Transactions, Vol. 28 Pt. 1 (1905), p. 77 (1327 Lay Subsidy Roll) — 1310 mortmain inquest finding no injury to the Crown; Robert and Cecily held the Albrighton Hussey / Harlescott premises at 8s. 4d. rent under John Husee of Adbrighton (holding of the Earl of Arundel, of the King)",
+          "notes": "Secondary Shropshire Hussey tenancy context at https://www.melocki.org.uk/eyton/Vol10.html. Strictly quarantined as out-of-county (Shropshire) comparative context only; identity with the 1293 Staffordshire Robert de Buckenhale remains unproved."
         }
       ],
-      "notes": "Wave 71 (Notion Sync #22) quarantined medieval deed lead enriched in Wave 76 (Notion Sync #23) with four independently verified 1291–1310 Shropshire & Flintshire cross-references (CPR 1281–1292 p. 412; CP 25/1/193/6 no. 67B; CFR Vol. 2 pp. 10, 21; TNA C 143/79/7 & CP 25/1/194/8 no. 18). Kept strictly quarantined in secondaryLeads.json and NOT promoted to primary Bucknall registries: XMS489/7a remains uninspected (catalogue unreachable from automated sandbox verifier; digital-access enquiry sent 19 Dec 2026), the 1291–1310 comparative records are out-of-county (Shropshire/Flintshire), and identity between the 1293 Bucknall Robert/Cecil and the 1291–1310 Shropshire/Flintshire Robert/Cecily remains unproved."
+      "notes": "Wave 71 (Notion Sync #22) quarantined medieval deed lead enriched in Wave 76 (Notion Sync #23) and Wave 82 (Notion Sync #25) with independently verified 1291–1310 Shropshire & Flintshire cross-references (CPR Edward I 1281–1292 p. 412; CP 25/1/193/6 no. 67B; CFR Vol. 2 pp. 10, 21; CPR Edward II Vol. I 1307–1313 p. 202 [3 Edw. II, m. 26, Westminster, 12 December 1309]; TNA C 143/79/7 & CP 25/1/194/8 no. 18) plus secondary Shropshire Hussey tenancy context (Eyton, Antiquities of Shropshire, Vol. X, pp. 82–84; Shropshire Archaeological Transactions, Vol. 28 Pt. 1, 1905, p. 77). Kept strictly quarantined in secondaryLeads.json and NOT promoted to primary Bucknall registries: XMS489/7a remains uninspected (catalogue unreachable from automated sandbox verifier; digital-access enquiry sent 19 Dec 2026), the 1291–1327 comparative records are out-of-county (Shropshire/Flintshire), and identity between the 1293 Bucknall Robert/Cecil and the 1291–1310 Shropshire/Flintshire Robert/Cecily remains unproved."
     },
     {
       "id": "lead_hagger_1998_de_verdun_thesis_bucknall",

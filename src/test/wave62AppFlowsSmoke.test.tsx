@@ -387,7 +387,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
 
       const openStopBtn = await within(screen.getByTestId('audio-tour-mini-player')).findByRole(
         'button',
-        { name: /Open guided tour stop on Historic Map/i },
+        { name: /Open Stop on Historic Map/i },
         { timeout: 5000 }
       );
       await user.click(openStopBtn);

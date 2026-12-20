@@ -5,8 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import AudioTourMiniPlayer from '../components/AudioTourMiniPlayer';
 import ChecklistTab from '../components/ChecklistTab';
 import ExploreTab from '../components/ExploreTab';
+import GalleryView from '../components/GalleryView';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
 import LightboxModal from '../components/LightboxModal';
+import ResidentsTab from '../components/ResidentsTab';
+import SourcesTab from '../components/SourcesTab';
 import { StepperControls } from '../components/StepperControls';
 import StoryReaderModal from '../components/StoryReaderModal';
 import TimelineTab from '../components/TimelineTab';
@@ -297,8 +300,68 @@ describe('Wave 60 — Product Excellence & Web Accessibility', () => {
     const region = screen.getByRole('complementary', { name: /Audio/i });
     expect(region.className).toContain('dark-surface');
 
-    await user.click(screen.getByRole('button', { name: 'Open guided tour stop on Historic Map' }));
+    await user.click(screen.getByRole('button', { name: 'Open Stop on Historic Map' }));
     expect(onOpenGuidedStop).toHaveBeenCalledWith(tour.id, stop.id, 2, stop.landmarkId);
+  });
+
+  it('Wave 82 (SC 2.5.3): GalleryView, ResidentsTab, SourcesTab, and AudioTourMiniPlayer pass axe-core label-content-name-mismatch', async () => {
+    // 1. GalleryView with multi-landmark Map button
+    const { container: galleryContainer } = render(
+      <GalleryView
+        initialQuery="coal_mine_entries_2026.png"
+        onSelectImage={vi.fn()}
+        onJumpToMap={vi.fn()}
+      />
+    );
+    await assertNoLabelContentNameMismatch(galleryContainer);
+    cleanup();
+
+    // 2. ResidentsTab with post-1950s inspect button
+    const { container: residentsContainer } = render(<ResidentsTab onInspectHouse={vi.fn()} />);
+    await assertNoLabelContentNameMismatch(residentsContainer);
+    cleanup();
+
+    // 3. SourcesTab with BHO and 7 citation toggle buttons
+    const { container: sourcesContainer } = render(<SourcesTab />);
+    await assertNoLabelContentNameMismatch(sourcesContainer);
+    cleanup();
+
+    // 4. AudioTourMiniPlayer in story mode
+    const storyAudio = createAudioMock({
+      isPlaying: true,
+      activeStory: ENRICHED_LOCAL_STORIES[0],
+      queueStoryIds: [ENRICHED_LOCAL_STORIES[0].id],
+    });
+    const { container: storyPlayerContainer } = render(
+      <AudioTourContext value={storyAudio}>
+        <AudioTourMiniPlayer onOpenStory={vi.fn()} onOpenGuidedStop={vi.fn()} />
+      </AudioTourContext>
+    );
+    await assertNoLabelContentNameMismatch(storyPlayerContainer);
+    cleanup();
+
+    // 5. AudioTourMiniPlayer in guided-stop mode
+    const tour = GUIDED_TOURS[0];
+    const stop = tour.stops[0];
+    const guidedAudio = createAudioMock({
+      isPlaying: true,
+      activeGuidedStop: {
+        tourId: tour.id,
+        tourTitle: tour.title,
+        stopId: stop.id,
+        stopTitle: stop.title,
+        layerNote: stop.layerNote,
+        narrative: stop.narrative,
+        landmarkId: stop.landmarkId,
+        stepNumber: 1,
+      },
+    });
+    const { container: guidedPlayerContainer } = render(
+      <AudioTourContext value={guidedAudio}>
+        <AudioTourMiniPlayer onOpenStory={vi.fn()} onOpenGuidedStop={vi.fn()} />
+      </AudioTourContext>
+    );
+    await assertNoLabelContentNameMismatch(guidedPlayerContainer);
   });
 
   it('Item 14: ChecklistTab Manage data menu supports full keyboard navigation via useActionMenu', async () => {
