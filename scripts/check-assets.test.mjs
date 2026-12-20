@@ -7,6 +7,7 @@ import {
   RETIRED_640W_FILE_RE,
   validateAudioManifest,
   validateDocImageCountMentions,
+  validateImageLinkageScope,
   validateImageVariantDerivatives,
   validateSourceCatalog,
 } from './check-assets.mjs';
@@ -357,5 +358,77 @@ describe('check-assets Wave 70 hardened validators', () => {
     expect(errors.some((e) => e.includes('empty (0-byte) MP3'))).toBe(true);
     expect(errors.some((e) => e.includes('must start with "/audio/"'))).toBe(true);
     expect(errors.some((e) => e.includes('missing MP3 file on disk'))).toBe(true);
+  });
+
+  it('enforces bi-directional declarative linkageScope metadata (Wave 84)', () => {
+    const errors = [];
+    validateImageLinkageScope({
+      manifestEntries: [
+        // Valid pinned historic photo (no linkageScope)
+        { file: 'pinned_ok.jpg', category: 'Historic Photographs' },
+        // Valid story-only corridor photo (unpinned, linked in stories)
+        {
+          file: 'story_only_ok.jpg',
+          category: 'Historic Photographs',
+          linkageScope: 'story_only_corridor',
+        },
+        // Valid wider Potteries unpinned aerial (unpinned, unlinked)
+        {
+          file: 'bfa_epw999999.jpg',
+          category: 'Maps & Aerials',
+          linkageScope: 'wider_potteries_unpinned',
+        },
+        // Contradiction 1: story_only_corridor plate that IS pinned in landmarkIndex.ts
+        {
+          file: 'contradiction_pinned.jpg',
+          category: 'Historic Photographs',
+          linkageScope: 'story_only_corridor',
+        },
+        // Contradiction 2: story_only_corridor plate that is NOT linked in stories/mapData
+        {
+          file: 'contradiction_unlinked.jpg',
+          category: 'Historic Photographs',
+          linkageScope: 'story_only_corridor',
+        },
+        // Contradiction 3: unlinked Historic Photograph without wider_potteries_unpinned
+        {
+          file: 'unlinked_no_scope.jpg',
+          category: 'Historic Photographs',
+        },
+        // Contradiction 4: invalid linkageScope value
+        {
+          file: 'bad_scope.jpg',
+          category: 'Historic Photographs',
+          linkageScope: 'unknown_scope',
+        },
+      ],
+      mappedFiles: new Set(['pinned_ok.jpg', 'contradiction_pinned.jpg']),
+      linkedFiles: new Set([
+        'pinned_ok.jpg',
+        'story_only_ok.jpg',
+        'contradiction_pinned.jpg',
+        'bad_scope.jpg',
+      ]),
+      addError: (m) => errors.push(m),
+    });
+
+    expect(
+      errors.some((e) => e.includes('contradiction_pinned.jpg') && e.includes('contradicts'))
+    ).toBe(true);
+    expect(
+      errors.some(
+        (e) =>
+          e.includes('contradiction_unlinked.jpg') && e.includes('requires the plate to be linked')
+      )
+    ).toBe(true);
+    expect(errors.some((e) => e.includes('unlinked_no_scope.jpg') && e.includes('Unlinked'))).toBe(
+      true
+    );
+    expect(
+      errors.some((e) => e.includes('bad_scope.jpg') && e.includes('invalid linkageScope'))
+    ).toBe(true);
+    expect(errors.some((e) => e.includes('pinned_ok.jpg'))).toBe(false);
+    expect(errors.some((e) => e.includes('story_only_ok.jpg'))).toBe(false);
+    expect(errors.some((e) => e.includes('bfa_epw999999.jpg'))).toBe(false);
   });
 });

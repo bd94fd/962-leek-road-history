@@ -2460,6 +2460,7 @@ export default function App() {
                           onJumpToMapLandmark={handleJumpToMapLandmark}
                           onJumpToCompare={handleJumpToCompare}
                           onJumpToTimelineEvent={handleJumpToTimelineEvent}
+                          onOpenStory={openStoryReader}
                         />
                       </Suspense>
                     </TabErrorBoundary>

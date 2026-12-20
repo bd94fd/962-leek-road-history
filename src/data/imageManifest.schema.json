@@ -19,6 +19,10 @@
         "Geology & Mining"
       ]
     },
+    "ImageLinkageScope": {
+      "type": "string",
+      "enum": ["story_only_corridor", "wider_potteries_unpinned"]
+    },
     "OpenLicense": {
       "type": "string",
       "enum": [
@@ -129,6 +133,9 @@
         },
         "disableAutoTrim": {
           "type": "boolean"
+        },
+        "linkageScope": {
+          "$ref": "#/$defs/ImageLinkageScope"
         }
       },
       "allOf": [

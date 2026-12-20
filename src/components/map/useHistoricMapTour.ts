@@ -1,6 +1,9 @@
 import type L from 'leaflet';
 import { type MutableRefObject, useCallback, useEffect, useMemo, useRef } from 'react';
-import type { AudioTourActionsContextValue } from '../../contexts/audioTourTypes';
+import type {
+  AudioTourActionsContextValue,
+  AudioTourPlaybackContextValue,
+} from '../../contexts/audioTourTypes';
 import { getStoryForLandmark, type WalkingAdventureId } from '../../data/localStories';
 import {
   type GeologyWmsOverlay,
@@ -39,6 +42,7 @@ export interface UseHistoricMapTourParams {
   mapInstanceRef: MutableRefObject<L.Map | null>;
   tourToggleBtnRef: MutableRefObject<HTMLButtonElement | null>;
   audioTour: AudioTourActionsContextValue | null;
+  audioPlaybackRef?: MutableRefObject<AudioTourPlaybackContextValue | null>;
 }
 
 export function useHistoricMapTour({
@@ -67,6 +71,7 @@ export function useHistoricMapTour({
   mapInstanceRef,
   tourToggleBtnRef,
   audioTour,
+  audioPlaybackRef,
 }: UseHistoricMapTourParams) {
   const activeTour: GuidedTour = useMemo(
     () => GUIDED_TOURS.find((t) => t.id === activeTourId) ?? GUIDED_TOURS[0],
@@ -84,7 +89,7 @@ export function useHistoricMapTour({
   );
 
   const applyTourStop = useCallback(
-    (index: number, tourOverrideId?: string) => {
+    (index: number, tourOverrideId?: string, syncAudio = true) => {
       const tour =
         (tourOverrideId ? GUIDED_TOURS.find((t) => t.id === tourOverrideId) : activeTour) ??
         GUIDED_TOURS[0];
@@ -105,6 +110,19 @@ export function useHistoricMapTour({
       setActiveWmsIds([...stop.activeWmsIds]);
       setShowTerraceOutline(stop.showTerraceOutline);
 
+      if (syncAudio && audioTour && audioPlaybackRef?.current) {
+        const playback = audioPlaybackRef.current;
+        const activeGuided = playback.activeGuidedStop;
+        if (
+          activeGuided &&
+          playback.isPlaying &&
+          !playback.isPaused &&
+          (activeGuided.tourId !== tour.id || activeGuided.stopId !== stop.id)
+        ) {
+          audioTour.playGuidedStop(tour.id, stop.id);
+        }
+      }
+
       const map = mapInstanceRef.current;
       if (map) {
         const reducedMotion = prefersReducedMotion();
@@ -123,6 +141,8 @@ export function useHistoricMapTour({
     [
       activeTour,
       activeTourId,
+      audioPlaybackRef,
+      audioTour,
       mapInstanceRef,
       onSelectTrail,
       setActiveTourId,
@@ -151,7 +171,7 @@ export function useHistoricMapTour({
       if (stopIndex >= 0) {
         setTourActive(true);
         setRailMode('tour');
-        applyTourStopRef.current(stopIndex, tourId);
+        applyTourStopRef.current(stopIndex, tourId, false);
       }
     });
     return () => audioTour.registerGuidedStopAdvanceListener?.(null);
@@ -206,7 +226,7 @@ export function useHistoricMapTour({
       onSelectTrail?.(null);
       setTourActive(true);
       setRailMode('tour');
-      applyTourStop(0);
+      applyTourStop(0, undefined, false);
     }
   }, [
     autoStartTour,

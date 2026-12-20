@@ -123,28 +123,40 @@ export function useHistoricMapComparisonLayers({
     [historicTileRef, mapInstanceRef, comparisonModeRef, splitPercentRef, spyglassLensRef]
   );
 
-  const mountComparisonLayer = useCallback(
+  const unmountComparisonLayer = useCallback(
     (
-      slot: 'base' | 'historic',
-      layerId: MapComparisonLayerId,
-      map: L.Map,
       layerRef: { current: HistoricOverlayInstance | null },
-      visible = true
+      errorKey: string,
+      options?: { slot?: 'base' | 'historic'; map?: L.Map | null }
     ) => {
       const existingHandle = managedHandlesRef.current.get(layerRef);
       if (existingHandle) {
-        if (slot === 'historic' && layerRef.current) {
+        if (options?.slot === 'historic' && layerRef.current) {
           clearHistoricLayerClip(layerRef.current);
         }
         existingHandle.remove();
         managedHandlesRef.current.delete(layerRef);
         layerRef.current = null;
       } else if (layerRef.current) {
-        if (slot === 'historic') clearHistoricLayerClip(layerRef.current);
-        map.removeLayer(layerRef.current);
+        if (options?.slot === 'historic') clearHistoricLayerClip(layerRef.current);
+        options?.map?.removeLayer(layerRef.current);
         layerRef.current = null;
       }
-      clearTileError(slot);
+      clearTileError(errorKey);
+    },
+    [clearTileError]
+  );
+
+  const mountComparisonLayer = useCallback(
+    (
+      slot: 'base' | 'historic',
+      layerId: MapComparisonLayerId,
+      map: L.Map,
+      layerRef: { current: HistoricOverlayInstance | null },
+      visible = true,
+      errorKey: string = slot
+    ) => {
+      unmountComparisonLayer(layerRef, errorKey, { slot, map });
       if (!visible) return;
 
       const layerDef = ALL_MAP_LAYERS.find((l) => l.id === layerId) ?? ALL_MAP_LAYERS[0];
@@ -171,8 +183,8 @@ export function useHistoricMapComparisonLayers({
         sheetIndex: activePlateSheetIndex,
         tileErrorThreshold: 3,
         sendToBack: slot === 'base',
-        onTileLoad: () => clearTileError(slot),
-        onFallbackToLocal: () => recordTileError(slot, layerDef.label),
+        onTileLoad: () => clearTileError(errorKey),
+        onFallbackToLocal: () => recordTileError(errorKey, layerDef.label),
         onMounted: (mountedLayer) => {
           layerRef.current = mountedLayer as HistoricOverlayInstance;
           if (slot === 'historic') applyHistoricSplitClip();
@@ -191,6 +203,7 @@ export function useHistoricMapComparisonLayers({
       recordTileError,
       clearTileError,
       applyHistoricSplitClip,
+      unmountComparisonLayer,
     ]
   );
 
@@ -354,6 +367,7 @@ export function useHistoricMapComparisonLayers({
     offViewportPlate,
     applyHistoricSplitClip,
     mountComparisonLayer,
+    unmountComparisonLayer,
     baseAvifGate,
     activeHistoricOverlay,
     activeHistoricBadgeLabel,

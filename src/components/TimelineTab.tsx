@@ -78,6 +78,12 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'village-school-and-st-marys',
       'finney-gardens-brass-bands',
       'bucknall-hospital-and-ash-hall',
+      'milton-canal-wharves-and-station',
+      'potteries-unrest-1842-and-clean-air',
+      'hanley-park-and-joiners-square',
+      'northwood-park-schools-and-loop-line',
+      'eastwood-emma-bridgewater-pottery',
+      'botteslow-eastwood-industrial-corridor',
     ],
   },
   {
@@ -92,6 +98,8 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'canal-milemarker-winding-hole',
       'waterwheel-flint-mill',
       'turnpike-road-and-buses',
+      'corridor-inns-and-pubs',
+      'milton-canal-wharves-and-station',
     ],
   },
   {
@@ -105,6 +113,8 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'secret-wwi-gas-depot',
       'turnpike-road-and-buses',
       'glowing-steel-ivy-house-foundry',
+      'northwood-park-schools-and-loop-line',
+      'carmountside-and-bucknall-war-memorials',
     ],
   },
   {
@@ -114,7 +124,13 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'Interwar aerial photographs of Trent Terrace, the May 1942 air raid on Bucknall, and wartime life on the corridor.',
     coverFile: 'pasttrack_1942_bomb_damage_heath_house_lane.png',
     coverSource: 'Staffordshire Past Track',
-    storyIds: ['when-bombs-fell-1942', 'bucknall-hospital-and-ash-hall'],
+    storyIds: [
+      'when-bombs-fell-1942',
+      'bucknall-hospital-and-ash-hall',
+      'carmountside-and-bucknall-war-memorials',
+      'deep-pit-sneyd-and-mossfield-disasters',
+      'hanley-pottery-bucknall-new-road',
+    ],
   },
   {
     era: 'Post-War',
@@ -123,7 +139,15 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'Alderman Timmis receives the 1946 O.B.E., Trent Terrace is renumbered to 962 Leek Road in the early 1950s, and local steam closes.',
     coverFile: 'commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg',
     coverSource: 'Wikimedia Commons / Geograph',
-    storyIds: ['steam-trains-down-the-road', 'glowing-steel-ivy-house-foundry'],
+    storyIds: [
+      'steam-trains-down-the-road',
+      'glowing-steel-ivy-house-foundry',
+      'potteries-unrest-1842-and-clean-air',
+      'deep-pit-sneyd-and-mossfield-disasters',
+      'hanley-pottery-bucknall-new-road',
+      'eastwood-emma-bridgewater-pottery',
+      'botteslow-eastwood-industrial-corridor',
+    ],
   },
   {
     era: 'Modern',
@@ -132,7 +156,12 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'Statutory canal and abbey listings, modern heritage walking routes, and today’s Leek Road corridor.',
     coverFile: 'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
     coverSource: 'Wikimedia Commons / Geograph',
-    storyIds: ['statutory-heritage-caldon-and-abbey', 'young-river-trent'],
+    storyIds: [
+      'statutory-heritage-caldon-and-abbey',
+      'young-river-trent',
+      'hanley-park-and-joiners-square',
+      'eastwood-emma-bridgewater-pottery',
+    ],
   },
   {
     era: 'Medieval',
@@ -141,7 +170,11 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'Domesday Book Bucknall, Cistercian monks at Hulton Abbey, and early coal pits along the valley.',
     coverFile: 'commons_2017_hulton_abbey_5487625.jpg',
     coverSource: 'Wikimedia Commons / Geograph',
-    storyIds: ['monks-of-hulton-abbey', 'statutory-heritage-caldon-and-abbey'],
+    storyIds: [
+      'monks-of-hulton-abbey',
+      'statutory-heritage-caldon-and-abbey',
+      'medieval-buckenhale-manor-and-subsidies',
+    ],
   },
   {
     era: 'Tudor & Stuart',
@@ -150,7 +183,7 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'The Dissolution of Hulton Abbey, early Staffordshire estates, and village life before the canal age.',
     coverFile: 'commons_2020_st_mary_church_bucknall_6493201.jpg',
     coverSource: 'Wikimedia Commons / Geograph',
-    storyIds: ['monks-of-hulton-abbey', 'village-school-and-st-marys'],
+    storyIds: ['monks-of-hulton-abbey', 'village-school-and-st-marys', 'corridor-inns-and-pubs'],
   },
   {
     era: 'Deep Time & Early',
@@ -758,9 +791,19 @@ export default function TimelineTab({
     disabled: isPrinting,
   });
 
+  const hasFilters = selectedEra !== 'All' || keyword.trim().length > 0;
+  const showChapterBrowser =
+    !isPrinting &&
+    !showFullChronology &&
+    selectedEra === 'All' &&
+    !keyword.trim() &&
+    !focusedItemId;
+  const hasVisibleEvents = filteredEvents.length > 0;
+
   // Scroll-spy in All view so touch & scroll readers automatically sync the Era Map
   useEffect(() => {
-    if (selectedEra !== 'All' || isPrinting || filteredEvents.length === 0) return;
+    if (showChapterBrowser || selectedEra !== 'All' || isPrinting || filteredEvents.length === 0)
+      return;
     if (typeof IntersectionObserver === 'undefined') return;
     const container = listRef.current;
     if (!container) return;
@@ -812,7 +855,15 @@ export default function TimelineTab({
       observer.observe(card);
     }
     return () => observer.disconnect();
-  }, [selectedEra, isPrinting, filteredEvents, focusedItemId, isFocusedVisible, focusedEvent]);
+  }, [
+    showChapterBrowser,
+    selectedEra,
+    isPrinting,
+    filteredEvents.length,
+    focusedItemId,
+    isFocusedVisible,
+    focusedEvent,
+  ]);
 
   // Synchronized spatial layer derived from active hovered/selected event or selected era
   const activeEvent: TimelineEvent | null = useMemo(() => {
@@ -981,8 +1032,15 @@ export default function TimelineTab({
   }, [syncRailScrollCue]);
 
   useEffect(() => {
+    if (showChapterBrowser || isPrinting || !hasVisibleEvents) {
+      setRailHasMoreBelow(false);
+      return undefined;
+    }
     const el = eraScrollBodyRef.current;
-    if (!el) return;
+    if (!el) {
+      setRailHasMoreBelow(false);
+      return undefined;
+    }
     syncRailScrollCue();
     if (typeof ResizeObserver === 'function') {
       const observer = new ResizeObserver(syncRailScrollCue);
@@ -990,7 +1048,7 @@ export default function TimelineTab({
       return () => observer.disconnect();
     }
     return undefined;
-  }, [syncRailScrollCue]);
+  }, [showChapterBrowser, isPrinting, hasVisibleEvents, syncRailScrollCue]);
 
   useEffect(() => {
     void effectiveSpatialEra;
@@ -1000,8 +1058,16 @@ export default function TimelineTab({
   }, [effectiveSpatialEra, activeMapFile, legendExpanded, syncRailScrollCue]);
 
   useEffect(() => {
+    if (showChapterBrowser || isPrinting || !hasVisibleEvents) {
+      setInlineEraCardOutOfView(false);
+      return undefined;
+    }
     const aside = eraAsideRef.current;
-    if (!aside) return;
+    if (!aside) {
+      setInlineEraCardOutOfView(false);
+      return undefined;
+    }
+    setInlineEraCardOutOfView(true);
     if (typeof IntersectionObserver === 'function') {
       const observer = new IntersectionObserver(
         (entries) => {
@@ -1012,7 +1078,10 @@ export default function TimelineTab({
         { threshold: 0 }
       );
       observer.observe(aside);
-      return () => observer.disconnect();
+      return () => {
+        observer.disconnect();
+        setInlineEraCardOutOfView(false);
+      };
     }
     const handleScroll = () => {
       const rect = aside.getBoundingClientRect();
@@ -1024,8 +1093,11 @@ export default function TimelineTab({
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      setInlineEraCardOutOfView(false);
+    };
+  }, [showChapterBrowser, isPrinting, hasVisibleEvents]);
 
   const isMobileDrawerActive = !isPrinting && mobileDrawerOpen && Boolean(activeMapItem);
 
@@ -1048,13 +1120,6 @@ export default function TimelineTab({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isMobileDrawerActive, closeMobileDrawer]);
 
-  const hasFilters = selectedEra !== 'All' || keyword.trim().length > 0;
-  const showChapterBrowser =
-    !isPrinting &&
-    !showFullChronology &&
-    selectedEra === 'All' &&
-    !keyword.trim() &&
-    !focusedItemId;
   const activeChapterMeta =
     selectedEra !== 'All' ? (STORY_CHAPTER_BY_ERA.get(selectedEra) ?? null) : null;
   const matchingChapterStories = useMemo(() => {

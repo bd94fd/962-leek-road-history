@@ -36,6 +36,17 @@ import {
   timelineLazy,
 } from './tabLoaders';
 
+const DEFAULT_CUSTOM_BEFORE_FILE = 'epc_962_leek_road.png';
+const DEFAULT_CUSTOM_AFTER_FILE = 'pasttrack_1964_trent_terrace_front.png';
+
+function resolveDistinctCustomFallback(
+  otherFile: string,
+  preferred: string,
+  alternate: string
+): string {
+  return otherFile === preferred ? alternate : preferred;
+}
+
 interface RetryHandle {
   retry: () => void;
 }
@@ -82,6 +93,7 @@ export interface SecondaryTabPanelsProps {
   ) => void;
   onJumpToCompare: (pairId: string) => void;
   onJumpToTimelineEvent?: (eventId: string) => void;
+  onOpenStory?: (storyId: string, storyIds: readonly string[]) => void;
 }
 
 export default function SecondaryTabPanels({
@@ -111,6 +123,7 @@ export default function SecondaryTabPanels({
   onJumpToMapLandmark,
   onJumpToCompare,
   onJumpToTimelineEvent,
+  onOpenStory,
 }: SecondaryTabPanelsProps) {
   const activeTab = urlState.tab;
   const focusedItemId = urlState.item;
@@ -153,10 +166,22 @@ export default function SecondaryTabPanels({
       if (pairId === 'custom') {
         const nextBefore =
           indices?.beforeFile ??
-          (typeof urlStateRef.current.cb === 'string' ? urlStateRef.current.cb : undefined);
-        const nextAfter =
+          (typeof urlStateRef.current.cb === 'string' && urlStateRef.current.cb.length > 0
+            ? urlStateRef.current.cb
+            : DEFAULT_CUSTOM_BEFORE_FILE);
+        const rawAfter =
           indices?.afterFile ??
-          (typeof urlStateRef.current.ca === 'string' ? urlStateRef.current.ca : undefined);
+          (typeof urlStateRef.current.ca === 'string' && urlStateRef.current.ca.length > 0
+            ? urlStateRef.current.ca
+            : undefined);
+        const nextAfter =
+          rawAfter && rawAfter !== nextBefore
+            ? rawAfter
+            : resolveDistinctCustomFallback(
+                nextBefore,
+                DEFAULT_CUSTOM_AFTER_FILE,
+                DEFAULT_CUSTOM_BEFORE_FILE
+              );
         commitWithLightbox(
           {
             compare: 'custom',
@@ -206,16 +231,32 @@ export default function SecondaryTabPanels({
 
   const handleGalleryCustomCompareBeforeChange = useCallback(
     (file: string) => {
-      commitWithLightbox({ compare: 'custom', cb: file }, 'replace');
+      const existingAfter =
+        typeof urlStateRef.current.ca === 'string' && urlStateRef.current.ca.length > 0
+          ? urlStateRef.current.ca
+          : resolveDistinctCustomFallback(
+              file,
+              DEFAULT_CUSTOM_AFTER_FILE,
+              DEFAULT_CUSTOM_BEFORE_FILE
+            );
+      commitWithLightbox({ compare: 'custom', cb: file, ca: existingAfter }, 'replace');
     },
-    [commitWithLightbox]
+    [commitWithLightbox, urlStateRef]
   );
 
   const handleGalleryCustomCompareAfterChange = useCallback(
     (file: string) => {
-      commitWithLightbox({ compare: 'custom', ca: file }, 'replace');
+      const existingBefore =
+        typeof urlStateRef.current.cb === 'string' && urlStateRef.current.cb.length > 0
+          ? urlStateRef.current.cb
+          : resolveDistinctCustomFallback(
+              file,
+              DEFAULT_CUSTOM_BEFORE_FILE,
+              DEFAULT_CUSTOM_AFTER_FILE
+            );
+      commitWithLightbox({ compare: 'custom', cb: existingBefore, ca: file }, 'replace');
     },
-    [commitWithLightbox]
+    [commitWithLightbox, urlStateRef]
   );
 
   const handleGalleryComparePositionChange = useCallback(
@@ -228,8 +269,13 @@ export default function SecondaryTabPanels({
 
   const handleStartCustomCompare = useCallback(
     (beforeFile: string) => {
+      const nextAfter = resolveDistinctCustomFallback(
+        beforeFile,
+        DEFAULT_CUSTOM_AFTER_FILE,
+        DEFAULT_CUSTOM_BEFORE_FILE
+      );
       commitWithLightbox(
-        { compare: 'custom', cmode: 'wipe', cb: beforeFile, ca: undefined, cpos: undefined },
+        { compare: 'custom', cmode: 'wipe', cb: beforeFile, ca: nextAfter, cpos: undefined },
         'push'
       );
     },
@@ -515,6 +561,7 @@ export default function SecondaryTabPanels({
                       onSelectImage={openLightbox}
                       onJumpToMap={onJumpToMapLandmark}
                       onJumpToCompare={onJumpToCompare}
+                      onOpenStory={onOpenStory}
                       {...sharedTabFocusQueryProps}
                       selectedEra={timelineEra}
                       onEraChange={handleTimelineEraChange}
@@ -527,6 +574,7 @@ export default function SecondaryTabPanels({
                       onSelectImage={openLightbox}
                       onJumpToMap={onJumpToMapLandmark}
                       onJumpToTimelineEvent={onJumpToTimelineEvent}
+                      onOpenStory={onOpenStory}
                       initialQuery={sectionQuery}
                       onQueryChange={onSectionQueryChange}
                       focusRequestNonce={focusRequestNonce}

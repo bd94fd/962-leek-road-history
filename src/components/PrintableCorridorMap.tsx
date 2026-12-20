@@ -1,6 +1,9 @@
+import { useEffect, useState } from 'react';
 import { ARCHIVAL_PALETTE, MAP_DOMAIN_ACCENTS } from '../constants/archivalPalette';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import { LOCAL_MAP_PLATES, type LocalMapPlate } from '../data/mapData';
+import { detectAvifSupport, getCachedAvifSupport } from '../utils/avifSupport';
+import { resolveLocalPlateVariantUrl } from '../utils/localPlateUrl';
 
 export interface PrintableMapPin {
   id: string;
@@ -62,9 +65,9 @@ function projectLatLonToSvg(
   return { x, y, clamped };
 }
 
-function resolveOfflinePlateUrl(imageFile: string): string {
+function resolveOfflinePlateUrl(imageFile: string, preferAvif: boolean): string {
   const item = GALLERY_BY_FILE.get(imageFile);
-  return item?.variant?.full ?? `/images/${imageFile}`;
+  return resolveLocalPlateVariantUrl(item?.variant, imageFile, preferAvif);
 }
 
 function computeScaleBar(bounds: readonly [readonly [number, number], readonly [number, number]]): {
@@ -235,6 +238,23 @@ export function PrintableCorridorMap({
   );
   const plateRect = projectBoundsRect(effectiveBounds, frameBounds);
 
+  const [avifSupport, setAvifSupport] = useState<boolean | null>(() => getCachedAvifSupport());
+
+  useEffect(() => {
+    if (avifSupport !== null) return undefined;
+    let cancelled = false;
+    void detectAvifSupport().then((supported) => {
+      if (!cancelled) {
+        setAvifSupport(supported);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [avifSupport]);
+
+  const preferAvif = avifSupport === true;
+
   const sheetImages: {
     key: string;
     href: string;
@@ -247,7 +267,7 @@ export function PrintableCorridorMap({
       return [
         {
           key: activeExclusiveSheet.imageFile,
-          href: resolveOfflinePlateUrl(activeExclusiveSheet.imageFile),
+          href: resolveOfflinePlateUrl(activeExclusiveSheet.imageFile, preferAvif),
           ...plateRect,
         },
       ];
@@ -255,14 +275,14 @@ export function PrintableCorridorMap({
     if (hasSheets && plate.sheets) {
       return plate.sheets.map((sheet, idx) => ({
         key: `${sheet.imageFile}-${idx}`,
-        href: resolveOfflinePlateUrl(sheet.imageFile),
+        href: resolveOfflinePlateUrl(sheet.imageFile, preferAvif),
         ...projectBoundsRect(sheet.bounds, frameBounds),
       }));
     }
     return [
       {
         key: plate.imageFile,
-        href: resolveOfflinePlateUrl(plate.imageFile),
+        href: resolveOfflinePlateUrl(plate.imageFile, preferAvif),
         ...plateRect,
       },
     ];

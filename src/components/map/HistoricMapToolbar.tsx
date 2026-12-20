@@ -154,10 +154,11 @@ const SIMPLE_MAP_THEMES: readonly {
   dotColor: string;
 }[] = [
   { id: 'All', label: 'All places', dotColor: '#141210' },
-  { id: 'Terrace & Architecture', label: '962 & Terrace', dotColor: '#9B3D26' },
+  { id: '962 & Terrace', label: '962 & Terrace', dotColor: '#9B3D26' },
   { id: 'Waterway & Canal', label: 'Caldon Canal', dotColor: '#1F5E5B' },
   { id: 'Railway & Transport', label: 'Rail & Roads', dotColor: '#1F4E5F' },
   { id: 'Civic & Heritage', label: 'Bucknall Village', dotColor: '#3E5C45' },
+  { id: 'Historic Photo', label: 'Historic Photos', dotColor: '#4A6378' },
   { id: 'Geology & Mining', label: 'Coal & Geology', dotColor: '#7A5714' },
 ];
 
@@ -410,6 +411,9 @@ export function HistoricMapToolbar({
                 type="button"
                 aria-pressed={active}
                 onClick={() => {
+                  if (selectedTrailId) {
+                    onSelectTrail?.(null);
+                  }
                   setPinFilter(theme.id);
                   setLiveStatus(`Map filter: ${theme.label}.`);
                 }}

@@ -88,6 +88,7 @@ export interface ComparisonPair {
   afterLabel: string;
   notes: string;
   landmarkId?: string;
+  timelineEventId?: string;
   sourceIds: SourceId[];
   alternates?: {
     before?: readonly string[];
@@ -221,6 +222,8 @@ export type ImageLicense =
   | 'Private archive copy (property-listing plan, attributed)'
   | 'Private research extract (attributed)';
 
+export type ImageLinkageScope = 'story_only_corridor' | 'wider_potteries_unpinned';
+
 export interface GalleryItem {
   file: string;
   caption: string;
@@ -236,5 +239,6 @@ export interface GalleryItem {
   sourceUrl?: string;
   focalPosition?: string;
   disableAutoTrim?: boolean;
+  linkageScope?: ImageLinkageScope;
   variant?: ImageVariant;
 }

@@ -56,6 +56,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_1900_1910_hardmans_locomotive_leek_line_milton_31632.jpg',
       'potteries_1953_birches_head_railway_crossing.jpg',
       'pasttrack_1950_1959_millfield_junction_adderley_green_21968.jpg',
+      'pasttrack_1950_millfield_junction_longton_21969.jpg',
+      'pasttrack_1950_millfield_junction_longton_21970.jpg',
       'pasttrack_1964_milton_station_entrance_33178.jpg',
       'pasttrack_1965_abbey_crossing_31637.jpg',
       'commons_2020_bucknall_northwood_station_6486867.jpg',
@@ -523,6 +525,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
   'monks-of-hulton-abbey': {
     galleryImageFiles: [
       'pasttrack_1964_hulton_abbey_33113.jpg',
+      'pasttrack_1910_charles_lynam_10809.jpg',
       'commons_2015_hulton_abbey_ruins_4393300.jpg',
       'commons_2015_hulton_abbey_foundations_4393311.jpg',
       'commons_2015_hulton_abbey_stone_blocks_4393327.jpg',
@@ -905,6 +908,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2017_st_philip_and_st_james_church_at_milton_cr.jpg',
       'commons_2017_st_philip_and_st_james_milton.jpg',
       'pasttrack_1964_hamilton_infants_school_33014.jpg',
+      'pasttrack_1929_george_barber_mayor_of_stoke_on_tr_6632.jpg',
       'pasttrack_1900_1910_hardmans_railway_bridge_milton_30530.jpg',
       'pasttrack_1915_1920_military_funeral_milton_crossroads_48513.jpg',
       'pasttrack_1960_cruck_house_easters_road_milton_10682.jpg',
@@ -1666,6 +1670,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'potteries_photo_wk_2010_sids_oct_2009.jpg',
       'commons_2024_aerial_view_of_hanley_bus_station.jpg',
       'commons_2024_aerial_view_of_potteries_museum.jpg',
+      'pasttrack_1963_old_fire_station_hanley_38507.jpg',
+      'bfi_1901_congregation_at_hanley_old_church.jpg',
     ],
     paragraphs: [
       'Just west of Trent Terrace and Bucknall, Bucknall New Road climbs into the wider Hanley potbank district (OS grid SJ 888 471)—context outside Bucknall parish itself, yet the main westward artery linking Trent Terrace residents to Hanley’s factories, markets, and civic centre. Interwar and post-war Britain from Above Aerofilms obliques (EPW053357 and 18 May 1951 flights EAW036103–EAW036104) capture rows of brick bottle ovens rising directly behind terraced streets flanking Bucknall New Road.',

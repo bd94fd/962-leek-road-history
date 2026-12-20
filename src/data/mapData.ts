@@ -1104,6 +1104,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'ia_hunt_mineral_statistics_1874',
       'london_gazette_24175_hanley_bucknall_coal_1875',
       'london_gazette_25092_hanley_bucknall_lancaster_1882',
+      'hansard_1842_07_21_vol65_c433_hanley_collieries',
     ],
   },
   {
@@ -1666,8 +1667,13 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'commons_geograph_5618065',
       'commons_geograph_5705042',
       'tna_e179_177_2_lay_subsidy_1332',
+      'wsas_1911_p48_final_concord_1293_buckenhale',
+      'tna_c134_56_1_verdon_ipm_1316',
       'wsas_vol7_p198_lay_subsidy_1327',
+      'wsas_vol11_p26_de_banco_1330_bokenhale',
+      'wsas_vol11_p133_verdun_concord_1331',
       'wsas_vol10_p94_lay_subsidy_1332',
+      'ia_wsas_1913_p367_bucknall_ipm_1355',
       'wsas_1921_hearth_tax_1666_bucknall_hulton_botteslow',
       'tna_ed103_105_44_bucknall_national_school',
       'tna_ed21_39685_bucknall_cofe_school_1922_34',
@@ -2085,6 +2091,8 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'Grade II listed historic farmhouse on Eaves Lane, Bucknall (NHLE 1281183, listed 8 August 1986), anchored in the historic Bucknall and Eaves townships recorded in the 1670 Hearth Tax exemption (TNA E 179/344/556) and 1841/1851 censuses (TNA HO 107/987, HO 107/2004). Nearby St Mary the Virgin parish church (Bucknall) is unlisted on the NHLE.',
     sourceIds: [
+      'wsas_1911_p48_final_concord_1293_buckenhale',
+      'ia_wsas_1913_p367_bucknall_ipm_1355',
       'tna_c1_1159_60_62_eaves_1544',
       'sro_dmw_6_46_eaves_farm',
       'sro_dmw_6_91_eaves_farm',

@@ -2,8 +2,10 @@ import L from 'leaflet';
 import { type RefObject, useEffect, useRef } from 'react';
 import { ARCHIVAL_PALETTE } from '../../constants/archivalPalette';
 import {
+  type EnrichedLocalStory,
   getAdventureById,
   getStoriesForAdventure,
+  type WalkingAdventure,
   type WalkingAdventureId,
 } from '../../data/localStories';
 import {
@@ -27,14 +29,17 @@ import {
   createAerialCameraIcon,
   createBoreholeIcon,
   createClusterIcon,
+  createNumberedStopIcon,
   createPinIcon,
   createStatutoryHeritageIcon,
+  createUserLocationIcon,
   LANDMARK_BY_ID,
   type MeasureMode,
   setMapView,
 } from './mapLeafletIcons';
 
 export interface UseSideBySideRightMapOptions {
+  isActive: boolean;
   isSideBySide: boolean;
   isPrinting: boolean;
   rightMapReady: boolean;
@@ -56,7 +61,13 @@ export interface UseSideBySideRightMapOptions {
     layerId: MapComparisonLayerId,
     map: L.Map,
     layerRef: { current: HistoricOverlayInstance | null },
-    visible?: boolean
+    visible?: boolean,
+    errorKey?: string
+  ) => void;
+  unmountComparisonLayer: (
+    layerRef: { current: HistoricOverlayInstance | null },
+    errorKey: string,
+    options?: { slot?: 'base' | 'historic'; map?: L.Map | null }
   ) => void;
   filteredLandmarks: readonly MapLandmark[];
   selectedLandmarkId: string;
@@ -79,12 +90,17 @@ export interface UseSideBySideRightMapOptions {
   activeTour: GuidedTour;
   activeTourStops: readonly GuidedTourStop[];
   selectedTrailId: WalkingAdventureId | null;
+  activeAdventure?: WalkingAdventure;
+  trailStoryByLandmarkId?: ReadonlyMap<string, { story: EnrichedLocalStory; stopNumber: number }>;
+  spottedIds?: ReadonlySet<string>;
+  userLocation?: { lat: number; lon: number; accuracy?: number; heading?: number | null } | null;
   isOnline: boolean;
   tileMode: 'live' | 'local';
   activeWmsIds: readonly GeologyWmsOverlay['id'][];
 }
 
 export function useSideBySideRightMap({
+  isActive,
   isSideBySide,
   isPrinting,
   rightMapReady,
@@ -102,6 +118,7 @@ export function useSideBySideRightMap({
   baseAvifGate,
   activePlateSheetIndex,
   mountComparisonLayer,
+  unmountComparisonLayer,
   filteredLandmarks,
   selectedLandmarkId,
   onSelectLandmark,
@@ -123,6 +140,10 @@ export function useSideBySideRightMap({
   activeTour,
   activeTourStops,
   selectedTrailId,
+  activeAdventure,
+  trailStoryByLandmarkId,
+  spottedIds,
+  userLocation,
   isOnline,
   tileMode,
   activeWmsIds,
@@ -276,7 +297,7 @@ export function useSideBySideRightMap({
       rightMap.off?.('click', onMapClick);
       leftCrosshair.hide();
       rightCrosshair.hide();
-      rightBaseTileRef.current = null;
+      unmountComparisonLayer(rightBaseTileRef, 'right-base', { slot: 'base', map: rightMap });
       for (const wms of rightWmsLayersRef.current.values()) {
         rightMap.removeLayer(wms);
       }
@@ -301,14 +322,30 @@ export function useSideBySideRightMap({
     osgbReadoutRef,
     onMapClick,
     setRightMapReady,
+    unmountComparisonLayer,
   ]);
+
+  // Re-invalidate right pane dimensions when returning to an active side-by-side Historic Map tab
+  useEffect(() => {
+    if (!isActive || !isSideBySide || isPrinting || !rightMapReady) return undefined;
+    const rightMap = rightMapInstanceRef.current;
+    if (!rightMap) return undefined;
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      const rafId = window.requestAnimationFrame(() => {
+        rightMap.invalidateSize?.();
+      });
+      return () => window.cancelAnimationFrame?.(rafId);
+    }
+    rightMap.invalidateSize?.();
+    return undefined;
+  }, [isActive, isSideBySide, isPrinting, rightMapReady, rightMapInstanceRef]);
 
   // Mount baseLayerId into the secondary (right) pane when Side-by-Side mode is active
   useEffect(() => {
     void activePlateSheetIndex;
     const rightMap = rightMapInstanceRef.current;
     if (!isSideBySide || !rightMapReady || !rightMap || baseAvifGate === 'pending') return;
-    mountComparisonLayer('base', baseLayerId, rightMap, rightBaseTileRef, true);
+    mountComparisonLayer('base', baseLayerId, rightMap, rightBaseTileRef, true, 'right-base');
   }, [
     isSideBySide,
     rightMapReady,
@@ -334,10 +371,18 @@ export function useSideBySideRightMap({
     if (selectedTrailId) {
       markersGroup.clearLayers();
       spiderfyGroup.clearLayers();
+      const trailAccentColor =
+        activeAdventure?.accentColor ?? getAdventureById(selectedTrailId)?.accentColor;
       for (const lm of filteredLandmarks) {
         const isSelected = selectedLandmarkId === lm.id;
+        const trailInfo = trailStoryByLandmarkId?.get(lm.id);
+        const spotted = trailInfo ? Boolean(spottedIds?.has(trailInfo.story.id)) : false;
+        const icon =
+          trailInfo && trailAccentColor
+            ? createNumberedStopIcon(trailInfo.stopNumber, trailAccentColor, isSelected, spotted)
+            : createPinIcon(lm, isSelected);
         const marker = L.marker([lm.lat, lm.lon], {
-          icon: createPinIcon(lm, isSelected),
+          icon,
           title: lm.shortTitle,
           alt: lm.shortTitle,
           zIndexOffset: isSelected ? 500 : lm.isTarget ? 450 : 200,
@@ -497,16 +542,41 @@ export function useSideBySideRightMap({
       }).addTo(group);
     }
 
+    if (userLocation) {
+      if (
+        typeof userLocation.accuracy === 'number' &&
+        Number.isFinite(userLocation.accuracy) &&
+        userLocation.accuracy > 0 &&
+        typeof L.circle === 'function'
+      ) {
+        L.circle([userLocation.lat, userLocation.lon], {
+          radius: Math.min(userLocation.accuracy, 1500),
+          color: '#1F5E5B',
+          weight: 1.5,
+          fillColor: '#1F5E5B',
+          fillOpacity: 0.14,
+        }).addTo(group);
+      }
+      L.marker([userLocation.lat, userLocation.lon], {
+        icon: createUserLocationIcon(userLocation.heading),
+        title: 'You are here',
+        alt: 'You are here',
+        zIndexOffset: 700,
+      }).addTo(group);
+    }
+
     const activeRoutePoints: [number, number][] = [];
     let routeColor: string = ARCHIVAL_PALETTE.potteriesBrick;
+    let routeDashed = true;
     if (tourActive) {
       routeColor = activeTour.routeColor;
+      routeDashed = Boolean(activeTour.routeDashed);
       for (const stop of activeTourStops) {
         const lm = LANDMARK_BY_ID.get(stop.landmarkId);
         if (lm) activeRoutePoints.push([lm.lat, lm.lon]);
       }
     } else if (selectedTrailId) {
-      const adv = getAdventureById(selectedTrailId);
+      const adv = activeAdventure ?? getAdventureById(selectedTrailId);
       if (adv) routeColor = adv.accentColor;
       for (const story of getStoriesForAdventure(selectedTrailId)) {
         const lm = LANDMARK_BY_ID.get(story.landmarkId);
@@ -517,7 +587,7 @@ export function useSideBySideRightMap({
       L.polyline(activeRoutePoints, {
         color: routeColor,
         weight: 3.5,
-        dashArray: '8 5',
+        dashArray: routeDashed ? '8 5' : undefined,
         opacity: 0.85,
       }).addTo(group);
     }
@@ -548,6 +618,10 @@ export function useSideBySideRightMap({
     activeTour,
     activeTourStops,
     selectedTrailId,
+    activeAdventure,
+    trailStoryByLandmarkId,
+    spottedIds,
+    userLocation,
     isOnline,
     tileMode,
     activeWmsIds,

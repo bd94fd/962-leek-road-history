@@ -35,7 +35,7 @@ import {
   matchesStatutoryHeritageQuery,
   normalizeQuery,
 } from '../../utils/searchPredicates';
-import { LANDMARK_BY_ID, type PinFilter } from './mapLeafletIcons';
+import { LANDMARK_BY_ID, matchesPinFilter, type PinFilter } from './mapLeafletIcons';
 
 export type GalleryDataModule = typeof import('../../data/galleryData');
 let cachedGalleryDataModule: GalleryDataModule | null = null;
@@ -104,7 +104,7 @@ export function useHistoricMapFilters({
         ? activeTrailStories.map((story) => story.landmark)
         : pinFilter === 'All'
           ? MAP_LANDMARKS
-          : MAP_LANDMARKS.filter((l) => l.category === pinFilter);
+          : MAP_LANDMARKS.filter((l) => matchesPinFilter(l, pinFilter));
     return q ? base.filter((l) => matchesLandmarkQuery(l, q)) : base;
   }, [plottedPackLandmarkSet, selectedTrailId, activeTrailStories, pinFilter, q]);
 

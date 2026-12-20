@@ -9,8 +9,8 @@ export interface LocalPlateVariantLike {
 /**
  * Shared local OS archival map plate URL resolver used by
  * `collectTieredTrailOfflineAssetUrls` (offlineTrails.ts), `resolveLocalPlateFileUrl`
- * (HistoricMapTab.tsx), and `leafletLayerHelper.ts` so precached offline URLs match
- * live overlay requests 1:1.
+ * (HistoricMapTab.tsx), `leafletLayerHelper.ts`, and `PrintableCorridorMap.tsx`
+ * so precached offline URLs match live overlay and print requests 1:1.
  */
 export function resolveLocalPlateVariantUrl(
   variant: LocalPlateVariantLike | undefined,
