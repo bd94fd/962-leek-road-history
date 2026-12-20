@@ -3,11 +3,8 @@ import { memo, type KeyboardEvent as ReactKeyboardEvent, useContext, useId, useS
 import { OVERVIEW_SOURCES } from '../data/overviewSources';
 import type { SourceId, SourceRecord, SourceTier } from '../data/sources';
 import { getSourceTierById } from '../data/sourceTierIndex';
-import {
-  copyTextToClipboard,
-  formatSourceCitation,
-  useCitationStyle,
-} from '../utils/citationFormat';
+import { useKeyedCopyFeedback } from '../hooks/useCopyFeedback';
+import { formatSourceCitation, useCitationStyle } from '../utils/citationFormat';
 import { useResolvedSources } from '../utils/lazySources';
 import { DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
 import { PrintModeContext } from './PrintModeContext';
@@ -75,7 +72,11 @@ export const CitationList = memo(function CitationList({
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [showAllSources, setShowAllSources] = useState(false);
   const [isListExpanded, setIsListExpanded] = useState(!collapsible);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const {
+    isCopied: isCitationCopied,
+    hasCopied: hasCopiedCitation,
+    copy: copyCitation,
+  } = useKeyedCopyFeedback({ successDurationMs: 1800 });
   const [citationStyle] = useCitationStyle();
 
   const toggleNote = (id: string) => {
@@ -84,13 +85,7 @@ export const CitationList = memo(function CitationList({
 
   const handleCopyCitation = async (src: SourceRecord) => {
     const text = formatSourceCitation(src, citationStyle);
-    const ok = await copyTextToClipboard(text);
-    if (ok) {
-      setCopiedId(src.id);
-      window.setTimeout(() => {
-        setCopiedId((current) => (current === src.id ? null : current));
-      }, 1800);
-    }
+    await copyCitation(src.id, text);
   };
 
   const handleKeyDown = (event: ReactKeyboardEvent<HTMLSpanElement>) => {
@@ -179,7 +174,7 @@ export const CitationList = memo(function CitationList({
             const id = src.id;
             const tier = TIER_META[src.sourceTier];
             const isExpanded = Boolean(expandedIds[id]);
-            const isCopied = copiedId === id;
+            const isCopied = isCitationCopied(id);
             const notePanelId = `${instanceId}-note-${id}`;
             const nonLinkLabel = src.archiveRef ? `${src.label} [${src.archiveRef}]` : src.label;
             const { prefix: labelPrefix, trailing: labelTrailing } = splitTrailingWord(src.label);
@@ -327,7 +322,7 @@ export const CitationList = memo(function CitationList({
       )}
 
       <span className="sr-only" aria-live="polite" role="status">
-        {copiedId ? 'Citation copied to clipboard' : ''}
+        {hasCopiedCitation ? 'Citation copied to clipboard' : ''}
       </span>
 
       {visibleNotes.length > 0 && (

@@ -1656,7 +1656,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   },
 ];
 
-export interface ComparisonFileMatch {
+interface ComparisonFileMatch {
   pair: ComparisonPair;
   beforeIndex: number;
   afterIndex: number;

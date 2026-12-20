@@ -137,9 +137,9 @@ describe('Wave 72 — Visual Presentation & Craftsmanship Polish', () => {
     };
 
     render(
-      <AudioTourContext.Provider value={mockContext}>
+      <AudioTourContext value={mockContext}>
         <AudioTourMiniPlayer onOpenStory={vi.fn()} />
-      </AudioTourContext.Provider>
+      </AudioTourContext>
     );
 
     const transcriptBtn = screen.getByRole('button', { name: /Transcript/i });

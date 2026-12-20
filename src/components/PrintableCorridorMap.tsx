@@ -20,7 +20,7 @@ export interface PrintableMapCoord {
   lon: number;
 }
 
-export interface PrintableCorridorMapProps {
+interface PrintableCorridorMapProps {
   plateKey?: LocalMapPlate['layerId'];
   sheetIndex?: number;
   pins: readonly PrintableMapPin[];
@@ -39,7 +39,7 @@ const SVG_WIDTH = 800;
 const SVG_HEIGHT = 500;
 const CLAMP_MARGIN = 18;
 
-export interface ProjectedPinPoint {
+interface ProjectedPinPoint {
   x: number;
   y: number;
   clamped: boolean;

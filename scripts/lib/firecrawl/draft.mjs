@@ -157,6 +157,27 @@ export function buildFirecrawlDraft(result, options = {}) {
   };
 
   const gateReasons = [];
+  const meta =
+    result && typeof result.metadata === 'object' && result.metadata !== null
+      ? result.metadata
+      : null;
+  if (meta) {
+    if (meta.error !== undefined && meta.error !== null) {
+      const errorText = typeof meta.error === 'string' ? meta.error.trim() : String(meta.error);
+      if (errorText) {
+        gateReasons.push(`upstream_error (metadata.error): ${errorText}`);
+      }
+    }
+    if (meta.statusCode !== undefined && meta.statusCode !== null && meta.statusCode !== '') {
+      const statusCode =
+        typeof meta.statusCode === 'number'
+          ? meta.statusCode
+          : Number(String(meta.statusCode).trim());
+      if (!Number.isFinite(statusCode) || statusCode < 200 || statusCode >= 300) {
+        gateReasons.push(`upstream_error (metadata.statusCode): HTTP ${meta.statusCode}`);
+      }
+    }
+  }
   if (isDisallowedUrl(canonicalUrl)) {
     gateReasons.push(`disallowed_domain: ${canonicalUrl}`);
   }

@@ -86,7 +86,7 @@ export interface PrimaryInteractiveNode {
   marker: L.Marker;
 }
 
-export interface UsePrimaryMapOverlaysOptions {
+interface UsePrimaryMapOverlaysOptions {
   isPrinting: boolean;
   mapInstanceRef: RefObject<L.Map | null>;
   walkthroughRouteLayerRef: RefObject<L.LayerGroup | null>;

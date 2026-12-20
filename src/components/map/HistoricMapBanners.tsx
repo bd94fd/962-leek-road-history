@@ -1,5 +1,4 @@
 import {
-  AlertTriangle,
   Check,
   Copy,
   Footprints,
@@ -59,7 +58,7 @@ import {
   saveHandsFreeAudioPrefs,
 } from './mapLeafletIcons';
 
-export interface HistoricMapBannersProps {
+interface HistoricMapBannersProps {
   measureMode: MeasureMode;
   measurePoints: readonly [number, number][];
   setMeasurePoints: (
@@ -222,7 +221,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                   {copiedMeasure ? (
                     <Check className="w-3 h-3" aria-hidden="true" />
                   ) : copyMeasureFailed ? (
-                    <AlertTriangle className="w-3 h-3" aria-hidden="true" />
+                    <TriangleExclamationPoint className="w-3 h-3" aria-hidden="true" />
                   ) : (
                     <Copy className="w-3 h-3" aria-hidden="true" />
                   )}
@@ -406,7 +405,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                       </>
                     ) : copyPinLinkFailed ? (
                       <>
-                        <AlertTriangle
+                        <TriangleExclamationPoint
                           className="w-3.5 h-3.5 text-potteries-brick"
                           aria-hidden="true"
                         />

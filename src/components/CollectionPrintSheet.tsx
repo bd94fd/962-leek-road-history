@@ -18,7 +18,7 @@ import { getSavedItemKey, type SavedCollectionState } from '../utils/savedCollec
 import ArchivalThumbnail from './ArchivalThumbnail';
 import { PrintableCorridorMap } from './PrintableCorridorMap';
 
-export interface CollectionPrintSheetProps {
+interface CollectionPrintSheetProps {
   collection: SavedCollectionState;
   citationStyle?: CitationStyle;
 }

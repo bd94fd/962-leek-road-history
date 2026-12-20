@@ -34,9 +34,9 @@ export const DEFAULT_PER_RUN_EXTRACT_TOKENS = 1000;
 export const MAX_CRAWL_PAGES = 5;
 export const MAX_CRAWL_DEPTH = 1;
 const DEFAULT_LEDGER_PATH = path.join(REPO_ROOT, '.cache', 'firecrawl', 'quota-ledger.json');
-export const DEFAULT_LEDGER_LOCK_TIMEOUT_MS = 5_000;
-export const DEFAULT_LEDGER_LOCK_STALE_MS = 30_000;
-export const DEFAULT_RESERVATION_LEASE_MS = 5 * 60 * 1000;
+const DEFAULT_LEDGER_LOCK_TIMEOUT_MS = 5_000;
+const DEFAULT_LEDGER_LOCK_STALE_MS = 30_000;
+const DEFAULT_RESERVATION_LEASE_MS = 5 * 60 * 1000;
 const LOCK_SLEEP_ARRAY = new Int32Array(new SharedArrayBuffer(4));
 
 function sleepSyncMs(ms) {

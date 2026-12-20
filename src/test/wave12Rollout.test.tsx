@@ -397,10 +397,14 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
         onJumpToMapLandmark={vi.fn()}
         onJumpToCompare={vi.fn()}
         onOpenStory={vi.fn()}
+        focusedItemId="family-stamp-book-heading"
       />
     );
     const mapHeroBtn = screen.getByRole('button', { name: /Open Time Travel Map/i });
     expect(mapHeroBtn.getAttribute('class')).toContain('border-white/60');
+    const stampBookHeading = document.getElementById('family-stamp-book-heading');
+    expect(stampBookHeading?.getAttribute('class') ?? '').not.toContain('focus:outline-none');
+    expect(stampBookHeading?.getAttribute('class') ?? '').toContain('focus:outline-hidden');
     unmountExplore();
 
     // LightboxModal Prev/Next buttons use border-white/60 on dark backdrop

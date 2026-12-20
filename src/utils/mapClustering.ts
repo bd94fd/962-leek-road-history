@@ -9,13 +9,13 @@ export interface ProjectedPin<T = unknown> {
   item: T;
 }
 
-export interface SinglePinNode<T> {
+interface SinglePinNode<T> {
   kind: 'single';
   id: string;
   pin: ProjectedPin<T>;
 }
 
-export interface ClusterPinNode<T> {
+interface ClusterPinNode<T> {
   kind: 'cluster';
   id: string;
   pins: ProjectedPin<T>[];
@@ -27,7 +27,7 @@ export interface ClusterPinNode<T> {
 
 export type ClusterNode<T> = SinglePinNode<T> | ClusterPinNode<T>;
 
-export interface SpiderfyOffset {
+interface SpiderfyOffset {
   x: number;
   y: number;
   dx: number;

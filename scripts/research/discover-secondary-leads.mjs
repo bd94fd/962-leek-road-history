@@ -28,9 +28,16 @@ import {
   isExcludedTnaId,
   validateCandidateSecondaryLead,
 } from '../lib/ingestion-gate.mjs';
+import {
+  parseBoundedIntFlag,
+  parseCommonResearchArgs,
+  runIfDirectExecution,
+  writeJsonFile,
+} from './lib.mjs';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 export const DEFAULT_SEEDS_PATH = path.join(import.meta.dirname, 'secondary-seeds.json');
+const DEFAULT_EXISTING_LEADS_PATH = path.join(REPO_ROOT, 'src', 'data', 'secondaryLeads.json');
 export const DEFAULT_CACHE_DIR = path.join(REPO_ROOT, '.cache', 'secondary-leads');
 export const DEFAULT_CACHE_TTL_SECONDS = 7 * 24 * 3600;
 export const MAX_SECONDARY_CONCURRENCY = 2;
@@ -58,6 +65,20 @@ const CORRIDOR_LOCALITY_ALIASES = [
   { alias: 'hulton abbey', canonical: 'Abbey Hulton' },
   { alias: 'cauldon canal', canonical: 'Caldon Canal' },
 ];
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+const CORRIDOR_LOCALITY_REGEXES = CORRIDOR_LOCALITIES.map((locality) => ({
+  locality,
+  regex: new RegExp(`\\b${escapeRegExp(locality)}\\b`, 'i'),
+}));
+
+const CORRIDOR_ALIAS_REGEXES = CORRIDOR_LOCALITY_ALIASES.map(({ alias, canonical }) => ({
+  canonical,
+  regex: new RegExp(`\\b${escapeRegExp(alias)}\\b`, 'i'),
+}));
 
 const ARCHIVE_REF_PATTERNS = [
   {
@@ -190,52 +211,41 @@ Examples:
 }
 
 export function parseArgs(argv) {
-  const opts = {
-    localities: [],
-    seeds: [],
-    maxPages: null,
-    cacheTtl: DEFAULT_CACHE_TTL_SECONDS,
-    noCache: false,
-    dryRun: false,
-    json: false,
-    out: null,
-    help: false,
-  };
-
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    if (arg === '--help' || arg === '-h') {
-      opts.help = true;
-    } else if (arg === '--dry-run') {
-      opts.dryRun = true;
-    } else if (arg === '--no-cache') {
-      opts.noCache = true;
-    } else if (arg === '--json') {
-      opts.json = true;
-    } else if (arg === '--locality' && argv[i + 1]) {
-      opts.localities.push(argv[++i]);
-    } else if (arg === '--seed' && argv[i + 1]) {
-      opts.seeds.push(argv[++i]);
-    } else if (arg === '--out' && argv[i + 1]) {
-      opts.out = argv[++i];
-    } else if (arg === '--max-pages' && argv[i + 1]) {
-      const parsed = Number.parseInt(argv[++i], 10);
-      if (!Number.isInteger(parsed) || parsed < 1) {
-        throw new RangeError('Invalid --max-pages value: expected integer >= 1');
-      }
-      opts.maxPages = parsed;
-    } else if (arg === '--cache-ttl' && argv[i + 1]) {
-      const parsed = Number.parseInt(argv[++i], 10);
-      if (!Number.isInteger(parsed) || parsed < 0) {
-        throw new RangeError('Invalid --cache-ttl value: expected integer >= 0');
-      }
-      opts.cacheTtl = parsed;
-    } else {
-      throw new Error(`Unknown or incomplete argument: ${arg}`);
+  const { help, json, noCache, out, cacheTtlSeconds, values } = parseCommonResearchArgs(
+    argv,
+    {
+      locality: { type: 'string', multiple: true },
+      seed: { type: 'string', multiple: true },
+      'max-pages': { type: 'string' },
+      'dry-run': { type: 'boolean', default: false },
+      'dedupe-existing': { type: 'boolean', default: false },
+      'include-disabled': { type: 'boolean', default: false },
+    },
+    {
+      strict: true,
+      validateCacheTtl: true,
+      defaultCacheTtlSeconds: DEFAULT_CACHE_TTL_SECONDS,
     }
-  }
+  );
 
-  return opts;
+  const maxPages =
+    typeof values['max-pages'] === 'string'
+      ? parseBoundedIntFlag('--max-pages', values['max-pages'], { min: 1 })
+      : null;
+
+  return {
+    localities: Array.isArray(values.locality) ? values.locality : [],
+    seeds: Array.isArray(values.seed) ? values.seed : [],
+    maxPages,
+    cacheTtl: cacheTtlSeconds,
+    noCache,
+    dryRun: Boolean(values['dry-run']),
+    dedupeExisting: Boolean(values['dedupe-existing']),
+    includeDisabled: Boolean(values['include-disabled']),
+    json,
+    out,
+    help,
+  };
 }
 
 function safeFromCodePoint(code, fallback) {
@@ -333,10 +343,24 @@ export function extractFeedEntries(xml) {
     const title = decodeHtmlEntities(
       block.match(/<title[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i)?.[1] ?? ''
     );
-    const linkMatch =
-      block.match(/<link[^>]+href=["']([^"']+)["']/i) ??
-      block.match(/<link[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/link>/i);
-    const link = linkMatch ? decodeHtmlEntities(linkMatch[1]) : '';
+    let rawLink = '';
+    const linkTags = [...block.matchAll(/<link\b([^>]*)>/gi)];
+    for (const tag of linkTags) {
+      const attrs = tag[1];
+      const relMatch = attrs.match(/\brel=["']([^"']+)["']/i);
+      const hrefMatch = attrs.match(/\bhref=["']([^"']+)["']/i);
+      if (relMatch && relMatch[1].toLowerCase() === 'alternate' && hrefMatch) {
+        rawLink = hrefMatch[1];
+        break;
+      }
+    }
+    if (!rawLink) {
+      const fallbackMatch =
+        block.match(/<link[^>]+href=["']([^"']+)["']/i) ??
+        block.match(/<link[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/link>/i);
+      rawLink = fallbackMatch ? fallbackMatch[1] : '';
+    }
+    const link = rawLink ? decodeHtmlEntities(rawLink) : '';
     const descMatch = block.match(
       /<(description|summary|content)(?:\s[^>]*)?>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/\1>/i
     );
@@ -386,10 +410,15 @@ export function extractCitedReferences(text) {
 }
 
 export function detectLocalities(text) {
-  const lower = String(text ?? '').toLowerCase();
-  const matched = new Set(CORRIDOR_LOCALITIES.filter((loc) => lower.includes(loc.toLowerCase())));
-  for (const { alias, canonical } of CORRIDOR_LOCALITY_ALIASES) {
-    if (lower.includes(alias)) {
+  const input = String(text ?? '');
+  const matched = new Set();
+  for (const { locality, regex } of CORRIDOR_LOCALITY_REGEXES) {
+    if (regex.test(input)) {
+      matched.add(locality);
+    }
+  }
+  for (const { canonical, regex } of CORRIDOR_ALIAS_REGEXES) {
+    if (regex.test(input)) {
       matched.add(canonical);
     }
   }
@@ -509,7 +538,9 @@ export function buildQuarantinedLead({
 
   let candidateClaims = claims.map((c) => c.trim()).filter(Boolean);
   if (curatedSeed) {
-    candidateClaims = candidateClaims.filter((c) => !isExcludedHomonym(c));
+    candidateClaims = candidateClaims.filter(
+      (c) => !isExcludedHomonym(c) && !isExcludedBankruptcyReference(c)
+    );
   }
   const cleanClaims = candidateClaims.slice(0, 5);
   if (cleanClaims.length === 0) {
@@ -517,7 +548,9 @@ export function buildQuarantinedLead({
       const cleanSentences = String(bodyText)
         .split(/(?<=[.!?])\s+|\n+/)
         .map((s) => s.trim())
-        .filter((s) => s.length >= 25 && !isExcludedHomonym(s));
+        .filter(
+          (s) => s.length >= 25 && !isExcludedHomonym(s) && !isExcludedBankruptcyReference(s)
+        );
       const corridorSentence = cleanSentences.find((s) => detectLocalities(s).length > 0);
       if (corridorSentence) {
         cleanClaims.push(corridorSentence.slice(0, 320));
@@ -575,7 +608,12 @@ export function buildQuarantinedLead({
   if (hasExcludedHomonym) {
     gateReasons.push('excluded_homonym: matched excluded homonym or off-corridor locality');
   }
-  if (isExcludedBankruptcyReference(combined)) {
+  const hasExcludedBankruptcy = curatedSeed
+    ? isExcludedBankruptcyReference(title) ||
+      isExcludedBankruptcyReference(canonicalUrl) ||
+      lead.claims.some((c) => isExcludedBankruptcyReference(c))
+    : isExcludedBankruptcyReference(combined);
+  if (hasExcludedBankruptcy) {
     gateReasons.push('excluded_bankruptcy: matched blocked or modern personal bankruptcy notice');
   }
   if (isExcludedTnaId(combined) || isExcludedTnaId(canonicalUrl)) {
@@ -599,6 +637,7 @@ export async function runSecondaryHarvester(
   argv,
   {
     seedsPath = DEFAULT_SEEDS_PATH,
+    existingLeadsPath = DEFAULT_EXISTING_LEADS_PATH,
     cacheDir = DEFAULT_CACHE_DIR,
     fetchImpl = globalThis.fetch,
     lookup,
@@ -626,6 +665,8 @@ export async function runSecondaryHarvester(
   if (opts.seeds.length > 0) {
     const wantedIds = new Set(opts.seeds.map((s) => s.toLowerCase()));
     seeds = seeds.filter((s) => wantedIds.has(String(s.id ?? '').toLowerCase()));
+  } else if (!opts.includeDisabled) {
+    seeds = seeds.filter((s) => !s.disabled);
   }
   if (opts.localities.length > 0) {
     const wantedLocs = new Set(opts.localities.map((l) => l.toLowerCase()));
@@ -843,6 +884,43 @@ export async function runSecondaryHarvester(
     }
   }
 
+  const { unique: dedupedLeads, duplicates: leadDuplicates } = deduplicateByCanonicalUrl(
+    leads,
+    (lead) => lead.sourceUrl
+  );
+
+  let finalLeads = dedupedLeads;
+  let existingDuplicatesSkipped = 0;
+  if (opts.dedupeExisting && existingLeadsPath && fs.existsSync(existingLeadsPath)) {
+    const parsedExisting = JSON.parse(fs.readFileSync(existingLeadsPath, 'utf8'));
+    const existingArr = Array.isArray(parsedExisting?.leads) ? parsedExisting.leads : [];
+    const existingUrls = new Set();
+    for (const existing of existingArr) {
+      if (typeof existing?.sourceUrl === 'string' && existing.sourceUrl.trim()) {
+        try {
+          existingUrls.add(canonicalizeUrl(existing.sourceUrl));
+        } catch {
+          existingUrls.add(existing.sourceUrl.trim());
+        }
+      }
+    }
+    const filtered = [];
+    for (const lead of dedupedLeads) {
+      let key = lead.sourceUrl;
+      try {
+        key = canonicalizeUrl(lead.sourceUrl);
+      } catch {
+        // use raw URL
+      }
+      if (existingUrls.has(key)) {
+        existingDuplicatesSkipped += 1;
+      } else {
+        filtered.push(lead);
+      }
+    }
+    finalLeads = filtered;
+  }
+
   const report = {
     dryRun: false,
     generatedAt: new Date(now()).toISOString(),
@@ -851,14 +929,14 @@ export async function runSecondaryHarvester(
       'Quarantined secondary research leads harvested via direct HTTP/RSS. Requires human verification against primary or official archive records before promotion.',
     seedCount: targets.length,
     cacheHits: fetched.filter((f) => f.fromCache).length,
-    leads,
+    leadDuplicatesRemoved: leadDuplicates.length,
+    existingDuplicatesSkipped,
+    leads: finalLeads,
     rejected,
   };
 
   if (opts.out) {
-    const outPath = path.resolve(opts.out);
-    fs.mkdirSync(path.dirname(outPath), { recursive: true });
-    fs.writeFileSync(outPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+    writeJsonFile(opts.out, report);
   }
 
   if (!silent) {
@@ -878,11 +956,8 @@ export async function runSecondaryHarvester(
   return report;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  runSecondaryHarvester(process.argv.slice(2)).catch((err) => {
-    console.error(
-      `Secondary seed harvester failed: ${err instanceof Error ? err.message : String(err)}`
-    );
-    process.exit(1);
-  });
-}
+runIfDirectExecution(
+  import.meta.filename,
+  () => runSecondaryHarvester(process.argv.slice(2)),
+  'Secondary seed harvester failed'
+);

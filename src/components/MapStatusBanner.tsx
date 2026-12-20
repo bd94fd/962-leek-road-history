@@ -1,7 +1,7 @@
 import { LocateFixed } from 'lucide-react';
 import type { RefObject } from 'react';
 
-export interface MapStatusBannerProps {
+interface MapStatusBannerProps {
   message: string | null;
   onDismiss: () => void;
   returnFocusRef?: RefObject<HTMLElement | null>;

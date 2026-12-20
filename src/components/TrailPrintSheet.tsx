@@ -10,7 +10,7 @@ import { wgs84ToOsGrid } from '../utils/osgb';
 import { readSpottedStoryIds } from '../utils/walkPassport';
 import { PrintableCorridorMap } from './PrintableCorridorMap';
 
-export interface TrailPrintSheetProps {
+interface TrailPrintSheetProps {
   adventureId: WalkingAdventureId | 'all' | (string & {});
 }
 

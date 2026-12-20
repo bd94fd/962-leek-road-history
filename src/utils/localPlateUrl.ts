@@ -1,4 +1,4 @@
-export interface LocalPlateVariantLike {
+interface LocalPlateVariantLike {
   full?: string;
   avif?: {
     full?: string;

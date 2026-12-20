@@ -124,6 +124,7 @@ describe('scripts/lib/tna-discovery.mjs — hierarchy resolution, retries, circu
     const fail500Fetch = vi.fn(async () => makeJsonResponse({ error: 'Server error' }, 500));
     await expect(
       resolveTnaRecordHierarchy('C999', {
+        cacheDir: null,
         maxRetries: 0,
         fetchImpl: fail500Fetch,
         sleep: async () => {},
@@ -136,6 +137,7 @@ describe('scripts/lib/tna-discovery.mjs — hierarchy resolution, retries, circu
     const neverFetch = vi.fn();
     await expect(
       resolveTnaRecordHierarchy('C999', {
+        cacheDir: null,
         circuitBreaker: breaker,
         fetchImpl: neverFetch,
       })
@@ -242,5 +244,166 @@ describe('scripts/lib/tna-discovery.mjs — hierarchy resolution, retries, circu
     expect(with404Parent.id).toBe('C700');
     expect(with404Parent.parentChain).toEqual([]);
     expect(QuotaError).toBeDefined();
+  });
+
+  it('defaults TNA hierarchy lookups in queryTnaDiscovery to DEFAULT_HTTP_CACHE_DIR and respects cacheDir: null', async () => {
+    const { queryTnaDiscovery } = await importScript('scripts/research/query-uk-open-data.mjs');
+    const { resolveTnaRecordHierarchy } = await importScript('scripts/lib/tna-discovery.mjs');
+    const { DEFAULT_HTTP_CACHE_DIR, createHttpCache } = await importScript(
+      'scripts/lib/http-cache.mjs'
+    );
+    const defaultCache = createHttpCache({ cacheDir: DEFAULT_HTTP_CACHE_DIR });
+
+    const suffix = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const recordId = `CTEST${suffix.replace(/[^a-z0-9]/gi, '').toUpperCase()}`;
+    const parentId = `CPARENT${suffix.replace(/[^a-z0-9]/gi, '').toUpperCase()}`;
+    const searchBase = `https://discovery.nationalarchives.gov.uk/API/search/v1/records`;
+    const detailsBase = `https://discovery.nationalarchives.gov.uk/API/records/v1/details`;
+    const queryText = `"Wave89CacheTest-${suffix}"`;
+    const searchUrl = `${searchBase}?sps.searchQuery=${encodeURIComponent(queryText)}&sps.resultsPageSize=10`;
+    const recordUrl = `${detailsBase}/${encodeURIComponent(recordId)}`;
+    const parentUrl = `${detailsBase}/${encodeURIComponent(parentId)}`;
+
+    let detailFetches = 0;
+    const mockFetch = vi.fn(async (url: string) => {
+      if (url.startsWith(searchBase)) {
+        return makeJsonResponse({
+          records: [{ id: recordId, title: 'Bucknall Trent Terrace Survey', reference: 'IR 58/1' }],
+        });
+      }
+      detailFetches += 1;
+      if (url.endsWith(`/${recordId}`)) {
+        return makeJsonResponse({
+          id: recordId,
+          citableReference: 'IR 58/1',
+          title: 'Bucknall Trent Terrace Survey',
+          parentId,
+        });
+      }
+      if (url.endsWith(`/${parentId}`)) {
+        return makeJsonResponse({
+          id: parentId,
+          citableReference: 'IR 58',
+          title: 'Valuation Office Field Books, Staffordshire',
+          parentId: null,
+        });
+      }
+      return makeJsonResponse({ error: 'Not found' }, 404);
+    });
+
+    try {
+      const first = await queryTnaDiscovery({
+        queries: [queryText],
+        noCache: false,
+        cacheTtlSeconds: 3600,
+        fetchImpl: mockFetch,
+        sleep: async () => {},
+      });
+      expect(first.records).toHaveLength(1);
+      expect(detailFetches).toBe(2);
+
+      // Second run with no cacheDir reuses DEFAULT_HTTP_CACHE_DIR with zero live detail fetches
+      const second = await queryTnaDiscovery({
+        queries: [queryText],
+        noCache: false,
+        cacheTtlSeconds: 3600,
+        fetchImpl: mockFetch,
+        sleep: async () => {},
+      });
+      expect(second.records).toHaveLength(1);
+      expect(detailFetches).toBe(2);
+
+      // Explicitly passing cacheDir: null disables disk caching for details lookups
+      const uncached = await resolveTnaRecordHierarchy(recordId, {
+        cacheDir: null,
+        noCache: false,
+        cacheTtlSeconds: 3600,
+        fetchImpl: mockFetch,
+        sleep: async () => {},
+      });
+      expect(uncached.id).toBe(recordId);
+      expect(detailFetches).toBe(4);
+    } finally {
+      for (const u of [searchUrl, recordUrl, parentUrl]) {
+        const { key } = defaultCache.resolveKey(u);
+        const p = path.join(DEFAULT_HTTP_CACHE_DIR, `${key}.json`);
+        if (fs.existsSync(p)) {
+          fs.rmSync(p, { force: true });
+        }
+      }
+    }
+  });
+
+  it('fails closed in queryTnaDiscovery when hierarchy lookup hits HTTP 429 or open circuit breaker', async () => {
+    const { queryTnaDiscovery } = await importScript('scripts/research/query-uk-open-data.mjs');
+    const { createCircuitBreaker } = await importScript('scripts/lib/firecrawl-guard.mjs');
+
+    const cacheDir = makeTempDir('tna-429-fail-closed-');
+    const rateLimitedFetch = vi.fn(async (url: string) => {
+      if (url.includes('/API/search/v1/records')) {
+        return makeJsonResponse({
+          records: [
+            {
+              id: 'C88888',
+              title: 'Bucknall Parish Assessment',
+              reference: 'IR 58/88888',
+            },
+          ],
+        });
+      }
+      return new Response('Too Many Requests', { status: 429, headers: { 'retry-after': '0' } });
+    });
+
+    const result429 = await queryTnaDiscovery({
+      queries: ['"Bucknall"'],
+      cacheDir,
+      maxRetries: 0,
+      fetchImpl: rateLimitedFetch,
+      sleep: async () => {},
+    });
+    expect(result429.records).toEqual([]);
+    expect(result429.rejected).toHaveLength(1);
+    expect(
+      result429.rejected[0].reasons.some((r: string) => r.startsWith('unresolved_tna_hierarchy'))
+    ).toBe(true);
+    expect(result429.errors).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: 'C88888',
+          query: '"Bucknall"',
+          stage: 'hierarchy',
+        }),
+      ])
+    );
+
+    const trippedBreaker = createCircuitBreaker();
+    const searchOnlyFetch = vi.fn(async (url: string) => {
+      if (url.includes('/API/search/v1/records')) {
+        // Trip the breaker right after search returns so hierarchy lookup hits the open breaker
+        trippedBreaker.trip('test-breaker');
+        return makeJsonResponse({
+          records: [{ id: 'C88889', title: 'Bucknall Parish Map', reference: 'MP 1/1' }],
+        });
+      }
+      throw new Error('Details fetch should not run when circuit breaker is open');
+    });
+
+    const resultBreaker = await queryTnaDiscovery({
+      queries: ['"Bucknall"'],
+      cacheDir: makeTempDir('tna-breaker-fail-closed-'),
+      circuitBreaker: trippedBreaker,
+      fetchImpl: searchOnlyFetch,
+      sleep: async () => {},
+    });
+    expect(resultBreaker.records).toEqual([]);
+    expect(resultBreaker.rejected).toHaveLength(1);
+    expect(
+      resultBreaker.rejected[0].reasons.some((r: string) =>
+        r.startsWith('unresolved_tna_hierarchy')
+      )
+    ).toBe(true);
+    expect(resultBreaker.errors.some((e: { stage?: string }) => e.stage === 'hierarchy')).toBe(
+      true
+    );
   });
 });

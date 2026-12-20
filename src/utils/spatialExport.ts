@@ -6,7 +6,7 @@ import type {
 } from '../data/mapData';
 import type { WalkthroughSummary } from '../data/walkthroughsIndex';
 
-export interface SpatialExportLayers {
+interface SpatialExportLayers {
   boreholes?: readonly BgsBoreholeRecord[];
   statutoryHeritage?: readonly StatutoryHeritageRecord[];
   aerialViews?: readonly HistoricAerialView[];

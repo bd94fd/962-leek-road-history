@@ -36,6 +36,7 @@ import {
   MAX_CRAWL_PAGES,
   MONTHLY_PLAN_CREDITS,
 } from '../lib/firecrawl-guard.mjs';
+import { parseBoundedIntFlag, parseCommonResearchArgs, runIfDirectExecution } from './lib.mjs';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 const CANONICAL_RECORDS_PATH = path.resolve(REPO_ROOT, 'src', 'data', 'archivalRecords.json');
@@ -81,101 +82,97 @@ Examples:
 }
 
 export function parseArgs(argv) {
-  const opts = {
-    urls: [],
-    sourceIds: [],
-    allowlisted: false,
-    mode: 'scrape',
-    maxCredits: DEFAULT_FIRECRAWL_MAX_CREDITS,
-    maxPages: null,
-    maxDepth: 0,
-    ttlHours: DEFAULT_FIRECRAWL_TTL_HOURS,
-    concurrency: FIRECRAWL_MAX_CONCURRENCY,
-    safetyReserveCredits: DEFAULT_SAFETY_RESERVE_CREDITS,
-    noCache: false,
-    liveQuotaCheck: true,
-    dryRun: false,
-    json: false,
-    out: null,
-    help: false,
-  };
+  const { help, json, noCache, out, values, tokens } = parseCommonResearchArgs(
+    argv,
+    {
+      allowlisted: { type: 'boolean', default: false },
+      'dry-run': { type: 'boolean', default: false },
+      'live-quota-check': { type: 'boolean', default: false },
+      'skip-live-quota-check': { type: 'boolean', default: false },
+      'no-live-quota-check': { type: 'boolean', default: false },
+      'safety-reserve': { type: 'string' },
+      url: { type: 'string', multiple: true },
+      'source-id': { type: 'string', multiple: true },
+      mode: { type: 'string' },
+      'max-credits': { type: 'string' },
+      'max-pages': { type: 'string' },
+      'max-depth': { type: 'string' },
+      'ttl-hours': { type: 'string' },
+      concurrency: { type: 'string' },
+    },
+    { strict: true, tokens: true }
+  );
 
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    if (arg === '--help' || arg === '-h') {
-      opts.help = true;
-    } else if (arg === '--allowlisted') {
-      opts.allowlisted = true;
-    } else if (arg === '--dry-run') {
-      opts.dryRun = true;
-    } else if (arg === '--no-cache') {
-      opts.noCache = true;
-    } else if (arg === '--live-quota-check') {
-      opts.liveQuotaCheck = true;
-    } else if (arg === '--skip-live-quota-check' || arg === '--no-live-quota-check') {
-      opts.liveQuotaCheck = false;
-    } else if (arg === '--safety-reserve' && argv[i + 1]) {
-      const parsed = Number.parseInt(argv[++i], 10);
-      if (!Number.isFinite(parsed) || parsed < 0) {
-        throw new RangeError(`Invalid --safety-reserve value: expected integer >= 0`);
-      }
-      opts.safetyReserveCredits = parsed;
-    } else if (arg === '--json') {
-      opts.json = true;
-    } else if (arg === '--url' && argv[i + 1]) {
-      opts.urls.push(argv[++i]);
-    } else if (arg === '--source-id' && argv[i + 1]) {
-      opts.sourceIds.push(argv[++i]);
-    } else if (arg === '--mode' && argv[i + 1]) {
-      opts.mode = argv[++i];
-    } else if (arg === '--out' && argv[i + 1]) {
-      opts.out = argv[++i];
-    } else if (arg === '--max-credits' && argv[i + 1]) {
-      const parsed = Number.parseInt(argv[++i], 10);
-      if (!Number.isFinite(parsed) || parsed < 1) {
-        throw new RangeError(`Invalid --max-credits value: expected integer >= 1`);
-      }
-      opts.maxCredits = parsed;
-    } else if (arg === '--max-pages' && argv[i + 1]) {
-      const parsed = Number.parseInt(argv[++i], 10);
-      if (!Number.isFinite(parsed) || parsed < 1 || parsed > MAX_CRAWL_PAGES) {
-        throw new RangeError(
-          `Invalid --max-pages value "${parsed}": must be an integer between 1 and ${MAX_CRAWL_PAGES}`
-        );
-      }
-      opts.maxPages = parsed;
-    } else if (arg === '--max-depth' && argv[i + 1]) {
-      const parsed = Number.parseInt(argv[++i], 10);
-      if (!Number.isFinite(parsed) || parsed < 0 || parsed > MAX_CRAWL_DEPTH) {
-        throw new RangeError(
-          `Invalid --max-depth value "${parsed}": must be an integer between 0 and ${MAX_CRAWL_DEPTH}`
-        );
-      }
-      opts.maxDepth = parsed;
-    } else if (arg === '--ttl-hours' && argv[i + 1]) {
-      const parsed = Number(argv[++i]);
-      if (!Number.isFinite(parsed) || parsed < 0) {
-        throw new RangeError(`Invalid --ttl-hours value: expected number >= 0`);
-      }
-      opts.ttlHours = parsed;
-    } else if (arg === '--concurrency' && argv[i + 1]) {
-      const parsed = Number.parseInt(argv[++i], 10);
-      if (!Number.isFinite(parsed) || parsed < 1 || parsed > FIRECRAWL_MAX_CONCURRENCY) {
-        throw new RangeError(
-          `Invalid --concurrency value "${parsed}": must be an integer between 1 and ${FIRECRAWL_MAX_CONCURRENCY}`
-        );
-      }
-      opts.concurrency = parsed;
-    } else {
-      throw new Error(`Unknown or incomplete argument: ${arg}`);
+  let liveQuotaCheck = true;
+  for (const token of tokens ?? []) {
+    if (token.kind !== 'option') continue;
+    if (token.name === 'live-quota-check') {
+      liveQuotaCheck = true;
+    } else if (token.name === 'skip-live-quota-check' || token.name === 'no-live-quota-check') {
+      liveQuotaCheck = false;
     }
   }
 
-  if (!['scrape', 'extract'].includes(opts.mode)) {
-    throw new RangeError(`Invalid --mode "${opts.mode}": expected "scrape" or "extract"`);
+  const safetyReserveCredits =
+    typeof values['safety-reserve'] === 'string'
+      ? parseBoundedIntFlag('--safety-reserve', values['safety-reserve'], { min: 0 })
+      : DEFAULT_SAFETY_RESERVE_CREDITS;
+
+  const maxCredits =
+    typeof values['max-credits'] === 'string'
+      ? parseBoundedIntFlag('--max-credits', values['max-credits'], { min: 1 })
+      : DEFAULT_FIRECRAWL_MAX_CREDITS;
+
+  const maxPages =
+    typeof values['max-pages'] === 'string'
+      ? parseBoundedIntFlag('--max-pages', values['max-pages'], { min: 1, max: MAX_CRAWL_PAGES })
+      : null;
+
+  const maxDepth =
+    typeof values['max-depth'] === 'string'
+      ? parseBoundedIntFlag('--max-depth', values['max-depth'], { min: 0, max: MAX_CRAWL_DEPTH })
+      : 0;
+
+  let ttlHours = DEFAULT_FIRECRAWL_TTL_HOURS;
+  if (typeof values['ttl-hours'] === 'string') {
+    const parsed = Number(values['ttl-hours']);
+    if (!Number.isFinite(parsed) || parsed < 0) {
+      throw new RangeError(`Invalid --ttl-hours value: expected number >= 0`);
+    }
+    ttlHours = parsed;
   }
 
-  return opts;
+  const concurrency =
+    typeof values.concurrency === 'string'
+      ? parseBoundedIntFlag('--concurrency', values.concurrency, {
+          min: 1,
+          max: FIRECRAWL_MAX_CONCURRENCY,
+        })
+      : FIRECRAWL_MAX_CONCURRENCY;
+
+  const mode = typeof values.mode === 'string' && values.mode ? values.mode : 'scrape';
+  if (!['scrape', 'extract'].includes(mode)) {
+    throw new RangeError(`Invalid --mode "${mode}": expected "scrape" or "extract"`);
+  }
+
+  return {
+    urls: Array.isArray(values.url) ? values.url : [],
+    sourceIds: Array.isArray(values['source-id']) ? values['source-id'] : [],
+    allowlisted: Boolean(values.allowlisted),
+    mode,
+    maxCredits,
+    maxPages,
+    maxDepth,
+    ttlHours,
+    concurrency,
+    safetyReserveCredits,
+    noCache,
+    liveQuotaCheck,
+    dryRun: Boolean(values['dry-run']),
+    json,
+    out,
+    help,
+  };
 }
 
 const TEMPLATE_URL_FILTER_RE = /\$\{|\{[zxy]\}/i;
@@ -358,17 +355,13 @@ export async function runFirecrawlCli(
   return payload;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  runFirecrawlCli(process.argv.slice(2))
-    .then((payload) => {
-      if (payload?.halted || (Array.isArray(payload?.failed) && payload.failed.length > 0)) {
-        process.exitCode = 1;
-      }
-    })
-    .catch((err) => {
-      console.error(
-        `Firecrawl research CLI failed: ${err instanceof Error ? err.message : String(err)}`
-      );
-      process.exit(1);
-    });
-}
+runIfDirectExecution(
+  import.meta.filename,
+  async () => {
+    const payload = await runFirecrawlCli(process.argv.slice(2));
+    if (payload?.halted || (Array.isArray(payload?.failed) && payload.failed.length > 0)) {
+      process.exitCode = 1;
+    }
+  },
+  'Firecrawl research CLI failed'
+);

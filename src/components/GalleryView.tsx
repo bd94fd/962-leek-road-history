@@ -24,6 +24,7 @@ import { GALLERY_ITEMS } from '../data/galleryData';
 import { LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
 import type { GalleryCategory, GalleryItem } from '../data/types';
 import { useFocusTrap } from '../hooks/useFocusTrap';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import {
   buildGalleryBibtex,
@@ -366,24 +367,8 @@ const GalleryView = memo(function GalleryView({
   const filtersPopoverRef = useRef<HTMLElement | null>(null);
   const filtersBackdropRef = useRef<HTMLDivElement | null>(null);
   const filtersToggleRef = useRef<HTMLButtonElement | null>(null);
-  const [isMobileViewport, setIsMobileViewport] = useState(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
-    return window.matchMedia('(max-width: 639px)').matches;
-  });
+  const isMobileViewport = useMediaQuery('(max-width: 639px)');
   const [openMapPickerFile, setOpenMapPickerFile] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const mql = window.matchMedia('(max-width: 639px)');
-    const handleChange = (event: MediaQueryListEvent) => {
-      setIsMobileViewport(event.matches);
-    };
-    setIsMobileViewport(mql.matches);
-    mql.addEventListener?.('change', handleChange);
-    return () => {
-      mql.removeEventListener?.('change', handleChange);
-    };
-  }, []);
 
   const galleryCategory = category ?? internalCategory;
   const activeComparePairId =

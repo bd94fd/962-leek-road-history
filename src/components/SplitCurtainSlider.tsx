@@ -7,7 +7,7 @@ import {
 } from 'react';
 import { useRafPointerDrag } from '../hooks/useRafPointerDrag';
 
-export interface SplitCurtainSliderProps {
+interface SplitCurtainSliderProps {
   value: number;
   onCommit: (nextPercent: number) => void;
   onPreview?: (nextPercent: number) => void;

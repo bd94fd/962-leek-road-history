@@ -136,7 +136,7 @@
     {
       "id": "red_haired_stokie_rss",
       "title": "The Red Haired Stokie — Staffordshire Local History Blog RSS Feed",
-      "url": "https://www.theredhairedstokie.co.uk/feed/",
+      "url": "https://www.theredhairedstokie.co.uk/rss/",
       "type": "rss",
       "sourceCategory": "local_blog",
       "localities": ["Abbey Hulton", "Bucknall", "Birches Head", "Carmountside", "Caldon Canal"]
@@ -267,7 +267,9 @@
       "url": "https://nmrs.org.uk/feed/",
       "type": "rss",
       "sourceCategory": "society_page",
-      "localities": ["Bucknall", "Milton", "Abbey Hulton"]
+      "localities": ["Bucknall", "Milton", "Abbey Hulton"],
+      "disabled": true,
+      "disabledReason": "HTTP 403 WAF"
     },
     {
       "id": "bbc_stoke_staffordshire_rss",
@@ -307,7 +309,9 @@
       "url": "https://www.nsrsg.org.uk/chronology.php",
       "type": "html",
       "sourceCategory": "society_page",
-      "localities": ["Bucknall", "Milton"]
+      "localities": ["Bucknall", "Milton"],
+      "disabled": true,
+      "disabledReason": "HTTP 429 rate-limited"
     },
     {
       "id": "wishful_thinking_milton_mis",
@@ -364,6 +368,134 @@
       "type": "html",
       "sourceCategory": "heritage_site",
       "localities": ["Bucknall", "Milton", "Caldon Canal"]
+    },
+    {
+      "id": "seed_rss_iwa",
+      "title": "The Inland Waterways Association — News & Heritage RSS Feed",
+      "url": "https://www.waterways.org.uk/feed/",
+      "type": "rss",
+      "sourceCategory": "society_page",
+      "localities": ["Caldon Canal", "Milton", "Bucknall", "Foxley"]
+    },
+    {
+      "id": "seed_rss_heritage_calling",
+      "title": "Heritage Calling (The Historic England Blog) — RSS Feed",
+      "url": "https://heritagecalling.com/feed/",
+      "type": "rss",
+      "sourceCategory": "local_blog",
+      "localities": ["Caldon Canal", "Birches Head", "Bucknall", "Abbey Hulton"]
+    },
+    {
+      "id": "seed_rss_industrial_archaeology",
+      "title": "The Association for Industrial Archaeology — RSS Feed",
+      "url": "https://www.industrial-archaeology.org/feed/",
+      "type": "rss",
+      "sourceCategory": "society_page",
+      "localities": ["Caldon Canal", "Bucknall", "Milton"]
+    },
+    {
+      "id": "seed_rss_apedale_heritage",
+      "title": "The Apedale Heritage Centre — North Staffordshire Mining & Local History RSS Feed",
+      "url": "https://apedale.co.uk/feed/",
+      "type": "rss",
+      "sourceCategory": "heritage_site",
+      "localities": ["Bucknall", "Birches Head"]
+    },
+    {
+      "id": "seed_rss_etruria_industrial_museum",
+      "title": "Etruria Industrial Museum (SBFMV CIO) — Caldon Canal Junction RSS Feed",
+      "url": "https://etruriamuseum.org.uk/feed/",
+      "type": "rss",
+      "sourceCategory": "heritage_site",
+      "localities": ["Caldon Canal", "Birches Head"]
+    },
+    {
+      "id": "seed_rss_british_history_online",
+      "title": "British History Online — New Editions & VCH Updates RSS Feed",
+      "url": "https://www.british-history.ac.uk/rss.xml",
+      "type": "rss",
+      "sourceCategory": "heritage_site",
+      "localities": ["Bucknall", "Abbey Hulton", "Milton", "Carmountside"]
+    },
+    {
+      "id": "seed_rss_wessex_archaeology",
+      "title": "Wessex Archaeology — UK Archaeology News RSS Feed",
+      "url": "https://www.wessexarch.co.uk/rss.xml",
+      "type": "rss",
+      "sourceCategory": "regional_article",
+      "localities": ["Abbey Hulton", "Bucknall"]
+    },
+    {
+      "id": "seed_rss_foxfield_railway",
+      "title": "Foxfield Railway — North Staffordshire Colliery Railway Heritage RSS Feed",
+      "url": "https://www.foxfieldrailway.co.uk/feed/",
+      "type": "rss",
+      "sourceCategory": "heritage_site",
+      "localities": ["Bucknall", "Caldon Canal"]
+    },
+    {
+      "id": "wave6_vch_staffs_vol8_pp194_205",
+      "title": "British History Online — VCH Staffordshire Vol. 8 pp. 194–205 (Stoke-upon-Trent: Local Government, Economic History and Social Life)",
+      "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp194-205",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Bucknall", "Caldon Canal", "Birches Head"]
+    },
+    {
+      "id": "wave6_nsrsg_signal_cabins_1919",
+      "title": "North Staffordshire Railway Study Group — NSR Signal Cabins List (1–7 March 1919)",
+      "url": "https://www.nsrsg.org.uk/sigbox.php",
+      "type": "html",
+      "sourceCategory": "society_page",
+      "localities": ["Bucknall", "Milton", "Caldon Canal", "962 Leek Road"]
+    },
+    {
+      "id": "wave6_blb_ford_hayes_farmhouse_bucknall",
+      "title": "British Listed Buildings — Ford Hayes Farmhouse, Hayes Lane, Bucknall / Ubberley (Grade II, NHLE 1195801)",
+      "url": "https://britishlistedbuildings.co.uk/101195801-ford-hayes-farmhouse-bentilee-and-ubberley-ward",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Bucknall"]
+    },
+    {
+      "id": "wave6_thepotteries_abbey_hulton_leek_rd",
+      "title": "thepotteries.org — Leek Road, Abbey Hulton, Stoke-on-Trent (Co-op Shop Demolition)",
+      "url": "https://www.thepotteries.org/streets/abbey_hulton/leek_rd/index.htm",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Abbey Hulton", "962 Leek Road"]
+    },
+    {
+      "id": "wave6_wishful_bucknall_lewis_1831",
+      "title": "Wishful Thinking — Bucknall, Staffordshire (Extract from Lewis's Topographical Dictionary, 1831)",
+      "url": "https://places.wishful-thinking.org.uk/STS/Bucknall/index.html",
+      "type": "html",
+      "sourceCategory": "parish_page",
+      "localities": ["Bucknall"]
+    },
+    {
+      "id": "wave6_wishful_milton_ss_philip_james",
+      "title": "Wishful Thinking — St Philip & St James's Church, Milton (1868 Gazetteer Extract & Photo)",
+      "url": "https://places.wishful-thinking.org.uk/STS/Milton/SSPhilipJames.html",
+      "type": "html",
+      "sourceCategory": "parish_page",
+      "localities": ["Milton"]
+    },
+    {
+      "id": "wave6_wishful_norton_lewis_1831",
+      "title": "Wishful Thinking — Norton in the Moors, Staffordshire (Extract from Lewis's Topographical Dictionary, 1831)",
+      "url": "https://places.wishful-thinking.org.uk/STS/NortonintheMoors/index.html",
+      "type": "html",
+      "sourceCategory": "parish_page",
+      "localities": ["Milton", "Caldon Canal"]
+    },
+    {
+      "id": "wave6_wishful_bagnall_lewis_1831",
+      "title": "Wishful Thinking — Bagnall, Staffordshire (Extract from Lewis's Topographical Dictionary, 1831)",
+      "url": "https://places.wishful-thinking.org.uk/STS/Bagnall/index.html",
+      "type": "html",
+      "sourceCategory": "parish_page",
+      "localities": ["Bucknall", "Milton"]
     }
   ]
 }

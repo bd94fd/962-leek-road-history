@@ -1,8 +1,9 @@
 import { type RefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import type { ComparisonMode, SpyglassLensCoords } from '../../utils/splitClip';
 import { clampSpyglassLens, getResponsiveSpyglassPresets } from '../SpyglassLensOverlay';
 
-export interface UseSpyglassViewportOptions {
+interface UseSpyglassViewportOptions {
   mapWrapperRef: RefObject<HTMLDivElement | null>;
   comparisonMode: ComparisonMode;
   setComparisonMode: (mode: ComparisonMode) => void;
@@ -27,24 +28,7 @@ export function useSpyglassViewport({
     height: 480,
   });
   const [spyglassBottomSafeInset, setSpyglassBottomSafeInset] = useState(0);
-  const [isStackedSideBySide, setIsStackedSideBySide] = useState(() =>
-    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      ? window.matchMedia('(max-width: 639px)').matches
-      : false
-  );
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
-    const mql = window.matchMedia('(max-width: 639px)');
-    const syncStacked = () => setIsStackedSideBySide(mql.matches);
-    syncStacked();
-    mql.addEventListener?.('change', syncStacked);
-    window.addEventListener('resize', syncStacked);
-    return () => {
-      mql.removeEventListener?.('change', syncStacked);
-      window.removeEventListener('resize', syncStacked);
-    };
-  }, []);
+  const isStackedSideBySide = useMediaQuery('(max-width: 639px)', { listenToResize: true });
 
   const readLiveSpyglassBottomSafeInset = useCallback((): number => {
     if (typeof window === 'undefined' || typeof document === 'undefined') return 0;

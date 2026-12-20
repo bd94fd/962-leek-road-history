@@ -51,13 +51,13 @@ export type TabId =
   | 'house';
 
 export type HashMapLayerId = CanonicalMapLayerId;
-export type HashBaseLayerId = HashMapLayerId;
+type HashBaseLayerId = HashMapLayerId;
 export type HashHistoricLayerId = HashMapLayerId;
-export type HashComparisonMode = 'fade' | 'split' | 'spyglass' | 'side-by-side';
-export type HashTileMode = 'live' | 'local';
+type HashComparisonMode = 'fade' | 'split' | 'spyglass' | 'side-by-side';
+type HashTileMode = 'live' | 'local';
 export type HashWmsId = CanonicalWmsId;
-export type HashPinFilter = CanonicalPinFilterId;
-export type HashWalkingTrailId = CanonicalWalkingAdventureId;
+type HashPinFilter = CanonicalPinFilterId;
+type HashWalkingTrailId = CanonicalWalkingAdventureId;
 export type HashWalkProximity = 'all' | 'doorstep' | 'short' | 'adventure';
 export type HashGallerySort = 'archive' | 'date-asc' | 'date-desc' | 'caption-asc';
 export type HashGalleryViewMode = 'grid' | 'map';
@@ -301,7 +301,7 @@ export interface MapUrlParams {
   spyglass?: number;
 }
 
-export type HashDiagnosticKind =
+type HashDiagnosticKind =
   | 'invalid_tab'
   | 'invalid_era'
   | 'invalid_compare'
@@ -316,13 +316,13 @@ export interface HashDiagnostic {
   rawValue: string;
 }
 
-export interface ParseHashOptions {
+interface ParseHashOptions {
   validFiles?: ReadonlySet<string>;
   validCompareIds?: ReadonlySet<string>;
   validItemIds?: ReadonlySet<string>;
 }
 
-export interface ParseHashStateResult {
+interface ParseHashStateResult {
   state: ArchiveUrlState;
   diagnostics: HashDiagnostic[];
   shouldRewrite: boolean;

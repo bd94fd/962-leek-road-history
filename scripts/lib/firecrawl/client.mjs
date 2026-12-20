@@ -39,7 +39,7 @@ export const DEFAULT_FIRECRAWL_CACHE_DIR = path.join(REPO_ROOT, '.cache', 'firec
 export const DEFAULT_FIRECRAWL_TTL_HOURS = 168; // 7 days
 export const DEFAULT_FIRECRAWL_MAX_CREDITS = 10;
 export const DEFAULT_FIRECRAWL_TIMEOUT_MS = 30_000;
-export const DEFAULT_FIRECRAWL_MAX_RESPONSE_BYTES = 10 * 1024 * 1024;
+const DEFAULT_FIRECRAWL_MAX_RESPONSE_BYTES = 10 * 1024 * 1024;
 
 export const DEFAULT_CORRIDOR_EXTRACT_PROMPT =
   'Extract structured local history claims, dates, personal names, localities, and cited primary archive references relevant to the Stoke-on-Trent eastern corridor: 962 Leek Road / Trent Terrace (ST1 6AT), Bucknall, Hanley, Abbey Hulton, Caldon Canal, Milton, Birches Head, Carmountside, and Foxley. Strictly exclude Norton Green (Ball Lane, ST6 8PE) and Bucknall, Lincolnshire.';
@@ -115,6 +115,16 @@ function hashExtractSchema(schema) {
   return crypto.createHash('sha256').update(serialized).digest('hex');
 }
 
+export class UpstreamScrapeError extends Error {
+  constructor(message, { upstreamStatus = null, upstreamError = null } = {}) {
+    super(message);
+    this.name = 'UpstreamScrapeError';
+    this.code = 'UPSTREAM_ERROR';
+    this.upstreamStatus = upstreamStatus;
+    this.upstreamError = upstreamError;
+  }
+}
+
 function isValidFirecrawlSuccessBody(body) {
   if (
     !body ||
@@ -152,6 +162,47 @@ function isValidFirecrawlSuccessBody(body) {
   }
 
   return true;
+}
+
+function assertValidFirecrawlSuccessBody(body, canonicalUrl, mode) {
+  if (isValidFirecrawlSuccessBody(body)) {
+    return;
+  }
+  const metadata =
+    body &&
+    typeof body === 'object' &&
+    body.data &&
+    typeof body.data === 'object' &&
+    !Array.isArray(body.data)
+      ? body.data.metadata
+      : null;
+  const rawStatus =
+    metadata &&
+    metadata.statusCode !== undefined &&
+    metadata.statusCode !== null &&
+    metadata.statusCode !== ''
+      ? typeof metadata.statusCode === 'number'
+        ? metadata.statusCode
+        : Number(String(metadata.statusCode).trim())
+      : null;
+  const upstreamStatus = Number.isFinite(rawStatus) ? rawStatus : null;
+  const rawError =
+    metadata && metadata.error !== undefined && metadata.error !== null
+      ? typeof metadata.error === 'string'
+        ? metadata.error.trim()
+        : String(metadata.error)
+      : '';
+  const upstreamError = rawError || null;
+  const details = [
+    upstreamStatus !== null ? `HTTP ${upstreamStatus}` : null,
+    upstreamError ? upstreamError : null,
+  ]
+    .filter(Boolean)
+    .join(' — ');
+  throw new UpstreamScrapeError(
+    `Firecrawl ${mode} upstream error for ${canonicalUrl}${details ? `: ${details}` : ''}`,
+    { upstreamStatus, upstreamError }
+  );
 }
 
 /**
@@ -466,6 +517,8 @@ export function createFirecrawlClient({
       }
     );
 
+    assertValidFirecrawlSuccessBody(entry.body, canonicalUrl, 'scrape');
+
     const payload = entry.body?.data ?? entry.body ?? {};
     return {
       mode: 'scrape',
@@ -599,6 +652,8 @@ export function createFirecrawlClient({
           isValidFirecrawlSuccessBody(res.body),
       }
     );
+
+    assertValidFirecrawlSuccessBody(entry.body, canonicalUrl, 'extract');
 
     const payload = entry.body?.data ?? entry.body ?? {};
     return {

@@ -10,6 +10,7 @@ import {
   useState,
 } from 'react';
 import type { GalleryItem } from '../data/types';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import type {
   ArchiveSearchGroup,
   ArchiveSearchHit,
@@ -51,7 +52,10 @@ export function ArchiveSearch({
   const [isLoadingSearch, setIsLoadingSearch] = useState(false);
   const [searchError, setSearchError] = useState(false);
   const [popoverRetryTick, setPopoverRetryTick] = useState(0);
-  const [useCompactPlaceholder, setUseCompactPlaceholder] = useState(false);
+  // Use a touch-appropriate placeholder without "(Ctrl+K)" on narrow or coarse-pointer viewports
+  const isNarrowViewport = useMediaQuery('(max-width: 767px)');
+  const isCoarsePointer = useMediaQuery('(pointer: coarse)');
+  const useCompactPlaceholder = isNarrowViewport || isCoarsePointer;
   const loadPromiseRef = useRef<Promise<SearchArchiveFn | null> | null>(null);
   const idleWarmupCleanupRef = useRef<(() => void) | null>(null);
   const navigationSourceRef = useRef<'keyboard' | 'pointer'>('pointer');
@@ -72,23 +76,6 @@ export function ArchiveSearch({
   }, []);
 
   const LazyArchiveSearchPopover = archiveSearchPopoverLazy.getComponent();
-
-  // Use a touch-appropriate placeholder without "(Ctrl+K)" on narrow or coarse-pointer viewports
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const narrowMql = window.matchMedia('(max-width: 767px)');
-    const coarseMql = window.matchMedia('(pointer: coarse)');
-    const syncPlaceholder = () => {
-      setUseCompactPlaceholder(narrowMql.matches || coarseMql.matches);
-    };
-    syncPlaceholder();
-    narrowMql.addEventListener?.('change', syncPlaceholder);
-    coarseMql.addEventListener?.('change', syncPlaceholder);
-    return () => {
-      narrowMql.removeEventListener?.('change', syncPlaceholder);
-      coarseMql.removeEventListener?.('change', syncPlaceholder);
-    };
-  }, []);
 
   const ensureSearchLoaded = useCallback(() => {
     if (searchFn) return;

@@ -283,7 +283,7 @@ export default function ExploreTab({
               ref={passportHeadingRef}
               id="family-stamp-book-heading"
               tabIndex={-1}
-              className="text-xl sm:text-2xl font-semibold text-ink-primary leading-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-potteries-brick focus-visible:ring-offset-2 rounded"
+              className="text-xl sm:text-2xl font-semibold text-ink-primary leading-tight focus:outline-hidden focus-visible:ring-2 focus-visible:ring-potteries-brick focus-visible:ring-offset-2 rounded"
             >
               Family Walk Stamp Book
             </h2>

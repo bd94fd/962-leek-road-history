@@ -176,7 +176,7 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
 
 export type WalkthroughKind = 'walking-trail' | 'guided-tour';
 
-export interface WalkthroughStopSummary {
+interface WalkthroughStopSummary {
   /** Canonical stop ID (story ID for walking trails, tour stop ID for guided tours). */
   id: string;
   /** Canonical Stamp Book ID shared across trails & guided tours when they visit the same landmark. */

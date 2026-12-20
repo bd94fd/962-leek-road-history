@@ -896,8 +896,10 @@ describe('scripts/lib/firecrawl/ & scripts/research/crawl-firecrawl.mjs', () => 
     expect(client.ledger.getSummary().extractTokensUsed).toBe(120);
   });
 
-  it('skips caching Firecrawl scrapes when upstream metadata.statusCode is outside 2xx or metadata.error is present, and recovers on next call', async () => {
-    const { createFirecrawlClient } = await importScript('scripts/lib/firecrawl/index.mjs');
+  it('rejects upstream non-2xx or metadata.error Firecrawl scrapes with UpstreamScrapeError without caching, commits 1 credit, and recovers on retry', async () => {
+    const { createFirecrawlClient, UpstreamScrapeError } = await importScript(
+      'scripts/lib/firecrawl/index.mjs'
+    );
 
     for (const badMeta of [
       { statusCode: 503, title: 'Service Unavailable' },
@@ -933,8 +935,21 @@ describe('scripts/lib/firecrawl/ & scripts/research/crawl-firecrawl.mjs', () => 
       });
 
       const url = 'https://www.thegazette.co.uk/London/issue/80001';
-      const first = await client.scrape(url);
-      expect(first.fromCache).toBe(false);
+      await expect(client.scrape(url)).rejects.toSatisfy((err: unknown) => {
+        const upstreamErr = err as {
+          code?: string;
+          upstreamError?: string;
+          upstreamStatus?: number;
+        };
+        return (
+          err instanceof UpstreamScrapeError &&
+          upstreamErr.code === 'UPSTREAM_ERROR' &&
+          (badMeta.error
+            ? upstreamErr.upstreamError === badMeta.error
+            : upstreamErr.upstreamStatus === badMeta.statusCode)
+        );
+      });
+      expect(client.ledger.getSummary().runCreditsUsed).toBe(1);
       expect(
         client.cache.hasFresh(url, {
           mode: 'scrape',
@@ -977,5 +992,110 @@ describe('scripts/lib/firecrawl/ & scripts/research/crawl-firecrawl.mjs', () => 
     expect(res1.fromCache).toBe(false);
     expect(res2.fromCache).toBe(true);
     expect(noStatusFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('rejects upstream errors in extract, isolates them into failed in processBatch, and rejects error metadata in buildFirecrawlDraft', async () => {
+    const { createFirecrawlClient, buildFirecrawlDraft, UpstreamScrapeError } = await importScript(
+      'scripts/lib/firecrawl/index.mjs'
+    );
+
+    // 1. extract() rejects invalid upstream payload with UPSTREAM_ERROR
+    const extractDir = makeTempDir('fc-extract-upstream-');
+    const extractFetch = vi.fn(async () =>
+      makeJsonResponse({
+        success: true,
+        data: {
+          title: '503 Service Unavailable',
+          metadata: { statusCode: 503, error: 'Origin unreachable' },
+        },
+        tokensUsed: 50,
+      })
+    );
+    const extractClient = createFirecrawlClient({
+      apiKey: 'fc-test-key',
+      cacheDir: extractDir,
+      autoReconcileLiveQuota: false,
+      fetchImpl: extractFetch,
+      sleep: async () => {},
+    });
+    await expect(
+      extractClient.extract('https://www.thegazette.co.uk/London/issue/80003')
+    ).rejects.toMatchObject({
+      name: 'UpstreamScrapeError',
+      code: 'UPSTREAM_ERROR',
+      upstreamStatus: 503,
+      upstreamError: 'Origin unreachable',
+    });
+    expect(extractClient.ledger.getSummary().runCreditsUsed).toBe(1);
+
+    // 2. processBatch isolates upstream 503 into failed without halting subsequent valid URLs
+    const batchDir = makeTempDir('fc-batch-upstream-');
+    const batchFetch = vi.fn(async (_url: string, init?: RequestInit) => {
+      const parsed = JSON.parse(String(init?.body ?? '{}'));
+      if (String(parsed.url).includes('80004')) {
+        return makeJsonResponse({
+          success: true,
+          data: {
+            markdown: 'Service Temporarily Unavailable',
+            metadata: { statusCode: 503, title: '503' },
+          },
+        });
+      }
+      return makeJsonResponse({
+        success: true,
+        data: {
+          markdown: 'Bucknall Parish historic record from 1891.',
+          metadata: { statusCode: 200, title: 'Bucknall Record' },
+        },
+      });
+    });
+    const batchClient = createFirecrawlClient({
+      apiKey: 'fc-test-key',
+      cacheDir: batchDir,
+      autoReconcileLiveQuota: false,
+      fetchImpl: batchFetch,
+      sleep: async () => {},
+    });
+    const batch = await batchClient.processBatch([
+      'https://www.thegazette.co.uk/London/issue/80004',
+      'https://www.thegazette.co.uk/London/issue/80005',
+    ]);
+    expect(batch.halted).toBe(false);
+    expect(batch.failed).toHaveLength(1);
+    expect(batch.failed[0].code).toBe('UPSTREAM_ERROR');
+    expect(batch.failed[0].fatal).toBe(false);
+    expect(batch.drafts).toHaveLength(1);
+    expect(batch.drafts[0].sourceUrl).toContain('80005');
+
+    // 3. Defense-in-depth: buildFirecrawlDraft rejects error metadata directly
+    const badDraft503 = buildFirecrawlDraft({
+      mode: 'scrape',
+      canonicalUrl: 'https://www.thegazette.co.uk/London/issue/80006',
+      title: '503 Service Unavailable',
+      markdown: 'Upstream error page',
+      metadata: { statusCode: 503 },
+    });
+    expect(badDraft503.accepted).toBe(false);
+    expect(badDraft503.gateReasons.some((r: string) => r.startsWith('upstream_error'))).toBe(true);
+
+    const badDraftErr = buildFirecrawlDraft({
+      mode: 'scrape',
+      canonicalUrl: 'https://www.thegazette.co.uk/London/issue/80007',
+      title: 'Blocked',
+      markdown: 'Challenge',
+      metadata: { statusCode: 200, error: 'Cloudflare challenge' },
+    });
+    expect(badDraftErr.accepted).toBe(false);
+    expect(badDraftErr.gateReasons.some((r: string) => r.startsWith('upstream_error'))).toBe(true);
+
+    const okDraft = buildFirecrawlDraft({
+      mode: 'scrape',
+      canonicalUrl: 'https://www.thegazette.co.uk/London/issue/80008',
+      title: 'Bucknall Canal Note',
+      markdown: 'Caldon Canal wharf at Bucknall in 1850.',
+      metadata: { title: 'Bucknall Canal Note' },
+    });
+    expect(okDraft.accepted).toBe(true);
+    expect(UpstreamScrapeError).toBeDefined();
   });
 });

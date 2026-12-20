@@ -8,7 +8,11 @@
  */
 import { fetchWithGuard, mapWithFirecrawlConcurrency } from './firecrawl-guard.mjs';
 import { DEFAULT_MAX_JSON_BYTES, readBoundedResponseJson } from './http-body.mjs';
-import { createHttpCache, DEFAULT_CACHE_TTL_SECONDS } from './http-cache.mjs';
+import {
+  createHttpCache,
+  DEFAULT_CACHE_TTL_SECONDS,
+  DEFAULT_HTTP_CACHE_DIR,
+} from './http-cache.mjs';
 import { isExcludedHomonym, isExcludedTnaId } from './ingestion-gate.mjs';
 
 export const DEFAULT_TNA_DETAILS_BASE_URL =
@@ -82,7 +86,7 @@ export async function resolveTnaRecordHierarchy(
     maxDepth = DEFAULT_TNA_MAX_DEPTH,
     cache = new Map(),
     httpCache = null,
-    cacheDir = null,
+    cacheDir = DEFAULT_HTTP_CACHE_DIR,
     noCache = false,
     cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
     now,
@@ -235,11 +239,13 @@ export async function resolveTnaRecordHierarchy(
 export async function enrichTnaSearchHits(hits, options = {}) {
   const sharedCache = options.cache ?? new Map();
   const concurrency = options.concurrency ?? 2;
+  const resolvedCacheDir =
+    options.cacheDir === undefined ? DEFAULT_HTTP_CACHE_DIR : options.cacheDir;
   const sharedHttpCache =
     options.httpCache ??
-    (options.cacheDir
+    (resolvedCacheDir
       ? createHttpCache({
-          cacheDir: options.cacheDir,
+          cacheDir: resolvedCacheDir,
           defaultTtlSeconds: options.cacheTtlSeconds ?? DEFAULT_CACHE_TTL_SECONDS,
           ...(options.now ? { now: options.now } : {}),
         })

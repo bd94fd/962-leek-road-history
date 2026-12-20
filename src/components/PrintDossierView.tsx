@@ -18,7 +18,7 @@ interface RetryHandle {
   retry: () => void;
 }
 
-export interface PrintDossierViewProps {
+interface PrintDossierViewProps {
   lazyRetryTick: number;
   fallback: ReactNode;
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;

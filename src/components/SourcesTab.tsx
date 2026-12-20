@@ -11,14 +11,10 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'r
 import { deriveArchiveSlots } from '../data/deriveHistory';
 import { loadBacklinksForSourceIds } from '../data/sourceBacklinks';
 import { SOURCES, type SourceRecord, type SourceTier } from '../data/sources';
+import { useKeyedCopyFeedback } from '../hooks/useCopyFeedback';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
-import {
-  CITATION_STYLES,
-  copyTextToClipboard,
-  formatSourceCitation,
-  useCitationStyle,
-} from '../utils/citationFormat';
+import { CITATION_STYLES, formatSourceCitation, useCitationStyle } from '../utils/citationFormat';
 import {
   buildSourcesBibtex,
   buildSourcesCsv,
@@ -109,7 +105,7 @@ function formatCitedBySection(section: string): string {
 
 type TierFilter = 'all' | SourceTier;
 
-export interface SourcesTabProps extends TabFocusQueryProps {
+interface SourcesTabProps extends TabFocusQueryProps {
   tierFilter?: HashSourceTier;
   onTierFilterChange?: (tier: HashSourceTier) => void;
   repositoryFilter?: string | null;
@@ -191,7 +187,9 @@ export default function SourcesTab({
   const [internalSavedOnly, setInternalSavedOnly] = useState(false);
   const [citationStyle, setCitationStyle] = useCitationStyle();
   const [internalCurrentPage, setInternalCurrentPage] = useState(1);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const { isCopied: isCitationCopied, copy: copyCitation } = useKeyedCopyFeedback({
+    successDurationMs: 1800,
+  });
   const [liveNotice, setLiveNotice] = useState('');
   const [backlinkIndex, setBacklinkIndex] = useState<ReadonlyMap<
     string,
@@ -485,14 +483,10 @@ export default function SourcesTab({
 
   const handleCopyCitation = async (source: SourceRecord) => {
     const formatted = formatSourceCitation(source, citationStyle);
-    const ok = await copyTextToClipboard(formatted);
-    if (ok) {
-      setCopiedId(source.id);
-      setLiveNotice(`Copied ${citationStyle.toUpperCase()} citation for ${source.label}`);
-      window.setTimeout(() => {
-        setCopiedId((current) => (current === source.id ? null : current));
-      }, 1800);
-    }
+    await copyCitation(source.id, formatted, {
+      onSuccess: () =>
+        setLiveNotice(`Copied ${citationStyle.toUpperCase()} citation for ${source.label}`),
+    });
   };
 
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
@@ -756,7 +750,7 @@ export default function SourcesTab({
               const recordId = getSourceRecordId(src.id);
               const isFocused = focusedItemId === recordId;
               const tier = TIER_META[src.sourceTier];
-              const isCopied = copiedId === src.id;
+              const isCopied = isCitationCopied(src.id);
 
               return (
                 <article

@@ -26,7 +26,7 @@ interface StoredOfflineTrailRecord {
 
 export type OfflineTrailState = 'unsaved' | 'current' | 'update-available';
 
-export interface VerifiedOfflineTrailsReport {
+interface VerifiedOfflineTrailsReport {
   savedIds: OfflineWalkthroughId[];
   states: Partial<Record<OfflineWalkthroughId, OfflineTrailState>>;
 }
@@ -232,7 +232,7 @@ async function collectTieredTrailOfflineAssetUrls(
   };
 }
 
-export interface SaveTrailOfflineResult {
+interface SaveTrailOfflineResult {
   ok: boolean;
   cachedCount: number;
   totalCount: number;

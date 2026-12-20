@@ -8,13 +8,13 @@ import {
   type ProjectedPin,
 } from '../utils/mapClustering';
 
-export interface ClusterablePinItem {
+interface ClusterablePinItem {
   id: string;
   lat: number;
   lon: number;
 }
 
-export interface RenderClusteredPinsOptions<T extends ClusterablePinItem> {
+interface RenderClusteredPinsOptions<T extends ClusterablePinItem> {
   map: L.Map;
   items: readonly T[];
   markersLayer: L.LayerGroup;

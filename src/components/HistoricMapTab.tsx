@@ -36,9 +36,9 @@ import type { CanonicalWmsId } from '../data/mapRegistry';
 import type { GalleryItem } from '../data/types';
 import type { WalkthroughId } from '../data/walkthroughsIndex';
 import { useActionMenu } from '../hooks/useActionMenu';
+import { useKeyedCopyFeedback } from '../hooks/useCopyFeedback';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { detectAvifSupport, getCachedAvifSupport } from '../utils/avifSupport';
-import { copyTextToClipboard } from '../utils/citationFormat';
 import {
   buildHashState,
   DEFAULT_HISTORIC_OPACITY,
@@ -234,8 +234,15 @@ function HistoricMapTab({
       ? buildCoordinatePinFromLatLon(initialMapParams.pin.lat, initialMapParams.pin.lon)
       : null
   );
-  const [copiedPinLink, setCopiedPinLink] = useState(false);
-  const [copyPinLinkFailed, setCopyPinLinkFailed] = useState(false);
+  const {
+    isCopied: isMapCopySuccess,
+    isFailed: isMapCopyFailed,
+    copy: copyMapFeedback,
+    reset: resetMapCopy,
+  } = useKeyedCopyFeedback<'pin' | 'map' | 'inspector' | 'measure'>({
+    successDurationMs: 1800,
+    failureDurationMs: 2200,
+  });
   const [historicOpacity, setHistoricOpacity] = useState<number>(
     initialMapParams?.opacity ?? initialActiveTourStop?.historicOpacity ?? DEFAULT_HISTORIC_OPACITY
   );
@@ -280,14 +287,8 @@ function HistoricMapTab({
     initialMatchedTour ? 'tour' : 'landmark'
   );
   const [inspectorTab, setInspectorTab] = useState<'overview' | 'plates' | 'sources'>('overview');
-  const [copiedMapLink, setCopiedMapLink] = useState(false);
-  const [copyMapLinkFailed, setCopyMapLinkFailed] = useState(false);
-  const [copiedInspectorLink, setCopiedInspectorLink] = useState(false);
-  const [copyInspectorLinkFailed, setCopyInspectorLinkFailed] = useState(false);
   const [measureMode, setMeasureMode] = useState<MeasureMode>('off');
   const [measurePoints, setMeasurePoints] = useState<[number, number][]>([]);
-  const [copiedMeasure, setCopiedMeasure] = useState(false);
-  const [copyMeasureFailed, setCopyMeasureFailed] = useState(false);
   const [mobileTourNarrativeOpen, setMobileTourNarrativeOpen] = useState(false);
   const [layersPopoverOpen, setLayersPopoverOpen] = useState(false);
   const [researchToolsOpen, setResearchToolsOpen] = useState(false);
@@ -630,33 +631,15 @@ function HistoricMapTab({
       : getWalkingDistanceFromHome(lm.lat, lm.lon);
   }, [activeTourStop.landmarkId, gps.userLocation]);
 
-  const handleJumpToCoordinate = useCallback((parsed: ParsedCoordinateQuery) => {
-    setCoordinatePin(parsed);
-    setCopiedPinLink(false);
-    osgbReadoutRef.current?.setCoords(parsed.lat, parsed.lon);
-    setMapView(mapInstanceRef.current, parsed.lat, parsed.lon, parsed.recommendedZoom);
-    setLiveStatus(`Jumped to ${parsed.displayLabel}.`);
-  }, []);
-
-  const copyWithFeedback = useCallback(
-    async (
-      text: string,
-      setCopied: (value: boolean) => void,
-      setFailed: (value: boolean) => void,
-      failureMessage: string
-    ) => {
-      const ok = await copyTextToClipboard(text);
-      if (ok) {
-        setFailed(false);
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1800);
-      } else {
-        setFailed(true);
-        setLiveStatus(failureMessage);
-        window.setTimeout(() => setFailed(false), 2200);
-      }
+  const handleJumpToCoordinate = useCallback(
+    (parsed: ParsedCoordinateQuery) => {
+      setCoordinatePin(parsed);
+      resetMapCopy('pin');
+      osgbReadoutRef.current?.setCoords(parsed.lat, parsed.lon);
+      setMapView(mapInstanceRef.current, parsed.lat, parsed.lon, parsed.recommendedZoom);
+      setLiveStatus(`Jumped to ${parsed.displayLabel}.`);
     },
-    []
+    [resetMapCopy]
   );
 
   const focusMapRecord = useCallback(
@@ -689,13 +672,10 @@ function HistoricMapTab({
         },
       },
     });
-    await copyWithFeedback(
-      `${window.location.origin}${window.location.pathname}${hash}`,
-      setCopiedPinLink,
-      setCopyPinLinkFailed,
-      'Could not copy link to clipboard.'
-    );
-  }, [coordinatePin, buildCurrentMapUrlParams, copyWithFeedback]);
+    await copyMapFeedback('pin', `${window.location.origin}${window.location.pathname}${hash}`, {
+      onFailure: () => setLiveStatus('Could not copy link to clipboard.'),
+    });
+  }, [coordinatePin, buildCurrentMapUrlParams, copyMapFeedback]);
 
   const handleCopyMapLink = useCallback(
     async (landmarkIdOverride?: string) => {
@@ -707,14 +687,13 @@ function HistoricMapTab({
         item: landmarkIdOverride ?? filters.selectedLandmark.id,
         map: { ...buildCurrentMapUrlParams(), opacity: historicOpacityRef.current },
       });
-      await copyWithFeedback(
+      await copyMapFeedback(
+        landmarkIdOverride ? 'inspector' : 'map',
         `${window.location.origin}${window.location.pathname}${hash}`,
-        landmarkIdOverride ? setCopiedInspectorLink : setCopiedMapLink,
-        landmarkIdOverride ? setCopyInspectorLinkFailed : setCopyMapLinkFailed,
-        'Could not copy link to clipboard.'
+        { onFailure: () => setLiveStatus('Could not copy link to clipboard.') }
       );
     },
-    [filters.selectedLandmark.id, buildCurrentMapUrlParams, copyWithFeedback]
+    [filters.selectedLandmark.id, buildCurrentMapUrlParams, copyMapFeedback]
   );
 
   const handleToggleWms = useCallback((id: CanonicalWmsId) => {
@@ -818,18 +797,21 @@ function HistoricMapTab({
     );
   }, [onSelectLandmarkId]);
 
-  const handleMapClick = useCallback((e: L.LeafletMouseEvent) => {
-    if (!e?.latlng) return;
-    if (measureModeRef.current !== 'off') {
-      setMeasurePoints((prev) => [...prev, [e.latlng.lat, e.latlng.lng]]);
-      return;
-    }
-    const nextPin = buildCoordinatePinFromLatLon(e.latlng.lat, e.latlng.lng);
-    setCoordinatePin(nextPin);
-    setCopiedPinLink(false);
-    osgbReadoutRef.current?.setCoords(nextPin.lat, nextPin.lon);
-    setLiveStatus(`Dropped inspection pin at ${nextPin.displayLabel}.`);
-  }, []);
+  const handleMapClick = useCallback(
+    (e: L.LeafletMouseEvent) => {
+      if (!e?.latlng) return;
+      if (measureModeRef.current !== 'off') {
+        setMeasurePoints((prev) => [...prev, [e.latlng.lat, e.latlng.lng]]);
+        return;
+      }
+      const nextPin = buildCoordinatePinFromLatLon(e.latlng.lat, e.latlng.lng);
+      setCoordinatePin(nextPin);
+      resetMapCopy('pin');
+      osgbReadoutRef.current?.setCoords(nextPin.lat, nextPin.lon);
+      setLiveStatus(`Dropped inspection pin at ${nextPin.displayLabel}.`);
+    },
+    [resetMapCopy]
+  );
 
   usePrimaryMapSetup({
     isActive,
@@ -1237,14 +1219,11 @@ function HistoricMapTab({
 
   const handleCopyMeasure = useCallback(
     (summary: string) => {
-      void copyWithFeedback(
-        summary,
-        setCopiedMeasure,
-        setCopyMeasureFailed,
-        'Could not copy measurement to clipboard.'
-      );
+      void copyMapFeedback('measure', summary, {
+        onFailure: () => setLiveStatus('Could not copy measurement to clipboard.'),
+      });
     },
-    [copyWithFeedback]
+    [copyMapFeedback]
   );
 
   const handleClearTileErrors = useCallback(() => {
@@ -1320,8 +1299,8 @@ function HistoricMapTab({
         moreBtnRef={moreBtnRef}
         handleMoreTriggerKeyDown={handleMoreTriggerKeyDown}
         handleMoreMenuKeyDown={handleMoreMenuKeyDown}
-        copiedMapLink={copiedMapLink}
-        copyMapLinkFailed={copyMapLinkFailed}
+        copiedMapLink={isMapCopySuccess('map')}
+        copyMapLinkFailed={isMapCopyFailed('map')}
         onCopyMapLink={handleCopyMapLinkToolbar}
         onPrintMap={handlePrintMapToolbar}
         isPreparingPrint={isPreparingPrint}
@@ -1425,8 +1404,8 @@ function HistoricMapTab({
         measurePoints={measurePoints}
         setMeasurePoints={setMeasurePoints}
         setMeasureMode={setMeasureMode}
-        copiedMeasure={copiedMeasure}
-        copyMeasureFailed={copyMeasureFailed}
+        copiedMeasure={isMapCopySuccess('measure')}
+        copyMeasureFailed={isMapCopyFailed('measure')}
         onCopyMeasure={handleCopyMeasure}
         plottedPackLandmarkSet={filters.plottedPackLandmarkSet}
         plottedPackTitle={plottedPackTitle}
@@ -1437,8 +1416,8 @@ function HistoricMapTab({
         onReturnTo962={handleRecenter}
         coordinatePin={coordinatePin}
         setCoordinatePin={setCoordinatePin}
-        copiedPinLink={copiedPinLink}
-        copyPinLinkFailed={copyPinLinkFailed}
+        copiedPinLink={isMapCopySuccess('pin')}
+        copyPinLinkFailed={isMapCopyFailed('pin')}
         onCopyCoordinatePinLink={handleCopyCoordinatePinLink}
         onSelectLandmark={handleSelectLandmark}
         openPlateByFilename={openPlateByFilename}
@@ -1543,8 +1522,8 @@ function HistoricMapTab({
           nextTrailStop={filters.nextTrailStop}
           handlePreviousTrailStop={handlePreviousTrailStop}
           handleAdvanceTrailStop={handleAdvanceTrailStop}
-          copiedInspectorLink={copiedInspectorLink}
-          copyInspectorLinkFailed={copyInspectorLinkFailed}
+          copiedInspectorLink={isMapCopySuccess('inspector')}
+          copyInspectorLinkFailed={isMapCopyFailed('inspector')}
           handleCopyMapLink={handleCopyMapLink}
           inspectorTabs={filters.inspectorTabs}
           inspectorTab={inspectorTab}

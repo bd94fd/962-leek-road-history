@@ -30,11 +30,11 @@ import type { LocalStorySummary } from '../data/localStoriesIndex';
 import type { SourceRecord } from '../data/sources';
 import type { ComparisonPair, GalleryItem } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import {
   CITATION_STYLES,
   type CitationStyle,
-  copyTextToClipboard,
   formatComparisonCitation,
   formatGalleryCitation,
   formatSourceCitation,
@@ -121,7 +121,7 @@ async function loadLandmarkById(): Promise<ReadonlyMap<string, LandmarkIndexEntr
 
 const PACK_EXPORT_FORMATS: readonly ExportFormat[] = ['md', 'csv', 'json', 'bib', 'ris', 'csl'];
 
-export interface SavedCollectionDrawerProps {
+interface SavedCollectionDrawerProps {
   open: boolean;
   onClose: () => void;
   sharedColParam?: string | null;
@@ -182,10 +182,22 @@ export default function SavedCollectionDrawer({
   }, [open]);
   const [draftTitle, setDraftTitle] = useState(localCollection.title ?? '');
   const [draftDescription, setDraftDescription] = useState(localCollection.description ?? '');
-  const [copiedLinkNotice, setCopiedLinkNotice] = useState<string | null>(null);
-  const [copyLinkFailed, setCopyLinkFailed] = useState(false);
-  const [copiedCitations, setCopiedCitations] = useState(false);
-  const [copyCitationsFailed, setCopyCitationsFailed] = useState(false);
+  const {
+    notice: copiedLinkNotice,
+    failed: copyLinkFailed,
+    copy: copyShareLink,
+  } = useCopyFeedback({
+    successDurationMs: 3000,
+    failureDurationMs: 3000,
+  });
+  const {
+    copied: copiedCitations,
+    failed: copyCitationsFailed,
+    copy: copyCitations,
+  } = useCopyFeedback({
+    successDurationMs: 2000,
+    failureDurationMs: 3000,
+  });
   const [pendingAction, setPendingAction] = useState<'clear' | 'replace' | 'delete-pack' | null>(
     null
   );
@@ -873,36 +885,25 @@ export default function SavedCollectionDrawer({
         ? `${window.location.origin}${window.location.pathname}${window.location.search}`
         : '';
     const fullUrl = `${base}${hash}`;
-    const ok = await copyTextToClipboard(fullUrl);
-    if (ok) {
-      setCopyLinkFailed(false);
-      const parts: string[] = [];
-      if (encoded.truncated) {
-        parts.push(
-          `Copied link with first ${encoded.includedCount} of ${encoded.totalCount} items (50-item share cap)`
-        );
-      } else {
-        parts.push(
-          `Copied shareable collection link (${encoded.includedCount} ${encoded.includedCount === 1 ? 'item' : 'items'})`
-        );
-      }
-      if (encoded.metadataTrimmed) {
-        parts.push('some notes/tags trimmed to fit URL limit');
-      }
-      const msg = parts.join(' — ');
-      setCopiedLinkNotice(msg);
-      setLiveNotice(msg);
-      window.setTimeout(() => {
-        setCopiedLinkNotice(null);
-      }, 3000);
+    const parts: string[] = [];
+    if (encoded.truncated) {
+      parts.push(
+        `Copied link with first ${encoded.includedCount} of ${encoded.totalCount} items (50-item share cap)`
+      );
     } else {
-      setCopiedLinkNotice(null);
-      setCopyLinkFailed(true);
-      setLiveNotice('Could not copy collection link to clipboard');
-      window.setTimeout(() => {
-        setCopyLinkFailed(false);
-      }, 3000);
+      parts.push(
+        `Copied shareable collection link (${encoded.includedCount} ${encoded.includedCount === 1 ? 'item' : 'items'})`
+      );
     }
+    if (encoded.metadataTrimmed) {
+      parts.push('some notes/tags trimmed to fit URL limit');
+    }
+    const msg = parts.join(' — ');
+    await copyShareLink(fullUrl, {
+      successNotice: msg,
+      onSuccess: () => setLiveNotice(msg),
+      onFailure: () => setLiveNotice('Could not copy collection link to clipboard'),
+    });
   };
 
   const handleCopyAllCitations = async () => {
@@ -925,24 +926,13 @@ export default function SavedCollectionDrawer({
       );
     }
     if (lines.length === 0) return;
-    const ok = await copyTextToClipboard(lines.join('\n'));
-    if (ok) {
-      setCopyCitationsFailed(false);
-      setCopiedCitations(true);
-      setLiveNotice(
-        `Copied ${lines.length} ${citationStyle.toUpperCase()} ${lines.length === 1 ? 'citation' : 'citations'}`
-      );
-      window.setTimeout(() => {
-        setCopiedCitations(false);
-      }, 2000);
-    } else {
-      setCopiedCitations(false);
-      setCopyCitationsFailed(true);
-      setLiveNotice('Could not copy citations to clipboard');
-      window.setTimeout(() => {
-        setCopyCitationsFailed(false);
-      }, 3000);
-    }
+    await copyCitations(lines.join('\n'), {
+      onSuccess: () =>
+        setLiveNotice(
+          `Copied ${lines.length} ${citationStyle.toUpperCase()} ${lines.length === 1 ? 'citation' : 'citations'}`
+        ),
+      onFailure: () => setLiveNotice('Could not copy citations to clipboard'),
+    });
   };
 
   const handleBuildExport = (format: ExportFormat) =>

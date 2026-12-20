@@ -106,8 +106,15 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
     expect(isExcludedHomonym('Northwood, Shrewsbury')).toBe(true);
     expect(isExcludedHomonym('Northwood, Ruislip')).toBe(true);
     expect(isExcludedHomonym('Northwood Middlesex')).toBe(true);
+    expect(isExcludedHomonym('Northwood, Isle of Wight')).toBe(true);
+    expect(isExcludedHomonym('Northwood Park, Cowes')).toBe(true);
     expect(isExcludedHomonym('Mossfield, Oban')).toBe(true);
     expect(isExcludedHomonym('Mossfield Oban')).toBe(true);
+    expect(isExcludedHomonym('Mossfield, Longton')).toBe(true);
+    expect(isExcludedHomonym('Mossfield Road, Longton')).toBe(true);
+    expect(isExcludedHomonym('Co. Carlow')).toBe(true);
+    expect(isExcludedHomonym('Hulton, Lancashire')).toBe(true);
+    expect(isExcludedHomonym('Milton next Sittingbourne')).toBe(true);
     expect(isExcludedHomonym('Blakelow, Swynnerton')).toBe(true);
     expect(isExcludedHomonym('Blakelow Cheshire')).toBe(true);
 
@@ -116,7 +123,9 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
     expect(isExcludedHomonym('Abbey Hulton, Stoke-on-Trent')).toBe(false);
     expect(isExcludedHomonym('Hulton Abbey Cistercian Monastery')).toBe(false);
     expect(isExcludedHomonym('Northwood, Hanley, Stoke-on-Trent')).toBe(false);
+    expect(isExcludedHomonym('Northwood Park, Hanley')).toBe(false);
     expect(isExcludedHomonym('Mossfield Colliery, Longton')).toBe(false);
+    expect(isExcludedHomonym('Mossfield, Bucknall')).toBe(false);
     expect(isExcludedHomonym('Blakelow Farm, Abbey Hulton')).toBe(false);
   });
 
@@ -200,9 +209,14 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
     for (const homonymClaim of [
       'Parish church of Milton Regis in Sittingbourne.',
       'Manor of Milton in Kent near the Swale.',
+      'Parish of Milton next Sittingbourne.',
       'Colliery at Little Hulton near Bolton.',
+      'Estate records of Hulton, Lancashire.',
       'Suburban parish of Northwood, Ruislip.',
+      'Northwood Park, Cowes on the Isle of Wight.',
       'Estate records of Mossfield, Oban.',
+      'Housing estate at Mossfield, Longton.',
+      'Parish register in Co. Carlow.',
       'Boundary survey of Blakelow, Cheshire.',
     ]) {
       const rejected = validateCandidateSecondaryLead({
@@ -504,5 +518,47 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
     } finally {
       await mock.close();
     }
+  });
+
+  it('scopes modern personal bankruptcy keyword+year checks to the same sentence or 160-char window (#14) and rejects unresolved hierarchyError (#17)', async () => {
+    const { isModernPersonalBankruptcy, filterResearchRecords } = await importScript(
+      'scripts/lib/ingestion-gate.mjs'
+    );
+    const { isModernPersonalBankruptcy: isModernPersonalBankruptcyTs } = await import(
+      '../data/homonymExclusions'
+    );
+
+    const padding =
+      ' '.repeat(10) + 'Staffordshire parish records and civic governance notes. '.repeat(5);
+    const vchHistoricalWith2026Footer = `A local pottery manufacturer was declared bankrupt in 1817 after the Hanley market reorganization.${padding}British History Online, accessed 2026.`;
+
+    expect(isModernPersonalBankruptcy(vchHistoricalWith2026Footer)).toBe(false);
+    expect(isModernPersonalBankruptcyTs(vchHistoricalWith2026Footer)).toBe(false);
+
+    // Same sentence or within 160 chars still rejects
+    const nearbyModern = 'Notice of personal insolvency filed at Stoke County Court in 2019.';
+    expect(isModernPersonalBankruptcy(nearbyModern)).toBe(true);
+    expect(isModernPersonalBankruptcyTs(nearbyModern)).toBe(true);
+
+    const closeAcrossSentence = 'Bankruptcy notice entered. Filed in 2022 at Hanley.';
+    expect(isModernPersonalBankruptcy(closeAcrossSentence)).toBe(true);
+    expect(isModernPersonalBankruptcyTs(closeAcrossSentence)).toBe(true);
+
+    // Unconditional explicit indicators still reject regardless of distance
+    expect(isModernPersonalBankruptcy('Individual Insolvency Register entry')).toBe(true);
+    expect(isModernPersonalBankruptcyTs('Insolvency Act 1986 proceedings')).toBe(true);
+
+    // filterResearchRecords fails closed on non-empty hierarchyError and ignores empty/whitespace values
+    const filtered = filterResearchRecords([
+      { id: 'C1', title: 'Bucknall record', hierarchyError: 'TNA Discovery details HTTP 429' },
+      { id: 'C2', title: 'Bucknall record empty error', hierarchyError: '   ' },
+      { id: 'C3', title: 'Bucknall record null error', hierarchyError: null },
+    ]);
+    expect(filtered.accepted.map((r: { id: string }) => r.id)).toEqual(['C2', 'C3']);
+    expect(filtered.rejected).toHaveLength(1);
+    expect(filtered.rejected[0].record.id).toBe('C1');
+    expect(
+      filtered.rejected[0].reasons.some((r: string) => r.startsWith('unresolved_tna_hierarchy'))
+    ).toBe(true);
   });
 });

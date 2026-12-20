@@ -36,13 +36,10 @@ import { MAP_PLATES_BY_FILE } from '../data/mapPlatesIndex';
 import { STORY_PLATES_BY_FILE } from '../data/storyPlatesIndex';
 import type { GalleryItem } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { detectAvifSupport, getCachedAvifSupport, markAvifSupported } from '../utils/avifSupport';
-import {
-  CITATION_STYLES,
-  copyTextToClipboard,
-  formatGalleryCitation,
-  useCitationStyle,
-} from '../utils/citationFormat';
+import { CITATION_STYLES, formatGalleryCitation, useCitationStyle } from '../utils/citationFormat';
 import { LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
 import { buildHashState } from '../utils/hashState';
 import { getLightboxZoomAction, isLightboxRotateShortcut } from '../utils/keyboardShortcuts';
@@ -179,25 +176,23 @@ const LightboxModal = memo(function LightboxModal({
   const [loadedFile, setLoadedFile] = useState<string | null>(null);
   const [failedFile, setFailedFile] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
-  const [copiedLink, setCopiedLink] = useState(false);
+  const {
+    copied: copiedLink,
+    copy: copyLink,
+    reset: resetLink,
+  } = useCopyFeedback({ successDurationMs: 1800 });
   const [citationStyle, setCitationStyle] = useCitationStyle();
-  const [copiedCitation, setCopiedCitation] = useState(false);
+  const {
+    copied: copiedCitation,
+    copy: copyCitation,
+    reset: resetCitation,
+  } = useCopyFeedback({
+    successDurationMs: 1800,
+  });
   const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
   const [citePanelOpen, setCitePanelOpen] = useState(false);
   const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
-  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
-    return window.matchMedia('(max-width: 639px)').matches;
-  });
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const mq = window.matchMedia('(max-width: 639px)');
-    const sync = () => setIsMobileViewport(mq.matches);
-    sync();
-    mq.addEventListener?.('change', sync);
-    return () => mq.removeEventListener?.('change', sync);
-  }, []);
+  const isMobileViewport = useMediaQuery('(max-width: 639px)');
 
   const touchStartXRef = useRef<number | null>(null);
   const pinchStartDistRef = useRef<number | null>(null);
@@ -421,22 +416,14 @@ const LightboxModal = memo(function LightboxModal({
     if (!item || typeof window === 'undefined') return;
     const hash = buildHashState({ tab: 'gallery', cat: 'All', img: item.file });
     const url = `${window.location.origin}${window.location.pathname}${hash}`;
-    const ok = await copyTextToClipboard(url);
-    if (ok) {
-      setCopiedLink(true);
-      window.setTimeout(() => setCopiedLink(false), 1800);
-    }
-  }, [item]);
+    await copyLink(url);
+  }, [item, copyLink]);
 
   const handleCopyCitation = useCallback(async () => {
     if (!item) return;
     const text = formatGalleryCitation(item, citationStyle);
-    const ok = await copyTextToClipboard(text);
-    if (ok) {
-      setCopiedCitation(true);
-      window.setTimeout(() => setCopiedCitation(false), 1800);
-    }
-  }, [item, citationStyle]);
+    await copyCitation(text);
+  }, [item, citationStyle, copyCitation]);
 
   useBodyScrollLock(isOpen);
 
@@ -813,8 +800,8 @@ const LightboxModal = memo(function LightboxModal({
     if (item?.file) {
       setFailedFile(null);
       setRetryCount(0);
-      setCopiedLink(false);
-      setCopiedCitation(false);
+      resetLink();
+      resetCitation();
       setMobileDetailsOpen(false);
       cancelPendingFilterFrame();
       cancelPendingPinchFrame();
@@ -830,7 +817,7 @@ const LightboxModal = memo(function LightboxModal({
       setInverted(false);
       setAdjustPanelOpen(false);
     }
-  }, [item?.file, cancelPendingFilterFrame, cancelPendingPinchFrame]);
+  }, [item?.file, cancelPendingFilterFrame, cancelPendingPinchFrame, resetLink, resetCitation]);
 
   const [lazyGalleryByFile, setLazyGalleryByFile] = useState<ReadonlyMap<
     string,

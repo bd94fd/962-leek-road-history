@@ -12,7 +12,7 @@ export interface AccessibleTabItem<T extends string> {
   fullTitle?: string;
 }
 
-export interface AccessibleTabListProps<T extends string> {
+interface AccessibleTabListProps<T extends string> {
   items: readonly AccessibleTabItem<T>[];
   activeId: T;
   onSelect: (id: T) => void;

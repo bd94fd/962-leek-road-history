@@ -42,7 +42,7 @@ function ModalLoadingFallback({ label, onClose }: { label: string; onClose: () =
   );
 }
 
-export interface AppModalsProps {
+interface AppModalsProps {
   lazyRetryTick: number;
   onRetryLazy: (handle: RetryHandle) => void;
   storyReaderState: { storyId: string; storyIds: readonly string[] } | null;

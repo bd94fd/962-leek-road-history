@@ -1,9 +1,9 @@
 import {
-  AlertCircle,
   BookOpen,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
+  CircleAlert,
   FileText,
   MapPin,
   Pause,
@@ -24,9 +24,10 @@ import {
   useAudioTourProgress,
   useAudioTourTime,
 } from '../contexts/audioTourTypes';
+import { useCssHeightVar } from '../hooks/useCssHeightVar';
 import { getRotatingChevronClass } from '../utils/overlayPrimitives';
 
-export interface AudioTourMiniPlayerProps {
+interface AudioTourMiniPlayerProps {
   onOpenStory: (storyId: string, queueStoryIds: readonly string[]) => void;
   onOpenGuidedStop?: (
     tourId: string,
@@ -165,7 +166,7 @@ function MiniPlayerTranscriptDrawer() {
             aria-label="Select British or English speech voice"
             value={preferredVoiceURI ?? ''}
             onChange={(event) => setPreferredVoice?.(event.target.value || null)}
-            className="min-h-[36px] max-w-[240px] rounded-lg bg-white/10 text-white border border-white/20 px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-potteries-brick"
+            className="min-h-[36px] max-w-[240px] rounded-lg bg-white/10 text-white border border-white/20 px-2 py-1 text-xs focus:outline-hidden focus:ring-2 focus:ring-potteries-brick"
           >
             <option value="" className="text-ink-primary bg-white">
               Automatic (en-GB)
@@ -272,33 +273,12 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
     }
   }, [shouldRender]);
 
-  useEffect(() => {
-    if (typeof document === 'undefined') return undefined;
-    const root = document.documentElement;
-    if (!shouldRender) {
-      root.style.removeProperty('--audio-miniplayer-clearance');
-      return undefined;
-    }
-
-    const syncClearance = () => {
-      const el = asideRef.current;
-      if (!el) return;
-      const height = Math.ceil(el.getBoundingClientRect().height);
-      root.style.setProperty('--audio-miniplayer-clearance', `${height + 24}px`);
-    };
-
-    syncClearance();
-    let observer: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined' && asideRef.current) {
-      observer = new ResizeObserver(syncClearance);
-      observer.observe(asideRef.current);
-    }
-
-    return () => {
-      observer?.disconnect();
-      root.style.removeProperty('--audio-miniplayer-clearance');
-    };
-  }, [shouldRender]);
+  useCssHeightVar(asideRef, '--audio-miniplayer-clearance', {
+    enabled: shouldRender,
+    offsetPx: 24,
+    zeroHeightBehavior: 'set',
+    listenWindowResize: false,
+  });
 
   if (!shouldRender) return null;
 
@@ -328,7 +308,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
               className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-potteries-brick text-white shrink-0 mt-0.5 sm:mt-0"
               aria-hidden="true"
             >
-              <AlertCircle className="w-4 h-4" />
+              <CircleAlert className="w-4 h-4" />
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold text-white truncate">{activeTitle}</p>

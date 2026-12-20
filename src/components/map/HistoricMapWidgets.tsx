@@ -14,7 +14,7 @@ import {
 } from '../../contexts/audioTourTypes';
 import { BASE_LAYERS, CORRIDOR_CENTER, HISTORIC_OVERLAYS } from '../../data/mapData';
 import { useActionMenu } from '../../hooks/useActionMenu';
-import { copyTextToClipboard } from '../../utils/citationFormat';
+import { useCopyFeedback } from '../../hooks/useCopyFeedback';
 import {
   type ParsedCoordinateQuery,
   parseCoordinateQuery,
@@ -239,8 +239,14 @@ export const LiveOsgbReadout = memo(function LiveOsgbReadout({
   });
   const coordsRef = useRef(coords);
   coordsRef.current = coords;
-  const [copiedCoords, setCopiedCoords] = useState(false);
-  const [copyCoordsFailed, setCopyCoordsFailed] = useState(false);
+  const {
+    copied: copiedCoords,
+    failed: copyCoordsFailed,
+    copy: copyCoords,
+  } = useCopyFeedback({
+    successDurationMs: 1800,
+    failureDurationMs: 2200,
+  });
   const [gotoOpen, setGotoOpen] = useState(false);
   const [gotoInput, setGotoInput] = useState('');
   const [gotoError, setGotoError] = useState<string | null>(null);
@@ -294,16 +300,7 @@ export const LiveOsgbReadout = memo(function LiveOsgbReadout({
           const latest = coordsRef.current;
           const grid = wgs84ToOsgb36GridRef(latest.lat, latest.lon, 8) ?? CORRIDOR_CENTER.gridRef;
           const text = `${grid} (${latest.lat.toFixed(5)}, ${latest.lon.toFixed(5)})`;
-          void copyTextToClipboard(text).then((ok) => {
-            if (ok) {
-              setCopyCoordsFailed(false);
-              setCopiedCoords(true);
-              window.setTimeout(() => setCopiedCoords(false), 1800);
-            } else {
-              setCopyCoordsFailed(true);
-              window.setTimeout(() => setCopyCoordsFailed(false), 2200);
-            }
-          });
+          void copyCoords(text);
         }}
         className="inline-flex items-center gap-0.5 min-h-[32px] sm:min-h-[28px] px-2 sm:px-1.5 py-0.5 rounded bg-paper-bg hover:bg-surface-muted text-blue-brick cursor-pointer"
       />

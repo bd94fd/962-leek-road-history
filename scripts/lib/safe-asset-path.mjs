@@ -6,7 +6,7 @@
  */
 import path from 'node:path';
 
-export const SAFE_ASSET_FILENAME_REGEX = /^[a-z0-9][a-z0-9._-]*\.(?:png|jpg)$/;
+const SAFE_ASSET_FILENAME_REGEX = /^[a-z0-9][a-z0-9._-]*\.(?:png|jpg)$/;
 
 /**
  * Validates an asset filename and returns its resolved path strictly contained

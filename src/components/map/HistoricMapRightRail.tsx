@@ -1,5 +1,4 @@
 import {
-  AlertTriangle,
   Bookmark,
   BookOpen,
   Check,
@@ -18,6 +17,7 @@ import {
   Printer,
   RotateCw,
   Stamp,
+  TriangleExclamationPoint,
   WifiOff,
 } from 'lucide-react';
 import { type KeyboardEvent, memo, type RefObject, useMemo } from 'react';
@@ -69,7 +69,7 @@ import { LANDMARK_BY_ID } from './mapLeafletIcons';
 type GalleryDataModule = typeof import('../../data/galleryData');
 type InspectorTabId = 'overview' | 'plates' | 'sources';
 
-export interface HistoricMapRightRailProps {
+interface HistoricMapRightRailProps {
   inspectorCardRef: RefObject<HTMLElement | null>;
   inspectorHeadingRef: RefObject<HTMLHeadingElement | null>;
   inspectorTabRefs: RefObject<Record<InspectorTabId, HTMLButtonElement | null>>;
@@ -658,7 +658,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                       </>
                     ) : copyInspectorLinkFailed ? (
                       <>
-                        <AlertTriangle className="w-3 h-3" aria-hidden="true" />
+                        <TriangleExclamationPoint className="w-3 h-3" aria-hidden="true" />
                         <span>Copy failed</span>
                         <span className="sr-only"> for {selectedLandmark.title} link</span>
                       </>

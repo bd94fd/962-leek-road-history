@@ -5,11 +5,11 @@ import {
   Columns2,
   Compass,
   Download,
+  Ellipsis,
   ExternalLink,
   Film,
   Footprints,
   Images,
-  MoreHorizontal,
   Pause,
   Play,
   Printer,
@@ -273,7 +273,7 @@ function TrailMoreMenu({
         onKeyDown={handleTriggerKeyDown}
         className="relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg transition-colors cursor-pointer"
       >
-        <MoreHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
+        <Ellipsis className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span>More</span>
         <span className="sr-only"> actions for {adventureTitle}</span>
       </button>
@@ -360,7 +360,7 @@ function TrailMoreMenu({
   );
 }
 
-export interface ExploreBelowFoldProps {
+interface ExploreBelowFoldProps {
   selectedAdventure: WalkingAdventureId | null;
   setSelectedAdventure: (
     next:

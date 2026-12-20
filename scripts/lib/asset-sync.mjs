@@ -22,7 +22,7 @@ export const DEFAULT_MAX_PAGE_HTML_BYTES = 2 * 1024 * 1024;
 export const DEFAULT_MAX_INPUT_PIXELS = 100_000_000;
 export const DEFAULT_MAX_REDIRECTS = 3;
 export const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
-export const RETRYABLE_STATUSES = new Set([429, 502, 503, 504]);
+const RETRYABLE_STATUSES = new Set([429, 502, 503, 504]);
 
 export class AssetUrlValidationError extends Error {
   constructor(message) {

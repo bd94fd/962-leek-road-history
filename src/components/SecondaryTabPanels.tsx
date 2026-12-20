@@ -43,7 +43,7 @@ interface RetryHandle {
   retry: () => void;
 }
 
-export interface SecondaryTabPanelsProps {
+interface SecondaryTabPanelsProps {
   urlState: CanonicalUrlState;
   urlStateRef: RefObject<CanonicalUrlState>;
   lightboxFileRef: RefObject<string | null>;

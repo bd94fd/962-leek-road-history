@@ -2,7 +2,7 @@
  * Plain-English notes for authentic North Staffordshire & Potteries terms
  * that appear in verified Bucknall, Leek Road, and Caldon Canal archival stories.
  */
-export interface LocalGlossaryTerm {
+interface LocalGlossaryTerm {
   id: string;
   term: string;
   patterns: readonly RegExp[];

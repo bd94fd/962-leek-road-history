@@ -1,7 +1,7 @@
 import { Bookmark } from 'lucide-react';
 import { useSavedCollectionCount } from '../utils/savedCollectionCount';
 
-export interface SavedCollectionTriggerProps {
+interface SavedCollectionTriggerProps {
   collectionDrawerOpen: boolean;
   sharedColParam: string | null;
   onOpen: () => void;

@@ -37,7 +37,7 @@ function extractDerivativeHash(url, stem, suffix, ext) {
   return hash;
 }
 
-export function isExpandedImageVariant(entry) {
+function isExpandedImageVariant(entry) {
   return Boolean(entry && typeof entry === 'object' && typeof entry.full === 'string');
 }
 

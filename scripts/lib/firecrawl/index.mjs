@@ -11,6 +11,7 @@ export {
   DEFAULT_FIRECRAWL_TTL_HOURS,
   MissingApiKeyError,
   QuotaError,
+  UpstreamScrapeError,
 } from './client.mjs';
 export {
   buildFirecrawlDraft,

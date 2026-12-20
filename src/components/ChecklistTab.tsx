@@ -37,9 +37,9 @@ import {
   type SecondarySourceCategory,
 } from '../data/secondaryLeadsData';
 import { useActionMenu } from '../hooks/useActionMenu';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
-import { copyTextToClipboard } from '../utils/citationFormat';
 import { buildChecklistCsv, buildChecklistJson, downloadTextFile } from '../utils/dataExport';
 import type { HashChecklistQueue, HashChecklistStatus } from '../utils/hashState';
 import {
@@ -706,7 +706,7 @@ export default function ChecklistTab({
   notesRef.current = notes;
   const persistTimerRef = useRef<number | null>(null);
   const lastPersistedJsonRef = useRef<string | null>(null);
-  const [copiedBackup, setCopiedBackup] = useState(false);
+  const { copied: copiedBackup, copy: copyBackup } = useCopyFeedback({ successDurationMs: 1800 });
   const [restoreFeedback, setRestoreFeedback] = useState<string | null>(null);
   const [confirmingReset, setConfirmingReset] = useState(false);
 
@@ -1042,11 +1042,7 @@ export default function ChecklistTab({
   const handleCopyBackup = async () => {
     const resolvedNotes = flushPendingNotes();
     const payload: ChecklistStorageV2 = { version: 2, doneIds, notes: resolvedNotes };
-    const ok = await copyTextToClipboard(JSON.stringify(payload, null, 2));
-    if (ok) {
-      setCopiedBackup(true);
-      window.setTimeout(() => setCopiedBackup(false), 1800);
-    }
+    await copyBackup(JSON.stringify(payload, null, 2));
   };
 
   const handleDownloadBackup = () => {

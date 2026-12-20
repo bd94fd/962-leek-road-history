@@ -4,14 +4,11 @@ interface CopyActionButtonProps {
   copied: boolean;
   copyFailed?: boolean;
   idleLabel: string;
-  copiedLabel?: string;
-  failedLabel?: string;
   idleContext?: string;
   copiedContext?: string;
   failedContext?: string;
   idleIcon: ReactNode;
   copiedIcon: ReactNode;
-  failedIcon?: ReactNode;
   labelClassName?: string;
   onClick: () => void;
   className?: string;
@@ -26,26 +23,23 @@ export function CopyActionButton({
   copied,
   copyFailed = false,
   idleLabel,
-  copiedLabel = 'Copied',
-  failedLabel = 'Copy failed',
   idleContext,
   copiedContext,
   failedContext,
   idleIcon,
   copiedIcon,
-  failedIcon,
   labelClassName,
   onClick,
   className,
 }: CopyActionButtonProps) {
-  const visibleLabel = copyFailed ? failedLabel : copied ? copiedLabel : idleLabel;
+  const visibleLabel = copyFailed ? 'Copy failed' : copied ? 'Copied' : idleLabel;
   const context = copyFailed
     ? (failedContext ?? idleContext)
     : copied
       ? copiedContext
       : idleContext;
   const accessibleName = context ? `${visibleLabel} ${context}` : visibleLabel;
-  const icon = copyFailed ? (failedIcon ?? idleIcon) : copied ? copiedIcon : idleIcon;
+  const icon = copyFailed ? idleIcon : copied ? copiedIcon : idleIcon;
 
   return (
     <button type="button" onClick={onClick} aria-label={accessibleName} className={className}>

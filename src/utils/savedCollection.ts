@@ -6,8 +6,8 @@ import {
 } from './savedCollectionCount';
 
 export const MAX_SHARED_COLLECTION_ITEMS = 50;
-export const MAX_SHARED_COLLECTION_URL_CHARS = 4000;
-export const MAX_COLLECTION_IMPORT_BYTES = 512 * 1024;
+const MAX_SHARED_COLLECTION_URL_CHARS = 4000;
+const MAX_COLLECTION_IMPORT_BYTES = 512 * 1024;
 export const MAX_COLLECTION_TITLE_LENGTH = 120;
 export const MAX_COLLECTION_DESCRIPTION_LENGTH = 500;
 export const MAX_SAVED_ITEM_NOTE_LENGTH = 500;
@@ -45,7 +45,7 @@ export function getSavedItemKey(kind: SavedItemKind, id: string): string {
   return `${kind}:${id.trim()}`;
 }
 
-export const CUSTOM_COMPARISON_ID_PREFIX = 'custom:';
+const CUSTOM_COMPARISON_ID_PREFIX = 'custom:';
 
 export function buildCustomComparisonId(beforeFile: string, afterFile: string): string {
   return `${CUSTOM_COMPARISON_ID_PREFIX}${beforeFile.trim()}|${afterFile.trim()}`;
@@ -65,7 +65,7 @@ export function parseCustomComparisonId(
   return { beforeFile, afterFile };
 }
 
-export function isValidComparisonId(id: string, validation?: CollectionValidationSets): boolean {
+function isValidComparisonId(id: string, validation?: CollectionValidationSets): boolean {
   const trimmed = id.trim();
   if (!trimmed || trimmed === 'custom') return false;
   if (trimmed.startsWith(CUSTOM_COMPARISON_ID_PREFIX)) {
@@ -85,7 +85,7 @@ export function isValidComparisonId(id: string, validation?: CollectionValidatio
   return true;
 }
 
-export interface CollectionValidationSets {
+interface CollectionValidationSets {
   validPlates?: ReadonlySet<string>;
   validComparisons?: ReadonlySet<string>;
   validSources?: ReadonlySet<string>;
@@ -93,14 +93,14 @@ export interface CollectionValidationSets {
   validLandmarks?: ReadonlySet<string>;
 }
 
-export interface DecodedCollectionResult {
+interface DecodedCollectionResult {
   collection: SavedCollectionState;
   totalValid: number;
   droppedCount: number;
   truncated: boolean;
 }
 
-export interface EncodedCollectionResult {
+interface EncodedCollectionResult {
   param: string;
   includedCount: number;
   totalCount: number;

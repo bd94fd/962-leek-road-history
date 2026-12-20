@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, Download, TrendingUp } from 'lucide-re
 import { memo, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { SOLD_PRICES_962, TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
 import type { SourceId } from '../data/sources';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import { buildPricesCsv, buildPricesJson, downloadTextFile } from '../utils/dataExport';
@@ -65,48 +66,6 @@ function extractDecimalYear(yyyymmdd: number): number {
 
 const DESKTOP_MEDIA_QUERY = '(min-width: 1024px)';
 const PRINT_MEDIA_QUERY = 'print';
-
-function getInitialDesktopOrPrint(): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return true;
-  }
-  return (
-    window.matchMedia(DESKTOP_MEDIA_QUERY).matches || window.matchMedia(PRINT_MEDIA_QUERY).matches
-  );
-}
-
-function useIsDesktopOrPrint(isPrinting: boolean): boolean {
-  const [matches, setMatches] = useState<boolean>(getInitialDesktopOrPrint);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-      setMatches(true);
-      return;
-    }
-    const desktopMql = window.matchMedia(DESKTOP_MEDIA_QUERY);
-    const printMql = window.matchMedia(PRINT_MEDIA_QUERY);
-    const sync = () => {
-      setMatches(desktopMql.matches || printMql.matches);
-    };
-    sync();
-    if (typeof desktopMql.addEventListener === 'function') {
-      desktopMql.addEventListener('change', sync);
-      printMql.addEventListener('change', sync);
-      return () => {
-        desktopMql.removeEventListener('change', sync);
-        printMql.removeEventListener('change', sync);
-      };
-    }
-    desktopMql.addListener(sync);
-    printMql.addListener(sync);
-    return () => {
-      desktopMql.removeListener(sync);
-      printMql.removeListener(sync);
-    };
-  }, []);
-
-  return isPrinting || matches;
-}
 
 interface PreparedTerraceSale {
   row: (typeof TERRACE_SALES)[number];
@@ -626,7 +585,9 @@ export default function PricesTab({
   onSortChange,
 }: PricesTabProps) {
   const isPrinting = useContext(PrintModeContext);
-  const showDesktopTable = useIsDesktopOrPrint(isPrinting);
+  const isDesktopViewport = useMediaQuery(DESKTOP_MEDIA_QUERY, { defaultValue: true });
+  const isPrintMedia = useMediaQuery(PRINT_MEDIA_QUERY, { defaultValue: false });
+  const showDesktopTable = isPrinting || isDesktopViewport || isPrintMedia;
   const { keyword, setKeyword, handleKeywordChange, searchInputRef } = useTabSearchQuerySync({
     initialQuery,
     focusRequestNonce,

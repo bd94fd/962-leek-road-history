@@ -123,6 +123,16 @@ export async function queryTnaDiscovery({
         userAgent: USER_AGENT,
       })
     : deduped;
+  for (const hit of enriched) {
+    if (typeof hit?.hierarchyError === 'string' && hit.hierarchyError.trim()) {
+      errors.push({
+        id: hit.id ?? null,
+        query: hit.query ?? null,
+        stage: 'hierarchy',
+        error: hit.hierarchyError.trim(),
+      });
+    }
+  }
   const { accepted: records, rejected } = filterResearchRecords(enriched);
   return { records, rejected, errors };
 }

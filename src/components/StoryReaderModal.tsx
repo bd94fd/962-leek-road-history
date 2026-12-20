@@ -47,8 +47,9 @@ import { resolveStoryPlateItems, STORY_PLATES_BY_FILE } from '../data/storyPlate
 import { STORY_RESIDENTS_BY_STORY_ID } from '../data/storyResidentsIndex';
 import type { GalleryItem, ResidentRecord } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
-import { copyTextToClipboard } from '../utils/citationFormat';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
+import { prefersReducedMotion } from '../utils/motion';
 import { DESKTOP_MODAL_RADIUS_CLASS } from '../utils/overlayPrimitives';
 import { toggleSavedStory, useIsSavedItem } from '../utils/savedCollection';
 import { useWalkPassport } from '../utils/walkPassport';
@@ -331,7 +332,15 @@ function StoryReaderModalInner({
   }, [registerStoryAdvanceListener]);
 
   const [sourcesExpanded, setSourcesExpanded] = useState(false);
-  const [shareStatus, setShareStatus] = useState<string | null>(null);
+  const {
+    notice: shareStatus,
+    copy: copyShareUrl,
+    showNotice: showShareNotice,
+    reset: resetShareStatus,
+  } = useCopyFeedback({
+    successDurationMs: 2600,
+    failureDurationMs: 2600,
+  });
   const [activeGlossaryTerm, setActiveGlossaryTerm] = useState<string | null>(null);
   const sourcesDetailsRef = useRef<HTMLDetailsElement | null>(null);
 
@@ -356,8 +365,8 @@ function StoryReaderModalInner({
   useEffect(() => {
     if (!story.id) return;
     setActiveGlossaryTerm(null);
-    setShareStatus(null);
-  }, [story.id]);
+    resetShareStatus();
+  }, [story.id, resetShareStatus]);
 
   const handleShareStory = useCallback(async () => {
     const shareUrl =
@@ -371,7 +380,7 @@ function StoryReaderModalInner({
           text: story.hook,
           url: shareUrl,
         });
-        setShareStatus('Story shared');
+        showShareNotice('Story shared');
         return;
       } catch (err) {
         if (err instanceof DOMException && err.name === 'AbortError') {
@@ -379,15 +388,11 @@ function StoryReaderModalInner({
         }
       }
     }
-    const copied = await copyTextToClipboard(shareUrl);
-    setShareStatus(copied ? 'Story link copied' : 'Copy link from address bar');
-  }, [story.hook, story.id, story.title]);
-
-  useEffect(() => {
-    if (!shareStatus || typeof window === 'undefined') return;
-    const timer = window.setTimeout(() => setShareStatus(null), 2600);
-    return () => window.clearTimeout(timer);
-  }, [shareStatus]);
+    await copyShareUrl(shareUrl, {
+      successNotice: 'Story link copied',
+      failureNotice: 'Copy link from address bar',
+    });
+  }, [story.hook, story.id, story.title, showShareNotice, copyShareUrl]);
 
   const handleJumpToSources = useCallback(() => {
     setSourcesExpanded(true);
@@ -484,12 +489,8 @@ function StoryReaderModalInner({
     if (!isPlaying) return;
     const activeEl = segmentRefs.current[currentSegmentIndex];
     if (!activeEl || typeof activeEl.scrollIntoView !== 'function') return;
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     activeEl.scrollIntoView({
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
       block: 'nearest',
     });
   }, [isPlaying, currentSegmentIndex]);

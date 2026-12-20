@@ -23,7 +23,7 @@ import {
   setMapView,
 } from './mapLeafletIcons';
 
-export interface UseHistoricMapGpsOptions {
+interface UseHistoricMapGpsOptions {
   isActive: boolean;
   isPrinting: boolean;
   mapInstanceRef: RefObject<L.Map | null>;

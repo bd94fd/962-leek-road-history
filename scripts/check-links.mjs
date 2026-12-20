@@ -1451,6 +1451,7 @@ export async function probeTnaDiscoveryUrl(
       const hierarchy = await resolveTnaRecordHierarchy(recordId, {
         detailsBaseUrl: apiBaseUrl,
         cache: tnaCache,
+        cacheDir: null,
         fetchImpl,
         ...(lookup ? { lookup } : {}),
         timeoutMs,

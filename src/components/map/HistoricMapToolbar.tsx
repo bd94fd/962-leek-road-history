@@ -1,5 +1,4 @@
 import {
-  AlertTriangle,
   ArrowLeftRight,
   Camera,
   Check,
@@ -14,6 +13,7 @@ import {
   RotateCcw,
   Ruler,
   SlidersHorizontal,
+  TriangleExclamationPoint,
   X,
 } from 'lucide-react';
 import { type KeyboardEvent, memo, type RefObject } from 'react';
@@ -64,7 +64,7 @@ import {
   type PinFilter,
 } from './mapLeafletIcons';
 
-export interface HistoricMapToolbarProps {
+interface HistoricMapToolbarProps {
   comparisonMode: ComparisonMode;
   onSelectComparisonMode: (mode: ComparisonMode) => void;
   historicOpacity: number;
@@ -712,7 +712,10 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                         </>
                       ) : copyMapLinkFailed ? (
                         <>
-                          <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <TriangleExclamationPoint
+                            className="w-3.5 h-3.5 shrink-0"
+                            aria-hidden="true"
+                          />
                           <span>Copy failed</span>
                           <span className="sr-only"> for current map view link</span>
                         </>

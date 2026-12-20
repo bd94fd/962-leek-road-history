@@ -9,12 +9,12 @@ import {
   ChevronRight,
   Clock,
   Columns2,
+  Ellipsis,
   Expand,
   Grid2x2,
   Layers,
   LinkHorizontal,
   MapPin,
-  MoreHorizontal,
   RotateCcw,
   SquareAxisVertical,
   ZoomIn,
@@ -39,7 +39,7 @@ import { GALLERY_COUNT } from '../data/landingData';
 import { TIMELINE_EVENTS_BY_LANDMARK_ID } from '../data/landmarkTimelineIndex';
 import { STORY_SUMMARY_BASES } from '../data/localStoriesIndex';
 import type { ComparisonPair, GalleryCategory, GalleryItem } from '../data/types';
-import { copyTextToClipboard } from '../utils/citationFormat';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { computeComparisonStageAspect, getDefaultPlateFit } from '../utils/comparisonFraming';
 import { buildHashState, type HashImageCompareMode, type MapUrlParams } from '../utils/hashState';
 import {
@@ -738,7 +738,13 @@ export default function ImageComparisonViewer({
 
   const [browserOpen, setBrowserOpen] = useState(false);
   const [browserQuery, setBrowserQuery] = useState('');
-  const [copiedLink, setCopiedLink] = useState(false);
+  const {
+    copied: copiedLink,
+    copy: copyComparisonLink,
+    reset: resetComparisonLink,
+  } = useCopyFeedback({
+    successDurationMs: 2000,
+  });
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement | null>(null);
   const moreMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -990,7 +996,7 @@ export default function ImageComparisonViewer({
     setShowAfterInToggle(false);
     setScale(LIGHTBOX_MIN_SCALE);
     setPan({ x: 0, y: 0 });
-    setCopiedLink(false);
+    resetComparisonLink();
   }, [
     activePair.id,
     controlledComparePosition,
@@ -999,6 +1005,7 @@ export default function ImageComparisonViewer({
     cancelFadeRaf,
     cancelPanRaf,
     cancelWipeRaf,
+    resetComparisonLink,
   ]);
 
   // Sync controlled alternate plate indices without resetting zoom, pan, slider, fade, or toggle state
@@ -1204,14 +1211,9 @@ export default function ImageComparisonViewer({
       typeof window !== 'undefined'
         ? `${window.location.origin}${window.location.pathname}${window.location.search}`
         : '';
-    const ok = await copyTextToClipboard(`${base}${hash}`);
-    if (ok) {
-      setCopiedLink(true);
-      window.setTimeout(() => {
-        setCopiedLink(false);
-      }, 2000);
-    }
+    await copyComparisonLink(`${base}${hash}`);
   }, [
+    copyComparisonLink,
     isCustomMode,
     activePair.id,
     mode,
@@ -1814,7 +1816,7 @@ export default function ImageComparisonViewer({
                     : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                 }`}
               >
-                <MoreHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <Ellipsis className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>More</span>
               </button>
 

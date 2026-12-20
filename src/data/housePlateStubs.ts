@@ -6,7 +6,7 @@ export interface PlateStub {
   archiveRef?: string;
 }
 
-export interface HousePlateStub extends PlateStub {
+interface HousePlateStub extends PlateStub {
   alt: string;
   variant: ImageVariant;
 }

@@ -107,7 +107,7 @@ export function getGalleryItemDecade(dateText: string): string | null {
 
 export { isDecadeCompatibleWithEra } from './hashState';
 
-export interface GalleryFacetOption {
+interface GalleryFacetOption {
   value: string;
   count: number;
 }

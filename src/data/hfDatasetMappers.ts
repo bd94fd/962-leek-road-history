@@ -27,7 +27,7 @@ import type {
 } from './types';
 import type { Walkthrough } from './walkthroughs';
 
-export interface ImageManifestRecord {
+interface ImageManifestRecord {
   file: string;
   caption: string;
   alt: string;
@@ -283,7 +283,7 @@ export function mapLandmarkRows(
   });
 }
 
-export interface HfPriceRow {
+interface HfPriceRow {
   scope: '962_leek_road' | 'terrace_comparable' | 'terrace_epc_only';
   house_no: string;
   date: string | null;

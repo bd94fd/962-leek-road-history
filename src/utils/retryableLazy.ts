@@ -3,7 +3,7 @@ import { type ComponentType, type LazyExoticComponent, lazy } from 'react';
 // biome-ignore lint/suspicious/noExplicitAny: React.lazy requires ComponentType<any> constraint
 type AnyComponent = ComponentType<any>;
 
-export interface RetryableLazyHandle<T extends AnyComponent> {
+interface RetryableLazyHandle<T extends AnyComponent> {
   getComponent: () => LazyExoticComponent<T>;
   retry: () => void;
   preload: () => Promise<{ default: T }>;

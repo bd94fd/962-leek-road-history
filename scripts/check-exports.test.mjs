@@ -129,12 +129,72 @@ describe('scripts/check-exports.mjs', () => {
     ]);
   });
 
+  it('ignores TypeScript inline type queries so they do not wildcard-mark the target module', () => {
+    const dir = makeTempDir();
+    const targetFile = path.join(dir, 'savedModel.ts');
+    const callerFile = path.join(dir, 'consumer.ts');
+    fs.writeFileSync(
+      targetFile,
+      'export interface SavedItem { id: string; }\nexport const UNUSED_CONST = 1;\nexport function usedFn() {}\n'
+    );
+    fs.writeFileSync(
+      callerFile,
+      [
+        "import { usedFn } from './savedModel';",
+        "type Alias = import('./savedModel').SavedItem;",
+        "type PartialAlias = Partial<import('./savedModel').SavedItem>;",
+        "type ModType = typeof import('./savedModel');",
+        'export const ref = usedFn;',
+      ].join('\n')
+    );
+
+    const usedByFile = new Map();
+    const wildcardFiles = new Set();
+    collectImports(callerFile, usedByFile, wildcardFiles);
+
+    const targetRel = path
+      .relative(path.resolve(import.meta.dirname, '..'), targetFile)
+      .split(path.sep)
+      .join('/');
+    expect(wildcardFiles.has(targetRel)).toBe(false);
+    expect([...(usedByFile.get(targetRel) ?? [])]).toEqual(['usedFn']);
+  });
+
+  it('tracks named member accesses on loadTsModule(path.join(ROOT, ...)) calls', () => {
+    const dir = makeTempDir();
+    const callerFile = path.join(dir, 'scriptCaller.mjs');
+    fs.writeFileSync(
+      callerFile,
+      [
+        "import path from 'node:path';",
+        "const mod = await loadTsModule(path.join(ROOT, 'src', 'data', 'overviewData.ts'));",
+        'console.log(mod.KEY_FACTS);',
+      ].join('\n')
+    );
+
+    const usedByFile = new Map();
+    const wildcardFiles = new Set();
+    collectImports(callerFile, usedByFile, wildcardFiles);
+
+    expect(wildcardFiles.has('src/data/overviewData.ts')).toBe(false);
+    expect(usedByFile.get('src/data/overviewData.ts')?.has('KEY_FACTS')).toBe(true);
+  });
+
   it('passes export boundary check on the repository with zero violations and zero stale allowlist entries', () => {
     const result = runExportBoundaryCheck();
     expect(result.violations).toEqual([]);
     expect(result.staleAllowlist).toEqual([]);
     expect(result.totalExportsChecked).toBeGreaterThan(100);
     expect(result.moduleCount).toBeGreaterThan(50);
+  });
+
+  it('validates scripts/lib/ exports and flags stale scripts/lib allowlist entries', () => {
+    const result = runExportBoundaryCheck({
+      allowedUnusedExports: new Set(['scripts/lib/media-catalogs.mjs:MEDIA_CATALOGS']),
+    });
+    expect(result.staleAllowlist).toContain(
+      'scripts/lib/media-catalogs.mjs:MEDIA_CATALOGS (export now has a production caller)'
+    );
   });
 
   it('flags stale ALLOWED_UNUSED_EXPORTS entries for missing or now-used exports', () => {

@@ -18,7 +18,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import * as esbuild from 'esbuild';
+import { loadTsModule } from './generate-storytelling-indexes.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DEFAULT_OUT_DIR = path.join(ROOT, 'dist', 'hf-dataset');
@@ -38,20 +38,6 @@ Examples:
   npm run export:hf-dataset
   node scripts/export-hf-dataset.mjs --out /tmp/hf-dataset
 `);
-}
-
-async function importTsModule(absPath) {
-  const result = await esbuild.build({
-    entryPoints: [absPath],
-    bundle: true,
-    format: 'esm',
-    platform: 'node',
-    write: false,
-    logLevel: 'silent',
-  });
-  const code = result.outputFiles[0].text;
-  const dataUrl = `data:text/javascript;base64,${Buffer.from(code, 'utf8').toString('base64')}`;
-  return import(/* @vite-ignore */ dataUrl);
 }
 
 function writeJsonl(filePath, records) {
@@ -285,18 +271,18 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     walkthroughsMod,
     mappersMod,
   ] = await Promise.all([
-    importTsModule(path.join(ROOT, 'src', 'data', 'terraceLedger.ts')),
-    importTsModule(path.join(ROOT, 'src', 'data', 'timelineData.ts')),
-    importTsModule(path.join(ROOT, 'src', 'data', 'sources.ts')),
-    importTsModule(path.join(ROOT, 'src', 'data', 'mapData.ts')),
-    importTsModule(path.join(ROOT, 'src', 'data', 'pricesData.ts')),
-    importTsModule(path.join(ROOT, 'src', 'data', 'localStories.ts')),
-    importTsModule(path.join(ROOT, 'src', 'data', 'comparisonPairs.ts')),
-    importTsModule(path.join(ROOT, 'src', 'data', 'timelineSpatialLayers.ts')),
-    importTsModule(path.join(ROOT, 'src', 'data', 'evidenceLinkFiles.ts')),
-    importTsModule(path.join(ROOT, 'src', 'data', 'overviewData.ts')),
-    importTsModule(path.join(ROOT, 'src', 'data', 'walkthroughs.ts')),
-    importTsModule(path.join(ROOT, 'src', 'data', 'hfDatasetMappers.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'terraceLedger.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'timelineData.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'sources.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'mapData.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'pricesData.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'localStories.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'comparisonPairs.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'timelineSpatialLayers.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'evidenceLinkFiles.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'overviewData.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'walkthroughs.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'hfDatasetMappers.ts')),
   ]);
 
   const archivalRecords = JSON.parse(
