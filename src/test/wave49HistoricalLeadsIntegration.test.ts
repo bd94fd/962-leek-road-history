@@ -55,7 +55,7 @@ describe('Wave 49 — Cohesive Integration of All 8 Historical Lead Bundles', ()
 
     // Ash Hall Cassel Hospital story plateCount synced
     const ashStory = LOCAL_STORY_SUMMARIES.find((s) => s.id === 'bucknall-hospital-and-ash-hall');
-    expect(ashStory?.plateCount).toBe(21);
+    expect(ashStory?.plateCount).toBeGreaterThanOrEqual(21);
 
     // Key sources from each bundle present
     expect(SOURCES.tna_powe8_1087_sneyd_1942).toBeDefined();

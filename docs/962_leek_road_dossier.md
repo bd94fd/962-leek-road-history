@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**1496 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **361 entries** in `src/data/commonsSources.json`, **380 entries** in `src/data/pastTrackSources.json`, **132 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**1692 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **379 entries** in `src/data/commonsSources.json`, **395 entries** in `src/data/pastTrackSources.json`, **161 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -1659,6 +1659,597 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Hanley Park (2012) — archival photograph by nOrman sOLe (Flickr 8061494003)](../public/images/flickr_8061494003.jpg)
 ![Hanley Cemetery (2010) — archival photograph by 28th61st (Flickr 38959255974)](../public/images/flickr_38959255974.jpg)
 
+
+### Wave 81 — Historic Photos, Aerials & Museum Visuals
+
+![Rally in Bucknall Park whole photo (1956, hnccphvv6) — Flickr archival photograph (Flickr 35887536884)](../public/images/flickr_1956_35887536884_rally_in_bucknall_park_whole_pho.jpg)
+*Rally in Bucknall Park whole photo (1956, hnccphvv6) — Flickr archival photograph (Flickr 35887536884)*
+
+![Rally in the Bucknall Park 1956 (1956, hnccphvv6) — Flickr archival photograph (Flickr 35913183623)](../public/images/flickr_1956_35913183623_rally_in_the_bucknall_park_1956.jpg)
+*Rally in the Bucknall Park 1956 (1956, hnccphvv6) — Flickr archival photograph (Flickr 35913183623)*
+
+![Dividy (1963–1964, hnccphvv6) — Flickr archival photograph (Flickr 35912081763)](../public/images/flickr_1963_35912081763_dividy.jpg)
+*Dividy (1963–1964, hnccphvv6) — Flickr archival photograph (Flickr 35912081763)*
+
+![Potteries 908 908UVT (1 January 1970, Mutly's Transport Fots) — Flickr archival photograph (Flickr 46124188345)](../public/images/flickr_1970_46124188345_potteries_908_908uvt.jpg)
+*Potteries 908 908UVT (1 January 1970, Mutly's Transport Fots) — Flickr archival photograph (Flickr 46124188345)*
+
+![From the Valleys to the Potteries (1 June 1976, Lost-Albion) — Flickr archival photograph (Flickr 9668474262)](../public/images/flickr_1976_9668474262_from_the_valleys_to_the_potterie.jpg)
+*From the Valleys to the Potteries (1 June 1976, Lost-Albion) — Flickr archival photograph (Flickr 9668474262)*
+
+![A bus in the landscape. (1 January 1979, Renown) — Flickr archival photograph (Flickr 8310524512)](../public/images/flickr_1979_8310524512_a_bus_in_the_landscape.jpg)
+*A bus in the landscape. (1 January 1979, Renown) — Flickr archival photograph (Flickr 8310524512)*
+
+![staffs - stoniers goldenhill-comfy-lux har215c aec on hire hanley 80 JL (1 January 1980, johnmightycat1) — Flickr archival photograph (Flickr 5985050918)](../public/images/flickr_1980_5985050918_staffs_stoniers_goldenhill_comfy.jpg)
+*staffs - stoniers goldenhill-comfy-lux har215c aec on hire hanley 80 JL (1 January 1980, johnmightycat1) — Flickr archival photograph (Flickr 5985050918)*
+
+![Crew change ... again. (1 January 1980, Renown) — Flickr archival photograph (Flickr 8230966580)](../public/images/flickr_1980_8230966580_crew_change_again.jpg)
+*Crew change ... again. (1 January 1980, Renown) — Flickr archival photograph (Flickr 8230966580)*
+
+![staffs - stoniers goldenhill ael173b still in bournemouth colours hanley mid 80 JL (1 January 1980, johnmightycat1) — Flickr archival photograph (Flickr 8331951524)](../public/images/flickr_1980_8331951524_staffs_stoniers_goldenhill_ael17.jpg)
+*staffs - stoniers goldenhill ael173b still in bournemouth colours hanley mid 80 JL (1 January 1980, johnmightycat1) — Flickr archival photograph (Flickr 8331951524)*
+
+![staffs - stoniers goldenhill etj125f still in lut livery at hanley 6-80 JL (1 June 1980, johnmightycat1) — Flickr archival photograph (Flickr 8331951550)](../public/images/flickr_1980_8331951550_staffs_stoniers_goldenhill_etj12.jpg)
+*staffs - stoniers goldenhill etj125f still in lut livery at hanley 6-80 JL (1 June 1980, johnmightycat1) — Flickr archival photograph (Flickr 8331951550)*
+
+![staffs - stoniers goldenhill mtx500e hanley 82 JL (1 January 1982, johnmightycat1) — Flickr archival photograph (Flickr 5984352083)](../public/images/flickr_1982_5984352083_staffs_stoniers_goldenhill_mtx50.jpg)
+*staffs - stoniers goldenhill mtx500e hanley 82 JL (1 January 1982, johnmightycat1) — Flickr archival photograph (Flickr 5984352083)*
+
+![Depressingly dull day in Dividy Road (1 January 1985, Renown) — Flickr archival photograph (Flickr 7421473346)](../public/images/flickr_1985_7421473346_depressingly_dull_day_in_dividy.jpg)
+*Depressingly dull day in Dividy Road (1 January 1985, Renown) — Flickr archival photograph (Flickr 7421473346)*
+
+![Dawlish Drive Daimler. (1 January 1985, Renown) — Flickr archival photograph (Flickr 7882862286)](../public/images/flickr_1985_7882862286_dawlish_drive_daimler.jpg)
+*Dawlish Drive Daimler. (1 January 1985, Renown) — Flickr archival photograph (Flickr 7882862286)*
+
+![A personal favourite. (1 January 1986, Renown) — Flickr archival photograph (Flickr 25881978834)](../public/images/flickr_1986_25881978834_a_personal_favourite.jpg)
+*A personal favourite. (1 January 1986, Renown) — Flickr archival photograph (Flickr 25881978834)*
+
+![staffs - stoniers goldenhill wet176l hanley 86 JL (1 January 1986, johnmightycat1) — Flickr archival photograph (Flickr 5985050912)](../public/images/flickr_1986_5985050912_staffs_stoniers_goldenhill_wet17.jpg)
+*staffs - stoniers goldenhill wet176l hanley 86 JL (1 January 1986, johnmightycat1) — Flickr archival photograph (Flickr 5985050912)*
+
+![staffs - stoniers goldenhill nck110j hanley c85 JL (1 January 1985, johnmightycat1) — Flickr archival photograph (Flickr 6826073061)](../public/images/flickr_1985_6826073061_staffs_stoniers_goldenhill_nck11.jpg)
+*staffs - stoniers goldenhill nck110j hanley c85 JL (1 January 1985, johnmightycat1) — Flickr archival photograph (Flickr 6826073061)*
+
+![End of the Line (27 April 1975, David Blower) — Flickr archival photograph (Flickr 40340023341)](../public/images/flickr_1975_40340023341_end_of_the_line.jpg)
+*End of the Line (27 April 1975, David Blower) — Flickr archival photograph (Flickr 40340023341)*
+
+![Ford Green (23 March 1976, David Blower) — Flickr archival photograph (Flickr 16254018078)](../public/images/flickr_1976_16254018078_ford_green.jpg)
+*Ford Green (23 March 1976, David Blower) — Flickr archival photograph (Flickr 16254018078)*
+
+![Narrow Carrying...the End (1993, Water and Rails) — Flickr archival photograph (Flickr 32721842531)](../public/images/flickr_1993_32721842531_narrow_carrying_the_end.jpg)
+*Narrow Carrying...the End (1993, Water and Rails) — Flickr archival photograph (Flickr 32721842531)*
+
+![Backloading (1993, Water and Rails) — Flickr archival photograph (Flickr 32722514371)](../public/images/flickr_1993_32722514371_backloading.jpg)
+*Backloading (1993, Water and Rails) — Flickr archival photograph (Flickr 32722514371)*
+
+![staffs - trent x mersey x caldon canal junction etruria 10-93 JL (1 October 1993, johnmightycat1) — Flickr archival photograph (Flickr 5984616669)](../public/images/flickr_1993_5984616669_staffs_trent_x_mersey_x_caldon_c.jpg)
+*staffs - trent x mersey x caldon canal junction etruria 10-93 JL (1 October 1993, johnmightycat1) — Flickr archival photograph (Flickr 5984616669)*
+
+![Bucknall Hospital (2 November 2014, robmcrorie) — Flickr archival photograph (Flickr 16095139381)](../public/images/flickr_2014_16095139381_bucknall_hospital.jpg)
+*Bucknall Hospital (2 November 2014, robmcrorie) — Flickr archival photograph (Flickr 16095139381)*
+
+![In urgent need of repair! (25 February 2014, stokeyouth1) — Flickr archival photograph (Flickr 12778506075)](../public/images/flickr_2014_12778506075_in_urgent_need_of_repair.jpg)
+*In urgent need of repair! (25 February 2014, stokeyouth1) — Flickr archival photograph (Flickr 12778506075)*
+
+![filcher - Bertie Filcher - BUCKNALL (ST. MARY) CHURCHYARD (28 April 2016, BJohncock) — Flickr archival photograph (Flickr 26612270361)](../public/images/flickr_2016_26612270361_filcher_bertie_filcher_bucknall.jpg)
+*filcher - Bertie Filcher - BUCKNALL (ST. MARY) CHURCHYARD (28 April 2016, BJohncock) — Flickr archival photograph (Flickr 26612270361)*
+
+![waine - Albert Waine - BUCKNALL (ST. MARY) CHURCHYARD (29 April 2016, BJohncock) — Flickr archival photograph (Flickr 26445263250)](../public/images/flickr_2016_26445263250_waine_albert_waine_bucknall_st_m.jpg)
+*waine - Albert Waine - BUCKNALL (ST. MARY) CHURCHYARD (29 April 2016, BJohncock) — Flickr archival photograph (Flickr 26445263250)*
+
+![Bratt - Norman Ernest Bratt - BUCKNALL (ST. MARY) CHURCHYARD (29 April 2016, BJohncock) — Flickr archival photograph (Flickr 26624550112)](../public/images/flickr_2016_26624550112_bratt_norman_ernest_bratt_buckna.jpg)
+*Bratt - Norman Ernest Bratt - BUCKNALL (ST. MARY) CHURCHYARD (29 April 2016, BJohncock) — Flickr archival photograph (Flickr 26624550112)*
+
+![Grey Day Modernism - Harrison & Son Lichfield Street Hanley Stoke-on-Trent photo courtesy Stoke Sentinel pic Bert Bentley (19 June 2022, nigeldale) — Flickr archival photograph (Flickr 52157579969)](../public/images/flickr_2022_52157579969_grey_day_modernism_harrison_son.jpg)
+*Grey Day Modernism - Harrison & Son Lichfield Street Hanley Stoke-on-Trent photo courtesy Stoke Sentinel pic Bert Bentley (19 June 2022, nigeldale) — Flickr archival photograph (Flickr 52157579969)*
+
+![Lord Nelson Pottery Works, Hanley (16 November 2022, Nigel Shuttleworth) — Flickr archival photograph (Flickr 52503479864)](../public/images/flickr_2022_52503479864_lord_nelson_pottery_works_hanley.jpg)
+*Lord Nelson Pottery Works, Hanley (16 November 2022, Nigel Shuttleworth) — Flickr archival photograph (Flickr 52503479864)*
+
+![Physic-Brummy1 (1874) — Wikimedia Commons](../public/images/commons_1874_physic_brummy1.jpg)
+*Physic-Brummy1 (1874) — Wikimedia Commons*
+
+![Hanley High School (1894–1902) — Wikimedia Commons](../public/images/commons_undated_hanley_high_school.jpg)
+*Hanley High School (1894–1902) — Wikimedia Commons*
+
+![Ford Green & Smallthorne station site geograph-3523726-by-Ben-Brooksbank (6 September 1999) — Wikimedia Commons](../public/images/commons_1999_ford_green_smallthorne_station_site_geogra.jpg)
+*Ford Green & Smallthorne station site geograph-3523726-by-Ben-Brooksbank (6 September 1999) — Wikimedia Commons*
+
+![Stoke-on-trent terrace housing (29 January 2002) — Wikimedia Commons](../public/images/commons_2002_stoke_on_trent_terrace_housing.jpg)
+*Stoke-on-trent terrace housing (29 January 2002) — Wikimedia Commons*
+
+![Hanley. Hanley Park (29 July 2005) — Wikimedia Commons](../public/images/commons_2005_hanley_hanley_park.jpg)
+*Hanley. Hanley Park (29 July 2005) — Wikimedia Commons*
+
+![Bethesda Methodist Church, Hanley (18 June 2012) — Wikimedia Commons](../public/images/commons_2012_bethesda_methodist_church_hanley.jpg)
+*Bethesda Methodist Church, Hanley (18 June 2012) — Wikimedia Commons*
+
+![Caldon Canal passes through Hanley Park, Stoke-on-Trent (22 March 2014) — Wikimedia Commons](../public/images/commons_2014_caldon_canal_passes_through_hanley_park_st.jpg)
+*Caldon Canal passes through Hanley Park, Stoke-on-Trent (22 March 2014) — Wikimedia Commons*
+
+![St Philip and St James Church at Milton crossroads (25 May 2017) — Wikimedia Commons](../public/images/commons_2017_st_philip_and_st_james_church_at_milton_cr.jpg)
+*St Philip and St James Church at Milton crossroads (25 May 2017) — Wikimedia Commons*
+
+![St Philip and St James, Milton (25 May 2017) — Wikimedia Commons](../public/images/commons_2017_st_philip_and_st_james_milton.jpg)
+*St Philip and St James, Milton (25 May 2017) — Wikimedia Commons*
+
+![ALBION HOTEL - Lichfield Street, Stoke-on-Trent - Flickr - secret coach park (13 January 2018) — Wikimedia Commons](../public/images/commons_2018_albion_hotel_lichfield_street_stoke_on_tre.jpg)
+*ALBION HOTEL - Lichfield Street, Stoke-on-Trent - Flickr - secret coach park (13 January 2018) — Wikimedia Commons*
+
+![All Saints' church, Stoke on Trent (50697828263) (8 August 2018) — Wikimedia Commons](../public/images/commons_2018_all_saints_church_stoke_on_trent_506978282.jpg)
+*All Saints' church, Stoke on Trent (50697828263) (8 August 2018) — Wikimedia Commons*
+
+![All Saints' church, Stoke on Trent (50698572796) (8 August 2018) — Wikimedia Commons](../public/images/commons_2018_all_saints_church_stoke_on_trent_506985727.jpg)
+*All Saints' church, Stoke on Trent (50698572796) (8 August 2018) — Wikimedia Commons*
+
+![73 square (6 September 2019) — Wikimedia Commons](../public/images/commons_2019_73_square.jpg)
+*73 square (6 September 2019) — Wikimedia Commons*
+
+![St George and St Martin, Birches Head, Stoke-on-Trent (57) (6 September 2019) — Wikimedia Commons](../public/images/commons_2019_st_george_and_st_martin_birches_head_stoke.jpg)
+*St George and St Martin, Birches Head, Stoke-on-Trent (57) (6 September 2019) — Wikimedia Commons*
+
+![Botany Bat Bridge no. 14, Caldon Canal (18 April 2018, Tim Heaton) — Geograph Britain and Ireland (Geograph 5748207)](../public/images/geograph_2018_botany_bat_bridge_no_14_caldon_can_5748207.jpg)
+*Botany Bat Bridge no. 14, Caldon Canal (18 April 2018, Tim Heaton) — Geograph Britain and Ireland (Geograph 5748207)*
+
+![Redhills Bridge no. 16, Caldon Canal (18 April 2018, Tim Heaton) — Geograph Britain and Ireland (Geograph 5748298)](../public/images/geograph_2018_redhills_bridge_no_16_caldon_canal_5748298.jpg)
+*Redhills Bridge no. 16, Caldon Canal (18 April 2018, Tim Heaton) — Geograph Britain and Ireland (Geograph 5748298)*
+
+![James Brindley (1760–1770) — Staffordshire Past Track (35852)](../public/images/pasttrack_1760_resource_details_35852.jpg)
+*James Brindley (1760–1770) — Staffordshire Past Track (35852)*
+
+![Sneyd Colliery, Stoke-on-Trent (c.1920s Sneyd Colliery archival view) (c.1920s) — Staffordshire Past Track (7036)](../public/images/pasttrack_undated_resource_details_7036.jpg)
+*Sneyd Colliery, Stoke-on-Trent (c.1920s Sneyd Colliery archival view) (c.1920s) — Staffordshire Past Track (7036)*
+
+![Sneyd Colliery Land Sale Yard (c.1920s Sneyd Colliery archival view) (c.1920s) — Staffordshire Past Track (21234)](../public/images/pasttrack_undated_resource_details_21234.jpg)
+*Sneyd Colliery Land Sale Yard (c.1920s Sneyd Colliery archival view) (c.1920s) — Staffordshire Past Track (21234)*
+
+![Charabanc outing to the British Empire Exhibition, London (1924 Mossfield Colliery workers archival view) (1924) — Staffordshire Past Track (52626)](../public/images/pasttrack_undated_resource_details_52626.jpg)
+*Charabanc outing to the British Empire Exhibition, London (1924 Mossfield Colliery workers archival view) (1924) — Staffordshire Past Track (52626)*
+
+![Shelton Cemetery Chapel, Cemetery Road, Shelton, Stoke-on-Trent (MSC survey photograph c.1982; building dates from 1860) (c.1982) — Staffordshire Past Track (10922)](../public/images/pasttrack_1982_resource_details_10922.jpg)
+*Shelton Cemetery Chapel, Cemetery Road, Shelton, Stoke-on-Trent (MSC survey photograph c.1982; building dates from 1860) (c.1982) — Staffordshire Past Track (10922)*
+
+![Sneyd Green First School, Sneyd Street, Burslem (late-20th-century survey photograph c.1980s; building dates from 1899–1924) (c.1980s) — Staffordshire Past Track (370)](../public/images/pasttrack_undated_resource_details_370.jpg)
+*Sneyd Green First School, Sneyd Street, Burslem (late-20th-century survey photograph c.1980s; building dates from 1899–1924) (c.1980s) — Staffordshire Past Track (370)*
+
+![Sneyd Green First School, Sneyd Street, Burslem (late-20th-century survey photograph c.1980s; building dates from 1899–1924) (c.1980s) — Staffordshire Past Track (371)](../public/images/pasttrack_undated_resource_details_371.jpg)
+*Sneyd Green First School, Sneyd Street, Burslem (late-20th-century survey photograph c.1980s; building dates from 1899–1924) (c.1980s) — Staffordshire Past Track (371)*
+
+![St. Andrews, Sneyd Street, Sneyd Green, Burslem (late-20th-century survey photograph c.1980s; building dates from 1899–1924) (c.1980s) — Staffordshire Past Track (372)](../public/images/pasttrack_undated_exhibition_details_372.jpg)
+*St. Andrews, Sneyd Street, Sneyd Green, Burslem (late-20th-century survey photograph c.1980s; building dates from 1899–1924) (c.1980s) — Staffordshire Past Track (372)*
+
+![Etruria Hall (c.1964) — Staffordshire Past Track (35947)](../public/images/pasttrack_1964_resource_details_35947.jpg)
+*Etruria Hall (c.1964) — Staffordshire Past Track (35947)*
+
+![Black Bull station and Victoria Colliery aerial ropeway, Brindley Ford, Stoke-on-Trent (c.1964) — Staffordshire Past Track (33686)](../public/images/pasttrack_1964_resource_details_33686.jpg)
+*Black Bull station and Victoria Colliery aerial ropeway, Brindley Ford, Stoke-on-Trent (c.1964) — Staffordshire Past Track (33686)*
+
+![Etruria Gas Works, Stoke-on-Trent (c.1964) — Staffordshire Past Track (32968)](../public/images/pasttrack_1964_resource_details_32968.jpg)
+*Etruria Gas Works, Stoke-on-Trent (c.1964) — Staffordshire Past Track (32968)*
+
+![Park Congregational Chapel, Cauldon Road, Shelton. Stoke-on-Trent (c.1964) — Staffordshire Past Track (32863)](../public/images/pasttrack_1964_resource_details_32863.jpg)
+*Park Congregational Chapel, Cauldon Road, Shelton. Stoke-on-Trent (c.1964) — Staffordshire Past Track (32863)*
+
+![Mossfield Colliery, Stoke-on-Trent (c.1964) — Staffordshire Past Track (38667)](../public/images/pasttrack_1964_resource_details_38667.jpg)
+*Mossfield Colliery, Stoke-on-Trent (c.1964) — Staffordshire Past Track (38667)*
+
+![Bethesda New Connexion Chapel, Albion Street, Hanley (c.1964) — Staffordshire Past Track (38286)](../public/images/pasttrack_1964_exhibition_details_38286.jpg)
+*Bethesda New Connexion Chapel, Albion Street, Hanley (c.1964) — Staffordshire Past Track (38286)*
+
+![Stanley Pool (c.1964) — Staffordshire Past Track (33326)](../public/images/pasttrack_1964_resource_details_33326.jpg)
+*Stanley Pool (c.1964) — Staffordshire Past Track (33326)*
+
+![Hanley railway station on the Potteries Loop Line (1933) — ThePotteries.org Local Archive (POT-002)](../public/images/potteries_1933_station_hanley_railway_statio_pot002.jpg)
+*Hanley railway station on the Potteries Loop Line (1933) — ThePotteries.org Local Archive (POT-002)*
+
+![the Grand Hotel appears in the top left corner of both photos (c.2011) — ThePotteries.org Local Archive (POT-003)](../public/images/potteries_2011_grand_bing_the_grand_hotel_appears_pot003.jpg)
+*the Grand Hotel appears in the top left corner of both photos (c.2011) — ThePotteries.org Local Archive (POT-003)*
+
+![Hanley station "in a deep cutting and on a very sharp curve" (1933) — ThePotteries.org Local Archive (POT-004)](../public/images/potteries_1933_station_close_hanley_station_pot004.jpg)
+*Hanley station "in a deep cutting and on a very sharp curve" (1933) — ThePotteries.org Local Archive (POT-004)*
+
+![Hanley Station area on the Loop Line - 1898 (1898) — ThePotteries.org Local Archive (POT-005)](../public/images/potteries_1898_hanley_station_area_on_pot005.jpg)
+*Hanley Station area on the Loop Line - 1898 (1898) — ThePotteries.org Local Archive (POT-005)*
+
+![1947 - the main City Museum and Art Gallery in Pall Mall, Hanley (1947) — ThePotteries.org Local Archive (POT-006)](../public/images/potteries_1947_old_1947_the_main_city_museum_and_pot006.jpg)
+*1947 - the main City Museum and Art Gallery in Pall Mall, Hanley (1947) — ThePotteries.org Local Archive (POT-006)*
+
+![The Stoke-upon-Trent Museum is in the Public Library building (c.2011) — ThePotteries.org Local Archive (POT-007)](../public/images/potteries_2011_library_the_stoke_upon_trent_museu_pot007.jpg)
+*The Stoke-upon-Trent Museum is in the Public Library building (c.2011) — ThePotteries.org Local Archive (POT-007)*
+
+![1956 - the new City Museum and Art Gallery in Broad Street, Hanley (1956) — ThePotteries.org Local Archive (POT-009)](../public/images/potteries_1956_new_the_new_city_museum_and_a_pot009.jpg)
+*1956 - the new City Museum and Art Gallery in Broad Street, Hanley (1956) — ThePotteries.org Local Archive (POT-009)*
+
+![more Art Deco in Stoke-on-Trent (1957) — ThePotteries.org Local Archive (POT-010)](../public/images/potteries_1957_store_more_art_deco_in_stoke_pot010.jpg)
+*more Art Deco in Stoke-on-Trent (1957) — ThePotteries.org Local Archive (POT-010)*
+
+![raised sculpted sign for the Bird in Hand (c.2011) — ThePotteries.org Local Archive (POT-011)](../public/images/potteries_2011_bird_hand_mural_raised_sculpted_si_pot011.jpg)
+*raised sculpted sign for the Bird in Hand (c.2011) — ThePotteries.org Local Archive (POT-011)*
+
+![art deco style Bird in Hand pub in Trent Vale, Stoke-on-Trent (c.2011) — ThePotteries.org Local Archive (POT-012)](../public/images/potteries_2011_bird_hand_view_art_deco_style_bird_pot012.jpg)
+*art deco style Bird in Hand pub in Trent Vale, Stoke-on-Trent (c.2011) — ThePotteries.org Local Archive (POT-012)*
+
+![original doors with geometric design and curved handrails (c.2011) — ThePotteries.org Local Archive (POT-013)](../public/images/potteries_2011_bird_hand_door_original_doors_with_pot013.jpg)
+*original doors with geometric design and curved handrails (c.2011) — ThePotteries.org Local Archive (POT-013)*
+
+![Art Deco in Stoke-on-Trent (c.2011) — ThePotteries.org Local Archive (POT-014)](../public/images/potteries_2011_crem_front_art_deco_in_stoke_on_tr_pot014.jpg)
+*Art Deco in Stoke-on-Trent (c.2011) — ThePotteries.org Local Archive (POT-014)*
+
+![three of the four Gospel writers - one on each corner of the crematorium building (c.2011) — ThePotteries.org Local Archive (POT-015)](../public/images/potteries_2011_carmount_1_three_of_the_four_gospe_pot015.jpg)
+*three of the four Gospel writers - one on each corner of the crematorium building (c.2011) — ThePotteries.org Local Archive (POT-015)*
+
+![carved from sandstone in the Art Deco style (c.2011) — ThePotteries.org Local Archive (POT-016)](../public/images/potteries_2011_carmount_2_carved_from_sandstone_i_pot016.jpg)
+*carved from sandstone in the Art Deco style (c.2011) — ThePotteries.org Local Archive (POT-016)*
+
+![Art Deco in Stoke-on-Trent (c.2011) — ThePotteries.org Local Archive (POT-017)](../public/images/potteries_2011_carmount_3_art_deco_in_stoke_on_tr_pot017.jpg)
+*Art Deco in Stoke-on-Trent (c.2011) — ThePotteries.org Local Archive (POT-017)*
+
+![date stone 1902 (c.2011) — ThePotteries.org Local Archive (POT-018)](../public/images/potteries_2011_date_date_stone_1902_pot018.jpg)
+*date stone 1902 (c.2011) — ThePotteries.org Local Archive (POT-018)*
+
+![entrance with the date stone and crests (c.2011) — ThePotteries.org Local Archive (POT-019)](../public/images/potteries_2011_entrance_entrance_with_the_date_st_pot019.jpg)
+*entrance with the date stone and crests (c.2011) — ThePotteries.org Local Archive (POT-019)*
+
+![the Prince of Wales feathers - the badge of the Prince of Wales - three feathers emerging from a coronet (c.2011) — ThePotteries.org Local Archive (POT-020)](../public/images/potteries_2011_left_the_prince_of_wales_feathers_pot020.jpg)
+*the Prince of Wales feathers - the badge of the Prince of Wales - three feathers emerging from a coronet (c.2011) — ThePotteries.org Local Archive (POT-020)*
+
+![Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-021)](../public/images/potteries_2009_view_telephone_buildings_corner_ma_pot021.jpg)
+*Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-021)*
+
+![Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-022)](../public/images/potteries_2009_front_telephone_buildings_corner_m_pot022.jpg)
+*Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-022)*
+
+![Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-023)](../public/images/potteries_2009_detail_telephone_buildings_corner_pot023.jpg)
+*Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-023)*
+
+![Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-024)](../public/images/potteries_2009_telephone_buildings_telephone_buil_pot024.jpg)
+*Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-024)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/86) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/86)](../public/images/crt_undated_bw192_3_2_1_30_86_bw192_3_2_1_30_86.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/86) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/86)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/87) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/87)](../public/images/crt_undated_bw192_3_2_1_30_87_bw192_3_2_1_30_87.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/87) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/87)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/88) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/88)](../public/images/crt_undated_bw192_3_2_1_30_88_bw192_3_2_1_30_88.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/88) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/88)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/90) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/90)](../public/images/crt_undated_bw192_3_2_1_30_90_bw192_3_2_1_30_90.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/90) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/90)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/70) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/70)](../public/images/crt_undated_bw192_3_2_1_30_70_bw192_3_2_1_30_70.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/70) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/70)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/71) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/71)](../public/images/crt_undated_bw192_3_2_1_30_71_bw192_3_2_1_30_71.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/71) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/71)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/72) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/72)](../public/images/crt_undated_bw192_3_2_1_30_72_bw192_3_2_1_30_72.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/72) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/72)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/73) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/73)](../public/images/crt_undated_bw192_3_2_1_30_73_bw192_3_2_1_30_73.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/73) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/73)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/74) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/74)](../public/images/crt_undated_bw192_3_2_1_30_74_bw192_3_2_1_30_74.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/74) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/74)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/75) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/75)](../public/images/crt_undated_bw192_3_2_1_30_75_bw192_3_2_1_30_75.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/75) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/75)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/76) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/76)](../public/images/crt_undated_bw192_3_2_1_30_76_bw192_3_2_1_30_76.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/76) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/76)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/77) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/77)](../public/images/crt_undated_bw192_3_2_1_30_77_bw192_3_2_1_30_77.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/77) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/77)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/78) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/78)](../public/images/crt_undated_bw192_3_2_1_30_78_bw192_3_2_1_30_78.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/78) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/78)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/79) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/79)](../public/images/crt_undated_bw192_3_2_1_30_79_bw192_3_2_1_30_79.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/79) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/79)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/80) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/80)](../public/images/crt_undated_bw192_3_2_1_30_80_bw192_3_2_1_30_80.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/80) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/80)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/81) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/81)](../public/images/crt_undated_bw192_3_2_1_30_81_bw192_3_2_1_30_81.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/81) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/81)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/82) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/82)](../public/images/crt_undated_bw192_3_2_1_30_82_bw192_3_2_1_30_82.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/82) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/82)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/83) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/83)](../public/images/crt_undated_bw192_3_2_1_30_83_bw192_3_2_1_30_83.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/83) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/83)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/84) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/84)](../public/images/crt_undated_bw192_3_2_1_30_84_bw192_3_2_1_30_84.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/84) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/84)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/85) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/85)](../public/images/crt_undated_bw192_3_2_1_30_85_bw192_3_2_1_30_85.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/85) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/85)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/89) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/89)](../public/images/crt_undated_bw192_3_2_1_30_89_bw192_3_2_1_30_89.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/89) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/89)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/91) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/91)](../public/images/crt_undated_bw192_3_2_1_30_91_bw192_3_2_1_30_91.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/91) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/91)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/92) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/92)](../public/images/crt_undated_bw192_3_2_1_30_92_bw192_3_2_1_30_92.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/92) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/92)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/93) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/93)](../public/images/crt_undated_bw192_3_2_1_30_93_bw192_3_2_1_30_93.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/93) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/93)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/94) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/94)](../public/images/crt_undated_bw192_3_2_1_30_94_bw192_3_2_1_30_94.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/94) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/94)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/96) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/96)](../public/images/crt_undated_bw192_3_2_1_30_96_bw192_3_2_1_30_96.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/96) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/96)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/97) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/97)](../public/images/crt_undated_bw192_3_2_1_30_97_bw192_3_2_1_30_97.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/97) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/97)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/99) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/99)](../public/images/crt_undated_bw192_3_2_1_30_99_bw192_3_2_1_30_99.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/99) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/99)*
+
+![Caldon Canal archival photograph (BW192/3/2/1/30/100) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/100)](../public/images/crt_undated_bw192_3_2_1_30_100_bw192_3_2_1_30_100.jpg)
+*Caldon Canal archival photograph (BW192/3/2/1/30/100) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/100)*
+
+![Photograph by Victoria and Albert Museum (c.1900) — Victoria and Albert Museum (O1376344)](../public/images/va_o1376344_photograph.jpg)
+*Photograph by Victoria and Albert Museum (c.1900) — Victoria and Albert Museum (O1376344)*
+
+![Limestone Quarries at Cauldron Low by Cheek (1943) — Victoria and Albert Museum (O596464)](../public/images/va_o596464_limestone_quarries_at_caul.jpg)
+*Limestone Quarries at Cauldron Low by Cheek (1943) — Victoria and Albert Museum (O596464)*
+
+![Poster by Unknown (c.1900) — Victoria and Albert Museum (O1161586)](../public/images/va_o1161586_poster.jpg)
+*Poster by Unknown (c.1900) — Victoria and Albert Museum (O1161586)*
+
+![Photograph by Victoria and Albert Museum (c.1900) — Victoria and Albert Museum (O1376147)](../public/images/va_o1376147_photograph.jpg)
+*Photograph by Victoria and Albert Museum (c.1900) — Victoria and Albert Museum (O1376147)*
+
+![Seal of the Corporation of Stoke upon Trent' by Nabney, Robert (1901) — Victoria and Albert Museum (O1767373)](../public/images/va_o1767373_seal_of_the_corporation_of.jpg)
+*Seal of the Corporation of Stoke upon Trent' by Nabney, Robert (1901) — Victoria and Albert Museum (O1767373)*
+
+![Plate by Close & Co. (1850–1864) — Victoria and Albert Museum (O77500)](../public/images/va_o77500_plate.jpg)
+*Plate by Close & Co. (1850–1864) — Victoria and Albert Museum (O77500)*
+
+![South Façade, Barlaston by Maurice Wade (1970) — Victoria and Albert Museum (O1732238)](../public/images/va_o1732238_south_fa_ade_barlaston.jpg)
+*South Façade, Barlaston by Maurice Wade (1970) — Victoria and Albert Museum (O1732238)*
+
+![Canal at Longport III by Maurice Wade (1970) — Victoria and Albert Museum (O1732236)](../public/images/va_o1732236_canal_at_longport_iii.jpg)
+*Canal at Longport III by Maurice Wade (1970) — Victoria and Albert Museum (O1732236)*
+
+![Scotia Brook and Works Buildings, Trubshawe by Maurice Wade (1970) — Victoria and Albert Museum (O1732237)](../public/images/va_o1732237_scotia_brook_and_works_bui.jpg)
+*Scotia Brook and Works Buildings, Trubshawe by Maurice Wade (1970) — Victoria and Albert Museum (O1732237)*
+
+![Tile by Minton (1840–1868) — Victoria and Albert Museum (O281349)](../public/images/va_o281349_tile.jpg)
+*Tile by Minton (1840–1868) — Victoria and Albert Museum (O281349)*
+
+![Tile by Minton (1840–1868) — Victoria and Albert Museum (O281348)](../public/images/va_o281348_tile.jpg)
+*Tile by Minton (1840–1868) — Victoria and Albert Museum (O281348)*
+
+![Plate by Neale & Co. (of Hanley) (1778–1787) — Victoria and Albert Museum (O149416)](../public/images/va_o149416_plate.jpg)
+*Plate by Neale & Co. (of Hanley) (1778–1787) — Victoria and Albert Museum (O149416)*
+
+![Plate by Neale & Co. (of Hanley) (1778–1787) — Victoria and Albert Museum (O229011)](../public/images/va_o229011_plate.jpg)
+*Plate by Neale & Co. (of Hanley) (1778–1787) — Victoria and Albert Museum (O229011)*
+
+![Tile by Sherwin & Cotton (c.1900) — Victoria and Albert Museum (O281512)](../public/images/va_o281512_tile.jpg)
+*Tile by Sherwin & Cotton (c.1900) — Victoria and Albert Museum (O281512)*
+
+![Tile by Sherwin & Cotton (c.1900) — Victoria and Albert Museum (O281511)](../public/images/va_o281511_tile.jpg)
+*Tile by Sherwin & Cotton (c.1900) — Victoria and Albert Museum (O281511)*
+
+![Tile by Sherwin & Cotton (c.1900) — Victoria and Albert Museum (O281510)](../public/images/va_o281510_tile.jpg)
+*Tile by Sherwin & Cotton (c.1900) — Victoria and Albert Museum (O281510)*
+
+![Tile by Sherwin & Cotton (c.1900) — Victoria and Albert Museum (O280386)](../public/images/va_o280386_tile.jpg)
+*Tile by Sherwin & Cotton (c.1900) — Victoria and Albert Museum (O280386)*
+
+![Plate by Barlow, Charles (1882–1885) — Victoria and Albert Museum (O112063)](../public/images/va_o112063_plate.jpg)
+*Plate by Barlow, Charles (1882–1885) — Victoria and Albert Museum (O112063)*
+
+![Plate by John Ridgway & Co. (1830–1841) — Victoria and Albert Museum (O149314)](../public/images/va_o149314_plate.jpg)
+*Plate by John Ridgway & Co. (1830–1841) — Victoria and Albert Museum (O149314)*
+
+![Stoke Works Drawings (1890–1923) — Science Museum Group / National Railway Museum (aa110002836)](../public/images/smg_aa110002836.jpg)
+*Stoke Works Drawings (1890–1923) — Science Museum Group / National Railway Museum (aa110002836)*
+
+![Printed booklets of Special Rules and Regulations to be observed at specific collieries in England and Wales, made pursuant to the Coal Mines Regulations Act, 1872 (1890–1923) — Science Museum Group / National Railway Museum (aa110067564)](../public/images/smg_aa110067564.jpg)
+*Printed booklets of Special Rules and Regulations to be observed at specific collieries in England and Wales, made pursuant to the Coal Mines Regulations Act, 1872 (1890–1923) — Science Museum Group / National Railway Museum (aa110067564)*
+
+![North Staffordshire Railway locomotive archival photograph (p604165383) (c.1920s) — Rail-Online Photographic Archive](../public/images/rail_online_p604165383.jpg)
+*North Staffordshire Railway locomotive archival photograph (p604165383) (c.1920s) — Rail-Online Photographic Archive*
+
+![North Staffordshire Railway locomotive archival photograph (p593757979) (c.1920s) — Rail-Online Photographic Archive](../public/images/rail_online_p593757979.jpg)
+*North Staffordshire Railway locomotive archival photograph (p593757979) (c.1920s) — Rail-Online Photographic Archive*
+
+![North Staffordshire Railway locomotive archival photograph (p1107920436) (c.1920s) — Rail-Online Photographic Archive](../public/images/rail_online_p1107920436.jpg)
+*North Staffordshire Railway locomotive archival photograph (p1107920436) (c.1920s) — Rail-Online Photographic Archive*
+
+![Brown, Westhead, Moore, & Co's exhibit (1876) — Library of Congress Prints & Photographs Division (00651782)](../public/images/loc_1876_00651782_brown_westhead_moore_c.jpg)
+*Brown, Westhead, Moore, & Co's exhibit (1876) — Library of Congress Prints & Photographs Division (00651782)*
+
+![\[Trademark registration by Josiah Wedgwood & Sons Ltd. for Wedgwood brand Porcelain, Stoneware, and Earthenware, Including Jasper\] (1907) — Library of Congress Prints & Photographs Division (2026687394)](../public/images/loc_1907_2026687394_trademark_registration.jpg)
+*[Trademark registration by Josiah Wedgwood & Sons Ltd. for Wedgwood brand Porcelain, Stoneware, and Earthenware, Including Jasper] (1907) — Library of Congress Prints & Photographs Division (2026687394)*
+
+![\[Trademark registration by Ridgways for Ridgways brand Earthenware\] (1884) — Library of Congress Prints & Photographs Division (2022673636)](../public/images/loc_1884_2022673636_trademark_registration.jpg)
+*[Trademark registration by Ridgways for Ridgways brand Earthenware] (1884) — Library of Congress Prints & Photographs Division (2022673636)*
+
+![\[Trademark registration by Mintons for Mintons brand Pottery of Every Description\] (1883) — Library of Congress Prints & Photographs Division (2022672650)](../public/images/loc_1883_2022672650_trademark_registration.jpg)
+*[Trademark registration by Mintons for Mintons brand Pottery of Every Description] (1883) — Library of Congress Prints & Photographs Division (2022672650)*
+
+![\[Trademark registration by G. Jones & Sons for G. J. & Sons brand Dinner, Tea, and Table China and Earthenware\] (1886) — Library of Congress Prints & Photographs Division (2022675494)](../public/images/loc_1886_2022675494_trademark_registration.jpg)
+*[Trademark registration by G. Jones & Sons for G. J. & Sons brand Dinner, Tea, and Table China and Earthenware] (1886) — Library of Congress Prints & Photographs Division (2022675494)*
+
+![\[Trademark registration by William Varcoe & Sons for LGV brand Certain Named Paper Stock\] (1902) — Library of Congress Prints & Photographs Division (2024649308)](../public/images/loc_1902_2024649308_trademark_registration.jpg)
+*[Trademark registration by William Varcoe & Sons for LGV brand Certain Named Paper Stock] (1902) — Library of Congress Prints & Photographs Division (2024649308)*
+
+![Potteries Scene by Julian Trevelyan (c.1938) — Tate Collection (T07040)](../public/images/tate_1938_t07040_trevelyan.jpg)
+*Potteries Scene by Julian Trevelyan (c.1938) — Tate Collection (T07040)*
+
+![Six Towns / Potteries etching by Julian Trevelyan (1976) — Tate Collection (P11246)](../public/images/tate_1976_p11246_trevelyan.jpg)
+*Six Towns / Potteries etching by Julian Trevelyan (1976) — Tate Collection (P11246)*
+
+![Proposed Derbyshire, Staffordshire and Worcestershire railway, from Uttoxeter to Walsall: enlarged plan. Lithograph, 1846. (1846) — Wellcome Collection (Wellcome rxkff3kw (V0041158))](../public/images/wellcome_1846_rxkff3kw_v0041158.jpg)
+*Proposed Derbyshire, Staffordshire and Worcestershire railway, from Uttoxeter to Walsall: enlarged plan. Lithograph, 1846. (1846) — Wellcome Collection (Wellcome rxkff3kw (V0041158))*
+
+![Proposed Derbyshire, Staffordshire and Worcester Railway: title page. Lithograph, 1846. (1846) — Wellcome Collection (Wellcome ynmvxb3e (V0041157))](../public/images/wellcome_1846_ynmvxb3e_v0041157.jpg)
+*Proposed Derbyshire, Staffordshire and Worcester Railway: title page. Lithograph, 1846. (1846) — Wellcome Collection (Wellcome ynmvxb3e (V0041157))*
+
+![EPW034085 ENGLAND (1930). The Sneyd Colliery and Brick Works, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1930_epw034085_epw034085_england_1930.jpg)
+*EPW034085 ENGLAND (1930). The Sneyd Colliery and Brick Works, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW034087 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and Burslem Park, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1930_epw034087_epw034087_england_1930.jpg)
+*EPW034087 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and Burslem Park, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW034092 ENGLAND (1930). The Sneyd Colliery and Brick Works with Burslem Cemetery in the background, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1930_epw034092_epw034092_england_1930.jpg)
+*EPW034092 ENGLAND (1930). The Sneyd Colliery and Brick Works with Burslem Cemetery in the background, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW034094 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and surroundings, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1930_epw034094_epw034094_england_1930.jpg)
+*EPW034094 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and surroundings, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW001876 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1946_eaw001876_eaw001876_england_1946.jpg)
+*EAW001876 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW001877 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1946_eaw001877_eaw001877_england_1946.jpg)
+*EAW001877 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW001878 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1946_eaw001878_eaw001878_england_1946.jpg)
+*EAW001878 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW001879 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1946_eaw001879_eaw001879_england_1946.jpg)
+*EAW001879 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW001883 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1946_eaw001883_eaw001883_england_1946.jpg)
+*EAW001883 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW042659 ENGLAND (1933). Whieldon Sanitary Potteries Ltd Colonial Pottery, Mount Pleasant, 1933 (1933) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1933_epw042659_epw042659_england_1933.jpg)
+*EPW042659 ENGLAND (1933). Whieldon Sanitary Potteries Ltd Colonial Pottery, Mount Pleasant, 1933 (1933) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW042660 ENGLAND (1933). Whieldon Sanitary Potteries Ltd Colonial Pottery, Mount Pleasant, 1933 (1933) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1933_epw042660_epw042660_england_1933.jpg)
+*EPW042660 ENGLAND (1933). Whieldon Sanitary Potteries Ltd Colonial Pottery, Mount Pleasant, 1933 (1933) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW026990 ENGLAND (1929). The Michelin Tyre Manufactory, Boothen, 1929 (1929) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1929_epw026990_epw026990_england_1929.jpg)
+*EPW026990 ENGLAND (1929). The Michelin Tyre Manufactory, Boothen, 1929 (1929) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW026997 ENGLAND (1929). The Michelin Tyre Manufactory and environs, Boothen, 1929 (1929) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1929_epw026997_epw026997_england_1929.jpg)
+*EPW026997 ENGLAND (1929). The Michelin Tyre Manufactory and environs, Boothen, 1929 (1929) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW041807 ENGLAND (1933). The Michelin Tyre Co Manufactury at Boothen, Stoke-on-Trent, 1933 (1933) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1933_epw041807_epw041807_england_1933.jpg)
+*EPW041807 ENGLAND (1933). The Michelin Tyre Co Manufactury at Boothen, Stoke-on-Trent, 1933 (1933) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW041808 ENGLAND (1933). The Michelin Tyre Co Manufactury at Boothen, Stoke-on-Trent, 1933 (1933) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1933_epw041808_epw041808_england_1933.jpg)
+*EPW041808 ENGLAND (1933). The Michelin Tyre Co Manufactury at Boothen, Stoke-on-Trent, 1933 (1933) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW028018 ENGLAND (1929). Sneyd Street and environs, Tunstall, 1929 (1929) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1929_epw028018_epw028018_england_1929.jpg)
+*EPW028018 ENGLAND (1929). Sneyd Street and environs, Tunstall, 1929 (1929) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW034093 ENGLAND (1930). The Sneyd Colliery and Brick Works, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1930_epw034093_epw034093_england_1930.jpg)
+*EPW034093 ENGLAND (1930). The Sneyd Colliery and Brick Works, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW034089 ENGLAND (1930). The Sneyd Colliery and Brick Works and surroundings, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1930_epw034089_epw034089_england_1930.jpg)
+*EPW034089 ENGLAND (1930). The Sneyd Colliery and Brick Works and surroundings, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW054087 ENGLAND (1937). High Street School and Sneyd Street, Tunstall, 1937 (1937) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1937_epw054087_epw054087_england_1937.jpg)
+*EPW054087 ENGLAND (1937). High Street School and Sneyd Street, Tunstall, 1937 (1937) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW001884 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1946_eaw001884_eaw001884_england_1946.jpg)
+*EAW001884 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW001885 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1946_eaw001885_eaw001885_england_1946.jpg)
+*EAW001885 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW015070 ENGLAND (1948). The Avon Gorge looking towards the Clifton Suspension Bridge, Sneyd Park, from the north, 1948 (1948) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1948_eaw015070_eaw015070_england_1948.jpg)
+*EAW015070 ENGLAND (1948). The Avon Gorge looking towards the Clifton Suspension Bridge, Sneyd Park, from the north, 1948 (1948) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW053361 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (1937) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1937_epw053361_epw053361_england_1937.jpg)
+*EPW053361 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (1937) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW053362 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937. This image has been affected by flare. (1937) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1937_epw053362_epw053362_england_1937.jpg)
+*EPW053362 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937. This image has been affected by flare. (1937) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW053364 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (1937) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1937_epw053364_epw053364_england_1937.jpg)
+*EPW053364 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (1937) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW053365 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (1937) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1937_epw053365_epw053365_england_1937.jpg)
+*EPW053365 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (1937) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW008517 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1947_eaw008517_eaw008517_england_1947.jpg)
+*EAW008517 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW008518 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1947_eaw008518_eaw008518_england_1947.jpg)
+*EAW008518 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW008519 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1947_eaw008519_eaw008519_england_1947.jpg)
+*EAW008519 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW008520 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1947_eaw008520_eaw008520_england_1947.jpg)
+*EAW008520 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW008521 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1947_eaw008521_eaw008521_england_1947.jpg)
+*EAW008521 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW008523 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1947_eaw008523_eaw008523_england_1947.jpg)
+*EAW008523 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW008524 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1947_eaw008524_eaw008524_england_1947.jpg)
+*EAW008524 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)*
+
+![EAW008525 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1947_eaw008525_eaw008525_england_1947.jpg)
+*EAW008525 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW028093 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1929_epw028093_epw028093_england_1929.jpg)
+*EPW028093 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW028094 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1929_epw028094_epw028094_england_1929.jpg)
+*EPW028094 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW028096 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1929_epw028096_epw028096_england_1929.jpg)
+*EPW028096 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW028097 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1929_epw028097_epw028097_england_1929.jpg)
+*EPW028097 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW028098 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1929_epw028098_epw028098_england_1929.jpg)
+*EPW028098 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW026965 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1929_epw026965_epw026965_england_1929.jpg)
+*EPW026965 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW026966 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1929_epw026966_epw026966_england_1929.jpg)
+*EPW026966 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW026967 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1929_epw026967_epw026967_england_1929.jpg)
+*EPW026967 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW026972 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1929_epw026972_epw026972_england_1929.jpg)
+*EPW026972 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)*
+
+![EPW026973 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)](../public/images/bfa_1929_epw026973_epw026973_england_1929.jpg)
+*EPW026973 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)*
+
+![Midlands News: 07.05.1958: Wedgwood Pottery (1958) — archival film still from MACE Archive](../public/images/mace_1958_midlands_news_07051958_wedgwood_pott.jpg)
+*Midlands News: 07.05.1958: Wedgwood Pottery (1958) — archival film still from MACE Archive*
+
+![Here and Now \[Programme 128\] (1984) — archival film still from MACE Archive](../public/images/mace_1984_here_and_now_programme_128.jpg)
+*Here and Now [Programme 128] (1984) — archival film still from MACE Archive*
+
+![ATV Today: 16.05.1972: Stoke on Trent Bus Tour (1972) — archival film still from MACE Archive](../public/images/mace_1972_atv_today_16051972_stoke_trent_bus_t.jpg)
+*ATV Today: 16.05.1972: Stoke on Trent Bus Tour (1972) — archival film still from MACE Archive*
+
+![ATV Today: 23.06.1980: Railway Line Reopened (1980) — archival film still from MACE Archive](../public/images/mace_1980_atv_today_23061980_railway_line_reop.jpg)
+*ATV Today: 23.06.1980: Railway Line Reopened (1980) — archival film still from MACE Archive*
+
+![Arial view of Central Forest Park (1 August 2024) — modern drone aerial photograph (Wikimedia Commons)](../public/images/commons_2024_arial_view_of_central_forest_park.jpg)
+*Arial view of Central Forest Park (1 August 2024) — modern drone aerial photograph (Wikimedia Commons)*
+
+![Aerial view of Emma Bridgewater (20 September 2026) — modern drone aerial photograph (Wikimedia Commons)](../public/images/commons_2026_aerial_view_of_emma_bridgewater.jpg)
+*Aerial view of Emma Bridgewater (20 September 2026) — modern drone aerial photograph (Wikimedia Commons)*
+
+![Arial view of Holden Lane Pools Nature Reserve (6 August 2024) — modern drone aerial photograph (Wikimedia Commons)](../public/images/commons_2024_arial_view_of_holden_lane_pools_nature_r.jpg)
+*Arial view of Holden Lane Pools Nature Reserve (6 August 2024) — modern drone aerial photograph (Wikimedia Commons)*
+
+![Arial view of Longton Park Stoke-On-Trent (31 July 2024) — modern drone aerial photograph (Wikimedia Commons)](../public/images/commons_2024_arial_view_of_longton_park_stoke_on_tren.jpg)
+*Arial view of Longton Park Stoke-On-Trent (31 July 2024) — modern drone aerial photograph (Wikimedia Commons)*
+
 ## 5. Videos & Archival Films
 
 ### A. Archival Newsreels & Documentaries (MACE / BFI)
@@ -1890,7 +2481,7 @@ Complete chronological ledger of all **114 verified timeline entries** from Deep
 | **1953–1957** | **St John's Abbey Hulton, Milton CPO, Bucknall Burial Ground & 1501 Leek Road**:  | [Lambeth Palace Library CC/ARCH/4/20/1 (1953–c.1956 — Church Commissioners plans for St John, Abbey Hulton, by R. Scrivener and Sons)](https://discovery.nationalarchives.gov.uk/details/r/b6c73859-3f5c-4098-b130-93a7d253b109); [TNA HLG 111/1972 (2 Jan 1953 — Stoke-on-Trent CB Bagnall Road and Heaton St, Milton CPO 1952)](https://discovery.nationalarchives.gov.uk/details/r/C3970179); [TNA HLG 45/1595 (1956–1957 — Ministry of Housing and Local Government file on new burial ground at Bucknall, Stoke-on-Trent)](https://discovery.nationalarchives.gov.uk/details/r/C4289057); [The London Gazette, Issue 41110, p. 3845 (25 Jun 1957 — Probate notice attesting 1501 Leek Road, Carmountside, Stoke-on-Trent)](https://www.thegazette.co.uk/London/issue/41110/page/3845) |
 | **1956–1964** | **Bucknall Park Opens, Station Closes & Bert Bentley Survey**:  | [Bert Bentley Survey (Past Track 38889 & 38886)](https://potteries.staffspasttrack.org.uk/Details.aspx?&ResourceID=38889&PageIndex=35&SearchType=3); [Staffordshire Past Track 35675 (Bucknall Station & Sawmill Crane, Sept 1963)](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35675); [Staffordshire Past Track 38374 (Bucknall Station South, SD1480/195-19)](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38374); [Staffordshire Past Track 38933 — Ruxley Road, Bucknall (October 1964, Bert Bentley)](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38933) (+1 more) |
 | **1959–1963** | **Water Board Pipe Tenders & Bucknall Hospital Pneumoconiosis Chest Ward**:  | [UK Parliament Hansard (HC Deb 14 April 1959) — Staffordshire Potteries Water Board (Cast Iron Pipes)](https://hansard.parliament.uk/commons/1959-04-14/debates/3f6ac318-2943-49c8-89b3-7f196e0b07c2/); [UK Parliament Hansard (HC Deb 19 June 1960) — Staffordshire Potteries Water Board (Tenders)](https://hansard.parliament.uk/commons/1960-06-19/debates/a56f183a-e65b-4ae2-b686-c819965adec3/); [Wellcome Collection / Internet Archive — Stoke-on-Trent MOH Annual Report (1963, p. 48): 32-bed adult Chest Ward for pneumoconiosis complications at Bucknall Hospital](https://archive.org/details/b30139740/page/48/mode/1up) |
-| **1959 (1938–1959 plan)** | **Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate**:  | [HC Deb 22 Jul 1959, vol. 609 — Leek Road widening plan since 1938 (£40k + £10k grants) & 432 recorded casualties between Stoke and Milton](https://hansard.parliament.uk/commons/1959-07-22/debates/58be8279-5909-4c53-8b77-43b0191edc9e/Stoke-MiltonRoad); [HC Deb 22 Mar 1949, vol. 463 — Dr. Barnett Stross on disabled workers at the Remploy Factory, Leek Road, Hanley](https://hansard.parliament.uk/commons/1949-03-22/debates/0625c6e1-3ed9-4345-b29b-8b9c6df83a3f/RemployFactoriesStaffordshire); [HC Deb 20 Oct 2020, vol. 682 — Westminster Hall debate on Local Clean Air Targets citing Bucknall/Bentilee and reopening the Stoke-to-Leek railway line](https://hansard.parliament.uk/commons/2020-10-20/debates/D0CABBF3-A0DC-415E-A3C7-9A8E937F9A14/LocalCleanAirTargets); [Lambeth Palace Library CC/ARCH/4/20/11 (1953–1956 — Church Commissioners plans for Bucknall Church Hall, completed 1956; Rev. E. K. Victor Pearce & R. Scrivener & Sons)](https://discovery.nationalarchives.gov.uk/details/r/90bd5485-4505-49a1-87ec-2c9b526310cf) (+15 more) |
+| **1959 (1938–1959 plan)** | **Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate**:  | [HC Deb 22 Jul 1959, vol. 609 — Leek Road widening plan since 1938 (£40k + £10k grants) & 432 recorded casualties between Stoke and Milton](https://hansard.parliament.uk/commons/1959-07-22/debates/58be8279-5909-4c53-8b77-43b0191edc9e/Stoke-MiltonRoad); [HC Deb 22 Mar 1949, vol. 463 — Dr. Barnett Stross on disabled workers at the Remploy Factory, Leek Road, Hanley](https://hansard.parliament.uk/commons/1949-03-22/debates/0625c6e1-3ed9-4345-b29b-8b9c6df83a3f/RemployFactoriesStaffordshire); [HC Deb 20 Oct 2020, vol. 682 — Westminster Hall debate on Local Clean Air Targets citing Bucknall/Bentilee and reopening the Stoke-to-Leek railway line](https://hansard.parliament.uk/commons/2020-10-20/debates/D0CABBF3-A0DC-415E-A3C7-9A8E937F9A14/LocalCleanAirTargets); [Lambeth Palace Library CC/ARCH/4/20/11 (1953–1956 — Church Commissioners plans for Bucknall Church Hall, completed 1956; Rev. E. K. Victor Pearce & R. Scrivener & Sons)](https://discovery.nationalarchives.gov.uk/details/r/90bd5485-4505-49a1-87ec-2c9b528340cf) (+15 more) |
 | **1961–1980** | **Caldon Canal Preservation, Transport Act 1968 & 1974 Restoration**:  | [TNA MT 124/646 (1961–1964 — Ministry of Transport file on future of Caldon Branch)](https://discovery.nationalarchives.gov.uk/details/r/C4335934); [Transport Act 1968 (1968 c. 73, Section 104 & Schedule 12 — establishing Remainder Waterway status for the Caldon Canal)](https://www.legislation.gov.uk/ukpga/1968/73/section/104/enacted); [TNA MT 88/310 (6 Sep 1971 – 31 Mar 1977 — Department of the Environment correspondence and case papers on Caldon Branch restoration)](https://discovery.nationalarchives.gov.uk/details/r/C11086789); [TNA ZLIB 3/125 (1974 — British Waterways Board souvenir brochure for Caldon Canal 1779–1974)](https://discovery.nationalarchives.gov.uk/details/r/C1866579) (+9 more) |
 | **1972–1974** | **River Trent Realignment (1972), EA Station 4040 & Traffic Order (1974)**:  | [The London Gazette, Issue 45767 p. 10466 (1 Sep 1972 — River Trent Realignment, Bucknall to Joiner’s Square)](https://www.thegazette.co.uk/London/issue/45767/page/10466); [Environment Agency Flood-Monitoring Station 4040 (Bucknall, RLOIid 2116)](https://environment.data.gov.uk/flood-monitoring/id/stations/4040); [Environment Agency Flood Alert Area 033WAF309 (River Trent in Stoke-on-Trent)](https://check-for-flooding.service.gov.uk/target-area/033WAF309); [The London Gazette, Issue 46302 p. 6427 (30 May 1974 — Leek Road / Bucknall Road No Waiting Order)](https://www.thegazette.co.uk/London/issue/46302/page/6427) (+3 more) |
 | **1980–2013** | **All Saints / Bucknall Pastoral Measure (1980) & Corridor Chapel Registrations**:  | [The London Gazette, Issue 48195, p. 7642 (23 May 1980) — Pastoral Measure 1968 Order altering All Saints Hanley and Bucknall-cum-Bagnall](https://www.thegazette.co.uk/London/issue/48195/page/7642); [The London Gazette, Notice L-57934-250 (2006) — Marriage Act 1949 s.41 corridor chapel registration](https://www.thegazette.co.uk/notice/L-57934-250); [The London Gazette, Notice L-60664-1925018 (22 October 2013) — Milton Baptist Church (2–16 Meadow Street) registered in lieu of disused Mill Rise Road chapel](https://www.thegazette.co.uk/notice/L-60664-1925018) |
@@ -1970,7 +2561,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Wave 69 Primary-Record & Timeline Milestone Integration (+138 net-new primary & official sources, +12 chronological timeline milestones; 2,403 total verified sources across `src/data/sources.ts`):** Integrates (A) 36 verified 1842 Potteries Chartist & colliers unrest records (`TNA HO 45/260–647`, `HO 41/16–17`, `ASSI 6/6`, `TS 11/596–602/1961`, nine `HO 18` Stafford Special Assizes petitions incl. `HO 18/89/62`, `MH 12/11196/302 & 317`, London Gazette `20129` p. 2211, six 1842–1843 Hansard debates, State Trials Vol. IV, and Thomas Cooper 1872); (B) 35 Potteries industrial health, lead-poisoning, and silicosis records (`TNA HO 45`, `PIN 12`, `LAB 2`, `LAB 62`, `LAB 14`, `SD4842/1/61`, six Wellcome Collection reports 1843–1899, `27 & 28 Vict. c. 48`, `S.I. 1950/65`, four Gazette notices 1932–1950, and four Hansard debates 1913–1950); (C) 35 Poor Law Union (`MH 12` Stoke-on-Trent 425, `MH 32/22`, `MH 13/84`), CCEd Lichfield clergy & school registers (`locKeys 3031, 2874, 2937, 12008, 3114`), five Hanley `PROB 11` wills, and twelve 1504–1853 Chancery/Hulton Abbey dissolution/Duchy records; and (D) 32 military service (`WO 416`, `ADM 363`, `WO 69`, `ADM 158/188/157`), Lambeth Palace (`CC/ARCH/4/20/11`), Internet Archive (`Pottery Gazette`, `Ceramic Society`, `VCH Stafford`, `WSAS` incl. 1355 Bucknall IPM), pre-1960 London Gazette (incl. 1919 Omnibus Route No. 3), and 1949–2020 Hansard records.
 - **Wave 71 Notion Sync #22 — Medieval Bucknall Lordship Records, Lay Subsidy Refinements & 1842 Colliery Stoppages (+4 verified primary sources, +1 chronological timeline milestone; 2,407 total verified sources across `src/data/sources.ts`):** Corrects the 1355 Bartholomew de Burghersh IPM citation to printed p. 162 (IA scan p. 367) and adds the 12 named Bucknall jurors and Alveton (Alton, Staffordshire — distinct from Hulton Abbey) tenure details; adds TNA `C 134/56/1` (1316 Theobald de Verdon IPM) and *CIPM* Vol. 7 no. 83 (TNA `C 135/7`, 1327–1332 Alveton extents & partition schedule) with a dedicated `1316–1332` timeline entry; refines 1327/1332–33 Lay Subsidy precision with BHO printed-transcript citations (`WSAS` Vol. 7 Pt. 1 pp. 197–215 and Vol. 10 Pt. 1 pp. 87–102); expands `coal-miners-under-bucknall` with the July 1842 Potteries colliery stoppages (`HC Deb` vol. 65, col. 433) and tightens 1959 Commons casualty attribution; and quarantines two unverified medieval leads (`XMS489/7a` and Hagger 1998) in `src/data/secondaryLeads.json`.
 - **Wave 74 Archival Visuals Bundle — Staffordshire Past Track, Local Heritage, Canal/Rail/Museum & Aerial/Film Waves (+225 newly verified archival images, +223 primary/official/secondary source citations; 1,496 total verified images and 2,630 total verified sources across `src/data/sources.ts`):** Ingests 23 Staffordshire Past Track records (9 pre-1960 documentary/portrait/rail plates plus 14 1960s Bert Bentley and Herbert Ogden plates with explicit capture-date vs building-date separation), 50 local heritage photographs (15 Flickr, 27 Geograph, 6 Wikimedia Commons, 2 ThePotteries.org), 98 deduplicated canal/rail/museum visuals (65 Canal & River Trust plates, 15 unique Rail-Online locomotive photographs skipping 2 byte-identical SHA-256 duplicates of `p865839988`, 11 Science Museum Group/NRM objects, 6 Victoria and Albert Museum Potteries works, and 1 primary Wellcome Collection 1902 Bucknall hospital floor plan `hcb634vq`), and 54 aerials and regional film stills (26 pre-1960 Britain from Above obliques, 9 BFI Player hero stills, 14 MACE Archive stills, and 5 modern 2023–2025 Wikimedia Commons aerials) while preserving all 1,271 existing archive plates untouched.
-- **Wave 76 Notion Sync #23 — 25 February 1293 Buckenhale Final Concord & Quarantined Shropshire/Flintshire Lead Enrichment (+1 verified primary source, +1 chronological timeline milestone; 2,631 total verified sources across `src/data/sources.ts`):** Adds the independently verified 25 February 1293 (21 Edw. I) Staffordshire Final Concord for Buckenhale (*Collections for a History of Staffordshire*, Third Series, 1911, pp. 48–49 — cited honestly as the 1911 printed calendar of PRO transcripts without inventing an unverified `CP 25/1` piece/item number) between Cecil (Cecily) daughter of David de Newenham and Robert de Buckenhale for 1 messuage, 50 acres of land, and 18 acres of wood (life grant back to Robert at one rose yearly rent, remainders to Thomas and Henry, reversion to Cecily; neither styling Robert "clerk" nor calling Cecily his wife), cross-linking it directly in `src/data/timelineData.ts` (`1293-1331-buckenhale-final-concord-newenham-estate`) and `src/data/archivalRecords.json` with the 1330–1331 De Banco plea roll (`m. 276d`, *WSAS Vol. 11*, pp. 26–27) where Hugh son of Cicely recovered the exact same estate; and enriches quarantined lead `lead_bham_cadbury_xms489_7a_1293_buckenhale` in `src/data/secondaryLeads.json` ONLY with four 1291–1310 Shropshire & Flintshire cross-references (`CPR 1281–1292` p. 412; `CP 25/1/193/6, no. 67B`; `CFR Vol. 2` pp. 10, 21; `TNA C 143/79/7` & `CP 25/1/194/8, no. 18`) under strict out-of-county and unproved-identity caveats.
+- **Wave 76 Notion Sync #23 — 25 February 1293 Buckenhale Final Concord & Quarantined Shropshire/Flintshire Lead Enrichment (+1 verified primary source, +1 chronological timeline milestone; 2,834 total verified sources across `src/data/sources.ts`):** Adds the independently verified 25 February 1293 (21 Edw. I) Staffordshire Final Concord for Buckenhale (*Collections for a History of Staffordshire*, Third Series, 1911, pp. 48–49 — cited honestly as the 1911 printed calendar of PRO transcripts without inventing an unverified `CP 25/1` piece/item number) between Cecil (Cecily) daughter of David de Newenham and Robert de Buckenhale for 1 messuage, 50 acres of land, and 18 acres of wood (life grant back to Robert at one rose yearly rent, remainders to Thomas and Henry, reversion to Cecily; neither styling Robert "clerk" nor calling Cecily his wife), cross-linking it directly in `src/data/timelineData.ts` (`1293-1331-buckenhale-final-concord-newenham-estate`) and `src/data/archivalRecords.json` with the 1330–1331 De Banco plea roll (`m. 276d`, *WSAS Vol. 11*, pp. 26–27) where Hugh son of Cicely recovered the exact same estate; and enriches quarantined lead `lead_bham_cadbury_xms489_7a_1293_buckenhale` in `src/data/secondaryLeads.json` ONLY with four 1291–1310 Shropshire & Flintshire cross-references (`CPR 1281–1292` p. 412; `CP 25/1/193/6, no. 67B`; `CFR Vol. 2` pp. 10, 21; `TNA C 143/79/7` & `CP 25/1/194/8, no. 18`) under strict out-of-county and unproved-identity caveats.
 - **Statutory Heritage & Planning Designations (30 statutory heritage records across the corridor):** **3 Conservation Areas** — Caldon Canal Conservation Area Ref 21 (Stoke-on-Trent City Council, `planning.data.gov.uk/entity/44014432`), Hanley Park Conservation Area Ref 22 (Stoke-on-Trent City Council, `entity/44014438`), and Caldon Canal Conservation Area Ref 469 (Staffordshire Moorlands, `entity/44006018`); **1 Grade II* Registered Park and Garden** — Hanley Park (`1001328`, designed by Thomas H. Mawson, opened 1897); **23 Grade II Listed Buildings** spanning Hanley, Shelton, Northwood, Bucknall, Abbey Hulton, and the upper Caldon Canal corridor (`1119707`, `1245925`, `1290918`, `1291067`, `1297963`, `1281183`, `1037998`, `1297938`, `1392575`, `1195823`, `1374601`, `1188517`, `1038128`, `1038127`, `1038091`, `1188955`, `1188897`, `1374602`, `1220134`, `1220184`, `1195844`, `1290460`, `1195835`); and **3 Scheduled Monuments** — Hulton Abbey (`1021284`), Simfields Moated Site (`1009965`), and Lawn Farm Moated Site (`1011060`). The A5009 corridor sits within Stoke-on-Trent AQMA (`entity/35060`) and EA Flood Alert `033WAF309` (gauging station `4040`, Bucknall).
 - **Mining Remediation Authority (formerly Coal Authority) 2026 layers:** **no recorded mine entry at the property**, but dense shafts lie to the west and east (Hanley & Bucknall Colliery). 962 sits **in a gap between two bands of probable shallow workings**. The Development High Risk Area layer requires a conveyancer login; order a CON29M mining search before purchase or remortgage.
 
@@ -3014,7 +3605,7 @@ From the full HM Land Registry Price Paid dataset for `ST1 6AT` (115 transaction
 | **976** | 75 m² (E, valid until 18 Nov 2028) | May 2002 (£27,500) | Dec 2019 (£68,000) | 4 sales; EPC [`8098-8516-6129-1397-8983`](https://find-energy-certificate.service.gov.uk/energy-certificate/8098-8516-6129-1397-8983) |
 | **978** | 77 m² (F 31, **expired** 2 Dec 2023) | Feb 2014 (£45,000) | Sep 2022 (£112,000) | All-time terrace high; south block end-terrace; EPC [`0478-2990-7202-1577-2930`](https://find-energy-certificate.service.gov.uk/energy-certificate/0478-2990-7202-1577-2930) |
 | **980** | 77 m² (D, valid until 13 Jan 2032) | Aug 2002 (£28,000) | Sep 2003 (£39,950) | Blissful Legacy Ltd charge `1514 1196 0001` (Jul 2026); EPC [`2006-1199-1718-9144-8026`](https://find-energy-certificate.service.gov.uk/energy-certificate/2006-1199-1718-9144-8026) |
-| **982** | 70 m² (D, **expired** 11 May 2025) | Nov 1998 (£32,631) | Nov 2015 (£65,000) | Peaked £82k in Dec 2006; EPC [`9828-8004-7205-3855-8970`](https://find-energy-certificate.service.gov.uk/energy-certificate/9828-8004-7205-3855-8970) |
+| **982** | 70 m² (D, **expired** 11 May 2025) | Nov 1998 (£32,834) | Nov 2015 (£65,000) | Peaked £82k in Dec 2006; EPC [`9828-8004-7205-3855-8970`](https://find-energy-certificate.service.gov.uk/energy-certificate/9828-8004-7205-3855-8970) |
 | **984** | 78 m² (D, valid until 2 Mar 2032) | Aug 2002 (£31,500) | Jul 2022 (£98,000) | EPC [`2591-9618-0161-4101-1161`](https://find-energy-certificate.service.gov.uk/energy-certificate/2591-9618-0161-4101-1161) |
 | **986** | 76 m² (D, valid until 2 Feb 2030) | Feb 2022 (£66,000) | Feb 2022 (£66,000) | EPC [`8105-6076-2622-4906-7203`](https://find-energy-certificate.service.gov.uk/energy-certificate/8105-6076-2622-4906-7203) |
 | **988** | 76 m² (C, valid until 22 May 2027) | Nov 1999 (£15,000) | Nov 2024 (£103,000) | 7 sales; HMLR Title **`SF419010`**; EPC [`8601-4975-0129-3927-6533`](https://find-energy-certificate.service.gov.uk/energy-certificate/8601-4975-0129-3927-6533) |
