@@ -24918,6 +24918,51 @@ export const SOURCES = {
     archiveRef: 'Commons Arial view of Longton Park Stoke-On-Trent.jpg',
     url: 'https://commons.wikimedia.org/wiki/File:Arial_view_of_Longton_Park_Stoke-On-Trent.jpg',
   },
+  commons_2016_cobridge_former_railway_bridge_5141292: {
+    id: 'commons_2016_cobridge_former_railway_bridge_5141292',
+    label:
+      'Geograph 5141292 — Cobridge, former Potteries Loop Line railway bridge beside the A53 (24 September 2016, Jonathan Hutchins)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5141292 (SJ 876 490)',
+    url: 'https://commons.wikimedia.org/wiki/File:Cobridge,_former_railway_bridge_beside_the_A53_-_geograph.org.uk_-_5141292.jpg',
+  },
+  commons_2018_moorcroft_pottery_cobridge_5867574: {
+    id: 'commons_2018_moorcroft_pottery_cobridge_5867574',
+    label:
+      'Geograph 5867574 — Moorcroft Pottery beside the former Cobridge Station site (1 August 2018, Philip Halling)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5867574 (SJ 876 490)',
+    url: 'https://commons.wikimedia.org/wiki/File:Moorcroft_Pottery_-_geograph.org.uk_-_5867574.jpg',
+  },
+  commons_2021_ncn_route_5_potteries_loop_line_burslem_6877577: {
+    id: 'commons_2021_ncn_route_5_potteries_loop_line_burslem_6877577',
+    label:
+      'Geograph 6877577 — National Cycle Network Route 5 signpost on the former Potteries Loop Line at Burslem (20 June 2021, Brian Deegan)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6877577 (SJ 871 499)',
+    url: 'https://commons.wikimedia.org/wiki/File:National_Cycle_Network_Route_5_Sign_Post,_Potteries_Loop_Line_-_geograph.org.uk_-_6877577.jpg',
+  },
+  commons_2024_moorland_pottery_burslem_7836760: {
+    id: 'commons_2024_moorland_pottery_burslem_7836760',
+    label:
+      'Geograph 7836760 — Moorland Pottery beside the former Burslem Railway Station (5 July 2024, JThomas)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 7836760 (SJ 871 499)',
+    url: 'https://commons.wikimedia.org/wiki/File:Moorland_Pottery,_Burslem_-_geograph.org.uk_-_7836760.jpg',
+  },
+  commons_2017_victoria_road_fenton_low_5546606: {
+    id: 'commons_2017_victoria_road_fenton_low_5546606',
+    label:
+      'Geograph 5546606 — Victoria Road in Fenton Low beside the former Fenton Manor Station (18 September 2017, Steve Daniels)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5546606 (SJ 890 452)',
+    url: 'https://commons.wikimedia.org/wiki/File:Victoria_Road_in_Fenton_Low_-_geograph.org.uk_-_5546606.jpg',
+  },
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;

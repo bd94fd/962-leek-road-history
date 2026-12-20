@@ -847,6 +847,13 @@
   ],
   "bfa_eaw036103": [
     {
+      "id": "story-hanley-pottery-bucknall-new-road",
+      "label": "Hanley & Bucknall New Road Potbanks",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-pottery-bucknall-new-road"
+    },
+    {
       "id": "map-limekiln-bank-1950s-aerial",
       "label": "1950s Limekiln Bank Aerial",
       "section": "Map",
@@ -876,6 +883,13 @@
     }
   ],
   "bfa_eaw036104": [
+    {
+      "id": "story-hanley-pottery-bucknall-new-road",
+      "label": "Hanley & Bucknall New Road Potbanks",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-pottery-bucknall-new-road"
+    },
     {
       "id": "map-limekiln-bank-1950s-aerial",
       "label": "1950s Limekiln Bank Aerial",
@@ -2251,6 +2265,13 @@
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1931-aerofilms-aerial-survey"
+    },
+    {
+      "id": "story-hanley-pottery-bucknall-new-road",
+      "label": "Hanley & Bucknall New Road Potbanks",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-pottery-bucknall-new-road"
     },
     {
       "id": "map-hanley-pottery-bucknall-new-road",
@@ -5837,6 +5858,22 @@
       "comparePairId": "sneyd-colliery-sneyd-hill-park"
     }
   ],
+  "commons_2016_cobridge_former_railway_bridge_5141292": [
+    {
+      "id": "map-cobridge-station-and-tunnel",
+      "label": "Cobridge Station & Tunnel (Loop Line)",
+      "section": "Map",
+      "tab": "map",
+      "item": "cobridge-station-and-tunnel"
+    },
+    {
+      "id": "gallery-commons_2016_cobridge_former_railway_bridge_5141292.jpg",
+      "label": "24 September 2016 · Cobridge, former Potteries Loop Line railway bridge beside the A53 (24 September 2016, Geograph 5141292)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2016_cobridge_former_railway_bridge_5141292.jpg"
+    }
+  ],
   "commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966": [
     {
       "id": "map-sneyd-colliery-sneyd-hill",
@@ -6023,6 +6060,22 @@
       "img": "commons_2017_st_marys_church_bucknall_2.jpg"
     }
   ],
+  "commons_2017_victoria_road_fenton_low_5546606": [
+    {
+      "id": "map-fenton-manor-station",
+      "label": "Fenton Manor Station",
+      "section": "Map",
+      "tab": "map",
+      "item": "fenton-manor-station"
+    },
+    {
+      "id": "gallery-commons_2017_victoria_road_fenton_low_5546606.jpg",
+      "label": "18 September 2017 · Victoria Road in Fenton Low beside the former Fenton Manor Station site (18 September 2017, Geograph 5546606)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2017_victoria_road_fenton_low_5546606.jpg"
+    }
+  ],
   "commons_2018_abbey_farm_first_pipe_bridge_5748270": [
     {
       "id": "gallery-commons_2018_abbey_farm_first_pipe_bridge_5748270.jpg",
@@ -6119,6 +6172,22 @@
       "section": "Compare",
       "tab": "gallery",
       "comparePairId": "abbey-hulton-canal-rail-bridge"
+    }
+  ],
+  "commons_2018_moorcroft_pottery_cobridge_5867574": [
+    {
+      "id": "map-cobridge-station-and-tunnel",
+      "label": "Cobridge Station & Tunnel (Loop Line)",
+      "section": "Map",
+      "tab": "map",
+      "item": "cobridge-station-and-tunnel"
+    },
+    {
+      "id": "gallery-commons_2018_moorcroft_pottery_cobridge_5867574.jpg",
+      "label": "1 August 2018 · Moorcroft Pottery beside the former Cobridge Station site on Sandbach Road (1 August 2018, Geograph 5867574)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2018_moorcroft_pottery_cobridge_5867574.jpg"
     }
   ],
   "commons_2018_river_trent_northwood_abbey_hulton_5748224": [
@@ -6452,6 +6521,22 @@
       "img": "commons_2021_hanley_park_bandstand_and_pavilion_6758938.jpg"
     }
   ],
+  "commons_2021_ncn_route_5_potteries_loop_line_burslem_6877577": [
+    {
+      "id": "map-burslem-railway-station",
+      "label": "Burslem Railway Station (Loop Line)",
+      "section": "Map",
+      "tab": "map",
+      "item": "burslem-railway-station"
+    },
+    {
+      "id": "gallery-commons_2021_ncn_route_5_potteries_loop_line_burslem_6877577.jpg",
+      "label": "20 June 2021 · National Cycle Network Route 5 signpost along the former Potteries Loop Line at Burslem Station (20 June 2021, Geograph 6877577)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2021_ncn_route_5_potteries_loop_line_burslem_6877577.jpg"
+    }
+  ],
   "commons_2022_ash_road_terrace_werrington_road_7515022": [
     {
       "id": "gallery-commons_2022_ash_road_terrace_werrington_road_7515022.jpg",
@@ -6594,6 +6679,13 @@
   ],
   "commons_2024_eastwood_pottery_hanley_7769316": [
     {
+      "id": "story-eastwood-emma-bridgewater-pottery",
+      "label": "Eastwood & Emma Bridgewater Pottery on Lichfield Street",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "eastwood-emma-bridgewater-pottery"
+    },
+    {
       "id": "map-eastwood-emma-bridgewater-pottery",
       "label": "Eastwood & Emma Bridgewater Pottery",
       "section": "Map",
@@ -6613,6 +6705,22 @@
       "section": "Compare",
       "tab": "gallery",
       "comparePairId": "eastwood-emma-bridgewater-pottery"
+    }
+  ],
+  "commons_2024_moorland_pottery_burslem_7836760": [
+    {
+      "id": "map-burslem-railway-station",
+      "label": "Burslem Railway Station (Loop Line)",
+      "section": "Map",
+      "tab": "map",
+      "item": "burslem-railway-station"
+    },
+    {
+      "id": "gallery-commons_2024_moorland_pottery_burslem_7836760.jpg",
+      "label": "5 July 2024 · Moorland Pottery beside the former Burslem Railway Station on Moorland Road (5 July 2024, Geograph 7836760)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2024_moorland_pottery_burslem_7836760.jpg"
     }
   ],
   "commons_2024_pithead_wheel_at_central_forest_park_7928041": [
@@ -22587,6 +22695,13 @@
   ],
   "pasttrack_11347": [
     {
+      "id": "story-eastwood-emma-bridgewater-pottery",
+      "label": "Eastwood & Emma Bridgewater Pottery on Lichfield Street",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "eastwood-emma-bridgewater-pottery"
+    },
+    {
       "id": "gallery-pasttrack_eastwood_works_stoke_on_trent_11347.jpg",
       "label": "1950–1970 · 1950–1970 — Eastwood Works, Stoke-on-Trent. (Past Track 11347)",
       "section": "Gallery",
@@ -23539,6 +23654,13 @@
   ],
   "pasttrack_32696": [
     {
+      "id": "story-eastwood-emma-bridgewater-pottery",
+      "label": "Eastwood & Emma Bridgewater Pottery on Lichfield Street",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "eastwood-emma-bridgewater-pottery"
+    },
+    {
       "id": "map-eastwood-emma-bridgewater-pottery",
       "label": "Eastwood & Emma Bridgewater Pottery",
       "section": "Map",
@@ -23580,6 +23702,13 @@
   ],
   "pasttrack_32770": [
     {
+      "id": "story-eastwood-emma-bridgewater-pottery",
+      "label": "Eastwood & Emma Bridgewater Pottery on Lichfield Street",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "eastwood-emma-bridgewater-pottery"
+    },
+    {
       "id": "gallery-pasttrack_howson_s_bottle_ovens_eastwood_works_32770.jpg",
       "label": "October 1963 · October 1963 — Howson's bottle ovens, Eastwood Works, Hanley (Past Track 32770)",
       "section": "Gallery",
@@ -23606,6 +23735,13 @@
     }
   ],
   "pasttrack_32786": [
+    {
+      "id": "story-hanley-pottery-bucknall-new-road",
+      "label": "Hanley & Bucknall New Road Potbanks",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-pottery-bucknall-new-road"
+    },
     {
       "id": "gallery-pasttrack_j_h_weatherby_s_falcon_pottery_hanle_32786.jpg",
       "label": "October 1963 · October 1963 — J H Weatherby's Falcon Pottery, Hanley (Past Track 32786)",
@@ -24416,6 +24552,13 @@
   ],
   "pasttrack_33646": [
     {
+      "id": "story-eastwood-emma-bridgewater-pottery",
+      "label": "Eastwood & Emma Bridgewater Pottery on Lichfield Street",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "eastwood-emma-bridgewater-pottery"
+    },
+    {
       "id": "gallery-pasttrack_johnson_brothers_factory_hanley_33646.jpg",
       "label": "2000 · 2000 — Johnson Brothers factory, Hanley (Past Track 33646)",
       "section": "Gallery",
@@ -24772,6 +24915,13 @@
   ],
   "pasttrack_35838": [
     {
+      "id": "story-eastwood-emma-bridgewater-pottery",
+      "label": "Eastwood & Emma Bridgewater Pottery on Lichfield Street",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "eastwood-emma-bridgewater-pottery"
+    },
+    {
       "id": "gallery-pasttrack_howson_s_eastwood_sanitary_works_cli_35838.jpg",
       "label": "August 1963 · August 1963 — Howson's Eastwood Sanitary Works, Clifford Street, Hanley (Past Track 35838)",
       "section": "Gallery",
@@ -24780,6 +24930,13 @@
     }
   ],
   "pasttrack_35839": [
+    {
+      "id": "story-hanley-pottery-bucknall-new-road",
+      "label": "Hanley & Bucknall New Road Potbanks",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-pottery-bucknall-new-road"
+    },
     {
       "id": "gallery-pasttrack_howson_s_sanitary_ware_works_cliffor_35839.jpg",
       "label": "August 1963 · August 1963 — Howson's Sanitary Ware works, Clifford Street, Hanley (Past Track 35839)",
@@ -25069,6 +25226,13 @@
   ],
   "pasttrack_38294": [
     {
+      "id": "story-hanley-pottery-bucknall-new-road",
+      "label": "Hanley & Bucknall New Road Potbanks",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-pottery-bucknall-new-road"
+    },
+    {
       "id": "gallery-pasttrack_elijah_cotton_s_nelson_pottery_hanle_38294.jpg",
       "label": "August 1963 · August 1963 — Elijah Cotton's Nelson Pottery, Hanley (Past Track 38294)",
       "section": "Gallery",
@@ -25205,6 +25369,13 @@
   ],
   "pasttrack_38329": [
     {
+      "id": "story-hanley-pottery-bucknall-new-road",
+      "label": "Hanley & Bucknall New Road Potbanks",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-pottery-bucknall-new-road"
+    },
+    {
       "id": "gallery-pasttrack_johnson_s_potteries_hanley_38329.jpg",
       "label": "August 1963 · August 1963 — Johnson's Potteries, Hanley (Past Track 38329)",
       "section": "Gallery",
@@ -25213,6 +25384,13 @@
     }
   ],
   "pasttrack_38332": [
+    {
+      "id": "story-hanley-pottery-bucknall-new-road",
+      "label": "Hanley & Bucknall New Road Potbanks",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-pottery-bucknall-new-road"
+    },
     {
       "id": "gallery-pasttrack_howson_s_pottery_on_the_caldon_canal_38332.jpg",
       "label": "August 1963 · August 1963 — Howson's Pottery on the Caldon Canal, Hanley (Past Track 38332)",
@@ -25483,6 +25661,13 @@
   ],
   "pasttrack_38439": [
     {
+      "id": "story-hanley-pottery-bucknall-new-road",
+      "label": "Hanley & Bucknall New Road Potbanks",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-pottery-bucknall-new-road"
+    },
+    {
       "id": "gallery-pasttrack_johnson_brothers_trent_sanitary_ware_38439.jpg",
       "label": "August 1963 · August 1963 — Johnson Brothers' Trent sanitary ware works, Hanley (Past Track 38439)",
       "section": "Gallery",
@@ -25528,6 +25713,13 @@
   ],
   "pasttrack_38456": [
     {
+      "id": "story-eastwood-emma-bridgewater-pottery",
+      "label": "Eastwood & Emma Bridgewater Pottery on Lichfield Street",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "eastwood-emma-bridgewater-pottery"
+    },
+    {
       "id": "gallery-pasttrack_h_r_johnson_s_eastwood_tile_works_ha_38456.jpg",
       "label": "October 1963 · October 1963 — H & R Johnson's Eastwood Tile Works, Hanley (Past Track 38456)",
       "section": "Gallery",
@@ -25545,6 +25737,13 @@
     }
   ],
   "pasttrack_38502": [
+    {
+      "id": "story-hanley-pottery-bucknall-new-road",
+      "label": "Hanley & Bucknall New Road Potbanks",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-pottery-bucknall-new-road"
+    },
     {
       "id": "gallery-pasttrack_j_g_meakin_s_eagle_pottery_hanley_38502.jpg",
       "label": "August 1963 · August 1963 — J & G Meakin's Eagle Pottery, Hanley (Past Track 38502)",
@@ -25699,6 +25898,13 @@
     }
   ],
   "pasttrack_38669": [
+    {
+      "id": "story-eastwood-emma-bridgewater-pottery",
+      "label": "Eastwood & Emma Bridgewater Pottery on Lichfield Street",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "eastwood-emma-bridgewater-pottery"
+    },
     {
       "id": "gallery-pasttrack_eastwood_from_paxton_street_hanley_38669.jpg",
       "label": "1964–1965 · 1964–1965 — Eastwood from Paxton Street, Hanley (Past Track 38669)",
@@ -26968,6 +27174,13 @@
   ],
   "pasttrack_43854": [
     {
+      "id": "story-hanley-pottery-bucknall-new-road",
+      "label": "Hanley & Bucknall New Road Potbanks",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-pottery-bucknall-new-road"
+    },
+    {
       "id": "gallery-pasttrack_grinding_and_cementing_taylor_tunnic_43854.jpg",
       "label": "1930 · 1930 — Grinding and cementing, Taylor Tunnicliff and Co Ltd, Hanley (Past Track 43854)",
       "section": "Gallery",
@@ -27187,6 +27400,13 @@
   ],
   "pasttrack_50024": [
     {
+      "id": "story-hanley-pottery-bucknall-new-road",
+      "label": "Hanley & Bucknall New Road Potbanks",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hanley-pottery-bucknall-new-road"
+    },
+    {
       "id": "gallery-pasttrack_hanley_greyhound_stadium_entrance_ha_50024.jpg",
       "label": "January 2024 · January 2024 — Hanley Greyhound Stadium entrance, Hanley (Past Track 50024)",
       "section": "Gallery",
@@ -27236,6 +27456,13 @@
     }
   ],
   "pasttrack_555": [
+    {
+      "id": "story-eastwood-emma-bridgewater-pottery",
+      "label": "Eastwood & Emma Bridgewater Pottery on Lichfield Street",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "eastwood-emma-bridgewater-pottery"
+    },
     {
       "id": "gallery-pasttrack_eastwood_works_hanley_stoke_on_trent_555.jpg",
       "label": "1930–1950 · 1930–1950 — Eastwood Works, Hanley, Stoke-on-Trent (Past Track 555)",
