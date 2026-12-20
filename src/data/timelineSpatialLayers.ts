@@ -1077,6 +1077,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'right',
       },
       {
+        landmarkId: 'bucknall-saw-mills-gas-depot',
+        label: 'Saw Mills',
+        xPercent: 64,
+        yPercent: 28,
+        labelPlacement: 'top',
+      },
+      {
         landmarkId: 'bucknall-hospital',
         label: 'Bucknall Hosp',
         xPercent: 78,

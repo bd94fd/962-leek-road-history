@@ -118,7 +118,7 @@ export const OVERVIEW_CONTEXT_ITEMS: readonly OverviewContextItem[] = [
     id: 'flood-planning',
     heading: 'Flood & Planning References',
     searchText:
-      'Flood & Planning References: Inside/adjacent to Environment Agency Flood Warning Area 033FWF3TRENT03 (River Trent at Abbey Hulton and Bucknall); nearby land off Leek Road (0.31 ha) is logged on the Brownfield Land Register as ref 61283 (2022-04-01, not-permissioned, Permission Expired), superseding earlier site 0363.',
+      'Flood & Planning References: Modern statutory open-data metadata at 962 Leek Road (53.02656, -2.15276 — not historical records): HMLR title-boundary entity 12045481873 (title number 45481873, start 2010-05-24, entry 2026-12-07), Environment Agency flood-risk-zone entity 65366123 (ref 366124/2, Flood Risk Level 2, "Fluvial Models"), and ward entity 805455 (E05014559, "Birches Head & Northwood"), with confirmation that no conservation-area entity covers the point. Also inside/adjacent to EA Flood Warning Area 033FWF3TRENT03 (River Trent at Abbey Hulton and Bucknall); nearby land off Leek Road (0.31 ha) is logged on the Brownfield Land Register as ref 61283 (2022-04-01, not-permissioned, Permission Expired), superseding earlier site 0363.',
   },
 ];
 

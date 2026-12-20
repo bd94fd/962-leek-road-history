@@ -144,10 +144,10 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
   },
   {
     id: 'secret-wwi-gas-depot',
-    title: 'The Secret WWI Poison Gas Depot',
-    hook: 'During the First World War, a quiet sawmill yard just up Leek Road became a top-secret Ministry of Munitions cylinder depot.',
+    title: 'Bucknall Saw Mills: Ground Landlord Charles James Homer & the WWI Gas Depot',
+    hook: 'From an 1875 Bucknall conveyance to ironmaster Charles James Homer through a secret First World War cylinder depot and 1963–1970 sell-offs, surviving deed catalogues trace a century of landholding along Abbey Road.',
     adventureId: 'coal-mills-secrets',
-    era: '1916–1920',
+    era: '1871–1970',
     landmarkId: 'bucknall-saw-mills-gas-depot',
     heroImageFile: 'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
     galleryQuery: 'Abbey Hulton',

@@ -44,7 +44,7 @@ npm run verify
   - **1748 verified images** and **8630 optimized WebP and AVIF derivatives** (4323 WebP + 4307 AVIF), plus offline-capable PWA shell (`public/manifest.webmanifest` & `public/sw.js`)
   - **41-bay terrace geometry** (21 southern bays 938/938a–978 with **962 at bay 13 from the River Trent bridge**, central passage, 20 northern bays 980–1018)
   - **28 verified local stories**, **5 curated walkthroughs** (2 Historic Map Guided Tours + 3 Explore Walking Adventures), **127 map landmarks** (6 core + 121 geo-tagged), **69 BGS onshore boreholes**, and **65 statutory heritage records** (3 Conservation Areas + 1 Grade II* Registered Park and Garden + 6 Grade II* Listed Buildings + 51 Grade II Listed Buildings + 4 Scheduled Monuments)
-  - **115 timeline entries** (`Deep Time–2026`)
+  - **116 timeline entries** (`Deep Time–2026`)
   - **3-door mobile-first UI** (`Stories` with Look Around You, Family Walk Stamp Book & Listen Together story reader, `Map` with 1900 Map / Today toggle & collapsed More map tools, and `962 & Archive` housing Overview, Terrace, Residents, Pictures Gallery, Timeline, Sold Prices, Checklist & Sources; all legacy `#tab=` deep-links preserved)
   - **Cross-file documentation parity:** Every script in `package.json` must be documented in `README.md`; `DESIGN.md` must match active tabs and `GalleryCategory` labels in `src/data/types.ts`.
 
