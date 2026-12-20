@@ -5436,7 +5436,7 @@
           "notes": "Secondary Shropshire Hussey tenancy context at https://www.melocki.org.uk/eyton/Vol10.html. Strictly quarantined as out-of-county (Shropshire) comparative context only; identity with the 1293 Staffordshire Robert de Buckenhale remains unproved."
         }
       ],
-      "notes": "Wave 71 (Notion Sync #22) quarantined medieval deed lead enriched in Wave 76 (Notion Sync #23) and Wave 82 (Notion Sync #25) with independently verified 1291–1310 Shropshire & Flintshire cross-references (CPR Edward I 1281–1292 p. 412; CP 25/1/193/6 no. 67B; CFR Vol. 2 pp. 10, 21; CPR Edward II Vol. I 1307–1313 p. 202 [3 Edw. II, m. 26, Westminster, 12 December 1309]; TNA C 143/79/7 & CP 25/1/194/8 no. 18) plus secondary Shropshire Hussey tenancy context (Eyton, Antiquities of Shropshire, Vol. X, pp. 82–84; Shropshire Archaeological Transactions, Vol. 28 Pt. 1, 1905, p. 77). Kept strictly quarantined in secondaryLeads.json and NOT promoted to primary Bucknall registries: XMS489/7a remains uninspected (catalogue unreachable from automated sandbox verifier; digital-access enquiry sent 19 Dec 2026), the 1291–1327 comparative records are out-of-county (Shropshire/Flintshire), and identity between the 1293 Bucknall Robert/Cecil and the 1291–1310 Shropshire/Flintshire Robert/Cecily remains unproved."
+      "notes": "Wave 71 (Notion Sync #22) quarantined medieval deed lead enriched in Wave 76 (Notion Sync #23), Wave 82 (Notion Sync #25), and Sync #27 with independently verified 1291–1310 Shropshire & Flintshire cross-references (CPR Edward I 1281–1292 p. 412; CP 25/1/193/6 no. 67B; CFR Vol. 2 pp. 10, 21; CPR Edward II Vol. I 1307–1313 p. 202 [3 Edw. II, m. 26, Westminster, 12 December 1309]; TNA C 143/79/7 & CP 25/1/194/8 no. 18) plus secondary Shropshire Hussey tenancy context (Eyton, Antiquities of Shropshire, Vol. X, pp. 82–84; Shropshire Archaeological Transactions, Vol. 28 Pt. 1, 1905, p. 77). AALT narrows Edward I Staffordshire feet of fines to the range CP 25/1/209/7–9 (aalt.law.uh.edu/AALT7/CP25(1)/CP25_1_209_7-9/), kept as a range only until the specific 25 February 1293 item/image is matched. Kept strictly quarantined in secondaryLeads.json and NOT promoted to primary Bucknall registries: XMS489/7a remains uninspected (catalogue unreachable from automated sandbox verifier; digital-access enquiry sent 19 Dec 2026), the 1291–1327 comparative records are out-of-county (Shropshire/Flintshire), and identity between the 1293 Bucknall Robert/Cecil, the 1302 Totmonslow Robert (WSAS Vol. 7 p. 108), and the 1291–1310 Shropshire/Flintshire Robert/Cecily remains unproved."
     },
     {
       "id": "lead_hagger_1998_de_verdun_thesis_bucknall",
@@ -7090,6 +7090,191 @@
       ],
       "promotedRecordId": null,
       "notes": "Wave 6 net-new society_page lead verified HTTP 200; documents the Etruria junction connecting the Caldon Canal corridor to the national Grand Trunk network."
+    },
+    {
+      "id": "lead_staffs_name_indexes_shelton_finney_township_boundary",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Staffordshire Name Indexes (Hanley & Shelton Township Index) — 'Part of Sandy Finney' & 'Part of Big Finney' Township-Boundary Question",
+      "sourceUrl": "https://www.staffsnameindexes.org.uk/default.aspx?Index=P&OccupierFN=&OccupierLN=&OwnerFN=&OwnerLN=&PageIndex=8&Parish=&PartOC=1&PartOW=1&PlNo=&Plot=&Town=shelton",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Staffordshire Name Indexes lists 'Part of Sandy Finney' and 'Part of Big Finney' (owner Richard Mountford Baddeley; occupiers John Leese, Moses Hawkins, and others) under the Hanley & Shelton township index, whereas the Bucknall & Bagnall tithe award is Staffs RO B/A/15/420 (paired with the 1845 township tithe map B/A/15/62, Past Track 42601).",
+        "Exact plot and township attribution around Finney Gardens and Bucknall Park remains pending plot-level comparison of the original Hanley & Shelton and Bucknall & Bagnall tithe awards and maps."
+      ],
+      "dates": [
+        "1845",
+        "2026-12-20"
+      ],
+      "personalNames": [
+        "Richard Mountford Baddeley",
+        "John Leese",
+        "Moses Hawkins"
+      ],
+      "placeNames": [
+        "Sandy Finney",
+        "Big Finney",
+        "Finney Gardens",
+        "Bucknall Park",
+        "Hanley & Shelton",
+        "Bucknall & Bagnall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office / Staffordshire Name Indexes",
+          "reference": "Hanley & Shelton Tithe Index (PageIndex=8, Town=shelton) vs Bucknall & Bagnall Tithe Award B/A/15/420 & Tithe Map B/A/15/62 (Past Track 42601)",
+          "notes": "Free Staffs RO enquiry sent 20 Dec 2026 to clarify plot-level township boundary attribution around Finney Gardens and Bucknall Park. Do not republish Staffordshire Name Indexes or Past Track 42601 map imagery wholesale."
+        }
+      ],
+      "promotedRecordId": null,
+      "notes": "Sync #27 quarantined township-boundary lead: keeps the Hanley & Shelton vs Bucknall & Bagnall plot attribution question explicit until plot-level award comparison is completed."
+    },
+    {
+      "id": "lead_epns_d593_b_1_20_1_4_hylton_1255",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Place-Names of England: Staffordshire (EPNS) — Hylton (23 February 1255, citing Staffs RO D593/B/1/20/1/4)",
+      "sourceUrl": "https://staffordshireplacenames.esdm.co.uk/placenames/place-name/074b20c9-6828-43d8-a950-982ae58e2f05",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "EPNS database entry citing Staffs RO D593/B/1/20/1/4 (Title deeds for Stone parish, dated 23 February 1255) for 'Hylton' (mapped in database to Hulton Abbey, SJ 90529 49175): quitclaim of land within bounds.",
+        "Lists witnesses including William, Abbot of Combermere; Robert de Mere, knight; and Ralph son of William de Blurton."
+      ],
+      "dates": [
+        "1255-02-23"
+      ],
+      "personalNames": [
+        "William, Abbot of Combermere",
+        "Robert de Mere",
+        "Ralph son of William de Blurton"
+      ],
+      "placeNames": [
+        "Hylton",
+        "Hulton Abbey",
+        "Stone parish"
+      ],
+      "localityTags": [
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office (via EPNS Staffordshire database)",
+          "reference": "D593/B/1/20/1/4 (Title deeds for Stone parish, 23 February 1255; mapped to SJ 90529 49175)",
+          "notes": "Original deed uninspected; free Staffs RO enquiry sent 20 Dec 2026. Strictly quarantined until original deed is verified."
+        }
+      ],
+      "promotedRecordId": null,
+      "notes": "Sync #27 quarantined EPNS database lead citing Staffs RO D593/B/1/20/1/4; excluded from primary registries and HF dataset export pending inspection of the original deed."
+    },
+    {
+      "id": "lead_epns_d593_b_1_20_1_5_fenton_normacot_1255",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Place-Names of England: Staffordshire (EPNS) — Fenton / Normacot Bounds Agreement (10 January 1255, citing Staffs RO D593/B/1/20/1/5)",
+      "sourceUrl": "https://staffordshireplacenames.esdm.co.uk/placenames/place-name/96fc359b-4c71-4355-a104-c169ee0f294a",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "EPNS database entry citing Staffs RO D593/B/1/20/1/5 (Title deeds for Stone parish, dated 10 January 1255) for 'Fenton' / Normacot bounds agreement involving William de Fenton, fencing of arable and pasture, and Trentham Priory / Hulton Abbey."
+      ],
+      "dates": [
+        "1255-01-10"
+      ],
+      "personalNames": [
+        "William de Fenton"
+      ],
+      "placeNames": [
+        "Fenton",
+        "Normacot",
+        "Trentham Priory",
+        "Hulton Abbey",
+        "Stone parish"
+      ],
+      "localityTags": [
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office (via EPNS Staffordshire database)",
+          "reference": "D593/B/1/20/1/5 (Title deeds for Stone parish, 10 January 1255)",
+          "notes": "Original deed uninspected; free Staffs RO enquiry sent 20 Dec 2026. Strictly quarantined until original deed is verified."
+        }
+      ],
+      "promotedRecordId": null,
+      "notes": "Sync #27 quarantined EPNS database lead citing Staffs RO D593/B/1/20/1/5; excluded from primary registries and HF dataset export pending inspection of the original deed."
+    },
+    {
+      "id": "lead_epns_d593_b_1_20_normanecothe_mill_13c",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Place-Names of England: Staffordshire (EPNS) — Normanecothe Mill Rent Quitclaim (Undated 13th Century, citing Staffs RO D593/B/1/20)",
+      "sourceUrl": "https://staffordshireplacenames.esdm.co.uk/placenames/place-name/fe8234ba-bd20-46eb-8343-fae70a2105df",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "EPNS database entry citing Staffs RO D593/B/1/20 (Title deeds for Stone parish, undated 13th century) for 'Normanecothe' (Normacot, SJ 92420 42692): quitclaim of one-third of 6d rent from a mill in Normacot.",
+        "Guardrail: This Normacot mill rent quitclaim is geographically and archivally distinct from the Bucknall Mill charter (Staffs RO D3272/5/11/1) and must not be conflated with Bucknall Mill."
+      ],
+      "dates": [
+        "13th century"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Normanecothe",
+        "Normacot",
+        "Stone parish"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office (via EPNS Staffordshire database)",
+          "reference": "D593/B/1/20 (Title deeds for Stone parish, undated 13th century; Normacot, SJ 92420 42692)",
+          "notes": "Original deed uninspected; free Staffs RO enquiry sent 20 Dec 2026. Geographically and archivally distinct from the Bucknall Mill charter (D3272/5/11/1)."
+        }
+      ],
+      "promotedRecordId": null,
+      "notes": "Sync #27 quarantined EPNS database lead citing Staffs RO D593/B/1/20 (Normacot mill rent quitclaim); explicitly kept distinct from the Bucknall Mill charter (D3272/5/11/1) and excluded from primary registries and HF dataset export."
+    },
+    {
+      "id": "lead_epns_d593_b_1_20_bokenhale_13c",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Place-Names of England: Staffordshire (EPNS) — Bokenhale ('Bucknall?', 13th Century, citing Staffs RO D593/B/1/20)",
+      "sourceUrl": "https://staffordshireplacenames.esdm.co.uk/placenames/place-name/1bbc9911-32cf-4208-aa39-70760d712590",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "EPNS database entry citing Staffs RO D593/B/1/20 (Title deeds for Stone parish, 13th century) for 'Bokenhale' (tentatively mapped in database as 'Bucknall?', SJ 90545 47425).",
+        "Tentative database identification only; requires inspection of the original deed bounds before confirming whether this refers to Bucknall (Stoke-on-Trent)."
+      ],
+      "dates": [
+        "13th century"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bokenhale",
+        "Bucknall?",
+        "Stone parish"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office (via EPNS Staffordshire database)",
+          "reference": "D593/B/1/20 (Title deeds for Stone parish, 13th century; tentative database mapping SJ 90545 47425)",
+          "notes": "Original deed uninspected; free Staffs RO enquiry sent 20 Dec 2026. Tentative EPNS identification ('Bucknall?') pending original deed bounds."
+        }
+      ],
+      "promotedRecordId": null,
+      "notes": "Sync #27 quarantined EPNS database lead citing Staffs RO D593/B/1/20 ('Bokenhale' / 'Bucknall?'); strictly quarantined pending original deed bounds and excluded from primary registries and HF dataset export."
     }
   ]
 }

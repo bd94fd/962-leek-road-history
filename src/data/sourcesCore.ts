@@ -3071,11 +3071,14 @@ export const CORE_SOURCES = {
   wsas_vol7_p103_edw1_assize_bukenhale: {
     id: 'wsas_vol7_p103_edw1_assize_bukenhale',
     label:
-      'William Salt Archaeological Society Vol. 7 (1886), p. 103 — Edward I Assize & Plea Roll (1293–1307): Mort d’Ancestor Assize for Messuage and 12 Acres in Bukenhale (John son of Roger de Baddelegh; Robert de Buckenhale, chief bailiff of Totmonslow Hundred)',
+      'William Salt Archaeological Society Vol. 7 (1886), pp. 103, 108 (m. 14 dorsum) — 26 November 1302 (31 Edw. I) Stafford Assizes: Robert de Buckenhale, chief bailiff of Tatemanneslowe (Totmonslow Hundred) and seneschal of Theobald de Verdun',
     repository: 'William Salt Archaeological Society / Internet Archive',
     sourceTier: 'primary',
-    archiveRef: 'WSAS Vol. 7 (1886), p. 103 (IA collectionsforhi07staf_0, leaf n116)',
+    archiveRef:
+      'WSAS Vol. 7 (1886), pp. 103 (assizes heading), 108 (m. 14 dorsum) (IA collectionsforhi07staf_0, leaf n116)',
     url: 'https://archive.org/details/collectionsforhi07staf_0/page/n116/mode/1up',
+    accessNote:
+      'In Collections for a History of Staffordshire Vol. 7 (1886), p. 103 is the 26 November 1302 (31 Edw. I) Stafford assizes heading, while the specific passage naming Robert de Buckenhale as chief bailiff of Tatemanneslowe (Totmonslow Hundred) and seneschal of Theobald de Verdun—where recognitors challenged the assize and the sheriff was ordered to summon another assize by another bailiff—is on p. 108 (m. 14 dorsum). Identity guardrail: keep the 1302 Totmonslow Robert separate from the 1293 Bucknall Robert (XMS489/7a clerk / 25 February 1293 Final Concord) unless proven; Totmonslow Hundred was distinct from Pirehill Hundred, which contained Bucknall.',
   },
   wsas_vol10_p94_lay_subsidy_1332: {
     id: 'wsas_vol10_p94_lay_subsidy_1332',
@@ -3104,6 +3107,8 @@ export const CORE_SOURCES = {
     archiveRef:
       'Collections for a History of Staffordshire, Third Series (1911), pp. 48–49 (1911 printed calendar of PRO transcripts; no unverified CP 25/1 piece/item number assigned; IA collectionsfor1911stafuoft)',
     url: 'https://archive.org/details/collectionsfor1911stafuoft/page/48/mode/2up',
+    accessNote:
+      'AALT narrows Edward I Staffordshire feet of fines to the range CP 25/1/209/7–9 (aalt.law.uh.edu/AALT7/CP25(1)/CP25_1_209_7-9/), kept as a range only until the specific 25 February 1293 item/image is matched.',
   },
   wsas_vol11_p26_de_banco_1330_bokenhale: {
     id: 'wsas_vol11_p26_de_banco_1330_bokenhale',
