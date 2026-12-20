@@ -120,6 +120,15 @@ function selectPreferredVoice(preferredURI?: string | null): SpeechSynthesisVoic
   );
 }
 
+function withAudioCacheVersion(src: string): string {
+  const version = AUDIO_MANIFEST.version;
+  if (typeof version === 'number' && Number.isFinite(version) && version > 1) {
+    const sep = src.includes('?') ? '&' : '?';
+    return `${src}${sep}v=${version}`;
+  }
+  return src;
+}
+
 function lookupNeuralTrack(trackKey: string, voice: NarratorVoice): ManifestTrackEntry | null {
   return AUDIO_MANIFEST.tracks?.[trackKey]?.[voice] ?? null;
 }
@@ -794,7 +803,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       };
 
       if (!isSameLoadedTrack) {
-        audio.src = track.src;
+        audio.src = withAudioCacheVersion(track.src);
         audio.onloadedmetadata = () => {
           if (speechSessionRef.current !== sessionId) return;
           const metaDur =

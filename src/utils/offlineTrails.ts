@@ -93,7 +93,16 @@ function writeStoredOfflineTrails(records: StoredOfflineTrailMap): void {
 }
 
 interface AudioManifestLike {
+  version?: number;
   tracks?: Record<string, Partial<Record<NarratorVoice, { src?: string }>>>;
+}
+
+function withAudioCacheVersion(src: string, version?: number): string {
+  if (typeof version === 'number' && Number.isFinite(version) && version > 1) {
+    const sep = src.includes('?') ? '&' : '?';
+    return `${src}${sep}v=${version}`;
+  }
+  return src;
 }
 
 interface TieredOfflineAssetUrls {
@@ -203,11 +212,11 @@ async function collectTieredTrailOfflineAssetUrls(
       if (trackKey && audioManifest?.tracks) {
         const activeTrackSrc = audioManifest.tracks[trackKey]?.[activeVoice]?.src;
         if (typeof activeTrackSrc === 'string' && activeTrackSrc.startsWith('/audio/')) {
-          audioSet.add(activeTrackSrc);
+          audioSet.add(withAudioCacheVersion(activeTrackSrc, audioManifest.version));
         }
         const secondaryTrackSrc = audioManifest.tracks[trackKey]?.[secondaryVoice]?.src;
         if (typeof secondaryTrackSrc === 'string' && secondaryTrackSrc.startsWith('/audio/')) {
-          secondaryAudioSet.add(secondaryTrackSrc);
+          secondaryAudioSet.add(withAudioCacheVersion(secondaryTrackSrc, audioManifest.version));
         }
       }
     }

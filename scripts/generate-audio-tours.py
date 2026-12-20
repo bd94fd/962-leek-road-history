@@ -1,59 +1,115 @@
 #!/usr/bin/env python3
 """
 Pre-generate natural British Male & Female neural audio tour tracks for
-962 Leek Road (formerly Trent Terrace) using free Microsoft Edge Neural TTS
-(en-GB-OliverNeural for Male, en-GB-HollieNeural for Female).
+962 Leek Road (formerly Trent Terrace) using Kokoro-82M (kokoro-onnx v1.0)
+with warm British documentary narrators (bm_george for Male, bf_emma for Female).
 
-Applies a lightweight North Staffordshire pronunciation lexicon preprocessor for
-TTS input only — visible display transcript text in src/data/ remains untouched.
+Applies a North Staffordshire & archival pronunciation lexicon tuned for
+Kokoro's espeak-ng en-GB phonemizer for TTS input only — visible display
+transcript text in src/data/ remains untouched.
+
+Model weights (kokoro-v1.0.onnx and voices-v1.0.bin) are downloaded on demand
+into the gitignored .cache/kokoro/ directory and are never committed to git.
 
 Outputs:
-  - Clean 64 kbps mono MP3 tracks (24 kHz) under public/audio/{male,female}/
-  - src/data/audioManifest.json with per-segment exact [startSec, endSec] timings
+  - Studio-mastered 96 kbps mono MP3 tracks (24 kHz, EBU R128 -16 LUFS)
+    under public/audio/{male,female}/
+  - src/data/audioManifest.json (version 2) with per-segment exact
+    [startSec, endSec] timings and voice metadata
 
 Usage:
   python3 scripts/generate-audio-tours.py
+  python3 scripts/generate-audio-tours.py --only-missing
+  python3 scripts/generate-audio-tours.py --workers 4
   npm run generate:audio
 """
 
-import asyncio
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
 import json
 import os
 import re
 import subprocess
-import sys
 import tempfile
+import urllib.request
 from pathlib import Path
 
-import edge_tts
 import imageio_ffmpeg
+import numpy as np
+import onnxruntime as ort
+import soundfile as sf
+from kokoro_onnx import Kokoro
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIO_DIR = ROOT / "public" / "audio"
 MANIFEST_PATH = ROOT / "src" / "data" / "audioManifest.json"
+MODEL_CACHE_DIR = ROOT / ".cache" / "kokoro"
+
+MODEL_RELEASE_BASE = (
+    "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0"
+)
+MODEL_FILES = {
+    "model": ("kokoro-v1.0.onnx", f"{MODEL_RELEASE_BASE}/kokoro-v1.0.onnx"),
+    "voices": ("voices-v1.0.bin", f"{MODEL_RELEASE_BASE}/voices-v1.0.bin"),
+}
+
+MANIFEST_VERSION = 2
+SAMPLE_RATE = 24000
+TARGET_BITRATE = "96k"
+SPEECH_SPEED = 0.97
+SPEECH_LANG = "en-gb"
 
 VOICES = {
     "male": {
-        "edge_voice": "en-GB-OliverNeural",
-        "label": "British Male (Oliver)",
+        "kokoro_voice": "bm_george",
+        "engine": "kokoro-v1.0:bm_george",
+        "label": "British Male (George)",
     },
     "female": {
-        "edge_voice": "en-GB-HollieNeural",
-        "label": "British Female (Hollie)",
+        "kokoro_voice": "bf_emma",
+        "engine": "kokoro-v1.0:bf_emma",
+        "label": "British Female (Emma)",
     },
 }
 
 # Pause inserted between consecutive narration segments (in seconds)
-SEGMENT_GAP_SEC = 0.35
+SEGMENT_GAP_SEC = 0.38
 
-# Gentle North Staffordshire / archival pronunciation guidance (TTS input only).
-# Avoid forced hyphenated syllable splits (e.g. "Buck-null", "Eh-troo-ree-uh")
-# because modern en-GB neural voices pronounce standard British place names
-# naturally and stumble on artificial hyphens.
+# Studio voice mastering chain for warm, podcast-grade documentary narration:
+# - highpass=f=80: removes sub-80 Hz rumble
+# - subtle warmth (+1.2 dB @ 200 Hz) and vocal presence (+1.0 dB @ 3.2 kHz)
+# - gentle broadcast dynamics compression
+# - EBU R128 loudness normalization (-16 LUFS, -1.5 dBTP, LRA 11)
+MASTERING_FILTER = (
+    "highpass=f=80,"
+    "equalizer=f=200:t=q:w=1.2:g=1.2,"
+    "equalizer=f=3200:t=q:w=1.5:g=1.0,"
+    "acompressor=threshold=-20dB:ratio=2.2:attack=15:release=120:makeup=1.5,"
+    "loudnorm=I=-16:TP=-1.5:LRA=11"
+)
+
+# North Staffordshire & archival pronunciation lexicon verified against Kokoro's
+# espeak-ng en-gb phonemizer (TTS input only; visible transcript text untouched).
+# Local place names already phonemized accurately by espeak-ng en-gb (Caldon,
+# Etruria, Botteslow, Cobridge, Burslem, Hulton, Carmountside, Hanley, Fenton,
+# Longton, Abbey Hulton, Werrington, Milton, Shelton) are preserved intact.
 PRONUNCIATION_RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bStoke-on-Trent\b", re.IGNORECASE), "Stoke on Trent"),
+    (re.compile(r"\bBucknall\b", re.IGNORECASE), "Bucknel"),
+    (re.compile(r"\bTunstall\b", re.IGNORECASE), "Tunstel"),
+    (re.compile(r"\bBagnall\b", re.IGNORECASE), "Bagnel"),
     (re.compile(r"\bSneyd\b", re.IGNORECASE), "Sneed"),
     (re.compile(r"\bMeir\b", re.IGNORECASE), "Mare"),
+    (re.compile(r"\bBaddeley\b", re.IGNORECASE), "Badley"),
+    (re.compile(r"\bGrade\s+II\*", re.IGNORECASE), "Grade Two Star"),
+    (re.compile(r"\bGrade\s+II\b", re.IGNORECASE), "Grade Two"),
+    (re.compile(r"\bGrade\s+I\b", re.IGNORECASE), "Grade One"),
+    (re.compile(r"\bWWII\b"), "Second World War"),
+    (re.compile(r"\bWWI\b"), "First World War"),
+    (re.compile(r"\bNos\.\s*(\d+)"), r"Numbers \1"),
+    (re.compile(r"\bNo\.\s*(\d+)"), r"Number \1"),
     (re.compile(r"\bOSGB36\b"), "O S G B 36"),
     (re.compile(r"\bBGS\b"), "B G S"),
     (re.compile(r"\bNHLE\b"), "N H L E"),
@@ -61,6 +117,25 @@ PRONUNCIATION_RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bc\.\s*(\d{4})\b"), r"circa \1"),
     (re.compile(r"\b(\d{4})[–-](\d{4})\b"), r"\1 to \2"),
 ]
+
+# Per-worker Kokoro singleton (populated in worker initializer)
+_WORKER_KOKORO: Kokoro | None = None
+_WORKER_FFMPEG: str | None = None
+
+
+def ensure_model_files() -> tuple[Path, Path]:
+    """Ensure Kokoro-82M v1.0 ONNX model and voices binary exist in .cache/kokoro/."""
+    MODEL_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    paths: dict[str, Path] = {}
+    for key, (filename, url) in MODEL_FILES.items():
+        dest = MODEL_CACHE_DIR / filename
+        if not dest.exists() or dest.stat().st_size == 0:
+            print(f"Downloading {filename} into {dest.relative_to(ROOT)}...")
+            tmp_dest = dest.with_suffix(dest.suffix + ".part")
+            urllib.request.urlretrieve(url, tmp_dest)
+            tmp_dest.replace(dest)
+        paths[key] = dest
+    return paths["model"], paths["voices"]
 
 
 def apply_pronunciation_lexicon(text: str) -> str:
@@ -133,7 +208,6 @@ def probe_duration_sec(ffmpeg_exe: str, file_path: Path) -> float:
         capture_output=True,
         text=True,
     )
-    # Look for final "time=HH:MM:SS.xx" in progress output or "Duration: HH:MM:SS.xx"
     times = re.findall(r"time=(\d+):(\d+):(\d+(?:\.\d+)?)", proc.stderr)
     if times:
         h, m, s = times[-1]
@@ -145,185 +219,195 @@ def probe_duration_sec(ffmpeg_exe: str, file_path: Path) -> float:
     raise RuntimeError(f"Could not determine duration for {file_path}")
 
 
-async def synthesize_segment(text: str, edge_voice: str, out_path: Path) -> None:
-    spoken = apply_pronunciation_lexicon(text)
-    for attempt in range(4):
-        try:
-            communicate = edge_tts.Communicate(spoken, edge_voice)
-            await communicate.save(str(out_path))
-            if out_path.exists() and out_path.stat().st_size > 0:
-                return
-        except Exception as exc:
-            if attempt == 3:
-                raise RuntimeError(f"edge-tts failed after 4 attempts: {exc}") from exc
-            await asyncio.sleep(1.5 * (attempt + 1))
+def _init_worker(model_path: str, voices_path: str, ffmpeg_exe: str, intra_threads: int) -> None:
+    global _WORKER_KOKORO, _WORKER_FFMPEG
+    opts = ort.SessionOptions()
+    opts.intra_op_num_threads = max(1, intra_threads)
+    opts.inter_op_num_threads = 1
+    opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+    session = ort.InferenceSession(
+        model_path,
+        sess_options=opts,
+        providers=["CPUExecutionProvider"],
+    )
+    _WORKER_KOKORO = Kokoro.from_session(session, voices_path)
+    _WORKER_FFMPEG = ffmpeg_exe
 
 
-async def generate_track(
-    ffmpeg_exe: str,
-    silence_wav: Path,
-    track: dict,
-    voice_key: str,
-    edge_voice: str,
-    sem: asyncio.Semaphore,
-) -> tuple[str, str, dict]:
+def _generate_track_worker(args: tuple[dict, str, str]) -> tuple[str, str, dict]:
+    track, voice_key, kokoro_voice = args
+    assert _WORKER_KOKORO is not None and _WORKER_FFMPEG is not None
+
     out_dir = AUDIO_DIR / voice_key
     out_dir.mkdir(parents=True, exist_ok=True)
     out_mp3 = out_dir / f"{track['slug']}.mp3"
 
-    async with sem:
-        with tempfile.TemporaryDirectory(prefix="leek962-tts-") as tmp:
-            tmp_dir = Path(tmp)
-            seg_wavs: list[Path] = []
-            seg_timings: list[dict] = []
-            cursor = 0.0
+    gap_samples = np.zeros(int(SAMPLE_RATE * SEGMENT_GAP_SEC), dtype=np.float32)
+    chunks: list[np.ndarray] = []
+    raw_timings: list[tuple[float, float]] = []
+    cursor = 0.0
 
-            for idx, seg_text in enumerate(track["segments"]):
-                raw_mp3 = tmp_dir / f"seg_{idx:02d}.mp3"
-                seg_wav = tmp_dir / f"seg_{idx:02d}.wav"
-                await synthesize_segment(seg_text, edge_voice, raw_mp3)
-                # Decode to 24kHz mono PCM wav for exact gapless concat & duration
-                subprocess.run(
-                    [
-                        ffmpeg_exe,
-                        "-y",
-                        "-i",
-                        str(raw_mp3),
-                        "-ar",
-                        "24000",
-                        "-ac",
-                        "1",
-                        str(seg_wav),
-                    ],
-                    check=True,
-                    capture_output=True,
-                )
-                dur = probe_duration_sec(ffmpeg_exe, seg_wav)
-                start_sec = round(cursor, 2)
-                end_sec = round(cursor + dur, 2)
-                seg_timings.append({"startSec": start_sec, "endSec": end_sec})
-                seg_wavs.append(seg_wav)
-                cursor += dur
-                if idx < len(track["segments"]) - 1:
-                    seg_wavs.append(silence_wav)
-                    cursor += SEGMENT_GAP_SEC
-
-            concat_list = tmp_dir / "concat.txt"
-            concat_list.write_text(
-                "\n".join(f"file '{p.as_posix()}'" for p in seg_wavs) + "\n",
-                encoding="utf-8",
-            )
-            # Encode clean 64 kbps mono MP3 (24 kHz native Edge-TTS rate) — warm, crisp voice clarity with zero metallic artifacts
-            subprocess.run(
-                [
-                    ffmpeg_exe,
-                    "-y",
-                    "-f",
-                    "concat",
-                    "-safe",
-                    "0",
-                    "-i",
-                    str(concat_list),
-                    "-ac",
-                    "1",
-                    "-ar",
-                    "24000",
-                    "-c:a",
-                    "libmp3lame",
-                    "-b:a",
-                    "64k",
-                    "-write_xing",
-                    "1",
-                    str(out_mp3),
-                ],
-                check=True,
-                capture_output=True,
-            )
-
-            total_dur = round(probe_duration_sec(ffmpeg_exe, out_mp3), 2)
-            # Ensure final segment endSec does not exceed total duration
-            if seg_timings:
-                seg_timings[-1]["endSec"] = total_dur
-
-            return (
-                track["key"],
-                voice_key,
-                {
-                    "src": f"/audio/{voice_key}/{track['slug']}.mp3",
-                    "durationSec": total_dur,
-                    "segments": seg_timings,
-                },
-            )
-
-
-async def main() -> None:
-    only_missing = "--only-missing" in sys.argv[1:]
-    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-    tracks = load_tour_tracks()
-    existing_manifest_tracks: dict[str, dict] = {}
-    if only_missing and MANIFEST_PATH.exists():
-        existing_manifest_tracks = json.loads(MANIFEST_PATH.read_text(encoding="utf-8")).get(
-            "tracks", {}
+    for idx, seg_text in enumerate(track["segments"]):
+        spoken = apply_pronunciation_lexicon(seg_text)
+        samples, sr = _WORKER_KOKORO.create(
+            spoken,
+            voice=kokoro_voice,
+            speed=SPEECH_SPEED,
+            lang=SPEECH_LANG,
         )
-    print(f"Loaded {len(tracks)} audio tour stops ({len(tracks) * len(VOICES)} tracks total).")
+        if sr != SAMPLE_RATE:
+            raise RuntimeError(f"Unexpected sample rate {sr} (expected {SAMPLE_RATE})")
+        samples_f32 = np.asarray(samples, dtype=np.float32)
+        if samples_f32.ndim > 1:
+            samples_f32 = samples_f32.mean(axis=1)
+        dur = len(samples_f32) / float(SAMPLE_RATE)
+        raw_timings.append((cursor, cursor + dur))
+        chunks.append(samples_f32)
+        cursor += dur
+        if idx < len(track["segments"]) - 1:
+            chunks.append(gap_samples)
+            cursor += SEGMENT_GAP_SEC
 
-    manifest_tracks: dict[str, dict] = {}
-    with tempfile.TemporaryDirectory(prefix="leek962-silence-") as tmp_sil:
-        silence_wav = Path(tmp_sil) / "silence.wav"
+    full_audio = np.concatenate(chunks) if chunks else np.zeros(SAMPLE_RATE, dtype=np.float32)
+
+    with tempfile.TemporaryDirectory(prefix="leek962-kokoro-") as tmp:
+        raw_wav = Path(tmp) / "raw.wav"
+        sf.write(str(raw_wav), full_audio, SAMPLE_RATE, subtype="PCM_16")
+
         subprocess.run(
             [
-                ffmpeg_exe,
+                _WORKER_FFMPEG,
                 "-y",
-                "-f",
-                "lavfi",
                 "-i",
-                "anullsrc=r=24000:cl=mono",
-                "-t",
-                str(SEGMENT_GAP_SEC),
-                str(silence_wav),
+                str(raw_wav),
+                "-af",
+                MASTERING_FILTER,
+                "-ac",
+                "1",
+                "-ar",
+                str(SAMPLE_RATE),
+                "-c:a",
+                "libmp3lame",
+                "-b:a",
+                TARGET_BITRATE,
+                "-write_xing",
+                "1",
+                str(out_mp3),
             ],
             check=True,
             capture_output=True,
         )
 
-        sem = asyncio.Semaphore(4)
-        tasks = []
-        for track in tracks:
-            for voice_key, voice_cfg in VOICES.items():
-                existing_entry = existing_manifest_tracks.get(track["key"], {}).get(voice_key)
-                out_mp3 = AUDIO_DIR / voice_key / f"{track['slug']}.mp3"
-                if (
-                    only_missing
-                    and existing_entry
-                    and out_mp3.exists()
-                    and out_mp3.stat().st_size > 0
-                ):
-                    manifest_tracks.setdefault(track["key"], {})[voice_key] = existing_entry
-                    continue
-                tasks.append(
-                    generate_track(
-                        ffmpeg_exe,
-                        silence_wav,
-                        track,
-                        voice_key,
-                        voice_cfg["edge_voice"],
-                        sem,
-                    )
-                )
+    total_dur = round(probe_duration_sec(_WORKER_FFMPEG, out_mp3), 2)
+    raw_total = cursor if cursor > 0 else total_dur
+    scale = total_dur / raw_total if raw_total > 0 else 1.0
 
-        if only_missing:
-            print(
-                f"Preserving {len(tracks) * len(VOICES) - len(tasks)} existing tracks; "
-                f"generating {len(tasks)} missing tracks..."
-            )
+    seg_timings: list[dict] = []
+    prev_end = 0.0
+    for idx, (raw_start, raw_end) in enumerate(raw_timings):
+        start_sec = round(max(prev_end, raw_start * scale), 2)
+        end_sec = round(raw_end * scale, 2)
+        if idx == len(raw_timings) - 1:
+            end_sec = total_dur
+        if end_sec <= start_sec:
+            end_sec = round(min(total_dur, start_sec + 0.05), 2)
+        seg_timings.append({"startSec": start_sec, "endSec": end_sec})
+        prev_end = end_sec
 
+    return (
+        track["key"],
+        voice_key,
+        {
+            "src": f"/audio/{voice_key}/{track['slug']}.mp3",
+            "durationSec": total_dur,
+            "segments": seg_timings,
+        },
+    )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate Kokoro-82M British audio tour tracks.")
+    parser.add_argument(
+        "--only-missing",
+        action="store_true",
+        help="Preserve existing tracks in audioManifest.json and generate only missing MP3s.",
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=max(1, min(4, os.cpu_count() or 1)),
+        help="Number of parallel synthesis worker processes (default: min(4, cpu_count)).",
+    )
+    args = parser.parse_args()
+
+    model_path, voices_path = ensure_model_files()
+    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    tracks = load_tour_tracks()
+
+    existing_manifest_tracks: dict[str, dict] = {}
+    if args.only_missing and MANIFEST_PATH.exists():
+        existing_manifest_tracks = json.loads(MANIFEST_PATH.read_text(encoding="utf-8")).get(
+            "tracks", {}
+        )
+
+    print(
+        f"Loaded {len(tracks)} audio tour stops ({len(tracks) * len(VOICES)} tracks total) "
+        f"using Kokoro-82M ({VOICES['male']['kokoro_voice']} / {VOICES['female']['kokoro_voice']}, "
+        f"{TARGET_BITRATE} mastered MP3, {args.workers} worker(s))."
+    )
+
+    manifest_tracks: dict[str, dict] = {}
+    jobs: list[tuple[dict, str, str]] = []
+
+    for track in tracks:
+        for voice_key, voice_cfg in VOICES.items():
+            existing_entry = existing_manifest_tracks.get(track["key"], {}).get(voice_key)
+            out_mp3 = AUDIO_DIR / voice_key / f"{track['slug']}.mp3"
+            if (
+                args.only_missing
+                and existing_entry
+                and out_mp3.exists()
+                and out_mp3.stat().st_size > 0
+            ):
+                manifest_tracks.setdefault(track["key"], {})[voice_key] = existing_entry
+                continue
+            jobs.append((track, voice_key, voice_cfg["kokoro_voice"]))
+
+    if args.only_missing:
+        print(
+            f"Preserving {len(tracks) * len(VOICES) - len(jobs)} existing tracks; "
+            f"generating {len(jobs)} missing tracks..."
+        )
+
+    if jobs:
+        cpu_total = os.cpu_count() or 1
+        intra_threads = max(1, cpu_total // max(1, args.workers))
         completed = 0
-        for coro in asyncio.as_completed(tasks):
-            track_key, voice_key, entry = await coro
-            manifest_tracks.setdefault(track_key, {})[voice_key] = entry
-            completed += 1
-            if completed % 10 == 0 or completed == len(tasks):
-                print(f"Generated {completed}/{len(tasks)} tracks...")
+        if args.workers <= 1:
+            _init_worker(str(model_path), str(voices_path), ffmpeg_exe, intra_threads)
+            for job in jobs:
+                track_key, voice_key, entry = _generate_track_worker(job)
+                manifest_tracks.setdefault(track_key, {})[voice_key] = entry
+                completed += 1
+                print(
+                    f"[{completed}/{len(jobs)}] {track_key} ({voice_key}) -> {entry['durationSec']}s",
+                    flush=True,
+                )
+        else:
+            with concurrent.futures.ProcessPoolExecutor(
+                max_workers=args.workers,
+                initializer=_init_worker,
+                initargs=(str(model_path), str(voices_path), ffmpeg_exe, intra_threads),
+            ) as executor:
+                futures = [executor.submit(_generate_track_worker, job) for job in jobs]
+                for future in concurrent.futures.as_completed(futures):
+                    track_key, voice_key, entry = future.result()
+                    manifest_tracks.setdefault(track_key, {})[voice_key] = entry
+                    completed += 1
+                    print(
+                        f"[{completed}/{len(jobs)}] {track_key} ({voice_key}) -> {entry['durationSec']}s",
+                        flush=True,
+                    )
 
     # Deterministic key ordering for clean diffs
     ordered_tracks = {
@@ -335,17 +419,17 @@ async def main() -> None:
     }
 
     manifest = {
-        "version": 1,
+        "version": MANIFEST_VERSION,
         "voices": {
             "male": {
                 "id": "male",
-                "label": "British Male",
-                "engine": VOICES["male"]["edge_voice"],
+                "label": VOICES["male"]["label"],
+                "engine": VOICES["male"]["engine"],
             },
             "female": {
                 "id": "female",
-                "label": "British Female",
-                "engine": VOICES["female"]["edge_voice"],
+                "label": VOICES["female"]["label"],
+                "engine": VOICES["female"]["engine"],
             },
         },
         "tracks": ordered_tracks,
@@ -379,4 +463,4 @@ async def main() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()

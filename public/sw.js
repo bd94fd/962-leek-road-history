@@ -1,6 +1,6 @@
 const APP_CACHE = 'bucknall-archive-app-__BUILD_CACHE_VERSION__';
 const IMAGE_CACHE = 'bucknall-archive-images-v1';
-const AUDIO_CACHE = 'bucknall-archive-audio-v1';
+const AUDIO_CACHE = 'bucknall-archive-audio-v2';
 const SAVED_TRAIL_CACHE = 'bucknall-archive-saved-trails-v1';
 const MAX_IMAGE_CACHE_ENTRIES = 150;
 const MAX_AUDIO_CACHE_ENTRIES = 120;
@@ -361,23 +361,23 @@ async function buildPartialAudioResponse(cachedResponse, rangeHeader) {
   });
 }
 
-function scheduleBackgroundFullAudioCache(pathname, cache) {
-  const existing = inFlightFullAudioFetches.get(pathname);
+function scheduleBackgroundFullAudioCache(cacheKey, cache) {
+  const existing = inFlightFullAudioFetches.get(cacheKey);
   if (existing) return existing;
-  const task = fetch(pathname)
+  const task = fetch(cacheKey)
     .then((fullResponse) => {
       if (fullResponse?.ok && fullResponse.status === 200) {
         return cache
-          .put(pathname, fullResponse.clone())
+          .put(cacheKey, fullResponse.clone())
           .then(() => trimCacheEntries(cache, MAX_AUDIO_CACHE_ENTRIES));
       }
       return undefined;
     })
     .catch(() => {})
     .finally(() => {
-      inFlightFullAudioFetches.delete(pathname);
+      inFlightFullAudioFetches.delete(cacheKey);
     });
-  inFlightFullAudioFetches.set(pathname, task);
+  inFlightFullAudioFetches.set(cacheKey, task);
   return task;
 }
 
@@ -484,14 +484,15 @@ self.addEventListener('fetch', (event) => {
   // Cache-first with Range slicing and FIFO entry cap for pre-generated audio tour tracks
   if (isAudioTourAsset(url.pathname)) {
     const rangeHeader = request.headers.get('range');
+    const audioCacheKey = `${url.pathname}${url.search}`;
     event.respondWith(
       caches.open(SAVED_TRAIL_CACHE).then((savedCache) =>
-        savedCache.match(url.pathname).then((savedHit) => {
+        savedCache.match(audioCacheKey).then((savedHit) => {
           if (savedHit) {
             return rangeHeader ? buildPartialAudioResponse(savedHit, rangeHeader) : savedHit;
           }
           return caches.open(AUDIO_CACHE).then((cache) =>
-            cache.match(url.pathname).then((cached) => {
+            cache.match(audioCacheKey).then((cached) => {
               if (cached) {
                 return rangeHeader ? buildPartialAudioResponse(cached, rangeHeader) : cached;
               }
@@ -501,14 +502,14 @@ self.addEventListener('fetch', (event) => {
                     if (response.status === 200) {
                       const copy = response.clone();
                       const cacheWrite = cache
-                        .put(url.pathname, copy)
+                        .put(audioCacheKey, copy)
                         .then(() => trimCacheEntries(cache, MAX_AUDIO_CACHE_ENTRIES))
                         .catch(() => {});
                       if (typeof event.waitUntil === 'function') {
                         event.waitUntil(cacheWrite);
                       }
                     } else if (rangeHeader) {
-                      const backgroundFill = scheduleBackgroundFullAudioCache(url.pathname, cache);
+                      const backgroundFill = scheduleBackgroundFullAudioCache(audioCacheKey, cache);
                       if (typeof event.waitUntil === 'function') {
                         event.waitUntil(backgroundFill);
                       }
