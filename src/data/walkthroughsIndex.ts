@@ -116,6 +116,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.02235,
     lon: -2.16097,
   },
+  'joiners-square-caldon-gateway': {
+    shortTitle: 'Joiners Square & Caldon Quay Gateway',
+    lat: 53.0148,
+    lon: -2.1699,
+  },
   'milton-crossroads-caldon-canal': {
     shortTitle: 'Milton Crossroads & Canal',
     lat: 53.04863,

@@ -42,7 +42,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       return el;
     });
     const allCards = storyGrid?.querySelectorAll('article') ?? [];
-    expect(allCards.length).toBe(23);
+    expect(allCards.length).toBe(24);
 
     for (const card of allCards) {
       expect(card.innerHTML).not.toContain('line-clamp-2');

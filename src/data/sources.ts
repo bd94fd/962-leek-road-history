@@ -23127,6 +23127,1797 @@ export const SOURCES = {
     archiveRef: 'Commons Aerial view of Stoke-on-Trent Railway Station.jpg',
     url: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Stoke-on-Trent_Railway_Station.jpg',
   },
+  flickr_35887536884: {
+    id: 'flickr_35887536884',
+    label:
+      'Rally in Bucknall Park whole photo (1956, hnccphvv6) — Flickr archival photograph (Flickr 35887536884)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 35887536884',
+    url: 'https://www.flickr.com/photos/154059432@N04/35887536884/',
+  },
+  flickr_35913183623: {
+    id: 'flickr_35913183623',
+    label:
+      'Rally in the Bucknall Park 1956 (1956, hnccphvv6) — Flickr archival photograph (Flickr 35913183623)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 35913183623',
+    url: 'https://www.flickr.com/photos/154059432@N04/35913183623/',
+  },
+  flickr_35912081763: {
+    id: 'flickr_35912081763',
+    label: 'Dividy (1963–1964, hnccphvv6) — Flickr archival photograph (Flickr 35912081763)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 35912081763',
+    url: 'https://www.flickr.com/photos/154059432@N04/35912081763/',
+  },
+  flickr_46124188345: {
+    id: 'flickr_46124188345',
+    label:
+      "Potteries 908 908UVT (1 January 1970, Mutly's Transport Fots) — Flickr archival photograph (Flickr 46124188345)",
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 46124188345',
+    url: 'https://www.flickr.com/photos/116535434@N04/46124188345/',
+  },
+  flickr_9668474262: {
+    id: 'flickr_9668474262',
+    label:
+      'From the Valleys to the Potteries (1 June 1976, Lost-Albion) — Flickr archival photograph (Flickr 9668474262)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 9668474262',
+    url: 'https://www.flickr.com/photos/28083135@N06/9668474262/',
+  },
+  flickr_8310524512: {
+    id: 'flickr_8310524512',
+    label:
+      'A bus in the landscape. (1 January 1979, Renown) — Flickr archival photograph (Flickr 8310524512)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 8310524512',
+    url: 'https://www.flickr.com/photos/22455491@N02/8310524512/',
+  },
+  flickr_5985050918: {
+    id: 'flickr_5985050918',
+    label:
+      'staffs - stoniers goldenhill-comfy-lux har215c aec on hire hanley 80 JL (1 January 1980, johnmightycat1) — Flickr archival photograph (Flickr 5985050918)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 5985050918',
+    url: 'https://www.flickr.com/photos/johnmightycat/5985050918/',
+  },
+  flickr_8230966580: {
+    id: 'flickr_8230966580',
+    label:
+      'Crew change ... again. (1 January 1980, Renown) — Flickr archival photograph (Flickr 8230966580)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 8230966580',
+    url: 'https://www.flickr.com/photos/22455491@N02/8230966580/',
+  },
+  flickr_8331951524: {
+    id: 'flickr_8331951524',
+    label:
+      'staffs - stoniers goldenhill ael173b still in bournemouth colours hanley mid 80 JL (1 January 1980, johnmightycat1) — Flickr archival photograph (Flickr 8331951524)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 8331951524',
+    url: 'https://www.flickr.com/photos/johnmightycat/8331951524/',
+  },
+  flickr_8331951550: {
+    id: 'flickr_8331951550',
+    label:
+      'staffs - stoniers goldenhill etj125f still in lut livery at hanley 6-80 JL (1 June 1980, johnmightycat1) — Flickr archival photograph (Flickr 8331951550)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 8331951550',
+    url: 'https://www.flickr.com/photos/johnmightycat/8331951550/',
+  },
+  flickr_5984352083: {
+    id: 'flickr_5984352083',
+    label:
+      'staffs - stoniers goldenhill mtx500e hanley 82 JL (1 January 1982, johnmightycat1) — Flickr archival photograph (Flickr 5984352083)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 5984352083',
+    url: 'https://www.flickr.com/photos/johnmightycat/5984352083/',
+  },
+  flickr_7421473346: {
+    id: 'flickr_7421473346',
+    label:
+      'Depressingly dull day in Dividy Road (1 January 1985, Renown) — Flickr archival photograph (Flickr 7421473346)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 7421473346',
+    url: 'https://www.flickr.com/photos/22455491@N02/7421473346/',
+  },
+  flickr_7882862286: {
+    id: 'flickr_7882862286',
+    label:
+      'Dawlish Drive Daimler. (1 January 1985, Renown) — Flickr archival photograph (Flickr 7882862286)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 7882862286',
+    url: 'https://www.flickr.com/photos/22455491@N02/7882862286/',
+  },
+  flickr_25881978834: {
+    id: 'flickr_25881978834',
+    label:
+      'A personal favourite. (1 January 1986, Renown) — Flickr archival photograph (Flickr 25881978834)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 25881978834',
+    url: 'https://www.flickr.com/photos/22455491@N02/25881978834/',
+  },
+  flickr_5985050912: {
+    id: 'flickr_5985050912',
+    label:
+      'staffs - stoniers goldenhill wet176l hanley 86 JL (1 January 1986, johnmightycat1) — Flickr archival photograph (Flickr 5985050912)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 5985050912',
+    url: 'https://www.flickr.com/photos/johnmightycat/5985050912/',
+  },
+  flickr_6826073061: {
+    id: 'flickr_6826073061',
+    label:
+      'staffs - stoniers goldenhill nck110j hanley c85 JL (1 January 1985, johnmightycat1) — Flickr archival photograph (Flickr 6826073061)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 6826073061',
+    url: 'https://www.flickr.com/photos/johnmightycat/6826073061/',
+  },
+  flickr_40340023341: {
+    id: 'flickr_40340023341',
+    label:
+      'End of the Line (27 April 1975, David Blower) — Flickr archival photograph (Flickr 40340023341)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 40340023341',
+    url: 'https://www.flickr.com/photos/90214143@N04/40340023341/',
+  },
+  flickr_16254018078: {
+    id: 'flickr_16254018078',
+    label:
+      'Ford Green (23 March 1976, David Blower) — Flickr archival photograph (Flickr 16254018078)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 16254018078',
+    url: 'https://www.flickr.com/photos/90214143@N04/16254018078/',
+  },
+  flickr_32721842531: {
+    id: 'flickr_32721842531',
+    label:
+      'Narrow Carrying...the End (1993, Water and Rails) — Flickr archival photograph (Flickr 32721842531)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 32721842531',
+    url: 'https://www.flickr.com/photos/64433281@N07/32721842531/',
+  },
+  flickr_32722514371: {
+    id: 'flickr_32722514371',
+    label: 'Backloading (1993, Water and Rails) — Flickr archival photograph (Flickr 32722514371)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 32722514371',
+    url: 'https://www.flickr.com/photos/64433281@N07/32722514371/',
+  },
+  flickr_5984616669: {
+    id: 'flickr_5984616669',
+    label:
+      'staffs - trent x mersey x caldon canal junction etruria 10-93 JL (1 October 1993, johnmightycat1) — Flickr archival photograph (Flickr 5984616669)',
+    repository: 'Flickr',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 5984616669',
+    url: 'https://www.flickr.com/photos/johnmightycat/5984616669/',
+  },
+  flickr_16095139381: {
+    id: 'flickr_16095139381',
+    label:
+      'Bucknall Hospital (2 November 2014, robmcrorie) — Flickr archival photograph (Flickr 16095139381)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 16095139381',
+    url: 'https://www.flickr.com/photos/robmcrorie/16095139381/',
+  },
+  flickr_12778506075: {
+    id: 'flickr_12778506075',
+    label:
+      'In urgent need of repair! (25 February 2014, stokeyouth1) — Flickr archival photograph (Flickr 12778506075)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 12778506075',
+    url: 'https://www.flickr.com/photos/64109888@N02/12778506075/',
+  },
+  flickr_26612270361: {
+    id: 'flickr_26612270361',
+    label:
+      'filcher - Bertie Filcher - BUCKNALL (ST. MARY) CHURCHYARD (28 April 2016, BJohncock) — Flickr archival photograph (Flickr 26612270361)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 26612270361',
+    url: 'https://www.flickr.com/photos/64747639@N05/26612270361/',
+  },
+  flickr_26445263250: {
+    id: 'flickr_26445263250',
+    label:
+      'waine - Albert Waine - BUCKNALL (ST. MARY) CHURCHYARD (29 April 2016, BJohncock) — Flickr archival photograph (Flickr 26445263250)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 26445263250',
+    url: 'https://www.flickr.com/photos/64747639@N05/26445263250/',
+  },
+  flickr_26624550112: {
+    id: 'flickr_26624550112',
+    label:
+      'Bratt - Norman Ernest Bratt - BUCKNALL (ST. MARY) CHURCHYARD (29 April 2016, BJohncock) — Flickr archival photograph (Flickr 26624550112)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 26624550112',
+    url: 'https://www.flickr.com/photos/64747639@N05/26624550112/',
+  },
+  flickr_52157579969: {
+    id: 'flickr_52157579969',
+    label:
+      'Grey Day Modernism - Harrison & Son Lichfield Street Hanley Stoke-on-Trent photo courtesy Stoke Sentinel pic Bert Bentley (19 June 2022, nigeldale) — Flickr archival photograph (Flickr 52157579969)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 52157579969',
+    url: 'https://www.flickr.com/photos/190833885@N06/52157579969/',
+  },
+  flickr_52503479864: {
+    id: 'flickr_52503479864',
+    label:
+      'Lord Nelson Pottery Works, Hanley (16 November 2022, Nigel Shuttleworth) — Flickr archival photograph (Flickr 52503479864)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 52503479864',
+    url: 'https://www.flickr.com/photos/nigelphoto2011/52503479864/',
+  },
+  commons_w81_commons_1874_physic_brummy1: {
+    id: 'commons_w81_commons_1874_physic_brummy1',
+    label: 'Physic-Brummy1 (1874) — Wikimedia Commons',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Commons Physic-Brummy1.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Physic-Brummy1.jpg',
+  },
+  commons_w81_commons_undated_hanley_high_school: {
+    id: 'commons_w81_commons_undated_hanley_high_school',
+    label: 'Hanley High School (1894–1902) — Wikimedia Commons',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Commons Hanley High School.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Hanley_High_School.jpg',
+  },
+  commons_w81_commons_1999_ford_green_smallthorne_station_: {
+    id: 'commons_w81_commons_1999_ford_green_smallthorne_station_',
+    label:
+      'Ford Green & Smallthorne station site geograph-3523726-by-Ben-Brooksbank (6 September 1999) — Wikimedia Commons',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef:
+      'Commons Ford Green & Smallthorne station site geograph-3523726-by-Ben-Brooksbank.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Ford_Green_%26_Smallthorne_station_site_geograph-3523726-by-Ben-Brooksbank.jpg',
+  },
+  commons_w81_commons_2002_stoke_on_trent_terrace_housing: {
+    id: 'commons_w81_commons_2002_stoke_on_trent_terrace_housing',
+    label: 'Stoke-on-trent terrace housing (29 January 2002) — Wikimedia Commons',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons Stoke-on-trent terrace housing.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Stoke-on-trent_terrace_housing.jpg',
+  },
+  commons_w81_commons_2005_hanley_hanley_park: {
+    id: 'commons_w81_commons_2005_hanley_hanley_park',
+    label: 'Hanley. Hanley Park (29 July 2005) — Wikimedia Commons',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons Hanley. Hanley Park.JPG',
+    url: 'https://commons.wikimedia.org/wiki/File:Hanley._Hanley_Park.JPG',
+  },
+  commons_w81_commons_2012_bethesda_methodist_church_hanle: {
+    id: 'commons_w81_commons_2012_bethesda_methodist_church_hanle',
+    label: 'Bethesda Methodist Church, Hanley (18 June 2012) — Wikimedia Commons',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons Bethesda Methodist Church, Hanley.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Bethesda_Methodist_Church%2C_Hanley.jpg',
+  },
+  commons_w81_commons_2014_caldon_canal_passes_through_han: {
+    id: 'commons_w81_commons_2014_caldon_canal_passes_through_han',
+    label:
+      'Caldon Canal passes through Hanley Park, Stoke-on-Trent (22 March 2014) — Wikimedia Commons',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons Caldon Canal passes through Hanley Park, Stoke-on-Trent.JPG',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_passes_through_Hanley_Park%2C_Stoke-on-Trent.JPG',
+  },
+  commons_w81_commons_2017_st_philip_and_st_james_church_a: {
+    id: 'commons_w81_commons_2017_st_philip_and_st_james_church_a',
+    label: 'St Philip and St James Church at Milton crossroads (25 May 2017) — Wikimedia Commons',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons St Philip and St James Church at Milton crossroads.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:St_Philip_and_St_James_Church_at_Milton_crossroads.jpg',
+  },
+  commons_w81_commons_2017_st_philip_and_st_james_milton: {
+    id: 'commons_w81_commons_2017_st_philip_and_st_james_milton',
+    label: 'St Philip and St James, Milton (25 May 2017) — Wikimedia Commons',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons St Philip and St James, Milton.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:St_Philip_and_St_James%2C_Milton.jpg',
+  },
+  commons_w81_commons_2018_albion_hotel_lichfield_street_s: {
+    id: 'commons_w81_commons_2018_albion_hotel_lichfield_street_s',
+    label:
+      'ALBION HOTEL - Lichfield Street, Stoke-on-Trent - Flickr - secret coach park (13 January 2018) — Wikimedia Commons',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef:
+      'Commons ALBION HOTEL - Lichfield Street, Stoke-on-Trent - Flickr - secret coach park.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:ALBION_HOTEL_-_Lichfield_Street%2C_Stoke-on-Trent_-_Flickr_-_secret_coach_park.jpg',
+  },
+  commons_w81_commons_2018_all_saints_church_stoke_on_tren: {
+    id: 'commons_w81_commons_2018_all_saints_church_stoke_on_tren',
+    label: "All Saints' church, Stoke on Trent (50697828263) (8 August 2018) — Wikimedia Commons",
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: "Commons All Saints' church, Stoke on Trent (50697828263).jpg",
+    url: "https://commons.wikimedia.org/wiki/File:All_Saints'_church%2C_Stoke_on_Trent_(50697828263).jpg",
+  },
+  commons_w81_commons_2018_all_saints_church_stoke_o_2: {
+    id: 'commons_w81_commons_2018_all_saints_church_stoke_o_2',
+    label: "All Saints' church, Stoke on Trent (50698572796) (8 August 2018) — Wikimedia Commons",
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: "Commons All Saints' church, Stoke on Trent (50698572796).jpg",
+    url: "https://commons.wikimedia.org/wiki/File:All_Saints'_church%2C_Stoke_on_Trent_(50698572796).jpg",
+  },
+  commons_w81_commons_2019_73_square: {
+    id: 'commons_w81_commons_2019_73_square',
+    label: '73 square (6 September 2019) — Wikimedia Commons',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons 73 square.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:73_square.jpg',
+  },
+  commons_w81_commons_2019_st_george_and_st_martin_birches: {
+    id: 'commons_w81_commons_2019_st_george_and_st_martin_birches',
+    label:
+      'St George and St Martin, Birches Head, Stoke-on-Trent (57) (6 September 2019) — Wikimedia Commons',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons St George and St Martin, Birches Head, Stoke-on-Trent (57).jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:St_George_and_St_Martin%2C_Birches_Head%2C_Stoke-on-Trent_(57).jpg',
+  },
+  geograph_5748207: {
+    id: 'geograph_5748207',
+    label:
+      'Botany Bat Bridge no. 14, Caldon Canal (18 April 2018, Tim Heaton) — Geograph Britain and Ireland (Geograph 5748207)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5748207',
+    url: 'https://www.geograph.org.uk/photo/5748207',
+  },
+  geograph_5748298: {
+    id: 'geograph_5748298',
+    label:
+      'Redhills Bridge no. 16, Caldon Canal (18 April 2018, Tim Heaton) — Geograph Britain and Ireland (Geograph 5748298)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5748298',
+    url: 'https://www.geograph.org.uk/photo/5748298',
+  },
+  pasttrack_35852: {
+    id: 'pasttrack_35852',
+    label: 'James Brindley (1760–1770) — Staffordshire Past Track (35852)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35852',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35852',
+  },
+  pasttrack_7036: {
+    id: 'pasttrack_7036',
+    label:
+      'Sneyd Colliery, Stoke-on-Trent (c.1920s Sneyd Colliery archival view) (c.1920s) — Staffordshire Past Track (7036)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 7036',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=7036',
+  },
+  pasttrack_21234: {
+    id: 'pasttrack_21234',
+    label:
+      'Sneyd Colliery Land Sale Yard (c.1920s Sneyd Colliery archival view) (c.1920s) — Staffordshire Past Track (21234)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 21234',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21234',
+  },
+  pasttrack_52626: {
+    id: 'pasttrack_52626',
+    label:
+      'Charabanc outing to the British Empire Exhibition, London (1924 Mossfield Colliery workers archival view) (1924) — Staffordshire Past Track (52626)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 52626',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=52626',
+  },
+  pasttrack_10922: {
+    id: 'pasttrack_10922',
+    label:
+      'Shelton Cemetery Chapel, Cemetery Road, Shelton, Stoke-on-Trent (MSC survey photograph c.1982; building dates from 1860) (c.1982) — Staffordshire Past Track (10922)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 10922',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=10922',
+  },
+  pasttrack_370: {
+    id: 'pasttrack_370',
+    label:
+      'Sneyd Green First School, Sneyd Street, Burslem (late-20th-century survey photograph c.1980s; building dates from 1899–1924) (c.1980s) — Staffordshire Past Track (370)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 370',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=370',
+  },
+  pasttrack_371: {
+    id: 'pasttrack_371',
+    label:
+      'Sneyd Green First School, Sneyd Street, Burslem (late-20th-century survey photograph c.1980s; building dates from 1899–1924) (c.1980s) — Staffordshire Past Track (371)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 371',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=371',
+  },
+  pasttrack_372: {
+    id: 'pasttrack_372',
+    label:
+      'St. Andrews, Sneyd Street, Sneyd Green, Burslem (late-20th-century survey photograph c.1980s; building dates from 1899–1924) (c.1980s) — Staffordshire Past Track (372)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 372',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=372',
+  },
+  pasttrack_35947: {
+    id: 'pasttrack_35947',
+    label: 'Etruria Hall (c.1964) — Staffordshire Past Track (35947)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35947',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35947',
+  },
+  pasttrack_33686: {
+    id: 'pasttrack_33686',
+    label:
+      'Black Bull station and Victoria Colliery aerial ropeway, Brindley Ford, Stoke-on-Trent (c.1964) — Staffordshire Past Track (33686)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33686',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33686',
+  },
+  pasttrack_32968: {
+    id: 'pasttrack_32968',
+    label: 'Etruria Gas Works, Stoke-on-Trent (c.1964) — Staffordshire Past Track (32968)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32968',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32968',
+  },
+  pasttrack_32863: {
+    id: 'pasttrack_32863',
+    label:
+      'Park Congregational Chapel, Cauldon Road, Shelton. Stoke-on-Trent (c.1964) — Staffordshire Past Track (32863)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32863',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32863',
+  },
+  pasttrack_38667: {
+    id: 'pasttrack_38667',
+    label: 'Mossfield Colliery, Stoke-on-Trent (c.1964) — Staffordshire Past Track (38667)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38667',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38667',
+  },
+  pasttrack_38286: {
+    id: 'pasttrack_38286',
+    label:
+      'Bethesda New Connexion Chapel, Albion Street, Hanley (c.1964) — Staffordshire Past Track (38286)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38286',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38286',
+  },
+  pasttrack_33326: {
+    id: 'pasttrack_33326',
+    label: 'Stanley Pool (c.1964) — Staffordshire Past Track (33326)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33326',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33326',
+  },
+  thepotteries_w81_pot_002: {
+    id: 'thepotteries_w81_pot_002',
+    label:
+      'Hanley railway station on the Potteries Loop Line (1933) — ThePotteries.org Local Archive (POT-002)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/177.htm (1933_station)',
+    url: 'https://www.thepotteries.org/photo_wk/177.htm',
+  },
+  thepotteries_w81_pot_003: {
+    id: 'thepotteries_w81_pot_003',
+    label:
+      'the Grand Hotel appears in the top left corner of both photos (c.2011) — ThePotteries.org Local Archive (POT-003)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/177.htm (grand_bing)',
+    url: 'https://www.thepotteries.org/photo_wk/177.htm#grand_bing',
+  },
+  thepotteries_w81_pot_004: {
+    id: 'thepotteries_w81_pot_004',
+    label:
+      'Hanley station "in a deep cutting and on a very sharp curve" (1933) — ThePotteries.org Local Archive (POT-004)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/177.htm (1933_station_close)',
+    url: 'https://www.thepotteries.org/photo_wk/177.htm#1933_station_close',
+  },
+  thepotteries_w81_pot_005: {
+    id: 'thepotteries_w81_pot_005',
+    label:
+      'Hanley Station area on the Loop Line - 1898 (1898) — ThePotteries.org Local Archive (POT-005)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/177.htm (hanley_1898)',
+    url: 'https://www.thepotteries.org/photo_wk/177.htm#hanley_1898',
+  },
+  thepotteries_w81_pot_006: {
+    id: 'thepotteries_w81_pot_006',
+    label:
+      '1947 - the main City Museum and Art Gallery in Pall Mall, Hanley (1947) — ThePotteries.org Local Archive (POT-006)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/178.htm (old)',
+    url: 'https://www.thepotteries.org/photo_wk/178.htm',
+  },
+  thepotteries_w81_pot_007: {
+    id: 'thepotteries_w81_pot_007',
+    label:
+      'The Stoke-upon-Trent Museum is in the Public Library building (c.2011) — ThePotteries.org Local Archive (POT-007)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/178.htm (library)',
+    url: 'https://www.thepotteries.org/photo_wk/178.htm#library',
+  },
+  thepotteries_w81_pot_009: {
+    id: 'thepotteries_w81_pot_009',
+    label:
+      '1956 - the new City Museum and Art Gallery in Broad Street, Hanley (1956) — ThePotteries.org Local Archive (POT-009)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/178.htm (new)',
+    url: 'https://www.thepotteries.org/photo_wk/178.htm#new',
+  },
+  thepotteries_w81_pot_010: {
+    id: 'thepotteries_w81_pot_010',
+    label: 'more Art Deco in Stoke-on-Trent (1957) — ThePotteries.org Local Archive (POT-010)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/176.htm (1957_store)',
+    url: 'https://www.thepotteries.org/photo_wk/176.htm',
+  },
+  thepotteries_w81_pot_011: {
+    id: 'thepotteries_w81_pot_011',
+    label:
+      'raised sculpted sign for the Bird in Hand (c.2011) — ThePotteries.org Local Archive (POT-011)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/176.htm (bird_hand_mural)',
+    url: 'https://www.thepotteries.org/photo_wk/176.htm#bird_hand_mural',
+  },
+  thepotteries_w81_pot_012: {
+    id: 'thepotteries_w81_pot_012',
+    label:
+      'art deco style Bird in Hand pub in Trent Vale, Stoke-on-Trent (c.2011) — ThePotteries.org Local Archive (POT-012)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/176.htm (bird_hand_view)',
+    url: 'https://www.thepotteries.org/photo_wk/176.htm#bird_hand_view',
+  },
+  thepotteries_w81_pot_013: {
+    id: 'thepotteries_w81_pot_013',
+    label:
+      'original doors with geometric design and curved handrails (c.2011) — ThePotteries.org Local Archive (POT-013)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/176.htm (bird_hand_door)',
+    url: 'https://www.thepotteries.org/photo_wk/176.htm#bird_hand_door',
+  },
+  thepotteries_w81_pot_014: {
+    id: 'thepotteries_w81_pot_014',
+    label: 'Art Deco in Stoke-on-Trent (c.2011) — ThePotteries.org Local Archive (POT-014)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/175.htm (crem_front)',
+    url: 'https://www.thepotteries.org/photo_wk/175.htm',
+  },
+  thepotteries_w81_pot_015: {
+    id: 'thepotteries_w81_pot_015',
+    label:
+      'three of the four Gospel writers - one on each corner of the crematorium building (c.2011) — ThePotteries.org Local Archive (POT-015)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/175.htm (carmount_1)',
+    url: 'https://www.thepotteries.org/photo_wk/175.htm#carmount_1',
+  },
+  thepotteries_w81_pot_016: {
+    id: 'thepotteries_w81_pot_016',
+    label:
+      'carved from sandstone in the Art Deco style (c.2011) — ThePotteries.org Local Archive (POT-016)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/175.htm (carmount_2)',
+    url: 'https://www.thepotteries.org/photo_wk/175.htm#carmount_2',
+  },
+  thepotteries_w81_pot_017: {
+    id: 'thepotteries_w81_pot_017',
+    label: 'Art Deco in Stoke-on-Trent (c.2011) — ThePotteries.org Local Archive (POT-017)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/175.htm (carmount_3)',
+    url: 'https://www.thepotteries.org/photo_wk/175.htm#carmount_3',
+  },
+  thepotteries_w81_pot_018: {
+    id: 'thepotteries_w81_pot_018',
+    label: 'date stone 1902 (c.2011) — ThePotteries.org Local Archive (POT-018)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/179.htm (date)',
+    url: 'https://www.thepotteries.org/photo_wk/179.htm',
+  },
+  thepotteries_w81_pot_019: {
+    id: 'thepotteries_w81_pot_019',
+    label:
+      'entrance with the date stone and crests (c.2011) — ThePotteries.org Local Archive (POT-019)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/179.htm (entrance)',
+    url: 'https://www.thepotteries.org/photo_wk/179.htm#entrance',
+  },
+  thepotteries_w81_pot_020: {
+    id: 'thepotteries_w81_pot_020',
+    label:
+      'the Prince of Wales feathers - the badge of the Prince of Wales - three feathers emerging from a coronet (c.2011) — ThePotteries.org Local Archive (POT-020)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/179.htm (left)',
+    url: 'https://www.thepotteries.org/photo_wk/179.htm#left',
+  },
+  thepotteries_w81_pot_021: {
+    id: 'thepotteries_w81_pot_021',
+    label:
+      'Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-021)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/066.htm (view)',
+    url: 'https://www.thepotteries.org/photo_wk/066.htm',
+  },
+  thepotteries_w81_pot_022: {
+    id: 'thepotteries_w81_pot_022',
+    label:
+      'Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-022)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/066.htm (front)',
+    url: 'https://www.thepotteries.org/photo_wk/066.htm#front',
+  },
+  thepotteries_w81_pot_023: {
+    id: 'thepotteries_w81_pot_023',
+    label:
+      'Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-023)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/066.htm (detail)',
+    url: 'https://www.thepotteries.org/photo_wk/066.htm#detail',
+  },
+  thepotteries_w81_pot_024: {
+    id: 'thepotteries_w81_pot_024',
+    label:
+      'Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-024)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photo_wk/066.htm (telephone_buildings)',
+    url: 'https://www.thepotteries.org/photo_wk/066.htm#telephone_buildings',
+  },
+  crt_bw192_3_2_1_30_86: {
+    id: 'crt_bw192_3_2_1_30_86',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/86) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/86)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'secondary',
+    archiveRef: 'BW192/3/2/1/30/86',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.86',
+  },
+  crt_bw192_3_2_1_30_87: {
+    id: 'crt_bw192_3_2_1_30_87',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/87) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/87)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/87',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.87',
+  },
+  crt_bw192_3_2_1_30_88: {
+    id: 'crt_bw192_3_2_1_30_88',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/88) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/88)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/88',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.88',
+  },
+  crt_bw192_3_2_1_30_90: {
+    id: 'crt_bw192_3_2_1_30_90',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/90) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/90)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/90',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.90',
+  },
+  crt_bw192_3_2_1_30_70: {
+    id: 'crt_bw192_3_2_1_30_70',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/70) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/70)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/70',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.70',
+  },
+  crt_bw192_3_2_1_30_71: {
+    id: 'crt_bw192_3_2_1_30_71',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/71) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/71)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/71',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.71',
+  },
+  crt_bw192_3_2_1_30_72: {
+    id: 'crt_bw192_3_2_1_30_72',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/72) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/72)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/72',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.72',
+  },
+  crt_bw192_3_2_1_30_73: {
+    id: 'crt_bw192_3_2_1_30_73',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/73) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/73)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/73',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.73',
+  },
+  crt_bw192_3_2_1_30_74: {
+    id: 'crt_bw192_3_2_1_30_74',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/74) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/74)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/74',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.74',
+  },
+  crt_bw192_3_2_1_30_75: {
+    id: 'crt_bw192_3_2_1_30_75',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/75) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/75)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/75',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.75',
+  },
+  crt_bw192_3_2_1_30_76: {
+    id: 'crt_bw192_3_2_1_30_76',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/76) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/76)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/76',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.76',
+  },
+  crt_bw192_3_2_1_30_77: {
+    id: 'crt_bw192_3_2_1_30_77',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/77) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/77)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/77',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.77',
+  },
+  crt_bw192_3_2_1_30_78: {
+    id: 'crt_bw192_3_2_1_30_78',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/78) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/78)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/78',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.78',
+  },
+  crt_bw192_3_2_1_30_79: {
+    id: 'crt_bw192_3_2_1_30_79',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/79) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/79)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/79',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.79',
+  },
+  crt_bw192_3_2_1_30_80: {
+    id: 'crt_bw192_3_2_1_30_80',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/80) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/80)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/80',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.80',
+  },
+  crt_bw192_3_2_1_30_81: {
+    id: 'crt_bw192_3_2_1_30_81',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/81) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/81)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/81',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.81',
+  },
+  crt_bw192_3_2_1_30_82: {
+    id: 'crt_bw192_3_2_1_30_82',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/82) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/82)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/82',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.82',
+  },
+  crt_bw192_3_2_1_30_83: {
+    id: 'crt_bw192_3_2_1_30_83',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/83) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/83)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/83',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.83',
+  },
+  crt_bw192_3_2_1_30_84: {
+    id: 'crt_bw192_3_2_1_30_84',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/84) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/84)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/84',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.84',
+  },
+  crt_bw192_3_2_1_30_85: {
+    id: 'crt_bw192_3_2_1_30_85',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/85) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/85)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/85',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.85',
+  },
+  crt_bw192_3_2_1_30_89: {
+    id: 'crt_bw192_3_2_1_30_89',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/89) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/89)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/89',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.89',
+  },
+  crt_bw192_3_2_1_30_91: {
+    id: 'crt_bw192_3_2_1_30_91',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/91) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/91)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/91',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.91',
+  },
+  crt_bw192_3_2_1_30_92: {
+    id: 'crt_bw192_3_2_1_30_92',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/92) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/92)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/92',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.92',
+  },
+  crt_bw192_3_2_1_30_93: {
+    id: 'crt_bw192_3_2_1_30_93',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/93) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/93)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/93',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.93',
+  },
+  crt_bw192_3_2_1_30_94: {
+    id: 'crt_bw192_3_2_1_30_94',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/94) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/94)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/94',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.94',
+  },
+  crt_bw192_3_2_1_30_96: {
+    id: 'crt_bw192_3_2_1_30_96',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/96) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/96)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/96',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.96',
+  },
+  crt_bw192_3_2_1_30_97: {
+    id: 'crt_bw192_3_2_1_30_97',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/97) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/97)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/97',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.97',
+  },
+  crt_bw192_3_2_1_30_99: {
+    id: 'crt_bw192_3_2_1_30_99',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/99) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/99)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/99',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.99',
+  },
+  crt_bw192_3_2_1_30_100: {
+    id: 'crt_bw192_3_2_1_30_100',
+    label:
+      'Caldon Canal archival photograph (BW192/3/2/1/30/100) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/100)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/100',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.100',
+  },
+  va_o1376344: {
+    id: 'va_o1376344',
+    label:
+      'Photograph by Victoria and Albert Museum (c.1900) — Victoria and Albert Museum (O1376344)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1376344',
+    url: 'https://collections.vam.ac.uk/item/O1376344/',
+  },
+  va_o596464: {
+    id: 'va_o596464',
+    label:
+      'Limestone Quarries at Cauldron Low by Cheek (1943) — Victoria and Albert Museum (O596464)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O596464',
+    url: 'https://collections.vam.ac.uk/item/O596464/',
+  },
+  va_o1161586: {
+    id: 'va_o1161586',
+    label: 'Poster by Unknown (c.1900) — Victoria and Albert Museum (O1161586)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1161586',
+    url: 'https://collections.vam.ac.uk/item/O1161586/',
+  },
+  va_o1376147: {
+    id: 'va_o1376147',
+    label:
+      'Photograph by Victoria and Albert Museum (c.1900) — Victoria and Albert Museum (O1376147)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1376147',
+    url: 'https://collections.vam.ac.uk/item/O1376147/',
+  },
+  va_o1767373: {
+    id: 'va_o1767373',
+    label:
+      "Seal of the Corporation of Stoke upon Trent' by Nabney, Robert (1901) — Victoria and Albert Museum (O1767373)",
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1767373',
+    url: 'https://collections.vam.ac.uk/item/O1767373/',
+  },
+  va_o77500: {
+    id: 'va_o77500',
+    label: 'Plate by Close & Co. (1850–1864) — Victoria and Albert Museum (O77500)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O77500',
+    url: 'https://collections.vam.ac.uk/item/O77500/',
+  },
+  va_o1732238: {
+    id: 'va_o1732238',
+    label: 'South Façade, Barlaston by Maurice Wade (1970) — Victoria and Albert Museum (O1732238)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1732238',
+    url: 'https://collections.vam.ac.uk/item/O1732238/',
+  },
+  va_o1732236: {
+    id: 'va_o1732236',
+    label: 'Canal at Longport III by Maurice Wade (1970) — Victoria and Albert Museum (O1732236)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1732236',
+    url: 'https://collections.vam.ac.uk/item/O1732236/',
+  },
+  va_o1732237: {
+    id: 'va_o1732237',
+    label:
+      'Scotia Brook and Works Buildings, Trubshawe by Maurice Wade (1970) — Victoria and Albert Museum (O1732237)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1732237',
+    url: 'https://collections.vam.ac.uk/item/O1732237/',
+  },
+  va_o281349: {
+    id: 'va_o281349',
+    label: 'Tile by Minton (1840–1868) — Victoria and Albert Museum (O281349)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O281349',
+    url: 'https://collections.vam.ac.uk/item/O281349/',
+  },
+  va_o281348: {
+    id: 'va_o281348',
+    label: 'Tile by Minton (1840–1868) — Victoria and Albert Museum (O281348)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O281348',
+    url: 'https://collections.vam.ac.uk/item/O281348/',
+  },
+  va_o149416: {
+    id: 'va_o149416',
+    label: 'Plate by Neale & Co. (of Hanley) (1778–1787) — Victoria and Albert Museum (O149416)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O149416',
+    url: 'https://collections.vam.ac.uk/item/O149416/',
+  },
+  va_o229011: {
+    id: 'va_o229011',
+    label: 'Plate by Neale & Co. (of Hanley) (1778–1787) — Victoria and Albert Museum (O229011)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O229011',
+    url: 'https://collections.vam.ac.uk/item/O229011/',
+  },
+  va_o281512: {
+    id: 'va_o281512',
+    label: 'Tile by Sherwin & Cotton (c.1900) — Victoria and Albert Museum (O281512)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O281512',
+    url: 'https://collections.vam.ac.uk/item/O281512/',
+  },
+  va_o281511: {
+    id: 'va_o281511',
+    label: 'Tile by Sherwin & Cotton (c.1900) — Victoria and Albert Museum (O281511)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O281511',
+    url: 'https://collections.vam.ac.uk/item/O281511/',
+  },
+  va_o281510: {
+    id: 'va_o281510',
+    label: 'Tile by Sherwin & Cotton (c.1900) — Victoria and Albert Museum (O281510)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O281510',
+    url: 'https://collections.vam.ac.uk/item/O281510/',
+  },
+  va_o280386: {
+    id: 'va_o280386',
+    label: 'Tile by Sherwin & Cotton (c.1900) — Victoria and Albert Museum (O280386)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O280386',
+    url: 'https://collections.vam.ac.uk/item/O280386/',
+  },
+  va_o112063: {
+    id: 'va_o112063',
+    label: 'Plate by Barlow, Charles (1882–1885) — Victoria and Albert Museum (O112063)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O112063',
+    url: 'https://collections.vam.ac.uk/item/O112063/',
+  },
+  va_o149314: {
+    id: 'va_o149314',
+    label: 'Plate by John Ridgway & Co. (1830–1841) — Victoria and Albert Museum (O149314)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O149314',
+    url: 'https://collections.vam.ac.uk/item/O149314/',
+  },
+  smg_aa110002836: {
+    id: 'smg_aa110002836',
+    label:
+      'Stoke Works Drawings (1890–1923) — Science Museum Group / National Railway Museum (aa110002836)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'NRM/SMG aa110002836',
+    url: 'https://collection.sciencemuseumgroup.org.uk/documents/aa110002836',
+  },
+  smg_aa110067564: {
+    id: 'smg_aa110067564',
+    label:
+      'Printed booklets of Special Rules and Regulations to be observed at specific collieries in England and Wales, made pursuant to the Coal Mines Regulations Act, 1872 (1890–1923) — Science Museum Group / National Railway Museum (aa110067564)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'NRM/SMG aa110067564',
+    url: 'https://collection.sciencemuseumgroup.org.uk/documents/aa110067564',
+  },
+  rail_online_p604165383: {
+    id: 'rail_online_p604165383',
+    label:
+      'North Staffordshire Railway locomotive archival photograph (p604165383) (c.1920s) — Rail-Online Photographic Archive',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p604165383',
+    url: 'https://www.rail-online.co.uk/img/s/v-10/p604165383-4.jpg',
+  },
+  rail_online_p593757979: {
+    id: 'rail_online_p593757979',
+    label:
+      'North Staffordshire Railway locomotive archival photograph (p593757979) (c.1920s) — Rail-Online Photographic Archive',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p593757979',
+    url: 'https://www.rail-online.co.uk/img/s/v-10/p593757979-4.jpg',
+  },
+  rail_online_p1107920436: {
+    id: 'rail_online_p1107920436',
+    label:
+      'North Staffordshire Railway locomotive archival photograph (p1107920436) (c.1920s) — Rail-Online Photographic Archive',
+    repository: 'Rail-Online Photographic Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Rail-Online p1107920436',
+    url: 'https://www.rail-online.co.uk/img/s/v-10/p1107920436-4.jpg',
+  },
+  loc_00651782: {
+    id: 'loc_00651782',
+    label:
+      "Brown, Westhead, Moore, & Co's exhibit (1876) — Library of Congress Prints & Photographs Division (00651782)",
+    repository: 'Library of Congress',
+    sourceTier: 'primary',
+    archiveRef: 'LoC 00651782',
+    url: 'https://www.loc.gov/item/00651782/',
+  },
+  loc_2026687394: {
+    id: 'loc_2026687394',
+    label:
+      '[Trademark registration by Josiah Wedgwood & Sons Ltd. for Wedgwood brand Porcelain, Stoneware, and Earthenware, Including Jasper] (1907) — Library of Congress Prints & Photographs Division (2026687394)',
+    repository: 'Library of Congress',
+    sourceTier: 'primary',
+    archiveRef: 'LoC 2026687394',
+    url: 'https://www.loc.gov/item/2026687394/',
+  },
+  loc_2022673636: {
+    id: 'loc_2022673636',
+    label:
+      '[Trademark registration by Ridgways for Ridgways brand Earthenware] (1884) — Library of Congress Prints & Photographs Division (2022673636)',
+    repository: 'Library of Congress',
+    sourceTier: 'primary',
+    archiveRef: 'LoC 2022673636',
+    url: 'https://www.loc.gov/item/2022673636/',
+  },
+  loc_2022672650: {
+    id: 'loc_2022672650',
+    label:
+      '[Trademark registration by Mintons for Mintons brand Pottery of Every Description] (1883) — Library of Congress Prints & Photographs Division (2022672650)',
+    repository: 'Library of Congress',
+    sourceTier: 'primary',
+    archiveRef: 'LoC 2022672650',
+    url: 'https://www.loc.gov/item/2022672650/',
+  },
+  loc_2022675494: {
+    id: 'loc_2022675494',
+    label:
+      '[Trademark registration by G. Jones & Sons for G. J. & Sons brand Dinner, Tea, and Table China and Earthenware] (1886) — Library of Congress Prints & Photographs Division (2022675494)',
+    repository: 'Library of Congress',
+    sourceTier: 'primary',
+    archiveRef: 'LoC 2022675494',
+    url: 'https://www.loc.gov/item/2022675494/',
+  },
+  loc_2024649308: {
+    id: 'loc_2024649308',
+    label:
+      '[Trademark registration by William Varcoe & Sons for LGV brand Certain Named Paper Stock] (1902) — Library of Congress Prints & Photographs Division (2024649308)',
+    repository: 'Library of Congress',
+    sourceTier: 'primary',
+    archiveRef: 'LoC 2024649308',
+    url: 'https://www.loc.gov/item/2024649308/',
+  },
+  tate_t07040: {
+    id: 'tate_t07040',
+    label: 'Potteries Scene by Julian Trevelyan (c.1938) — Tate Collection (T07040)',
+    repository: 'Tate',
+    sourceTier: 'primary',
+    archiveRef: 'Tate T07040',
+    url: 'https://www.tate.org.uk/art/artworks/trevelyan-potteries-scene-t07040',
+  },
+  tate_p11246: {
+    id: 'tate_p11246',
+    label: 'Six Towns / Potteries etching by Julian Trevelyan (1976) — Tate Collection (P11246)',
+    repository: 'Tate',
+    sourceTier: 'primary',
+    archiveRef: 'Tate P11246',
+    url: 'https://www.tate.org.uk/art/artworks/trevelyan-six-towns-p11246',
+  },
+  wellcome_rxkff3kw: {
+    id: 'wellcome_rxkff3kw',
+    label:
+      'Proposed Derbyshire, Staffordshire and Worcestershire railway, from Uttoxeter to Walsall: enlarged plan. Lithograph, 1846. (1846) — Wellcome Collection (Wellcome rxkff3kw (V0041158))',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome rxkff3kw (V0041158)',
+    url: 'https://wellcomecollection.org/works/rxkff3kw',
+  },
+  wellcome_ynmvxb3e: {
+    id: 'wellcome_ynmvxb3e',
+    label:
+      'Proposed Derbyshire, Staffordshire and Worcester Railway: title page. Lithograph, 1846. (1846) — Wellcome Collection (Wellcome ynmvxb3e (V0041157))',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome ynmvxb3e (V0041157)',
+    url: 'https://wellcomecollection.org/works/ynmvxb3e',
+  },
+  nrm_cat_co8057585: {
+    id: 'nrm_cat_co8057585',
+    label:
+      'North Staffordshire Railway archival photograph (NRM 2004-7694) — catalogued-only NRM primary reference',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'NRM 2004-7694 (co8057585)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8057585',
+  },
+  nrm_cat_co8057592: {
+    id: 'nrm_cat_co8057592',
+    label:
+      'North Staffordshire Railway archival photograph (NRM 2004-7696) — catalogued-only NRM primary reference',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'NRM 2004-7696 (co8057592)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8057592',
+  },
+  nrm_cat_co8057593: {
+    id: 'nrm_cat_co8057593',
+    label:
+      'North Staffordshire Railway archival photograph (NRM 2004-7697) — catalogued-only NRM primary reference',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'NRM 2004-7697 (co8057593)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8057593',
+  },
+  nrm_cat_co8057595: {
+    id: 'nrm_cat_co8057595',
+    label:
+      'North Staffordshire Railway archival photograph (NRM 2004-7699) — catalogued-only NRM primary reference',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'NRM 2004-7699 (co8057595)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8057595',
+  },
+  nrm_cat_co8057596: {
+    id: 'nrm_cat_co8057596',
+    label:
+      'North Staffordshire Railway archival photograph (NRM 2004-7700) — catalogued-only NRM primary reference',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'NRM 2004-7700 (co8057596)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8057596',
+  },
+  nrm_cat_co522940: {
+    id: 'nrm_cat_co522940',
+    label:
+      'North Staffordshire Railway archival drawing (NRM 1999-8136) — catalogued-only NRM primary reference',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'NRM 1999-8136 (co522940)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co522940',
+  },
+  nrm_cat_co522967: {
+    id: 'nrm_cat_co522967',
+    label:
+      'North Staffordshire Railway archival drawing (NRM 1999-8137) — catalogued-only NRM primary reference',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'NRM 1999-8137 (co522967)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co522967',
+  },
+  bfa_epw034085: {
+    id: 'bfa_epw034085',
+    label:
+      'EPW034085 ENGLAND (1930). The Sneyd Colliery and Brick Works, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW034085',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW034085',
+  },
+  bfa_epw034087: {
+    id: 'bfa_epw034087',
+    label:
+      'EPW034087 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and Burslem Park, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW034087',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW034087',
+  },
+  bfa_epw034092: {
+    id: 'bfa_epw034092',
+    label:
+      'EPW034092 ENGLAND (1930). The Sneyd Colliery and Brick Works with Burslem Cemetery in the background, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW034092',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW034092',
+  },
+  bfa_epw034094: {
+    id: 'bfa_epw034094',
+    label:
+      'EPW034094 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and surroundings, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW034094',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW034094',
+  },
+  bfa_eaw001876: {
+    id: 'bfa_eaw001876',
+    label:
+      'EAW001876 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW001876',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW001876',
+  },
+  bfa_eaw001877: {
+    id: 'bfa_eaw001877',
+    label:
+      'EAW001877 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW001877',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW001877',
+  },
+  bfa_eaw001878: {
+    id: 'bfa_eaw001878',
+    label:
+      'EAW001878 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW001878',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW001878',
+  },
+  bfa_eaw001879: {
+    id: 'bfa_eaw001879',
+    label:
+      'EAW001879 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW001879',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW001879',
+  },
+  bfa_eaw001883: {
+    id: 'bfa_eaw001883',
+    label:
+      'EAW001883 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW001883',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW001883',
+  },
+  bfa_epw042659: {
+    id: 'bfa_epw042659',
+    label:
+      'EPW042659 ENGLAND (1933). Whieldon Sanitary Potteries Ltd Colonial Pottery, Mount Pleasant, 1933 (1933) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW042659',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW042659',
+  },
+  bfa_epw042660: {
+    id: 'bfa_epw042660',
+    label:
+      'EPW042660 ENGLAND (1933). Whieldon Sanitary Potteries Ltd Colonial Pottery, Mount Pleasant, 1933 (1933) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW042660',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW042660',
+  },
+  bfa_epw026990: {
+    id: 'bfa_epw026990',
+    label:
+      'EPW026990 ENGLAND (1929). The Michelin Tyre Manufactory, Boothen, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW026990',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW026990',
+  },
+  bfa_epw026997: {
+    id: 'bfa_epw026997',
+    label:
+      'EPW026997 ENGLAND (1929). The Michelin Tyre Manufactory and environs, Boothen, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW026997',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW026997',
+  },
+  bfa_epw041807: {
+    id: 'bfa_epw041807',
+    label:
+      'EPW041807 ENGLAND (1933). The Michelin Tyre Co Manufactury at Boothen, Stoke-on-Trent, 1933 (1933) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW041807',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW041807',
+  },
+  bfa_epw041808: {
+    id: 'bfa_epw041808',
+    label:
+      'EPW041808 ENGLAND (1933). The Michelin Tyre Co Manufactury at Boothen, Stoke-on-Trent, 1933 (1933) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW041808',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW041808',
+  },
+  bfa_epw028018: {
+    id: 'bfa_epw028018',
+    label:
+      'EPW028018 ENGLAND (1929). Sneyd Street and environs, Tunstall, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW028018',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW028018',
+  },
+  bfa_epw034093: {
+    id: 'bfa_epw034093',
+    label:
+      'EPW034093 ENGLAND (1930). The Sneyd Colliery and Brick Works, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW034093',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW034093',
+  },
+  bfa_epw034089: {
+    id: 'bfa_epw034089',
+    label:
+      'EPW034089 ENGLAND (1930). The Sneyd Colliery and Brick Works and surroundings, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW034089',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW034089',
+  },
+  bfa_epw054087: {
+    id: 'bfa_epw054087',
+    label:
+      'EPW054087 ENGLAND (1937). High Street School and Sneyd Street, Tunstall, 1937 (1937) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW054087',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW054087',
+  },
+  bfa_eaw001884: {
+    id: 'bfa_eaw001884',
+    label:
+      'EAW001884 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW001884',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW001884',
+  },
+  bfa_eaw001885: {
+    id: 'bfa_eaw001885',
+    label:
+      'EAW001885 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW001885',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW001885',
+  },
+  bfa_eaw015070: {
+    id: 'bfa_eaw015070',
+    label:
+      'EAW015070 ENGLAND (1948). The Avon Gorge looking towards the Clifton Suspension Bridge, Sneyd Park, from the north, 1948 (1948) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW015070',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW015070',
+  },
+  bfa_epw053361: {
+    id: 'bfa_epw053361',
+    label:
+      "EPW053361 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (1937) — Historic England / Britain from Above (Aerofilms)",
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW053361',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW053361',
+  },
+  bfa_epw053362: {
+    id: 'bfa_epw053362',
+    label:
+      "EPW053362 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937. This image has been affected by flare. (1937) — Historic England / Britain from Above (Aerofilms)",
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW053362',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW053362',
+  },
+  bfa_epw053364: {
+    id: 'bfa_epw053364',
+    label:
+      "EPW053364 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (1937) — Historic England / Britain from Above (Aerofilms)",
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW053364',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW053364',
+  },
+  bfa_epw053365: {
+    id: 'bfa_epw053365',
+    label:
+      "EPW053365 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (1937) — Historic England / Britain from Above (Aerofilms)",
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW053365',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW053365',
+  },
+  bfa_eaw008517: {
+    id: 'bfa_eaw008517',
+    label:
+      'EAW008517 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW008517',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW008517',
+  },
+  bfa_eaw008518: {
+    id: 'bfa_eaw008518',
+    label:
+      'EAW008518 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW008518',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW008518',
+  },
+  bfa_eaw008519: {
+    id: 'bfa_eaw008519',
+    label:
+      'EAW008519 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW008519',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW008519',
+  },
+  bfa_eaw008520: {
+    id: 'bfa_eaw008520',
+    label:
+      'EAW008520 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW008520',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW008520',
+  },
+  bfa_eaw008521: {
+    id: 'bfa_eaw008521',
+    label:
+      'EAW008521 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW008521',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW008521',
+  },
+  bfa_eaw008523: {
+    id: 'bfa_eaw008523',
+    label:
+      'EAW008523 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW008523',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW008523',
+  },
+  bfa_eaw008524: {
+    id: 'bfa_eaw008524',
+    label:
+      'EAW008524 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW008524',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW008524',
+  },
+  bfa_eaw008525: {
+    id: 'bfa_eaw008525',
+    label:
+      'EAW008525 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EAW008525',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW008525',
+  },
+  bfa_epw028093: {
+    id: 'bfa_epw028093',
+    label:
+      'EPW028093 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW028093',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW028093',
+  },
+  bfa_epw028094: {
+    id: 'bfa_epw028094',
+    label:
+      'EPW028094 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW028094',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW028094',
+  },
+  bfa_epw028096: {
+    id: 'bfa_epw028096',
+    label:
+      'EPW028096 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW028096',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW028096',
+  },
+  bfa_epw028097: {
+    id: 'bfa_epw028097',
+    label:
+      'EPW028097 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW028097',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW028097',
+  },
+  bfa_epw028098: {
+    id: 'bfa_epw028098',
+    label:
+      'EPW028098 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW028098',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW028098',
+  },
+  bfa_epw026965: {
+    id: 'bfa_epw026965',
+    label:
+      'EPW026965 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW026965',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW026965',
+  },
+  bfa_epw026966: {
+    id: 'bfa_epw026966',
+    label:
+      'EPW026966 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW026966',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW026966',
+  },
+  bfa_epw026967: {
+    id: 'bfa_epw026967',
+    label:
+      'EPW026967 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW026967',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW026967',
+  },
+  bfa_epw026972: {
+    id: 'bfa_epw026972',
+    label:
+      'EPW026972 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW026972',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW026972',
+  },
+  bfa_epw026973: {
+    id: 'bfa_epw026973',
+    label:
+      'EPW026973 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'primary',
+    archiveRef: 'EPW026973',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW026973',
+  },
+  mace_1958_midlands_news_07051958_wedgwood_pottery: {
+    id: 'mace_1958_midlands_news_07051958_wedgwood_pottery',
+    label:
+      'Midlands News: 07.05.1958: Wedgwood Pottery (1958) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-07051958-wedgwood-pottery',
+    url: 'https://www.macearchive.org/films/midlands-news-07051958-wedgwood-pottery',
+  },
+  mace_1984_here_and_now_programme_128: {
+    id: 'mace_1984_here_and_now_programme_128',
+    label: 'Here and Now [Programme 128] (1984) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: here-and-now-programme-128',
+    url: 'https://www.macearchive.org/films/here-and-now-programme-128',
+  },
+  mace_1972_atv_today_16051972_stoke_trent_bus_tour: {
+    id: 'mace_1972_atv_today_16051972_stoke_trent_bus_tour',
+    label:
+      'ATV Today: 16.05.1972: Stoke on Trent Bus Tour (1972) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-16051972-stoke-trent-bus-tour',
+    url: 'https://www.macearchive.org/films/atv-today-16051972-stoke-trent-bus-tour',
+  },
+  mace_1980_atv_today_23061980_railway_line_reopened: {
+    id: 'mace_1980_atv_today_23061980_railway_line_reopened',
+    label:
+      'ATV Today: 23.06.1980: Railway Line Reopened (1980) — archival film still from MACE Archive',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-23061980-railway-line-reopened',
+    url: 'https://www.macearchive.org/films/atv-today-23061980-railway-line-reopened',
+  },
+  commons_drone_commons_2024_arial_view_of_central_forest_: {
+    id: 'commons_drone_commons_2024_arial_view_of_central_forest_',
+    label:
+      'Arial view of Central Forest Park (1 August 2024) — modern drone aerial photograph (Wikimedia Commons)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons Arial view of Central Forest Park.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Arial_view_of_Central_Forest_Park.jpg',
+  },
+  commons_drone_commons_2026_aerial_view_of_emma_bridgewat: {
+    id: 'commons_drone_commons_2026_aerial_view_of_emma_bridgewat',
+    label:
+      'Aerial view of Emma Bridgewater (20 September 2026) — modern drone aerial photograph (Wikimedia Commons)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons Aerial view of Emma Bridgewater.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Emma_Bridgewater.jpg',
+  },
+  commons_drone_commons_2024_arial_view_of_holden_lane_poo: {
+    id: 'commons_drone_commons_2024_arial_view_of_holden_lane_poo',
+    label:
+      'Arial view of Holden Lane Pools Nature Reserve (6 August 2024) — modern drone aerial photograph (Wikimedia Commons)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons Arial view of Holden Lane Pools Nature Reserve.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Arial_view_of_Holden_Lane_Pools_Nature_Reserve.jpg',
+  },
+  commons_drone_commons_2024_arial_view_of_longton_park_st: {
+    id: 'commons_drone_commons_2024_arial_view_of_longton_park_st',
+    label:
+      'Arial view of Longton Park Stoke-On-Trent (31 July 2024) — modern drone aerial photograph (Wikimedia Commons)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons Arial view of Longton Park Stoke-On-Trent.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Arial_view_of_Longton_Park_Stoke-On-Trent.jpg',
+  },
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;

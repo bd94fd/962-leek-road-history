@@ -1439,6 +1439,68 @@
         ]
       }
     },
+    "story:botteslow-eastwood-industrial-corridor": {
+      "male": {
+        "src": "/audio/male/story-botteslow-eastwood-industrial-corridor.mp3",
+        "durationSec": 100.17,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.6
+          },
+          {
+            "startSec": 4.95,
+            "endSec": 16.06
+          },
+          {
+            "startSec": 16.41,
+            "endSec": 32.44
+          },
+          {
+            "startSec": 32.79,
+            "endSec": 55.39
+          },
+          {
+            "startSec": 55.74,
+            "endSec": 76.45
+          },
+          {
+            "startSec": 76.8,
+            "endSec": 100.17
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-botteslow-eastwood-industrial-corridor.mp3",
+        "durationSec": 109.7,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.84
+          },
+          {
+            "startSec": 5.19,
+            "endSec": 17.23
+          },
+          {
+            "startSec": 17.58,
+            "endSec": 35.0
+          },
+          {
+            "startSec": 35.35,
+            "endSec": 60.62
+          },
+          {
+            "startSec": 60.97,
+            "endSec": 84.1
+          },
+          {
+            "startSec": 84.45,
+            "endSec": 109.7
+          }
+        ]
+      }
+    },
     "guided:chronological-era:tour-1840-turnpike-tithe": {
       "male": {
         "src": "/audio/male/guided-chronological-era-tour-1840-turnpike-tithe.mp3",
