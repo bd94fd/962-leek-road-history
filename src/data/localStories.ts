@@ -611,7 +611,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'mace_1983_central_news_30031983_stanley_matt.jpg',
     ],
     paragraphs: [
-      'In 1845, the green fields just across the railway line were farmland with wonderful old names on the tithe map: "Sandy Finney" and "Big Finney". Soon after, a nurseryman named Theophilus Cartlidge transformed 16 acres into Finney Gardens—a bustling Victorian pleasure ground.',
+      'In 1845, the green fields just across the railway line were farmland bearing evocative tithe-award field names—"Sandy Finney" and "Big Finney"—along the historic Bucknall–Hanley/Shelton township boundary (documented across the 1845 Bucknall & Bagnall township tithe map, Past Track 42601 / B/A/15/62, and the adjacent Hanley & Shelton index, with exact plot-level township attribution pending comparison of the original awards). Soon after, a nurseryman named Theophilus Cartlidge transformed 16 acres into Finney Gardens—a bustling Victorian pleasure ground.',
       'On sunny summer weekends, trains pulled into Bucknall & Northwood Station packed with visitors. Families strolled past prize-winning rose beds, cheered on runners and cricketers, and listened to gleaming brass bands competing for prizes—one big contest in August 1877 was even reported in The Musical Times.',
       'In 1956, the 17-acre Bucknall Park opened right alongside, complete with immaculate bowling greens, sports pitches, and a wildlife pond that families still enjoy every day.',
     ],
@@ -622,6 +622,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     sourceIds: [
       'flickr_35887536884',
       'flickr_35913183623',
+      'pasttrack_42601_tithe_map_1845',
       'thepotteries_hanley_bucknall',
       'musical_times_1877_finney',
       'the_builder_1899_finney',
@@ -1513,7 +1514,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_1974_brook_house_bucknall_13145.jpg',
     ],
     paragraphs: [
-      'Long before brick terraces lined Leek Road, medieval Bucknall—spelled Buckenhale or Bokenhale in Crown rolls—was a documented farming manor held under the barony of Alveton (Alton). A Staffordshire Final Concord dated 25 February 1293 (21 Edw. I, printed in WSAS 1911, p. 48) and a 1330–1331 De Banco estate recovery (WSAS Vol. 11, p. 26) trace local landholdings, while the 1316 Inquisition Post Mortem of Theobald de Verdon (TNA C 134/56/1) and 1327–1334 partitions divide the de Verdun estates across Buckenhale.',
+      'Long before brick terraces lined Leek Road, medieval Bucknall—spelled Buckenhale or Bokenhale in Crown rolls—was a documented farming manor held under the barony of Alveton (Alton). A Staffordshire Final Concord dated 25 February 1293 (21 Edw. I, printed in WSAS 1911, pp. 48–49) and a 1330–1331 De Banco estate recovery (WSAS Vol. 11, pp. 26–27) trace local landholdings, while the 1316 Inquisition Post Mortem of Theobald de Verdon (TNA C 134/56/1) and 1327–1334 partitions divide the de Verdun estates across Buckenhale. At the 26 November 1302 (31 Edw. I) Stafford assizes (WSAS Vol. 7, heading p. 103; passage p. 108, m. 14 dorsum), a Robert de Buckenhale appears as chief bailiff of Tatemanneslowe (Totmonslow Hundred) and seneschal of Theobald de Verdun—where recognitors challenged the assize and the sheriff was ordered to summon another assize by another bailiff—though historians keep this 1302 Totmonslow official distinct from the 1293 Bucknall Robert unless proven, as Totmonslow Hundred was separate from Pirehill Hundred (which contained Bucknall).',
       'Two surviving medieval tax rolls let us glimpse the actual villagers who farmed these hillsides: the 1327 Lay Subsidy (WSAS Vol. 7, p. 198) and the 1332–33 Lay Subsidy (TNA E 179/177/2; WSAS Vol. 10, p. 94) list taxpayers assessed on their movable goods across Buckenhale and Fenton. Soon after, on 28 October 1355, the King’s Escheator John de Swynnerton held an Inquisition Post Mortem right in Bucknall itself for Bartholomew de Burghersh the elder (WSAS 1913, p. 162).',
       'From medieval Bucknall court rolls and rentals (1378–1628, Staffs RO MDR) to 1544–1551 Chancery papers for Eaves Farmhouse (TNA C 1/1159/60–62; Staffs RO D(W)/6/46) and nearby Scheduled Moated Sites at Simfields and Lawn Farm, these records show how centuries of ridge-top farms shaped the lanes and field boundaries still visible above Bucknall today.',
     ],
@@ -1523,6 +1524,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'On 28 October 1355, the royal Escheator John de Swynnerton sat right in Bucknall to hold an official Inquisition Post Mortem into the Staffordshire estates of Baron Bartholomew de Burghersh the elder!',
     sourceIds: [
       'wsas_1911_p48_final_concord_1293_buckenhale',
+      'wsas_vol7_p103_edw1_assize_bukenhale',
       'wsas_vol11_p26_de_banco_1330_bokenhale',
       'tna_c134_56_1_verdon_ipm_1316',
       'wsas_vol11_p133_verdun_concord_1331',

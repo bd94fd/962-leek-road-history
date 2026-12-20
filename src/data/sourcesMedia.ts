@@ -2385,13 +2385,14 @@ export const MEDIA_SOURCES = {
   pasttrack_42601_tithe_map_1845: {
     id: 'pasttrack_42601_tithe_map_1845',
     label:
-      'Staffordshire Past Track 42601 — 1845 Bucknall & Bagnall Full Township Tithe Map (SRO B/A/15/62, 235/42601, 42" × 66")',
+      'Staffordshire Past Track 42601 — Stoke upon Trent, Staffordshire: Bucknall and Bagnall township tithe map (1845; SRO B/A/15/62 [235/42601], linked Tithe Awards Index B/A/15/420, 42 × 66 in)',
     repository: 'Staffordshire Past Track / Staffordshire Record Office',
     sourceTier: 'primary',
-    archiveRef: 'Past Track 42601 (235/42601) · Staffs RO B/A/15/62 (1845, 42" × 66")',
+    archiveRef:
+      'Past Track 42601 (235/42601) · Staffs RO B/A/15/62 · Linked Tithe Awards Index B/A/15/420 (1845, 42 × 66 inches)',
     url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?PageIndex=13&ResourceID=42601&SearchType=2&ThemeID=774',
     accessNote:
-      'Full 1845 Bucknall & Bagnall township tithe map (42" × 66" sheet, ref. B/A/15/62, Past Track 235/42601) reproduced by kind permission of Staffordshire Record Office and the Friends of Staffordshire & Stoke-on-Trent Archives (FoSSA) Tithe Map Digitisation Project. Rights guardrail: do not republish the map image, apportionment transcript (560.doc), or Staffordshire Name Indexes wholesale. Map is not yet georeferenced, so no indexed parcel (including Plots 1164–1197) is mapped to 962 Leek Road or Trent Terrace. Unresolved date discrepancy noted: the 2020 bridleway applicant statement in the Staffordshire County Council 17 Jan 2025 CROW Panel pack cites 1850 rather than 1845.',
+      'Full 1845 Bucknall and Bagnall township tithe map ("Stoke upon Trent, Staffordshire: Bucknall and Bagnall township tithe map", 42 × 66 inches, donor ref. B/A/15/62 [235/42601], linked Tithe Awards Index B/A/15/420), digitised by Staffordshire Record Office / Friends of Staffordshire & Stoke-on-Trent Archives (FoSSA) Tithe Map Digitisation Project. Rights guardrail: do not download, embed, or republish the Past Track map image, apportionment transcript (560.doc), or Staffordshire Name Indexes wholesale. Map is not yet georeferenced, so no indexed parcel (including Plots 1164–1197) is mapped to 962 Leek Road or Trent Terrace, and Finney Gardens / "Sandy Finney" / "Big Finney" township-boundary attribution between Bucknall & Bagnall (B/A/15/420) and Hanley & Shelton remains pending plot-level award comparison. Unresolved date discrepancy noted: the 2020 bridleway applicant statement in the Staffordshire County Council 17 Jan 2025 CROW Panel pack cites 1850 rather than 1845.',
   },
   pasttrack_21375_whites_1851: {
     id: 'pasttrack_21375_whites_1851',
