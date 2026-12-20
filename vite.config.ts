@@ -54,7 +54,6 @@ export const TRAIL_CODE_CHUNK_PREFIXES = [
   'AudioTourMiniPlayer',
   'AudioTourContext',
   'leaflet-vendor',
-  'localStories',
   'offlineTrails',
 ] as const;
 
@@ -226,6 +225,31 @@ function stampServiceWorkerCacheVersion(): Plugin {
   };
 }
 
+const ENTRY_LUCIDE_ICON_NAMES = new Set([
+  'alert-triangle',
+  'book-open',
+  'bookmark',
+  'compass',
+  'footprints',
+  'house',
+  'map',
+  'refresh-cw',
+  'search',
+  'triangle-exclamation-point',
+  'wifi-off',
+  'x',
+]);
+
+const SHARED_UI_TINY_MODULES = [
+  '/src/components/CopyActionButton.tsx',
+  '/src/components/PlateTriggerButton.tsx',
+  '/src/hooks/useRecordFocusHandoff.ts',
+  '/src/hooks/useTabSearchQuerySync.ts',
+  '/src/utils/localPlateUrl.ts',
+  '/src/utils/mediaFraming.ts',
+  '/src/data/storyManifestVersion.ts',
+];
+
 export default defineConfig({
   plugins: [
     react(),
@@ -236,19 +260,43 @@ export default defineConfig({
   ],
   build: {
     copyPublicDir: false,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (
-            id.includes('node_modules/react/') ||
-            id.includes('node_modules/react-dom/') ||
-            id.includes('node_modules/scheduler/')
-          ) {
-            return 'react-vendor';
-          }
-          if (id.includes('node_modules/leaflet/')) {
-            return 'leaflet-vendor';
-          }
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react-vendor',
+              priority: 30,
+              test: (id: string) =>
+                id.includes('node_modules/react/') ||
+                id.includes('node_modules/react-dom/') ||
+                id.includes('node_modules/scheduler/') ||
+                (id.includes('node_modules/lucide-react/') &&
+                  !id.includes('node_modules/lucide-react/dist/esm/icons/')),
+            },
+            {
+              name: 'leaflet-vendor',
+              priority: 25,
+              test: /node_modules\/leaflet\//,
+            },
+            {
+              name: 'lucide-icons',
+              priority: 15,
+              test: (id: string) => {
+                if (!id.includes('node_modules/lucide-react/dist/esm/icons/')) return false;
+                const iconName = path.basename(id).replace(/\.(?:m?js)$/, '');
+                return !ENTRY_LUCIDE_ICON_NAMES.has(iconName);
+              },
+            },
+            {
+              name: 'ui-shared',
+              priority: 10,
+              test: (id: string) => {
+                const normalizedId = id.replaceAll('\\', '/');
+                return SHARED_UI_TINY_MODULES.some((suffix) => normalizedId.endsWith(suffix));
+              },
+            },
+          ],
         },
       },
     },

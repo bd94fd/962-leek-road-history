@@ -93,8 +93,8 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     expect(within(dialog).getByText(/Quick Fact · Show a Kid/i)).toBeTruthy();
     expect(within(dialog).getByText(canalStory.didYouKnow)).toBeTruthy();
 
-    // Factual Who Lived Nearby census & directory snapshot
-    expect(within(dialog).getByText(/Who Lived Nearby\?/i)).toBeTruthy();
+    // Factual Who Lived Nearby census & directory snapshot (loaded from per-story manifest)
+    expect(await within(dialog).findByText(/Who Lived Nearby\?/i)).toBeTruthy();
     expect(within(dialog).getAllByText(/Trent Terrace/i).length).toBeGreaterThan(0);
 
     // Inline finger-swipe Then & Now comparison slider loads dynamically

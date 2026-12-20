@@ -25,8 +25,8 @@ import {
   X,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { LandmarkIndexEntry } from '../data/landmarkIndex';
-import type { LocalStorySummary } from '../data/localStoriesIndex';
+import type { LocalStory } from '../data/localStories';
+import type { MapLandmark } from '../data/mapData';
 import type { SourceRecord } from '../data/sources';
 import type { ComparisonPair, GalleryItem } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
@@ -67,8 +67,8 @@ let cachedGalleryByFile: ReadonlyMap<string, GalleryItem> | null = null;
 let cachedComparisonById: ReadonlyMap<string, ComparisonPair> | null = null;
 let cachedSourcesById: Readonly<Record<string, SourceRecord>> | null = null;
 let cachedLandmarksByGalleryFile: ReadonlyMap<string, readonly string[]> | null = null;
-let cachedStoryById: ReadonlyMap<string, LocalStorySummary> | null = null;
-let cachedLandmarkById: ReadonlyMap<string, LandmarkIndexEntry> | null = null;
+let cachedStoryById: ReadonlyMap<string, LocalStory> | null = null;
+let cachedLandmarkById: ReadonlyMap<string, MapLandmark> | null = null;
 
 async function loadLandmarksByGalleryFile(): Promise<ReadonlyMap<string, readonly string[]>> {
   if (cachedLandmarksByGalleryFile) return cachedLandmarksByGalleryFile;
@@ -102,21 +102,20 @@ async function loadSourcesRecord(
   return cachedSourcesById;
 }
 
-async function loadStoryById(): Promise<ReadonlyMap<string, LocalStorySummary>> {
+async function loadStoryById(): Promise<ReadonlyMap<string, LocalStory>> {
   if (cachedStoryById) return cachedStoryById;
-  const { LOCAL_STORY_SUMMARIES } = await import('../data/localStoriesIndex');
-  const map = new Map<string, LocalStorySummary>(
-    LOCAL_STORY_SUMMARIES.map((story) => [story.id, story])
-  );
+  const { LOCAL_STORIES } = await import('../data/localStories');
+  const map = new Map<string, LocalStory>(LOCAL_STORIES.map((story) => [story.id, story]));
   cachedStoryById = map;
   return map;
 }
 
-async function loadLandmarkById(): Promise<ReadonlyMap<string, LandmarkIndexEntry>> {
+async function loadLandmarkById(): Promise<ReadonlyMap<string, MapLandmark>> {
   if (cachedLandmarkById) return cachedLandmarkById;
-  const { LANDMARK_INDEX_BY_ID } = await import('../data/landmarkIndex');
-  cachedLandmarkById = LANDMARK_INDEX_BY_ID;
-  return LANDMARK_INDEX_BY_ID;
+  const { MAP_LANDMARKS } = await import('../data/mapData');
+  const map = new Map<string, MapLandmark>(MAP_LANDMARKS.map((lm) => [lm.id, lm]));
+  cachedLandmarkById = map;
+  return map;
 }
 
 const PACK_EXPORT_FORMATS: readonly ExportFormat[] = ['md', 'csv', 'json', 'bib', 'ris', 'csl'];
@@ -268,10 +267,10 @@ export default function SavedCollectionDrawer({
   const [sourcesById, setSourcesById] = useState<Readonly<Record<string, SourceRecord>> | null>(
     () => cachedSourcesById
   );
-  const [storyById, setStoryById] = useState<ReadonlyMap<string, LocalStorySummary> | null>(
+  const [storyById, setStoryById] = useState<ReadonlyMap<string, LocalStory> | null>(
     () => cachedStoryById
   );
-  const [landmarkById, setLandmarkById] = useState<ReadonlyMap<string, LandmarkIndexEntry> | null>(
+  const [landmarkById, setLandmarkById] = useState<ReadonlyMap<string, MapLandmark> | null>(
     () => cachedLandmarkById
   );
   type DatasetLoadStatus = 'idle' | 'loading' | 'loaded' | 'error';
@@ -651,7 +650,7 @@ export default function SavedCollectionDrawer({
       storyById
         ? (activeCollection.stories ?? [])
             .map((id) => storyById.get(id))
-            .filter((story): story is LocalStorySummary => Boolean(story))
+            .filter((story): story is LocalStory => Boolean(story))
         : [],
     [activeCollection.stories, storyById]
   );
@@ -661,7 +660,7 @@ export default function SavedCollectionDrawer({
       landmarkById
         ? (activeCollection.landmarks ?? [])
             .map((id) => landmarkById.get(id))
-            .filter((lm): lm is LandmarkIndexEntry => Boolean(lm))
+            .filter((lm): lm is MapLandmark => Boolean(lm))
         : [],
     [activeCollection.landmarks, landmarkById]
   );
@@ -941,15 +940,24 @@ export default function SavedCollectionDrawer({
         plates: resolvedPlates,
         comparisons: resolvedComparisons,
         sources: resolvedSources,
-        stories: resolvedStories,
+        stories: resolvedStories.map((story) => ({
+          id: story.id,
+          title: story.title,
+          era: story.era,
+          hook: story.hook,
+          landmarkId: story.landmarkId,
+          landmarkTitle: landmarkById?.get(story.landmarkId)?.title,
+          sourceIds: story.sourceIds,
+        })),
         landmarks: resolvedLandmarks.map((lm) => ({
           id: lm.id,
-          title: lm.shortTitle,
+          title: lm.title,
           lat: lm.lat,
           lon: lm.lon,
-          era: '',
-          gridRef: '',
-          summary: '',
+          era: lm.era,
+          gridRef: lm.gridRef,
+          summary: lm.summary,
+          sourceIds: lm.sourceIds,
         })),
         title: activeCollection.title,
         description: activeCollection.description,

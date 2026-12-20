@@ -462,7 +462,7 @@
       "transcriptionStatus": "pending",
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "National Library of Scotland OS County Series & National Grid sheets for SJ 898 477 (Staffs XII.14, Staffs XII.SW, SJ8947NE, SJ8947, SJ84NE, SJ94NW, SJ84, Sheet 110) and Alan Godfrey Maps Sheet 12.14.",
-      "sourceUrl": "https://maps.nls.uk/",
+      "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=16&lat=53.02656&lon=-2.15276&layers=168&b=1",
       "sourceIds": [
         "nls_os_maps",
         "nls_os_6inch_1st",
@@ -1697,7 +1697,7 @@
       "transcriptionStatus": "pending",
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Unproven civil registration death candidates for Louisa Emma Leese (No. 24) and George James Timmis (No. 61); requires certificate or probate confirmation.",
-      "sourceUrl": "https://www.staffordshirebmd.org.uk/",
+      "sourceUrl": "https://www.staffordshirebmd.org.uk/birthssearch.php",
       "sourceIds": [
         "staffs_bmd"
       ],
@@ -3905,7 +3905,7 @@
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives (COAL 74/1309, COAL 80/1551, COAL 80/890/11–12, COAL 34/2226, DL 43/30/5, DL 25/3761), Staffordshire Record Office (D4913/B/1/39), London Gazette Issue 34192 p. 5409 (23 Aug 1935), and HC Deb 15 Nov 1948.",
-      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C6036299",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5822668",
       "sourceIds": [
         "tna_coal74_1309_hanley_deep",
         "tna_coal80_1551_hanley_deep",
@@ -4982,7 +4982,7 @@
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
       "sourceCitation": "Ordnance Survey 25-inch Staffordshire XII.14 (1899 & 1937) via National Library of Scotland / ThePotteries.org extracts for Ash Hall, Bucknall (Werrington Road).",
-      "sourceUrl": "https://maps.nls.uk/view/101585595",
+      "sourceUrl": "https://maps.nls.uk/os/25inch-england-and-wales/staffordshire/",
       "sourceIds": [
         "os_25inch_staffs_xii_14_1937",
         "thepotteries_maps_1899_ash",
@@ -5671,7 +5671,7 @@
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
       "sourceCitation": "Canal & River Trust Caldon Canal historical archive corroborated by 1776–1802 Parliamentary Acts and UK Legislation 37 Geo. 3 c. 36.",
-      "sourceUrl": "https://collections.canalrivertrust.org.uk/bw109.1.2.6",
+      "sourceUrl": "https://canalrivertrust.org.uk/canals-and-rivers/caldon-canal",
       "sourceIds": [
         "crt_caldon_canal_history",
         "ukla_w86_1797_caldon_leek_branch",
@@ -5728,7 +5728,7 @@
         "lg_w86_47039_13788_pmt_1976",
         "hansard_w86_1902_pet_electrical",
         "hansard_w86_1923_pet_tramways",
-        "hansard_w86_1937_pmt_buses",
+        "hansard_1937_03_03_north_staffs_road_transport",
         "hansard_w86_1968_pmt_transport"
       ],
       "transcriptionText": "Primary transport archive tracing the Potteries Light Railways Orders (1897, 1902), Potteries Electric Traction tramway operations along Leek Road and Joiners Square, 1926–1928 Ministry of Transport abandonment orders (LG 33166/3475, 33445/8089), 1932 Chancery reorganisation (LG 33788/225), and Potteries Motor Traction (PMT) bus succession through 1977 (SD 1652)."
@@ -5933,7 +5933,7 @@
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
       "sourceCitation": "Cross-referenced archival map plates: 18 CRT D0901 Caldon Canal mining subsidence plans, Staffordshire Past Track 42602, Staffordshire county maps (1577–1868), 4 British Library Ordnance Survey Drawings (1836–1837), and 1902 Bucknall Hospital block plan.",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Stoke_(OSD_346).jpg",
+      "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE965",
       "sourceIds": [
         "crt_d0901_02",
         "crt_d0901_18",

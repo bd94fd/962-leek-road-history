@@ -816,4 +816,41 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     expect(walkingScroller.className).toContain('overflow-x-auto');
     expect(walkingScroller.className).toContain('sm:overflow-visible');
   });
+
+  it('Wave 91: locks mobile hero aspect ratio, reserves below-fold CLS placeholder, uses 16:9 mobile story card media, and keeps landingData in sync with localStoriesIndex', async () => {
+    const [{ FEATURED_STORY, STORIES_COUNT }, { LOCAL_STORY_SUMMARIES }] = await Promise.all([
+      import('../data/landingData'),
+      import('../data/localStoriesIndex'),
+    ]);
+
+    expect(STORIES_COUNT).toBe(LOCAL_STORY_SUMMARIES.length);
+    expect(FEATURED_STORY.id).toBe(LOCAL_STORY_SUMMARIES[0].id);
+    expect(FEATURED_STORY.heroImageFile).toBe(LOCAL_STORY_SUMMARIES[0].heroImageFile);
+    expect(FEATURED_STORY.walkShortLabel).toBe(LOCAL_STORY_SUMMARIES[0].walk.shortLabel);
+
+    const { container } = render(
+      <ExploreTab
+        onSelectTab={vi.fn()}
+        onStartGuidedWalk={vi.fn()}
+        onJumpToMapLandmark={vi.fn()}
+        onWalkTrailOnMap={vi.fn()}
+        onOpenStory={vi.fn()}
+      />
+    );
+
+    const heroMedia = container.querySelector('section picture')?.parentElement?.parentElement;
+    expect(heroMedia?.className).toContain('aspect-[3/2]');
+    expect(heroMedia?.className).toContain('min-h-[240px]');
+
+    const storyGrid = await waitFor(() => {
+      const el = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3');
+      expect(el).toBeTruthy();
+      return el;
+    });
+    const cards = storyGrid?.querySelectorAll('article') ?? [];
+    expect(cards.length).toBe(STORIES_COUNT);
+    const firstCardMedia = cards[0].querySelector('[data-explore-media-mode]');
+    expect(firstCardMedia?.className).toContain('aspect-[16/9]');
+    expect(firstCardMedia?.className).toContain('sm:aspect-[4/3]');
+  });
 });

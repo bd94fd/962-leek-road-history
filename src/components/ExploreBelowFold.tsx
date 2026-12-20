@@ -44,7 +44,9 @@ import type { OfflineTrailStatus } from '../utils/offlineTrailStatus';
 import { getRotatingChevronClass } from '../utils/overlayPrimitives';
 import { buildMultiStopWalkingDirectionsUrl } from '../utils/walkingDirectionsUrl';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
+import { useWalkPassport } from '../utils/walkPassport';
 import { EmptyFilterState } from './EmptyFilterState';
+import { ExplorePassportSection } from './ExplorePassportSection';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
@@ -372,6 +374,7 @@ interface ExploreBelowFoldProps {
   setProximityFilter: (next: ProximityFilter) => void;
   initialQuery: string | null;
   onQueryChange?: (query: string) => void;
+  focusedItemId?: string | null;
   focusRequestNonce: number;
   initialAdventureId: WalkingAdventureId | null;
   controlledAdventureId?: WalkingAdventureId | null;
@@ -381,13 +384,14 @@ interface ExploreBelowFoldProps {
     'updateAvailableCount' | 'getTrailState' | 'hasTrailUpdate'
   > &
     Partial<Pick<OfflineTrailStatus, 'updateAvailableCount' | 'getTrailState' | 'hasTrailUpdate'>>;
-  getTrailCount: (adventureId: WalkingAdventureId) => {
+  getTrailCount?: (adventureId: WalkingAdventureId) => {
     spotted: number;
     total: number;
     completed: boolean;
   };
-  isSpotted: (storyId: string) => boolean;
+  isSpotted?: (storyId: string) => boolean;
   onSelectTab: (tab: TabId) => void;
+  onStartGuidedWalk?: (tourId?: string) => void;
   onWalkTrailOnMap?: (trailId: WalkingAdventureId) => void;
   onPrintTrail?: (adventureId: WalkingAdventureId) => void;
   isPreparingPrint: boolean;
@@ -408,14 +412,16 @@ export default function ExploreBelowFold({
   setProximityFilter,
   initialQuery,
   onQueryChange,
+  focusedItemId = null,
   focusRequestNonce,
   initialAdventureId,
   controlledAdventureId,
   isOnline,
   offlineTrailStatus,
-  getTrailCount,
-  isSpotted,
+  getTrailCount: externalGetTrailCount,
+  isSpotted: externalIsSpotted,
   onSelectTab,
+  onStartGuidedWalk,
   onWalkTrailOnMap,
   onPrintTrail,
   isPreparingPrint,
@@ -425,9 +431,24 @@ export default function ExploreBelowFold({
   passportSection,
   trailsPassportOpen: controlledTrailsPassportOpen,
   setTrailsPassportOpen: setControlledTrailsPassportOpen,
-  passportSpottedCount = 0,
-  passportTotalCount = 0,
+  passportSpottedCount: externalPassportSpottedCount,
+  passportTotalCount: externalPassportTotalCount,
 }: ExploreBelowFoldProps) {
+  const {
+    spottedIds,
+    isSpotted: hookIsSpotted,
+    allWalkthroughSpottedCount,
+    totalWalkthroughStampCount,
+    trailProgress,
+    walkthroughProgress,
+    getTrailCount: hookGetTrailCount,
+    resetPassport,
+    restorePassport,
+  } = useWalkPassport();
+  const getTrailCount = externalGetTrailCount ?? hookGetTrailCount;
+  const isSpotted = externalIsSpotted ?? hookIsSpotted;
+  const passportSpottedCount = externalPassportSpottedCount ?? allWalkthroughSpottedCount;
+  const passportTotalCount = externalPassportTotalCount ?? totalWalkthroughStampCount;
   const [query, setQuery] = useState<string>(initialQuery ?? '');
   const [themeFilter, setThemeFilter] = useState<StoryThemeId>('all');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(() =>
@@ -827,8 +848,8 @@ export default function ExploreBelowFold({
                             useMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
                           } ${
                             isLeadCard
-                              ? 'aspect-[4/3] lg:w-1/2 lg:aspect-auto lg:min-h-[320px]'
-                              : 'aspect-[4/3]'
+                              ? 'aspect-[16/9] sm:aspect-[4/3] lg:w-1/2 lg:aspect-auto lg:min-h-[320px]'
+                              : 'aspect-[16/9] sm:aspect-[4/3]'
                           }`}
                         >
                           <ResponsivePicture
@@ -1122,7 +1143,23 @@ export default function ExploreBelowFold({
             id="trails-passport-drawer-body"
             className="p-4 sm:p-5 border-t border-border-hairline space-y-6"
           >
-            {passportSection}
+            {passportSection ?? (
+              <ExplorePassportSection
+                spottedIds={Array.from(spottedIds)}
+                allWalkthroughSpottedCount={allWalkthroughSpottedCount}
+                totalWalkthroughStampCount={totalWalkthroughStampCount}
+                trailProgress={trailProgress}
+                walkthroughProgress={walkthroughProgress}
+                selectedAdventure={selectedAdventure}
+                setSelectedAdventure={setSelectedAdventure}
+                onStartGuidedWalk={onStartGuidedWalk ?? (() => onSelectTab('map'))}
+                resetPassport={resetPassport}
+                restorePassport={restorePassport}
+                focusedItemId={focusedItemId}
+                focusRequestNonce={focusRequestNonce}
+                trailsPassportOpen={trailsPassportOpen}
+              />
+            )}
 
             <section
               aria-labelledby="walking-adventures-heading"

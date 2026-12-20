@@ -94,6 +94,10 @@ const STANDARD_CATALOG_PARITY_FIELDS = [
   { catalogField: 'license' },
   { catalogField: 'archiveRef' },
   { catalogField: 'sourceUrl' },
+  { catalogField: 'caption', requireString: true },
+  { catalogField: 'alt', requireString: true },
+  { catalogField: 'source', requireString: true },
+  { catalogField: 'category', requireString: true },
 ];
 
 /**
@@ -118,20 +122,150 @@ const STANDARD_CATALOG_PARITY_FIELDS = [
  * @returns {number}
  */
 export const DOC_VERIFIED_IMAGE_COUNT_RE =
-  /\b(\d[\d,]*)(?:\s+verified\s+(?:local\s+)?(?:images|historic\s+photographs)|-(?:image\s+archival\s+gallery|Image\s+Pictures\s+Gallery|Image\s+Gallery))/gi;
+  /\b(\d[\d,]*)(?:\s+verified\s+(?:local\s+)?(?:images|historic\s+photographs)|-(?:image\s+archival\s+gallery|Image\s+Pictures\s+Gallery|Image\s+Gallery)|\s+images\b)/gi;
 
 export const RETIRED_640W_FILE_RE = /(?:-640w|\.640w\.)/i;
 
 export function validateDocImageCountMentions(docContent, docLabel, liveImageCount, addError) {
   let matchCount = 0;
   for (const m of docContent.matchAll(DOC_VERIFIED_IMAGE_COUNT_RE)) {
-    matchCount += 1;
     const mentioned = Number(m[1].replace(/,/g, ''));
+    const isUnqualifiedImages = /^\s+images$/i.test(m[0].slice(m[1].length));
+    if (isUnqualifiedImages && mentioned < 100) {
+      continue;
+    }
+    matchCount += 1;
     if (mentioned !== liveImageCount) {
       addError(`${docLabel}: stale verified image count "${m[0]}" (expected ${liveImageCount})`);
     }
   }
   return matchCount;
+}
+
+export function validateDocDerivativeSubCounts(
+  docContent,
+  docLabel,
+  liveWebpCount,
+  liveAvifCount,
+  addError
+) {
+  for (const m of docContent.matchAll(/\b(\d[\d,]*)\s+WebP(?!\s+and\s+AVIF)\b/g)) {
+    const mentioned = Number(m[1].replace(/,/g, ''));
+    if (mentioned >= 100 && mentioned !== liveWebpCount) {
+      addError(`${docLabel}: stale WebP derivative count "${m[0]}" (expected ${liveWebpCount})`);
+    }
+  }
+  for (const m of docContent.matchAll(/\b(\d[\d,]*)\s+AVIF\b/g)) {
+    const mentioned = Number(m[1].replace(/,/g, ''));
+    if (mentioned >= 100 && mentioned !== liveAvifCount) {
+      addError(`${docLabel}: stale AVIF derivative count "${m[0]}" (expected ${liveAvifCount})`);
+    }
+  }
+}
+
+export function validateGalleryMetadataHygiene(entry, addError) {
+  const file = entry?.file ?? '<unknown>';
+  const caption = typeof entry?.caption === 'string' ? entry.caption : '';
+  const alt = typeof entry?.alt === 'string' ? entry.alt : '';
+  const date = typeof entry?.date === 'string' ? entry.date : '';
+
+  if (/recorded in \d{1,2}\s+[A-Z][a-z]+\s+\d{4}/i.test(caption)) {
+    addError(
+      `src/data/imageManifest.json (${file}): caption uses "recorded in <DD Month YYYY>" instead of "recorded on"`
+    );
+  }
+  if (/recorded in \d{1,2}\s+[A-Z][a-z]+\s+\d{4}/i.test(alt)) {
+    addError(
+      `src/data/imageManifest.json (${file}): alt uses "recorded in <DD Month YYYY>" instead of "recorded on"`
+    );
+  }
+
+  const dupCaption = caption.match(/\b([a-z]{2,})\s+\1\b/i);
+  if (dupCaption) {
+    addError(
+      `src/data/imageManifest.json (${file}): duplicate consecutive word "${dupCaption[0]}" in caption`
+    );
+  }
+  const dupAlt = alt.match(/\b([a-z]{2,})\s+\1\b/i);
+  if (dupAlt) {
+    addError(
+      `src/data/imageManifest.json (${file}): duplicate consecutive word "${dupAlt[0]}" in alt`
+    );
+  }
+
+  if (/^(\d{4})\s+archival or documentary photograph showing \1\b/i.test(alt)) {
+    addError(`src/data/imageManifest.json (${file}): duplicated leading year in alt "${alt}"`);
+  }
+
+  const altLeadYear = alt.match(/^(1[789]\d{2}|20[0-2]\d)\b/);
+  const dateYears = date.match(/\b(1[789]\d{2}|20[0-2]\d)\b/g);
+  if (altLeadYear && dateYears && !dateYears.includes(altLeadYear[1])) {
+    addError(
+      `src/data/imageManifest.json (${file}): leading year ${altLeadYear[1]} in alt contradicts date "${date}"`
+    );
+  }
+
+  const rawSlugRe =
+    /(?:Commons:[^\s)]+\.(?:jpg|jpeg|png)|photo_wk\/[^\s)]+|\.(?:jpg|jpeg|png|htm|html)\b)/i;
+  if (rawSlugRe.test(caption)) {
+    addError(
+      `src/data/imageManifest.json (${file}): raw filename or slug leaked in caption "${caption}"`
+    );
+  }
+  if (rawSlugRe.test(alt)) {
+    addError(`src/data/imageManifest.json (${file}): raw filename or slug leaked in alt "${alt}"`);
+  }
+}
+
+export function estimateMp3DurationSec(buf) {
+  if (!Buffer.isBuffer(buf) || buf.length < 4) return null;
+  let offset = 0;
+  if (buf.length >= 10 && buf[0] === 0x49 && buf[1] === 0x44 && buf[2] === 0x33) {
+    const size =
+      ((buf[6] & 0x7f) << 21) | ((buf[7] & 0x7f) << 14) | ((buf[8] & 0x7f) << 7) | (buf[9] & 0x7f);
+    offset = 10 + size;
+  }
+  const bitratesV1L3 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0];
+  const bitratesV2L3 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0];
+  const ratesV1 = [44100, 48000, 32000, 0];
+  const ratesV2 = [22050, 24000, 16000, 0];
+  const ratesV25 = [11025, 12000, 8000, 0];
+
+  let totalSec = 0;
+  let frames = 0;
+  while (offset + 4 <= buf.length) {
+    if (buf[offset] !== 0xff || (buf[offset + 1] & 0xe0) !== 0xe0) {
+      offset += 1;
+      continue;
+    }
+    const versionBits = (buf[offset + 1] >> 3) & 0x03;
+    const layerBits = (buf[offset + 1] >> 1) & 0x03;
+    if (versionBits === 1 || layerBits !== 1) {
+      offset += 1;
+      continue;
+    }
+    const bitrateIdx = (buf[offset + 2] >> 4) & 0x0f;
+    const rateIdx = (buf[offset + 2] >> 2) & 0x03;
+    const padding = (buf[offset + 2] >> 1) & 0x01;
+    const isV1 = versionBits === 3;
+    const bitrate = (isV1 ? bitratesV1L3[bitrateIdx] : bitratesV2L3[bitrateIdx]) * 1000;
+    const sampleRate = isV1
+      ? ratesV1[rateIdx]
+      : versionBits === 2
+        ? ratesV2[rateIdx]
+        : ratesV25[rateIdx];
+    if (!bitrate || !sampleRate) {
+      offset += 1;
+      continue;
+    }
+    const samplesPerFrame = isV1 ? 1152 : 576;
+    const frameLen = Math.floor(((samplesPerFrame / 8) * bitrate) / sampleRate) + padding;
+    if (frameLen < 4 || offset + frameLen > buf.length) break;
+    totalSec += samplesPerFrame / sampleRate;
+    frames += 1;
+    offset += frameLen;
+  }
+  return frames > 0 ? totalSec : null;
 }
 
 export function validateImageVariantDerivatives({
@@ -235,6 +369,9 @@ export function validateAudioManifest({
   audioManifestPath,
   publicAudioDir,
   expectedTrackKeys = null,
+  generateAudioScriptPath = null,
+  swPath = null,
+  durationToleranceSec = 1.5,
   addError,
 }) {
   if (!fs.existsSync(audioManifestPath)) {
@@ -259,6 +396,35 @@ export function validateAudioManifest({
   if (!tracks || typeof tracks !== 'object' || Array.isArray(tracks)) {
     addError('src/data/audioManifest.json: missing required "tracks" object');
     return;
+  }
+
+  const manifestVersion = audioManifest.version;
+  if (!Number.isInteger(manifestVersion) || manifestVersion < 1) {
+    addError(
+      `src/data/audioManifest.json: version must be a positive integer (got ${manifestVersion})`
+    );
+  }
+  if (generateAudioScriptPath && fs.existsSync(generateAudioScriptPath)) {
+    const pyText = fs.readFileSync(generateAudioScriptPath, 'utf8');
+    const pyMatch = pyText.match(/^MANIFEST_VERSION\s*=\s*(\d+)/m);
+    if (!pyMatch) {
+      addError('scripts/generate-audio-tours.py: missing MANIFEST_VERSION constant');
+    } else if (Number(pyMatch[1]) !== manifestVersion) {
+      addError(
+        `Audio version mismatch: scripts/generate-audio-tours.py MANIFEST_VERSION=${pyMatch[1]} !== src/data/audioManifest.json version=${manifestVersion}`
+      );
+    }
+  }
+  if (swPath && fs.existsSync(swPath)) {
+    const swText = fs.readFileSync(swPath, 'utf8');
+    const swMatch = swText.match(/const\s+AUDIO_CACHE\s*=\s*['"]bucknall-archive-audio-v(\d+)['"]/);
+    if (!swMatch) {
+      addError('public/sw.js: missing AUDIO_CACHE bucknall-archive-audio-v<N> constant');
+    } else if (Number(swMatch[1]) < manifestVersion) {
+      addError(
+        `Audio cache version lag: public/sw.js AUDIO_CACHE=v${swMatch[1]} lags behind src/data/audioManifest.json version=${manifestVersion}`
+      );
+    }
   }
 
   const referencedAudioFiles = new Set();
@@ -307,6 +473,16 @@ export function validateAudioManifest({
         addError(
           `src/data/audioManifest.json (${trackId}.${voiceKey}): empty (0-byte) MP3 file on disk at public/audio/${relAudio}`
         );
+      } else if (typeof track.durationSec === 'number' && Number.isFinite(track.durationSec)) {
+        const estimatedDur = estimateMp3DurationSec(fs.readFileSync(diskAudioPath));
+        if (
+          estimatedDur !== null &&
+          Math.abs(estimatedDur - track.durationSec) > durationToleranceSec
+        ) {
+          addError(
+            `src/data/audioManifest.json (${trackId}.${voiceKey}): durationSec ${track.durationSec}s drifts from disk MP3 ${estimatedDur.toFixed(2)}s (tolerance ${durationToleranceSec}s)`
+          );
+        }
       }
       if (
         typeof track.durationSec !== 'number' ||
@@ -866,6 +1042,10 @@ async function runCheckAssets() {
       { catalogField: 'dateFallback', manifestField: 'date' },
       { catalogField: 'creatorFallback', manifestField: 'creator', requireString: true },
       { catalogField: 'licenseFallback', manifestField: 'license' },
+      { catalogField: 'caption', requireString: true },
+      { catalogField: 'alt', requireString: true },
+      { catalogField: 'source', requireString: true },
+      { catalogField: 'category', requireString: true },
     ],
     addError,
     afterDateCheck: ({ entry, ctx, file }) => {
@@ -1502,6 +1682,12 @@ async function runCheckAssets() {
   // 5. Verify README.md, DESIGN.md, and AGENTS.md exist and document live verified image & derivative counts
   const liveImageCount = manifestFiles.size;
   const liveOptimizedCount = optimizedDiskFiles.size;
+  let liveWebpCount = 0;
+  let liveAvifCount = 0;
+  for (const f of optimizedDiskFiles) {
+    if (f.endsWith('.webp')) liveWebpCount += 1;
+    else if (f.endsWith('.avif')) liveAvifCount += 1;
+  }
   const liveImageCountPattern = new RegExp(
     `\\b(?:${liveImageCount}|${liveImageCount.toLocaleString('en-GB')})\\b`
   );
@@ -1550,6 +1736,9 @@ async function runCheckAssets() {
       }
     }
     validateDocImageCountMentions(docContent, docLabel, liveImageCount, addError);
+    if (docLabel === 'README.md' || docLabel === 'AGENTS.md') {
+      validateDocDerivativeSubCounts(docContent, docLabel, liveWebpCount, liveAvifCount, addError);
+    }
   }
 
   // 5a-ii. Reject any verified ../public/images/ embed inside the dossier unverified appendix
@@ -1596,8 +1785,15 @@ async function runCheckAssets() {
     audioManifestPath: AUDIO_MANIFEST_PATH,
     publicAudioDir: PUBLIC_AUDIO_DIR,
     expectedTrackKeys: expectedAudioTrackKeys.size > 0 ? expectedAudioTrackKeys : null,
+    generateAudioScriptPath: path.join(ROOT, 'scripts', 'generate-audio-tours.py'),
+    swPath: path.join(ROOT, 'public', 'sw.js'),
     addError,
   });
+
+  // 5a-iv. Gallery metadata hygiene checks
+  for (const entry of manifestEntries) {
+    validateGalleryMetadataHygiene(entry, addError);
+  }
 
   // 5b. Canonical attribution label & retired upload-year filename guardrails
   const NON_CANONICAL_LABELS = [

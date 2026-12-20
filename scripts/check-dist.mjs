@@ -26,6 +26,7 @@ export const MAX_INSTALL_PRECACHE_GZIP_BYTES = 160 * 1024;
 export const MAX_PRERENDER_HTML_RAW_BYTES = 35_000;
 export const MAX_PRERENDER_HTML_GZIP_BYTES = 7_000;
 export const MAX_DIST_FILE_COUNT = 15_000;
+export const MAX_SUB_1KB_JS_CHUNKS = 15;
 const FORBIDDEN_PRERENDER_BELOW_FOLD_HEADINGS = [
   'Walking Adventures',
   'Stories Around Every Corner',
@@ -40,7 +41,7 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
       {
         name: 'imageManifest / galleryData',
         marker: 'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
-        hint: 'keep SourcesTab on static sourceBacklinks.json without importing gallery/imageManifest',
+        hint: 'keep SourcesTab on sharded src/data/sourceBacklinks/ without importing gallery/imageManifest',
       },
       {
         name: 'localStories / mapData',
@@ -175,6 +176,16 @@ const FORBIDDEN_EAGER_ENTRY_CHECKS = [
     label: 'audioTourPersistence',
     markers: ['preferredVoiceURI.trim', 'segmentIndex'],
     hint: 'keep audioTourPersistence.ts out of the initial entry chunk (only check localStorage key presence in AudioTourShellProvider)',
+  },
+  {
+    label: 'localStoriesIndex',
+    markers: ['STORY_SUMMARY_BASES', 'northwood-park-schools-and-loop-line'],
+    hint: 'keep src/data/localStoriesIndex.ts out of the initial entry chunk (use src/data/landingData.ts for landing shell stats and featured story)',
+  },
+  {
+    label: 'walkthroughsIndex',
+    markers: ['WALKTHROUGH_LANDMARK_META', 'GUIDED_TOUR_SEEDS'],
+    hint: 'keep src/data/walkthroughsIndex.ts out of the initial entry chunk (lazy-load inside ExploreBelowFold)',
   },
 ];
 const SW_BUILD_CACHE_PLACEHOLDER = '__BUILD_CACHE_VERSION__';
@@ -521,6 +532,16 @@ export function verifyDistDirectory({
     const assetsDir = path.join(distDir, 'assets');
     if (fs.existsSync(assetsDir) && fs.statSync(assetsDir).isDirectory()) {
       const assetFiles = fs.readdirSync(assetsDir).filter((file) => file.endsWith('.js'));
+      if (requireStaticChunkGuards) {
+        const sub1KbChunks = assetFiles.filter(
+          (file) => fs.statSync(path.join(assetsDir, file)).size < 1000
+        );
+        if (sub1KbChunks.length > MAX_SUB_1KB_JS_CHUNKS) {
+          errors.push(
+            `dist/assets/ contains ${sub1KbChunks.length} sub-1 kB JS chunks (budget <= ${MAX_SUB_1KB_JS_CHUNKS}); consolidate micro-chunks in vite.config.ts manualChunks.`
+          );
+        }
+      }
       for (const guard of STATIC_CHUNK_CLOSURE_GUARDS) {
         const entryChunk = assetFiles.find((file) => file.startsWith(guard.chunkPrefix));
         if (!entryChunk) {

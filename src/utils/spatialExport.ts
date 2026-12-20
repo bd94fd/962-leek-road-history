@@ -159,13 +159,21 @@ export function serializeLandmarksToGpx(
 ): string {
   const waypointBlocks: string[] = landmarks.map((lm) => {
     const desc = escapeXml(`${lm.era} · ${lm.gridRef} · ${lm.summary}`);
-    return [
+    const archiveHref = `https://bd94fd.github.io/962-leek-road-history/#tab=map&lm=${encodeURIComponent(lm.id)}`;
+    const wptLines = [
       `  <wpt lat="${formatCoord(lm.lat)}" lon="${formatCoord(lm.lon)}">`,
       `    <name>${escapeXml(lm.title)}</name>`,
+    ];
+    if (lm.sourceIds && lm.sourceIds.length > 0) {
+      wptLines.push(`    <cmt>${escapeXml(`Sources: ${lm.sourceIds.join(', ')}`)}</cmt>`);
+    }
+    wptLines.push(
       `    <desc>${desc}</desc>`,
+      `    <link href="${escapeXml(archiveHref)}"><text>962 Leek Road Archive</text></link>`,
       `    <type>${escapeXml(lm.category)}</type>`,
-      '  </wpt>',
-    ].join('\n');
+      '  </wpt>'
+    );
+    return wptLines.join('\n');
   });
 
   for (const bh of layers?.boreholes ?? []) {
@@ -173,8 +181,11 @@ export function serializeLandmarksToGpx(
     const wptLines = [
       `  <wpt lat="${formatCoord(bh.lat)}" lon="${formatCoord(bh.lon)}">`,
       `    <name>${escapeXml(`${bh.id} (${bh.year})`)}</name>`,
-      `    <desc>${desc}</desc>`,
     ];
+    if (bh.sourceId) {
+      wptLines.push(`    <cmt>${escapeXml(`Sources: ${bh.sourceId}`)}</cmt>`);
+    }
+    wptLines.push(`    <desc>${desc}</desc>`);
     if (bh.scanUrl) {
       wptLines.push(
         `    <link href="${escapeXml(bh.scanUrl)}"><text>BGS SOBI Borehole Scan</text></link>`
@@ -189,8 +200,11 @@ export function serializeLandmarksToGpx(
     const wptLines = [
       `  <wpt lat="${formatCoord(rec.lat)}" lon="${formatCoord(rec.lon)}">`,
       `    <name>${escapeXml(rec.name)}</name>`,
-      `    <desc>${desc}</desc>`,
     ];
+    if (rec.sourceId) {
+      wptLines.push(`    <cmt>${escapeXml(`Sources: ${rec.sourceId}`)}</cmt>`);
+    }
+    wptLines.push(`    <desc>${desc}</desc>`);
     if (rec.url) {
       wptLines.push(
         `    <link href="${escapeXml(rec.url)}"><text>${escapeXml(rec.authority)}</text></link>`
@@ -202,15 +216,21 @@ export function serializeLandmarksToGpx(
 
   for (const view of layers?.aerialViews ?? []) {
     const desc = escapeXml(`${view.viewDirection} · ${view.title} (${view.year})`);
-    waypointBlocks.push(
-      [
-        `  <wpt lat="${formatCoord(view.lat)}" lon="${formatCoord(view.lon)}">`,
-        `    <name>${escapeXml(`${view.archiveRef} (${view.year}) — ${view.title}`)}</name>`,
-        `    <desc>${desc}</desc>`,
-        '    <type>Historic Aerial Viewpoint</type>',
-        '  </wpt>',
-      ].join('\n')
+    const archiveHref = `https://bd94fd.github.io/962-leek-road-history/#tab=gallery&img=${encodeURIComponent(view.imageFile)}`;
+    const wptLines = [
+      `  <wpt lat="${formatCoord(view.lat)}" lon="${formatCoord(view.lon)}">`,
+      `    <name>${escapeXml(`${view.archiveRef} (${view.year}) — ${view.title}`)}</name>`,
+    ];
+    if (view.sourceId) {
+      wptLines.push(`    <cmt>${escapeXml(`Sources: ${view.sourceId}`)}</cmt>`);
+    }
+    wptLines.push(
+      `    <desc>${desc}</desc>`,
+      `    <link href="${escapeXml(archiveHref)}"><text>962 Leek Road Archive</text></link>`,
+      '    <type>Historic Aerial Viewpoint</type>',
+      '  </wpt>'
     );
+    waypointBlocks.push(wptLines.join('\n'));
   }
 
   return [
@@ -276,7 +296,7 @@ export function serializeLandmarksToGeoJson(
         location: bh.location,
         depthLabel: bh.depthLabel,
         depthRecorded: bh.depthRecorded,
-        ...(bh.scanUrl ? { scanUrl: bh.scanUrl } : {}),
+        scanUrl: bh.scanUrl ?? null,
         accessNote: bh.accessNote,
         landmarkId: bh.landmarkId,
         sourceId: bh.sourceId,

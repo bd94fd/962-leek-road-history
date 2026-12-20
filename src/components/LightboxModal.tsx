@@ -33,7 +33,6 @@ import { AERIAL_INDEX, AERIAL_INDEX_BY_FILE } from '../data/aerialIndex';
 import { findComparisonForFile } from '../data/comparisonPairs';
 import { LANDMARK_INDEX, LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
 import { MAP_PLATES_BY_FILE } from '../data/mapPlatesIndex';
-import { STORY_PLATES_BY_FILE } from '../data/storyPlatesIndex';
 import type { GalleryItem } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
@@ -837,10 +836,7 @@ const LightboxModal = memo(function LightboxModal({
 
   const resolvePlateByFile = useCallback(
     (file: string): GalleryItem | undefined =>
-      callerItemsByFile.get(file) ??
-      MAP_PLATES_BY_FILE.get(file) ??
-      STORY_PLATES_BY_FILE.get(file) ??
-      lazyGalleryByFile?.get(file),
+      callerItemsByFile.get(file) ?? MAP_PLATES_BY_FILE.get(file) ?? lazyGalleryByFile?.get(file),
     [callerItemsByFile, lazyGalleryByFile]
   );
 
@@ -875,10 +871,7 @@ const LightboxModal = memo(function LightboxModal({
   useEffect(() => {
     if (lazyGalleryByFile || siblingFiles.length < 2) return;
     const hasUnindexed = siblingFiles.some(
-      (file) =>
-        !callerItemsByFile.has(file) &&
-        !MAP_PLATES_BY_FILE.has(file) &&
-        !STORY_PLATES_BY_FILE.has(file)
+      (file) => !callerItemsByFile.has(file) && !MAP_PLATES_BY_FILE.has(file)
     );
     if (!hasUnindexed) return;
     let active = true;

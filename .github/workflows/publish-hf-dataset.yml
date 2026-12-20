@@ -185,6 +185,11 @@ jobs:
             map_layers.jsonl
             key_facts.jsonl
             audit_corrections.jsonl
+            audio_manifest.jsonl
+            arcgis_geojson_overlays.jsonl
+            corridor_highlights.jsonl
+            local_glossary_terms.jsonl
+            overview_context_items.jsonl
             README.md
             SHA256SUMS.txt
           )

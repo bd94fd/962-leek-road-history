@@ -129,4 +129,64 @@ describe('Wave 58 client data export parity (CSV & JSON)', () => {
     expect(parsed.comparisons[0].sourceIds).toEqual(pair.sourceIds ?? []);
     expect(parsed.comparisons[0]).toHaveProperty('alternates');
   });
+
+  it('Wave 91: includes SOLD_PRICES_962 + Is Target in CSV, linkageScope in gallery/collection, story/landmark sourceIds, and citationFormat-aligned comparison BibTeX/RIS', () => {
+    const csvWithTarget = buildPricesCsv(TERRACE_SALES, TERRACE_EPC_ONLY, SOLD_PRICES_962);
+    const lines = csvWithTarget.trim().split('\r\n');
+    expect(lines[0]).toContain('Is Target');
+    expect(lines).toHaveLength(
+      1 + SOLD_PRICES_962.length + TERRACE_SALES.length + TERRACE_EPC_ONLY.length
+    );
+    expect(lines[1]).toMatch(/^962,.*,Yes$/);
+
+    const scopedPlate =
+      GALLERY_ITEMS.find((item) => Boolean(item.linkageScope)) ?? GALLERY_ITEMS[0];
+    expect(buildGalleryCsv([scopedPlate]).split('\r\n')[0]).toContain('Linkage Scope');
+    const galleryJson = JSON.parse(buildGalleryJson([scopedPlate])) as {
+      plates: Array<{ linkageScope: string | null }>;
+    };
+    expect(galleryJson.plates[0].linkageScope).toBe(scopedPlate.linkageScope ?? null);
+
+    const pair = COMPARISON_PAIRS[0];
+    const storyItem = {
+      id: 'story-test',
+      title: 'Test Story',
+      era: 'Victorian',
+      hook: 'Test hook',
+      landmarkId: 'leek-road-962',
+      landmarkTitle: '962 Leek Road',
+      sourceIds: ['epc_962', 'hmlr_price_paid'],
+    };
+    const landmarkItem = {
+      id: 'leek-road-962',
+      title: '962 Leek Road (Trent Terrace)',
+      era: 'c. 1898–2026',
+      gridRef: 'SJ 898 477',
+      lat: 53.02656,
+      lon: -2.15276,
+      summary: 'Target terrace house.',
+      sourceIds: ['epc_962'],
+    };
+    const colCsv = buildCollectionExport(
+      {
+        plates: [scopedPlate],
+        comparisons: [pair],
+        sources: [],
+        stories: [storyItem],
+        landmarks: [landmarkItem],
+      },
+      'csv'
+    );
+    expect(colCsv.split('\r\n')[0]).toContain('Linkage Scope');
+    expect(colCsv).toContain('epc_962; hmlr_price_paid');
+
+    const colBib = buildCollectionExport({ plates: [], comparisons: [pair], sources: [] }, 'bib');
+    expect(colBib).toContain(`@misc{cmp_`);
+    expect(colBib).toContain('author = {962 Leek Road');
+    expect(colBib).toContain('url = {');
+
+    const colRis = buildCollectionExport({ plates: [], comparisons: [pair], sources: [] }, 'ris');
+    expect(colRis).toContain('TY  - COMP');
+    expect(colRis).toContain('UR  - ');
+  });
 });

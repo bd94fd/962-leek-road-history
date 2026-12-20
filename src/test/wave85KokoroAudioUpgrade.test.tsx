@@ -215,7 +215,7 @@ describe('Wave 85 — Kokoro-82M Audio Upgrade & Service Worker Cache Busting', 
 
     const res = await harness.dispatchFetch({
       url: 'https://example.test/audio/female/story-trent-terrace.mp3?v=3',
-      headers: new Headers({ Range: 'bytes=0-1' }),
+      headers: new Headers({ Range: 'bytes=0-131071' }),
     });
     expect(res?.status).toBe(206);
     expect(Array.from(new Uint8Array(await (res as Response).arrayBuffer()))).toEqual([9, 8]);

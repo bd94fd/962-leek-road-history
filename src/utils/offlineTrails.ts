@@ -2,6 +2,7 @@ import { readPersistedAudioTourState } from '../contexts/audioTourPersistence';
 import type { NarratorVoice } from '../contexts/audioTourTypes';
 import type { WalkingAdventureId } from '../data/localStoriesIndex';
 import type { CanonicalGuidedTourId } from '../data/mapRegistry';
+import { buildStoryManifestUrl } from '../data/storyManifestVersion';
 import { detectAvifSupport } from './avifSupport';
 import { getExploreMediaVariant } from './exploreMedia';
 import { hydrateImageVariant, type RawImageVariantEntry } from './imageVariantHydration';
@@ -180,11 +181,12 @@ async function collectTieredTrailOfflineAssetUrls(
     }
   }
 
-  // Tier 1b, Tier 2 (gallery), & Tier 3 (both narrator voices, active voice first): Walkthrough stop assets
-  const secondaryAudioSet = new Set<string>();
-  const secondaryVoice: NarratorVoice = activeVoice === 'female' ? 'male' : 'female';
+  // Tier 1b (story manifests & stop hero/tour photos), Tier 2 (gallery), & Tier 3 (active narrator voice audio): Walkthrough stop assets
   if (walkthrough) {
     for (const stop of walkthrough.stops) {
+      if (stop.story?.id) {
+        requiredSet.add(buildStoryManifestUrl(stop.story.id));
+      }
       if (stop.story?.heroImageFile) {
         const heroUrl = resolveMobileImage(stop.story.heroImageFile);
         if (heroUrl) requiredSet.add(heroUrl);
@@ -214,14 +216,7 @@ async function collectTieredTrailOfflineAssetUrls(
         if (typeof activeTrackSrc === 'string' && activeTrackSrc.startsWith('/audio/')) {
           audioSet.add(withAudioCacheVersion(activeTrackSrc, audioManifest.version));
         }
-        const secondaryTrackSrc = audioManifest.tracks[trackKey]?.[secondaryVoice]?.src;
-        if (typeof secondaryTrackSrc === 'string' && secondaryTrackSrc.startsWith('/audio/')) {
-          secondaryAudioSet.add(withAudioCacheVersion(secondaryTrackSrc, audioManifest.version));
-        }
       }
-    }
-    for (const secondaryUrl of secondaryAudioSet) {
-      audioSet.add(secondaryUrl);
     }
   }
 
@@ -405,9 +400,9 @@ async function precacheTierUrls(cacheKey: string, urls: string[]): Promise<SaveT
 /**
  * Saves any walking trail or guided tour for offline use in three tiers:
  * Tier 1 (required): scoped local map plates for the walkthrough's base/historic layers,
- *   stop hero images, and tour stop photos.
+ *   per-story JSON manifests, stop hero images, and tour stop photos.
  * Tier 2 (gallery, best-effort): mobile-sized story `galleryImageFiles` with bounded concurrency.
- * Tier 3 (audio, best-effort): active-voice and alternate-voice neural MP3 narration tracks.
+ * Tier 3 (audio, best-effort): active-voice neural MP3 narration tracks only.
  */
 export async function saveTrailForOffline(
   walkthroughId: OfflineWalkthroughId

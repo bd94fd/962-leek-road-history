@@ -12,12 +12,7 @@ import { ARCHIVE_MEDIA_LABELS, PRIMARY_NAV_LABELS } from './constants/navigation
 import { AudioTourShellProvider } from './contexts/AudioTourShellProvider';
 import { useAudioTourPlaybackOptional } from './contexts/audioTourTypes';
 import { GALLERY_COUNT, SOURCES_COUNT } from './data/landingData';
-import {
-  getStorySummariesForAdventure,
-  getStorySummaryById,
-  LOCAL_STORY_SUMMARIES,
-  type WalkingAdventureId,
-} from './data/localStoriesIndex';
+import type { WalkingAdventureId } from './data/localStoriesIndex';
 import { type CanonicalGuidedTourId, GUIDED_TOUR_IDS } from './data/mapRegistry';
 import type { GalleryCategory, GalleryItem } from './data/types';
 import { useCssHeightVar } from './hooks/useCssHeightVar';
@@ -123,19 +118,22 @@ const TAB_TITLES: Record<TabId, string> = {
   sources: `${PRIMARY_NAV_LABELS.house} — Archival Sources (${SOURCES_COUNT})`,
 };
 
-const ALL_STORY_IDS: readonly string[] = LOCAL_STORY_SUMMARIES.map((story) => story.id);
-
-function resolveStoryIdsForHash(storyId: string | null | undefined): {
+async function resolveStoryIdsForHashAsync(storyId: string | null | undefined): Promise<{
   storyId: string;
   storyIds: readonly string[];
-} | null {
+  allStoryIds: readonly string[];
+} | null> {
   if (!storyId) return null;
+  const { getStorySummariesForAdventure, getStorySummaryById, LOCAL_STORY_SUMMARIES } =
+    await import('./data/localStoriesIndex');
+  const allStoryIds = LOCAL_STORY_SUMMARIES.map((story) => story.id);
   const summary = getStorySummaryById(storyId);
-  if (!summary) return null;
+  if (!summary) return { storyId: '', storyIds: [], allStoryIds };
   const trailStories = getStorySummariesForAdventure(summary.adventureId).map((s) => s.id);
   return {
     storyId: summary.id,
-    storyIds: trailStories.length > 0 ? trailStories : ALL_STORY_IDS,
+    storyIds: trailStories.length > 0 ? trailStories : allStoryIds,
+    allStoryIds,
   };
 }
 
@@ -397,7 +395,7 @@ export default function App() {
   const [storyReaderState, setStoryReaderState] = useState<{
     storyId: string;
     storyIds: readonly string[];
-  } | null>(() => resolveStoryIdsForHash(initialUrlState.story));
+  } | null>(null);
   const storyReaderIdRef = useRef<string | null>(null);
   storyReaderIdRef.current = storyReaderState?.storyId ?? null;
   const [isPrinting, setIsPrinting] = useState(false);
@@ -607,14 +605,15 @@ export default function App() {
         setStoryReaderState(null);
         return;
       }
-      const quick = resolveStoryIdsForHash(storyId);
-      if (quick) {
-        setStoryReaderState(quick);
-        return;
-      }
-      import('./utils/deepLinkResolvers')
-        .then(({ loadDeepLinkStoryFallback }) => loadDeepLinkStoryFallback(storyId, ALL_STORY_IDS))
-        .then((result) => {
+      void resolveStoryIdsForHashAsync(storyId)
+        .then(async (resolved) => {
+          if (storyDeepLinkRequestRef.current !== requestId) return;
+          if (resolved?.storyId) {
+            setStoryReaderState({ storyId: resolved.storyId, storyIds: resolved.storyIds });
+            return;
+          }
+          const { loadDeepLinkStoryFallback } = await import('./utils/deepLinkResolvers');
+          const result = await loadDeepLinkStoryFallback(storyId, resolved?.allStoryIds ?? []);
           if (storyDeepLinkRequestRef.current !== requestId) return;
           if (!result) {
             setStoryReaderState(null);
@@ -705,7 +704,7 @@ export default function App() {
     if (initialUrlState.img) {
       resolveDeepLinkImage(initialUrlState.img);
     }
-    if (initialUrlState.story && !resolveStoryIdsForHash(initialUrlState.story)) {
+    if (initialUrlState.story) {
       resolveDeepLinkStory(initialUrlState.story);
     }
     if (initialUrlState.compare) {
@@ -1252,16 +1251,24 @@ export default function App() {
       setAutoStartMapTour(false);
 
       if (hit.story) {
-        const trailIds = getStorySummariesForAdventure(hit.story.adventureId).map((s) => s.id);
+        const hitStory = hit.story;
         setStoryReaderState({
-          storyId: hit.story.id,
-          storyIds: trailIds.length > 0 ? trailIds : [hit.story.id],
+          storyId: hitStory.id,
+          storyIds: [hitStory.id],
+        });
+        void import('./data/localStoriesIndex').then(({ getStorySummariesForAdventure }) => {
+          const trailIds = getStorySummariesForAdventure(hitStory.adventureId).map((s) => s.id);
+          if (trailIds.length > 0) {
+            setStoryReaderState((prev) =>
+              prev && prev.storyId === hitStory.id ? { ...prev, storyIds: trailIds } : prev
+            );
+          }
         });
         commitUrlState(
           {
             tab: 'explore',
             img: null,
-            story: hit.story.id,
+            story: hitStory.id,
             item: null,
             q: null,
           },
@@ -1805,8 +1812,9 @@ export default function App() {
         return;
       }
       if (target.storyId) {
-        const resolved = resolveStoryIdsForHash(target.storyId);
-        if (resolved) {
+        const requestedStoryId = target.storyId;
+        void resolveStoryIdsForHashAsync(requestedStoryId).then((resolved) => {
+          if (!resolved) return;
           storyReaderIdRef.current = resolved.storyId;
           setStoryReaderState(resolved);
           commitUrlState(
@@ -1820,8 +1828,8 @@ export default function App() {
             },
             'push'
           );
-          return;
-        }
+        });
+        return;
       }
       if (target.img) {
         const imgFile = target.img;
@@ -2020,8 +2028,9 @@ export default function App() {
 
   const handleJumpToSavedStory = useCallback(
     (storyId: string) => {
-      const resolved = resolveStoryIdsForHash(storyId);
-      openStoryReader(storyId, resolved ? resolved.storyIds : [storyId]);
+      void resolveStoryIdsForHashAsync(storyId).then((resolved) => {
+        openStoryReader(storyId, resolved ? resolved.storyIds : [storyId]);
+      });
     },
     [openStoryReader]
   );

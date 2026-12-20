@@ -80,6 +80,7 @@ describe('Wave 65 Archive backlinks, source tiers, secondary leads, and borehole
       'hansard.parliament.uk',
       'legislation.gov.uk',
       'britainfromabove.org.uk',
+      'ogcapi.bgs.ac.uk',
     ]);
     const primaryHosts = new Set([
       'discovery.nationalarchives.gov.uk',
@@ -97,7 +98,7 @@ describe('Wave 65 Archive backlinks, source tiers, secondary leads, and borehole
       const host = new URL(src.url).hostname.replace(/^www\./, '').toLowerCase();
       if (officialHosts.has(host)) {
         expect(src.sourceTier, `${src.id} (${host})`).toBe('official');
-      } else if (primaryHosts.has(host) && !src.url.includes('/details/r/C13339')) {
+      } else if (primaryHosts.has(host)) {
         expect(src.sourceTier, `${src.id} (${host})`).toBe('primary');
       }
     }

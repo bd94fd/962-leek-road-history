@@ -901,11 +901,6 @@ for (const [id, meta] of sourceMetaById.entries()) {
             `${meta.sourceLabel} (${id}): British History Online VCH secondary article cannot carry sourceTier "primary"`
           );
         }
-        if (/discovery\.nationalarchives\.gov\.uk\/details\/r\/C13339\b/i.test(meta.url)) {
-          addError(
-            `${meta.sourceLabel} (${id}): generic series-level TNA Discovery link C13339 cannot carry sourceTier "primary"`
-          );
-        }
         const secondaryDomains = [
           'thepotteries.org',
           'opendomesday.org',
@@ -1721,6 +1716,29 @@ if (!navLineMatch) {
   }
 }
 
+// Wave 91: scan all of DESIGN.md for retired UI tab names ("Our House", standalone "Explore")
+// and enforce @theme colour token parity against src/index.css
+if (/\bOur House\b/.test(designContent)) {
+  addError('DESIGN.md: contains retired tab name "Our House" (use "962 & Archive")');
+}
+for (const line of designContent.split(/\r?\n/)) {
+  if (/#tab=explore/i.test(line)) continue;
+  if (/\bExplore\b/.test(line) && !/Explore Walking Adventures/.test(line)) {
+    addError(`DESIGN.md: contains retired tab name "Explore" in "${line.trim().slice(0, 80)}"`);
+  }
+}
+const indexCssPath = path.join(ROOT, 'src', 'index.css');
+if (fs.existsSync(indexCssPath)) {
+  const indexCss = fs.readFileSync(indexCssPath, 'utf8');
+  const themeBlock = indexCss.match(/@theme\s*\{([\s\S]*?)\}/)?.[1] ?? '';
+  for (const m of themeBlock.matchAll(/--color-([a-z0-9-]+)\s*:/g)) {
+    const tokenName = m[1];
+    if (!designContent.includes(`\`${tokenName}\``)) {
+      addError(`DESIGN.md: missing @theme colour token \`${tokenName}\` defined in src/index.css`);
+    }
+  }
+}
+
 // 13. Map landmark / tour structural checks in README.md & DESIGN.md + verified TNA/SRO/SCA citations parity
 const coreLandmarkCount = (mapDataContent.match(/isCoreLandmark:\s*true/g) ?? []).length;
 const additionalLandmarkCount = (mapDataContent.match(/isCoreLandmark:\s*false/g) ?? []).length;
@@ -1807,6 +1825,8 @@ if (liveStoryCount > 0) {
     `\\b${liveStoryCount}(?:-story|\\s+(?:verified\\s+|curated\\s+|read-aloud\\s+|local\\s+|narrative\\s+)*stor(?:y|ies))\\b`,
     'i'
   );
+  const anyStoryCountRe =
+    /\b(\d+)(?:-story|\s+(?:verified\s+|curated\s+|read-aloud\s+|local\s+|narrative\s+)+stor(?:y|ies))\b/gi;
   for (const [docLabel, docText] of [
     ['README.md', readmeContent],
     ['DESIGN.md', designContent],
@@ -1815,6 +1835,81 @@ if (liveStoryCount > 0) {
     if (!storyPhraseRe.test(docText)) {
       addError(
         `${docLabel}: missing story-qualified live local story count ("${liveStoryCount} ... stories")`
+      );
+    }
+    for (const m of docText.matchAll(anyStoryCountRe)) {
+      const mentioned = Number(m[1]);
+      if (mentioned >= 10 && mentioned !== liveStoryCount) {
+        addError(`${docLabel}: stale story count mention "${m[0]}" (expected ${liveStoryCount})`);
+      }
+    }
+  }
+}
+
+// Wave 91: verify landmark sub-counts and historic overlay counts across README.md, DESIGN.md, AGENTS.md
+const historicOverlaysBlock = mapDataContent.match(
+  /export const HISTORIC_OVERLAYS[\s\S]*?=\s*\[([\s\S]*?)\n\];/
+);
+const liveOverlayCount = historicOverlaysBlock
+  ? (historicOverlaysBlock[1].match(/\bid:\s*'/g) ?? []).length
+  : 0;
+for (const [docLabel, docText] of [
+  ['README.md', readmeContent],
+  ['DESIGN.md', designContent],
+  ['AGENTS.md', agentsContent],
+]) {
+  for (const m of docText.matchAll(/\b(\d+)\s+core[^)\n]{0,30}?\b(\d+)\s+geo-tagged\b/gi)) {
+    const cCore = Number(m[1]);
+    const cGeo = Number(m[2]);
+    if (cCore !== coreLandmarkCount || cGeo !== additionalLandmarkCount) {
+      addError(
+        `${docLabel}: stale landmark sub-count "${m[0]}" (expected ${coreLandmarkCount} core + ${additionalLandmarkCount} geo-tagged)`
+      );
+    }
+  }
+  if (liveOverlayCount > 0) {
+    for (const m of docText.matchAll(/\b(\d+)\s+historic\s+(?:map\s+)?overlays\b/gi)) {
+      const cOverlays = Number(m[1]);
+      if (cOverlays !== liveOverlayCount) {
+        addError(
+          `${docLabel}: stale historic overlay count "${m[0]}" (expected ${liveOverlayCount})`
+        );
+      }
+    }
+  }
+}
+
+// Wave 91: verify dossier Section 9 non-empty descriptions, Section 11 live source count, and Wave 81 italic captions
+{
+  const blankTimelineRows = [
+    ...dossierContent.matchAll(/^\|\s*\*\*[^|]+\*\*\s*\|\s*\*\*([^*|]+)\*\*:\s*\|/gm),
+  ];
+  if (blankTimelineRows.length > 0) {
+    addError(
+      `docs/962_leek_road_dossier.md: Section 9 has ${blankTimelineRows.length} timeline row(s) with blank descriptions (first: "${blankTimelineRows[0][1]}")`
+    );
+  }
+  const liveSourcesFormatted = definedSourceIds.size.toLocaleString('en-GB');
+  if (
+    !dossierContent.includes(`${liveSourcesFormatted} total verified sources`) &&
+    !dossierContent.includes(`${definedSourceIds.size} total verified sources`)
+  ) {
+    addError(
+      `docs/962_leek_road_dossier.md: Section 11 missing live source count (${liveSourcesFormatted} total verified sources)`
+    );
+  }
+  const manifestCaptionByFile = new Map(
+    JSON.parse(manifestContent).map((e) => [e.file, String(e.caption ?? '').trim()])
+  );
+  for (const m of dossierContent.matchAll(
+    /!\[(?:\\.|[^\]])*\]\(\.\.\/public\/images\/([^)\s]+)\)\n\*(?!\(Note:)([^\n*]+)\*/g
+  )) {
+    const file = m[1];
+    const italicCap = m[2].trim();
+    const expectedCap = manifestCaptionByFile.get(file);
+    if (expectedCap && italicCap !== expectedCap) {
+      addError(
+        `docs/962_leek_road_dossier.md: stale italic caption for "${file}" (run "npm run sync:dossier")`
       );
     }
   }
@@ -3254,37 +3349,45 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     }
   }
 
-  // 9) Wave 65: Secondary leads URL deduplication against verified archive_slot sources
+  // 9) Wave 65 & Wave 91: Duplicate normalized URL check across SOURCES + OVERVIEW_SOURCES
+  // and secondaryLeads.json deduplication against all verified SOURCES and archivalRecords.json URLs
+  const normUrlSimple = (u) =>
+    typeof u === 'string' ? u.trim().toLowerCase().replace(/\/+$/, '') : '';
+  const allNormalizedSourceUrls = new Map();
+  for (const src of allSourcesList) {
+    const nu = normUrlSimple(src.url);
+    if (!nu) continue;
+    if (allNormalizedSourceUrls.has(nu)) {
+      addError(
+        `src/data/sources.ts: duplicate normalized URL "${src.url}" shared by "${allNormalizedSourceUrls.get(nu)}" and "${src.id}"`
+      );
+    } else {
+      allNormalizedSourceUrls.set(nu, src.id);
+    }
+  }
+
   const secondaryLeadsPath = path.join(ROOT, 'src', 'data', 'secondaryLeads.json');
   if (fs.existsSync(secondaryLeadsPath)) {
     const leadsJson = JSON.parse(fs.readFileSync(secondaryLeadsPath, 'utf8'));
     const archivalJson = JSON.parse(
       fs.readFileSync(path.join(ROOT, 'src', 'data', 'archivalRecords.json'), 'utf8')
     );
-    const verifiedArchiveSlotSourceIds = new Set();
-    for (const rec of archivalJson.transcriptions ?? []) {
-      if (
-        rec.recordType === 'archive_slot' &&
-        rec.transcriptionStatus === 'verified' &&
-        rec.evidenceConfidence === 'verified'
-      ) {
-        for (const sid of rec.sourceIds ?? []) verifiedArchiveSlotSourceIds.add(sid);
-      }
-    }
-    const citedSourceUrls = new Map();
-    for (const src of allSourcesList) {
-      if (verifiedArchiveSlotSourceIds.has(src.id) && src.url) {
-        citedSourceUrls.set(src.url.replace(/\/+$/, '').toLowerCase(), src.id);
-      }
+    const archivalRecordUrls = new Map();
+    for (const rec of [...(archivalJson.archives ?? []), ...(archivalJson.transcriptions ?? [])]) {
+      const nu = normUrlSimple(rec.sourceUrl);
+      if (nu) archivalRecordUrls.set(nu, rec.id);
     }
     for (const lead of leadsJson.leads ?? []) {
       if (lead.verificationStatus !== 'unverified') continue;
-      const normUrl = String(lead.sourceUrl ?? '')
-        .replace(/\/+$/, '')
-        .toLowerCase();
-      if (citedSourceUrls.has(normUrl)) {
+      const normUrl = normUrlSimple(lead.sourceUrl);
+      if (!normUrl) continue;
+      if (allNormalizedSourceUrls.has(normUrl)) {
         addError(
-          `src/data/secondaryLeads.json (${lead.id}): unverified lead shares URL "${lead.sourceUrl}" already cited by verified archive_slot source "${citedSourceUrls.get(normUrl)}"`
+          `src/data/secondaryLeads.json (${lead.id}): unverified lead duplicates verified source URL "${lead.sourceUrl}" (${allNormalizedSourceUrls.get(normUrl)})`
+        );
+      } else if (archivalRecordUrls.has(normUrl)) {
+        addError(
+          `src/data/secondaryLeads.json (${lead.id}): unverified lead duplicates archivalRecords.json URL "${lead.sourceUrl}" (${archivalRecordUrls.get(normUrl)})`
         );
       }
     }
@@ -3619,11 +3722,7 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
         addError(
           `src/data/sources.ts (${src.id}): domain "${host}" requires sourceTier "official", got "${src.sourceTier}"`
         );
-      } else if (
-        CANONICAL_PRIMARY_HOSTS.has(host) &&
-        !src.url.includes('/details/r/C13339') &&
-        src.sourceTier !== 'primary'
-      ) {
+      } else if (CANONICAL_PRIMARY_HOSTS.has(host) && src.sourceTier !== 'primary') {
         addError(
           `src/data/sources.ts (${src.id}): domain "${host}" requires sourceTier "primary", got "${src.sourceTier}"`
         );

@@ -332,8 +332,9 @@ export async function validateAndNormalizeImageBuffer(
 
 /**
  * Merges synced manifest entries into `manifest` by `file` while preserving
- * curated `category`, `sourceId`, `focalPosition`, and `disableAutoTrim` fields,
- * writes `imageManifest.json`, and optionally syncs dossier captions.
+ * curated `category`, `sourceId`, `focalPosition`, `disableAutoTrim`, and
+ * `linkageScope` fields, writes `imageManifest.json`, and optionally syncs
+ * dossier captions.
  *
  * @param {string} manifestPath
  * @param {Array<Record<string, any>>} manifest
@@ -353,6 +354,7 @@ export async function mergeAndWriteImageManifest(
       const existing = manifest[existingIdx];
       const preservedSourceId = manifestEntry.sourceId ?? existing?.sourceId;
       const preservedCategory = manifestEntry.category ?? existing?.category;
+      const preservedLinkageScope = manifestEntry.linkageScope ?? existing?.linkageScope;
       manifest[existingIdx] = {
         ...manifestEntry,
         ...(preservedCategory ? { category: preservedCategory } : {}),
@@ -361,6 +363,7 @@ export async function mergeAndWriteImageManifest(
         ...(existing?.disableAutoTrim !== undefined
           ? { disableAutoTrim: existing.disableAutoTrim }
           : {}),
+        ...(preservedLinkageScope !== undefined ? { linkageScope: preservedLinkageScope } : {}),
       };
     } else {
       manifestIndexByFile.set(manifestEntry.file, manifest.length);

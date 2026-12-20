@@ -4,6 +4,8 @@ const AUDIO_CACHE = 'bucknall-archive-audio-v4';
 const SAVED_TRAIL_CACHE = 'bucknall-archive-saved-trails-v1';
 const MAX_IMAGE_CACHE_ENTRIES = 150;
 const MAX_AUDIO_CACHE_ENTRIES = 120;
+const MAX_AUDIO_CACHE_BYTES = 36 * 1024 * 1024;
+const PROBE_RANGE_MAX_BYTES = 65_536;
 const SHELL_URLS = ['/index.html'];
 const CORE_CHUNK_URLS = /* __PRECACHE_CORE_CHUNKS__ */ [];
 const TRAIL_CODE_CHUNK_URLS = /* __PRECACHE_TRAIL_CHUNKS__ */ [];
@@ -129,10 +131,12 @@ self.addEventListener('message', (event) => {
         if (typeof raw !== 'string') return false;
         try {
           const parsed = new URL(raw, self.location.origin);
-          // Strict same-origin policy: only cache local optimized images, plates, and audio tracks
+          // Strict same-origin policy: only cache local optimized images, plates, story manifests, and audio tracks
           return (
             parsed.origin === self.location.origin &&
-            (isOptimizedImageAsset(parsed.pathname) || isAudioTourAsset(parsed.pathname))
+            (isOptimizedImageAsset(parsed.pathname) ||
+              isAudioTourAsset(parsed.pathname) ||
+              isStoryManifestAsset(parsed.pathname))
           );
         } catch {
           return false;
@@ -184,25 +188,28 @@ self.addEventListener('message', (event) => {
       if (quotaExceeded) {
         failedCount = validUrls.length - cachedCount;
       }
-      // Also warm build-stamped map/story/lightbox/audio trail code chunks into APP_CACHE
+      // Also warm build-stamped map/story/lightbox/audio trail code chunks into APP_CACHE with bounded concurrency
       if (trailCodeUrls.length > 0) {
         try {
           const appCache = await caches.open(APP_CACHE);
-          await Promise.all(
-            trailCodeUrls.map(async (chunkUrl) => {
-              try {
-                const existing = await appCache.match(chunkUrl);
-                if (existing) {
+          for (let i = 0; i < trailCodeUrls.length; i += PRECACHE_CONCURRENCY) {
+            const batch = trailCodeUrls.slice(i, i + PRECACHE_CONCURRENCY);
+            await Promise.all(
+              batch.map(async (chunkUrl) => {
+                try {
+                  const existing = await appCache.match(chunkUrl);
+                  if (existing) {
+                    codeChunkCachedCount += 1;
+                    return;
+                  }
+                  await fetchAndPut(appCache, chunkUrl);
                   codeChunkCachedCount += 1;
-                  return;
+                } catch {
+                  codeChunkFailedCount += 1;
                 }
-                await fetchAndPut(appCache, chunkUrl);
-                codeChunkCachedCount += 1;
-              } catch {
-                codeChunkFailedCount += 1;
-              }
-            })
-          );
+              })
+            );
+          }
         } catch {
           codeChunkFailedCount = trailCodeUrls.length - codeChunkCachedCount;
         }
@@ -248,6 +255,10 @@ function isOptimizedImageAsset(pathname) {
 
 function isAudioTourAsset(pathname) {
   return pathname.startsWith('/audio/');
+}
+
+function isStoryManifestAsset(pathname) {
+  return pathname.startsWith('/data/stories/') && pathname.endsWith('.json');
 }
 
 function getOptimizedImageStemPrefix(pathname) {
@@ -297,6 +308,48 @@ async function trimCacheEntries(cache, maxEntries) {
   if (keys.length <= maxEntries) return;
   const excess = keys.length - maxEntries;
   await Promise.all(keys.slice(0, excess).map((key) => cache.delete(key)));
+}
+
+async function getResponseByteLength(response) {
+  const headerLen = Number.parseInt(response.headers?.get?.('content-length') ?? '', 10);
+  if (Number.isFinite(headerLen) && headerLen >= 0) {
+    return headerLen;
+  }
+  try {
+    const buf = await response.clone().arrayBuffer();
+    return buf.byteLength;
+  } catch {
+    return 0;
+  }
+}
+
+async function trimAudioCache(cache) {
+  await trimCacheEntries(cache, MAX_AUDIO_CACHE_ENTRIES);
+  const keys = await cache.keys();
+  if (keys.length === 0) return;
+  const entries = await Promise.all(
+    keys.map(async (key) => {
+      const response = await cache.match(key);
+      const bytes = response ? await getResponseByteLength(response) : 0;
+      return { key, bytes };
+    })
+  );
+  let totalBytes = entries.reduce((sum, entry) => sum + entry.bytes, 0);
+  for (const entry of entries) {
+    if (totalBytes <= MAX_AUDIO_CACHE_BYTES) break;
+    await cache.delete(entry.key);
+    totalBytes -= entry.bytes;
+  }
+}
+
+function isProbeOnlyRangeRequest(rangeHeader) {
+  if (typeof rangeHeader !== 'string') return false;
+  const match = /^bytes=(\d+)-(\d+)$/i.exec(rangeHeader.trim());
+  if (!match) return false;
+  const start = Number.parseInt(match[1], 10);
+  const end = Number.parseInt(match[2], 10);
+  if (!Number.isInteger(start) || !Number.isInteger(end) || end < start) return false;
+  return end - start + 1 <= PROBE_RANGE_MAX_BYTES;
 }
 
 const inFlightFullAudioFetches = new Map();
@@ -367,9 +420,7 @@ function scheduleBackgroundFullAudioCache(cacheKey, cache) {
   const task = fetch(cacheKey)
     .then((fullResponse) => {
       if (fullResponse?.ok && fullResponse.status === 200) {
-        return cache
-          .put(cacheKey, fullResponse.clone())
-          .then(() => trimCacheEntries(cache, MAX_AUDIO_CACHE_ENTRIES));
+        return cache.put(cacheKey, fullResponse.clone()).then(() => trimAudioCache(cache));
       }
       return undefined;
     })
@@ -481,9 +532,46 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first with Range slicing and FIFO entry cap for pre-generated audio tour tracks
+  // Cache-first for versioned per-story static JSON manifests (checking saved trails first)
+  if (isStoryManifestAsset(url.pathname)) {
+    const manifestCacheKey = `${url.pathname}${url.search}`;
+    event.respondWith(
+      caches.open(SAVED_TRAIL_CACHE).then((savedCache) =>
+        savedCache.match(manifestCacheKey).then((savedHit) => {
+          if (savedHit) return savedHit;
+          return caches.open(APP_CACHE).then((cache) =>
+            cache.match(manifestCacheKey).then((cached) => {
+              if (cached) return cached;
+              return fetch(request)
+                .then((response) => {
+                  if (response?.ok && response.status === 200) {
+                    const copy = response.clone();
+                    const cacheWrite = cache.put(manifestCacheKey, copy).catch(() => {});
+                    if (typeof event.waitUntil === 'function') {
+                      event.waitUntil(cacheWrite);
+                    }
+                  }
+                  return response;
+                })
+                .catch(
+                  () =>
+                    new Response('Offline', {
+                      status: 503,
+                      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+                    })
+                );
+            })
+          );
+        })
+      )
+    );
+    return;
+  }
+
+  // Cache-first with Range slicing and FIFO entry/byte cap for pre-generated audio tour tracks
   if (isAudioTourAsset(url.pathname)) {
     const rangeHeader = request.headers.get('range');
+    const saveDataEnabled = request.headers.get('save-data')?.toLowerCase() === 'on';
     const audioCacheKey = `${url.pathname}${url.search}`;
     event.respondWith(
       caches.open(SAVED_TRAIL_CACHE).then((savedCache) =>
@@ -503,12 +591,16 @@ self.addEventListener('fetch', (event) => {
                       const copy = response.clone();
                       const cacheWrite = cache
                         .put(audioCacheKey, copy)
-                        .then(() => trimCacheEntries(cache, MAX_AUDIO_CACHE_ENTRIES))
+                        .then(() => trimAudioCache(cache))
                         .catch(() => {});
                       if (typeof event.waitUntil === 'function') {
                         event.waitUntil(cacheWrite);
                       }
-                    } else if (rangeHeader) {
+                    } else if (
+                      rangeHeader &&
+                      !saveDataEnabled &&
+                      !isProbeOnlyRangeRequest(rangeHeader)
+                    ) {
                       const backgroundFill = scheduleBackgroundFullAudioCache(audioCacheKey, cache);
                       if (typeof event.waitUntil === 'function') {
                         event.waitUntil(backgroundFill);

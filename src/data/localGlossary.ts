@@ -2,14 +2,14 @@
  * Plain-English notes for authentic North Staffordshire & Potteries terms
  * that appear in verified Bucknall, Leek Road, and Caldon Canal archival stories.
  */
-interface LocalGlossaryTerm {
+export interface LocalGlossaryTerm {
   id: string;
   term: string;
   patterns: readonly RegExp[];
   plainEnglish: string;
 }
 
-const LOCAL_GLOSSARY_TERMS: readonly LocalGlossaryTerm[] = [
+export const LOCAL_GLOSSARY_TERMS: readonly LocalGlossaryTerm[] = [
   {
     id: 'flint-mill',
     term: 'Flint mill',

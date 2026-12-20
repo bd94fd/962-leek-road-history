@@ -8,9 +8,18 @@ import type { VideoLink } from './types';
  */
 export const GALLERY_COUNT = 1748;
 
-export const SOURCES_COUNT = 3031;
+export const SOURCES_COUNT = 3030;
 
 export const VIDEOS_COUNT = 20;
+
+export const STORIES_COUNT = 28;
+
+export const FEATURED_STORY = {
+  id: 'steam-trains-down-the-road',
+  title: 'When Steam Trains Stopped Down the Road',
+  heroImageFile: 'commons_1962_bucknall_northwood_station.jpg',
+  walkShortLabel: '7 min walk',
+} as const;
 
 export const FEATURED_VIDEOS: readonly VideoLink[] = [
   {

@@ -80,7 +80,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
     vi.restoreAllMocks();
   });
 
-  it('#1 StoryReaderModal renders matte metadata strip below matte frame and above caption', () => {
+  it('#1 StoryReaderModal renders matte metadata strip below matte frame and above caption', async () => {
     const matteStory =
       ENRICHED_LOCAL_STORIES.find((s) => {
         const g = GALLERY_BY_FILE.get(s.heroImageFile);
@@ -98,7 +98,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
       />
     );
 
-    const matteMeta = screen.getByTestId('story-hero-matte-meta');
+    const matteMeta = await screen.findByTestId('story-hero-matte-meta');
     expect(matteMeta).toBeTruthy();
     expect(within(matteMeta).getByText(matteStory.era)).toBeTruthy();
     expect(within(matteMeta).getByText(/Tap to zoom/i)).toBeTruthy();

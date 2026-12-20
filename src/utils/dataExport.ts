@@ -7,6 +7,7 @@ import type {
   TerraceEpcOnlyRecord,
   TerraceSale,
 } from '../data/types';
+import { buildHashState } from './hashState';
 import { computePricePerSqm } from './priceParsers';
 
 /**
@@ -40,9 +41,24 @@ function toPrettyJson(data: unknown): string {
   return `${JSON.stringify(data, null, 2)}\n`;
 }
 
+function buildComparisonExportPermalink(pair: ComparisonPair): string {
+  const hash = buildHashState({ tab: 'gallery', cat: 'All', img: null, compare: pair.id });
+  const normalizedHash = hash.startsWith('#') ? hash : `#${hash}`;
+  if (typeof window === 'undefined' || !window.location) {
+    return normalizedHash;
+  }
+  const origin = window.location.origin;
+  const pathname = window.location.pathname || '/';
+  if (!origin || origin === 'null') {
+    return normalizedHash;
+  }
+  return `${origin}${pathname}${normalizedHash}`;
+}
+
 export function buildPricesCsv(
   sales: readonly TerraceSale[],
-  epcOnly: readonly TerraceEpcOnlyRecord[] = []
+  epcOnly: readonly TerraceEpcOnlyRecord[] = [],
+  sales962: readonly SoldPriceRecord[] = []
 ): string {
   const headers = [
     'House No.',
@@ -56,11 +72,29 @@ export function buildPricesCsv(
     'Source IDs',
     'EPC Reference',
     'Wall Construction',
+    'Is Target',
   ];
-  const rows: unknown[][] = sales.map((row) => {
+  const rows: unknown[][] = [];
+  for (const sale of sales962) {
+    rows.push([
+      '962',
+      '',
+      '',
+      '',
+      sale.date,
+      `${sale.date} (${sale.price})`,
+      '',
+      sale.note,
+      (sale.sourceIds ?? []).join('; '),
+      '',
+      '',
+      'Yes',
+    ]);
+  }
+  for (const row of sales) {
     const perSqm = computePricePerSqm(row.latest, row.area);
     const areaAndEpc = row.epc ? `${row.area} · ${row.epc}` : row.area;
-    return [
+    rows.push([
       row.houseNo,
       areaAndEpc,
       row.epcStatus,
@@ -72,8 +106,9 @@ export function buildPricesCsv(
       (row.sourceIds ?? []).join('; '),
       '',
       '',
-    ];
-  });
+      row.isTarget ? 'Yes' : 'No',
+    ]);
+  }
   for (const row of epcOnly) {
     const areaAndEpc = row.epc ? `${row.area} · ${row.epc}` : row.area;
     rows.push([
@@ -88,6 +123,7 @@ export function buildPricesCsv(
       (row.sourceIds ?? []).join('; '),
       row.epcRef ?? '',
       row.wallConstruction ?? '',
+      'No',
     ]);
   }
   return toCsv(headers, rows);
@@ -329,6 +365,7 @@ export function buildGalleryCsv(items: readonly GalleryItem[]): string {
     'Licence',
     'Licence URL',
     'Source URL',
+    'Linkage Scope',
   ];
   const rows = items.map((item) => [
     item.file,
@@ -343,6 +380,7 @@ export function buildGalleryCsv(items: readonly GalleryItem[]): string {
     item.license,
     item.licenseUrl ?? '',
     item.sourceUrl ?? '',
+    item.linkageScope ?? '',
   ]);
   return toCsv(headers, rows);
 }
@@ -364,6 +402,7 @@ export function buildGalleryJson(items: readonly GalleryItem[]): string {
       license: item.license,
       licenseUrl: item.licenseUrl ?? null,
       sourceUrl: item.sourceUrl ?? null,
+      linkageScope: item.linkageScope ?? null,
     })),
   });
 }
@@ -415,6 +454,7 @@ interface CollectionStoryExportItem {
   hook: string;
   landmarkId: string;
   landmarkTitle?: string;
+  sourceIds?: readonly string[];
 }
 
 interface CollectionLandmarkExportItem {
@@ -425,6 +465,7 @@ interface CollectionLandmarkExportItem {
   lat: number;
   lon: number;
   summary: string;
+  sourceIds?: readonly string[];
 }
 
 interface CollectionExportInput {
@@ -700,6 +741,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
           license: item.license,
           licenseUrl: item.licenseUrl ?? null,
           sourceUrl: item.sourceUrl ?? null,
+          linkageScope: item.linkageScope ?? null,
           ...(itemNote ? { note: itemNote } : {}),
           ...(itemTags.length > 0 ? { tags: [...itemTags] } : {}),
         };
@@ -710,7 +752,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         return {
           id: pair.id,
           title: pair.title,
-          shortLabel: pair.shortLabel,
+          shortLabel: pair.shortLabel ?? null,
           location: pair.location,
           beforeLabel: pair.beforeLabel,
           beforeFile: pair.beforeFile,
@@ -751,6 +793,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
                 hook: story.hook,
                 landmarkId: story.landmarkId,
                 ...(story.landmarkTitle ? { landmarkTitle: story.landmarkTitle } : {}),
+                sourceIds: [...(story.sourceIds ?? [])],
                 ...(itemNote ? { note: itemNote } : {}),
                 ...(itemTags.length > 0 ? { tags: [...itemTags] } : {}),
               };
@@ -770,6 +813,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
                 lat: lm.lat,
                 lon: lm.lon,
                 summary: lm.summary,
+                sourceIds: [...(lm.sourceIds ?? [])],
                 ...(itemNote ? { note: itemNote } : {}),
                 ...(itemTags.length > 0 ? { tags: [...itemTags] } : {}),
               };
@@ -802,6 +846,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       'After File',
       'Landmark ID',
       'Alternates',
+      'Linkage Scope',
     ];
     const rows: unknown[][] = [];
     for (const item of plates) {
@@ -827,6 +872,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         '',
         '',
+        item.linkageScope ?? '',
       ]);
     }
     for (const pair of comparisons) {
@@ -855,6 +901,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         pair.afterFile,
         pair.landmarkId ?? '',
         altFiles,
+        '',
       ]);
     }
     for (const src of sources) {
@@ -880,6 +927,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         '',
         '',
+        '',
       ]);
     }
     for (const story of stories) {
@@ -893,7 +941,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         story.hook,
         '',
         '',
-        '',
+        (story.sourceIds ?? []).join('; '),
         '',
         getItemNote('story', story.id),
         getItemTags('story', story.id).join('; '),
@@ -904,6 +952,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         '',
         story.landmarkId,
+        '',
         '',
       ]);
     }
@@ -918,7 +967,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         lm.summary,
         '',
         '',
-        '',
+        (lm.sourceIds ?? []).join('; '),
         '',
         getItemNote('landmark', lm.id),
         getItemTags('landmark', lm.id).join('; '),
@@ -929,6 +978,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         '',
         lm.id,
+        '',
         '',
       ]);
     }
@@ -967,15 +1017,17 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       const year = extractFourDigitYear(pair.beforeLabel) ?? extractFourDigitYear(pair.afterLabel);
       const itemNote = getItemNote('comparison', pair.id);
       const itemTags = getItemTags('comparison', pair.id);
-      const noteParts = [
-        `${pair.location}. ${pair.notes}`,
-        itemNote ? `Research note: ${itemNote}` : null,
-      ].filter(Boolean);
+      const permalink = buildComparisonExportPermalink(pair);
+      const noteParts = [pair.notes, itemNote ? `Research note: ${itemNote}` : null].filter(
+        Boolean
+      );
       blocks.push(
-        formatBibtexEntry('misc', toBibtexKey('compare', pair.id), [
+        formatBibtexEntry('misc', toBibtexKey('cmp', pair.id), [
           ['title', `${pair.title} (${pair.beforeLabel} vs ${pair.afterLabel})`],
-          ['howpublished', '962 Leek Road & Bucknall Local History Archive'],
+          ['author', '962 Leek Road & Bucknall Local History Archive'],
           ['year', year],
+          ['howpublished', pair.location],
+          ['url', permalink],
           ['note', noteParts.join(' ')],
           ['keywords', itemTags.length > 0 ? itemTags.join(', ') : null],
         ])
@@ -1071,12 +1123,14 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
     const year = extractFourDigitYear(pair.beforeLabel) ?? extractFourDigitYear(pair.afterLabel);
     const itemNote = getItemNote('comparison', pair.id);
     const itemTags = getItemTags('comparison', pair.id);
+    const permalink = buildComparisonExportPermalink(pair);
     const fields: [string, string | null | undefined][] = [
       ['ID', pair.id],
       ['TI', `${pair.title} (${pair.beforeLabel} vs ${pair.afterLabel})`],
       ['PB', '962 Leek Road & Bucknall Local History Archive'],
       ['PY', year],
       ['CY', pair.location],
+      ['UR', permalink],
       ['N1', pair.notes],
       ['N1', itemNote || null],
       ['N1', packTitle ? `Research Pack: ${packTitle}` : null],
@@ -1084,7 +1138,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
     for (const tag of itemTags) {
       fields.push(['KW', tag]);
     }
-    blocks.push(formatRisRecord('FIGURE', fields));
+    blocks.push(formatRisRecord('COMP', fields));
   }
   for (const src of sources) {
     const year = extractFourDigitYear(src.archiveRef) ?? extractFourDigitYear(src.label);

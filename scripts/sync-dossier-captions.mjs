@@ -97,22 +97,32 @@ export function syncDossierCaptions({
   const original = fs.readFileSync(dossierPath, 'utf8');
   let totalEmbeds = 0;
   let updatedCount = 0;
+  let italicUpdatedCount = 0;
   const missingFiles = [];
 
   let updated = original.replace(
-    /!\[((?:\\.|[^\]])*)\]\((\.\.\/public\/images\/([^)\s]+))\)/g,
-    (fullMatch, currentAlt, targetPath, filename) => {
+    /!\[((?:\\.|[^\]])*)\]\((\.\.\/public\/images\/([^)\s]+))\)(\n\*(?!\(Note:)[^\n*]+\*)?/g,
+    (fullMatch, currentAlt, targetPath, filename, trailingItalic = '') => {
       totalEmbeds += 1;
       const expectedAlt = captionByFile.get(filename);
+      const entry = entryByFile.get(filename);
       if (expectedAlt === undefined) {
         missingFiles.push(filename);
         return fullMatch;
       }
+      const nextAlt = currentAlt !== expectedAlt ? expectedAlt : currentAlt;
       if (currentAlt !== expectedAlt) {
         updatedCount += 1;
-        return `![${expectedAlt}](${targetPath})`;
       }
-      return fullMatch;
+      let nextItalic = trailingItalic;
+      if (trailingItalic && entry?.caption) {
+        const expectedItalic = `\n*${entry.caption.trim()}*`;
+        if (trailingItalic !== expectedItalic) {
+          italicUpdatedCount += 1;
+          nextItalic = expectedItalic;
+        }
+      }
+      return `![${nextAlt}](${targetPath})${nextItalic}`;
     }
   );
 
@@ -168,13 +178,26 @@ export function syncDossierCaptions({
     fs.writeFileSync(dossierPath, updated, 'utf8');
   }
 
-  return { totalEmbeds, updatedCount, countSynced, creditsSynced, summarySynced };
+  return {
+    totalEmbeds,
+    updatedCount,
+    italicUpdatedCount,
+    countSynced,
+    creditsSynced,
+    summarySynced,
+  };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  const { totalEmbeds, updatedCount, countSynced, creditsSynced, summarySynced } =
-    syncDossierCaptions();
+  const {
+    totalEmbeds,
+    updatedCount,
+    italicUpdatedCount,
+    countSynced,
+    creditsSynced,
+    summarySynced,
+  } = syncDossierCaptions();
   console.log(
-    `Dossier caption sync complete: ${updatedCount} caption(s) updated across ${totalEmbeds} local image embed(s), image-count ${countSynced ? 'updated' : 'unchanged'}, Section 4D summary ${summarySynced ? 'updated' : 'unchanged'}, Section 4D credits ${creditsSynced ? `regenerated (${creditsSynced})` : 'unchanged'} in docs/962_leek_road_dossier.md.`
+    `Dossier caption sync complete: ${updatedCount} alt caption(s) and ${italicUpdatedCount} italic caption(s) updated across ${totalEmbeds} local image embed(s), image-count ${countSynced ? 'updated' : 'unchanged'}, Section 4D summary ${summarySynced ? 'updated' : 'unchanged'}, Section 4D credits ${creditsSynced ? `regenerated (${creditsSynced})` : 'unchanged'} in docs/962_leek_road_dossier.md.`
   );
 }

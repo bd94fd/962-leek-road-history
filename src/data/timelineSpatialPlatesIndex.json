@@ -6264,11 +6264,11 @@
   },
   {
     "file": "commons_2024_aerial_view_of_hanley_bus_station.jpg",
-    "caption": "Aerial view of Hanley bust station Stoke-on-Trent (12 September 2024, Hanley) — modern aerial photograph",
-    "alt": "Modern aerial photograph taken on 12 September 2024 by Gkbediako showing Aerial view of Hanley bust station Stoke-on-Trent across Hanley, Stoke-on-Trent",
+    "caption": "Aerial view of Hanley bus station Stoke-on-Trent (12 September 2024, Hanley) — modern aerial photograph",
+    "alt": "Modern aerial photograph taken on 12 September 2024 by Gkbediako showing Aerial view of Hanley bus station Stoke-on-Trent across Hanley, Stoke-on-Trent",
     "category": "Maps & Aerials",
     "source": "Wikimedia Commons",
-    "archiveRef": "Commons Aerial view of Hanley bust station Stoke-on-Trent.jpg",
+    "archiveRef": "Commons Aerial view of Hanley bus station Stoke-on-Trent.jpg",
     "sourceId": "commons_2024_aerial_view_of_hanley_bus_station",
     "date": "12 September 2024",
     "creator": "Gkbediako",
@@ -6511,6 +6511,31 @@
     }
   },
   {
+    "file": "commons_pet_tramway_route_diagram.jpg",
+    "caption": "Potteries Electric Traction Company (PET) tramway network route diagram showing Hanley, Bucknall, and Leek Road links",
+    "alt": "12 February 2012 documentary photograph: Potteries Electric Traction Company (PET) tramway network route diagram showing Hanley, Bucknall, and Leek Road links",
+    "category": "Maps & Aerials",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Wikimedia Commons: Potteries Electric Traction Company.jpg",
+    "sourceId": "commons_w86_pet_tramway_route_diagram",
+    "date": "12 February 2012",
+    "creator": "Andrewrabbott",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Potteries_Electric_Traction_Company.jpg",
+    "v": {
+      "480": "9b66db7d",
+      "w": 600,
+      "h": 600,
+      "p": "p",
+      "f": "fca69429",
+      "a": {
+        "480": "d61e41cd",
+        "f": "f04ffc8e"
+      }
+    }
+  },
+  {
     "file": "crt_1890_1947_bw109_1_2_6_caldon_sheet1_shelton_hanley.png",
     "caption": "North Staffordshire Railway Trent & Mersey Canal Caldon Branch Plan Sheet No. 1 (1890–1947), mapping the canal from Etruria through Shelton and Hanley with later property annotations (BW109/1/2/6)",
     "alt": "Hand-coloured North Staffordshire Railway engineering survey plan Sheet No. 1 of the Caldon Branch mapping canal wharves, bridges, and plot references from Etruria through Shelton and Hanley",
@@ -6678,6 +6703,30 @@
       "a": {
         "480": "53aad054",
         "f": "823fa137"
+      }
+    }
+  },
+  {
+    "file": "crt_1941_d0901_18_caldon_canal_subsidence_plan.jpg",
+    "caption": "1941 wartime coal-mining subsidence survey plan for the Caldon Canal corridor (CRT D0901.18 / MAPSPLANSONE981)",
+    "alt": "1941 archival engineering survey plan illustrating colliery subsidence contours and embankment profiles along the Caldon Canal in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.18",
+    "sourceId": "crt_d0901_18",
+    "date": "1941",
+    "creator": "LMS Railway / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE981",
+    "v": {
+      "480": "c8027cfa",
+      "w": 600,
+      "h": 253,
+      "p": "p",
+      "f": "9ca6920a",
+      "a": {
+        "480": "0b76f5dc",
+        "f": "c354dd96"
       }
     }
   },
@@ -7038,6 +7087,30 @@
       "a": {
         "480": "e0454df5",
         "f": "c4ca23b3"
+      }
+    }
+  },
+  {
+    "file": "crt_1949_d0901_02_caldon_canal_subsidence_plan.jpg",
+    "caption": "1949 mining subsidence engineering plan along the Caldon Canal corridor in Stoke-on-Trent (CRT D0901.02 / MAPSPLANSONE965)",
+    "alt": "1949 archival canal engineering plan plotting coal-mining subsidence levels and protective works along the Caldon Canal through Hanley and Bucknall",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.02",
+    "sourceId": "crt_d0901_02",
+    "date": "1949",
+    "creator": "British Transport Commission / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE965",
+    "v": {
+      "480": "701a886a",
+      "w": 600,
+      "h": 255,
+      "p": "p",
+      "f": "4628fa65",
+      "a": {
+        "480": "8ceaef0e",
+        "f": "ffc6ab52"
       }
     }
   },
@@ -8251,7 +8324,7 @@
     "archiveRef": "ThePotteries.org maps/yates/abbey.jpg",
     "sourceId": "potteries_maps_yates_abbey",
     "creator": "ThePotteries.org / Steven Birks",
-    "date": "Undated",
+    "date": "1775",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/maps/index.htm",
     "v": {
@@ -8277,7 +8350,7 @@
     "archiveRef": "ThePotteries.org maps/yates/werrington.jpg",
     "sourceId": "potteries_maps_yates_abbey",
     "creator": "ThePotteries.org / Steven Birks",
-    "date": "Undated",
+    "date": "1775",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/maps/index.htm",
     "v": {
