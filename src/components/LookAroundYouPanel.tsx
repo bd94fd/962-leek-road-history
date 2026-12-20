@@ -97,6 +97,7 @@ export interface LookAroundYouPanelProps {
   onShowOnMap?: (landmarkId: string) => void;
   onClose?: () => void;
   compact?: boolean;
+  externalUserLocation?: { lat: number; lon: number } | null;
 }
 
 export default function LookAroundYouPanel({
@@ -104,11 +105,17 @@ export default function LookAroundYouPanel({
   onShowOnMap,
   onClose,
   compact = false,
+  externalUserLocation = null,
 }: LookAroundYouPanelProps) {
   const [selectedAnchorId, setSelectedAnchorId] = useState<string>(LOCAL_ANCHORS[0].id);
-  const [gpsCoords, setGpsCoords] = useState<{ lat: number; lon: number } | null>(null);
+  const [manualAnchorOverride, setManualAnchorOverride] = useState(false);
+  const [gpsCoords, setGpsCoords] = useState<{ lat: number; lon: number } | null>(() =>
+    externalUserLocation ? { lat: externalUserLocation.lat, lon: externalUserLocation.lon } : null
+  );
   const [gpsLoading, setGpsLoading] = useState(false);
-  const [gpsMessage, setGpsMessage] = useState<string | null>(null);
+  const [gpsMessage, setGpsMessage] = useState<string | null>(() =>
+    externalUserLocation ? 'Showing the 3 closest verified stories to your current spot.' : null
+  );
   const audioPlayback = useAudioTourPlaybackOptional();
   const audioActions = useAudioTourActionsOptional();
 
@@ -117,12 +124,17 @@ export default function LookAroundYouPanel({
     [selectedAnchorId]
   );
 
+  const effectiveGpsCoords =
+    !manualAnchorOverride && externalUserLocation
+      ? { lat: externalUserLocation.lat, lon: externalUserLocation.lon }
+      : gpsCoords;
+
   const origin = useMemo(
     () =>
-      gpsCoords
-        ? { lat: gpsCoords.lat, lon: gpsCoords.lon, label: 'your current spot' }
+      effectiveGpsCoords
+        ? { lat: effectiveGpsCoords.lat, lon: effectiveGpsCoords.lon, label: 'your current spot' }
         : { lat: activeAnchor.lat, lon: activeAnchor.lon, label: activeAnchor.label },
-    [gpsCoords, activeAnchor]
+    [effectiveGpsCoords, activeAnchor]
   );
 
   const sortedByProximity = useMemo(() => {
@@ -147,6 +159,12 @@ export default function LookAroundYouPanel({
   const closestStories = useMemo(() => sortedByProximity.slice(0, 3), [sortedByProximity]);
 
   const handleUseMyLocation = useCallback(() => {
+    setManualAnchorOverride(false);
+    if (externalUserLocation) {
+      setGpsCoords({ lat: externalUserLocation.lat, lon: externalUserLocation.lon });
+      setGpsMessage('Showing the 3 closest verified stories to your current spot.');
+      return;
+    }
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
       setGpsMessage(
         'Location isn’t available on this device — tap any local landmark above instead.'
@@ -172,7 +190,7 @@ export default function LookAroundYouPanel({
       },
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 60_000 }
     );
-  }, []);
+  }, [externalUserLocation]);
 
   return (
     <section
@@ -239,13 +257,14 @@ export default function LookAroundYouPanel({
           className="flex flex-wrap gap-1.5"
         >
           {LOCAL_ANCHORS.map((anchor) => {
-            const active = !gpsCoords && anchor.id === activeAnchor.id;
+            const active = !effectiveGpsCoords && anchor.id === activeAnchor.id;
             return (
               <button
                 key={anchor.id}
                 type="button"
                 aria-pressed={active}
                 onClick={() => {
+                  setManualAnchorOverride(true);
                   setGpsCoords(null);
                   setGpsMessage(null);
                   setSelectedAnchorId(anchor.id);

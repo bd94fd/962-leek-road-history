@@ -14167,6 +14167,13 @@
       "storyId": "potteries-unrest-1842-and-clean-air"
     },
     {
+      "id": "map-hanley-bucknall-colliery",
+      "label": "Hanley & Bucknall Colliery",
+      "section": "Map",
+      "tab": "map",
+      "item": "hanley-bucknall-colliery"
+    },
+    {
       "id": "archive-slot-w69_track_a_gazette_hansard_1842_1843",
       "label": "HANSARD · London Gazette Issue 20129 p. 2211 (13 Aug 1842); HC Deb Vols. 64–68 (Jul 1842–May 1843)",
       "section": "Archive",
@@ -17345,6 +17352,20 @@
       "section": "Story",
       "tab": "explore",
       "storyId": "medieval-buckenhale-manor-and-subsidies"
+    },
+    {
+      "id": "map-st-mary-the-virgin-church-bucknall",
+      "label": "St Mary the Virgin Church",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-mary-the-virgin-church-bucknall"
+    },
+    {
+      "id": "map-eaves-farmhouse-bucknall",
+      "label": "Eaves Farmhouse (Grade II, NHLE 1281183)",
+      "section": "Map",
+      "tab": "map",
+      "item": "eaves-farmhouse-bucknall"
     },
     {
       "id": "archive-slot-w69_track_d_ia_periodicals_wsas_1355_1918",
@@ -37235,6 +37256,13 @@
       "section": "Story",
       "tab": "explore",
       "storyId": "medieval-buckenhale-manor-and-subsidies"
+    },
+    {
+      "id": "map-st-mary-the-virgin-church-bucknall",
+      "label": "St Mary the Virgin Church",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-mary-the-virgin-church-bucknall"
     }
   ],
   "tna_c16_1018_ivy_house_v_cox_1875": [
@@ -47450,6 +47478,20 @@
       "storyId": "medieval-buckenhale-manor-and-subsidies"
     },
     {
+      "id": "map-st-mary-the-virgin-church-bucknall",
+      "label": "St Mary the Virgin Church",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-mary-the-virgin-church-bucknall"
+    },
+    {
+      "id": "map-eaves-farmhouse-bucknall",
+      "label": "Eaves Farmhouse (Grade II, NHLE 1281183)",
+      "section": "Map",
+      "tab": "map",
+      "item": "eaves-farmhouse-bucknall"
+    },
+    {
       "id": "archive-slot-rec-wave50-b3-medieval-rolls-canal-municipal",
       "label": "TNA · TNA E 179/177/2; WSAS Vols. 4, 7, 10, 11, 1911 (Ser. 3) pp. 48–49 & 1921 (1216–1666); RAIL 1019/15/36 & 41; Priestley 1831; Bradshaw 1833; 1832–1918 Boundary Schedules; UK Local/Public Acts (1825, 1885, 1923, 1951); TNA HO 45/6463, 6577, 9899, 10625, HO 128/14, MH 13/84, MH 113/10, HLG 50/2697; London Gazette 26624, 33063, 34315, 40919",
       "section": "Archive",
@@ -47557,6 +47599,13 @@
       "storyId": "medieval-buckenhale-manor-and-subsidies"
     },
     {
+      "id": "map-st-mary-the-virgin-church-bucknall",
+      "label": "St Mary the Virgin Church",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-mary-the-virgin-church-bucknall"
+    },
+    {
       "id": "archive-slot-rec-wave50-b3-medieval-rolls-canal-municipal",
       "label": "TNA · TNA E 179/177/2; WSAS Vols. 4, 7, 10, 11, 1911 (Ser. 3) pp. 48–49 & 1921 (1216–1666); RAIL 1019/15/36 & 41; Priestley 1831; Bradshaw 1833; 1832–1918 Boundary Schedules; UK Local/Public Acts (1825, 1885, 1923, 1951); TNA HO 45/6463, 6577, 9899, 10625, HO 128/14, MH 13/84, MH 113/10, HLG 50/2697; London Gazette 26624, 33063, 34315, 40919",
       "section": "Archive",
@@ -47627,6 +47676,13 @@
       "section": "Story",
       "tab": "explore",
       "storyId": "medieval-buckenhale-manor-and-subsidies"
+    },
+    {
+      "id": "map-st-mary-the-virgin-church-bucknall",
+      "label": "St Mary the Virgin Church",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-mary-the-virgin-church-bucknall"
     },
     {
       "id": "archive-slot-rec-wave50-b3-medieval-rolls-canal-municipal",

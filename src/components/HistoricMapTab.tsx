@@ -486,6 +486,7 @@ function HistoricMapTab({
     mapInstanceRef,
     tourToggleBtnRef,
     audioTour,
+    audioPlaybackRef,
   });
 
   useEffect(() => {
@@ -1009,6 +1010,7 @@ function HistoricMapTab({
   );
 
   useSideBySideRightMap({
+    isActive,
     isSideBySide,
     isPrinting,
     rightMapReady,
@@ -1026,6 +1028,7 @@ function HistoricMapTab({
     baseAvifGate: layers.baseAvifGate,
     activePlateSheetIndex: layers.activePlateSheetIndex,
     mountComparisonLayer: layers.mountComparisonLayer,
+    unmountComparisonLayer: layers.unmountComparisonLayer,
     filteredLandmarks: filters.filteredLandmarks,
     selectedLandmarkId: filters.selectedLandmark.id,
     onSelectLandmark: handleSelectLandmark,
@@ -1047,6 +1050,10 @@ function HistoricMapTab({
     activeTour,
     activeTourStops,
     selectedTrailId,
+    activeAdventure: filters.activeAdventure,
+    trailStoryByLandmarkId: filters.trailStoryByLandmarkId,
+    spottedIds,
+    userLocation: gps.userLocation,
     isOnline,
     tileMode,
     activeWmsIds,
@@ -1174,6 +1181,8 @@ function HistoricMapTab({
     pinFilter,
     keyword,
     visibleLandmarks: filters.filteredLandmarks,
+    visibleBoreholes: filters.filteredBoreholes,
+    visibleStatutoryHeritage: filters.filteredStatutoryHeritage,
     activePlateSheetIndex: layers.activePlateSheetIndex,
     measureMode,
     measurePoints,
@@ -1330,6 +1339,7 @@ function HistoricMapTab({
                     setLookAroundOpen(false);
                   }}
                   onClose={() => setLookAroundOpen(false)}
+                  externalUserLocation={gps.userLocation}
                 />
               </Suspense>
             </TabErrorBoundary>

@@ -199,6 +199,7 @@ interface GalleryViewProps {
     mapOverrides?: Partial<import('../utils/hashState').MapUrlParams>
   ) => void;
   onJumpToTimelineEvent?: (eventId: string) => void;
+  onOpenStory?: (storyId: string, storyIds: readonly string[]) => void;
   initialQuery?: string | null;
   onQueryChange?: (query: string) => void;
   focusRequestNonce?: number;
@@ -279,6 +280,7 @@ const GalleryView = memo(function GalleryView({
   onSelectImage,
   onJumpToMap,
   onJumpToTimelineEvent,
+  onOpenStory,
   initialQuery,
   onQueryChange,
   focusRequestNonce = 0,
@@ -1195,6 +1197,7 @@ const GalleryView = memo(function GalleryView({
             onSelectImage={onSelectImage}
             onJumpToMap={onJumpToMap}
             onJumpToTimelineEvent={onJumpToTimelineEvent}
+            onOpenStory={onOpenStory}
             compareMode={compareMode}
             onCompareModeChange={onCompareModeChange}
             beforeIndex={compareBeforeIndex ?? internalCompareBeforeIndex}

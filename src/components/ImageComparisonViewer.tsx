@@ -2,6 +2,7 @@ import {
   ArrowLeftRight,
   Blend,
   Bookmark,
+  BookOpen,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -34,8 +35,9 @@ import {
 } from 'react';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
+import { STORY_SUMMARY_BASES } from '../data/localStoriesIndex';
 import { TIMELINE } from '../data/timelineData';
-import type { ComparisonPair, GalleryItem } from '../data/types';
+import type { ComparisonPair, GalleryCategory, GalleryItem, TimelineEvent } from '../data/types';
 import { copyTextToClipboard } from '../utils/citationFormat';
 import { computeComparisonStageAspect, getDefaultPlateFit } from '../utils/comparisonFraming';
 import { buildHashState, type HashImageCompareMode, type MapUrlParams } from '../utils/hashState';
@@ -64,6 +66,7 @@ interface ImageComparisonViewerProps {
   onSelectImage?: (item: GalleryItem, contextItems: GalleryItem[]) => void;
   onJumpToMap?: (landmarkId: string, mapOverrides?: Partial<MapUrlParams>) => void;
   onJumpToTimelineEvent?: (eventId: string) => void;
+  onOpenStory?: (storyId: string, storyIds: readonly string[]) => void;
   compareMode?: CompareMode;
   onCompareModeChange?: (mode: CompareMode) => void;
   beforeIndex?: number;
@@ -86,15 +89,66 @@ const COMPARISON_PAIR_INDEX_BY_ID = new Map<string, number>(
   COMPARISON_PAIRS.map((pair, idx) => [pair.id, idx])
 );
 
-const TIMELINE_EVENT_BY_LANDMARK_ID = (() => {
-  const map = new Map<string, string>();
+const TIMELINE_EVENTS_BY_LANDMARK_ID = (() => {
+  const map = new Map<string, TimelineEvent[]>();
   for (const ev of TIMELINE) {
-    if (ev.landmarkId && !map.has(ev.landmarkId)) {
-      map.set(ev.landmarkId, ev.id);
+    if (!ev.landmarkId) continue;
+    const existing = map.get(ev.landmarkId);
+    if (existing) {
+      existing.push(ev);
+    } else {
+      map.set(ev.landmarkId, [ev]);
     }
   }
   return map;
 })();
+
+const STORY_ID_BY_LANDMARK_ID = new Map<string, string>(
+  STORY_SUMMARY_BASES.map((story) => [story.landmarkId, story.id])
+);
+const ALL_LOCAL_STORY_IDS: readonly string[] = STORY_SUMMARY_BASES.map((story) => story.id);
+
+const PICKER_CATEGORIES: readonly ('All' | GalleryCategory)[] = [
+  'All',
+  'Architecture & 962',
+  'Historic Photographs',
+  'Maps & Aerials',
+  'Archive Records',
+  'Geology & Mining',
+];
+
+const PICKER_PAGE_SIZE = 120;
+
+function extractCalendarYear(text?: string): number | null {
+  if (!text) return null;
+  const match = text.match(/\b(1[0-9]{3}|20[0-9]{2})\b/);
+  return match ? Number.parseInt(match[1], 10) : null;
+}
+
+function resolveLinkedTimelineEventId(
+  pair: ComparisonPair,
+  beforeDate?: string
+): string | undefined {
+  if (pair.timelineEventId) return pair.timelineEventId;
+  if (!pair.landmarkId) return undefined;
+  const events = TIMELINE_EVENTS_BY_LANDMARK_ID.get(pair.landmarkId);
+  if (!events || events.length === 0) return undefined;
+  if (events.length === 1) return events[0].id;
+  const targetYear = extractCalendarYear(beforeDate) ?? extractCalendarYear(pair.beforeLabel);
+  if (targetYear === null) return events[0].id;
+  let best = events[0];
+  let bestDelta = Number.POSITIVE_INFINITY;
+  for (const ev of events) {
+    const evYear = extractCalendarYear(ev.year);
+    if (evYear === null) continue;
+    const delta = Math.abs(evYear - targetYear);
+    if (delta < bestDelta) {
+      bestDelta = delta;
+      best = ev;
+    }
+  }
+  return best.id;
+}
 
 function inferHistoricOverlayForDate(dateStr?: string): MapUrlParams['historic'] {
   const yearMatch = dateStr?.match(/\b(1[789]\d{2}|20\d{2})\b/);
@@ -302,18 +356,24 @@ function SearchablePlatePicker({
   onChange: (nextFile: string) => void;
 }) {
   const [query, setQuery] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState<'All' | GalleryCategory>('All');
+  const [visibleLimit, setVisibleLimit] = useState(PICKER_PAGE_SIZE);
   const curatedSet = useMemo(() => new Set(curatedAlternates), [curatedAlternates]);
 
   const { visibleItems, totalMatches } = useMemo(() => {
     const q = normalizeQuery(query);
+    const byCategory =
+      categoryFilter === 'All'
+        ? GALLERY_ITEMS
+        : GALLERY_ITEMS.filter((item) => item.category === categoryFilter);
     const matches = q
-      ? GALLERY_ITEMS.filter((item) =>
+      ? byCategory.filter((item) =>
           matchesQueryText(
             `${item.date} ${item.caption} ${item.category} ${item.source} ${item.file}`,
             q
           )
         )
-      : GALLERY_ITEMS;
+      : byCategory;
     // Highlight curated alternates first, then keep archive order
     const curatedFirst: GalleryItem[] = [];
     const rest: GalleryItem[] = [];
@@ -331,22 +391,50 @@ function SearchablePlatePicker({
       if (current) combined.unshift(current);
     }
     return {
-      visibleItems: combined.slice(0, 120),
+      visibleItems: combined.slice(0, visibleLimit),
       totalMatches: combined.length,
     };
-  }, [query, curatedSet, value]);
+  }, [query, categoryFilter, visibleLimit, curatedSet, value]);
 
-  const isTruncated = totalMatches > visibleItems.length;
+  const hasMore = totalMatches > visibleItems.length;
+  const remainingCount = totalMatches - visibleItems.length;
 
   return (
     <div className="space-y-1.5" data-testid={`${id}-picker`}>
       <label htmlFor={id} className="block text-xs font-mono-ref text-ink-secondary">
         {label}
       </label>
+      {/* biome-ignore lint/a11y/useSemanticElements: compact category filter chip group uses ARIA group instead of fieldset */}
+      <div className="flex flex-wrap gap-1" role="group" aria-label={`Filter ${label} by category`}>
+        {PICKER_CATEGORIES.map((cat) => {
+          const active = categoryFilter === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              aria-pressed={active}
+              onClick={() => {
+                setCategoryFilter(cat);
+                setVisibleLimit(PICKER_PAGE_SIZE);
+              }}
+              className={`px-2 py-1 min-h-[28px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                active
+                  ? 'bg-ink-primary text-white border-ink-primary'
+                  : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted hover:text-ink-primary'
+              }`}
+            >
+              {cat}
+            </button>
+          );
+        })}
+      </div>
       <input
         type="search"
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
+        onChange={(e) => {
+          setQuery(e.target.value);
+          setVisibleLimit(PICKER_PAGE_SIZE);
+        }}
         placeholder={`Filter all ${GALLERY_ITEMS.length} plates by date, place, or caption…`}
         aria-label={`Search ${label}`}
         className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-white border border-control-border text-xs text-ink-primary placeholder:text-ink-secondary/70 focus:outline-hidden focus:border-blue-brick"
@@ -364,14 +452,23 @@ function SearchablePlatePicker({
           </option>
         ))}
       </select>
-      {isTruncated && (
-        <p
+      {hasMore && (
+        <div
           data-testid={`${id}-truncation-notice`}
-          className="text-xs text-ink-secondary leading-snug"
+          className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-secondary leading-snug"
         >
-          Showing first {visibleItems.length} of {totalMatches.toLocaleString()} matching plates —
-          type to narrow results.
-        </p>
+          <span>
+            Showing {visibleItems.length.toLocaleString()} of {totalMatches.toLocaleString()} plates
+          </span>
+          <button
+            type="button"
+            data-testid={`${id}-load-more`}
+            onClick={() => setVisibleLimit((prev) => prev + PICKER_PAGE_SIZE)}
+            className="inline-flex items-center px-2.5 py-1 min-h-[32px] rounded-lg bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted font-semibold cursor-pointer"
+          >
+            Load {Math.min(PICKER_PAGE_SIZE, remainingCount)} more
+          </button>
+        </div>
       )}
     </div>
   );
@@ -403,6 +500,7 @@ export default function ImageComparisonViewer({
   onSelectImage,
   onJumpToMap,
   onJumpToTimelineEvent,
+  onOpenStory,
   compareMode: controlledMode,
   onCompareModeChange,
   beforeIndex: controlledBeforeIndex,
@@ -443,10 +541,15 @@ export default function ImageComparisonViewer({
     controlledCustomBeforeFile && GALLERY_BY_FILE.has(controlledCustomBeforeFile)
       ? controlledCustomBeforeFile
       : internalCustomBefore;
+  const fallbackDistinctAfter =
+    internalCustomAfter !== resolvedCustomBefore
+      ? internalCustomAfter
+      : (GALLERY_ITEMS.find((item) => item.file !== resolvedCustomBefore)?.file ??
+        COMPARISON_PAIRS[0].afterFile);
   const resolvedCustomAfter =
     controlledCustomAfterFile && GALLERY_BY_FILE.has(controlledCustomAfterFile)
       ? controlledCustomAfterFile
-      : internalCustomAfter;
+      : fallbackDistinctAfter;
 
   const activePair: ComparisonPair = useMemo(() => {
     if (!isCustomMode) {
@@ -505,6 +608,7 @@ export default function ImageComparisonViewer({
   const [showAfterInToggle, setShowAfterInToggle] = useState(false);
   const [customPickerOpen, setCustomPickerOpen] = useState(false);
 
+  const prevControlledComparePositionRef = useRef<number | undefined>(controlledComparePosition);
   useEffect(() => {
     if (
       typeof controlledComparePosition === 'number' &&
@@ -513,7 +617,11 @@ export default function ImageComparisonViewer({
       const clamped = clampPercent(controlledComparePosition);
       setSliderPos(clamped);
       setFadeOpacity(clamped);
+    } else if (prevControlledComparePositionRef.current !== undefined) {
+      setSliderPos(50);
+      setFadeOpacity(50);
     }
+    prevControlledComparePositionRef.current = controlledComparePosition;
   }, [controlledComparePosition]);
 
   const [internalBeforeFile, setInternalBeforeFile] = useState(() =>
@@ -829,19 +937,24 @@ export default function ImageComparisonViewer({
     cancelWipeRaf();
     cancelFadeRaf();
     cancelPanRaf();
-    setSliderPos(50);
-    setFadeOpacity(50);
-    pendingPercentRef.current = 50;
-    pendingFadeOpacityRef.current = 50;
+    const nextPos =
+      typeof controlledComparePosition === 'number' && Number.isFinite(controlledComparePosition)
+        ? clampPercent(controlledComparePosition)
+        : 50;
+    setSliderPos(nextPos);
+    setFadeOpacity(nextPos);
+    pendingPercentRef.current = nextPos;
+    pendingFadeOpacityRef.current = nextPos;
     pendingPanRef.current = { x: 0, y: 0 };
-    applyWipeDomPercent(50);
-    applyFadeDomPercent(50);
+    applyWipeDomPercent(nextPos);
+    applyFadeDomPercent(nextPos);
     setShowAfterInToggle(false);
     setScale(LIGHTBOX_MIN_SCALE);
     setPan({ x: 0, y: 0 });
     setCopiedLink(false);
   }, [
     activePair.id,
+    controlledComparePosition,
     applyFadeDomPercent,
     applyWipeDomPercent,
     cancelFadeRaf,
@@ -1047,8 +1160,9 @@ export default function ImageComparisonViewer({
     ? buildCustomComparisonId(beforeFile, afterFile)
     : activePair.id;
   const isSaved = isComparisonSaved(savedComparisonId);
-  const linkedTimelineEventId = activePair.landmarkId
-    ? TIMELINE_EVENT_BY_LANDMARK_ID.get(activePair.landmarkId)
+  const linkedTimelineEventId = resolveLinkedTimelineEventId(activePair, beforeItem?.date);
+  const linkedStoryId = activePair.landmarkId
+    ? STORY_ID_BY_LANDMARK_ID.get(activePair.landmarkId)
     : undefined;
 
   const getStageDimensions = useCallback(() => {
@@ -1454,16 +1568,14 @@ export default function ImageComparisonViewer({
   };
 
   const handlePrevPair = useCallback(() => {
-    if (activeIndex > 0) {
-      onSelectPair(COMPARISON_PAIRS[activeIndex - 1].id);
-    }
-  }, [activeIndex, onSelectPair]);
+    if (isCustomMode || activeIndex <= 0) return;
+    onSelectPair(COMPARISON_PAIRS[activeIndex - 1].id);
+  }, [isCustomMode, activeIndex, onSelectPair]);
 
   const handleNextPair = useCallback(() => {
-    if (activeIndex < COMPARISON_PAIRS.length - 1) {
-      onSelectPair(COMPARISON_PAIRS[activeIndex + 1].id);
-    }
-  }, [activeIndex, onSelectPair]);
+    if (isCustomMode || activeIndex < 0 || activeIndex >= COMPARISON_PAIRS.length - 1) return;
+    onSelectPair(COMPARISON_PAIRS[activeIndex + 1].id);
+  }, [isCustomMode, activeIndex, onSelectPair]);
 
   const handleSelectorBarKeyDown = useCallback(
     (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -1892,7 +2004,9 @@ export default function ImageComparisonViewer({
             </h4>
           </div>
           {activePair.landmarkId &&
-            (onJumpToMap || (linkedTimelineEventId && onJumpToTimelineEvent)) && (
+            (onJumpToMap ||
+              (linkedTimelineEventId && onJumpToTimelineEvent) ||
+              (linkedStoryId && onOpenStory)) && (
               <div className="print-hidden flex flex-wrap items-center gap-1.5 shrink-0">
                 {onJumpToMap && (
                   <button
@@ -1917,6 +2031,16 @@ export default function ImageComparisonViewer({
                   >
                     <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>View in timeline</span>
+                  </button>
+                )}
+                {linkedStoryId && onOpenStory && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenStory(linkedStoryId, ALL_LOCAL_STORY_IDS)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold cursor-pointer shrink-0"
+                  >
+                    <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Read local story</span>
                   </button>
                 )}
               </div>

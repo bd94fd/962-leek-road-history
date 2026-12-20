@@ -7,6 +7,7 @@ import {
 import {
   ALL_MAP_LAYERS,
   BGS_BOREHOLES,
+  type BgsBoreholeRecord,
   CORRIDOR_CENTER,
   GEOLOGY_WMS_OVERLAYS,
   GUIDED_TOURS,
@@ -16,6 +17,7 @@ import {
   MAP_LANDMARKS,
   type MapLandmark,
   STATUTORY_HERITAGE_RECORDS,
+  type StatutoryHeritageRecord,
 } from '../data/mapData';
 import {
   computePolygonAreaSqMeters,
@@ -42,6 +44,8 @@ export interface HistoricMapPrintSummaryProps {
   pinFilter?: string;
   keyword?: string;
   visibleLandmarks?: readonly MapLandmark[];
+  visibleBoreholes?: readonly BgsBoreholeRecord[];
+  visibleStatutoryHeritage?: readonly StatutoryHeritageRecord[];
   activePlateSheetIndex?: number;
   measureMode?: MeasureMode;
   measurePoints?: readonly ([number, number] | PrintableMapCoord)[];
@@ -91,6 +95,8 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
     pinFilter,
     keyword,
     visibleLandmarks,
+    visibleBoreholes = BGS_BOREHOLES,
+    visibleStatutoryHeritage = STATUTORY_HERITAGE_RECORDS,
     activePlateSheetIndex = 0,
     measureMode = 'off',
     measurePoints = [],
@@ -126,7 +132,7 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
 
   const extraPins: PrintableMapPin[] = [
     ...(showBoreholes
-      ? BGS_BOREHOLES.map((bh) => ({
+      ? visibleBoreholes.map((bh) => ({
           id: `bh-${bh.id}`,
           label: `BGS Borehole: ${bh.location}`,
           badge: 'B',
@@ -136,7 +142,7 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
         }))
       : []),
     ...(showStatutoryHeritage
-      ? STATUTORY_HERITAGE_RECORDS.map((sh) => ({
+      ? visibleStatutoryHeritage.map((sh) => ({
           id: `sh-${sh.id}`,
           label: `Statutory Heritage: ${sh.name}`,
           badge: 'H',
@@ -173,8 +179,8 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
   })();
 
   const activeLayerToggleLabels = [
-    showBoreholes ? `BGS Boreholes (${BGS_BOREHOLES.length})` : null,
-    showStatutoryHeritage ? `Statutory Heritage (${STATUTORY_HERITAGE_RECORDS.length})` : null,
+    showBoreholes ? `BGS Boreholes (${visibleBoreholes.length})` : null,
+    showStatutoryHeritage ? `Statutory Heritage (${visibleStatutoryHeritage.length})` : null,
     showAerialViews ? `Historic Aerials (${HISTORIC_AERIAL_VIEWS.length})` : null,
     showTerraceOutline ? 'Trent Terrace Footprint' : null,
   ].filter((x): x is string => Boolean(x));
@@ -193,7 +199,7 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
   if (activeTour) {
     showRoute = true;
     routeColor = activeTour.routeColor;
-    routeDashed = true;
+    routeDashed = Boolean(activeTour.routeDashed);
     plottedPins = activeTour.stops
       .map((stop, idx): PrintableMapPin | null => {
         const lm = landmarkById.get(stop.landmarkId);
@@ -228,14 +234,7 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
       })
       .filter((pin): pin is PrintableMapPin => pin !== null);
   } else if (visibleLandmarks !== undefined) {
-    const coreVisible = visibleLandmarks.filter((lm) => lm.isCoreLandmark || lm.isTarget);
-    const chosen =
-      visibleLandmarks.length <= 16
-        ? visibleLandmarks
-        : coreVisible.length > 0
-          ? coreVisible
-          : visibleLandmarks.slice(0, 12);
-    plottedPins = chosen.map((lm, index) => ({
+    plottedPins = visibleLandmarks.map((lm, index) => ({
       id: lm.id,
       label: lm.title,
       badge: lm.isTarget ? '★' : String(index + 1),
@@ -258,7 +257,10 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
 
   const resolvedBasePlate = resolvePlateKey(baseLayerId);
   const resolvedHistoricPlate = resolvePlateKey(historicLayerId);
-  const isDualMode = comparisonMode === 'side-by-side' || comparisonMode === 'split';
+  const isDualMode =
+    comparisonMode === 'side-by-side' ||
+    comparisonMode === 'split' ||
+    comparisonMode === 'spyglass';
   const showDualPlates = isDualMode && resolvedBasePlate !== resolvedHistoricPlate;
   const singlePlateKey: LocalMapPlate['layerId'] = !hasCustomView
     ? 'osm'

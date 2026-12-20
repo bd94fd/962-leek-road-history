@@ -17,7 +17,7 @@ import {
   type MapPinCategory,
   type StatutoryHeritageRecord,
 } from '../../data/mapData';
-import { MAP_PIN_FILTER_IDS } from '../../data/mapRegistry';
+import { COMPOSITE_MAP_PIN_FILTERS, MAP_PIN_FILTER_IDS } from '../../data/mapRegistry';
 import { prefersReducedMotion } from '../../utils/motion';
 import { type ParsedCoordinateQuery, wgs84ToOsgb36GridRef } from '../../utils/osgb';
 import { getWalkingDistanceFromHome, type WalkingDistanceInfo } from '../../utils/walkingDistance';
@@ -166,7 +166,18 @@ export function syncStatutoryHeritageMarkerA11y(
   el.setAttribute('aria-label', `${rec.designation} (${rec.reference}) — ${rec.name}`);
 }
 
-export const PIN_FILTERS: readonly PinFilter[] = MAP_PIN_FILTER_IDS;
+export function matchesPinFilter(landmark: MapLandmark, filter: PinFilter): boolean {
+  if (filter === 'All') return true;
+  if (filter in COMPOSITE_MAP_PIN_FILTERS) {
+    const members = COMPOSITE_MAP_PIN_FILTERS[filter as keyof typeof COMPOSITE_MAP_PIN_FILTERS];
+    return (members as readonly MapPinCategory[]).includes(landmark.category);
+  }
+  return landmark.category === filter;
+}
+
+export const PIN_FILTERS: readonly PinFilter[] = MAP_PIN_FILTER_IDS.filter(
+  (id) => !(id in COMPOSITE_MAP_PIN_FILTERS)
+);
 
 export const ADVENTURE_STOP_COUNTS: ReadonlyMap<WalkingAdventureId, number> = new Map(
   WALKING_ADVENTURES.map((adventure) => [adventure.id, getStoriesForAdventure(adventure.id).length])
@@ -177,7 +188,7 @@ export const PIN_FILTER_COUNTS: Readonly<Record<PinFilter, number>> = Object.fro
     filter,
     filter === 'All'
       ? MAP_LANDMARKS.length
-      : MAP_LANDMARKS.filter((l) => l.category === filter).length,
+      : MAP_LANDMARKS.filter((l) => matchesPinFilter(l, filter)).length,
   ])
 ) as Readonly<Record<PinFilter, number>>;
 

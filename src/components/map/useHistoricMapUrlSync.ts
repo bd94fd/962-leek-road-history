@@ -21,7 +21,9 @@ export interface UseHistoricMapUrlSyncOptions {
   initialMapParams?: MapUrlParams;
   onMapStateChange?: (params: MapUrlParams, replaceHistory: boolean) => void;
   mapInstanceRef: RefObject<L.Map | null>;
-  applyTourStopRef: RefObject<(index: number, tourOverrideId?: string) => void>;
+  applyTourStopRef: RefObject<
+    (index: number, tourOverrideId?: string, syncAudio?: boolean) => void
+  >;
   baseLayerId: MapComparisonLayerId;
   setBaseLayerId: (id: MapComparisonLayerId) => void;
   historicLayerId: MapComparisonLayerId;
@@ -225,7 +227,7 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
       const clampedIndex = Math.max(0, Math.min(matchedTour.stops.length - 1, requestedStep - 1));
       setTourActive(true);
       setRailMode('tour');
-      applyTourStopRef.current(clampedIndex, matchedTour.id);
+      applyTourStopRef.current(clampedIndex, matchedTour.id, false);
       if (initialMapParams?.base !== undefined) setBaseLayerId(initialMapParams.base);
       if (initialMapParams?.historic !== undefined) setHistoricLayerId(initialMapParams.historic);
       if (initialMapParams?.opacity !== undefined) setHistoricOpacity(initialMapParams.opacity);

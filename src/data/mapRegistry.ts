@@ -44,8 +44,13 @@ export const WMS_LAYER_IDS = [
   'ea-lidar-dtm-1m-hillshade',
 ] as const;
 
+export const COMPOSITE_MAP_PIN_FILTERS = {
+  '962 & Terrace': ['Core Landmark', 'Terrace & Architecture'],
+} as const;
+
 export const MAP_PIN_FILTER_IDS = [
   'All',
+  '962 & Terrace',
   'Core Landmark',
   'Terrace & Architecture',
   'Waterway & Canal',

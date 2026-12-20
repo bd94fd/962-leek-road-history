@@ -449,6 +449,27 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
         isPlayingRef.current = true;
         setIsPaused(true);
         isPausedRef.current = true;
+        if (isHtmlAudioSupported()) {
+          const trackKey = `story:${story.id}`;
+          const voice = narratorVoiceRef.current;
+          const track = lookupNeuralTrack(trackKey, voice);
+          if (track) {
+            const manifestDurationSec =
+              Number.isFinite(track.durationSec) && track.durationSec > 0
+                ? track.durationSec
+                : (track.segments[track.segments.length - 1]?.endSec ?? 0);
+            const hydratedTimeSec = track.segments[clampedIdx]?.startSec ?? 0;
+            activeNeuralTrackKeyRef.current = trackKey;
+            activeNeuralVoiceRef.current = voice;
+            activeNeuralTimingsRef.current = track.segments;
+            setPlaybackBackend('neural');
+            playbackBackendRef.current = 'neural';
+            setDurationSec(manifestDurationSec);
+            durationSecRef.current = manifestDurationSec;
+            setCurrentTimeSec(hydratedTimeSec);
+            currentTimeSecRef.current = hydratedTimeSec;
+          }
+        }
       });
     } else if (saved.kind === 'guided') {
       void import('../data/mapData')
@@ -496,6 +517,27 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
           isPlayingRef.current = true;
           setIsPaused(true);
           isPausedRef.current = true;
+          if (isHtmlAudioSupported()) {
+            const trackKey = `guided:${target.tourId}:${target.stopId}`;
+            const voice = narratorVoiceRef.current;
+            const track = lookupNeuralTrack(trackKey, voice);
+            if (track) {
+              const manifestDurationSec =
+                Number.isFinite(track.durationSec) && track.durationSec > 0
+                  ? track.durationSec
+                  : (track.segments[track.segments.length - 1]?.endSec ?? 0);
+              const hydratedTimeSec = track.segments[clampedIdx]?.startSec ?? 0;
+              activeNeuralTrackKeyRef.current = trackKey;
+              activeNeuralVoiceRef.current = voice;
+              activeNeuralTimingsRef.current = track.segments;
+              setPlaybackBackend('neural');
+              playbackBackendRef.current = 'neural';
+              setDurationSec(manifestDurationSec);
+              durationSecRef.current = manifestDurationSec;
+              setCurrentTimeSec(hydratedTimeSec);
+              currentTimeSecRef.current = hydratedTimeSec;
+            }
+          }
         })
         .catch(() => {
           persistState({ session: null });
@@ -648,7 +690,8 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       voice: NarratorVoice,
       sessionId: number,
       onComplete: () => void,
-      errorMessage: string
+      errorMessage: string,
+      startTimeSecOverride?: number
     ) => {
       const clampedStart = Math.max(0, Math.min(startIndex, Math.max(0, segs.length - 1)));
       setCurrentSegmentIndex(clampedStart);
@@ -670,6 +713,7 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
         }
       }
 
+      const hadLoadedAudio = Boolean(audioElRef.current);
       const audio = audioElRef.current ?? new window.Audio();
       audioElRef.current = audio;
       audio.onended = null;
@@ -677,13 +721,23 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       audio.ontimeupdate = null;
       audio.onloadedmetadata = null;
 
-      const startSec = track.segments[clampedStart]?.startSec ?? 0;
       const manifestDurationSec =
         Number.isFinite(track.durationSec) && track.durationSec > 0
           ? track.durationSec
           : (track.segments[track.segments.length - 1]?.endSec ?? 0);
+      const startSec =
+        typeof startTimeSecOverride === 'number' && Number.isFinite(startTimeSecOverride)
+          ? Math.max(
+              0,
+              manifestDurationSec > 0
+                ? Math.min(startTimeSecOverride, manifestDurationSec)
+                : startTimeSecOverride
+            )
+          : (track.segments[clampedStart]?.startSec ?? 0);
       const isSameLoadedTrack =
-        activeNeuralTrackKeyRef.current === trackKey && activeNeuralVoiceRef.current === voice;
+        hadLoadedAudio &&
+        activeNeuralTrackKeyRef.current === trackKey &&
+        activeNeuralVoiceRef.current === voice;
 
       activeNeuralTrackKeyRef.current = trackKey;
       activeNeuralVoiceRef.current = voice;
@@ -799,7 +853,8 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       startIndex: number,
       rate: SpeechRate,
       queueIdsOverride?: readonly string[],
-      voiceOverride?: NarratorVoice
+      voiceOverride?: NarratorVoice,
+      startTimeSecOverride?: number
     ) => {
       if (!isAudioTourPlaybackSupported()) return;
 
@@ -881,7 +936,8 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
         voiceOverride ?? narratorVoiceRef.current,
         sessionId,
         onComplete,
-        'Read-aloud could not start on this device. Tap play to try again or read the story below.'
+        'Read-aloud could not start on this device. Tap play to try again or read the story below.',
+        startTimeSecOverride
       );
     },
     [persistState, playNeuralOrFallback, resolveStoryById]
@@ -922,7 +978,8 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       startIndex: number,
       rate: SpeechRate,
       queue: readonly ActiveGuidedStop[],
-      voiceOverride?: NarratorVoice
+      voiceOverride?: NarratorVoice,
+      startTimeSecOverride?: number
     ) => {
       if (!isAudioTourPlaybackSupported()) return;
 
@@ -977,7 +1034,8 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
         voiceOverride ?? narratorVoiceRef.current,
         sessionId,
         onComplete,
-        'Read-aloud could not start on this device. Tap play to try again or read the stop notes below.'
+        'Read-aloud could not start on this device. Tap play to try again or read the stop notes below.',
+        startTimeSecOverride
       );
     },
     [persistState, playNeuralOrFallback]
@@ -1142,12 +1200,23 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
       }
     }
 
+    const resumeTimeOverride =
+      expectedKey &&
+      playbackBackendRef.current === 'neural' &&
+      activeNeuralTrackKeyRef.current === expectedKey &&
+      activeNeuralVoiceRef.current === narratorVoiceRef.current &&
+      currentTimeSecRef.current > 0
+        ? currentTimeSecRef.current
+        : undefined;
+
     if (current) {
       speakStoryFromIndex(
         current,
         currentSegmentIndexRef.current,
         speechRateRef.current,
-        queueStoryIdsRef.current
+        queueStoryIdsRef.current,
+        undefined,
+        resumeTimeOverride
       );
       return;
     }
@@ -1156,7 +1225,9 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
         guided,
         currentSegmentIndexRef.current,
         speechRateRef.current,
-        guidedStopQueueRef.current
+        guidedStopQueueRef.current,
+        undefined,
+        resumeTimeOverride
       );
     }
   }, [speakGuidedStopFromIndex, speakStoryFromIndex]);
@@ -1251,22 +1322,20 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
   const seekToTime = useCallback(
     (seconds: number) => {
       if (!Number.isFinite(seconds)) return;
-      if (
-        playbackBackendRef.current === 'neural' &&
-        audioElRef.current &&
-        activeNeuralTrackKeyRef.current
-      ) {
+      if (playbackBackendRef.current === 'neural' && activeNeuralTrackKeyRef.current) {
         const audio = audioElRef.current;
         const maxDuration =
-          Number.isFinite(audio.duration) && audio.duration > 0
+          audio && Number.isFinite(audio.duration) && audio.duration > 0
             ? audio.duration
             : durationSecRef.current;
         const clamped =
           maxDuration > 0 ? Math.max(0, Math.min(seconds, maxDuration)) : Math.max(0, seconds);
-        try {
-          audio.currentTime = clamped;
-        } catch {
-          // Ignore seek errors before metadata
+        if (audio) {
+          try {
+            audio.currentTime = clamped;
+          } catch {
+            // Ignore seek errors before metadata
+          }
         }
         setCurrentTimeSec(clamped);
         currentTimeSecRef.current = clamped;
@@ -1280,29 +1349,20 @@ function useAudioTourEngineValue(): AudioTourControllerBundle {
           }
         }
         syncMediaSessionPositionState(clamped, maxDuration > 0 ? maxDuration : undefined);
-        return;
-      }
-
-      const total = segmentsRef.current.length;
-      if (total > 0) {
-        const targetIdx = Math.max(0, Math.min(Math.round(seconds), total - 1));
-        seekToSegment(targetIdx);
       }
     },
-    [persistState, seekToSegment, syncMediaSessionPositionState]
+    [persistState, syncMediaSessionPositionState]
   );
 
   const seekBySeconds = useCallback(
     (deltaSeconds: number) => {
       if (!Number.isFinite(deltaSeconds) || deltaSeconds === 0) return;
-      if (
-        playbackBackendRef.current === 'neural' &&
-        audioElRef.current &&
-        activeNeuralTrackKeyRef.current
-      ) {
-        const current = Number.isFinite(audioElRef.current.currentTime)
-          ? audioElRef.current.currentTime
-          : currentTimeSecRef.current;
+      if (playbackBackendRef.current === 'neural' && activeNeuralTrackKeyRef.current) {
+        const audio = audioElRef.current;
+        const current =
+          audio && Number.isFinite(audio.currentTime)
+            ? audio.currentTime
+            : currentTimeSecRef.current;
         seekToTime(current + deltaSeconds);
         return;
       }

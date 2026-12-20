@@ -371,7 +371,7 @@ function buildScopedPlateIndexJson({ files, galleryByFile }) {
     if (!item) {
       throw new Error(`Scoped plate index generator: "${file}" not found in imageManifest.json`);
     }
-    const { variant, ...rest } = item;
+    const { variant, linkageScope: _linkageScope, ...rest } = item;
     return {
       ...rest,
       ...(variant ? { v: compactImageVariant(file, variant) } : {}),
