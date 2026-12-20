@@ -210,17 +210,39 @@ describe('Wave 67 — Frontend Media & Page-Load Performance', () => {
 
       const firstRes = await harness.dispatchFetch({
         url: 'https://example.test/audio/story-canal-female.mp3',
-        headers: new Headers({ Range: 'bytes=0-1' }),
+        headers: new Headers({ Range: 'bytes=0-131071' }),
       });
       expect(firstRes?.status).toBe(206);
       expect(fetchedUrls).toHaveLength(2);
-      expect(fetchedUrls[0].range).toBe('bytes=0-1');
+      expect(fetchedUrls[0].range).toBe('bytes=0-131071');
       expect(fetchedUrls[1].range).toBeNull();
 
       // Background full-track response is now stored in AUDIO_CACHE
       const audioBucket = harness.store.get(AUDIO_CACHE_NAME);
       const cachedFull = audioBucket?.get('/audio/story-canal-female.mp3');
       expect(cachedFull?.status).toBe(200);
+
+      // Wave 91: probe-only Range (bytes=0-1) and Save-Data: on must NOT trigger a background full fetch
+      const probeFetches: Array<{ url: string; range: string | null }> = [];
+      const probeHarness = createSwAudioHarness(async (req) => {
+        const url = typeof req === 'string' ? req : req.url;
+        const range = typeof req === 'string' ? null : (req.headers?.get('Range') ?? null);
+        probeFetches.push({ url, range });
+        return new Response(fullBytes.slice(0, 2), {
+          status: 206,
+          headers: { 'Content-Range': 'bytes 0-1/6', 'Content-Type': 'audio/mpeg' },
+        });
+      });
+      await probeHarness.dispatchFetch({
+        url: 'https://example.test/audio/story-probe-female.mp3',
+        headers: new Headers({ Range: 'bytes=0-1' }),
+      });
+      expect(probeFetches).toHaveLength(1);
+      await probeHarness.dispatchFetch({
+        url: 'https://example.test/audio/story-savedata-female.mp3',
+        headers: new Headers({ Range: 'bytes=0-131071', 'Save-Data': 'on' }),
+      });
+      expect(probeFetches).toHaveLength(2);
     });
   });
 
@@ -281,18 +303,16 @@ describe('Wave 67 — Frontend Media & Page-Load Performance', () => {
         const walkResult = await saveTrailForOffline(walkId);
         expect(walkResult.ok).toBe(true);
         const walkAudioUrls = [...mock.stored.keys()].filter((u) => u.startsWith('/audio/'));
-        // Wave 73 precaches active narrator voice first, then the alternate voice (7 + 7 = 14)
-        expect(walkAudioUrls).toHaveLength(16);
-        expect(walkAudioUrls.slice(0, 8).every((u) => u.startsWith('/audio/male/'))).toBe(true);
-        expect(walkAudioUrls.slice(8).every((u) => u.startsWith('/audio/female/'))).toBe(true);
+        // Wave 91 precaches only the active narrator voice (halving offline audio storage footprint)
+        expect(walkAudioUrls).toHaveLength(8);
+        expect(walkAudioUrls.every((u) => u.startsWith('/audio/male/'))).toBe(true);
 
         mock.stored.clear();
         const guidedResult = await saveTrailForOffline('chronological-era' as OfflineWalkthroughId);
         expect(guidedResult.ok).toBe(true);
         const guidedAudioUrls = [...mock.stored.keys()].filter((u) => u.startsWith('/audio/'));
-        expect(guidedAudioUrls).toHaveLength(12);
-        expect(guidedAudioUrls.slice(0, 6).every((u) => u.startsWith('/audio/male/'))).toBe(true);
-        expect(guidedAudioUrls.slice(6).every((u) => u.startsWith('/audio/female/'))).toBe(true);
+        expect(guidedAudioUrls).toHaveLength(6);
+        expect(guidedAudioUrls.every((u) => u.startsWith('/audio/male/'))).toBe(true);
 
         // Removing one cached audio track causes verifyStoredOfflineTrails to invalidate the saved trail
         mock.stored.delete(guidedAudioUrls[0]);

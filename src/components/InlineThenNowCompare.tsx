@@ -1,11 +1,12 @@
 import { ArrowLeftRight, Columns2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { COMPARISON_PLATES_BY_FILE } from '../data/comparisonPlatesIndex';
-import type { ComparisonPair } from '../data/types';
+import type { ComparisonPair, GalleryItem } from '../data/types';
 import { ResponsivePicture } from './ResponsivePicture';
 
 interface InlineThenNowCompareProps {
   pairId: string;
+  initialPair?: ComparisonPair | null;
+  platesByFile?: ReadonlyMap<string, GalleryItem>;
   onOpenFullCompare?: (pairId: string) => void;
 }
 
@@ -17,8 +18,18 @@ function formatCompactEraBadge(label: string): string {
  * Lightweight, touch-friendly finger-swipe Then & Now comparison card embedded
  * directly inside StoryReaderModal whenever a story has verified paired plates.
  */
-export function InlineThenNowCompare({ pairId, onOpenFullCompare }: InlineThenNowCompareProps) {
-  const [pair, setPair] = useState<ComparisonPair | null>(null);
+export function InlineThenNowCompare({
+  pairId,
+  initialPair = null,
+  platesByFile,
+  onOpenFullCompare,
+}: InlineThenNowCompareProps) {
+  const [pair, setPair] = useState<ComparisonPair | null>(
+    initialPair?.id === pairId ? initialPair : null
+  );
+  const [fallbackPlates, setFallbackPlates] = useState<ReadonlyMap<string, GalleryItem> | null>(
+    null
+  );
   const [splitPercent, setSplitPercent] = useState(50);
 
   const beforeOverlayRef = useRef<HTMLDivElement | null>(null);
@@ -74,19 +85,46 @@ export function InlineThenNowCompare({ pairId, onOpenFullCompare }: InlineThenNo
     isPointerDraggingRef.current = false;
     pendingSplitRef.current = 50;
     setSplitPercent(50);
-    import('../data/comparisonPairs')
-      .then(({ COMPARISON_PAIRS }) => {
+
+    const matchedInitialPair = initialPair?.id === pairId ? initialPair : null;
+    if (matchedInitialPair) {
+      setPair(matchedInitialPair);
+    }
+
+    const needsPair = !matchedInitialPair;
+    const needsPlates =
+      !platesByFile ||
+      (matchedInitialPair !== null &&
+        (!platesByFile.has(matchedInitialPair.beforeFile) ||
+          !platesByFile.has(matchedInitialPair.afterFile)));
+
+    if (!needsPair && !needsPlates) {
+      return () => {
+        active = false;
+      };
+    }
+
+    Promise.all([
+      needsPair ? import('../data/comparisonPairs') : Promise.resolve(null),
+      needsPlates ? import('../data/comparisonPlatesIndex') : Promise.resolve(null),
+    ])
+      .then(([pairsMod, platesMod]) => {
         if (!active) return;
-        const found = COMPARISON_PAIRS.find((entry) => entry.id === pairId) ?? null;
-        setPair(found);
+        if (pairsMod) {
+          const found = pairsMod.COMPARISON_PAIRS.find((entry) => entry.id === pairId) ?? null;
+          setPair(found);
+        }
+        if (platesMod) {
+          setFallbackPlates(platesMod.COMPARISON_PLATES_BY_FILE);
+        }
       })
       .catch(() => {
-        if (active) setPair(null);
+        if (active && needsPair) setPair(null);
       });
     return () => {
       active = false;
     };
-  }, [pairId, cancelPendingRaf]);
+  }, [pairId, initialPair, platesByFile, cancelPendingRaf]);
 
   const commitPointerDrag = useCallback(() => {
     if (!isPointerDraggingRef.current) return;
@@ -97,8 +135,8 @@ export function InlineThenNowCompare({ pairId, onOpenFullCompare }: InlineThenNo
   }, [applySplitDom, cancelPendingRaf]);
 
   if (!pair) return null;
-  const beforeItem = COMPARISON_PLATES_BY_FILE.get(pair.beforeFile);
-  const afterItem = COMPARISON_PLATES_BY_FILE.get(pair.afterFile);
+  const beforeItem = platesByFile?.get(pair.beforeFile) ?? fallbackPlates?.get(pair.beforeFile);
+  const afterItem = platesByFile?.get(pair.afterFile) ?? fallbackPlates?.get(pair.afterFile);
   if (!beforeItem || !afterItem) return null;
 
   return (

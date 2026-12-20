@@ -5,7 +5,7 @@ import type { AuditCorrection, GalleryItem, ImageVariant, KeyFact, VideoLink } f
 
 /**
  * Precomputed from src/data/imageManifest.json so the Overview entry chunk does not
- * hoist all 305 gallery records. Validated for exact canonical parity in
+ * hoist all 1,748 gallery records. Validated for exact canonical parity in
  * scripts/check-assets.mjs and src/App.test.tsx.
  */
 export const GALLERY_COUNT = 1748;
@@ -95,7 +95,7 @@ export const AUDIT_CORRECTIONS: AuditCorrection[] = [
   },
 ];
 
-interface OverviewContextItem {
+export interface OverviewContextItem {
   id: string;
   heading: string;
   searchText: string;

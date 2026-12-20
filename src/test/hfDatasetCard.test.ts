@@ -48,7 +48,7 @@ function getYamlList(frontmatter: string, key: string): string[] {
 }
 
 describe('Hugging Face Dataset Card YAML frontmatter', () => {
-  it('emits a valid lowercase license_name slug and valid frontmatter for all 24 splits', async () => {
+  it('emits a valid lowercase license_name slug and valid frontmatter for all 29 splits', async () => {
     const mod = (await import(
       pathToFileURL(path.join(REPO_ROOT, 'scripts', 'export-hf-dataset.mjs')).href
     )) as {
@@ -57,6 +57,7 @@ describe('Hugging Face Dataset Card YAML frontmatter', () => {
         residentSpan: string;
         licenseSummary: Array<{ license: string; count: number }>;
         exportedAt: string;
+        boreholeMaxDistanceM?: number;
       }) => string;
     };
 
@@ -86,10 +87,16 @@ describe('Hugging Face Dataset Card YAML frontmatter', () => {
         mapLayers: 24,
         keyFacts: 12,
         auditCorrections: 8,
+        audioManifest: 124,
+        arcgisGeoJsonOverlays: 7,
+        corridorHighlights: 8,
+        localGlossaryTerms: 22,
+        overviewContextItems: 5,
       },
       residentSpan: '1911–1983',
       licenseSummary: [{ license: 'CC BY-SA 2.0', count: 1271 }],
       exportedAt: '2026-12-17T00:00:00.000Z',
+      boreholeMaxDistanceM: 1107,
     });
 
     expect(card).not.toContain('undefined');

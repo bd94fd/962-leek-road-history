@@ -273,6 +273,7 @@ export const TIMELINE: TimelineEvent[] = [
       'sro_d3272_5_20_2_45_bucknall_mill_wayleave_1862',
       'sro_d3447_4_10_ivy_house_mill_plant_1927_36',
       'sro_d3447_6_7_ivy_house_mill_plans_1956',
+      'tna_w86_sp35_62_90_thomas_benson_1726',
     ],
   },
   {
@@ -299,6 +300,7 @@ export const TIMELINE: TimelineEvent[] = [
       'sca_sd4842_12_2_18_botteslow_game_1833',
       'sca_sd4842_12_1_22_botteslow_manor_fifth_1839',
       'sro_d1798_684_26_2_brookhouse_botteslow_minerals',
+      'lg_w86_24273_6337_botteslow_arms_1875',
     ],
   },
   {
@@ -481,6 +483,9 @@ export const TIMELINE: TimelineEvent[] = [
       'bnf_cary_1806_staffordshire_map',
       'priestley_1831_caldon_canal_froghall',
       'bradshaw_1833_caldon_canal_levels',
+      'crt_caldon_canal_history',
+      'tna_w86_yhl_1776_caldon_act',
+      'ukla_w86_1797_caldon_leek_branch',
     ],
   },
   {
@@ -791,6 +796,7 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_rg11_2721_census_1881_bucknall',
       'tna_rg12_2169_census_1891_bucknall',
       'tna_rg13_2603_census_1901_bucknall',
+      'tna_w86_e179_344_418_bagnall_hearth_1670',
     ],
   },
   {
@@ -882,6 +888,8 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_ir102_205_bucknall_tithe_1920',
       'tna_ir90_32_43_bucknall_tithe_annuity',
       'tna_ir94_32_43_bucknall_tithe_redemption',
+      'tna_w86_ir29_32_32_fenton_tithe',
+      'tna_w88_os26_9576_burslem_abbey_hulton',
     ],
   },
   {
@@ -1187,6 +1195,9 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_25967_austin_bucknall_1889',
       'hansard_1902_03_03_mines_eight_hours_bucknall',
       'hansard_1907_03_27_coal_mines_eight_hours_bucknall',
+      'bgs_w88_mra_2716_hanley_bucknall',
+      'bgs_w88_mra_wm789_bucknall',
+      'bgs_w88_mra_13412_bucknall',
     ],
   },
   {
@@ -1375,6 +1386,7 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_mt6_826_1_potteries_light_railway_1896_98',
       'yhl_po_pb_1_1902_2e7n258_north_staffs_tramways',
       'london_gazette_28083_potteries_tramways_order_1907',
+      'tna_w86_mt54_70_pet_1896',
     ],
   },
   {
@@ -1665,6 +1677,8 @@ export const TIMELINE: TimelineEvent[] = [
       'hansard_1923_07_31_stoke_corporation_clause_107',
       'london_gazette_33850_washington_bucknall_1932',
       'hansard_1937_03_03_north_staffs_road_transport',
+      'hansard_w86_1923_pet_tramways',
+      'hansard_w86_1968_pmt_transport',
     ],
   },
   {
@@ -2220,6 +2234,8 @@ export const TIMELINE: TimelineEvent[] = [
       'hansard_1968_07_22_transport_bill_caldon_lords',
       'london_gazette_45253_caldon_abstraction_1970',
       'london_gazette_40063_ubberley_farm_estates_1954',
+      'crt_d0901_02',
+      'crt_d0901_18',
     ],
   },
   {
@@ -2285,6 +2301,8 @@ export const TIMELINE: TimelineEvent[] = [
       'he_listed_1188955',
       'he_listed_1188897',
       'he_listed_1374602',
+      'he_listed_1297938',
+      'he_listed_1291067',
     ],
   },
   {

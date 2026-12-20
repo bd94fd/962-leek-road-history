@@ -1,7 +1,9 @@
 import type { ArchivalDataset, TranscriptionRecord } from './deriveHistory';
 import { EXCLUDED_HOMONYM_REGEX, isModernPersonalBankruptcy } from './homonymExclusions';
+import type { LocalGlossaryTerm } from './localGlossary';
 import type { LocalStory, WalkingAdventure } from './localStories';
 import type {
+  ArcGisGeoJsonOverlay,
   BgsBoreholeRecord,
   GeologyWmsOverlay,
   GuidedTour,
@@ -11,10 +13,16 @@ import type {
   MapBaseLayer,
   MapLandmark,
   StatutoryHeritageRecord,
+  TerraceCorridorOutline,
 } from './mapData';
+import type { OverviewContextItem } from './overviewData';
 import type { SourceRecord } from './sources';
 import type { TerraceBay } from './terraceLedger';
-import type { TimelineEraFilter, TimelineSpatialLayer } from './timelineSpatialLayers';
+import type {
+  SpatialLandmarkPin,
+  TimelineEraFilter,
+  TimelineSpatialLayer,
+} from './timelineSpatialLayers';
 import type {
   AuditCorrection,
   ComparisonPair,
@@ -40,6 +48,23 @@ interface ImageManifestRecord {
   license: string;
   licenseUrl?: string;
   sourceUrl?: string;
+  linkageScope?: string;
+}
+
+export interface AudioManifestJson {
+  version: number;
+  voices: Record<string, { id: string; label: string; engine: string }>;
+  tracks: Record<
+    string,
+    Record<
+      string,
+      {
+        src: string;
+        durationSec: number;
+        segments: Array<{ startSec: number; endSec: number }>;
+      }
+    >
+  >;
 }
 
 export const HF_EXPORT_SPLIT_FILES = [
@@ -67,6 +92,11 @@ export const HF_EXPORT_SPLIT_FILES = [
   'map_layers.jsonl',
   'key_facts.jsonl',
   'audit_corrections.jsonl',
+  'audio_manifest.jsonl',
+  'arcgis_geojson_overlays.jsonl',
+  'corridor_highlights.jsonl',
+  'local_glossary_terms.jsonl',
+  'overview_context_items.jsonl',
 ] as const;
 
 function parseGbpAmount(rawPrice: string): number {
@@ -286,6 +316,7 @@ export function mapLandmarkRows(
 interface HfPriceRow {
   scope: '962_leek_road' | 'terrace_comparable' | 'terrace_epc_only';
   house_no: string;
+  is_target: boolean;
   date: string | null;
   earliest_sale: string | null;
   price_display: string | null;
@@ -310,6 +341,7 @@ export function mapPriceRows(
   const targetRows: HfPriceRow[] = soldPrices962.map((sale) => ({
     scope: '962_leek_road',
     house_no: '962',
+    is_target: true,
     date: sale.date,
     earliest_sale: null,
     price_display: sale.price,
@@ -331,6 +363,7 @@ export function mapPriceRows(
     return {
       scope: 'terrace_comparable',
       house_no: row.houseNo,
+      is_target: Boolean(row.isTarget),
       date: parsedLatest.date,
       earliest_sale: row.earliest,
       price_display: parsedLatest.priceDisplay,
@@ -351,6 +384,7 @@ export function mapPriceRows(
   const epcOnlyRows: HfPriceRow[] = terraceEpcOnly.map((row) => ({
     scope: 'terrace_epc_only',
     house_no: row.houseNo,
+    is_target: false,
     date: null,
     earliest_sale: null,
     price_display: null,
@@ -421,6 +455,7 @@ export function mapImageManifestRows(manifest: readonly ImageManifestRecord[]) {
     license: entry.license,
     license_url: entry.licenseUrl ?? null,
     source_url: entry.sourceUrl ?? null,
+    linkage_scope: entry.linkageScope ?? null,
   }));
 }
 
@@ -435,6 +470,7 @@ export function mapLocalStoryRows(stories: readonly LocalStory[]) {
     landmark_id: story.landmarkId,
     hero_image_file: story.heroImageFile,
     gallery_image_files: story.galleryImageFiles ?? [],
+    gallery_query: story.galleryQuery ?? null,
     paragraphs: story.paragraphs,
     spot_today: story.spotToday,
     did_you_know: story.didYouKnow,
@@ -611,6 +647,28 @@ export function mapComparisonPairRows(pairs: readonly ComparisonPair[]) {
   }));
 }
 
+function mapSpatialPin(pin: SpatialLandmarkPin) {
+  return {
+    landmark_id: pin.landmarkId,
+    label: pin.label,
+    x_percent: pin.xPercent,
+    y_percent: pin.yPercent,
+    label_placement: pin.labelPlacement ?? null,
+  };
+}
+
+function mapSpatialHandoff(
+  handoff: Partial<TimelineSpatialLayer['mapHandoff']>
+): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  if (handoff.base !== undefined) out.base = handoff.base;
+  if (handoff.historic !== undefined) out.historic = handoff.historic;
+  if (handoff.wms !== undefined) out.wms = [...handoff.wms];
+  if (handoff.showAerialViews !== undefined) out.show_aerial_views = handoff.showAerialViews;
+  if (handoff.opacity !== undefined) out.opacity = handoff.opacity;
+  return out;
+}
+
 export function mapTimelineSpatialLayerRows(
   layers: Readonly<Record<TimelineEraFilter, TimelineSpatialLayer>>
 ) {
@@ -623,16 +681,21 @@ export function mapTimelineSpatialLayerRows(
     alternate_map_files: [...layer.alternateMapFiles],
     summary: layer.summary,
     era_plate_files: [...layer.eraPlateFiles],
-    map_handoff: layer.mapHandoff ?? null,
-    map_handoff_by_file: layer.mapHandoffByFile ?? null,
-    pins_by_map_file: layer.pinsByMapFile ?? null,
-    landmarks: layer.landmarks.map((pin) => ({
-      landmark_id: pin.landmarkId,
-      label: pin.label,
-      x_percent: pin.xPercent,
-      y_percent: pin.yPercent,
-      label_placement: pin.labelPlacement ?? null,
-    })),
+    map_handoff: layer.mapHandoff ? mapSpatialHandoff(layer.mapHandoff) : null,
+    map_handoff_by_file: layer.mapHandoffByFile
+      ? Object.fromEntries(
+          Object.entries(layer.mapHandoffByFile).map(([file, handoff]) => [
+            file,
+            mapSpatialHandoff(handoff),
+          ])
+        )
+      : null,
+    pins_by_map_file: layer.pinsByMapFile
+      ? Object.fromEntries(
+          Object.entries(layer.pinsByMapFile).map(([file, pins]) => [file, pins.map(mapSpatialPin)])
+        )
+      : null,
+    landmarks: layer.landmarks.map(mapSpatialPin),
   }));
 }
 
@@ -727,6 +790,7 @@ export function mapMapLayerRows(
       default_opacity: null,
       local_plate_file: plate?.imageFile ?? null,
       bounds: plate?.bounds ?? null,
+      sheet_mode: plate?.sheetMode ?? null,
       sheets:
         plate?.sheets?.map((sheet) => ({
           image_file: sheet.imageFile,
@@ -758,6 +822,7 @@ export function mapMapLayerRows(
       default_opacity: wms.defaultOpacity,
       local_plate_file: null,
       bounds: null,
+      sheet_mode: null,
       sheets: [],
       attribution: wms.attribution,
     });
@@ -787,6 +852,7 @@ export function mapMapLayerRows(
       default_opacity: null,
       local_plate_file: plate.imageFile,
       bounds: plate.bounds,
+      sheet_mode: plate.sheetMode ?? null,
       sheets:
         plate.sheets?.map((sheet) => ({
           image_file: sheet.imageFile,
@@ -816,6 +882,81 @@ export function mapAuditCorrectionRows(corrections: readonly AuditCorrection[]) 
     verdict: item.verdict,
     reality: item.reality,
     source_ids: item.sourceIds ?? [],
+  }));
+}
+
+export function mapAudioManifestRows(manifest: AudioManifestJson) {
+  const rows: Array<Record<string, unknown>> = [];
+  let order = 0;
+  for (const [trackId, voicesMap] of Object.entries(manifest.tracks ?? {})) {
+    for (const [voiceId, track] of Object.entries(voicesMap ?? {})) {
+      order += 1;
+      const voiceMeta = manifest.voices?.[voiceId];
+      rows.push({
+        order,
+        manifest_version: manifest.version,
+        track_id: trackId,
+        voice_id: voiceId,
+        voice_label: voiceMeta?.label ?? voiceId,
+        engine: voiceMeta?.engine ?? null,
+        src: track.src,
+        duration_sec: track.durationSec,
+        segment_count: track.segments.length,
+        segments: track.segments.map((seg) => ({
+          start_sec: seg.startSec,
+          end_sec: seg.endSec,
+        })),
+      });
+    }
+  }
+  return rows;
+}
+
+export function mapArcGisGeoJsonOverlayRows(overlays: readonly ArcGisGeoJsonOverlay[]) {
+  return overlays.map((overlay, idx) => ({
+    order: idx + 1,
+    id: overlay.id,
+    label: overlay.label,
+    short_label: overlay.shortLabel,
+    description: overlay.description,
+    attribution: overlay.attribution,
+    legend_color: overlay.legendColor,
+    sublayers: overlay.sublayers.map((sub) => ({
+      label: sub.label,
+      feature_server_url: sub.featureServerUrl,
+      color: sub.color,
+      fill_opacity: sub.fillOpacity ?? null,
+    })),
+  }));
+}
+
+export function mapCorridorHighlightRows(highlights: readonly TerraceCorridorOutline[]) {
+  return highlights.map((item, idx) => ({
+    order: idx + 1,
+    id: item.id,
+    label: item.label,
+    description: item.description,
+    color: item.color,
+    coordinates: item.coordinates.map(([lat, lon]) => [lat, lon]),
+  }));
+}
+
+export function mapLocalGlossaryTermRows(terms: readonly LocalGlossaryTerm[]) {
+  return terms.map((item, idx) => ({
+    order: idx + 1,
+    id: item.id,
+    term: item.term,
+    patterns: item.patterns.map((re) => re.source),
+    plain_english: item.plainEnglish,
+  }));
+}
+
+export function mapOverviewContextItemRows(items: readonly OverviewContextItem[]) {
+  return items.map((item, idx) => ({
+    order: idx + 1,
+    id: item.id,
+    heading: item.heading,
+    search_text: item.searchText,
   }));
 }
 

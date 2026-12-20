@@ -1421,6 +1421,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'tna_ir132_6_bucknall.png',
       'ia_1913_john_bull_16_trent_terrace.png',
       'ia_1914_john_bull_41_trent_terrace.png',
+      'commons_pet_tramway_route_diagram.jpg',
     ],
     landmarks: [
       {
@@ -1793,6 +1794,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'bfa_1938_epw058280_howard_pottery_caldon_canal_and_caul.jpg',
       'bfa_1938_epw058282_howard_pottery_caldon_canal_and_caul.jpg',
       'thepotteries_maps_1937_ash_p1.jpg',
+      'crt_1941_d0901_18_caldon_canal_subsidence_plan.jpg',
     ],
     landmarks: [
       {
@@ -2176,6 +2178,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'bfa_1951_eaw036097_trent_sanitary_works_joiners_square.jpg',
       'bfa_1951_eaw036098_trent_sanitary_works_joiners_square.jpg',
       'bfa_1951_eaw036101_imperial_pottery_joiners_square_hanl.jpg',
+      'crt_1949_d0901_02_caldon_canal_subsidence_plan.jpg',
     ],
     landmarks: [
       {

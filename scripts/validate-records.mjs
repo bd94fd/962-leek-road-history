@@ -239,6 +239,26 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
       checkSourceIds(record?.sourceIds, loc);
       checkUrl(record?.sourceUrl, loc);
 
+      // Wave 91: verify sourceUrl matches at least one URL in the record's own sourceIds
+      if (
+        sourceMetaById &&
+        typeof record?.sourceUrl === 'string' &&
+        record.sourceUrl.trim() &&
+        Array.isArray(record?.sourceIds) &&
+        record.sourceIds.length > 0
+      ) {
+        const normRecUrl = record.sourceUrl.trim().toLowerCase().replace(/\/+$/, '');
+        const idUrls = record.sourceIds
+          .map((sid) => sourceMetaById.get(sid)?.url)
+          .filter((u) => typeof u === 'string' && u.trim())
+          .map((u) => u.trim().toLowerCase().replace(/\/+$/, ''));
+        if (idUrls.length > 0 && !idUrls.includes(normRecUrl)) {
+          errors.push(
+            `${loc}.sourceUrl: "${record.sourceUrl}" does not match any URL in its own sourceIds (${record.sourceIds.join(', ')})`
+          );
+        }
+      }
+
       // Host-to-repositoryCode consistency guardrail
       if (
         typeof record?.sourceUrl === 'string' &&

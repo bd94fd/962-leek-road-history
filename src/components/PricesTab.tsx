@@ -774,7 +774,8 @@ export default function PricesTab({
       '962-leek-road-sold-prices.csv',
       buildPricesCsv(
         filteredAndSorted.map((item) => item.row),
-        filteredEpcOnly.map((item) => item.entry)
+        filteredEpcOnly.map((item) => item.entry),
+        SOLD_PRICES_962
       ),
       'text/csv;charset=utf-8'
     );

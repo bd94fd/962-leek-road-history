@@ -113,7 +113,7 @@ export interface MapLandmark {
   sourceIds: SourceId[];
 }
 
-interface TerraceCorridorOutline {
+export interface TerraceCorridorOutline {
   id: string;
   label: string;
   description: string;
@@ -1137,6 +1137,8 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'tna_mt6_1035_3_botteslow_junction_1901',
       'sro_d5569_1_5_sutherland_lagbr_conveyance_1894',
       'london_gazette_23799_botteslow_tramway_bridge_1871',
+      'tna_w86_mt54_70_pet_1896',
+      'hansard_w86_1923_pet_tramways',
     ],
   },
   {
@@ -1279,6 +1281,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'london_gazette_24175_hanley_bucknall_coal_1875',
       'london_gazette_25092_hanley_bucknall_lancaster_1882',
       'hansard_1842_07_21_vol65_c433_hanley_collieries',
+      'bgs_w88_mra_2716_hanley_bucknall',
+      'bgs_w88_mra_wm789_bucknall',
+      'bgs_w88_mra_13412_bucknall',
     ],
   },
   {
@@ -2860,6 +2865,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'tna_bt31_13930_122973_botteslow',
       'london_gazette_29171_botteslow_mill_1915',
       'london_gazette_44710_bucknall_mill_1968',
+      'lg_w86_24273_6337_botteslow_arms_1875',
     ],
   },
   {

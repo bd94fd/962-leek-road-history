@@ -21,7 +21,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AudioTourProvider,
   buildStorySpeechSegments,
@@ -37,26 +37,44 @@ import {
 } from '../contexts/audioTourTypes';
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { findGlossaryTermsInText } from '../data/localGlossary';
+import type { EnrichedLocalStory } from '../data/localStories';
 import {
-  ENRICHED_LOCAL_STORIES,
-  type EnrichedLocalStory,
-  getAdventureById,
+  getStorySummaryById,
+  LOCAL_STORY_SUMMARIES,
+  type LocalStorySummary,
+  WALKING_ADVENTURES_INDEX,
   type WalkingAdventureId,
-} from '../data/localStories';
-import { resolveStoryPlateItems, STORY_PLATES_BY_FILE } from '../data/storyPlatesIndex';
-import { STORY_RESIDENTS_BY_STORY_ID } from '../data/storyResidentsIndex';
-import type { GalleryItem, ResidentRecord } from '../data/types';
+} from '../data/localStoriesIndex';
+import type { MapLandmark } from '../data/mapData';
+import type { GalleryItem } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import { DESKTOP_MODAL_RADIUS_CLASS } from '../utils/overlayPrimitives';
+import { createRetryableLazy } from '../utils/retryableLazy';
 import { toggleSavedStory, useIsSavedItem } from '../utils/savedCollection';
+import {
+  getCachedStoryManifest,
+  loadStoryManifest,
+  prefetchStoryManifest,
+  type StoryManifestPayload,
+} from '../utils/storyManifestLoader';
 import { useWalkPassport } from '../utils/walkPassport';
 import { CitationList } from './CitationList';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
-import { InlineThenNowCompare } from './InlineThenNowCompare';
 import { ResponsivePicture } from './ResponsivePicture';
+
+const inlineThenNowCompareLazy = createRetryableLazy(() =>
+  import('./InlineThenNowCompare').then((m) => ({ default: m.InlineThenNowCompare }))
+);
+const LazyInlineThenNowCompare = inlineThenNowCompareLazy.getComponent();
+
+type StoryNavEntry = EnrichedLocalStory | LocalStorySummary;
+
+function isFullStory(entry: StoryNavEntry): entry is EnrichedLocalStory {
+  return 'paragraphs' in entry;
+}
 
 function formatExtraPhotoCaption(date: string, caption: string): string {
   const trimmedDate = date.trim();
@@ -70,12 +88,39 @@ function formatExtraPhotoCaption(date: string, caption: string): string {
   return `${trimmedDate} · ${trimmedCaption}`;
 }
 
-const ENRICHED_STORY_BY_ID = new Map<string, EnrichedLocalStory>(
-  ENRICHED_LOCAL_STORIES.map((entry) => [entry.id, entry])
-);
-
-function selectVerifiedResidentsForStory(story: EnrichedLocalStory): readonly ResidentRecord[] {
-  return STORY_RESIDENTS_BY_STORY_ID[story.id] ?? [];
+function buildFallbackStoryFromSummary(summary: LocalStorySummary): EnrichedLocalStory {
+  const landmarkStub: MapLandmark = {
+    id: summary.landmarkId,
+    title: summary.title,
+    shortTitle: summary.title,
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    lat: summary.lat,
+    lon: summary.lon,
+    gridRef: '',
+    gridSquare: '',
+    era: summary.era,
+    summary: summary.hook,
+    imageFile: summary.heroImageFile,
+    sourceIds: [],
+  };
+  return {
+    id: summary.id,
+    title: summary.title,
+    hook: summary.hook,
+    adventureId: summary.adventureId,
+    era: summary.era,
+    landmarkId: summary.landmarkId,
+    heroImageFile: summary.heroImageFile,
+    galleryImageFiles: [],
+    galleryQuery: summary.galleryQuery,
+    paragraphs: [],
+    spotToday: '',
+    didYouKnow: '',
+    sourceIds: [],
+    landmark: landmarkStub,
+    walk: summary.walk,
+  };
 }
 
 interface StoryReaderModalProps {
@@ -212,24 +257,63 @@ function StoryReaderModalInner({
   isLightboxOpen = false,
   hasExternalAudioProvider,
 }: StoryReaderModalProps & { hasExternalAudioProvider: boolean }) {
-  const stories = useMemo<readonly EnrichedLocalStory[]>(() => {
+  const stories = useMemo<readonly StoryNavEntry[]>(() => {
     if (storiesProp && storiesProp.length > 0) return storiesProp;
     if (storyIds && storyIds.length > 0) {
       const resolved = storyIds
-        .map((id) => ENRICHED_STORY_BY_ID.get(id))
-        .filter((entry): entry is EnrichedLocalStory => Boolean(entry));
+        .map((id) => getStorySummaryById(id))
+        .filter((entry): entry is LocalStorySummary => Boolean(entry));
       if (resolved.length > 0) return resolved;
     }
-    return ENRICHED_LOCAL_STORIES;
+    return LOCAL_STORY_SUMMARIES;
   }, [storiesProp, storyIds]);
 
-  const story = useMemo<EnrichedLocalStory>(() => {
-    if (storyProp) return storyProp;
-    if (storyId) {
-      return ENRICHED_STORY_BY_ID.get(storyId) ?? stories[0] ?? ENRICHED_LOCAL_STORIES[0];
-    }
-    return stories[0] ?? ENRICHED_LOCAL_STORIES[0];
+  const activeStoryId = useMemo(() => {
+    if (storyProp) return storyProp.id;
+    if (storyId && getStorySummaryById(storyId)) return storyId;
+    return stories[0]?.id ?? LOCAL_STORY_SUMMARIES[0].id;
   }, [storyProp, storyId, stories]);
+
+  const [manifest, setManifest] = useState<StoryManifestPayload | null>(() =>
+    getCachedStoryManifest(activeStoryId)
+  );
+
+  useEffect(() => {
+    let active = true;
+    const cached = getCachedStoryManifest(activeStoryId);
+    if (cached) {
+      setManifest(cached);
+      return () => {
+        active = false;
+      };
+    }
+    void loadStoryManifest(activeStoryId).then((loaded) => {
+      if (active && loaded) {
+        setManifest(loaded);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [activeStoryId]);
+
+  const activeManifest = manifest?.story.id === activeStoryId ? manifest : null;
+
+  const fullStory = useMemo<EnrichedLocalStory | null>(() => {
+    if (storyProp) return storyProp;
+    if (activeManifest) return activeManifest.story;
+    const matchedPropEntry = stories.find((entry) => entry.id === activeStoryId);
+    if (matchedPropEntry && isFullStory(matchedPropEntry)) {
+      return matchedPropEntry;
+    }
+    return null;
+  }, [storyProp, activeManifest, stories, activeStoryId]);
+
+  const story = useMemo<EnrichedLocalStory>(() => {
+    if (fullStory) return fullStory;
+    const summary = getStorySummaryById(activeStoryId) ?? LOCAL_STORY_SUMMARIES[0];
+    return buildFallbackStoryFromSummary(summary);
+  }, [fullStory, activeStoryId]);
 
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -272,7 +356,17 @@ function StoryReaderModalInner({
   const prevStory = hasPrev ? stories[safeIndex - 1] : null;
   const nextStory = hasNext ? stories[safeIndex + 1] : null;
 
-  const adventure = useMemo(() => getAdventureById(story.adventureId), [story.adventureId]);
+  // Prefetch the next stop's compact JSON manifest in the background for instant Next Stop transitions
+  useEffect(() => {
+    if (nextStory?.id) {
+      prefetchStoryManifest(nextStory.id);
+    }
+  }, [nextStory?.id]);
+
+  const adventure = useMemo(
+    () => WALKING_ADVENTURES_INDEX.find((entry) => entry.id === story.adventureId),
+    [story.adventureId]
+  );
   const trailAccent = adventure?.accentColor ?? '#9B3D26';
   const trailProgressPercent =
     stories.length > 0 ? Math.round(((safeIndex + 1) / stories.length) * 100) : 100;
@@ -285,8 +379,12 @@ function StoryReaderModalInner({
   }, [speechSegments]);
 
   const handleTogglePlayPause = useCallback(() => {
-    audioActions.togglePlayPause(story, queueIds);
-  }, [audioActions, story, queueIds]);
+    if (fullStory) {
+      audioActions.togglePlayPause(fullStory, queueIds);
+    } else {
+      void audioActions.playStoryById(story.id, queueIds);
+    }
+  }, [audioActions, fullStory, story.id, queueIds]);
 
   const handleToggleSpeed = useCallback(() => {
     audioActions.cycleSpeechRate();
@@ -302,16 +400,28 @@ function StoryReaderModalInner({
   }, [audioActions, hasExternalAudioProvider]);
 
   const handleNavigate = useCallback(
-    (target: EnrichedLocalStory) => {
+    (target: StoryNavEntry) => {
       if (isCurrentStoryAudio) {
         if (audioPlayback.isPlaying && !audioPlayback.isPaused) {
-          audioActions.playStory(target, queueIds);
+          if (isFullStory(target)) {
+            audioActions.playStory(target, queueIds);
+          } else {
+            void audioActions.playStoryById(target.id, queueIds);
+          }
         } else {
           audioActions.stopSpeech();
         }
       }
-      onNavigateRef.current?.(target);
       onNavigateIdRef.current?.(target.id);
+      if (onNavigateRef.current) {
+        if (isFullStory(target)) {
+          onNavigateRef.current(target);
+        } else {
+          void loadStoryManifest(target.id).then((loaded) => {
+            if (loaded) onNavigateRef.current?.(loaded.story);
+          });
+        }
+      }
     },
     [audioActions, audioPlayback.isPaused, audioPlayback.isPlaying, isCurrentStoryAudio, queueIds]
   );
@@ -320,11 +430,12 @@ function StoryReaderModalInner({
   const registerStoryAdvanceListener = audioActions.registerStoryAdvanceListener;
   useEffect(() => {
     registerStoryAdvanceListener((nextStoryId) => {
-      const target = ENRICHED_STORY_BY_ID.get(nextStoryId);
-      if (target) {
-        onNavigateRef.current?.(target);
-      }
       onNavigateIdRef.current?.(nextStoryId);
+      if (onNavigateRef.current) {
+        void loadStoryManifest(nextStoryId).then((loaded) => {
+          if (loaded) onNavigateRef.current?.(loaded.story);
+        });
+      }
     });
     return () => {
       registerStoryAdvanceListener(null);
@@ -360,7 +471,11 @@ function StoryReaderModalInner({
     return findGlossaryTermsInText(combinedText);
   }, [story]);
 
-  const storyResidents = useMemo(() => selectVerifiedResidentsForStory(story), [story]);
+  const storyResidents = activeManifest?.residents ?? [];
+  const inlineComparisonPair = useMemo(
+    () => activeManifest?.comparisonPairs.find((pair) => pair.id === comparisonPairIds[0]) ?? null,
+    [activeManifest, comparisonPairIds]
+  );
 
   useEffect(() => {
     if (!story.id) return;
@@ -403,12 +518,18 @@ function StoryReaderModalInner({
     }
   }, []);
 
-  const heroGalleryItem = STORY_PLATES_BY_FILE.get(story.heroImageFile) ?? null;
+  const heroGalleryItem = activeManifest?.platesByFile.get(story.heroImageFile) ?? null;
 
   const storyPhotos = useMemo(() => {
-    const files = [story.heroImageFile, ...(story.galleryImageFiles ?? [])];
-    return resolveStoryPlateItems(Array.from(new Set(files)));
-  }, [story.heroImageFile, story.galleryImageFiles]);
+    if (!activeManifest) return [];
+    const files = Array.from(new Set([story.heroImageFile, ...(story.galleryImageFiles ?? [])]));
+    const resolved: GalleryItem[] = [];
+    for (const file of files) {
+      const plate = activeManifest.platesByFile.get(file);
+      if (plate) resolved.push(plate);
+    }
+    return resolved;
+  }, [activeManifest, story.heroImageFile, story.galleryImageFiles]);
 
   const extraPhotos = useMemo(
     () => storyPhotos.filter((entry) => entry.file !== story.heroImageFile),
@@ -1002,10 +1123,14 @@ function StoryReaderModalInner({
 
             {/* Inline Finger-Swipe Then & Now Comparison */}
             {comparisonPairIds.length > 0 && (
-              <InlineThenNowCompare
-                pairId={comparisonPairIds[0]}
-                onOpenFullCompare={onJumpToCompare}
-              />
+              <Suspense fallback={null}>
+                <LazyInlineThenNowCompare
+                  pairId={comparisonPairIds[0]}
+                  initialPair={inlineComparisonPair}
+                  platesByFile={activeManifest?.platesByFile}
+                  onOpenFullCompare={onJumpToCompare}
+                />
+              </Suspense>
             )}
 
             {/* Factual Census & Directory Snapshot: Who Lived Nearby */}

@@ -218,5 +218,18 @@ describe('spatialExport GPX 1.1 & GeoJSON serializers', () => {
 
     const avProps = byLayer('aerial-view')?.properties;
     expect(avProps?.imageFile).toBe(aerial.imageFile ?? null);
+
+    // Wave 91: GPX landmarks emit archive <link> and <cmt> sourceIds; GeoJSON boreholes always emit null-safe scanUrl
+    expect(gpx).toContain('<link href="https://bd94fd.github.io/962-leek-road-history/#tab=map');
+    if (landmarkWithSecondary.sourceIds.length > 0) {
+      expect(gpx).toContain('<cmt>Sources:');
+    }
+    const boreholeWithoutScan = BGS_BOREHOLES.find((b) => !b.scanUrl);
+    if (boreholeWithoutScan) {
+      const geoNoScan = JSON.parse(
+        serializeLandmarksToGeoJson([], { boreholes: [boreholeWithoutScan] })
+      ) as { features: Array<{ properties: Record<string, unknown> }> };
+      expect(geoNoScan.features[0].properties).toHaveProperty('scanUrl', null);
+    }
   });
 });

@@ -198,7 +198,7 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
     expect(stage.className).toContain('bg-ink-primary');
   });
 
-  it('deduplicates repeated date prefixes in Story Reader extra photo strip and avoids block + line-clamp-2 conflict', () => {
+  it('deduplicates repeated date prefixes in Story Reader extra photo strip and avoids block + line-clamp-2 conflict', async () => {
     const storyWithExtras = ENRICHED_LOCAL_STORIES.find(
       (s) => (s.galleryImageFiles?.length ?? 0) > 0
     );
@@ -216,7 +216,9 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
       />
     );
 
-    const extraHeading = screen.getByRole('heading', { name: /More photos from this place/i });
+    const extraHeading = await screen.findByRole('heading', {
+      name: /More photos from this place/i,
+    });
     const extraSection = extraHeading.closest('section') as HTMLElement;
     expect(extraSection).toBeTruthy();
 

@@ -537,7 +537,12 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
       expect(saveResult.ok).toBe(true);
       expect(capturedUrls.length).toBeGreaterThan(0);
       expect(
-        capturedUrls.every((u) => u.startsWith('/images/optimized/') || u.startsWith('/audio/'))
+        capturedUrls.every(
+          (u) =>
+            u.startsWith('/images/optimized/') ||
+            u.startsWith('/audio/') ||
+            u.startsWith('/data/stories/')
+        )
       ).toBe(true);
     } finally {
       Object.defineProperty(globalThis, 'caches', {

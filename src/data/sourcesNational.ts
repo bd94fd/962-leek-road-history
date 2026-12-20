@@ -248,11 +248,11 @@ export const NATIONAL_SOURCES = {
     id: 'tna_1911_census_rg14',
     label: '1911 Census of England & Wales (RG 14 — Series Index)',
     repository: 'The National Archives',
-    sourceTier: 'secondary',
+    sourceTier: 'primary',
     archiveRef: 'TNA RG 14',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C13339',
     accessNote:
-      'Secondary transcription for 57 Leek Road Trent Terrace (Matthews) awaiting direct RG 14 piece/schedule verification.',
+      'TNA Discovery series-level reference for 1911 Census (RG 14); individual schedule transcription for 57 Leek Road Trent Terrace (Matthews) awaiting direct RG 14 piece/schedule verification.',
   },
   tna_1911_census_timmis: {
     id: 'tna_1911_census_timmis',
@@ -9085,14 +9085,6 @@ export const NATIONAL_SOURCES = {
     archiveRef: 'HC Deb 1923-02-16 (2a61fe55-f45b-4d35-9bdc-41af1cf4e254)',
     url: 'https://hansard.parliament.uk/commons/1923-02-16/debates/2a61fe55-f45b-4d35-9bdc-41af1cf4e254',
   },
-  hansard_w86_1937_pmt_buses: {
-    id: 'hansard_w86_1937_pmt_buses',
-    label: 'UK Parliament Hansard (3 March 1937) — Potteries Motor Traction bus services debate',
-    repository: 'UK Parliament Hansard',
-    sourceTier: 'official',
-    archiveRef: 'HC Deb 1937-03-03 (63c5fa96-bf44-416f-8fae-f3c64ca9802a)',
-    url: 'https://hansard.parliament.uk/commons/1937-03-03/debates/63c5fa96-bf44-416f-8fae-f3c64ca9802a',
-  },
   hansard_w86_1968_pmt_transport: {
     id: 'hansard_w86_1968_pmt_transport',
     label:
@@ -9455,7 +9447,7 @@ export const NATIONAL_SOURCES = {
     label:
       'BGS / MRA 2716 (1891) — Hanley and Bucknall Colliery Abandonment Plans (7 Sheets: Bowling Alley, Holly Lane, Hardmine, Banbury & Bullhurst Seams)',
     repository: 'British Geological Survey / Mining Remediation Authority',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'MRA 2716 (7 sheets: BGS IDs 21925146–21925147, 21925324–21925328)',
     url: 'https://ogcapi.bgs.ac.uk/collections/mine_plans/items?mra_catalogue_number=2716',
     accessNote:
@@ -9466,7 +9458,7 @@ export const NATIONAL_SOURCES = {
     label:
       'BGS / MRA WM789 (1880) — Bucknall Colliery Abandonment Plans (6 Sheets: Winpenny, Cockshead, Bricklin & Bullhurst Seams)',
     repository: 'British Geological Survey / Mining Remediation Authority',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'MRA WM789 (6 sheets: BGS IDs 21829933–21829938)',
     url: 'https://ogcapi.bgs.ac.uk/collections/mine_plans/items?mra_catalogue_number=WM789',
     accessNote:
@@ -9477,7 +9469,7 @@ export const NATIONAL_SOURCES = {
     label:
       'BGS / MRA 13412 (1869) — Bucknall Colliery Abandonment Plans (2 Sheets: Bullhurst / Sudden Seam)',
     repository: 'British Geological Survey / Mining Remediation Authority',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'MRA 13412 (2 sheets: BGS IDs 21936069–21936070)',
     url: 'https://ogcapi.bgs.ac.uk/collections/mine_plans/items?mra_catalogue_number=13412',
     accessNote:
