@@ -178,7 +178,7 @@ export default function ExploreTab({
         data-testid="explore-stories-hero"
         className="-mx-3.5 sm:mx-0 sm:rounded-2xl overflow-hidden relative bg-[#141210] shadow-floating"
       >
-        <div className="relative aspect-[3/2] min-h-[240px] sm:aspect-auto sm:min-h-[420px] lg:min-h-[460px] flex flex-col justify-end">
+        <div className="relative aspect-[16/9] min-h-[240px] sm:aspect-[19/10] sm:min-h-[360px] max-h-[600px] flex flex-col justify-end">
           <div className="absolute inset-0 w-full h-full overflow-hidden">
             <ResponsivePicture
               file={heroPhoto?.file ?? FEATURED_STORY.heroImageFile}

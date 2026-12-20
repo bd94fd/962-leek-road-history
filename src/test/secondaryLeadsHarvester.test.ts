@@ -637,9 +637,9 @@ describe('Secondary seed harvester, OCR draft schema alignment & secondaryLeads.
       fs.readFileSync(path.join(REPO_ROOT, 'scripts', 'research', 'secondary-seeds.json'), 'utf8')
     );
 
-    // Wave 91 pruned 14 already-promoted leads from 190 -> 176; Sync #27 added 5 quarantined leads (181 total)
-    expect(leadsData.leads).toHaveLength(181);
-    expect(new Set(leadsData.leads.map((l: { id: string }) => l.id)).size).toBe(181);
+    // Wave 91 pruned 14 already-promoted leads from 190 -> 176; Sync #27 added 5 (181); Sync #28 added 13 (194 total)
+    expect(leadsData.leads).toHaveLength(194);
+    expect(new Set(leadsData.leads.map((l: { id: string }) => l.id)).size).toBe(194);
     const rssSeeds = seedsData.seeds.filter((s: { type: string }) => s.type === 'rss');
     expect(rssSeeds).toHaveLength(13);
 

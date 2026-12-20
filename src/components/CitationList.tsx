@@ -150,9 +150,9 @@ export const CitationList = memo(function CitationList({
           aria-expanded={isExpandedList}
           aria-controls={listId}
           onClick={() => setIsListExpanded((prev) => !prev)}
-          className="print-hidden self-start inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg bg-surface-muted/85 text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-sans font-semibold transition-colors cursor-pointer max-w-full"
+          className="print-hidden self-start inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg bg-surface-muted/85 text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-sans font-semibold transition-colors cursor-pointer max-w-full text-left"
         >
-          <span className="truncate">
+          <span className="min-w-0 whitespace-normal break-words leading-snug">
             {summaryCount === 1 ? '1 source' : `${summaryCount} sources`}
             {tierSummary ? ` · ${tierSummary}` : ''}
           </span>

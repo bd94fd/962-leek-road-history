@@ -869,12 +869,12 @@ export default function SourcesTab({
                                     q: link.q ?? null,
                                   })
                                 }
-                                className="inline-flex items-baseline gap-1.5 px-2.5 py-1 min-h-[28px] rounded-2xl sm:rounded-full bg-white border border-control-border text-xs text-blue-brick hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer max-w-full text-left"
+                                className="inline-flex items-baseline gap-1.5 px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-xl bg-white border border-control-border text-xs text-blue-brick hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer max-w-full text-left"
                               >
                                 <span className="font-sans font-semibold text-xs text-ink-secondary shrink-0">
                                   {displaySection}
                                 </span>
-                                <span className="truncate sm:max-w-[380px] lg:max-w-none lg:whitespace-normal lg:overflow-visible">
+                                <span className="min-w-0 whitespace-normal break-words leading-snug">
                                   {link.label}
                                 </span>
                               </button>

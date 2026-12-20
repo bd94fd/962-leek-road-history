@@ -1281,9 +1281,9 @@ export default function TimelineTab({
                         </span>
                       </button>
                     </h3>
-                    <p className="text-sm text-ink-secondary leading-relaxed">{chapter.summary}</p>
+                    <p className="text-copy-secondary text-ink-secondary">{chapter.summary}</p>
                     {chapterPlateSource && (
-                      <p className="text-xs text-ink-secondary/90 mt-auto pt-1 truncate">
+                      <p className="text-copy-meta text-ink-secondary/90 mt-auto pt-1 truncate">
                         Photo: {chapterPlateSource}
                       </p>
                     )}

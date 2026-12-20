@@ -274,7 +274,7 @@ export function InlineThenNowCompare({
         />
       </div>
 
-      <p className="text-xs text-ink-secondary leading-relaxed">
+      <p className="text-copy-secondary text-ink-secondary">
         Drag across the photo to wipe between{' '}
         <strong className="text-ink-primary">{pair.beforeLabel}</strong> and{' '}
         <strong className="text-ink-primary">{pair.afterLabel}</strong>.

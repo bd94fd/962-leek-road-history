@@ -430,7 +430,7 @@ const ChecklistStepCard = memo(function ChecklistStepCard({
             </span>
           </div>
           <p className="prose-measure text-ink-secondary">{item.detail}</p>
-          <p className="text-xs text-ink-secondary">
+          <p className="text-copy-secondary max-w-[65ch] break-words text-ink-secondary">
             <span className="font-semibold text-ink-primary">Archive reference:</span>{' '}
             <span className="font-mono-ref text-potteries-brick">{item.reference}</span>
           </p>

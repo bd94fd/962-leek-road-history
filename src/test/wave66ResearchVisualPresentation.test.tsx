@@ -212,12 +212,14 @@ describe('Wave 66 — Research Visual Presentation', () => {
     const firstCaption = rightmoveCard.find((el) => el.className.includes('line-clamp-3'));
     expect(firstCaption).toBeDefined();
 
-    // Sources tab: Cited by chips remove 220px desktop cap and include section + label tooltip
+    // Sources tab: Cited by chips remove 220px cap and wrap cleanly across all viewports (Wave 92)
     const sources = render(<SourcesTab onNavigateTab={vi.fn()} />);
     const citedByChips = await within(sources.container).findAllByTitle(/ · /);
     expect(citedByChips.length).toBeGreaterThan(0);
     expect(citedByChips[0].getAttribute('title')).toMatch(/.+ · .+/);
     expect(citedByChips[0].innerHTML).not.toContain('max-w-[220px]');
-    expect(citedByChips[0].innerHTML).toContain('lg:max-w-none');
+    expect(citedByChips[0].innerHTML).not.toContain('truncate');
+    expect(citedByChips[0].innerHTML).toContain('whitespace-normal');
+    expect(citedByChips[0].innerHTML).toContain('break-words');
   });
 });

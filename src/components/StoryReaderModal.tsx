@@ -49,6 +49,7 @@ import type { MapLandmark } from '../data/mapData';
 import type { GalleryItem } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import { DESKTOP_MODAL_RADIUS_CLASS } from '../utils/overlayPrimitives';
@@ -277,6 +278,7 @@ function StoryReaderModalInner({
   const [manifest, setManifest] = useState<StoryManifestPayload | null>(() =>
     getCachedStoryManifest(activeStoryId)
   );
+  const isSmUp = useMediaQuery('(min-width: 640px)', { defaultValue: true });
 
   useEffect(() => {
     let active = true;
@@ -650,7 +652,7 @@ function StoryReaderModalInner({
                 style={{ backgroundColor: trailAccent }}
                 aria-hidden="true"
               />
-              <p className="text-xs sm:text-sm font-semibold text-ink-primary leading-snug min-w-0 tabular-nums">
+              <p className="text-copy-meta font-semibold text-ink-primary min-w-0 tabular-nums">
                 <span className="block sm:inline">
                   Stop {safeIndex + 1} of {stories.length}
                 </span>
@@ -757,10 +759,15 @@ function StoryReaderModalInner({
             {/* Refined Arched Archival Photo Hero */}
             {heroGalleryItem &&
               (() => {
-                const useHeroMatte = shouldUseArchivalMatte(heroGalleryItem.variant, 16 / 10);
+                const heroFrameAspect = isSmUp ? 16 / 10 : 4 / 3;
+                const useHeroMatte = shouldUseArchivalMatte(
+                  heroGalleryItem.variant,
+                  heroFrameAspect
+                );
                 return (
                   <figure className="bg-surface-muted rounded-3xl border border-border-hairline p-3 sm:p-4 space-y-2.5 shadow-card">
                     <div
+                      data-story-hero-media-mode={useHeroMatte ? 'matte' : 'cover'}
                       className={`relative group rounded-t-[2.25rem] rounded-b-2xl overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#1F5E5B] ${
                         useHeroMatte ? 'bg-surface-muted/70' : 'bg-[#1A1816]'
                       }`}
@@ -1145,7 +1152,7 @@ function StoryReaderModalInner({
                     Who Lived Nearby? · Verified 1891–1932 Census &amp; Directories
                   </h3>
                 </div>
-                <p className="text-xs text-ink-secondary">
+                <p className="text-copy-secondary text-ink-secondary">
                   Real neighbours recorded in Trent Terrace along Leek Road in verified census
                   returns and Kelly&apos;s trade directories:
                 </p>
@@ -1163,10 +1170,10 @@ function StoryReaderModalInner({
                           {resident.oldNo}, Trent Terrace · {resident.dates}
                         </span>
                       </div>
-                      <p className="text-xs font-medium text-[#1F5E5B]">{resident.tradeOrRole}</p>
-                      <p className="text-xs text-ink-secondary leading-relaxed">
-                        {resident.biography}
+                      <p className="text-copy-secondary font-medium text-[#1F5E5B]">
+                        {resident.tradeOrRole}
                       </p>
+                      <p className="text-copy-secondary text-ink-secondary">{resident.biography}</p>
                     </li>
                   ))}
                 </ul>
@@ -1186,7 +1193,7 @@ function StoryReaderModalInner({
                   >
                     Local Words Explained
                   </h3>
-                  <p className="text-xs text-ink-secondary">
+                  <p className="text-copy-secondary text-ink-secondary">
                     Tap any Potteries or archive word to read what it means here in Bucknall.
                   </p>
                 </div>
@@ -1219,12 +1226,10 @@ function StoryReaderModalInner({
                     return (
                       <section
                         aria-label={`Meaning of ${selected.term}`}
-                        className="rounded-xl bg-white border border-border-hairline p-3 space-y-1 text-xs"
+                        className="rounded-xl bg-white border border-border-hairline p-3 space-y-1 text-copy-secondary"
                       >
                         <p className="font-semibold text-ink-primary">{selected.term}</p>
-                        <p className="text-ink-secondary leading-relaxed">
-                          {selected.plainEnglish}
-                        </p>
+                        <p className="text-ink-secondary">{selected.plainEnglish}</p>
                       </section>
                     );
                   })()}

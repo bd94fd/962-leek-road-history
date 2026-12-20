@@ -415,7 +415,7 @@ export default function OverviewTab({
               />
             </summary>
             <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-border-hairline space-y-3">
-              <p className="text-sm text-ink-secondary">
+              <p className="text-copy-secondary text-ink-secondary">
                 What the Archive Found: Early Assumptions vs Verified Records
               </p>
               {filteredAuditRows.map(({ row, idx }) => {
