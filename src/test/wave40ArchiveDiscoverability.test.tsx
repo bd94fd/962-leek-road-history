@@ -833,7 +833,7 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
     const user = userEvent.setup();
     const onInspectHouse = vi.fn();
     render(<ResidentsTab onInspectHouse={onInspectHouse} />);
-    const bayBtn = screen.getByRole('button', { name: /Inspect 964 Leek Road/i });
+    const bayBtn = screen.getByRole('button', { name: /964 Leek Road.*inspect in Terrace/i });
     await user.click(bayBtn);
     expect(onInspectHouse).toHaveBeenCalledWith('964');
     cleanup();
@@ -958,7 +958,7 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
       />
     );
     const pickerTrigger = screen.getByRole('button', {
-      name: /^Map \(4\) — choose a linked landmark$/i,
+      name: /^Map 4, choose a linked landmark$/i,
     });
     await user.click(pickerTrigger);
     const picker = screen.getByTestId('gallery-multi-landmark-picker');

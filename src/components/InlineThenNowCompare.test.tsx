@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { InlineThenNowCompare } from './InlineThenNowCompare';
 
@@ -38,5 +38,30 @@ describe('InlineThenNowCompare — compact flex era badges', () => {
 
     expect(screen.getByText('3 Aug 1962 (Ben Brooksbank)')).toBeTruthy();
     expect(screen.getByText('20 May 2020 (Disused Trackbed)')).toBeTruthy();
+  });
+
+  it('exposes focus-visible outline on the wipe frame and focus-visible ring on the divider handle (WCAG 2.2 SC 2.4.7)', async () => {
+    const { container } = render(<InlineThenNowCompare pairId="bucknall-northwood-station" />);
+
+    const slider = await screen.findByRole('slider', {
+      name: /Compare 3 Aug 1962 \(Ben Brooksbank\) and 20 May 2020 \(Disused Trackbed\)/i,
+    });
+    const frame = slider.parentElement;
+    expect(frame).toBeTruthy();
+    expect(frame?.className).toContain('group');
+    expect(frame?.className).toContain('has-[:focus-visible]:outline-2');
+    expect(frame?.className).toContain('has-[:focus-visible]:outline-offset-2');
+    expect(frame?.className).toContain('has-[:focus-visible]:outline-blue-brick');
+
+    const handle = container.querySelector('span.rounded-full.w-9.h-9');
+    expect(handle).toBeTruthy();
+    expect(handle?.className).toContain('group-has-[:focus-visible]:ring-2');
+    expect(handle?.className).toContain('group-has-[:focus-visible]:ring-blue-brick');
+    expect(handle?.className).toContain('group-has-[:focus-visible]:ring-offset-2');
+    expect(handle?.className).toContain('group-has-[:focus-visible]:ring-offset-white');
+
+    fireEvent.change(slider, { target: { value: '75' } });
+    expect((slider as HTMLInputElement).value).toBe('75');
+    expect(slider.getAttribute('aria-label')).toContain('75% historic view');
   });
 });

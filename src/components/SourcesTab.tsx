@@ -479,8 +479,8 @@ export default function SourcesTab({
 
       {/* Filter & Citation Toolbar */}
       <div className="print-hidden space-y-3 pt-1 pb-3 border-b border-border-hairline">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
-          <div className="lg:col-span-5">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div className="md:col-span-7">
             <SearchInput
               id="sources-search"
               inputRef={searchInputRef}
@@ -492,7 +492,7 @@ export default function SourcesTab({
             />
           </div>
 
-          <div className="lg:col-span-4">
+          <div className="md:col-span-5">
             <label htmlFor="sources-repository-filter" className="sr-only">
               Filter by repository
             </label>
@@ -510,36 +510,42 @@ export default function SourcesTab({
               ))}
             </select>
           </div>
+        </div>
 
-          <div className="lg:col-span-3 flex items-center lg:justify-end gap-2">
-            <span className="text-xs font-mono-ref text-ink-secondary shrink-0">Cite as:</span>
-            {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
-            <div
-              role="group"
-              aria-label="Citation style"
-              className="inline-flex items-center rounded-lg bg-surface-muted p-0.5 border border-control-border"
-            >
-              {CITATION_STYLES.map((style) => {
-                const active = citationStyle === style.id;
-                return (
-                  <button
-                    key={style.id}
-                    type="button"
-                    aria-pressed={active}
-                    aria-label={style.fullLabel}
-                    title={style.fullLabel}
-                    onClick={() => setCitationStyle(style.id)}
-                    className={`px-2.5 py-1 min-h-[36px] rounded-md text-xs font-mono-ref font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-blue-brick text-white shadow-card'
-                        : 'text-ink-primary hover:bg-white/70'
-                    }`}
-                  >
-                    {style.label}
-                  </button>
-                );
-              })}
-            </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-mono-ref text-ink-secondary shrink-0">Cite as:</span>
+          {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
+          <div
+            role="group"
+            aria-label="Citation style"
+            className="inline-flex flex-wrap items-center gap-0.5 rounded-lg bg-surface-muted p-0.5 border border-control-border"
+          >
+            {CITATION_STYLES.map((style) => {
+              const active = citationStyle === style.id;
+              const ariaLabel =
+                style.fullLabel === style.label
+                  ? style.label
+                  : style.fullLabel.startsWith(style.label)
+                    ? style.fullLabel
+                    : `${style.label}, ${style.fullLabel}`;
+              return (
+                <button
+                  key={style.id}
+                  type="button"
+                  aria-pressed={active}
+                  aria-label={ariaLabel}
+                  title={style.fullLabel}
+                  onClick={() => setCitationStyle(style.id)}
+                  className={`px-2.5 py-1 min-h-[36px] rounded-md text-xs font-mono-ref font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-blue-brick text-white shadow-card'
+                      : 'text-ink-primary hover:bg-white/70'
+                  }`}
+                >
+                  {style.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 

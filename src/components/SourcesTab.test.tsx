@@ -1,0 +1,53 @@
+import { cleanup, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it } from 'vitest';
+import { CITATION_STYLES } from '../utils/citationFormat';
+import SourcesTab from './SourcesTab';
+
+afterEach(() => {
+  cleanup();
+});
+
+describe('SourcesTab — citation toolbar layout and accessible labels (WCAG 2.2 SC 2.5.3 & SC 2.5.8)', () => {
+  it('renders all seven citation buttons in a wrapping group outside the search/repository grid with compliant aria-labels and target sizing', async () => {
+    const user = userEvent.setup();
+    render(<SourcesTab />);
+
+    const searchInput = screen.getByRole('searchbox');
+    const repoSelect = screen.getByLabelText('Filter by repository');
+    const searchGrid = searchInput.closest('.grid');
+    expect(searchGrid).toBeTruthy();
+    expect(searchGrid?.className).toContain('md:grid-cols-12');
+    expect(searchGrid?.contains(repoSelect)).toBe(true);
+
+    const citationGroup = screen.getByRole('group', { name: 'Citation style' });
+    expect(searchGrid?.contains(citationGroup)).toBe(false);
+    expect(citationGroup.className).toContain('flex-wrap');
+    expect(citationGroup.className).toContain('gap-0.5');
+    expect(citationGroup.parentElement?.className).toContain('flex-wrap');
+
+    const buttons = within(citationGroup).getAllByRole('button');
+    expect(buttons).toHaveLength(CITATION_STYLES.length);
+
+    for (const style of CITATION_STYLES) {
+      const btn = within(citationGroup).getByRole('button', {
+        name: new RegExp(`^${style.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`),
+      });
+      expect(btn.textContent?.trim()).toBe(style.label);
+      expect(btn.getAttribute('title')).toBe(style.fullLabel);
+      expect(btn.getAttribute('aria-pressed')).toMatch(/^(true|false)$/);
+      expect(btn.className).toContain('min-h-[36px]');
+      expect(btn.className).toContain('px-2.5');
+      expect(btn.className).toContain('py-1');
+    }
+
+    const bhoBtn = within(citationGroup).getByRole('button', {
+      name: 'BHO, British History Online',
+    });
+    expect(bhoBtn.getAttribute('title')).toBe('British History Online');
+
+    const mlaBtn = within(citationGroup).getByRole('button', { name: 'MLA' });
+    await user.click(mlaBtn);
+    expect(mlaBtn.getAttribute('aria-pressed')).toBe('true');
+  });
+});

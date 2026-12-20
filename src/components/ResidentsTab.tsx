@@ -298,7 +298,7 @@ export default function ResidentsTab({
                       <button
                         type="button"
                         onClick={() => onInspectHouse(item.data.modernHouseNo)}
-                        aria-label={`Inspect ${item.data.modernHouseNo} Leek Road (Bay ${item.data.bayIndexFromRiver}) in Terrace`}
+                        aria-label={`${item.badge}, inspect in Terrace`}
                         title="Open this bay in Terrace"
                         className="font-mono-ref text-xs font-semibold px-2.5 py-1 min-h-[32px] rounded text-white bg-[#1F4E5F] hover:bg-[#163B49] transition-colors cursor-pointer inline-flex items-center gap-1"
                       >

@@ -107,7 +107,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
   it('#1 SourcesTab uses compact BHO label with full title/aria-label and ExploreTab widens passport badge + search placeholder', async () => {
     render(<SourcesTab />);
 
-    const bhoBtn = screen.getByRole('button', { name: 'British History Online' });
+    const bhoBtn = screen.getByRole('button', { name: 'BHO, British History Online' });
     expect(bhoBtn.textContent?.trim()).toBe('BHO');
     expect(bhoBtn.getAttribute('title')).toBe('British History Online');
     expect(bhoBtn.className).toContain('whitespace-nowrap');
@@ -256,7 +256,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
     await user.type(searchBox, multiLandmarkItem?.caption.slice(0, 26) ?? '');
 
     const mapPickerButtons = await screen.findAllByRole('button', {
-      name: /^Map \(\d+\) — choose a linked landmark$/,
+      name: /^Map \d+, choose a linked landmark$/,
     });
     expect(mapPickerButtons.length).toBeGreaterThan(0);
     expect(mapPickerButtons[0].textContent).toMatch(/^Map\d+$/);
@@ -320,7 +320,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
     expect(cycleSpeechRate).toHaveBeenCalledTimes(1);
 
     const openStopBtn = screen.getByRole('button', {
-      name: 'Open guided tour stop on Historic Map',
+      name: 'Open Stop on Historic Map',
     });
     await user.click(openStopBtn);
     expect(onOpenGuidedStop).toHaveBeenCalledWith(

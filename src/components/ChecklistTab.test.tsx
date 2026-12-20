@@ -1,0 +1,47 @@
+import { cleanup, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it } from 'vitest';
+import ChecklistTab from './ChecklistTab';
+
+afterEach(() => {
+  cleanup();
+});
+
+describe('ChecklistTab — high-contrast sub-tabs (WCAG 2.2 SC 1.4.11)', () => {
+  it('applies high-contrast container and active/inactive tab tokens and swaps them when switching tabs', async () => {
+    const user = userEvent.setup();
+    render(<ChecklistTab />);
+
+    const tablist = screen.getByRole('tablist', { name: 'Checklist views' });
+    expect(tablist.className).toContain('border-control-border');
+    expect(tablist.className).not.toContain('border-border-hairline');
+    expect(tablist.className).toContain('flex-wrap');
+
+    const homeownerTab = screen.getByRole('tab', { name: /Homeowner Checklist/i });
+    const researchTab = screen.getByRole('tab', { name: /Archive Research Queue/i });
+
+    expect(homeownerTab.getAttribute('aria-selected')).toBe('true');
+    expect(homeownerTab.className).toContain('bg-blue-brick');
+    expect(homeownerTab.className).toContain('text-white');
+    expect(homeownerTab.className).toContain('border-blue-brick');
+    expect(homeownerTab.className).toContain('min-h-[40px]');
+
+    expect(researchTab.getAttribute('aria-selected')).toBe('false');
+    expect(researchTab.className).toContain('bg-paper-bg');
+    expect(researchTab.className).toContain('text-ink-secondary');
+    expect(researchTab.className).toContain('border-control-border');
+    expect(researchTab.className).toContain('min-h-[40px]');
+
+    await user.click(researchTab);
+
+    expect(researchTab.getAttribute('aria-selected')).toBe('true');
+    expect(researchTab.className).toContain('bg-blue-brick');
+    expect(researchTab.className).toContain('text-white');
+    expect(researchTab.className).toContain('border-blue-brick');
+
+    expect(homeownerTab.getAttribute('aria-selected')).toBe('false');
+    expect(homeownerTab.className).toContain('bg-paper-bg');
+    expect(homeownerTab.className).toContain('text-ink-secondary');
+    expect(homeownerTab.className).toContain('border-control-border');
+  });
+});
