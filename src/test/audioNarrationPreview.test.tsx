@@ -9,6 +9,10 @@ import { AUDIO_TOUR_STORAGE_KEY } from '../contexts/audioTourTypes';
 import { isAudioPreviewHash } from '../utils/hashState';
 
 const EXPECTED_PREVIEW_MP3S = [
+  'steam-trains-midlands-male.mp3',
+  'steam-trains-midlands-female.mp3',
+  'when-bombs-fell-1942-midlands-male.mp3',
+  'when-bombs-fell-1942-midlands-female.mp3',
   'steam-trains-stuart-bell.mp3',
   'steam-trains-caro-davy.mp3',
   'when-bombs-fell-1942-stuart-bell.mp3',
@@ -22,7 +26,7 @@ afterEach(() => {
 });
 
 describe('Audio Narration Overhaul — Feature Flag & Unlisted #/audio-preview Route', () => {
-  it('sets AUDIO_NARRATION_ENABLED to false and ships all 4 non-empty Pocket-TTS preview MP3s on disk', () => {
+  it('sets AUDIO_NARRATION_ENABLED to false and ships all 8 non-empty preview MP3s on disk', () => {
     expect(AUDIO_NARRATION_ENABLED).toBe(false);
 
     const previewDir = path.resolve(process.cwd(), 'public', 'audio', 'preview');
@@ -89,7 +93,7 @@ describe('Audio Narration Overhaul — Feature Flag & Unlisted #/audio-preview R
     expect(within(dialog).queryByRole('button', { name: /Read aloud from paragraph/i })).toBeNull();
   });
 
-  it('renders the unlisted #/audio-preview route with both stories, both voices, Bucknall transcripts, mutual pause, and Back to main archive', async () => {
+  it('renders the unlisted #/audio-preview route with both stories, featured Midlands voices above earlier comparison tracks, Bucknall transcripts, mutual pause, and Back to main archive', async () => {
     window.history.replaceState(null, '', '/#/audio-preview');
     const user = userEvent.setup();
     render(<App />);
@@ -108,9 +112,23 @@ describe('Audio Narration Overhaul — Feature Flag & Unlisted #/audio-preview R
       })
     ).toBeTruthy();
 
-    // All 4 native <audio controls> players exist with expected preview MP3 paths
+    // Featured Midlands voices appear above earlier comparison tracks on each story card
+    for (const storyId of ['steam-trains-down-the-road', 'when-bombs-fell-1942']) {
+      const featured = screen.getByTestId(`audio-preview-featured-${storyId}`);
+      const comparison = screen.getByTestId(`audio-preview-comparison-${storyId}`);
+      expect(
+        Boolean(featured.compareDocumentPosition(comparison) & Node.DOCUMENT_POSITION_FOLLOWING),
+        `Featured Midlands section should precede comparison section for ${storyId}`
+      ).toBe(true);
+      expect(within(featured).getByText('Midlands Male')).toBeTruthy();
+      expect(within(featured).getByText('Midlands Female')).toBeTruthy();
+      expect(within(comparison).getByText('Stuart Bell')).toBeTruthy();
+      expect(within(comparison).getByText('Caro Davy')).toBeTruthy();
+    }
+
+    // All 8 native <audio controls> players exist with expected preview MP3 paths
     const audioEls = Array.from(page.querySelectorAll('audio'));
-    expect(audioEls).toHaveLength(4);
+    expect(audioEls).toHaveLength(8);
     for (const fileName of EXPECTED_PREVIEW_MP3S) {
       const match = audioEls.find((el) =>
         el.getAttribute('src')?.endsWith(`/audio/preview/${fileName}`)
@@ -119,10 +137,10 @@ describe('Audio Narration Overhaul — Feature Flag & Unlisted #/audio-preview R
       expect(match?.hasAttribute('controls')).toBe(true);
     }
 
-    // Playing a second track pauses the first track if playing
+    // Playing a second track (including across featured and comparison tracks) pauses the first track if playing
     const pauseSpy = vi.spyOn(audioEls[0], 'pause').mockImplementation(() => {});
     Object.defineProperty(audioEls[0], 'paused', { configurable: true, get: () => false });
-    fireEvent.play(audioEls[1]);
+    fireEvent.play(audioEls[2]);
     expect(pauseSpy).toHaveBeenCalledTimes(1);
 
     // Collapsible read-along transcript uses proper "Bucknall" spelling (never "Bucknel")

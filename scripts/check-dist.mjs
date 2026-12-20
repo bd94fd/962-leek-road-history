@@ -669,6 +669,10 @@ export function verifyDistDirectory({
           }
         }
         const previewAudioFiles = new Set([
+          'preview/steam-trains-midlands-male.mp3',
+          'preview/steam-trains-midlands-female.mp3',
+          'preview/when-bombs-fell-1942-midlands-male.mp3',
+          'preview/when-bombs-fell-1942-midlands-female.mp3',
           'preview/steam-trains-stuart-bell.mp3',
           'preview/steam-trains-caro-davy.mp3',
           'preview/when-bombs-fell-1942-stuart-bell.mp3',
