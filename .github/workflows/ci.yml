@@ -51,6 +51,7 @@ jobs:
           npm run check
           npm run check:assets
           npm run check:links
+          npm run check:citations
           npm run check:archive
           npm run check:tokens
           npm run check:exports

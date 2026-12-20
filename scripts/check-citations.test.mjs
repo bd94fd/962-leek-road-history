@@ -1,0 +1,130 @@
+// @vitest-environment node
+import { describe, expect, it } from 'vitest';
+import { validateArchives } from './check-citations.mjs';
+
+const TIMESTAMP = '20241105042318';
+
+function buildFixture(overrides = {}) {
+  return {
+    sources: new Map([
+      ['record_one', { id: 'record_one', url: 'https://www.example.org/record/1' }],
+      ['offline_box', { id: 'offline_box', url: null }],
+    ]),
+    archives: {
+      pendingBudget: 0,
+      captured: { record_one: TIMESTAMP },
+      exempt: { offline_box: 'Offline archive; no URL to snapshot' },
+    },
+    exemptions: { hosts: [], sources: [] },
+    ...overrides,
+  };
+}
+
+describe('scripts/check-citations.mjs validateArchives', () => {
+  it('accepts a fully captured and exempt dataset', () => {
+    const { errors, counts } = validateArchives(buildFixture());
+    expect(errors).toEqual([]);
+    expect(counts).toMatchObject({ total: 2, withUrl: 1, captured: 1, exempt: 1, pending: 0 });
+  });
+
+  it('treats a URL-bearing source with no captured timestamp as pending', () => {
+    const fixture = buildFixture();
+    delete fixture.archives.captured.record_one;
+    const { errors, counts } = validateArchives(fixture);
+    expect(counts.pending).toBe(1);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain('record_one');
+    expect(errors[0]).toContain('still pending');
+  });
+
+  it('fails on a malformed snapshot timestamp', () => {
+    const fixture = buildFixture();
+    fixture.archives.captured.record_one = '2024';
+    const { errors } = validateArchives(fixture);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain('malformed snapshot timestamp');
+  });
+
+  it('fails on an impossible snapshot timestamp', () => {
+    const fixture = buildFixture();
+    fixture.archives.captured.record_one = '20241399042318';
+    const { errors } = validateArchives(fixture);
+    expect(errors[0]).toContain('malformed snapshot timestamp');
+  });
+
+  it('fails when an entry names an unknown source id', () => {
+    const fixture = buildFixture();
+    fixture.archives.exempt.ghost_source = 'gone';
+    const { errors } = validateArchives(fixture);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain('unknown source id');
+  });
+
+  it('accepts pending sources within the committed pendingBudget', () => {
+    const fixture = buildFixture();
+    fixture.archives.pendingBudget = 1;
+    delete fixture.archives.captured.record_one;
+    const { errors, counts } = validateArchives(fixture);
+    expect(errors).toEqual([]);
+    expect(counts.pending).toBe(1);
+  });
+
+  it('fails when the pending backlog grows past pendingBudget', () => {
+    const fixture = buildFixture();
+    fixture.archives.pendingBudget = 1;
+    delete fixture.archives.captured.record_one;
+    fixture.sources.set('record_two', {
+      id: 'record_two',
+      url: 'https://www.example.org/record/2',
+    });
+    const { errors } = validateArchives(fixture);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain('above the committed pendingBudget of 1');
+  });
+
+  it('fails when an exempt entry has no reason', () => {
+    const fixture = buildFixture();
+    fixture.archives.exempt.offline_box = '   ';
+    const { errors } = validateArchives(fixture);
+    expect(errors[0]).toContain('non-empty reason');
+  });
+
+  it('fails when a URL-bearing exempt entry is not backed by the exemptions file', () => {
+    const fixture = buildFixture();
+    delete fixture.archives.captured.record_one;
+    fixture.archives.exempt.record_one = 'no snapshot';
+    const { errors } = validateArchives(fixture);
+    expect(errors[0]).toContain('not backed by scripts/source-archive-exemptions.json');
+  });
+
+  it('accepts a URL-bearing exempt entry backed by a host exemption', () => {
+    const fixture = buildFixture();
+    delete fixture.archives.captured.record_one;
+    fixture.archives.exempt.record_one = 'Paywalled';
+    fixture.exemptions = { hosts: [{ host: 'example.org', reason: 'Paywalled' }], sources: [] };
+    expect(validateArchives(fixture).errors).toEqual([]);
+  });
+
+  it('fails when a source is both captured and exempt', () => {
+    const fixture = buildFixture();
+    fixture.archives.exempt.record_one = 'Duplicate';
+    fixture.exemptions = { hosts: [{ host: 'example.org', reason: 'Duplicate' }], sources: [] };
+    const { errors } = validateArchives(fixture);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain('both captured and exempt');
+  });
+
+  it('fails when a captured entry belongs to a source with no URL', () => {
+    const fixture = buildFixture();
+    fixture.archives.captured.offline_box = TIMESTAMP;
+    const { errors } = validateArchives(fixture);
+    expect(errors[0]).toContain('no source URL to archive');
+  });
+
+  it('fails when a source with no URL carries no exemption', () => {
+    const fixture = buildFixture();
+    delete fixture.archives.exempt.offline_box;
+    const { errors } = validateArchives(fixture);
+    expect(errors[0]).toContain('no URL and no exemption');
+  });
+});

@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { deriveArchiveSlots } from '../data/deriveHistory';
+import { buildWaybackUrl, getSourceArchiveById } from '../data/sourceArchives';
 import { loadBacklinksForSourceIds } from '../data/sourceBacklinks';
 import { SOURCES, type SourceRecord, type SourceTier } from '../data/sources';
 import { useKeyedCopyFeedback } from '../hooks/useCopyFeedback';
@@ -59,10 +60,13 @@ function getSourceHaystackMap(sources: readonly SourceRecord[]): ReadonlyMap<str
   if (cached) return cached;
   const map = new Map<string, string>();
   for (const source of sources) {
+    const archive = getSourceArchiveById(source.id);
     map.set(
       source.id,
       normalizeSearchText(
-        `${source.id} ${source.label} ${source.repository} ${source.sourceTier} ${source.archiveRef ?? ''} ${source.accessNote ?? ''}`
+        `${source.id} ${source.label} ${source.repository} ${source.sourceTier} ${source.archiveRef ?? ''} ${source.accessNote ?? ''} ${
+          archive.status === 'captured' ? `archived ${archive.capturedAt}` : ''
+        }`
       )
     );
   }
@@ -751,6 +755,11 @@ export default function SourcesTab({
               const isFocused = focusedItemId === recordId;
               const tier = TIER_META[src.sourceTier];
               const isCopied = isCitationCopied(src.id);
+              const archive = getSourceArchiveById(src.id);
+              const archivedUrl =
+                archive.status === 'captured' && src.url
+                  ? buildWaybackUrl(archive.timestamp, src.url)
+                  : undefined;
 
               return (
                 <article
@@ -783,6 +792,21 @@ export default function SourcesTab({
                       <h3 className="text-base font-semibold text-ink-primary leading-snug">
                         {src.label}
                       </h3>
+                      {archivedUrl && archive.status === 'captured' && (
+                        <span className="block text-xs font-mono-ref text-ink-secondary">
+                          <a
+                            href={archivedUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 min-h-[36px] sm:min-h-[28px] text-blue-brick hover:text-potteries-brick hover:underline transition-colors"
+                          >
+                            <span>Archived copy</span>
+                            <span>· {archive.capturedAt}</span>
+                            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                            <span className="sr-only"> (opens in new tab)</span>
+                          </a>
+                        </span>
+                      )}
                     </div>
 
                     {!isPrinting && (

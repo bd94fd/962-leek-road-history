@@ -1,3 +1,4 @@
+import { buildWaybackUrl, getSourceArchiveById } from '../data/sourceArchives';
 import type { SourceRecord } from '../data/sources';
 import type {
   ChecklistItem,
@@ -273,6 +274,15 @@ function formatRisRecord(
   return lines.join('\r\n');
 }
 
+function capturedArchive(source: SourceRecord) {
+  const archive = getSourceArchiveById(source.id);
+  if (archive.status !== 'captured' || !source.url) return undefined;
+  return {
+    archivedUrl: buildWaybackUrl(archive.timestamp, source.url),
+    capturedAt: archive.capturedAt,
+  };
+}
+
 export function buildSourcesCsv(sources: readonly SourceRecord[]): string {
   const headers = [
     'ID',
@@ -281,17 +291,24 @@ export function buildSourcesCsv(sources: readonly SourceRecord[]): string {
     'Title / Label',
     'Archive Reference',
     'URL',
+    'Archived Copy',
+    'Archived At',
     'Access Note',
   ];
-  const rows = sources.map((src) => [
-    src.id,
-    src.sourceTier,
-    src.repository,
-    src.label,
-    src.archiveRef ?? '',
-    src.url ?? '',
-    src.accessNote ?? '',
-  ]);
+  const rows = sources.map((src) => {
+    const archive = capturedArchive(src);
+    return [
+      src.id,
+      src.sourceTier,
+      src.repository,
+      src.label,
+      src.archiveRef ?? '',
+      src.url ?? '',
+      archive?.archivedUrl ?? '',
+      archive?.capturedAt ?? '',
+      src.accessNote ?? '',
+    ];
+  });
   return toCsv(headers, rows);
 }
 
@@ -299,15 +316,20 @@ export function buildSourcesJson(sources: readonly SourceRecord[]): string {
   return toPrettyJson({
     exportedAt: new Date().toISOString(),
     count: sources.length,
-    sources: sources.map((src) => ({
-      id: src.id,
-      sourceTier: src.sourceTier,
-      repository: src.repository,
-      label: src.label,
-      archiveRef: src.archiveRef ?? null,
-      url: src.url ?? null,
-      accessNote: src.accessNote ?? null,
-    })),
+    sources: sources.map((src) => {
+      const archive = capturedArchive(src);
+      return {
+        id: src.id,
+        sourceTier: src.sourceTier,
+        repository: src.repository,
+        label: src.label,
+        archiveRef: src.archiveRef ?? null,
+        url: src.url ?? null,
+        archivedUrl: archive?.archivedUrl ?? null,
+        archivedAt: archive?.capturedAt ?? null,
+        accessNote: src.accessNote ?? null,
+      };
+    }),
   });
 }
 
@@ -315,9 +337,13 @@ export function buildSourcesBibtex(sources: readonly SourceRecord[]): string {
   if (sources.length === 0) return '';
   const entries = sources.map((src) => {
     const year = extractFourDigitYear(src.archiveRef) ?? extractFourDigitYear(src.label);
+    const archive = capturedArchive(src);
     const noteParts = [
       src.archiveRef ? `Archive ref: ${src.archiveRef}` : null,
       `Source tier: ${src.sourceTier}`,
+      archive?.archivedUrl
+        ? `Archived copy: ${archive.archivedUrl}${archive.capturedAt ? ` (captured ${archive.capturedAt})` : ''}`
+        : null,
       src.accessNote ? src.accessNote : null,
     ].filter(Boolean);
     return formatBibtexEntry('misc', toBibtexKey('src', src.id), [
@@ -336,6 +362,7 @@ export function buildSourcesRis(sources: readonly SourceRecord[]): string {
   if (sources.length === 0) return '';
   const entries = sources.map((src) => {
     const year = extractFourDigitYear(src.archiveRef) ?? extractFourDigitYear(src.label);
+    const archive = capturedArchive(src);
     return formatRisRecord('MANSCPT', [
       ['ID', src.id],
       ['TI', src.label],
@@ -344,6 +371,7 @@ export function buildSourcesRis(sources: readonly SourceRecord[]): string {
       ['PY', year],
       ['CN', src.archiveRef],
       ['UR', src.url],
+      ['L2', archive?.archivedUrl],
       ['N1', src.accessNote],
       ['KW', `Source tier: ${src.sourceTier}`],
     ]);

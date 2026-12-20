@@ -32,7 +32,7 @@ npm run verify
 ### Verification, Asset & Build Commands
 - `npm run dev` — Start the Vite local development server.
 - `npm run preview` — Preview the production Vite build locally.
-- `npm run verify` — Run the full CI verification gate locally (`validate:records`, `typecheck`, `check`, `check:assets`, `check:links`, `check:archive`, `check:tokens`, `check:exports`, `test`, `build:bundle`, and `check:dist`) — 100% deterministic offline.
+- `npm run verify` — Run the full CI verification gate locally (`validate:records`, `typecheck`, `check`, `check:assets`, `check:links`, `check:citations`, `check:archive`, `check:tokens`, `check:exports`, `test`, `build:bundle`, and `check:dist`) — 100% deterministic offline.
 - `npm run validate:records` — Validate `src/data/archivalRecords.json` against `src/data/archivalRecords.schema.json` and provenance guardrails.
 - `npm run typecheck` — Run strict TypeScript typechecking (`tsc --noEmit`).
 - `npm run check` — Run unified Biome linting, formatting, and import-order checks (`biome check --error-on-warnings .`) across `src/`, `scripts/`, `scripts/research/`, `public/sw.js`, and `vite.config.ts`.
@@ -42,6 +42,8 @@ npm run verify
 - `npm run check:assets` — Validate `src/data/imageManifest.json` against `src/data/imageManifest.schema.json` and verify parity across `public/images/`, `public/images/optimized/`, `src/data/imageVariants.json`, `src/data/overviewData.ts`, `docs/962_leek_road_dossier.md` captions, `README.md`, and `DESIGN.md`.
 - `npm run check:links` — Offline validation of external HTTPS URLs, markdown links, and checklist references.
 - `npm run check:links:live` — Live HTTP probe of non-allowlisted external URLs (skips bot-blocked domains in `scripts/link-allowlist.json`).
+- `npm run check:citations` — Offline validation of `src/data/sourceArchives.json`: every source URL has a Wayback capture timestamp or a curated exemption, every stored timestamp is a valid 14-digit capture, and the unverified backlog stays within its committed `pendingBudget`.
+- `npm run archive:citations` — On-demand Wayback Machine backfill that regenerates `src/data/sourceArchives.json` as capture timestamps (network; never run in CI). `--save` requests new captures, `--max-saves`, `--limit`, `--concurrency`, `--per-host`, `--delay`, `--no-cache`, and `--raise-budget` tune the run.
 - `npm run check:archive` — Validate source IDs, forbidden domains, 41-bay terrace geometry, EPC/HMLR invariants, dossier-to-app video parity, and `README.md` / `DESIGN.md` / `AGENTS.md` metadata parity.
 - `npm run check:tokens` — Enforce Tailwind v4 `@theme` archival colour tokens and 3-tier elevation utilities (`shadow-card`, `shadow-floating`, `shadow-modal`) across `src/` and `index.html`.
 - `npm run check:exports` — Statically verify that every runtime export in production `src/` modules has at least one non-test caller (preventing dead or test-only exports).
