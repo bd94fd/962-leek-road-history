@@ -370,6 +370,24 @@
       "location": "Bucknall, Lindsey, Lincolnshire",
       "postcode": "N/A",
       "reason": "Out-of-county Bucknall, Lincolnshire Board of Education elementary school file (School No: 41, 1936) strictly excluded from Bucknall, Staffordshire school records."
+    },
+    {
+      "name": "Sheffield City Archives SY/385/K63/3 (March Street to Wood View, 1910–1913)",
+      "location": "Sheffield, South Yorkshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Sheffield City Archives highway/property record (TNA Discovery 0396a1fa-dccb-454b-ac13-21dfe7b25425, 1910–1913) strictly excluded from Bucknall, Staffordshire corridor records."
+    },
+    {
+      "name": "London Gazette Issue 42582 (26 Jan 1962, p. 712 — Hucknall UDC OCR misread)",
+      "location": "Hucknall, Nottinghamshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Hucknall Urban District Council notice (https://www.thegazette.co.uk/London/issue/42582/page/712) misread by OCR as Bucknall; strictly excluded from Bucknall, Staffordshire records."
+    },
+    {
+      "name": "Out-of-Area Homer, Bucknall, Cowlishaw, Trent Tavern & Ivy House Gazette Homonyms (1875–1983)",
+      "location": "Waterfoot (Lancs), Ilkley (Yorks), Liverpool, London, Birmingham, Folkestone, Cockfosters & Hanley Swan (Worcs)",
+      "postcode": "N/A",
+      "reason": "Verified out-of-area London Gazette homonyms excluded from Bucknall / Hanley, Staffordshire records: Waterfoot (1875), Ilkley (1878), Great Homer-street Liverpool (1884), London (1901), Birmingham (1895 & 1977), Folkestone (1975), Moyse-Bucknall (1919), Basil Charles Bucknall (1918), Charles Gordon Cowlishaw (1918), Trent Tavern Cockfosters (1983), Bucknall-street Oxford-street (1895), and Ivy House Hanley Swan, Worcestershire (1974)."
     }
   ],
   "archives": [
@@ -2141,21 +2159,24 @@
       "id": "cat-sro-d4452-six-deeds",
       "recordType": "archive_slot",
       "repositoryCode": "SRO",
-      "archiveReference": "D4452/2/3/1/4, /1/5, /1/6, /1/8, /1/12 & /1/18 (1875–1969)",
+      "archiveReference": "D4452/2/3/1/4, /1/5, /1/6, /1/8, /1/10, /1/12, /1/18 & /1/19 (1875–1970)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Staffordshire Record Office D4452/2/3/1/4, /1/5, /1/6, /1/8, /1/12, and /1/18 (1875–1969), verified via TNA Discovery.",
-      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/a8e9f4f3-fb06-438a-9998-d2ffcfc3a53a",
+      "sourceCitation": "Staffordshire Record Office D4452 (Knight and Sons, solicitors of Newcastle-under-Lyme > Business Clients > Bucknall Saw Mills Ltd > D4452/2/3/1: 'Purchased from Charles James Homer of Chatterley Hall, died 4 Nov 1893'), items /1/4, /1/5, /1/6, /1/8, /1/10, /1/12, /1/18, and /1/19 (1875–1970), TNA Discovery catalogue descriptions only.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/b12c9d23-3a8e-40f7-92de-e58cf893727e",
       "sourceIds": [
+        "staffs_ro_d4452",
         "tna_d4452_1_4",
         "tna_d4452_1_5",
         "tna_d4452_1_6",
         "tna_d4452_1_8",
+        "tna_d4452_1_10",
         "tna_d4452_1_12",
-        "tna_d4452_1_18"
+        "tna_d4452_1_18",
+        "tna_d4452_1_19"
       ],
-      "transcriptionText": "Six companion Ivy House Estate and Bucknall Saw Mills deeds: 1924 requisition reciting 28 Jun 1875 conveyance to C. J. Homer (/1/4), 1875–1923 abstract (/1/5), 10 Mar 1924 contract (/1/6), 29 Sep 1924 conveyance £3,509 10s (/1/8), 22 Sep 1965 conveyance to B. Ryles £3,000 (/1/12), and 29 Aug 1969 conveyance fronting \"Leek Road (formerly Abbey Road)\" to G. A. Hardy £825 (/1/18).",
-      "notes": "Completes the full D4452/2/3/1/1–19 estate deed chain alongside earlier catalogued deeds."
+      "transcriptionText": "TNA Discovery catalogue descriptions (no original deeds or plans inspected) for Knight and Sons > Business Clients > Bucknall Saw Mills Ltd > D4452/2/3/1 ('Purchased from Charles James Homer of Chatterley Hall, died 4 Nov 1893'): 1924 requisition reciting 28 Jun 1875 conveyance from Thomas Bourdillon & others to Charles J. Homer (/1/4), 1875–1923 abstract (/1/5), 10 Mar 1924 contract (/1/6), 29 Sep 1924 purchase conveyance for £3,509 10s (/1/8), 31 Jan 1963 conveyance on south-easterly side of Abbey Road to Gulf Oil (Great Britain) Limited for £19,050 (/1/10), 22 Sep 1965 conveyance to B. Ryles £3,000 (/1/12), 29 Aug 1969 conveyance fronting \"Leek Road (formerly Abbey Road)\" to G. A. Hardy £825 (/1/18), and 20 Jan 1970 draft conveyance to William Thomas Tideswell & Reginald Rose the younger, motor car dealers, £4,000 (/1/19).",
+      "notes": "Catalogue descriptions only; whether Trent Terrace / 962 Leek Road stood on Homer land remains unproven until original D4452/2/3/1/1, /2, and /4 deed plans are inspected."
     },
     {
       "id": "cat-ia-1925-finney-tipping",
@@ -2945,16 +2966,17 @@
       "id": "cat-sro-d4452-2-3-1-2",
       "recordType": "archive_slot",
       "repositoryCode": "SRO",
-      "archiveReference": "Staffs RO D4452/2/3/1/2 (25 Apr 1917)",
+      "archiveReference": "Staffs RO D4452/2/3/1/1 & /1/2 (1917 Cadman Lease & Counterpart)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Staffordshire County Record Office D4452/2/3/1/2 (25 April 1917): Counterpart lease of land in Abbey Road, Bucknall, Homer Trustees to James Cadman, £53 rent, 7-year term, plan by F. Heaton & Sons.",
+      "sourceCitation": "Staffordshire County Record Office D4452/2/3/1/1 & /1/2 (1917, TNA Discovery catalogue descriptions only): Lease and counterpart of 2a 1r 36p bounded by Bucknall Road, River Trent, NSR, and Abbey Road, Homer Trustees to James Cadman, £53 rent, 7 yrs from 29 Sep 1916, plan by F. Heaton & Sons, Endon.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/4a79d3de-9404-4d93-81ef-2ae245374b88",
       "sourceIds": [
+        "tna_d4452_1_1",
         "tna_d4452_1_2"
       ],
-      "transcriptionText": "Counterpart lease dated 25 April 1917 between Homer Trustees and James Cadman for land in Abbey Road, Bucknall at £53 annual rent for a 7-year term, with survey plan by F. Heaton & Sons.",
-      "notes": "Primary Staffordshire Record Office lease linked to Abbey Road / Bucknall Saw Mills frontage."
+      "transcriptionText": "TNA Discovery catalogue descriptions (original deeds and plan uninspected) for 1917 lease and counterpart (25 April 1917) between Homer Trustees and James Cadman for 2a 1r 36p bounded by Bucknall Road, River Trent, NSR, and Abbey Road at £53 annual rent for 7 years from 29 September 1916, with survey plan by F. Heaton & Sons, Endon. The catalogue description does not name Trent Terrace.",
+      "notes": "Catalogue description only; inspect original D4452/2/3/1/1 and /2 plans before asserting whether Trent Terrace / 962 Leek Road stood on Homer land."
     },
     {
       "id": "cat-tna-c54-16824-2",
@@ -4738,9 +4760,12 @@
       "sourceIds": [
         "sro_d3272_1_17_4_39_hallfield_marl_lease_1865",
         "ia_pottery_gazette_v31_p846_bucknall_flint_mill_1906",
-        "tna_d4452_1_7"
+        "tna_d4452_1_7",
+        "london_gazette_26484_homer_estate_1894",
+        "london_gazette_1899_colliery",
+        "london_gazette_28187_cowlishaw_stoke_fc_1908"
       ],
-      "transcriptionText": "1865 fifteen-year counterpart lease with plan (Smith/Lockett, D3272/1/17/4/39) for marl and clay strata at Hallfield adjoining the old Hanley–Bucknall road; 1906 Pottery Gazette creditor entry for George Edwards of Bucknall Flint Mill; and 1924 Homer estate statutory declaration (D4452/2/3/1/7) completing the D4452/2/3/1/1–19 Abbey Road / Leek Road deed sequence."
+      "transcriptionText": "1865 fifteen-year counterpart lease with plan (Smith/Lockett, D3272/1/17/4/39) for marl and clay strata at Hallfield adjoining the old Hanley–Bucknall road; 1906 Pottery Gazette creditor entry for George Edwards of Bucknall Flint Mill; and 1924 Homer estate statutory declaration (D4452/2/3/1/7, catalogue description only) cross-linked to executor William Adams Cowlishaw (resolved from the SRO catalogue's 'William Adam Cowlishaw' variant via London Gazette Issue 26484 p. 936, and paired with Issues 27067 p. 2172 and 28187 p. 7583 establishing his Potteries insolvency-practitioner role)."
     },
     {
       "id": "rec-river-trent-caldon-canal-1883-1964",
@@ -6065,6 +6090,62 @@
         "potteries_districts_abbey_hulton_map_ng_1967"
       ],
       "transcriptionText": "Consolidated cartographic plate cross-reference linking the unified 18-sheet CRT D0901 Caldon Canal mining subsidence series (all filed under Maps & Aerials), Staffordshire Past Track 42602, Staffordshire county maps from Saxton (1577), Hollar/Blome (1671), Plot (1682–1686), Moll (1724), Badeslade & Toms (1742), Hinton (1749), Yates (1775), Aikin (1800), Gray (1824), Dugdale (c.1843), and National Gazetteer (1868), British Library OSDs 329/333/346/351 (1836–1837), 1848 Ivy House plan, and the 1902 Bucknall Hospital block plan (Wellcome V0047600)."
+    },
+    {
+      "id": "rec-sro-homer-mossfield-1862-1874",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D3272/5/20/2/46 (1862) & D1798/684/10/81 (1874)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Record Office catalogue descriptions via TNA Discovery API: D3272/5/20/2/46 (1862) and D1798/684/10/81 (1874).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/2c882ca1-6a2a-4ac0-9c23-8b2bae090d07",
+      "sourceIds": [
+        "sro_d3272_5_20_2_46_homer_warburton_1862",
+        "sro_d1798_684_10_81_chatterley_mossfield_1874"
+      ],
+      "transcriptionText": "Two verified Staffordshire Record Office catalogue entries (catalogue level only; original deeds and plan uninspected): D3272/5/20/2/46 (1862), 'Deed of indemnity re mines and minerals at Bucknall. Homer/Messrs.Warburton and others'; and D1798/684/10/81 (1874), 'Chatterley Iron Co. - Certificate of contract for redemption of land tax - with plan of Mossfield estate, Bucknall'.",
+      "notes": "Catalogue level only; do not infer Charles James Homer was a colliery owner or Chatterley Iron Co. director without inspecting the original documents."
+    },
+    {
+      "id": "rec-gazette-homer-cowlishaw-1871-1918",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issues 23753, 23758, 23794 (1871), 26075 (1890), 26484 (1894), 27067 (1899), 28187 (1908), Supplements 30477 & 30657 (1918)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette: Issues 23753 (7 Jul 1871, p. 3133), 23758 (25 Jul 1871, p. 3337), 23794 (10 Nov 1871, p. 4632), 26075 (1 Aug 1890, p. 4226), 26484 (13 Feb 1894, p. 936), 27067 (31 Mar 1899, p. 2172), 28187 (20 Oct 1908, p. 7583), and Supplements 30477 (11 Jan 1918, p. 862) & 30657 (26 Apr 1918, p. 5153).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/26484/page/936",
+      "sourceIds": [
+        "london_gazette_23753_homer_chatterley_1871",
+        "london_gazette_23758_homer_chatterley_1871",
+        "london_gazette_23794_homer_chatterley_1871",
+        "london_gazette_26075_j_e_homer_1890",
+        "london_gazette_26484_homer_estate_1894",
+        "london_gazette_1899_colliery",
+        "london_gazette_28187_cowlishaw_stoke_fc_1908",
+        "london_gazette_30477_t_g_homer_1918",
+        "london_gazette_30657_t_g_homer_1918"
+      ],
+      "transcriptionText": "Verified London Gazette notices identifying Bucknall Saw Mills ground landlord Charles James Homer, his 1924 deed namesakes, and executor William Adams Cowlishaw: (1) Issue 26484 (13 Feb 1894, p. 936) — estate notice for Charles James Homer, late of Ivy House, Hanley, Staffordshire, Mining Engineer, died 4 Nov 1893, will proved 7 Dec 1893 at Lichfield District Registry by executors Mary Ann Rixon and William Adams Cowlishaw (resolving SRO catalogue variant 'William Adam Cowlishaw'), solicitors Paddock and Sons, Pall Mall, Hanley; (2) Issues 23753 (7 Jul 1871, p. 3133), 23758 (25 Jul 1871, p. 3337), and 23794 (10 Nov 1871, p. 4632) — Charles James Homer of Chatterley Hall, Tunstall, Staffordshire, Ironmaster, acting as trustee in the liquidation of Samuel Hingley of Corbyn's Hall Ironworks, Kingswinford (2s. 1d. dividend via Homfray & Holberton); (3) 1924 deed namesakes (D4452/2/3/1/5): Issue 26075 (1 Aug 1890, p. 4226) commissioning Joseph Edward Homer 2nd Lt., 1st Volunteer Battalion, Prince of Wales's (North Staffordshire Regiment), dated 2 Aug 1890, and Supplements 30477 (11 Jan 1918, p. 862) & 30657 (26 Apr 1918, p. 5153) appointing Theodore Graham Homer temp. 2nd Lt. (28 Nov 1917) and Adjt. & temp. Lt. (1 Apr 1918), Berkshire Motor Volunteer Corps (family relationship to C. J. Homer is inferred from the 1924 deed, not proved by these Gazette notices); (4) Issue 28187 (20 Oct 1908, p. 7583) naming William Adams Cowlishaw of Friarswood House, Newcastle, Staffordshire, Chairman of Directors and joint liquidator of Stoke Football Club Co. Ltd, cross-linked alongside existing Issue 27067 (31 Mar 1899, p. 2172, Hanley Colliery Co. Ltd) to establish his Potteries insolvency-practitioner role.",
+      "notes": "Do not describe Charles James Homer as a colliery owner or Chatterley Iron Co. director; whether Trent Terrace / 962 Leek Road stood on Homer land remains unproven."
+    },
+    {
+      "id": "rec-planning-962-modern-statutory-entities",
+      "recordType": "archive_slot",
+      "repositoryCode": "PLANNING",
+      "archiveReference": "planning.data.gov.uk entities 12045481873 (title-boundary 45481873), 65366123 (flood-risk-zone 366124/2) & 805455 (ward E05014559)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Planning Data UK modern statutory open-data entities queried at 962 Leek Road (53.02656, -2.15276): entities 12045481873, 65366123, and 805455 (modern statutory metadata, not historical archival records).",
+      "sourceUrl": "https://www.planning.data.gov.uk/entity/12045481873",
+      "sourceIds": [
+        "planning_962_title_boundary_12045481873",
+        "planning_962_flood_risk_zone_65366123",
+        "planning_962_ward_805455"
+      ],
+      "transcriptionText": "Modern statutory open-data metadata queried at 962 Leek Road (53.02656, -2.15276 — strictly modern statutory metadata rather than historical archival records): (1) entity 12045481873 (title-boundary, title number 45481873, start 2010-05-24, entry 2026-12-07); (2) entity 65366123 (flood-risk-zone, ref 366124/2, Flood Risk Level 2, 'Fluvial Models', Environment Agency); and (3) entity 805455 (ward E05014559, 'Birches Head & Northwood'), with confirmation that no conservation-area entity covers the point.",
+      "notes": "Modern statutory open-data metadata only; does not establish historical tenure or pre-1950s terrace numbering."
     }
   ],
   "followUpTasks": [

@@ -643,6 +643,10 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'potteries_1900_os_abbey_hulton.jpg',
     'commons_1913_wedgwood_staffordshire_pottery_map.jpg',
   ],
+  '1871-homer-bucknall-saw-mills-estate': [
+    'potteries_1900_os_abbey_hulton.jpg',
+    'potteries_1940_os_abbey_hulton.png',
+  ],
   '1917-abbey-road-deeds-liquidation': [
     'potteries_1940_os_abbey_hulton.png',
     'pasttrack_1964_abbey_lane_38824.png',

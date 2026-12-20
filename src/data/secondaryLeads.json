@@ -1,6 +1,6 @@
 {
   "$schema": "./secondaryLeads.schema.json",
-  "datasetVersion": "1.0.0",
+  "datasetVersion": "1.1.0",
   "quarantinePolicy": "Quarantined secondary research leads from local heritage sites, blogs, parish pages, society pages, and regional articles. Physically isolated from src/data/archivalRecords.json and deriveHistory.ts; claims require primary or official record verification before promotion.",
   "leads": [
     {
@@ -7704,6 +7704,408 @@
       ],
       "promotedRecordId": null,
       "notes": "Sync #28 quarantined unresolved Stoke-on-Trent City Archives (SD series) WWI tribunal and Belgian refugee lead; excluded from primary registries and HF dataset export."
+    },
+    {
+      "id": "lead_gazette_1999_heath_house_lane_stopping_up",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "The Gazette (London) - notice L-55625-877: Stopping-up of Highways (City of Stoke-on-Trent) (No. 8) Order 1999, part of Heath House Lane",
+      "sourceUrl": "https://www.thegazette.co.uk/notice/L-55625-877",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Notice published in The London Gazette on 1 October 1999 (issue 55625, notice L-55625-877, notice code 1601, Town and Country Planning) states that the Secretary of State for the Environment, Transport and the Regions made 'The Stopping-up of Highways (City of Stoke-on-Trent) (No. 8) Order 1999' under section 247 of the Town and Country Planning Act 1990, authorising the stopping-up of part of Heath House Lane, Stoke-on-Trent.",
+        "The notice's Schedule describes the development the order enables as 'Residential development comprising of 2 no. two storey flat blocks, comprising 12 one bed flats and 8 two bed flats', carried out under planning permission granted by Stoke-on-Trent City Council on 16 July 1998 under reference SOT/35048.",
+        "Copies of the order were obtainable free of charge from the Government Office for the West Midlands (quoting Ref. 5074/35/1/109), and the order could be inspected at Stoke-on-Trent City Council, Department of Engineering Services, PO Box 630, Civic Centre, Glebe Street, Stoke-on-Trent ST4 1RF.",
+        "Heath House Lane is the northern boundary of this archive's 41-bay terrace (bay 41 = 1018 Leek Road). The notice names no Leek Road or Trent Terrace house number, so it does not itself establish a numbering bridge for 962."
+      ],
+      "dates": [
+        "1999-10-01",
+        "1998-07-16"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Heath House Lane",
+        "Stoke-on-Trent",
+        "Leek Road",
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The Gazette (The Stationery Office, published by Authority)",
+          "reference": "London Gazette, issue 55625, notice L-55625-877, published 1 October 1999",
+          "notes": "Full notice text including the Schedule read from the official XML data service at https://www.thegazette.co.uk/notice/L-55625-877/data.xml on 20 December 2026."
+        }
+      ],
+      "notes": "Promote only if the Order as made, or the section 247 order file and planning permission SOT/35048, can be inspected (Stoke-on-Trent City Council / TNA). The published notice is official but a verified record also needs a SourceId registered in src/data/sourcesCore.ts."
+    },
+    {
+      "id": "lead_gazette_1967_1968_leek_road_heath_house_lane_turn",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "The Gazette (London) - issues 44479 p. 14070 (21 Dec 1967) and 44516 p. 1396 (2 Feb 1968): prohibition of right-hand turn from Leek Road, Bucknall into Heath House Lane",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/44516/page/1396",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "A Stoke-on-Trent traffic order notice published 21 December 1967 (London Gazette issue 44479, page 14070) proposed, among Hartshill and Bucknall items, a restriction 'so as to make a right hand turn from Leek Road, Bucknall, into Heath House Lane', with objections invited in writing by a stated date.",
+        "The order was made and published 2 February 1968 (issue 44516, page 1396) with the same wording, came into operation on 5 February 1968, and was signed by L. K. Robinson.",
+        "These are the earliest located official records of a traffic restriction at the Leek Road / Heath House Lane junction, the northern end of the 41-bay terrace."
+      ],
+      "dates": [
+        "1967-12-21",
+        "1968-02-02",
+        "1968-02-05"
+      ],
+      "personalNames": [
+        "L. K. Robinson"
+      ],
+      "placeNames": [
+        "Leek Road",
+        "Heath House Lane",
+        "Bucknall",
+        "Hartshill"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The Gazette (The Stationery Office, published by Authority)",
+          "reference": "London Gazette, issue 44479, page 14070 (21 December 1967); issue 44516, page 1396 (2 February 1968)",
+          "notes": "Read only as The Gazette's own OCR search-result snippets (content field of https://www.thegazette.co.uk/all-notices/notice/data.json?text=%22Leek%20Road%2C%20Bucknall%22); the scanned page images were not visually inspected."
+        }
+      ],
+      "notes": "Promote after inspecting the page images or the Council's 1967-1968 traffic regulation order file, which would supply the full order title and schedule."
+    },
+    {
+      "id": "lead_gazette_2004_bq_leek_road_storm_overflow",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "The Gazette (London) - notice L-57356-179: Environment Agency notice of application for consent, storm sewage overflow at the rear of B&Q, Leek Road, Bucknall (16 July 2004)",
+      "sourceUrl": "https://www.thegazette.co.uk/notice/L-57356-179",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Under Schedule 10 of the Water Resources Act 1991 (as amended by the Environment Act 1995), Severn Trent Water Limited applied to the Environment Agency for consent to discharge a rainfall-dependent volume of storm sewage for flows in excess of 1,299.6 litres per second to the River Trent at National Grid Reference SJ 8953 4715.",
+        "The discharge was from a storm sewage overflow 'located at the rear of B&Q, Leek Road, Bucknall, Stoke-on-Trent, Staffordshire', and the notice states the new overflow related to 'extensive improvements to, and rationalisation of, the existing sewerage system in the Joiners Square/Bucknall area'.",
+        "Representations were invited between 16 July and 27 August 2004, quoting Environment Agency reference WA/UT/72974.",
+        "This places a retail site trading as B&Q on Leek Road, Bucknall, with a River Trent outfall at SJ 8953 4715, in 2004; the notice gives no street number and does not say which former works site the store occupied."
+      ],
+      "dates": [
+        "2004-07-16",
+        "2004-08-27"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Leek Road",
+        "Bucknall",
+        "River Trent",
+        "Joiners Square",
+        "Stoke-on-Trent"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The Gazette (The Stationery Office, published by Authority)",
+          "reference": "London Gazette, issue 57356, page 8919, notice L-57356-179, published 16 July 2004",
+          "notes": "Full notice text read from https://www.thegazette.co.uk/notice/L-57356-179/data.xml on 20 December 2026."
+        }
+      ],
+      "notes": "Promote once the B&Q site and the outfall are fixed against a plan or the Environment Agency consent register; the notice proves the application and its location wording, not the store address."
+    },
+    {
+      "id": "lead_gazette_2016_1036a_leek_road_deceased_estate",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "The Gazette (London) - notice 2665931: deceased-estates notice for 1036A Leek Road, Bucknall, ST1 6AT (14 December 2016)",
+      "sourceUrl": "https://www.thegazette.co.uk/notice/2665931",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "A Trustee Act 1925 deceased-estates notice published 14 December 2016 (issue 61789, page 26650, notice 2665931) gives the address of the deceased as 1036A Leek Road, Bucknall, Stoke-on-Trent, Staffordshire ST1 6AT, with the date of death 21 August 2016, a claim deadline of 24 February 2017 and executors Grindeys LLP, Glebe Court, Stoke-on-Trent ST4 1ET.",
+        "This records a self-contained address (1036A) north of the 41-bay terrace range (938-1018 Leek Road) but inside the ST1 6AT postcode used by 962 Leek Road, showing the postcode covers more than the terrace."
+      ],
+      "dates": [
+        "2016-12-14",
+        "2016-08-21",
+        "2017-02-24"
+      ],
+      "personalNames": [
+        "Zofia Drozdz"
+      ],
+      "placeNames": [
+        "Leek Road",
+        "Bucknall",
+        "Stoke-on-Trent"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The Gazette (The Stationery Office, published by Authority)",
+          "reference": "London Gazette, issue 61789, page 26650, notice 2665931, published 14 December 2016",
+          "notes": "Full notice text read from https://www.thegazette.co.uk/notice/2665931/data.xml on 20 December 2026."
+        }
+      ],
+      "notes": "Only useful if an address-level source fixes 1036A on a plan; the notice proves the address, postcode and date, not the building's history."
+    },
+    {
+      "id": "lead_gazette_trent_terrace_homonyms_out_of_area",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "The Gazette (London and Edinburgh) - out-of-area 'Trent Terrace' homonyms: Burton-upon-Trent, Shardlow and Litchurch (Derby), Aberystwyth, and 'River Trent Terrace' gravels",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/51824/page/8816",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "A London Gazette notice of 28 July 1989 (issue 51824, page 8816) records an order sought for 1 September 1989 stopping up 'a certain part of the highway forming part of Trent Terrace and formerly part of Wetmore Bus Park, Burton-upon-Trent, in the County of Stafford'.",
+        "A Burton-upon-Trent waiting-restriction notice of 26 September 1986 (issue 50667, page 12513) lists 'Trent Terrace, north-west side, for a distance of 36 metres in a south-westerly direction from its junction with Shobnall Street'.",
+        "A conservation-area schedule of 13 August 1970 (issue 45171, page 8999) lists 'Trent Terrace' among High Street and Bridge Street addresses and Abbey Arcade; the retrieved snippet does not name the town.",
+        "A Trustee Act notice of 30 January 1940 (issue 34782, page 629) concerns Samuel Halford, 'late of Trent Terrace, Shardlow, in the county of Derby, Retired Butler', who died on 19 August 1939.",
+        "A partnership-dissolution notice of 2 September 1941 (issue 35263, page 5114) concerns Edward Birkin of 'Trent Terrace Shardlow in the county of Derby, Nurseryman' and Ronald Edward Birkin of Weston Road, Aston-on-Trent.",
+        "Derby county court notices published in 1868 (issues 23367 page 2083, 23374 page 2480 and 23381 page 2926, repeated in Edinburgh Gazette issue 7839 page 408) name 'John Colbourn, of No. 2, Trent-terrace, London-road, in the township of Litchurch, in the county of Derby, Higgler and Coal Dealer'.",
+        "A solicitors list of 21 December 1923 (issue 32890, page 8933) gives an Aberystwyth address OCR'd as 'Old Post Office Chambers, Trent. Terrace Eoad [Road], Aberystwyth'.",
+        "'River Trent Terrace Sands and Gravels' is a geological and water-abstraction term used at Barton Pit, Barton-under-Needwood, and at the Marley Building Materials works, Branston (issues 53982 page 4029 and 54819 page 7518; notice L-56995-520), not a street name.",
+        "Negative result: a Gazette full-text search for the exact phrase '962 Leek Road' returns no notices, 'Trent-terr' returns none, and the exact phrase 'Trent Terrace' returns no Hanley or Bucknall notice later than the 1923 George Henry Dutton entry already in this archive."
+      ],
+      "dates": [
+        "1989-07-28",
+        "1986-09-26",
+        "1970-08-13",
+        "1940-01-30",
+        "1941-09-02",
+        "1868-04-03",
+        "1868-04-28",
+        "1868-05-19",
+        "1923-12-21"
+      ],
+      "personalNames": [
+        "Samuel Halford",
+        "Edward Birkin",
+        "Ronald Edward Birkin",
+        "John Colbourn"
+      ],
+      "placeNames": [
+        "Burton-upon-Trent",
+        "Shardlow",
+        "Litchurch",
+        "Derby",
+        "Aberystwyth",
+        "Barton-under-Needwood",
+        "Branston",
+        "Hanley"
+      ],
+      "localityTags": [
+        "Trent Terrace"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The Gazette (The Stationery Office, published by Authority)",
+          "reference": "London Gazette issues 51824 p. 8816, 50667 p. 12513, 45171 p. 8999, 34782 p. 629, 35263 p. 5114, 23367 p. 2083, 23374 p. 2480, 23381 p. 2926, 32890 p. 8933, 53982 p. 4029 and 54819 p. 7518; Edinburgh Gazette issue 7839 p. 408; notice L-56995-520",
+          "notes": "Read only as The Gazette's own OCR search-result snippets from https://www.thegazette.co.uk/all-notices/notice/data.json (text='Trent Terrace'), 20 December 2026; the scanned page images were not visually inspected. Notice L-56995-520 was read in full through its data.xml."
+        }
+      ],
+      "notes": "Purpose is quarantine, not history: these notices show 'Trent Terrace' is not a unique street name. If adopted, promote into archivalRecords.json excludedHomonyms (name 'Trent Terrace', locations Burton-upon-Trent, Shardlow, Litchurch (Derby) and Aberystwyth) rather than into a transcription record."
+    },
+    {
+      "id": "lead_bucknall_home_guard_band_holman_1941",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Gavin Holman, 'Fighting at home — the brass bands that became part of the civil defence war effort on the home front during WW2' (11 June 2020, DOI 10.17613/N5N2-V292, p. 7) & Staffs Home Guard Memories",
+      "sourceUrl": "https://ibew.org.uk/GH082-homeguard.pdf",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Gavin Holman (11 June 2020, DOI 10.17613/N5N2-V292, p. 7) states that Bucknall Ex-Service Men's Band was renamed 2nd Battalion Staffordshire Home Guard Band in February 1941 under conductor E.W. Cotterill, who also conducted Hanley Home Guard Brass Band / 4th Staffs HG (May 1941) and Newcastle Home Guard Brass Band / 15th Staffs HG (December 1941).",
+        "Staffs Home Guard Memories (https://staffshomeguard.co.uk/DotherReminiscencesStaffsstaffshg.htm) identifies the 2nd Staffs Battalion as Burslem (Lt-Col R. Brown) and the 4th Staffs Battalion as Hanley, creating an unresolved 2nd-vs-4th Battalion discrepancy with Holman's Bucknall assignment.",
+        "Neither secondary source establishes Home Guard operational boundaries or coverage of Trent Terrace / 962 Leek Road."
+      ],
+      "dates": [
+        "1941-02",
+        "1941-05",
+        "1941-12"
+      ],
+      "personalNames": [
+        "E.W. Cotterill",
+        "Lt-Col R. Brown"
+      ],
+      "placeNames": [
+        "Bucknall",
+        "Hanley",
+        "Burslem",
+        "Newcastle-under-Lyme"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office / Contemporary Local Press",
+          "reference": "SRO D615, 6753, D4574, 5249; Evening Sentinel / Staffordshire Advertiser (1941)",
+          "notes": "Secondary compilation (Holman 2020) and web reminiscence (Staffs Home Guard Memories); requires primary corroboration of band minutes, battalion affiliation, and 2nd-vs-4th Battalion discrepancy before promotion."
+        }
+      ],
+      "notes": "Quarantined secondary lead (Notion Sync #31, 84dc3a67-510d-4798-a53d-796eba147dd0). Explicitly records the unresolved 2nd-vs-4th Battalion discrepancy and confirms this does not establish operational boundaries or coverage of Trent Terrace / 962 Leek Road.",
+      "promotedRecordId": null
+    },
+    {
+      "id": "lead_bucknall_brass_band_florence_holman",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Gavin Holman, 'Brass Bands of the British Isles 1800–2018: a historical directory' (Bucknall Brass Band & Bucknall Ex-Servicemen's Band / Florence Brass)",
+      "sourceUrl": "https://ibew.org.uk/GH019-brassbandsofbritisles.pdf",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Gavin Holman's historical directory (also hosted at https://www.academia.edu/36055201/Brass_Bands_of_the_British_Isles_1800_2018_a_historical_directory) lists Bucknall Brass Band (1890s) and Bucknall Ex-Servicemen's Band (1928, conductor Mr Henshall) as former names of Florence Brass.",
+        "This lineage claim is uncorroborated by Staffordshire Past Track or florencebrass.com and requires primary corroboration via contemporary press, band minutes, or Staffordshire Record Office holdings (D615, 6753, D4574, 5249)."
+      ],
+      "dates": [
+        "1890s",
+        "1928"
+      ],
+      "personalNames": [
+        "Mr Henshall"
+      ],
+      "placeNames": [
+        "Bucknall",
+        "Florence",
+        "Stoke-on-Trent"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office / Contemporary Local Press",
+          "reference": "SRO D615, 6753, D4574, 5249; contemporary band minutes and Staffordshire newspapers",
+          "notes": "Uncorroborated directory lineage entry; keep strictly quarantined until verified against primary records."
+        }
+      ],
+      "notes": "Quarantined secondary lead (Notion Sync #31, 84dc3a67-510d-4798-a53d-796eba147dd0). Do not promote into primary records without independent primary corroboration.",
+      "promotedRecordId": null
+    },
+    {
+      "id": "lead_chatterley_iron_co_tna_sro_catalogue",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "TNA & Staffordshire RO Uninspected Catalogue Leads — Chatterley Iron Company Ltd (BT 31/1062/1898C, BT 34/39/1898c, C 26/108, C 26/109, D1798/684/26/8)",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C4799451",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Catalogue-level references exist for Chatterley Iron Company Ltd across The National Archives (BT 31/1062/1898C, BT 34/39/1898c, C 26/108, C 26/109) and Staffordshire Record Office (D1798/684/26/8).",
+        "Original files have not been inspected; do not infer that Charles James Homer was a Chatterley Iron Co. director or colliery owner from catalogue titles alone."
+      ],
+      "dates": [
+        "1865-1898"
+      ],
+      "personalNames": [
+        "Charles James Homer"
+      ],
+      "placeNames": [
+        "Chatterley",
+        "Bucknall",
+        "Tunstall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The National Archives / Staffordshire Record Office",
+          "reference": "TNA BT 31/1062/1898C (C4799451), BT 34/39/1898c, C 26/108, C 26/109; SRO D1798/684/26/8",
+          "notes": "Catalogue level only; inspect originals before asserting any corporate officer or mineral-lease link to Bucknall or C. J. Homer."
+        }
+      ],
+      "notes": "Quarantined uninspected catalogue lead (Notion Sync #30, a04c03fa-272d-4ed7-a939-03d3b816f089).",
+      "promotedRecordId": null
+    },
+    {
+      "id": "lead_manchester_m136_haslam_ivy_house_1850",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Manchester Archives M136/2/3/1414 (5 Oct 1850) — Dr E. Y. Haslam, Grammar School, Ivy House, near Hanley",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/8c8ff06d-265d-41d8-a85b-96b629b9192f",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Manchester Archives catalogue entry M136/2/3/1414 (5 October 1850) names Dr E. Y. Haslam, Grammar School, Ivy House, near Hanley.",
+        "Unproven whether this 'Ivy House, near Hanley' is the same property as the Ivy House, Hanley residence of Charles James Homer (died 4 Nov 1893) or the Ivy House estate near Bucknall."
+      ],
+      "dates": [
+        "1850-10-05"
+      ],
+      "personalNames": [
+        "Dr E. Y. Haslam"
+      ],
+      "placeNames": [
+        "Ivy House",
+        "Hanley"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Manchester Archives+ (via TNA Discovery)",
+          "reference": "M136/2/3/1414 (8c8ff06d-265d-41d8-a85b-96b629b9192f)",
+          "notes": "Catalogue level only; unproven as the same Ivy House."
+        }
+      ],
+      "notes": "Quarantined uninspected catalogue lead (Notion Sync #30, a04c03fa-272d-4ed7-a939-03d3b816f089).",
+      "promotedRecordId": null
+    },
+    {
+      "id": "lead_gazette_ocr_only_shaw_mccluskie_cowlishaw",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "The London Gazette OCR-Only Uninspected Leads — Issues 21956 (1857), 27842 (1905) & 32424 (1921)",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/32424/page/6524",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "London Gazette Issue 21956 pp. 100/102 (1857): OCR-only lead naming Thomas Cotterell/Cotterill Shaw.",
+        "London Gazette Issue 27842 p. 6734 (1905): OCR-only lead naming James McCluskie.",
+        "London Gazette Issue 32424 p. 6524 (1921): OCR-only lead naming Cowlishaw as executor of Julia Amelia Bendall."
+      ],
+      "dates": [
+        "1857",
+        "1905",
+        "1921"
+      ],
+      "personalNames": [
+        "Thomas Cotterell Shaw",
+        "James McCluskie",
+        "William Adams Cowlishaw",
+        "Julia Amelia Bendall"
+      ],
+      "placeNames": [
+        "Hanley",
+        "Bucknall",
+        "Stoke-on-Trent"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The London Gazette",
+          "reference": "Issues 21956 pp. 100/102 (1857), 27842 p. 6734 (1905), and 32424 p. 6524 (1921)",
+          "notes": "OCR search snippets only; original scanned Gazette pages have not been visually verified."
+        }
+      ],
+      "notes": "Quarantined OCR-only Gazette leads (Notion Sync #30, a04c03fa-272d-4ed7-a939-03d3b816f089). Inspect page scans directly before promoting.",
+      "promotedRecordId": null
     }
   ]
 }
