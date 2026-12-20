@@ -36,6 +36,7 @@ import {
 import type { VideoLink } from '../data/types';
 import { WALKTHROUGH_SUMMARIES, type WalkthroughSummary } from '../data/walkthroughsIndex';
 import { useActionMenu } from '../hooks/useActionMenu';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { getExploreMediaEntry } from '../utils/exploreMedia';
 import type { TabId } from '../utils/hashState';
 import { shouldUseExploreCardMatte } from '../utils/mediaFraming';
@@ -449,6 +450,8 @@ export default function ExploreBelowFold({
   const isSpotted = externalIsSpotted ?? hookIsSpotted;
   const passportSpottedCount = externalPassportSpottedCount ?? allWalkthroughSpottedCount;
   const passportTotalCount = externalPassportTotalCount ?? totalWalkthroughStampCount;
+  const isSmUp = useMediaQuery('(min-width: 640px)', { defaultValue: true });
+  const isLgUp = useMediaQuery('(min-width: 1024px)', { defaultValue: true });
   const [query, setQuery] = useState<string>(initialQuery ?? '');
   const [themeFilter, setThemeFilter] = useState<StoryThemeId>('all');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(() =>
@@ -840,7 +843,12 @@ export default function ExploreBelowFold({
                 >
                   {photo &&
                     (() => {
-                      const useMatte = shouldUseExploreCardMatte(photo.variant);
+                      const cardFrameAspect = !isSmUp
+                        ? 16 / 9
+                        : isLeadCard && isLgUp
+                          ? 16 / 9
+                          : 4 / 3;
+                      const useMatte = shouldUseExploreCardMatte(photo.variant, cardFrameAspect);
                       return (
                         <div
                           data-explore-media-mode={useMatte ? 'matte' : 'cover'}
@@ -1030,7 +1038,7 @@ export default function ExploreBelowFold({
             >
               Trails &amp; Passport
             </h2>
-            <p className="text-xs text-ink-secondary mt-0.5">
+            <p className="text-copy-meta text-ink-secondary mt-0.5">
               {WALKING_ADVENTURES_INDEX.length} curated walking adventures
               {passportTotalCount > 0
                 ? ` · ${passportSpottedCount}/${passportTotalCount} clues stamped`

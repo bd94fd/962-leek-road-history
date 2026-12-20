@@ -839,7 +839,8 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     );
 
     const heroMedia = container.querySelector('section picture')?.parentElement?.parentElement;
-    expect(heroMedia?.className).toContain('aspect-[3/2]');
+    expect(heroMedia?.className).toContain('aspect-[16/9]');
+    expect(heroMedia?.className).toContain('sm:aspect-[19/10]');
     expect(heroMedia?.className).toContain('min-h-[240px]');
 
     const storyGrid = await waitFor(() => {
@@ -852,5 +853,161 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     const firstCardMedia = cards[0].querySelector('[data-explore-media-mode]');
     expect(firstCardMedia?.className).toContain('aspect-[16/9]');
     expect(firstCardMedia?.className).toContain('sm:aspect-[4/3]');
+  });
+
+  it('Wave 92: wraps citation-disclosure-toggle labels with text-left and no single-line truncation', () => {
+    render(
+      <CitationList
+        sourceIds={['vch_staffs_vol8', 'academic_klemperer_boothroyd_2004', 'alan_godfrey_12_14']}
+        compact
+        collapsible
+      />
+    );
+
+    const toggle = screen.getByTestId('citation-disclosure-toggle');
+    expect(toggle.className).toContain('text-left');
+    expect(toggle.className).toContain('max-w-full');
+    expect(toggle.className).toContain('self-start');
+
+    const labelSpan = toggle.querySelector('span');
+    expect(labelSpan).toBeTruthy();
+    expect(labelSpan?.className).toContain('min-w-0');
+    expect(labelSpan?.className).toContain('whitespace-normal');
+    expect(labelSpan?.className).toContain('break-words');
+    expect(labelSpan?.className).toContain('leading-snug');
+    expect(labelSpan?.className).not.toContain('truncate');
+
+    const chevron = toggle.querySelector('svg');
+    expect(chevron?.getAttribute('class')).toContain('shrink-0');
+  });
+
+  it('Wave 92: switches Explore story cards and StoryReaderModal hero matte framing cleanly between desktop and mobile viewports', async () => {
+    const [{ ENRICHED_LOCAL_STORIES }, { default: StoryReaderModal }] = await Promise.all([
+      import('../data/localStories'),
+      import('./StoryReaderModal'),
+    ]);
+
+    const originalMatchMedia = window.matchMedia;
+    const mockViewport = (isSmUp: boolean, isLgUp: boolean) => {
+      window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+        matches:
+          query === '(min-width: 640px)'
+            ? isSmUp
+            : query === '(min-width: 1024px)'
+              ? isLgUp
+              : false,
+        media: query,
+        onchange: null,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      }));
+    };
+
+    try {
+      // Desktop (sm+ and lg+): 16:9 story cards use archival matte inside 4:3 frames; 4:3 cards stay cover
+      mockViewport(true, true);
+      const desktopExplore = render(
+        <ExploreTab
+          onSelectTab={vi.fn()}
+          onStartGuidedWalk={vi.fn()}
+          onJumpToMapLandmark={vi.fn()}
+          onWalkTrailOnMap={vi.fn()}
+          onOpenStory={vi.fn()}
+        />
+      );
+      await waitFor(() => {
+        expect(desktopExplore.container.querySelectorAll('article').length).toBe(28);
+      });
+      const desktopNorthwood = desktopExplore.container
+        .querySelector('[data-explore-media-mode] img[src*="commons_2024_aerial_northwood_park"]')
+        ?.closest('[data-explore-media-mode]');
+      const desktopHazelhurst = desktopExplore.container
+        .querySelector('[data-explore-media-mode] img[src*="commons_2024_hazelhurst_aqueduct"]')
+        ?.closest('[data-explore-media-mode]');
+      const desktopWarMemorial = desktopExplore.container
+        .querySelector('[data-explore-media-mode] img[src*="commons_2006_bucknall_war_memorial"]')
+        ?.closest('[data-explore-media-mode]');
+      expect(desktopNorthwood?.getAttribute('data-explore-media-mode')).toBe('matte');
+      expect(desktopHazelhurst?.getAttribute('data-explore-media-mode')).toBe('matte');
+      expect(desktopWarMemorial?.getAttribute('data-explore-media-mode')).toBe('cover');
+      desktopExplore.unmount();
+
+      // Mobile (< 640px): 4:3 cards use archival matte inside mobile 16:9 frames; 16:9 cards stay cover
+      mockViewport(false, false);
+      const mobileExplore = render(
+        <ExploreTab
+          onSelectTab={vi.fn()}
+          onStartGuidedWalk={vi.fn()}
+          onJumpToMapLandmark={vi.fn()}
+          onWalkTrailOnMap={vi.fn()}
+          onOpenStory={vi.fn()}
+        />
+      );
+      await waitFor(() => {
+        expect(mobileExplore.container.querySelectorAll('article').length).toBe(28);
+      });
+      const mobileNorthwood = mobileExplore.container
+        .querySelector('[data-explore-media-mode] img[src*="commons_2024_aerial_northwood_park"]')
+        ?.closest('[data-explore-media-mode]');
+      const mobileWarMemorial = mobileExplore.container
+        .querySelector('[data-explore-media-mode] img[src*="commons_2006_bucknall_war_memorial"]')
+        ?.closest('[data-explore-media-mode]');
+      expect(mobileNorthwood?.getAttribute('data-explore-media-mode')).toBe('cover');
+      expect(mobileWarMemorial?.getAttribute('data-explore-media-mode')).toBe('matte');
+      mobileExplore.unmount();
+
+      // StoryReaderModal: wide 1.78:1 - 1.90:1 covers use archival matte on mobile 4:3 and cover on desktop 16:10
+      const wideIds = [
+        'steam-trains-down-the-road',
+        'northwood-park-schools-and-loop-line',
+        'hazelhurst-aqueduct-and-upper-caldon',
+      ];
+      for (const id of wideIds) {
+        const story = ENRICHED_LOCAL_STORIES.find((s) => s.id === id);
+        expect(story).toBeDefined();
+        if (!story) continue;
+
+        mockViewport(false, false);
+        const mobileReader = render(
+          <StoryReaderModal
+            story={story}
+            onClose={vi.fn()}
+            onSelectImage={vi.fn()}
+            onShowOnMap={vi.fn()}
+          />
+        );
+        await waitFor(() => {
+          expect(
+            mobileReader.container
+              .querySelector('[data-story-hero-media-mode]')
+              ?.getAttribute('data-story-hero-media-mode')
+          ).toBe('matte');
+        });
+        mobileReader.unmount();
+
+        mockViewport(true, true);
+        const desktopReader = render(
+          <StoryReaderModal
+            story={story}
+            onClose={vi.fn()}
+            onSelectImage={vi.fn()}
+            onShowOnMap={vi.fn()}
+          />
+        );
+        await waitFor(() => {
+          expect(
+            desktopReader.container
+              .querySelector('[data-story-hero-media-mode]')
+              ?.getAttribute('data-story-hero-media-mode')
+          ).toBe('cover');
+        });
+        desktopReader.unmount();
+      }
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
   });
 });

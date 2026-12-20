@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
+import exploreMedia from '../data/exploreMedia.json';
 import {
   getVariantAspectRatio,
   shouldUseArchivalMatte,
@@ -68,14 +69,32 @@ describe('mediaFraming — aspect-aware archival matte framing', () => {
     expect(shouldUseArchivalMatte({ width: 800, height: 600, profile: 'photo' }, 0)).toBe(false);
   });
 
-  it('shouldUseExploreCardMatte keeps photos from 1.0:1 up to 2.0:1 full-bleed while matting document-lossless scans and extreme ratios', () => {
-    // Near-square (1.068:1 Adderley Green Colliery) and standard wide landscape (16:9 and 1.90:1 Bucknall Station) stay full-bleed
-    expect(shouldUseExploreCardMatte({ width: 502, height: 470, profile: 'photo' })).toBe(false);
-    expect(shouldUseExploreCardMatte({ width: 2800, height: 1575, profile: 'photo' })).toBe(false);
-    expect(shouldUseExploreCardMatte({ width: 640, height: 337, profile: 'photo' })).toBe(false);
-    expect(shouldUseExploreCardMatte({ width: 2000, height: 1000, profile: 'photo' })).toBe(false);
+  it('shouldUseExploreCardMatte enforces the shared 1.25x mismatch threshold across 4:3 desktop and 16:9 mobile frames', () => {
+    // Near-square (1.068:1 Adderley Green Colliery) stays full-bleed on desktop 4:3 (1.248x <= 1.25x)
+    // but switches to archival matte on mobile 16:9 (1.665x > 1.25x)
+    expect(shouldUseExploreCardMatte({ width: 502, height: 470, profile: 'photo' }, 4 / 3)).toBe(
+      false
+    );
+    expect(shouldUseExploreCardMatte({ width: 502, height: 470, profile: 'photo' }, 16 / 9)).toBe(
+      true
+    );
 
-    // Document scans, extreme panoramas (>2.0:1), and tall portraits (<1.0:1) remain matted
+    // Wide 16:9 and 1.90:1 covers switch to archival matte in 4:3 frames (1.334x / 1.424x > 1.25x)
+    // while remaining full-bleed in 16:9 frames (1.000x / 1.068x <= 1.25x)
+    expect(shouldUseExploreCardMatte({ width: 2800, height: 1575, profile: 'photo' }, 4 / 3)).toBe(
+      true
+    );
+    expect(shouldUseExploreCardMatte({ width: 2800, height: 1575, profile: 'photo' }, 16 / 9)).toBe(
+      false
+    );
+    expect(shouldUseExploreCardMatte({ width: 640, height: 337, profile: 'photo' }, 4 / 3)).toBe(
+      true
+    );
+    expect(shouldUseExploreCardMatte({ width: 640, height: 337, profile: 'photo' }, 16 / 9)).toBe(
+      false
+    );
+
+    // Document scans, extreme panoramas, and tall portraits remain matted
     expect(
       shouldUseExploreCardMatte({ width: 1200, height: 900, profile: 'document-lossless' })
     ).toBe(true);
@@ -86,5 +105,24 @@ describe('mediaFraming — aspect-aware archival matte framing', () => {
     // Missing or invalid dimensions default safely to cover
     expect(shouldUseExploreCardMatte(undefined)).toBe(false);
     expect(shouldUseExploreCardMatte({ width: 0, height: 400, profile: 'photo' })).toBe(false);
+  });
+
+  it('keeps all 28 exploreMedia story covers within 1.25x crop mismatch on both desktop 4:3 and mobile 16:9 frames', () => {
+    const entries = Object.values(exploreMedia);
+    expect(entries).toHaveLength(28);
+
+    for (const entry of entries) {
+      const { width, height, profile } = entry.variant;
+      const aspect = width / height;
+      const variant = { width, height, profile: profile as 'photo' | 'document-lossless' };
+
+      for (const frameAspect of [4 / 3, 16 / 9, 16 / 10]) {
+        const mismatch = Math.max(aspect / frameAspect, frameAspect / aspect);
+        const matte = shouldUseExploreCardMatte(variant, frameAspect);
+        if (!matte) {
+          expect(mismatch).toBeLessThanOrEqual(1.25);
+        }
+      }
+    }
   });
 });

@@ -45,25 +45,26 @@ export function shouldUseArchivalMatte(
   return getAspectMismatchRatio(variant, frameAspectRatio) > ASPECT_MISMATCH_THRESHOLD;
 }
 
-const EXPLORE_CARD_MIN_PHOTO_ASPECT = 1.0;
-const EXPLORE_CARD_MAX_PHOTO_ASPECT = 2.0;
-
 /**
- * Framing helper for 4:3 Explore story cards. Keeps standard landscape and
- * near-square photographs (`profile === 'photo'`, 1.0:1 through 2.0:1) full-bleed
- * `object-cover` while reserving archival matte framing for `document-lossless`
- * scans, tall portraits (< 1.0:1), and extreme panoramas (> 2.0:1).
+ * Framing helper for Explore story cards. Enforces the shared 1.25x
+ * `ASPECT_MISMATCH_THRESHOLD` against the active viewport frame ratio
+ * (defaulting to the desktop 4:3 card frame) so wide 16:9 covers, near-square
+ * photos on mobile 16:9 frames, portraits, panoramas, and `document-lossless`
+ * scans render uncropped inside an archival matte.
  */
 export function shouldUseExploreCardMatte(
-  variant?: Pick<ImageVariant, 'profile'> & Partial<Pick<ImageVariant, 'width' | 'height'>>
+  variant?: Pick<ImageVariant, 'profile'> & Partial<Pick<ImageVariant, 'width' | 'height'>>,
+  frameAspectRatio = 4 / 3
 ): boolean {
   if (!variant) return false;
   if (variant.profile === 'document-lossless') return true;
-  const aspect = getVariantAspectRatio({
-    profile: variant.profile,
-    width: variant.width ?? 0,
-    height: variant.height ?? 0,
-  });
-  if (aspect === null) return false;
-  return aspect < EXPLORE_CARD_MIN_PHOTO_ASPECT || aspect > EXPLORE_CARD_MAX_PHOTO_ASPECT;
+  if (!variant.width || !variant.height) return false;
+  return shouldUseArchivalMatte(
+    {
+      profile: variant.profile,
+      width: variant.width,
+      height: variant.height,
+    },
+    frameAspectRatio
+  );
 }

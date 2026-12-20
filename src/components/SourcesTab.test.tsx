@@ -50,4 +50,27 @@ describe('SourcesTab — citation toolbar layout and accessible labels (WCAG 2.2
     await user.click(mlaBtn);
     expect(mlaBtn.getAttribute('aria-pressed')).toBe('true');
   });
+
+  it('wraps Cited by cross-reference pills cleanly without single-line truncation or sm:max-w-[380px] clipping', async () => {
+    const { container } = render(<SourcesTab onNavigateTab={() => undefined} />);
+
+    const pillButtons = await within(container).findAllByTitle(/ · /);
+    expect(pillButtons.length).toBeGreaterThan(0);
+
+    for (const pill of pillButtons.slice(0, 10)) {
+      expect(pill.className).toContain('text-left');
+      expect(pill.className).toContain('rounded-xl');
+      expect(pill.className).toContain('max-w-full');
+
+      const spans = pill.querySelectorAll('span');
+      expect(spans.length).toBeGreaterThanOrEqual(2);
+      expect(spans[0].className).toContain('shrink-0');
+      expect(spans[1].className).toContain('min-w-0');
+      expect(spans[1].className).toContain('whitespace-normal');
+      expect(spans[1].className).toContain('break-words');
+      expect(spans[1].className).toContain('leading-snug');
+      expect(spans[1].className).not.toContain('truncate');
+      expect(spans[1].className).not.toContain('sm:max-w-[380px]');
+    }
+  });
 });

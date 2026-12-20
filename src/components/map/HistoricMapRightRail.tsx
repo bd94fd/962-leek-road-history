@@ -844,7 +844,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                       data-testid="inspector-linked-records"
                       className="pt-3 border-t border-border-hairline space-y-2.5"
                     >
-                      <p className="text-micro-label font-mono-ref uppercase tracking-wider text-ink-secondary">
+                      <p className="text-copy-meta font-mono-ref font-semibold uppercase tracking-wider text-ink-secondary">
                         Linked Corridor Records
                       </p>
 

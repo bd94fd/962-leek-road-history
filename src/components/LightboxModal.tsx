@@ -1609,7 +1609,10 @@ const LightboxModal = memo(function LightboxModal({
           className="shrink-0 px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm text-paper-bg border-t border-white/15 space-y-2 overflow-y-auto max-h-[42vh] sm:max-h-[30vh]"
         >
           <div className="flex items-start justify-between gap-2">
-            <p id="lightbox-caption" className="text-sm sm:text-base leading-snug text-white">
+            <p
+              id="lightbox-caption"
+              className="text-copy-secondary sm:text-base leading-relaxed text-white"
+            >
               {item.caption}
             </p>
             <button
@@ -1636,7 +1639,7 @@ const LightboxModal = memo(function LightboxModal({
           >
             <dl
               id="lightbox-meta"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1 text-xs font-mono-ref text-border-hairline"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1 text-copy-meta font-mono-ref text-border-hairline"
             >
               <div className="min-w-0">
                 <dt className="inline text-border-hairline/70">Source: </dt>
@@ -1858,7 +1861,7 @@ const LightboxModal = memo(function LightboxModal({
                 data-testid="lightbox-sibling-strip"
                 className="pt-2 border-t border-white/15 space-y-1.5"
               >
-                <p className="text-xs font-mono-ref uppercase tracking-wider text-border-hairline">
+                <p className="text-copy-meta font-mono-ref uppercase tracking-wider text-border-hairline">
                   More photos at this location ({siblingPlates.length})
                 </p>
                 <ul
@@ -1895,10 +1898,10 @@ const LightboxModal = memo(function LightboxModal({
                             className="w-12 h-9 rounded"
                           />
                           <span className="min-w-0 flex-1">
-                            <span className="block text-xs font-mono-ref text-[#F4D39E] truncate">
+                            <span className="block text-copy-meta font-mono-ref text-[#F4D39E] truncate">
                               {sibling.date}
                             </span>
-                            <span className="block text-xs leading-tight line-clamp-2">
+                            <span className="block text-copy-secondary line-clamp-2">
                               {sibling.caption}
                             </span>
                           </span>
@@ -1915,7 +1918,7 @@ const LightboxModal = memo(function LightboxModal({
                 data-testid="lightbox-nearby-strip"
                 className="pt-2 border-t border-white/15 space-y-1.5"
               >
-                <p className="text-xs font-mono-ref uppercase tracking-wider text-border-hairline">
+                <p className="text-copy-meta font-mono-ref uppercase tracking-wider text-border-hairline">
                   Nearby photos ({nearbyPlates.length})
                 </p>
                 <ul
@@ -1941,13 +1944,13 @@ const LightboxModal = memo(function LightboxModal({
                           className="w-12 h-9 rounded"
                         />
                         <span className="min-w-0 flex-1">
-                          <span className="flex items-center justify-between gap-1 text-xs font-mono-ref text-[#F4D39E]">
+                          <span className="flex items-center justify-between gap-1 text-copy-meta font-mono-ref text-[#F4D39E]">
                             <span className="truncate">{nearby.date}</span>
                             <span className="shrink-0 px-1.5 py-0.5 rounded bg-white/15 text-white text-xs">
                               {distanceBadge}
                             </span>
                           </span>
-                          <span className="block text-xs leading-tight line-clamp-2">
+                          <span className="block text-copy-secondary line-clamp-2">
                             {nearby.caption}
                           </span>
                         </span>
