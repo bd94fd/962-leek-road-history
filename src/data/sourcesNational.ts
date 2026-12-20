@@ -266,11 +266,14 @@ export const NATIONAL_SOURCES = {
   },
   tna_d4452_1_1: {
     id: 'tna_d4452_1_1',
-    label: 'Staffordshire RO D4452/2/3/1/1 (July 1917 Cadman Lease, Bucknall Saw Mills)',
+    label:
+      'Staffordshire RO D4452/2/3/1/1 (July 1917 Cadman Lease, Bucknall Saw Mills — 2a 1r 36p, £53, 7 yrs from 29 Sep 1916, plan by F. Heaton & Sons, Endon)',
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/1',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/e56d7617-e60e-472e-b3d4-772adfb63f37',
+    accessNote:
+      'TNA Discovery catalogue description only (original deed and plan uninspected). Collection provenance: D4452 Knight and Sons, solicitors of Newcastle-under-Lyme > Business Clients > Bucknall Saw Mills Ltd > D4452/2/3/1. Bounds 2a 1r 36p by Bucknall Road, River Trent, NSR, and Abbey Road; catalogue does not name Trent Terrace.',
   },
   tna_d4452_1_3: {
     id: 'tna_d4452_1_3',
@@ -290,11 +293,14 @@ export const NATIONAL_SOURCES = {
   },
   tna_d4452_1_10: {
     id: 'tna_d4452_1_10',
-    label: 'Staffordshire RO D4452/2/3/1/10 (31 Jan 1963 Abbey Road Conveyance)',
+    label:
+      'Staffordshire RO D4452/2/3/1/10 (31 Jan 1963 Abbey Road Conveyance to Gulf Oil (Great Britain) Ltd, £19,050)',
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/10',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/c8b4b5eb-660f-4539-af1a-3de1785c06b1',
+    accessNote:
+      'TNA Discovery catalogue description only (original deed uninspected): conveyance of land on south-easterly side of Abbey Road to Gulf Oil (Great Britain) Limited for £19,050.',
   },
   tna_d4452_1_11: {
     id: 'tna_d4452_1_11',
@@ -351,11 +357,14 @@ export const NATIONAL_SOURCES = {
   },
   tna_d4452_1_19: {
     id: 'tna_d4452_1_19',
-    label: 'Staffordshire RO D4452/2/3/1/19 (1970 Bucknall Saw Mills Deed)',
+    label:
+      'Staffordshire RO D4452/2/3/1/19 (20 Jan 1970 Draft Conveyance to W. T. Tideswell & R. Rose the younger, motor car dealers, £4,000)',
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/19',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/e47d777e-8f7c-49ca-840b-ac4b9f9e5c94',
+    accessNote:
+      'TNA Discovery catalogue description only (original draft deed uninspected): 20 Jan 1970 draft conveyance to William Thomas Tideswell & Reginald Rose the younger, motor car dealers, £4,000.',
   },
   tna_sd4842_42_72: {
     id: 'tna_sd4842_42_72',
@@ -417,11 +426,14 @@ export const NATIONAL_SOURCES = {
   },
   london_gazette_1899_colliery: {
     id: 'london_gazette_1899_colliery',
-    label: 'The London Gazette, Issue 27067 p. 2172 (1899 Colliery)',
+    label:
+      'The London Gazette, Issue 27067 p. 2172 (31 Mar 1899 — Hanley Colliery Co. Ltd / W. A. Cowlishaw)',
     repository: 'The London Gazette',
     sourceTier: 'official',
     archiveRef: 'Issue 27067, p. 2172',
     url: 'https://www.thegazette.co.uk/London/issue/27067/page/2172',
+    accessNote:
+      'Also cross-links executor William Adams Cowlishaw (local Potteries insolvency practitioner; see London Gazette Issue 28187 p. 7583 and C. J. Homer estate declaration D4452/2/3/1/7).',
   },
   london_gazette_1905_colliery: {
     id: 'london_gazette_1905_colliery',
@@ -868,11 +880,13 @@ export const NATIONAL_SOURCES = {
   tna_d4452_1_4: {
     id: 'tna_d4452_1_4',
     label:
-      'Staffordshire RO D4452/2/3/1/4 (1924 Requisition Reciting 28 Jun 1875 Conveyance to C. J. Homer)',
+      'Staffordshire RO D4452/2/3/1/4 (1924 Requisition Reciting 28 Jun 1875 Conveyance from Thomas Bourdillon & others to C. J. Homer)',
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/4 (1924, reciting 1875)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/a8e9f4f3-fb06-438a-9998-d2ffcfc3a53a',
+    accessNote:
+      'TNA Discovery catalogue description only (original requisition uninspected); recites 28 Jun 1875 conveyance from Thomas Bourdillon & others to Charles J. Homer.',
   },
   tna_d4452_1_5: {
     id: 'tna_d4452_1_5',
@@ -892,11 +906,14 @@ export const NATIONAL_SOURCES = {
   },
   tna_d4452_1_8: {
     id: 'tna_d4452_1_8',
-    label: 'Staffordshire RO D4452/2/3/1/8 (29 Sep 1924 Conveyance, £3,509 10s)',
+    label:
+      'Staffordshire RO D4452/2/3/1/8 (29 Sep 1924 Bucknall Saw Mills Ltd Purchase Conveyance, £3,509 10s)',
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/8 (29 Sep 1924)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/47b981e0-c2a8-45ed-a0a6-8c4d82c95236',
+    accessNote:
+      'TNA Discovery catalogue description only (original conveyance uninspected): 29 Sep 1924 purchase for £3,509 10s.',
   },
   tna_d4452_1_12: {
     id: 'tna_d4452_1_12',
@@ -1665,11 +1682,13 @@ export const NATIONAL_SOURCES = {
   tna_d4452_1_2: {
     id: 'tna_d4452_1_2',
     label:
-      'Staffordshire RO D4452/2/3/1/2 (25 Apr 1917 — Counterpart lease of land in Abbey Road, Bucknall, Homer Trustees to James Cadman, £53 rent, 7-year term, plan by F. Heaton & Sons)',
+      'Staffordshire RO D4452/2/3/1/2 (25 Apr 1917 — Counterpart lease of 2a 1r 36p in Abbey Road, Bucknall, Homer Trustees to James Cadman, £53 rent, 7 yrs from 29 Sep 1916, plan by F. Heaton & Sons, Endon)',
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'Staffs RO D4452/2/3/1/2 (4a79d3de-9404-4d93-81ef-2ae245374b88)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/4a79d3de-9404-4d93-81ef-2ae245374b88',
+    accessNote:
+      'TNA Discovery catalogue description only (original counterpart lease and plan uninspected). Bounds 2a 1r 36p by Bucknall Road, River Trent, NSR, and Abbey Road; catalogue does not name Trent Terrace.',
   },
   tna_c54_16824_2: {
     id: 'tna_c54_16824_2',
@@ -4147,11 +4166,13 @@ export const NATIONAL_SOURCES = {
   tna_ed21_61007_corridor_school: {
     id: 'tna_ed21_61007_corridor_school',
     label:
-      'The National Archives, Kew — ED 21/61007: Board of Education — Bucknall / corridor school file (1939-1940)',
+      'The National Archives, Kew — ED 21/61007: Board of Education — Bucknall (Chapel Street) Temporary Council School, School No. 115/115 (1939–1940)',
     repository: 'The National Archives, Kew',
     sourceTier: 'primary',
-    archiveRef: 'ED 21/61007 (TNA Discovery C5311021)',
+    archiveRef: 'ED 21/61007 (TNA Discovery C5311021, School No. 115/115)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C5311021',
+    accessNote:
+      'Verified TNA Discovery catalogue entry for Bucknall (Chapel Street) Temporary Council School, Stoke-on-Trent LEA (School No. 115/115, 1939–1940); distinct from Hucknall, Nottinghamshire LEA files.',
   },
   london_gazette_43050_chapel_1963: {
     id: 'london_gazette_43050_chapel_1963',
@@ -5177,11 +5198,13 @@ export const NATIONAL_SOURCES = {
   tna_d4452_1_7: {
     id: 'tna_d4452_1_7',
     label:
-      'Staffordshire Record Office — D4452/2/3/1/7: Statutory Declaration relating to Homer Estate Deeds, Leek Road / Abbey Road, Bucknall (1924)',
+      'Staffordshire Record Office — D4452/2/3/1/7: Statutory Declaration relating to Homer Estate Deeds, Leek Road / Abbey Road, Bucknall (1924, executor William Adams Cowlishaw)',
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/7 (TNA Discovery 9fc69d12-3830-4d14-9c2a-180d948eddef)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/9fc69d12-3830-4d14-9c2a-180d948eddef',
+    accessNote:
+      'TNA Discovery catalogue description only (original declaration uninspected). London Gazette Issue 26484 p. 936 (13 Feb 1894) resolves the SRO catalogue variant "William Adam Cowlishaw" as William Adams Cowlishaw, cross-linked to his local Potteries insolvency-practitioner notices (Issues 27067 p. 2172 and 28187 p. 7583).',
   },
   hansard_1948_05_12_river_board_trent: {
     id: 'hansard_1948_05_12_river_board_trent',
@@ -9573,5 +9596,144 @@ export const NATIONAL_SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'OS 69/10528 (C13377209)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C13377209',
+  },
+  // --- Notion Research Archive Sync #30 & #31: Homer / Mossfield SRO Catalogue Records, London Gazette Notices & Modern Statutory Entities ---
+  sro_d3272_5_20_2_46_homer_warburton_1862: {
+    id: 'sro_d3272_5_20_2_46_homer_warburton_1862',
+    label:
+      'Staffordshire RO D3272/5/20/2/46 (1862) — Deed of indemnity re mines and minerals at Bucknall (Homer / Messrs. Warburton and others)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D3272/5/20/2/46 (TNA Discovery 2c882ca1-6a2a-4ac0-9c23-8b2bae090d07)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/2c882ca1-6a2a-4ac0-9c23-8b2bae090d07',
+    accessNote: 'TNA Discovery catalogue description only (original deed uninspected).',
+  },
+  sro_d1798_684_10_81_chatterley_mossfield_1874: {
+    id: 'sro_d1798_684_10_81_chatterley_mossfield_1874',
+    label:
+      'Staffordshire RO D1798/684/10/81 (1874) — Chatterley Iron Co. Certificate of contract for redemption of land tax with plan of Mossfield estate, Bucknall',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D1798/684/10/81 (TNA Discovery 950b9cf1-0468-4d3a-9e76-eb0a6cf26497)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/950b9cf1-0468-4d3a-9e76-eb0a6cf26497',
+    accessNote:
+      'TNA Discovery catalogue description only (original certificate and plan uninspected).',
+  },
+  london_gazette_26484_homer_estate_1894: {
+    id: 'london_gazette_26484_homer_estate_1894',
+    label:
+      'The London Gazette, Issue 26484, p. 936 (13 Feb 1894) — Estate Notice for Charles James Homer, late of Ivy House, Hanley, Mining Engineer (died 4 Nov 1893; executors Mary Ann Rixon & William Adams Cowlishaw)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 26484, p. 936 (13 Feb 1894)',
+    url: 'https://www.thegazette.co.uk/London/issue/26484/page/936',
+    accessNote:
+      'Will proved 7 Dec 1893 at Lichfield District Registry by executors Mary Ann Rixon and William Adams Cowlishaw (resolving SRO catalogue variant "William Adam Cowlishaw"); solicitors Paddock and Sons, Pall Mall, Hanley.',
+  },
+  london_gazette_23753_homer_chatterley_1871: {
+    id: 'london_gazette_23753_homer_chatterley_1871',
+    label:
+      'The London Gazette, Issue 23753, p. 3133 (7 Jul 1871) — Charles James Homer of Chatterley Hall, Tunstall, Staffordshire, Ironmaster (trustee in liquidation of Samuel Hingley, Corbyn’s Hall Ironworks)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 23753, p. 3133 (7 Jul 1871)',
+    url: 'https://www.thegazette.co.uk/London/issue/23753/page/3133',
+    accessNote:
+      'Styles Homer as Ironmaster of Chatterley Hall, Tunstall acting as liquidation trustee; does not prove colliery ownership or Chatterley Iron Co. directorship.',
+  },
+  london_gazette_23758_homer_chatterley_1871: {
+    id: 'london_gazette_23758_homer_chatterley_1871',
+    label:
+      'The London Gazette, Issue 23758, p. 3337 (25 Jul 1871) — Charles James Homer of Chatterley Hall, Tunstall, Staffordshire, Ironmaster (liquidation of Samuel Hingley, Corbyn’s Hall Ironworks)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 23758, p. 3337 (25 Jul 1871)',
+    url: 'https://www.thegazette.co.uk/London/issue/23758/page/3337',
+  },
+  london_gazette_23794_homer_chatterley_1871: {
+    id: 'london_gazette_23794_homer_chatterley_1871',
+    label:
+      'The London Gazette, Issue 23794, p. 4632 (10 Nov 1871) — Charles James Homer of Chatterley Hall, Tunstall, Ironmaster (2s. 1d. dividend in Samuel Hingley liquidation via Homfray & Holberton)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 23794, p. 4632 (10 Nov 1871)',
+    url: 'https://www.thegazette.co.uk/London/issue/23794/page/4632',
+  },
+  london_gazette_26075_j_e_homer_1890: {
+    id: 'london_gazette_26075_j_e_homer_1890',
+    label:
+      'The London Gazette, Issue 26075, p. 4226 (1 Aug 1890) — Joseph Edward Homer commissioned 2nd Lt., 1st Volunteer Battalion, Prince of Wales’s (North Staffordshire Regiment), dated 2 Aug 1890',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 26075, p. 4226 (1 Aug 1890; commission dated 2 Aug 1890)',
+    url: 'https://www.thegazette.co.uk/London/issue/26075/page/4226',
+    accessNote:
+      'Namesake appearing in 1924 deed abstract D4452/2/3/1/5; family relationship to C. J. Homer is inferred from the 1924 deed, not proved by this Gazette notice.',
+  },
+  london_gazette_30477_t_g_homer_1918: {
+    id: 'london_gazette_30477_t_g_homer_1918',
+    label:
+      'The London Gazette, Supplement 30477, p. 862 (11 Jan 1918) — Theodore Graham Homer appointed temp. 2nd Lt. (28 Nov 1917), Berkshire Motor Volunteer Corps',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Supplement 30477, p. 862 (11 Jan 1918)',
+    url: 'https://www.thegazette.co.uk/London/issue/30477/supplement/862',
+    accessNote:
+      'Namesake appearing in 1924 deed abstract D4452/2/3/1/5; family relationship to C. J. Homer is inferred from the 1924 deed, not proved by this Gazette notice.',
+  },
+  london_gazette_30657_t_g_homer_1918: {
+    id: 'london_gazette_30657_t_g_homer_1918',
+    label:
+      'The London Gazette, Supplement 30657, p. 5153 (26 Apr 1918) — Theodore Graham Homer appointed Adjt. & temp. Lt. (1 Apr 1918), Berkshire Motor Volunteer Corps',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Supplement 30657, p. 5153 (26 Apr 1918)',
+    url: 'https://www.thegazette.co.uk/London/issue/30657/supplement/5153',
+    accessNote:
+      'Namesake appearing in 1924 deed abstract D4452/2/3/1/5; family relationship to C. J. Homer is inferred from the 1924 deed, not proved by this Gazette notice.',
+  },
+  london_gazette_28187_cowlishaw_stoke_fc_1908: {
+    id: 'london_gazette_28187_cowlishaw_stoke_fc_1908',
+    label:
+      'The London Gazette, Issue 28187, p. 7583 (20 Oct 1908) — William Adams Cowlishaw of Friarswood House, Newcastle, Staffordshire, Chairman of Directors & joint liquidator of Stoke Football Club Co. Ltd',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 28187, p. 7583 (20 Oct 1908)',
+    url: 'https://www.thegazette.co.uk/London/issue/28187/page/7583',
+    accessNote:
+      'Paired with existing Issue 27067 p. 2172 (31 Mar 1899, Hanley Colliery Co. Ltd) to establish C. J. Homer executor William Adams Cowlishaw’s local Potteries insolvency-practitioner role.',
+  },
+  planning_962_title_boundary_12045481873: {
+    id: 'planning_962_title_boundary_12045481873',
+    label:
+      'Planning Data UK — Modern Statutory Title Boundary Entity 12045481873 (Title No. 45481873 at 962 Leek Road, start 2010-05-24, entry 2026-12-07)',
+    repository: 'Planning Data UK (MHCLG / HMLR)',
+    sourceTier: 'official',
+    archiveRef: 'planning.data.gov.uk/entity/12045481873 (title-boundary 45481873)',
+    url: 'https://www.planning.data.gov.uk/entity/12045481873',
+    accessNote:
+      'Modern statutory open-data metadata queried at 53.02656, -2.15276 (not a historical archival record).',
+  },
+  planning_962_flood_risk_zone_65366123: {
+    id: 'planning_962_flood_risk_zone_65366123',
+    label:
+      'Planning Data UK — Modern Statutory Flood Risk Zone Entity 65366123 (Ref 366124/2, Flood Risk Level 2, "Fluvial Models", Environment Agency)',
+    repository: 'Planning Data UK (MHCLG / Environment Agency)',
+    sourceTier: 'official',
+    archiveRef: 'planning.data.gov.uk/entity/65366123 (flood-risk-zone 366124/2)',
+    url: 'https://www.planning.data.gov.uk/entity/65366123',
+    accessNote:
+      'Modern statutory open-data metadata queried at 53.02656, -2.15276 (not a historical archival record).',
+  },
+  planning_962_ward_805455: {
+    id: 'planning_962_ward_805455',
+    label:
+      'Planning Data UK — Modern Statutory Ward Entity 805455 (E05014559, "Birches Head & Northwood"; no conservation-area entity covers 53.02656, -2.15276)',
+    repository: 'Planning Data UK (MHCLG / ONS)',
+    sourceTier: 'official',
+    archiveRef: 'planning.data.gov.uk/entity/805455 (ward E05014559)',
+    url: 'https://www.planning.data.gov.uk/entity/805455',
+    accessNote:
+      'Modern statutory open-data metadata queried at 53.02656, -2.15276 (not a historical archival record); query also confirms no conservation-area entity covers the point.',
   },
 } as const satisfies Record<string, SourceRecord>;

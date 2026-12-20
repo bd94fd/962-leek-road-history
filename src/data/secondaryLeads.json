@@ -7915,6 +7915,197 @@
         }
       ],
       "notes": "Purpose is quarantine, not history: these notices show 'Trent Terrace' is not a unique street name. If adopted, promote into archivalRecords.json excludedHomonyms (name 'Trent Terrace', locations Burton-upon-Trent, Shardlow, Litchurch (Derby) and Aberystwyth) rather than into a transcription record."
+    },
+    {
+      "id": "lead_bucknall_home_guard_band_holman_1941",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Gavin Holman, 'Fighting at home — the brass bands that became part of the civil defence war effort on the home front during WW2' (11 June 2020, DOI 10.17613/N5N2-V292, p. 7) & Staffs Home Guard Memories",
+      "sourceUrl": "https://ibew.org.uk/GH082-homeguard.pdf",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Gavin Holman (11 June 2020, DOI 10.17613/N5N2-V292, p. 7) states that Bucknall Ex-Service Men's Band was renamed 2nd Battalion Staffordshire Home Guard Band in February 1941 under conductor E.W. Cotterill, who also conducted Hanley Home Guard Brass Band / 4th Staffs HG (May 1941) and Newcastle Home Guard Brass Band / 15th Staffs HG (December 1941).",
+        "Staffs Home Guard Memories (https://staffshomeguard.co.uk/DotherReminiscencesStaffsstaffshg.htm) identifies the 2nd Staffs Battalion as Burslem (Lt-Col R. Brown) and the 4th Staffs Battalion as Hanley, creating an unresolved 2nd-vs-4th Battalion discrepancy with Holman's Bucknall assignment.",
+        "Neither secondary source establishes Home Guard operational boundaries or coverage of Trent Terrace / 962 Leek Road."
+      ],
+      "dates": [
+        "1941-02",
+        "1941-05",
+        "1941-12"
+      ],
+      "personalNames": [
+        "E.W. Cotterill",
+        "Lt-Col R. Brown"
+      ],
+      "placeNames": [
+        "Bucknall",
+        "Hanley",
+        "Burslem",
+        "Newcastle-under-Lyme"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office / Contemporary Local Press",
+          "reference": "SRO D615, 6753, D4574, 5249; Evening Sentinel / Staffordshire Advertiser (1941)",
+          "notes": "Secondary compilation (Holman 2020) and web reminiscence (Staffs Home Guard Memories); requires primary corroboration of band minutes, battalion affiliation, and 2nd-vs-4th Battalion discrepancy before promotion."
+        }
+      ],
+      "notes": "Quarantined secondary lead (Notion Sync #31, 84dc3a67-510d-4798-a53d-796eba147dd0). Explicitly records the unresolved 2nd-vs-4th Battalion discrepancy and confirms this does not establish operational boundaries or coverage of Trent Terrace / 962 Leek Road.",
+      "promotedRecordId": null
+    },
+    {
+      "id": "lead_bucknall_brass_band_florence_holman",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Gavin Holman, 'Brass Bands of the British Isles 1800–2018: a historical directory' (Bucknall Brass Band & Bucknall Ex-Servicemen's Band / Florence Brass)",
+      "sourceUrl": "https://ibew.org.uk/GH019-brassbandsofbritisles.pdf",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Gavin Holman's historical directory (also hosted at https://www.academia.edu/36055201/Brass_Bands_of_the_British_Isles_1800_2018_a_historical_directory) lists Bucknall Brass Band (1890s) and Bucknall Ex-Servicemen's Band (1928, conductor Mr Henshall) as former names of Florence Brass.",
+        "This lineage claim is uncorroborated by Staffordshire Past Track or florencebrass.com and requires primary corroboration via contemporary press, band minutes, or Staffordshire Record Office holdings (D615, 6753, D4574, 5249)."
+      ],
+      "dates": [
+        "1890s",
+        "1928"
+      ],
+      "personalNames": [
+        "Mr Henshall"
+      ],
+      "placeNames": [
+        "Bucknall",
+        "Florence",
+        "Stoke-on-Trent"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office / Contemporary Local Press",
+          "reference": "SRO D615, 6753, D4574, 5249; contemporary band minutes and Staffordshire newspapers",
+          "notes": "Uncorroborated directory lineage entry; keep strictly quarantined until verified against primary records."
+        }
+      ],
+      "notes": "Quarantined secondary lead (Notion Sync #31, 84dc3a67-510d-4798-a53d-796eba147dd0). Do not promote into primary records without independent primary corroboration.",
+      "promotedRecordId": null
+    },
+    {
+      "id": "lead_chatterley_iron_co_tna_sro_catalogue",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "TNA & Staffordshire RO Uninspected Catalogue Leads — Chatterley Iron Company Ltd (BT 31/1062/1898C, BT 34/39/1898c, C 26/108, C 26/109, D1798/684/26/8)",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C4799451",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Catalogue-level references exist for Chatterley Iron Company Ltd across The National Archives (BT 31/1062/1898C, BT 34/39/1898c, C 26/108, C 26/109) and Staffordshire Record Office (D1798/684/26/8).",
+        "Original files have not been inspected; do not infer that Charles James Homer was a Chatterley Iron Co. director or colliery owner from catalogue titles alone."
+      ],
+      "dates": [
+        "1865-1898"
+      ],
+      "personalNames": [
+        "Charles James Homer"
+      ],
+      "placeNames": [
+        "Chatterley",
+        "Bucknall",
+        "Tunstall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The National Archives / Staffordshire Record Office",
+          "reference": "TNA BT 31/1062/1898C (C4799451), BT 34/39/1898c, C 26/108, C 26/109; SRO D1798/684/26/8",
+          "notes": "Catalogue level only; inspect originals before asserting any corporate officer or mineral-lease link to Bucknall or C. J. Homer."
+        }
+      ],
+      "notes": "Quarantined uninspected catalogue lead (Notion Sync #30, a04c03fa-272d-4ed7-a939-03d3b816f089).",
+      "promotedRecordId": null
+    },
+    {
+      "id": "lead_manchester_m136_haslam_ivy_house_1850",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Manchester Archives M136/2/3/1414 (5 Oct 1850) — Dr E. Y. Haslam, Grammar School, Ivy House, near Hanley",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/8c8ff06d-265d-41d8-a85b-96b629b9192f",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Manchester Archives catalogue entry M136/2/3/1414 (5 October 1850) names Dr E. Y. Haslam, Grammar School, Ivy House, near Hanley.",
+        "Unproven whether this 'Ivy House, near Hanley' is the same property as the Ivy House, Hanley residence of Charles James Homer (died 4 Nov 1893) or the Ivy House estate near Bucknall."
+      ],
+      "dates": [
+        "1850-10-05"
+      ],
+      "personalNames": [
+        "Dr E. Y. Haslam"
+      ],
+      "placeNames": [
+        "Ivy House",
+        "Hanley"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Manchester Archives+ (via TNA Discovery)",
+          "reference": "M136/2/3/1414 (8c8ff06d-265d-41d8-a85b-96b629b9192f)",
+          "notes": "Catalogue level only; unproven as the same Ivy House."
+        }
+      ],
+      "notes": "Quarantined uninspected catalogue lead (Notion Sync #30, a04c03fa-272d-4ed7-a939-03d3b816f089).",
+      "promotedRecordId": null
+    },
+    {
+      "id": "lead_gazette_ocr_only_shaw_mccluskie_cowlishaw",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "The London Gazette OCR-Only Uninspected Leads — Issues 21956 (1857), 27842 (1905) & 32424 (1921)",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/32424/page/6524",
+      "retrievedDate": "2026-12-20",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "London Gazette Issue 21956 pp. 100/102 (1857): OCR-only lead naming Thomas Cotterell/Cotterill Shaw.",
+        "London Gazette Issue 27842 p. 6734 (1905): OCR-only lead naming James McCluskie.",
+        "London Gazette Issue 32424 p. 6524 (1921): OCR-only lead naming Cowlishaw as executor of Julia Amelia Bendall."
+      ],
+      "dates": [
+        "1857",
+        "1905",
+        "1921"
+      ],
+      "personalNames": [
+        "Thomas Cotterell Shaw",
+        "James McCluskie",
+        "William Adams Cowlishaw",
+        "Julia Amelia Bendall"
+      ],
+      "placeNames": [
+        "Hanley",
+        "Bucknall",
+        "Stoke-on-Trent"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The London Gazette",
+          "reference": "Issues 21956 pp. 100/102 (1857), 27842 p. 6734 (1905), and 32424 p. 6524 (1921)",
+          "notes": "OCR search snippets only; original scanned Gazette pages have not been visually verified."
+        }
+      ],
+      "notes": "Quarantined OCR-only Gazette leads (Notion Sync #30, a04c03fa-272d-4ed7-a939-03d3b816f089). Inspect page scans directly before promoting.",
+      "promotedRecordId": null
     }
   ]
 }

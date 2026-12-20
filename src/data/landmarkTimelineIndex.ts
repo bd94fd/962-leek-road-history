@@ -407,6 +407,24 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "year": "1864"
     }
   ],
+  "bucknall-saw-mills-gas-depot": [
+    {
+      "id": "1871-homer-bucknall-saw-mills-estate",
+      "year": "1871–1970"
+    },
+    {
+      "id": "1917-wwi-gas-cylinder-depot",
+      "year": "1916–1920"
+    },
+    {
+      "id": "1917-abbey-road-deeds-liquidation",
+      "year": "1917–1981"
+    },
+    {
+      "id": "1948-a52-bridge-sawmills-sidings",
+      "year": "1948–1956"
+    }
+  ],
   "bucknall-hospital": [
     {
       "id": "1911-bucknall-hospital-corridor",
@@ -465,20 +483,6 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
     {
       "id": "1947-stoke-postwar-fire-service",
       "year": "1947–1949"
-    }
-  ],
-  "bucknall-saw-mills-gas-depot": [
-    {
-      "id": "1917-wwi-gas-cylinder-depot",
-      "year": "1916–1920"
-    },
-    {
-      "id": "1917-abbey-road-deeds-liquidation",
-      "year": "1917–1981"
-    },
-    {
-      "id": "1948-a52-bridge-sawmills-sidings",
-      "year": "1948–1956"
     }
   ],
   "carmountside-crematorium-cemetery": [

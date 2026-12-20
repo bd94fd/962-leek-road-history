@@ -106,7 +106,7 @@ export const CORE_SOURCES = {
       'D4452/2/3/1/15; D4452/2/3/1/1–19 (incl. /1/1, /1/2, /1/3, /1/4, /1/5, /1/6, /1/8, /1/9, /1/10, /1/11, /1/12, /1/13, /1/14, /1/16, /1/17, /1/18, /1/19)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/b12c9d23-3a8e-40f7-92de-e58cf893727e',
     accessNote:
-      'Offline deeds at Staffordshire History Centre, Stafford. Deeds D4452/2/3/1/10 (31 Jan 1963) and D4452/2/3/1/11 (15 May 1964) record the 1963–1964 conveyancing recital transition from Abbey Road to Leek Road following the early-1950s (by Nov 1953) municipal street renumbering; series runs through D4452/2/3/1/19 (1970).',
+      'Offline deeds at Staffordshire History Centre, Stafford (TNA Discovery catalogue descriptions only; no original deeds or plans inspected). Collection provenance: D4452 Knight and Sons, solicitors of Newcastle-under-Lyme > Business Clients > Bucknall Saw Mills Ltd > D4452/2/3/1 ("Purchased from Charles James Homer of Chatterley Hall, died 4 Nov 1893"). Deeds D4452/2/3/1/10 (31 Jan 1963, Gulf Oil £19,050) and D4452/2/3/1/11 (15 May 1964) record the 1963–1964 conveyancing recital transition from Abbey Road to Leek Road following the early-1950s (by Nov 1953) municipal street renumbering; series runs through D4452/2/3/1/19 (20 Jan 1970, Tideswell & Rose £4,000). Whether Trent Terrace / 962 Leek Road stood on Homer land remains unproven.',
   },
   hmso_munitions_vol11: {
     id: 'hmso_munitions_vol11',
