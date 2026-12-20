@@ -120,7 +120,7 @@ describe('Wave 75–89 — End-to-end <App /> smoke flows', () => {
     });
   });
 
-  it('switches British neural narrator voices (Sonia <-> Ryan) and scrubs AudioTourMiniPlayer timeline', async () => {
+  it('keeps legacy narrator voice switcher and AudioTourMiniPlayer hidden while AUDIO_NARRATION_ENABLED is false', async () => {
     const canPlayTypeSpy = vi
       .spyOn(HTMLMediaElement.prototype, 'canPlayType')
       .mockImplementation(() => 'probably');
@@ -139,33 +139,12 @@ describe('Wave 75–89 — End-to-end <App /> smoke flows', () => {
       await user.click(readBtns[0]);
       const dialog = await screen.findByRole('dialog');
 
-      await user.click(within(dialog).getByRole('button', { name: /Play read-aloud/i }));
-      await waitFor(() => {
-        expect(audioPlaySpy).toHaveBeenCalled();
-      });
+      expect(within(dialog).queryByRole('button', { name: /Play read-aloud/i })).toBeNull();
+      expect(audioPlaySpy).not.toHaveBeenCalled();
 
       await user.click(within(dialog).getByRole('button', { name: 'Close story' }));
-      const miniPlayer = await screen.findByTestId('audio-tour-mini-player');
-      expect(miniPlayer.textContent).toContain('British Female (Sonia)');
-
-      // Switch neural narrator voice to British Male (Ryan)
-      const maleBtn = within(miniPlayer).getByRole('button', { name: 'British Male narrator' });
-      await user.click(maleBtn);
-      await waitFor(() => {
-        expect(maleBtn.getAttribute('aria-pressed')).toBe('true');
-        expect(miniPlayer.textContent).toContain('British Male (Ryan)');
-      });
-
-      // Scrub the audio timeline control
-      const scrubber = within(miniPlayer).getByTestId('mini-player-scrubber') as HTMLInputElement;
-      fireEvent.change(scrubber, { target: { value: '15' } });
-      expect(screen.getByTestId('audio-tour-mini-player')).toBeTruthy();
-
-      // Stop playback cleanly
-      await user.click(within(miniPlayer).getByRole('button', { name: 'Stop audio tour' }));
-      await waitFor(() => {
-        expect(screen.queryByTestId('audio-tour-mini-player')).toBeNull();
-      });
+      expect(screen.queryByTestId('audio-tour-mini-player')).toBeNull();
+      expect(screen.queryByRole('button', { name: 'British Male narrator' })).toBeNull();
     } finally {
       canPlayTypeSpy.mockRestore();
       audioPlaySpy.mockRestore();

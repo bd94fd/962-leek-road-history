@@ -1,3 +1,4 @@
+import { AUDIO_NARRATION_ENABLED } from '../constants/featureFlags';
 import { readPersistedAudioTourState } from '../contexts/audioTourPersistence';
 import type { NarratorVoice } from '../contexts/audioTourTypes';
 import type { WalkingAdventureId } from '../data/localStoriesIndex';
@@ -205,16 +206,18 @@ async function collectTieredTrailOfflineAssetUrls(
           }
         }
       }
-      const trackKey =
-        walkthrough.kind === 'guided-tour' && walkthrough.guidedTourId && stop.tourStop
-          ? `guided:${walkthrough.guidedTourId}:${stop.tourStop.id}`
-          : stop.story
-            ? `story:${stop.story.id}`
-            : null;
-      if (trackKey && audioManifest?.tracks) {
-        const activeTrackSrc = audioManifest.tracks[trackKey]?.[activeVoice]?.src;
-        if (typeof activeTrackSrc === 'string' && activeTrackSrc.startsWith('/audio/')) {
-          audioSet.add(withAudioCacheVersion(activeTrackSrc, audioManifest.version));
+      if (AUDIO_NARRATION_ENABLED) {
+        const trackKey =
+          walkthrough.kind === 'guided-tour' && walkthrough.guidedTourId && stop.tourStop
+            ? `guided:${walkthrough.guidedTourId}:${stop.tourStop.id}`
+            : stop.story
+              ? `story:${stop.story.id}`
+              : null;
+        if (trackKey && audioManifest?.tracks) {
+          const activeTrackSrc = audioManifest.tracks[trackKey]?.[activeVoice]?.src;
+          if (typeof activeTrackSrc === 'string' && activeTrackSrc.startsWith('/audio/')) {
+            audioSet.add(withAudioCacheVersion(activeTrackSrc, audioManifest.version));
+          }
         }
       }
     }

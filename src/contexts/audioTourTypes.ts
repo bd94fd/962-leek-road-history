@@ -1,4 +1,5 @@
 import { createContext, use, useContext, useMemo, useSyncExternalStore } from 'react';
+import { AUDIO_NARRATION_ENABLED } from '../constants/featureFlags';
 import type { EnrichedLocalStory } from '../data/localStories';
 
 export type SpeechRate = 0.85 | 1 | 1.25 | 1.5;
@@ -200,6 +201,7 @@ export function isSpeechSynthesisSupported(): boolean {
 }
 
 export function isAudioTourPlaybackSupported(): boolean {
+  if (!AUDIO_NARRATION_ENABLED) return false;
   return isHtmlAudioSupported() || isSpeechSynthesisSupported();
 }
 

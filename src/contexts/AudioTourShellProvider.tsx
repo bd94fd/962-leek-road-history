@@ -1,5 +1,6 @@
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TabErrorBoundary } from '../components/TabErrorBoundary';
+import { AUDIO_NARRATION_ENABLED } from '../constants/featureFlags';
 import type { EnrichedLocalStory } from '../data/localStories';
 import { createRetryableLazy } from '../utils/retryableLazy';
 import {
@@ -78,8 +79,9 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
   const advanceListenerRef = useRef<((storyId: string) => void) | null>(null);
   const guidedAdvanceListenerRef = useRef<((tourId: string, stopId: string) => void) | null>(null);
 
-  // Only load the lazy engine on mount if persisted audio state exists in localStorage
+  // Only load the lazy engine on mount if narration is enabled and persisted audio state exists
   useEffect(() => {
+    if (!AUDIO_NARRATION_ENABLED) return;
     try {
       if (typeof window !== 'undefined' && window.localStorage?.getItem(AUDIO_TOUR_STORAGE_KEY)) {
         setEngineRequested(true);
@@ -90,6 +92,12 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const enqueueAction = useCallback((action: PendingAudioAction) => {
+    if (!AUDIO_NARRATION_ENABLED) {
+      if (action.type === 'playStoryById' || action.type === 'playGuidedStop') {
+        action.resolve(false);
+      }
+      return;
+    }
     pendingActionsRef.current.push(action);
     setEngineRequested(true);
   }, []);
@@ -211,7 +219,8 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
         <AudioTourPlaybackContext value={controller?.playback ?? idlePlaybackValue}>
           <AudioTourProgressContext value={controller?.progress ?? IDLE_PROGRESS_VALUE}>
             <AudioTourContext value={controller?.combined ?? idleCombinedValue}>
-              {engineRequested &&
+              {AUDIO_NARRATION_ENABLED &&
+                engineRequested &&
                 (() => {
                   const AudioTourEngine = audioTourEngineLazy.getComponent();
                   return (

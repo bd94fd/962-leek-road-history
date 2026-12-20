@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { AUDIO_NARRATION_ENABLED } from '../constants/featureFlags';
 import audioManifestData from '../data/audioManifest.json';
 import type { EnrichedLocalStory } from '../data/localStories';
 import { getStorySummariesForAdventure, WALKING_ADVENTURES_INDEX } from '../data/localStoriesIndex';
@@ -1055,6 +1056,7 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
 
   const playStory = useCallback(
     (story: EnrichedLocalStory, queueIds?: readonly string[], startIndex = 0) => {
+      if (!AUDIO_NARRATION_ENABLED) return;
       speakStoryFromIndex(story, startIndex, speechRateRef.current, queueIds);
     },
     [speakStoryFromIndex]
@@ -1207,6 +1209,7 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
   );
 
   const retryLastSpeech = useCallback(async (): Promise<boolean> => {
+    if (!AUDIO_NARRATION_ENABLED) return false;
     const failed = failedRequestRef.current;
     if (failed) {
       if (failed.kind === 'story') {

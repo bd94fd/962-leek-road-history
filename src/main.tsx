@@ -3,7 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import './index.css';
 import App from './App';
 import { RootErrorBoundary } from './components/RootErrorBoundary';
-import { parseHashState } from './utils/hashState';
+import { isAudioPreviewHash, parseHashState } from './utils/hashState';
 
 const rootEl = document.getElementById('root');
 if (!rootEl) {
@@ -20,6 +20,7 @@ const app = (
 
 const parsed = parseHashState(window.location.hash);
 const isDefaultExploreHash =
+  !isAudioPreviewHash(window.location.hash) &&
   parsed.tab === 'explore' &&
   !parsed.img &&
   !parsed.story &&
