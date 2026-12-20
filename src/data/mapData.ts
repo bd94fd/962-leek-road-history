@@ -2498,23 +2498,32 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'Cobridge Station, Tunnel & Moorcroft’s Pottery (Loop Line)',
     category: 'Railway & Transport',
     isCoreLandmark: false,
-    era: '1932–1963 (Past Track 35746 / 35728)',
+    era: '1932–2018 (Past Track 35746 / Geograph 5141292)',
     summary:
-      'Potteries Loop Line corridor at Cobridge combining a 1932 steam coal train passing Cobridge Station with Bert Bentley’s October–November 1963 views of Cobridge Tunnel portal, trackbed, and Moorcroft’s Pottery beside the platforms.',
-    sourceIds: ['pasttrack_35746', 'pasttrack_35728', 'pasttrack_35789', 'pasttrack_16138'],
+      'Potteries Loop Line corridor at Cobridge combining a 1932 steam coal train passing Cobridge Station with Bert Bentley’s October–November 1963 views of Cobridge Tunnel portal, trackbed, and Moorcroft’s Pottery beside the platforms, paired with 2016–2018 modern views.',
+    sourceIds: [
+      'pasttrack_35746',
+      'pasttrack_35728',
+      'pasttrack_35789',
+      'pasttrack_16138',
+      'commons_2016_cobridge_former_railway_bridge_5141292',
+      'commons_2018_moorcroft_pottery_cobridge_5867574',
+    ],
   },
   {
     id: 'burslem-railway-station',
     title: 'Burslem Railway Station & Hot Lane Bridge (Loop Line)',
     category: 'Railway & Transport',
     isCoreLandmark: false,
-    era: '1962–1963 (Past Track 35403 / Geograph 1952820)',
+    era: '1962–2024 (Past Track 35403 / Geograph 7836760)',
     summary:
-      'North Staffordshire Railway Loop Line station at Burslem and the nearby Hot Lane railway bridge, captured by Ben Brooksbank in August 1962 and Bert Bentley in November 1963 before the 1964 passenger closure.',
+      'North Staffordshire Railway Loop Line station at Burslem and the nearby Hot Lane railway bridge, captured by Ben Brooksbank in August 1962 and Bert Bentley in November 1963 before the 1964 passenger closure, paired with 2021–2024 Loop Line greenway and Moorland Pottery views.',
     sourceIds: [
       'pasttrack_35403',
       'commons_1962_burslem_railway_station_1952820',
       'pasttrack_37951',
+      'commons_2021_ncn_route_5_potteries_loop_line_burslem_6877577',
+      'commons_2024_moorland_pottery_burslem_7836760',
     ],
   },
   {
@@ -2522,10 +2531,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'Fenton Manor Station (Biddulph Valley Line & Leek Branch)',
     category: 'Railway & Transport',
     isCoreLandmark: false,
-    era: 'April 1963 (Past Track 38752)',
+    era: '1963–2024 (Past Track 38752 / Geograph 5546606)',
     summary:
-      'North Staffordshire Railway station on the Biddulph Valley line and Leek branch south of Bucknall & Northwood, photographed by Bert Bentley in April 1963.',
-    sourceIds: ['pasttrack_38752'],
+      'North Staffordshire Railway station on the Biddulph Valley line and Leek branch south of Bucknall & Northwood, photographed by Bert Bentley in April 1963 and paired with modern 2017–2024 views of Victoria Road and Fenton Park.',
+    sourceIds: ['pasttrack_38752', 'commons_2017_victoria_road_fenton_low_5546606'],
   },
   {
     id: 'adderley-green-bucknall-mineral-railway',

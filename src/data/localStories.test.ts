@@ -246,4 +246,63 @@ describe('localStories verified archive dataset', () => {
       expect(linkedFamilies.has(family), `source family ${family} linked in stories`).toBe(true);
     }
   });
+
+  it('pairs at least one pre-2000 photograph and one 2000+ photograph in every Local Story (excluding maps, plans, and diagrams)', () => {
+    const manifestByFile = new Map(imageManifest.map((entry) => [entry.file, entry]));
+
+    const isNonPhotoMapOrDiagram = (entry: (typeof imageManifest)[number]): boolean => {
+      if (entry.category === 'Archive Records') return true;
+      if (
+        /^(nls_|os_|bgs_|tithe_|osm_|sabre_|plan_|map_|diagram_|floorplan_|epc_)/i.test(entry.file)
+      ) {
+        return true;
+      }
+      if (/^potteries_(?:18\d\d|19\d\d)_(?:os|map)_/i.test(entry.file)) return true;
+      if (/^bfa_map_/i.test(entry.file)) return true;
+      if (
+        entry.category === 'Maps & Aerials' &&
+        !/\b(aerial|aerofilms|drone|oblique|view from above|eaw\d+|epw\d+)\b/i.test(
+          `${entry.caption} ${entry.file}`
+        )
+      ) {
+        return true;
+      }
+      return false;
+    };
+
+    const extractPhotoYear = (dateStr: string | undefined): number | null => {
+      const m = String(dateStr ?? '').match(/\b(1[89]\d{2}|20\d{2})\b/);
+      return m ? Number(m[1]) : null;
+    };
+
+    expect(getStoryForLandmark('eastwood-emma-bridgewater-pottery')?.id).toBe(
+      'eastwood-emma-bridgewater-pottery'
+    );
+    expect(getStoryForLandmark('hanley-pottery-bucknall-new-road')?.id).toBe(
+      'hanley-pottery-bucknall-new-road'
+    );
+
+    for (const story of LOCAL_STORIES) {
+      const allFiles = [story.heroImageFile, ...(story.galleryImageFiles ?? [])];
+      let pre2000Photos = 0;
+      let modernPhotos = 0;
+
+      for (const file of allFiles) {
+        const entry = manifestByFile.get(file);
+        if (!entry || isNonPhotoMapOrDiagram(entry)) continue;
+        const year = extractPhotoYear(entry.date);
+        if (year !== null && year < 2000) pre2000Photos += 1;
+        if (year !== null && year >= 2000) modernPhotos += 1;
+      }
+
+      expect(
+        pre2000Photos,
+        `${story.id} must link at least 1 pre-2000 photograph (excluding maps/plans/diagrams)`
+      ).toBeGreaterThanOrEqual(1);
+      expect(
+        modernPhotos,
+        `${story.id} must link at least 1 2000+ photograph (excluding maps/plans/diagrams)`
+      ).toBeGreaterThanOrEqual(1);
+    }
+  });
 });

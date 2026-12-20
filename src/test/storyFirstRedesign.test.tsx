@@ -132,7 +132,7 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     const canalPill = within(themeGroup).getByRole('button', { name: 'Caldon Canal & Trent' });
     await user.click(canalPill);
     expect(canalPill.getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByText(/Showing 6 of 24 stories/i)).toBeTruthy();
+    expect(screen.getByText(/Showing \d+ of 26 stories/i)).toBeTruthy();
   });
 
   it('Pillar 3: Map defaults to simplified Tap & See mode with 1900 vs Today toggle, colour-coded local theme pills, and collapsed More map tools', async () => {

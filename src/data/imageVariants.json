@@ -5844,6 +5844,23 @@
       "f": "ef9bb8d6"
     }
   },
+  "commons_2016_cobridge_former_railway_bridge_5141292.jpg": {
+    "480": "37949493",
+    "800": "8ff25009",
+    "1200": "653eda20",
+    "1600": "10edda6b",
+    "w": 2400,
+    "h": 1800,
+    "p": "p",
+    "f": "c5ba7abd",
+    "a": {
+      "480": "6c5f05e5",
+      "800": "89a15bf7",
+      "1200": "840c0d98",
+      "1600": "50a022f0",
+      "f": "49220d69"
+    }
+  },
   "commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.jpg": {
     "480": "2eeab068",
     "800": "e451bf52",
@@ -6254,6 +6271,21 @@
       "f": "529fa1e3"
     }
   },
+  "commons_2017_victoria_road_fenton_low_5546606.jpg": {
+    "480": "e288401e",
+    "800": "44d73ce8",
+    "1200": "c2ddef98",
+    "w": 1500,
+    "h": 1101,
+    "p": "p",
+    "f": "91211e23",
+    "a": {
+      "480": "25003365",
+      "800": "542e082b",
+      "1200": "511eb627",
+      "f": "4a365984"
+    }
+  },
   "commons_2018_abbey_farm_first_pipe_bridge_5748270.jpg": {
     "480": "115efafc",
     "800": "56ce5dc5",
@@ -6457,6 +6489,17 @@
       "1200": "eed680f8",
       "1600": "51ca30f7",
       "f": "6b002172"
+    }
+  },
+  "commons_2018_moorcroft_pottery_cobridge_5867574.jpg": {
+    "480": "753edd59",
+    "w": 768,
+    "h": 1024,
+    "p": "p",
+    "f": "77d37369",
+    "a": {
+      "480": "d2b3e24a",
+      "f": "52416c9f"
     }
   },
   "commons_2018_river_trent_northwood_abbey_hulton_5748224.jpg": {
@@ -7206,6 +7249,21 @@
       "f": "35a659c3"
     }
   },
+  "commons_2021_ncn_route_5_potteries_loop_line_burslem_6877577.jpg": {
+    "480": "432eefcd",
+    "800": "01e0974f",
+    "1200": "e329cd76",
+    "w": 1500,
+    "h": 2000,
+    "p": "p",
+    "f": "5ba1d3dc",
+    "a": {
+      "480": "3375ae9b",
+      "800": "e3fb3eac",
+      "1200": "3cace90a",
+      "f": "6bf89241"
+    }
+  },
   "commons_2021_railway_signal_potteries_loop_line_dismantled_ge.jpg": {
     "480": "6621af66",
     "800": "13e636ea",
@@ -7606,6 +7664,17 @@
       "1200": "6aeecf32",
       "1600": "f86ecceb",
       "f": "61ae96cd"
+    }
+  },
+  "commons_2024_moorland_pottery_burslem_7836760.jpg": {
+    "480": "dd575baf",
+    "w": 640,
+    "h": 480,
+    "p": "p",
+    "f": "f292b144",
+    "a": {
+      "480": "7328154f",
+      "f": "da2dbe9c"
     }
   },
   "commons_2024_pithead_wheel_at_central_forest_park_7928041.jpg": {

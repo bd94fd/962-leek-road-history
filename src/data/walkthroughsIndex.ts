@@ -66,6 +66,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0273,
     lon: -2.1566,
   },
+  'eastwood-emma-bridgewater-pottery': {
+    shortTitle: 'Eastwood & Emma Bridgewater Pottery',
+    lat: 53.0209,
+    lon: -2.1695,
+  },
   'eaves-farmhouse-bucknall': {
     shortTitle: 'Eaves Farmhouse (Grade II, NHLE 1281183)',
     lat: 53.033405,
@@ -95,6 +100,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Hanley Park (Grade II* Registered Garden)',
     lat: 53.0146,
     lon: -2.1759,
+  },
+  'hanley-pottery-bucknall-new-road': {
+    shortTitle: 'Hanley Pottery & Bucknall New Road',
+    lat: 53.0228,
+    lon: -2.1675,
   },
   'heath-house-1942-bomb': {
     shortTitle: '1942 WWII Bomb Crater',

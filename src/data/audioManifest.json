@@ -819,6 +819,192 @@
         ]
       }
     },
+    "story:hanley-pottery-bucknall-new-road": {
+      "male": {
+        "src": "/audio/male/story-hanley-pottery-bucknall-new-road.mp3",
+        "durationSec": 139.36,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.38
+          },
+          {
+            "startSec": 3.73,
+            "endSec": 23.48
+          },
+          {
+            "startSec": 23.83,
+            "endSec": 39.4
+          },
+          {
+            "startSec": 39.75,
+            "endSec": 78.48
+          },
+          {
+            "startSec": 78.83,
+            "endSec": 120.13
+          },
+          {
+            "startSec": 120.48,
+            "endSec": 139.36
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-hanley-pottery-bucknall-new-road.mp3",
+        "durationSec": 152.03,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.4
+          },
+          {
+            "startSec": 3.75,
+            "endSec": 24.91
+          },
+          {
+            "startSec": 25.26,
+            "endSec": 42.44
+          },
+          {
+            "startSec": 42.79,
+            "endSec": 84.11
+          },
+          {
+            "startSec": 84.46,
+            "endSec": 131.09
+          },
+          {
+            "startSec": 131.44,
+            "endSec": 152.03
+          }
+        ]
+      }
+    },
+    "story:eastwood-emma-bridgewater-pottery": {
+      "male": {
+        "src": "/audio/male/story-eastwood-emma-bridgewater-pottery.mp3",
+        "durationSec": 114.23,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.86
+          },
+          {
+            "startSec": 4.21,
+            "endSec": 20.09
+          },
+          {
+            "startSec": 20.44,
+            "endSec": 34.88
+          },
+          {
+            "startSec": 35.23,
+            "endSec": 59.73
+          },
+          {
+            "startSec": 60.08,
+            "endSec": 91.01
+          },
+          {
+            "startSec": 91.36,
+            "endSec": 114.23
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-eastwood-emma-bridgewater-pottery.mp3",
+        "durationSec": 123.86,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.24
+          },
+          {
+            "startSec": 4.59,
+            "endSec": 22.15
+          },
+          {
+            "startSec": 22.5,
+            "endSec": 37.9
+          },
+          {
+            "startSec": 38.25,
+            "endSec": 64.69
+          },
+          {
+            "startSec": 65.04,
+            "endSec": 98.97
+          },
+          {
+            "startSec": 99.32,
+            "endSec": 123.86
+          }
+        ]
+      }
+    },
+    "story:botteslow-eastwood-industrial-corridor": {
+      "male": {
+        "src": "/audio/male/story-botteslow-eastwood-industrial-corridor.mp3",
+        "durationSec": 100.17,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.6
+          },
+          {
+            "startSec": 4.95,
+            "endSec": 16.06
+          },
+          {
+            "startSec": 16.41,
+            "endSec": 32.44
+          },
+          {
+            "startSec": 32.79,
+            "endSec": 55.39
+          },
+          {
+            "startSec": 55.74,
+            "endSec": 76.45
+          },
+          {
+            "startSec": 76.8,
+            "endSec": 100.17
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-botteslow-eastwood-industrial-corridor.mp3",
+        "durationSec": 109.7,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.84
+          },
+          {
+            "startSec": 5.19,
+            "endSec": 17.23
+          },
+          {
+            "startSec": 17.58,
+            "endSec": 35.0
+          },
+          {
+            "startSec": 35.35,
+            "endSec": 60.62
+          },
+          {
+            "startSec": 60.97,
+            "endSec": 84.1
+          },
+          {
+            "startSec": 84.45,
+            "endSec": 109.7
+          }
+        ]
+      }
+    },
     "story:hanley-park-and-joiners-square": {
       "male": {
         "src": "/audio/male/story-hanley-park-and-joiners-square.mp3",
@@ -1435,68 +1621,6 @@
           {
             "startSec": 94.2,
             "endSec": 112.41
-          }
-        ]
-      }
-    },
-    "story:botteslow-eastwood-industrial-corridor": {
-      "male": {
-        "src": "/audio/male/story-botteslow-eastwood-industrial-corridor.mp3",
-        "durationSec": 100.17,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.6
-          },
-          {
-            "startSec": 4.95,
-            "endSec": 16.06
-          },
-          {
-            "startSec": 16.41,
-            "endSec": 32.44
-          },
-          {
-            "startSec": 32.79,
-            "endSec": 55.39
-          },
-          {
-            "startSec": 55.74,
-            "endSec": 76.45
-          },
-          {
-            "startSec": 76.8,
-            "endSec": 100.17
-          }
-        ]
-      },
-      "female": {
-        "src": "/audio/female/story-botteslow-eastwood-industrial-corridor.mp3",
-        "durationSec": 109.7,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.84
-          },
-          {
-            "startSec": 5.19,
-            "endSec": 17.23
-          },
-          {
-            "startSec": 17.58,
-            "endSec": 35.0
-          },
-          {
-            "startSec": 35.35,
-            "endSec": 60.62
-          },
-          {
-            "startSec": 60.97,
-            "endSec": 84.1
-          },
-          {
-            "startSec": 84.45,
-            "endSec": 109.7
           }
         ]
       }
