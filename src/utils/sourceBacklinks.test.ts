@@ -55,20 +55,31 @@ describe('Wave 65 Archive backlinks, source tiers, secondary leads, and borehole
     }
   });
 
-  it('standardizes split official repositories to sourceTier official', () => {
-    const officialRepos = new Set([
-      'The London Gazette',
-      'Historic England / Britain from Above (Aerofilms)',
-      'UK Parliament Hansard',
+  it('enforces canonical domain-level sourceTier policy across SOURCES and OVERVIEW_SOURCES', () => {
+    const officialHosts = new Set([
+      'thegazette.co.uk',
+      'hansard.parliament.uk',
       'legislation.gov.uk',
+      'britainfromabove.org.uk',
+    ]);
+    const primaryHosts = new Set([
+      'discovery.nationalarchives.gov.uk',
+      'collections.canalrivertrust.org.uk',
+      'collection.sciencemuseumgroup.org.uk',
+      'collections.vam.ac.uk',
+      'wellcomecollection.org',
     ]);
     const combined: SourceRecord[] = [
       ...(Object.values(SOURCES) as SourceRecord[]),
       ...(Object.values(OVERVIEW_SOURCES) as SourceRecord[]),
     ];
     for (const src of combined) {
-      if (officialRepos.has(src.repository)) {
-        expect(src.sourceTier, `${src.id} (${src.repository})`).toBe('official');
+      if (!src.url) continue;
+      const host = new URL(src.url).hostname.replace(/^www\./, '').toLowerCase();
+      if (officialHosts.has(host)) {
+        expect(src.sourceTier, `${src.id} (${host})`).toBe('official');
+      } else if (primaryHosts.has(host) && !src.url.includes('/details/r/C13339')) {
+        expect(src.sourceTier, `${src.id} (${host})`).toBe('primary');
       }
     }
   });

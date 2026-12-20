@@ -3166,7 +3166,8 @@
     "creator": "Ben Brooksbank",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Biddulph_Station_(remains)_-_geograph.org.uk_-_1797404.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Biddulph_Station_(remains)_-_geograph.org.uk_-_1797404.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2020_biddulph_valley_railway_line_6483738.jpg",
@@ -3194,7 +3195,8 @@
     "creator": "Ben Brooksbank",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_Bull_Station_(remains)_-_geograph.org.uk_-_1810541.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_Bull_Station_(remains)_-_geograph.org.uk_-_1810541.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2006_berryhill_pithead_wheels_331953.jpg",
@@ -3894,7 +3896,8 @@
     "creator": "Roger Kidd",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caldon_Canal_below_Stockton_Brook,_Staffordshire_-_geograph.org.uk_-_591149.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caldon_Canal_below_Stockton_Brook,_Staffordshire_-_geograph.org.uk_-_591149.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2007_caldon_canal_below_stockton_brook_591148.jpg",
@@ -3908,7 +3911,8 @@
     "creator": "Roger Kidd",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caldon_Canal,_below_Stockton_Brook,_Staffordshire_-_geograph.org.uk_-_591148.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caldon_Canal,_below_Stockton_Brook,_Staffordshire_-_geograph.org.uk_-_591148.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2019_lock_8_caldon_canal_6105681.jpg",
@@ -8439,7 +8443,8 @@
     "date": "November 1963",
     "creator": "Bert Bentley",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32997"
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32997",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "pasttrack_1964_starland_bingo_hall_leek_road_abbey_hulton_33151.jpg",
@@ -8478,7 +8483,8 @@
     "date": "1982",
     "creator": "Staffordshire County Council Historic Buildings Survey",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=436"
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=436",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "pasttrack_1964_adams_street_milton_stoke_on_trent_33156.jpg",
@@ -9427,8 +9433,8 @@
   },
   {
     "file": "commons_2009_river_trent_downstream_of_leek_road_geograph_149.jpg",
-    "caption": "River Trent channel immediately downstream of Leek Road bridge beside Trent Terrace, Bucknall (Geograph 1497990)",
-    "alt": "2009 archival or documentary photograph showing River Trent channel immediately downstream of Leek Road bridge beside Trent Terrace, Bucknall in the Stoke-on-Trent Leek Road and Caldon Canal corridor",
+    "caption": "River Trent channel downstream of Leek Road at Milton, 2.9 km north of Trent Terrace (Geograph 1497990, 53.05279, -2.14770)",
+    "alt": "2009 documentary photograph of the River Trent channel downstream of Leek Road at Milton, north of Bucknall in Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Wikimedia Commons / Geograph",
     "archiveRef": "Geograph 1497990 (Wikimedia Commons)",
@@ -9451,7 +9457,8 @@
     "creator": "Brian Deegan",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Former_Potteries_Loop_Line_Bridge_-_geograph.org.uk_-_6877545.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Former_Potteries_Loop_Line_Bridge_-_geograph.org.uk_-_6877545.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2008_dsc08449_hanley_railway_station.jpg",
@@ -9478,7 +9485,8 @@
     "creator": "Brian Deegan",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Railway_Signal%2C_Potteries_Loop_Line_(Dismantled)_-_geograph.org.uk_-_6876733.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Railway_Signal%2C_Potteries_Loop_Line_(Dismantled)_-_geograph.org.uk_-_6876733.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2016_hanley_park_boathouse_geograph_5183328.jpg",
@@ -9734,8 +9742,8 @@
   },
   {
     "file": "commons_2015_werrington_road_a52_geograph_4578293.jpg",
-    "caption": "Werrington Road (A52) running east from Bucknall junction near 962 Leek Road (Geograph 4578293)",
-    "alt": "2015 archival or documentary photograph showing Werrington Road (A52) running east from Bucknall junction near 962 Leek Road in the Stoke-on-Trent Leek Road and Caldon Canal corridor",
+    "caption": "Werrington Road (A52) heading east through Bucknall near the Travellers Rest Inn (Geograph 4578293)",
+    "alt": "2015 documentary photograph of Werrington Road (A52) in Bucknall near the Travellers Rest Inn, Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Wikimedia Commons / Geograph",
     "archiveRef": "Geograph 4578293 (Wikimedia Commons)",
@@ -11730,7 +11738,7 @@
   {
     "file": "pasttrack_berry_hill_mines_rescue_station_hanl_38316.jpg",
     "caption": "May 1963 — Berry Hill Mines Rescue Station, Hanley (Past Track 38316)",
-    "alt": "This was originally the pithead baths building of Berry Hill Colliery. The colliery closed in 1959 and the old baths were converted into the North Staffs Rescue Station, opening in 1962. The station had",
+    "alt": "This was originally the pithead baths building of Berry Hill Colliery. The colliery closed in 1959 and the old baths were converted into the North Staffs Rescue Station, opening in 1962.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 38316 (SD1480/197-15)",
@@ -11769,7 +11777,7 @@
   {
     "file": "pasttrack_berryhill_secondary_school_stoke_on_39143.jpg",
     "caption": "September 1964 — Berryhill Secondary School, Stoke-on-Trent (Past Track 39143)",
-    "alt": "on-Trent - Berry Hill Secondary Modern School under construction in September 1964. The photograph was taken west of Arbourfield Drive looking eastwards. The disturbed ground in the foreground is spoil from the",
+    "alt": "on-Trent - Berry Hill Secondary Modern School under construction in September 1964. The photograph was taken west of Arbourfield Drive looking eastwards.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39143 (SD1480/198-10)",
@@ -11782,7 +11790,7 @@
   {
     "file": "pasttrack_lawn_farm_berry_hill_stoke_on_trent_39175.jpg",
     "caption": "September 1964 — Lawn Farm, Berry Hill, Stoke-on-Trent (Past Track 39175)",
-    "alt": "on-Trent - The farmhouse at LWN farm with Mossfields Colliery spoil tip in the background. This farm is close to the medieval (13th or 14th Century) moated farm or manor house, a short distance to the east. The",
+    "alt": "on-Trent - The farmhouse at LWN farm with Mossfields Colliery spoil tip in the background. This farm is close to the medieval (13th or 14th Century) moated farm or manor house, a short distance to the east.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39175 (SD1480/199-14)",
@@ -11847,7 +11855,7 @@
   {
     "file": "pasttrack_lawn_farm_berry_hill_stoke_on_trent_39176.jpg",
     "caption": "September 1964 — Lawn Farm, Berry Hill, Stoke-on-Trent (Past Track 39176)",
-    "alt": "on-Trent - This photograph is looking towards Ubberley and Bentilee with the higher ground of Hulme Bank on the extreme right. In the foreground is the site of Lawn Farm moated manor or farmhouse. The ditches or",
+    "alt": "on-Trent - This photograph is looking towards Ubberley and Bentilee with the higher ground of Hulme Bank on the extreme right. In the foreground is the site of Lawn Farm moated manor or farmhouse.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39176 (SD1480/199-22)",
@@ -11886,7 +11894,7 @@
   {
     "file": "pasttrack_the_rear_of_houses_on_picton_street_35709.jpg",
     "caption": "August 1963 — The rear of houses on Picton Street, Hanley (Past Track 35709)",
-    "alt": "This photograph was taken from the corner of Botteslow Street and Commercial Road in Hanley. Commercial Road runs across the bottom of the photograph and becomes Nelson Road. Picton Street was one of",
+    "alt": "This photograph was taken from the corner of Botteslow Street and Commercial Road in Hanley. Commercial Road runs across the bottom of the photograph and becomes Nelson Road.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 35709 (SD1480/181-09)",
@@ -12003,7 +12011,7 @@
   {
     "file": "pasttrack_junction_of_the_caldon_and_trent_mer_35941.jpg",
     "caption": "June 1963 — Junction of the Caldon and Trent & Mersey Canals at Etruria, Stoke-on-Trent (Past Track 35941)",
-    "alt": "on-Trent - The photograph shows the junction of the Trent & Mersey Canal (to the right) with the Caldon Canal (left) at Etruria. On the right is the summit lock (lock 40) of the Trent & Mersey Canal, which at the",
+    "alt": "on-Trent - The photograph shows the junction of the Trent & Mersey Canal (to the right) with the Caldon Canal (left) at Etruria.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 35941 (SD1480/136-11)",
@@ -12016,7 +12024,7 @@
   {
     "file": "pasttrack_trent_mersey_summit_lock_etruria_35944.jpg",
     "caption": "June 1963 — Trent & Mersey Summit Lock, Etruria. (Past Track 35944)",
-    "alt": "The summit lock (lock 40) and toll charge office on the Trent & Mersey Canal at Etruria. The lock is at the junction of the Caldon and Trent & Mersey Canals, just over 400 feet above sea level. Here the",
+    "alt": "The summit lock (lock 40) and toll charge office on the Trent & Mersey Canal at Etruria. The lock is at the junction of the Caldon and Trent & Mersey Canals, just over 400 feet above sea level.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 35944 (SD1480/136-12)",
@@ -12081,7 +12089,7 @@
   {
     "file": "pasttrack_central_forest_park_hanley_stoke_on_35063.jpg",
     "caption": "1978 — Central Forest Park, Hanley, Stoke-on-Trent (Past Track 35063)",
-    "alt": "on-Trent - A winter view taken from near the top of the Forest Park looking towards Hanley. The spoil tips of Hanley Deep Pit coal mine were landscaped to form part of Central Forest Park. Hanley Deep Pit closed",
+    "alt": "on-Trent - A winter view taken from near the top of the Forest Park looking towards Hanley. The spoil tips of Hanley Deep Pit coal mine were landscaped to form part of Central Forest Park.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 35063",
@@ -12315,7 +12323,7 @@
   {
     "file": "pasttrack_eastwood_works_hanley_stoke_on_trent_555.jpg",
     "caption": "1930–1950 — Eastwood Works, Hanley, Stoke-on-Trent (Past Track 555)",
-    "alt": "on-Trent - This is the Eastwood pottery works in Stoke-on-Trent which was owned by J. & G. Meakin. The company was well known for its ironstone china and white granite ware, much of which was sold in America through",
+    "alt": "on-Trent - This is the Eastwood pottery works in Stoke-on-Trent which was owned by J. & G. Meakin.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 555",
@@ -12341,7 +12349,7 @@
   {
     "file": "pasttrack_eastwood_from_paxton_street_hanley_38669.jpg",
     "caption": "1964–1965 — Eastwood from Paxton Street, Hanley (Past Track 38669)",
-    "alt": "Archival view of Eastwood from Paxton Street, Hanley: The Eastwood Sanitary Works (George Howson",
+    "alt": "Archival Staffordshire Past Track photograph: 1964–1965 — Eastwood from Paxton Street, Hanley.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 38669 (SD1480/176-11)",
@@ -12354,7 +12362,7 @@
   {
     "file": "pasttrack_harley_street_hanley_17665.jpg",
     "caption": "1967 — Harley Street, Hanley (Past Track 17665)",
-    "alt": "Harley Street, Hanley, looking towards Lichfield Street. In the 1980s it narrowly avoided demolition as the Potteries Way ring road made its way around the town. File name: Hanley - Harley St 1967 -",
+    "alt": "Harley Street, Hanley, looking towards Lichfield Street. In the 1980s it narrowly avoided demolition as the Potteries Way ring road made its way around the town.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 17665",
@@ -12393,7 +12401,7 @@
   {
     "file": "pasttrack_j_hewitt_sons_works_fenton_38755.jpg",
     "caption": "March 1965 — J Hewitt Sons works, Fenton. (Past Track 38755)",
-    "alt": "Joseph Hewitt & Co. operated the Fenton Low Brick and Marl work was alongside the Biddulph Valley and Leek branch of the old North Staffordshire Railway. The line opened in 1859 and was finally closed",
+    "alt": "Joseph Hewitt & Co. operated the Fenton Low Brick and Marl work was alongside the Biddulph Valley and Leek branch of the old North Staffordshire Railway.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 38755 (SD1480/217-05)",
@@ -12406,7 +12414,7 @@
   {
     "file": "pasttrack_the_royal_cinema_manor_street_fenton_39742.jpg",
     "caption": "April 1963 — The Royal Cinema, Manor Street, Fenton (Past Track 39742)",
-    "alt": "The Royal Cinema building stands in Manor Street, just off City Road in Fenton. Opened in 1913, it closed as a cinema in 1960 before becoming a nightclub for a short period. At its peak it could seat",
+    "alt": "The Royal Cinema building stands in Manor Street, just off City Road in Fenton. Opened in 1913, it closed as a cinema in 1960 before becoming a nightclub for a short period.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39742 (SD1480/213-09)",
@@ -12445,7 +12453,7 @@
   {
     "file": "pasttrack_city_road_fenton_39226.jpg",
     "caption": "March 1965 — City Road, Fenton (Past Track 39226)",
-    "alt": "Looking east along City Road from the corner of Manor Street. Christchurch Street is coming in on the right. The building on the right hand edge is the old Royal Oak public house, now demolished. In",
+    "alt": "Looking east along City Road from the corner of Manor Street. Christchurch Street is coming in on the right. The building on the right hand edge is the old Royal Oak public house, now demolished.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39226 (SD1480/205-13)",
@@ -12458,7 +12466,7 @@
   {
     "file": "pasttrack_city_road_from_manor_street_fenton_39230.jpg",
     "caption": "March 1965 — City Road from Manor Street, Fenton (Past Track 39230)",
-    "alt": "The camera is looking westwards along City Road from Manor Street. The white building in the centre of the photograph is the Terrace Inn. On the right, the parade of shops date from around 1880 and belonged",
+    "alt": "The camera is looking westwards along City Road from Manor Street. The white building in the centre of the photograph is the Terrace Inn.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39230 (SD1480/205-18)",
@@ -12484,7 +12492,7 @@
   {
     "file": "pasttrack_fenton_sixth_form_college_stoke_on_t_26616.jpg",
     "caption": "1986 — Fenton Sixth Form College, Stoke-on-Trent (Past Track 26616)",
-    "alt": "on-Trent - The college was established in 1970 on Victoria Road, Fenton, making it the first purpose-built Sixth Form College in the country. Originally built with a capacity of 700 students, it eventually came",
+    "alt": "on-Trent - The college was established in 1970 on Victoria Road, Fenton, making it the first purpose-built Sixth Form College in the country.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 26616",
@@ -12523,7 +12531,7 @@
   {
     "file": "pasttrack_fenton_methodist_chapel_fenpark_road_39410.jpg",
     "caption": "September 1964 — Fenton Methodist Chapel, Fenpark Road, Fenton (Past Track 39410)",
-    "alt": "The camera is looking westwards along Fen[park Road towards Fenton. The photograph was taken from just outside the United Methodist Chapel at the corner of Fenton Park. This chapel was built in 1900,",
+    "alt": "The camera is looking westwards along Fen[park Road towards Fenton. The photograph was taken from just outside the United Methodist Chapel at the corner of Fenton Park.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39410 (SD1480/208-04)",
@@ -12536,7 +12544,7 @@
   {
     "file": "pasttrack_fenpark_road_looking_towards_pole_do_39411.jpg",
     "caption": "September 1964 — Fenpark Road looking towards Pole Dole, Fenton (Past Track 39411)",
-    "alt": "This photograph was taken from just outside the Methodist Chapel on Fenpark Road, looking east towards Pool Dole. In the far distance is the spoil tip of Mossfield Colliery. The white building in the",
+    "alt": "This photograph was taken from just outside the Methodist Chapel on Fenpark Road, looking east towards Pool Dole. In the far distance is the spoil tip of Mossfield Colliery.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39411 (SD1480/208-07)",
@@ -12575,7 +12583,7 @@
   {
     "file": "pasttrack_park_farm_fenton_park_39478.jpg",
     "caption": "September 1964 — Park Farm, Fenton Park (Past Track 39478)",
-    "alt": "Park Farm in the Fenton Park area is marked on the 1898 Ordnance Survey Map as an",
+    "alt": "Archival Staffordshire Past Track photograph: September 1964 — Park Farm, Fenton Park.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39478 (SD1480/209-02)",
@@ -12614,7 +12622,7 @@
   {
     "file": "pasttrack_fenton_park_and_cemetery_39189.jpg",
     "caption": "1963–1964 — Fenton Park and Cemetery (Past Track 39189)",
-    "alt": "Fenton Park is to the left and Fenton Cemetery to the right in this photograph taken from the northern end of Vivian Road. Beville Street (formerly Cemetery Road) runs off to the left. Bassilow Road runs",
+    "alt": "Fenton Park is to the left and Fenton Cemetery to the right in this photograph taken from the northern end of Vivian Road. Beville Street (formerly Cemetery Road) runs off to the left.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39189 (SD1480/204-22)",
@@ -12653,7 +12661,7 @@
   {
     "file": "pasttrack_old_colliery_tramway_route_fenton_pa_39486.jpg",
     "caption": "1967–1969 — Old colliery tramway route, Fenton Park (Past Track 39486)",
-    "alt": "This photograph was taken to the north of Fenton Park Cemetery and shows the route of an old colliery tramway. The tramway served the Victoria & Fenton Park collieries. One part of the tramway took",
+    "alt": "This photograph was taken to the north of Fenton Park Cemetery and shows the route of an old colliery tramway. The tramway served the Victoria & Fenton Park collieries.",
     "category": "Geology & Mining",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39486 (SD1480/209-18)",
@@ -12666,7 +12674,7 @@
   {
     "file": "pasttrack_fenton_collieries_tramway_39488.jpg",
     "caption": "1968–1969 — Fenton Collieries tramway (Past Track 39488)",
-    "alt": "This is the route of the chain tramway that connected Fenton, Lawn and Castle Collieries with the coal wharf in Victoria Place in Fenton. The tramway passed Fenton Park Farm, the buildings of which are",
+    "alt": "This is the route of the chain tramway that connected Fenton, Lawn and Castle Collieries with the coal wharf in Victoria Place in Fenton.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39488 (SD1480/209-20)",
@@ -12679,7 +12687,7 @@
   {
     "file": "pasttrack_looking_out_from_from_fenton_park_38748.jpg",
     "caption": "September 1964 — Looking out from from Fenton Park (Past Track 38748)",
-    "alt": "The view north west from Fenton Park. The greenhouses are partly hidden behind the trees on the left and Berry Hill spoil tip is on the right. St Marks Church tower in Shelton is in the centre of the",
+    "alt": "The view north west from Fenton Park. The greenhouses are partly hidden behind the trees on the left and Berry Hill spoil tip is on the right.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 38748 (SD1480/214-08)",
@@ -12757,7 +12765,7 @@
   {
     "file": "pasttrack_looking_north_from_greenhill_farm_fe_39483.jpg",
     "caption": "September 1964 — Looking north from Greenhill Farm, Fenton (Past Track 39483)",
-    "alt": "This was the view north from Greenhill Farm in the Fenton Park area. In the centre are the buildings of Northwood Farm, now demolished. To the left are the spoil tips in Shelton and Hanley and in the",
+    "alt": "This was the view north from Greenhill Farm in the Fenton Park area. In the centre are the buildings of Northwood Farm, now demolished.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39483 (SD1480/209-13)",
@@ -12796,7 +12804,7 @@
   {
     "file": "pasttrack_washington_pottery_college_road_shel_35806.jpg",
     "caption": "August 1963 — Washington Pottery, College Road, Shelton (Past Track 35806)",
-    "alt": "Looking north along College Road (formerly Victoria Road) with the Washington Pottery in the centre. Off to the left is Shelton Farm, complete with sheep. On the extreme right hand edge is the Drill Hall,",
+    "alt": "Looking north along College Road (formerly Victoria Road) with the Washington Pottery in the centre. Off to the left is Shelton Farm, complete with sheep.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 35806 (SD1480/129-20)",
@@ -12822,7 +12830,7 @@
   {
     "file": "pasttrack_stoke_on_trent_college_college_road_35807.jpg",
     "caption": "September 1963 — Stoke on Trent College, College Road, Stoke-on-Trent (Past Track 35807)",
-    "alt": "on-Trent - The College of Building, part of Stoke on Trent College, on College Road. This later became a more general teaching building, home to languages, humanities and basic skills. Originally the land was the",
+    "alt": "on-Trent - The College of Building, part of Stoke on Trent College, on College Road. This later became a more general teaching building, home to languages, humanities and basic skills.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 35807 (SD1480/129-22)",
@@ -12835,7 +12843,7 @@
   {
     "file": "pasttrack_sun_street_greyhound_stadium_hanley_39712.jpg",
     "caption": "1945 — Sun Street Greyhound Stadium, Hanley (Past Track 39712)",
-    "alt": "Hanley Greyhound and Speedway stadium (also known as Sun Street Stadium) was a popular haunt for American servicemen based at Yarnfield. It lay between Clough Street, Mount Pleasant and Sun Street in",
+    "alt": "Hanley Greyhound and Speedway stadium (also known as Sun Street Stadium) was a popular haunt for American servicemen based at Yarnfield.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39712",
@@ -12848,7 +12856,7 @@
   {
     "file": "pasttrack_hanley_greyhound_stadium_entrance_ha_50024.jpg",
     "caption": "January 2024 — Hanley Greyhound Stadium entrance, Hanley (Past Track 50024)",
-    "alt": "Hanley Greyhound Stadium dates from 1928, one of the earliest oval greyhound racing tracks in the United Kingdom, built on the site of an abandoned marl pit. There was another entrance on Sun Street (indeed",
+    "alt": "Hanley Greyhound Stadium dates from 1928, one of the earliest oval greyhound racing tracks in the United Kingdom, built on the site of an abandoned marl pit.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 50024",
@@ -12874,7 +12882,7 @@
   {
     "file": "pasttrack_hanley_greyhound_stadium_entrance_ha_38725.jpg",
     "caption": "September 1963 — Hanley Greyhound Stadium entrance, Hanley (Past Track 38725)",
-    "alt": "The entrance to Hanley Greyhound Stadium at the bottom of Robson Street. To the right is the Robson Street Ropery, operated by A T Robson and making cord, twine, ropes and varieties of packaging. In",
+    "alt": "The entrance to Hanley Greyhound Stadium at the bottom of Robson Street. To the right is the Robson Street Ropery, operated by A T Robson and making cord, twine, ropes and varieties of packaging.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 38725 (SD1480/181-24)",
@@ -12978,7 +12986,7 @@
   {
     "file": "pasttrack_the_demolition_of_hanley_high_school_38291.jpg",
     "caption": "October 1962 — The demolition of Hanley High School. (Past Track 38291)",
-    "alt": "Hanley Higher Grade School was opened in 1893, renamed Hanley Municipal Secondary School in 1905 becoming Hanley High School in 1924. the school became a",
+    "alt": "Hanley Higher Grade School was opened in 1893, renamed Hanley Municipal Secondary School in 1905 becoming Hanley High School in 1924.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 38291 (SD1480/165-21)",
@@ -12991,7 +12999,7 @@
   {
     "file": "pasttrack_hanley_deep_pit_17663.jpg",
     "caption": "1968 — Hanley Deep Pit (Past Track 17663)",
-    "alt": "Hanley Deep Pit lay in the area just outside the town of Hanley, at a place called Far Green. When sunk it was the deepest shaft in the area. The colliery was owned by Earl Granville and supplied his",
+    "alt": "Hanley Deep Pit lay in the area just outside the town of Hanley, at a place called Far Green. When sunk it was the deepest shaft in the area.",
     "category": "Geology & Mining",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 17663",
@@ -13017,7 +13025,7 @@
   {
     "file": "pasttrack_hanley_deep_pit_colliery_38306.jpg",
     "caption": "October 1963 — Hanley Deep Pit Colliery (Past Track 38306)",
-    "alt": "The winding gear of No.1 shaft of Deep Pit Colliery in Hanley. This photograph was taken from Town Road with one of the conical spoil tips just visible behind the winding gear. Hanley Deep pit was originally",
+    "alt": "The winding gear of No.1 shaft of Deep Pit Colliery in Hanley. This photograph was taken from Town Road with one of the conical spoil tips just visible behind the winding gear.",
     "category": "Geology & Mining",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 38306 (SD1480/184-09)",
@@ -13523,7 +13531,8 @@
     "creator": "Stu JP",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stanley_Pool_(Tunnel_1840)_-_geograph.org.uk_-_4383673.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stanley_Pool_(Tunnel_1840)_-_geograph.org.uk_-_4383673.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2020_stanley_dam_overflow_6414498.jpg",
@@ -13537,7 +13546,8 @@
     "creator": "Brian Deegan",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Overflow_and_Stanley_Dam_(overflowing)_-_geograph.org.uk_-_6414498.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Overflow_and_Stanley_Dam_(overflowing)_-_geograph.org.uk_-_6414498.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2020_stanley_pool_6414494.jpg",
@@ -13551,7 +13561,8 @@
     "creator": "Brian Deegan",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stanley_Pool_-_geograph.org.uk_-_6414494.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stanley_Pool_-_geograph.org.uk_-_6414494.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2017_red_lion_bucknall_5441386.jpg",
@@ -15806,7 +15817,7 @@
     "creator": "ThePotteries.org / Steven Birks",
     "date": "Undated",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.thepotteries.org/maps/"
+    "sourceUrl": "https://www.thepotteries.org/maps/index.htm"
   },
   {
     "file": "potteries_maps_ivy_house_1890.jpg",
@@ -15819,7 +15830,7 @@
     "creator": "ThePotteries.org / Steven Birks",
     "date": "1890",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.thepotteries.org/maps/"
+    "sourceUrl": "https://www.thepotteries.org/maps/index.htm"
   },
   {
     "file": "potteries_maps_ivy_house_1848.jpg",
@@ -15832,7 +15843,7 @@
     "creator": "ThePotteries.org / Steven Birks",
     "date": "1848",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.thepotteries.org/maps/"
+    "sourceUrl": "https://www.thepotteries.org/maps/index.htm"
   },
   {
     "file": "potteries_maps_yates_werrington.jpg",
@@ -15845,7 +15856,7 @@
     "creator": "ThePotteries.org / Steven Birks",
     "date": "Undated",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.thepotteries.org/maps/"
+    "sourceUrl": "https://www.thepotteries.org/maps/index.htm"
   },
   {
     "file": "potteries_photo_wk_2010_sids_bott_sid.jpg",
@@ -20027,13 +20038,13 @@
   },
   {
     "file": "flickr_1970_46124188345_potteries_908_908uvt.jpg",
-    "caption": "Potteries 908 908UVT (1 January 1970, Mutly's Transport Fots) — Flickr archival photograph (Flickr 46124188345)",
-    "alt": "Archival photograph (1 January 1970) by Mutly's Transport Fots: Potteries 908 908UVT in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "Potteries 908 908UVT (1970, Mutly's Transport Fots) — Flickr archival photograph (Flickr 46124188345)",
+    "alt": "Archival photograph (1970) by Mutly's Transport Fots: Potteries 908 908UVT in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "category": "Historic Photographs",
     "source": "Flickr",
     "archiveRef": "Flickr 46124188345",
     "sourceId": "flickr_46124188345",
-    "date": "1 January 1970",
+    "date": "1970",
     "creator": "Mutly's Transport Fots",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.flickr.com/photos/116535434@N04/46124188345/",
@@ -20055,13 +20066,13 @@
   },
   {
     "file": "flickr_1979_8310524512_a_bus_in_the_landscape.jpg",
-    "caption": "A bus in the landscape. (1 January 1979, Renown) — Flickr archival photograph (Flickr 8310524512)",
-    "alt": "Archival photograph (1 January 1979) by Renown: A bus in the landscape. in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "A bus in the landscape. (1979, Renown) — Flickr archival photograph (Flickr 8310524512)",
+    "alt": "Archival photograph (1979) by Renown: A bus in the landscape. in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "category": "Historic Photographs",
     "source": "Flickr",
     "archiveRef": "Flickr 8310524512",
     "sourceId": "flickr_8310524512",
-    "date": "1 January 1979",
+    "date": "1979",
     "creator": "Renown",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.flickr.com/photos/22455491@N02/8310524512/",
@@ -20069,13 +20080,13 @@
   },
   {
     "file": "flickr_1980_5985050918_staffs_stoniers_goldenhill_comfy.jpg",
-    "caption": "staffs - stoniers goldenhill-comfy-lux har215c aec on hire hanley 80 JL (1 January 1980, johnmightycat1) — Flickr archival photograph (Flickr 5985050918)",
-    "alt": "Archival photograph (1 January 1980) by johnmightycat1: staffs - stoniers goldenhill-comfy-lux har215c aec on hire hanley 80 JL in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "staffs - stoniers goldenhill-comfy-lux har215c aec on hire hanley 80 JL (1980, johnmightycat1) — Flickr archival photograph (Flickr 5985050918)",
+    "alt": "Archival photograph (1980) by johnmightycat1: staffs - stoniers goldenhill-comfy-lux har215c aec on hire hanley 80 JL in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "category": "Historic Photographs",
     "source": "Flickr",
     "archiveRef": "Flickr 5985050918",
     "sourceId": "flickr_5985050918",
-    "date": "1 January 1980",
+    "date": "1980",
     "creator": "johnmightycat1",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.flickr.com/photos/johnmightycat/5985050918/",
@@ -20083,13 +20094,13 @@
   },
   {
     "file": "flickr_1980_8230966580_crew_change_again.jpg",
-    "caption": "Crew change ... again. (1 January 1980, Renown) — Flickr archival photograph (Flickr 8230966580)",
-    "alt": "Archival photograph (1 January 1980) by Renown: Crew change ... again. in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "Crew change ... again. (1980, Renown) — Flickr archival photograph (Flickr 8230966580)",
+    "alt": "Archival photograph (1980) by Renown: Crew change ... again. in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "category": "Historic Photographs",
     "source": "Flickr",
     "archiveRef": "Flickr 8230966580",
     "sourceId": "flickr_8230966580",
-    "date": "1 January 1980",
+    "date": "1980",
     "creator": "Renown",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.flickr.com/photos/22455491@N02/8230966580/",
@@ -20097,13 +20108,13 @@
   },
   {
     "file": "flickr_1980_8331951524_staffs_stoniers_goldenhill_ael17.jpg",
-    "caption": "staffs - stoniers goldenhill ael173b still in bournemouth colours hanley mid 80 JL (1 January 1980, johnmightycat1) — Flickr archival photograph (Flickr 8331951524)",
-    "alt": "Archival photograph (1 January 1980) by johnmightycat1: staffs - stoniers goldenhill ael173b still in bournemouth colours hanley mid 80 JL in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "staffs - stoniers goldenhill ael173b still in bournemouth colours hanley mid 80 JL (Mid-1980, johnmightycat1) — Flickr archival photograph (Flickr 8331951524)",
+    "alt": "Archival photograph (Mid-1980) by johnmightycat1: staffs - stoniers goldenhill ael173b still in bournemouth colours hanley mid 80 JL in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "category": "Historic Photographs",
     "source": "Flickr",
     "archiveRef": "Flickr 8331951524",
     "sourceId": "flickr_8331951524",
-    "date": "1 January 1980",
+    "date": "c.1980",
     "creator": "johnmightycat1",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.flickr.com/photos/johnmightycat/8331951524/",
@@ -20125,13 +20136,13 @@
   },
   {
     "file": "flickr_1982_5984352083_staffs_stoniers_goldenhill_mtx50.jpg",
-    "caption": "staffs - stoniers goldenhill mtx500e hanley 82 JL (1 January 1982, johnmightycat1) — Flickr archival photograph (Flickr 5984352083)",
-    "alt": "Archival photograph (1 January 1982) by johnmightycat1: staffs - stoniers goldenhill mtx500e hanley 82 JL in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "staffs - stoniers goldenhill mtx500e hanley 82 JL (1982, johnmightycat1) — Flickr archival photograph (Flickr 5984352083)",
+    "alt": "Archival photograph (1982) by johnmightycat1: staffs - stoniers goldenhill mtx500e hanley 82 JL in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "category": "Historic Photographs",
     "source": "Flickr",
     "archiveRef": "Flickr 5984352083",
     "sourceId": "flickr_5984352083",
-    "date": "1 January 1982",
+    "date": "1982",
     "creator": "johnmightycat1",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.flickr.com/photos/johnmightycat/5984352083/",
@@ -20139,13 +20150,13 @@
   },
   {
     "file": "flickr_1985_7421473346_depressingly_dull_day_in_dividy.jpg",
-    "caption": "Depressingly dull day in Dividy Road (1 January 1985, Renown) — Flickr archival photograph (Flickr 7421473346)",
-    "alt": "Archival photograph (1 January 1985) by Renown: Depressingly dull day in Dividy Road in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "Depressingly dull day in Dividy Road (1985, Renown) — Flickr archival photograph (Flickr 7421473346)",
+    "alt": "Archival photograph (1985) by Renown: Depressingly dull day in Dividy Road in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "category": "Historic Photographs",
     "source": "Flickr",
     "archiveRef": "Flickr 7421473346",
     "sourceId": "flickr_7421473346",
-    "date": "1 January 1985",
+    "date": "1985",
     "creator": "Renown",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.flickr.com/photos/22455491@N02/7421473346/",
@@ -20153,13 +20164,13 @@
   },
   {
     "file": "flickr_1985_7882862286_dawlish_drive_daimler.jpg",
-    "caption": "Dawlish Drive Daimler. (1 January 1985, Renown) — Flickr archival photograph (Flickr 7882862286)",
-    "alt": "Archival photograph (1 January 1985) by Renown: Dawlish Drive Daimler. in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "Dawlish Drive Daimler. (1985, Renown) — Flickr archival photograph (Flickr 7882862286)",
+    "alt": "Archival photograph (1985) by Renown: Dawlish Drive Daimler. in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "category": "Historic Photographs",
     "source": "Flickr",
     "archiveRef": "Flickr 7882862286",
     "sourceId": "flickr_7882862286",
-    "date": "1 January 1985",
+    "date": "1985",
     "creator": "Renown",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.flickr.com/photos/22455491@N02/7882862286/",
@@ -20167,13 +20178,13 @@
   },
   {
     "file": "flickr_1986_25881978834_a_personal_favourite.jpg",
-    "caption": "A personal favourite. (1 January 1986, Renown) — Flickr archival photograph (Flickr 25881978834)",
-    "alt": "Archival photograph (1 January 1986) by Renown: A personal favourite. in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "A personal favourite. (1986, Renown) — Flickr archival photograph (Flickr 25881978834)",
+    "alt": "Archival photograph (1986) by Renown: A personal favourite. in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "category": "Historic Photographs",
     "source": "Flickr",
     "archiveRef": "Flickr 25881978834",
     "sourceId": "flickr_25881978834",
-    "date": "1 January 1986",
+    "date": "1986",
     "creator": "Renown",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.flickr.com/photos/22455491@N02/25881978834/",
@@ -20181,13 +20192,13 @@
   },
   {
     "file": "flickr_1986_5985050912_staffs_stoniers_goldenhill_wet17.jpg",
-    "caption": "staffs - stoniers goldenhill wet176l hanley 86 JL (1 January 1986, johnmightycat1) — Flickr archival photograph (Flickr 5985050912)",
-    "alt": "Archival photograph (1 January 1986) by johnmightycat1: staffs - stoniers goldenhill wet176l hanley 86 JL in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "staffs - stoniers goldenhill wet176l hanley 86 JL (1986, johnmightycat1) — Flickr archival photograph (Flickr 5985050912)",
+    "alt": "Archival photograph (1986) by johnmightycat1: staffs - stoniers goldenhill wet176l hanley 86 JL in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "category": "Historic Photographs",
     "source": "Flickr",
     "archiveRef": "Flickr 5985050912",
     "sourceId": "flickr_5985050912",
-    "date": "1 January 1986",
+    "date": "1986",
     "creator": "johnmightycat1",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.flickr.com/photos/johnmightycat/5985050912/",
@@ -20195,13 +20206,13 @@
   },
   {
     "file": "flickr_1985_6826073061_staffs_stoniers_goldenhill_nck11.jpg",
-    "caption": "staffs - stoniers goldenhill nck110j hanley c85 JL (1 January 1985, johnmightycat1) — Flickr archival photograph (Flickr 6826073061)",
-    "alt": "Archival photograph (1 January 1985) by johnmightycat1: staffs - stoniers goldenhill nck110j hanley c85 JL in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "staffs - stoniers goldenhill nck110j hanley c85 JL (c.1985, johnmightycat1) — Flickr archival photograph (Flickr 6826073061)",
+    "alt": "Archival photograph (c.1985) by johnmightycat1: staffs - stoniers goldenhill nck110j hanley c85 JL in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "category": "Historic Photographs",
     "source": "Flickr",
     "archiveRef": "Flickr 6826073061",
     "sourceId": "flickr_6826073061",
-    "date": "1 January 1985",
+    "date": "c.1985",
     "creator": "johnmightycat1",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.flickr.com/photos/johnmightycat/6826073061/",
@@ -20891,7 +20902,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/178.htm",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_2011_library_the_stoke_upon_trent_museu_pot007.jpg",
@@ -20905,7 +20916,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/178.htm#library",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_1956_new_the_new_city_museum_and_a_pot009.jpg",
@@ -20919,7 +20930,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/178.htm#new",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_1957_store_more_art_deco_in_stoke_pot010.jpg",
@@ -20933,7 +20944,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/176.htm",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_2011_bird_hand_mural_raised_sculpted_si_pot011.jpg",
@@ -20947,7 +20958,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/176.htm#bird_hand_mural",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_2011_bird_hand_view_art_deco_style_bird_pot012.jpg",
@@ -20961,7 +20972,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/176.htm#bird_hand_view",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_2011_bird_hand_door_original_doors_with_pot013.jpg",
@@ -20975,7 +20986,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/176.htm#bird_hand_door",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_2011_crem_front_art_deco_in_stoke_on_tr_pot014.jpg",
@@ -21045,7 +21056,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/179.htm",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_2011_entrance_entrance_with_the_date_st_pot019.jpg",
@@ -21059,7 +21070,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/179.htm#entrance",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_2011_left_the_prince_of_wales_feathers_pot020.jpg",
@@ -21073,7 +21084,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/179.htm#left",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_2009_view_telephone_buildings_corner_ma_pot021.jpg",
@@ -21087,7 +21098,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/066.htm",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_2009_front_telephone_buildings_corner_m_pot022.jpg",
@@ -21101,7 +21112,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/066.htm#front",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_2009_detail_telephone_buildings_corner_pot023.jpg",
@@ -21115,7 +21126,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/066.htm#detail",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_2009_telephone_buildings_telephone_buil_pot024.jpg",
@@ -21129,7 +21140,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/066.htm#telephone_buildings",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "crt_undated_bw192_3_2_1_30_86_bw192_3_2_1_30_86.jpg",
@@ -21567,14 +21578,14 @@
   },
   {
     "file": "va_o1161586_poster.jpg",
-    "caption": "Poster by Unknown (c.1900) — Victoria and Albert Museum (O1161586)",
+    "caption": "Poster by Unknown artist (Victoria and Albert Museum) (c.1900) — Victoria and Albert Museum (O1161586)",
     "alt": "Victoria and Albert Museum archival work (c.1900) by Unknown: Poster in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "category": "Historic Photographs",
     "source": "Victoria and Albert Museum",
     "archiveRef": "V&A O1161586",
     "sourceId": "va_o1161586",
     "date": "c.1900",
-    "creator": "Unknown",
+    "creator": "Unknown artist (Victoria and Albert Museum)",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://collections.vam.ac.uk/item/O1161586/",
     "linkageScope": "story_only_corridor"
@@ -21633,7 +21644,7 @@
     "creator": "Maurice Wade",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://collections.vam.ac.uk/item/O1732238/",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "va_o1732236_canal_at_longport_iii.jpg",
@@ -21647,7 +21658,7 @@
     "creator": "Maurice Wade",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://collections.vam.ac.uk/item/O1732236/",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "va_o1732237_scotia_brook_and_works_bui.jpg",
@@ -21661,7 +21672,7 @@
     "creator": "Maurice Wade",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://collections.vam.ac.uk/item/O1732237/",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "va_o281349_tile.jpg",
@@ -22287,19 +22298,6 @@
     "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EAW001885"
   },
   {
-    "file": "bfa_1948_eaw015070_eaw015070_england_1948.jpg",
-    "caption": "EAW015070 ENGLAND (1948). The Avon Gorge looking towards the Clifton Suspension Bridge, Sneyd Park, from the north, 1948 (1948) — Historic England / Britain from Above (Aerofilms)",
-    "alt": "Oblique monochrome Aerofilms aerial photograph (1948) from Britain from Above: EAW015070 ENGLAND (1948). The Avon Gorge looking towards the Clifton Suspension Bridge, Sneyd Park, from the north, 1948 in Stoke-on-Trent and the Bucknall–Hanley corridor",
-    "category": "Maps & Aerials",
-    "source": "Historic England / Britain from Above (Aerofilms)",
-    "archiveRef": "EAW015070",
-    "sourceId": "bfa_eaw015070",
-    "date": "1948",
-    "creator": "Aerofilms Ltd",
-    "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EAW015070"
-  },
-  {
     "file": "bfa_1937_epw053361_epw053361_england_1937.jpg",
     "caption": "EPW053361 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (1937) — Historic England / Britain from Above (Aerofilms)",
     "alt": "Oblique monochrome Aerofilms aerial photograph (1937) from Britain from Above: EPW053361 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 in Stoke-on-Trent and the Bucknall–Hanley corridor",
@@ -22766,5 +22764,413 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Victoria_Road_in_Fenton_Low_-_geograph.org.uk_-_5546606.jpg"
+  },
+  {
+    "file": "commons_pet_tramway_route_diagram.jpg",
+    "caption": "Potteries Electric Traction Company (PET) tramway network route diagram showing Hanley, Bucknall, and Leek Road links",
+    "alt": "12 February 2012 documentary photograph: Potteries Electric Traction Company (PET) tramway network route diagram showing Hanley, Bucknall, and Leek Road links",
+    "category": "Maps & Aerials",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Wikimedia Commons: Potteries Electric Traction Company.jpg",
+    "sourceId": "commons_w86_pet_tramway_route_diagram",
+    "date": "12 February 2012",
+    "creator": "Andrewrabbott",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Potteries_Electric_Traction_Company.jpg",
+    "linkageScope": "wider_potteries_unpinned"
+  },
+  {
+    "file": "commons_2008_botteslow_street_hanley_geograph_1092992.jpg",
+    "caption": "Botteslow Street, Hanley on the eastern industrial corridor (Geograph 1092992)",
+    "alt": "24 November 2008 documentary photograph: Botteslow Street, Hanley on the eastern industrial corridor (Geograph 1092992)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 1092992 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_1092992",
+    "date": "24 November 2008",
+    "creator": "Lynne Shaw",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Botteslow_Street,_Hanley_-_geograph.org.uk_-_1092992.jpg"
+  },
+  {
+    "file": "commons_2009_canal_botteslow_bridge_geograph_6108894.jpg",
+    "caption": "Caldon Canal at Botteslow Street Bridge near Hanley, Stoke-on-Trent (Geograph 6108894)",
+    "alt": "4 September 2009 documentary photograph: Caldon Canal at Botteslow Street Bridge near Hanley, Stoke-on-Trent (Geograph 6108894)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 6108894 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_6108894",
+    "date": "4 September 2009",
+    "creator": "Roger Kidd",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canal_at_Botteslow_Street_Bridge_near_Hanley,_Stoke-on-Trent_-_geograph.org.uk_-_6108894.jpg"
+  },
+  {
+    "file": "commons_2012_joiners_square_geograph_3234047.jpg",
+    "caption": "Joiners Square crossroads on the former Potteries Electric Traction Leek Road tramway corridor (Geograph 3234047)",
+    "alt": "22 November 2012 documentary photograph: Joiners Square crossroads on the former Potteries Electric Traction Leek Road tramway corridor (Geograph 3234047)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 3234047 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_3234047",
+    "date": "22 November 2012",
+    "creator": "Moston-Harratt",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joiners_Square_-_geograph.org.uk_-_3234047.jpg"
+  },
+  {
+    "file": "commons_2014_houses_leek_road_geograph_4068563.jpg",
+    "caption": "Victorian terraced houses along Leek Road near Joiners Square and Botteslow (Geograph 4068563)",
+    "alt": "12 July 2014 documentary photograph: Victorian terraced houses along Leek Road near Joiners Square and Botteslow (Geograph 4068563)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 4068563 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_4068563",
+    "date": "12 July 2014",
+    "creator": "JThomas",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houses_on_Leek_Road_-_geograph.org.uk_-_4068563.jpg"
+  },
+  {
+    "file": "commons_2012_fenton_court_house_geograph_3194105.jpg",
+    "caption": "Fenton Court House and Town Hall frontage adjoining the historic Fenton–Botteslow parish boundary (Geograph 3194105)",
+    "alt": "3 October 2012 documentary photograph: Fenton Court House and Town Hall frontage adjoining the historic Fenton–Botteslow parish boundary (Geograph 3194105)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 3194105 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_3194105",
+    "date": "3 October 2012",
+    "creator": "Dave Bevis",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fenton_-_Court_House_-_geograph.org.uk_-_3194105.jpg"
+  },
+  {
+    "file": "commons_2006_fenton_coat_of_arms_geograph_333055.jpg",
+    "caption": "Carved Fenton coat of arms at Fenton Town Hall (Geograph 333055)",
+    "alt": "February 2006 documentary photograph: Carved Fenton coat of arms at Fenton Town Hall (Geograph 333055)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 333055 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_333055",
+    "date": "February 2006",
+    "creator": "Steven Birks",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fenton_coat_of_arms_at_Fenton_Town_Hall_-_geograph.org.uk_-_333055.jpg"
+  },
+  {
+    "file": "commons_2019_potteries_berry_hill_fields_geograph_6736792.jpg",
+    "caption": "View across the Potteries and Botteslow valley from Berry Hill Fields (Geograph 6736792)",
+    "alt": "11 May 2019 documentary photograph: View across the Potteries and Botteslow valley from Berry Hill Fields (Geograph 6736792)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 6736792 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_6736792",
+    "date": "11 May 2019",
+    "creator": "Jonathan Hutchins",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Potteries_from_Berry_Hill_Fields_-_geograph.org.uk_-_6736792.jpg",
+    "linkageScope": "story_only_corridor"
+  },
+  {
+    "file": "commons_2024_st_chads_church_bagnall_geograph_7949254.jpg",
+    "caption": "Church of St Chad, Bagnall (Grade II, NHLE 1038123) in the historic parish of Bucknall-cum-Bagnall (Geograph 7949254)",
+    "alt": "29 December 2024 documentary photograph: Church of St Chad, Bagnall (Grade II, NHLE 1038123) in the historic parish of Bucknall-cum-Bagnall (Geograph 7949254)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 7949254 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_7949254",
+    "date": "29 December 2024",
+    "creator": "Brian Deegan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Chad%27s_Church,_Bagnall_-_geograph.org.uk_-_7949254.jpg"
+  },
+  {
+    "file": "commons_2011_st_chads_parish_church_bagnall_geograph_2557482.jpg",
+    "caption": "St Chad Parish Church, Bagnall showing its stone tower and churchyard (Geograph 2557482)",
+    "alt": "14 August 2011 documentary photograph: St Chad Parish Church, Bagnall showing its stone tower and churchyard (Geograph 2557482)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 2557482 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_2557482",
+    "date": "14 August 2011",
+    "creator": "William Starkey",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Chad%27s_Parish_Church,_Bagnall_-_geograph.org.uk_-_2557482.jpg"
+  },
+  {
+    "file": "commons_2008_bagnall_parish_church_geograph_1046413.jpg",
+    "caption": "Bagnall Parish Church (St Chad) approached across the village green (Geograph 1046413)",
+    "alt": "20 May 2008 documentary photograph: Bagnall Parish Church (St Chad) approached across the village green (Geograph 1046413)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 1046413 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_1046413",
+    "date": "20 May 2008",
+    "creator": "Colin Park",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bagnall_Parish_Church_-_geograph.org.uk_-_1046413.jpg"
+  },
+  {
+    "file": "commons_2007_st_chads_house_bagnall_geograph_339373.jpg",
+    "caption": "St Chad House, Bagnall (Grade II, NHLE 1374600) beside the village green (Geograph 339373)",
+    "alt": "15 February 2007 documentary photograph: St Chad House, Bagnall (Grade II, NHLE 1374600) beside the village green (Geograph 339373)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 339373 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_339373",
+    "date": "15 February 2007",
+    "creator": "Steven Birks",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Chad%27s_House,_Bagnall_-_geograph.org.uk_-_339373.jpg"
+  },
+  {
+    "file": "commons_2007_stafford_arms_bagnall_geograph_339316.jpg",
+    "caption": "The Stafford Arms public house, Bagnall (Grade II, NHLE 1374600) opposite St Chad Church (Geograph 339316)",
+    "alt": "15 February 2007 documentary photograph: The Stafford Arms public house, Bagnall (Grade II, NHLE 1374600) opposite St Chad Church (Geograph 339316)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 339316 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_339316",
+    "date": "15 February 2007",
+    "creator": "Steven Birks",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Stafford_Arms_Public_House,_Bagnall_-_geograph.org.uk_-_339316.jpg"
+  },
+  {
+    "file": "commons_2020_bagnall_village_cross_geograph_6501550.jpg",
+    "caption": "Medieval Wayside Village Cross, Bagnall (Grade II, NHLE 1038126) on the village green (Geograph 6501550)",
+    "alt": "8 January 2020 documentary photograph: Medieval Wayside Village Cross, Bagnall (Grade II, NHLE 1038126) on the village green (Geograph 6501550)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 6501550 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_6501550",
+    "date": "8 January 2020",
+    "creator": "C Mayer",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Wayside_Cross_(geograph_6501550).jpg"
+  },
+  {
+    "file": "commons_2013_st_maria_goretti_bentilee_geograph_3562832.jpg",
+    "caption": "St Maria Goretti Roman Catholic Church, Bentilee (registered for marriages 1961, Geograph 3562832)",
+    "alt": "18 July 2013 documentary photograph: St Maria Goretti Roman Catholic Church, Bentilee (registered for marriages 1961, Geograph 3562832)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 3562832 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_3562832",
+    "date": "18 July 2013",
+    "creator": "David Weston",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Maria_Goretti_Roman_Catholic_Church,_Bentilee_-_geograph.org.uk_-_3562832.jpg"
+  },
+  {
+    "file": "commons_2007_st_andrews_sneyd_green_geograph_358924.jpg",
+    "caption": "St Andrew Parish Church, Sneyd Green serving the northern Leek Road corridor (Geograph 358924)",
+    "alt": "9 March 2007 documentary photograph: St Andrew Parish Church, Sneyd Green serving the northern Leek Road corridor (Geograph 358924)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 358924 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_358924",
+    "date": "9 March 2007",
+    "creator": "Mike Eardley",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Andrew%27s_Parish_Church,_Sneyd_Green_-_geograph.org.uk_-_358924.jpg"
+  },
+  {
+    "file": "commons_2007_st_stephens_bentilee_geograph_335682.jpg",
+    "caption": "St Stephen Parish Church, Bentilee serving the post-war eastern estate (Geograph 335682)",
+    "alt": "11 February 2007 documentary photograph: St Stephen Parish Church, Bentilee serving the post-war eastern estate (Geograph 335682)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 335682 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_335682",
+    "date": "11 February 2007",
+    "creator": "Steven Birks",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Stephens_Church,_Bentilee_-_geograph.org.uk_-_335682.jpg"
+  },
+  {
+    "file": "commons_2024_hazelhurst_aqueduct_geograph_7935040.jpg",
+    "caption": "Hazelhurst Aqueduct carrying the Leek Branch over the Caldon Canal at Denford (Grade II, NHLE 1038095, Geograph 7935040)",
+    "alt": "22 June 2024 documentary photograph: Hazelhurst Aqueduct carrying the Leek Branch over the Caldon Canal at Denford (Grade II, NHLE 1038095, Geograph 7935040)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 7935040 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_7935040",
+    "date": "22 June 2024",
+    "creator": "Colin Park",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hazelhurst_Aqueduct,_Caldon_Canal,_Denford,_-_geograph.org.uk_-_7935040.jpg"
+  },
+  {
+    "file": "geograph_2020_hazelhurst_aqueduct_6414693.jpg",
+    "caption": "Hazlehurst Aqueduct on the Caldon Canal showing the brick arch carrying the Leek Branch overhead (Geograph 6414693)",
+    "alt": "2020 documentary photograph: Hazlehurst Aqueduct on the Caldon Canal showing the brick arch carrying the Leek Branch overhead (Geograph 6414693)",
+    "category": "Historic Photographs",
+    "source": "Geograph Britain and Ireland",
+    "archiveRef": "Geograph 6414693 (Geograph Britain and Ireland)",
+    "sourceId": "geograph_w86_6414693",
+    "date": "2020",
+    "creator": "Brian Deegan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://www.geograph.org.uk/photo/6414693"
+  },
+  {
+    "file": "commons_2014_hazelhurst_aqueduct_geograph_3927358.jpg",
+    "caption": "Hazelhurst Aqueduct carrying the Caldon Canal Leek Branch above the main line (Geograph 3927358)",
+    "alt": "12 April 2014 documentary photograph: Hazelhurst Aqueduct carrying the Caldon Canal Leek Branch above the main line (Geograph 3927358)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 3927358 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_3927358",
+    "date": "12 April 2014",
+    "creator": "David Martin",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hazlehurst_Aqueduct,_Caldon_Canal_-_geograph.org.uk_-_3927358.jpg"
+  },
+  {
+    "file": "geograph_2007_hazelhurst_junction_590299.jpg",
+    "caption": "Hazelhurst Junction where the Leek Branch parts from the main Caldon Canal (Geograph 590299)",
+    "alt": "2007 documentary photograph: Hazelhurst Junction where the Leek Branch parts from the main Caldon Canal (Geograph 590299)",
+    "category": "Historic Photographs",
+    "source": "Geograph Britain and Ireland",
+    "archiveRef": "Geograph 590299 (Geograph Britain and Ireland)",
+    "sourceId": "geograph_w86_590299",
+    "date": "2007",
+    "creator": "Roger D Kidd",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://www.geograph.org.uk/photo/590299"
+  },
+  {
+    "file": "commons_2017_hazelhurst_signpost_geograph_5279254.jpg",
+    "caption": "Canal signpost at Hazelhurst Junction marking the Caldon Canal and Leek Branch (Geograph 5279254)",
+    "alt": "6 February 2017 documentary photograph: Canal signpost at Hazelhurst Junction marking the Caldon Canal and Leek Branch (Geograph 5279254)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 5279254 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_5279254",
+    "date": "6 February 2017",
+    "creator": "Colin Park",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canal_signpost_at_Hazelhurst_at_junction_of_Leek_Canal_%5E_Caldon_Canal_-_geograph.org.uk_-_5279254.jpg"
+  },
+  {
+    "file": "commons_2024_hazelhurst_locks_geograph_7935035.jpg",
+    "caption": "Hazelhurst Locks descending from the summit into the Churnet Valley on the Caldon Canal (Geograph 7935035)",
+    "alt": "22 June 2024 documentary photograph: Hazelhurst Locks descending from the summit into the Churnet Valley on the Caldon Canal (Geograph 7935035)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 7935035 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_7935035",
+    "date": "22 June 2024",
+    "creator": "Colin Park",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hazelhurst_Locks,_Caldon_Canal_-_geograph.org.uk_-_7935035.jpg"
+  },
+  {
+    "file": "commons_2012_cheddleton_flint_mill_geograph_2836146.jpg",
+    "caption": "Cheddleton Flint Mill (Grade II*, NHLE 1038107) beside the Caldon Canal and River Churnet (Geograph 2836146)",
+    "alt": "3 March 2012 documentary photograph: Cheddleton Flint Mill (Grade II*, NHLE 1038107) beside the Caldon Canal and River Churnet (Geograph 2836146)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 2836146 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_2836146",
+    "date": "3 March 2012",
+    "creator": "Ashley Dace",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cheddleton_Flint_Mill_(geograph_2836146).jpg"
+  },
+  {
+    "file": "commons_2012_cheddleton_flint_pan_geograph_2836070.jpg",
+    "caption": "North Mill wet flint-grinding pan at Cheddleton Flint Mill, built on Thomas Benson 1726/1731 wet-grinding patents (Geograph 2836070)",
+    "alt": "3 March 2012 documentary photograph: North Mill wet flint-grinding pan at Cheddleton Flint Mill, built on Thomas Benson 1726/1731 wet-grinding patents (Geograph 2836070)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 2836070 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_2836070",
+    "date": "3 March 2012",
+    "creator": "Ashley Dace",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cheddleton_Flint_Mill_-_North_Mill_Flint_Pan_(geograph_2836070).jpg"
+  },
+  {
+    "file": "commons_2007_cheddleton_flint_mill_canal_geograph_589625.jpg",
+    "caption": "Cheddleton Flint Mill seen from the Caldon Canal towpath (Geograph 589625)",
+    "alt": "15 October 2007 documentary photograph: Cheddleton Flint Mill seen from the Caldon Canal towpath (Geograph 589625)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 589625 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_589625",
+    "date": "15 October 2007",
+    "creator": "Roger Kidd",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flint_Mill_by_the_Caldon_Canal,_Cheddleton,_Staffordshire_-_geograph.org.uk_-_589625.jpg"
+  },
+  {
+    "file": "commons_2010_froghall_basin_geograph_1731559.jpg",
+    "caption": "Froghall Basin terminus of the Caldon Canal beside the historic limestone wharves (Geograph 1731559)",
+    "alt": "12 February 2010 documentary photograph: Froghall Basin terminus of the Caldon Canal beside the historic limestone wharves (Geograph 1731559)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 1731559 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_1731559",
+    "date": "12 February 2010",
+    "creator": "Alan Murray-Rust",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Froghall_Basin_-_geograph.org.uk_-_1731559.jpg"
+  },
+  {
+    "file": "commons_2011_froghall_basin_lock_geograph_2449527.jpg",
+    "caption": "Lock entering Froghall Basin at the eastern terminus of the Caldon Canal (Geograph 2449527)",
+    "alt": "28 May 2011 documentary photograph: Lock entering Froghall Basin at the eastern terminus of the Caldon Canal (Geograph 2449527)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 2449527 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_2449527",
+    "date": "28 May 2011",
+    "creator": "Roger Kidd",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lock_into_Froghall_Basin,_Staffordshire_-_geograph.org.uk_-_2449527.jpg"
+  },
+  {
+    "file": "commons_2020_leek_tunnel_east_portal_geograph_6426552.jpg",
+    "caption": "Leek Tunnel East Portal on the Caldon Canal Leek Branch authorized by 37 Geo. 3 c. 36 (Geograph 6426552)",
+    "alt": "21 March 2020 documentary photograph: Leek Tunnel East Portal on the Caldon Canal Leek Branch authorized by 37 Geo. 3 c. 36 (Geograph 6426552)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 6426552 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_6426552",
+    "date": "21 March 2020",
+    "creator": "Brian Deegan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leek_Tunnel_East_Portal_,_Caldon_Canal_Leek_Branch_-_geograph.org.uk_-_6426552.jpg"
   }
 ]

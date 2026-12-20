@@ -373,8 +373,8 @@ describe('Hugging Face open dataset export (offline)', () => {
       expect(readme).not.toContain('`sourceTier`');
       expect(readme).toContain('secondaryLeads.json');
       expect(readme).toContain('3 Conservation Areas');
-      expect(readme).toContain('23 Grade II Listed Buildings');
-      expect(readme).toContain('3 Scheduled Monuments');
+      expect(readme).toContain('51 Grade II Listed Buildings');
+      expect(readme).toContain('4 Scheduled Monuments');
       expect(readme).toContain('1 Grade II* Registered Park and Garden');
       expect(readme).toContain('3 walking trails and 2 guided tours');
       expect(HF_EXPORT_SPLIT_FILES).toHaveLength(24);

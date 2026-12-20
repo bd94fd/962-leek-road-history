@@ -252,6 +252,7 @@ export function createStatutoryHeritageIcon(
   designation:
     | 'Conservation Area'
     | 'Grade II Listed Building'
+    | 'Grade II* Listed Building'
     | 'Grade II* Registered Park and Garden'
     | 'Scheduled Monument'
 ): L.DivIcon {
@@ -266,7 +267,8 @@ export function createStatutoryHeritageIcon(
       ? 'SM'
       : designation === 'Conservation Area'
         ? 'CA'
-        : designation === 'Grade II* Registered Park and Garden'
+        : designation === 'Grade II* Registered Park and Garden' ||
+            designation === 'Grade II* Listed Building'
           ? 'II*'
           : 'II';
   const html = `

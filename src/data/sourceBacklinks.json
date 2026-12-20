@@ -509,22 +509,6 @@
       "img": "bfa_eaw013250.jpg"
     }
   ],
-  "bfa_eaw015070": [
-    {
-      "id": "story-deep-pit-sneyd-and-mossfield-disasters",
-      "label": "Hanley Deep Pit, Sneyd Colliery & Mossfield Mining Disasters",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "deep-pit-sneyd-and-mossfield-disasters"
-    },
-    {
-      "id": "gallery-bfa_1948_eaw015070_eaw015070_england_1948.jpg",
-      "label": "1948 · EAW015070 ENGLAND (1948). The Avon Gorge looking towards the Clifton Suspension Bridge, Sneyd Park, from the north, 1948 (1948) — Historic England / Britain from Above (Aerofilms)",
-      "section": "Gallery",
-      "tab": "gallery",
-      "img": "bfa_1948_eaw015070_eaw015070_england_1948.jpg"
-    }
-  ],
   "bfa_eaw020978": [
     {
       "id": "gallery-bfa_eaw020978.jpg",
@@ -3553,7 +3537,7 @@
   "bgs_mra_lillydale_plans": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -3805,7 +3789,7 @@
   "bucknall_st_mary_mis": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -3938,7 +3922,7 @@
   "cheshire_ddx426_21": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -4079,7 +4063,7 @@
   "common_room_colliery_guardian": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -7080,11 +7064,11 @@
   ],
   "commons_drone_commons_2024_arial_view_of_central_forest_": [
     {
-      "id": "story-hanley-park-and-joiners-square",
-      "label": "Hanley Park, Joiners Square & the Southern Leek Road Corridor",
+      "id": "story-deep-pit-sneyd-and-mossfield-disasters",
+      "label": "Hanley Deep Pit, Sneyd Colliery & Mossfield Mining Disasters",
       "section": "Story",
       "tab": "explore",
-      "storyId": "hanley-park-and-joiners-square"
+      "storyId": "deep-pit-sneyd-and-mossfield-disasters"
     },
     {
       "id": "gallery-commons_2024_arial_view_of_central_forest_park.jpg",
@@ -7111,13 +7095,6 @@
     }
   ],
   "commons_drone_commons_2024_arial_view_of_longton_park_st": [
-    {
-      "id": "story-young-river-trent",
-      "label": "Follow the Young River Trent Through the Valley",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "young-river-trent"
-    },
     {
       "id": "gallery-commons_2024_arial_view_of_longton_park_stoke_on_tren.jpg",
       "label": "31 July 2024 · Arial view of Longton Park Stoke-On-Trent (31 July 2024) — modern drone aerial photograph (Wikimedia Commons)",
@@ -9330,7 +9307,7 @@
   "commons_river_trent_downstream_of_leek_road_geogra": [
     {
       "id": "gallery-commons_2009_river_trent_downstream_of_leek_road_geograph_149.jpg",
-      "label": "20 September 2009 · River Trent channel immediately downstream of Leek Road bridge beside Trent Terrace, Bucknall (Geograph 1497990)",
+      "label": "20 September 2009 · River Trent channel downstream of Leek Road at Milton, 2.9 km north of Trent Terrace (Geograph 1497990, 53.05279, -2.14770)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2009_river_trent_downstream_of_leek_road_geograph_149.jpg"
@@ -9677,6 +9654,522 @@
       "img": "commons_undated_hanley_high_school.jpg"
     }
   ],
+  "commons_w86_geograph_1046413": [
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "gallery-commons_2008_bagnall_parish_church_geograph_1046413.jpg",
+      "label": "20 May 2008 · Bagnall Parish Church (St Chad) approached across the village green (Geograph 1046413)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2008_bagnall_parish_church_geograph_1046413.jpg"
+    }
+  ],
+  "commons_w86_geograph_1092992": [
+    {
+      "id": "story-botteslow-eastwood-industrial-corridor",
+      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "botteslow-eastwood-industrial-corridor"
+    },
+    {
+      "id": "gallery-commons_2008_botteslow_street_hanley_geograph_1092992.jpg",
+      "label": "24 November 2008 · Botteslow Street, Hanley on the eastern industrial corridor (Geograph 1092992)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2008_botteslow_street_hanley_geograph_1092992.jpg"
+    }
+  ],
+  "commons_w86_geograph_1731559": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "gallery-commons_2010_froghall_basin_geograph_1731559.jpg",
+      "label": "12 February 2010 · Froghall Basin terminus of the Caldon Canal beside the historic limestone wharves (Geograph 1731559)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2010_froghall_basin_geograph_1731559.jpg"
+    }
+  ],
+  "commons_w86_geograph_2449527": [
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "gallery-commons_2011_froghall_basin_lock_geograph_2449527.jpg",
+      "label": "28 May 2011 · Lock entering Froghall Basin at the eastern terminus of the Caldon Canal (Geograph 2449527)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2011_froghall_basin_lock_geograph_2449527.jpg"
+    }
+  ],
+  "commons_w86_geograph_2557482": [
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "gallery-commons_2011_st_chads_parish_church_bagnall_geograph_2557482.jpg",
+      "label": "14 August 2011 · St Chad Parish Church, Bagnall showing its stone tower and churchyard (Geograph 2557482)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2011_st_chads_parish_church_bagnall_geograph_2557482.jpg"
+    }
+  ],
+  "commons_w86_geograph_2836070": [
+    {
+      "id": "story-waterwheel-flint-mill",
+      "label": "The Waterwheel & Flint Mill by the River Trent",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "waterwheel-flint-mill"
+    },
+    {
+      "id": "map-cheddleton-flint-mill",
+      "label": "Cheddleton Flint Mill (Grade II*)",
+      "section": "Map",
+      "tab": "map",
+      "item": "cheddleton-flint-mill"
+    },
+    {
+      "id": "gallery-commons_2012_cheddleton_flint_pan_geograph_2836070.jpg",
+      "label": "3 March 2012 · North Mill wet flint-grinding pan at Cheddleton Flint Mill, built on Thomas Benson 1726/1731 wet-grinding patents (Geograph 2836070)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2012_cheddleton_flint_pan_geograph_2836070.jpg"
+    }
+  ],
+  "commons_w86_geograph_2836146": [
+    {
+      "id": "story-waterwheel-flint-mill",
+      "label": "The Waterwheel & Flint Mill by the River Trent",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "waterwheel-flint-mill"
+    },
+    {
+      "id": "map-cheddleton-flint-mill",
+      "label": "Cheddleton Flint Mill (Grade II*)",
+      "section": "Map",
+      "tab": "map",
+      "item": "cheddleton-flint-mill"
+    },
+    {
+      "id": "gallery-commons_2012_cheddleton_flint_mill_geograph_2836146.jpg",
+      "label": "3 March 2012 · Cheddleton Flint Mill (Grade II*, NHLE 1038107) beside the Caldon Canal and River Churnet (Geograph 2836146)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2012_cheddleton_flint_mill_geograph_2836146.jpg"
+    }
+  ],
+  "commons_w86_geograph_3194105": [
+    {
+      "id": "story-botteslow-eastwood-industrial-corridor",
+      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "botteslow-eastwood-industrial-corridor"
+    },
+    {
+      "id": "map-fenton-town-hall-court-house",
+      "label": "Fenton Town Hall & Court House",
+      "section": "Map",
+      "tab": "map",
+      "item": "fenton-town-hall-court-house"
+    },
+    {
+      "id": "gallery-commons_2012_fenton_court_house_geograph_3194105.jpg",
+      "label": "3 October 2012 · Fenton Court House and Town Hall frontage adjoining the historic Fenton–Botteslow parish boundary (Geograph 3194105)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2012_fenton_court_house_geograph_3194105.jpg"
+    }
+  ],
+  "commons_w86_geograph_3234047": [
+    {
+      "id": "story-turnpike-road-and-buses",
+      "label": "Turnpike Road, Stoniers Buses & the Old Street Name",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "turnpike-road-and-buses"
+    },
+    {
+      "id": "gallery-commons_2012_joiners_square_geograph_3234047.jpg",
+      "label": "22 November 2012 · Joiners Square crossroads on the former Potteries Electric Traction Leek Road tramway corridor (Geograph 3234047)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2012_joiners_square_geograph_3234047.jpg"
+    }
+  ],
+  "commons_w86_geograph_333055": [
+    {
+      "id": "story-botteslow-eastwood-industrial-corridor",
+      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "botteslow-eastwood-industrial-corridor"
+    },
+    {
+      "id": "map-fenton-town-hall-court-house",
+      "label": "Fenton Town Hall & Court House",
+      "section": "Map",
+      "tab": "map",
+      "item": "fenton-town-hall-court-house"
+    },
+    {
+      "id": "gallery-commons_2006_fenton_coat_of_arms_geograph_333055.jpg",
+      "label": "February 2006 · Carved Fenton coat of arms at Fenton Town Hall (Geograph 333055)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2006_fenton_coat_of_arms_geograph_333055.jpg"
+    }
+  ],
+  "commons_w86_geograph_335682": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-st-maria-goretti-bentilee",
+      "label": "St Maria Goretti & St Stephen, Bentilee",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-maria-goretti-bentilee"
+    },
+    {
+      "id": "gallery-commons_2007_st_stephens_bentilee_geograph_335682.jpg",
+      "label": "11 February 2007 · St Stephen Parish Church, Bentilee serving the post-war eastern estate (Geograph 335682)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2007_st_stephens_bentilee_geograph_335682.jpg"
+    }
+  ],
+  "commons_w86_geograph_339316": [
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "gallery-commons_2007_stafford_arms_bagnall_geograph_339316.jpg",
+      "label": "15 February 2007 · The Stafford Arms public house, Bagnall (Grade II, NHLE 1374600) opposite St Chad Church (Geograph 339316)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2007_stafford_arms_bagnall_geograph_339316.jpg"
+    }
+  ],
+  "commons_w86_geograph_339373": [
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "gallery-commons_2007_st_chads_house_bagnall_geograph_339373.jpg",
+      "label": "15 February 2007 · St Chad House, Bagnall (Grade II, NHLE 1374600) beside the village green (Geograph 339373)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2007_st_chads_house_bagnall_geograph_339373.jpg"
+    }
+  ],
+  "commons_w86_geograph_3562832": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-st-maria-goretti-bentilee",
+      "label": "St Maria Goretti & St Stephen, Bentilee",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-maria-goretti-bentilee"
+    },
+    {
+      "id": "gallery-commons_2013_st_maria_goretti_bentilee_geograph_3562832.jpg",
+      "label": "18 July 2013 · St Maria Goretti Roman Catholic Church, Bentilee (registered for marriages 1961, Geograph 3562832)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2013_st_maria_goretti_bentilee_geograph_3562832.jpg"
+    }
+  ],
+  "commons_w86_geograph_358924": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-st-andrews-sneyd-green",
+      "label": "St Andrew Church, Sneyd Green",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-andrews-sneyd-green"
+    },
+    {
+      "id": "gallery-commons_2007_st_andrews_sneyd_green_geograph_358924.jpg",
+      "label": "9 March 2007 · St Andrew Parish Church, Sneyd Green serving the northern Leek Road corridor (Geograph 358924)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2007_st_andrews_sneyd_green_geograph_358924.jpg"
+    }
+  ],
+  "commons_w86_geograph_3927358": [
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "gallery-commons_2014_hazelhurst_aqueduct_geograph_3927358.jpg",
+      "label": "12 April 2014 · Hazelhurst Aqueduct carrying the Caldon Canal Leek Branch above the main line (Geograph 3927358)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2014_hazelhurst_aqueduct_geograph_3927358.jpg"
+    }
+  ],
+  "commons_w86_geograph_4068563": [
+    {
+      "id": "story-corridor-inns-and-pubs",
+      "label": "Corridor Inns & Pubs: Bowling Green, Red Lion & Travellers Rest",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "corridor-inns-and-pubs"
+    },
+    {
+      "id": "gallery-commons_2014_houses_leek_road_geograph_4068563.jpg",
+      "label": "12 July 2014 · Victorian terraced houses along Leek Road near Joiners Square and Botteslow (Geograph 4068563)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2014_houses_leek_road_geograph_4068563.jpg"
+    }
+  ],
+  "commons_w86_geograph_5279254": [
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "gallery-commons_2017_hazelhurst_signpost_geograph_5279254.jpg",
+      "label": "6 February 2017 · Canal signpost at Hazelhurst Junction marking the Caldon Canal and Leek Branch (Geograph 5279254)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2017_hazelhurst_signpost_geograph_5279254.jpg"
+    }
+  ],
+  "commons_w86_geograph_589625": [
+    {
+      "id": "story-waterwheel-flint-mill",
+      "label": "The Waterwheel & Flint Mill by the River Trent",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "waterwheel-flint-mill"
+    },
+    {
+      "id": "map-cheddleton-flint-mill",
+      "label": "Cheddleton Flint Mill (Grade II*)",
+      "section": "Map",
+      "tab": "map",
+      "item": "cheddleton-flint-mill"
+    },
+    {
+      "id": "gallery-commons_2007_cheddleton_flint_mill_canal_geograph_589625.jpg",
+      "label": "15 October 2007 · Cheddleton Flint Mill seen from the Caldon Canal towpath (Geograph 589625)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2007_cheddleton_flint_mill_canal_geograph_589625.jpg"
+    }
+  ],
+  "commons_w86_geograph_6108894": [
+    {
+      "id": "story-botteslow-eastwood-industrial-corridor",
+      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "botteslow-eastwood-industrial-corridor"
+    },
+    {
+      "id": "gallery-commons_2009_canal_botteslow_bridge_geograph_6108894.jpg",
+      "label": "4 September 2009 · Caldon Canal at Botteslow Street Bridge near Hanley, Stoke-on-Trent (Geograph 6108894)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2009_canal_botteslow_bridge_geograph_6108894.jpg"
+    }
+  ],
+  "commons_w86_geograph_6426552": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-leek-tunnel-east-portal",
+      "label": "Leek Tunnel East Portal",
+      "section": "Map",
+      "tab": "map",
+      "item": "leek-tunnel-east-portal"
+    },
+    {
+      "id": "gallery-commons_2020_leek_tunnel_east_portal_geograph_6426552.jpg",
+      "label": "21 March 2020 · Leek Tunnel East Portal on the Caldon Canal Leek Branch authorized by 37 Geo. 3 c. 36 (Geograph 6426552)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2020_leek_tunnel_east_portal_geograph_6426552.jpg"
+    }
+  ],
+  "commons_w86_geograph_6501550": [
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "gallery-commons_2020_bagnall_village_cross_geograph_6501550.jpg",
+      "label": "8 January 2020 · Medieval Wayside Village Cross, Bagnall (Grade II, NHLE 1038126) on the village green (Geograph 6501550)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2020_bagnall_village_cross_geograph_6501550.jpg"
+    }
+  ],
+  "commons_w86_geograph_6736792": [
+    {
+      "id": "story-botteslow-eastwood-industrial-corridor",
+      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "botteslow-eastwood-industrial-corridor"
+    },
+    {
+      "id": "gallery-commons_2019_potteries_berry_hill_fields_geograph_6736792.jpg",
+      "label": "11 May 2019 · View across the Potteries and Botteslow valley from Berry Hill Fields (Geograph 6736792)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2019_potteries_berry_hill_fields_geograph_6736792.jpg"
+    }
+  ],
+  "commons_w86_geograph_7935035": [
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "gallery-commons_2024_hazelhurst_locks_geograph_7935035.jpg",
+      "label": "22 June 2024 · Hazelhurst Locks descending from the summit into the Churnet Valley on the Caldon Canal (Geograph 7935035)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2024_hazelhurst_locks_geograph_7935035.jpg"
+    }
+  ],
+  "commons_w86_geograph_7935040": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "gallery-commons_2024_hazelhurst_aqueduct_geograph_7935040.jpg",
+      "label": "22 June 2024 · Hazelhurst Aqueduct carrying the Leek Branch over the Caldon Canal at Denford (Grade II, NHLE 1038095, Geograph 7935040)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2024_hazelhurst_aqueduct_geograph_7935040.jpg"
+    }
+  ],
+  "commons_w86_geograph_7949254": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "gallery-commons_2024_st_chads_church_bagnall_geograph_7949254.jpg",
+      "label": "29 December 2024 · Church of St Chad, Bagnall (Grade II, NHLE 1038123) in the historic parish of Bucknall-cum-Bagnall (Geograph 7949254)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_2024_st_chads_church_bagnall_geograph_7949254.jpg"
+    }
+  ],
+  "commons_w86_pet_tramway_route_diagram": [
+    {
+      "id": "story-turnpike-road-and-buses",
+      "label": "Turnpike Road, Stoniers Buses & the Old Street Name",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "turnpike-road-and-buses"
+    },
+    {
+      "id": "gallery-commons_pet_tramway_route_diagram.jpg",
+      "label": "12 February 2012 · Potteries Electric Traction Company (PET) tramway network route diagram showing Hanley, Bucknall, and Leek Road links",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "commons_pet_tramway_route_diagram.jpg"
+    }
+  ],
   "commons_wellcome_v0047600": [
     {
       "id": "story-bucknall-hospital-and-ash-hall",
@@ -9710,7 +10203,7 @@
   "commons_werrington_road_a52_geograph_4578293": [
     {
       "id": "gallery-commons_2015_werrington_road_a52_geograph_4578293.jpg",
-      "label": "20 June 2015 · Werrington Road (A52) running east from Bucknall junction near 962 Leek Road (Geograph 4578293)",
+      "label": "20 June 2015 · Werrington Road (A52) heading east through Bucknall near the Travellers Rest Inn (Geograph 4578293)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "commons_2015_werrington_road_a52_geograph_4578293.jpg"
@@ -9831,7 +10324,7 @@
     },
     {
       "id": "archive-slot-cat-crt-bw109-1-2-5-fowler-caldon-1932",
-      "label": "TNA · CRT BW109/1/2/5 (1932 Fowler Caldon Canal Survey, Sheets 1 & 8)",
+      "label": "CRT · CRT BW109/1/2/5 (1932 Fowler Caldon Canal Survey, Sheets 1 & 8)",
       "section": "Archive",
       "tab": "sources",
       "item": "source-crt_bw109_1_2_5"
@@ -9882,7 +10375,7 @@
     },
     {
       "id": "archive-slot-cat-crt-bw109-1-2-6-caldon-strip-plans",
-      "label": "TNA · CRT BW109/1/2/6 (Caldon Branch Strip Plans, Sheets 1–3, 1890–1947)",
+      "label": "CRT · CRT BW109/1/2/6 (Caldon Branch Strip Plans, Sheets 1–3, 1890–1947)",
       "section": "Archive",
       "tab": "sources",
       "item": "source-crt_bw109_1_2_6"
@@ -11221,6 +11714,14 @@
       "section": "Compare",
       "tab": "gallery",
       "comparePairId": "etruria-staircase-lock-caldon-junction"
+    },
+    {
+      "id": "archive-slot-w86_crt_caldon_canal_overview",
+      "label": "CRT · CRT Caldon Canal Archive; 37 Geo. 3 c. 36 (1797)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-crt_caldon_canal_history",
+      "q": "archive-slot:w86_crt_caldon_canal_overview"
     }
   ],
   "crt_d0573": [
@@ -11438,7 +11939,7 @@
     },
     {
       "id": "archive-slot-cat-crt-d4099-1-cauldon-bridge-cross-section",
-      "label": "TNA · CRT D4099/1 (c.1900 Cauldon Bridge Engineering Cross-Section)",
+      "label": "CRT · CRT D4099/1 (c.1900 Cauldon Bridge Engineering Cross-Section)",
       "section": "Archive",
       "tab": "sources",
       "item": "source-crt_d4099_1"
@@ -11723,7 +12224,7 @@
   "dmm_1881_lillydale_u1881_03": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -11746,7 +12247,7 @@
   "dmm_1883_lillydale_u44602": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -12605,7 +13106,7 @@
     },
     {
       "id": "gallery-flickr_1986_25881978834_a_personal_favourite.jpg",
-      "label": "1 January 1986 · A personal favourite. (1 January 1986, Renown) — Flickr archival photograph (Flickr 25881978834)",
+      "label": "1986 · A personal favourite. (1986, Renown) — Flickr archival photograph (Flickr 25881978834)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "flickr_1986_25881978834_a_personal_favourite.jpg"
@@ -12933,7 +13434,7 @@
     },
     {
       "id": "gallery-flickr_1970_46124188345_potteries_908_908uvt.jpg",
-      "label": "1 January 1970 · Potteries 908 908UVT (1 January 1970, Mutly's Transport Fots) — Flickr archival photograph (Flickr 46124188345)",
+      "label": "1970 · Potteries 908 908UVT (1970, Mutly's Transport Fots) — Flickr archival photograph (Flickr 46124188345)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "flickr_1970_46124188345_potteries_908_908uvt.jpg"
@@ -13053,7 +13554,7 @@
     },
     {
       "id": "gallery-flickr_1982_5984352083_staffs_stoniers_goldenhill_mtx50.jpg",
-      "label": "1 January 1982 · staffs - stoniers goldenhill mtx500e hanley 82 JL (1 January 1982, johnmightycat1) — Flickr archival photograph (Flickr 5984352083)",
+      "label": "1982 · staffs - stoniers goldenhill mtx500e hanley 82 JL (1982, johnmightycat1) — Flickr archival photograph (Flickr 5984352083)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "flickr_1982_5984352083_staffs_stoniers_goldenhill_mtx50.jpg"
@@ -13085,7 +13586,7 @@
     },
     {
       "id": "gallery-flickr_1986_5985050912_staffs_stoniers_goldenhill_wet17.jpg",
-      "label": "1 January 1986 · staffs - stoniers goldenhill wet176l hanley 86 JL (1 January 1986, johnmightycat1) — Flickr archival photograph (Flickr 5985050912)",
+      "label": "1986 · staffs - stoniers goldenhill wet176l hanley 86 JL (1986, johnmightycat1) — Flickr archival photograph (Flickr 5985050912)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "flickr_1986_5985050912_staffs_stoniers_goldenhill_wet17.jpg"
@@ -13101,7 +13602,7 @@
     },
     {
       "id": "gallery-flickr_1980_5985050918_staffs_stoniers_goldenhill_comfy.jpg",
-      "label": "1 January 1980 · staffs - stoniers goldenhill-comfy-lux har215c aec on hire hanley 80 JL (1 January 1980, johnmightycat1) — Flickr archival photograph (Flickr 5985050918)",
+      "label": "1980 · staffs - stoniers goldenhill-comfy-lux har215c aec on hire hanley 80 JL (1980, johnmightycat1) — Flickr archival photograph (Flickr 5985050918)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "flickr_1980_5985050918_staffs_stoniers_goldenhill_comfy.jpg"
@@ -13126,7 +13627,7 @@
     },
     {
       "id": "gallery-flickr_1985_6826073061_staffs_stoniers_goldenhill_nck11.jpg",
-      "label": "1 January 1985 · staffs - stoniers goldenhill nck110j hanley c85 JL (1 January 1985, johnmightycat1) — Flickr archival photograph (Flickr 6826073061)",
+      "label": "c.1985 · staffs - stoniers goldenhill nck110j hanley c85 JL (c.1985, johnmightycat1) — Flickr archival photograph (Flickr 6826073061)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "flickr_1985_6826073061_staffs_stoniers_goldenhill_nck11.jpg"
@@ -13151,7 +13652,7 @@
     },
     {
       "id": "gallery-flickr_1985_7421473346_depressingly_dull_day_in_dividy.jpg",
-      "label": "1 January 1985 · Depressingly dull day in Dividy Road (1 January 1985, Renown) — Flickr archival photograph (Flickr 7421473346)",
+      "label": "1985 · Depressingly dull day in Dividy Road (1985, Renown) — Flickr archival photograph (Flickr 7421473346)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "flickr_1985_7421473346_depressingly_dull_day_in_dividy.jpg"
@@ -13167,7 +13668,7 @@
     },
     {
       "id": "gallery-flickr_1985_7882862286_dawlish_drive_daimler.jpg",
-      "label": "1 January 1985 · Dawlish Drive Daimler. (1 January 1985, Renown) — Flickr archival photograph (Flickr 7882862286)",
+      "label": "1985 · Dawlish Drive Daimler. (1985, Renown) — Flickr archival photograph (Flickr 7882862286)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "flickr_1985_7882862286_dawlish_drive_daimler.jpg"
@@ -13225,7 +13726,7 @@
     },
     {
       "id": "gallery-flickr_1980_8230966580_crew_change_again.jpg",
-      "label": "1 January 1980 · Crew change ... again. (1 January 1980, Renown) — Flickr archival photograph (Flickr 8230966580)",
+      "label": "1980 · Crew change ... again. (1980, Renown) — Flickr archival photograph (Flickr 8230966580)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "flickr_1980_8230966580_crew_change_again.jpg"
@@ -13250,7 +13751,7 @@
     },
     {
       "id": "gallery-flickr_1979_8310524512_a_bus_in_the_landscape.jpg",
-      "label": "1 January 1979 · A bus in the landscape. (1 January 1979, Renown) — Flickr archival photograph (Flickr 8310524512)",
+      "label": "1979 · A bus in the landscape. (1979, Renown) — Flickr archival photograph (Flickr 8310524512)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "flickr_1979_8310524512_a_bus_in_the_landscape.jpg"
@@ -13266,7 +13767,7 @@
     },
     {
       "id": "gallery-flickr_1980_8331951524_staffs_stoniers_goldenhill_ael17.jpg",
-      "label": "1 January 1980 · staffs - stoniers goldenhill ael173b still in bournemouth colours hanley mid 80 JL (1 January 1980, johnmightycat1) — Flickr archival photograph (Flickr 8331951524)",
+      "label": "c.1980 · staffs - stoniers goldenhill ael173b still in bournemouth colours hanley mid 80 JL (Mid-1980, johnmightycat1) — Flickr archival photograph (Flickr 8331951524)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "flickr_1980_8331951524_staffs_stoniers_goldenhill_ael17.jpg"
@@ -14093,6 +14594,52 @@
       "img": "geograph_6108655_milton_the_foxley.jpg"
     }
   ],
+  "geograph_w86_590299": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "gallery-geograph_2007_hazelhurst_junction_590299.jpg",
+      "label": "2007 · Hazelhurst Junction where the Leek Branch parts from the main Caldon Canal (Geograph 590299)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "geograph_2007_hazelhurst_junction_590299.jpg"
+    }
+  ],
+  "geograph_w86_6414693": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "gallery-geograph_2020_hazelhurst_aqueduct_6414693.jpg",
+      "label": "2020 · Hazlehurst Aqueduct on the Caldon Canal showing the brick arch carrying the Leek Branch overhead (Geograph 6414693)",
+      "section": "Gallery",
+      "tab": "gallery",
+      "img": "geograph_2020_hazelhurst_aqueduct_6414693.jpg"
+    }
+  ],
   "hansard_1837_06_15_fourdriniers_patent": [
     {
       "id": "timeline-1807-ivy-house-paper-mill-fourdrinier",
@@ -14270,7 +14817,7 @@
   "hansard_1881_lilly_dale": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -14466,7 +15013,7 @@
   "hansard_1937_carmountside_school": [
     {
       "id": "timeline-1930-carmountside-estates-school-crematorium",
-      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1861–1973)",
+      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1930–1973)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1930-carmountside-estates-school-crematorium"
@@ -14796,7 +15343,7 @@
   "hansard_1956_bucknall_hospital": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -15225,6 +15772,180 @@
       "q": "archive-slot:rec-sneyd-colliery-1942-explosion-inquiry"
     }
   ],
+  "hansard_w86_1902_pet_electrical": [
+    {
+      "id": "story-turnpike-road-and-buses",
+      "label": "Turnpike Road, Stoniers Buses & the Old Street Name",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "turnpike-road-and-buses"
+    },
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_w86_1902_pet_electrical",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "hansard_w86_1923_pet_tramways": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_w86_1923_pet_tramways",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "hansard_w86_1937_pmt_buses": [
+    {
+      "id": "story-turnpike-road-and-buses",
+      "label": "Turnpike Road, Stoniers Buses & the Old Street Name",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "turnpike-road-and-buses"
+    },
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_w86_1937_pmt_buses",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "hansard_w86_1968_pmt_transport": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_w86_1968_pmt_transport",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "hansard_w86_2007_caldon_restoration": [
+    {
+      "id": "story-narrowboats-caldon-canal",
+      "label": "Narrowboats & the Lift Bridge on the Caldon Canal",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "narrowboats-caldon-canal"
+    },
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_w86_2007_caldon_restoration",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "hansard_w86_2007_hazelhurst_aqueduct": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_w86_2007_hazelhurst_aqueduct",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "hansard_w86_2008_caldon_canal": [
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_w86_2008_caldon_canal",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "hansard_w86_2020_churnet_caldon": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_w86_2020_churnet_caldon",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "hansard_w86_2022_caldon_waterways": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-hansard_w86_2022_caldon_waterways",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
   "hc_paper_1832_parliamentary_boundaries_stoke": [
     {
       "id": "timeline-1813-turnpike-trust-bridge-directories",
@@ -15589,6 +16310,14 @@
       "section": "Map",
       "tab": "map",
       "item": "statutory-heritage-nhle-1291067"
+    },
+    {
+      "id": "archive-slot-w86_nhle_pottery_works_1297938_1291067",
+      "label": "HE · NHLE 1297938 (Falcon Pottery Works); NHLE 1291067 (Johnson Brothers Ovens)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-he_listed_1291067",
+      "q": "archive-slot:w86_nhle_pottery_works_1297938_1291067"
     }
   ],
   "he_listed_1297938": [
@@ -15605,6 +16334,14 @@
       "section": "Map",
       "tab": "map",
       "item": "statutory-heritage-nhle-1297938"
+    },
+    {
+      "id": "archive-slot-w86_nhle_pottery_works_1297938_1291067",
+      "label": "HE · NHLE 1297938 (Falcon Pottery Works); NHLE 1291067 (Johnson Brothers Ovens)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-he_listed_1297938",
+      "q": "archive-slot:w86_nhle_pottery_works_1297938_1291067"
     }
   ],
   "he_listed_1297963": [
@@ -16565,7 +17302,7 @@
   "ia_geological_survey_1905_north_staffs": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -16682,7 +17419,7 @@
   "ia_hunt_mineral_statistics_1868": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -16713,7 +17450,7 @@
   "ia_hunt_mineral_statistics_1874": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -17559,7 +18296,7 @@
     },
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -17674,7 +18411,7 @@
   "keele_sneyd_s2138_lillydale": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -17860,6 +18597,551 @@
       "item": "timeline-1813-turnpike-trust-bridge-directories"
     }
   ],
+  "lg_w86_15408_1153_caldon_1801": [
+    {
+      "id": "story-narrowboats-caldon-canal",
+      "label": "Narrowboats & the Lift Bridge on the Caldon Canal",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "narrowboats-caldon-canal"
+    },
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_15408_1153_caldon_1801",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "lg_w86_16522_1810_endon_branch_1811": [
+    {
+      "id": "story-narrowboats-caldon-canal",
+      "label": "Narrowboats & the Lift Bridge on the Caldon Canal",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "narrowboats-caldon-canal"
+    },
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_16522_1810_endon_branch_1811",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "lg_w86_20671_4933_churnet_1846": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_20671_4933_churnet_1846",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "lg_w86_22568_4822_churnet_1861": [
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_22568_4822_churnet_1861",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "lg_w86_24273_6337_botteslow_arms_1875": [
+    {
+      "id": "story-corridor-inns-and-pubs",
+      "label": "Corridor Inns & Pubs: Bowling Green, Red Lion & Travellers Rest",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "corridor-inns-and-pubs"
+    },
+    {
+      "id": "archive-slot-w86_botteslow_arms_1875_gazette",
+      "label": "GAZETTE · London Gazette Issue 24273, p. 6337 (7 December 1875)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_24273_6337_botteslow_arms_1875"
+    }
+  ],
+  "lg_w86_24906_6302_froghall_1880": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_24906_6302_froghall_1880",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "lg_w86_26575_7044_bucknall_bagnall_1894": [
+    {
+      "id": "story-village-school-and-st-marys",
+      "label": "Bucknall’s 300-Year-Old Village School & St Mary’s Church",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "village-school-and-st-marys"
+    },
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_26575_7044_bucknall_bagnall_1894",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "lg_w86_26927_84_pet_1898": [
+    {
+      "id": "story-turnpike-road-and-buses",
+      "label": "Turnpike Road, Stoniers Buses & the Old Street Name",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "turnpike-road-and-buses"
+    },
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_26927_84_pet_1898",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "lg_w86_27023_6706_pet_1898": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_27023_6706_pet_1898",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "lg_w86_27340_5142_pet_1901": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_27340_5142_pet_1901",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "lg_w86_27367_6851_pet_1901": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_27367_6851_pet_1901",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "lg_w86_27408_1049_pet_1902": [
+    {
+      "id": "story-turnpike-road-and-buses",
+      "label": "Turnpike Road, Stoniers Buses & the Old Street Name",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "turnpike-road-and-buses"
+    },
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_27408_1049_pet_1902",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "lg_w86_27985_259_pet_1907": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_27985_259_pet_1907",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "lg_w86_29651_6670_pet_1916": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_29651_6670_pet_1916",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "lg_w86_31656_14443_pet_1919": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_31656_14443_pet_1919",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "lg_w86_32916_2073_st_george_1924": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-st-andrews-sneyd-green",
+      "label": "St Andrew Church, Sneyd Green",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-andrews-sneyd-green"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_32916_2073_st_george_1924",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "lg_w86_33166_3475_pet_1926": [
+    {
+      "id": "story-turnpike-road-and-buses",
+      "label": "Turnpike Road, Stoniers Buses & the Old Street Name",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "turnpike-road-and-buses"
+    },
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_33166_3475_pet_1926",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "lg_w86_33432_6801_st_george_1928": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-st-andrews-sneyd-green",
+      "label": "St Andrew Church, Sneyd Green",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-andrews-sneyd-green"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_33432_6801_st_george_1928",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "lg_w86_33445_8089_pet_1928": [
+    {
+      "id": "story-turnpike-road-and-buses",
+      "label": "Turnpike Road, Stoniers Buses & the Old Street Name",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "turnpike-road-and-buses"
+    },
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_33445_8089_pet_1928",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "lg_w86_33788_225_pet_1932": [
+    {
+      "id": "story-turnpike-road-and-buses",
+      "label": "Turnpike Road, Stoniers Buses & the Old Street Name",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "turnpike-road-and-buses"
+    },
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_33788_225_pet_1932",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "lg_w86_33884_7375_pmt_1932": [
+    {
+      "id": "story-turnpike-road-and-buses",
+      "label": "Turnpike Road, Stoniers Buses & the Old Street Name",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "turnpike-road-and-buses"
+    },
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_33884_7375_pmt_1932",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "lg_w86_34565_6713_abbey_hulton_1938": [
+    {
+      "id": "story-village-school-and-st-marys",
+      "label": "Bucknall’s 300-Year-Old Village School & St Mary’s Church",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "village-school-and-st-marys"
+    },
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-st-maria-goretti-bentilee",
+      "label": "St Maria Goretti & St Stephen, Bentilee",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-maria-goretti-bentilee"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_34565_6713_abbey_hulton_1938",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "lg_w86_34721_7288_st_andrew_1939": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-st-andrews-sneyd-green",
+      "label": "St Andrew Church, Sneyd Green",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-andrews-sneyd-green"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_34721_7288_st_andrew_1939",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "lg_w86_35373_7007_st_benedict_1941": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-st-maria-goretti-bentilee",
+      "label": "St Maria Goretti & St Stephen, Bentilee",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-maria-goretti-bentilee"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_35373_7007_st_benedict_1941",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "lg_w86_40740_1815_st_andrew_1956": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-st-andrews-sneyd-green",
+      "label": "St Andrew Church, Sneyd Green",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-andrews-sneyd-green"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_40740_1815_st_andrew_1956",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "lg_w86_42358_3785_st_maria_goretti_1961": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-st-maria-goretti-bentilee",
+      "label": "St Maria Goretti & St Stephen, Bentilee",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-maria-goretti-bentilee"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_42358_3785_st_maria_goretti_1961",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "lg_w86_47039_13788_pmt_1976": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_47039_13788_pmt_1976",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "lg_w86_56237_21_cheddleton_mbe_2001": [
+    {
+      "id": "story-waterwheel-flint-mill",
+      "label": "The Waterwheel & Flint Mill by the River Trent",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "waterwheel-flint-mill"
+    },
+    {
+      "id": "map-cheddleton-flint-mill",
+      "label": "Cheddleton Flint Mill (Grade II*)",
+      "section": "Map",
+      "tab": "map",
+      "item": "cheddleton-flint-mill"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-lg_w86_56237_21_cheddleton_mbe_2001",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
   "lma_ms11936_376_583308_mill": [
     {
       "id": "archive-slot-rec-corridor-flint-and-corn-mills",
@@ -18035,7 +19317,7 @@
   "london_gazette_1846_colliery_20647": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -18233,7 +19515,7 @@
   "london_gazette_1869_colliery_23500": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -18981,7 +20263,7 @@
     },
     {
       "id": "archive-slot-cat-gazette-1941-stoke-civil-defence-gallantry",
-      "label": "GAZETTE · London Gazette Supplement 35095 p. 1345 (4 Mar 1941) & Supplement 35111 p. 1641 (21 Mar 1941)",
+      "label": "GAZETTE · London Gazette Supplement 35095 p. 1345 (4 Mar 1941) & Supplement 35111 p. 1641 (18 March 1941)",
       "section": "Archive",
       "tab": "sources",
       "item": "source-london_gazette_1941_meiklejohn_35111",
@@ -19014,7 +20296,7 @@
     },
     {
       "id": "archive-slot-cat-gazette-1941-stoke-civil-defence-gallantry",
-      "label": "GAZETTE · London Gazette Supplement 35095 p. 1345 (4 Mar 1941) & Supplement 35111 p. 1641 (21 Mar 1941)",
+      "label": "GAZETTE · London Gazette Supplement 35095 p. 1345 (4 Mar 1941) & Supplement 35111 p. 1641 (18 March 1941)",
       "section": "Archive",
       "tab": "sources",
       "item": "source-london_gazette_1941_stanier_35095",
@@ -19795,7 +21077,7 @@
   "london_gazette_22680_bucknall_new_colliery_1862": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -19884,7 +21166,7 @@
   "london_gazette_23044_bucknall_new_colliery_1865": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -19918,7 +21200,7 @@
   "london_gazette_23298_bucknall_colliery_1867": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -19935,7 +21217,7 @@
   "london_gazette_23321_brookhouse_botteslow_1867": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -19959,7 +21241,7 @@
   "london_gazette_23799_botteslow_tramway_bridge_1871": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -21505,7 +22787,7 @@
   "mineral_statistics_1856_bucknall": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -21536,7 +22818,7 @@
   "mines_inspector_1881_c3241": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -21567,7 +22849,7 @@
   "mines_inspector_1883_c4078": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -21637,7 +22919,7 @@
   "mining_mineral_statistics_1884_c4430": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -21691,7 +22973,7 @@
   "neimme_1883_vol32_wynne": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -21890,6 +23172,944 @@
       "tab": "sources",
       "item": "source-nhle_1290460_hanley_cemetery_north_lodge",
       "q": "archive-slot:rec-hanley-park-and-joiners-square-gateway"
+    }
+  ],
+  "nhle_w86_1021002": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "statutory-heritage-nhle-1021002",
+      "label": "Consall Lime Kilns (NHLE 1021002)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1021002"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1021002",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1037808": [
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "statutory-heritage-nhle-1037808",
+      "label": "CALDON CANAL TUNNEL ENTRANCE SCREEN AT SJ 974 543 (NHLE 1037808)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1037808"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1037808",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1037997": [
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "statutory-heritage-nhle-1037997",
+      "label": "K6 TELEPHONE KIOSK (NHLE 1037997)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1037997"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1037997",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "nhle_w86_1038041": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "statutory-heritage-nhle-1038041",
+      "label": "Froghall Wharf warehouse (NHLE 1038041)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1038041"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1038041",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1038042": [
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "statutory-heritage-nhle-1038042",
+      "label": "CONSALL NEW LOCK AT SK 004 484 (NHLE 1038042)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1038042"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1038042",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1038088": [
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "statutory-heritage-nhle-1038088",
+      "label": "LOCK KEEPER'S COTTAGE (NHLE 1038088)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1038088"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1038088",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1038095": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "statutory-heritage-nhle-1038095",
+      "label": "HAZLEHURST AQUEDUCT (NHLE 1038095)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1038095"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1038095",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1038097": [
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "statutory-heritage-nhle-1038097",
+      "label": "LOCK AT SJ 950 537 (NHLE 1038097)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1038097"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1038097",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1038106": [
+    {
+      "id": "story-waterwheel-flint-mill",
+      "label": "The Waterwheel & Flint Mill by the River Trent",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "waterwheel-flint-mill"
+    },
+    {
+      "id": "map-cheddleton-flint-mill",
+      "label": "Cheddleton Flint Mill (Grade II*)",
+      "section": "Map",
+      "tab": "map",
+      "item": "cheddleton-flint-mill"
+    },
+    {
+      "id": "statutory-heritage-nhle-1038106",
+      "label": "MILL COTTAGE ADJACENT TO CHEDDLETON MILL (SOUTH) (NHLE 1038106)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1038106"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1038106",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1038107": [
+    {
+      "id": "story-waterwheel-flint-mill",
+      "label": "The Waterwheel & Flint Mill by the River Trent",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "waterwheel-flint-mill"
+    },
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-cheddleton-flint-mill",
+      "label": "Cheddleton Flint Mill (Grade II*)",
+      "section": "Map",
+      "tab": "map",
+      "item": "cheddleton-flint-mill"
+    },
+    {
+      "id": "statutory-heritage-nhle-1038107",
+      "label": "NORTH MILL TO CHEDDLETON FLINT MILL (NHLE 1038107)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1038107"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1038107",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1038119": [
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "statutory-heritage-nhle-1038119",
+      "label": "BANK FARMHOUSE (NHLE 1038119)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1038119"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1038119",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "nhle_w86_1038120": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "statutory-heritage-nhle-1038120",
+      "label": "BAGNALL HALL (NHLE 1038120)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1038120"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1038120",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "nhle_w86_1038121": [
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "statutory-heritage-nhle-1038121",
+      "label": "BARN APPROXIMATELY 25 METRES SOUTH OF BAGNALL HALL (NHLE 1038121)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1038121"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1038121",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "nhle_w86_1038122": [
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "statutory-heritage-nhle-1038122",
+      "label": "Perimeter wall and entrance gate to Bagnall Hall (NHLE 1038122)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1038122"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1038122",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "nhle_w86_1038123": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "statutory-heritage-nhle-1038123",
+      "label": "Church of St Chad (NHLE 1038123)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1038123"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1038123",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "nhle_w86_1038124": [
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "statutory-heritage-nhle-1038124",
+      "label": "CHURCHYARD CROSS APPROXIMATELY 4 METRES SOUTH OF TOWER OF CHURCH OF ST CHAD (NHLE 1038124)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1038124"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1038124",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "nhle_w86_1038125": [
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "statutory-heritage-nhle-1038125",
+      "label": "CHEST TOMB APPROXIMATELY 2 METRES SOUTH OF NAVE OF CHURCH OF ST CHAD (NHLE 1038125)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1038125"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1038125",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "nhle_w86_1038126": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "statutory-heritage-nhle-1038126",
+      "label": "VILLAGE CROSS APPROXIMATELY 30 METRES NORTH OF BAGNALL HALL (NHLE 1038126)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1038126"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1038126",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "nhle_w86_1074944": [
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "statutory-heritage-nhle-1074944",
+      "label": "BRIDGE NUMBER 7 AT SJ 966 537, LEEK BRANCH OF CALDON CANAL (NHLE 1074944)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1074944"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1074944",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1188566": [
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "statutory-heritage-nhle-1188566",
+      "label": "WELL HOUSE TO BAGNALL SPRINGS (NHLE 1188566)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1188566"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1188566",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "nhle_w86_1188754": [
+    {
+      "id": "story-waterwheel-flint-mill",
+      "label": "The Waterwheel & Flint Mill by the River Trent",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "waterwheel-flint-mill"
+    },
+    {
+      "id": "map-cheddleton-flint-mill",
+      "label": "Cheddleton Flint Mill (Grade II*)",
+      "section": "Map",
+      "tab": "map",
+      "item": "cheddleton-flint-mill"
+    },
+    {
+      "id": "statutory-heritage-nhle-1188754",
+      "label": "Furnaces approximately 30 metres south of Cheddleton Mill (NHLE 1188754)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1188754"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1188754",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1188760": [
+    {
+      "id": "story-waterwheel-flint-mill",
+      "label": "The Waterwheel & Flint Mill by the River Trent",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "waterwheel-flint-mill"
+    },
+    {
+      "id": "map-cheddleton-flint-mill",
+      "label": "Cheddleton Flint Mill (Grade II*)",
+      "section": "Map",
+      "tab": "map",
+      "item": "cheddleton-flint-mill"
+    },
+    {
+      "id": "statutory-heritage-nhle-1188760",
+      "label": "Slip drying kiln and sheds to Cheddleton flint mill (NHLE 1188760)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1188760"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1188760",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1188818": [
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "statutory-heritage-nhle-1188818",
+      "label": "CHEDDLETON STATION (NHLE 1188818)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1188818"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1188818",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1189068": [
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "statutory-heritage-nhle-1189068",
+      "label": "Tramway terminus (that part in Ipstones C.P.) and retaining walls approximately 20 metres east of head of Caldon Canal (NHLE 1189068)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1189068"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1189068",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1189083": [
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "statutory-heritage-nhle-1189083",
+      "label": "CHERRYEYE BRIDGE AT SK 014 481 (NHLE 1189083)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1189083"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1189083",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1241426": [
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "statutory-heritage-nhle-1241426",
+      "label": "LOCK NO 11 CALDON CANAL AT SJ 9492 5373 (NHLE 1241426)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1241426"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1241426",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1294410": [
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "statutory-heritage-nhle-1294410",
+      "label": "LIME KILNS (NHLE 1294410)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1294410"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1294410",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1294551": [
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "statutory-heritage-nhle-1294551",
+      "label": "LOCK AT ENTRY TO LEEK BRANCH OF CANAL (NHLE 1294551)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1294551"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1294551",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1294611": [
+    {
+      "id": "story-waterwheel-flint-mill",
+      "label": "The Waterwheel & Flint Mill by the River Trent",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "waterwheel-flint-mill"
+    },
+    {
+      "id": "map-cheddleton-flint-mill",
+      "label": "Cheddleton Flint Mill (Grade II*)",
+      "section": "Map",
+      "tab": "map",
+      "item": "cheddleton-flint-mill"
+    },
+    {
+      "id": "statutory-heritage-nhle-1294611",
+      "label": "MILL COTTAGE APPROXIMATELY 20 METRES SOUTH EAST OF CHEDDLETON FLINT MILL (NHLE 1294611)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1294611"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1294611",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1374588": [
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "statutory-heritage-nhle-1374588",
+      "label": "Cheddleton Bridge Number 43 (NHLE 1374588)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1374588"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1374588",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1374593": [
+    {
+      "id": "story-waterwheel-flint-mill",
+      "label": "The Waterwheel & Flint Mill by the River Trent",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "waterwheel-flint-mill"
+    },
+    {
+      "id": "map-cheddleton-flint-mill",
+      "label": "Cheddleton Flint Mill (Grade II*)",
+      "section": "Map",
+      "tab": "map",
+      "item": "cheddleton-flint-mill"
+    },
+    {
+      "id": "statutory-heritage-nhle-1374593",
+      "label": "SOUTH MILL TO CHEDDLETON FLINT MILL (NHLE 1374593)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1374593"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1374593",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1374600": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "statutory-heritage-nhle-1374600",
+      "label": "STAFFORD ARMS PUBLIC HOUSE AND ST CHAD'S HOUSE (NHLE 1374600)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1374600"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1374600",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "nhle_w86_1374623": [
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "statutory-heritage-nhle-1374623",
+      "label": "CANAL LOCK SIDE POND AT SJ 947 537 (NHLE 1374623)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1374623"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1374623",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1374636": [
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "statutory-heritage-nhle-1374636",
+      "label": "BRIDGE AT FROGHALL WHARF (NHLE 1374636)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1374636"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1374636",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "nhle_w86_1374662": [
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "statutory-heritage-nhle-1374662",
+      "label": "FROGHALL BRIDGE (COMPRISING CHURNET AND RAILWAY BRIDGES) (NHLE 1374662)",
+      "section": "Map",
+      "tab": "map",
+      "item": "statutory-heritage-nhle-1374662"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-nhle_w86_1374662",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
     }
   ],
   "nls_bartholomew_halfinch": [
@@ -22164,7 +24384,7 @@
   "nmrs_1881_lillydale": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -22426,7 +24646,7 @@
   "nsmg_lillydale_abandoned_plans": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -22627,7 +24847,7 @@
   "parks_gardens_carmountside_cemetery": [
     {
       "id": "timeline-1930-carmountside-estates-school-crematorium",
-      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1861–1973)",
+      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1930–1973)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1930-carmountside-estates-school-crematorium"
@@ -22963,7 +25183,7 @@
   "pasttrack_16477_1831_coal_masters": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -28057,7 +30277,7 @@
   "potteries_adderley_green_colliery_1925": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -28557,6 +30777,14 @@
       "section": "Compare",
       "tab": "gallery",
       "comparePairId": "northwood-park-terrace"
+    },
+    {
+      "id": "archive-slot-w86_vch_hanley_northwood_corridor",
+      "label": "TNA · TNA HLG 6/852; VCH Staffs Vol. 8 pp. 142–157, 259–271",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-potteries_northwood_park_terrace_1910",
+      "q": "archive-slot:w86_vch_hanley_northwood_corridor"
     }
   ],
   "potteries_parks_northwood_hall_fields": [
@@ -30455,7 +32683,7 @@
   "sca_sd4842_11_1_149": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -30536,7 +32764,7 @@
   "sca_sd4842_35_1": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -30982,7 +33210,7 @@
   "sro_3399_parcel_5_bucknall_hospital": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -31266,7 +33494,7 @@
   "sro_bc12_13_57_carmountside": [
     {
       "id": "timeline-1930-carmountside-estates-school-crematorium",
-      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1861–1973)",
+      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1930–1973)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1930-carmountside-estates-school-crematorium"
@@ -31600,7 +33828,7 @@
   "sro_d1798_684_26_4": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -31623,7 +33851,7 @@
   "sro_d1798_684_26_5": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -31646,7 +33874,7 @@
   "sro_d1798_684_26_7": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -32549,7 +34777,7 @@
   "sro_d3272_5_20_2_51_bucknall_coal_lease_1870": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -32573,7 +34801,7 @@
   "sro_d3272_5_20_2_52": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -32986,7 +35214,7 @@
   "sro_d4452_1_19_1_10": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -33009,7 +35237,7 @@
   "sro_d4452_1_19_1_7": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -33032,7 +35260,7 @@
   "sro_d4452_1_19_2_1": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -33121,7 +35349,7 @@
   "sro_d4452_10_1_1": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -33572,7 +35800,7 @@
   "sro_d997_maps_23": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -34338,7 +36566,7 @@
   "staffs_uni_mining_archive": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -35476,11 +37704,11 @@
   ],
   "thepotteries_w81_pot_002": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "id": "story-northwood-park-schools-and-loop-line",
+      "label": "Northwood Park, Ridgway’s Hamlet & the Potteries Loop Line",
       "section": "Story",
       "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
+      "storyId": "northwood-park-schools-and-loop-line"
     },
     {
       "id": "gallery-potteries_1933_station_hanley_railway_statio_pot002.jpg",
@@ -35492,11 +37720,11 @@
   ],
   "thepotteries_w81_pot_003": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "id": "story-northwood-park-schools-and-loop-line",
+      "label": "Northwood Park, Ridgway’s Hamlet & the Potteries Loop Line",
       "section": "Story",
       "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
+      "storyId": "northwood-park-schools-and-loop-line"
     },
     {
       "id": "gallery-potteries_2011_grand_bing_the_grand_hotel_appears_pot003.jpg",
@@ -35508,11 +37736,11 @@
   ],
   "thepotteries_w81_pot_004": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "id": "story-northwood-park-schools-and-loop-line",
+      "label": "Northwood Park, Ridgway’s Hamlet & the Potteries Loop Line",
       "section": "Story",
       "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
+      "storyId": "northwood-park-schools-and-loop-line"
     },
     {
       "id": "gallery-potteries_1933_station_close_hanley_station_pot004.jpg",
@@ -35524,11 +37752,11 @@
   ],
   "thepotteries_w81_pot_005": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "id": "story-northwood-park-schools-and-loop-line",
+      "label": "Northwood Park, Ridgway’s Hamlet & the Potteries Loop Line",
       "section": "Story",
       "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
+      "storyId": "northwood-park-schools-and-loop-line"
     },
     {
       "id": "gallery-potteries_1898_hanley_station_area_on_pot005.jpg",
@@ -35540,13 +37768,6 @@
   ],
   "thepotteries_w81_pot_006": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
-    },
-    {
       "id": "gallery-potteries_1947_old_1947_the_main_city_museum_and_pot006.jpg",
       "label": "1947 · 1947 - the main City Museum and Art Gallery in Pall Mall, Hanley (1947) — ThePotteries.org Local Archive (POT-006)",
       "section": "Gallery",
@@ -35555,13 +37776,6 @@
     }
   ],
   "thepotteries_w81_pot_007": [
-    {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
-    },
     {
       "id": "gallery-potteries_2011_library_the_stoke_upon_trent_museu_pot007.jpg",
       "label": "c.2011 · The Stoke-upon-Trent Museum is in the Public Library building (c.2011) — ThePotteries.org Local Archive (POT-007)",
@@ -35572,13 +37786,6 @@
   ],
   "thepotteries_w81_pot_009": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
-    },
-    {
       "id": "gallery-potteries_1956_new_the_new_city_museum_and_a_pot009.jpg",
       "label": "1956 · 1956 - the new City Museum and Art Gallery in Broad Street, Hanley (1956) — ThePotteries.org Local Archive (POT-009)",
       "section": "Gallery",
@@ -35587,13 +37794,6 @@
     }
   ],
   "thepotteries_w81_pot_010": [
-    {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
-    },
     {
       "id": "gallery-potteries_1957_store_more_art_deco_in_stoke_pot010.jpg",
       "label": "1957 · more Art Deco in Stoke-on-Trent (1957) — ThePotteries.org Local Archive (POT-010)",
@@ -35604,13 +37804,6 @@
   ],
   "thepotteries_w81_pot_011": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
-    },
-    {
       "id": "gallery-potteries_2011_bird_hand_mural_raised_sculpted_si_pot011.jpg",
       "label": "c.2011 · raised sculpted sign for the Bird in Hand (c.2011) — ThePotteries.org Local Archive (POT-011)",
       "section": "Gallery",
@@ -35619,13 +37812,6 @@
     }
   ],
   "thepotteries_w81_pot_012": [
-    {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
-    },
     {
       "id": "gallery-potteries_2011_bird_hand_view_art_deco_style_bird_pot012.jpg",
       "label": "c.2011 · art deco style Bird in Hand pub in Trent Vale, Stoke-on-Trent (c.2011) — ThePotteries.org Local Archive (POT-012)",
@@ -35636,13 +37822,6 @@
   ],
   "thepotteries_w81_pot_013": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
-    },
-    {
       "id": "gallery-potteries_2011_bird_hand_door_original_doors_with_pot013.jpg",
       "label": "c.2011 · original doors with geometric design and curved handrails (c.2011) — ThePotteries.org Local Archive (POT-013)",
       "section": "Gallery",
@@ -35652,11 +37831,11 @@
   ],
   "thepotteries_w81_pot_014": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "id": "story-carmountside-and-bucknall-war-memorials",
+      "label": "Carmountside & Bucknall’s War Memorials",
       "section": "Story",
       "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
+      "storyId": "carmountside-and-bucknall-war-memorials"
     },
     {
       "id": "gallery-potteries_2011_crem_front_art_deco_in_stoke_on_tr_pot014.jpg",
@@ -35668,11 +37847,11 @@
   ],
   "thepotteries_w81_pot_015": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "id": "story-carmountside-and-bucknall-war-memorials",
+      "label": "Carmountside & Bucknall’s War Memorials",
       "section": "Story",
       "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
+      "storyId": "carmountside-and-bucknall-war-memorials"
     },
     {
       "id": "gallery-potteries_2011_carmount_1_three_of_the_four_gospe_pot015.jpg",
@@ -35684,11 +37863,11 @@
   ],
   "thepotteries_w81_pot_016": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "id": "story-carmountside-and-bucknall-war-memorials",
+      "label": "Carmountside & Bucknall’s War Memorials",
       "section": "Story",
       "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
+      "storyId": "carmountside-and-bucknall-war-memorials"
     },
     {
       "id": "gallery-potteries_2011_carmount_2_carved_from_sandstone_i_pot016.jpg",
@@ -35700,11 +37879,11 @@
   ],
   "thepotteries_w81_pot_017": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "id": "story-carmountside-and-bucknall-war-memorials",
+      "label": "Carmountside & Bucknall’s War Memorials",
       "section": "Story",
       "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
+      "storyId": "carmountside-and-bucknall-war-memorials"
     },
     {
       "id": "gallery-potteries_2011_carmount_3_art_deco_in_stoke_on_tr_pot017.jpg",
@@ -35716,13 +37895,6 @@
   ],
   "thepotteries_w81_pot_018": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
-    },
-    {
       "id": "gallery-potteries_2011_date_date_stone_1902_pot018.jpg",
       "label": "c.2011 · date stone 1902 (c.2011) — ThePotteries.org Local Archive (POT-018)",
       "section": "Gallery",
@@ -35731,13 +37903,6 @@
     }
   ],
   "thepotteries_w81_pot_019": [
-    {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
-    },
     {
       "id": "gallery-potteries_2011_entrance_entrance_with_the_date_st_pot019.jpg",
       "label": "c.2011 · entrance with the date stone and crests (c.2011) — ThePotteries.org Local Archive (POT-019)",
@@ -35748,13 +37913,6 @@
   ],
   "thepotteries_w81_pot_020": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
-    },
-    {
       "id": "gallery-potteries_2011_left_the_prince_of_wales_feathers_pot020.jpg",
       "label": "c.2011 · the Prince of Wales feathers - the badge of the Prince of Wales - three feathers emerging from a coronet (c.2011) — ThePotteries.org Local Archive (POT-020)",
       "section": "Gallery",
@@ -35763,13 +37921,6 @@
     }
   ],
   "thepotteries_w81_pot_021": [
-    {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
-    },
     {
       "id": "gallery-potteries_2009_view_telephone_buildings_corner_ma_pot021.jpg",
       "label": "c.2009 · Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-021)",
@@ -35780,13 +37931,6 @@
   ],
   "thepotteries_w81_pot_022": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
-    },
-    {
       "id": "gallery-potteries_2009_front_telephone_buildings_corner_m_pot022.jpg",
       "label": "c.2009 · Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-022)",
       "section": "Gallery",
@@ -35796,13 +37940,6 @@
   ],
   "thepotteries_w81_pot_023": [
     {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
-    },
-    {
       "id": "gallery-potteries_2009_detail_telephone_buildings_corner_pot023.jpg",
       "label": "c.2009 · Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-023)",
       "section": "Gallery",
@@ -35811,13 +37948,6 @@
     }
   ],
   "thepotteries_w81_pot_024": [
-    {
-      "id": "story-botteslow-eastwood-industrial-corridor",
-      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "botteslow-eastwood-industrial-corridor"
-    },
     {
       "id": "gallery-potteries_2009_telephone_buildings_telephone_buil_pot024.jpg",
       "label": "c.2009 · Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley (c.2009) — ThePotteries.org Local Archive (POT-024)",
@@ -38039,7 +40169,7 @@
   "tna_coal80_11_1": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -38062,7 +40192,7 @@
   "tna_coal80_1268_1": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -39087,7 +41217,7 @@
   "tna_dt33_1528": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -39104,7 +41234,7 @@
   "tna_dt35_241": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -39919,7 +42049,7 @@
   "tna_ed21_61015": [
     {
       "id": "timeline-1930-carmountside-estates-school-crematorium",
-      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1861–1973)",
+      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1930–1973)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1930-carmountside-estates-school-crematorium"
@@ -40061,7 +42191,7 @@
   "tna_ed77_190": [
     {
       "id": "timeline-1930-carmountside-estates-school-crematorium",
-      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1861–1973)",
+      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1930–1973)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1930-carmountside-estates-school-crematorium"
@@ -40320,7 +42450,7 @@
   "tna_hlg45_1283": [
     {
       "id": "timeline-1930-carmountside-estates-school-crematorium",
-      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1861–1973)",
+      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1930–1973)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1930-carmountside-estates-school-crematorium"
@@ -40398,7 +42528,7 @@
   "tna_hlg49_423": [
     {
       "id": "timeline-1930-carmountside-estates-school-crematorium",
-      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1861–1973)",
+      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1930–1973)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1930-carmountside-estates-school-crematorium"
@@ -41242,7 +43372,7 @@
   "tna_ho45_18583": [
     {
       "id": "timeline-1930-carmountside-estates-school-crematorium",
-      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1861–1973)",
+      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1930–1973)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1930-carmountside-estates-school-crematorium"
@@ -41258,7 +43388,7 @@
   "tna_ho45_21602": [
     {
       "id": "timeline-1930-carmountside-estates-school-crematorium",
-      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1861–1973)",
+      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1930–1973)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1930-carmountside-estates-school-crematorium"
@@ -41339,7 +43469,7 @@
   "tna_ho45_3493": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -41355,7 +43485,7 @@
   "tna_ho45_3505": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -41966,7 +44096,7 @@
   "tna_j90_556": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -42258,7 +44388,7 @@
   "tna_mh12_11200_343_carmountside": [
     {
       "id": "timeline-1930-carmountside-estates-school-crematorium",
-      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1861–1973)",
+      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1930–1973)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1930-carmountside-estates-school-crematorium"
@@ -42316,7 +44446,7 @@
   "tna_mh12_11499": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -42374,7 +44504,7 @@
   "tna_mh12_11508": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -42560,7 +44690,7 @@
   "tna_mh48_311": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -42584,7 +44714,7 @@
   "tna_mh48_413": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -43184,7 +45314,7 @@
   "tna_os69_10481_carmountside": [
     {
       "id": "timeline-1930-carmountside-estates-school-crematorium",
-      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1861–1973)",
+      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1930–1973)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1930-carmountside-estates-school-crematorium"
@@ -43403,7 +45533,7 @@
   "tna_powe7_c11824": [
     {
       "id": "timeline-1851-ubberley-lilly-dale-colliery-explosions",
-      "label": "1851–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
+      "label": "1831–1884 · Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1851-ubberley-lilly-dale-colliery-explosions"
@@ -44522,6 +46652,996 @@
       "q": "archive-slot:w69_track_a_tna_ho_assi_ts_1842_unrest"
     }
   ],
+  "tna_w86_baa_p259_abbey_hulton_st_benedict": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-st-maria-goretti-bentilee",
+      "label": "St Maria Goretti & St Stephen, Bentilee",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-maria-goretti-bentilee"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_baa_p259_abbey_hulton_st_benedict",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "tna_w86_baa_p261_birches_head_st_george": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-st-andrews-sneyd-green",
+      "label": "St Andrew Church, Sneyd Green",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-andrews-sneyd-green"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_baa_p261_birches_head_st_george",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "tna_w86_baa_p263_bucknall_st_maria_goretti": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-st-maria-goretti-bentilee",
+      "label": "St Maria Goretti & St Stephen, Bentilee",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-maria-goretti-bentilee"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_baa_p263_bucknall_st_maria_goretti",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "tna_w86_bc_12_11_6_bagnall_faculty": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_bc_12_11_6_bagnall_faculty",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "tna_w86_bc_12_4_4_bagnall_faculty": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_bc_12_4_4_bagnall_faculty",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "tna_w86_bc_12_6_2_bagnall_faculty": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_bc_12_6_2_bagnall_faculty",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "tna_w86_d1798_182_bagnall_hall_deeds": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_d1798_182_bagnall_hall_deeds",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "tna_w86_d1981_1_37_caldon_canal": [
+    {
+      "id": "map-leek-tunnel-east-portal",
+      "label": "Leek Tunnel East Portal",
+      "section": "Map",
+      "tab": "map",
+      "item": "leek-tunnel-east-portal"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_d1981_1_37_caldon_canal",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "tna_w86_e179_344_418_bagnall_hearth_1670": [
+    {
+      "id": "story-village-school-and-st-marys",
+      "label": "Bucknall’s 300-Year-Old Village School & St Mary’s Church",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "village-school-and-st-marys"
+    },
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_e179_344_418_bagnall_hearth_1670",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "tna_w86_e179_344_732_bagnall_hearth_1671": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_e179_344_732_bagnall_hearth_1671",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "tna_w86_ece_11_7_143_40_bagnall_map": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_ece_11_7_143_40_bagnall_map",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "tna_w86_ir18_9247_bagnall_tithe": [
+    {
+      "id": "story-village-school-and-st-marys",
+      "label": "Bucknall’s 300-Year-Old Village School & St Mary’s Church",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "village-school-and-st-marys"
+    },
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-bagnall-st-chads-church",
+      "label": "St Chad Church & Bagnall Village",
+      "section": "Map",
+      "tab": "map",
+      "item": "bagnall-st-chads-church"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_ir18_9247_bagnall_tithe",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "tna_w86_ir18_9359_fenton_tithe_file": [
+    {
+      "id": "story-botteslow-eastwood-industrial-corridor",
+      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "botteslow-eastwood-industrial-corridor"
+    },
+    {
+      "id": "map-fenton-town-hall-court-house",
+      "label": "Fenton Town Hall & Court House",
+      "section": "Map",
+      "tab": "map",
+      "item": "fenton-town-hall-court-house"
+    },
+    {
+      "id": "archive-slot-w86_fenton_botteslow_tithes_vch",
+      "label": "TNA · TNA IR 29/32/32; IR 30/32/32; IR 18/9359–9360; SD4842/12/1/32, 34",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_ir18_9359_fenton_tithe_file",
+      "q": "archive-slot:w86_fenton_botteslow_tithes_vch"
+    }
+  ],
+  "tna_w86_ir18_9360_fenton_tithe_file": [
+    {
+      "id": "story-botteslow-eastwood-industrial-corridor",
+      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "botteslow-eastwood-industrial-corridor"
+    },
+    {
+      "id": "map-fenton-town-hall-court-house",
+      "label": "Fenton Town Hall & Court House",
+      "section": "Map",
+      "tab": "map",
+      "item": "fenton-town-hall-court-house"
+    },
+    {
+      "id": "archive-slot-w86_fenton_botteslow_tithes_vch",
+      "label": "TNA · TNA IR 29/32/32; IR 30/32/32; IR 18/9359–9360; SD4842/12/1/32, 34",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_ir18_9360_fenton_tithe_file",
+      "q": "archive-slot:w86_fenton_botteslow_tithes_vch"
+    }
+  ],
+  "tna_w86_ir29_32_32_fenton_tithe": [
+    {
+      "id": "story-botteslow-eastwood-industrial-corridor",
+      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "botteslow-eastwood-industrial-corridor"
+    },
+    {
+      "id": "map-fenton-town-hall-court-house",
+      "label": "Fenton Town Hall & Court House",
+      "section": "Map",
+      "tab": "map",
+      "item": "fenton-town-hall-court-house"
+    },
+    {
+      "id": "archive-slot-w86_fenton_botteslow_tithes_vch",
+      "label": "TNA · TNA IR 29/32/32; IR 30/32/32; IR 18/9359–9360; SD4842/12/1/32, 34",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_ir29_32_32_fenton_tithe",
+      "q": "archive-slot:w86_fenton_botteslow_tithes_vch"
+    }
+  ],
+  "tna_w86_ir30_32_32_fenton_tithe_map": [
+    {
+      "id": "story-botteslow-eastwood-industrial-corridor",
+      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "botteslow-eastwood-industrial-corridor"
+    },
+    {
+      "id": "map-fenton-town-hall-court-house",
+      "label": "Fenton Town Hall & Court House",
+      "section": "Map",
+      "tab": "map",
+      "item": "fenton-town-hall-court-house"
+    },
+    {
+      "id": "archive-slot-w86_fenton_botteslow_tithes_vch",
+      "label": "TNA · TNA IR 29/32/32; IR 30/32/32; IR 18/9359–9360; SD4842/12/1/32, 34",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_ir30_32_32_fenton_tithe_map",
+      "q": "archive-slot:w86_fenton_botteslow_tithes_vch"
+    }
+  ],
+  "tna_w86_j107_78_809_pet": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_j107_78_809_pet",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_j13_12579_809_pet": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_j13_12579_809_pet",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_lab2_100_pet_1916": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_lab2_100_pet_1916",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_mt54_292_pet_1900": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_mt54_292_pet_1900",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_mt54_70_pet_1896": [
+    {
+      "id": "story-turnpike-road-and-buses",
+      "label": "Turnpike Road, Stoniers Buses & the Old Street Name",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "turnpike-road-and-buses"
+    },
+    {
+      "id": "archive-slot-w86_vch_hanley_northwood_corridor",
+      "label": "TNA · TNA HLG 6/852; VCH Staffs Vol. 8 pp. 142–157, 259–271",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_mt54_70_pet_1896",
+      "q": "archive-slot:w86_vch_hanley_northwood_corridor"
+    },
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_mt54_70_pet_1896",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_mt54_71_pet_1898": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_mt54_71_pet_1898",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_mt58_152_pet": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_mt58_152_pet",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_mt58_3_pet_1897": [
+    {
+      "id": "story-turnpike-road-and-buses",
+      "label": "Turnpike Road, Stoniers Buses & the Old Street Name",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "turnpike-road-and-buses"
+    },
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_mt58_3_pet_1897",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_mt6_1044_6_pet": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_mt6_1044_6_pet",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_mt6_1421_2_pet": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_mt6_1421_2_pet",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_mt6_1958_9_pet": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_mt6_1958_9_pet",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_mt6_833_3_pet": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_mt6_833_3_pet",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_mt6_923_3_pet": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_mt6_923_3_pet",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_mt97_390_pmt": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_mt97_390_pmt",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_rail418_102_106_pet": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_rail418_102_106_pet",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_rail418_102_81_pet": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_rail418_102_81_pet",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_rail431_20_pet": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_rail431_20_pet",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_rail532_28_churnet_valley": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_rail532_28_churnet_valley",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "tna_w86_rail971_58_pmt": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_rail971_58_pmt",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_scro_n14498929_sneyd_green_st_andrew": [
+    {
+      "id": "story-bagnall-and-corridor-churches",
+      "label": "Bagnall St Chad & the Corridor Churches",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "bagnall-and-corridor-churches"
+    },
+    {
+      "id": "map-st-andrews-sneyd-green",
+      "label": "St Andrew Church, Sneyd Green",
+      "section": "Map",
+      "tab": "map",
+      "item": "st-andrews-sneyd-green"
+    },
+    {
+      "id": "archive-slot-w86_bagnall_bucknall_parish_heritage",
+      "label": "TNA · TNA E 179/344/418, 732; IR 18/9247; ECE/11/7/143/40; B/C/12/*; D1798/182; NHLE 1038123",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_scro_n14498929_sneyd_green_st_andrew",
+      "q": "archive-slot:w86_bagnall_bucknall_parish_heritage"
+    }
+  ],
+  "tna_w86_sd1652_pmt_archives": [
+    {
+      "id": "story-turnpike-road-and-buses",
+      "label": "Turnpike Road, Stoniers Buses & the Old Street Name",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "turnpike-road-and-buses"
+    },
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_sd1652_pmt_archives",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_sd4842_12_1_32_botteslow_1653": [
+    {
+      "id": "story-botteslow-eastwood-industrial-corridor",
+      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "botteslow-eastwood-industrial-corridor"
+    },
+    {
+      "id": "map-fenton-town-hall-court-house",
+      "label": "Fenton Town Hall & Court House",
+      "section": "Map",
+      "tab": "map",
+      "item": "fenton-town-hall-court-house"
+    },
+    {
+      "id": "archive-slot-w86_fenton_botteslow_tithes_vch",
+      "label": "TNA · TNA IR 29/32/32; IR 30/32/32; IR 18/9359–9360; SD4842/12/1/32, 34",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_sd4842_12_1_32_botteslow_1653",
+      "q": "archive-slot:w86_fenton_botteslow_tithes_vch"
+    }
+  ],
+  "tna_w86_sd4842_12_1_34_botteslow_1764": [
+    {
+      "id": "story-botteslow-eastwood-industrial-corridor",
+      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "botteslow-eastwood-industrial-corridor"
+    },
+    {
+      "id": "map-fenton-town-hall-court-house",
+      "label": "Fenton Town Hall & Court House",
+      "section": "Map",
+      "tab": "map",
+      "item": "fenton-town-hall-court-house"
+    },
+    {
+      "id": "archive-slot-w86_fenton_botteslow_tithes_vch",
+      "label": "TNA · TNA IR 29/32/32; IR 30/32/32; IR 18/9359–9360; SD4842/12/1/32, 34",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_sd4842_12_1_34_botteslow_1764",
+      "q": "archive-slot:w86_fenton_botteslow_tithes_vch"
+    }
+  ],
+  "tna_w86_sp35_62_90_thomas_benson_1726": [
+    {
+      "id": "story-waterwheel-flint-mill",
+      "label": "The Waterwheel & Flint Mill by the River Trent",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "waterwheel-flint-mill"
+    },
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-cheddleton-flint-mill",
+      "label": "Cheddleton Flint Mill (Grade II*)",
+      "section": "Map",
+      "tab": "map",
+      "item": "cheddleton-flint-mill"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_sp35_62_90_thomas_benson_1726",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "tna_w86_sp36_25_99_thomas_benson_1731": [
+    {
+      "id": "story-waterwheel-flint-mill",
+      "label": "The Waterwheel & Flint Mill by the River Trent",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "waterwheel-flint-mill"
+    },
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-cheddleton-flint-mill",
+      "label": "Cheddleton Flint Mill (Grade II*)",
+      "section": "Map",
+      "tab": "map",
+      "item": "cheddleton-flint-mill"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_sp36_25_99_thomas_benson_1731",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "tna_w86_yhl_1776_caldon_act": [
+    {
+      "id": "story-narrowboats-caldon-canal",
+      "label": "Narrowboats & the Lift Bridge on the Caldon Canal",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "narrowboats-caldon-canal"
+    },
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-leek-tunnel-east-portal",
+      "label": "Leek Tunnel East Portal",
+      "section": "Map",
+      "tab": "map",
+      "item": "leek-tunnel-east-portal"
+    },
+    {
+      "id": "archive-slot-w86_crt_caldon_canal_overview",
+      "label": "CRT · CRT Caldon Canal Archive; 37 Geo. 3 c. 36 (1797)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_yhl_1776_caldon_act",
+      "q": "archive-slot:w86_crt_caldon_canal_overview"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_yhl_1776_caldon_act",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "tna_w86_yhl_1783_caldon_act": [
+    {
+      "id": "story-narrowboats-caldon-canal",
+      "label": "Narrowboats & the Lift Bridge on the Caldon Canal",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "narrowboats-caldon-canal"
+    },
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-leek-tunnel-east-portal",
+      "label": "Leek Tunnel East Portal",
+      "section": "Map",
+      "tab": "map",
+      "item": "leek-tunnel-east-portal"
+    },
+    {
+      "id": "archive-slot-w86_crt_caldon_canal_overview",
+      "label": "CRT · CRT Caldon Canal Archive; 37 Geo. 3 c. 36 (1797)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_yhl_1783_caldon_act",
+      "q": "archive-slot:w86_crt_caldon_canal_overview"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_yhl_1783_caldon_act",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "tna_w86_yhl_1802_caldon_act": [
+    {
+      "id": "story-narrowboats-caldon-canal",
+      "label": "Narrowboats & the Lift Bridge on the Caldon Canal",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "narrowboats-caldon-canal"
+    },
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-leek-tunnel-east-portal",
+      "label": "Leek Tunnel East Portal",
+      "section": "Map",
+      "tab": "map",
+      "item": "leek-tunnel-east-portal"
+    },
+    {
+      "id": "archive-slot-w86_crt_caldon_canal_overview",
+      "label": "CRT · CRT Caldon Canal Archive; 37 Geo. 3 c. 36 (1797)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_yhl_1802_caldon_act",
+      "q": "archive-slot:w86_crt_caldon_canal_overview"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_yhl_1802_caldon_act",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "tna_w86_yhl_1802_caldon_plan": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-leek-tunnel-east-portal",
+      "label": "Leek Tunnel East Portal",
+      "section": "Map",
+      "tab": "map",
+      "item": "leek-tunnel-east-portal"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_yhl_1802_caldon_plan",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "tna_w86_yhl_1846_churnet_plan": [
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_yhl_1846_churnet_plan",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "tna_w86_yhl_1847_churnet_plan": [
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_yhl_1847_churnet_plan",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "tna_w86_yhl_pet_appeal": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_yhl_pet_appeal",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_yhl_plan1898_n12": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_yhl_plan1898_n12",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_yhl_plan1908_p6": [
+    {
+      "id": "archive-slot-w86_pet_pmt_tramways_1896_1977",
+      "label": "TNA · TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_yhl_plan1908_p6",
+      "q": "archive-slot:w86_pet_pmt_tramways_1896_1977"
+    }
+  ],
+  "tna_w86_zspc11_368_19_caldon_rail": [
+    {
+      "id": "map-leek-tunnel-east-portal",
+      "label": "Leek Tunnel East Portal",
+      "section": "Map",
+      "tab": "map",
+      "item": "leek-tunnel-east-portal"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-tna_w86_zspc11_368_19_caldon_rail",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
   "tna_wdb86_9_27_mawson_hanley_park": [
     {
       "id": "timeline-1897-hanley-park-opening",
@@ -45370,6 +48490,76 @@
       "q": "archive-slot:rec-wave50-b3-medieval-rolls-canal-municipal"
     }
   ],
+  "ukla_w86_1797_caldon_leek_branch": [
+    {
+      "id": "story-narrowboats-caldon-canal",
+      "label": "Narrowboats & the Lift Bridge on the Caldon Canal",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "narrowboats-caldon-canal"
+    },
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-hazelhurst-aqueduct-and-locks",
+      "label": "Hazelhurst Aqueduct & Locks",
+      "section": "Map",
+      "tab": "map",
+      "item": "hazelhurst-aqueduct-and-locks"
+    },
+    {
+      "id": "map-leek-tunnel-east-portal",
+      "label": "Leek Tunnel East Portal",
+      "section": "Map",
+      "tab": "map",
+      "item": "leek-tunnel-east-portal"
+    },
+    {
+      "id": "archive-slot-w86_crt_caldon_canal_overview",
+      "label": "CRT · CRT Caldon Canal Archive; 37 Geo. 3 c. 36 (1797)",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-ukla_w86_1797_caldon_leek_branch",
+      "q": "archive-slot:w86_crt_caldon_canal_overview"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-ukla_w86_1797_caldon_leek_branch",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
+  "ukla_w86_1996_churnet_valley_order": [
+    {
+      "id": "story-hazelhurst-aqueduct-and-upper-caldon",
+      "label": "Hazelhurst Aqueduct, Cheddleton Flint Mill & Upper Caldon",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "hazelhurst-aqueduct-and-upper-caldon"
+    },
+    {
+      "id": "map-froghall-basin-upper-caldon",
+      "label": "Froghall Basin & Consall Lime Kilns",
+      "section": "Map",
+      "tab": "map",
+      "item": "froghall-basin-upper-caldon"
+    },
+    {
+      "id": "archive-slot-w86_upper_caldon_hazelhurst_flint_mill",
+      "label": "TNA · TNA SP 35/62/90 (1726); SP 36/25/99 (1731); 37 Geo. 3 c. 36; RAIL 532/28; NHLE 1038095, 1038107, 1021002",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-ukla_w86_1996_churnet_valley_order",
+      "q": "archive-slot:w86_upper_caldon_hazelhurst_flint_mill"
+    }
+  ],
   "ukpga_1864_c48_factory_acts_extension": [
     {
       "id": "timeline-1864-potteries-factory-acts-extension",
@@ -45440,7 +48630,7 @@
   "uksi_1993_2635_nsch_trust": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -45494,7 +48684,7 @@
   "uksi_1998_2972_nsch_trust": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -45550,7 +48740,7 @@
     },
     {
       "id": "gallery-va_o1161586_poster.jpg",
-      "label": "c.1900 · Poster by Unknown (c.1900) — Victoria and Albert Museum (O1161586)",
+      "label": "c.1900 · Poster by Unknown artist (Victoria and Albert Museum) (c.1900) — Victoria and Albert Museum (O1161586)",
       "section": "Gallery",
       "tab": "gallery",
       "img": "va_o1161586_poster.jpg"
@@ -45649,13 +48839,6 @@
   ],
   "va_o1732236": [
     {
-      "id": "story-narrowboats-caldon-canal",
-      "label": "Narrowboats & the Lift Bridge on the Caldon Canal",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "narrowboats-caldon-canal"
-    },
-    {
       "id": "gallery-va_o1732236_canal_at_longport_iii.jpg",
       "label": "1970 · Canal at Longport III by Maurice Wade (1970) — Victoria and Albert Museum (O1732236)",
       "section": "Gallery",
@@ -45665,13 +48848,6 @@
   ],
   "va_o1732237": [
     {
-      "id": "story-hanley-park-and-joiners-square",
-      "label": "Hanley Park, Joiners Square & the Southern Leek Road Corridor",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "hanley-park-and-joiners-square"
-    },
-    {
       "id": "gallery-va_o1732237_scotia_brook_and_works_bui.jpg",
       "label": "1970 · Scotia Brook and Works Buildings, Trubshawe by Maurice Wade (1970) — Victoria and Albert Museum (O1732237)",
       "section": "Gallery",
@@ -45680,13 +48856,6 @@
     }
   ],
   "va_o1732238": [
-    {
-      "id": "story-hanley-park-and-joiners-square",
-      "label": "Hanley Park, Joiners Square & the Southern Leek Road Corridor",
-      "section": "Story",
-      "tab": "explore",
-      "storyId": "hanley-park-and-joiners-square"
-    },
     {
       "id": "gallery-va_o1732238_south_fa_ade_barlaston.jpg",
       "label": "1970 · South Façade, Barlaston by Maurice Wade (1970) — Victoria and Albert Museum (O1732238)",
@@ -45843,11 +49012,11 @@
   ],
   "va_o596464": [
     {
-      "id": "story-hanley-park-and-joiners-square",
-      "label": "Hanley Park, Joiners Square & the Southern Leek Road Corridor",
+      "id": "story-narrowboats-caldon-canal",
+      "label": "Narrowboats & the Lift Bridge on the Caldon Canal",
       "section": "Story",
       "tab": "explore",
-      "storyId": "hanley-park-and-joiners-square"
+      "storyId": "narrowboats-caldon-canal"
     },
     {
       "id": "gallery-va_o596464_limestone_quarries_at_caul.jpg",
@@ -46034,6 +49203,14 @@
       "section": "Map",
       "tab": "map",
       "item": "leek-road-corridor-south-2014"
+    },
+    {
+      "id": "archive-slot-w86_vch_hanley_northwood_corridor",
+      "label": "TNA · TNA HLG 6/852; VCH Staffs Vol. 8 pp. 142–157, 259–271",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-vch_staffs_vol8_county_borough",
+      "q": "archive-slot:w86_vch_hanley_northwood_corridor"
     }
   ],
   "vch_staffs_vol8_hanley_charter": [
@@ -46073,6 +49250,14 @@
       "section": "Map",
       "tab": "map",
       "item": "northwood-parish-hall-hanley"
+    },
+    {
+      "id": "archive-slot-w86_vch_hanley_northwood_corridor",
+      "label": "TNA · TNA HLG 6/852; VCH Staffs Vol. 8 pp. 142–157, 259–271",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-vch_staffs_vol8_hanley_churches",
+      "q": "archive-slot:w86_vch_hanley_northwood_corridor"
     }
   ],
   "vch_staffs_vol8_hulton": [
@@ -46275,7 +49460,7 @@
   "vch_staffs_vol8_stoke_local_gov": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -46388,6 +49573,38 @@
       "section": "Compare",
       "tab": "gallery",
       "comparePairId": "leek-road-a52-corridor"
+    },
+    {
+      "id": "archive-slot-w86_vch_hanley_northwood_corridor",
+      "label": "TNA · TNA HLG 6/852; VCH Staffs Vol. 8 pp. 142–157, 259–271",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-vch_staffs_vol8_turnpike",
+      "q": "archive-slot:w86_vch_hanley_northwood_corridor"
+    }
+  ],
+  "vch_w86_staffs_vol8_fenton": [
+    {
+      "id": "story-botteslow-eastwood-industrial-corridor",
+      "label": "Botteslow & Eastwood: Potteries, Wharves & Lost Streets",
+      "section": "Story",
+      "tab": "explore",
+      "storyId": "botteslow-eastwood-industrial-corridor"
+    },
+    {
+      "id": "map-fenton-town-hall-court-house",
+      "label": "Fenton Town Hall & Court House",
+      "section": "Map",
+      "tab": "map",
+      "item": "fenton-town-hall-court-house"
+    },
+    {
+      "id": "archive-slot-w86_fenton_botteslow_tithes_vch",
+      "label": "TNA · TNA IR 29/32/32; IR 30/32/32; IR 18/9359–9360; SD4842/12/1/32, 34",
+      "section": "Archive",
+      "tab": "sources",
+      "item": "source-vch_w86_staffs_vol8_fenton",
+      "q": "archive-slot:w86_fenton_botteslow_tithes_vch"
     }
   ],
   "vision_of_britain_bucknall": [
@@ -46571,18 +49788,18 @@
   ],
   "wellcome_hanley_moh_1897_b29410009": [
     {
+      "id": "timeline-1911-bucknall-hospital-corridor",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1911-bucknall-hospital-corridor"
+    },
+    {
       "id": "timeline-1897-bucknall-hospital-moh-reports",
       "label": "1897–1913 · Bucknall Hospital & Abbey Road Public Health (MOH Reports, 1897–1913)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1897-bucknall-hospital-moh-reports"
-    },
-    {
-      "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
-      "section": "Timeline",
-      "tab": "timeline",
-      "item": "timeline-1911-bucknall-hospital-corridor"
     },
     {
       "id": "story-bucknall-hospital-and-ash-hall",
@@ -46609,18 +49826,18 @@
   ],
   "wellcome_hanley_moh_1909_b2941006x": [
     {
+      "id": "timeline-1911-bucknall-hospital-corridor",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1911-bucknall-hospital-corridor"
+    },
+    {
       "id": "timeline-1897-bucknall-hospital-moh-reports",
       "label": "1897–1913 · Bucknall Hospital & Abbey Road Public Health (MOH Reports, 1897–1913)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1897-bucknall-hospital-moh-reports"
-    },
-    {
-      "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
-      "section": "Timeline",
-      "tab": "timeline",
-      "item": "timeline-1911-bucknall-hospital-corridor"
     },
     {
       "id": "story-bucknall-hospital-and-ash-hall",
@@ -46905,18 +50122,18 @@
   ],
   "wellcome_stoke_moh_1913_b30139314": [
     {
+      "id": "timeline-1911-bucknall-hospital-corridor",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "section": "Timeline",
+      "tab": "timeline",
+      "item": "timeline-1911-bucknall-hospital-corridor"
+    },
+    {
       "id": "timeline-1897-bucknall-hospital-moh-reports",
       "label": "1897–1913 · Bucknall Hospital & Abbey Road Public Health (MOH Reports, 1897–1913)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1897-bucknall-hospital-moh-reports"
-    },
-    {
-      "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
-      "section": "Timeline",
-      "tab": "timeline",
-      "item": "timeline-1911-bucknall-hospital-corridor"
     },
     {
       "id": "story-bucknall-hospital-and-ash-hall",
@@ -46968,7 +50185,7 @@
   "wellcome_stoke_moh_1939_b30139508": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -47006,7 +50223,7 @@
   "wellcome_stoke_moh_1963_b30139740": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -47341,7 +50558,7 @@
     },
     {
       "id": "timeline-1930-carmountside-estates-school-crematorium",
-      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1861–1973)",
+      "label": "1930–1973 · Carmountside Estates, Senior Council School & Crematorium (1930–1973)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1930-carmountside-estates-school-crematorium"
@@ -47846,7 +51063,7 @@
   "yhl_po_pb_1_1880_43and44v1n70": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -47870,7 +51087,7 @@
   "yhl_po_pb_1_1896_59and60v1n19": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -47894,7 +51111,7 @@
   "yhl_po_pb_1_1898_61and62v1n277": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -47918,7 +51135,7 @@
   "yhl_po_pb_1_1902_2e7n102": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -47959,7 +51176,7 @@
   "yhl_po_pb_1_1904_4e7clxiv": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"
@@ -48143,7 +51360,7 @@
   "yhl_po_pb_3_plan1921_s1": [
     {
       "id": "timeline-1911-bucknall-hospital-corridor",
-      "label": "1911–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
+      "label": "1880–1998 · Bucknall Infectious Diseases Hospital (1880–1998 Statutory & NHS Archive)",
       "section": "Timeline",
       "tab": "timeline",
       "item": "timeline-1911-bucknall-hospital-corridor"

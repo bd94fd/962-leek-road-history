@@ -21,6 +21,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.02656,
     lon: -2.15276,
   },
+  'bagnall-st-chads-church': {
+    shortTitle: 'St Chad Church & Bagnall Village',
+    lat: 53.055852,
+    lon: -2.108319,
+  },
   'berry-hill-colliery': {
     shortTitle: 'Berry Hill Colliery',
     lat: 53.0198,
@@ -105,6 +110,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Hanley Pottery & Bucknall New Road',
     lat: 53.0228,
     lon: -2.1675,
+  },
+  'hazelhurst-aqueduct-and-locks': {
+    shortTitle: 'Hazelhurst Aqueduct & Locks',
+    lat: 53.0802,
+    lon: -2.0744,
   },
   'heath-house-1942-bomb': {
     shortTitle: '1942 WWII Bomb Crater',

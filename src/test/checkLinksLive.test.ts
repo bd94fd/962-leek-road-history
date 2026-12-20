@@ -349,4 +349,42 @@ describe('scripts/check-links.mjs — overlapped TNA queue, bounded retries, and
     expect(peakTotal).toBeLessThanOrEqual(CHECK_LINKS_CONCURRENCY);
     expect(peakByHost.get('host-alpha.example.org')).toBeLessThanOrEqual(2);
   });
+
+  it('probes allowlisted hosts and soft-skips only WAF 403/405/202 while failing 404', async () => {
+    const { runLiveLinkChecks } = await importScript('scripts/check-links.mjs');
+
+    const mockFetch = async (input: string | URL | Request) => {
+      const rawUrl =
+        typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (rawUrl.endsWith('/ok')) return new Response('ok', { status: 200 });
+      if (rawUrl.endsWith('/waf-403')) return new Response('forbidden', { status: 403 });
+      if (rawUrl.endsWith('/waf-405')) return new Response('method not allowed', { status: 405 });
+      return new Response('not found', { status: 404 });
+    };
+
+    const standardToCheck = [
+      { url: 'https://waf.example.org/ok', hostname: 'waf.example.org', location: 'a:1' },
+      { url: 'https://waf.example.org/waf-403', hostname: 'waf.example.org', location: 'a:2' },
+      { url: 'https://waf.example.org/waf-405', hostname: 'waf.example.org', location: 'a:3' },
+      { url: 'https://waf.example.org/missing-404', hostname: 'waf.example.org', location: 'a:4' },
+    ];
+
+    const { passed, skipped, failed } = await runLiveLinkChecks({
+      standardToCheck,
+      tnaToCheck: [],
+      allowlistDomains: [{ domain: 'waf.example.org', reason: 'WAF test' }],
+      sourceArchiveRefsByUrl: new Map(),
+      concurrency: 4,
+      probeOptions: {
+        fetchImpl: mockFetch,
+        baseDelayMs: 1,
+        lookup: async () => [{ address: '1.1.1.1', family: 4 }],
+      },
+    });
+
+    expect(passed).toHaveLength(1);
+    expect(skipped).toHaveLength(2);
+    expect(failed).toHaveLength(1);
+    expect(failed[0].status).toBe(404);
+  });
 });

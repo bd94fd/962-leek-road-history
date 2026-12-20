@@ -1,6 +1,6 @@
 const APP_CACHE = 'bucknall-archive-app-__BUILD_CACHE_VERSION__';
 const IMAGE_CACHE = 'bucknall-archive-images-v1';
-const AUDIO_CACHE = 'bucknall-archive-audio-v2';
+const AUDIO_CACHE = 'bucknall-archive-audio-v3';
 const SAVED_TRAIL_CACHE = 'bucknall-archive-saved-trails-v1';
 const MAX_IMAGE_CACHE_ENTRIES = 150;
 const MAX_AUDIO_CACHE_ENTRIES = 120;

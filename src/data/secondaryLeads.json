@@ -465,9 +465,9 @@
       "sourceTitle": "Victoria County History of Staffordshire Vol. 8 pp. 142–154 — Hanley: Buildings, Manors and Estates (Birches Head & Bucknall)",
       "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp142-154",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_vch_hanley_northwood_corridor",
       "claims": [
         "Surveys the growth of Hanley, Birches Head, and the eastern approach toward Bucknall and Leek Road, including 19th-century terrace expansion and manorial boundaries."
       ],
@@ -503,9 +503,9 @@
       "sourceTitle": "Victoria County History of Staffordshire Vol. 8 pp. 154–157 — Hanley: Churches (St Matthew Birches Head)",
       "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp154-157",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_vch_hanley_northwood_corridor",
       "claims": [
         "Summarises the ecclesiastical parishes serving Hanley and Birches Head, including St Matthew Birches Head and boundary adjustments along the eastern corridor."
       ],
@@ -660,9 +660,9 @@
       "sourceTitle": "Victoria County History of Staffordshire Vol. 8 pp. 259–271 — County Borough of Stoke-on-Trent (1922 Expansion & Corridor Estates)",
       "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp259-271",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_vch_hanley_northwood_corridor",
       "claims": [
         "Summarises the 1922 County Borough boundary extension incorporating Milton and Abbey Hulton and subsequent municipal housing estates at Abbey Hulton, Carmountside, and Bucknall."
       ],
@@ -1134,9 +1134,9 @@
       "sourceTitle": "GENUKI — Bucknall-cum-Bagnall Parish Registers & 1851 Directory Extract",
       "sourceUrl": "https://www.genuki.org.uk/big/eng/STS/BucknallCumBagnall",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_bagnall_bucknall_parish_heritage",
       "claims": [
         "Inventories St Mary Bucknall parish registers at Staffordshire Record Office (1758–1947), notes the 1807 separation act from Stoke-upon-Trent, and quotes White 1851 Staffordshire directory."
       ],
@@ -1404,9 +1404,9 @@
       "sourceTitle": "The Red Haired Stokie — The Navigation Inn, Froghall & Caldon Canal",
       "sourceUrl": "https://www.theredhairedstokie.co.uk/navigation-inn-froghall/",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_upper_caldon_hazelhurst_flint_mill",
       "claims": [
         "Explores the Caldon Canal limestone traffic terminus at Froghall connecting via Milton and Bucknall to Etruria."
       ],
@@ -1882,9 +1882,9 @@
       "sourceTitle": "Caldon & Uttoxeter Canals Trust — Caldon Canal Chronology (1758–2012, including 1866 Foxley Bridge Branch)",
       "sourceUrl": "https://cuct.org.uk/caldon/chronology",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_upper_caldon_hazelhurst_flint_mill",
       "claims": [
         "Provides dated milestones for the Caldon Canal from 1758 to 2012, including the 1866 Foxley Bridge to Ford Green branch canal and Johnson Brothers narrowboat runs."
       ],
@@ -2526,9 +2526,9 @@
       "sourceTitle": "Canal & River Trust — Caldon Canal Heritage & Pottery Freight Guide",
       "sourceUrl": "https://canalrivertrust.org.uk/canals-and-rivers/caldon-canal",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_crt_caldon_canal_overview",
       "claims": [
         "Details the 1779 opening, 1974 restoration, and late-20th-century commercial narrowboat pottery freight on the Caldon Canal in Stoke-on-Trent."
       ],
@@ -3219,9 +3219,9 @@
       "sourceTitle": "BBC Stoke & Staffordshire — Caldon Canal Breach & Reopening",
       "sourceUrl": "https://news.bbc.co.uk/local/stoke/hi/people_and_places/nature/newsid_8796000/8796656.stm",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_upper_caldon_hazelhurst_flint_mill",
       "claims": [
         "Reports embankment breach remediation and reopening along the Caldon Canal in North Staffordshire."
       ],
@@ -3527,9 +3527,9 @@
       "sourceTitle": "thepotteries.org — Fred Hughes City Limits 24: Bagnall & Bucknall-cum-Bagnall",
       "sourceUrl": "https://www.thepotteries.org/city_limits/024.htm",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_bagnall_bucknall_parish_heritage",
       "claims": [
         "Explores the historic ecclesiastical and rural parish ties between Bucknall and Bagnall."
       ],
@@ -3679,9 +3679,9 @@
       "sourceTitle": "St John's Church & Welcome Centre, Abbey Hulton - A Church Near You",
       "sourceUrl": "https://www.achurchnearyou.com/church/4184/",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_bagnall_bucknall_parish_heritage",
       "claims": [
         "St John's Church & Welcome Centre is the Anglican parish church serving Abbey Hulton at 30 Greasley Road, Stoke-on-Trent (ST2 8JE).",
         "Operates within the Church of England Diocese of Lichfield as the active parish hub for the Abbey Hulton estate immediately east of Bucknall and Leek Road."
@@ -3757,9 +3757,9 @@
       "sourceTitle": "St Andrews, Sneyd Green - A Church Near You",
       "sourceUrl": "https://www.achurchnearyou.com/church/4501/",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_bagnall_bucknall_parish_heritage",
       "claims": [
         "St Andrew's Church is the Anglican parish church located on Sneyd Street, Sneyd Green, Stoke-on-Trent (ST6 2NW), just outside Hanley city centre.",
         "Serves the Sneyd Green residential corridor bordering Birches Head, Northwood, and Leek Road."
@@ -3832,9 +3832,9 @@
       "sourceTitle": "Bagnall St Chad's - A Church Near You",
       "sourceUrl": "https://www.achurchnearyou.com/church/4185/",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_bagnall_bucknall_parish_heritage",
       "claims": [
         "St Chad's in Bagnall village (ST9 9BH) is a small village church dating back to the 1830s.",
         "Historically paired with Bucknall in the ancient chapelry and civil parish of Bucknall-cum-Bagnall."
@@ -3871,9 +3871,9 @@
       "sourceTitle": "Bentilee S.Stephen - A Church Near You",
       "sourceUrl": "https://www.achurchnearyou.com/church/4186/",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_bagnall_bucknall_parish_heritage",
       "claims": [
         "St Stephen's Church serves the Bentilee estate on Dawlish Drive, Bentilee, Stoke-on-Trent (ST2 0ET).",
         "Administered through the shared Bucknall parish office at The Marychurch Centre, 153 Werrington Road, Bucknall (ST2 9AQ)."
@@ -3998,9 +3998,9 @@
       "sourceTitle": "Stoke-on-Trent (Abbey Hulton) – Our Lady and St Benedict (Taking Stock)",
       "sourceUrl": "https://taking-stock.org.uk/building/abbey-hutton-our-lady-and-st-benedict/",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_bagnall_bucknall_parish_heritage",
       "claims": [
         "The original Catholic church and attached primary school were built in 1937-38 on part of the grounds of medieval Hulton Abbey in Abbey Lane, using a foundation stone taken from the foundations of the medieval abbey.",
         "Opened on 18 September 1938—the 400th anniversary of the surrender of Hulton Abbey—with Mass sung by Cistercians from Mount St Bernard; designed by Hollins & Jones of Newcastle-under-Lyme and served from Birches Head until becoming a separate parish in 1941.",
@@ -4044,9 +4044,9 @@
       "sourceTitle": "Stoke-on-Trent (Birches Head) – St George and St Martin (Taking Stock)",
       "sourceUrl": "https://taking-stock.org.uk/building/stoke-on-trent-st-george-and-st-martin/",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_bagnall_bucknall_parish_heritage",
       "claims": [
         "A Catholic mission was started at Birches Head in 1915 by the parish priest of Hanley on land between Boulton Street and Gibbins Street purchased in 1913, initially establishing a chapel on the upper floor of a new school building.",
         "Served from Hanley until 1923 when Birches Head became a separate parish, later serving Abbey Hulton as a daughter mission until 1941.",
@@ -4087,9 +4087,9 @@
       "sourceTitle": "Stoke-on-Trent (Bucknall) – St Maria Goretti (Taking Stock)",
       "sourceUrl": "https://taking-stock.org.uk/building/stoke-on-trent-bucknall-st-maria-goretti/",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_bagnall_bucknall_parish_heritage",
       "claims": [
         "A Mass centre was opened by the parish priest of Abbey Hulton in the Clowes Community Hall on the Bentilee housing estate in 1956, becoming a separate parish the same year on land donated by the local authority.",
         "St Maria Goretti on Aylesbury Road, Bucknall/Bentilee (ST2) was built in 1959-60 to designs by E. Bower Norris of Sandy & Norris of Stafford.",
@@ -4312,9 +4312,9 @@
       "sourceTitle": "Leek Canal Corridor Study | Caldon & Uttoxeter Canals Trust",
       "sourceUrl": "https://cuct.org.uk/caldon/leek-canal-corridor-study",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_upper_caldon_hazelhurst_flint_mill",
       "claims": [
         "Publishes the near-200-page Caldon & Uttoxeter Canals Trust study investigating the restoration, extension, and heritage development of the Leek terminus of the Caldon Canal.",
         "Provides downloadable technical appendices including a Land Registry Search, the 1995 Staffordshire Moorlands District Council Canal Aqueduct Survey, Environment Agency flood/groundwater maps, and extracts from the 'Caldon Canal Conservation Area' appraisal."
@@ -4362,9 +4362,9 @@
       "sourceTitle": "Hazelhurst Aqueduct – Canal 'Flyover' | Caldon & Uttoxeter Canals Trust",
       "sourceUrl": "https://cuct.org.uk/caldon/hazelhurst-aqueduct-canal-flyover",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_upper_caldon_hazelhurst_flint_mill",
       "claims": [
         "Hazelhurst Aqueduct on the Caldon Canal, built in 1841, is one of only six locations in the UK where one navigable waterway crosses over another.",
         "When the Caldon Canal was first built in 1778 the summit level was under 2 miles long; the Leek Arm was added in 1801 to supply water from Rudyard Reservoir, with a 3-lock staircase at Hazelhurst.",
@@ -4477,9 +4477,9 @@
       "sourceTitle": "300 Years of Flint | Potteries Heritage Society",
       "sourceUrl": "https://potteries.org.uk/300-years-flint",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_upper_caldon_hazelhurst_flint_mill",
       "claims": [
         "Traces the introduction of calcined ground flint in Staffordshire pottery to Shelton potter Thomas Astbury in 1720.",
         "Explains how 18th-century local water- and wind-powered flour mills were converted to grind flint before wet-pan grinding and steam power shifted flint milling onto canal wharves such as Shirley's Bone & Flint Mill in Etruria.",
@@ -4517,9 +4517,9 @@
       "sourceTitle": "North Staffordshire Railway - Chronology | North Staffordshire Railway Study Group",
       "sourceUrl": "https://www.nsrsg.org.uk/chronology.php",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_upper_caldon_hazelhurst_flint_mill",
       "claims": [
         "Records the 1845 incorporation of the North Staffordshire Railway (amalgamating the Churnet Valley and Staffordshire Potteries Railways) under Chairman John Lewis Ricardo MP for Stoke-on-Trent, with George Parker Bidder and Samuel Parker Bidder as engineers.",
         "Dates the opening of the Biddulph Valley line (1860), Shelton to Hanley (1861), and the Milton to Leekbrook Junction line (1867).",
@@ -4910,7 +4910,7 @@
           "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
         }
       ],
-      "notes": "Wave 5 corridor lead (monitored via RSS feed https://www.theredhairedstokie.co.uk/rss/); quarantined pending primary archive verification."
+      "notes": "Wave 5 corridor lead (monitored via RSS feed https://www.theredhairedstokie.co.uk/rss/); quarantined pending primary archive verification. Wave 86 audit: zero Staffordshire Civil War registered battlefield or primary archival corroboration found; kept strictly quarantined."
     },
     {
       "id": "lead_red_haired_stokie_churnet_valley",
@@ -4918,9 +4918,9 @@
       "sourceTitle": "A Morning Well Spent in the Churnet Valley",
       "sourceUrl": "https://www.theredhairedstokie.co.uk/a-morning-well-spent-in-the-churnet-valley/",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_upper_caldon_hazelhurst_flint_mill",
       "claims": [
         "Documents the surviving post-industrial transport corridor along the Caldon Canal towpath between Froghall Wharf and Consall alongside the parallel Churnet Valley Railway.",
         "Highlights surviving canal wharf, lock, and industrial transport infrastructure serving the Staffordshire Moorlands and Potteries corridor."
@@ -5153,9 +5153,9 @@
       "sourceTitle": "Northwood Park | thepotteries.org",
       "sourceUrl": "https://www.thepotteries.org/parks/northwood/index.htm",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_vch_hanley_northwood_corridor",
       "claims": [
         "Records the opening of Northwood Park by Hanley Mayor Alderman T. Hampton on 23 May 1907 to celebrate the jubilee of the Incorporation of the Borough of Hanley, at a cost of £9,500.",
         "Notes the park incorporates an ancient fish pool that gave its name to Fishpool Walk (later Eastwood Road / Fish Pond Way / Eastbourne Road) and quotes former Hanley Mayor Benjamin Riseley JP from The Staffordshire Sentinel of 23 May 1907."
@@ -5378,9 +5378,9 @@
       "sourceTitle": "Bagnall Streets Past & Present | thepotteries.org",
       "sourceUrl": "https://www.thepotteries.org/streets/bagnall.htm",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_bagnall_bucknall_parish_heritage",
       "claims": [
         "Documents Bagnall as a historic agricultural parish and village north-east of Stoke-on-Trent with strong historical ties to neighbouring coal mining, quarrying, and pottery industries.",
         "Indexes historic street-name development and links to the citywide 1950s street renaming records for the southern fringes of Bagnall."
@@ -5451,9 +5451,9 @@
       "sourceTitle": "Botteslow Arms, Stoke, ST1 | Lost Pubs Project",
       "sourceUrl": "https://www.closedpubs.co.uk/staffordshire/stokeontrent_st1_botteslowarms.html",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_botteslow_arms_1875_gazette",
       "claims": [
         "Locates the former Botteslow Arms public house at 593 Leek Road, Botteslow, Stoke-on-Trent (ST1), directly along the Leek Road corridor south of Bucknall and Trent Terrace.",
         "Records its later conversion from a public house to a gents hairdressers, with archival photograph attributed to Top Link Collection."
@@ -5565,9 +5565,9 @@
       "sourceTitle": "Potteries Electric Traction Co | Grace's Guide to British Industrial History",
       "sourceUrl": "https://www.gracesguide.co.uk/Potteries_Electric_Traction_Co",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_pet_pmt_tramways_1896_1977",
       "claims": [
         "Records that the Potteries Electric Traction Co. was registered in 1898 to construct electric tramways and light railways across the Potteries District of North Staffordshire.",
         "Documents its acquisition of the North Staffordshire Tramways Co. to operate the regional overhead-wire tramway network serving Hanley and Stoke-on-Trent."
@@ -5602,9 +5602,9 @@
       "sourceTitle": "Falcon Pot Works in Occupation of Weatherby's | British Listed Buildings",
       "sourceUrl": "https://britishlistedbuildings.co.uk/101297938-falcon-pot-works-in-occupation-of-weatherbys-birches-head-and-central-forest-park-ward",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_nhle_pottery_works_1297938_1291067",
       "claims": [
         "Describes the Grade II listed Falcon Pot Works on Old Town Road, Hanley (Birches Head and Central Forest Park Ward, OS Grid SJ884480), built in 1906 on a pottery site established by 1891.",
         "Records its three-storey, 23-bay brick entrance range with cast-iron lintel and 'Falcon Pottery' mosaic lettering, listed on 25 May 1989 (amended 15 March 1993)."
@@ -5649,9 +5649,9 @@
       "sourceTitle": "Pair of Bottle Ovens at Johnson's Pottery | British Listed Buildings",
       "sourceUrl": "https://britishlistedbuildings.co.uk/101291067-pair-of-bottle-ovens-at-johnsons-pottery-joiners-square-ward",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_nhle_pottery_works_1297938_1291067",
       "claims": [
         "Describes the Grade II listed early-20th-century pair of freestanding circular updraught flint-calcining bottle ovens at Johnson's Pottery, Eastwood Street, Hanley (Joiner's Square Ward, OS Grid SJ8881347097), adjoining the Leek Road / Caldon Canal corridor.",
         "Notes surviving iron-framed airtight loading doors, dentilled brick hovel rim bands, and rear stokehole undercroft, listed on 25 November 1987."
@@ -5696,9 +5696,9 @@
       "sourceTitle": "Victoria County History: A History of the County of Stafford, Volume 8 — Fenton (pp. 205-224)",
       "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp205-224",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "w86_fenton_botteslow_tithes_vch",
       "claims": [
         "Details the historic township boundaries of Fenton Vivian and Fenton Culvert adjoining the township of Botteslow along an irregular northern boundary, and notes the River Trent south of Stoke Bridge.",
         "Traces the pre-1775 rise of pottery and coal mining across Great Fenton, Little Fenton, Lower Lane, and Lane Delph, with cross-references to Botteslow, Bucknall, Berry Hill, Milton, Bagnall, and the Caldon Canal."

@@ -721,4 +721,22 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
     expect(archiveIdResult.status).not.toBe(0);
     expect(archiveIdResult.output).toMatch(/relatedArchiveId.*nonexistent-archive-id/i);
   });
+
+  it('validates CRT repositoryCode and rejects repositoryCode vs source host mismatches', () => {
+    const crtBadHostDataset = cloneDataset();
+    crtBadHostDataset.transcriptions.push({
+      id: 'bad-crt-host',
+      recordType: 'archive_slot',
+      repositoryCode: 'TNA',
+      archiveReference: 'CRT BW109/1/2/6',
+      transcriptionStatus: 'verified',
+      evidenceConfidence: 'verified',
+      sourceCitation: 'Test CRT record mislabeled as TNA.',
+      sourceIds: ['crt_bw192_3_2_1_5_9'],
+      sourceUrl: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.9',
+    });
+    const crtMismatchResult = runValidatorCli(crtBadHostDataset);
+    expect(crtMismatchResult.status).not.toBe(0);
+    expect(crtMismatchResult.output).toMatch(/CRT/i);
+  });
 });
