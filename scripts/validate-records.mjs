@@ -186,6 +186,8 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
       expected: ['ACADEMIC'],
     },
     { hostRegex: /(?:^|\.)stoke\.gov\.uk$/i, expected: ['PLANNING', 'SCA'] },
+    { hostRegex: /(?:^|\.)collections\.canalrivertrust\.org\.uk$/i, expected: ['CRT'] },
+    { hostRegex: /(?:^|\.)archive\.org$/i, expected: ['IA', 'WELLCOME'] },
   ];
 
   function normalizeRecordSourceUrl(rawUrl) {
@@ -495,6 +497,20 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
       }
       checkSourceIds(task?.sourceIds, loc);
       checkUrl(task?.sourceUrl, loc);
+      if (typeof task?.sourceUrl === 'string' && task.sourceUrl.trim() && task?.repositoryCode) {
+        try {
+          const host = new URL(task.sourceUrl.trim()).hostname.toLowerCase();
+          for (const rule of HOST_TO_EXPECTED_REPO_CODES) {
+            if (rule.hostRegex.test(host) && !rule.expected.includes(task.repositoryCode)) {
+              errors.push(
+                `${loc}.repositoryCode: host "${host}" expects repositoryCode ${rule.expected.join(' or ')}, got "${task.repositoryCode}"`
+              );
+            }
+          }
+        } catch {
+          // Malformed URL handled by schema/link checks
+        }
+      }
       for (const field of ['subject', 'archiveReference', 'sourceCitation', 'notes']) {
         if (typeof task?.[field] === 'string' && EXCLUDED_HOMONYM_REGEX.test(task[field])) {
           errors.push(

@@ -12,8 +12,8 @@ describe('Wave 63 — Historic Photos, Aerials & Primary Corridor Records', () =
     expect(GALLERY_ITEMS).toHaveLength(GALLERY_COUNT);
     expect(GALLERY_COUNT).toBeGreaterThanOrEqual(1271);
     expect(Object.keys(SOURCES)).toHaveLength(SOURCES_COUNT);
-    expect(MAP_LANDMARKS).toHaveLength(114);
-    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(30);
+    expect(MAP_LANDMARKS).toHaveLength(122);
+    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(65);
   });
 
   it('applies mandatory Staffordshire Past Track capture-date corrections', () => {

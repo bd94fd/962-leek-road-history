@@ -298,10 +298,10 @@ describe('check-links markdown & allowlist helpers', () => {
 
   it('loads exact landmark and story IDs (excluding WALKING_ADVENTURES_INDEX) and validates active SPA hash params', () => {
     const validators = loadSpaHashValidators(process.cwd());
-    expect(validators.validLandmarkIds.size).toBe(114);
+    expect(validators.validLandmarkIds.size).toBe(122);
     expect(validators.validLandmarkIds.has('962-leek-road')).toBe(true);
     expect(validators.validLandmarkIds.has('nls-6inch')).toBe(false);
-    expect(validators.validStoryIds.size).toBe(26);
+    expect(validators.validStoryIds.size).toBe(28);
     expect(validators.validStoryIds.has('steam-trains-down-the-road')).toBe(true);
     expect(validators.validStoryIds.has('trains-canal')).toBe(false);
     expect(validators.validTrailIds.has('trains-canal')).toBe(true);
@@ -409,5 +409,51 @@ describe('check-links markdown & allowlist helpers', () => {
     );
     expect(oversized.ok).toBe(false);
     expect(oversized.error).toContain('exceeds maximum allowed');
+  });
+
+  it('supports /supplement/<page> Gazette URLs and rejects expectedDate mismatches in probeGazetteUrl', async () => {
+    const breaker = createCircuitBreaker();
+    const okSupplement = await probeGazetteUrl(
+      {
+        url: 'https://www.thegazette.co.uk/London/issue/30589/supplement/3579',
+        expectedDate: '1918-03-21',
+      },
+      breaker,
+      {
+        fetchImpl: async () => ({
+          ok: true,
+          status: 200,
+          text: async () =>
+            JSON.stringify({
+              entry: [{ title: 'Notice', published: '1918-03-21T00:00:00Z' }],
+            }),
+        }),
+        lookup: async () => [{ address: '1.1.1.1', family: 4 }],
+        sleepFn: async () => {},
+      }
+    );
+    expect(okSupplement.ok).toBe(true);
+
+    const dateMismatch = await probeGazetteUrl(
+      {
+        url: 'https://www.thegazette.co.uk/London/issue/30589/supplement/3579',
+        expectedDate: '1918-03-21',
+      },
+      breaker,
+      {
+        fetchImpl: async () => ({
+          ok: true,
+          status: 200,
+          text: async () =>
+            JSON.stringify({
+              entry: [{ title: 'Notice', published: '1919-07-04T00:00:00Z' }],
+            }),
+        }),
+        lookup: async () => [{ address: '1.1.1.1', family: 4 }],
+        sleepFn: async () => {},
+      }
+    );
+    expect(dateMismatch.ok).toBe(false);
+    expect(dateMismatch.error).toMatch(/expectedDate|1918-03-21/i);
   });
 });

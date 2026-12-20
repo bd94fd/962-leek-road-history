@@ -934,17 +934,6 @@
       "f": "966da7a6"
     }
   },
-  "bfa_1948_eaw015070_eaw015070_england_1948.jpg": {
-    "480": "ce407413",
-    "w": 580,
-    "h": 531,
-    "p": "p",
-    "f": "37000c3a",
-    "a": {
-      "480": "9ece825c",
-      "f": "daeb76eb"
-    }
-  },
   "bfa_1951_eaw036095_trent_sanitary_works_joiners_square.jpg": {
     "480": "ee56a0e3",
     "w": 580,
@@ -3560,6 +3549,17 @@
       "f": "f17ff3d1"
     }
   },
+  "commons_2006_fenton_coat_of_arms_geograph_333055.jpg": {
+    "480": "36fda769",
+    "w": 598,
+    "h": 589,
+    "p": "p",
+    "f": "77730b50",
+    "a": {
+      "480": "34b47a60",
+      "f": "e8930512"
+    }
+  },
   "commons_2006_mile_post_caldon_canal_milton_123515.jpg": {
     "480": "2e7db73d",
     "w": 640,
@@ -3768,6 +3768,17 @@
       "f": "f268db0b"
     }
   },
+  "commons_2007_cheddleton_flint_mill_canal_geograph_589625.jpg": {
+    "480": "0668ab23",
+    "w": 640,
+    "h": 453,
+    "p": "p",
+    "f": "35ccab24",
+    "a": {
+      "480": "5c8d8025",
+      "f": "81486dc7"
+    }
+  },
   "commons_2007_etruria_staircase_lock_geograph_315836.jpg": {
     "480": "c3e3c632",
     "w": 640,
@@ -3906,6 +3917,28 @@
       "f": "f7c1bd8f"
     }
   },
+  "commons_2007_st_andrews_sneyd_green_geograph_358924.jpg": {
+    "480": "d31e1707",
+    "w": 640,
+    "h": 480,
+    "p": "p",
+    "f": "508fb0b7",
+    "a": {
+      "480": "0e44a0dd",
+      "f": "6559ef58"
+    }
+  },
+  "commons_2007_st_chads_house_bagnall_geograph_339373.jpg": {
+    "480": "f4ddf5e3",
+    "w": 640,
+    "h": 480,
+    "p": "p",
+    "f": "08788618",
+    "a": {
+      "480": "25540ef0",
+      "f": "25c585a0"
+    }
+  },
   "commons_2007_st_john_abbey_hulton_534233.jpg": {
     "480": "c95efea2",
     "w": 640,
@@ -3926,6 +3959,28 @@
     "a": {
       "480": "d5f312bb",
       "f": "cfd81539"
+    }
+  },
+  "commons_2007_st_stephens_bentilee_geograph_335682.jpg": {
+    "480": "a13d6a7e",
+    "w": 640,
+    "h": 480,
+    "p": "p",
+    "f": "ddba3b5c",
+    "a": {
+      "480": "057d162d",
+      "f": "48a8f894"
+    }
+  },
+  "commons_2007_stafford_arms_bagnall_geograph_339316.jpg": {
+    "480": "142abed6",
+    "w": 640,
+    "h": 480,
+    "p": "p",
+    "f": "2f74c40d",
+    "a": {
+      "480": "b43384b4",
+      "f": "c95cce4e"
     }
   },
   "commons_2007_stone_cottage_jack_hays_lane_339376.jpg": {
@@ -3950,6 +4005,17 @@
       "f": "f49dbd4b"
     }
   },
+  "commons_2008_bagnall_parish_church_geograph_1046413.jpg": {
+    "480": "6f0b34b9",
+    "w": 640,
+    "h": 480,
+    "p": "p",
+    "f": "88ec89fe",
+    "a": {
+      "480": "81bc32ff",
+      "f": "8709905f"
+    }
+  },
   "commons_2008_birches_head_pub.jpg": {
     "480": "55a56f33",
     "800": "9cf519c4",
@@ -3963,6 +4029,17 @@
       "800": "a1ef1c00",
       "1200": "12174c7f",
       "f": "3238f8bc"
+    }
+  },
+  "commons_2008_botteslow_street_hanley_geograph_1092992.jpg": {
+    "480": "f524bcee",
+    "w": 640,
+    "h": 480,
+    "p": "p",
+    "f": "140f0e3d",
+    "a": {
+      "480": "194d3bfb",
+      "f": "c8ea3f16"
     }
   },
   "commons_2008_bottle_kilns_bullers_hanley_5110790.jpg": {
@@ -4085,6 +4162,21 @@
       "800": "5d6d4d53",
       "1200": "3750cf39",
       "f": "7e40cda2"
+    }
+  },
+  "commons_2009_canal_botteslow_bridge_geograph_6108894.jpg": {
+    "480": "18244800",
+    "800": "ae29a338",
+    "1200": "076f7673",
+    "w": 1600,
+    "h": 900,
+    "p": "p",
+    "f": "4c6e0ef1",
+    "a": {
+      "480": "ef3cb333",
+      "800": "04ea6a95",
+      "1200": "7ab7fb28",
+      "f": "db4f4257"
     }
   },
   "commons_2009_disused_railway_bridge_river_trent_1500192.jpg": {
@@ -4245,6 +4337,21 @@
     "a": {
       "480": "d13c9d18",
       "f": "e4f029a5"
+    }
+  },
+  "commons_2010_froghall_basin_geograph_1731559.jpg": {
+    "480": "bc9e3eaa",
+    "800": "b8fa4dab",
+    "1200": "c6585411",
+    "w": 1280,
+    "h": 959,
+    "p": "p",
+    "f": "098a67d7",
+    "a": {
+      "480": "b2395cf0",
+      "800": "9a46bc2a",
+      "1200": "43a27bbf",
+      "f": "90b99d0e"
     }
   },
   "commons_2010_golden_cup_inn_hanley_4435734.jpg": {
@@ -4474,6 +4581,17 @@
       "f": "d332c173"
     }
   },
+  "commons_2011_froghall_basin_lock_geograph_2449527.jpg": {
+    "480": "c83017df",
+    "w": 600,
+    "h": 800,
+    "p": "p",
+    "f": "5b395eb1",
+    "a": {
+      "480": "32ab7afb",
+      "f": "5022c7dd"
+    }
+  },
   "commons_2011_goodwin_castings_heat_treatment.jpg": {
     "480": "305465ca",
     "800": "c2f36e3c",
@@ -4567,6 +4685,17 @@
       "1200": "51002f17",
       "1600": "ada0caac",
       "f": "471e4164"
+    }
+  },
+  "commons_2011_st_chads_parish_church_bagnall_geograph_2557482.jpg": {
+    "480": "c87b2cb0",
+    "w": 640,
+    "h": 480,
+    "p": "p",
+    "f": "8a6fd183",
+    "a": {
+      "480": "3d8a2b04",
+      "f": "557b511a"
     }
   },
   "commons_2011_the_foxley_at_milton_stoke_on_trent_2486300.jpg": {
@@ -4693,6 +4822,43 @@
       "f": "0a41c603"
     }
   },
+  "commons_2012_cheddleton_flint_mill_geograph_2836146.jpg": {
+    "480": "2d313ff3",
+    "w": 640,
+    "h": 424,
+    "p": "p",
+    "f": "b43ae502",
+    "a": {
+      "480": "cd530f13",
+      "f": "73af6f15"
+    }
+  },
+  "commons_2012_cheddleton_flint_pan_geograph_2836070.jpg": {
+    "480": "d413e49d",
+    "w": 640,
+    "h": 424,
+    "p": "p",
+    "f": "5d0f1c2f",
+    "a": {
+      "480": "5b865270",
+      "f": "0087d297"
+    }
+  },
+  "commons_2012_fenton_court_house_geograph_3194105.jpg": {
+    "480": "2703f778",
+    "800": "533ac14c",
+    "1200": "5148d18e",
+    "w": 1600,
+    "h": 1198,
+    "p": "p",
+    "f": "8fbbd0de",
+    "a": {
+      "480": "2219588a",
+      "800": "fb7e2ea7",
+      "1200": "0e4dccdf",
+      "f": "781a6928"
+    }
+  },
   "commons_2012_hanley_cemetery_5706226.jpg": {
     "480": "3719388b",
     "w": 640,
@@ -4724,6 +4890,17 @@
     "a": {
       "480": "3d5e5fc7",
       "f": "d0de1bac"
+    }
+  },
+  "commons_2012_joiners_square_geograph_3234047.jpg": {
+    "480": "0f119666",
+    "w": 604,
+    "h": 453,
+    "p": "p",
+    "f": "faa9fbd7",
+    "a": {
+      "480": "17591a95",
+      "f": "5ce8f105"
     }
   },
   "commons_2012_lichfield_street_caldon_canal_3022072.jpg": {
@@ -4937,6 +5114,21 @@
       "f": "acd8d3e3"
     }
   },
+  "commons_2013_st_maria_goretti_bentilee_geograph_3562832.jpg": {
+    "480": "3124454c",
+    "800": "f49057c9",
+    "1200": "d56fc752",
+    "w": 1600,
+    "h": 1200,
+    "p": "p",
+    "f": "2723e4ff",
+    "a": {
+      "480": "81d8229b",
+      "800": "3e035482",
+      "1200": "742497b7",
+      "f": "ec3c4343"
+    }
+  },
   "commons_2013_turner_street_birches_head_3579074.jpg": {
     "480": "17a3a1b0",
     "800": "8c780f86",
@@ -5097,6 +5289,28 @@
       "800": "8add9cde",
       "1200": "e97495ea",
       "f": "7d418e3e"
+    }
+  },
+  "commons_2014_hazelhurst_aqueduct_geograph_3927358.jpg": {
+    "480": "a4f4497b",
+    "w": 640,
+    "h": 427,
+    "p": "p",
+    "f": "3459b968",
+    "a": {
+      "480": "6975a5b5",
+      "f": "43691eba"
+    }
+  },
+  "commons_2014_houses_leek_road_geograph_4068563.jpg": {
+    "480": "fc4f325a",
+    "w": 640,
+    "h": 409,
+    "p": "p",
+    "f": "9b1b920b",
+    "a": {
+      "480": "94ebbf84",
+      "f": "64fc8cc6"
     }
   },
   "commons_2014_houses_off_dividy_road_4068692.jpg": {
@@ -6042,6 +6256,23 @@
       "f": "011f3560"
     }
   },
+  "commons_2017_hazelhurst_signpost_geograph_5279254.jpg": {
+    "480": "b841dd73",
+    "800": "4acb67b8",
+    "1200": "b6f70bee",
+    "1600": "7d1e2b2f",
+    "w": 2400,
+    "h": 1352,
+    "p": "p",
+    "f": "ed637730",
+    "a": {
+      "480": "ddbbbeeb",
+      "800": "f75ebfa5",
+      "1200": "1bb182a3",
+      "1600": "e1e17e39",
+      "f": "bf0b1b4a"
+    }
+  },
   "commons_2017_holden_viaduct_5570159.jpg": {
     "480": "4089a3bb",
     "800": "d6cf1616",
@@ -6899,6 +7130,23 @@
       "f": "79b869b4"
     }
   },
+  "commons_2019_potteries_berry_hill_fields_geograph_6736792.jpg": {
+    "480": "f8cafb64",
+    "800": "6c3d7279",
+    "1200": "1d2fb53d",
+    "1600": "ee1f2e33",
+    "w": 2400,
+    "h": 1424,
+    "p": "p",
+    "f": "62a2ffe2",
+    "a": {
+      "480": "bfcf695f",
+      "800": "1ce85f28",
+      "1200": "3ffa04d8",
+      "1600": "ba847b9c",
+      "f": "6d2a137c"
+    }
+  },
   "commons_2019_railway_bridge_north_bucknall_6341108.jpg": {
     "480": "fdfeb600",
     "800": "74fbc096",
@@ -7004,6 +7252,17 @@
       "800": "1c89a719",
       "1200": "9b4ba698",
       "f": "f6d8453e"
+    }
+  },
+  "commons_2020_bagnall_village_cross_geograph_6501550.jpg": {
+    "480": "bdd388f3",
+    "w": 720,
+    "h": 960,
+    "p": "p",
+    "f": "428a07c3",
+    "a": {
+      "480": "53ab6224",
+      "f": "bdd607d2"
     }
   },
   "commons_2020_biddulph_valley_railway_line_6483738.jpg": {
@@ -7115,6 +7374,23 @@
       "1200": "303acfda",
       "1600": "fa09eb6b",
       "f": "8cd1ad8e"
+    }
+  },
+  "commons_2020_leek_tunnel_east_portal_geograph_6426552.jpg": {
+    "480": "a72590eb",
+    "800": "8fe81a33",
+    "1200": "53767800",
+    "1600": "bab07a0e",
+    "w": 2000,
+    "h": 1333,
+    "p": "p",
+    "f": "2925c76e",
+    "a": {
+      "480": "53db382e",
+      "800": "99e42170",
+      "1200": "c116e359",
+      "1600": "6cece46a",
+      "f": "2d3c3ed5"
     }
   },
   "commons_2020_st_mary_church_bucknall_6493201.jpg": {
@@ -7666,6 +7942,40 @@
       "f": "61ae96cd"
     }
   },
+  "commons_2024_hazelhurst_aqueduct_geograph_7935040.jpg": {
+    "480": "6cfb4340",
+    "800": "0f35795f",
+    "1200": "109a4873",
+    "1600": "df0b0293",
+    "w": 2400,
+    "h": 1348,
+    "p": "p",
+    "f": "7a73f938",
+    "a": {
+      "480": "78e4bc14",
+      "800": "288404df",
+      "1200": "cc78a209",
+      "1600": "238e40a9",
+      "f": "ed378fd8"
+    }
+  },
+  "commons_2024_hazelhurst_locks_geograph_7935035.jpg": {
+    "480": "926dbaa9",
+    "800": "a36ac81d",
+    "1200": "14602b47",
+    "1600": "e684e418",
+    "w": 2400,
+    "h": 1348,
+    "p": "p",
+    "f": "50711266",
+    "a": {
+      "480": "10c064b8",
+      "800": "9787ec05",
+      "1200": "459c0397",
+      "1600": "36709733",
+      "f": "667e2ebe"
+    }
+  },
   "commons_2024_moorland_pottery_burslem_7836760.jpg": {
     "480": "dd575baf",
     "w": 640,
@@ -7692,6 +8002,23 @@
       "1200": "ebfa689d",
       "1600": "9b8bd605",
       "f": "eabab14a"
+    }
+  },
+  "commons_2024_st_chads_church_bagnall_geograph_7949254.jpg": {
+    "480": "6601bdb2",
+    "800": "266b4890",
+    "1200": "6e0e434c",
+    "1600": "2a58f25a",
+    "w": 2000,
+    "h": 1334,
+    "p": "p",
+    "f": "63a2fbef",
+    "a": {
+      "480": "446eb2ae",
+      "800": "de9811f0",
+      "1200": "6676311c",
+      "1600": "180871bd",
+      "f": "7474aaf7"
     }
   },
   "commons_2025_aerial_northwood_community_sport.jpg": {
@@ -7792,6 +8119,17 @@
       "1200": "2a788301",
       "1600": "fb8c040d",
       "f": "7451cbe5"
+    }
+  },
+  "commons_pet_tramway_route_diagram.jpg": {
+    "480": "9b66db7d",
+    "w": 600,
+    "h": 600,
+    "p": "p",
+    "f": "fca69429",
+    "a": {
+      "480": "d61e41cd",
+      "f": "f04ffc8e"
     }
   },
   "commons_undated_hanley_high_school.jpg": {
@@ -10645,6 +10983,17 @@
       "f": "aab02c7f"
     }
   },
+  "geograph_2007_hazelhurst_junction_590299.jpg": {
+    "480": "157498aa",
+    "w": 640,
+    "h": 586,
+    "p": "p",
+    "f": "ca838942",
+    "a": {
+      "480": "deeb1aac",
+      "f": "0acf8792"
+    }
+  },
   "geograph_2018_botany_bat_bridge_no_14_caldon_can_5748207.jpg": {
     "480": "3ac1e9a5",
     "w": 640,
@@ -10665,6 +11014,17 @@
     "a": {
       "480": "c2fef49d",
       "f": "0927a921"
+    }
+  },
+  "geograph_2020_hazelhurst_aqueduct_6414693.jpg": {
+    "480": "8fa27e15",
+    "w": 640,
+    "h": 427,
+    "p": "p",
+    "f": "5322c5c1",
+    "a": {
+      "480": "6d445369",
+      "f": "c540c611"
     }
   },
   "geograph_2482221_hanley_ivy_house.jpg": {

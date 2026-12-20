@@ -2040,30 +2040,6 @@
     }
   },
   {
-    "file": "bfa_1948_eaw015070_eaw015070_england_1948.jpg",
-    "caption": "EAW015070 ENGLAND (1948). The Avon Gorge looking towards the Clifton Suspension Bridge, Sneyd Park, from the north, 1948 (1948) — Historic England / Britain from Above (Aerofilms)",
-    "alt": "Oblique monochrome Aerofilms aerial photograph (1948) from Britain from Above: EAW015070 ENGLAND (1948). The Avon Gorge looking towards the Clifton Suspension Bridge, Sneyd Park, from the north, 1948 in Stoke-on-Trent and the Bucknall–Hanley corridor",
-    "category": "Maps & Aerials",
-    "source": "Historic England / Britain from Above (Aerofilms)",
-    "archiveRef": "EAW015070",
-    "sourceId": "bfa_eaw015070",
-    "date": "1948",
-    "creator": "Aerofilms Ltd",
-    "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EAW015070",
-    "v": {
-      "480": "ce407413",
-      "w": 580,
-      "h": 531,
-      "p": "p",
-      "f": "37000c3a",
-      "a": {
-        "480": "9ece825c",
-        "f": "daeb76eb"
-      }
-    }
-  },
-  {
     "file": "bfa_1951_eaw036095_trent_sanitary_works_joiners_square.jpg",
     "caption": "Britain from Above 18 May 1951 EAW036095 oblique aerial of Trent Sanitary Works, Joiners Square / Hanley (SJ889470; note that Aerofilms coverage stops west of OS Easting 389000)",
     "alt": "Oblique monochrome Aerofilms aerial photograph taken on 18 May 1951 showing Trent Sanitary Works, Joiners Square / Hanley around National Grid reference SJ889470 west of OS Easting 389000 (EAW036095)",
@@ -7874,7 +7850,7 @@
     "creator": "ThePotteries.org / Steven Birks",
     "date": "1848",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.thepotteries.org/maps/",
+    "sourceUrl": "https://www.thepotteries.org/maps/index.htm",
     "v": {
       "480": "98cb5c08",
       "800": "ad06be5f",
@@ -7900,7 +7876,7 @@
     "creator": "ThePotteries.org / Steven Birks",
     "date": "1890",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.thepotteries.org/maps/",
+    "sourceUrl": "https://www.thepotteries.org/maps/index.htm",
     "v": {
       "480": "90a7f4f9",
       "w": 692,
@@ -7924,7 +7900,7 @@
     "creator": "ThePotteries.org / Steven Birks",
     "date": "Undated",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.thepotteries.org/maps/",
+    "sourceUrl": "https://www.thepotteries.org/maps/index.htm",
     "v": {
       "480": "3f4b3fb0",
       "800": "9a5251c5",
@@ -7950,7 +7926,7 @@
     "creator": "ThePotteries.org / Steven Birks",
     "date": "Undated",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.thepotteries.org/maps/",
+    "sourceUrl": "https://www.thepotteries.org/maps/index.htm",
     "v": {
       "480": "76d10846",
       "w": 766,

@@ -528,7 +528,6 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
       'bfa_1937_epw054087_epw054087_england_1937.jpg',
       'bfa_1946_eaw001884_eaw001884_england_1946.jpg',
       'bfa_1946_eaw001885_eaw001885_england_1946.jpg',
-      'bfa_1948_eaw015070_eaw015070_england_1948.jpg',
       'bfa_1937_epw053361_epw053361_england_1937.jpg',
       'bfa_1937_epw053362_epw053362_england_1937.jpg',
       'bfa_1937_epw053364_epw053364_england_1937.jpg',

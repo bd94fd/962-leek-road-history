@@ -226,7 +226,7 @@ export const SOURCES = {
     repository: 'Companies House',
     sourceTier: 'official',
     archiveRef: 'Charges 1607 4040 0001 / 1514 1196 0001 / SF419010',
-    url: 'https://find-and-update.company-information.service.gov.uk/',
+    url: 'https://find-and-update.company-information.service.gov.uk/advanced-search',
     accessNote:
       'Search portal covering multiple terrace company charges (1607 4040 0001, 1514 1196 0001) and Title SF419010.',
   },
@@ -347,7 +347,7 @@ export const SOURCES = {
     id: 'tna_1911_census_rg14',
     label: '1911 Census of England & Wales (RG 14 — Series Index)',
     repository: 'The National Archives',
-    sourceTier: 'official',
+    sourceTier: 'secondary',
     archiveRef: 'TNA RG 14',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C13339',
     accessNote:
@@ -370,7 +370,7 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef:
       'D4452/2/3/1/15; D4452/2/3/1/1–19 (incl. /1/1, /1/2, /1/3, /1/4, /1/5, /1/6, /1/8, /1/9, /1/10, /1/11, /1/12, /1/13, /1/14, /1/16, /1/17, /1/18, /1/19)',
-    url: 'https://discovery.nationalarchives.gov.uk/results/r?_q=D4452%2F2%2F3%2F1',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/b12c9d23-3a8e-40f7-92de-e58cf893727e',
     accessNote:
       'Offline deeds at Staffordshire History Centre, Stafford. Deeds D4452/2/3/1/10 (31 Jan 1963) and D4452/2/3/1/11 (15 May 1964) record the 1963–1964 conveyancing recital transition from Abbey Road to Leek Road following the early-1950s (by Nov 1953) municipal street renumbering; series runs through D4452/2/3/1/19 (1970).',
   },
@@ -684,7 +684,7 @@ export const SOURCES = {
     sourceTier: 'official',
     archiveRef:
       'HAN/062/040; HAN/096/063; HAN/135/071; SRO/35/011; SRO/46/046; SRO/48/092; SR/002/090; SR/004/047; 235/01/007; LGN/12B/093; STO/08C/049',
-    url: 'https://www.staffordshirebmd.org.uk/',
+    url: 'https://www.staffordshirebmd.org.uk/birthssearch.php',
     accessNote:
       'Interactive search portal for verified civil registration references across Timmis, Leese, Proctor, and Matthews households; site intermittently returns HTTP 503.',
   },
@@ -1422,7 +1422,7 @@ export const SOURCES = {
     id: 'edinburgh_gazette_1920_ellen_payne',
     label: 'The Edinburgh Gazette, Issue 13582 p. 989 (1920 — Matron Ellen Payne Honours Notice)',
     repository: 'The Edinburgh Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Edinburgh Gazette Issue 13582, p. 989 (1920)',
     url: 'https://www.thegazette.co.uk/Edinburgh/issue/13582/page/989',
   },
@@ -2447,7 +2447,7 @@ export const SOURCES = {
     id: 'bfa_epw053357',
     label: 'Historic England / Britain from Above EPW053357 (1937, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW053357',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW053357',
   },
@@ -2455,7 +2455,7 @@ export const SOURCES = {
     id: 'bfa_epw036110',
     label: 'Historic England / Britain from Above EPW036110 (1931, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW036110',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW036110',
   },
@@ -2463,7 +2463,7 @@ export const SOURCES = {
     id: 'bfa_epw053358',
     label: 'Historic England / Britain from Above EPW053358 (1937, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW053358',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW053358',
   },
@@ -2471,7 +2471,7 @@ export const SOURCES = {
     id: 'bfa_epw042671',
     label: 'Historic England / Britain from Above EPW042671 (1933, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW042671',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW042671',
   },
@@ -2479,7 +2479,7 @@ export const SOURCES = {
     id: 'bfa_epw042669',
     label: 'Historic England / Britain from Above EPW042669 (1933, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW042669',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW042669',
   },
@@ -2487,7 +2487,7 @@ export const SOURCES = {
     id: 'bfa_epw036108',
     label: 'Historic England / Britain from Above EPW036108 (1931, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW036108',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW036108',
   },
@@ -3031,7 +3031,7 @@ export const SOURCES = {
     label:
       'House of Commons Hansard (29 June 1925, Vol. 185) — Abbey Hulton Housing Scheme (39.376 acres)',
     repository: 'UK Parliament — Hansard',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'HC Deb 29 June 1925, Vol 185',
     url: 'https://hansard.parliament.uk/Commons/1925-06-29/debates/f9368761-fbc0-4717-9550-133ebc4e2694/',
   },
@@ -3040,7 +3040,7 @@ export const SOURCES = {
     label:
       'House of Commons Hansard (7 February 1933, Vol. 274) — Sutton Dwellings Trust Stoke-on-Trent Scheme',
     repository: 'UK Parliament — Hansard',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'HC Deb 7 February 1933, Vol 274',
     url: 'https://hansard.parliament.uk/Commons/1933-02-07/debates/15f24f58-22db-4e6d-90c7-fefb057c4661/',
   },
@@ -3049,7 +3049,7 @@ export const SOURCES = {
     label:
       'House of Commons Hansard (25 May 1943, Vol. 389) — Abbey Hulton Corporation Housing Estate',
     repository: 'UK Parliament — Hansard',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'HC Deb 25 May 1943, Vol 389',
     url: 'https://hansard.parliament.uk/Commons/1943-05-25/debates/249a6891-29ef-4e99-b039-ed6bc7d5bfd4/',
   },
@@ -3493,7 +3493,7 @@ export const SOURCES = {
     id: 'ukla_1854_nsr_branches',
     label: 'North Staffordshire Railway Branches Act 1854 (17 & 18 Vict. c. cxciv)',
     repository: 'UK Parliament — legislation.gov.uk',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '17 & 18 Vict. c. cxciv',
     url: 'https://www.legislation.gov.uk/ukla/Vict/17-18/194/contents/enacted',
   },
@@ -3501,7 +3501,7 @@ export const SOURCES = {
     id: 'ukla_1866_longton_adderley_green_bucknall',
     label: 'Longton, Adderley Green and Bucknall Railway Act 1866 (29 & 30 Vict. c. clxxiv)',
     repository: 'UK Parliament — legislation.gov.uk',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '29 & 30 Vict. c. clxxiv',
     url: 'https://www.legislation.gov.uk/ukla/Vict/29-30/174/contents/enacted',
   },
@@ -3509,7 +3509,7 @@ export const SOURCES = {
     id: 'ukla_1872_longton_adderley_green_bucknall',
     label: 'Longton, Adderley Green and Bucknall Railway Act 1872 (35 & 36 Vict. c. xlviii)',
     repository: 'UK Parliament — legislation.gov.uk',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: '35 & 36 Vict. c. xlviii',
     url: 'https://www.legislation.gov.uk/ukla/Vict/35-36/48/contents/enacted',
   },
@@ -6441,7 +6441,7 @@ export const SOURCES = {
     label:
       'The National Archives POWE 7 (C11824, 1850–1968) — Home Office / Mines Department Annual Reports of Inspectors of Mines',
     repository: 'The National Archives, Kew',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'TNA POWE 7 (Series C11824, 1850–1968)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C11824',
     accessNote:
@@ -7239,10 +7239,10 @@ export const SOURCES = {
   london_gazette_1941_meiklejohn_35111: {
     id: 'london_gazette_1941_meiklejohn_35111',
     label:
-      'The London Gazette, Supplement 35111 p. 1641 (21 Mar 1941 — Thomas Meiklejohn GM & Civil Defence BEM Awards, Stoke-on-Trent)',
+      'The London Gazette, Supplement 35111 p. 1641 (18 March 1941 — Thomas Meiklejohn GM & Civil Defence BEM Awards, Stoke-on-Trent)',
     repository: 'The London Gazette',
     sourceTier: 'official',
-    archiveRef: 'Supplement Issue 35111, p. 1641 (21 Mar 1941)',
+    archiveRef: 'Supplement Issue 35111, p. 1641 (18 March 1941)',
     url: 'https://www.thegazette.co.uk/London/issue/35111/supplement/1641',
   },
   london_gazette_1941_stanier_35095: {
@@ -8215,7 +8215,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EAW036100 — Trent Sanitary Works & environs, Hanley (18 May 1951, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW036100',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW036100',
   },
@@ -8224,7 +8224,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EAW036099 — Trent Sanitary Works & Bucknall New Road environs, Hanley (18 May 1951, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW036099',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW036099',
   },
@@ -8233,7 +8233,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EAW036096 — Trent Sanitary Works & Caldon Canal environs, Hanley (18 May 1951, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW036096',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW036096',
   },
@@ -8242,7 +8242,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EAW036104 — Hanley Pottery & Bucknall New Road environs, Hanley (18 May 1951, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW036104',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW036104',
   },
@@ -8251,7 +8251,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EAW036103 — Hanley Pottery & environs, Hanley (18 May 1951, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW036103',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW036103',
   },
@@ -8260,7 +8260,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EAW036102 — Imperial Pottery & environs, Hanley (18 May 1951, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW036102',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW036102',
   },
@@ -8269,7 +8269,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EAW001875 — Sneyd Colliery and Brick Works, Burslem, from the south (12 July 1946, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW001875',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW001875',
   },
@@ -8278,7 +8278,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EAW001882 — Sneyd Colliery, Brick Works and surrounding area, Burslem (12 July 1946, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW001882',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW001882',
   },
@@ -8287,7 +8287,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EAW008522 — Elder Earthenware Works and Greyhound Racing Track, Cobridge (22 July 1947, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW008522',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW008522',
   },
@@ -8296,7 +8296,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EAW013143 — Stoke-on-Trent railway station and the Potteries, Hartshill (4 February 1948, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW013143',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW013143',
   },
@@ -8305,7 +8305,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EPW053359 — Pottery works around Broom Street and residential area, Northwood (30 May 1937, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW053359',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW053359',
   },
@@ -8314,7 +8314,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EPW053356 — Fountain Square, Upper Market Square and environs, Hanley (30 May 1937, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW053356',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW053356',
   },
@@ -8323,7 +8323,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EPW053355 — Port Vale Football Ground and surroundings, Hanley (30 May 1937, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW053355',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW053355',
   },
@@ -8332,7 +8332,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EPW042665 — Westwood and New Mills (Flint and Stone), Hanley (August 1933, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW042665',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW042665',
   },
@@ -8341,7 +8341,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EPW042670 — Stoke-on-Trent Corporation Electricity Works and flint mills beside the Caldon Canal, Hanley (August 1933, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW042670',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW042670',
   },
@@ -8350,7 +8350,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EPW042668 — Central Mill (Flint and Stone), Hanley (August 1933, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW042668',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW042668',
   },
@@ -8359,7 +8359,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EPW027585 — Market Square, Fountain Square and Lloyds Bank, Hanley (18 June 1929, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW027585',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW027585',
   },
@@ -8368,7 +8368,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EPW036111 — Hanley Park and environs from the south-west (July 1931, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW036111',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW036111',
   },
@@ -8377,7 +8377,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EPW028008 — Hanley Park, Shelton (July 1929, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW028008',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW028008',
   },
@@ -8386,7 +8386,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EPW058276 — Howard Pottery, Caldon Canal and Cauldon Place Manufactory, Shelton (22 July 1938, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW058276',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW058276',
   },
@@ -8395,7 +8395,7 @@ export const SOURCES = {
     label:
       'Historic England / Britain from Above EPW058281 — Howard Pottery, Caldon Canal and environs, Shelton (22 July 1938, Aerofilms)',
     repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW058281',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW058281',
   },
@@ -9827,47 +9827,47 @@ export const SOURCES = {
   london_gazette_22753_joiners_sq_patent_1863: {
     id: 'london_gazette_22753_joiners_sq_patent_1863',
     label:
-      'The London Gazette, Issue 22753, p. 3521 (14 July 1863) — Joiners Square ceramic patent notice',
+      'The London Gazette, Issue 22753, p. 3520 (14 July 1863) — Joiners Square ceramic patent notice',
     repository: 'The London Gazette',
     sourceTier: 'official',
-    archiveRef: 'London Gazette Issue 22753, p. 3521 (14 July 1863)',
-    url: 'https://www.thegazette.co.uk/London/issue/22753/page/3521',
+    archiveRef: 'London Gazette Issue 22753, p. 3520 (14 July 1863)',
+    url: 'https://www.thegazette.co.uk/London/issue/22753/page/3520',
   },
   london_gazette_28733_all_saints_1913: {
     id: 'london_gazette_28733_all_saints_1913',
     label:
-      'The London Gazette, Issue 28733, p. 4637 (1 July 1913) — All Saints Hanley consolidated chapelry order',
+      'The London Gazette, Issue 28733, p. 4638 (1 July 1913) — All Saints Hanley ecclesiastical appointment',
     repository: 'The London Gazette',
     sourceTier: 'official',
-    archiveRef: 'London Gazette Issue 28733, p. 4637 (1 July 1913)',
-    url: 'https://www.thegazette.co.uk/London/issue/28733/page/4637',
+    archiveRef: 'London Gazette Issue 28733, p. 4638 (1 July 1913)',
+    url: 'https://www.thegazette.co.uk/London/issue/28733/page/4638',
   },
   london_gazette_28987_all_saints_1914: {
     id: 'london_gazette_28987_all_saints_1914',
     label:
-      'The London Gazette, Issue 28987, p. 10025 (27 November 1914) — All Saints Hanley ecclesiastical endowment',
+      'The London Gazette, Issue 28987, p. 10006 (27 November 1914) — All Saints Hanley ecclesiastical endowment',
     repository: 'The London Gazette',
     sourceTier: 'official',
-    archiveRef: 'London Gazette Issue 28987, p. 10025 (27 November 1914)',
-    url: 'https://www.thegazette.co.uk/London/issue/28987/page/10025',
+    archiveRef: 'London Gazette Issue 28987, p. 10006 (27 November 1914)',
+    url: 'https://www.thegazette.co.uk/London/issue/28987/page/10006',
   },
   london_gazette_29162_all_saints_1915: {
     id: 'london_gazette_29162_all_saints_1915',
     label:
-      'The London Gazette, Issue 29162, p. 4661 (14 May 1915) — All Saints Hanley benefice grant',
+      'The London Gazette, Issue 29162, p. 4678 (14 May 1915) — All Saints Hanley benefice grant',
     repository: 'The London Gazette',
     sourceTier: 'official',
-    archiveRef: 'London Gazette Issue 29162, p. 4661 (14 May 1915)',
-    url: 'https://www.thegazette.co.uk/London/issue/29162/page/4661',
+    archiveRef: 'London Gazette Issue 29162, p. 4678 (14 May 1915)',
+    url: 'https://www.thegazette.co.uk/London/issue/29162/page/4678',
   },
   london_gazette_29578_all_saints_1916: {
     id: 'london_gazette_29578_all_saints_1916',
     label:
-      'The London Gazette, Issue 29578, p. 4695 (12 May 1916) — All Saints Hanley ecclesiastical grant',
+      'The London Gazette, Issue 29578, p. 4723 (12 May 1916) — All Saints Hanley ecclesiastical grant',
     repository: 'The London Gazette',
     sourceTier: 'official',
-    archiveRef: 'London Gazette Issue 29578, p. 4695 (12 May 1916)',
-    url: 'https://www.thegazette.co.uk/London/issue/29578/page/4695',
+    archiveRef: 'London Gazette Issue 29578, p. 4723 (12 May 1916)',
+    url: 'https://www.thegazette.co.uk/London/issue/29578/page/4723',
   },
   london_gazette_44975_hanley_park_gas_1969: {
     id: 'london_gazette_44975_hanley_park_gas_1969',
@@ -9881,10 +9881,10 @@ export const SOURCES = {
   london_gazette_48195_pastoral_measure_1980: {
     id: 'london_gazette_48195_pastoral_measure_1980',
     label:
-      'The London Gazette, Issue 48195, p. 7642 (23 May 1980) — Pastoral Measure 1968 Order altering All Saints Hanley and Bucknall-cum-Bagnall',
+      'The London Gazette, Issue 48195, p. 7642 (27 May 1980) — Pastoral Measure 1968 Order altering All Saints Hanley and Bucknall-cum-Bagnall',
     repository: 'The London Gazette',
     sourceTier: 'official',
-    archiveRef: 'London Gazette Issue 48195, p. 7642 (23 May 1980)',
+    archiveRef: 'London Gazette Issue 48195, p. 7642 (27 May 1980)',
     url: 'https://www.thegazette.co.uk/London/issue/48195/page/7642',
   },
   vch_staffs_vol8_pp276_307: {
@@ -10690,7 +10690,7 @@ export const SOURCES = {
   london_gazette_33162_ash_hall_1926: {
     id: 'london_gazette_33162_ash_hall_1926',
     label:
-      'The London Gazette, Issue 33162, p. 3202 (14 May 1926) — Ash Hall / corridor estate corporate notice',
+      'The London Gazette, Issue 33162, p. 3202 (14 May 1926) — Great Eaves Farm, Bucknall bankruptcy notice (Thomas Handy)',
     repository: 'The London Gazette',
     sourceTier: 'official',
     archiveRef: 'London Gazette Issue 33162, p. 3202 (14 May 1926)',
@@ -10699,11 +10699,11 @@ export const SOURCES = {
   london_gazette_45841_corridor_1972: {
     id: 'london_gazette_45841_corridor_1972',
     label:
-      'The London Gazette, Issue 45841, p. 14403 (4 December 1972) — Ash Hall / corridor farmstead planning & land notice',
+      'The London Gazette, Issue 45841, Supplement p. 14403 (4 December 1972) — Bucknall Eaves Farm probate notice (retired farmer)',
     repository: 'The London Gazette',
     sourceTier: 'official',
-    archiveRef: 'London Gazette Issue 45841, p. 14403 (4 December 1972)',
-    url: 'https://www.thegazette.co.uk/London/issue/45841/page/14403',
+    archiveRef: 'London Gazette Issue 45841, Supplement p. 14403 (4 December 1972)',
+    url: 'https://www.thegazette.co.uk/London/issue/45841/supplement/14403',
   },
   commons_2007_travellers_rest_milton_341300: {
     id: 'commons_2007_travellers_rest_milton_341300',
@@ -15770,7 +15770,7 @@ export const SOURCES = {
   commons_stoke_on_trent_station_geograph_2158139: {
     id: 'commons_stoke_on_trent_station_geograph_2158139',
     label:
-      'Geograph / Wikimedia Commons — 1965 Ben Brooksbank photograph of Stoke-on-Trent railway station on the North Staffordshire Railway main line (Geograph ',
+      'Geograph / Wikimedia Commons — 1965 Ben Brooksbank photograph of Stoke-on-Trent railway station on the North Staffordshire Railway main line (Geograph 2158139)',
     repository: 'Geograph Britain and Ireland / Wikimedia Commons',
     sourceTier: 'secondary',
     archiveRef: 'Geograph 2158139',
@@ -15797,7 +15797,7 @@ export const SOURCES = {
   commons_nsr_battery_loco: {
     id: 'commons_nsr_battery_loco',
     label:
-      'Wikimedia Commons — 1986 photograph of the preserved North Staffordshire Railway battery-electric locomotive No. 1 (wider NSR heritage conte',
+      'Wikimedia Commons — 1986 photograph of the preserved North Staffordshire Railway battery-electric locomotive No. 1 (wider NSR heritage context)',
     repository: 'Wikimedia Commons',
     sourceTier: 'primary',
     archiveRef: 'File:NSR battery loco.jpg',
@@ -18598,7 +18598,7 @@ export const SOURCES = {
     label:
       'Collection — Science Museum Group / National Railway Museum (SMG 1995-7850/1 (co8184722))',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1995-7850/1 (co8184722)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8184722',
   },
@@ -18607,7 +18607,7 @@ export const SOURCES = {
     label:
       'Collection — Science Museum Group / National Railway Museum (SMG 1998-11327 (co469893))',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1998-11327 (co469893)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co469893',
   },
@@ -18615,7 +18615,7 @@ export const SOURCES = {
     id: 'smg_co217690',
     label: 'Collection — Science Museum Group / National Railway Museum (SMG 1986-7925 (co217690))',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1986-7925 (co217690)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co217690',
   },
@@ -18623,7 +18623,7 @@ export const SOURCES = {
     id: 'smg_co217732',
     label: 'Collection — Science Museum Group / National Railway Museum (SMG 1987-8051 (co217732))',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1987-8051 (co217732)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co217732',
   },
@@ -18631,7 +18631,7 @@ export const SOURCES = {
     id: 'smg_co209569',
     label: 'Collection — Science Museum Group / National Railway Museum (SMG 1994-8776 (co209569))',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1994-8776 (co209569)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co209569',
   },
@@ -18639,7 +18639,7 @@ export const SOURCES = {
     id: 'smg_co209568',
     label: 'Collection — Science Museum Group / National Railway Museum (SMG 1994-8775 (co209568))',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1994-8775 (co209568)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co209568',
   },
@@ -18648,7 +18648,7 @@ export const SOURCES = {
     label:
       'Collection — Science Museum Group / National Railway Museum (SMG Y1966.24.1.12 (co8597047))',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG Y1966.24.1.12 (co8597047)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8597047',
   },
@@ -18656,7 +18656,7 @@ export const SOURCES = {
     id: 'smg_co439359',
     label: 'Collection — Science Museum Group / National Railway Museum (SMG 1998-7756 (co439359))',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1998-7756 (co439359)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co439359',
   },
@@ -18664,7 +18664,7 @@ export const SOURCES = {
     id: 'smg_co211529',
     label: 'Collection — Science Museum Group / National Railway Museum (SMG 1975-8036 (co211529))',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1975-8036 (co211529)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co211529',
   },
@@ -18672,7 +18672,7 @@ export const SOURCES = {
     id: 'smg_co211736',
     label: 'Collection — Science Museum Group / National Railway Museum (SMG 1977-5516 (co211736))',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1977-5516 (co211736)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co211736',
   },
@@ -18681,7 +18681,7 @@ export const SOURCES = {
     label:
       'Collection — Science Museum Group / National Railway Museum (SMG 1996-204 Pt25 (co409303))',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1996-204 Pt25 (co409303)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co409303',
   },
@@ -18690,7 +18690,7 @@ export const SOURCES = {
     label:
       'Collection — Science Museum Group / National Railway Museum (SMG 2005-7571 (co8064464))',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 2005-7571 (co8064464)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8064464',
   },
@@ -19037,7 +19037,7 @@ export const SOURCES = {
     repository: 'ThePotteries.org Local Archive (Steven Birks)',
     sourceTier: 'secondary',
     archiveRef: 'ThePotteries.org maps/yates/abbey.jpg',
-    url: 'https://www.thepotteries.org/maps/',
+    url: 'https://www.thepotteries.org/maps/index.htm',
   },
   potteries_photo_wk_2010_sids_bott_sid: {
     id: 'potteries_photo_wk_2010_sids_bott_sid',
@@ -19625,11 +19625,11 @@ export const SOURCES = {
   },
   gazette_1843_20275_p3510_joseph_beech: {
     id: 'gazette_1843_20275_p3510_joseph_beech',
-    label: 'London Gazette Issue 20275 p. 3510 (31 October 1843 — Joseph Beech, Bucknall-road)',
+    label: 'London Gazette Issue 20273 p. 3510 (27 October 1843 — Joseph Beech, Bucknall-road)',
     repository: 'The London Gazette',
     sourceTier: 'official',
-    archiveRef: 'London Gazette Issue 20275 p. 3510',
-    url: 'https://www.thegazette.co.uk/London/issue/20275/page/3510',
+    archiveRef: 'London Gazette Issue 20273 p. 3510',
+    url: 'https://www.thegazette.co.uk/London/issue/20273/page/3510',
   },
   gazette_1847_20804_p4588_james_holdcroft: {
     id: 'gazette_1847_20804_p4588_james_holdcroft',
@@ -20397,7 +20397,7 @@ export const SOURCES = {
     label:
       'Wellcome qf2g94xt / b29330609 (1843 — Physical & moral condition of children in mines & manufactures; 1842 Commission, Scriven p. 10, 150 Staffordshire Potteries children)',
     repository: 'Wellcome Collection',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'Wellcome qf2g94xt (b29330609)',
     url: 'https://wellcomecollection.org/works/qf2g94xt',
   },
@@ -20406,7 +20406,7 @@ export const SOURCES = {
     label:
       "Wellcome ue2au54w / b21365350 (1863–1864 — Children's Employment Commission [1862] First Report: Hanley Mayor Benjamin Boothroyd p. xi & Elijah Jones pp. xxv–xxvii)",
     repository: 'Wellcome Collection',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'Wellcome ue2au54w (IA b21365350)',
     url: 'https://wellcomecollection.org/works/ue2au54w',
   },
@@ -20433,7 +20433,7 @@ export const SOURCES = {
     label:
       'Wellcome px3u7h7w / C.7240 (1893 — Potteries Committee of Inquiry: 42% bronchitis mortality in Stoke & Hanley; Thomas Edwards on 150–200°F oven-drawing heat)',
     repository: 'Wellcome Collection',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'Wellcome px3u7h7w (IA b30556740; C.7240)',
     url: 'https://wellcomecollection.org/works/px3u7h7w',
   },
@@ -22506,7 +22506,7 @@ export const SOURCES = {
     label:
       'The Potteries from Basford (19th century railway scene print, R178) (c.1850s, Basford / The Potteries) — Science Museum Group / NRM (1978-352/2)',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1978-352/2 (co8011451)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8011451',
   },
@@ -22515,7 +22515,7 @@ export const SOURCES = {
     label:
       'Locomotive Worksplate, Henry Hughes & Co, Loughborough (NSR type) (c.1870s, North Staffordshire Railway) — Science Museum Group / NRM (1976-8102)',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1976-8102 (co206792)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co206792',
   },
@@ -22524,7 +22524,7 @@ export const SOURCES = {
     label:
       'Model private-owner railway wagon: Madeley Collieries Ltd, Stoke-on-Trent, No. 56 (1906, Madeley / Stoke-on-Trent) — Science Museum Group / NRM (1997-8381)',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1997-8381 (co430815)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co430815',
   },
@@ -22533,7 +22533,7 @@ export const SOURCES = {
     label:
       "Commemorative plate: Sixty Years of Lancashire and North Staffordshire Miners' Convalescent Home (1988, North Staffordshire Coalfield) — Science Museum Group / NRM (Y2002.19.390.2)",
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG Y2002.19.390.2 (co8412314)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8412314',
   },
@@ -22542,7 +22542,7 @@ export const SOURCES = {
     label:
       'LMS Hotels ceramic side dish made by Cauldon Potteries Ltd, Hanley (1923–1947, Hanley / Cauldon Potteries) — Science Museum Group / NRM (1984-8841)',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1984-8841 (co217174)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co217174',
   },
@@ -22551,7 +22551,7 @@ export const SOURCES = {
     label:
       'LMS Hotels ceramic breakfast cup made by Cauldon Potteries Ltd, Stoke-on-Trent (1923–1947, Stoke-on-Trent (Cauldon Potteries)) — Science Museum Group / NRM (1992-7825/1)',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1992-7825/1 (co8664940)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8664940',
   },
@@ -22560,7 +22560,7 @@ export const SOURCES = {
     label:
       'GWR Refreshment Department ceramic plate made by Wedgwood & Co Ltd, Etruria (1900–1947, Etruria, Stoke-on-Trent) — Science Museum Group / NRM (1994-7677)',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1994-7677 (co216578)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co216578',
   },
@@ -22569,7 +22569,7 @@ export const SOURCES = {
     label:
       'Carlton China crested ceramic Locomotion No 1 ornament by W & R, Stoke-on-Trent (1900–1930, Stoke-on-Trent) — Science Museum Group / NRM (1994-7388)',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1994-7388 (co225222)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co225222',
   },
@@ -22578,7 +22578,7 @@ export const SOURCES = {
     label:
       'Unused ceramic kiln temperature indicator cone (Seger cone 5, 1060°C) by Wengers Ltd (1925–1931, Etruria / Stoke-on-Trent) — Science Museum Group / NRM (1931-613/2)',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1931-613/2 (co8058313)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8058313',
   },
@@ -22587,7 +22587,7 @@ export const SOURCES = {
     label:
       'Three fired Seger kiln temperature indicator cones in socket stand by Wengers Ltd (1925–1931, Etruria / Stoke-on-Trent) — Science Museum Group / NRM (1931-612)',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1931-612 (co2751)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co2751',
   },
@@ -22596,7 +22596,7 @@ export const SOURCES = {
     label:
       'Unused giant fire clay kiln temperature indicator cone (1220°C) by Wengers Ltd (1925–1931, Etruria / Stoke-on-Trent) — Science Museum Group / NRM (1931-614 Pt1)',
     repository: 'Science Museum Group / National Railway Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'SMG 1931-614 Pt1 (co425965)',
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co425965',
   },
@@ -22605,7 +22605,7 @@ export const SOURCES = {
     label:
       'Evening in Burslem (Photograph) by Bill Brandt (c.1930s, Burslem, Stoke-on-Trent) — Victoria and Albert Museum (O1061765)',
     repository: 'Victoria and Albert Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'V&A O1061765',
     url: 'https://collections.vam.ac.uk/item/O1061765/',
   },
@@ -22614,7 +22614,7 @@ export const SOURCES = {
     label:
       'Wedgwood Works, Etruria (Watercolour) by Louisa Puller (1943, Etruria, Stoke-on-Trent) — Victoria and Albert Museum (O596454)',
     repository: 'Victoria and Albert Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'V&A O596454',
     url: 'https://collections.vam.ac.uk/item/O596454/',
   },
@@ -22623,7 +22623,7 @@ export const SOURCES = {
     label:
       'General view of Hanley and Burslem, from near Wolstanton (Watercolour) by Louisa Puller (1943, Hanley and Burslem, Stoke-on-Trent) — Victoria and Albert Museum (O596446)',
     repository: 'Victoria and Albert Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'V&A O596446',
     url: 'https://collections.vam.ac.uk/item/O596446/',
   },
@@ -22632,7 +22632,7 @@ export const SOURCES = {
     label:
       'Bethesda Methodist Chapel and Churchyard, Hanley, Staffordshire (Watercolour) by Louisa Puller (1943, Hanley, Stoke-on-Trent) — Victoria and Albert Museum (O17245)',
     repository: 'Victoria and Albert Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'V&A O17245',
     url: 'https://collections.vam.ac.uk/item/O17245/',
   },
@@ -22641,7 +22641,7 @@ export const SOURCES = {
     label:
       'The Potteries, Stoke-on-Trent, Staffordshire (Watercolour) by Alan Ian Ronald (1937, The Potteries, Stoke-on-Trent) — Victoria and Albert Museum (O17240)',
     repository: 'Victoria and Albert Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'V&A O17240',
     url: 'https://collections.vam.ac.uk/item/O17240/',
   },
@@ -22650,7 +22650,7 @@ export const SOURCES = {
     label:
       'Stoke-on-Trent but Shell on the Road (Print) by Edward Bawden (c.1935, Stoke-on-Trent) — Victoria and Albert Museum (O1271166)',
     repository: 'Victoria and Albert Museum',
-    sourceTier: 'official',
+    sourceTier: 'primary',
     archiveRef: 'V&A O1271166',
     url: 'https://collections.vam.ac.uk/item/O1271166/',
   },
@@ -23156,7 +23156,7 @@ export const SOURCES = {
   flickr_46124188345: {
     id: 'flickr_46124188345',
     label:
-      "Potteries 908 908UVT (1 January 1970, Mutly's Transport Fots) — Flickr archival photograph (Flickr 46124188345)",
+      "Potteries 908 908UVT (1970, Mutly's Transport Fots) — Flickr archival photograph (Flickr 46124188345)",
     repository: 'Flickr',
     sourceTier: 'primary',
     archiveRef: 'Flickr 46124188345',
@@ -23174,7 +23174,7 @@ export const SOURCES = {
   flickr_8310524512: {
     id: 'flickr_8310524512',
     label:
-      'A bus in the landscape. (1 January 1979, Renown) — Flickr archival photograph (Flickr 8310524512)',
+      'A bus in the landscape. (1979, Renown) — Flickr archival photograph (Flickr 8310524512)',
     repository: 'Flickr',
     sourceTier: 'primary',
     archiveRef: 'Flickr 8310524512',
@@ -23183,7 +23183,7 @@ export const SOURCES = {
   flickr_5985050918: {
     id: 'flickr_5985050918',
     label:
-      'staffs - stoniers goldenhill-comfy-lux har215c aec on hire hanley 80 JL (1 January 1980, johnmightycat1) — Flickr archival photograph (Flickr 5985050918)',
+      'staffs - stoniers goldenhill-comfy-lux har215c aec on hire hanley 80 JL (1980, johnmightycat1) — Flickr archival photograph (Flickr 5985050918)',
     repository: 'Flickr',
     sourceTier: 'primary',
     archiveRef: 'Flickr 5985050918',
@@ -23191,8 +23191,7 @@ export const SOURCES = {
   },
   flickr_8230966580: {
     id: 'flickr_8230966580',
-    label:
-      'Crew change ... again. (1 January 1980, Renown) — Flickr archival photograph (Flickr 8230966580)',
+    label: 'Crew change ... again. (1980, Renown) — Flickr archival photograph (Flickr 8230966580)',
     repository: 'Flickr',
     sourceTier: 'primary',
     archiveRef: 'Flickr 8230966580',
@@ -23201,7 +23200,7 @@ export const SOURCES = {
   flickr_8331951524: {
     id: 'flickr_8331951524',
     label:
-      'staffs - stoniers goldenhill ael173b still in bournemouth colours hanley mid 80 JL (1 January 1980, johnmightycat1) — Flickr archival photograph (Flickr 8331951524)',
+      'staffs - stoniers goldenhill ael173b still in bournemouth colours hanley mid 80 JL (c.1980, johnmightycat1) — Flickr archival photograph (Flickr 8331951524)',
     repository: 'Flickr',
     sourceTier: 'primary',
     archiveRef: 'Flickr 8331951524',
@@ -23219,7 +23218,7 @@ export const SOURCES = {
   flickr_5984352083: {
     id: 'flickr_5984352083',
     label:
-      'staffs - stoniers goldenhill mtx500e hanley 82 JL (1 January 1982, johnmightycat1) — Flickr archival photograph (Flickr 5984352083)',
+      'staffs - stoniers goldenhill mtx500e hanley 82 JL (1982, johnmightycat1) — Flickr archival photograph (Flickr 5984352083)',
     repository: 'Flickr',
     sourceTier: 'primary',
     archiveRef: 'Flickr 5984352083',
@@ -23228,7 +23227,7 @@ export const SOURCES = {
   flickr_7421473346: {
     id: 'flickr_7421473346',
     label:
-      'Depressingly dull day in Dividy Road (1 January 1985, Renown) — Flickr archival photograph (Flickr 7421473346)',
+      'Depressingly dull day in Dividy Road (1985, Renown) — Flickr archival photograph (Flickr 7421473346)',
     repository: 'Flickr',
     sourceTier: 'primary',
     archiveRef: 'Flickr 7421473346',
@@ -23236,8 +23235,7 @@ export const SOURCES = {
   },
   flickr_7882862286: {
     id: 'flickr_7882862286',
-    label:
-      'Dawlish Drive Daimler. (1 January 1985, Renown) — Flickr archival photograph (Flickr 7882862286)',
+    label: 'Dawlish Drive Daimler. (1985, Renown) — Flickr archival photograph (Flickr 7882862286)',
     repository: 'Flickr',
     sourceTier: 'primary',
     archiveRef: 'Flickr 7882862286',
@@ -23245,8 +23243,7 @@ export const SOURCES = {
   },
   flickr_25881978834: {
     id: 'flickr_25881978834',
-    label:
-      'A personal favourite. (1 January 1986, Renown) — Flickr archival photograph (Flickr 25881978834)',
+    label: 'A personal favourite. (1986, Renown) — Flickr archival photograph (Flickr 25881978834)',
     repository: 'Flickr',
     sourceTier: 'primary',
     archiveRef: 'Flickr 25881978834',
@@ -23255,7 +23252,7 @@ export const SOURCES = {
   flickr_5985050912: {
     id: 'flickr_5985050912',
     label:
-      'staffs - stoniers goldenhill wet176l hanley 86 JL (1 January 1986, johnmightycat1) — Flickr archival photograph (Flickr 5985050912)',
+      'staffs - stoniers goldenhill wet176l hanley 86 JL (1986, johnmightycat1) — Flickr archival photograph (Flickr 5985050912)',
     repository: 'Flickr',
     sourceTier: 'primary',
     archiveRef: 'Flickr 5985050912',
@@ -23264,7 +23261,7 @@ export const SOURCES = {
   flickr_6826073061: {
     id: 'flickr_6826073061',
     label:
-      'staffs - stoniers goldenhill nck110j hanley c85 JL (1 January 1985, johnmightycat1) — Flickr archival photograph (Flickr 6826073061)',
+      'staffs - stoniers goldenhill nck110j hanley c85 JL (c.1985, johnmightycat1) — Flickr archival photograph (Flickr 6826073061)',
     repository: 'Flickr',
     sourceTier: 'primary',
     archiveRef: 'Flickr 6826073061',
@@ -23398,7 +23395,7 @@ export const SOURCES = {
     label:
       'Ford Green & Smallthorne station site geograph-3523726-by-Ben-Brooksbank (6 September 1999) — Wikimedia Commons',
     repository: 'Wikimedia Commons',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef:
       'Commons Ford Green & Smallthorne station site geograph-3523726-by-Ben-Brooksbank.jpg',
     url: 'https://commons.wikimedia.org/wiki/File:Ford_Green_%26_Smallthorne_station_site_geograph-3523726-by-Ben-Brooksbank.jpg',
@@ -23842,7 +23839,7 @@ export const SOURCES = {
     label:
       'Caldon Canal archival photograph (BW192/3/2/1/30/86) (c.1930s) — Canal & River Trust Collections (BW192/3/2/1/30/86)',
     repository: 'Canal & River Trust Collections',
-    sourceTier: 'secondary',
+    sourceTier: 'primary',
     archiveRef: 'BW192/3/2/1/30/86',
     url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.86',
   },
@@ -24118,7 +24115,7 @@ export const SOURCES = {
   },
   va_o1161586: {
     id: 'va_o1161586',
-    label: 'Poster by Unknown (c.1900) — Victoria and Albert Museum (O1161586)',
+    label: 'Poster by Unknown artist (c.1900) — Victoria and Albert Museum (O1161586)',
     repository: 'Victoria and Albert Museum',
     sourceTier: 'primary',
     archiveRef: 'V&A O1161586',
@@ -24456,7 +24453,7 @@ export const SOURCES = {
     label:
       'EPW034085 ENGLAND (1930). The Sneyd Colliery and Brick Works, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW034085',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW034085',
   },
@@ -24465,7 +24462,7 @@ export const SOURCES = {
     label:
       'EPW034087 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and Burslem Park, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW034087',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW034087',
   },
@@ -24474,7 +24471,7 @@ export const SOURCES = {
     label:
       'EPW034092 ENGLAND (1930). The Sneyd Colliery and Brick Works with Burslem Cemetery in the background, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW034092',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW034092',
   },
@@ -24483,7 +24480,7 @@ export const SOURCES = {
     label:
       'EPW034094 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and surroundings, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW034094',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW034094',
   },
@@ -24492,7 +24489,7 @@ export const SOURCES = {
     label:
       'EAW001876 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW001876',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW001876',
   },
@@ -24501,7 +24498,7 @@ export const SOURCES = {
     label:
       'EAW001877 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW001877',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW001877',
   },
@@ -24510,7 +24507,7 @@ export const SOURCES = {
     label:
       'EAW001878 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW001878',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW001878',
   },
@@ -24519,7 +24516,7 @@ export const SOURCES = {
     label:
       'EAW001879 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW001879',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW001879',
   },
@@ -24528,7 +24525,7 @@ export const SOURCES = {
     label:
       'EAW001883 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW001883',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW001883',
   },
@@ -24537,7 +24534,7 @@ export const SOURCES = {
     label:
       'EPW042659 ENGLAND (1933). Whieldon Sanitary Potteries Ltd Colonial Pottery, Mount Pleasant, 1933 (1933) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW042659',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW042659',
   },
@@ -24546,7 +24543,7 @@ export const SOURCES = {
     label:
       'EPW042660 ENGLAND (1933). Whieldon Sanitary Potteries Ltd Colonial Pottery, Mount Pleasant, 1933 (1933) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW042660',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW042660',
   },
@@ -24555,7 +24552,7 @@ export const SOURCES = {
     label:
       'EPW026990 ENGLAND (1929). The Michelin Tyre Manufactory, Boothen, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW026990',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW026990',
   },
@@ -24564,7 +24561,7 @@ export const SOURCES = {
     label:
       'EPW026997 ENGLAND (1929). The Michelin Tyre Manufactory and environs, Boothen, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW026997',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW026997',
   },
@@ -24573,7 +24570,7 @@ export const SOURCES = {
     label:
       'EPW041807 ENGLAND (1933). The Michelin Tyre Co Manufactury at Boothen, Stoke-on-Trent, 1933 (1933) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW041807',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW041807',
   },
@@ -24582,7 +24579,7 @@ export const SOURCES = {
     label:
       'EPW041808 ENGLAND (1933). The Michelin Tyre Co Manufactury at Boothen, Stoke-on-Trent, 1933 (1933) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW041808',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW041808',
   },
@@ -24591,7 +24588,7 @@ export const SOURCES = {
     label:
       'EPW028018 ENGLAND (1929). Sneyd Street and environs, Tunstall, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW028018',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW028018',
   },
@@ -24600,7 +24597,7 @@ export const SOURCES = {
     label:
       'EPW034093 ENGLAND (1930). The Sneyd Colliery and Brick Works, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW034093',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW034093',
   },
@@ -24609,7 +24606,7 @@ export const SOURCES = {
     label:
       'EPW034089 ENGLAND (1930). The Sneyd Colliery and Brick Works and surroundings, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW034089',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW034089',
   },
@@ -24618,7 +24615,7 @@ export const SOURCES = {
     label:
       'EPW054087 ENGLAND (1937). High Street School and Sneyd Street, Tunstall, 1937 (1937) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW054087',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW054087',
   },
@@ -24627,7 +24624,7 @@ export const SOURCES = {
     label:
       'EAW001884 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW001884',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW001884',
   },
@@ -24636,25 +24633,16 @@ export const SOURCES = {
     label:
       'EAW001885 ENGLAND (1946). The Sneyd Colliery and Brick Works, Burslem, 1946 (1946) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW001885',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW001885',
-  },
-  bfa_eaw015070: {
-    id: 'bfa_eaw015070',
-    label:
-      'EAW015070 ENGLAND (1948). The Avon Gorge looking towards the Clifton Suspension Bridge, Sneyd Park, from the north, 1948 (1948) — Historic England / Britain from Above (Aerofilms)',
-    repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
-    archiveRef: 'EAW015070',
-    url: 'https://www.britainfromabove.org.uk/en/image/EAW015070',
   },
   bfa_epw053361: {
     id: 'bfa_epw053361',
     label:
       "EPW053361 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (1937) — Historic England / Britain from Above (Aerofilms)",
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW053361',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW053361',
   },
@@ -24663,7 +24651,7 @@ export const SOURCES = {
     label:
       "EPW053362 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937. This image has been affected by flare. (1937) — Historic England / Britain from Above (Aerofilms)",
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW053362',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW053362',
   },
@@ -24672,7 +24660,7 @@ export const SOURCES = {
     label:
       "EPW053364 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (1937) — Historic England / Britain from Above (Aerofilms)",
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW053364',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW053364',
   },
@@ -24681,7 +24669,7 @@ export const SOURCES = {
     label:
       "EPW053365 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (1937) — Historic England / Britain from Above (Aerofilms)",
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW053365',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW053365',
   },
@@ -24690,7 +24678,7 @@ export const SOURCES = {
     label:
       'EAW008517 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW008517',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW008517',
   },
@@ -24699,7 +24687,7 @@ export const SOURCES = {
     label:
       'EAW008518 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW008518',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW008518',
   },
@@ -24708,7 +24696,7 @@ export const SOURCES = {
     label:
       'EAW008519 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW008519',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW008519',
   },
@@ -24717,7 +24705,7 @@ export const SOURCES = {
     label:
       'EAW008520 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW008520',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW008520',
   },
@@ -24726,7 +24714,7 @@ export const SOURCES = {
     label:
       'EAW008521 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW008521',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW008521',
   },
@@ -24735,7 +24723,7 @@ export const SOURCES = {
     label:
       'EAW008523 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW008523',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW008523',
   },
@@ -24744,7 +24732,7 @@ export const SOURCES = {
     label:
       'EAW008524 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW008524',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW008524',
   },
@@ -24753,7 +24741,7 @@ export const SOURCES = {
     label:
       'EAW008525 ENGLAND (1947). The Elder Earthenware Works, Cobridge, 1947 (1947) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EAW008525',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW008525',
   },
@@ -24762,7 +24750,7 @@ export const SOURCES = {
     label:
       'EPW028093 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW028093',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW028093',
   },
@@ -24771,7 +24759,7 @@ export const SOURCES = {
     label:
       'EPW028094 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW028094',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW028094',
   },
@@ -24780,7 +24768,7 @@ export const SOURCES = {
     label:
       'EPW028096 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW028096',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW028096',
   },
@@ -24789,7 +24777,7 @@ export const SOURCES = {
     label:
       'EPW028097 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW028097',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW028097',
   },
@@ -24798,7 +24786,7 @@ export const SOURCES = {
     label:
       'EPW028098 ENGLAND (1929). The Etruria Tileries, Newcastle-under-Lyme, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW028098',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW028098',
   },
@@ -24807,7 +24795,7 @@ export const SOURCES = {
     label:
       'EPW026965 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW026965',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW026965',
   },
@@ -24816,7 +24804,7 @@ export const SOURCES = {
     label:
       'EPW026966 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW026966',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW026966',
   },
@@ -24825,7 +24813,7 @@ export const SOURCES = {
     label:
       'EPW026967 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW026967',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW026967',
   },
@@ -24834,7 +24822,7 @@ export const SOURCES = {
     label:
       'EPW026972 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW026972',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW026972',
   },
@@ -24843,7 +24831,7 @@ export const SOURCES = {
     label:
       'EPW026973 ENGLAND (1929). The Cliffe Vale Potteries and environs, Hartshill, 1929 (1929) — Historic England / Britain from Above (Aerofilms)',
     repository: 'Historic England / Britain from Above',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'EPW026973',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW026973',
   },
@@ -24963,6 +24951,1380 @@ export const SOURCES = {
     archiveRef: 'Geograph 5546606 (SJ 890 452)',
     url: 'https://commons.wikimedia.org/wiki/File:Victoria_Road_in_Fenton_Low_-_geograph.org.uk_-_5546606.jpg',
   },
+  // Wave 86 verified primary leads (PET/PMT, Botteslow/Fenton, Bagnall & Churches, Upper Caldon & Cheddleton Flint Mill)
+  tna_w86_mt54_70_pet_1896: {
+    id: 'tna_w86_mt54_70_pet_1896',
+    label: 'TNA Discovery MT 54/70 (1896 Dec) — Potteries Light Railway',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 54/70',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4284151',
+  },
+  tna_w86_mt58_3_pet_1897: {
+    id: 'tna_w86_mt58_3_pet_1897',
+    label: 'TNA Discovery MT 58/3 (1896-1897) — Potteries Light Railway, 1897',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 58/3',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2213893',
+  },
+  tna_w86_mt54_71_pet_1898: {
+    id: 'tna_w86_mt54_71_pet_1898',
+    label: 'TNA Discovery MT 54/71 (1897 Nov) — Potteries Light Railway Extension',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 54/71',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4284152',
+  },
+  tna_w86_mt54_292_pet_1900: {
+    id: 'tna_w86_mt54_292_pet_1900',
+    label: 'TNA Discovery MT 54/292 (Undated) — Potteries Light Railway (Extensions)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 54/292',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4284373',
+  },
+  tna_w86_mt6_833_3_pet: {
+    id: 'tna_w86_mt6_833_3_pet',
+    label: 'TNA Discovery MT 6/833/3 (1898) — Potteries Light Railway. Top File No: R7641',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 6/833/3',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1040158',
+  },
+  tna_w86_mt6_923_3_pet: {
+    id: 'tna_w86_mt6_923_3_pet',
+    label:
+      'TNA Discovery MT 6/923/3 (1899-1900) — Potteries Light Railway: Land acquisition. Top File No: R. 173',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 6/923/3',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1041016',
+  },
+  tna_w86_mt6_1044_6_pet: {
+    id: 'tna_w86_mt6_1044_6_pet',
+    label: 'TNA Discovery MT 6/1044/6 (1898-1901) — Potteries Light Railway. Top File No: R 17782',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 6/1044/6',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1042081',
+  },
+  tna_w86_mt58_152_pet: {
+    id: 'tna_w86_mt58_152_pet',
+    label: 'TNA Discovery MT 58/152 (1900-1902) — Potteries Light Railways (Extensions), 1902',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 58/152',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2214042',
+  },
+  tna_w86_mt6_1421_2_pet: {
+    id: 'tna_w86_mt6_1421_2_pet',
+    label: 'TNA Discovery MT 6/1421/2 (1902-1905) — Potteries Light Railway. Top File No: R13870',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 6/1421/2',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1044699',
+  },
+  tna_w86_mt6_1958_9_pet: {
+    id: 'tna_w86_mt6_1958_9_pet',
+    label:
+      'TNA Discovery MT 6/1958/9 (1906-1911) — Potteries Light Railway: Bye-laws. Top File No: R2062',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 6/1958/9',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1048096',
+  },
+  tna_w86_lab2_100_pet_1916: {
+    id: 'tna_w86_lab2_100_pet_1916',
+    label:
+      "TNA Discovery LAB 2/100/IC3389/1916 (1916) — Chief Industrial Commissioner's Department: Tramways: Arbitration Awards. The Potteries Electric Traction Company Limite",
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'LAB 2/100/IC3389/1916',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7783946',
+  },
+  tna_w86_rail418_102_81_pet: {
+    id: 'tna_w86_rail418_102_81_pet',
+    label:
+      'TNA Discovery RAIL 418/102/81 (1929) — Potteries Electric Traction Company - negotiations with. (Section 13.)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RAIL 418/102/81',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16445334',
+  },
+  tna_w86_rail418_102_106_pet: {
+    id: 'tna_w86_rail418_102_106_pet',
+    label:
+      'TNA Discovery RAIL 418/102/106 (1929) — Road Transport – Negotiations with Road Transport operators - Potteries Electric Traction Company Limited. (Section 13.)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RAIL 418/102/106',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16445459',
+  },
+  tna_w86_rail431_20_pet: {
+    id: 'tna_w86_rail431_20_pet',
+    label:
+      'TNA Discovery RAIL 431/20 (1930-1931) — Potteries Electric Traction Co Ltd - co-ordination agreements etc',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RAIL 431/20',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1998079',
+  },
+  tna_w86_yhl_pet_appeal: {
+    id: 'tna_w86_yhl_pet_appeal',
+    label:
+      'TNA Discovery YHL/PO/JO/10/10/978/3457a (30 Oct 1930) — Petition and Appeal of Potteries Electric Traction Co Ltd v Bailey, Revenue Officer for Stoke-on-Trent Assessment Area ()',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/JO/10/10/978/3457a',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/275462bb-c17d-40ec-8de6-1ff9b1b436aa',
+  },
+  tna_w86_j107_78_809_pet: {
+    id: 'tna_w86_j107_78_809_pet',
+    label: 'TNA Discovery J 107/78/809 (1931) — Potteries Electric Traction Co Ltd',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'J 107/78/809',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6798803',
+  },
+  tna_w86_j13_12579_809_pet: {
+    id: 'tna_w86_j13_12579_809_pet',
+    label:
+      'TNA Discovery J 13/12579/809 (1931) — Potteries Electric Traction Co Ltd: Order. Case number 809 of 1931',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'J 13/12579/809',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C9977562',
+  },
+  tna_w86_sd1652_pmt_archives: {
+    id: 'tna_w86_sd1652_pmt_archives',
+    label: 'TNA Discovery SD 1652 (c1897-1977) — records',
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SD 1652',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N14391788',
+  },
+  tna_w86_rail971_58_pmt: {
+    id: 'tna_w86_rail971_58_pmt',
+    label:
+      'TNA Discovery RAIL 971/58 (1946-1954) — Potteries Motor Traction including all operators in North Staffordshire and London Midland and Scottish Railway Local Se',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RAIL 971/58',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1889264',
+  },
+  tna_w86_mt97_390_pmt: {
+    id: 'tna_w86_mt97_390_pmt',
+    label:
+      'TNA Discovery MT 97/390 (1957-1964) — Appeal by Potteries Motor Traction Co Ltd under Road Traffic Act 1930 s. 81',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 97/390',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1458482',
+  },
+  tna_w86_yhl_plan1898_n12: {
+    id: 'tna_w86_yhl_plan1898_n12',
+    label:
+      'TNA Discovery YHL/PO/PB/3/plan1898/N12 (1898) — North Staffordshire Tramways (Provisional Order)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/3/plan1898/N12',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/13f93d08-764b-4c56-851d-328d859f8b7c',
+  },
+  tna_w86_yhl_plan1908_p6: {
+    id: 'tna_w86_yhl_plan1908_p6',
+    label:
+      'TNA Discovery YHL/PO/PB/3/plan1908/P6 (1908) — Potteries and North Staffordshire Tramways',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/3/plan1908/P6',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/91fd3bbd-d6d9-459c-9a01-d49343268f6d',
+  },
+  tna_w86_ir29_32_32_fenton_tithe: {
+    id: 'tna_w86_ir29_32_32_fenton_tithe',
+    label:
+      'TNA Discovery IR 29/32/32 (1849 Nov 29) — Tithe apportionment of Botteslow, Fenton Vivian and Fenton Culvert (townships in the parish of Stoke upon Trent), Staffo',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'IR 29/32/32',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2294572',
+  },
+  tna_w86_ir30_32_32_fenton_tithe_map: {
+    id: 'tna_w86_ir30_32_32_fenton_tithe_map',
+    label:
+      'TNA Discovery IR 30/32/32 (1850) — Tithe map of Botteslow, Fenton Vivian and Fenton Culvert [Fenton] (township in the parish of Stoke-on-Trent), Staffordsh',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'IR 30/32/32',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2306431',
+  },
+  tna_w86_ir18_9359_fenton_tithe_file: {
+    id: 'tna_w86_ir18_9359_fenton_tithe_file',
+    label:
+      'TNA Discovery IR 18/9359 ([1836-c 1870]) — Tithe file for Fenton Culvert (township in Stoke-upon-Trent parish), Staffordshire. Tithes commuted with Botteslow',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'IR 18/9359',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3256861',
+  },
+  tna_w86_ir18_9360_fenton_tithe_file: {
+    id: 'tna_w86_ir18_9360_fenton_tithe_file',
+    label:
+      'TNA Discovery IR 18/9360 ([1836-c 1870]) — Tithe file for Fenton Vivian (township in Stoke-upon-Trent parish), Staffordshire. Tithes commuted with Botteslow',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'IR 18/9360',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3256865',
+  },
+  tna_w86_sd4842_12_1_32_botteslow_1653: {
+    id: 'tna_w86_sd4842_12_1_32_botteslow_1653',
+    label:
+      'TNA Discovery SD4842/12/1/32 (Holy Trinity 1653) — Fine: Broade/Hill: property in Fenton and Botteslow.',
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SD4842/12/1/32',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/ac4e6371-b92e-4130-a2e3-1c2d07063ff2',
+  },
+  tna_w86_sd4842_12_1_34_botteslow_1764: {
+    id: 'tna_w86_sd4842_12_1_34_botteslow_1764',
+    label:
+      'TNA Discovery SD4842/12/1/34 (8 November 1764) — Recovery by Thomas Broade: property in Fenton Vivian and Botteslow.',
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SD4842/12/1/34',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/89368440-9898-4cab-a714-46957def19d3',
+  },
+  tna_w86_e179_344_418_bagnall_hearth_1670: {
+    id: 'tna_w86_e179_344_418_bagnall_hearth_1670',
+    label:
+      'TNA Discovery E 179/344/418 (1670 Nov 1) — Pirehill hundred: Bagnall (a chapelry in the parish of Stoke on Trent). 16 names. Manuscript.',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 179/344/418',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14912771',
+  },
+  tna_w86_e179_344_732_bagnall_hearth_1671: {
+    id: 'tna_w86_e179_344_732_bagnall_hearth_1671',
+    label:
+      'TNA Discovery E 179/344/732 (undated [1671 x 1674]) — Totmonslow hundred: Bagnall, a chapelry in the parish of Stoke on Trent. 18 names. Manuscript.',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 179/344/732',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14913926',
+  },
+  tna_w86_ir18_9247_bagnall_tithe: {
+    id: 'tna_w86_ir18_9247_bagnall_tithe',
+    label:
+      'TNA Discovery IR 18/9247 ([1836-c 1870]) — Tithe file for Bagnall (township in Stoke-upon-Trent parish), Staffordshire. Incorporated with Bucknall; an award and ap',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'IR 18/9247',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3256862',
+  },
+  tna_w86_ece_11_7_143_40_bagnall_map: {
+    id: 'tna_w86_ece_11_7_143_40_bagnall_map',
+    label:
+      'TNA Discovery ECE/11/7/143/40 (2004) — Map of the Parishes of Bagnall St Chad and Bucknall-Cum-Bagnall',
+    repository: 'Lambeth Palace Library (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'ECE/11/7/143/40',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/642117fc-c4e6-47e7-9f01-4d210df98037',
+  },
+  tna_w86_bc_12_4_4_bagnall_faculty: {
+    id: 'tna_w86_bc_12_4_4_bagnall_faculty',
+    label:
+      'TNA Discovery B/C/12/4/4 (21 Nov 1964) — BAGNALL, St Chad, the augmentation of the electric heating system. Includes black & white photographs',
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'B/C/12/4/4',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/b627ea1a-0f26-475a-a70f-014bd4369177',
+  },
+  tna_w86_bc_12_6_2_bagnall_faculty: {
+    id: 'tna_w86_bc_12_6_2_bagnall_faculty',
+    label:
+      'TNA Discovery B/C/12/6/2 (17 Oct 1966) — BUCKNALL with BAGNALL, St Chad, the removal of existing font and the installation of a portable font',
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'B/C/12/6/2',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/2809397e-58d2-4a7e-ac9a-79d42511e850',
+  },
+  tna_w86_bc_12_11_6_bagnall_faculty: {
+    id: 'tna_w86_bc_12_11_6_bagnall_faculty',
+    label:
+      'TNA Discovery B/C/12/11/6 (2 Jul 1971) — BUCKNALL with BAGNALL, St Chad, alterations to the floor around the communion table. Includes plans',
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'B/C/12/11/6',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/332862c8-e975-41c7-a10b-349ed1369102',
+  },
+  tna_w86_d1798_182_bagnall_hall_deeds: {
+    id: 'tna_w86_d1798_182_bagnall_hall_deeds',
+    label:
+      'TNA Discovery D1798/182 (1764-1811) — BAGNALL, HORTON. 1764-1811 Bagnall Hall, number of closes, cottage at Huglestone in Horton, 4 pieces adjoining, 4 pools',
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D1798/182',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/d505ac42-3d01-4ded-95ed-63198341a86e',
+  },
+  tna_w86_baa_p259_abbey_hulton_st_benedict: {
+    id: 'tna_w86_baa_p259_abbey_hulton_st_benedict',
+    label:
+      'TNA Discovery P259 (1945 - 1969) — Stoke-on-Trent, Abbey Hulton, Our Lady and St Benedict',
+    repository: 'Birmingham Archdiocesan Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'P259',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/73d0ab5f-866f-465b-a00a-5149a692382f',
+  },
+  tna_w86_baa_p261_birches_head_st_george: {
+    id: 'tna_w86_baa_p261_birches_head_st_george',
+    label: 'TNA Discovery P261 (1922 - 1973) — Stoke-on-Trent, Birches Head, SS George and Martin',
+    repository: 'Birmingham Archdiocesan Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'P261',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/d0f7bff2-8477-4193-98fb-8222937e0f9b',
+  },
+  tna_w86_baa_p263_bucknall_st_maria_goretti: {
+    id: 'tna_w86_baa_p263_bucknall_st_maria_goretti',
+    label: 'TNA Discovery P263 (1955 - 1968) — Stoke-on-Trent, Bucknall, St Maria Goretti',
+    repository: 'Birmingham Archdiocesan Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'P263',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/e38723e5-8972-4ecd-871d-eff437bf5939',
+  },
+  tna_w86_scro_n14498929_sneyd_green_st_andrew: {
+    id: 'tna_w86_scro_n14498929_sneyd_green_st_andrew',
+    label:
+      "TNA Discovery D3643, D4361, D6672 (1840-1984) — Cobridge, Christ Church: records incl registers, PCC minutes, faculties, parish magazines, school managers' minutes, rec",
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D3643, D4361, D6672',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N14498929',
+  },
+  tna_w86_sp35_62_90_thomas_benson_1726: {
+    id: 'tna_w86_sp35_62_90_thomas_benson_1726',
+    label:
+      'TNA Discovery SP 35/62/90 (1726 Aug 16) — Part 2, Folios 64-67. From (1) P [Philip] Yorke. A petition and affidavit of Thomas Benson, an engineer from Newcastle u',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'SP 35/62/90',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17234228',
+  },
+  tna_w86_sp36_25_99_thomas_benson_1731: {
+    id: 'tna_w86_sp36_25_99_thomas_benson_1731',
+    label:
+      'TNA Discovery SP 36/25/99 (1731 Nov. 25) — Folio 99. Petition of Thomas Benson, for his invention of an engine for grinding flint stones. Petitioners affidavit and',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'SP 36/25/99',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7763624',
+  },
+  tna_w86_yhl_1776_caldon_act: {
+    id: 'tna_w86_yhl_1776_caldon_act',
+    label: 'TNA Discovery YHL/PO/PU/1/1776/16G3n104 (1776) — Public Act, 16 George III, c. 32',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PU/1/1776/16G3n104',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/07e83c05-1b98-482e-b7e9-1aaf35e304b7',
+  },
+  tna_w86_yhl_1783_caldon_act: {
+    id: 'tna_w86_yhl_1783_caldon_act',
+    label: 'TNA Discovery YHL/PO/PU/1/1783/23G3n55 (1783) — Public Act, 23 George III, c. 33',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PU/1/1783/23G3n55',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/0f6e7f3e-e5e9-4c8b-a35c-0fe9cdaf6479',
+  },
+  tna_w86_yhl_1802_caldon_act: {
+    id: 'tna_w86_yhl_1802_caldon_act',
+    label:
+      'TNA Discovery YHL/PO/PB/1/1802/42G3n77 (1802) — Local and Personal Act, 42 George III, c. xxv',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/1/1802/42G3n77',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/79749895-e980-4811-b8f2-0fd1cfb095ec',
+  },
+  tna_w86_yhl_1802_caldon_plan: {
+    id: 'tna_w86_yhl_1802_caldon_plan',
+    label: 'TNA Discovery YHL/PO/PB/3/plan1802/T1 (1802) — Trent and Mersey Navigation Variation',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/3/plan1802/T1',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/7f032b79-a84c-4134-b8a0-f1cd18e9cd2f',
+  },
+  tna_w86_d1981_1_37_caldon_canal: {
+    id: 'tna_w86_d1981_1_37_caldon_canal',
+    label:
+      'TNA Discovery D1981/1/37 (c.19th cent) — Loading Limestone from Caldon Low onto the Caldon Canal at Froghall',
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: William Salt Library (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D1981/1/37',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/77279df5-4b3b-4822-838c-47d810da95d4',
+  },
+  tna_w86_zspc11_368_19_caldon_rail: {
+    id: 'tna_w86_zspc11_368_19_caldon_rail',
+    label:
+      'TNA Discovery ZSPC 11/368/19 ([1895]-1936 May 21) — Envelope containing monochrome photographic images of Caldon Low Quarries tramway, North Staffordshire Railway and Londo',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'ZSPC 11/368/19',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11983745',
+  },
+  tna_w86_rail532_28_churnet_valley: {
+    id: 'tna_w86_rail532_28_churnet_valley',
+    label: 'TNA Discovery RAIL 532/28 ([c.1847]) — Churnet Valley line register of shareholders',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RAIL 532/28',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1843425',
+  },
+  tna_w86_yhl_1846_churnet_plan: {
+    id: 'tna_w86_yhl_1846_churnet_plan',
+    label:
+      'TNA Discovery YHL/PO/PB/3/plan1846/N17/1 (1846) — North Staffordshire Railway. Churnet Valley.',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/3/plan1846/N17/1',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/25f1cb35-a797-4ce0-9304-b0bcdc735d95',
+  },
+  tna_w86_yhl_1847_churnet_plan: {
+    id: 'tna_w86_yhl_1847_churnet_plan',
+    label:
+      'TNA Discovery YHL/PO/PB/3/plan1847/N259 (1847) — North Staffordshire Railway. Churnet Valley Line and Trent Valley Railway Junction Railway.',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/3/plan1847/N259',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/8edd29af-4648-4b85-b7ae-b66955d7d0f6',
+  },
+  lg_w86_24273_6337_botteslow_arms_1875: {
+    id: 'lg_w86_24273_6337_botteslow_arms_1875',
+    label:
+      'The London Gazette, Issue 24273, p. 6337 (7 December 1875) — James Dabbs, Botteslow Arms Inn, Leek-road, Hanley, Beerseller',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24273, p. 6337 (7 December 1875)',
+    url: 'https://www.thegazette.co.uk/London/issue/24273/page/6337',
+  },
+  lg_w86_26927_84_pet_1898: {
+    id: 'lg_w86_26927_84_pet_1898',
+    label:
+      'The London Gazette, Issue 26927, p. 84 (7 January 1898) — Potteries Light Railways Order 1897 statutory notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26927, p. 84 (7 January 1898)',
+    url: 'https://www.thegazette.co.uk/London/issue/26927/page/84',
+  },
+  lg_w86_27023_6706_pet_1898: {
+    id: 'lg_w86_27023_6706_pet_1898',
+    label:
+      'The London Gazette, Issue 27023, p. 6706 (15 November 1898) — Potteries Electric Traction Company tramway & light railway notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27023, p. 6706 (15 November 1898)',
+    url: 'https://www.thegazette.co.uk/London/issue/27023/page/6706',
+  },
+  lg_w86_27340_5142_pet_1901: {
+    id: 'lg_w86_27340_5142_pet_1901',
+    label:
+      'The London Gazette, Issue 27340, p. 5142 (2 August 1901) — Potteries Electric Traction Company light railway extension notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27340, p. 5142 (2 August 1901)',
+    url: 'https://www.thegazette.co.uk/London/issue/27340/page/5142',
+  },
+  lg_w86_27367_6851_pet_1901: {
+    id: 'lg_w86_27367_6851_pet_1901',
+    label:
+      'The London Gazette, Issue 27367, p. 6851 (22 October 1901) — Potteries Light Railways (Extensions) notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27367, p. 6851 (22 October 1901)',
+    url: 'https://www.thegazette.co.uk/London/issue/27367/page/6851',
+  },
+  lg_w86_27408_1049_pet_1902: {
+    id: 'lg_w86_27408_1049_pet_1902',
+    label:
+      'The London Gazette, Issue 27408, p. 1049 (18 February 1902) — Potteries Light Railways (Extensions) Order 1902',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27408, p. 1049 (18 February 1902)',
+    url: 'https://www.thegazette.co.uk/London/issue/27408/page/1049',
+  },
+  lg_w86_27985_259_pet_1907: {
+    id: 'lg_w86_27985_259_pet_1907',
+    label:
+      'The London Gazette, Issue 27985, p. 259 (11 January 1907) — Potteries Electric Traction Company tramway order notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27985, p. 259 (11 January 1907)',
+    url: 'https://www.thegazette.co.uk/London/issue/27985/page/259',
+  },
+  lg_w86_29651_6670_pet_1916: {
+    id: 'lg_w86_29651_6670_pet_1916',
+    label:
+      'The London Gazette, Issue 29651, p. 6670 (4 July 1916) — Potteries Electric Traction Company wartime statutory notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 29651, p. 6670 (4 July 1916)',
+    url: 'https://www.thegazette.co.uk/London/issue/29651/page/6670',
+  },
+  lg_w86_31656_14443_pet_1919: {
+    id: 'lg_w86_31656_14443_pet_1919',
+    label:
+      'The London Gazette, Issue 31656, p. 14443 (25 November 1919) — Potteries Electric Traction Company post-war fares & powers notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 31656, p. 14443 (25 November 1919)',
+    url: 'https://www.thegazette.co.uk/London/issue/31656/page/14443',
+  },
+  lg_w86_33166_3475_pet_1926: {
+    id: 'lg_w86_33166_3475_pet_1926',
+    label:
+      'The London Gazette, Issue 33166, p. 3475 (28 May 1926) — Minister of Transport Potteries tramway abandonment order',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33166, p. 3475 (28 May 1926)',
+    url: 'https://www.thegazette.co.uk/London/issue/33166/page/3475',
+  },
+  lg_w86_33445_8089_pet_1928: {
+    id: 'lg_w86_33445_8089_pet_1928',
+    label:
+      'The London Gazette, Issue 33445, p. 8089 (7 December 1928) — Minister of Transport Potteries tramway abandonment & bus transition order',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33445, p. 8089 (7 December 1928)',
+    url: 'https://www.thegazette.co.uk/London/issue/33445/page/8089',
+  },
+  lg_w86_33788_225_pet_1932: {
+    id: 'lg_w86_33788_225_pet_1932',
+    label:
+      'The London Gazette, Issue 33788, p. 225 (8 January 1932) — Potteries Electric Traction Company Chancery reorganization notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33788, p. 225 (8 January 1932)',
+    url: 'https://www.thegazette.co.uk/London/issue/33788/page/225',
+  },
+  lg_w86_33884_7375_pmt_1932: {
+    id: 'lg_w86_33884_7375_pmt_1932',
+    label:
+      'The London Gazette, Issue 33884, p. 7375 (18 November 1932) — Potteries Motor Traction Company corporate succession notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33884, p. 7375 (18 November 1932)',
+    url: 'https://www.thegazette.co.uk/London/issue/33884/page/7375',
+  },
+  lg_w86_47039_13788_pmt_1976: {
+    id: 'lg_w86_47039_13788_pmt_1976',
+    label:
+      'The London Gazette, Issue 47039, p. 13788 (12 October 1976) — Potteries Motor Traction Company statutory transport notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 47039, p. 13788 (12 October 1976)',
+    url: 'https://www.thegazette.co.uk/London/issue/47039/page/13788',
+  },
+  lg_w86_26575_7044_bucknall_bagnall_1894: {
+    id: 'lg_w86_26575_7044_bucknall_bagnall_1894',
+    label:
+      'The London Gazette, Issue 26575, p. 7044 (30 November 1894) — Rural Deanery schedule including Bucknall-cum-Bagnall',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26575, p. 7044 (30 November 1894)',
+    url: 'https://www.thegazette.co.uk/London/issue/26575/page/7044',
+  },
+  lg_w86_32916_2073_st_george_1924: {
+    id: 'lg_w86_32916_2073_st_george_1924',
+    label:
+      'The London Gazette, Issue 32916, p. 2073 (7 March 1924) — St George Catholic Church, Birches Head marriage registration',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 32916, p. 2073 (7 March 1924)',
+    url: 'https://www.thegazette.co.uk/London/issue/32916/page/2073',
+  },
+  lg_w86_33432_6801_st_george_1928: {
+    id: 'lg_w86_33432_6801_st_george_1928',
+    label:
+      'The London Gazette, Issue 33432, p. 6801 (23 October 1928) — St George replacement church, Birches Head marriage registration',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33432, p. 6801 (23 October 1928)',
+    url: 'https://www.thegazette.co.uk/London/issue/33432/page/6801',
+  },
+  lg_w86_34565_6713_abbey_hulton_1938: {
+    id: 'lg_w86_34565_6713_abbey_hulton_1938',
+    label:
+      'The London Gazette, Issue 34565, p. 6713 (28 October 1938) — Ecclesiastical Commissioners grant for Bucknall with Bagnall serving Abbey Hulton Estate',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34565, p. 6713 (28 October 1938)',
+    url: 'https://www.thegazette.co.uk/London/issue/34565/page/6713',
+  },
+  lg_w86_34721_7288_st_andrew_1939: {
+    id: 'lg_w86_34721_7288_st_andrew_1939',
+    label:
+      'The London Gazette, Issue 34721, p. 7288 (31 October 1939) — Ecclesiastical Commissioners grant for St Andrew, Sneyd Green',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34721, p. 7288 (31 October 1939)',
+    url: 'https://www.thegazette.co.uk/London/issue/34721/page/7288',
+  },
+  lg_w86_35373_7007_st_benedict_1941: {
+    id: 'lg_w86_35373_7007_st_benedict_1941',
+    label:
+      'The London Gazette, Issue 35373, p. 7007 (9 December 1941) — Our Lady and St Benedict, Abbey Hulton marriage registration',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 35373, p. 7007 (9 December 1941)',
+    url: 'https://www.thegazette.co.uk/London/issue/35373/page/7007',
+  },
+  lg_w86_40740_1815_st_andrew_1956: {
+    id: 'lg_w86_40740_1815_st_andrew_1956',
+    label:
+      'The London Gazette, Issue 40740, p. 1815 (27 March 1956) — Church Commissioners grant for St Andrew, Sneyd Green',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 40740, p. 1815 (27 March 1956)',
+    url: 'https://www.thegazette.co.uk/London/issue/40740/page/1815',
+  },
+  lg_w86_42358_3785_st_maria_goretti_1961: {
+    id: 'lg_w86_42358_3785_st_maria_goretti_1961',
+    label:
+      'The London Gazette, Issue 42358, Supplement p. 3785 (19 May 1961) — St Maria Goretti Roman Catholic Church, Bentilee marriage registration',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 42358, Supplement p. 3785 (19 May 1961)',
+    url: 'https://www.thegazette.co.uk/London/issue/42358/supplement/3785',
+  },
+  lg_w86_15408_1153_caldon_1801: {
+    id: 'lg_w86_15408_1153_caldon_1801',
+    label:
+      'The London Gazette, Issue 15408, p. 1153 (19 September 1801) — Caldon Canal line variation parliamentary notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 15408, p. 1153 (19 September 1801)',
+    url: 'https://www.thegazette.co.uk/London/issue/15408/page/1153',
+  },
+  lg_w86_16522_1810_endon_branch_1811: {
+    id: 'lg_w86_16522_1810_endon_branch_1811',
+    label:
+      'The London Gazette, Issue 16522, p. 1810 (14 September 1811) — Caldon Canal Endon branch cut parliamentary notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 16522, p. 1810 (14 September 1811)',
+    url: 'https://www.thegazette.co.uk/London/issue/16522/page/1810',
+  },
+  lg_w86_20671_4933_churnet_1846: {
+    id: 'lg_w86_20671_4933_churnet_1846',
+    label:
+      'The London Gazette, Issue 20671, p. 4933 (21 November 1846) — Churnet Valley Railway parliamentary notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 20671, p. 4933 (21 November 1846)',
+    url: 'https://www.thegazette.co.uk/London/issue/20671/page/4933',
+  },
+  lg_w86_22568_4822_churnet_1861: {
+    id: 'lg_w86_22568_4822_churnet_1861',
+    label:
+      'The London Gazette, Issue 22568, p. 4822 (22 November 1861) — North Staffordshire Railway Churnet Valley line notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 22568, p. 4822 (22 November 1861)',
+    url: 'https://www.thegazette.co.uk/London/issue/22568/page/4822',
+  },
+  lg_w86_24906_6302_froghall_1880: {
+    id: 'lg_w86_24906_6302_froghall_1880',
+    label:
+      'The London Gazette, Issue 24906, p. 6302 (26 November 1880) — Froghall limestone railway and Caldon corridor notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24906, p. 6302 (26 November 1880)',
+    url: 'https://www.thegazette.co.uk/London/issue/24906/page/6302',
+  },
+  lg_w86_56237_21_cheddleton_mbe_2001: {
+    id: 'lg_w86_56237_21_cheddleton_mbe_2001',
+    label:
+      'The London Gazette, Issue 56237, Supplement p. 21 (16 June 2001) — Queen Birthday Honours MBE for services to Cheddleton Flint Mill Museum',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 56237, Supplement p. 21 (16 June 2001)',
+    url: 'https://www.thegazette.co.uk/London/issue/56237/supplement/21',
+  },
+  hansard_w86_1902_pet_electrical: {
+    id: 'hansard_w86_1902_pet_electrical',
+    label:
+      'UK Parliament Hansard (12 June 1902) — Potteries Electric Traction Company electrical powers debate',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 1902-06-12 (bc2a35ac-83a8-4d9c-919d-f0a87e94cc47)',
+    url: 'https://hansard.parliament.uk/commons/1902-06-12/debates/bc2a35ac-83a8-4d9c-919d-f0a87e94cc47',
+  },
+  hansard_w86_1923_pet_tramways: {
+    id: 'hansard_w86_1923_pet_tramways',
+    label: 'UK Parliament Hansard (16 February 1923) — Potteries tramways and transport debate',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 1923-02-16 (2a61fe55-f45b-4d35-9bdc-41af1cf4e254)',
+    url: 'https://hansard.parliament.uk/commons/1923-02-16/debates/2a61fe55-f45b-4d35-9bdc-41af1cf4e254',
+  },
+  hansard_w86_1937_pmt_buses: {
+    id: 'hansard_w86_1937_pmt_buses',
+    label: 'UK Parliament Hansard (3 March 1937) — Potteries Motor Traction bus services debate',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 1937-03-03 (63c5fa96-bf44-416f-8fae-f3c64ca9802a)',
+    url: 'https://hansard.parliament.uk/commons/1937-03-03/debates/63c5fa96-bf44-416f-8fae-f3c64ca9802a',
+  },
+  hansard_w86_1968_pmt_transport: {
+    id: 'hansard_w86_1968_pmt_transport',
+    label:
+      'UK Parliament Hansard (29 May 1968) — Potteries Motor Traction regional bus operations debate',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 1968-05-29 (73dbdfa4-bcd8-4a49-983a-895c2899a580)',
+    url: 'https://hansard.parliament.uk/commons/1968-05-29/debates/73dbdfa4-bcd8-4a49-983a-895c2899a580',
+  },
+  hansard_w86_2007_hazelhurst_aqueduct: {
+    id: 'hansard_w86_2007_hazelhurst_aqueduct',
+    label:
+      'UK Parliament Hansard (25 April 2007) — Hazelhurst Aqueduct maintenance arrears on the Caldon Canal',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 2007-04-25 (07042566000001)',
+    url: 'https://hansard.parliament.uk/commons/2007-04-25/debates/07042566000001',
+  },
+  hansard_w86_2007_caldon_restoration: {
+    id: 'hansard_w86_2007_caldon_restoration',
+    label:
+      'UK Parliament Hansard (11 December 2007) — Caldon Canal 1974 restoration and waterways heritage',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 2007-12-11 (07121143000001)',
+    url: 'https://hansard.parliament.uk/commons/2007-12-11/debates/07121143000001',
+  },
+  hansard_w86_2008_caldon_canal: {
+    id: 'hansard_w86_2008_caldon_canal',
+    label:
+      'UK Parliament Hansard (28 October 2008) — Caldon Canal navigation and heritage corridor debate',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 2008-10-28 (08102848000004)',
+    url: 'https://hansard.parliament.uk/commons/2008-10-28/debates/08102848000004',
+  },
+  hansard_w86_2020_churnet_caldon: {
+    id: 'hansard_w86_2020_churnet_caldon',
+    label:
+      'UK Parliament Hansard (1 December 2020) — Churnet Valley Railway and Cheddleton Flint Mill heritage',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 2020-12-01 (20120137000001)',
+    url: 'https://hansard.parliament.uk/commons/2020-12-01/debates/20120137000001',
+  },
+  hansard_w86_2022_caldon_waterways: {
+    id: 'hansard_w86_2022_caldon_waterways',
+    label:
+      'UK Parliament Hansard (15 July 2022) — Caldon Canal and Staffordshire waterways stewardship',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 2022-07-15 (50EA2614-2E57-40D7-9D97-B5D71275261A)',
+    url: 'https://hansard.parliament.uk/commons/2022-07-15/debates/50EA2614-2E57-40D7-9D97-B5D71275261A',
+  },
+  ukla_w86_1797_caldon_leek_branch: {
+    id: 'ukla_w86_1797_caldon_leek_branch',
+    label:
+      'UK Legislation — Trent and Mersey Canal (Caldon Leek Branch and Rudyard Reservoir) Act 1797 (37 Geo. 3 c. 36)',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: '37 Geo. 3 c. 36 (1797)',
+    url: 'https://www.legislation.gov.uk/apgb/Geo3/37/36',
+  },
+  ukla_w86_1996_churnet_valley_order: {
+    id: 'ukla_w86_1996_churnet_valley_order',
+    label: 'UK Legislation — The Churnet Valley Light Railway Order 1996 (SI 1996/1267)',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: 'SI 1996/1267',
+    url: 'https://www.legislation.gov.uk/uksi/1996/1267',
+  },
+  vch_w86_staffs_vol8_fenton: {
+    id: 'vch_w86_staffs_vol8_fenton',
+    label:
+      'Victoria County History of Staffordshire, Vol. 8, pp. 205–224 — Fenton (Fenton Vivian, Fenton Culvert & Botteslow)',
+    repository: 'British History Online (Victoria County History)',
+    sourceTier: 'secondary',
+    archiveRef: 'VCH Staffs Vol. 8, pp. 205–224',
+    url: 'https://www.british-history.ac.uk/vch/staffs/vol8/pp205-224',
+  },
+  nhle_w86_1037997: {
+    id: 'nhle_w86_1037997',
+    label: 'Historic England NHLE 1037997 — K6 TELEPHONE KIOSK (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1037997 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1037997',
+  },
+  nhle_w86_1038119: {
+    id: 'nhle_w86_1038119',
+    label: 'Historic England NHLE 1038119 — BANK FARMHOUSE (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038119 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038119',
+  },
+  nhle_w86_1038120: {
+    id: 'nhle_w86_1038120',
+    label: 'Historic England NHLE 1038120 — BAGNALL HALL (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038120 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038120',
+  },
+  nhle_w86_1038121: {
+    id: 'nhle_w86_1038121',
+    label:
+      'Historic England NHLE 1038121 — BARN APPROXIMATELY 25 METRES SOUTH OF BAGNALL HALL (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038121 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038121',
+  },
+  nhle_w86_1038122: {
+    id: 'nhle_w86_1038122',
+    label:
+      'Historic England NHLE 1038122 — Perimeter wall and entrance gate to Bagnall Hall (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038122 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038122',
+  },
+  nhle_w86_1038123: {
+    id: 'nhle_w86_1038123',
+    label: 'Historic England NHLE 1038123 — Church of St Chad (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038123 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038123',
+  },
+  nhle_w86_1038124: {
+    id: 'nhle_w86_1038124',
+    label:
+      'Historic England NHLE 1038124 — CHURCHYARD CROSS APPROXIMATELY 4 METRES SOUTH OF TOWER OF CHURCH OF ST CHAD (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038124 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038124',
+  },
+  nhle_w86_1038125: {
+    id: 'nhle_w86_1038125',
+    label:
+      'Historic England NHLE 1038125 — CHEST TOMB APPROXIMATELY 2 METRES SOUTH OF NAVE OF CHURCH OF ST CHAD (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038125 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038125',
+  },
+  nhle_w86_1038126: {
+    id: 'nhle_w86_1038126',
+    label:
+      'Historic England NHLE 1038126 — VILLAGE CROSS APPROXIMATELY 30 METRES NORTH OF BAGNALL HALL (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038126 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038126',
+  },
+  nhle_w86_1188566: {
+    id: 'nhle_w86_1188566',
+    label:
+      'Historic England NHLE 1188566 — WELL HOUSE TO BAGNALL SPRINGS (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1188566 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1188566',
+  },
+  nhle_w86_1374600: {
+    id: 'nhle_w86_1374600',
+    label:
+      "Historic England NHLE 1374600 — STAFFORD ARMS PUBLIC HOUSE AND ST CHAD'S HOUSE (Grade II Listed Building)",
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1374600 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1374600',
+  },
+  nhle_w86_1038095: {
+    id: 'nhle_w86_1038095',
+    label: 'Historic England NHLE 1038095 — HAZLEHURST AQUEDUCT (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038095 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038095',
+  },
+  nhle_w86_1294551: {
+    id: 'nhle_w86_1294551',
+    label:
+      'Historic England NHLE 1294551 — LOCK AT ENTRY TO LEEK BRANCH OF CANAL (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1294551 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1294551',
+  },
+  nhle_w86_1038088: {
+    id: 'nhle_w86_1038088',
+    label: "Historic England NHLE 1038088 — LOCK KEEPER'S COTTAGE (Grade II Listed Building)",
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038088 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038088',
+  },
+  nhle_w86_1374623: {
+    id: 'nhle_w86_1374623',
+    label:
+      'Historic England NHLE 1374623 — CANAL LOCK SIDE POND AT SJ 947 537 (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1374623 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1374623',
+  },
+  nhle_w86_1241426: {
+    id: 'nhle_w86_1241426',
+    label:
+      'Historic England NHLE 1241426 — LOCK NO 11 CALDON CANAL AT SJ 9492 5373 (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1241426 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1241426',
+  },
+  nhle_w86_1038097: {
+    id: 'nhle_w86_1038097',
+    label: 'Historic England NHLE 1038097 — LOCK AT SJ 950 537 (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038097 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038097',
+  },
+  nhle_w86_1037808: {
+    id: 'nhle_w86_1037808',
+    label:
+      'Historic England NHLE 1037808 — CALDON CANAL TUNNEL ENTRANCE SCREEN AT SJ 974 543 (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1037808 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1037808',
+  },
+  nhle_w86_1074944: {
+    id: 'nhle_w86_1074944',
+    label:
+      'Historic England NHLE 1074944 — BRIDGE NUMBER 7 AT SJ 966 537, LEEK BRANCH OF CALDON CANAL (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1074944 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1074944',
+  },
+  nhle_w86_1374588: {
+    id: 'nhle_w86_1374588',
+    label: 'Historic England NHLE 1374588 — Cheddleton Bridge Number 43 (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1374588 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1374588',
+  },
+  nhle_w86_1038041: {
+    id: 'nhle_w86_1038041',
+    label: 'Historic England NHLE 1038041 — Froghall Wharf warehouse (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038041 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038041',
+  },
+  nhle_w86_1189068: {
+    id: 'nhle_w86_1189068',
+    label:
+      'Historic England NHLE 1189068 — Tramway terminus (that part in Ipstones C.P.) and retaining walls approximately 20 metres east of head of Caldon Canal (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1189068 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1189068',
+  },
+  nhle_w86_1294410: {
+    id: 'nhle_w86_1294410',
+    label: 'Historic England NHLE 1294410 — LIME KILNS (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1294410 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1294410',
+  },
+  nhle_w86_1374636: {
+    id: 'nhle_w86_1374636',
+    label: 'Historic England NHLE 1374636 — BRIDGE AT FROGHALL WHARF (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1374636 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1374636',
+  },
+  nhle_w86_1374662: {
+    id: 'nhle_w86_1374662',
+    label:
+      'Historic England NHLE 1374662 — FROGHALL BRIDGE (COMPRISING CHURNET AND RAILWAY BRIDGES) (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1374662 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1374662',
+  },
+  nhle_w86_1188818: {
+    id: 'nhle_w86_1188818',
+    label: 'Historic England NHLE 1188818 — CHEDDLETON STATION (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1188818 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1188818',
+  },
+  nhle_w86_1189083: {
+    id: 'nhle_w86_1189083',
+    label:
+      'Historic England NHLE 1189083 — CHERRYEYE BRIDGE AT SK 014 481 (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1189083 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1189083',
+  },
+  nhle_w86_1038042: {
+    id: 'nhle_w86_1038042',
+    label:
+      'Historic England NHLE 1038042 — CONSALL NEW LOCK AT SK 004 484 (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038042 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038042',
+  },
+  nhle_w86_1038107: {
+    id: 'nhle_w86_1038107',
+    label:
+      'Historic England NHLE 1038107 — NORTH MILL TO CHEDDLETON FLINT MILL (Grade II* Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038107 (Grade II* Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038107',
+  },
+  nhle_w86_1374593: {
+    id: 'nhle_w86_1374593',
+    label:
+      'Historic England NHLE 1374593 — SOUTH MILL TO CHEDDLETON FLINT MILL (Grade II* Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1374593 (Grade II* Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1374593',
+  },
+  nhle_w86_1188760: {
+    id: 'nhle_w86_1188760',
+    label:
+      'Historic England NHLE 1188760 — Slip drying kiln and sheds to Cheddleton flint mill (Grade II* Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1188760 (Grade II* Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1188760',
+  },
+  nhle_w86_1188754: {
+    id: 'nhle_w86_1188754',
+    label:
+      'Historic England NHLE 1188754 — Furnaces approximately 30 metres south of Cheddleton Mill (Grade II* Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1188754 (Grade II* Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1188754',
+  },
+  nhle_w86_1038106: {
+    id: 'nhle_w86_1038106',
+    label:
+      'Historic England NHLE 1038106 — MILL COTTAGE ADJACENT TO CHEDDLETON MILL (SOUTH) (Grade II* Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038106 (Grade II* Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038106',
+  },
+  nhle_w86_1294611: {
+    id: 'nhle_w86_1294611',
+    label:
+      'Historic England NHLE 1294611 — MILL COTTAGE APPROXIMATELY 20 METRES SOUTH EAST OF CHEDDLETON FLINT MILL (Grade II* Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1294611 (Grade II* Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1294611',
+  },
+  nhle_w86_1021002: {
+    id: 'nhle_w86_1021002',
+    label: 'Historic England NHLE 1021002 — Consall Lime Kilns (Scheduled Monument)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1021002 (Scheduled Monument)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1021002',
+  },
+  commons_w86_pet_tramway_route_diagram: {
+    id: 'commons_w86_pet_tramway_route_diagram',
+    label:
+      'Wikimedia Commons / Geograph — Potteries Electric Traction Company (PET) tramway network route diagram showing Hanley, Bucknall, and Leek Road links (12 February 2012, Andrewrabbott)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Wikimedia Commons: Potteries Electric Traction Company.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Potteries_Electric_Traction_Company.jpg',
+  },
+  commons_w86_geograph_1092992: {
+    id: 'commons_w86_geograph_1092992',
+    label:
+      'Wikimedia Commons / Geograph — Botteslow Street, Hanley on the eastern industrial corridor (Geograph 1092992) (24 November 2008, Lynne Shaw)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1092992 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Botteslow_Street,_Hanley_-_geograph.org.uk_-_1092992.jpg',
+  },
+  commons_w86_geograph_6108894: {
+    id: 'commons_w86_geograph_6108894',
+    label:
+      'Wikimedia Commons / Geograph — Caldon Canal at Botteslow Street Bridge near Hanley, Stoke-on-Trent (Geograph 6108894) (4 September 2009, Roger Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6108894 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Canal_at_Botteslow_Street_Bridge_near_Hanley,_Stoke-on-Trent_-_geograph.org.uk_-_6108894.jpg',
+  },
+  commons_w86_geograph_3234047: {
+    id: 'commons_w86_geograph_3234047',
+    label:
+      'Wikimedia Commons / Geograph — Joiners Square crossroads on the former Potteries Electric Traction Leek Road tramway corridor (Geograph 3234047) (22 November 2012, Moston-Harratt)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3234047 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Joiners_Square_-_geograph.org.uk_-_3234047.jpg',
+  },
+  commons_w86_geograph_4068563: {
+    id: 'commons_w86_geograph_4068563',
+    label:
+      'Wikimedia Commons / Geograph — Victorian terraced houses along Leek Road near Joiners Square and Botteslow (Geograph 4068563) (12 July 2014, JThomas)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4068563 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Houses_on_Leek_Road_-_geograph.org.uk_-_4068563.jpg',
+  },
+  commons_w86_geograph_3194105: {
+    id: 'commons_w86_geograph_3194105',
+    label:
+      'Wikimedia Commons / Geograph — Fenton Court House and Town Hall frontage adjoining the historic Fenton–Botteslow parish boundary (Geograph 3194105) (3 October 2012, Dave Bevis)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3194105 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Fenton_-_Court_House_-_geograph.org.uk_-_3194105.jpg',
+  },
+  commons_w86_geograph_333055: {
+    id: 'commons_w86_geograph_333055',
+    label:
+      'Wikimedia Commons / Geograph — Carved Fenton coat of arms at Fenton Town Hall (Geograph 333055) (February 2006, Steven Birks)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 333055 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Fenton_coat_of_arms_at_Fenton_Town_Hall_-_geograph.org.uk_-_333055.jpg',
+  },
+  commons_w86_geograph_6736792: {
+    id: 'commons_w86_geograph_6736792',
+    label:
+      'Wikimedia Commons / Geograph — View across the Potteries and Botteslow valley from Berry Hill Fields (Geograph 6736792) (11 May 2019, Jonathan Hutchins)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6736792 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:The_Potteries_from_Berry_Hill_Fields_-_geograph.org.uk_-_6736792.jpg',
+  },
+  commons_w86_geograph_7949254: {
+    id: 'commons_w86_geograph_7949254',
+    label:
+      'Wikimedia Commons / Geograph — Church of St Chad, Bagnall (Grade II, NHLE 1038123) in the historic parish of Bucknall-cum-Bagnall (Geograph 7949254) (29 December 2024, Brian Deegan)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 7949254 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:St_Chad%27s_Church,_Bagnall_-_geograph.org.uk_-_7949254.jpg',
+  },
+  commons_w86_geograph_2557482: {
+    id: 'commons_w86_geograph_2557482',
+    label:
+      'Wikimedia Commons / Geograph — St Chad Parish Church, Bagnall showing its stone tower and churchyard (Geograph 2557482) (14 August 2011, William Starkey)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2557482 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:St_Chad%27s_Parish_Church,_Bagnall_-_geograph.org.uk_-_2557482.jpg',
+  },
+  commons_w86_geograph_1046413: {
+    id: 'commons_w86_geograph_1046413',
+    label:
+      'Wikimedia Commons / Geograph — Bagnall Parish Church (St Chad) approached across the village green (Geograph 1046413) (20 May 2008, Colin Park)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1046413 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Bagnall_Parish_Church_-_geograph.org.uk_-_1046413.jpg',
+  },
+  commons_w86_geograph_339373: {
+    id: 'commons_w86_geograph_339373',
+    label:
+      'Wikimedia Commons / Geograph — St Chad House, Bagnall (Grade II, NHLE 1374600) beside the village green (Geograph 339373) (15 February 2007, Steven Birks)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 339373 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:St._Chad%27s_House,_Bagnall_-_geograph.org.uk_-_339373.jpg',
+  },
+  commons_w86_geograph_339316: {
+    id: 'commons_w86_geograph_339316',
+    label:
+      'Wikimedia Commons / Geograph — The Stafford Arms public house, Bagnall (Grade II, NHLE 1374600) opposite St Chad Church (Geograph 339316) (15 February 2007, Steven Birks)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 339316 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:The_Stafford_Arms_Public_House,_Bagnall_-_geograph.org.uk_-_339316.jpg',
+  },
+  commons_w86_geograph_6501550: {
+    id: 'commons_w86_geograph_6501550',
+    label:
+      'Wikimedia Commons / Geograph — Medieval Wayside Village Cross, Bagnall (Grade II, NHLE 1038126) on the village green (Geograph 6501550) (8 January 2020, C Mayer)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6501550 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Old_Wayside_Cross_(geograph_6501550).jpg',
+  },
+  commons_w86_geograph_3562832: {
+    id: 'commons_w86_geograph_3562832',
+    label:
+      'Wikimedia Commons / Geograph — St Maria Goretti Roman Catholic Church, Bentilee (registered for marriages 1961, Geograph 3562832) (18 July 2013, David Weston)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3562832 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:St_Maria_Goretti_Roman_Catholic_Church,_Bentilee_-_geograph.org.uk_-_3562832.jpg',
+  },
+  commons_w86_geograph_358924: {
+    id: 'commons_w86_geograph_358924',
+    label:
+      'Wikimedia Commons / Geograph — St Andrew Parish Church, Sneyd Green serving the northern Leek Road corridor (Geograph 358924) (9 March 2007, Mike Eardley)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 358924 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:St._Andrew%27s_Parish_Church,_Sneyd_Green_-_geograph.org.uk_-_358924.jpg',
+  },
+  commons_w86_geograph_335682: {
+    id: 'commons_w86_geograph_335682',
+    label:
+      'Wikimedia Commons / Geograph — St Stephen Parish Church, Bentilee serving the post-war eastern estate (Geograph 335682) (11 February 2007, Steven Birks)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 335682 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:St._Stephens_Church,_Bentilee_-_geograph.org.uk_-_335682.jpg',
+  },
+  commons_w86_geograph_7935040: {
+    id: 'commons_w86_geograph_7935040',
+    label:
+      'Wikimedia Commons / Geograph — Hazelhurst Aqueduct carrying the Leek Branch over the Caldon Canal at Denford (Grade II, NHLE 1038095, Geograph 7935040) (22 June 2024, Colin Park)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 7935040 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Hazelhurst_Aqueduct,_Caldon_Canal,_Denford,_-_geograph.org.uk_-_7935040.jpg',
+  },
+  geograph_w86_6414693: {
+    id: 'geograph_w86_6414693',
+    label:
+      'Geograph Britain and Ireland — Hazlehurst Aqueduct on the Caldon Canal showing the brick arch carrying the Leek Branch overhead (Geograph 6414693) (2020, Brian Deegan)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6414693 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6414693',
+  },
+  commons_w86_geograph_3927358: {
+    id: 'commons_w86_geograph_3927358',
+    label:
+      'Wikimedia Commons / Geograph — Hazelhurst Aqueduct carrying the Caldon Canal Leek Branch above the main line (Geograph 3927358) (12 April 2014, David Martin)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3927358 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Hazlehurst_Aqueduct,_Caldon_Canal_-_geograph.org.uk_-_3927358.jpg',
+  },
+  geograph_w86_590299: {
+    id: 'geograph_w86_590299',
+    label:
+      'Geograph Britain and Ireland — Hazelhurst Junction where the Leek Branch parts from the main Caldon Canal (Geograph 590299) (2007, Roger D Kidd)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 590299 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/590299',
+  },
+  commons_w86_geograph_5279254: {
+    id: 'commons_w86_geograph_5279254',
+    label:
+      'Wikimedia Commons / Geograph — Canal signpost at Hazelhurst Junction marking the Caldon Canal and Leek Branch (Geograph 5279254) (6 February 2017, Colin Park)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5279254 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Canal_signpost_at_Hazelhurst_at_junction_of_Leek_Canal_%5E_Caldon_Canal_-_geograph.org.uk_-_5279254.jpg',
+  },
+  commons_w86_geograph_7935035: {
+    id: 'commons_w86_geograph_7935035',
+    label:
+      'Wikimedia Commons / Geograph — Hazelhurst Locks descending from the summit into the Churnet Valley on the Caldon Canal (Geograph 7935035) (22 June 2024, Colin Park)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 7935035 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Hazelhurst_Locks,_Caldon_Canal_-_geograph.org.uk_-_7935035.jpg',
+  },
+  commons_w86_geograph_2836146: {
+    id: 'commons_w86_geograph_2836146',
+    label:
+      'Wikimedia Commons / Geograph — Cheddleton Flint Mill (Grade II*, NHLE 1038107) beside the Caldon Canal and River Churnet (Geograph 2836146) (3 March 2012, Ashley Dace)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2836146 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Cheddleton_Flint_Mill_(geograph_2836146).jpg',
+  },
+  commons_w86_geograph_2836070: {
+    id: 'commons_w86_geograph_2836070',
+    label:
+      'Wikimedia Commons / Geograph — North Mill wet flint-grinding pan at Cheddleton Flint Mill, built on Thomas Benson 1726/1731 wet-grinding patents (Geograph 2836070) (3 March 2012, Ashley Dace)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2836070 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Cheddleton_Flint_Mill_-_North_Mill_Flint_Pan_(geograph_2836070).jpg',
+  },
+  commons_w86_geograph_589625: {
+    id: 'commons_w86_geograph_589625',
+    label:
+      'Wikimedia Commons / Geograph — Cheddleton Flint Mill seen from the Caldon Canal towpath (Geograph 589625) (15 October 2007, Roger Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 589625 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Flint_Mill_by_the_Caldon_Canal,_Cheddleton,_Staffordshire_-_geograph.org.uk_-_589625.jpg',
+  },
+  commons_w86_geograph_1731559: {
+    id: 'commons_w86_geograph_1731559',
+    label:
+      'Wikimedia Commons / Geograph — Froghall Basin terminus of the Caldon Canal beside the historic limestone wharves (Geograph 1731559) (12 February 2010, Alan Murray-Rust)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1731559 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Froghall_Basin_-_geograph.org.uk_-_1731559.jpg',
+  },
+  commons_w86_geograph_2449527: {
+    id: 'commons_w86_geograph_2449527',
+    label:
+      'Wikimedia Commons / Geograph — Lock entering Froghall Basin at the eastern terminus of the Caldon Canal (Geograph 2449527) (28 May 2011, Roger Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2449527 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Lock_into_Froghall_Basin,_Staffordshire_-_geograph.org.uk_-_2449527.jpg',
+  },
+  commons_w86_geograph_6426552: {
+    id: 'commons_w86_geograph_6426552',
+    label:
+      'Wikimedia Commons / Geograph — Leek Tunnel East Portal on the Caldon Canal Leek Branch authorized by 37 Geo. 3 c. 36 (Geograph 6426552) (21 March 2020, Brian Deegan)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6426552 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Leek_Tunnel_East_Portal_,_Caldon_Canal_Leek_Branch_-_geograph.org.uk_-_6426552.jpg',
+  },
+  // Wave 86 verified primary leads (PET/PMT, Botteslow/Fenton, Bagnall & Churches, Upper Caldon & Cheddleton Flint Mill)
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;

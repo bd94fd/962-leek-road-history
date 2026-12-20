@@ -630,6 +630,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     ],
     landmarks: [
       {
+        landmarkId: 'lillydale-colliery',
+        label: 'Lillydale Pit',
+        xPercent: 68,
+        yPercent: 68,
+        labelPlacement: 'top',
+      },
+      {
         landmarkId: 'hulton-abbey-scheduled-monument',
         label: 'Hulton Abbey',
         xPercent: 68,
@@ -2064,7 +2071,6 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'bfa_1946_eaw001883_eaw001883_england_1946.jpg',
       'bfa_1946_eaw001884_eaw001884_england_1946.jpg',
       'bfa_1946_eaw001885_eaw001885_england_1946.jpg',
-      'bfa_1948_eaw015070_eaw015070_england_1948.jpg',
       'bfa_1947_eaw008517_eaw008517_england_1947.jpg',
       'bfa_1947_eaw008518_eaw008518_england_1947.jpg',
       'bfa_1947_eaw008519_eaw008519_england_1947.jpg',

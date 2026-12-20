@@ -78,6 +78,7 @@ type ExcludedHomonym = (typeof EXCLUDED_HOMONYMS)[number];
 const CHECKLIST_BY_ID = new Map<string, ChecklistItem>(CHECKLIST.map((item) => [item.id, item]));
 
 const REPOSITORY_NAMES: Record<string, string> = {
+  CRT: 'Canal & River Trust',
   CWGC: 'Commonwealth War Graves Commission',
   EA: 'Environment Agency',
   FRP: 'FreeREG / Parish Registers',

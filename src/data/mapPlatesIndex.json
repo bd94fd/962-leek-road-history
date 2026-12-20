@@ -713,6 +713,31 @@
     }
   },
   {
+    "file": "commons_2007_st_andrews_sneyd_green_geograph_358924.jpg",
+    "caption": "St Andrew Parish Church, Sneyd Green serving the northern Leek Road corridor (Geograph 358924)",
+    "alt": "9 March 2007 documentary photograph: St Andrew Parish Church, Sneyd Green serving the northern Leek Road corridor (Geograph 358924)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 358924 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_358924",
+    "date": "9 March 2007",
+    "creator": "Mike Eardley",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Andrew%27s_Parish_Church,_Sneyd_Green_-_geograph.org.uk_-_358924.jpg",
+    "v": {
+      "480": "d31e1707",
+      "w": 640,
+      "h": 480,
+      "p": "p",
+      "f": "508fb0b7",
+      "a": {
+        "480": "0e44a0dd",
+        "f": "6559ef58"
+      }
+    }
+  },
+  {
     "file": "commons_2007_st_john_abbey_hulton_534233.jpg",
     "caption": "24 August 2007 view of St John's Parish Church, Abbey Hulton (Geograph 534233)",
     "alt": "August 2007 exterior photograph of St John parish church in Abbey Hulton, designed by R. Scrivener and Sons in the 1950s",
@@ -940,6 +965,35 @@
     }
   },
   {
+    "file": "commons_2010_froghall_basin_geograph_1731559.jpg",
+    "caption": "Froghall Basin terminus of the Caldon Canal beside the historic limestone wharves (Geograph 1731559)",
+    "alt": "12 February 2010 documentary photograph: Froghall Basin terminus of the Caldon Canal beside the historic limestone wharves (Geograph 1731559)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 1731559 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_1731559",
+    "date": "12 February 2010",
+    "creator": "Alan Murray-Rust",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Froghall_Basin_-_geograph.org.uk_-_1731559.jpg",
+    "v": {
+      "480": "bc9e3eaa",
+      "800": "b8fa4dab",
+      "1200": "c6585411",
+      "w": 1280,
+      "h": 959,
+      "p": "p",
+      "f": "098a67d7",
+      "a": {
+        "480": "b2395cf0",
+        "800": "9a46bc2a",
+        "1200": "43a27bbf",
+        "f": "90b99d0e"
+      }
+    }
+  },
+  {
     "file": "commons_2010_golden_cup_inn_hanley_4435734.jpg",
     "caption": "1 August 2010 view of The Golden Cup Inn (Grade II NHLE 1392575), Hanley (Geograph 4435734)",
     "alt": "August 2010 photograph of the Grade II listed Golden Cup Inn public house on the Northwood edge of Hanley",
@@ -1065,6 +1119,60 @@
     }
   },
   {
+    "file": "commons_2012_cheddleton_flint_mill_geograph_2836146.jpg",
+    "caption": "Cheddleton Flint Mill (Grade II*, NHLE 1038107) beside the Caldon Canal and River Churnet (Geograph 2836146)",
+    "alt": "3 March 2012 documentary photograph: Cheddleton Flint Mill (Grade II*, NHLE 1038107) beside the Caldon Canal and River Churnet (Geograph 2836146)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 2836146 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_2836146",
+    "date": "3 March 2012",
+    "creator": "Ashley Dace",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cheddleton_Flint_Mill_(geograph_2836146).jpg",
+    "v": {
+      "480": "2d313ff3",
+      "w": 640,
+      "h": 424,
+      "p": "p",
+      "f": "b43ae502",
+      "a": {
+        "480": "cd530f13",
+        "f": "73af6f15"
+      }
+    }
+  },
+  {
+    "file": "commons_2012_fenton_court_house_geograph_3194105.jpg",
+    "caption": "Fenton Court House and Town Hall frontage adjoining the historic Fenton–Botteslow parish boundary (Geograph 3194105)",
+    "alt": "3 October 2012 documentary photograph: Fenton Court House and Town Hall frontage adjoining the historic Fenton–Botteslow parish boundary (Geograph 3194105)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 3194105 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_3194105",
+    "date": "3 October 2012",
+    "creator": "Dave Bevis",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fenton_-_Court_House_-_geograph.org.uk_-_3194105.jpg",
+    "v": {
+      "480": "2703f778",
+      "800": "533ac14c",
+      "1200": "5148d18e",
+      "w": 1600,
+      "h": 1198,
+      "p": "p",
+      "f": "8fbbd0de",
+      "a": {
+        "480": "2219588a",
+        "800": "fb7e2ea7",
+        "1200": "0e4dccdf",
+        "f": "781a6928"
+      }
+    }
+  },
+  {
     "file": "commons_2012_joiners_square_3234064.jpg",
     "caption": "Joiners Square (photographed 22 November 2012, Geograph 3234064)",
     "alt": "Photograph of Joiners Square along the Stoke-on-Trent and Leek Road historic corridor, captured on 22 November 2012 by Moston-Harratt (Geograph 3234064)",
@@ -1086,6 +1194,35 @@
       "a": {
         "480": "3d5e5fc7",
         "f": "d0de1bac"
+      }
+    }
+  },
+  {
+    "file": "commons_2013_st_maria_goretti_bentilee_geograph_3562832.jpg",
+    "caption": "St Maria Goretti Roman Catholic Church, Bentilee (registered for marriages 1961, Geograph 3562832)",
+    "alt": "18 July 2013 documentary photograph: St Maria Goretti Roman Catholic Church, Bentilee (registered for marriages 1961, Geograph 3562832)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 3562832 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_3562832",
+    "date": "18 July 2013",
+    "creator": "David Weston",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Maria_Goretti_Roman_Catholic_Church,_Bentilee_-_geograph.org.uk_-_3562832.jpg",
+    "v": {
+      "480": "3124454c",
+      "800": "f49057c9",
+      "1200": "d56fc752",
+      "w": 1600,
+      "h": 1200,
+      "p": "p",
+      "f": "2723e4ff",
+      "a": {
+        "480": "81d8229b",
+        "800": "3e035482",
+        "1200": "742497b7",
+        "f": "ec3c4343"
       }
     }
   },
@@ -1783,6 +1920,33 @@
     }
   },
   {
+    "file": "commons_2019_caldon_canal_east_northwood_6342032.jpg",
+    "caption": "Caldon Canal east of Northwood in Stoke-on-Trent running parallel to the Leek Road corridor (Geograph 6342032)",
+    "alt": "Colour waterside view looking along the tree-lined Caldon Canal channel and surfaced towpath east of Northwood near the Hanley and Bucknall corridor",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 6342032",
+    "sourceId": "commons_2019_caldon_canal_east_northwood_6342032",
+    "date": "15 September 2019",
+    "creator": "Roger D Kidd",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caldon_Canal_east_of_Northwood_in_Stoke-on-Trent_-_geograph.org.uk_-_6342032.jpg",
+    "v": {
+      "480": "2dfd4fe2",
+      "800": "b2f233ec",
+      "w": 960,
+      "h": 1280,
+      "p": "p",
+      "f": "fef36b37",
+      "a": {
+        "480": "8500eb40",
+        "800": "b3ce4487",
+        "f": "af2f466e"
+      }
+    }
+  },
+  {
     "file": "commons_2019_carmountside_crematorium_6040360.jpg",
     "caption": "31 January 2019 view of Carmountside Crematorium, Stoke-on-Trent (Geograph 6040360)",
     "alt": "January 2019 exterior photograph of Carmountside Crematorium buildings and landscaped grounds off Leek Road",
@@ -1959,6 +2123,37 @@
         "1200": "303acfda",
         "1600": "fa09eb6b",
         "f": "8cd1ad8e"
+      }
+    }
+  },
+  {
+    "file": "commons_2020_leek_tunnel_east_portal_geograph_6426552.jpg",
+    "caption": "Leek Tunnel East Portal on the Caldon Canal Leek Branch authorized by 37 Geo. 3 c. 36 (Geograph 6426552)",
+    "alt": "21 March 2020 documentary photograph: Leek Tunnel East Portal on the Caldon Canal Leek Branch authorized by 37 Geo. 3 c. 36 (Geograph 6426552)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 6426552 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_6426552",
+    "date": "21 March 2020",
+    "creator": "Brian Deegan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leek_Tunnel_East_Portal_,_Caldon_Canal_Leek_Branch_-_geograph.org.uk_-_6426552.jpg",
+    "v": {
+      "480": "a72590eb",
+      "800": "8fe81a33",
+      "1200": "53767800",
+      "1600": "bab07a0e",
+      "w": 2000,
+      "h": 1333,
+      "p": "p",
+      "f": "2925c76e",
+      "a": {
+        "480": "53db382e",
+        "800": "99e42170",
+        "1200": "c116e359",
+        "1600": "6cece46a",
+        "f": "2d3c3ed5"
       }
     }
   },
@@ -2147,6 +2342,37 @@
     }
   },
   {
+    "file": "commons_2024_hazelhurst_aqueduct_geograph_7935040.jpg",
+    "caption": "Hazelhurst Aqueduct carrying the Leek Branch over the Caldon Canal at Denford (Grade II, NHLE 1038095, Geograph 7935040)",
+    "alt": "22 June 2024 documentary photograph: Hazelhurst Aqueduct carrying the Leek Branch over the Caldon Canal at Denford (Grade II, NHLE 1038095, Geograph 7935040)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 7935040 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_7935040",
+    "date": "22 June 2024",
+    "creator": "Colin Park",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hazelhurst_Aqueduct,_Caldon_Canal,_Denford,_-_geograph.org.uk_-_7935040.jpg",
+    "v": {
+      "480": "6cfb4340",
+      "800": "0f35795f",
+      "1200": "109a4873",
+      "1600": "df0b0293",
+      "w": 2400,
+      "h": 1348,
+      "p": "p",
+      "f": "7a73f938",
+      "a": {
+        "480": "78e4bc14",
+        "800": "288404df",
+        "1200": "cc78a209",
+        "1600": "238e40a9",
+        "f": "ed378fd8"
+      }
+    }
+  },
+  {
     "file": "commons_2024_pithead_wheel_at_central_forest_park_7928041.jpg",
     "caption": "Pithead wheel at Central Forest Park (photographed 29 March 2024, Geograph 7928041)",
     "alt": "Photograph of Pithead wheel at Central Forest Park along the Stoke-on-Trent and Leek Road historic corridor, captured on 29 March 2024 by Jonathan Hutchins (Geograph 7928041)",
@@ -2174,6 +2400,37 @@
         "1200": "ebfa689d",
         "1600": "9b8bd605",
         "f": "eabab14a"
+      }
+    }
+  },
+  {
+    "file": "commons_2024_st_chads_church_bagnall_geograph_7949254.jpg",
+    "caption": "Church of St Chad, Bagnall (Grade II, NHLE 1038123) in the historic parish of Bucknall-cum-Bagnall (Geograph 7949254)",
+    "alt": "29 December 2024 documentary photograph: Church of St Chad, Bagnall (Grade II, NHLE 1038123) in the historic parish of Bucknall-cum-Bagnall (Geograph 7949254)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 7949254 (Wikimedia Commons)",
+    "sourceId": "commons_w86_geograph_7949254",
+    "date": "29 December 2024",
+    "creator": "Brian Deegan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Chad%27s_Church,_Bagnall_-_geograph.org.uk_-_7949254.jpg",
+    "v": {
+      "480": "6601bdb2",
+      "800": "266b4890",
+      "1200": "6e0e434c",
+      "1600": "2a58f25a",
+      "w": 2000,
+      "h": 1334,
+      "p": "p",
+      "f": "63a2fbef",
+      "a": {
+        "480": "446eb2ae",
+        "800": "de9811f0",
+        "1200": "6676311c",
+        "1600": "180871bd",
+        "f": "7474aaf7"
       }
     }
   },

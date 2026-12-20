@@ -39,8 +39,8 @@ describe('Phase 2A — OSGB36 grid conversion, quarantined leads UI, Firecrawl c
     expect(sawMills?.gridSquare).toBe('SJ9047');
 
     for (const lm of MAP_LANDMARKS) {
-      expect(lm.gridRef).toMatch(/^SJ \d{3} \d{3}$/);
-      expect(lm.gridSquare).toMatch(/^SJ\d{4}$/);
+      expect(lm.gridRef).toMatch(/^(?:SJ|SK) \d{3} \d{3}$/);
+      expect(lm.gridSquare).toMatch(/^(?:SJ|SK)\d{4}$/);
     }
   });
 

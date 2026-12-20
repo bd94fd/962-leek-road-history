@@ -19,7 +19,10 @@
     "\\b(?:Little|Over|Middle)\\s+Hulton\\b",
     "\\bNorthwood(?:,\\s*|\\s+)(?:Shrewsbury|Ruislip|Middlesex)\\b",
     "\\bMossfield(?:,\\s*|\\s+)Oban\\b",
-    "\\bBlakelow(?:,\\s*|\\s+)(?:Swynnerton|Cheshire)\\b"
+    "\\bBlakelow(?:,\\s*|\\s+)(?:Swynnerton|Cheshire)\\b",
+    "\\bSneyd\\s+Park\\b",
+    "\\bAvon\\s+Gorge\\b",
+    "\\bClifton\\s+Suspension\\s+Bridge\\b"
   ],
   "excludedBankruptcyPatterns": [
     "\\blondon_gazette_1975_tanners_rd_23\\b",

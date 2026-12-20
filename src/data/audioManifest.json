@@ -19,7 +19,7 @@
         "durationSec": 109.2,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.67
           },
           {
@@ -49,7 +49,7 @@
         "durationSec": 95.76,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.01
           },
           {
@@ -81,7 +81,7 @@
         "durationSec": 120.33,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.84
           },
           {
@@ -111,7 +111,7 @@
         "durationSec": 108.28,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.11
           },
           {
@@ -143,7 +143,7 @@
         "durationSec": 93.44,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.46
           },
           {
@@ -173,7 +173,7 @@
         "durationSec": 80.79,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.73
           },
           {
@@ -205,7 +205,7 @@
         "durationSec": 177.51,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.93
           },
           {
@@ -235,7 +235,7 @@
         "durationSec": 155.75,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.18
           },
           {
@@ -247,7 +247,7 @@
             "endSec": 37.62
           },
           {
-            "startSec": 38.0,
+            "startSec": 38,
             "endSec": 91.71
           },
           {
@@ -264,61 +264,61 @@
     "story:statutory-heritage-caldon-and-abbey": {
       "male": {
         "src": "/audio/male/story-statutory-heritage-caldon-and-abbey.mp3",
-        "durationSec": 145.56,
+        "durationSec": 164.69,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.91
           },
           {
             "startSec": 5.29,
-            "endSec": 28.39
+            "endSec": 42.08
           },
           {
-            "startSec": 28.77,
-            "endSec": 46.41
+            "startSec": 42.46,
+            "endSec": 60.1
           },
           {
-            "startSec": 46.79,
-            "endSec": 83.41
+            "startSec": 60.48,
+            "endSec": 102.54
           },
           {
-            "startSec": 83.79,
-            "endSec": 108.79
+            "startSec": 102.92,
+            "endSec": 127.92
           },
           {
-            "startSec": 109.17,
-            "endSec": 145.56
+            "startSec": 128.3,
+            "endSec": 164.69
           }
         ]
       },
       "female": {
         "src": "/audio/female/story-statutory-heritage-caldon-and-abbey.mp3",
-        "durationSec": 130.29,
+        "durationSec": 147.39,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.27
           },
           {
             "startSec": 4.65,
-            "endSec": 25.6
+            "endSec": 36.6
           },
           {
-            "startSec": 25.98,
-            "endSec": 41.38
+            "startSec": 36.98,
+            "endSec": 52.38
           },
           {
-            "startSec": 41.76,
-            "endSec": 73.9
+            "startSec": 52.76,
+            "endSec": 91
           },
           {
-            "startSec": 74.28,
-            "endSec": 96.66
+            "startSec": 91.38,
+            "endSec": 113.76
           },
           {
-            "startSec": 97.04,
-            "endSec": 130.29
+            "startSec": 114.14,
+            "endSec": 147.39
           }
         ]
       }
@@ -329,7 +329,7 @@
         "durationSec": 87.25,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.69
           },
           {
@@ -359,7 +359,7 @@
         "durationSec": 76.18,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.22
           },
           {
@@ -391,7 +391,7 @@
         "durationSec": 153.86,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.71
           },
           {
@@ -421,7 +421,7 @@
         "durationSec": 138.54,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.03
           },
           {
@@ -453,7 +453,7 @@
         "durationSec": 88.57,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.11
           },
           {
@@ -483,7 +483,7 @@
         "durationSec": 77.14,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.28
           },
           {
@@ -515,7 +515,7 @@
         "durationSec": 115.85,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.48
           },
           {
@@ -545,7 +545,7 @@
         "durationSec": 102.05,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.67
           },
           {
@@ -577,7 +577,7 @@
         "durationSec": 195.79,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.35
           },
           {
@@ -607,7 +607,7 @@
         "durationSec": 175.74,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.82
           },
           {
@@ -636,10 +636,10 @@
     "story:waterwheel-flint-mill": {
       "male": {
         "src": "/audio/male/story-waterwheel-flint-mill.mp3",
-        "durationSec": 93.65,
+        "durationSec": 174.4,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.29
           },
           {
@@ -652,24 +652,24 @@
           },
           {
             "startSec": 37.36,
-            "endSec": 56.92
+            "endSec": 56.93
           },
           {
-            "startSec": 57.3,
-            "endSec": 77.08
-          },
-          {
-            "startSec": 77.46,
+            "startSec": 57.31,
             "endSec": 93.65
+          },
+          {
+            "startSec": 94.03,
+            "endSec": 174.4
           }
         ]
       },
       "female": {
         "src": "/audio/female/story-waterwheel-flint-mill.mp3",
-        "durationSec": 81.43,
+        "durationSec": 154.11,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.58
           },
           {
@@ -686,11 +686,11 @@
           },
           {
             "startSec": 50.07,
-            "endSec": 67.76
+            "endSec": 81.43
           },
           {
-            "startSec": 68.14,
-            "endSec": 81.43
+            "startSec": 81.81,
+            "endSec": 154.11
           }
         ]
       }
@@ -701,12 +701,12 @@
         "durationSec": 175.96,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 5.99
           },
           {
             "startSec": 6.37,
-            "endSec": 26.0
+            "endSec": 26
           },
           {
             "startSec": 26.38,
@@ -731,7 +731,7 @@
         "durationSec": 157.67,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 5.08
           },
           {
@@ -763,7 +763,7 @@
         "durationSec": 90.73,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.75
           },
           {
@@ -793,7 +793,7 @@
         "durationSec": 79.16,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.26
           },
           {
@@ -825,7 +825,7 @@
         "durationSec": 166.83,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.84
           },
           {
@@ -855,7 +855,7 @@
         "durationSec": 150.44,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.2
           },
           {
@@ -887,7 +887,7 @@
         "durationSec": 138.27,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.78
           },
           {
@@ -917,7 +917,7 @@
         "durationSec": 125.69,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.97
           },
           {
@@ -946,10 +946,10 @@
     "story:botteslow-eastwood-industrial-corridor": {
       "male": {
         "src": "/audio/male/story-botteslow-eastwood-industrial-corridor.mp3",
-        "durationSec": 110.4,
+        "durationSec": 174.76,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.82
           },
           {
@@ -958,28 +958,28 @@
           },
           {
             "startSec": 17.66,
-            "endSec": 37.03
+            "endSec": 37.02
           },
           {
-            "startSec": 37.41,
-            "endSec": 61.75
+            "startSec": 37.4,
+            "endSec": 61.74
           },
           {
-            "startSec": 62.13,
-            "endSec": 84.93
-          },
-          {
-            "startSec": 85.31,
+            "startSec": 62.12,
             "endSec": 110.4
+          },
+          {
+            "startSec": 110.78,
+            "endSec": 174.76
           }
         ]
       },
       "female": {
         "src": "/audio/female/story-botteslow-eastwood-industrial-corridor.mp3",
-        "durationSec": 98.0,
+        "durationSec": 157.1,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.35
           },
           {
@@ -996,11 +996,11 @@
           },
           {
             "startSec": 54.23,
-            "endSec": 74.47
+            "endSec": 98
           },
           {
-            "startSec": 74.85,
-            "endSec": 98.0
+            "startSec": 98.38,
+            "endSec": 157.1
           }
         ]
       }
@@ -1011,7 +1011,7 @@
         "durationSec": 163.34,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.05
           },
           {
@@ -1041,7 +1041,7 @@
         "durationSec": 147.7,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.35
           },
           {
@@ -1057,7 +1057,7 @@
             "endSec": 85.62
           },
           {
-            "startSec": 86.0,
+            "startSec": 86,
             "endSec": 124.35
           },
           {
@@ -1073,7 +1073,7 @@
         "durationSec": 159.75,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.46
           },
           {
@@ -1103,7 +1103,7 @@
         "durationSec": 144.33,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.71
           },
           {
@@ -1135,7 +1135,7 @@
         "durationSec": 79.19,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.54
           },
           {
@@ -1165,7 +1165,7 @@
         "durationSec": 68.71,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.03
           },
           {
@@ -1197,7 +1197,7 @@
         "durationSec": 94.72,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.63
           },
           {
@@ -1227,7 +1227,7 @@
         "durationSec": 81.94,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.84
           },
           {
@@ -1259,7 +1259,7 @@
         "durationSec": 175.25,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.03
           },
           {
@@ -1289,7 +1289,7 @@
         "durationSec": 156.09,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.26
           },
           {
@@ -1318,10 +1318,10 @@
     "story:village-school-and-st-marys": {
       "male": {
         "src": "/audio/male/story-village-school-and-st-marys.mp3",
-        "durationSec": 122.15,
+        "durationSec": 177.17,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.46
           },
           {
@@ -1334,24 +1334,24 @@
           },
           {
             "startSec": 35.4,
-            "endSec": 67.44
+            "endSec": 67.43
           },
           {
-            "startSec": 67.82,
-            "endSec": 94.63
+            "startSec": 67.81,
+            "endSec": 122.14
           },
           {
-            "startSec": 95.01,
-            "endSec": 122.15
+            "startSec": 122.52,
+            "endSec": 177.17
           }
         ]
       },
       "female": {
         "src": "/audio/female/story-village-school-and-st-marys.mp3",
-        "durationSec": 111.59,
+        "durationSec": 165.1,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.82
           },
           {
@@ -1368,11 +1368,11 @@
           },
           {
             "startSec": 60.61,
-            "endSec": 85.72
+            "endSec": 111.59
           },
           {
-            "startSec": 86.1,
-            "endSec": 111.59
+            "startSec": 111.97,
+            "endSec": 165.1
           }
         ]
       }
@@ -1380,40 +1380,40 @@
     "story:corridor-inns-and-pubs": {
       "male": {
         "src": "/audio/male/story-corridor-inns-and-pubs.mp3",
-        "durationSec": 159.44,
+        "durationSec": 194.34,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.91
           },
           {
             "startSec": 5.29,
-            "endSec": 20.62
+            "endSec": 20.63
           },
           {
-            "startSec": 21.0,
-            "endSec": 37.96
+            "startSec": 21.01,
+            "endSec": 37.97
           },
           {
-            "startSec": 38.34,
+            "startSec": 38.35,
             "endSec": 87.04
           },
           {
             "startSec": 87.42,
-            "endSec": 122.95
+            "endSec": 159.45
           },
           {
-            "startSec": 123.33,
-            "endSec": 159.44
+            "startSec": 159.83,
+            "endSec": 194.34
           }
         ]
       },
       "female": {
         "src": "/audio/female/story-corridor-inns-and-pubs.mp3",
-        "durationSec": 143.44,
+        "durationSec": 174.09,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.16
           },
           {
@@ -1426,15 +1426,15 @@
           },
           {
             "startSec": 32.56,
-            "endSec": 77.86
+            "endSec": 77.87
           },
           {
-            "startSec": 78.24,
-            "endSec": 111.52
-          },
-          {
-            "startSec": 111.9,
+            "startSec": 78.25,
             "endSec": 143.44
+          },
+          {
+            "startSec": 143.82,
+            "endSec": 174.09
           }
         ]
       }
@@ -1445,7 +1445,7 @@
         "durationSec": 246.88,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.05
           },
           {
@@ -1475,7 +1475,7 @@
         "durationSec": 225.89,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.07
           },
           {
@@ -1507,7 +1507,7 @@
         "durationSec": 187.83,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 9.41
           },
           {
@@ -1537,7 +1537,7 @@
         "durationSec": 167.29,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 8.04
           },
           {
@@ -1569,7 +1569,7 @@
         "durationSec": 122.36,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.79
           },
           {
@@ -1599,7 +1599,7 @@
         "durationSec": 108.28,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.13
           },
           {
@@ -1625,13 +1625,137 @@
         ]
       }
     },
+    "story:bagnall-and-corridor-churches": {
+      "male": {
+        "src": "/audio/male/story-bagnall-and-corridor-churches.mp3",
+        "durationSec": 215.92,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 3.05
+          },
+          {
+            "startSec": 3.43,
+            "endSec": 20.11
+          },
+          {
+            "startSec": 20.49,
+            "endSec": 37.99
+          },
+          {
+            "startSec": 38.37,
+            "endSec": 89.6
+          },
+          {
+            "startSec": 89.98,
+            "endSec": 152.54
+          },
+          {
+            "startSec": 152.92,
+            "endSec": 215.92
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-bagnall-and-corridor-churches.mp3",
+        "durationSec": 198.94,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 2.56
+          },
+          {
+            "startSec": 2.94,
+            "endSec": 17.57
+          },
+          {
+            "startSec": 17.95,
+            "endSec": 33.53
+          },
+          {
+            "startSec": 33.91,
+            "endSec": 82.26
+          },
+          {
+            "startSec": 82.64,
+            "endSec": 141.68
+          },
+          {
+            "startSec": 142.06,
+            "endSec": 198.94
+          }
+        ]
+      }
+    },
+    "story:hazelhurst-aqueduct-and-upper-caldon": {
+      "male": {
+        "src": "/audio/male/story-hazelhurst-aqueduct-and-upper-caldon.mp3",
+        "durationSec": 181.65,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 4.18
+          },
+          {
+            "startSec": 4.56,
+            "endSec": 23.16
+          },
+          {
+            "startSec": 23.54,
+            "endSec": 41.36
+          },
+          {
+            "startSec": 41.74,
+            "endSec": 80.15
+          },
+          {
+            "startSec": 80.53,
+            "endSec": 126.05
+          },
+          {
+            "startSec": 126.43,
+            "endSec": 181.65
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-hazelhurst-aqueduct-and-upper-caldon.mp3",
+        "durationSec": 161.66,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 3.29
+          },
+          {
+            "startSec": 3.67,
+            "endSec": 20.03
+          },
+          {
+            "startSec": 20.41,
+            "endSec": 36.09
+          },
+          {
+            "startSec": 36.47,
+            "endSec": 70.04
+          },
+          {
+            "startSec": 70.42,
+            "endSec": 112.38
+          },
+          {
+            "startSec": 112.76,
+            "endSec": 161.66
+          }
+        ]
+      }
+    },
     "guided:chronological-era:tour-1840-turnpike-tithe": {
       "male": {
         "src": "/audio/male/guided-chronological-era-tour-1840-turnpike-tithe.mp3",
         "durationSec": 48.34,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.79
           },
           {
@@ -1649,7 +1773,7 @@
         "durationSec": 43.16,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.15
           },
           {
@@ -1669,7 +1793,7 @@
         "durationSec": 54.34,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.5
           },
           {
@@ -1687,7 +1811,7 @@
         "durationSec": 48.36,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.71
           },
           {
@@ -1707,7 +1831,7 @@
         "durationSec": 43.65,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.31
           },
           {
@@ -1725,7 +1849,7 @@
         "durationSec": 37.91,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.54
           },
           {
@@ -1745,7 +1869,7 @@
         "durationSec": 63.81,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.48
           },
           {
@@ -1763,7 +1887,7 @@
         "durationSec": 60.25,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.9
           },
           {
@@ -1783,7 +1907,7 @@
         "durationSec": 69.24,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.82
           },
           {
@@ -1801,7 +1925,7 @@
         "durationSec": 60.99,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.07
           },
           {
@@ -1818,19 +1942,19 @@
     "guided:chronological-era:tour-2009-2026-modern-corridor": {
       "male": {
         "src": "/audio/male/guided-chronological-era-tour-2009-2026-modern-corridor.mp3",
-        "durationSec": 37.0,
+        "durationSec": 37,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.46
           },
           {
             "startSec": 3.84,
-            "endSec": 9.0
+            "endSec": 9
           },
           {
             "startSec": 9.38,
-            "endSec": 37.0
+            "endSec": 37
           }
         ]
       },
@@ -1839,7 +1963,7 @@
         "durationSec": 35.02,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.84
           },
           {
@@ -1859,7 +1983,7 @@
         "durationSec": 31.52,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.73
           },
           {
@@ -1877,7 +2001,7 @@
         "durationSec": 28.38,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.32
           },
           {
@@ -1897,7 +2021,7 @@
         "durationSec": 29.02,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.94
           },
           {
@@ -1915,12 +2039,12 @@
         "durationSec": 25.25,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.24
           },
           {
             "startSec": 2.62,
-            "endSec": 8.0
+            "endSec": 8
           },
           {
             "startSec": 8.38,
@@ -1935,7 +2059,7 @@
         "durationSec": 36.04,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.07
           },
           {
@@ -1953,7 +2077,7 @@
         "durationSec": 32.48,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.45
           },
           {
@@ -1973,7 +2097,7 @@
         "durationSec": 30.49,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 5.23
           },
           {
@@ -1991,7 +2115,7 @@
         "durationSec": 25.89,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.05
           },
           {
@@ -2011,7 +2135,7 @@
         "durationSec": 30.28,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.5
           },
           {
@@ -2029,7 +2153,7 @@
         "durationSec": 26.29,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.9
           },
           {
@@ -2049,12 +2173,12 @@
         "durationSec": 44.06,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.42
           },
           {
             "startSec": 4.8,
-            "endSec": 11.0
+            "endSec": 11
           },
           {
             "startSec": 11.38,
@@ -2067,7 +2191,7 @@
         "durationSec": 38.87,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.65
           },
           {

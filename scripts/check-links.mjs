@@ -30,7 +30,7 @@ const REQUEST_TIMEOUT_MS = 10_000;
 const TNA_DETAILS_REGEX =
   /^https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\/([A-Za-z0-9-]+)\/?$/;
 export const GAZETTE_URL_REGEX =
-  /^https:\/\/(?:www\.)?thegazette\.co\.uk\/(?:(London|Edinburgh|Belfast)\/issue\/(\d+)(?:\/(?:supplement\/\d+\/)?page\/(\d+))?|notice\/(\d+))(?:\/data\.json)?\/?$/i;
+  /^https:\/\/(?:www\.)?thegazette\.co\.uk\/(?:(London|Edinburgh|Belfast)\/issue\/(\d+)(?:\/(?:supplement\/(\d+)(?:\/page\/(\d+))?|page\/(\d+)))?|notice\/(\d+))(?:\/data\.json)?\/?$/i;
 export const TNA_RATE_LIMIT_DELAY_MS = 250;
 export const GAZETTE_RATE_LIMIT_DELAY_MS = 250;
 export { drainResponseBody };
@@ -1588,6 +1588,37 @@ function getHostKey(item, targetUrl) {
   }
 }
 
+const ALLOWLIST_SOFT_SKIP_STATUSES = new Set([202, 403, 405]);
+
+function normalizeIsoDateString(raw) {
+  if (!raw || typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  const isoMatch = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (isoMatch) return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+  const parsed = Date.parse(trimmed);
+  if (Number.isNaN(parsed)) return null;
+  return new Date(parsed).toISOString().slice(0, 10);
+}
+
+function extractGazettePublicationDates(data) {
+  const dates = new Set();
+  const add = (val) => {
+    const iso = normalizeIsoDateString(val);
+    if (iso) dates.add(iso);
+  };
+  add(data?.published);
+  add(data?.updated);
+  add(data?.['f:publication-date']);
+  if (Array.isArray(data?.entry)) {
+    for (const entry of data.entry) {
+      add(entry?.published);
+      add(entry?.updated);
+      add(entry?.['f:publication-date']);
+    }
+  }
+  return dates;
+}
+
 export async function probeGazetteUrl(item, circuitBreaker, options = {}) {
   const {
     timeoutMs = REQUEST_TIMEOUT_MS,
@@ -1596,6 +1627,7 @@ export async function probeGazetteUrl(item, circuitBreaker, options = {}) {
     lookup,
     sleepFn = sleep,
     expectedKeywords = item?.expectedKeywords,
+    expectedDate = item?.expectedDate,
     maxResponseBytes = DEFAULT_MAX_JSON_BYTES,
   } = options;
   const rawUrl = String(item?.canonicalUrl ?? item?.url ?? '').trim();
@@ -1684,6 +1716,17 @@ export async function probeGazetteUrl(item, circuitBreaker, options = {}) {
         error: `Gazette JSON payload matches excluded personal bankruptcy reference (${apiUrl})`,
       };
     }
+    if (expectedDate) {
+      const expectedIso = normalizeIsoDateString(expectedDate);
+      const foundDates = extractGazettePublicationDates(data);
+      if (expectedIso && foundDates.size > 0 && !foundDates.has(expectedIso)) {
+        return {
+          ok: false,
+          status: res.status,
+          error: `Gazette publication date mismatch: expected ${expectedIso}, got [${[...foundDates].join(', ')}] (${apiUrl})`,
+        };
+      }
+    }
     if (Array.isArray(expectedKeywords) && expectedKeywords.length > 0) {
       const lower = serialized.toLowerCase();
       const matched = expectedKeywords.some((kw) => lower.includes(String(kw).toLowerCase()));
@@ -1727,6 +1770,7 @@ export async function runLiveLinkChecks({
   tnaToCheck,
   gazetteToCheck = [],
   sourceArchiveRefsByUrl,
+  allowlistDomains = [],
   circuitBreaker = createCircuitBreaker(),
   concurrency = CHECK_LINKS_CONCURRENCY,
   perHostConcurrency = CHECK_LINKS_PER_HOST_CONCURRENCY,
@@ -1775,15 +1819,22 @@ export async function runLiveLinkChecks({
   ]);
 
   const passed = [];
+  const skipped = [];
   const failed = [];
   for (const { item, result } of [...standardResults, ...tnaResults, ...gazetteResults]) {
     if (result.ok) {
       passed.push({ ...item, status: result.status });
     } else {
-      failed.push({ ...item, status: result.status, error: result.error });
+      const host = item.hostname ?? getHostKey(item, item.canonicalUrl ?? item.url);
+      const allowMatch = findAllowlistMatch(host, allowlistDomains);
+      if (allowMatch && ALLOWLIST_SOFT_SKIP_STATUSES.has(result.status)) {
+        skipped.push({ ...item, status: result.status, reason: allowMatch.reason });
+      } else {
+        failed.push({ ...item, status: result.status, error: result.error });
+      }
     }
   }
-  return { passed, failed };
+  return { passed, skipped, failed };
 }
 
 async function runCli() {
@@ -1830,12 +1881,7 @@ async function runCli() {
       skipped.push({ ...item, reason: 'Tile template or bare WMS endpoint' });
       continue;
     }
-    const match = findAllowlistMatch(item.hostname, allowlistDomains);
-    if (match) {
-      skipped.push({ ...item, reason: match.reason });
-    } else {
-      toCheck.push(item);
-    }
+    toCheck.push(item);
   }
 
   const tnaToCheck = [];
@@ -1853,13 +1899,19 @@ async function runCli() {
   }
 
   const circuitBreaker = createCircuitBreaker();
-  const { passed, failed } = await runLiveLinkChecks({
+  const {
+    passed,
+    skipped: softSkipped,
+    failed,
+  } = await runLiveLinkChecks({
     standardToCheck,
     tnaToCheck,
     gazetteToCheck,
     sourceArchiveRefsByUrl,
+    allowlistDomains,
     circuitBreaker,
   });
+  skipped.push(...softSkipped);
 
   console.log(
     `Live link check summary: ${passed.length} passed, ${skipped.length} skipped (allowlisted), ${failed.length} failed (out of ${uniqueByUrl.size} unique URLs).`

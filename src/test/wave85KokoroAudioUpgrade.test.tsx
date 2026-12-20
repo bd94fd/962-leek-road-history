@@ -161,9 +161,9 @@ function makeMockAudioContext(narratorVoice: 'male' | 'female'): AudioTourContex
 }
 
 describe('Wave 85 — Kokoro-82M Audio Upgrade & Service Worker Cache Busting', () => {
-  it('bumps AUDIO_CACHE to bucknall-archive-audio-v2 and purges stale v1 audio cache on SW activate', async () => {
+  it('bumps AUDIO_CACHE to bucknall-archive-audio-v3 and purges stale v1 audio cache on SW activate', async () => {
     const swSource = fs.readFileSync(path.resolve(process.cwd(), 'public', 'sw.js'), 'utf8');
-    expect(swSource).toContain("const AUDIO_CACHE = 'bucknall-archive-audio-v2';");
+    expect(swSource).toContain("const AUDIO_CACHE = 'bucknall-archive-audio-v3';");
 
     const harness = createSwHarness();
     harness.store.set(
@@ -171,14 +171,14 @@ describe('Wave 85 — Kokoro-82M Audio Upgrade & Service Worker Cache Busting', 
       new Map([['/audio/male/story-trent-terrace.mp3', new Response('stale')]])
     );
     harness.store.set(
-      'bucknall-archive-audio-v2',
+      'bucknall-archive-audio-v3',
       new Map([['/audio/male/story-trent-terrace.mp3?v=2', new Response('fresh')]])
     );
 
     await harness.dispatchActivate();
 
     expect(harness.store.has('bucknall-archive-audio-v1')).toBe(false);
-    expect(harness.store.has('bucknall-archive-audio-v2')).toBe(true);
+    expect(harness.store.has('bucknall-archive-audio-v3')).toBe(true);
   });
 
   it('caches and slices Range requests for versioned ?v=2 audio URLs without hitting stale unversioned SAVED_TRAIL_CACHE entries', async () => {
@@ -215,7 +215,7 @@ describe('Wave 85 — Kokoro-82M Audio Upgrade & Service Worker Cache Busting', 
     expect(res?.status).toBe(206);
     expect(Array.from(new Uint8Array(await (res as Response).arrayBuffer()))).toEqual([9, 8]);
 
-    const v2Bucket = harness.store.get('bucknall-archive-audio-v2');
+    const v2Bucket = harness.store.get('bucknall-archive-audio-v3');
     expect(v2Bucket?.has('/audio/female/story-trent-terrace.mp3?v=2')).toBe(true);
   });
 

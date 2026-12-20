@@ -21,10 +21,6 @@
       "reason": "Historic England aerial archive blocked by Cloudflare (HTTP 403)"
     },
     {
-      "domain": "geograph.org.uk",
-      "reason": "Geograph UK returns slider bot check (HTTP 403)"
-    },
-    {
       "domain": "findmypast.co.uk",
       "reason": "Paywalled / bot-blocked genealogy portal"
     }

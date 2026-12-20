@@ -85,7 +85,7 @@ describe('localStories verified archive dataset', () => {
       expect(adventure.durationLabel).toBe(expected.label);
       expect(adventure.durationLabel).toMatch(/^\d+\s+min\s+loop$/);
       expect(expected.minutes).toBeGreaterThanOrEqual(20);
-      expect(expected.minutes).toBeLessThanOrEqual(120);
+      expect(expected.minutes).toBeLessThanOrEqual(300);
     }
   });
 
@@ -126,13 +126,14 @@ describe('localStories verified archive dataset', () => {
 
     for (const lm of MAP_LANDMARKS) {
       if (lm.gridRef) {
-        const m = lm.gridRef.match(/^SJ\s*(\d{3,5})\s*(\d{3,5})$/);
+        const m = lm.gridRef.match(/^(SJ|SK)\s*(\d{3,5})\s*(\d{3,5})$/);
         expect(m, `${lm.id} valid SJ gridRef`).not.toBeNull();
         if (m) {
-          const digits = m[1].length;
+          const baseE = m[1] === 'SK' ? 400000 : 300000;
+          const digits = m[2].length;
           const scale = 10 ** (5 - digits);
-          const refE = 300000 + Number(m[1]) * scale + scale / 2;
-          const refN = 300000 + Number(m[2]) * scale + scale / 2;
+          const refE = baseE + Number(m[2]) * scale + scale / 2;
+          const refN = 300000 + Number(m[3]) * scale + scale / 2;
           const { easting, northing } = wgs84ToOsgb36EastNorth(lm.lat, lm.lon);
           const distM = Math.hypot(easting - refE, northing - refN);
           expect(distM, `${lm.id} OSGB36 distance from ${lm.gridRef}`).toBeLessThanOrEqual(

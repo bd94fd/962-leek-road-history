@@ -2561,6 +2561,7 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   const evidenceContent = fs.readFileSync(evidenceFilesPath, 'utf8');
 
   const MAX_HISTORIC_PHOTO_SITE_DISTANCE_METRES = 350;
+  const MAX_COMMONS_PHOTO_SITE_DISTANCE_METRES = 1000;
   const MAX_AERIAL_CORRIDOR_DISTANCE_METRES = 3500;
 
   // Verified site coordinates for distant/corridor-wide plates (preventing re-pinning onto unrelated landmarks)
@@ -2677,6 +2678,22 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   };
 
   const osGridRegex = /\b(S[JK]\s*\d{3,5}\s*\d{3,5})\b/;
+  const commonsSourcesPath = path.join(ROOT, 'src', 'data', 'commonsSources.json');
+  const commonsByFile = new Map(
+    (fs.existsSync(commonsSourcesPath)
+      ? JSON.parse(fs.readFileSync(commonsSourcesPath, 'utf8'))
+      : []
+    )
+      .filter(
+        (c) =>
+          typeof c?.file === 'string' &&
+          Number.isFinite(c?.geoLat) &&
+          Number.isFinite(c?.geoLon) &&
+          !(c.geoLat === 0 && c.geoLon === 0)
+      )
+      .map((c) => [c.file, { lat: c.geoLat, lon: c.geoLon }])
+  );
+
   const mappedFiles = new Set();
   const landmarkBlocks = landmarkContent.split(/\n {2}\{\n/).slice(1);
   for (const block of landmarkBlocks) {
@@ -2694,6 +2711,7 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       if (!Number.isFinite(landmarkLat) || !Number.isFinite(landmarkLon)) continue;
       const manifestEntry = manifestByFile.get(file);
       let plateCoords = VERIFIED_PLATE_SITE_COORDINATES.get(file) ?? null;
+      let isCommonsGeoFallback = false;
       if (!plateCoords && manifestEntry) {
         const text = [manifestEntry.caption, manifestEntry.archiveRef].filter(Boolean).join(' ');
         const gridMatch = text.match(osGridRegex);
@@ -2701,12 +2719,19 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
           plateCoords = osGridToLatLon(gridMatch[1]);
         }
       }
+      if (!plateCoords && commonsByFile.has(file)) {
+        plateCoords = commonsByFile.get(file);
+        isCommonsGeoFallback = true;
+      }
       if (plateCoords) {
         const distanceM = Math.round(
           haversineMetres(landmarkLat, landmarkLon, plateCoords.lat, plateCoords.lon)
         );
-        const maxAllowedM =
-          manifestEntry?.category === 'Historic Photographs'
+        const maxAllowedM = isCommonsGeoFallback
+          ? manifestEntry?.category === 'Maps & Aerials'
+            ? MAX_AERIAL_CORRIDOR_DISTANCE_METRES
+            : MAX_COMMONS_PHOTO_SITE_DISTANCE_METRES
+          : manifestEntry?.category === 'Historic Photographs'
             ? MAX_HISTORIC_PHOTO_SITE_DISTANCE_METRES
             : MAX_AERIAL_CORRIDOR_DISTANCE_METRES;
         if (distanceM > maxAllowedM) {
@@ -3416,6 +3441,243 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     if (!linkedSourceFamilies.has(fam)) {
       addError(
         `Story coverage guardrail: archive source family "${fam}" has 0 photos linked in localStories.ts`
+      );
+    }
+  }
+}
+
+// 13. Wave 86 Historical Research Quality & Cross-Registry Parity Guardrails
+{
+  const [
+    sourcesMod,
+    overviewSourcesMod,
+    localStoriesMod,
+    localStoriesIndexMod,
+    mapDataMod,
+    timelineMod,
+  ] = await Promise.all([
+    loadTsModule(path.join(ROOT, 'src', 'data', 'sources.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'overviewSources.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'localStories.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'localStoriesIndex.ts')),
+    loadTsModule(MAP_DATA_PATH),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'timelineData.ts')),
+  ]);
+
+  const manifestEntriesW86 = JSON.parse(manifestContent);
+  const combinedSources = [
+    ...Object.values(sourcesMod.SOURCES),
+    ...Object.values(overviewSourcesMod.OVERVIEW_SOURCES),
+  ];
+
+  // 13a. Offline TNA Discovery UUID parity between dossier and sources.ts
+  const tnaUuidByRef = new Map();
+  for (const src of combinedSources) {
+    const m = String(src.url ?? '').match(
+      /^https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\/([A-Za-z0-9-]+)\/?$/
+    );
+    if (m && src.archiveRef) {
+      const refKey = String(src.archiveRef).trim().toUpperCase();
+      tnaUuidByRef.set(refKey, m[1]);
+    }
+  }
+  const dossierTnaLinkRegex =
+    /\[([^\]]+)\]\(https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\/([A-Za-z0-9-]+)\/?\)/g;
+  for (const match of dossierContent.matchAll(dossierTnaLinkRegex)) {
+    const [, linkText, uuid] = match;
+    const refMatch = linkText.match(/\b([A-Z]{1,4}\/[A-Z0-9/_-]+)\b/);
+    if (refMatch) {
+      const refKey = refMatch[1].toUpperCase();
+      const expectedUuid = tnaUuidByRef.get(refKey);
+      if (expectedUuid && expectedUuid !== uuid) {
+        addError(
+          `docs/962_leek_road_dossier.md: TNA Discovery link for "${refKey}" uses UUID "${uuid}", expected "${expectedUuid}" from src/data/sources.ts`
+        );
+      }
+    }
+  }
+
+  // 13b. Bristol / out-of-county homonym checks across imageManifest.json, sources.ts, and localStories.ts
+  const BRISTOL_HOMONYM_RE = /\b(?:Sneyd\s+Park|Avon\s+Gorge|Clifton\s+Suspension\s+Bridge)\b/i;
+  for (const entry of manifestEntriesW86) {
+    const text = [entry.caption, entry.alt, entry.archiveRef].filter(Boolean).join(' ');
+    if (BRISTOL_HOMONYM_RE.test(text)) {
+      addError(
+        `src/data/imageManifest.json (${entry.file}): contains excluded Bristol homonym reference`
+      );
+    }
+  }
+  for (const src of combinedSources) {
+    const text = [src.label, src.archiveRef, src.accessNote].filter(Boolean).join(' ');
+    if (BRISTOL_HOMONYM_RE.test(text)) {
+      addError(`src/data/sources.ts (${src.id}): contains excluded Bristol homonym reference`);
+    }
+  }
+  for (const story of localStoriesMod.ENRICHED_LOCAL_STORIES) {
+    const text = [story.title, story.didYouKnow, story.spotToday, ...(story.paragraphs || [])]
+      .filter(Boolean)
+      .join(' ');
+    if (BRISTOL_HOMONYM_RE.test(text)) {
+      addError(
+        `src/data/localStories.ts (${story.id}): contains excluded Bristol homonym reference`
+      );
+    }
+  }
+
+  // 13c. Story-media scope guard for confirmed off-topic attachments
+  const BLOCKED_STORY_ATTACHMENTS = {
+    'botteslow-eastwood-industrial-corridor': [/^potteries_.*_pot0(?:0[2-9]|1\d|2[0-4])\.jpg$/],
+    'young-river-trent': [/^commons_2024_arial_view_of_longton_park/],
+    'narrowboats-caldon-canal': [/^va_o1732236_canal_at_longport/],
+  };
+  for (const story of localStoriesMod.ENRICHED_LOCAL_STORIES) {
+    const blockedPatterns = BLOCKED_STORY_ATTACHMENTS[story.id];
+    if (!blockedPatterns) continue;
+    for (const file of story.galleryImageFiles || []) {
+      if (blockedPatterns.some((re) => re.test(file))) {
+        addError(
+          `src/data/localStories.ts (${story.id}): off-topic gallery attachment "${file}" violates story-media scope guard`
+        );
+      }
+    }
+  }
+
+  // 13d. Unbalanced parentheses in SOURCES labels & synthetic 1 January Flickr dates
+  for (const src of combinedSources) {
+    const label = String(src.label ?? '');
+    let depth = 0;
+    let unbalanced = false;
+    for (const ch of label) {
+      if (ch === '(') depth += 1;
+      else if (ch === ')') {
+        depth -= 1;
+        if (depth < 0) {
+          unbalanced = true;
+          break;
+        }
+      }
+    }
+    if (unbalanced || depth !== 0) {
+      addError(`src/data/sources.ts (${src.id}): unbalanced parentheses in label "${label}"`);
+    }
+  }
+  for (const entry of manifestEntriesW86) {
+    if (
+      String(entry.file ?? '').startsWith('flickr_') &&
+      /\b1 January 19\d\d\b/.test(String(entry.date ?? ''))
+    ) {
+      addError(
+        `src/data/imageManifest.json (${entry.file}): synthetic Flickr placeholder date "${entry.date}" must be normalized to year-only or approximate date`
+      );
+    }
+  }
+
+  // 13e. Canonical domain-level sourceTier policy
+  const CANONICAL_OFFICIAL_HOSTS = new Set([
+    'thegazette.co.uk',
+    'hansard.parliament.uk',
+    'legislation.gov.uk',
+    'britainfromabove.org.uk',
+  ]);
+  const CANONICAL_PRIMARY_HOSTS = new Set([
+    'discovery.nationalarchives.gov.uk',
+    'collections.canalrivertrust.org.uk',
+    'collection.sciencemuseumgroup.org.uk',
+    'collections.vam.ac.uk',
+    'wellcomecollection.org',
+  ]);
+  for (const src of combinedSources) {
+    if (!src.url) continue;
+    try {
+      const host = new URL(src.url).hostname.replace(/^www\./, '').toLowerCase();
+      if (CANONICAL_OFFICIAL_HOSTS.has(host) && src.sourceTier !== 'official') {
+        addError(
+          `src/data/sources.ts (${src.id}): domain "${host}" requires sourceTier "official", got "${src.sourceTier}"`
+        );
+      } else if (
+        CANONICAL_PRIMARY_HOSTS.has(host) &&
+        !src.url.includes('/details/r/C13339') &&
+        src.sourceTier !== 'primary'
+      ) {
+        addError(
+          `src/data/sources.ts (${src.id}): domain "${host}" requires sourceTier "primary", got "${src.sourceTier}"`
+        );
+      }
+    } catch {
+      // Malformed URL caught by check-links
+    }
+  }
+
+  // 13f. Cross-registry unverified secondaryLeads URL leak check
+  const secondaryLeadsPath = path.join(ROOT, 'src', 'data', 'secondaryLeads.json');
+  if (fs.existsSync(secondaryLeadsPath)) {
+    const leadsDoc = JSON.parse(fs.readFileSync(secondaryLeadsPath, 'utf8'));
+    const unverifiedLeadUrls = new Map();
+    for (const lead of leadsDoc.leads || []) {
+      if (lead.verificationStatus === 'unverified' && lead.sourceUrl) {
+        unverifiedLeadUrls.set(lead.sourceUrl, lead.id);
+      }
+    }
+    const activelyCitedSourceIds = new Set();
+    for (const ev of timelineMod.TIMELINE || []) {
+      for (const sid of ev.sourceIds || []) activelyCitedSourceIds.add(sid);
+    }
+    for (const st of localStoriesMod.ENRICHED_LOCAL_STORIES || []) {
+      for (const sid of st.sourceIds || []) activelyCitedSourceIds.add(sid);
+    }
+    for (const sid of activelyCitedSourceIds) {
+      const src = sourcesMod.SOURCES[sid];
+      if (src?.url && unverifiedLeadUrls.has(src.url)) {
+        addError(
+          `Cross-registry lead leak: active citation "${sid}" uses URL "${src.url}" marked "unverified" in secondaryLeads.json (${unverifiedLeadUrls.get(src.url)})`
+        );
+      }
+    }
+  }
+
+  // 13g. Story 5 statutory heritage count parity against STATUTORY_HERITAGE_RECORDS
+  const statutoryRecords = mapDataMod.STATUTORY_HERITAGE_RECORDS || [];
+  const totalStatutory = statutoryRecords.length;
+  const gradeIICount = statutoryRecords.filter(
+    (r) => r.designation === 'Grade II Listed Building'
+  ).length;
+  const story5 = (localStoriesMod.ENRICHED_LOCAL_STORIES || []).find(
+    (s) => s.id === 'statutory-heritage-caldon-and-abbey'
+  );
+  const story5Summary = (localStoriesIndexMod.LOCAL_STORIES_INDEX || []).find(
+    (s) => s.id === 'statutory-heritage-caldon-and-abbey'
+  );
+  if (story5) {
+    const story5Text = [story5.didYouKnow, ...(story5.paragraphs || [])].join(' ');
+    if (!story5Text.includes(String(totalStatutory))) {
+      addError(
+        `Story 5 (statutory-heritage-caldon-and-abbey): prose does not state current STATUTORY_HERITAGE_RECORDS total (${totalStatutory})`
+      );
+    }
+    if (!story5Text.includes(String(gradeIICount))) {
+      addError(
+        `Story 5 (statutory-heritage-caldon-and-abbey): prose does not state current Grade II count (${gradeIICount})`
+      );
+    }
+  }
+  if (story5Summary && !String(story5Summary.hook ?? '').includes(String(totalStatutory))) {
+    addError(
+      `src/data/localStoriesIndex.ts (statutory-heritage-caldon-and-abbey): hook does not state current STATUTORY_HERITAGE_RECORDS total (${totalStatutory})`
+    );
+  }
+
+  // 13h. Timeline title-year parity check
+  for (const ev of timelineMod.TIMELINE || []) {
+    const titleRange = String(ev.title ?? '').match(/\((\d{4})[–-](\d{4})\)/);
+    const yearStart = String(ev.year ?? '').match(/^(\d{4})/);
+    if (
+      titleRange &&
+      yearStart &&
+      titleRange[1] !== yearStart[1] &&
+      !String(ev.title ?? '').includes(`(${yearStart[1]})`)
+    ) {
+      addError(
+        `src/data/timelineData.ts (${ev.id}): year "${ev.year}" start (${yearStart[1]}) contradicts title range "${titleRange[0]}"`
       );
     }
   }
