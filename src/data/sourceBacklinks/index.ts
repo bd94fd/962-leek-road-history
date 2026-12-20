@@ -36,11 +36,11 @@ const BACKLINK_BUCKET_MAX_KEYS: readonly string[] = [
   "sro_sneyd_green_parish_d6686",
   "tna_adm188_1107_101045_jesse_best_1904",
   "tna_coal77_559_berry_hill",
-  "tna_hlg111_2291",
-  "tna_ir29_32_162_norton_tithe_1843",
-  "tna_powe8_1055_mossfield_fireman_1940",
-  "tna_w86_sp36_25_99_thomas_benson_1731",
-  "vch_staffs_vol8_pp329_332",
+  "tna_hlg111_1972",
+  "tna_ir26_359_280_samuel_dale_1809",
+  "tna_powe8_1054_mossfield_proceedings_1940",
+  "tna_w86_sp35_62_90_thomas_benson_1726",
+  "vch_staffs_vol8_pp276_307",
   "youtube_local_films"
 ];
 
