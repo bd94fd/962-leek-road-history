@@ -18,6 +18,36 @@
       "reason": "Distinct terrace ~2.5 km north-north-east in Norton Green; strictly excluded from all Bucknall / Hanley / ST1 6AT transcriptions, census walks, and directory records."
     },
     {
+      "name": "Trent Terrace (Litchurch, Derby) — London Gazette 1868 bankruptcy notices",
+      "location": "Litchurch township, Derby, Derbyshire",
+      "postcode": "DE1 / N/A",
+      "reason": "Out-of-county street homonym: \"No. 2, Trent-terrace, London-road, in the township of Litchurch, in the county of Derby\" (John Colbourn, higgler and coal dealer) in London Gazette Issues 23367 p. 2083 (3 April 1868), 23374 p. 2480 (28 April 1868) and 23381 p. 2926 (19 May 1868), and Edinburgh Gazette Issue 7839 p. 408 (7 April 1868). Inspected as Gazette OCR search excerpts, 20 December 2026; not Trent Terrace, Bucknall / Hanley, and strictly excluded from ST1 6AT records."
+    },
+    {
+      "name": "Trent Terrace (Shardlow, Derbyshire) — London Gazette 1940 and 1941 notices",
+      "location": "Shardlow, Derbyshire",
+      "postcode": "DE72 / N/A",
+      "reason": "Out-of-county street homonym: \"Samuel Halford, late of Trent Terrace, Shardlow, in the county of Derby, Retired Butler\", died 19 August 1939 (London Gazette Issue 34782 p. 629, 30 January 1940), and \"Edward Birkin of Trent Terrace Shardlow in the county of Derby Nurseryman\" with Ronald Edward Birkin of Weston Road, Aston-on-Trent (Issue 35263 p. 5114, 2 September 1941). Inspected as Gazette OCR search excerpts, 20 December 2026; Derbyshire, not Staffordshire, and strictly excluded from Trent Terrace, Bucknall records."
+    },
+    {
+      "name": "Trent Terrace (Burton-upon-Trent, Staffordshire) — London Gazette 1970, 1986 and 1989 notices",
+      "location": "Burton-upon-Trent, East Staffordshire",
+      "postcode": "DE14 / N/A",
+      "reason": "Same-county but out-of-corridor street homonym: Trent Terrace appears in a Burton-upon-Trent conservation-area schedule (London Gazette Issue 45171 p. 8999, 13 August 1970), in a 1986 traffic-order schedule (Issue 50667 p. 12513, 26 September 1986), and in a 1989 stopping-up notice for \"part of the highway forming part of Trent Terrace and formerly part of Wetmore Bus Park, Burton-upon-Trent, in the County of Stafford\" (Issue 51824 p. 8816, 28 July 1989). Inspected as Gazette OCR search excerpts, 20 December 2026; Burton-upon-Trent, not Bucknall / Hanley."
+    },
+    {
+      "name": "Trent Terrace (Tickhill / Strafforth, South Yorkshire) — TNA Discovery SY/385/K63/3",
+      "location": "Tickhill and Strafforth area, South Yorkshire (Sheffield City Archives)",
+      "postcode": "N/A",
+      "reason": "The only record returned by a TNA Discovery search for the exact phrase \"Trent Terrace\" (checked 20 December 2026) is SY/385/K63/3, \"March Street to Wood View\", 1910-1913, held by Sheffield City Archives (Discovery reference 0396a1fa-dccb-454b-ac13-21dfe7b25425). Its full catalogue description indexes Trent Terrace beside Ouse Terrace, Low Road, Strafforth Terrace, Tickhill Street, Wadworth Street and Rotherham Road, i.e. the Tickhill / Strafforth district of South Yorkshire. Strictly excluded from Trent Terrace, Bucknall: TNA Discovery holds no item-level description naming the Hanley / Bucknall terrace."
+    },
+    {
+      "name": "\"River Trent Terrace Sands and Gravels\" (Barton-under-Needwood / Branston) — geological term, not a street",
+      "location": "Barton-under-Needwood and Branston, East Staffordshire",
+      "postcode": "DE13 / N/A",
+      "reason": "OCR false friend: London Gazette water-abstraction notices for the \"River Trent Terrace sands and gravels\" at Barton Pit, Barton-under-Needwood (Issue 53982 p. 4029, 15 March 1995; Issue 54819 p. 7518, 30 June 1997) and at Branston (notice L-56995-520, 10 July 2003) use \"Trent Terrace\" as a Quaternary river-terrace geology unit, not an address. Inspected as Gazette OCR search excerpts, 20 December 2026; must never be read as Trent Terrace, Bucknall."
+    },
+    {
       "name": "Bucknall, Lincolnshire (Lindsey)",
       "location": "Horncastle district, Lincolnshire",
       "postcode": "LN10",
