@@ -3,19 +3,19 @@
  * Verified automatically by `scripts/check-tokens.mjs`.
  */
 export const ARCHIVAL_PALETTE = {
-  paperBg: '#F7F4EE',
-  cardSurface: '#FFFFFF',
-  surfaceMuted: '#EFEAE0',
-  inkPrimary: '#1E1C1A',
-  inkSecondary: '#57524C',
-  potteriesBrick: '#9B3D26',
-  potteriesBrickHover: '#7F301D',
+  paperBg: '#F8F5EE',
+  cardSurface: '#FFFDF9',
+  surfaceMuted: '#F0EBE1',
+  inkPrimary: '#221D18',
+  inkSecondary: '#595149',
+  potteriesBrick: '#9E3B24',
+  potteriesBrickHover: '#7E240F',
   blueBrick: '#2B3A4A',
   blueBrickHover: '#1E2A36',
   brassGold: '#B08434',
-  borderHairline: '#DFD8CC',
-  controlBorder: '#8C8377',
-  scrimEspresso: '#141210',
+  borderHairline: '#E2DAD0',
+  controlBorder: '#8B8175',
+  scrimEspresso: '#181411',
 } as const;
 
 /**

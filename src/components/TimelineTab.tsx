@@ -1404,7 +1404,7 @@ export default function TimelineTab({
               {selectedEra === 'All' ? (
                 <HorizontalScrollStrip
                   alwaysScrollable
-                  surfaceColor="#F7F4EE"
+                  surfaceColor="#F8F5EE"
                   nudgeLabel="local stories"
                 >
                   <div className="flex items-center gap-2 w-max">
@@ -1755,7 +1755,7 @@ export default function TimelineTab({
                           <HorizontalScrollStrip
                             key={effectiveSpatialEra}
                             alwaysScrollable
-                            surfaceColor="#F7F4EE"
+                            surfaceColor="#F8F5EE"
                             nudgeLabel="key era plates"
                           >
                             <div
@@ -2049,7 +2049,7 @@ export default function TimelineTab({
                   <HorizontalScrollStrip
                     key={`drawer-${effectiveSpatialEra}`}
                     alwaysScrollable
-                    surfaceColor="#F7F4EE"
+                    surfaceColor="#F8F5EE"
                     nudgeLabel="key era plates"
                   >
                     <div

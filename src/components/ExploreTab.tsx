@@ -4,6 +4,7 @@ import { PRIMARY_NAV_LABELS } from '../constants/navigationLabels';
 import { FEATURED_STORY, STORIES_COUNT } from '../data/landingData';
 import landingHeroMediaJson from '../data/landingHeroMedia.json';
 import type { WalkingAdventureId } from '../data/localStoriesIndex';
+import type { HistoricOverlayId } from '../data/mapRegistry';
 import type { ExploreMediaEntry } from '../utils/exploreMedia';
 import type { HashStoryTheme, HashWalkProximity, TabId } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
@@ -22,7 +23,11 @@ type ProximityFilter = 'all' | WalkingProximityBand;
 interface ExploreTabProps {
   onSelectTab: (tab: TabId) => void;
   onStartGuidedWalk: (tourId?: string) => void;
-  onJumpToMapLandmark: (landmarkId: string) => void;
+  onJumpToMapLandmark: (
+    landmarkId: string,
+    mapOverrides?: { historic?: HistoricOverlayId; opacity?: number; comparisonMode?: 'fade' },
+    storyId?: string
+  ) => void;
   onJumpToCompare?: (pairId: string) => void;
   onJumpToGalleryQuery?: (query: string) => void;
   onWalkTrailOnMap?: (trailId: WalkingAdventureId) => void;
@@ -367,6 +372,7 @@ const ExploreTab = memo(function ExploreTab({
                   onPrintTrail={onPrintTrail}
                   isPreparingPrint={isPreparingPrint}
                   onOpenStory={onOpenStory}
+                  onJumpToMapLandmark={onJumpToMapLandmark}
                   onJumpToCompare={onJumpToCompare}
                   onJumpToGalleryQuery={onJumpToGalleryQuery}
                   trailsPassportOpen={trailsPassportOpen}

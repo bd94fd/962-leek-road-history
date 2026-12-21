@@ -45,6 +45,7 @@ function ModalLoadingFallback({ label, onClose }: { label: string; onClose: () =
 interface AppModalsProps {
   lazyRetryTick: number;
   onRetryLazy: (handle: RetryHandle) => void;
+  isPrivateArchiveView?: boolean;
   storyReaderState: { storyId: string; storyIds: readonly string[] } | null;
   onNavigateStoryReaderId: (storyId: string) => void;
   onCloseStoryReader: () => void;
@@ -80,6 +81,7 @@ interface AppModalsProps {
 export default function AppModals({
   lazyRetryTick,
   onRetryLazy,
+  isPrivateArchiveView = false,
   storyReaderState,
   onNavigateStoryReaderId,
   onCloseStoryReader,
@@ -131,14 +133,20 @@ export default function AppModals({
               storyIds={storyReaderState.storyIds}
               onNavigateId={onNavigateStoryReaderId}
               onClose={onCloseStoryReader}
-              onShowOnMap={(landmarkId, trailId, storyId) =>
-                onJumpToMapLandmark(landmarkId, trailId ? { trail: trailId } : undefined, storyId)
+              onShowOnMap={(landmarkId, _trailId, storyId, historicLayerId) =>
+                onJumpToMapLandmark(
+                  landmarkId,
+                  historicLayerId
+                    ? { historic: historicLayerId, opacity: 85, comparisonMode: 'fade' }
+                    : undefined,
+                  storyId
+                )
               }
-              onJumpToCompare={onJumpToCompare}
-              onJumpToGalleryQuery={onJumpToGalleryQuery}
-              onJumpToTimelineEvent={onJumpToTimelineEvent}
-              onJumpToTimelineEra={onJumpToTimelineEra}
-              onJumpToResident={onJumpToResident}
+              onJumpToCompare={isPrivateArchiveView ? onJumpToCompare : undefined}
+              onJumpToGalleryQuery={isPrivateArchiveView ? onJumpToGalleryQuery : undefined}
+              onJumpToTimelineEvent={isPrivateArchiveView ? onJumpToTimelineEvent : undefined}
+              onJumpToTimelineEra={isPrivateArchiveView ? onJumpToTimelineEra : undefined}
+              onJumpToResident={isPrivateArchiveView ? onJumpToResident : undefined}
               onSelectImage={openLightbox}
               isLightboxOpen={Boolean(lightboxState)}
             />

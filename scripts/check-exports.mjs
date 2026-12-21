@@ -96,6 +96,13 @@ const ALLOWED_UNUSED_EXPORTS = new Set([
   'scripts/lib/provenance.mjs:EXCLUDED_TNA_ID_REGEX',
   'scripts/lib/provenance.mjs:HOMONYM_EXCLUSIONS',
   'scripts/lib/provenance.mjs:checkHomonymExclusion',
+  // Retained spatial export serializers covered by spatialExport.test.ts after removing public map export clutter
+  'src/utils/spatialExport.ts:serializeLandmarksToGeoJson',
+  'src/utils/spatialExport.ts:serializeLandmarksToGpx',
+  'src/utils/spatialExport.ts:serializeLandmarksToKml',
+  'src/utils/spatialExport.ts:serializeWalkthroughToGeoJson',
+  'src/utils/spatialExport.ts:serializeWalkthroughToGpx',
+  'src/utils/spatialExport.ts:serializeWalkthroughToKml',
 ]);
 
 function toPosixRel(absPath) {

@@ -1,4 +1,4 @@
-import { BookOpen, House, Map as MapIcon, Search, X } from 'lucide-react';
+import { BookOpen, Map as MapIcon, Search, X } from 'lucide-react';
 import { Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { AccessibleTabList } from './components/AccessibleTabList';
 import { ArchiveSearch } from './components/ArchiveSearch';
@@ -80,7 +80,7 @@ const collectionPrintLazy = createRetryableLazy(loadCollectionPrintSheet);
 const historicMapPrintLazy = createRetryableLazy(loadHistoricMapPrintSummary);
 
 const PRIMARY_TABS: {
-  id: PrimaryNavId;
+  id: 'explore' | 'map';
   label: string;
   mobileLabel: string;
   fullTitle: string;
@@ -97,15 +97,8 @@ const PRIMARY_TABS: {
     id: 'map',
     label: PRIMARY_NAV_LABELS.map,
     mobileLabel: PRIMARY_NAV_LABELS.map,
-    fullTitle: 'Tap & See Historic Map',
+    fullTitle: 'Historic Story Map — Bucknall & the Caldon Canal',
     icon: MapIcon,
-  },
-  {
-    id: 'house',
-    label: PRIMARY_NAV_LABELS.house,
-    mobileLabel: PRIMARY_NAV_LABELS.house,
-    fullTitle: '962 Leek Road Dossier, Pictures, Timeline & Archive',
-    icon: House,
   },
 ];
 
@@ -367,6 +360,10 @@ export default function App() {
       };
     }
     const parsed = parseHashStateWithDiagnostics(window.location.hash);
+    const searchParams = new URLSearchParams(window.location.search);
+    if (!window.location.hash && searchParams.get('view') === 'private-962') {
+      parsed.state.tab = 'overview';
+    }
     return {
       state: normalizeUrlState(parsed.state),
       diagnostics: parsed.diagnostics,
@@ -2364,59 +2361,64 @@ export default function App() {
                     </h1>
                   </div>
 
-                  {/* Compact Saved Collection Tray Trigger + Mobile Search Trigger */}
-                  <div className="flex items-center gap-1.5 shrink-0 md:order-3">
-                    <SavedCollectionTrigger
-                      collectionDrawerOpen={collectionDrawerOpen}
-                      sharedColParam={sharedColParam}
-                      onOpen={() => setCollectionDrawerOpen(true)}
-                    />
+                  {/* Private Archive Tools (only shown inside unlisted #private/962 route) */}
+                  {showingHouse && (
+                    <>
+                      <div className="flex items-center gap-1.5 shrink-0 md:order-3">
+                        <SavedCollectionTrigger
+                          collectionDrawerOpen={collectionDrawerOpen}
+                          sharedColParam={sharedColParam}
+                          onOpen={() => setCollectionDrawerOpen(true)}
+                        />
 
-                    <button
-                      ref={mobileSearchToggleRef}
-                      type="button"
-                      onClick={() => {
-                        setMobileSearchOpen((prev) => {
-                          const next = !prev;
-                          if (next) {
-                            setSearchFocusTrigger((n) => n + 1);
+                        <button
+                          ref={mobileSearchToggleRef}
+                          type="button"
+                          onClick={() => {
+                            setMobileSearchOpen((prev) => {
+                              const next = !prev;
+                              if (next) {
+                                setSearchFocusTrigger((n) => n + 1);
+                              }
+                              return next;
+                            });
+                          }}
+                          aria-expanded={mobileSearchOpen}
+                          aria-controls="mobile-archive-search-panel"
+                          aria-label={
+                            mobileSearchOpen ? 'Hide archive search' : 'Open archive search'
                           }
-                          return next;
-                        });
-                      }}
-                      aria-expanded={mobileSearchOpen}
-                      aria-controls="mobile-archive-search-panel"
-                      aria-label={mobileSearchOpen ? 'Hide archive search' : 'Open archive search'}
-                      className="md:hidden print-hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
-                    >
-                      {mobileSearchOpen ? (
-                        <X className="w-4 h-4" aria-hidden="true" />
-                      ) : (
-                        <Search className="w-4 h-4" aria-hidden="true" />
-                      )}
-                    </button>
-                  </div>
+                          className="md:hidden print-hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
+                        >
+                          {mobileSearchOpen ? (
+                            <X className="w-4 h-4" aria-hidden="true" />
+                          ) : (
+                            <Search className="w-4 h-4" aria-hidden="true" />
+                          )}
+                        </button>
+                      </div>
 
-                  {/* Single-instance Archive Search: inline on desktop, collapsible full-width row on mobile */}
-                  <div
-                    id="mobile-archive-search-panel"
-                    className={
-                      mobileSearchOpen
-                        ? `${DISCLOSURE_REVEAL_CLASS} print-hidden w-full pt-1 md:pt-0 md:w-auto md:order-2`
-                        : 'print-hidden hidden md:block md:order-2'
-                    }
-                  >
-                    <TabErrorBoundary variant="compact" resetKey="archive-search">
-                      <ArchiveSearch
-                        onSelectHit={handleSelectSearchHit}
-                        onViewAllInSection={handleViewAllInSection}
-                        onSelectGalleryItem={openSearchGalleryItem}
-                        isMobileOpen={mobileSearchOpen}
-                        focusTrigger={searchFocusTrigger}
-                        onRequestCloseMobile={handleCloseMobileSearch}
-                      />
-                    </TabErrorBoundary>
-                  </div>
+                      <div
+                        id="mobile-archive-search-panel"
+                        className={
+                          mobileSearchOpen
+                            ? `${DISCLOSURE_REVEAL_CLASS} print-hidden w-full pt-1 md:pt-0 md:w-auto md:order-2`
+                            : 'print-hidden hidden md:block md:order-2'
+                        }
+                      >
+                        <TabErrorBoundary variant="compact" resetKey="archive-search">
+                          <ArchiveSearch
+                            onSelectHit={handleSelectSearchHit}
+                            onViewAllInSection={handleViewAllInSection}
+                            onSelectGalleryItem={openSearchGalleryItem}
+                            isMobileOpen={mobileSearchOpen}
+                            focusTrigger={searchFocusTrigger}
+                            onRequestCloseMobile={handleCloseMobileSearch}
+                          />
+                        </TabErrorBoundary>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             </header>
@@ -2650,45 +2652,68 @@ export default function App() {
                   )}
 
                   {activeTab !== 'explore' && activeTab !== 'map' && (
-                    <TabErrorBoundary
-                      resetKey={`secondary-tabs-${activeTab}`}
-                      onRetry={() => handleRetryLazy(secondaryTabPanelsLazy)}
-                    >
-                      <Suspense
-                        key={`secondary-tabs-${lazyRetryTick}`}
-                        fallback={<TabLoadingFallback />}
+                    <>
+                      <div
+                        data-testid="private-archive-banner"
+                        className="print-hidden rounded-2xl bg-surface-muted border border-border-hairline px-4 py-3 flex flex-wrap items-center justify-between gap-3"
                       >
-                        <SecondaryTabPanels
-                          urlState={urlState}
-                          urlStateRef={urlStateRef}
-                          lightboxFileRef={lightboxFileRef}
-                          commitUrlState={commitUrlState}
-                          showingHouse={showingHouse}
-                          activeHouseSubTab={activeHouseSubTab}
-                          hasNavigatedTab={hasNavigatedTab}
-                          lazyRetryTick={lazyRetryTick}
+                        <div className="space-y-0.5">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-potteries-brick">
+                            Unlisted Private House Archive
+                          </p>
+                          <p className="text-sm text-ink-primary font-medium">
+                            962 Leek Road &amp; Trent Terrace research dossier (not linked from
+                            public Stories navigation).
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectTab('explore')}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full bg-white text-ink-primary border border-control-border hover:bg-paper-bg text-xs font-semibold cursor-pointer transition-colors shrink-0"
+                        >
+                          <span>Return to Stories</span>
+                        </button>
+                      </div>
+                      <TabErrorBoundary
+                        resetKey={`secondary-tabs-${activeTab}`}
+                        onRetry={() => handleRetryLazy(secondaryTabPanelsLazy)}
+                      >
+                        <Suspense
+                          key={`secondary-tabs-${lazyRetryTick}`}
                           fallback={<TabLoadingFallback />}
-                          onRetryLazy={handleRetryLazy}
-                          houseSubTabRefs={houseSubTabRefs}
-                          isPreparingPrint={isPreparingPrint}
-                          onPrintDossier={handlePrintDossier}
-                          onSelectTab={handleSelectTab}
-                          openLightbox={openLightbox}
-                          focusRequestNonce={focusRequestNonce}
-                          onSectionQueryChange={handleSectionQueryChange}
-                          onClearFocus={handleClearFocus}
-                          onReturnToSearch={handleReturnToSearch}
-                          onSelectTerraceBay={handleSelectTerraceBay}
-                          onNavigateFromTerrace={handleNavigateFromTerrace}
-                          onInspectHouseFromPrices={handleInspectHouseFromPrices}
-                          onNavigateFromSources={handleNavigateFromSources}
-                          onJumpToMapLandmark={handleJumpToMapLandmark}
-                          onJumpToCompare={handleJumpToCompare}
-                          onJumpToTimelineEvent={handleJumpToTimelineEvent}
-                          onOpenStory={openStoryReader}
-                        />
-                      </Suspense>
-                    </TabErrorBoundary>
+                        >
+                          <SecondaryTabPanels
+                            urlState={urlState}
+                            urlStateRef={urlStateRef}
+                            lightboxFileRef={lightboxFileRef}
+                            commitUrlState={commitUrlState}
+                            showingHouse={showingHouse}
+                            activeHouseSubTab={activeHouseSubTab}
+                            hasNavigatedTab={hasNavigatedTab}
+                            lazyRetryTick={lazyRetryTick}
+                            fallback={<TabLoadingFallback />}
+                            onRetryLazy={handleRetryLazy}
+                            houseSubTabRefs={houseSubTabRefs}
+                            isPreparingPrint={isPreparingPrint}
+                            onPrintDossier={handlePrintDossier}
+                            onSelectTab={handleSelectTab}
+                            openLightbox={openLightbox}
+                            focusRequestNonce={focusRequestNonce}
+                            onSectionQueryChange={handleSectionQueryChange}
+                            onClearFocus={handleClearFocus}
+                            onReturnToSearch={handleReturnToSearch}
+                            onSelectTerraceBay={handleSelectTerraceBay}
+                            onNavigateFromTerrace={handleNavigateFromTerrace}
+                            onInspectHouseFromPrices={handleInspectHouseFromPrices}
+                            onNavigateFromSources={handleNavigateFromSources}
+                            onJumpToMapLandmark={handleJumpToMapLandmark}
+                            onJumpToCompare={handleJumpToCompare}
+                            onJumpToTimelineEvent={handleJumpToTimelineEvent}
+                            onOpenStory={openStoryReader}
+                          />
+                        </Suspense>
+                      </TabErrorBoundary>
+                    </>
                   )}
 
                   {hasVisitedMap && (
@@ -2762,13 +2787,13 @@ export default function App() {
               </div>
             </footer>
 
-            {/* Thumb-Friendly Mobile Bottom Navigation Bar (< md) */}
+            {/* Thumb-Friendly Mobile Bottom Navigation Bar (< md) — 2 Public Tabs: Stories & Map */}
             <nav
               ref={mobileBottomNavRef}
               aria-label="Mobile navigation"
               className="print-hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-border-hairline shadow-bottom-nav pb-[env(safe-area-inset-bottom)]"
             >
-              <div className="grid grid-cols-3 max-w-lg mx-auto">
+              <div className="grid grid-cols-2 max-w-lg mx-auto">
                 {PRIMARY_TABS.map(({ id, mobileLabel, fullTitle, icon: Icon }) => {
                   const active = activePrimaryNav === id;
                   return (
@@ -2869,6 +2894,7 @@ export default function App() {
                       <AppModals
                         lazyRetryTick={lazyRetryTick}
                         onRetryLazy={handleRetryLazy}
+                        isPrivateArchiveView={showingHouse}
                         storyReaderState={storyReaderState}
                         onNavigateStoryReaderId={navigateStoryReaderId}
                         onCloseStoryReader={closeStoryReader}

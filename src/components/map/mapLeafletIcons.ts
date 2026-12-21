@@ -1,12 +1,6 @@
 import L from 'leaflet';
 import { ARCHIVAL_PALETTE } from '../../constants/archivalPalette';
-import {
-  type EnrichedLocalStory,
-  getStoriesForAdventure,
-  getStoryForLandmark,
-  WALKING_ADVENTURES,
-  type WalkingAdventureId,
-} from '../../data/localStories';
+import { type EnrichedLocalStory, getStoryForLandmark } from '../../data/localStories';
 import {
   BGS_BOREHOLES,
   type BgsBoreholeRecord,
@@ -175,14 +169,6 @@ export function matchesPinFilter(landmark: MapLandmark, filter: PinFilter): bool
   return landmark.category === filter;
 }
 
-export const PIN_FILTERS: readonly PinFilter[] = MAP_PIN_FILTER_IDS.filter(
-  (id) => !(id in COMPOSITE_MAP_PIN_FILTERS)
-);
-
-export const ADVENTURE_STOP_COUNTS: ReadonlyMap<WalkingAdventureId, number> = new Map(
-  WALKING_ADVENTURES.map((adventure) => [adventure.id, getStoriesForAdventure(adventure.id).length])
-);
-
 export const PIN_FILTER_COUNTS: Readonly<Record<PinFilter, number>> = Object.fromEntries(
   MAP_PIN_FILTER_IDS.map((filter) => [
     filter,
@@ -260,7 +246,7 @@ export function createClusterIcon(count: number, hasSelected: boolean): L.DivIco
   const size = count >= 10 ? 40 : 34;
   const bg = hasSelected ? ARCHIVAL_PALETTE.potteriesBrick : ARCHIVAL_PALETTE.blueBrick;
   const html = `
-    <div style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:9999px;background:${bg};color:#FFFFFF;font-weight:700;font-size:13px;font-family:Inter,system-ui,sans-serif;border:2.5px solid #F7F4EE;box-shadow:0 2px 8px rgba(30,28,26,0.42);">
+    <div style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:9999px;background:${bg};color:#FFFFFF;font-weight:700;font-size:13px;font-family:Inter,system-ui,sans-serif;border:2.5px solid #F8F5EE;box-shadow:0 2px 8px rgba(30,28,26,0.42);">
       <span>${count}</span>
     </div>
   `;
@@ -331,13 +317,13 @@ export function createPinIcon(landmark: MapLandmark, isSelected: boolean): L.Div
   const fill = getPinColor(landmark);
   const size = isSelected ? 34 : landmark.isTarget ? 30 : 24;
   const ring = isSelected
-    ? 'stroke="#F7F4EE" stroke-width="2.5"'
+    ? 'stroke="#F8F5EE" stroke-width="2.5"'
     : 'stroke="#FFFFFF" stroke-width="1.8"';
   const html = `
     <div style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;filter:drop-shadow(0 2px 4px rgba(30,28,26,0.38));">
       <svg viewBox="0 0 28 34" width="${size}" height="${Math.round(size * 1.2)}" aria-hidden="true">
         <path d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14c0 9.1 12.5 18.5 12.5 18.5S26.5 23.1 26.5 14C26.5 7.1 20.9 1.5 14 1.5z" fill="${fill}" ${ring} />
-        <circle cx="14" cy="13.5" r="${landmark.isTarget ? '4.8' : '3.8'}" fill="#F7F4EE" />
+        <circle cx="14" cy="13.5" r="${landmark.isTarget ? '4.8' : '3.8'}" fill="#F8F5EE" />
       </svg>
     </div>
   `;

@@ -213,9 +213,9 @@ function ChartReferenceLine({
             width={labelWidth}
             height={17}
             rx={3}
-            fill="#F7F4EE"
+            fill="#F8F5EE"
             fillOpacity="0.95"
-            stroke="#DFD8CC"
+            stroke="#E2DAD0"
             strokeWidth="0.75"
           />
           <text
@@ -437,7 +437,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
                     x2={SVG_W - PAD_R}
                     y1={y}
                     y2={y}
-                    stroke="#DFD8CC"
+                    stroke="#E2DAD0"
                     strokeWidth="1"
                   />
                   <text
@@ -445,7 +445,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
                     y={y + 4}
                     textAnchor="end"
                     fontSize="12"
-                    fill="#57524C"
+                    fill="#595149"
                     fontFamily="ui-monospace, SFMono-Regular, monospace"
                   >
                     {val === 0 ? '£0' : `£${val / 1000}k`}
@@ -464,7 +464,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
                     x2={x}
                     y1={PAD_T + plotH}
                     y2={PAD_T + plotH + 4}
-                    stroke="#8C8377"
+                    stroke="#8B8175"
                     strokeWidth="1"
                   />
                   <text
@@ -472,7 +472,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
                     y={SVG_H - 10}
                     textAnchor="middle"
                     fontSize="12"
-                    fill="#57524C"
+                    fill="#595149"
                     fontFamily="ui-monospace, SFMono-Regular, monospace"
                   >
                     {yr}

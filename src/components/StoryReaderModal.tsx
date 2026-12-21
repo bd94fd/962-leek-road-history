@@ -10,6 +10,7 @@ import {
   Compass,
   Copy,
   Expand,
+  FileText,
   Footprints,
   Images,
   Lightbulb,
@@ -18,7 +19,6 @@ import {
   Play,
   Repeat,
   Share2,
-  Stamp,
   Users,
   Volume2,
   X,
@@ -47,6 +47,7 @@ import {
   type WalkingAdventureId,
 } from '../data/localStoriesIndex';
 import type { MapLandmark } from '../data/mapData';
+import type { HistoricOverlayId } from '../data/mapRegistry';
 import type { GalleryItem, TimelineEvent } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
@@ -68,7 +69,7 @@ import {
   prefetchStoryManifest,
   type StoryManifestPayload,
 } from '../utils/storyManifestLoader';
-import { useWalkPassport } from '../utils/walkPassport';
+import { selectHistoricLayerForStory } from '../utils/storyMapLayer';
 import { CitationList } from './CitationList';
 import { CopyActionButton } from './CopyActionButton';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
@@ -143,7 +144,12 @@ interface StoryReaderModalProps {
   onNavigate?: (story: EnrichedLocalStory) => void;
   onNavigateId?: (storyId: string) => void;
   onClose: () => void;
-  onShowOnMap: (landmarkId: string, trailId?: WalkingAdventureId, storyId?: string) => void;
+  onShowOnMap: (
+    landmarkId: string,
+    trailId?: WalkingAdventureId,
+    storyId?: string,
+    historicLayerId?: HistoricOverlayId
+  ) => void;
   onJumpToCompare?: (pairId: string) => void;
   onJumpToGalleryQuery?: (query: string) => void;
   onJumpToTimelineEvent?: (eventId: string) => void;
@@ -153,92 +159,128 @@ interface StoryReaderModalProps {
   isLightboxOpen?: boolean;
 }
 
-function StoryAudioTimeline({
+const WAVEFORM_BAR_COUNT = 36;
+
+function buildStoryWaveformBars(storyId: string): readonly { id: string; heightPct: number }[] {
+  let seed = 2166136261;
+  for (let i = 0; i < storyId.length; i += 1) {
+    seed ^= storyId.charCodeAt(i);
+    seed = Math.imul(seed, 16777619);
+  }
+  const bars: { id: string; heightPct: number }[] = [];
+  for (let i = 0; i < WAVEFORM_BAR_COUNT; i += 1) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const envelope = Math.sin(((i + 0.5) / WAVEFORM_BAR_COUNT) * Math.PI);
+    const jitter = (seed % 100) / 100;
+    const height = Math.round(24 + (0.45 * envelope + 0.55 * jitter) * 76);
+    bars.push({ id: `${storyId}-bar-${i}`, heightPct: Math.max(22, Math.min(100, height)) });
+  }
+  return bars;
+}
+
+function StoryAudioWaveformTimeline({
+  storyId,
   isCurrentStoryAudio,
   isPlaying,
   currentSegmentIndex,
   speechSegmentsLength,
   readAloudPercent,
+  manifestDurationSec,
 }: {
+  storyId: string;
   isCurrentStoryAudio: boolean;
   isPlaying: boolean;
   currentSegmentIndex: number;
   speechSegmentsLength: number;
   readAloudPercent: number;
+  manifestDurationSec?: number;
 }) {
   const { currentTimeSec: rawCurrentTimeSec, durationSec: rawDurationSec } = useAudioTourTime();
   const { seekToTime, seekToSegment } = useAudioTourActions();
 
   const currentTimeSec = isCurrentStoryAudio ? rawCurrentTimeSec : 0;
-  const durationSec = isCurrentStoryAudio ? rawDurationSec : 0;
+  const durationSec =
+    isCurrentStoryAudio && rawDurationSec > 0 ? rawDurationSec : (manifestDurationSec ?? 0);
+  const bars = useMemo(() => buildStoryWaveformBars(storyId), [storyId]);
 
-  if (isPlaying && durationSec > 0) {
-    const maxSec = Math.max(1, Math.ceil(durationSec));
-    return (
-      <div className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 flex items-center gap-2">
-        <span
-          data-testid="story-audio-elapsed"
-          className="text-xs font-mono-ref text-ink-secondary tabular-nums w-10 text-right shrink-0"
-        >
-          {formatAudioTime(currentTimeSec)}
-        </span>
-        <input
-          type="range"
-          data-testid="story-audio-scrubber"
-          aria-label="Read-aloud timeline"
-          aria-valuetext={`${formatAudioTime(currentTimeSec)} of ${formatAudioTime(durationSec)}`}
-          min={0}
-          max={maxSec}
-          step={1}
-          value={Math.max(0, Math.min(Math.round(currentTimeSec), maxSec))}
-          onChange={(e) => seekToTime?.(Number(e.target.value))}
-          className="flex-1 h-2 accent-[#1F5E5B] cursor-pointer"
-        />
-        <span
-          data-testid="story-audio-duration"
-          className="text-xs font-mono-ref text-ink-secondary tabular-nums w-10 shrink-0"
-        >
-          {formatAudioTime(durationSec)}
-        </span>
-      </div>
-    );
-  }
+  const progressRatio =
+    isPlaying && durationSec > 0
+      ? Math.max(0, Math.min(1, currentTimeSec / durationSec))
+      : isPlaying
+        ? Math.max(0, Math.min(1, readAloudPercent / 100))
+        : 0;
 
-  if (isPlaying && speechSegmentsLength > 1) {
-    return (
-      <div className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 flex items-center gap-2">
-        <span className="text-xs font-mono-ref text-ink-secondary tabular-nums shrink-0">
-          {currentSegmentIndex + 1}/{speechSegmentsLength}
-        </span>
-        <input
-          type="range"
-          data-testid="story-audio-scrubber"
-          aria-label="Read-aloud timeline"
-          aria-valuetext={`Segment ${currentSegmentIndex + 1} of ${speechSegmentsLength}`}
-          min={0}
-          max={speechSegmentsLength - 1}
-          step={1}
-          value={Math.min(currentSegmentIndex, speechSegmentsLength - 1)}
-          onChange={(e) => seekToSegment?.(Number(e.target.value))}
-          className="flex-1 h-2 accent-[#1F5E5B] cursor-pointer"
-        />
-      </div>
-    );
-  }
+  const canSeekTime = isPlaying && durationSec > 0;
+  const canSeekSegments = isPlaying && !canSeekTime && speechSegmentsLength > 1;
+  const maxSec = Math.max(1, Math.ceil(durationSec));
 
   return (
-    <div
-      role="progressbar"
-      aria-label="Read-aloud progress"
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-valuenow={readAloudPercent}
-      className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 h-2 w-full rounded-full bg-paper-bg border border-control-border overflow-hidden"
-    >
-      <div
-        className="h-full w-full origin-left bg-[#1F5E5B] transition-transform duration-300 motion-reduce:transition-none"
-        style={{ transform: `scaleX(${readAloudPercent / 100})` }}
-      />
+    <div className="space-y-1.5">
+      <div className="relative rounded-xl bg-paper-bg border border-border-hairline px-3 py-2.5">
+        <div
+          aria-hidden="true"
+          data-testid="story-audio-waveform"
+          className="flex items-center justify-between gap-[3px] h-9"
+        >
+          {bars.map((bar, idx) => {
+            const barRatio = (idx + 0.5) / bars.length;
+            const isFilled = progressRatio > 0 && barRatio <= progressRatio;
+            return (
+              <span
+                key={bar.id}
+                className={`flex-1 rounded-full transition-colors duration-150 ${
+                  isFilled ? 'bg-potteries-brick' : 'bg-border-hairline'
+                }`}
+                style={{ height: `${bar.heightPct}%` }}
+              />
+            );
+          })}
+        </div>
+
+        {canSeekTime ? (
+          <input
+            type="range"
+            data-testid="story-audio-scrubber"
+            aria-label="Read-aloud timeline"
+            aria-valuetext={`${formatAudioTime(currentTimeSec)} of ${formatAudioTime(durationSec)}`}
+            min={0}
+            max={maxSec}
+            step={1}
+            value={Math.max(0, Math.min(Math.round(currentTimeSec), maxSec))}
+            onChange={(e) => seekToTime?.(Number(e.target.value))}
+            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+          />
+        ) : canSeekSegments ? (
+          <input
+            type="range"
+            data-testid="story-audio-scrubber"
+            aria-label="Read-aloud timeline"
+            aria-valuetext={`Segment ${currentSegmentIndex + 1} of ${speechSegmentsLength}`}
+            min={0}
+            max={speechSegmentsLength - 1}
+            step={1}
+            value={Math.min(currentSegmentIndex, speechSegmentsLength - 1)}
+            onChange={(e) => seekToSegment?.(Number(e.target.value))}
+            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+          />
+        ) : (
+          <div
+            role="progressbar"
+            aria-label="Read-aloud progress"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={readAloudPercent}
+            className="sr-only"
+          />
+        )}
+      </div>
+
+      <div className="flex items-center justify-between text-xs font-mono-ref text-ink-secondary tabular-nums px-0.5">
+        <span data-testid="story-audio-elapsed">{formatAudioTime(currentTimeSec)}</span>
+        <span data-testid="story-audio-duration">
+          {durationSec > 0 ? formatAudioTime(durationSec) : '—'}
+        </span>
+      </div>
     </div>
   );
 }
@@ -368,15 +410,18 @@ function StoryReaderModalInner({
   onNavigateRef.current = onNavigate;
   onNavigateIdRef.current = onNavigateId;
 
-  const { isSpotted, toggleSpotted } = useWalkPassport();
-  const spotted = isSpotted(story.id);
   const isStorySaved = useIsSavedItem('story', story.id);
+  const storyMapLayer = useMemo(() => selectHistoricLayerForStory(story), [story]);
+  const [transcriptOpen, setTranscriptOpen] = useState(false);
+  const [manifestDurationSec, setManifestDurationSec] = useState<number | undefined>(undefined);
+  const [spokenScriptSegments, setSpokenScriptSegments] = useState<readonly string[] | null>(null);
 
   // Persistent app-level read-aloud audio tour state (split contexts avoid per-second modal re-renders)
   const audioActions = useAudioTourActions();
   const audioPlayback = useAudioTourPlayback();
   const audioProgress = useAudioTourProgress();
   const speechAvailable = audioPlayback.speechAvailable;
+  const narratorVoice = audioPlayback.narratorVoice ?? 'female';
   const isCurrentStoryAudio = audioPlayback.activeStory?.id === story.id;
   const isPlaying = isCurrentStoryAudio && audioPlayback.isPlaying;
   const isPaused = isCurrentStoryAudio && audioPlayback.isPaused;
@@ -389,6 +434,52 @@ function StoryReaderModalInner({
   const speechError = isCurrentStoryAudio ? audioPlayback.speechError : null;
   const autoAdvance = audioPlayback.autoAdvance;
   const segmentRefs = useRef<(HTMLElement | null)[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    void import('../data/audioManifest.json')
+      .then((mod) => {
+        if (!active) return;
+        const payload = mod.default as {
+          tracks?: Record<
+            string,
+            { male?: { durationSec?: number }; female?: { durationSec?: number } }
+          >;
+        };
+        const track = payload.tracks?.[`story:${story.id}`];
+        const sec =
+          track?.[narratorVoice]?.durationSec ??
+          track?.female?.durationSec ??
+          track?.male?.durationSec;
+        setManifestDurationSec(sec);
+      })
+      .catch(() => {
+        // Fallback to active audio element duration when playing
+      });
+    return () => {
+      active = false;
+    };
+  }, [story.id, narratorVoice]);
+
+  useEffect(() => {
+    if (!transcriptOpen) return;
+    let active = true;
+    void import('../data/audioNarrationScripts.json')
+      .then((mod) => {
+        if (!active) return;
+        const payload = mod.default as {
+          tracks?: Record<string, { segments?: string[] }>;
+        };
+        const segs = payload.tracks?.[`story:${story.id}`]?.segments;
+        setSpokenScriptSegments(segs && segs.length > 0 ? segs : null);
+      })
+      .catch(() => {
+        if (active) setSpokenScriptSegments(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [story.id, transcriptOpen]);
 
   const queueIds = useMemo(() => stories.map((entry) => entry.id), [stories]);
 
@@ -413,7 +504,7 @@ function StoryReaderModalInner({
     () => WALKING_ADVENTURES_INDEX.find((entry) => entry.id === story.adventureId),
     [story.adventureId]
   );
-  const trailAccent = adventure?.accentColor ?? '#9B3D26';
+  const trailAccent = adventure?.accentColor ?? '#9E3B24';
   const trailProgressPercent =
     stories.length > 0 ? Math.round(((safeIndex + 1) / stories.length) * 100) : 100;
 
@@ -824,15 +915,17 @@ function StoryReaderModalInner({
 
               <button
                 type="button"
+                data-testid="story-explore-year-map-btn"
                 onClick={() => {
-                  onShowOnMap(story.landmarkId, story.adventureId, story.id);
+                  onShowOnMap(story.landmarkId, story.adventureId, story.id, storyMapLayer.layerId);
                 }}
-                aria-label="Show on Map"
+                aria-label={`Explore on the ${storyMapLayer.yearLabel} Map`}
                 className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full bg-[#1F5E5B] text-white hover:bg-[#174846] text-xs font-semibold transition-colors cursor-pointer shadow-card"
               >
                 <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>
-                  <span className="hidden sm:inline">Show on </span>Map
+                  <span className="hidden sm:inline">Explore on the </span>
+                  {storyMapLayer.yearLabel} Map
                 </span>
               </button>
 
@@ -1115,68 +1208,109 @@ function StoryReaderModalInner({
               </div>
             </div>
 
-            {/* "Listen Together" Read-Aloud Audio Player */}
+            {/* Option C: Waveform Audio Deck (Midlands Neural MP3 Narration) */}
             {AUDIO_NARRATION_ENABLED && (
               <section
+                data-testid="story-waveform-audio-deck"
                 aria-label="Listen Together read-aloud player"
-                className="rounded-2xl bg-surface-muted border border-border-hairline p-3.5 sm:p-4 space-y-2.5"
+                className="rounded-2xl bg-card-surface border border-border-hairline p-4 sm:p-5 space-y-3 shadow-card"
               >
                 {speechAvailable ? (
                   <>
-                    <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2.5 sm:gap-y-1">
-                      <button
-                        type="button"
-                        onClick={handleTogglePlayPause}
-                        aria-label={
-                          isPlaying && !isPaused
-                            ? 'Pause read-aloud'
-                            : otherPlayingTitle
-                              ? 'Play this story instead'
-                              : 'Play read-aloud'
-                        }
-                        className="col-start-1 row-start-1 sm:row-span-2 inline-flex items-center justify-center w-12 h-12 rounded-full bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0 shadow-card"
-                      >
-                        {isPlaying && !isPaused ? (
-                          <Pause className="w-5 h-5" aria-hidden="true" />
-                        ) : (
-                          <Play className="w-5 h-5 translate-x-0.5" aria-hidden="true" />
-                        )}
-                      </button>
-
-                      <div className="col-start-2 row-start-1 min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-sm font-bold text-ink-primary whitespace-nowrap">
-                          <Volume2 className="w-4 h-4 text-[#1F5E5B] shrink-0" aria-hidden="true" />
-                          <span>Listen Together</span>
-                        </span>
-                        <span className="text-xs font-medium text-ink-secondary whitespace-nowrap">
-                          ~{estimatedMinutes} min read
-                        </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <button
+                          type="button"
+                          onClick={handleTogglePlayPause}
+                          aria-label={
+                            isPlaying && !isPaused
+                              ? 'Pause read-aloud'
+                              : otherPlayingTitle
+                                ? 'Play this story instead'
+                                : 'Play read-aloud'
+                          }
+                          className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0 shadow-card"
+                        >
+                          {isPlaying && !isPaused ? (
+                            <Pause className="w-5 h-5" aria-hidden="true" />
+                          ) : (
+                            <Play className="w-5 h-5 translate-x-0.5" aria-hidden="true" />
+                          )}
+                        </button>
+                        <div className="min-w-0">
+                          <span className="inline-flex items-center gap-1.5 text-sm font-bold text-ink-primary">
+                            <Volume2
+                              className="w-4 h-4 text-potteries-brick shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>Listen Together</span>
+                          </span>
+                          <p className="text-xs text-ink-secondary">
+                            Midlands narrator · ~{estimatedMinutes} min read
+                          </p>
+                        </div>
                       </div>
 
-                      {(() => {
-                        const rateMeta = getSpeechRateMeta(speechRate);
-                        return (
-                          <button
-                            type="button"
-                            onClick={handleToggleSpeed}
-                            aria-label={`Read-aloud speed: ${rateMeta.prefix}${rateMeta.badge}. Tap to cycle speed.`}
-                            className="col-start-3 row-start-1 sm:row-span-2 px-3 py-2 min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-white text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0 tabular-nums"
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {/* Female / Male Midlands Voice Toggle */}
+                        {audioActions.setNarratorVoice && (
+                          /* biome-ignore lint/a11y/useSemanticElements: segmented voice toggle uses ARIA group */
+                          <div
+                            role="group"
+                            aria-label="Narrator voice"
+                            data-testid="story-voice-toggle"
+                            className="inline-flex p-0.5 rounded-full bg-surface-muted border border-control-border"
                           >
-                            <span className="hidden sm:inline">{rateMeta.prefix}</span>
-                            <span>{rateMeta.badge}</span>
-                          </button>
-                        );
-                      })()}
+                            {(['female', 'male'] as const).map((voice) => {
+                              const active = narratorVoice === voice;
+                              return (
+                                <button
+                                  key={voice}
+                                  type="button"
+                                  aria-pressed={active}
+                                  onClick={() => audioActions.setNarratorVoice?.(voice)}
+                                  className={`px-2.5 py-1.5 min-h-[36px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                                    active
+                                      ? 'bg-potteries-brick text-white shadow-card'
+                                      : 'text-ink-primary hover:bg-white/70'
+                                  }`}
+                                >
+                                  {voice === 'female' ? 'Female' : 'Male'}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
 
-                      {/* Canal Teal Scrubbable Timeline: full width on mobile, inline on sm+ */}
-                      <StoryAudioTimeline
-                        isCurrentStoryAudio={isCurrentStoryAudio}
-                        isPlaying={isPlaying}
-                        currentSegmentIndex={currentSegmentIndex}
-                        speechSegmentsLength={speechSegments.length}
-                        readAloudPercent={readAloudPercent}
-                      />
+                        {(() => {
+                          const rateMeta = getSpeechRateMeta(speechRate);
+                          return (
+                            <button
+                              type="button"
+                              data-testid="story-speed-toggle"
+                              onClick={handleToggleSpeed}
+                              aria-label={`Read-aloud speed: ${rateMeta.prefix}${rateMeta.badge}. Tap to cycle speed.`}
+                              className="px-3 py-1.5 min-h-[38px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0 tabular-nums"
+                            >
+                              <span className="hidden sm:inline">{rateMeta.prefix}</span>
+                              <span>{rateMeta.badge}</span>
+                            </button>
+                          );
+                        })()}
+                      </div>
                     </div>
+
+                    {/* Interactive Seekable Waveform Timeline */}
+                    <StoryAudioWaveformTimeline
+                      storyId={story.id}
+                      isCurrentStoryAudio={isCurrentStoryAudio}
+                      isPlaying={isPlaying}
+                      currentSegmentIndex={currentSegmentIndex}
+                      speechSegmentsLength={speechSegments.length}
+                      readAloudPercent={readAloudPercent}
+                      manifestDurationSec={manifestDurationSec}
+                    />
+
                     {speechError ? (
                       <div
                         role="alert"
@@ -1224,37 +1358,93 @@ function StoryReaderModalInner({
                         </div>
                       </div>
                     ) : (
-                      <div className="flex flex-wrap items-center justify-between gap-2 sm:pl-15">
-                        <p
-                          role="status"
-                          aria-live="polite"
-                          className="text-copy-secondary text-ink-secondary"
-                        >
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                        <p role="status" aria-live="polite" className="text-xs text-ink-secondary">
                           {isPlaying
                             ? isPaused
-                              ? 'Paused — tap play to continue reading aloud.'
-                              : `Reading aloud (${currentSegmentIndex + 1} of ${speechSegments.length})…`
-                            : 'Listen to the narrated story aloud with Midlands voices.'}
+                              ? 'Paused — tap play to continue listening.'
+                              : `Listening (${currentSegmentIndex + 1} of ${speechSegments.length})…`
+                            : 'Tap play to hear this story narrated with a Midlands voice.'}
                         </p>
-                        <button
-                          type="button"
-                          aria-pressed={autoAdvance}
-                          onClick={audioActions.toggleAutoAdvance}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
-                            autoAdvance
-                              ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
-                              : 'bg-paper-bg text-ink-primary border-control-border hover:bg-white'
-                          }`}
-                        >
-                          <Repeat className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>Auto-advance {autoAdvance ? 'on' : 'off'}</span>
-                        </button>
+                        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            data-testid="story-transcript-toggle"
+                            aria-expanded={transcriptOpen}
+                            aria-controls="story-spoken-transcript"
+                            onClick={() => setTranscriptOpen((prev) => !prev)}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                              transcriptOpen
+                                ? 'bg-ink-primary text-white border-ink-primary'
+                                : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                            }`}
+                          >
+                            <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>{transcriptOpen ? 'Hide transcript' : 'Transcript'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            aria-pressed={autoAdvance}
+                            onClick={audioActions.toggleAutoAdvance}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                              autoAdvance
+                                ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
+                                : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                            }`}
+                          >
+                            <Repeat className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>Auto-advance {autoAdvance ? 'on' : 'off'}</span>
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Collapsible Spoken Transcript Panel */}
+                    {transcriptOpen && (
+                      <div
+                        id="story-spoken-transcript"
+                        data-testid="story-spoken-transcript"
+                        className={`${DISCLOSURE_REVEAL_CLASS} rounded-xl bg-paper-bg border border-border-hairline p-3.5 space-y-2 max-h-56 overflow-y-auto`}
+                      >
+                        <p className="text-micro-label text-potteries-brick font-sans">
+                          Spoken Narration Script
+                        </p>
+                        <ol className="space-y-1.5 text-xs leading-relaxed text-ink-secondary">
+                          {(spokenScriptSegments ?? speechSegments).map((line, idx) => {
+                            const activeLine = isPlaying && currentSegmentIndex === idx;
+                            const lineKey = `${story.id}-line-${line.slice(0, 32)}-${line.length}`;
+                            return (
+                              <li key={lineKey}>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (isCurrentStoryAudio && isPlaying) {
+                                      audioActions.seekToSegment?.(idx);
+                                    } else {
+                                      audioActions.playStory(story, queueIds, idx);
+                                    }
+                                  }}
+                                  className={`w-full text-left rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer ${
+                                    activeLine
+                                      ? 'bg-potteries-brick/12 text-ink-primary font-semibold'
+                                      : 'hover:bg-surface-muted text-ink-secondary'
+                                  }`}
+                                >
+                                  {line}
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </ol>
                       </div>
                     )}
                   </>
                 ) : (
                   <div className="flex items-start gap-2.5 text-copy-secondary text-ink-secondary">
-                    <Volume2 className="w-4 h-4 text-[#1F5E5B] shrink-0 mt-1" aria-hidden="true" />
+                    <Volume2
+                      className="w-4 h-4 text-potteries-brick shrink-0 mt-1"
+                      aria-hidden="true"
+                    />
                     <span>
                       <strong className="text-ink-primary">Listen Together:</strong> Read-aloud
                       audio is unavailable in this browser, but you can read the full story below.
@@ -1376,7 +1566,7 @@ function StoryReaderModalInner({
               </section>
             )}
 
-            {/* Interactive "Look for this today" Ink-Stamp Card */}
+            {/* "Look for this today" Location Clue + Story-Year Map CTA */}
             {story.spotToday.trim().length > 0 && (
               <section
                 ref={(el) => {
@@ -1385,17 +1575,13 @@ function StoryReaderModalInner({
                 aria-current={isSpotItActive ? 'true' : undefined}
                 data-active-segment={isSpotItActive ? 'true' : undefined}
                 aria-labelledby="spot-it-heading"
-                className={`rounded-2xl bg-[#EEF4F0] border-2 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-card transition-[border-color,box-shadow] duration-200 ${
-                  isSpotItActive
-                    ? 'border-[#3E5C45]/55 border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
-                    : 'border-[#3E5C45]/55'
-                }`}
+                className="rounded-2xl bg-[#EEF4F0] border border-[#3E5C45]/45 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-card"
               >
                 <div className="flex-1 min-w-0 space-y-1.5">
                   <div className="flex items-center gap-2 text-[#3E5C45]">
                     <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <h3 id="spot-it-heading" className="text-micro-label font-sans">
-                      Look for this today · Spot it on your walk
+                      Look for this today
                     </h3>
                   </div>
                   <p className="text-copy-secondary text-[#1F3A26]">{story.spotToday}</p>
@@ -1403,27 +1589,18 @@ function StoryReaderModalInner({
 
                 <button
                   type="button"
-                  aria-pressed={spotted}
-                  onClick={() => toggleSpotted(story.id)}
-                  className={`shrink-0 self-center sm:self-auto w-24 h-24 rounded-full border-2 flex flex-col items-center justify-center text-center px-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer ${
-                    spotted
-                      ? 'bg-[#3E5C45] text-white border-[#1F3A26] shadow-floating stamp-pop'
-                      : 'bg-paper-bg text-[#3E5C45] border-dashed border-[#3E5C45] hover:bg-white'
-                  }`}
+                  onClick={() =>
+                    onShowOnMap(
+                      story.landmarkId,
+                      story.adventureId,
+                      story.id,
+                      storyMapLayer.layerId
+                    )
+                  }
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#1F5E5B] text-white hover:bg-[#174846] text-xs font-semibold shadow-card transition-colors cursor-pointer"
                 >
-                  {spotted ? (
-                    <>
-                      <Check className="w-6 h-6 mb-0.5" aria-hidden="true" />
-                      <span className="text-xs font-bold leading-tight">Spotted! ✓</span>
-                    </>
-                  ) : (
-                    <>
-                      <Stamp className="w-5 h-5 mb-1" aria-hidden="true" />
-                      <span className="text-xs font-bold leading-tight">
-                        Tap to Stamp: Spotted!
-                      </span>
-                    </>
-                  )}
+                  <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Explore on the {storyMapLayer.yearLabel} Map</span>
                 </button>
               </section>
             )}
@@ -1662,7 +1839,7 @@ function StoryReaderModalInner({
                   <HorizontalScrollStrip
                     key={story.id}
                     alwaysScrollable
-                    surfaceColor="#F7F4EE"
+                    surfaceColor="#F8F5EE"
                     nudgeLabel="more photos from this place"
                     scrollerClassName="pb-1"
                   >
