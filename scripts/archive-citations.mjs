@@ -103,7 +103,10 @@ export function countStatuses(entries, withUrl) {
     if (entry?.status === 'captured') counts.captured += 1;
     else if (entry?.status === 'exempt') counts.exempt += 1;
   }
-  counts.pending = withUrl.filter((entry) => entries[entry.id]?.status !== 'captured').length;
+  counts.pending = withUrl.filter((entry) => {
+    const status = entries[entry.id]?.status;
+    return status !== 'captured' && status !== 'exempt';
+  }).length;
   return counts;
 }
 

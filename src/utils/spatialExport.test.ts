@@ -11,10 +11,12 @@ import {
   sanitizeExportFilename,
   serializeLandmarksToGeoJson,
   serializeLandmarksToGpx,
+  serializeLandmarksToKml,
   serializeMeasureToGeoJson,
   serializeMeasureToGpx,
   serializeWalkthroughToGeoJson,
   serializeWalkthroughToGpx,
+  serializeWalkthroughToKml,
 } from './spatialExport';
 import { buildMultiStopWalkingDirectionsUrl } from './walkingDistance';
 
@@ -231,5 +233,69 @@ describe('spatialExport GPX 1.1 & GeoJSON serializers', () => {
       ) as { features: Array<{ properties: Record<string, unknown> }> };
       expect(geoNoScan.features[0].properties).toHaveProperty('scanUrl', null);
     }
+  });
+
+  it('emits canonical #tab=map&item= permalinks, OSGB E/N, walkthrough kind/durationLabel, and KML ExtendedData', () => {
+    const landmark = MAP_LANDMARKS[0];
+    const borehole = BGS_BOREHOLES[0];
+    const heritage = STATUTORY_HERITAGE_RECORDS[0];
+    const aerial = HISTORIC_AERIAL_VIEWS[0];
+    const layers = {
+      boreholes: [borehole],
+      statutoryHeritage: [heritage],
+      aerialViews: [aerial],
+    };
+
+    const gpx = serializeLandmarksToGpx([landmark], 'Canonical Permalinks', layers);
+    expect(gpx).toContain(`#tab=map&amp;item=${encodeURIComponent(landmark.id)}`);
+    expect(gpx).not.toContain('#tab=map&amp;lm=');
+
+    const kml = serializeLandmarksToKml([landmark], 'Canonical KML', layers);
+    expect(kml).toContain('<ExtendedData>');
+    expect(kml).toContain('<Data name="layer"><value>landmark</value></Data>');
+    expect(kml).toContain('<Data name="layer"><value>borehole</value></Data>');
+    expect(kml).toContain('<Data name="layer"><value>statutory-heritage</value></Data>');
+    expect(kml).toContain('<Data name="layer"><value>aerial-view</value></Data>');
+    expect(kml).toContain('<Data name="osgbEasting"><value>');
+    expect(kml).toContain('<Data name="osgbNorthing"><value>');
+    expect(kml).toContain(`#tab=map&amp;item=${encodeURIComponent(landmark.id)}`);
+    expect(kml).not.toContain('#tab=map&amp;lm=');
+    expect(kml).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;)/);
+
+    const geo = JSON.parse(serializeLandmarksToGeoJson([landmark], layers)) as {
+      features: Array<{ properties: Record<string, unknown> }>;
+    };
+    for (const f of geo.features) {
+      expect(typeof f.properties.osgbEasting).toBe('number');
+      expect(typeof f.properties.osgbNorthing).toBe('number');
+    }
+    const lmGeo = geo.features.find((f) => f.properties.layer === 'landmark');
+    const avGeo = geo.features.find((f) => f.properties.layer === 'aerial-view');
+    expect(lmGeo?.properties.archiveUrl).toContain(
+      `#tab=map&item=${encodeURIComponent(landmark.id)}`
+    );
+    expect(avGeo?.properties.archiveUrl).toContain(
+      `#tab=gallery&img=${encodeURIComponent(aerial.imageFile)}`
+    );
+
+    const wt = WALKTHROUGH_SUMMARIES[0];
+    const wtGeo = JSON.parse(serializeWalkthroughToGeoJson(wt)) as {
+      features: Array<{ geometry: { type: string }; properties: Record<string, unknown> }>;
+    };
+    const wtPoint = wtGeo.features.find((f) => f.geometry.type === 'Point');
+    const wtLine = wtGeo.features.find((f) => f.geometry.type === 'LineString');
+    expect(wtPoint?.properties.kind).toBe(wt.kind);
+    expect(wtPoint?.properties.durationLabel).toBe(wt.durationLabel ?? null);
+    expect(typeof wtPoint?.properties.osgbEasting).toBe('number');
+    expect(typeof wtPoint?.properties.osgbNorthing).toBe('number');
+    expect(wtLine?.properties.kind).toBe(wt.kind);
+    expect(wtLine?.properties.durationLabel).toBe(wt.durationLabel ?? null);
+
+    const wtKml = serializeWalkthroughToKml(wt);
+    expect(wtKml).toContain('<ExtendedData>');
+    expect(wtKml).toContain('<Data name="layer"><value>walkthrough-stop</value></Data>');
+    expect(wtKml).toContain('<Data name="layer"><value>walkthrough-route</value></Data>');
+    expect(wtKml).not.toContain('#tab=map&amp;lm=');
+    expect(wtKml).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;)/);
   });
 });

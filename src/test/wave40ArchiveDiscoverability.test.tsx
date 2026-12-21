@@ -887,10 +887,10 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
         `Expected restored source ${sid} to have at least one backlink`
       ).toBeGreaterThan(0);
     }
-    // Single-source archive records (like sro_d3098_14_46) intentionally omit self-referential Archive backlinks
-    expect((backlinks.get('sro_d3098_14_46') ?? []).some((l) => l.section === 'Archive')).toBe(
-      false
-    );
+    // Single-source archive_slot records (like sro_d3098_14_46) emit Archive backlinks with q so zero-backlink gaps are closed
+    expect(
+      (backlinks.get('sro_d3098_14_46') ?? []).some((l) => l.section === 'Archive' && Boolean(l.q))
+    ).toBe(true);
 
     // Verify Compare backlinks exist and carry comparePairId
     const compareEntry = Array.from(backlinks.entries()).find(([, links]) =>

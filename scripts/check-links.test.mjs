@@ -572,4 +572,47 @@ describe('check-links markdown & allowlist helpers', () => {
       ).toBe(true);
     }
   });
+
+  it('validates theme, measure, and gallery-scoped source SPA hash parameters', () => {
+    const validators = loadSpaHashValidators(process.cwd());
+    const [validTheme] = [...validators.validThemeIds];
+    const [validSource] = [...validators.validSourceIds];
+    expect(validTheme).toBeTruthy();
+    expect(validSource).toBeTruthy();
+
+    const okErrors = [];
+    validateSpaHashRoute(`#tab=stories&theme=${validTheme}`, 'TEST.md', validators, (msg) =>
+      okErrors.push(msg)
+    );
+    validateSpaHashRoute(
+      '#tab=map&measure=d:53.02656,-2.15276;53.02700,-2.15100',
+      'TEST.md',
+      validators,
+      (msg) => okErrors.push(msg)
+    );
+    validateSpaHashRoute(
+      '#tab=map&measure=a:53.02656,-2.15276;53.027,-2.151;53.026,-2.150',
+      'TEST.md',
+      validators,
+      (msg) => okErrors.push(msg)
+    );
+    validateSpaHashRoute(`#tab=gallery&source=${validSource}`, 'TEST.md', validators, (msg) =>
+      okErrors.push(msg)
+    );
+    expect(okErrors).toEqual([]);
+
+    const badErrors = [];
+    validateSpaHashRoute('#tab=stories&theme=nonexistent-theme', 'TEST.md', validators, (msg) =>
+      badErrors.push(msg)
+    );
+    validateSpaHashRoute('#tab=map&measure=x:53.02656,-2.15276', 'TEST.md', validators, (msg) =>
+      badErrors.push(msg)
+    );
+    validateSpaHashRoute(`#tab=map&source=${validSource}`, 'TEST.md', validators, (msg) =>
+      badErrors.push(msg)
+    );
+    expect(badErrors.some((e) => e.includes('theme'))).toBe(true);
+    expect(badErrors.some((e) => e.includes('measure'))).toBe(true);
+    expect(badErrors.some((e) => e.includes('source') && e.includes('gallery'))).toBe(true);
+  });
 });

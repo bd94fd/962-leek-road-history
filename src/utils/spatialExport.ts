@@ -5,6 +5,7 @@ import type {
   StatutoryHeritageRecord,
 } from '../data/mapData';
 import type { WalkthroughSummary } from '../data/walkthroughsIndex';
+import { wgs84ToOsGrid } from './osgb';
 
 interface SpatialExportLayers {
   boreholes?: readonly BgsBoreholeRecord[];
@@ -43,7 +44,37 @@ function formatCoord(value: number): string {
 const ARCHIVE_BASE_URL = 'https://bd94fd.github.io/962-leek-road-history/';
 
 function buildLandmarkArchiveHref(landmarkId: string): string {
-  return `${ARCHIVE_BASE_URL}#tab=map&lm=${encodeURIComponent(landmarkId)}`;
+  return `${ARCHIVE_BASE_URL}#tab=map&item=${encodeURIComponent(landmarkId)}`;
+}
+
+function buildAerialArchiveHref(imageFile: string): string {
+  return `${ARCHIVE_BASE_URL}#tab=gallery&img=${encodeURIComponent(imageFile)}`;
+}
+
+function getOsgbEastNorth(lat: number, lon: number): { osgbEasting: number; osgbNorthing: number } {
+  const { easting, northing } = wgs84ToOsGrid(lat, lon);
+  return {
+    osgbEasting: Math.round(easting),
+    osgbNorthing: Math.round(northing),
+  };
+}
+
+function buildKmlExtendedData(
+  entries: readonly [string, string | number | null | undefined][]
+): string[] {
+  const valid = entries.filter(
+    (entry): entry is [string, string | number] =>
+      entry[1] !== null && entry[1] !== undefined && String(entry[1]).trim().length > 0
+  );
+  if (valid.length === 0) return [];
+  return [
+    '      <ExtendedData>',
+    ...valid.map(
+      ([key, value]) =>
+        `        <Data name="${escapeXml(key)}"><value>${escapeXml(String(value))}</value></Data>`
+    ),
+    '      </ExtendedData>',
+  ];
 }
 
 /**
@@ -122,24 +153,32 @@ export function serializeWalkthroughToGpx(walkthrough: WalkthroughSummary): stri
  * (`[longitude, latitude]` coordinate order) with Point stops and a connecting LineString.
  */
 export function serializeWalkthroughToGeoJson(walkthrough: WalkthroughSummary): string {
-  const pointFeatures = walkthrough.stops.map((stop, idx) => ({
-    type: 'Feature' as const,
-    geometry: {
-      type: 'Point' as const,
-      coordinates: [Number(stop.lon.toFixed(6)), Number(stop.lat.toFixed(6))],
-    },
-    properties: {
-      stopNumber: idx + 1,
-      id: stop.id,
-      stampId: stop.stampId,
-      landmarkId: stop.landmarkId,
-      title: stop.title,
-      shortTitle: stop.shortTitle,
-      era: stop.era,
-      walkthroughId: walkthrough.id,
-      walkthroughTitle: walkthrough.title,
-    },
-  }));
+  const pointFeatures = walkthrough.stops.map((stop, idx) => {
+    const { osgbEasting, osgbNorthing } = getOsgbEastNorth(stop.lat, stop.lon);
+    return {
+      type: 'Feature' as const,
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [Number(stop.lon.toFixed(6)), Number(stop.lat.toFixed(6))],
+      },
+      properties: {
+        stopNumber: idx + 1,
+        id: stop.id,
+        stampId: stop.stampId,
+        landmarkId: stop.landmarkId,
+        title: stop.title,
+        shortTitle: stop.shortTitle,
+        era: stop.era,
+        walkthroughId: walkthrough.id,
+        walkthroughTitle: walkthrough.title,
+        kind: walkthrough.kind,
+        durationLabel: walkthrough.durationLabel ?? null,
+        archiveUrl: buildLandmarkArchiveHref(stop.landmarkId),
+        osgbEasting,
+        osgbNorthing,
+      },
+    };
+  });
 
   const features: unknown[] = [...pointFeatures];
 
@@ -158,6 +197,7 @@ export function serializeWalkthroughToGeoJson(walkthrough: WalkthroughSummary): 
         title: walkthrough.title,
         subtitle: walkthrough.subtitle,
         kind: walkthrough.kind,
+        durationLabel: walkthrough.durationLabel ?? null,
         stopCount: walkthrough.stops.length,
       },
     });
@@ -185,7 +225,7 @@ export function serializeLandmarksToGpx(
 ): string {
   const waypointBlocks: string[] = landmarks.map((lm) => {
     const desc = escapeXml(`${lm.era} · ${lm.gridRef} · ${lm.summary}`);
-    const archiveHref = `https://bd94fd.github.io/962-leek-road-history/#tab=map&lm=${encodeURIComponent(lm.id)}`;
+    const archiveHref = buildLandmarkArchiveHref(lm.id);
     const wptLines = [
       `  <wpt lat="${formatCoord(lm.lat)}" lon="${formatCoord(lm.lon)}">`,
       `    <name>${escapeXml(lm.title)}</name>`,
@@ -242,7 +282,7 @@ export function serializeLandmarksToGpx(
 
   for (const view of layers?.aerialViews ?? []) {
     const desc = escapeXml(`${view.viewDirection} · ${view.title} (${view.year})`);
-    const archiveHref = `https://bd94fd.github.io/962-leek-road-history/#tab=gallery&img=${encodeURIComponent(view.imageFile)}`;
+    const archiveHref = buildAerialArchiveHref(view.imageFile);
     const wptLines = [
       `  <wpt lat="${formatCoord(view.lat)}" lon="${formatCoord(view.lon)}">`,
       `    <name>${escapeXml(`${view.archiveRef} (${view.year}) — ${view.title}`)}</name>`,
@@ -283,31 +323,38 @@ export function serializeLandmarksToGeoJson(
     type: 'Feature';
     geometry: { type: 'Point'; coordinates: [number, number] };
     properties: Record<string, unknown>;
-  }> = landmarks.map((lm) => ({
-    type: 'Feature',
-    geometry: {
-      type: 'Point',
-      coordinates: [Number(lm.lon.toFixed(6)), Number(lm.lat.toFixed(6))],
-    },
-    properties: {
-      layer: 'landmark',
-      id: lm.id,
-      title: lm.title,
-      shortTitle: lm.shortTitle,
-      category: lm.category,
-      era: lm.era,
-      gridRef: lm.gridRef,
-      gridSquare: lm.gridSquare ?? null,
-      isCoreLandmark: Boolean(lm.isCoreLandmark),
-      isTarget: Boolean(lm.isTarget),
-      imageFile: lm.imageFile,
-      secondaryImageFiles: lm.secondaryImageFiles ?? [],
-      sourceIds: lm.sourceIds,
-      summary: lm.summary,
-    },
-  }));
+  }> = landmarks.map((lm) => {
+    const { osgbEasting, osgbNorthing } = getOsgbEastNorth(lm.lat, lm.lon);
+    return {
+      type: 'Feature',
+      geometry: {
+        type: 'Point',
+        coordinates: [Number(lm.lon.toFixed(6)), Number(lm.lat.toFixed(6))],
+      },
+      properties: {
+        layer: 'landmark',
+        id: lm.id,
+        title: lm.title,
+        shortTitle: lm.shortTitle,
+        category: lm.category,
+        era: lm.era,
+        gridRef: lm.gridRef,
+        gridSquare: lm.gridSquare ?? null,
+        osgbEasting,
+        osgbNorthing,
+        isCoreLandmark: Boolean(lm.isCoreLandmark),
+        isTarget: Boolean(lm.isTarget),
+        imageFile: lm.imageFile,
+        secondaryImageFiles: lm.secondaryImageFiles ?? [],
+        sourceIds: lm.sourceIds,
+        archiveUrl: buildLandmarkArchiveHref(lm.id),
+        summary: lm.summary,
+      },
+    };
+  });
 
   for (const bh of layers?.boreholes ?? []) {
+    const { osgbEasting, osgbNorthing } = getOsgbEastNorth(bh.lat, bh.lon);
     features.push({
       type: 'Feature',
       geometry: {
@@ -326,11 +373,14 @@ export function serializeLandmarksToGeoJson(
         accessNote: bh.accessNote,
         landmarkId: bh.landmarkId,
         sourceId: bh.sourceId,
+        osgbEasting,
+        osgbNorthing,
       },
     });
   }
 
   for (const rec of layers?.statutoryHeritage ?? []) {
+    const { osgbEasting, osgbNorthing } = getOsgbEastNorth(rec.lat, rec.lon);
     features.push({
       type: 'Feature',
       geometry: {
@@ -349,11 +399,14 @@ export function serializeLandmarksToGeoJson(
         url: rec.url,
         landmarkId: rec.landmarkId ?? null,
         sourceId: rec.sourceId,
+        osgbEasting,
+        osgbNorthing,
       },
     });
   }
 
   for (const view of layers?.aerialViews ?? []) {
+    const { osgbEasting, osgbNorthing } = getOsgbEastNorth(view.lat, view.lon);
     features.push({
       type: 'Feature',
       geometry: {
@@ -368,7 +421,10 @@ export function serializeLandmarksToGeoJson(
         title: view.title,
         viewDirection: view.viewDirection,
         imageFile: view.imageFile,
+        archiveUrl: buildAerialArchiveHref(view.imageFile),
         sourceId: view.sourceId,
+        osgbEasting,
+        osgbNorthing,
       },
     });
   }
@@ -480,10 +536,22 @@ export function serializeWalkthroughToKml(walkthrough: WalkthroughSummary): stri
       const name = escapeXml(`${idx + 1}. ${stop.title}`);
       const archiveHref = buildLandmarkArchiveHref(stop.landmarkId);
       const desc = escapeXml(`${stop.era} — ${stop.shortTitle} (${archiveHref})`);
+      const { osgbEasting, osgbNorthing } = getOsgbEastNorth(stop.lat, stop.lon);
       return [
         '    <Placemark>',
         `      <name>${name}</name>`,
         `      <description>${desc}</description>`,
+        ...buildKmlExtendedData([
+          ['layer', 'walkthrough-stop'],
+          ['walkthroughId', walkthrough.id],
+          ['kind', walkthrough.kind],
+          ['durationLabel', walkthrough.durationLabel ?? null],
+          ['stopNumber', idx + 1],
+          ['landmarkId', stop.landmarkId],
+          ['archiveUrl', archiveHref],
+          ['osgbEasting', osgbEasting],
+          ['osgbNorthing', osgbNorthing],
+        ]),
         `      <Point><coordinates>${formatKmlCoord(stop.lat, stop.lon)}</coordinates></Point>`,
         '    </Placemark>',
       ].join('\n');
@@ -496,6 +564,13 @@ export function serializeWalkthroughToKml(walkthrough: WalkthroughSummary): stri
           '    <Placemark>',
           `      <name>${titleXml} (Route)</name>`,
           `      <description>${descXml}</description>`,
+          ...buildKmlExtendedData([
+            ['layer', 'walkthrough-route'],
+            ['walkthroughId', walkthrough.id],
+            ['kind', walkthrough.kind],
+            ['durationLabel', walkthrough.durationLabel ?? null],
+            ['stopCount', walkthrough.stops.length],
+          ]),
           '      <LineString>',
           '        <tessellate>1</tessellate>',
           `        <coordinates>${walkthrough.stops
@@ -532,10 +607,19 @@ export function serializeLandmarksToKml(
   const placemarks: string[] = landmarks.map((lm) => {
     const archiveHref = buildLandmarkArchiveHref(lm.id);
     const desc = escapeXml(`${lm.era} · ${lm.gridRef} · ${lm.summary} (${archiveHref})`);
+    const { osgbEasting, osgbNorthing } = getOsgbEastNorth(lm.lat, lm.lon);
     return [
       '    <Placemark>',
       `      <name>${escapeXml(lm.title)}</name>`,
       `      <description>${desc}</description>`,
+      ...buildKmlExtendedData([
+        ['layer', 'landmark'],
+        ['category', lm.category],
+        ['sourceIds', lm.sourceIds.length > 0 ? lm.sourceIds.join(', ') : null],
+        ['archiveUrl', archiveHref],
+        ['osgbEasting', osgbEasting],
+        ['osgbNorthing', osgbNorthing],
+      ]),
       `      <Point><coordinates>${formatKmlCoord(lm.lat, lm.lon)}</coordinates></Point>`,
       '    </Placemark>',
     ].join('\n');
@@ -545,11 +629,19 @@ export function serializeLandmarksToKml(
     const desc = escapeXml(
       `${bh.series} · ${bh.depthLabel}${bh.scanUrl ? ` (${bh.scanUrl})` : ''}`
     );
+    const { osgbEasting, osgbNorthing } = getOsgbEastNorth(bh.lat, bh.lon);
     placemarks.push(
       [
         '    <Placemark>',
         `      <name>${escapeXml(`${bh.id} (${bh.year})`)}</name>`,
         `      <description>${desc}</description>`,
+        ...buildKmlExtendedData([
+          ['layer', 'borehole'],
+          ['sourceId', bh.sourceId],
+          ['archiveUrl', bh.scanUrl ?? null],
+          ['osgbEasting', osgbEasting],
+          ['osgbNorthing', osgbNorthing],
+        ]),
         `      <Point><coordinates>${formatKmlCoord(bh.lat, bh.lon)}</coordinates></Point>`,
         '    </Placemark>',
       ].join('\n')
@@ -560,11 +652,20 @@ export function serializeLandmarksToKml(
     const desc = escapeXml(
       `${rec.designation} · ${rec.reference} · ${rec.authority}${rec.url ? ` (${rec.url})` : ''}`
     );
+    const { osgbEasting, osgbNorthing } = getOsgbEastNorth(rec.lat, rec.lon);
     placemarks.push(
       [
         '    <Placemark>',
         `      <name>${escapeXml(rec.name)}</name>`,
         `      <description>${desc}</description>`,
+        ...buildKmlExtendedData([
+          ['layer', 'statutory-heritage'],
+          ['category', rec.designation],
+          ['sourceId', rec.sourceId],
+          ['archiveUrl', rec.url],
+          ['osgbEasting', osgbEasting],
+          ['osgbNorthing', osgbNorthing],
+        ]),
         `      <Point><coordinates>${formatKmlCoord(rec.lat, rec.lon)}</coordinates></Point>`,
         '    </Placemark>',
       ].join('\n')
@@ -572,13 +673,21 @@ export function serializeLandmarksToKml(
   }
 
   for (const view of layers?.aerialViews ?? []) {
-    const archiveHref = `${ARCHIVE_BASE_URL}#tab=gallery&img=${encodeURIComponent(view.imageFile)}`;
+    const archiveHref = buildAerialArchiveHref(view.imageFile);
     const desc = escapeXml(`${view.viewDirection} · ${view.title} (${view.year}) (${archiveHref})`);
+    const { osgbEasting, osgbNorthing } = getOsgbEastNorth(view.lat, view.lon);
     placemarks.push(
       [
         '    <Placemark>',
         `      <name>${escapeXml(`${view.archiveRef} (${view.year}) — ${view.title}`)}</name>`,
         `      <description>${desc}</description>`,
+        ...buildKmlExtendedData([
+          ['layer', 'aerial-view'],
+          ['sourceId', view.sourceId],
+          ['archiveUrl', archiveHref],
+          ['osgbEasting', osgbEasting],
+          ['osgbNorthing', osgbNorthing],
+        ]),
         `      <Point><coordinates>${formatKmlCoord(view.lat, view.lon)}</coordinates></Point>`,
         '    </Placemark>',
       ].join('\n')

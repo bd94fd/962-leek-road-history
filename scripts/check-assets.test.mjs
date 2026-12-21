@@ -1,3 +1,4 @@
+// @vitest-environment node
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -327,6 +328,75 @@ describe('check-assets Wave 91 guardrails', () => {
       );
       expect(driftErrors.some((e) => e.includes('alt is out of sync'))).toBe(true);
       expect(driftErrors.some((e) => e.includes('variant is out of sync'))).toBe(true);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('rejects mismatched male/female audio revisions and narration script segment-count drift', () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-assets-audio-rev-'));
+    try {
+      const publicAudioDir = path.join(tmpDir, 'audio');
+      fs.mkdirSync(path.join(publicAudioDir, 'male'), { recursive: true });
+      fs.mkdirSync(path.join(publicAudioDir, 'female'), { recursive: true });
+      fs.writeFileSync(path.join(publicAudioDir, 'male', 'demo.mp3'), 'ID3', 'utf8');
+      fs.writeFileSync(path.join(publicAudioDir, 'female', 'demo.mp3'), 'ID3', 'utf8');
+
+      const audioManifestPath = path.join(tmpDir, 'audioManifest.json');
+      const scriptsPath = path.join(tmpDir, 'audioNarrationScripts.json');
+      fs.writeFileSync(
+        audioManifestPath,
+        JSON.stringify({
+          version: 4,
+          tracks: {
+            'story:demo': {
+              male: {
+                src: '/audio/male/demo.mp3',
+                durationSec: 2,
+                revision: 2,
+                segments: [{ startSec: 0, endSec: 2 }],
+              },
+              female: {
+                src: '/audio/female/demo.mp3',
+                durationSec: 2,
+                revision: 3,
+                segments: [{ startSec: 0, endSec: 2 }],
+              },
+            },
+          },
+        }),
+        'utf8'
+      );
+      fs.writeFileSync(
+        scriptsPath,
+        JSON.stringify({
+          version: 1,
+          tracks: {
+            'story:demo': {
+              slug: 'demo',
+              segments: ['Intro.', 'Paragraph 1.'],
+            },
+          },
+        }),
+        'utf8'
+      );
+
+      const errors = [];
+      validateAudioManifest({
+        audioManifestPath,
+        publicAudioDir,
+        audioNarrationScriptsPath: scriptsPath,
+        addError: (msg) => errors.push(msg),
+      });
+
+      expect(
+        errors.some((e) => e.includes('male revision (2) does not match female revision (3)'))
+      ).toBe(true);
+      expect(
+        errors.some((e) =>
+          e.includes('segment count (1) does not match src/data/audioNarrationScripts.json (2)')
+        )
+      ).toBe(true);
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

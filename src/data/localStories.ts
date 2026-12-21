@@ -2022,8 +2022,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
     paragraphs: [
       'Built around 1900 along the old Abbey Road turnpike, Trent Terrace is an unbroken 41-bay Edwardian red-brick row—21 southern bays (938/938a to 978 Leek Road), a central pedestrian passage, and 20 northern houses (980 to 1018 Leek Road). Number 962 sits at bay 13 from the River Trent bridge (the twelfth house north of 940 and ninth bay south of the passage), backing directly onto the old Biddulph Valley mineral railway. Nearby Staffordshire Record Office deed catalogues trace Charles James Homer’s Bucknall Saw Mills estate, though whether Trent Terrace stood on Homer land remains unproven until the original deed plans are inspected.',
-      'Verified primary records from 1911 to 2009 bring eleven named neighbours along the terrace into focus: John Frederick and Annie Matthews in the 1911 census, Private Francis James Leese, W. Callear, Sam Brereton, H. F. Cooper, George Henry Dutton, Frank Proctor’s post-war family address link at No. 77, and clean-air pioneer Alderman George James Timmis (Lord Mayor of Stoke-on-Trent 1937–1938) at 61 Trent Terrace. Later London Gazette statutory notices anchor modern house numbers along the row, including May Billings at 964, Mary Jane Lawton at 978, Arthur Bratt Chell at 980, and Emma Louise Condliffe and Anthony and Judith Bradshaw at 984 Leek Road (bay 24).',
-      'In the early 1950s—recorded in Stoke-on-Trent’s official March 1955 street-renaming booklet—the council absorbed Trent Terrace, Abbey Terrace, and Abbey Road into a continuous Leek Road numbered in the 900s and 1000s. Because early residents used low mixed odd and even Trent Terrace numbers (16 to 81) while derivative 1930s probate card-index leads remain unverified, Number 962’s exact pre-1950s house number remains unproven pending offline Valuation Office, 1950s renumbering schedule, or HM Land Registry title checks.',
+      'Verified primary records from 1911 to 1983 bring nine named neighbours along the terrace into focus (six historic Trent Terrace households and three modern Leek Road entries): John Frederick and Annie Matthews in the 1911 census, Private Francis James Leese, W. Callear, Sam Brereton, H. F. Cooper, George Henry Dutton, Frank Proctor’s post-war family address link at No. 77, and clean-air pioneer Alderman George James Timmis (Lord Mayor of Stoke-on-Trent 1937–1938) at 61 Trent Terrace. Later London Gazette statutory notices anchor modern house numbers along the row, including May Billings at 964, Mary Jane Lawton at 978, and Arthur Bratt Chell at 980 Leek Road (bay 22).',
+      'In the early 1950s—recorded in Stoke-on-Trent’s official March 1955 street-renaming booklet—the council absorbed Trent Terrace, Abbey Terrace, and Abbey Road into a continuous Leek Road numbered in the 900s and 1000s. Because early residents used low mixed odd and even Trent Terrace numbers (16 to 81) while derivative 1930s probate card-index leads remain unverified, Number 962’s exact pre-1950s house number remains unproven pending offline Valuation Office, 1950s renumbering schedule, or HM Land Registry title checks. Separately, modern statutory open-data metadata from planning.data.gov.uk records the site’s current HM Land Registry title boundary, Environment Agency flood-risk zone, and Birches Head & Northwood ward boundary.',
     ],
     spotToday:
       'Walk along the eastern pavement of Leek Road from the River Trent bridge past 938/938a and count thirteen bays north to Number 962—notice the matching red-brick lintels, cellar grilles, and the central brick passage dividing bays 21 and 22.',
@@ -2044,8 +2044,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'london_gazette_1983_billings_964',
       'london_gazette_1969_lawton_978',
       'london_gazette_1967_chell_980',
-      'gazette_2009_59089_condliffe_984',
-      'gazette_2024_64354_p6140_bradshaw_984',
+      'planning_962_title_boundary_12045481873',
+      'planning_962_flood_risk_zone_65366123',
+      'planning_962_ward_805455',
       'staffs_ro_d4452',
     ],
   },

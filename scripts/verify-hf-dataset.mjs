@@ -80,15 +80,34 @@ export async function verifyHfDatasetExport(options = {}) {
     );
   }
 
-  // Gate 2: Reject quarantined secondaryLeads.json IDs inside any exported .jsonl file
+  // Gate 2: Validate JSONL row syntax and reject quarantined secondaryLeads.json IDs across all allowlisted text files
   const leadsJson = JSON.parse(fs.readFileSync(secondaryLeadsPath, 'utf8'));
   const leadIds = (leadsJson.leads ?? []).map((lead) => lead.id).filter(Boolean);
   for (const rel of allFiles) {
-    if (!rel.endsWith('.jsonl')) continue;
     const text = fs.readFileSync(path.join(exportDir, rel), 'utf8');
-    for (const id of leadIds) {
-      if (text.includes(`"${id}"`)) {
-        throw new Error(`Quarantined secondaryLeads.json ID "${id}" leaked into ${rel}`);
+    if (rel.endsWith('.jsonl')) {
+      const lines = text.split(/\r?\n/);
+      for (let i = 0; i < lines.length; i += 1) {
+        const trimmed = lines[i].trim();
+        if (!trimmed) continue;
+        let parsed;
+        try {
+          parsed = JSON.parse(trimmed);
+        } catch (err) {
+          throw new Error(
+            `Invalid JSON in ${rel} at line ${i + 1}: ${err instanceof Error ? err.message : String(err)}`
+          );
+        }
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          throw new Error(`Expected JSON object row in ${rel} at line ${i + 1}`);
+        }
+      }
+    }
+    if (allowedSet.has(rel)) {
+      for (const id of leadIds) {
+        if (text.includes(`"${id}"`) || text.includes(`\`${id}\``)) {
+          throw new Error(`Quarantined secondaryLeads.json ID "${id}" leaked into ${rel}`);
+        }
       }
     }
   }
@@ -121,7 +140,11 @@ export async function verifyHfDatasetExport(options = {}) {
     if (!match) {
       throw new Error(`Malformed SHA256SUMS.txt line: ${line}`);
     }
-    parsedChecksums.set(match[2].trim(), match[1].toLowerCase());
+    const targetName = match[2].trim();
+    if (parsedChecksums.has(targetName)) {
+      throw new Error(`Duplicate SHA256SUMS.txt entry for ${targetName}`);
+    }
+    parsedChecksums.set(targetName, match[1].toLowerCase());
   }
 
   for (const target of expectedChecksumTargets) {

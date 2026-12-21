@@ -1,7 +1,7 @@
 /**
  * Offline Hugging Face Open Dataset Exporter for 962 Leek Road / Trent Terrace.
  *
- * Exports verified structured historical data across 29 normalized .jsonl splits
+ * Exports verified structured historical data across 31 normalized .jsonl splits
  * (terrace ledger, timeline, resident attestations, verified sources, corridor
  * landmarks, sold prices & EPC-only records, guided tours, image metadata, local
  * stories, walking adventures, verified archival catalogue records, excluded
@@ -10,7 +10,8 @@
  * timeline spatial layers, historic aerial views, archival videos, unified
  * walkthroughs, structured map layers, overview key facts, audit corrections,
  * audio narration manifest metadata, ArcGIS GeoJSON overlays, corridor highlights,
- * local glossary terms, and overview context items — explicitly EXCLUDING all
+ * local glossary terms, overview context items, spoken audio narration scripts,
+ * and story theme filter definitions — explicitly EXCLUDING all
  * private image binaries, audio MP3 binaries, and quarantined unconfirmed
  * secondary leads) into a Hugging Face Datasets-ready directory
  * (`dist/hf-dataset/` by default).
@@ -29,7 +30,7 @@ function printHelp() {
   console.log(`Usage: node scripts/export-hf-dataset.mjs [options]
 
 Exports verified structured historical archive data into a Hugging Face
-Datasets-ready local directory containing 29 normalized .jsonl splits and a
+Datasets-ready local directory containing 31 normalized .jsonl splits and a
 complete Dataset Card (README.md). Private image and audio binaries are strictly excluded.
 
 Options:
@@ -212,6 +213,14 @@ configs:
     data_files:
       - split: train
         path: overview_context_items.jsonl
+  - config_name: audio_narration_scripts
+    data_files:
+      - split: train
+        path: audio_narration_scripts.jsonl
+  - config_name: story_themes
+    data_files:
+      - split: train
+        path: story_themes.jsonl
 ---
 
 # 962 Leek Road (formerly Trent Terrace), Stoke-on-Trent, ST1 6AT — Structured Historical Dataset
@@ -253,6 +262,8 @@ A verified, citation-backed local history and historical GIS dataset tracing **9
 | \`corridor_highlights.jsonl\` | ${counts.corridorHighlights} | Calibrated WGS84 polygon/polyline highlight geometries for Trent Terrace and corridor landmarks. |
 | \`local_glossary_terms.jsonl\` | ${counts.localGlossaryTerms} | Plain-English glossary definitions and matching patterns for authentic North Staffordshire & Potteries industrial and heritage terminology. |
 | \`overview_context_items.jsonl\` | ${counts.overviewContextItems} | Structured Overview property context summaries (bedrock geology, mining remediation, flood & planning references). |
+| \`audio_narration_scripts.jsonl\` | ${counts.audioNarrationScripts} | Spoken audio narration text scripts for all local stories and guided tour stops (segmented text and joined \`full_text\`; zero MP3 audio binaries). |
+| \`story_themes.jsonl\` | ${counts.storyThemes} | Canonical story theme filter taxonomy (\`id\`, \`label\`, \`is_all_filter\`) used to classify and filter \`local_stories.jsonl\`. |
 
 ## Licensing
 
@@ -313,6 +324,7 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     overviewMod,
     walkthroughsMod,
     localGlossaryMod,
+    storyThemesMod,
     mappersMod,
   ] = await Promise.all([
     loadTsModule(path.join(ROOT, 'src', 'data', 'terraceLedger.ts')),
@@ -327,6 +339,7 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     loadTsModule(path.join(ROOT, 'src', 'data', 'overviewData.ts')),
     loadTsModule(path.join(ROOT, 'src', 'data', 'walkthroughs.ts')),
     loadTsModule(path.join(ROOT, 'src', 'data', 'localGlossary.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'storyThemes.ts')),
     loadTsModule(path.join(ROOT, 'src', 'data', 'hfDatasetMappers.ts')),
   ]);
 
@@ -338,6 +351,9 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
   );
   const audioManifest = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'src', 'data', 'audioManifest.json'), 'utf8')
+  );
+  const audioNarrationScripts = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'src', 'data', 'audioNarrationScripts.json'), 'utf8')
   );
   const manifestByFile = new Map(imageManifest.map((entry) => [entry.file, entry]));
   const landmarksById = new Map((mapMod.MAP_LANDMARKS ?? []).map((lm) => [lm.id, lm]));
@@ -407,6 +423,8 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
   const overviewContextItemRows = mappersMod.mapOverviewContextItemRows(
     overviewMod.OVERVIEW_CONTEXT_ITEMS ?? []
   );
+  const audioNarrationScriptRows = mappersMod.mapAudioNarrationScriptRows(audioNarrationScripts);
+  const storyThemeRows = mappersMod.mapStoryThemeRows(storyThemesMod.STORY_THEMES ?? []);
   const licenseSummary = mappersMod.summarizeImageManifestLicenses(imageManifest);
 
   writeJsonl(path.join(resolvedOutDir, 'terrace_ledger.jsonl'), terraceRows);
@@ -438,6 +456,8 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
   writeJsonl(path.join(resolvedOutDir, 'corridor_highlights.jsonl'), corridorHighlightRows);
   writeJsonl(path.join(resolvedOutDir, 'local_glossary_terms.jsonl'), localGlossaryTermRows);
   writeJsonl(path.join(resolvedOutDir, 'overview_context_items.jsonl'), overviewContextItemRows);
+  writeJsonl(path.join(resolvedOutDir, 'audio_narration_scripts.jsonl'), audioNarrationScriptRows);
+  writeJsonl(path.join(resolvedOutDir, 'story_themes.jsonl'), storyThemeRows);
 
   const counts = {
     terraceLedger: terraceRows.length,
@@ -469,6 +489,8 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     corridorHighlights: corridorHighlightRows.length,
     localGlossaryTerms: localGlossaryTermRows.length,
     overviewContextItems: overviewContextItemRows.length,
+    audioNarrationScripts: audioNarrationScriptRows.length,
+    storyThemes: storyThemeRows.length,
   };
   const residentSpan = mappersMod.computeResidentSpan(residentRows);
 
@@ -558,7 +580,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
       .then(({ outDir, counts }) => {
         console.log(`Hugging Face dataset export complete -> ${outDir}`);
         console.log(
-          `  Splits (29): terrace_ledger (${counts.terraceLedger}), timeline (${counts.timeline}), residents (${counts.residents}), sources (${counts.sources}), landmarks (${counts.landmarks}), prices (${counts.prices}), guided_tour (${counts.guidedTour}), image_manifest (${counts.imageManifest}), local_stories (${counts.localStories}), walking_adventures (${counts.walkingAdventures}), archival_catalogue (${counts.archivalCatalogue}), excluded_homonyms (${counts.excludedHomonyms}), archives (${counts.archives}), follow_up_tasks (${counts.followUpTasks}), bgs_boreholes (${counts.bgsBoreholes}), statutory_heritage (${counts.statutoryHeritage}), comparison_pairs (${counts.comparisonPairs}), timeline_spatial_layers (${counts.timelineSpatialLayers}), historic_aerial_views (${counts.historicAerialViews}), videos (${counts.videos}), walkthroughs (${counts.walkthroughs}), map_layers (${counts.mapLayers}), key_facts (${counts.keyFacts}), audit_corrections (${counts.auditCorrections}), audio_manifest (${counts.audioManifest}), arcgis_geojson_overlays (${counts.arcgisGeoJsonOverlays}), corridor_highlights (${counts.corridorHighlights}), local_glossary_terms (${counts.localGlossaryTerms}), overview_context_items (${counts.overviewContextItems})`
+          `  Splits (31): terrace_ledger (${counts.terraceLedger}), timeline (${counts.timeline}), residents (${counts.residents}), sources (${counts.sources}), landmarks (${counts.landmarks}), prices (${counts.prices}), guided_tour (${counts.guidedTour}), image_manifest (${counts.imageManifest}), local_stories (${counts.localStories}), walking_adventures (${counts.walkingAdventures}), archival_catalogue (${counts.archivalCatalogue}), excluded_homonyms (${counts.excludedHomonyms}), archives (${counts.archives}), follow_up_tasks (${counts.followUpTasks}), bgs_boreholes (${counts.bgsBoreholes}), statutory_heritage (${counts.statutoryHeritage}), comparison_pairs (${counts.comparisonPairs}), timeline_spatial_layers (${counts.timelineSpatialLayers}), historic_aerial_views (${counts.historicAerialViews}), videos (${counts.videos}), walkthroughs (${counts.walkthroughs}), map_layers (${counts.mapLayers}), key_facts (${counts.keyFacts}), audit_corrections (${counts.auditCorrections}), audio_manifest (${counts.audioManifest}), arcgis_geojson_overlays (${counts.arcgisGeoJsonOverlays}), corridor_highlights (${counts.corridorHighlights}), local_glossary_terms (${counts.localGlossaryTerms}), overview_context_items (${counts.overviewContextItems}), audio_narration_scripts (${counts.audioNarrationScripts}), story_themes (${counts.storyThemes})`
         );
         console.log('  Dataset Card: README.md (private image and audio binaries excluded)');
       })

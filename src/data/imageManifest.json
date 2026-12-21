@@ -131,7 +131,7 @@
     "license": "ODbL 1.0 / CC BY-SA 2.0",
     "licenseUrl": "https://www.openstreetmap.org/copyright",
     "sourceUrl": "https://www.openstreetmap.org/#map=16/53.0265/-2.1528",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "osm_terrace_blocks_zoom.png",
@@ -4115,7 +4115,7 @@
     "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
     "sourceUrl": "https://maps.nls.uk/os/6inch-national-grid/",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png",
@@ -4311,7 +4311,7 @@
     "creator": "Land Utilisation Survey of Britain (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
     "sourceUrl": "https://maps.nls.uk/series/land-utilisation-britain/",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nls_1945_1947_os_one_inch_new_popular_corridor.png",
@@ -7663,8 +7663,8 @@
   },
   {
     "file": "pasttrack_1920_wellington_road_garage_hanley_21441.jpg",
-    "caption": "1920 archival photograph of Wellington Road Garage , Hanley (Bucknall corridor, Past Track 21441)",
-    "alt": "1920 archival photograph depicting Wellington Road Garage , Hanley in the Bucknall area along the Leek Road corridor, Stoke-on-Trent",
+    "caption": "1920 archival photograph of Wellington Road Garage, Hanley (Bucknall corridor, Past Track 21441)",
+    "alt": "1920 archival photograph depicting Wellington Road Garage, Hanley in the Bucknall area along the Leek Road corridor, Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Staffordshire Past Track",
     "archiveRef": "Past Track 21441",
@@ -11624,7 +11624,7 @@
     "creator": "Ordnance Survey (National Library of Scotland tile mosaic)",
     "license": "Public domain",
     "sourceUrl": "https://maps.nls.uk/os/national-grid/",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nls_1897_1907_bartholomew_halfinch_corridor.png",
@@ -11666,7 +11666,7 @@
     "creator": "Esri, Maxar, Earthstar Geographics, and the GIS User Community",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "pasttrack_beverley_drive_willfield_bentilee_28417.jpg",
@@ -17444,8 +17444,8 @@
   },
   {
     "file": "geograph_3690_berry_hill.jpg",
-    "caption": "SJ9046 : Berry Hill (13 July 2004, Berry Hill (SJ9046)) — Geograph 3690",
-    "alt": "Colour heritage photograph taken on 13 July 2004 by Andy Malbon showing SJ9046 : Berry Hill at Berry Hill (SJ9046), Stoke-on-Trent",
+    "caption": "Berry Hill (13 July 2004, Berry Hill, ) — Geograph 3690",
+    "alt": "Colour heritage photograph taken on 13 July 2004 by Andy Malbon showing Berry Hill at Berry Hill (SJ9046), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 3690",
@@ -17459,8 +17459,8 @@
   },
   {
     "file": "geograph_327425_berry_hill.jpg",
-    "caption": "SJ9046 : Breaking the Mould (17 January 2006, Berry Hill (SJ9046)) — Geograph 327425",
-    "alt": "Colour heritage photograph taken on 17 January 2006 by Steven Birks showing SJ9046 : Breaking the Mould at Berry Hill (SJ9046), Stoke-on-Trent",
+    "caption": "Breaking the Mould (17 January 2006, Berry Hill, ) — Geograph 327425",
+    "alt": "Colour heritage photograph taken on 17 January 2006 by Steven Birks showing Breaking the Mould at Berry Hill (SJ9046), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 327425",
@@ -17474,8 +17474,8 @@
   },
   {
     "file": "geograph_591183_abbey_hulton_caldon_canal.jpg",
-    "caption": "SJ9048 : Caldon Canal, Abbey Hulton, Staffordshire (16 October 2007, Abbey Hulton Caldon Canal (SJ9048)) — Geograph 591183",
-    "alt": "Colour heritage photograph taken on 16 October 2007 by Roger D Kidd showing SJ9048 : Caldon Canal, Abbey Hulton, Staffordshire at Abbey Hulton Caldon Canal (SJ9048), Stoke-on-Trent",
+    "caption": "Caldon Canal, Abbey Hulton, Staffordshire (16 October 2007, Abbey Hulton Caldon Canal, ) — Geograph 591183",
+    "alt": "Colour heritage photograph taken on 16 October 2007 by Roger D Kidd showing Caldon Canal, Abbey Hulton, Staffordshire at Abbey Hulton Caldon Canal (SJ9048), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 591183",
@@ -17489,8 +17489,8 @@
   },
   {
     "file": "geograph_598136_hanley_ivy_house_caldon_cana.jpg",
-    "caption": "SJ8947 : Caldon Canal, Hanley, Staffordshire (16 October 2007, Hanley / Ivy House Caldon Canal (SJ8947)) — Geograph 598136",
-    "alt": "Colour heritage photograph taken on 16 October 2007 by Roger D Kidd showing SJ8947 : Caldon Canal, Hanley, Staffordshire at Hanley / Ivy House Caldon Canal (SJ8947), Stoke-on-Trent",
+    "caption": "Caldon Canal, Hanley, Staffordshire (16 October 2007, Hanley / Ivy House Caldon Canal, ) — Geograph 598136",
+    "alt": "Colour heritage photograph taken on 16 October 2007 by Roger D Kidd showing Caldon Canal, Hanley, Staffordshire at Hanley / Ivy House Caldon Canal (SJ8947), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 598136",
@@ -17504,8 +17504,8 @@
   },
   {
     "file": "geograph_598133_hanley_ivy_house.jpg",
-    "caption": "SJ8947 : Industrial Buildings, Caldon Canal, Hanley, Staffordshire (16 October 2007, Hanley / Ivy House (SJ8947)) — Geograph 598133",
-    "alt": "Colour heritage photograph taken on 16 October 2007 by Roger D Kidd showing SJ8947 : Industrial Buildings, Caldon Canal, Hanley, Staffordshire at Hanley / Ivy House (SJ8947), Stoke-on-Trent",
+    "caption": "Industrial Buildings, Caldon Canal, Hanley, Staffordshire (16 October 2007, Hanley / Ivy House, ) — Geograph 598133",
+    "alt": "Colour heritage photograph taken on 16 October 2007 by Roger D Kidd showing Industrial Buildings, Caldon Canal, Hanley, Staffordshire at Hanley / Ivy House (SJ8947), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 598133",
@@ -17519,8 +17519,8 @@
   },
   {
     "file": "geograph_341304_milton_cottages.jpg",
-    "caption": "SJ9050 : Cottages, Milton (15 February 2007, Milton Cottages (SJ9050)) — Geograph 341304",
-    "alt": "Colour heritage photograph taken on 15 February 2007 by Steven Birks showing SJ9050 : Cottages, Milton at Milton Cottages (SJ9050), Stoke-on-Trent",
+    "caption": "Cottages, Milton (15 February 2007, Milton Cottages, ) — Geograph 341304",
+    "alt": "Colour heritage photograph taken on 15 February 2007 by Steven Birks showing Cottages, Milton at Milton Cottages (SJ9050), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 341304",
@@ -17533,8 +17533,8 @@
   },
   {
     "file": "geograph_341307_milton_baptist_church.jpg",
-    "caption": "SJ9050 : Frontage of Baptist Church, Milton (15 February 2007, Milton Baptist Church (SJ9050)) — Geograph 341307",
-    "alt": "Colour heritage photograph taken on 15 February 2007 by Steven Birks showing SJ9050 : Frontage of Baptist Church, Milton at Milton Baptist Church (SJ9050), Stoke-on-Trent",
+    "caption": "Frontage of Baptist Church, Milton (15 February 2007, Milton Baptist Church, ) — Geograph 341307",
+    "alt": "Colour heritage photograph taken on 15 February 2007 by Steven Birks showing Frontage of Baptist Church, Milton at Milton Baptist Church (SJ9050), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 341307",
@@ -17547,8 +17547,8 @@
   },
   {
     "file": "geograph_339288_milton_millrise_road.jpg",
-    "caption": "SJ9050 : Millrise Road, Milton (15 February 2007, Milton Millrise Road (SJ9050)) — Geograph 339288",
-    "alt": "Colour heritage photograph taken on 15 February 2007 by Steven Birks showing SJ9050 : Millrise Road, Milton at Milton Millrise Road (SJ9050), Stoke-on-Trent",
+    "caption": "Millrise Road, Milton (15 February 2007, Milton Millrise Road, ) — Geograph 339288",
+    "alt": "Colour heritage photograph taken on 15 February 2007 by Steven Birks showing Millrise Road, Milton at Milton Millrise Road (SJ9050), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 339288",
@@ -17561,8 +17561,8 @@
   },
   {
     "file": "geograph_361767_abbey_hulton_woodhead_farm.jpg",
-    "caption": "SJ9149 : Woodhead Farm (8 March 2007, Abbey Hulton Woodhead Farm (SJ9149)) — Geograph 361767",
-    "alt": "Colour heritage photograph taken on 8 March 2007 by Phil Eptlett showing SJ9149 : Woodhead Farm at Abbey Hulton Woodhead Farm (SJ9149), Stoke-on-Trent",
+    "caption": "Woodhead Farm (8 March 2007, Abbey Hulton Woodhead Farm, ) — Geograph 361767",
+    "alt": "Colour heritage photograph taken on 8 March 2007 by Phil Eptlett showing Woodhead Farm at Abbey Hulton Woodhead Farm (SJ9149), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 361767",
@@ -17576,8 +17576,8 @@
   },
   {
     "file": "geograph_6088572_ivy_house_lift_bridge.jpg",
-    "caption": "SJ8947 : Ivy House Lift Bridge near Hanley, Stoke-on-Trent (1 September 2009, Ivy House Lift Bridge (SJ8947)) — Geograph 6088572",
-    "alt": "Colour heritage photograph taken on 1 September 2009 by Roger D Kidd showing SJ8947 : Ivy House Lift Bridge near Hanley, Stoke-on-Trent at Ivy House Lift Bridge (SJ8947), Stoke-on-Trent",
+    "caption": "Ivy House Lift Bridge near Hanley, Stoke-on-Trent (1 September 2009, Ivy House Lift Bridge, ) — Geograph 6088572",
+    "alt": "Colour heritage photograph taken on 1 September 2009 by Roger D Kidd showing Ivy House Lift Bridge near Hanley, Stoke-on-Trent at Ivy House Lift Bridge (SJ8947), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 6088572",
@@ -17591,8 +17591,8 @@
   },
   {
     "file": "geograph_6088563_ivy_house_lift_bridge.jpg",
-    "caption": "SJ8947 : Ivy House Lift Bridge near Hanley, Stoke-on-Trent (1 September 2009, Ivy House Lift Bridge (SJ8947)) — Geograph 6088563",
-    "alt": "Colour heritage photograph taken on 1 September 2009 by Roger D Kidd showing SJ8947 : Ivy House Lift Bridge near Hanley, Stoke-on-Trent at Ivy House Lift Bridge (SJ8947), Stoke-on-Trent (Geograph 6088563)",
+    "caption": "Ivy House Lift Bridge near Hanley, Stoke-on-Trent (1 September 2009, Ivy House Lift Bridge, ) — Geograph 6088563",
+    "alt": "Colour heritage photograph taken on 1 September 2009 by Roger D Kidd showing Ivy House Lift Bridge near Hanley, Stoke-on-Trent at Ivy House Lift Bridge (SJ8947), Stoke-on-Trent (Geograph 6088563)",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 6088563",
@@ -17606,8 +17606,8 @@
   },
   {
     "file": "geograph_1421605_bucknall_abbey_hulton.jpg",
-    "caption": "SJ9048 : Railway Bridge over the Caldon Canal (25 July 2009, Bucknall / Abbey Hulton (SJ9048)) — Geograph 1421605",
-    "alt": "Colour heritage photograph taken on 25 July 2009 by Ian Calderwood showing SJ9048 : Railway Bridge over the Caldon Canal at Bucknall / Abbey Hulton (SJ9048), Stoke-on-Trent",
+    "caption": "Railway Bridge over the Caldon Canal (25 July 2009, Bucknall / Abbey Hulton, ) — Geograph 1421605",
+    "alt": "Colour heritage photograph taken on 25 July 2009 by Ian Calderwood showing Railway Bridge over the Caldon Canal at Bucknall / Abbey Hulton (SJ9048), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 1421605",
@@ -17620,8 +17620,8 @@
   },
   {
     "file": "geograph_1479086_northwood_caldon_canal.jpg",
-    "caption": "SJ8948 : The Caldon Canal at Northwood, Stoke-on-Trent (1 September 2009, Northwood Caldon Canal (SJ8948)) — Geograph 1479086",
-    "alt": "Colour heritage photograph taken on 1 September 2009 by Roger D Kidd showing SJ8948 : The Caldon Canal at Northwood, Stoke-on-Trent at Northwood Caldon Canal (SJ8948), Stoke-on-Trent",
+    "caption": "The Caldon Canal at Northwood, Stoke-on-Trent (1 September 2009, Northwood Caldon Canal, ) — Geograph 1479086",
+    "alt": "Colour heritage photograph taken on 1 September 2009 by Roger D Kidd showing The Caldon Canal at Northwood, Stoke-on-Trent at Northwood Caldon Canal (SJ8948), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 1479086",
@@ -17635,8 +17635,8 @@
   },
   {
     "file": "geograph_1479094_northwood_caldon_canal.jpg",
-    "caption": "SJ8948 : The Caldon Canal near Northwood, Stoke-on-Trent (1 September 2009, Northwood Caldon Canal (SJ8948)) — Geograph 1479094",
-    "alt": "Colour heritage photograph taken on 1 September 2009 by Roger D Kidd showing SJ8948 : The Caldon Canal near Northwood, Stoke-on-Trent at Northwood Caldon Canal (SJ8948), Stoke-on-Trent",
+    "caption": "The Caldon Canal near Northwood, Stoke-on-Trent (1 September 2009, Northwood Caldon Canal, ) — Geograph 1479094",
+    "alt": "Colour heritage photograph taken on 1 September 2009 by Roger D Kidd showing The Caldon Canal near Northwood, Stoke-on-Trent at Northwood Caldon Canal (SJ8948), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 1479094",
@@ -17650,8 +17650,8 @@
   },
   {
     "file": "geograph_1486782_milton_the_millrace.jpg",
-    "caption": "SJ9050 : The Millrace (12 September 2009, Milton The Millrace (SJ9050)) — Geograph 1486782",
-    "alt": "Colour heritage photograph taken on 12 September 2009 by Ian Calderwood showing SJ9050 : The Millrace at Milton The Millrace (SJ9050), Stoke-on-Trent",
+    "caption": "The Millrace (12 September 2009, Milton The Millrace, ) — Geograph 1486782",
+    "alt": "Colour heritage photograph taken on 12 September 2009 by Ian Calderwood showing The Millrace at Milton The Millrace (SJ9050), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 1486782",
@@ -17665,8 +17665,8 @@
   },
   {
     "file": "geograph_1498007_milton_weir_on_river_trent.jpg",
-    "caption": "SJ9050 : Weir on the River Trent (20 September 2009, Milton Weir on River Trent (SJ9050)) — Geograph 1498007",
-    "alt": "Colour heritage photograph taken on 20 September 2009 by John M showing SJ9050 : Weir on the River Trent at Milton Weir on River Trent (SJ9050), Stoke-on-Trent",
+    "caption": "Weir on the River Trent (20 September 2009, Milton Weir on River Trent, ) — Geograph 1498007",
+    "alt": "Colour heritage photograph taken on 20 September 2009 by John M showing Weir on the River Trent at Milton Weir on River Trent (SJ9050), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 1498007",
@@ -17680,8 +17680,8 @@
   },
   {
     "file": "geograph_1500024_milton_river_trent_downstrea.jpg",
-    "caption": "SJ9050 : River Trent downstream of Milton (20 September 2009, Milton River Trent downstream (SJ9050)) — Geograph 1500024",
-    "alt": "Colour heritage photograph taken on 20 September 2009 by John M showing SJ9050 : River Trent downstream of Milton at Milton River Trent downstream (SJ9050), Stoke-on-Trent",
+    "caption": "River Trent downstream of Milton (20 September 2009, Milton River Trent downstream, ) — Geograph 1500024",
+    "alt": "Colour heritage photograph taken on 20 September 2009 by John M showing River Trent downstream of Milton at Milton River Trent downstream (SJ9050), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 1500024",
@@ -17695,8 +17695,8 @@
   },
   {
     "file": "geograph_6108655_milton_the_foxley.jpg",
-    "caption": "SJ9050 : The Foxley near Milton in Stoke-on-Trent (4 September 2009, Milton The Foxley (SJ9050)) — Geograph 6108655",
-    "alt": "Colour heritage photograph taken on 4 September 2009 by Roger D Kidd showing SJ9050 : The Foxley near Milton in Stoke-on-Trent at Milton The Foxley (SJ9050), Stoke-on-Trent",
+    "caption": "The Foxley near Milton in Stoke-on-Trent (4 September 2009, Milton The Foxley, ) — Geograph 6108655",
+    "alt": "Colour heritage photograph taken on 4 September 2009 by Roger D Kidd showing The Foxley near Milton in Stoke-on-Trent at Milton The Foxley (SJ9050), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 6108655",
@@ -17709,8 +17709,8 @@
   },
   {
     "file": "geograph_6108641_milton_caldon_canal.jpg",
-    "caption": "SJ9050 : Caldon Canal near Milton, Stoke-on-Trent (4 September 2009, Milton Caldon Canal (SJ9050)) — Geograph 6108641",
-    "alt": "Colour heritage photograph taken on 4 September 2009 by Roger D Kidd showing SJ9050 : Caldon Canal near Milton, Stoke-on-Trent at Milton Caldon Canal (SJ9050), Stoke-on-Trent",
+    "caption": "Caldon Canal near Milton, Stoke-on-Trent (4 September 2009, Milton Caldon Canal, ) — Geograph 6108641",
+    "alt": "Colour heritage photograph taken on 4 September 2009 by Roger D Kidd showing Caldon Canal near Milton, Stoke-on-Trent at Milton Caldon Canal (SJ9050), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 6108641",
@@ -17723,8 +17723,8 @@
   },
   {
     "file": "geograph_2483646_bucknall_caldon_canal.jpg",
-    "caption": "SJ9048 : Caldon Canal north of Bucknall, Stoke-on-Trent (27 May 2011, Bucknall Caldon Canal (SJ9048)) — Geograph 2483646",
-    "alt": "Colour heritage photograph taken on 27 May 2011 by Roger D Kidd showing SJ9048 : Caldon Canal north of Bucknall, Stoke-on-Trent at Bucknall Caldon Canal (SJ9048), Stoke-on-Trent",
+    "caption": "Caldon Canal north of Bucknall, Stoke-on-Trent (27 May 2011, Bucknall Caldon Canal, ) — Geograph 2483646",
+    "alt": "Colour heritage photograph taken on 27 May 2011 by Roger D Kidd showing Caldon Canal north of Bucknall, Stoke-on-Trent at Bucknall Caldon Canal (SJ9048), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 2483646",
@@ -17737,8 +17737,8 @@
   },
   {
     "file": "geograph_2488493_milton_disused_railway.jpg",
-    "caption": "SJ9050 : Disused railway near Milton, Stoke-on-Trent (27 May 2011, Milton Disused Railway (SJ9050)) — Geograph 2488493",
-    "alt": "Colour heritage photograph taken on 27 May 2011 by Roger D Kidd showing SJ9050 : Disused railway near Milton, Stoke-on-Trent at Milton Disused Railway (SJ9050), Stoke-on-Trent",
+    "caption": "Disused railway near Milton, Stoke-on-Trent (27 May 2011, Milton Disused Railway, ) — Geograph 2488493",
+    "alt": "Colour heritage photograph taken on 27 May 2011 by Roger D Kidd showing Disused railway near Milton, Stoke-on-Trent at Milton Disused Railway (SJ9050), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 2488493",
@@ -17751,8 +17751,8 @@
   },
   {
     "file": "geograph_2488515_milton_disused_railway_canal.jpg",
-    "caption": "SJ9050 : Disused railway and canal near Milton, Stoke-on-Trent (27 May 2011, Milton Disused Railway & Canal (SJ9050)) — Geograph 2488515",
-    "alt": "Colour heritage photograph taken on 27 May 2011 by Roger D Kidd showing SJ9050 : Disused railway and canal near Milton, Stoke-on-Trent at Milton Disused Railway & Canal (SJ9050), Stoke-on-Trent",
+    "caption": "Disused railway and canal near Milton, Stoke-on-Trent (27 May 2011, Milton Disused Railway & Canal, ) — Geograph 2488515",
+    "alt": "Colour heritage photograph taken on 27 May 2011 by Roger D Kidd showing Disused railway and canal near Milton, Stoke-on-Trent at Milton Disused Railway & Canal (SJ9050), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 2488515",
@@ -17765,8 +17765,8 @@
   },
   {
     "file": "geograph_2487965_milton_downfield_bridge.jpg",
-    "caption": "SJ9050 : Downfield Bridge at Milton, Stoke-on-Trent (27 May 2011, Milton Downfield Bridge (SJ9050)) — Geograph 2487965",
-    "alt": "Colour heritage photograph taken on 27 May 2011 by Roger D Kidd showing SJ9050 : Downfield Bridge at Milton, Stoke-on-Trent at Milton Downfield Bridge (SJ9050), Stoke-on-Trent",
+    "caption": "Downfield Bridge at Milton, Stoke-on-Trent (27 May 2011, Milton Downfield Bridge, ) — Geograph 2487965",
+    "alt": "Colour heritage photograph taken on 27 May 2011 by Roger D Kidd showing Downfield Bridge at Milton, Stoke-on-Trent at Milton Downfield Bridge (SJ9050), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 2487965",
@@ -17779,8 +17779,8 @@
   },
   {
     "file": "geograph_2487288_milton_bridge.jpg",
-    "caption": "SJ9050 : Milton Bridge near Stoke-on-Trent (27 May 2011, Milton Bridge (SJ9050)) — Geograph 2487288",
-    "alt": "Colour heritage photograph taken on 27 May 2011 by Roger D Kidd showing SJ9050 : Milton Bridge near Stoke-on-Trent at Milton Bridge (SJ9050), Stoke-on-Trent",
+    "caption": "Milton Bridge near Stoke-on-Trent (27 May 2011, Milton Bridge, ) — Geograph 2487288",
+    "alt": "Colour heritage photograph taken on 27 May 2011 by Roger D Kidd showing Milton Bridge near Stoke-on-Trent at Milton Bridge (SJ9050), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 2487288",
@@ -17793,8 +17793,8 @@
   },
   {
     "file": "geograph_2485899_abbey_hulton_milton_bridge_n.jpg",
-    "caption": "SJ9049 : Bridge No 15 south of Milton, Stoke-on-Trent (27 May 2011, Abbey Hulton / Milton Bridge No 15 (SJ9049)) — Geograph 2485899",
-    "alt": "Colour heritage photograph taken on 27 May 2011 by Roger D Kidd showing SJ9049 : Bridge No 15 south of Milton, Stoke-on-Trent at Abbey Hulton / Milton Bridge No 15 (SJ9049), Stoke-on-Trent",
+    "caption": "Bridge No 15 south of Milton, Stoke-on-Trent (27 May 2011, Abbey Hulton / Milton Bridge No 15, ) — Geograph 2485899",
+    "alt": "Colour heritage photograph taken on 27 May 2011 by Roger D Kidd showing Bridge No 15 south of Milton, Stoke-on-Trent at Abbey Hulton / Milton Bridge No 15 (SJ9049), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 2485899",
@@ -17807,8 +17807,8 @@
   },
   {
     "file": "geograph_2629454_ivy_house_mill.jpg",
-    "caption": "SJ8947 : Ivy House Mill (1 October 2011, Ivy House Mill (SJ8947)) — Geograph 2629454",
-    "alt": "Colour heritage photograph taken on 1 October 2011 by Ian Calderwood showing SJ8947 : Ivy House Mill at Ivy House Mill (SJ8947), Stoke-on-Trent",
+    "caption": "Ivy House Mill (1 October 2011, Ivy House Mill, ) — Geograph 2629454",
+    "alt": "Colour heritage photograph taken on 1 October 2011 by Ian Calderwood showing Ivy House Mill at Ivy House Mill (SJ8947), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 2629454",
@@ -17821,8 +17821,8 @@
   },
   {
     "file": "geograph_2482221_hanley_ivy_house.jpg",
-    "caption": "SJ8947 : Old factory buildings near Hanley, Stoke-on-Trent (27 May 2011, Hanley / Ivy House (SJ8947)) — Geograph 2482221",
-    "alt": "Colour heritage photograph taken on 27 May 2011 by Roger D Kidd showing SJ8947 : Old factory buildings near Hanley, Stoke-on-Trent at Hanley / Ivy House (SJ8947), Stoke-on-Trent",
+    "caption": "Old factory buildings near Hanley, Stoke-on-Trent (27 May 2011, Hanley / Ivy House, ) — Geograph 2482221",
+    "alt": "Colour heritage photograph taken on 27 May 2011 by Roger D Kidd showing Old factory buildings near Hanley, Stoke-on-Trent at Hanley / Ivy House (SJ8947), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Geograph Britain and Ireland",
     "archiveRef": "Geograph 2482221",
@@ -23449,7 +23449,7 @@
     "caption": "1724 county map of Stafford Shire by Herman Moll Geographer showing North Staffordshire roads and hundreds (BnF btv1b53056263d)",
     "alt": "1724 historic county map: Stafford Shire by Herman Moll Geographer",
     "category": "Maps & Aerials",
-    "source": "Wikimedia Commons / BnF Gallica",
+    "source": "Bibliothèque nationale de France / Wikimedia Commons",
     "archiveRef": "BnF btv1b53056263d (Herman Moll 1724)",
     "sourceId": "commons_w88_map_moll_1724",
     "date": "1724",
@@ -23463,7 +23463,7 @@
     "caption": "1742 Chorographia Britanniae map of Stafford Shire by Thomas Badeslade and William Henry Toms (BnF btv1b53056856m)",
     "alt": "1742 historic county map: A Map of Stafford Shire by Thomas Badeslade and William Henry Toms",
     "category": "Maps & Aerials",
-    "source": "Wikimedia Commons / BnF Gallica",
+    "source": "Bibliothèque nationale de France / Wikimedia Commons",
     "archiveRef": "BnF btv1b53056856m (Badeslade & Toms 1742)",
     "sourceId": "commons_w88_map_badeslade_toms_1742",
     "date": "1742",

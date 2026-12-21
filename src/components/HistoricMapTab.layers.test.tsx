@@ -725,8 +725,8 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     fireEvent.click(screen.getByRole('button', { name: /More map tools/i }));
     const searchInput = document.getElementById('map-search') as HTMLInputElement;
     expect(searchInput).toBeTruthy();
-    await user.type(searchInput, esriPlate.label);
-    const aerialPlateChip = screen.getByRole('button', {
+    await user.type(searchInput, 'esri-aerial');
+    const aerialPlateChip = await screen.findByRole('button', {
       name: esriPlate.label,
     });
     await user.click(aerialPlateChip);

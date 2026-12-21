@@ -2,6 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { wgs84ToOsgb36EastNorth } from '../src/utils/osgb.ts';
 import { checkStorytellingIndexParity, loadTsModule } from './generate-storytelling-indexes.mjs';
+import {
+  validateDossierLiveSummaryParity,
+  validateDossierSection9Parity,
+  validateLandingCounts,
+} from './lib/archive-parity.mjs';
 import { validateComparisonPairsGeoProximity } from './lib/comparison-geo.mjs';
 import { hydrateImageVariantsMap } from './lib/image-variant-hydration.mjs';
 import { loadMediaCatalog, MEDIA_CATALOGS, resolveCatalogPath } from './lib/media-catalogs.mjs';
@@ -1749,9 +1754,9 @@ if (fs.existsSync(indexCssPath)) {
 const coreLandmarkCount = (mapDataContent.match(/isCoreLandmark:\s*true/g) ?? []).length;
 const additionalLandmarkCount = (mapDataContent.match(/isCoreLandmark:\s*false/g) ?? []).length;
 const totalLandmarkCount = coreLandmarkCount + additionalLandmarkCount;
-if (totalLandmarkCount < 70 || coreLandmarkCount < 6) {
+if (totalLandmarkCount < 120 || coreLandmarkCount < 6) {
   addError(
-    `src/data/mapData.ts: expected at least 70 map landmarks including 6 core landmarks (found ${totalLandmarkCount} total, ${coreLandmarkCount} core)`
+    `src/data/mapData.ts: expected at least 120 map landmarks including 6 core landmarks (found ${totalLandmarkCount} total, ${coreLandmarkCount} core)`
   );
 }
 if (!/Historic Map|map landmarks/i.test(readmeContent)) {
@@ -1761,39 +1766,14 @@ if (!/Historic Map/i.test(designContent)) {
   addError('DESIGN.md: missing Interactive Historic Map section reference');
 }
 
-// 13b. Verify src/data/landingData.ts hardcoded counts match live archive counts
-if (landingDataContent) {
-  const manifestCount = JSON.parse(manifestContent).length;
-  const videosBlock = overviewContent.match(/export const VIDEOS[\s\S]*?=\s*\[([\s\S]*?)\n\];/);
-  const liveVideosCount = videosBlock ? (videosBlock[1].match(/\btitle:\s*['"]/g) ?? []).length : 0;
-
-  const sourcesCountMatch = landingDataContent.match(/export const SOURCES_COUNT\s*=\s*(\d+)\s*;/);
-  if (!sourcesCountMatch) {
-    addError('src/data/landingData.ts: missing numeric SOURCES_COUNT export');
-  } else if (Number(sourcesCountMatch[1]) !== definedSourceIds.size) {
-    addError(
-      `src/data/landingData.ts: SOURCES_COUNT (${sourcesCountMatch[1]}) does not match live SOURCES count (${definedSourceIds.size})`
-    );
-  }
-
-  const galleryCountMatch = landingDataContent.match(/export const GALLERY_COUNT\s*=\s*(\d+)\s*;/);
-  if (!galleryCountMatch) {
-    addError('src/data/landingData.ts: missing numeric GALLERY_COUNT export');
-  } else if (Number(galleryCountMatch[1]) !== manifestCount) {
-    addError(
-      `src/data/landingData.ts: GALLERY_COUNT (${galleryCountMatch[1]}) does not match imageManifest.json count (${manifestCount})`
-    );
-  }
-
-  const videosCountMatch = landingDataContent.match(/export const VIDEOS_COUNT\s*=\s*(\d+)\s*;/);
-  if (!videosCountMatch) {
-    addError('src/data/landingData.ts: missing numeric VIDEOS_COUNT export');
-  } else if (liveVideosCount > 0 && Number(videosCountMatch[1]) !== liveVideosCount) {
-    addError(
-      `src/data/landingData.ts: VIDEOS_COUNT (${videosCountMatch[1]}) does not match overviewData.ts VIDEOS count (${liveVideosCount})`
-    );
-  }
-}
+// 13b. Verify src/data/landingData.ts hardcoded counts match live archive counts (completed with STORIES_COUNT below)
+const manifestCountForLanding = JSON.parse(manifestContent).length;
+const videosBlockForLanding = overviewContent.match(
+  /export const VIDEOS[\s\S]*?=\s*\[([\s\S]*?)\n\];/
+);
+const liveVideosCountForLanding = videosBlockForLanding
+  ? (videosBlockForLanding[1].match(/\btitle:\s*['"]/g) ?? []).length
+  : 0;
 
 // 13c. Verify every carousel block in docs/962_leek_road_dossier.md separates each image with <!-- slide -->
 const carouselBlocks = [...dossierContent.matchAll(/````carousel\r?\n([\s\S]*?)````/g)];
@@ -3530,9 +3510,9 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   const galleryItemsList = galleryMod.GALLERY_ITEMS ?? [];
   const landmarkIdSet = new Set((mapDataMod.MAP_LANDMARKS ?? []).map((lm) => lm.id));
 
-  if (storiesList.length < 22) {
+  if (storiesList.length < 30) {
     addError(
-      `Story coverage guardrail: expected at least 22 verified local stories, found ${storiesList.length}`
+      `Story coverage guardrail: expected at least 30 verified local stories, found ${storiesList.length}`
     );
   }
   if (storiesList.length !== summariesList.length) {
@@ -4002,6 +3982,65 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
         `src/data/timelineData.ts (${ev.id}): year "${ev.year}" start (${yearStart[1]}) contradicts title range "${titleRange[0]}"`
       );
     }
+  }
+
+  // 13b (continued). Verify src/data/landingData.ts hardcoded counts match live archive counts
+  if (landingDataContent) {
+    for (const err of validateLandingCounts(landingDataContent, {
+      sourcesCount: definedSourceIds.size,
+      galleryCount: manifestCountForLanding,
+      videosCount: liveVideosCountForLanding,
+      storiesCount: (localStoriesMod.LOCAL_STORIES || []).length,
+    })) {
+      addError(err);
+    }
+  }
+
+  // 13i. Dossier Section 9 date/title parity & Section 11 live-summary parity
+  for (const err of validateDossierSection9Parity(dossierContent, timelineMod.TIMELINE || [])) {
+    addError(err);
+  }
+
+  const audioManifestJson = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'src', 'data', 'audioManifest.json'), 'utf8')
+  );
+  const audioTracks = Object.values(audioManifestJson.tracks || {});
+  const audioFilesCount = audioTracks.reduce(
+    (sum, track) => sum + (track?.male?.src ? 1 : 0) + (track?.female?.src ? 1 : 0),
+    0
+  );
+  const archivalRecordsJson = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'src', 'data', 'archivalRecords.json'), 'utf8')
+  );
+  const verifiedResidentsCount = (archivalRecordsJson.transcriptions || []).filter(
+    (rec) => rec.recordType === 'resident_attestation' && rec.transcriptionStatus === 'verified'
+  ).length;
+  const conservationAreaCount = statutoryRecords.filter(
+    (r) => r.designation === 'Conservation Area'
+  ).length;
+  const registeredParkCount = statutoryRecords.filter(
+    (r) => r.designation === 'Grade II* Registered Park and Garden'
+  ).length;
+  const gradeIIStarCount = statutoryRecords.filter(
+    (r) => r.designation === 'Grade II* Listed Building'
+  ).length;
+  const scheduledMonumentCount = statutoryRecords.filter(
+    (r) => r.designation === 'Scheduled Monument'
+  ).length;
+
+  for (const err of validateDossierLiveSummaryParity(dossierContent, {
+    storiesCount: (localStoriesMod.LOCAL_STORIES || []).length,
+    audioTracksCount: audioTracks.length,
+    audioFilesCount,
+    verifiedResidentsCount,
+    statutoryTotal: totalStatutory,
+    conservationAreaCount,
+    registeredParkCount,
+    gradeIIStarCount,
+    gradeIICount,
+    scheduledMonumentCount,
+  })) {
+    addError(err);
   }
 }
 

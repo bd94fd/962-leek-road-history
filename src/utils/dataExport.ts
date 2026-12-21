@@ -8,8 +8,23 @@ import type {
   TerraceEpcOnlyRecord,
   TerraceSale,
 } from '../data/types';
+import {
+  cleanRisLine,
+  extractFourDigitYear,
+  formatComparisonBibtexRecord,
+  formatComparisonRisRecord,
+  formatGalleryBibtexRecord,
+  formatGalleryRisRecord,
+  formatLandmarkBibtexRecord,
+  formatLandmarkRisRecord,
+  formatSourceBibtexRecord,
+  formatSourceRisRecord,
+  formatStoryBibtexRecord,
+  formatStoryRisRecord,
+} from './citationRecords';
 import { buildHashState } from './hashState';
 import { computePricePerSqm } from './priceParsers';
+import { getSourceRecordId } from './recordIds';
 
 /**
  * RFC 4180 CSV serialization with spreadsheet formula neutralization,
@@ -53,6 +68,18 @@ function buildExportArchivePermalink(hash: string): string {
     return normalizedHash;
   }
   return `${origin}${pathname}${normalizedHash}`;
+}
+
+function buildSourceExportPermalink(source: SourceRecord): string {
+  return buildExportArchivePermalink(
+    buildHashState({ tab: 'sources', cat: 'All', img: null, item: getSourceRecordId(source.id) })
+  );
+}
+
+function buildGalleryExportPermalink(item: GalleryItem): string {
+  return buildExportArchivePermalink(
+    buildHashState({ tab: 'gallery', cat: 'All', img: item.file })
+  );
 }
 
 function buildComparisonExportPermalink(pair: ComparisonPair): string {
@@ -229,68 +256,6 @@ export function buildChecklistJson(
   });
 }
 
-function toBibtexKey(prefix: string, rawId: string): string {
-  const cleaned = rawId
-    .replace(/\.[^.]+$/, '')
-    .replace(/[^a-zA-Z0-9]+/g, '_')
-    .replace(/^_+|_+$/g, '')
-    .toLowerCase();
-  return `${prefix}_${cleaned || 'record'}`;
-}
-
-function escapeBibtexValue(value: string): string {
-  return value
-    .replace(/\r?\n+/g, ' ')
-    .replace(/\\/g, '\\textbackslash{}')
-    .replace(/([{}%&#_$])/g, '\\$1')
-    .replace(/\^/g, '\\textasciicircum{}')
-    .replace(/~/g, '\\textasciitilde{}')
-    .trim();
-}
-
-function extractFourDigitYear(text: string | undefined): string | null {
-  if (!text) return null;
-  const match = text.match(/\b(1[6-9]\d{2}|20\d{2})\b/);
-  return match ? match[1] : null;
-}
-
-function formatBibtexEntry(
-  entryType: string,
-  citeKey: string,
-  fields: readonly [string, string | null | undefined][]
-): string {
-  const lines: string[] = [`@${entryType}{${citeKey},`];
-  const present = fields.filter(
-    (pair): pair is [string, string] => typeof pair[1] === 'string' && pair[1].trim().length > 0
-  );
-  for (let i = 0; i < present.length; i += 1) {
-    const [key, value] = present[i];
-    const escaped = key === 'url' ? value.trim() : escapeBibtexValue(value);
-    const trailing = i < present.length - 1 ? ',' : '';
-    lines.push(`  ${key} = {${escaped}}${trailing}`);
-  }
-  lines.push('}');
-  return lines.join('\n');
-}
-
-function cleanRisLine(value: string): string {
-  return value.replace(/[\r\n]+/g, ' ').trim();
-}
-
-function formatRisRecord(
-  typeCode: string,
-  fields: readonly [string, string | null | undefined][]
-): string {
-  const lines: string[] = [`TY  - ${typeCode}`];
-  for (const [tag, value] of fields) {
-    if (typeof value === 'string' && value.trim().length > 0) {
-      lines.push(`${tag}  - ${cleanRisLine(value)}`);
-    }
-  }
-  lines.push('ER  -');
-  return lines.join('\r\n');
-}
-
 function capturedArchive(source: SourceRecord) {
   const archive = getSourceArchiveById(source.id);
   if (archive.status !== 'captured' || !source.url) return undefined;
@@ -353,24 +318,12 @@ export function buildSourcesJson(sources: readonly SourceRecord[]): string {
 export function buildSourcesBibtex(sources: readonly SourceRecord[]): string {
   if (sources.length === 0) return '';
   const entries = sources.map((src) => {
-    const year = extractFourDigitYear(src.archiveRef) ?? extractFourDigitYear(src.label);
     const archive = capturedArchive(src);
-    const noteParts = [
-      src.archiveRef ? `Archive ref: ${src.archiveRef}` : null,
-      `Source tier: ${src.sourceTier}`,
-      archive?.archivedUrl
-        ? `Archived copy: ${archive.archivedUrl}${archive.capturedAt ? ` (captured ${archive.capturedAt})` : ''}`
-        : null,
-      src.accessNote ? src.accessNote : null,
-    ].filter(Boolean);
-    return formatBibtexEntry('misc', toBibtexKey('src', src.id), [
-      ['title', src.label],
-      ['author', src.repository],
-      ['year', year],
-      ['howpublished', src.repository],
-      ['url', src.url],
-      ['note', noteParts.join('. ')],
-    ]);
+    const effectiveUrl = src.url?.trim() || buildSourceExportPermalink(src);
+    return formatSourceBibtexRecord(src, {
+      effectiveUrl,
+      archivedCopy: archive ? { url: archive.archivedUrl, capturedAt: archive.capturedAt } : null,
+    });
   });
   return `${entries.join('\n\n')}\n`;
 }
@@ -378,20 +331,12 @@ export function buildSourcesBibtex(sources: readonly SourceRecord[]): string {
 export function buildSourcesRis(sources: readonly SourceRecord[]): string {
   if (sources.length === 0) return '';
   const entries = sources.map((src) => {
-    const year = extractFourDigitYear(src.archiveRef) ?? extractFourDigitYear(src.label);
     const archive = capturedArchive(src);
-    return formatRisRecord('MANSCPT', [
-      ['ID', src.id],
-      ['TI', src.label],
-      ['AU', src.repository],
-      ['PB', src.repository],
-      ['PY', year],
-      ['CN', src.archiveRef],
-      ['UR', src.url],
-      ['L2', archive?.archivedUrl],
-      ['N1', src.accessNote],
-      ['KW', `Source tier: ${src.sourceTier}`],
-    ]);
+    const effectiveUrl = src.url?.trim() || buildSourceExportPermalink(src);
+    return formatSourceRisRecord(src, {
+      effectiveUrl,
+      archivedCopy: archive ? { url: archive.archivedUrl, capturedAt: archive.capturedAt } : null,
+    });
   });
   return `${entries.join('\r\n\r\n')}\r\n`;
 }
@@ -454,41 +399,21 @@ export function buildGalleryJson(items: readonly GalleryItem[]): string {
 
 export function buildGalleryBibtex(items: readonly GalleryItem[]): string {
   if (items.length === 0) return '';
-  const entries = items.map((item) => {
-    const year = extractFourDigitYear(item.date);
-    const noteParts = [
-      `Category: ${item.category}`,
-      item.archiveRef ? `Archive ref: ${item.archiveRef}` : null,
-      `Licence: ${item.license}`,
-    ].filter(Boolean);
-    return formatBibtexEntry('misc', toBibtexKey('plate', item.file), [
-      ['title', item.caption],
-      ['author', item.creator || item.source],
-      ['year', year],
-      ['howpublished', item.source],
-      ['url', item.sourceUrl],
-      ['note', noteParts.join('. ')],
-    ]);
-  });
+  const entries = items.map((item) =>
+    formatGalleryBibtexRecord(item, {
+      effectiveUrl: item.sourceUrl?.trim() || buildGalleryExportPermalink(item),
+    })
+  );
   return `${entries.join('\n\n')}\n`;
 }
 
 export function buildGalleryRis(items: readonly GalleryItem[]): string {
   if (items.length === 0) return '';
-  const entries = items.map((item) => {
-    const year = extractFourDigitYear(item.date);
-    return formatRisRecord('FIGURE', [
-      ['ID', item.file],
-      ['TI', item.caption],
-      ['AU', item.creator || item.source],
-      ['PB', item.source],
-      ['PY', year],
-      ['DA', item.date],
-      ['CN', item.archiveRef],
-      ['UR', item.sourceUrl],
-      ['N1', `Category: ${item.category}; Licence: ${item.license}`],
-    ]);
-  });
+  const entries = items.map((item) =>
+    formatGalleryRisRecord(item, {
+      effectiveUrl: item.sourceUrl?.trim() || buildGalleryExportPermalink(item),
+    })
+  );
   return `${entries.join('\r\n\r\n')}\r\n`;
 }
 
@@ -580,8 +505,14 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       const itemNote = getItemNote('comparison', pair.id);
       const itemTags = getItemTags('comparison', pair.id);
       const issued = buildCslIssued(pair.beforeLabel) ?? buildCslIssued(pair.afterLabel);
+      const permalink = buildComparisonExportPermalink(pair);
+      const linkedMeta = [
+        pair.timelineEventId ? `Timeline event: ${pair.timelineEventId}` : null,
+        pair.storyId ? `Story: ${pair.storyId}` : null,
+      ].filter(Boolean);
       const noteParts = [
         `${pair.location}. ${pair.notes}`,
+        linkedMeta.length > 0 ? linkedMeta.join('; ') : null,
         itemNote ? `Research note: ${itemNote}` : null,
         itemTags.length > 0 ? `Tags: ${itemTags.join(', ')}` : null,
       ].filter(Boolean);
@@ -592,6 +523,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         author: [{ literal: '962 Leek Road & Bucknall Local History Archive' }],
         publisher: '962 Leek Road & Bucknall Local History Archive',
         ...(issued ? { issued } : {}),
+        URL: permalink,
         note: noteParts.join(' '),
       });
     }
@@ -703,9 +635,13 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       for (const pair of comparisons) {
         const itemNote = getItemNote('comparison', pair.id);
         const itemTags = getItemTags('comparison', pair.id);
+        const permalink = buildComparisonExportPermalink(pair);
         lines.push(`- **${pair.title}** (${pair.beforeLabel} vs ${pair.afterLabel})`);
         lines.push(`  - Location: ${pair.location}`);
         lines.push(`  - ${pair.notes}`);
+        if (pair.timelineEventId) lines.push(`  - Timeline event: ${pair.timelineEventId}`);
+        if (pair.storyId) lines.push(`  - Story: ${pair.storyId}`);
+        lines.push(`  - URL: ${permalink}`);
         if (itemTags.length > 0)
           lines.push(`  - Tags: ${itemTags.map((t) => `\`${t}\``).join(', ')}`);
         if (itemNote) lines.push(`  - *Research note:* ${itemNote}`);
@@ -818,6 +754,9 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
           afterFile: pair.afterFile,
           notes: pair.notes,
           landmarkId: pair.landmarkId ?? null,
+          timelineEventId: pair.timelineEventId ?? null,
+          storyId: pair.storyId ?? null,
+          url: buildComparisonExportPermalink(pair),
           sourceIds: pair.sourceIds ?? [],
           alternates: pair.alternates ?? null,
           ...(itemNote ? { note: itemNote } : {}),
@@ -912,6 +851,8 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       'Linkage Scope',
       'Archived Copy',
       'Archived At',
+      'Timeline Event ID',
+      'Story ID',
     ];
     const rows: unknown[][] = [];
     for (const item of plates) {
@@ -940,6 +881,8 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         item.linkageScope ?? '',
         '',
         '',
+        '',
+        '',
       ]);
     }
     for (const pair of comparisons) {
@@ -957,7 +900,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         '',
         (pair.sourceIds ?? []).join('; '),
-        '',
+        buildComparisonExportPermalink(pair),
         getItemNote('comparison', pair.id),
         getItemTags('comparison', pair.id).join('; '),
         '',
@@ -971,6 +914,8 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         '',
         '',
+        pair.timelineEventId ?? '',
+        pair.storyId ?? '',
       ]);
     }
     for (const src of sources) {
@@ -1000,6 +945,8 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         archive?.archivedUrl ?? '',
         archive?.capturedAt ?? '',
+        '',
+        '',
       ]);
     }
     for (const story of stories) {
@@ -1028,6 +975,8 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         '',
         '',
+        '',
+        story.id,
       ]);
     }
     for (const lm of landmarks) {
@@ -1056,6 +1005,8 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         '',
         '',
+        '',
+        '',
       ]);
     }
     return toCsv(headers, rows);
@@ -1068,110 +1019,52 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
 
     const blocks: string[] = [];
     for (const item of plates) {
-      const year = extractFourDigitYear(item.date);
-      const itemNote = getItemNote('plate', item.file);
-      const itemTags = getItemTags('plate', item.file);
-      const noteParts = [
-        `Category: ${item.category}`,
-        item.archiveRef ? `Archive ref: ${item.archiveRef}` : null,
-        `Licence: ${item.license}`,
-        itemNote ? `Research note: ${itemNote}` : null,
-      ].filter(Boolean);
       blocks.push(
-        formatBibtexEntry('misc', toBibtexKey('plate', item.file), [
-          ['title', item.caption],
-          ['author', item.creator || item.source],
-          ['year', year],
-          ['howpublished', item.source],
-          ['url', item.sourceUrl],
-          ['note', noteParts.join('. ')],
-          ['keywords', itemTags.length > 0 ? itemTags.join(', ') : null],
-        ])
+        formatGalleryBibtexRecord(item, {
+          effectiveUrl: item.sourceUrl?.trim() || buildGalleryExportPermalink(item),
+          itemNote: getItemNote('plate', item.file),
+          itemTags: getItemTags('plate', item.file),
+        })
       );
     }
     for (const pair of comparisons) {
-      const year = extractFourDigitYear(pair.beforeLabel) ?? extractFourDigitYear(pair.afterLabel);
-      const itemNote = getItemNote('comparison', pair.id);
-      const itemTags = getItemTags('comparison', pair.id);
-      const permalink = buildComparisonExportPermalink(pair);
-      const noteParts = [pair.notes, itemNote ? `Research note: ${itemNote}` : null].filter(
-        Boolean
-      );
       blocks.push(
-        formatBibtexEntry('misc', toBibtexKey('cmp', pair.id), [
-          ['title', `${pair.title} (${pair.beforeLabel} vs ${pair.afterLabel})`],
-          ['author', '962 Leek Road & Bucknall Local History Archive'],
-          ['year', year],
-          ['howpublished', pair.location],
-          ['url', permalink],
-          ['note', noteParts.join(' ')],
-          ['keywords', itemTags.length > 0 ? itemTags.join(', ') : null],
-        ])
+        formatComparisonBibtexRecord(pair, {
+          permalink: buildComparisonExportPermalink(pair),
+          itemNote: getItemNote('comparison', pair.id),
+          itemTags: getItemTags('comparison', pair.id),
+        })
       );
     }
     for (const src of sources) {
-      const year = extractFourDigitYear(src.archiveRef) ?? extractFourDigitYear(src.label);
-      const itemNote = getItemNote('source', src.id);
-      const itemTags = getItemTags('source', src.id);
       const archive = capturedArchive(src);
-      const noteParts = [
-        src.archiveRef ? `Archive ref: ${src.archiveRef}` : null,
-        `Source tier: ${src.sourceTier}`,
-        src.accessNote ? src.accessNote : null,
-        archive ? `Archived copy (${archive.capturedAt}): ${archive.archivedUrl}` : null,
-        itemNote ? `Research note: ${itemNote}` : null,
-      ].filter(Boolean);
       blocks.push(
-        formatBibtexEntry('misc', toBibtexKey('src', src.id), [
-          ['title', src.label],
-          ['author', src.repository],
-          ['year', year],
-          ['howpublished', src.repository],
-          ['url', src.url],
-          ['note', noteParts.join('. ')],
-          ['keywords', itemTags.length > 0 ? itemTags.join(', ') : null],
-        ])
+        formatSourceBibtexRecord(src, {
+          effectiveUrl: src.url?.trim() || buildSourceExportPermalink(src),
+          archivedCopy: archive
+            ? { url: archive.archivedUrl, capturedAt: archive.capturedAt }
+            : null,
+          itemNote: getItemNote('source', src.id),
+          itemTags: getItemTags('source', src.id),
+        })
       );
     }
     for (const story of stories) {
-      const year = extractFourDigitYear(story.era);
-      const itemNote = getItemNote('story', story.id);
-      const itemTags = getItemTags('story', story.id);
-      const permalink = buildStoryExportPermalink(story.id);
-      const noteParts = [story.hook, itemNote ? `Research note: ${itemNote}` : null].filter(
-        Boolean
-      );
       blocks.push(
-        formatBibtexEntry('misc', toBibtexKey('story', story.id), [
-          ['title', story.title],
-          ['author', '962 Leek Road & Bucknall Local History Archive'],
-          ['howpublished', '962 Leek Road & Bucknall Local History Archive'],
-          ['year', year],
-          ['url', permalink],
-          ['note', noteParts.join(' ')],
-          ['keywords', itemTags.length > 0 ? itemTags.join(', ') : null],
-        ])
+        formatStoryBibtexRecord(story, {
+          permalink: buildStoryExportPermalink(story.id),
+          itemNote: getItemNote('story', story.id),
+          itemTags: getItemTags('story', story.id),
+        })
       );
     }
     for (const lm of landmarks) {
-      const year = extractFourDigitYear(lm.era);
-      const itemNote = getItemNote('landmark', lm.id);
-      const itemTags = getItemTags('landmark', lm.id);
-      const permalink = buildLandmarkExportPermalink(lm.id);
-      const noteParts = [
-        `OS Grid ${lm.gridRef} (${lm.lat.toFixed(5)}, ${lm.lon.toFixed(5)}). ${lm.summary}`,
-        itemNote ? `Research note: ${itemNote}` : null,
-      ].filter(Boolean);
       blocks.push(
-        formatBibtexEntry('misc', toBibtexKey('landmark', lm.id), [
-          ['title', lm.title],
-          ['author', '962 Leek Road & Bucknall Local History Archive'],
-          ['howpublished', '962 Leek Road & Bucknall Local History Archive'],
-          ['year', year],
-          ['url', permalink],
-          ['note', noteParts.join(' ')],
-          ['keywords', itemTags.length > 0 ? itemTags.join(', ') : null],
-        ])
+        formatLandmarkBibtexRecord(lm, {
+          permalink: buildLandmarkExportPermalink(lm.id),
+          itemNote: getItemNote('landmark', lm.id),
+          itemTags: getItemTags('landmark', lm.id),
+        })
       );
     }
     if (blocks.length === 0) return '';
@@ -1182,114 +1075,56 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
   // RIS
   const blocks: string[] = [];
   for (const item of plates) {
-    const year = extractFourDigitYear(item.date);
-    const itemNote = getItemNote('plate', item.file);
-    const itemTags = getItemTags('plate', item.file);
-    const fields: [string, string | null | undefined][] = [
-      ['ID', item.file],
-      ['TI', item.caption],
-      ['AU', item.creator || item.source],
-      ['PB', item.source],
-      ['PY', year],
-      ['DA', item.date],
-      ['CN', item.archiveRef],
-      ['UR', item.sourceUrl],
-      ['N1', `Category: ${item.category}; Licence: ${item.license}`],
-      ['N1', itemNote || null],
-      ['N1', packTitle ? `Research Pack: ${packTitle}` : null],
-    ];
-    for (const tag of itemTags) {
-      fields.push(['KW', tag]);
-    }
-    blocks.push(formatRisRecord('FIGURE', fields));
+    blocks.push(
+      formatGalleryRisRecord(item, {
+        effectiveUrl: item.sourceUrl?.trim() || buildGalleryExportPermalink(item),
+        itemNote: getItemNote('plate', item.file),
+        packTitle,
+        itemTags: getItemTags('plate', item.file),
+      })
+    );
   }
   for (const pair of comparisons) {
-    const year = extractFourDigitYear(pair.beforeLabel) ?? extractFourDigitYear(pair.afterLabel);
-    const itemNote = getItemNote('comparison', pair.id);
-    const itemTags = getItemTags('comparison', pair.id);
-    const permalink = buildComparisonExportPermalink(pair);
-    const fields: [string, string | null | undefined][] = [
-      ['ID', pair.id],
-      ['TI', `${pair.title} (${pair.beforeLabel} vs ${pair.afterLabel})`],
-      ['PB', '962 Leek Road & Bucknall Local History Archive'],
-      ['PY', year],
-      ['CY', pair.location],
-      ['UR', permalink],
-      ['N1', pair.notes],
-      ['N1', itemNote || null],
-      ['N1', packTitle ? `Research Pack: ${packTitle}` : null],
-    ];
-    for (const tag of itemTags) {
-      fields.push(['KW', tag]);
-    }
-    blocks.push(formatRisRecord('COMP', fields));
+    blocks.push(
+      formatComparisonRisRecord(pair, {
+        permalink: buildComparisonExportPermalink(pair),
+        itemNote: getItemNote('comparison', pair.id),
+        packTitle,
+        itemTags: getItemTags('comparison', pair.id),
+      })
+    );
   }
   for (const src of sources) {
-    const year = extractFourDigitYear(src.archiveRef) ?? extractFourDigitYear(src.label);
-    const itemNote = getItemNote('source', src.id);
-    const itemTags = getItemTags('source', src.id);
     const archive = capturedArchive(src);
-    const fields: [string, string | null | undefined][] = [
-      ['ID', src.id],
-      ['TI', src.label],
-      ['AU', src.repository],
-      ['PB', src.repository],
-      ['PY', year],
-      ['CN', src.archiveRef],
-      ['UR', src.url],
-      ['L2', archive?.archivedUrl ?? null],
-      ['N1', src.accessNote],
-      ['N1', itemNote || null],
-      ['N1', packTitle ? `Research Pack: ${packTitle}` : null],
-      ['KW', `Source tier: ${src.sourceTier}`],
-    ];
-    for (const tag of itemTags) {
-      fields.push(['KW', tag]);
-    }
-    blocks.push(formatRisRecord('MANSCPT', fields));
+    blocks.push(
+      formatSourceRisRecord(src, {
+        effectiveUrl: src.url?.trim() || buildSourceExportPermalink(src),
+        archivedCopy: archive ? { url: archive.archivedUrl, capturedAt: archive.capturedAt } : null,
+        itemNote: getItemNote('source', src.id),
+        packTitle,
+        itemTags: getItemTags('source', src.id),
+      })
+    );
   }
   for (const story of stories) {
-    const year = extractFourDigitYear(story.era);
-    const itemNote = getItemNote('story', story.id);
-    const itemTags = getItemTags('story', story.id);
-    const permalink = buildStoryExportPermalink(story.id);
-    const fields: [string, string | null | undefined][] = [
-      ['ID', story.id],
-      ['TI', story.title],
-      ['AU', '962 Leek Road & Bucknall Local History Archive'],
-      ['PB', '962 Leek Road & Bucknall Local History Archive'],
-      ['PY', year],
-      ['UR', permalink],
-      ['N1', story.hook],
-      ['N1', itemNote || null],
-      ['N1', packTitle ? `Research Pack: ${packTitle}` : null],
-    ];
-    for (const tag of itemTags) {
-      fields.push(['KW', tag]);
-    }
-    blocks.push(formatRisRecord('ELEC', fields));
+    blocks.push(
+      formatStoryRisRecord(story, {
+        permalink: buildStoryExportPermalink(story.id),
+        itemNote: getItemNote('story', story.id),
+        packTitle,
+        itemTags: getItemTags('story', story.id),
+      })
+    );
   }
   for (const lm of landmarks) {
-    const year = extractFourDigitYear(lm.era);
-    const itemNote = getItemNote('landmark', lm.id);
-    const itemTags = getItemTags('landmark', lm.id);
-    const permalink = buildLandmarkExportPermalink(lm.id);
-    const fields: [string, string | null | undefined][] = [
-      ['ID', lm.id],
-      ['TI', lm.title],
-      ['AU', '962 Leek Road & Bucknall Local History Archive'],
-      ['PB', '962 Leek Road & Bucknall Local History Archive'],
-      ['PY', year],
-      ['CY', `${lm.gridRef} (${lm.lat.toFixed(5)}, ${lm.lon.toFixed(5)})`],
-      ['UR', permalink],
-      ['N1', lm.summary],
-      ['N1', itemNote || null],
-      ['N1', packTitle ? `Research Pack: ${packTitle}` : null],
-    ];
-    for (const tag of itemTags) {
-      fields.push(['KW', tag]);
-    }
-    blocks.push(formatRisRecord('MAP', fields));
+    blocks.push(
+      formatLandmarkRisRecord(lm, {
+        permalink: buildLandmarkExportPermalink(lm.id),
+        itemNote: getItemNote('landmark', lm.id),
+        packTitle,
+        itemTags: getItemTags('landmark', lm.id),
+      })
+    );
   }
   return blocks.length > 0 ? `${blocks.join('\r\n\r\n')}\r\n` : '';
 }

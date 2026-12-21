@@ -1312,9 +1312,13 @@ function buildTimelinePlatesShards(timelineSpatialMod, galleryByFile) {
     if (layer?.mapFile) coreFiles.add(layer.mapFile);
   }
 
-  const coreSorted = [...coreFiles]
-    .filter((f) => galleryByFile.has(f))
-    .sort((a, b) => a.localeCompare(b));
+  const missingCore = [...coreFiles].filter((f) => !galleryByFile.has(f));
+  if (missingCore.length > 0) {
+    throw new Error(
+      `buildTimelinePlatesShards: referenced timeline plate(s) missing from imageManifest.json: ${missingCore.join(', ')}`
+    );
+  }
+  const coreSorted = [...coreFiles].sort((a, b) => a.localeCompare(b));
   const buckets = [
     {
       fileName: 'core.json',
@@ -1331,8 +1335,14 @@ function buildTimelinePlatesShards(timelineSpatialMod, galleryByFile) {
     for (const f of layer?.eraPlateFiles ?? []) eraFiles.add(f);
     for (const f of Object.keys(layer?.pinsByMapFile ?? {})) eraFiles.add(f);
     for (const f of Object.keys(layer?.mapHandoffByFile ?? {})) eraFiles.add(f);
+    const missingEra = [...eraFiles].filter((f) => !galleryByFile.has(f));
+    if (missingEra.length > 0) {
+      throw new Error(
+        `buildTimelinePlatesShards (${era}): referenced timeline plate(s) missing from imageManifest.json: ${missingEra.join(', ')}`
+      );
+    }
     const extraFiles = [...eraFiles]
-      .filter((f) => !coreFiles.has(f) && galleryByFile.has(f))
+      .filter((f) => !coreFiles.has(f))
       .sort((a, b) => a.localeCompare(b));
     if (extraFiles.length === 0) continue;
     const fileName = `era-${slugifyTimelineEra(era)}.json`;
@@ -1722,6 +1732,31 @@ export async function checkStorytellingIndexParity() {
   for (const [filePath, expectedContent, label] of checks) {
     if (readFileIfExists(filePath) !== expectedContent) {
       drifted.push(label);
+    }
+  }
+  const shardDirChecks = [
+    [
+      TIMELINE_PLATES_SHARDS_DIR,
+      new Set(expected.timelinePlatesShards.buckets.map((b) => b.fileName)),
+      'src/data/timelinePlatesShards',
+    ],
+    [
+      COMPARISON_PLATES_SHARDS_DIR,
+      new Set(expected.comparisonPlatesShards.buckets.map((b) => b.fileName)),
+      'src/data/comparisonPlatesShards',
+    ],
+    [
+      MAP_PLATES_SHARDS_DIR,
+      new Set(expected.mapPlatesShards.buckets.map((b) => b.fileName)),
+      'src/data/mapPlatesShards',
+    ],
+  ];
+  for (const [dirPath, expectedNames, relLabel] of shardDirChecks) {
+    if (!fs.existsSync(dirPath)) continue;
+    for (const fileName of fs.readdirSync(dirPath)) {
+      if (fileName.endsWith('.json') && !expectedNames.has(fileName)) {
+        drifted.push(`${relLabel}/${fileName} (orphaned shard)`);
+      }
     }
   }
   if (fs.existsSync(SOURCE_BACKLINKS_DIR)) {

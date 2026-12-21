@@ -187,11 +187,47 @@ describe('Wave 58 client data export parity (CSV & JSON)', () => {
     const colBib = buildCollectionExport({ plates: [], comparisons: [pair], sources: [] }, 'bib');
     expect(colBib).toContain(`@misc{cmp_`);
     expect(colBib).toContain('author = {962 Leek Road');
+    expect(colBib).toContain('howpublished = {962 Leek Road');
     expect(colBib).toContain('url = {');
 
     const colRis = buildCollectionExport({ plates: [], comparisons: [pair], sources: [] }, 'ris');
-    expect(colRis).toContain('TY  - COMP');
+    expect(colRis).toContain('TY  - FIGURE');
     expect(colRis).toContain('UR  - ');
+
+    const linkedPair =
+      COMPARISON_PAIRS.find((p) => p.timelineEventId || p.storyId) ?? COMPARISON_PAIRS[0];
+    const colJson = JSON.parse(
+      buildCollectionExport({ plates: [], comparisons: [linkedPair], sources: [] }, 'json')
+    ) as {
+      comparisons: Array<{
+        timelineEventId: string | null;
+        storyId: string | null;
+        url: string;
+      }>;
+    };
+    expect(colJson.comparisons[0].timelineEventId).toBe(linkedPair.timelineEventId ?? null);
+    expect(colJson.comparisons[0].storyId).toBe(linkedPair.storyId ?? null);
+    expect(colJson.comparisons[0].url).toContain(`compare=${encodeURIComponent(linkedPair.id)}`);
+
+    const colCsl = JSON.parse(
+      buildCollectionExport({ plates: [], comparisons: [linkedPair], sources: [] }, 'csl')
+    ) as Array<{ URL?: string }>;
+    expect(colCsl[0].URL).toContain(`compare=${encodeURIComponent(linkedPair.id)}`);
+
+    const colMd = buildCollectionExport(
+      { plates: [], comparisons: [linkedPair], sources: [] },
+      'md'
+    );
+    expect(colMd).toContain(`- URL: `);
+    expect(colMd).toContain(`compare=${encodeURIComponent(linkedPair.id)}`);
+
+    const colPairCsv = buildCollectionExport(
+      { plates: [], comparisons: [linkedPair], sources: [] },
+      'csv'
+    );
+    expect(colPairCsv.split('\r\n')[0]).toContain('Timeline Event ID');
+    expect(colPairCsv.split('\r\n')[0]).toContain('Story ID');
+    expect(colPairCsv).toContain(`compare=${encodeURIComponent(linkedPair.id)}`);
   });
 });
 
@@ -245,7 +281,7 @@ describe('Source export archived-copy parity (Wayback snapshots)', () => {
     });
 
     const bibtex = buildSourcesBibtex([source]);
-    expect(bibtex).toContain(`Archived copy: ${snapshot} (captured 2024-11-05)`);
+    expect(bibtex).toContain(`Archived copy (2024-11-05): ${snapshot}`);
 
     const ris = buildSourcesRis([source]);
     expect(ris).toContain(`L2  - ${snapshot}`);

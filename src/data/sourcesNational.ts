@@ -6833,33 +6833,6 @@ export const NATIONAL_SOURCES = {
     archiveRef: 'London Gazette Notice L-59690-1294977',
     url: 'https://www.thegazette.co.uk/notice/L-59690-1294977',
   },
-  gazette_2024_64354_p6140_bradshaw_984: {
-    id: 'gazette_2024_64354_p6140_bradshaw_984',
-    label:
-      'London Gazette Notice 4587698 (25 March 2024 — Anthony Bradshaw, 984 Leek Road, bankruptcy order 17 January 2001)',
-    repository: 'The London Gazette',
-    sourceTier: 'official',
-    archiveRef: 'London Gazette Issue 64354 p. 6140, Notice 4587698',
-    url: 'https://www.thegazette.co.uk/notice/4587698',
-  },
-  gazette_2024_64410_p10574_bradshaw_984: {
-    id: 'gazette_2024_64410_p10574_bradshaw_984',
-    label:
-      'London Gazette Notice 4631906 (30 May 2024 — Judith Bradshaw, 984 Leek Road, bankruptcy order 17 January 2001)',
-    repository: 'The London Gazette',
-    sourceTier: 'official',
-    archiveRef: 'London Gazette Issue 64410 p. 10574, Notice 4631906',
-    url: 'https://www.thegazette.co.uk/notice/4631906',
-  },
-  gazette_2009_59089_condliffe_984: {
-    id: 'gazette_2009_59089_condliffe_984',
-    label:
-      'London Gazette Notice L-59089-842500 (12 June 2009 — Emma Louise Condliffe, previously 984 Leek Road)',
-    repository: 'The London Gazette',
-    sourceTier: 'official',
-    archiveRef: 'London Gazette Issue 59089, Notice L-59089-842500',
-    url: 'https://www.thegazette.co.uk/notice/L-59089-842500',
-  },
   tna_d4452_1_29_1_10_leek_road_hanley: {
     id: 'tna_d4452_1_29_1_10_leek_road_hanley',
     label:

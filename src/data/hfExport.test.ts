@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import audioManifestJson from './audioManifest.json';
+import audioNarrationScriptsJson from './audioNarrationScripts.json';
 import { COMPARISON_PAIRS } from './comparisonPairs';
 import { ARCHIVAL_DATASET, deriveModernResidents, deriveResidents } from './deriveHistory';
 import { TIMELINE_EVIDENCE } from './evidenceLinkFiles';
@@ -29,13 +30,14 @@ import {
 import { AUDIT_CORRECTIONS, KEY_FACTS, OVERVIEW_CONTEXT_ITEMS, VIDEOS } from './overviewData';
 import { SOLD_PRICES_962, TERRACE_EPC_ONLY, TERRACE_SALES } from './pricesData';
 import { SOURCES } from './sources';
+import { STORY_THEMES } from './storyThemes';
 import { TERRACE_BAYS } from './terraceLedger';
 import { TIMELINE } from './timelineData';
 import { TIMELINE_SPATIAL_LAYERS } from './timelineSpatialLayers';
 import { WALKTHROUGHS } from './walkthroughs';
 
 describe('Hugging Face open dataset export (offline)', () => {
-  it('exports all 29 JSONL splits and Dataset Card YAML frontmatter without private image or audio binaries', () => {
+  it('exports all 31 JSONL splits and Dataset Card YAML frontmatter without private image or audio binaries', () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'leek962-hf-export-'));
     try {
       const scriptPath = path.resolve(process.cwd(), 'scripts', 'export-hf-dataset.mjs');
@@ -158,6 +160,63 @@ describe('Hugging Face open dataset export (offline)', () => {
       expect(rowsByFile['local_glossary_terms.jsonl']).toHaveLength(LOCAL_GLOSSARY_TERMS.length);
       expect(rowsByFile['overview_context_items.jsonl']).toHaveLength(
         OVERVIEW_CONTEXT_ITEMS.length
+      );
+      expect(rowsByFile['audio_narration_scripts.jsonl']).toHaveLength(
+        Object.keys(audioNarrationScriptsJson.tracks).length
+      );
+      expect(rowsByFile['story_themes.jsonl']).toHaveLength(STORY_THEMES.length);
+
+      // Enriched split fields: local_stories, comparison_pairs, sources, timeline_spatial_layers, landmarks
+      for (const row of rowsByFile['local_stories.jsonl']) {
+        expect(row).toHaveProperty('route_tier');
+        expect(row.route_tier === null || typeof row.route_tier === 'string').toBe(true);
+        expect(Array.isArray(row.theme_ids)).toBe(true);
+        expect(Array.isArray(row.timeline_eras)).toBe(true);
+      }
+      for (const row of rowsByFile['comparison_pairs.jsonl']) {
+        expect(row).toHaveProperty('timeline_event_id');
+        expect(row.timeline_event_id === null || typeof row.timeline_event_id === 'string').toBe(
+          true
+        );
+        expect(row).toHaveProperty('story_id');
+        expect(row.story_id === null || typeof row.story_id === 'string').toBe(true);
+      }
+      for (const row of rowsByFile['sources.jsonl']) {
+        expect(typeof row.archive_status).toBe('string');
+        expect(row).toHaveProperty('archive_exempt_reason');
+        expect(
+          row.archive_exempt_reason === null || typeof row.archive_exempt_reason === 'string'
+        ).toBe(true);
+      }
+      for (const row of rowsByFile['timeline_spatial_layers.jsonl']) {
+        expect(row).toHaveProperty('plate_coverage_by_file');
+      }
+      const landmarkWithLinkedMeta = rowsByFile['landmarks.jsonl'].find(
+        (r) => r.linked_image_metadata !== null
+      );
+      expect(landmarkWithLinkedMeta).toBeDefined();
+      const linkedMeta = landmarkWithLinkedMeta?.linked_image_metadata as Record<string, unknown>;
+      expect(typeof linkedMeta.alt).toBe('string');
+      expect(linkedMeta).toHaveProperty('source_id');
+      expect(linkedMeta).toHaveProperty('license_url');
+      expect(linkedMeta).toHaveProperty('linkage_scope');
+
+      // New splits: audio_narration_scripts.jsonl & story_themes.jsonl
+      for (const row of rowsByFile['audio_narration_scripts.jsonl']) {
+        expect(typeof row.track_key).toBe('string');
+        expect(typeof row.slug).toBe('string');
+        expect(Array.isArray(row.segments)).toBe(true);
+        expect(row.segment_count).toBe((row.segments as unknown[]).length);
+        expect(typeof row.full_text).toBe('string');
+        expect((row.full_text as string).length).toBeGreaterThan(0);
+      }
+      for (const row of rowsByFile['story_themes.jsonl']) {
+        expect(typeof row.id).toBe('string');
+        expect(typeof row.label).toBe('string');
+        expect(typeof row.is_all_filter).toBe('boolean');
+      }
+      expect(rowsByFile['story_themes.jsonl'].some((r) => r.id === 'all' && r.is_all_filter)).toBe(
+        true
       );
 
       // Wave 91 schema fields: linkage_scope, is_target, gallery_query, sheet_mode, strict snake_case spatial layers
@@ -424,7 +483,7 @@ describe('Hugging Face open dataset export (offline)', () => {
       expect(readme).toContain(`${gradeIICount} Grade II Listed Building`);
       expect(readme).toContain(`${scheduledCount} Scheduled Monument`);
       expect(readme).toContain('public/audio/');
-      expect(HF_EXPORT_SPLIT_FILES).toHaveLength(29);
+      expect(HF_EXPORT_SPLIT_FILES).toHaveLength(31);
       for (const splitFile of HF_EXPORT_SPLIT_FILES) {
         expect(readme).toContain(splitFile);
       }
@@ -514,6 +573,7 @@ describe('Hugging Face open dataset export (offline)', () => {
     );
     expect(workflowContent).not.toContain("github.event_name == 'workflow_call'");
     expect(workflowContent).toContain('steps.verify-export.outputs.summary_files');
+    expect(workflowContent).toContain('(no image or audio binaries)');
 
     const uploadStepMatch = workflowContent.match(
       /- name: Upload checksummed dataset artifact[\s\S]*?(?=\n\s+- name:|\n$)/

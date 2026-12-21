@@ -175,4 +175,29 @@ describe('validate-records homonym checks', () => {
       )
     ).toBe(true);
   });
+
+  it('rejects archive sourceUrl that does not match any URL in dataset.archives[*].sourceIds', () => {
+    const clone = structuredClone(baseDataset);
+    const archiveWithUrl = clone.archives.find(
+      (a) => typeof a.sourceUrl === 'string' && Array.isArray(a.sourceIds) && a.sourceIds.length > 0
+    );
+    expect(archiveWithUrl).toBeDefined();
+    archiveWithUrl.sourceUrl = 'https://example.org/unrelated-archive-url';
+
+    const errs = validateArchivalDataset(clone, schema, definedSourceIds, parsedSources.entries);
+    expect(errs.some((e) => e.includes('archives[') && e.includes('sourceUrl'))).toBe(true);
+  });
+
+  it('rejects verified resident_attestation records whose text triggers homonym/bankruptcy exclusion policy', () => {
+    const clone = structuredClone(baseDataset);
+    const residentRec = clone.transcriptions.find(
+      (r) => r.recordType === 'resident_attestation' && r.transcriptionStatus === 'verified'
+    );
+    expect(residentRec).toBeDefined();
+    residentRec.transcriptionText =
+      'Individual Insolvency Register bankruptcy order at Norton Green ST6 8PE';
+
+    const errs = validateArchivalDataset(clone, schema, definedSourceIds, parsedSources.entries);
+    expect(errs.some((e) => e.includes('exclusion policy'))).toBe(true);
+  });
 });
