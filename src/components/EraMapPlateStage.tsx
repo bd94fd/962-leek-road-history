@@ -273,7 +273,7 @@ export function EraMapPlateStage({
                     aria-hidden="true"
                     data-testid="timeline-pin-dot"
                     data-compact-pin="true"
-                    className={`inline-flex items-center justify-center min-w-[22px] h-[22px] px-1 rounded-full border-2 border-white shadow-floating text-xs font-mono-ref font-semibold leading-none transition-transform group-hover:scale-110 group-focus-visible:ring-2 group-focus-visible:ring-paper-bg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink-primary ${
+                    className={`inline-flex items-center justify-center min-w-[22px] h-[22px] px-1 rounded-full border-2 border-white shadow-floating text-xs font-mono-ref font-semibold leading-none transition-transform motion-reduce:transition-none group-hover:scale-110 group-focus-visible:ring-2 group-focus-visible:ring-paper-bg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink-primary ${
                       isActivePin || pin.landmarkId === activeCompactLabelId
                         ? 'bg-potteries-brick text-white scale-110'
                         : 'bg-[#1F4E5F] text-white group-hover:bg-potteries-brick'
@@ -285,7 +285,7 @@ export function EraMapPlateStage({
                   <span
                     aria-hidden="true"
                     data-testid="timeline-pin-dot"
-                    className={`block rounded-full border-2 border-white shadow-floating transition-transform group-hover:scale-110 ${
+                    className={`block rounded-full border-2 border-white shadow-floating transition-transform motion-reduce:transition-none group-hover:scale-110 ${
                       isActivePin ? 'w-3.5 h-3.5 bg-potteries-brick' : 'w-3 h-3 bg-[#1F4E5F]'
                     }`}
                   />
@@ -295,7 +295,7 @@ export function EraMapPlateStage({
                     aria-hidden="true"
                     data-testid="timeline-desktop-pin-label"
                     data-placement={clampedPos.placement}
-                    className={`pointer-events-none absolute ${clampedPos.classes} max-w-[200px] truncate px-1.5 py-0.5 rounded text-xs font-mono-ref font-semibold shadow-floating whitespace-nowrap transition-transform group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-paper-bg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink-primary ${
+                    className={`pointer-events-none absolute ${clampedPos.classes} max-w-[200px] truncate px-1.5 py-0.5 rounded text-xs font-mono-ref font-semibold shadow-floating whitespace-nowrap transition-transform motion-reduce:transition-none group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-paper-bg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink-primary ${
                       isActivePin || pin.landmarkId === activeCompactLabelId
                         ? 'bg-potteries-brick text-white ring-2 ring-white'
                         : 'bg-ink-primary/85 text-white group-hover:bg-potteries-brick'

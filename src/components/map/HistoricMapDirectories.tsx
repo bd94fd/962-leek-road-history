@@ -26,7 +26,7 @@ import { MAP_PLATES_BY_FILE } from '../../data/mapPlatesIndex';
 import type { CanonicalWmsId } from '../../data/mapRegistry';
 import type { GalleryItem } from '../../data/types';
 import type { ParsedCoordinateQuery } from '../../utils/osgb';
-import { DISCLOSURE_REVEAL_CLASS } from '../../utils/overlayPrimitives';
+import { DISCLOSURE_REVEAL_CLASS, getRotatingChevronClass } from '../../utils/overlayPrimitives';
 import type { ComparisonMode } from '../../utils/splitClip';
 import {
   type GeoPoint,
@@ -341,7 +341,7 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
             </p>
           </div>
           <ChevronDown
-            className={`w-5 h-5 shrink-0 text-ink-secondary transition-transform ${isReferencePanelExpanded ? 'rotate-180' : ''}`}
+            className={`${getRotatingChevronClass(isReferencePanelExpanded, 'w-5 h-5')} text-ink-secondary`}
             aria-hidden="true"
           />
         </button>

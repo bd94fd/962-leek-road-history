@@ -352,4 +352,51 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     expect(nextButtons[0].getAttribute('aria-pressed')).toBe('true');
     expect(nextButtons[1].getAttribute('aria-pressed')).toBe('false');
   });
+
+  it('uses auto scroll behavior for Jump to Sources when prefers-reduced-motion is enabled', async () => {
+    const originalMatchMedia = window.matchMedia;
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      value: vi.fn().mockImplementation((query: string) => ({
+        matches: query === '(prefers-reduced-motion: reduce)',
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      })),
+    });
+
+    const scrollIntoViewMock = vi.fn();
+    const originalScrollIntoView = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scrollIntoViewMock;
+
+    try {
+      const user = userEvent.setup();
+      render(
+        <StoryReaderModal
+          story={trailStories[0]}
+          stories={trailStories}
+          onNavigate={vi.fn()}
+          onClose={vi.fn()}
+          onShowOnMap={vi.fn()}
+          onSelectImage={vi.fn()}
+        />
+      );
+
+      await user.click(screen.getByRole('button', { name: /Sources/i }));
+      expect(scrollIntoViewMock).toHaveBeenCalledWith({
+        behavior: 'auto',
+        block: 'nearest',
+      });
+    } finally {
+      Element.prototype.scrollIntoView = originalScrollIntoView;
+      Object.defineProperty(window, 'matchMedia', {
+        configurable: true,
+        value: originalMatchMedia,
+      });
+    }
+  });
 });

@@ -65,7 +65,7 @@ import {
   useCitationStyle,
 } from '../../utils/citationFormat';
 import type { OfflineWalkthroughId } from '../../utils/offlineTrails';
-import { DISCLOSURE_REVEAL_CLASS } from '../../utils/overlayPrimitives';
+import { DISCLOSURE_REVEAL_CLASS, getRotatingChevronClass } from '../../utils/overlayPrimitives';
 import { toggleSavedLandmark, useIsSavedItem } from '../../utils/savedCollection';
 import {
   buildMultiStopWalkingDirectionsUrl,
@@ -1084,7 +1084,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                         <span>External Street &amp; Map Links</span>
                       </span>
                       <ChevronDown
-                        className={`w-3.5 h-3.5 shrink-0 transition-transform ${externalLinksOpen ? 'rotate-180' : ''}`}
+                        className={getRotatingChevronClass(externalLinksOpen)}
                         aria-hidden="true"
                       />
                     </button>

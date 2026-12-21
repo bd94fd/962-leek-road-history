@@ -56,6 +56,7 @@ import { isEditableTarget, isGlobalSearchShortcut } from './utils/keyboardShortc
 import { prefersReducedMotion } from './utils/motion';
 import { useOfflineTrailStatus } from './utils/offlineTrailStatus';
 import { useOnlineStatus } from './utils/onlineStatus';
+import { DISCLOSURE_REVEAL_CLASS } from './utils/overlayPrimitives';
 import { getSourceRecordId, getTimelineRecordId } from './utils/recordIds';
 import { createRetryableLazy } from './utils/retryableLazy';
 
@@ -2227,7 +2228,7 @@ export default function App() {
                     id="mobile-archive-search-panel"
                     className={
                       mobileSearchOpen
-                        ? 'print-hidden w-full pt-1 md:pt-0 md:w-auto md:order-2'
+                        ? `${DISCLOSURE_REVEAL_CLASS} print-hidden w-full pt-1 md:pt-0 md:w-auto md:order-2`
                         : 'print-hidden hidden md:block md:order-2'
                     }
                   >
@@ -2589,7 +2590,7 @@ export default function App() {
             <nav
               ref={mobileBottomNavRef}
               aria-label="Mobile navigation"
-              className="print-hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-border-hairline shadow-[0_-2px_10px_rgba(30,28,26,0.06)] pb-[env(safe-area-inset-bottom)]"
+              className="print-hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-border-hairline shadow-bottom-nav pb-[env(safe-area-inset-bottom)]"
             >
               <div className="grid grid-cols-3 max-w-lg mx-auto">
                 {PRIMARY_TABS.map(({ id, mobileLabel, fullTitle, icon: Icon }) => {

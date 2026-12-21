@@ -35,6 +35,7 @@ import { getExploreMediaEntry } from '../utils/exploreMedia';
 import { buildHashState, type MapUrlParams } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
+import { DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
 import { getTimelineRecordId } from '../utils/recordIds';
 import { matchesTimelineQuery, normalizeQuery } from '../utils/searchPredicates';
 import { getWalkingDistanceFromHome, type WalkingDistanceInfo } from '../utils/walkingDistance';
@@ -294,8 +295,8 @@ const TimelineCardBody = memo(function TimelineCardBody({
               }
               className={
                 useLeadMatte
-                  ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none'
-                  : 'w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none'
+                  ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
+                  : 'w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
               }
             />
           </button>
@@ -1207,8 +1208,8 @@ export default function TimelineTab({
                         }
                         className={
                           useMatte
-                            ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none'
-                            : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none'
+                            ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
+                            : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
                         }
                       />
                       <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-ink-primary/85 text-white text-xs font-mono-ref font-semibold">
@@ -1508,7 +1509,7 @@ export default function TimelineTab({
                       // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable container must be keyboard-focusable so keyboard users can scroll hidden layers into view
                       tabIndex={0}
                       onScroll={syncRailScrollCue}
-                      className={`${mobileEraMapOpen ? 'block' : 'hidden lg:block'} px-4 pt-3 pb-3 lg:pb-8 lg:scroll-pb-8 space-y-3 lg:flex-1 lg:min-h-0 lg:overflow-y-auto spatial-scroll focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-brick`}
+                      className={`${mobileEraMapOpen ? `block ${DISCLOSURE_REVEAL_CLASS}` : 'hidden lg:block'} px-4 pt-3 pb-3 lg:pb-8 lg:scroll-pb-8 space-y-3 lg:flex-1 lg:min-h-0 lg:overflow-y-auto spatial-scroll focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-brick`}
                     >
                       {/* Map Plate + Circular CSS Landmark Pins (scoped to active plate) */}
                       {activeMapItem && (

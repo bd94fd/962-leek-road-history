@@ -67,8 +67,8 @@ describe('Wave 39 — Visual Polish & Sync #11 1845 Tithe-Index Integration', ()
     );
 
     const wipeStage = screen.getByTestId('comparison-wipe-stage');
-    expect(wipeStage.className).toContain('max-h-[min(58vh,540px)]');
-    expect(wipeStage.style.maxWidth).toContain('calc(min(58vh, 540px) *');
+    expect(wipeStage.className).toContain('max-h-[min(38vh,400px)]');
+    expect(wipeStage.style.maxWidth).toContain('calc(min(38vh, 400px) *');
 
     // Consolidated More menu exposes Zoom in without overflowing narrow viewports
     const moreBtn = screen.getByRole('button', { name: /^More$/i });
@@ -82,14 +82,14 @@ describe('Wave 39 — Visual Polish & Sync #11 1845 Tithe-Index Integration', ()
     // Fade mode also enforces proportional maxWidth
     await user.click(screen.getByRole('button', { name: /^Fade$/i }));
     const fadeStage = screen.getByTestId('comparison-fade-stage');
-    expect(fadeStage.className).toContain('max-h-[min(58vh,540px)]');
-    expect(fadeStage.style.maxWidth).toContain('calc(min(58vh, 540px) *');
+    expect(fadeStage.className).toContain('max-h-[min(38vh,400px)]');
+    expect(fadeStage.style.maxWidth).toContain('calc(min(38vh, 400px) *');
 
     // Toggle mode also enforces proportional maxWidth
     await user.click(screen.getByRole('button', { name: /^Toggle$/i }));
     const toggleStage = screen.getByTestId('comparison-toggle-stage');
-    expect(toggleStage.className).toContain('max-h-[min(58vh,540px)]');
-    expect(toggleStage.style.maxWidth).toContain('calc(min(58vh, 540px) *');
+    expect(toggleStage.className).toContain('max-h-[min(38vh,400px)]');
+    expect(toggleStage.style.maxWidth).toContain('calc(min(38vh, 400px) *');
   });
 
   it('supports collapsible CitationList with Escape cascade, PrintMode auto-expand, and 12px badge floor', async () => {

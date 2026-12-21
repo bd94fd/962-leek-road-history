@@ -45,6 +45,7 @@ import {
 import { collectPackMappedLandmarkIds, resolveSavedComparisons } from '../utils/comparisonResolver';
 import { buildCollectionExport, type ExportFormat } from '../utils/dataExport';
 import { buildHashState } from '../utils/hashState';
+import { DISCLOSURE_REVEAL_CLASS, getRotatingChevronClass } from '../utils/overlayPrimitives';
 import {
   type CollectionImportResult,
   decodeCollectionParam,
@@ -1081,7 +1082,7 @@ export default function SavedCollectionDrawer({
         data-testid="saved-collection-backdrop"
         aria-hidden="true"
         onClick={onClose}
-        className="backdrop-reveal fixed inset-0 bg-black/45"
+        className="backdrop-reveal fixed inset-0 bg-scrim-espresso/45"
       />
 
       {/* Slide-over drawer */}
@@ -1122,7 +1123,7 @@ export default function SavedCollectionDrawer({
                   <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Pack tools</span>
                   <ChevronDown
-                    className={`w-3.5 h-3.5 shrink-0 transition-transform ${packToolsOpen ? 'rotate-180' : ''}`}
+                    className={getRotatingChevronClass(packToolsOpen)}
                     aria-hidden="true"
                   />
                 </button>
@@ -1328,7 +1329,7 @@ export default function SavedCollectionDrawer({
           <div
             id="saved-collection-pack-tools"
             data-testid="collection-pack-tools-panel"
-            className="shrink-0 px-4 py-2.5 border-b border-border-hairline bg-white space-y-2.5 max-h-[55vh] overflow-y-auto"
+            className={`${DISCLOSURE_REVEAL_CLASS} shrink-0 px-4 py-2.5 border-b border-border-hairline bg-white space-y-2.5 max-h-[55vh] overflow-y-auto`}
           >
             {!isPreviewMode && (
               <div className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-border-hairline">
@@ -1709,7 +1710,10 @@ export default function SavedCollectionDrawer({
                     </button>
                   </div>
                   {editingPackDetails && (
-                    <div id="saved-collection-pack-details-form" className="space-y-2 pt-1">
+                    <div
+                      id="saved-collection-pack-details-form"
+                      className={`${DISCLOSURE_REVEAL_CLASS} space-y-2 pt-1`}
+                    >
                       <input
                         type="text"
                         data-testid="collection-pack-title-input"

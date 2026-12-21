@@ -15,6 +15,7 @@ export const ARCHIVAL_PALETTE = {
   brassGold: '#B08434',
   borderHairline: '#DFD8CC',
   controlBorder: '#8C8377',
+  scrimEspresso: '#141210',
 } as const;
 
 /**

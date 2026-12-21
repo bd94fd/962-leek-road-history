@@ -28,6 +28,7 @@ import {
 } from '../utils/dataExport';
 import type { HashSourceTier, TabId } from '../utils/hashState';
 import { prefersReducedMotion } from '../utils/motion';
+import { DISCLOSURE_REVEAL_CLASS, getRotatingChevronClass } from '../utils/overlayPrimitives';
 import { getSourceRecordId } from '../utils/recordIds';
 import {
   buildRepositoryFamilyCatalog,
@@ -650,7 +651,7 @@ export default function SourcesTab({
               </span>
             )}
             <ChevronDown
-              className={`w-3.5 h-3.5 shrink-0 transition-transform ${mobileFiltersOpen ? 'rotate-180' : ''}`}
+              className={getRotatingChevronClass(mobileFiltersOpen)}
               aria-hidden="true"
             />
           </button>
@@ -668,7 +669,9 @@ export default function SourcesTab({
 
         <div
           id="sources-filters-panel"
-          className={mobileFiltersOpen ? 'space-y-3' : 'hidden md:block space-y-3'}
+          className={
+            mobileFiltersOpen ? `${DISCLOSURE_REVEAL_CLASS} space-y-3` : 'hidden md:block space-y-3'
+          }
         >
           <div className="md:max-w-md">
             <label htmlFor="sources-repository-filter" className="sr-only">

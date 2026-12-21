@@ -125,7 +125,7 @@ export function SplitCurtainSlider({
       <div
         ref={lineRef}
         aria-hidden="true"
-        className="absolute inset-y-0 -translate-x-1/2 w-0.5 bg-paper-bg shadow-[0_0_6px_rgba(31,28,24,0.65)]"
+        className="absolute inset-y-0 -translate-x-1/2 w-0.5 bg-paper-bg shadow-divider-glow"
         style={{ left: `${value}%` }}
       />
 

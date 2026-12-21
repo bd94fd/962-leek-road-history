@@ -2,7 +2,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { findSub12PxFontViolations, runTokenChecks } from './check-tokens.mjs';
+import {
+  findPureBlackAndArbitraryShadowViolations,
+  findSub12PxFontViolations,
+  runTokenChecks,
+} from './check-tokens.mjs';
 
 describe('check-tokens 12px typography floor', () => {
   it('flags all five newly hardened sub-12px font-size syntaxes', () => {
@@ -65,6 +69,60 @@ describe('check-tokens Wave 72 palette consolidation', () => {
     ];
     for (const hex of prunedDuplicates) {
       expect(scriptSrc).not.toContain(`'${hex}'`);
+    }
+  });
+});
+
+describe('check-tokens warm archival espresso scrims and elevation tokens', () => {
+  it('flags pure-black utilities, raw rgba(0, 0, 0, ...), and arbitrary shadow-[...] classes', () => {
+    const blackUtilities = [
+      '<span className="bg-black/75 text-white">badge</span>',
+      '<div className="bg-linear-to-t from-black/70 to-transparent" />',
+      '<dialog className="backdrop:bg-black/75" />',
+    ];
+    for (const line of blackUtilities) {
+      const violations = findPureBlackAndArbitraryShadowViolations(line, 'src/Example.tsx', 1);
+      expect(violations.some((v) => v.kind === 'pure-black-utility')).toBe(true);
+    }
+
+    const rawBlackRgba = [
+      'dialog.lightbox-dialog::backdrop { background-color: rgba(0, 0, 0, 0.85); }',
+      '.archive-input-dark { background-color: rgb(0 0 0 / 0.4); }',
+    ];
+    for (const line of rawBlackRgba) {
+      const violations = findPureBlackAndArbitraryShadowViolations(line, 'src/index.css', 1);
+      expect(violations.some((v) => v.kind === 'pure-black-rgba')).toBe(true);
+    }
+
+    const arbitraryShadows = [
+      '<nav className="shadow-[0_-2px_10px_rgba(30,28,26,0.06)]" />',
+      '<div className="shadow-[0_0_6px_rgba(0,0,0,0.7)]" />',
+    ];
+    for (const line of arbitraryShadows) {
+      const violations = findPureBlackAndArbitraryShadowViolations(line, 'src/Example.tsx', 1);
+      expect(violations.some((v) => v.kind === 'arbitrary-shadow')).toBe(true);
+    }
+  });
+
+  it('allows warm scrim-espresso, ink-primary, and semantic shadow tokens', () => {
+    const validCases = [
+      {
+        line: '<span className="bg-scrim-espresso/75 text-white">badge</span>',
+        file: 'src/Example.tsx',
+      },
+      {
+        line: '<div className="from-scrim-espresso/70 to-transparent text-ink-primary" />',
+        file: 'src/Example.tsx',
+      },
+      { line: '<nav className="shadow-bottom-nav" />', file: 'src/Example.tsx' },
+      { line: '<div className="shadow-divider-glow" />', file: 'src/Example.tsx' },
+      { line: '/* warm espresso replaces black */', file: 'src/index.css' },
+      { line: 'background-color: rgba(20, 18, 16, 0.85);', file: 'src/index.css' },
+    ];
+
+    for (const { line, file } of validCases) {
+      const violations = findPureBlackAndArbitraryShadowViolations(line, file, 1);
+      expect(violations, `expected zero violations for: ${line}`).toEqual([]);
     }
   });
 });

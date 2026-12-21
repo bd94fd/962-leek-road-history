@@ -559,7 +559,7 @@ export function usePrimaryMapOverlays({
       if (typeof L.marker === 'function' && typeof L.divIcon === 'function') {
         const vertexIcon = L.divIcon({
           className: 'measure-vertex-handle',
-          html: `<div style="width:24px;height:24px;border-radius:9999px;background:${ARCHIVAL_PALETTE.potteriesBrick};color:#FFFFFF;border:2px solid #FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:ui-monospace,monospace;cursor:grab;">${idx + 1}</div>`,
+          html: `<div style="width:24px;height:24px;border-radius:9999px;background:${ARCHIVAL_PALETTE.potteriesBrick};color:#FFFFFF;border:2px solid #FFFFFF;box-shadow:0 1px 4px rgba(30,28,26,0.4);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:ui-monospace,monospace;cursor:grab;">${idx + 1}</div>`,
           iconSize: [24, 24],
           iconAnchor: [12, 12],
         });
