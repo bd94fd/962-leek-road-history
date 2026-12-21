@@ -1425,6 +1425,7 @@ function HistoricMapTab({
   });
 
   const activeLayerFilterCount =
+    (comparisonMode !== 'fade' ? 1 : 0) +
     (selectedTrailId ? 1 : 0) +
     activeWmsIds.length +
     (showAerialViews ? 1 : 0) +
@@ -1439,6 +1440,7 @@ function HistoricMapTab({
       setSelectedTrailId(null);
       onSelectTrail?.(null);
     }
+    setComparisonMode('fade');
     setActiveWmsIds([]);
     setShowAerialViews(false);
     setShowBoreholes(false);

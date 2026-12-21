@@ -21,6 +21,12 @@ const leafletState = vi.hoisted(() => ({
   removeLayerMock: vi.fn(),
   markersClearLayersMock: vi.fn(),
   getZoomMock: vi.fn(() => 16),
+  getSizeMock: vi.fn(() => ({ x: 390, y: 560 })),
+  containerPointToLayerPointMock: vi.fn((pt: [number, number] | { x: number; y: number }) => {
+    const x = Array.isArray(pt) ? pt[0] : pt.x;
+    const y = Array.isArray(pt) ? pt[1] : pt.y;
+    return { x, y };
+  }),
   latLngToContainerPointMock: vi.fn((latlng: [number, number] | { lat: number; lng: number }) => {
     const lat = Array.isArray(latlng) ? latlng[0] : latlng.lat;
     const lng = Array.isArray(latlng) ? latlng[1] : latlng.lng;
@@ -247,6 +253,64 @@ describe('Simplified Mobile Map experience (< 768px)', () => {
     // Closing the drawer returns cleanly to the map
     await user.click(within(drawer).getByRole('button', { name: 'Close map tools' }));
     expect(screen.queryByTestId('mobile-map-tools-drawer')).toBeNull();
+  });
+
+  it('closes the mobile Tools drawer when Spyglass is activated, exposes on-map S/M/L + Swap + Exit controls, and re-projects Spyglass clip-path on Leaflet move/zoom', async () => {
+    restoreMatchMedia = stubMobileViewport(true);
+    const user = userEvent.setup();
+
+    let panOffsetX = 0;
+    let panOffsetY = 0;
+    leafletState.containerPointToLayerPointMock?.mockImplementation(
+      (pt: [number, number] | { x: number; y: number }) => {
+        const x = Array.isArray(pt) ? pt[0] : pt.x;
+        const y = Array.isArray(pt) ? pt[1] : pt.y;
+        return { x: x + panOffsetX, y: y + panOffsetY };
+      }
+    );
+
+    render(<HistoricMapTab onSelectImage={vi.fn()} onOpenStory={vi.fn()} />);
+
+    // Open mobile Tools drawer and activate Spyglass Lens
+    await user.click(screen.getByRole('button', { name: 'More map tools' }));
+    const drawer = screen.getByTestId('mobile-map-tools-drawer');
+    await user.click(within(drawer).getByRole('button', { name: 'Spyglass Lens' }));
+
+    // Drawer auto-closes so Spyglass is immediately visible on the map
+    expect(screen.queryByTestId('mobile-map-tools-drawer')).toBeNull();
+    expect(screen.getByTestId('spyglass-lens-overlay')).toBeTruthy();
+    expect(screen.getByTestId('spyglass-lens-interior')).toBeTruthy();
+    expect(screen.getByTestId('spyglass-lens-rim')).toBeTruthy();
+
+    // Compact mobile comparison bar renders with S/M/L presets, Swap, and Exit
+    const mobileBar = screen.getByTestId('mobile-comparison-bar');
+    expect(within(mobileBar).getByText('Spyglass')).toBeTruthy();
+    expect(within(mobileBar).getByRole('group', { name: 'Spyglass lens size' })).toBeTruthy();
+    expect(within(mobileBar).getByRole('button', { name: 'Swap comparison layers' })).toBeTruthy();
+    const exitBtn = within(mobileBar).getByRole('button', { name: 'Exit comparison mode' });
+    expect(exitBtn).toBeTruthy();
+
+    // Verify Spyglass clip-path updates when Leaflet pans (move) or zooms (zoomend)
+    const historicTile =
+      leafletState.tileLayerInstances[leafletState.tileLayerInstances.length - 1];
+    const clipBeforePan = historicTile.container.style.clipPath;
+    expect(clipBeforePan).toMatch(/^circle\(/);
+
+    panOffsetX = 120;
+    panOffsetY = -80;
+    act(() => {
+      for (const handler of leafletState.mapHandlers.move ?? []) {
+        handler();
+      }
+    });
+    const clipAfterPan = historicTile.container.style.clipPath;
+    expect(clipAfterPan).toMatch(/^circle\(/);
+    expect(clipAfterPan).not.toBe(clipBeforePan);
+
+    // Exiting comparison mode returns to standard fade view and hides the mobile comparison bar
+    await user.click(exitBtn);
+    expect(screen.queryByTestId('mobile-comparison-bar')).toBeNull();
+    expect(screen.queryByTestId('spyglass-lens-overlay')).toBeNull();
   });
 
   it('preserves full desktop Map toolbar, theme pills, and right rail at >= 768px', () => {

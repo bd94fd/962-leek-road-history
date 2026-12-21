@@ -310,7 +310,7 @@ export function SpyglassLensOverlay({
         </span>
       </div>
 
-      {/* Circular Spyglass Ring (interior passes clicks/pans through to Leaflet; 16px rim stroke is draggable) */}
+      {/* Circular Spyglass Ring (interior, 16px rim stroke, and bottom handle are all draggable; outside pans Leaflet) */}
       <div
         ref={ringRef}
         data-testid="spyglass-lens-ring"
@@ -327,6 +327,23 @@ export function SpyglassLensOverlay({
           className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
           viewBox={`0 0 ${value.radius * 2} ${value.radius * 2}`}
         >
+          {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer/touch drag surface inside aria-hidden SVG; keyboard control is provided by the sibling application handle */}
+          <circle
+            data-testid="spyglass-lens-interior"
+            cx={value.radius}
+            cy={value.radius}
+            r={Math.max(value.radius - 8, 8)}
+            fill="transparent"
+            pointerEvents="fill"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={finishDrag}
+            onPointerCancel={finishDrag}
+            onTouchStart={(e) => e.stopPropagation()}
+            onMouseDown={(e) => e.stopPropagation()}
+            className="touch-none cursor-grab active:cursor-grabbing"
+          />
+          {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer/touch drag rim inside aria-hidden SVG; keyboard control is provided by the sibling application handle */}
           <circle
             data-testid="spyglass-lens-rim"
             cx={value.radius}
@@ -340,6 +357,8 @@ export function SpyglassLensOverlay({
             onPointerMove={handlePointerMove}
             onPointerUp={finishDrag}
             onPointerCancel={finishDrag}
+            onTouchStart={(e) => e.stopPropagation()}
+            onMouseDown={(e) => e.stopPropagation()}
             className="touch-none cursor-grab active:cursor-grabbing"
           />
         </svg>
@@ -354,6 +373,8 @@ export function SpyglassLensOverlay({
           onPointerMove={handlePointerMove}
           onPointerUp={finishDrag}
           onPointerCancel={finishDrag}
+          onTouchStart={(e) => e.stopPropagation()}
+          onMouseDown={(e) => e.stopPropagation()}
           onKeyDown={handleKeyDown}
           className="pointer-events-auto touch-none absolute -bottom-[22px] sm:-bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-8 sm:h-8 rounded-full bg-potteries-brick text-white border-2 border-paper-bg shadow-floating cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-primary"
         >

@@ -439,4 +439,43 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     expect(closeBtn.parentElement?.className).toContain('w-full');
     expect(closeBtn.parentElement?.className).toContain('sm:w-auto');
   });
+
+  it('places story narrative paragraphs before Quick Fact, Look for this today, and multi-button Compare actions for mobile readability', async () => {
+    const { ENRICHED_LOCAL_STORIES } = await import('../data/localStories');
+    const steamStory = ENRICHED_LOCAL_STORIES.find((s) => s.id === 'steam-trains-down-the-road');
+    expect(steamStory).toBeDefined();
+    if (!steamStory) return;
+
+    render(
+      <StoryReaderModal
+        story={steamStory}
+        stories={[steamStory]}
+        onNavigate={vi.fn()}
+        onClose={vi.fn()}
+        onShowOnMap={vi.fn()}
+        onSelectImage={vi.fn()}
+        onJumpToCompare={vi.fn()}
+      />
+    );
+
+    const paragraphsEl = screen.getByTestId('story-reader-paragraphs');
+    const quickFactEl = screen.getByText(/Quick Fact · Show a Kid/i);
+    const spotItEl = screen.getByText(/Look for this today/i);
+    const compareActionsEl = screen.getByTestId('story-reader-compare-actions');
+    const headerJumpPill = screen.getByTestId('story-reader-then-now-jump');
+
+    // Compact jump pill appears before paragraphs; narrative precedes callouts & full Compare buttons
+    expect(
+      headerJumpPill.compareDocumentPosition(paragraphsEl) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      paragraphsEl.compareDocumentPosition(quickFactEl) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      paragraphsEl.compareDocumentPosition(spotItEl) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      paragraphsEl.compareDocumentPosition(compareActionsEl) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  });
 });
