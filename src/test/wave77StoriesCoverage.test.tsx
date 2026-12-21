@@ -6,8 +6,7 @@ import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
 import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
 
 describe('Wave 77 Stories Archive Coverage & "See all nearby photos" navigation', () => {
-  it('renders all 23 verified story cards with a "See all nearby photos" button wired to each story galleryQuery', () => {
-    const onJumpToGalleryQuery = vi.fn();
+  it('renders all verified story cards with inline audio and story-year map actions', () => {
     const onOpenStory = vi.fn();
 
     render(
@@ -32,28 +31,18 @@ describe('Wave 77 Stories Archive Coverage & "See all nearby photos" navigation'
         onSelectTab={vi.fn()}
         isPreparingPrint={false}
         onOpenStory={onOpenStory}
+        onJumpToMapLandmark={vi.fn()}
         onJumpToCompare={vi.fn()}
-        onJumpToGalleryQuery={onJumpToGalleryQuery}
+        onJumpToGalleryQuery={vi.fn()}
       />
     );
 
-    const nearbyButtons = screen.getAllByRole('button', { name: /See all nearby photos/i });
-    expect(nearbyButtons).toHaveLength(LOCAL_STORY_SUMMARIES.length);
-    expect(nearbyButtons.length).toBeGreaterThanOrEqual(23);
+    const readButtons = screen.getAllByRole('button', { name: /Read story/i });
+    expect(readButtons).toHaveLength(LOCAL_STORY_SUMMARIES.length);
+    expect(readButtons.length).toBeGreaterThanOrEqual(23);
 
-    // Click the button on Milton's story card and verify it passes the Milton query without opening the story modal
-    const miltonStory = LOCAL_STORY_SUMMARIES.find(
-      (s) => s.id === 'milton-canal-wharves-and-station'
-    );
-    expect(miltonStory).toBeDefined();
-    const miltonBtn = screen.getByRole('button', {
-      name: new RegExp(`See all nearby photos for ${miltonStory?.title}`, 'i'),
-    });
-    fireEvent.click(miltonBtn);
-
-    expect(onJumpToGalleryQuery).toHaveBeenCalledTimes(1);
-    expect(onJumpToGalleryQuery).toHaveBeenCalledWith(miltonStory?.galleryQuery);
-    expect(onOpenStory).not.toHaveBeenCalled();
+    const mapButtons = screen.getAllByTestId(/^story-card-map-/);
+    expect(mapButtons).toHaveLength(LOCAL_STORY_SUMMARIES.length);
   });
 
   it('renders a "See all nearby photos" button inside StoryReaderModal and forwards story.galleryQuery', () => {

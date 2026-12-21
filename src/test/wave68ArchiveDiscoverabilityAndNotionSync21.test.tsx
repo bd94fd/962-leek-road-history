@@ -2,7 +2,6 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import ChecklistTab from '../components/ChecklistTab';
-import ExploreTab from '../components/ExploreTab';
 import GalleryView from '../components/GalleryView';
 import SourcesTab from '../components/SourcesTab';
 import { FOLLOW_UP_TASKS, UNCONFIRMED_LEADS } from '../data/checklistData';
@@ -228,23 +227,6 @@ describe('Wave 68 — Archive Discoverability & Notion Sync #21', () => {
       )
     ).toBe(true);
     expect(await hasDeepLinkItem('explore', 'family-stamp-book-heading')).toBe(true);
-
-    // ExploreTab focuses family-stamp-book-heading when requested
-    render(
-      <ExploreTab
-        onSelectTab={vi.fn()}
-        onStartGuidedWalk={vi.fn()}
-        onJumpToMapLandmark={vi.fn()}
-        onOpenStory={vi.fn()}
-        focusedItemId="family-stamp-book-heading"
-      />
-    );
-    const heading = await waitFor(() => {
-      const el = document.getElementById('family-stamp-book-heading');
-      expect(el).toBeTruthy();
-      return el;
-    });
-    expect(heading?.getAttribute('tabindex')).toBe('-1');
   });
 
   it('Item 7: integrates Ash Hall & Cassel Hospital Historic England Grade II sources and 1944 Wellcome clinical leadership', () => {

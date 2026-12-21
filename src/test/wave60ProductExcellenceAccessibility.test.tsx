@@ -1,10 +1,9 @@
-import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import AudioTourMiniPlayer from '../components/AudioTourMiniPlayer';
 import ChecklistTab from '../components/ChecklistTab';
-import ExploreTab from '../components/ExploreTab';
 import GalleryView from '../components/GalleryView';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
 import LightboxModal from '../components/LightboxModal';
@@ -17,7 +16,6 @@ import { AudioTourContext, type AudioTourContextValue } from '../contexts/audioT
 import { GALLERY_ITEMS } from '../data/galleryData';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
 import { GUIDED_TOURS } from '../data/mapData';
-import { useWalkPassport } from '../utils/walkPassport';
 
 async function assertNoLabelContentNameMismatch(container: HTMLElement) {
   const results = await axe.run(container, {
@@ -106,41 +104,6 @@ describe('Wave 60 — Product Excellence & Web Accessibility', () => {
     // Closing the final modal restores prior overflow
     unmount();
     expect(document.body.style.overflow).toBe('');
-  });
-
-  it('Item 9: splits Explore Passport into labeled Story Filters and Guided Map Tours with persistent map cues', async () => {
-    const audioMock = createAudioMock();
-    // Mark all stops of the first trail spotted to test completed state too
-    const firstTourStoryIds = ENRICHED_LOCAL_STORIES.filter(
-      (s) => s.adventureId === 'trains-canal'
-    ).map((s) => s.id);
-    const { result: passportHook, unmount: unmountPassport } = renderHook(() => useWalkPassport());
-    act(() => {
-      for (const id of firstTourStoryIds) {
-        passportHook.current.toggleSpotted(id);
-      }
-    });
-    unmountPassport();
-
-    render(
-      <AudioTourContext value={audioMock}>
-        <ExploreTab
-          onSelectTab={vi.fn()}
-          onStartGuidedWalk={vi.fn()}
-          onJumpToMapLandmark={vi.fn()}
-          onWalkTrailOnMap={vi.fn()}
-          onOpenStory={vi.fn()}
-        />
-      </AudioTourContext>
-    );
-
-    fireEvent.click(await screen.findByTestId('trails-passport-toggle'));
-    expect(screen.getByText('Story Filters')).toBeTruthy();
-    expect(screen.getByText('Guided Map Tours')).toBeTruthy();
-
-    // Persistent map cue badge renders on both completed and incomplete guided tour cards
-    const mapCues = document.querySelectorAll('[data-testid^="passport-tour-map-cue-"]');
-    expect(mapCues.length).toBeGreaterThanOrEqual(2);
   });
 
   it('Item 10 & 15: splits ChecklistTab into Homeowner Checklist + Archive Research Queue with plain labels and non-tabbable file input', async () => {

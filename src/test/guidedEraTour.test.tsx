@@ -136,160 +136,6 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     tileLayerInstances.length = 0;
   });
 
-  it('starts, steps through via Next/Previous/Stop pills, updates era layers/opacity/landmark, opens Lightbox, and exits cleanly', async () => {
-    const user = userEvent.setup();
-    const onSelectImage = vi.fn();
-
-    render(<HistoricMapTab onSelectImage={onSelectImage} />);
-
-    // Tour is inactive initially
-    expect(screen.queryByRole('complementary', { name: 'Guided Era Tour' })).toBeNull();
-
-    // Start the Guided Era Tour
-    await user.click(screen.getByRole('button', { name: /More map tools/i }));
-    const tourToggleBtn = screen.getByRole('button', { name: 'Guided Era Tour' });
-    await user.click(tourToggleBtn);
-
-    const tourRegion = screen.getByRole('complementary', { name: 'Guided Era Tour' });
-    expect(tourRegion).toBeTruthy();
-
-    // Stop 1: 1840-1845 Finney Gardens, NLS 1-inch @ 85%, OSM, no WMS
-    expect(
-      within(tourRegion).getByRole('heading', {
-        level: 3,
-        name: /Pre-Terrace Turnpike & Tithe Meadow/i,
-      })
-    ).toBeTruthy();
-    const slider = screen.getByLabelText(/Time-Travel Opacity/i) as HTMLInputElement;
-    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-    const historicSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
-    expect(slider.value).toBe('85');
-    expect(historicSelect.value).toBe('nls-1inch');
-    expect(flyToMock).toHaveBeenCalledTimes(1);
-
-    // Right rail docks the tour with Era Tour / Landmark Details mode switcher
-    const eraTourModeBtn = within(tourRegion).getByRole('button', { name: 'Era Tour' });
-    const landmarkDetailsModeBtn = within(tourRegion).getByRole('button', {
-      name: 'Landmark Details',
-    });
-    expect(eraTourModeBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(landmarkDetailsModeBtn.getAttribute('aria-pressed')).toBe('false');
-
-    // Switch to Landmark Details without exiting tour to verify Stop 1 landmark
-    await user.click(landmarkDetailsModeBtn);
-    expect(landmarkDetailsModeBtn.getAttribute('aria-pressed')).toBe('true');
-    const inspector = screen.getByRole('complementary', { name: 'Selected map landmark details' });
-    expect(
-      within(inspector).getByRole('heading', { level: 3, name: /Finney Gardens/i })
-    ).toBeTruthy();
-    await user.click(eraTourModeBtn);
-
-    // Step Next -> Stop 2: 1859-1892 Colliery, NLS 6-inch @ 75% + BGS Coal Seams & Artificial Ground WMS
-    const activeTourRegion = screen.getByRole('complementary', { name: 'Guided Era Tour' });
-    await user.click(within(activeTourRegion).getByRole('button', { name: 'Next' }));
-    expect(
-      within(activeTourRegion).getByRole('heading', {
-        level: 3,
-        name: /Biddulph Valley Railway & Hanley–Bucknall Colliery/i,
-      })
-    ).toBeTruthy();
-    expect(slider.value).toBe('75');
-    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-    await user.click(screen.getByRole('button', { name: /Research & Map Layers/i }));
-    expect((screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement).value).toBe(
-      'nls-6inch'
-    );
-    expect(
-      screen.getByRole('button', { name: /Coal Seams & Faults/i }).getAttribute('aria-pressed')
-    ).toBe('true');
-    expect(
-      screen
-        .getByRole('button', { name: /Colliery Spoil & Made Ground/i })
-        .getAttribute('aria-pressed')
-    ).toBe('true');
-
-    await user.click(landmarkDetailsModeBtn);
-    expect(
-      within(inspector).getByRole('heading', { level: 3, name: /Hanley & Bucknall Colliery/i })
-    ).toBeTruthy();
-    await user.click(eraTourModeBtn);
-
-    // Jump directly via Stop pill 3 (c.1900-1914 Trent Terrace, zoom 17, NLS 6-inch @ 80%, Terrace outline ON)
-    const tourAfterReturn = screen.getByRole('complementary', { name: 'Guided Era Tour' });
-    const stop3Pill = within(tourAfterReturn).getByRole('button', { name: /3\.\s*c\.1900–1914/i });
-    await user.click(stop3Pill);
-    expect(stop3Pill.getAttribute('aria-current')).toBe('step');
-    expect(slider.value).toBe('80');
-    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-    expect((screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement).value).toBe(
-      'nls-6inch'
-    );
-    expect(
-      screen.getByRole('button', { name: /Trent Terrace Footprint/i }).getAttribute('aria-pressed')
-    ).toBe('true');
-
-    // Clicking an era plate thumbnail opens Lightbox and uses uncropped object-contain framing
-    const firstPlateBtn = within(tourAfterReturn).getByRole('button', {
-      name: /OnTheMarket 12615548 \(facade\)/i,
-    });
-    expect(firstPlateBtn.hasAttribute('aria-label')).toBe(false);
-    const thumbImg = firstPlateBtn.querySelector('img');
-    expect(thumbImg?.getAttribute('alt')).toBe('');
-    expect(thumbImg?.className).toContain('object-contain');
-    expect(thumbImg?.className).not.toContain('object-cover');
-    expect(firstPlateBtn.querySelector('span')?.className).toContain('bg-surface-muted');
-    await user.click(firstPlateBtn);
-    expect(onSelectImage).toHaveBeenCalledTimes(1);
-    expect(onSelectImage.mock.calls[0][0].file).toBe('facade_966_964_962_leek_road.png');
-
-    await user.click(landmarkDetailsModeBtn);
-    expect(
-      within(inspector).getByRole('heading', { level: 3, name: /962 Leek Road \/ Trent Terrace/i })
-    ).toBeTruthy();
-    await user.click(eraTourModeBtn);
-
-    // Step Previous -> back to Stop 2
-    const tourBeforePrev = screen.getByRole('complementary', { name: 'Guided Era Tour' });
-    await user.click(within(tourBeforePrev).getByRole('button', { name: 'Previous' }));
-    expect(
-      within(tourBeforePrev).getByRole('heading', {
-        level: 3,
-        name: /Biddulph Valley Railway & Hanley–Bucknall Colliery/i,
-      })
-    ).toBeTruthy();
-
-    // Jump to Stop 6 (2009-2026 Modern Corridor: Esri Aerial, 0% historic opacity)
-    const stop6Pill = within(tourBeforePrev).getByRole('button', { name: /6\.\s*2009–2026/i });
-    await user.click(stop6Pill);
-    expect(slider.value).toBe('0');
-    const baseSelect = document.getElementById('historic-base-select') as HTMLSelectElement;
-    expect(baseSelect.value).toBe('esri-aerial');
-    const nextAtEnd = within(tourBeforePrev).getByRole('button', { name: 'Next' });
-    expect(nextAtEnd.getAttribute('aria-disabled')).toBe('true');
-    expect(nextAtEnd.hasAttribute('disabled')).toBe(false);
-
-    // Exit the Guided Era Tour via the single toolbar button (no duplicate X inside sidebar)
-    expect(
-      within(tourBeforePrev).queryByRole('button', { name: 'Exit Guided Era Tour' })
-    ).toBeNull();
-    await user.click(screen.getByRole('button', { name: 'Exit Era Tour' }));
-    expect(screen.queryByRole('complementary', { name: 'Guided Era Tour' })).toBeNull();
-  });
-
-  it('dismisses Guided Era Tour on Escape and restores focus to the toolbar toggle button', async () => {
-    const user = userEvent.setup();
-    render(<HistoricMapTab onSelectImage={vi.fn()} />);
-
-    await user.click(screen.getByRole('button', { name: /More map tools/i }));
-    const tourToggleBtn = screen.getByRole('button', { name: 'Guided Era Tour' });
-    await user.click(tourToggleBtn);
-    expect(screen.getByRole('complementary', { name: 'Guided Era Tour' })).toBeTruthy();
-
-    await user.keyboard('{Escape}');
-    expect(screen.queryByRole('complementary', { name: 'Guided Era Tour' })).toBeNull();
-    expect(document.activeElement).toBe(tourToggleBtn);
-  });
-
   it('includes the 6 Guided Era Tour stops in the PrintModeContext fallback', () => {
     render(
       <PrintModeContext value={true}>
@@ -327,13 +173,14 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     // Save for offline button is rendered in the guided tour header
     expect(within(tourRegion).getByTestId('guided-tour-offline-save')).toBeTruthy();
 
-    // Deep-link opacity override applies on top of stop default
+    // Expand Era & Fade if collapsed to verify deep-link opacity override and Stop 1's historic layer
+    const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
+    if (eraFadeBtn.getAttribute('aria-expanded') === 'false') {
+      await user.click(eraFadeBtn);
+    }
     const slider = screen.getByLabelText(/Time-Travel Opacity/i) as HTMLInputElement;
     expect(slider.value).toBe('42');
-
-    // Layers & Filters reflects Stop 1's historic layer immediately
-    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-    expect((screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement).value).toBe(
+    expect((screen.getByLabelText(/Historic Era:/i) as HTMLSelectElement).value).toBe(
       stop1.historicLayerId
     );
   });

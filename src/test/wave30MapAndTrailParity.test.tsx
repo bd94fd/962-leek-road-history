@@ -8,7 +8,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { collectAppShellPrecacheAssets, collectTrailCodePrecacheChunks } from '../../vite.config';
 import App from '../App';
 import AudioTourMiniPlayer from '../components/AudioTourMiniPlayer';
-import ExploreTab from '../components/ExploreTab';
 import { OfflineStatusBanner } from '../components/OfflineStatusBanner';
 import { SpyglassLensOverlay } from '../components/SpyglassLensOverlay';
 import StoryReaderModal from '../components/StoryReaderModal';
@@ -107,31 +106,23 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
     }
   });
 
-  it('Feature 1: jumps to OS grid references from #map-search (Enter) and LiveOsgbReadout Go-to form with dismissible pin card', async () => {
+  it('Feature 1: jumps to OS grid references from LiveOsgbReadout Go-to form with dismissible pin card', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
-    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
-    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
-    const searchInput = screen.getByLabelText('Filter corridor landmarks');
-    await user.type(searchInput, 'SJ 906 471{Enter}');
-
-    expect(flyToMock.mock.calls.length + setViewMock.mock.calls.length).toBeGreaterThan(0);
-    const pinCard = screen.getByTestId('coordinate-pin-card');
-    expect(pinCard.textContent).toContain('SJ 906 471');
-    expect(screen.getByRole('button', { name: /Copy Link/i })).toBeTruthy();
-
-    await user.click(screen.getByRole('button', { name: 'Dismiss coordinate pin' }));
-    expect(screen.queryByTestId('coordinate-pin-card')).toBeNull();
-
-    // Also test inline "Go to" form inside LiveOsgbReadout
+    // Test inline "Go to" form inside LiveOsgbReadout
     await user.click(screen.getByRole('button', { name: 'Go to' }));
     const goToInput = screen.getByLabelText('OS grid reference or decimal coordinates');
     await user.type(goToInput, '53.02656, -2.15276');
     await user.click(screen.getByRole('button', { name: 'Jump' }));
 
-    expect(screen.getByTestId('coordinate-pin-card')).toBeTruthy();
-    expect(screen.getByTestId('coordinate-pin-card').textContent).toContain('53.02656');
+    expect(flyToMock.mock.calls.length + setViewMock.mock.calls.length).toBeGreaterThan(0);
+    const pinCard = screen.getByTestId('coordinate-pin-card');
+    expect(pinCard.textContent).toContain('53.02656');
+    expect(screen.getByRole('button', { name: /Copy Link/i })).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: 'Dismiss coordinate pin' }));
+    expect(screen.queryByTestId('coordinate-pin-card')).toBeNull();
   });
 
   it('Feature 2: supports Spyglass toolbar toggle, SpyglassLensOverlay presets/keyboard nav, and mode=spyglass hash round-trip', async () => {
@@ -224,8 +215,8 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
 
     // Toolbar toggle & relocated Spyglass lens size presets in HistoricMapTab
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
-    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
-    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
+    const eraFadeBtn = screen.queryByRole('button', { name: /Era & Fade/i });
+    if (eraFadeBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(eraFadeBtn);
     const spyglassBtn = screen.getByRole('button', { name: 'Spyglass Lens' });
     await user.click(spyglassBtn);
     expect(spyglassBtn.getAttribute('aria-pressed')).toBe('true');
@@ -242,8 +233,7 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
     expect(comparisonSummary.className).not.toContain('truncate');
   });
 
-  it('Wave 47: preserves grab-offset drag, interior pointer passthrough, polite live announcements, mobile deep-link centering, and non-stealing pointerdown popover dismissal', async () => {
-    const user = userEvent.setup();
+  it('Wave 47: preserves grab-offset drag, interior pointer passthrough, polite live announcements, and mobile deep-link centering', async () => {
     const container = document.createElement('div');
     document.body.appendChild(container);
     const containerRef = { current: container };
@@ -335,65 +325,10 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
       expect(mobileX - mobileR).toBeGreaterThanOrEqual(12);
       expect(mobileX + mobileR).toBeLessThanOrEqual(348);
 
-      // Outside pointerdown closes Layers & Filters popover without stealing focus back to toggle button
-      const layersBtn = screen.getByRole('button', { name: /Layers & Filters/i });
-      await user.click(layersBtn);
-      expect(layersBtn.getAttribute('aria-expanded')).toBe('true');
-
-      const outsideTarget = document.createElement('button');
-      outsideTarget.textContent = 'Outside control';
-      document.body.appendChild(outsideTarget);
-      outsideTarget.focus();
-      fireEvent.pointerDown(outsideTarget);
-      expect(layersBtn.getAttribute('aria-expanded')).toBe('false');
-      expect(document.activeElement).toBe(outsideTarget);
-      outsideTarget.remove();
-
-      // Escape still closes Layers & Filters popover and returns focus to the toggle button
-      await user.click(layersBtn);
-      expect(layersBtn.getAttribute('aria-expanded')).toBe('true');
-      fireEvent.keyDown(window, { key: 'Escape' });
-      expect(layersBtn.getAttribute('aria-expanded')).toBe('false');
-      expect(document.activeElement).toBe(layersBtn);
-
       unmountMap();
     } finally {
       rectSpy.mockRestore();
     }
-  });
-
-  it('Feature 3: surfaces GPX, GeoJSON, and multi-stop Google Maps walking links in ExploreTab and HistoricMapTab', async () => {
-    const user = userEvent.setup();
-    render(
-      <ExploreTab
-        onOpenStory={vi.fn()}
-        onSelectTab={vi.fn()}
-        onStartGuidedWalk={vi.fn()}
-        onJumpToMapLandmark={vi.fn()}
-      />
-    );
-
-    // Every trail card exposes GPX, GeoJSON, and Google Maps walking directions inside its More menu
-    await user.click(await screen.findByTestId('trails-passport-toggle'));
-    const trailMoreButtons = await screen.findAllByRole('button', { name: /^More/i });
-    expect(trailMoreButtons.length).toBeGreaterThanOrEqual(3);
-    for (const moreBtn of trailMoreButtons.slice(0, 3)) {
-      await user.click(moreBtn);
-      expect(screen.getByRole('menuitem', { name: /GPX/i })).toBeTruthy();
-      expect(screen.getByRole('menuitem', { name: /GeoJSON/i })).toBeTruthy();
-      const routeLink = screen.getByRole('menuitem', { name: /Route in Maps/i });
-      expect(routeLink.getAttribute('href')).toContain('google.com/maps/dir/');
-      expect(routeLink.getAttribute('href')).toContain('travelmode=walking');
-      await user.click(moreBtn);
-    }
-
-    // HistoricMapTab More menu exposes corridor pin GPX & GeoJSON downloads
-    const { container: mapContainer } = render(<HistoricMapTab onSelectImage={vi.fn()} />);
-    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
-    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
-    await user.click(within(mapContainer).getByRole('button', { name: /^More$/i }));
-    expect(screen.getByRole('menuitem', { name: /Download GPS Walk Pins \(GPX\)/i })).toBeTruthy();
-    expect(screen.getByRole('menuitem', { name: /Download Map Data \(GeoJSON\)/i })).toBeTruthy();
   });
 
   it('Feature 4: splits app-shell and trail-code chunks in vite.config, caches trail images + code chunks in sw.js PRECACHE_TRAIL, and renders truthful offline banner', async () => {

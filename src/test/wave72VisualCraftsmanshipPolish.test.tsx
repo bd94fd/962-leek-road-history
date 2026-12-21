@@ -1,10 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import AudioTourMiniPlayer from '../components/AudioTourMiniPlayer';
-import ExploreTab from '../components/ExploreTab';
 import { clampSpyglassLens, getResponsiveSpyglassPresets } from '../components/SpyglassLensOverlay';
 import { ARCHIVAL_PALETTE } from '../constants/archivalPalette';
 import { AudioTourContext, type AudioTourContextValue } from '../contexts/audioTourTypes';
@@ -53,42 +52,6 @@ describe('Wave 72 — Visual Presentation & Craftsmanship Polish', () => {
       "[data-comparison-mode='side-by-side'] .leaflet-container .leaflet-bottom.leaflet-left"
     );
     expect(css).toContain('bottom: 58px;');
-  });
-
-  it('Track 3: ExploreBelowFold collapses multi-pair story Compare CTAs into a single accessible menu', async () => {
-    const user = userEvent.setup();
-    const onJumpToCompare = vi.fn();
-
-    render(
-      <ExploreTab
-        onSelectTab={vi.fn()}
-        onStartGuidedWalk={vi.fn()}
-        onJumpToMapLandmark={vi.fn()}
-        onJumpToCompare={onJumpToCompare}
-        onOpenStory={vi.fn()}
-      />
-    );
-
-    const compareMenuTriggers = await screen.findAllByRole('button', {
-      name: /^Compare \(\d+\) Then & Now views/i,
-    });
-    expect(compareMenuTriggers.length).toBeGreaterThan(0);
-
-    const firstTrigger = compareMenuTriggers[0];
-    expect(firstTrigger.getAttribute('aria-haspopup')).toBe('menu');
-    expect(firstTrigger.getAttribute('aria-expanded')).toBe('false');
-
-    await user.click(firstTrigger);
-    expect(firstTrigger.getAttribute('aria-expanded')).toBe('true');
-
-    const menu = screen.getByRole('menu');
-    expect(menu.className).toContain('popover-reveal-up');
-    const items = within(menu).getAllByRole('menuitem');
-    expect(items.length).toBeGreaterThanOrEqual(2);
-
-    await user.click(items[0]);
-    expect(onJumpToCompare).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole('menu')).toBeNull();
   });
 
   it('Track 5: AudioTourMiniPlayer uses a single rotating ChevronUp and popover-reveal-up transcript drawer', async () => {

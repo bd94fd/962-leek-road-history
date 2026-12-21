@@ -124,21 +124,23 @@ describe('Simplified Mobile Map experience (< 768px)', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders a calm default mobile Map with only 1900 vs Today, Walk, and More map tools', async () => {
+  it('renders a calm default mobile Map with only Historic era vs Today, Spyglass, and Eras and fade controls', async () => {
     restoreMatchMedia = stubMobileViewport(true);
     const user = userEvent.setup();
 
     render(<HistoricMapTab onSelectImage={vi.fn()} onOpenStory={vi.fn()} />);
 
     const toolbar = screen.getByTestId('mobile-map-toolbar');
-    const eraToggle = within(toolbar).getByRole('group', { name: '1900 vs Today map view' });
+    const eraToggle = within(toolbar).getByRole('group', {
+      name: 'Historic era vs Today map view',
+    });
     const map1900Btn = within(eraToggle).getByRole('button', { name: '1900 Map' });
     const todayBtn = within(eraToggle).getByRole('button', { name: 'Today' });
 
     expect(map1900Btn.getAttribute('aria-pressed')).toBe('true');
     expect(todayBtn.getAttribute('aria-pressed')).toBe('false');
-    expect(within(toolbar).getByRole('button', { name: /Walk/i })).toBeTruthy();
-    expect(within(toolbar).getByRole('button', { name: 'More map tools' })).toBeTruthy();
+    expect(within(toolbar).getByRole('button', { name: 'Spyglass lens' })).toBeTruthy();
+    expect(within(toolbar).getByRole('button', { name: 'Eras and fade controls' })).toBeTruthy();
 
     // No stacked theme pills, desktop metadata rail, directories, or open pin card on default load
     expect(screen.queryByRole('group', { name: 'Filter map pins by local theme' })).toBeNull();
@@ -214,13 +216,13 @@ describe('Simplified Mobile Map experience (< 768px)', () => {
     expect(screen.queryByTestId('coordinate-pin-card')).toBeNull();
   });
 
-  it('opens the More map tools drawer on mobile with filters, comparison modes, advanced layers, and directory access', async () => {
+  it('opens the Eras and fade controls drawer on mobile with filters, comparison modes, and directory access', async () => {
     restoreMatchMedia = stubMobileViewport(true);
     const user = userEvent.setup();
 
     render(<HistoricMapTab onSelectImage={vi.fn()} onOpenStory={vi.fn()} />);
 
-    const toolsBtn = screen.getByRole('button', { name: 'More map tools' });
+    const toolsBtn = screen.getByRole('button', { name: 'Eras and fade controls' });
     expect(toolsBtn.getAttribute('aria-expanded')).toBe('false');
     await user.click(toolsBtn);
 
@@ -235,20 +237,12 @@ describe('Simplified Mobile Map experience (< 768px)', () => {
     expect(within(drawer).getByRole('button', { name: 'Spyglass Lens' })).toBeTruthy();
     expect(within(drawer).getByRole('button', { name: 'Side-by-Side Dual Panes' })).toBeTruthy();
 
-    // Advanced geology, boreholes & heritage layers expand cleanly inside the drawer
-    const advancedBtn = within(drawer).getByRole('button', {
-      name: /Coal Seams, Boreholes & Heritage Layers/i,
-    });
-    await user.click(advancedBtn);
-    expect(within(drawer).getByRole('button', { name: /Ground Boreholes/i })).toBeTruthy();
-    expect(within(drawer).getByRole('button', { name: /Statutory Heritage/i })).toBeTruthy();
-
     // Directory list is tucked behind a collapsible disclosure inside the drawer
     const browseBtn = within(drawer).getByRole('button', {
-      name: /Browse all places & records/i,
+      name: /Browse all places/i,
     });
     await user.click(browseBtn);
-    expect(within(drawer).getByLabelText('Filter corridor landmarks')).toBeTruthy();
+    expect(within(drawer).getByRole('list')).toBeTruthy();
 
     // Closing the drawer returns cleanly to the map
     await user.click(within(drawer).getByRole('button', { name: 'Close map tools' }));
@@ -272,7 +266,7 @@ describe('Simplified Mobile Map experience (< 768px)', () => {
     render(<HistoricMapTab onSelectImage={vi.fn()} onOpenStory={vi.fn()} />);
 
     // Open mobile Tools drawer and activate Spyglass Lens
-    await user.click(screen.getByRole('button', { name: 'More map tools' }));
+    await user.click(screen.getByRole('button', { name: 'Eras and fade controls' }));
     const drawer = screen.getByTestId('mobile-map-tools-drawer');
     await user.click(within(drawer).getByRole('button', { name: 'Spyglass Lens' }));
 

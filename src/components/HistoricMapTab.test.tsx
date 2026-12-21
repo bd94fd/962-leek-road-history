@@ -45,7 +45,6 @@ const leafletState = vi.hoisted(() => ({
 
 const {
   tileLayerInstances,
-  wmsLayerInstances,
   markerInstances,
   markerMock,
   setViewMock,
@@ -156,19 +155,19 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     localStorage.clear();
   });
 
-  it('renders map controls, time-travel slider presets, geology WMS toggles, and accessible landmark inspector', async () => {
+  it('renders map controls, time-travel slider, historic OS switcher, and accessible landmark inspector', async () => {
     const user = userEvent.setup();
     const onSelectImage = vi.fn();
     const onJumpToGallery = vi.fn();
 
     render(<HistoricMapTab onSelectImage={onSelectImage} onJumpToGallery={onJumpToGallery} />);
-    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
-    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
+    const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
+    if (eraFadeBtn.getAttribute('aria-expanded') === 'false') await user.click(eraFadeBtn);
 
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: /Time Travel Map — Bucknall & Hanley/i,
+        name: /Story-Year Map — Bucknall & Hanley/i,
       })
     ).toBeTruthy();
     const mapCanvas = screen.getByTestId('historic-map-canvas');
@@ -176,11 +175,11 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     expect(mapCanvas.getAttribute('aria-label')).toContain('Interactive corridor map canvas');
 
     // Interactive controls use border-control-border (>= 3:1 contrast) rather than border-[#DFD8CC]
-    const recenterBtn = screen.getByRole('button', { name: 'Center on 962' });
+    const recenterBtn = screen.getByRole('button', { name: 'Recenter map' });
     expect(recenterBtn.className).toContain('border-control-border');
     expect(recenterBtn.className).not.toContain('border-[#DFD8CC]');
 
-    // Inspector hero button uses visible "Inspect Plate" label without aria-label override
+    // Inspector hero button uses visible "Inspect Photo" label without aria-label override
     const initialInspector = screen.getByRole('complementary', {
       name: 'Selected map landmark details',
     });
@@ -190,44 +189,25 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     expect(heroPlateBtn.hasAttribute('aria-label')).toBe(false);
     expect(heroPlateBtn.querySelector('img')?.getAttribute('alt')).toBe('');
 
-    // Open floating Layers & Filters popover for base layer, opacity presets, historic edition, geology WMS, and pin filters
-    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-
-    // Base layer select switches from OSM to Esri World Imagery (no duplicate Modern Base Layer group in popover)
+    // Base layer select switches from OSM to Esri World Imagery
     expect(screen.queryByRole('group', { name: 'Modern base layer' })).toBeNull();
     const baseSelect = document.getElementById('historic-base-select') as HTMLSelectElement;
     await user.selectOptions(baseSelect, 'esri-aerial');
     expect(baseSelect.value).toBe('esri-aerial');
     expect(tileLayerInstances.some((t) => t.url.includes('arcgisonline.com'))).toBe(true);
 
-    // Time-travel presets (0%, 50%, 100%) & slider
+    // Time-travel slider
     const slider = screen.getByLabelText(/Time-Travel Opacity/i) as HTMLInputElement;
     expect(slider.value).toBe('65');
-
-    await user.click(screen.getByRole('button', { name: 'Historic 100%' }));
-    expect(slider.value).toBe('100');
-
-    await user.click(screen.getByRole('button', { name: 'Modern 0%' }));
-    expect(slider.value).toBe('0');
 
     fireEvent.change(slider, { target: { value: '50' } });
     expect(slider.value).toBe('50');
 
     // Switch historic OS edition (retired nls-25inch / nls.tileserver.com is removed)
     expect(HISTORIC_OVERLAYS.every((o) => !o.url?.includes('nls.tileserver.com'))).toBe(true);
-    const historicSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
+    const historicSelect = screen.getByLabelText(/Historic Era:/i) as HTMLSelectElement;
     await user.selectOptions(historicSelect, 'nls-1inch');
     expect(tileLayerInstances.some((t) => t.url.includes('1inch_2nd_ed'))).toBe(true);
-
-    // Expand Research & GIS Tools disclosure and toggle BGS Bedrock WMS overlay
-    await user.click(screen.getByRole('button', { name: /Research & Map Layers/i }));
-    const bedrockBtn = screen.getByRole('button', { name: /Bedrock \(Coal Measures\)/i });
-    await user.click(bedrockBtn);
-    expect(bedrockBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(wmsLayerInstances.some((w) => w.options.layers === 'BGS.50k.Bedrock')).toBe(true);
-
-    // Active count badge updates on Layers & Filters button
-    expect(screen.getByTestId('layers-active-count').textContent).toBe('1');
 
     // Accessible landmark directory selects Finney Gardens and updates inspector
     const directoryList = screen.getByRole('list');
@@ -267,46 +247,13 @@ describe('HistoricMapTab component — core controls & inspector', () => {
 
     await user.click(within(inspector).getByRole('button', { name: /Browse All Pictures/i }));
     expect(onJumpToGallery).toHaveBeenCalledTimes(1);
-
-    // Pin category filter narrows the directory (re-open Layers & Filters popover if closed)
-    if (!screen.queryByRole('button', { name: /Core Landmark \(5\)/i })) {
-      await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-    }
-    await user.click(screen.getByRole('button', { name: /Core Landmark \(5\)/i }));
-    expect(
-      screen.getByRole('heading', {
-        level: 3,
-        name: /Corridor Landmarks & Geo-Tagged Archive Directory \(5\)/i,
-      })
-    ).toBeTruthy();
   });
 
-  it('uses uncropped object-contain framing in inspector preview, single-line opacity presets, and WCAG AA middot separator', async () => {
+  it('uses uncropped object-contain framing in inspector preview and invokes onSelectImage', async () => {
     const user = userEvent.setup();
     const onSelectImage = vi.fn();
 
     render(<HistoricMapTab onSelectImage={onSelectImage} />);
-    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
-    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
-
-    // Open Layers & Filters popover to verify opacity presets and 2026 MRA plate buttons
-    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-
-    // Opacity presets prevent wrapping
-    for (const label of ['Modern 0%', 'Split 50%', 'Historic 100%']) {
-      const btn = screen.getByRole('button', { name: label });
-      expect(btn.className).toContain('whitespace-nowrap');
-    }
-
-    // Expand Research & GIS Tools to verify 2026 MRA plate buttons and middot separator
-    await user.click(screen.getByRole('button', { name: /Research & Map Layers/i }));
-    const mineEntriesBtn = screen.getByRole('button', {
-      name: 'View 2026 Mining Remediation Authority Mine Entries Plate',
-    });
-    const separator = mineEntriesBtn.nextElementSibling;
-    expect(separator?.textContent?.trim()).toBe('·');
-    expect(separator?.className).toContain('text-ink-secondary');
-    expect(separator?.className).not.toContain('text-[#DFD8CC]');
 
     // Inspector hero preview uses object-contain inside warm archival matte and invokes onSelectImage
     const inspector = screen.getByRole('complementary', {
@@ -330,8 +277,8 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     const onSelectImage = vi.fn();
 
     render(<HistoricMapTab onSelectImage={onSelectImage} />);
-    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
-    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
+    const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
+    if (eraFadeBtn.getAttribute('aria-expanded') === 'false') await user.click(eraFadeBtn);
 
     const inspector = screen.getByRole('complementary', {
       name: 'Selected map landmark details',
@@ -433,19 +380,13 @@ describe('HistoricMapTab component — core controls & inspector', () => {
       });
 
       setViewMock.mockClear();
-      await user.click(screen.getByRole('button', { name: /More map tools/i }));
-      await user.click(screen.getByRole('button', { name: 'Center on 962' }));
+      await user.click(screen.getByRole('button', { name: /Era & Fade/i }));
+      await user.click(screen.getByRole('button', { name: 'Recenter map' }));
       expect(setViewMock).toHaveBeenCalledWith(
         [CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon],
         CORRIDOR_CENTER.zoom,
         { animate: false }
       );
-
-      setViewMock.mockClear();
-      await user.click(screen.getByRole('button', { name: 'Guided Era Tour' }));
-      expect(setViewMock).toHaveBeenCalledWith(expect.any(Array), expect.any(Number), {
-        animate: false,
-      });
     } finally {
       window.matchMedia = originalMatchMedia;
     }
@@ -454,8 +395,8 @@ describe('HistoricMapTab component — core controls & inspector', () => {
   it('updates only previously-selected and newly-selected markers in place without calling L.marker again', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
-    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
-    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
+    const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
+    if (eraFadeBtn.getAttribute('aria-expanded') === 'false') await user.click(eraFadeBtn);
 
     expect(markerInstances).toHaveLength(MAP_LANDMARKS.length);
     const initialMarkerCalls = markerMock.mock.calls.length;
@@ -481,35 +422,23 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     expect(markerInstances[1].setZIndexOffset).toHaveBeenCalledWith(500);
 
     // Filtering out the currently selected landmark removes hidden markers incrementally and keeps matching markers in place
-    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-    const geologyFilter = screen.getByRole('button', { name: /^Geology & Mining \(\d+\)$/i });
+    const geologyFilter = screen.getByRole('button', { name: 'Coal & Geology' });
     await user.click(geologyFilter);
     expect(markerMock).toHaveBeenCalledTimes(initialMarkerCalls);
 
-    // Restoring All re-creates the previously removed markers
-    await user.click(
-      screen.getByRole('button', { name: new RegExp(`^All \\(${MAP_LANDMARKS.length}\\)$`) })
-    );
+    // Restoring All places re-creates the previously removed markers
+    await user.click(screen.getByRole('button', { name: 'All places' }));
     expect(markerMock.mock.calls.length).toBeGreaterThan(initialMarkerCalls);
   });
 
-  it('surfaces deduplicated tileerror warnings for base, NLS historic, and BGS WMS layers and dismisses cleanly', async () => {
+  it('surfaces deduplicated tileerror warnings for base and NLS historic layers and dismisses cleanly', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
-    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
-    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
-
-    // Enable BGS Bedrock WMS overlay inside Layers & Filters > Research & GIS Tools so a WMS layer is mounted
-    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-    await user.click(screen.getByRole('button', { name: /Research & Map Layers/i }));
-    await user.click(screen.getByRole('button', { name: /Bedrock \(Coal Measures\)/i }));
 
     expect(tileLayerInstances.length).toBeGreaterThanOrEqual(2);
-    expect(wmsLayerInstances.length).toBeGreaterThanOrEqual(1);
 
     const baseLayer = tileLayerInstances[0];
     const historicLayer = tileLayerInstances[1];
-    const wmsLayer = wmsLayerInstances[0];
 
     act(() => {
       // Exceed >=3 consecutive tileerror threshold (with 0 tileloads) for base & historic layers
@@ -523,16 +452,12 @@ describe('HistoricMapTab component — core controls & inspector', () => {
           cb();
         });
       }
-      wmsLayer.handlers.tileerror?.forEach((cb) => {
-        cb();
-      });
     });
 
     const alertText = screen.getByText(/Affected layer\(s\):/i);
     expect(alertText.textContent).toContain(BASE_LAYERS[0].label);
     const defaultHistoricOverlay = HISTORIC_OVERLAYS.find((o) => o.id === 'nls-6inch');
     expect(alertText.textContent).toContain(defaultHistoricOverlay?.label ?? 'OS 6-inch');
-    expect(alertText.textContent).toContain(GEOLOGY_WMS_OVERLAYS[0].label);
     // Deduplication: base layer label should appear only once
     const occurrences = alertText.textContent?.split(BASE_LAYERS[0].label).length ?? 0;
     expect(occurrences).toBe(2);
@@ -541,14 +466,11 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     expect(screen.queryByText(/Affected layer\(s\):/i)).toBeNull();
   });
 
-  it('renders unclustered numbered 1-6 pins during Guided Era Tour and advances to the clicked stop while keeping the tour rail open', async () => {
-    const user = userEvent.setup();
-    render(<HistoricMapTab onSelectImage={vi.fn()} />);
-    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
-    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
+  it('renders unclustered numbered 1-6 pins during Guided Era Tour and advances to the clicked stop while keeping the tour rail open', () => {
+    render(
+      <HistoricMapTab onSelectImage={vi.fn()} initialMapParams={{ tour: 'chronological-era' }} />
+    );
 
-    // Enter Guided Era Tour mode
-    await user.click(screen.getByRole('button', { name: 'Guided Era Tour' }));
     const tourAside = screen.getByRole('complementary', { name: 'Guided Era Tour' });
     expect(within(tourAside).getByText(/Era Evidence Photos/i)).toBeTruthy();
 
@@ -576,15 +498,14 @@ describe('HistoricMapTab component — core controls & inspector', () => {
   it('detaches the historic tile layer at 0% opacity, avoids creating new historic layers while hidden, suppresses stale tileerrors, and reattaches above 0%', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
-    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
-    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
+    const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
+    if (eraFadeBtn.getAttribute('aria-expanded') === 'false') await user.click(eraFadeBtn);
 
     const initialHistoricLayer = tileLayerInstances[1];
     const savedCallbacks = [...(initialHistoricLayer.handlers.tileerror ?? [])];
     const countBeforeDetach = tileLayerInstances.length;
 
-    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-    await user.click(screen.getByRole('button', { name: 'Modern 0%' }));
+    await user.click(screen.getByRole('button', { name: 'Today' }));
     expect(removeLayerMock).toHaveBeenCalled();
 
     // Firing a previously captured tileerror callback while opacity === 0 must not surface an alert
@@ -596,12 +517,14 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     expect(screen.queryByText(/Affected layer\(s\):/i)).toBeNull();
 
     // Switching historic overlay while opacity is 0% must not instantiate a tile layer
-    const historicSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
+    const historicSelect = screen.getByLabelText(/Historic Era:/i) as HTMLSelectElement;
     await user.selectOptions(historicSelect, 'nls-1inch');
     expect(tileLayerInstances.length).toBe(countBeforeDetach);
 
     // Raising opacity above 0% reattaches the selected historic overlay
-    await user.click(screen.getByRole('button', { name: 'Historic 100%' }));
+    const eraToggle = screen.getByRole('group', { name: 'Historic era vs Today map view' });
+    const eraButtons = within(eraToggle).getAllByRole('button');
+    await user.click(eraButtons[0]);
     expect(tileLayerInstances.length).toBe(countBeforeDetach + 1);
     expect(tileLayerInstances[tileLayerInstances.length - 1].url).toContain('1inch_2nd_ed');
   });
@@ -627,19 +550,16 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     }
   });
 
-  it('Wave 80: wraps Map controls and theme filter rows in HorizontalScrollStrip with #FFFFFF edge fades and concise mobile button labels', () => {
+  it('Wave 80: wraps Map controls and theme filter rows in HorizontalScrollStrip with edge fades and concise toolbar controls', () => {
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
 
-    // Concise mobile labels ('Look Around', 'Tools') keep full accessible names ('Look Around You', 'More map tools')
-    const lookAroundBtn = screen.getByRole('button', { name: 'Look Around You' });
-    expect(lookAroundBtn.textContent).toContain('Look Around');
-    expect(lookAroundBtn.textContent).toContain('Look Around You');
+    const spyglassBtn = screen.getByRole('button', { name: 'Spyglass lens' });
+    expect(spyglassBtn.textContent).toContain('Spyglass');
 
-    const moreToolsBtn = screen.getByRole('button', { name: 'More map tools' });
-    expect(moreToolsBtn.textContent).toContain('Tools');
-    expect(moreToolsBtn.textContent).toContain('More map tools');
+    const eraFadeBtn = screen.getByRole('button', { name: 'Era & Fade' });
+    expect(eraFadeBtn.textContent).toContain('Era & Fade');
 
-    // Theme filter row is wrapped in HorizontalScrollStrip with sm:overflow-visible and #FFFFFF fade overlays
+    // Theme filter row is wrapped in HorizontalScrollStrip with sm:overflow-visible and fade overlays
     const themeGroup = screen.getByRole('group', { name: 'Filter map pins by local theme' });
     const themeScroller = themeGroup.parentElement as HTMLDivElement;
     expect(themeScroller.className).toContain('overflow-x-auto');

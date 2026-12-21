@@ -599,37 +599,6 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     expect(epcLink.querySelector('.truncate')).toBeNull();
   });
 
-  it('establishes relative containing blocks on Walking Adventures carousel, cards, and footer sr-only controls', async () => {
-    render(
-      <ExploreTab
-        onSelectTab={vi.fn()}
-        onStartGuidedWalk={vi.fn()}
-        onJumpToMapLandmark={vi.fn()}
-        onPrintTrail={vi.fn()}
-        onOpenStory={vi.fn()}
-      />
-    );
-
-    fireEvent.click(await screen.findByTestId('trails-passport-toggle'));
-    const adventuresHeading = screen.getByRole('heading', { name: /Walking Adventures/i });
-    const adventuresSection = adventuresHeading.closest('section') as HTMLElement;
-    const carousel = adventuresSection.querySelector('.overflow-x-auto') as HTMLElement;
-    expect(carousel).toBeTruthy();
-    expect(carousel.className).toContain('relative');
-
-    const adventureCards = Array.from(carousel.querySelectorAll('article'));
-    expect(adventureCards.length).toBe(3);
-    for (const card of adventureCards) {
-      expect(card.className).toContain('relative');
-      const srOnlySpans = Array.from(card.querySelectorAll('button .sr-only, a .sr-only'));
-      expect(srOnlySpans.length).toBeGreaterThanOrEqual(2);
-      for (const span of srOnlySpans) {
-        const control = span.closest('button, a');
-        expect(control?.className).toContain('relative');
-      }
-    }
-  });
-
   it('omits flanking chevron buttons on HorizontalScrollStrip when mobileControls="fade-only"', () => {
     render(
       <HorizontalScrollStrip mobileControls="fade-only" nudgeLabel="eras">

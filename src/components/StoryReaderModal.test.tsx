@@ -3,7 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildStorySpeechSegments } from '../contexts/AudioTourContext';
 import { getStoriesForAdventure } from '../data/localStories';
-import { readSpottedStoryIds, useWalkPassport } from '../utils/walkPassport';
+import { selectHistoricLayerForStory } from '../utils/storyMapLayer';
+import { useWalkPassport } from '../utils/walkPassport';
 import StoryReaderModal from './StoryReaderModal';
 
 class MockHtmlAudio {
@@ -155,7 +156,7 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     expect(pauseMock).toHaveBeenCalled();
   });
 
-  it('gracefully handles unavailable HTML5 Audio, toggles Spot-It ink stamp synced with walkPassport, and navigates Previous/Next', async () => {
+  it('gracefully handles unavailable HTML5 Audio and navigates Previous/Next', async () => {
     Object.defineProperty(window, 'Audio', {
       configurable: true,
       writable: true,
@@ -178,16 +179,6 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
 
     // Graceful unavailable notice
     expect(screen.getByText(/Read-aloud audio is unavailable in this browser/i)).toBeTruthy();
-
-    // Interactive Spot-It ink-stamp button synced with walkPassport
-    const stampBtn = screen.getByRole('button', { name: /Tap to Stamp: Spotted!/i });
-    expect(stampBtn.getAttribute('aria-pressed')).toBe('false');
-    expect(readSpottedStoryIds()).not.toContain(trailStories[1].id);
-
-    await user.click(stampBtn);
-    expect(stampBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(stampBtn.textContent).toContain('Spotted! ✓');
-    expect(readSpottedStoryIds()).toContain(trailStories[1].id);
 
     // Previous Stop navigation
     await user.click(screen.getByRole('button', { name: /Previous Stop/i }));
@@ -268,12 +259,13 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
       findComparisonIdsForStory(storyWithPair.id, storyWithPair.landmarkId)[0]
     );
 
-    // Show on Map forwards story.adventureId and story.id
-    await user.click(screen.getByRole('button', { name: /Show on Map/i }));
+    // Story-year map CTA forwards story.adventureId, story.id, and matched historic layerId
+    await user.click(screen.getByTestId('story-explore-year-map-btn'));
     expect(onShowOnMap).toHaveBeenCalledWith(
       storyWithPair.landmarkId,
       storyWithPair.adventureId,
-      storyWithPair.id
+      storyWithPair.id,
+      selectHistoricLayerForStory(storyWithPair).layerId
     );
 
     // Story without comparison pair hides Then & Now buttons
@@ -420,7 +412,7 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     const saveBtn = screen.getByRole('button', { name: /Save story to research pack/i });
     const citeBtn = screen.getByRole('button', { name: /Cite story/i });
     const shareBtn = screen.getByRole('button', { name: /Share story/i });
-    const mapBtn = screen.getByRole('button', { name: 'Show on Map' });
+    const mapBtn = screen.getByTestId('story-explore-year-map-btn');
     const closeBtn = screen.getByRole('button', { name: 'Close story' });
 
     expect(saveBtn.className).toContain('min-w-[44px]');

@@ -9,7 +9,6 @@ import {
 } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import ExploreTab from '../components/ExploreTab';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
 import LightboxModal from '../components/LightboxModal';
 import StoryReaderModal from '../components/StoryReaderModal';
@@ -106,8 +105,7 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
     expect(WALKTHROUGHS.length).toBeGreaterThanOrEqual(5);
   });
 
-  it('Workstream 3: unifies canonical stamp IDs, migrates legacy tour stop IDs, and wires ExploreTab Guided Tour badges', async () => {
-    const user = userEvent.setup();
+  it('Workstream 3: unifies canonical stamp IDs and migrates legacy tour stop IDs', () => {
     expect(resolveCanonicalStampId('tour-1890-1908-terrace-rise')).toBe(
       '962-leek-road-trent-terrace'
     );
@@ -126,31 +124,13 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
       'tour-2009-2026-modern-corridor',
     ]);
 
-    // Seed only a guided-tour-only canonical stamp (962-leek-road) so Reset is still enabled
+    // Seed a guided-tour-only canonical stamp (962-leek-road) and verify canonical migration
     const { result: passportHook, unmount: unmountPassport } = renderHook(() => useWalkPassport());
     act(() => {
       passportHook.current.restorePassport(['962-leek-road']);
     });
+    expect(passportHook.current.spottedIds).toContain('962-leek-road-trent-terrace');
     unmountPassport();
-
-    const onStartGuidedWalk = vi.fn();
-    render(
-      <ExploreTab
-        onSelectTab={vi.fn()}
-        onStartGuidedWalk={onStartGuidedWalk}
-        onJumpToMapLandmark={vi.fn()}
-        onJumpToCompare={vi.fn()}
-        onOpenStory={vi.fn()}
-      />
-    );
-
-    await user.click(await screen.findByTestId('trails-passport-toggle'));
-    const guidedTourBadge = screen.getByRole('button', { name: /Open Guided Era Tour/i });
-    await user.click(guidedTourBadge);
-    expect(onStartGuidedWalk).toHaveBeenCalledWith('chronological-era');
-
-    const resetBtn = screen.getByRole('button', { name: /Reset/i });
-    expect(resetBtn).toBeDefined();
   });
 
   it('Workstream 3: StoryReaderModal does not resume speech when toggling playback speed while paused', async () => {

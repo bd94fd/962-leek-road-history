@@ -143,6 +143,7 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
     });
 
     it('deduplicates Ctrl+K / Cmd+K search shortcut and ignores bare slash globally', () => {
+      window.history.replaceState(null, '', '/#private/962');
       render(<App />);
       const searchInput = screen.getByRole('combobox', { name: 'Search entire archive' });
 
@@ -158,6 +159,7 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
       searchInput.blur();
       fireEvent.keyDown(window, { key: 'k', metaKey: true });
       expect(document.activeElement).toBe(searchInput);
+      window.history.replaceState(null, '', '/');
     });
   });
 
@@ -426,19 +428,7 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
   });
 
   describe('5. Active control border contrast & Timeline pin dual-tone focus (SC 1.4.11)', () => {
-    it('renders solid high-contrast borders on ExploreTab guided-tour badges and dual-tone focus on TimelineTab pins', () => {
-      const { container: exploreContainer } = render(
-        <ExploreTab
-          onSelectTab={vi.fn()}
-          onStartGuidedWalk={vi.fn()}
-          onJumpToMapLandmark={vi.fn()}
-          onOpenStory={vi.fn()}
-        />
-      );
-      fireEvent.click(within(exploreContainer).getByTestId('trails-passport-toggle'));
-      expect(exploreContainer.innerHTML).not.toContain('border-[#1F4E5F]/55');
-      expect(exploreContainer.innerHTML).toContain('border-[#1F4E5F]');
-
+    it('renders dual-tone focus on TimelineTab pins', () => {
       const { container: timelineContainer } = render(<TimelineTab />);
       fireEvent.click(within(timelineContainer).getByTestId('timeline-full-chronology-btn'));
       const pinDots = timelineContainer.querySelectorAll('[data-testid="timeline-pin-dot"]');
@@ -453,6 +443,7 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
   describe('6. Saved collection header trigger Label in Name (SC 2.5.3)', () => {
     it('omits overriding aria-label, uses sr-only sm:not-sr-only with relative positioning, and exposes singular/plural accessible name', async () => {
       window.localStorage.removeItem('bucknall-saved-collection-v1');
+      window.history.replaceState(null, '', '/#private/962');
       const { container, unmount } = render(<App />);
 
       const trigger = screen.getByTestId('saved-collection-trigger');
@@ -477,6 +468,7 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
       expect(getButtonAccessibleName(savedTrigger)).toBe('Saved 1 item in collection');
       assertButtonsSatisfyLabelInName(savedContainer);
       window.localStorage.removeItem('bucknall-saved-collection-v1');
+      window.history.replaceState(null, '', '/');
     });
   });
 

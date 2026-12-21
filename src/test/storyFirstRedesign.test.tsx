@@ -25,20 +25,16 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     cleanup();
   });
 
-  it('Pillar 1: renders Three Clear Doors (Stories, Map, 962 & Archive) and preserves legacy #tab= deep-links', async () => {
+  it('Pillar 1: renders Two Public Doors (Stories, Map) and preserves legacy #tab= deep-links', async () => {
     render(<App />);
 
     const desktopNav = screen.getByRole('tablist', { name: 'Archive sections' });
     const tabs = within(desktopNav).getAllByRole('tab');
-    expect(tabs.map((t) => t.textContent?.trim())).toEqual(['Stories', 'Map', '962 & Archive']);
+    expect(tabs.map((t) => t.textContent?.trim())).toEqual(['Stories', 'Map']);
 
     const mobileNav = screen.getByRole('navigation', { name: 'Mobile navigation' });
     const mobileBtns = within(mobileNav).getAllByRole('button');
-    expect(mobileBtns.map((b) => b.textContent?.trim())).toEqual([
-      'Stories',
-      'Map',
-      '962 & Archive',
-    ]);
+    expect(mobileBtns.map((b) => b.textContent?.trim())).toEqual(['Stories', 'Map']);
 
     cleanup();
 
@@ -135,12 +131,12 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     expect(screen.getByText(/Showing \d+ of 39 stories/i)).toBeTruthy();
   });
 
-  it('Pillar 3: Map defaults to simplified Tap & See mode with 1900 vs Today toggle, colour-coded local theme pills, and collapsed More map tools', async () => {
+  it('Pillar 3: Map defaults to simplified Tap & See mode with Historic era vs Today toggle, colour-coded local theme pills, and collapsed Era & Fade tools', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} onOpenStory={vi.fn()} />);
 
-    // Simple 1900 vs Today toggle is visible immediately
-    const eraToggle = screen.getByRole('group', { name: '1900 vs Today map view' });
+    // Simple Historic era vs Today toggle is visible immediately
+    const eraToggle = screen.getByRole('group', { name: 'Historic era vs Today map view' });
     const map1900Btn = within(eraToggle).getByRole('button', { name: '1900 Map' });
     const todayBtn = within(eraToggle).getByRole('button', { name: 'Today' });
     expect(map1900Btn.getAttribute('aria-pressed')).toBe('true');
@@ -152,19 +148,17 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     // Colour-coded local theme pills visible immediately
     const themePills = screen.getByRole('group', { name: 'Filter map pins by local theme' });
     expect(within(themePills).getByRole('button', { name: 'Caldon Canal' })).toBeTruthy();
-    expect(within(themePills).getByRole('button', { name: '962 & Terrace' })).toBeTruthy();
+    expect(within(themePills).getByRole('button', { name: 'Bucknall Village' })).toBeTruthy();
 
-    // Advanced tools are collapsed by default behind "More map tools"
-    const moreToolsBtn = screen.getByRole('button', { name: /More map tools/i });
+    // Advanced tools are collapsed by default behind "Era & Fade"
+    const moreToolsBtn = screen.getByRole('button', { name: /Era & Fade/i });
     expect(moreToolsBtn.getAttribute('aria-expanded')).toBe('false');
     expect(screen.queryByRole('button', { name: 'Split Curtain' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Guided Era Tour' })).toBeNull();
 
-    // Expanding "More map tools" reveals advanced controls
+    // Expanding "Era & Fade" reveals advanced comparison controls
     await user.click(moreToolsBtn);
     expect(moreToolsBtn.getAttribute('aria-expanded')).toBe('true');
     expect(screen.getByRole('button', { name: 'Split Curtain' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Guided Era Tour' })).toBeTruthy();
   });
 
   it('Pillar 4: Look Around You shows 10 local landmark buttons, 3 closest true stories with pavement clues, and graceful GPS fallback', async () => {
@@ -251,24 +245,19 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     ).toBeTruthy();
     unmountModal();
 
-    // Item 1: Explore landing puts Stories Around Every Corner first, uses plain-English "photos" (not "plates"), and collapses Trails & Passport
+    // Item 1: Explore landing puts Stories Around Every Corner first and uses plain-English "photos" (not "plates")
     render(<App />);
     const storiesHeading = await screen.findByRole('heading', {
       level: 2,
       name: /Stories Around Every Corner/i,
     });
-    const trailsToggle = await screen.findByTestId('trails-passport-toggle');
-    expect(trailsToggle.getAttribute('aria-expanded')).toBe('false');
-    expect(
-      storiesHeading.compareDocumentPosition(trailsToggle) & Node.DOCUMENT_POSITION_FOLLOWING
-    ).toBeTruthy();
+    expect(storiesHeading).toBeTruthy();
     expect(screen.queryByText(/\b\d+\s+plates?\b/i)).toBeNull();
-    expect(screen.getAllByText(/\b\d+\s+photos?\b/i).length).toBeGreaterThan(0);
+    cleanup();
 
     // Item 2: Timeline defaults to 9-chapter Story Chapters by Era browser; tapping Victorian opens era + matching stories
-    await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
-    const houseTablist = await screen.findByRole('tablist', { name: '962 & Archive sections' });
-    await user.click(within(houseTablist).getByRole('tab', { name: 'Timeline' }));
+    window.history.replaceState(null, '', '/#private/962/timeline');
+    render(<App />);
     const chaptersGrid = await screen.findByTestId('timeline-story-chapters');
     expect(within(chaptersGrid).getAllByRole('article')).toHaveLength(9);
 

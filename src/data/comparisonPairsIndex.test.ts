@@ -111,7 +111,6 @@ describe('comparisonPairsIndex', () => {
       'utf8'
     );
     expect(exploreSrc).not.toContain("from '../data/comparisonPairs'");
-    expect(exploreBelowFoldSrc).toContain("from '../data/comparisonPairsIndex'");
     expect(exploreBelowFoldSrc).not.toContain("from '../data/comparisonPairs'");
   });
 

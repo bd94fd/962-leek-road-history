@@ -139,8 +139,6 @@ describe('System Performance Optimization Bundle — Parity & Regression Suite',
       'utf8'
     );
     expect(belowFoldSrc).toContain('memo(function ExploreBelowFold');
-    expect(belowFoldSrc).toContain('function QuickAudioTourButton');
-    expect(belowFoldSrc).toContain('function TrailAudioTourButton');
     expect(belowFoldSrc).toContain('ExploreStoryCard = memo(');
   });
 

@@ -155,10 +155,6 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
     );
 
     expect(await screen.findByPlaceholderText('Search stories, places, or clues…')).toBeTruthy();
-    // One-tap audio tour button on walking adventure cards (#6) inside Trails & Passport drawer
-    fireEvent.click(screen.getByTestId('trails-passport-toggle'));
-    const firstAdventure = WALKING_ADVENTURES[0];
-    expect(screen.getByTestId(`start-audio-tour-${firstAdventure.id}`)).toBeTruthy();
   });
 
   it('#2 ARCHIVAL_PALETTE stays synced 1:1 with src/index.css @theme and EmptyFilterState uses hairline + shadow-card', () => {

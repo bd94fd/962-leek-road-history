@@ -288,7 +288,7 @@ describe('Wave 1 — Area 4: Guided Tour 1-indexed deep links, Georgian era & UR
     await user.click(screen.getByRole('tab', { name: /^Stories$/i }));
     const readStoryBtn = (await screen.findAllByRole('button', { name: /Read story/i }))[0];
     await user.click(readStoryBtn);
-    const showOnMapBtn = await screen.findByRole('button', { name: /Show on Map/i });
+    const showOnMapBtn = await screen.findByTestId('story-explore-year-map-btn');
 
     pushStateSpy.mockClear();
     await user.click(showOnMapBtn);
