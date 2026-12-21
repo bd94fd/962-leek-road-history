@@ -21,7 +21,7 @@ function ModalLoadingFallback({ label, onClose }: { label: string; onClose: () =
       role="status"
       aria-live="polite"
       data-testid="modal-loading-fallback"
-      className="print-hidden fixed inset-0 z-50 flex items-center justify-center bg-ink-primary/60 backdrop-blur-xs p-4"
+      className="print-hidden fixed inset-0 z-50 flex items-center justify-center bg-scrim-espresso/75 backdrop-blur-xs p-4"
     >
       <div className="bg-card-surface rounded-2xl border border-border-hairline shadow-modal px-5 py-4 flex items-center gap-4 max-w-sm w-full">
         <span

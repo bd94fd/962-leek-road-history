@@ -273,6 +273,21 @@
   border-bottom-color: #35312b;
 }
 
+.leaflet-container.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container.leaflet-container .leaflet-popup-tip {
+  background-color: #22201d;
+  color: #f5f0e6;
+  border: 1px solid #35312b;
+}
+
+.leaflet-container.leaflet-container .leaflet-popup-close-button {
+  color: #b8b0a2;
+}
+
+.leaflet-container.leaflet-container .leaflet-popup-close-button:hover {
+  color: #f5f0e6;
+}
+
 /* Prevent Leaflet bottom-left scale bar and bottom-right attribution from colliding in Side-by-Side panes across all viewports */
 [data-comparison-mode='side-by-side'] .leaflet-container .leaflet-bottom.leaflet-left {
   bottom: 58px;

@@ -415,7 +415,12 @@ function StoryReaderModalInner({
   const storyMapLayer = useMemo(() => selectHistoricLayerForStory(story), [story]);
   const [transcriptOpen, setTranscriptOpen] = useState(false);
   const [manifestDurationSec, setManifestDurationSec] = useState<number | undefined>(undefined);
-  const [spokenScriptSegments, setSpokenScriptSegments] = useState<readonly string[] | null>(null);
+  const [spokenScriptState, setSpokenScriptState] = useState<{
+    storyId: string;
+    segments: readonly string[];
+  } | null>(null);
+  const spokenScriptSegments =
+    spokenScriptState?.storyId === story.id ? spokenScriptState.segments : null;
 
   // Persistent app-level read-aloud audio tour state (split contexts avoid per-second modal re-renders)
   const audioActions = useAudioTourActions();
@@ -472,10 +477,12 @@ function StoryReaderModalInner({
           tracks?: Record<string, { segments?: string[] }>;
         };
         const segs = payload.tracks?.[`story:${story.id}`]?.segments;
-        setSpokenScriptSegments(segs && segs.length > 0 ? segs : null);
+        setSpokenScriptState(
+          segs && segs.length > 0 ? { storyId: story.id, segments: segs } : null
+        );
       })
       .catch(() => {
-        if (active) setSpokenScriptSegments(null);
+        if (active) setSpokenScriptState(null);
       });
     return () => {
       active = false;
@@ -1022,111 +1029,7 @@ function StoryReaderModalInner({
             className="view-reveal px-4 sm:px-8 pt-3 sm:pt-5 pb-7 space-y-4 sm:space-y-6 max-w-2xl mx-auto"
           >
             {/* Refined Arched Archival Photo Hero */}
-            {heroGalleryItem &&
-              (() => {
-                const heroFrameAspect = 16 / 10;
-                const useHeroMatte = shouldUseArchivalMatte(
-                  heroGalleryItem.variant,
-                  heroFrameAspect
-                );
-                return (
-                  <figure className="bg-surface-muted rounded-2xl sm:rounded-3xl border border-border-hairline p-1.5 sm:p-4 space-y-2 shadow-card">
-                    <div
-                      data-story-hero-media-mode={useHeroMatte ? 'matte' : 'cover'}
-                      className={`relative group rounded-t-2xl sm:rounded-t-[2.25rem] rounded-b-xl sm:rounded-b-2xl overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#1F5E5B] ${
-                        useHeroMatte ? 'bg-surface-muted/70' : 'bg-[#1A1816]'
-                      }`}
-                    >
-                      <ResponsivePicture
-                        file={heroGalleryItem.file}
-                        alt={heroGalleryItem.alt}
-                        variant={heroGalleryItem.variant}
-                        mode="display"
-                        sizes="(min-width: 768px) 672px, 100vw"
-                        width={heroGalleryItem.variant?.width ?? 1200}
-                        height={heroGalleryItem.variant?.height ?? 800}
-                        loading="eager"
-                        decoding="async"
-                        pictureClassName={
-                          useHeroMatte
-                            ? 'flex items-center justify-center w-full aspect-[16/10] max-h-[220px] sm:max-h-[360px] p-1.5 sm:p-2'
-                            : 'block w-full aspect-[16/10] max-h-[220px] sm:max-h-[360px]'
-                        }
-                        className={
-                          useHeroMatte
-                            ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
-                            : 'w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
-                        }
-                      />
-                      {!useHeroMatte && (
-                        <>
-                          <div
-                            data-testid="story-hero-scrim"
-                            aria-hidden="true"
-                            className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-scrim-espresso/75 to-transparent"
-                          />
-                          <div className="absolute bottom-3 left-3 right-3 sm:right-32 flex flex-wrap items-center gap-1.5 pointer-events-none">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
-                              <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
-                              <span>{story.walk.shortLabel}</span>
-                            </span>
-                            <span className="px-2.5 py-1 rounded-full bg-scrim-espresso/85 text-ink-primary border border-white/15 backdrop-blur-xs text-xs font-semibold tabular-nums shadow-card">
-                              {story.era}
-                            </span>
-                          </div>
-                        </>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
-                        aria-label={
-                          useHeroMatte ? `Zoom photograph: ${heroGalleryItem.caption}` : undefined
-                        }
-                        className="absolute inset-0 z-10 flex items-start sm:items-end justify-end p-3 cursor-pointer focus:outline-hidden"
-                      >
-                        {!useHeroMatte && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-scrim-espresso/75 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
-                            <Expand className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>Tap to zoom</span>
-                            <span className="sr-only"> photograph: {heroGalleryItem.caption}</span>
-                          </span>
-                        )}
-                      </button>
-                    </div>
-                    {useHeroMatte && (
-                      <div
-                        data-testid="story-hero-matte-meta"
-                        className="flex flex-wrap items-center justify-between gap-2 px-1"
-                      >
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
-                            <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>{story.walk.shortLabel}</span>
-                          </span>
-                          <span className="px-2.5 py-1 rounded-full bg-card-surface text-ink-primary border border-border-hairline text-xs font-semibold tabular-nums shadow-card">
-                            {story.era}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-card-surface text-ink-primary border border-control-border hover:bg-potteries-brick hover:text-scrim-espresso text-xs font-medium transition-colors cursor-pointer"
-                        >
-                          <Expand className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Tap to zoom</span>
-                          <span className="sr-only"> photograph: {heroGalleryItem.caption}</span>
-                        </button>
-                      </div>
-                    )}
-                    <figcaption className="px-1 text-copy-secondary text-ink-secondary">
-                      <strong className="text-ink-primary">{heroGalleryItem.date}</strong> ·{' '}
-                      {heroGalleryItem.caption}
-                    </figcaption>
-                  </figure>
-                );
-              })()}
-
-            {/* Story Title & Hook */}
+            {/* Story Title & Hook (narrative-first above the fold on mobile) */}
             <div className="space-y-2.5 pb-4 border-b border-border-hairline">
               <h2
                 id="story-reader-title"
@@ -1187,7 +1090,7 @@ function StoryReaderModalInner({
                   }
                   return null;
                 })()}
-                {comparisonPairIds.length > 0 && (
+                {onJumpToCompare && comparisonPairIds.length > 0 && (
                   <button
                     type="button"
                     data-testid="story-reader-then-now-jump"
@@ -1209,7 +1112,7 @@ function StoryReaderModalInner({
               </div>
             </div>
 
-            {/* Option C: Waveform Audio Deck (Midlands Neural MP3 Narration) */}
+            {/* Option C: Waveform Audio Deck (Midlands Neural MP3 Narration — immediately visible above the fold) */}
             {AUDIO_NARRATION_ENABLED && (
               <section
                 data-testid="story-waveform-audio-deck"
@@ -1454,6 +1357,110 @@ function StoryReaderModalInner({
                 )}
               </section>
             )}
+
+            {heroGalleryItem &&
+              (() => {
+                const heroFrameAspect = 16 / 10;
+                const useHeroMatte = shouldUseArchivalMatte(
+                  heroGalleryItem.variant,
+                  heroFrameAspect
+                );
+                return (
+                  <figure className="bg-surface-muted rounded-2xl sm:rounded-3xl border border-border-hairline p-1.5 sm:p-4 space-y-2 shadow-card">
+                    <div
+                      data-story-hero-media-mode={useHeroMatte ? 'matte' : 'cover'}
+                      className={`relative group rounded-t-2xl sm:rounded-t-[2.25rem] rounded-b-xl sm:rounded-b-2xl overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#1F5E5B] ${
+                        useHeroMatte ? 'bg-surface-muted/70' : 'bg-[#1A1816]'
+                      }`}
+                    >
+                      <ResponsivePicture
+                        file={heroGalleryItem.file}
+                        alt={heroGalleryItem.alt}
+                        variant={heroGalleryItem.variant}
+                        mode="display"
+                        sizes="(min-width: 768px) 672px, 100vw"
+                        width={heroGalleryItem.variant?.width ?? 1200}
+                        height={heroGalleryItem.variant?.height ?? 800}
+                        loading="eager"
+                        decoding="async"
+                        pictureClassName={
+                          useHeroMatte
+                            ? 'flex items-center justify-center w-full aspect-[16/10] max-h-[220px] sm:max-h-[360px] p-1.5 sm:p-2'
+                            : 'block w-full aspect-[16/10] max-h-[220px] sm:max-h-[360px]'
+                        }
+                        className={
+                          useHeroMatte
+                            ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
+                            : 'w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
+                        }
+                      />
+                      {!useHeroMatte && (
+                        <>
+                          <div
+                            data-testid="story-hero-scrim"
+                            aria-hidden="true"
+                            className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-scrim-espresso/75 to-transparent"
+                          />
+                          <div className="absolute bottom-3 left-3 right-3 sm:right-32 flex flex-wrap items-center gap-1.5 pointer-events-none">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
+                              <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>{story.walk.shortLabel}</span>
+                            </span>
+                            <span className="px-2.5 py-1 rounded-full bg-scrim-espresso/85 text-ink-primary border border-white/15 backdrop-blur-xs text-xs font-semibold tabular-nums shadow-card">
+                              {story.era}
+                            </span>
+                          </div>
+                        </>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
+                        aria-label={
+                          useHeroMatte ? `Zoom photograph: ${heroGalleryItem.caption}` : undefined
+                        }
+                        className="absolute inset-0 z-10 flex items-start sm:items-end justify-end p-3 cursor-pointer focus:outline-hidden"
+                      >
+                        {!useHeroMatte && (
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-scrim-espresso/75 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
+                            <Expand className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Tap to zoom</span>
+                            <span className="sr-only"> photograph: {heroGalleryItem.caption}</span>
+                          </span>
+                        )}
+                      </button>
+                    </div>
+                    {useHeroMatte && (
+                      <div
+                        data-testid="story-hero-matte-meta"
+                        className="flex flex-wrap items-center justify-between gap-2 px-1"
+                      >
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
+                            <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>{story.walk.shortLabel}</span>
+                          </span>
+                          <span className="px-2.5 py-1 rounded-full bg-card-surface text-ink-primary border border-border-hairline text-xs font-semibold tabular-nums shadow-card">
+                            {story.era}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-card-surface text-ink-primary border border-control-border hover:bg-potteries-brick hover:text-scrim-espresso text-xs font-medium transition-colors cursor-pointer"
+                        >
+                          <Expand className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Tap to zoom</span>
+                          <span className="sr-only"> photograph: {heroGalleryItem.caption}</span>
+                        </button>
+                      </div>
+                    )}
+                    <figcaption className="px-1 text-copy-secondary text-ink-secondary">
+                      <strong className="text-ink-primary">{heroGalleryItem.date}</strong> ·{' '}
+                      {heroGalleryItem.caption}
+                    </figcaption>
+                  </figure>
+                );
+              })()}
 
             {/* Read-Aloud Story Paragraphs (airy Option A editorial typography) */}
             <div

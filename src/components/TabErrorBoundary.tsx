@@ -124,7 +124,7 @@ export class TabErrorBoundary extends Component<TabErrorBoundaryProps, TabErrorB
 
       if (variant === 'modal') {
         return (
-          <div className="print-hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-primary/65 backdrop-blur-xs">
+          <div className="print-hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim-espresso/75 backdrop-blur-xs">
             {content}
           </div>
         );

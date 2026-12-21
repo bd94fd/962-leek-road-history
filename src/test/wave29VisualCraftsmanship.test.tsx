@@ -162,9 +162,9 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
     expect(labelBar.textContent).toContain('Now');
     expect(labelBar.innerHTML).not.toContain('max-w-[46%]');
 
-    // Stage uses dark ink-primary archival matte
+    // Stage uses dark scrim-espresso archival matte
     const stage = screen.getByTestId('comparison-wipe-stage');
-    expect(stage.className).toContain('bg-ink-primary');
+    expect(stage.className).toContain('bg-scrim-espresso');
   });
 
   it('deduplicates repeated date prefixes in Story Reader extra photo strip and avoids block + line-clamp-2 conflict', async () => {

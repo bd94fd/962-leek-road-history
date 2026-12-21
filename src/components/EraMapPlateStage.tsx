@@ -358,7 +358,7 @@ export function EraMapPlateNotices({
       {isAlternatePlateWithoutPins && (
         <div
           data-testid={`${testIdPrefix}-alternate-plate-note`}
-          className="text-xs text-ink-secondary bg-white/80 border border-border-hairline rounded-lg px-2.5 py-2 leading-snug space-y-1.5"
+          className="text-xs text-ink-secondary bg-card-surface/90 border border-border-hairline rounded-lg px-2.5 py-2 leading-snug space-y-1.5"
         >
           <p>
             {alternatePlateCoverageNotice ?? (
@@ -386,7 +386,7 @@ export function EraMapPlateNotices({
         <p
           role="status"
           data-testid={`${testIdPrefix}-unpinned-landmark-note`}
-          className="text-xs text-ink-secondary bg-white/85 border border-border-hairline rounded-lg px-2.5 py-1.5 leading-snug"
+          className="text-xs text-ink-secondary bg-card-surface/90 border border-border-hairline rounded-lg px-2.5 py-1.5 leading-snug"
         >
           Showing overview plate —{' '}
           <strong className="text-ink-primary">{highlightedLandmark.shortTitle}</strong> is not

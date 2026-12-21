@@ -498,6 +498,7 @@ export default function App() {
   const activePrimaryNav = getPrimaryNavId(activeTab);
   const activeHouseSubTab = getHouseSubTab(activeTab);
   const showingHouse = isHouseTab(activeTab);
+  const hasPrimaryTabControl = PRIMARY_TABS.some((t) => t.id === activePrimaryNav);
   const activePrimaryTabObj =
     PRIMARY_TABS.find((t) => t.id === activePrimaryNav) ?? PRIMARY_TABS[0];
 
@@ -541,17 +542,28 @@ export default function App() {
 
   const lastSyncedNavRef = useRef<{ hash: string; eventType: string } | null>(null);
 
+  const getCleanedSearch = useCallback((stripPrivateQuery: boolean): string => {
+    if (typeof window === 'undefined') return '';
+    if (!stripPrivateQuery || !window.location.search) return window.location.search;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('view') !== 'private-962') return window.location.search;
+    params.delete('view');
+    const serialized = params.toString();
+    return serialized ? `?${serialized}` : '';
+  }, []);
+
   const pushUrlHash = useCallback(
     (next: ArchiveUrlState, historyState: Record<string, unknown> | null = null) => {
       cancelPendingQueryHashUpdate();
       lastSyncedNavRef.current = null;
       if (typeof window === 'undefined') return;
       const nextHash = buildHashState(next);
-      if (window.location.hash === nextHash) return;
-      const targetUrl = nextHash || `${window.location.pathname}${window.location.search}`;
+      const nextSearch = getCleanedSearch(!isHouseTab(next.tab));
+      if (window.location.hash === nextHash && window.location.search === nextSearch) return;
+      const targetUrl = `${window.location.pathname}${nextSearch}${nextHash}`;
       window.history.pushState(historyState, '', targetUrl);
     },
-    [cancelPendingQueryHashUpdate]
+    [cancelPendingQueryHashUpdate, getCleanedSearch]
   );
 
   const replaceUrlHash = useCallback(
@@ -560,13 +572,36 @@ export default function App() {
       lastSyncedNavRef.current = null;
       if (typeof window === 'undefined') return;
       const nextHash = buildHashState(next);
-      if (window.location.hash === nextHash && historyState === undefined) return;
-      const targetUrl = nextHash || `${window.location.pathname}${window.location.search}`;
+      const nextSearch = getCleanedSearch(!isHouseTab(next.tab));
+      if (
+        window.location.hash === nextHash &&
+        window.location.search === nextSearch &&
+        historyState === undefined
+      ) {
+        return;
+      }
+      const targetUrl = `${window.location.pathname}${nextSearch}${nextHash}`;
       const nextState = historyState !== undefined ? historyState : window.history.state;
       window.history.replaceState(nextState, '', targetUrl);
     },
-    [cancelPendingQueryHashUpdate]
+    [cancelPendingQueryHashUpdate, getCleanedSearch]
   );
+
+  // Canonicalize legacy ?view=private-962 query param to #private/962 on mount so back/forward and Return to Stories stay clean
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('view') === 'private-962') {
+      params.delete('view');
+      const nextSearch = params.toString() ? `?${params.toString()}` : '';
+      const nextHash = window.location.hash || '#private/962';
+      window.history.replaceState(
+        window.history.state,
+        '',
+        `${window.location.pathname}${nextSearch}${nextHash}`
+      );
+    }
+  }, []);
 
   const commitUrlState = useCallback(
     (
@@ -885,6 +920,12 @@ export default function App() {
       cancelPendingQueryHashUpdate();
       setMobileSearchOpen(false);
       const result = parseHashStateWithDiagnostics(incomingHash);
+      if (
+        !incomingHash &&
+        new URLSearchParams(window.location.search).get('view') === 'private-962'
+      ) {
+        result.state.tab = 'overview';
+      }
       const parsed = normalizeUrlState(result.state);
       setCollectionDrawerOpen(Boolean(parsed.col));
       setHasNavigatedTab(true);
@@ -2613,8 +2654,18 @@ export default function App() {
                 <div
                   role="tabpanel"
                   id={`panel-${activePrimaryNav}`}
-                  aria-labelledby={isDesktopViewport ? `tab-${activePrimaryNav}` : undefined}
-                  aria-label={isDesktopViewport ? undefined : activePrimaryTabObj.label}
+                  aria-labelledby={
+                    isDesktopViewport && hasPrimaryTabControl
+                      ? `tab-${activePrimaryNav}`
+                      : undefined
+                  }
+                  aria-label={
+                    isDesktopViewport && hasPrimaryTabControl
+                      ? undefined
+                      : showingHouse
+                        ? PRIMARY_NAV_LABELS.house
+                        : activePrimaryTabObj.label
+                  }
                   className="space-y-5"
                 >
                   {activeTab === 'explore' && (
@@ -2735,9 +2786,11 @@ export default function App() {
                           <HistoricMapTab
                             isActive={activeTab === 'map'}
                             onSelectImage={openLightbox}
-                            onJumpToGallery={handleJumpToGallery}
-                            onJumpToCompare={handleJumpToCompare}
-                            onJumpToTimelineEvent={handleJumpToTimelineEvent}
+                            onJumpToGallery={showingHouse ? handleJumpToGallery : undefined}
+                            onJumpToCompare={showingHouse ? handleJumpToCompare : undefined}
+                            onJumpToTimelineEvent={
+                              showingHouse ? handleJumpToTimelineEvent : undefined
+                            }
                             onOpenStory={openStoryReader}
                             onPrintTrail={handlePrintTrail}
                             onPrintMap={handlePrintMap}

@@ -63,6 +63,8 @@ export function AccessibleTabList<T extends string>({
     [items, onSelect, refs]
   );
 
+  const hasActiveItem = items.some((item) => item.id === activeId);
+
   return (
     <div role="tablist" aria-label={ariaLabel} className={className}>
       {items.map((item, index) => {
@@ -79,7 +81,7 @@ export function AccessibleTabList<T extends string>({
             title={item.fullTitle}
             aria-selected={active}
             aria-controls={active && panelIdPrefix ? `${panelIdPrefix}${item.id}` : undefined}
-            tabIndex={active ? 0 : -1}
+            tabIndex={active || (!hasActiveItem && index === 0) ? 0 : -1}
             onClick={() => onSelect(item.id)}
             onKeyDown={(e) => handleKeyDown(e, index)}
             className={getTabClassName(active)}

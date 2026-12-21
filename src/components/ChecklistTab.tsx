@@ -1565,7 +1565,7 @@ export default function ChecklistTab({
               `px-3.5 py-2 min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                 active
                   ? 'bg-blue-brick text-scrim-espresso shadow-card border border-blue-brick'
-                  : 'bg-paper-bg text-ink-secondary border border-control-border hover:text-ink-primary hover:bg-white'
+                  : 'bg-paper-bg text-ink-secondary border border-control-border hover:text-ink-primary hover:bg-surface-muted'
               }`
             }
             renderTabContent={(item) => <span>{item.label}</span>}

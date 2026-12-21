@@ -22,7 +22,7 @@ describe('ChecklistTab — high-contrast sub-tabs (WCAG 2.2 SC 1.4.11)', () => {
 
     expect(homeownerTab.getAttribute('aria-selected')).toBe('true');
     expect(homeownerTab.className).toContain('bg-blue-brick');
-    expect(homeownerTab.className).toContain('text-white');
+    expect(homeownerTab.className).toContain('text-scrim-espresso');
     expect(homeownerTab.className).toContain('border-blue-brick');
     expect(homeownerTab.className).toContain('min-h-[40px]');
 
@@ -36,7 +36,7 @@ describe('ChecklistTab — high-contrast sub-tabs (WCAG 2.2 SC 1.4.11)', () => {
 
     expect(researchTab.getAttribute('aria-selected')).toBe('true');
     expect(researchTab.className).toContain('bg-blue-brick');
-    expect(researchTab.className).toContain('text-white');
+    expect(researchTab.className).toContain('text-scrim-espresso');
     expect(researchTab.className).toContain('border-blue-brick');
 
     expect(homeownerTab.getAttribute('aria-selected')).toBe('false');

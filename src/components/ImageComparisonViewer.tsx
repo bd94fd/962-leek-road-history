@@ -1983,7 +1983,7 @@ export default function ImageComparisonViewer({
                     className={`inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
                       active
                         ? 'bg-ink-primary text-scrim-espresso'
-                        : 'text-ink-primary hover:bg-white/70'
+                        : 'text-ink-primary hover:bg-card-surface/70'
                     }`}
                   >
                     <Icon
@@ -2293,7 +2293,7 @@ export default function ImageComparisonViewer({
                       className={`text-left flex items-start gap-2.5 p-2 min-h-[44px] rounded-xl border transition-colors cursor-pointer ${
                         isCurrent
                           ? 'bg-potteries-brick/10 border-potteries-brick ring-1 ring-potteries-brick'
-                          : 'bg-paper-bg/70 border-control-border hover:border-potteries-brick hover:bg-white'
+                          : 'bg-paper-bg/70 border-control-border hover:border-potteries-brick hover:bg-surface-muted'
                       }`}
                     >
                       {thumbItem ? (
@@ -2419,12 +2419,12 @@ export default function ImageComparisonViewer({
                   onKeyDown={handleStageKeyDown}
                   onDoubleClick={handleStageDoubleClick}
                   style={stageBoundsStyle}
-                  className={`relative ${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline select-none touch-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${
+                  className={`relative ${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-scrim-espresso border border-border-hairline select-none touch-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${
                     isZoomed ? panCursorClass : 'cursor-ew-resize'
                   }`}
                 >
                   {/* After (Right / Base) */}
-                  <div className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden">
+                  <div className="absolute inset-0 flex items-center justify-center bg-scrim-espresso overflow-hidden">
                     <TransformedStageImage
                       item={afterItem}
                       transformRef={panAfterTransformRef}
@@ -2439,7 +2439,7 @@ export default function ImageComparisonViewer({
                   {/* Before (Left / Clipped Overlay) */}
                   <div
                     ref={wipeBeforeOverlayRef}
-                    className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden"
+                    className="absolute inset-0 flex items-center justify-center bg-scrim-espresso overflow-hidden"
                     style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
                   >
                     <TransformedStageImage
@@ -2536,10 +2536,10 @@ export default function ImageComparisonViewer({
                   }
                   {...panStageInteractionProps}
                   style={stageBoundsStyle}
-                  className={`relative ${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${panStageTouchClass}`}
+                  className={`relative ${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-scrim-espresso border border-border-hairline select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${panStageTouchClass}`}
                 >
                   {/* Historic (Base) */}
-                  <div className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden">
+                  <div className="absolute inset-0 flex items-center justify-center bg-scrim-espresso overflow-hidden">
                     <TransformedStageImage
                       item={beforeItem}
                       transformRef={panBeforeTransformRef}
@@ -2555,7 +2555,7 @@ export default function ImageComparisonViewer({
                   <div
                     ref={fadeOverlayRef}
                     data-testid="comparison-fade-overlay"
-                    className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden"
+                    className="absolute inset-0 flex items-center justify-center bg-scrim-espresso overflow-hidden"
                     style={{ opacity: fadeOpacity / 100 }}
                   >
                     <TransformedStageImage
@@ -2752,7 +2752,7 @@ export default function ImageComparisonViewer({
                   }
                   {...panStageInteractionProps}
                   style={stageBoundsStyle}
-                  className={`${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline p-2 flex items-center justify-center select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${panStageTouchClass}`}
+                  className={`${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-scrim-espresso border border-border-hairline p-2 flex items-center justify-center select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${panStageTouchClass}`}
                 >
                   <TransformedStageImage
                     item={showAfterInToggle ? afterItem : beforeItem}

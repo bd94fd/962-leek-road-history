@@ -1261,7 +1261,7 @@ export default function TimelineTab({
                       <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-scrim-espresso/85 text-ink-primary text-xs font-mono-ref font-semibold">
                         {chapter.dateSpan}
                       </span>
-                      <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/95 text-ink-primary text-xs font-semibold tabular-nums shadow-card">
+                      <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-scrim-espresso/85 text-ink-primary text-xs font-semibold tabular-nums shadow-card">
                         {count} {count === 1 ? 'entry' : 'entries'}
                       </span>
                     </div>
@@ -1302,7 +1302,7 @@ export default function TimelineTab({
           <div
             ref={stickyEraBarRef}
             data-testid="timeline-sticky-era-bar"
-            className="print-hidden sticky top-0 md:top-[var(--sticky-nav-height,57px)] z-20 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2.5 bg-white/95 backdrop-blur-sm border-y border-border-hairline space-y-2"
+            className="print-hidden sticky top-0 md:top-[var(--sticky-nav-height,57px)] z-20 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2.5 bg-paper-bg/95 backdrop-blur-sm border-y border-border-hairline space-y-2"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span
@@ -1870,7 +1870,7 @@ export default function TimelineTab({
           aria-modal="true"
           aria-label={`Era Map Drawer — ${spatialLayer.era}`}
           data-testid="timeline-mobile-map-drawer"
-          className="print-hidden backdrop-reveal lg:hidden fixed inset-0 z-50 flex items-end justify-center bg-ink-primary/60 backdrop-blur-xs"
+          className="print-hidden backdrop-reveal lg:hidden fixed inset-0 z-50 flex items-end justify-center bg-scrim-espresso/75 backdrop-blur-xs"
         >
           <button
             type="button"

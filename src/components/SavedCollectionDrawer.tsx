@@ -1184,7 +1184,7 @@ export default function SavedCollectionDrawer({
           <div
             role="status"
             data-testid="collection-undo-banner"
-            className="shrink-0 px-4 py-2.5 bg-[#FDF3E7] border-b border-[#E7D09D] flex items-center justify-between gap-2 text-xs text-[#3A2B12]"
+            className="shrink-0 px-4 py-2.5 bg-surface-muted border-b border-potteries-brick/40 flex items-center justify-between gap-2 text-xs text-ink-primary"
           >
             <span className="font-medium">{undoState.message}</span>
             <button
@@ -1202,9 +1202,9 @@ export default function SavedCollectionDrawer({
         {isPreviewMode && decodedShared && (
           <div
             data-testid="shared-collection-preview-banner"
-            className="shrink-0 px-4 py-3 bg-[#FDF3E7] border-b border-[#E7D09D] space-y-2"
+            className="shrink-0 px-4 py-3 bg-surface-muted border-b border-potteries-brick/40 space-y-2"
           >
-            <p className="text-xs font-medium text-[#3A2B12]">
+            <p className="text-xs font-medium text-ink-primary">
               Viewing a shared collection ({decodedShared.totalValid}{' '}
               {decodedShared.totalValid === 1 ? 'item' : 'items'}) in read-only preview. Your local
               saved items are untouched until you choose an action below.
@@ -1272,7 +1272,7 @@ export default function SavedCollectionDrawer({
           <div
             role="alert"
             data-testid="collection-import-error"
-            className="shrink-0 px-4 py-2.5 bg-[#FDF3E7] border-b border-potteries-brick/40 flex items-start justify-between gap-2 text-xs text-potteries-brick"
+            className="shrink-0 px-4 py-2.5 bg-surface-muted border-b border-potteries-brick/40 flex items-start justify-between gap-2 text-xs text-potteries-brick"
           >
             <span>{importError}</span>
             <button
@@ -1290,7 +1290,7 @@ export default function SavedCollectionDrawer({
           <div
             role="status"
             data-testid="collection-import-preview"
-            className="shrink-0 px-4 py-3 bg-[#FDF3E7] border-b border-[#E7D09D] space-y-2 text-xs text-[#3A2B12]"
+            className="shrink-0 px-4 py-3 bg-surface-muted border-b border-potteries-brick/40 space-y-2 text-xs text-ink-primary"
           >
             <p className="font-semibold">
               Import preview:{' '}
@@ -1421,7 +1421,7 @@ export default function SavedCollectionDrawer({
                     onClick={() => void handleCopyShareLink()}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
                       copyLinkFailed
-                        ? 'border-potteries-brick bg-[#FDF3E7] text-potteries-brick'
+                        ? 'border-potteries-brick bg-surface-muted text-potteries-brick'
                         : 'border-control-border bg-paper-bg text-ink-primary hover:bg-surface-muted'
                     }`}
                   >
@@ -1534,7 +1534,7 @@ export default function SavedCollectionDrawer({
                           className={`px-2 py-1 min-h-[32px] rounded-md text-xs font-mono-ref font-semibold cursor-pointer transition-colors ${
                             active
                               ? 'bg-blue-brick text-scrim-espresso'
-                              : 'text-ink-primary hover:bg-white/70'
+                              : 'text-ink-primary hover:bg-card-surface/70'
                           }`}
                         >
                           {style.label}
@@ -1551,7 +1551,7 @@ export default function SavedCollectionDrawer({
                     }}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg border text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed transition-colors ${
                       copyCitationsFailed
-                        ? 'bg-[#FDF3E7] text-potteries-brick border-potteries-brick'
+                        ? 'bg-surface-muted text-potteries-brick border-potteries-brick'
                         : copiedCitations
                           ? 'bg-[#2B593F] text-white border-[#2B593F]'
                           : 'bg-card-surface text-blue-brick border-control-border hover:bg-surface-muted'
@@ -1602,7 +1602,7 @@ export default function SavedCollectionDrawer({
             <div
               role="alert"
               data-testid="saved-collection-load-error"
-              className="p-4 rounded-xl border border-potteries-brick/35 bg-[#FDF3E7] text-center space-y-3"
+              className="p-4 rounded-xl border border-potteries-brick/35 bg-surface-muted text-center space-y-3"
             >
               <TriangleExclamationPoint
                 className="w-6 h-6 text-potteries-brick mx-auto"
@@ -1652,7 +1652,7 @@ export default function SavedCollectionDrawer({
                 <div
                   role="alert"
                   data-testid="saved-collection-partial-error"
-                  className="p-3 rounded-xl border border-potteries-brick/35 bg-[#FDF3E7] space-y-2"
+                  className="p-3 rounded-xl border border-potteries-brick/35 bg-surface-muted space-y-2"
                 >
                   <div className="flex items-start gap-2">
                     <TriangleExclamationPoint

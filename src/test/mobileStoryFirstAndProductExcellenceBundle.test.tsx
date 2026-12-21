@@ -45,7 +45,7 @@ describe('Mobile & Story-First + Product Excellence 11-Item Bundle', () => {
       expect(html).toContain('property="og:description"');
       expect(html).toContain('property="og:image"');
       expect(html).toContain('name="twitter:card"');
-      expect(html).toContain('commons_2018_ivy_house_lift_bridge_no11_5748194');
+      expect(html).toContain('commons_2011_goodwin_filling_the_ladle');
       expect(html).toContain('imagesizes="(min-width: 1024px) 560px, 100vw"');
     });
 

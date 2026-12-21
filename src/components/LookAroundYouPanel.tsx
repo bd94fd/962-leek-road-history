@@ -289,7 +289,7 @@ export default function LookAroundYouPanel({
             type="button"
             onClick={onClose}
             aria-label="Close Look Around You"
-            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-white transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -457,7 +457,7 @@ export default function LookAroundYouPanel({
                             </span>
                           )}
                         </div>
-                        <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-white/92 text-ink-primary text-xs font-semibold tabular-nums">
+                        <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-scrim-espresso/85 text-ink-primary text-xs font-semibold tabular-nums">
                           {story.era}
                         </span>
                       </>

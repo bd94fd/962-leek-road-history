@@ -243,7 +243,7 @@ export function InlineThenNowCompare({
           </span>
           <span
             data-testid="inline-compare-after-badge"
-            className="min-w-0 max-w-[45%] truncate px-2.5 py-1 rounded-full bg-white/92 text-ink-primary text-xs font-semibold shadow-card"
+            className="min-w-0 max-w-[45%] truncate px-2.5 py-1 rounded-full bg-scrim-espresso/85 text-ink-primary text-xs font-semibold shadow-card"
           >
             {formatCompactEraBadge(pair.afterLabel)}
           </span>

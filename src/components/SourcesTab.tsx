@@ -850,7 +850,7 @@ export default function SourcesTab({
                     className={`px-2.5 py-1 min-h-[36px] rounded-md text-xs font-mono-ref font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       active
                         ? 'bg-blue-brick text-scrim-espresso shadow-card'
-                        : 'text-ink-primary hover:bg-white/70'
+                        : 'text-ink-primary hover:bg-card-surface/70'
                     }`}
                   >
                     {style.label}
@@ -1065,7 +1065,7 @@ export default function SourcesTab({
                   </div>
 
                   {src.accessNote && (
-                    <p className="max-w-prose text-[15px] leading-relaxed text-ink-secondary bg-white/80 border border-border-hairline rounded-lg px-3.5 py-2.5">
+                    <p className="max-w-prose text-[15px] leading-relaxed text-ink-secondary bg-paper-bg/80 border border-border-hairline rounded-lg px-3.5 py-2.5">
                       {src.accessNote}
                     </p>
                   )}

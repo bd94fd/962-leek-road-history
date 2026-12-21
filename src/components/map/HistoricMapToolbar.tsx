@@ -149,8 +149,15 @@ function formatEraButtonLabel(era: string): string {
   const cleaned = era.replace(/^c\.\s*/i, '').trim();
   if (!cleaned || /modern/i.test(cleaned)) return '1900 Map';
   if (/1888.*1913|1900/i.test(cleaned)) return '1900 Map';
-  const rangeMatch = cleaned.match(/^(\d{4})\s*[–-]\s*\d{4}$/);
-  if (rangeMatch) return `${rangeMatch[1]}s Map`;
+  const rangeMatch = cleaned.match(/^(\d{4})\s*[–-]\s*(\d{4})$/);
+  if (rangeMatch) {
+    const startYear = Number(rangeMatch[1]);
+    const endYear = Number(rangeMatch[2]);
+    if (startYear % 10 === 0 && endYear === startYear + 9) {
+      return `${startYear}s Map`;
+    }
+    return `${rangeMatch[1]}–${rangeMatch[2]} Map`;
+  }
   return `${cleaned} Map`;
 }
 

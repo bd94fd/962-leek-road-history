@@ -889,16 +889,12 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       await waitFor(() => {
         expect(desktopExplore.container.querySelectorAll('article').length).toBe(39);
       });
-      const desktopNorthwood = desktopExplore.container
-        .querySelector('[data-explore-media-mode] img[src*="commons_2024_aerial_northwood_park"]')
-        ?.closest('[data-explore-media-mode]');
       const desktopHazelhurst = desktopExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_hazelhurst_aqueduct"]')
         ?.closest('[data-explore-media-mode]');
       const desktopWarMemorial = desktopExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2006_bucknall_war_memorial"]')
         ?.closest('[data-explore-media-mode]');
-      expect(desktopNorthwood?.getAttribute('data-explore-media-mode')).toBe('matte');
       expect(desktopHazelhurst?.getAttribute('data-explore-media-mode')).toBe('matte');
       expect(desktopWarMemorial?.getAttribute('data-explore-media-mode')).toBe('cover');
       desktopExplore.unmount();
@@ -917,13 +913,13 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       await waitFor(() => {
         expect(mobileExplore.container.querySelectorAll('article').length).toBe(39);
       });
-      const mobileNorthwood = mobileExplore.container
-        .querySelector('[data-explore-media-mode] img[src*="commons_2024_aerial_northwood_park"]')
+      const mobileHazelhurst = mobileExplore.container
+        .querySelector('[data-explore-media-mode] img[src*="commons_2024_hazelhurst_aqueduct"]')
         ?.closest('[data-explore-media-mode]');
       const mobileWarMemorial = mobileExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2006_bucknall_war_memorial"]')
         ?.closest('[data-explore-media-mode]');
-      expect(mobileNorthwood?.getAttribute('data-explore-media-mode')).toBe('cover');
+      expect(mobileHazelhurst?.getAttribute('data-explore-media-mode')).toBe('cover');
       expect(mobileWarMemorial?.getAttribute('data-explore-media-mode')).toBe('matte');
       mobileExplore.unmount();
 

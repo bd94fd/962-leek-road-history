@@ -354,7 +354,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
           role="status"
           aria-live="polite"
           data-testid="historic-map-plate-extent-banner"
-          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#EEF4F0] border border-[#3E5C45]/35 text-xs text-ink-primary"
+          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-card-surface border border-[#3E5C45]/50 text-xs text-ink-primary"
         >
           <div className="flex items-center gap-2 min-w-0">
             <MapPin className="w-4 h-4 text-[#2B593F] shrink-0" aria-hidden="true" />
@@ -680,12 +680,12 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
               role="status"
               aria-live="polite"
               data-testid="gps-arrival-banner"
-              className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#EEF4F0] border border-[#3E5C45]/45 text-xs text-ink-primary shadow-card"
+              className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-card-surface border border-[#3E5C45]/55 text-xs text-ink-primary shadow-card"
             >
               <div className="flex items-center gap-2 min-w-0">
-                <LocateFixed className="w-4 h-4 text-[#2B593F] shrink-0" aria-hidden="true" />
+                <LocateFixed className="w-4 h-4 text-potteries-brick shrink-0" aria-hidden="true" />
                 <div className="min-w-0">
-                  <p className="font-semibold text-[#1F3A26] truncate">
+                  <p className="font-semibold text-ink-primary truncate">
                     Arrived near {arrivalBannerStop.stop.shortTitle} (
                     {arrivalBannerStop.walk.meters} m away)
                   </p>

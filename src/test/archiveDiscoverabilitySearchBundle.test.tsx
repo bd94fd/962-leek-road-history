@@ -286,7 +286,7 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
       const onQueryChange = vi.fn();
       render(
         <SourcesTab
-          initialQuery="archive-slot:rec-sro-d3098-14-46"
+          initialQuery="archive-slot:cat-sro-d3098-14-46"
           onQueryChange={onQueryChange}
           focusedItemId="source-sro_d3098_14_46"
           focusRequestNonce={1}

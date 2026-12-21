@@ -1040,7 +1040,7 @@ const LightboxModal = memo(function LightboxModal({
     >
       <div
         data-testid="lightbox-panel"
-        className={`lightbox-panel-reveal max-w-5xl w-full h-full sm:h-[88vh] sm:max-h-[92vh] bg-ink-primary rounded-none ${DESKTOP_MODAL_RADIUS_CLASS} overflow-hidden border-0 sm:border sm:border-white/20 shadow-modal flex flex-col`}
+        className={`lightbox-panel-reveal max-w-5xl w-full h-full sm:h-[88vh] sm:max-h-[92vh] bg-scrim-espresso rounded-none ${DESKTOP_MODAL_RADIUS_CLASS} overflow-hidden border-0 sm:border sm:border-white/20 shadow-modal flex flex-col`}
       >
         {/* Top bar: compact single-row 44px touch targets on mobile */}
         <div className="shrink-0 flex flex-nowrap items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 border-b border-white/15 text-white">
@@ -2033,7 +2033,7 @@ const LightboxModal = memo(function LightboxModal({
         {hasGalleryNav && isMobileViewport && (
           <div
             data-testid="lightbox-mobile-nav-footer"
-            className="shrink-0 px-3.5 py-2 border-t border-white/15 bg-ink-primary flex items-center justify-between gap-2"
+            className="shrink-0 px-3.5 py-2 border-t border-white/15 bg-scrim-espresso flex items-center justify-between gap-2"
           >
             <button
               type="button"

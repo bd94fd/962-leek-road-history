@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
@@ -111,11 +111,26 @@ describe('Stories-First Rebuild Preview (Option A + Option C)', () => {
       expect(screen.queryByTestId('private-archive-banner')).toBeNull();
     });
 
-    it('also supports ?view=private-962 query parameter to enter the unlisted house archive', async () => {
+    it('also supports ?view=private-962 query parameter, canonicalizes to #private/962, keeps primary tabs focusable, and clears query on Return to Stories', async () => {
+      const user = userEvent.setup();
       window.history.replaceState(null, '', '/?view=private-962');
       render(<App />);
 
-      expect(await screen.findByTestId('private-archive-banner')).toBeTruthy();
+      const banner = await screen.findByTestId('private-archive-banner');
+      expect(banner).toBeTruthy();
+      expect(window.location.search).toBe('');
+      expect(window.location.hash).toBe('#private/962');
+
+      // Desktop primary tabs stay keyboard-focusable (tabIndex=0 fallback) and tabpanel avoids dangling aria-labelledby="tab-house"
+      const primaryNav = screen.getByRole('navigation', { name: /Archive sections/i });
+      const tabs = within(primaryNav).getAllByRole('tab');
+      expect(tabs.some((t) => t.getAttribute('tabindex') === '0')).toBe(true);
+      const panel = document.getElementById('panel-house');
+      expect(panel?.getAttribute('aria-labelledby')).toBeNull();
+
+      await user.click(within(banner).getByRole('button', { name: /Return to Stories/i }));
+      expect(screen.queryByTestId('private-archive-banner')).toBeNull();
+      expect(window.location.search).toBe('');
     });
   });
 
@@ -205,6 +220,24 @@ describe('Stories-First Rebuild Preview (Option A + Option C)', () => {
 
       expect(screen.getByTestId('story-waveform-audio-deck')).toBeTruthy();
       expect(screen.getByTestId('story-audio-waveform')).toBeTruthy();
+
+      // Narrative-first on mobile: Story title and waveform audio deck appear before the hero <figure>
+      const titleEl = screen.getByRole('heading', { name: story.title });
+      const deckEl = screen.getByTestId('story-waveform-audio-deck');
+      const heroFigure = await waitFor(() => {
+        const fig = document.querySelector('dialog figure');
+        expect(fig).toBeTruthy();
+        return fig as HTMLElement;
+      });
+      expect(
+        titleEl.compareDocumentPosition(heroFigure) & Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+      expect(
+        deckEl.compareDocumentPosition(heroFigure) & Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+
+      // Public StoryReaderModal without onJumpToCompare hides story-reader-then-now-jump
+      expect(screen.queryByTestId('story-reader-then-now-jump')).toBeNull();
 
       // Female / Male Midlands voice toggle
       const voiceToggle = screen.getByTestId('story-voice-toggle');

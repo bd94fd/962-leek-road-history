@@ -308,8 +308,8 @@ export default function ResidentsTab({
                       </button>
                     ) : (
                       <span
-                        className={`font-mono-ref text-xs font-semibold px-2.5 py-1 rounded text-white ${
-                          isPre ? 'bg-blue-brick' : 'bg-[#1F4E5F]'
+                        className={`font-mono-ref text-xs font-semibold px-2.5 py-1 rounded ${
+                          isPre ? 'bg-blue-brick text-scrim-espresso' : 'bg-[#1F4E5F] text-white'
                         }`}
                       >
                         {item.badge}
