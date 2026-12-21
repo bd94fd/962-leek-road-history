@@ -6,6 +6,7 @@ import landingHeroMediaJson from '../data/landingHeroMedia.json';
 import type { WalkingAdventureId } from '../data/localStoriesIndex';
 import type { ExploreMediaEntry } from '../utils/exploreMedia';
 import type { HashStoryTheme, HashWalkProximity, TabId } from '../utils/hashState';
+import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { type OfflineTrailStatus, useOfflineTrailStatus } from '../utils/offlineTrailStatus';
 import { useOnlineStatus } from '../utils/onlineStatus';
 import { createRetryableLazy } from '../utils/retryableLazy';
@@ -186,6 +187,7 @@ const ExploreTab = memo(function ExploreTab({
   const fallbackOfflineTrailStatus = useOfflineTrailStatus();
   const resolvedOfflineTrailStatus = externalOfflineTrailStatus ?? fallbackOfflineTrailStatus;
   const heroPhoto = landingHeroMediaJson as ExploreMediaEntry;
+  const heroUseMatte = shouldUseArchivalMatte(heroPhoto?.variant, 3 / 2);
 
   const handleStartFeaturedStory = useCallback(() => {
     void import('../data/localStoriesIndex')
@@ -202,51 +204,57 @@ const ExploreTab = memo(function ExploreTab({
 
   return (
     <div className="space-y-3 sm:space-y-8">
-      {/* Compact Mobile / Full-Bleed Desktop Museum-Guide Hero */}
+      {/* Responsive Editorial Split (Desktop) / Stacked (Mobile & Tablet) Museum-Guide Hero */}
       <section
         aria-label="Featured local history story walk"
         data-testid="explore-stories-hero"
-        className="-mx-3.5 sm:mx-0 sm:rounded-2xl overflow-hidden relative bg-[#141210] shadow-floating"
+        className="rounded-2xl overflow-hidden bg-card-surface border border-border-hairline shadow-card"
       >
-        <div className="relative min-h-[188px] sm:aspect-[19/10] sm:min-h-[360px] max-h-[600px] flex flex-col justify-end">
-          <div className="absolute inset-0 w-full h-full overflow-hidden">
-            <ResponsivePicture
-              file={heroPhoto?.file ?? FEATURED_STORY.heroImageFile}
-              alt={heroPhoto?.alt ?? FEATURED_STORY.title}
-              variant={heroPhoto?.variant}
-              mode="display"
-              sizes="(min-width: 1200px) 1152px, 100vw"
-              width={heroPhoto?.variant?.width ?? 1280}
-              height={heroPhoto?.variant?.height ?? 850}
-              decoding="sync"
-              fetchPriority="high"
-              pictureClassName="block w-full h-full"
-              className="w-full h-full object-cover object-center"
-            />
-            {/* Rich Editorial Dark Gradient Scrim */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-center">
+          <div className="order-1 lg:order-2 lg:col-span-6 lg:p-5">
             <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-linear-to-t from-[#141210] via-[#141210]/65 to-[#141210]/25"
-            />
+              data-explore-hero-media-mode={heroUseMatte ? 'matte' : 'cover'}
+              className={`relative w-full aspect-[3/2] overflow-hidden border-b lg:border border-border-hairline lg:rounded-xl ${
+                heroUseMatte ? 'bg-surface-muted/80' : 'bg-surface-muted'
+              }`}
+            >
+              <ResponsivePicture
+                file={heroPhoto?.file ?? FEATURED_STORY.heroImageFile}
+                alt={heroPhoto?.alt ?? FEATURED_STORY.title}
+                variant={heroPhoto?.variant}
+                mode="display"
+                sizes="(min-width: 1024px) 560px, 100vw"
+                width={heroPhoto?.variant?.width ?? 1280}
+                height={heroPhoto?.variant?.height ?? 850}
+                decoding="sync"
+                fetchPriority="high"
+                pictureClassName="block w-full h-full"
+                className={
+                  heroUseMatte
+                    ? 'w-full h-full object-contain object-center p-2'
+                    : 'w-full h-full object-cover object-center'
+                }
+              />
+            </div>
           </div>
 
-          <div className="relative z-10 px-4 py-3 sm:p-8 lg:p-10 space-y-1.5 sm:space-y-4">
-            <div className="max-w-2xl space-y-2 sm:space-y-4">
+          <div className="order-2 lg:order-1 lg:col-span-6 px-4 py-4 sm:p-6 lg:p-8 lg:pr-4 space-y-3 sm:space-y-4">
+            <div className="space-y-2.5 sm:space-y-3.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/15 text-white text-xs font-semibold backdrop-blur-sm border border-white/20">
-                  <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-surface-muted text-ink-primary border border-border-hairline text-xs font-semibold">
+                  <Footprints className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
                   <span>{STORIES_COUNT} real stories on foot</span>
                 </span>
-                <span className="hidden sm:inline-flex px-3 py-1 rounded-full bg-potteries-brick text-white text-xs font-semibold shadow-card">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-potteries-brick text-white text-xs font-semibold shadow-card">
                   {FEATURED_STORY.walkShortLabel}
                 </span>
               </div>
 
-              <h2 className="text-xl sm:text-4xl lg:text-[2.75rem] font-semibold text-white leading-[1.15] tracking-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-semibold text-ink-primary leading-[1.15] tracking-tight">
                 Walks Through Time in Bucknall &amp; Hanley
               </h2>
 
-              <p className="hidden sm:block text-base text-surface-muted leading-relaxed max-w-xl">
+              <p className="hidden sm:block text-base text-ink-secondary leading-relaxed max-w-prose">
                 Steam trains behind the gardens, a canal bridge that lifts into the air, medieval
                 monks, glowing steel furnaces, and wartime secrets—all real stories within walking
                 distance.
@@ -257,7 +265,7 @@ const ExploreTab = memo(function ExploreTab({
               <button
                 type="button"
                 onClick={handleStartFeaturedStory}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-3 min-h-[44px] sm:min-h-[48px] rounded-xl sm:rounded-2xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-card"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2.5 sm:py-3 min-h-[44px] sm:min-h-[48px] rounded-xl sm:rounded-2xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-card"
               >
                 <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Start a Story Walk</span>
@@ -266,7 +274,7 @@ const ExploreTab = memo(function ExploreTab({
                 type="button"
                 aria-expanded={lookAroundOpen}
                 onClick={() => setLookAroundOpen((prev) => !prev)}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-3 min-h-[44px] sm:min-h-[48px] rounded-xl sm:rounded-2xl bg-[#1F5E5B] text-white hover:bg-[#174846] text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-card"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2.5 sm:py-3 min-h-[44px] sm:min-h-[48px] rounded-xl sm:rounded-2xl bg-[#1F5E5B] text-white hover:bg-[#174846] text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-card"
               >
                 <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Look Around You</span>
@@ -274,7 +282,7 @@ const ExploreTab = memo(function ExploreTab({
               <button
                 type="button"
                 onClick={() => onSelectTab('map')}
-                className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-2xl bg-white/15 text-white border border-white/60 hover:bg-white/25 backdrop-blur-sm text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-paper-bg"
+                className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-2xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
               >
                 <MapIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Open Time Travel Map</span>

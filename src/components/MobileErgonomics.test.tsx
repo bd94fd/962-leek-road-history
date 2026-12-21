@@ -839,10 +839,8 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       />
     );
 
-    const heroMedia = container.querySelector('section picture')?.parentElement?.parentElement;
-    expect(heroMedia?.className).toContain('min-h-[188px]');
-    expect(heroMedia?.className).toContain('sm:aspect-[19/10]');
-    expect(heroMedia?.className).toContain('sm:min-h-[360px]');
+    const heroMedia = container.querySelector('[data-explore-hero-media-mode]');
+    expect(heroMedia?.className).toContain('aspect-[3/2]');
 
     const storyGrid = await waitFor(() => {
       const el = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3');

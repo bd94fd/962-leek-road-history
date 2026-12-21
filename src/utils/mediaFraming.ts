@@ -34,7 +34,7 @@ function getAspectMismatchRatio(
  * Returns true when an archival plate should render uncropped (`object-contain`)
  * inside a warm archival matte (`bg-surface-muted/70`) instead of `object-cover`:
  * - Always true for `document-lossless` scans (maps, deeds, EPCs, floorplans, press).
- * - True whenever the aspect mismatch against `frameAspectRatio` exceeds `1.25x`.
+ * - True whenever the aspect mismatch against `frameAspectRatio` reaches or exceeds `1.25x`.
  */
 export function shouldUseArchivalMatte(
   variant: MediaVariantDimensions | undefined,
@@ -42,7 +42,7 @@ export function shouldUseArchivalMatte(
 ): boolean {
   if (!variant) return false;
   if (variant.profile === 'document-lossless') return true;
-  return getAspectMismatchRatio(variant, frameAspectRatio) > ASPECT_MISMATCH_THRESHOLD;
+  return getAspectMismatchRatio(variant, frameAspectRatio) >= ASPECT_MISMATCH_THRESHOLD;
 }
 
 /**

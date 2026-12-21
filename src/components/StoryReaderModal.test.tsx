@@ -399,4 +399,56 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
       });
     }
   });
+
+  it('stacks the mobile sticky header into two rows with an inline truncated eyebrow and right-aligned Close button', () => {
+    const { container } = render(
+      <StoryReaderModal
+        story={trailStories[0]}
+        stories={trailStories}
+        onNavigate={vi.fn()}
+        onClose={vi.fn()}
+        onShowOnMap={vi.fn()}
+        onSelectImage={vi.fn()}
+      />
+    );
+
+    const header = container.querySelector('header');
+    expect(header).toBeTruthy();
+
+    const headerRow = header?.firstElementChild as HTMLElement | null;
+    expect(headerRow?.className).toContain('flex-col');
+    expect(headerRow?.className).toContain('sm:flex-row');
+    expect(headerRow?.className).toContain('sm:items-center');
+    expect(headerRow?.className).toContain('sm:justify-between');
+    expect(headerRow?.className).toContain('py-2');
+    expect(headerRow?.className).toContain('sm:py-2.5');
+
+    const eyebrowParagraph = header?.querySelector('p');
+    expect(eyebrowParagraph?.className).toContain('truncate');
+    expect(eyebrowParagraph?.textContent).toContain('Stop 1 of 10');
+    expect(eyebrowParagraph?.textContent).toContain(' · ');
+    expect(eyebrowParagraph?.textContent).toContain('Trains & Canal Walk');
+
+    const saveBtn = screen.getByRole('button', { name: /Save story to research pack/i });
+    const citeBtn = screen.getByRole('button', { name: /Cite story/i });
+    const shareBtn = screen.getByRole('button', { name: /Share story/i });
+    const mapBtn = screen.getByRole('button', { name: 'Show on Map' });
+    const closeBtn = screen.getByRole('button', { name: 'Close story' });
+
+    expect(saveBtn.className).toContain('min-w-[44px]');
+    expect(saveBtn.className).toContain('min-h-[44px]');
+    expect(citeBtn.className).toContain('min-w-[44px]');
+    expect(citeBtn.className).toContain('min-h-[44px]');
+    expect(shareBtn.className).toContain('min-w-[44px]');
+    expect(shareBtn.className).toContain('min-h-[44px]');
+    expect(mapBtn.className).toContain('min-h-[44px]');
+    expect(closeBtn.className).toContain('w-11');
+    expect(closeBtn.className).toContain('h-11');
+    expect(closeBtn.className).toContain('sm:w-12');
+    expect(closeBtn.className).toContain('sm:h-12');
+    expect(closeBtn.className).toContain('ml-auto');
+    expect(closeBtn.className).toContain('sm:ml-0');
+    expect(closeBtn.parentElement?.className).toContain('w-full');
+    expect(closeBtn.parentElement?.className).toContain('sm:w-auto');
+  });
 });

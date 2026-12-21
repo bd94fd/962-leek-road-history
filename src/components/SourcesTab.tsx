@@ -182,7 +182,7 @@ function SourceSaveButton({
         const nextSaved = toggleSavedSource(sourceId);
         onStatus(nextSaved ? `Saved ${label} to collection` : `Removed ${label} from collection`);
       }}
-      className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+      className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] whitespace-nowrap rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
         saved
           ? 'bg-potteries-brick text-white border-potteries-brick'
           : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
@@ -892,7 +892,7 @@ export default function SourcesTab({
                             href={src.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg bg-white text-blue-brick border border-control-border hover:bg-potteries-brick hover:text-white hover:border-potteries-brick text-xs font-semibold transition-colors"
+                            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] whitespace-nowrap rounded-lg bg-white text-blue-brick border border-control-border hover:bg-potteries-brick hover:text-white hover:border-potteries-brick text-xs font-semibold transition-colors"
                           >
                             <span>Open record</span>
                             <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -902,7 +902,7 @@ export default function SourcesTab({
                         <button
                           type="button"
                           onClick={() => void handleCopyCitation(src)}
-                          className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+                          className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] whitespace-nowrap rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
                             isCopied
                               ? 'bg-[#2B593F] text-white border-[#2B593F]'
                               : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
@@ -926,7 +926,7 @@ export default function SourcesTab({
                   </div>
 
                   {src.accessNote && (
-                    <p className="text-[15px] leading-relaxed text-ink-secondary bg-white/80 border border-border-hairline rounded-lg px-3.5 py-2.5">
+                    <p className="max-w-prose text-[15px] leading-relaxed text-ink-secondary bg-white/80 border border-border-hairline rounded-lg px-3.5 py-2.5">
                       {src.accessNote}
                     </p>
                   )}

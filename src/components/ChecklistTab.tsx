@@ -483,7 +483,9 @@ const UnconfirmedLeadCard = memo(function UnconfirmedLeadCard({
       </div>
       <h3 className="text-base font-medium text-ink-primary">{lead.title}</h3>
       {lead.archiveReference.trim().toLowerCase() !== lead.title.trim().toLowerCase() && (
-        <p className="text-copy-meta font-mono-ref text-[#7A5714]">{lead.archiveReference}</p>
+        <p className="max-w-prose break-words text-copy-meta font-mono-ref text-[#7A5714]">
+          {lead.archiveReference}
+        </p>
       )}
       <p className="prose-measure text-sm text-ink-secondary">{lead.summary}</p>
       {lead.notes && (
@@ -528,7 +530,9 @@ const FollowUpTaskCard = memo(function FollowUpTaskCard({
         </span>
       </div>
       <h3 className="text-base font-medium text-ink-primary">{task.subject}</h3>
-      <p className="text-copy-meta font-mono-ref text-[#7A5714]">{task.archiveReference}</p>
+      <p className="max-w-prose break-words text-copy-meta font-mono-ref text-[#7A5714]">
+        {task.archiveReference}
+      </p>
       <p className="prose-measure text-sm text-ink-secondary">{task.notes}</p>
       <div className="pt-1 flex items-center gap-1.5 flex-wrap min-w-0">
         <CitationList sourceIds={task.sourceIds} compact maxVisible={3} />
