@@ -286,9 +286,13 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
       findComparisonIdsForStory(storyWithPair.id, storyWithPair.landmarkId)[0]
     );
 
-    // Show on Map forwards story.adventureId
+    // Show on Map forwards story.adventureId and story.id
     await user.click(screen.getByRole('button', { name: /Show on Map/i }));
-    expect(onShowOnMap).toHaveBeenCalledWith(storyWithPair.landmarkId, storyWithPair.adventureId);
+    expect(onShowOnMap).toHaveBeenCalledWith(
+      storyWithPair.landmarkId,
+      storyWithPair.adventureId,
+      storyWithPair.id
+    );
 
     // Story without comparison pair hides Then & Now buttons
     rerender(

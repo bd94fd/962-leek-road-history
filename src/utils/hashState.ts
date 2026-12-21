@@ -30,6 +30,31 @@ export const DEFAULT_GALLERY_FILTER_RESET = {
   sort: 'archive' as const,
 };
 
+export const DEFAULT_TAB_FILTER_RESET = {
+  ...DEFAULT_GALLERY_FILTER_RESET,
+  compare: null,
+  cmode: 'wipe' as const,
+  cb: 0,
+  ca: 0,
+  cpos: undefined,
+  sourceTier: 'all' as const,
+  sourceRepo: null,
+  sourceSaved: false,
+  sourcePage: 1,
+  checklistStatus: 'all' as const,
+  checklistQueue: 'all' as const,
+  checklistParish: null,
+  checklistRepo: null,
+  checklistLocality: null,
+  checklistCategory: null,
+  residentEra: 'all' as const,
+  priceSort: 'house' as const,
+  priceDir: 'asc' as const,
+  trail: null,
+  walk: 'all' as const,
+  theme: 'all' as const,
+};
+
 export function resolveDistinctCustomFallback(
   otherFile: string,
   preferred: string,
@@ -327,7 +352,9 @@ type HashDiagnosticKind =
   | 'invalid_explore_trail'
   | 'invalid_img'
   | 'invalid_item'
-  | 'invalid_source';
+  | 'invalid_source'
+  | 'invalid_filter_param'
+  | 'invalid_page_param';
 
 export interface HashDiagnostic {
   kind: HashDiagnosticKind;
@@ -852,7 +879,14 @@ export function parseHashStateWithDiagnostics(
     normalizedTab = 'explore';
   }
   const tab: TabId = normalizedTab;
-  const cat: 'All' | GalleryCategory = isValidCategory(rawCat) ? rawCat : 'All';
+  let cat: 'All' | GalleryCategory = 'All';
+  if (rawCat !== null && rawCat.trim() !== '') {
+    if (isValidCategory(rawCat)) {
+      cat = rawCat;
+    } else {
+      diagnostics.push({ kind: 'invalid_filter_param', param: 'cat', rawValue: rawCat });
+    }
+  }
   let img: string | null = null;
   if (rawImg && rawImg.trim().length > 0) {
     if (!validFiles || validFiles.has(rawImg)) {
@@ -978,33 +1012,48 @@ export function parseHashStateWithDiagnostics(
       diagnostics.push({ kind: 'invalid_compare_param', param: 'cpos', rawValue: rawCpos });
     }
   }
-  if (
-    rawGview &&
-    (VALID_GALLERY_VIEW_MODES as readonly string[]).includes(rawGview.trim()) &&
-    rawGview.trim() !== 'grid'
-  ) {
-    state.gview = rawGview.trim() as HashGalleryViewMode;
+  if (rawGview !== null && rawGview.trim() !== '') {
+    const trimmedGview = rawGview.trim();
+    if ((VALID_GALLERY_VIEW_MODES as readonly string[]).includes(trimmedGview)) {
+      if (trimmedGview !== 'grid') {
+        state.gview = trimmedGview as HashGalleryViewMode;
+      }
+    } else {
+      diagnostics.push({ kind: 'invalid_filter_param', param: 'gview', rawValue: rawGview });
+    }
   }
   if (rawCol && rawCol.trim().length > 0) {
     state.col = rawCol.trim();
   }
 
-  if (
-    tab !== 'prices' &&
-    rawSort &&
-    (VALID_GALLERY_SORTS as readonly string[]).includes(rawSort) &&
-    rawSort !== 'archive'
-  ) {
-    state.sort = rawSort as HashGallerySort;
+  if (tab !== 'prices' && rawSort !== null && rawSort.trim() !== '') {
+    if ((VALID_GALLERY_SORTS as readonly string[]).includes(rawSort)) {
+      if (rawSort !== 'archive') {
+        state.sort = rawSort as HashGallerySort;
+      }
+    } else {
+      diagnostics.push({ kind: 'invalid_filter_param', param: 'sort', rawValue: rawSort });
+    }
   }
-  if (rawLic && (VALID_LICENCE_TIERS as readonly string[]).includes(rawLic) && rawLic !== 'All') {
-    state.lic = rawLic as HashLicenceTier;
+  if (rawLic !== null && rawLic.trim() !== '') {
+    if ((VALID_LICENCE_TIERS as readonly string[]).includes(rawLic)) {
+      if (rawLic !== 'All') {
+        state.lic = rawLic as HashLicenceTier;
+      }
+    } else {
+      diagnostics.push({ kind: 'invalid_filter_param', param: 'lic', rawValue: rawLic });
+    }
   }
   if (rawGeo === '1' || rawGeo === 'true') {
     state.geo = true;
   }
-  if (rawDecade && DECADE_PATTERN.test(rawDecade.trim())) {
-    state.decade = rawDecade.trim();
+  if (rawDecade !== null && rawDecade.trim() !== '') {
+    const trimmedDecade = rawDecade.trim();
+    if (DECADE_PATTERN.test(trimmedDecade)) {
+      state.decade = trimmedDecade;
+    } else {
+      diagnostics.push({ kind: 'invalid_filter_param', param: 'decade', rawValue: rawDecade });
+    }
   }
   if (rawSource && rawSource.trim().length > 0) {
     const trimmedSource = rawSource.trim();
@@ -1022,12 +1071,14 @@ export function parseHashStateWithDiagnostics(
     state.gallerySaved = true;
   }
   if (tab === 'sources') {
-    if (
-      rawTier &&
-      (VALID_SOURCE_TIERS as readonly string[]).includes(rawTier) &&
-      rawTier !== 'all'
-    ) {
-      state.sourceTier = rawTier as HashSourceTier;
+    if (rawTier !== null && rawTier.trim() !== '') {
+      if ((VALID_SOURCE_TIERS as readonly string[]).includes(rawTier)) {
+        if (rawTier !== 'all') {
+          state.sourceTier = rawTier as HashSourceTier;
+        }
+      } else {
+        diagnostics.push({ kind: 'invalid_filter_param', param: 'tier', rawValue: rawTier });
+      }
     }
     if (rawRepo && rawRepo !== 'all') {
       state.sourceRepo = rawRepo;
@@ -1035,27 +1086,40 @@ export function parseHashStateWithDiagnostics(
     if (rawSaved === '1' || rawSaved === 'true') {
       state.sourceSaved = true;
     }
-    if (rawPage && /^\d+$/.test(rawPage)) {
-      const parsedPage = Number(rawPage);
-      if (Number.isSafeInteger(parsedPage) && parsedPage > 1) {
-        state.sourcePage = parsedPage;
+    if (rawPage !== null && rawPage.trim() !== '') {
+      const trimmedPage = rawPage.trim();
+      if (/^\d+$/.test(trimmedPage)) {
+        const parsedPage = Number(trimmedPage);
+        if (Number.isSafeInteger(parsedPage) && parsedPage >= 1) {
+          if (parsedPage > 1) {
+            state.sourcePage = parsedPage;
+          }
+        } else {
+          diagnostics.push({ kind: 'invalid_page_param', param: 'page', rawValue: rawPage });
+        }
+      } else {
+        diagnostics.push({ kind: 'invalid_page_param', param: 'page', rawValue: rawPage });
       }
     }
   }
   if (tab === 'checklist') {
-    if (
-      rawStatus &&
-      (VALID_CHECKLIST_STATUSES as readonly string[]).includes(rawStatus) &&
-      rawStatus !== 'all'
-    ) {
-      state.checklistStatus = rawStatus as HashChecklistStatus;
+    if (rawStatus !== null && rawStatus.trim() !== '') {
+      if ((VALID_CHECKLIST_STATUSES as readonly string[]).includes(rawStatus)) {
+        if (rawStatus !== 'all') {
+          state.checklistStatus = rawStatus as HashChecklistStatus;
+        }
+      } else {
+        diagnostics.push({ kind: 'invalid_filter_param', param: 'status', rawValue: rawStatus });
+      }
     }
-    if (
-      rawQueue &&
-      (VALID_CHECKLIST_QUEUES as readonly string[]).includes(rawQueue) &&
-      rawQueue !== 'all'
-    ) {
-      state.checklistQueue = rawQueue as HashChecklistQueue;
+    if (rawQueue !== null && rawQueue.trim() !== '') {
+      if ((VALID_CHECKLIST_QUEUES as readonly string[]).includes(rawQueue)) {
+        if (rawQueue !== 'all') {
+          state.checklistQueue = rawQueue as HashChecklistQueue;
+        }
+      } else {
+        diagnostics.push({ kind: 'invalid_filter_param', param: 'queue', rawValue: rawQueue });
+      }
     }
     if (rawParish && rawParish !== 'all') {
       state.checklistParish = rawParish;
@@ -1063,23 +1127,47 @@ export function parseHashStateWithDiagnostics(
     if (rawRepo && rawRepo !== 'all') {
       state.checklistRepo = rawRepo;
     }
-    if (rawLocality && (VALID_CHECKLIST_LOCALITIES as readonly string[]).includes(rawLocality)) {
-      state.checklistLocality = rawLocality as HashChecklistLocality;
+    if (rawLocality !== null && rawLocality.trim() !== '') {
+      if ((VALID_CHECKLIST_LOCALITIES as readonly string[]).includes(rawLocality)) {
+        state.checklistLocality = rawLocality as HashChecklistLocality;
+      } else {
+        diagnostics.push({
+          kind: 'invalid_filter_param',
+          param: 'locality',
+          rawValue: rawLocality,
+        });
+      }
     }
-    if (rawLeadCat && (VALID_CHECKLIST_CATEGORIES as readonly string[]).includes(rawLeadCat)) {
-      state.checklistCategory = rawLeadCat as HashChecklistCategory;
+    if (rawLeadCat !== null && rawLeadCat.trim() !== '') {
+      if ((VALID_CHECKLIST_CATEGORIES as readonly string[]).includes(rawLeadCat)) {
+        state.checklistCategory = rawLeadCat as HashChecklistCategory;
+      } else {
+        diagnostics.push({
+          kind: 'invalid_filter_param',
+          param: 'leadCat',
+          rawValue: rawLeadCat,
+        });
+      }
     }
   }
   if (tab === 'prices') {
-    if (
-      rawSort &&
-      (VALID_PRICE_SORTS as readonly string[]).includes(rawSort) &&
-      rawSort !== 'house'
-    ) {
-      state.priceSort = rawSort as HashPriceSort;
+    if (rawSort !== null && rawSort.trim() !== '') {
+      if ((VALID_PRICE_SORTS as readonly string[]).includes(rawSort)) {
+        if (rawSort !== 'house') {
+          state.priceSort = rawSort as HashPriceSort;
+        }
+      } else {
+        diagnostics.push({ kind: 'invalid_filter_param', param: 'sort', rawValue: rawSort });
+      }
     }
-    if (rawDir && (VALID_SORT_DIRS as readonly string[]).includes(rawDir) && rawDir !== 'asc') {
-      state.priceDir = rawDir as HashSortDir;
+    if (rawDir !== null && rawDir.trim() !== '') {
+      if ((VALID_SORT_DIRS as readonly string[]).includes(rawDir)) {
+        if (rawDir !== 'asc') {
+          state.priceDir = rawDir as HashSortDir;
+        }
+      } else {
+        diagnostics.push({ kind: 'invalid_filter_param', param: 'dir', rawValue: rawDir });
+      }
     }
   }
   if (tab === 'explore') {
@@ -1094,19 +1182,23 @@ export function parseHashStateWithDiagnostics(
         });
       }
     }
-    if (
-      rawTheme &&
-      (VALID_STORY_THEME_IDS as readonly string[]).includes(rawTheme) &&
-      rawTheme !== 'all'
-    ) {
-      state.theme = rawTheme as HashStoryTheme;
+    if (rawTheme !== null && rawTheme.trim() !== '') {
+      if ((VALID_STORY_THEME_IDS as readonly string[]).includes(rawTheme)) {
+        if (rawTheme !== 'all') {
+          state.theme = rawTheme as HashStoryTheme;
+        }
+      } else {
+        diagnostics.push({ kind: 'invalid_filter_param', param: 'theme', rawValue: rawTheme });
+      }
     }
-    if (
-      rawWalk &&
-      (VALID_WALK_PROXIMITIES as readonly string[]).includes(rawWalk) &&
-      rawWalk !== 'all'
-    ) {
-      state.walk = rawWalk as HashWalkProximity;
+    if (rawWalk !== null && rawWalk.trim() !== '') {
+      if ((VALID_WALK_PROXIMITIES as readonly string[]).includes(rawWalk)) {
+        if (rawWalk !== 'all') {
+          state.walk = rawWalk as HashWalkProximity;
+        }
+      } else {
+        diagnostics.push({ kind: 'invalid_filter_param', param: 'walk', rawValue: rawWalk });
+      }
     }
   }
 
@@ -1385,7 +1477,7 @@ export function buildHashState(state: ArchiveUrlState): string {
   const effectiveTab: TabId = state.tab === 'house' ? 'overview' : state.tab;
   if (
     effectiveTab !== 'explore' ||
-    state.cat !== 'All' ||
+    (state.tab === 'gallery' && state.cat !== 'All') ||
     state.img ||
     story ||
     item ||

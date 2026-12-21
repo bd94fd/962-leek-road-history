@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Clock,
   Columns2,
   Compass,
   Copy,
@@ -35,6 +36,7 @@ import {
   useAudioTourTime,
 } from '../contexts/audioTourTypes';
 import { findComparisonIdsForStory, getComparisonPairLabel } from '../data/comparisonPairsIndex';
+import { TIMELINE_EVENTS_BY_LANDMARK_ID } from '../data/landmarkTimelineIndex';
 import { findGlossaryTermsInText } from '../data/localGlossary';
 import type { EnrichedLocalStory } from '../data/localStories';
 import {
@@ -45,7 +47,7 @@ import {
   type WalkingAdventureId,
 } from '../data/localStoriesIndex';
 import type { MapLandmark } from '../data/mapData';
-import type { GalleryItem } from '../data/types';
+import type { GalleryItem, TimelineEvent } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { CITATION_STYLES, formatStoryCitation, useCitationStyle } from '../utils/citationFormat';
@@ -56,6 +58,7 @@ import {
   DISCLOSURE_REVEAL_CLASS,
   getRotatingChevronClass,
 } from '../utils/overlayPrimitives';
+import { getResidentRecordId } from '../utils/recordIds';
 import { createRetryableLazy } from '../utils/retryableLazy';
 import { toggleSavedStory, useIsSavedItem } from '../utils/savedCollection';
 import { shareStoryLink } from '../utils/shareStory';
@@ -140,9 +143,12 @@ interface StoryReaderModalProps {
   onNavigate?: (story: EnrichedLocalStory) => void;
   onNavigateId?: (storyId: string) => void;
   onClose: () => void;
-  onShowOnMap: (landmarkId: string, trailId?: WalkingAdventureId) => void;
+  onShowOnMap: (landmarkId: string, trailId?: WalkingAdventureId, storyId?: string) => void;
   onJumpToCompare?: (pairId: string) => void;
   onJumpToGalleryQuery?: (query: string) => void;
+  onJumpToTimelineEvent?: (eventId: string) => void;
+  onJumpToTimelineEra?: (era: TimelineEvent['era']) => void;
+  onJumpToResident?: (residentRecordId: string) => void;
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
   isLightboxOpen?: boolean;
 }
@@ -262,6 +268,9 @@ function StoryReaderModalInner({
   onShowOnMap,
   onJumpToCompare,
   onJumpToGalleryQuery,
+  onJumpToTimelineEvent,
+  onJumpToTimelineEra,
+  onJumpToResident,
   onSelectImage,
   isLightboxOpen = false,
   hasExternalAudioProvider,
@@ -818,7 +827,7 @@ function StoryReaderModalInner({
               <button
                 type="button"
                 onClick={() => {
-                  onShowOnMap(story.landmarkId, story.adventureId);
+                  onShowOnMap(story.landmarkId, story.adventureId, story.id);
                 }}
                 aria-label="Show on Map"
                 className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full bg-[#1F5E5B] text-white hover:bg-[#174846] text-xs font-semibold transition-colors cursor-pointer shadow-card"
@@ -1048,6 +1057,44 @@ function StoryReaderModalInner({
                   />
                   <span>{story.sourceIds.length} verified sources</span>
                 </button>
+                {(() => {
+                  const linkedTimelineEvent =
+                    TIMELINE_EVENTS_BY_LANDMARK_ID[story.landmarkId]?.[0] ?? null;
+                  const fallbackEra = story.timelineEras?.[0] ?? null;
+                  if (linkedTimelineEvent && onJumpToTimelineEvent) {
+                    return (
+                      <button
+                        type="button"
+                        data-testid="story-reader-timeline-link"
+                        onClick={() => onJumpToTimelineEvent(linkedTimelineEvent.id)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-surface-muted text-ink-secondary hover:text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
+                      >
+                        <Clock
+                          className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
+                          aria-hidden="true"
+                        />
+                        <span>View on Timeline ({linkedTimelineEvent.year})</span>
+                      </button>
+                    );
+                  }
+                  if (fallbackEra && onJumpToTimelineEra) {
+                    return (
+                      <button
+                        type="button"
+                        data-testid="story-reader-timeline-link"
+                        onClick={() => onJumpToTimelineEra(fallbackEra)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-surface-muted text-ink-secondary hover:text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
+                      >
+                        <Clock
+                          className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
+                          aria-hidden="true"
+                        />
+                        <span>View on Timeline ({fallbackEra})</span>
+                      </button>
+                    );
+                  }
+                  return null;
+                })()}
                 {onJumpToCompare && comparisonPairIds.length > 0 && (
                   <div
                     data-testid="story-reader-compare-actions"
@@ -1428,44 +1475,90 @@ function StoryReaderModalInner({
             )}
 
             {/* Factual Census & Directory Snapshot: Who Lived Nearby */}
-            {storyResidents.length > 0 && (
-              <section
-                aria-labelledby="who-lived-here-heading"
-                className="rounded-2xl bg-white border border-border-hairline p-4 sm:p-5 space-y-3 shadow-card"
-              >
-                <div className="flex items-center gap-2 text-[#1F4E5F]">
-                  <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <h3 id="who-lived-here-heading" className="text-micro-label font-sans">
-                    Who Lived Nearby? · Verified 1891–1932 Census &amp; Directories
-                  </h3>
-                </div>
-                <p className="text-copy-secondary text-ink-secondary">
-                  Real neighbours recorded in Trent Terrace along Leek Road in verified census
-                  returns and Kelly&apos;s trade directories:
-                </p>
-                <ul className="space-y-2.5">
-                  {storyResidents.map((resident) => (
-                    <li
-                      key={`${resident.oldNo}-${resident.name}`}
-                      className="rounded-xl bg-paper-bg border border-border-hairline p-3 space-y-1"
-                    >
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <span className="text-sm font-semibold text-ink-primary">
-                          {resident.name}
-                        </span>
-                        <span className="text-xs font-semibold text-potteries-brick tabular-nums">
-                          {resident.oldNo}, Trent Terrace · {resident.dates}
-                        </span>
-                      </div>
-                      <p className="text-copy-secondary font-medium text-[#1F5E5B]">
-                        {resident.tradeOrRole}
-                      </p>
-                      <p className="text-copy-secondary text-ink-secondary">{resident.biography}</p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+            {storyResidents.length > 0 &&
+              (() => {
+                let minYear = Number.POSITIVE_INFINITY;
+                let maxYear = Number.NEGATIVE_INFINITY;
+                for (const resident of storyResidents) {
+                  const matches = resident.dates.match(/\b(1[6-9]\d{2}|20\d{2})\b/g);
+                  if (!matches) continue;
+                  for (const match of matches) {
+                    const y = Number(match);
+                    if (y < minYear) minYear = y;
+                    if (y > maxYear) maxYear = y;
+                  }
+                }
+                const residentSpanLabel =
+                  Number.isFinite(minYear) && Number.isFinite(maxYear)
+                    ? minYear === maxYear
+                      ? `Verified ${minYear} Census & Directories`
+                      : `Verified ${minYear}–${maxYear} Census & Directories`
+                    : 'Verified Census & Directories';
+                return (
+                  <section
+                    aria-labelledby="who-lived-here-heading"
+                    className="rounded-2xl bg-white border border-border-hairline p-4 sm:p-5 space-y-3 shadow-card"
+                  >
+                    <div className="flex items-center gap-2 text-[#1F4E5F]">
+                      <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <h3 id="who-lived-here-heading" className="text-micro-label font-sans">
+                        Who Lived Nearby? · {residentSpanLabel}
+                      </h3>
+                    </div>
+                    <p className="text-copy-secondary text-ink-secondary">
+                      Real neighbours recorded in Trent Terrace along Leek Road in verified census
+                      returns and Kelly&apos;s trade directories:
+                    </p>
+                    <ul className="space-y-2.5">
+                      {storyResidents.map((resident) => {
+                        const residentRecordId = getResidentRecordId(resident.oldNo, resident.name);
+                        const cardContent = (
+                          <>
+                            <span className="flex flex-wrap items-baseline justify-between gap-2">
+                              <span className="text-sm font-semibold text-ink-primary">
+                                {resident.name}
+                              </span>
+                              <span className="text-xs font-semibold text-potteries-brick tabular-nums">
+                                {resident.oldNo}, Trent Terrace · {resident.dates}
+                              </span>
+                            </span>
+                            <span className="block text-copy-secondary font-medium text-[#1F5E5B]">
+                              {resident.tradeOrRole}
+                            </span>
+                            <span className="block text-copy-secondary text-ink-secondary">
+                              {resident.biography}
+                            </span>
+                            {onJumpToResident && (
+                              <span className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-potteries-brick">
+                                <span>View in Residents directory</span>
+                                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                              </span>
+                            )}
+                          </>
+                        );
+                        return (
+                          <li key={`${resident.oldNo}-${resident.name}`}>
+                            {onJumpToResident ? (
+                              <button
+                                type="button"
+                                data-testid={`story-resident-link-${residentRecordId}`}
+                                onClick={() => onJumpToResident(residentRecordId)}
+                                className="w-full text-left rounded-xl bg-paper-bg border border-control-border hover:border-potteries-brick hover:bg-surface-muted p-3 space-y-1 transition-colors cursor-pointer"
+                              >
+                                {cardContent}
+                              </button>
+                            ) : (
+                              <div className="rounded-xl bg-paper-bg border border-border-hairline p-3 space-y-1">
+                                {cardContent}
+                              </div>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                );
+              })()}
 
             {/* Local Words Explained (Potteries & North Staffordshire Glossary) */}
             {glossaryMatches.length > 0 && (

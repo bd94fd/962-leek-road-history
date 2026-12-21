@@ -53,6 +53,21 @@ export async function hasDeepLinkComparePair(compareId: string): Promise<boolean
   return COMPARISON_PAIRS.some((pair) => pair.id === compareId);
 }
 
+export async function hasDeepLinkGalleryDecade(decade: string): Promise<boolean> {
+  const [{ GALLERY_ITEMS }, { getGalleryDecadeOptions }] = await Promise.all([
+    import('../data/galleryData'),
+    import('./galleryFilters'),
+  ]);
+  return getGalleryDecadeOptions(GALLERY_ITEMS).some((opt) => opt.value === decade);
+}
+
+export async function resolveDeepLinkSourcesMaxPage(sourcesPerPage = 25): Promise<number> {
+  const { loadAllSources } = await import('./lazySources');
+  const sources = await loadAllSources();
+  const totalCount = Object.values(sources).filter((src) => src !== undefined).length;
+  return Math.max(1, Math.ceil(totalCount / Math.max(1, sourcesPerPage)));
+}
+
 export async function hasDeepLinkItem(tab: TabId, itemId: string): Promise<boolean> {
   switch (tab) {
     case 'sources': {
@@ -121,17 +136,26 @@ export async function hasDeepLinkItem(tab: TabId, itemId: string): Promise<boole
     case 'map': {
       const { LANDMARK_INDEX_BY_ID } = await import('../data/landmarkIndex');
       if (LANDMARK_INDEX_BY_ID.has(itemId)) return true;
-      const { BGS_BOREHOLES, STATUTORY_HERITAGE_RECORDS, HISTORIC_AERIAL_VIEWS } = await import(
-        '../data/mapData'
-      );
+      const {
+        ARCGIS_GEOJSON_OVERLAYS,
+        BGS_BOREHOLES,
+        STATUTORY_HERITAGE_RECORDS,
+        HISTORIC_AERIAL_VIEWS,
+      } = await import('../data/mapData');
       return (
         BGS_BOREHOLES.some((bh) => `bgs-borehole-${bh.id}` === itemId) ||
         STATUTORY_HERITAGE_RECORDS.some((rec) => `statutory-heritage-${rec.id}` === itemId) ||
-        HISTORIC_AERIAL_VIEWS.some((view) => `map-aerial-${view.id}` === itemId)
+        HISTORIC_AERIAL_VIEWS.some((view) => `map-aerial-${view.id}` === itemId) ||
+        ARCGIS_GEOJSON_OVERLAYS.some((overlay) => `map-arcgis-${overlay.id}` === itemId)
       );
     }
     case 'explore': {
-      return itemId === 'family-stamp-book-heading';
+      if (itemId === 'family-stamp-book-heading') return true;
+      if (itemId.startsWith('glossary-')) {
+        const { LOCAL_GLOSSARY_TERMS } = await import('../data/localGlossary');
+        return LOCAL_GLOSSARY_TERMS.some((entry) => `glossary-${entry.id}` === itemId);
+      }
+      return false;
     }
     case 'gallery': {
       return false;

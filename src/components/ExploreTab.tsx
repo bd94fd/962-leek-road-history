@@ -33,6 +33,7 @@ interface ExploreTabProps {
   onQueryChange?: (query: string) => void;
   focusedItemId?: string | null;
   focusRequestNonce?: number;
+  onClearFocus?: () => void;
   initialAdventureId?: WalkingAdventureId | null;
   selectedAdventureId?: WalkingAdventureId | null;
   onSelectAdventure?: (adventureId: WalkingAdventureId | null) => void;
@@ -82,6 +83,7 @@ const ExploreTab = memo(function ExploreTab({
   onQueryChange,
   focusedItemId = null,
   focusRequestNonce = 0,
+  onClearFocus,
   initialAdventureId = null,
   selectedAdventureId: controlledAdventureId,
   onSelectAdventure,
@@ -354,6 +356,7 @@ const ExploreTab = memo(function ExploreTab({
                   onQueryChange={onQueryChange}
                   focusedItemId={focusedItemId}
                   focusRequestNonce={focusRequestNonce}
+                  onClearFocus={onClearFocus}
                   initialAdventureId={initialAdventureId}
                   controlledAdventureId={controlledAdventureId}
                   isOnline={isOnline}

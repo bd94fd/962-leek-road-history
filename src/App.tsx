@@ -15,7 +15,7 @@ import { useAudioTourPlaybackOptional } from './contexts/audioTourTypes';
 import { GALLERY_COUNT, SOURCES_COUNT } from './data/landingData';
 import type { WalkingAdventureId } from './data/localStoriesIndex';
 import { type CanonicalGuidedTourId, GUIDED_TOUR_IDS } from './data/mapRegistry';
-import type { GalleryCategory, GalleryItem } from './data/types';
+import type { GalleryCategory, GalleryItem, TimelineEvent } from './data/types';
 import { useCssHeightVar } from './hooks/useCssHeightVar';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import type { ArchiveSearchHit } from './utils/archiveSearch';
@@ -25,6 +25,7 @@ import {
   DEFAULT_CUSTOM_AFTER_FILE,
   DEFAULT_CUSTOM_BEFORE_FILE,
   DEFAULT_GALLERY_FILTER_RESET,
+  DEFAULT_TAB_FILTER_RESET,
   getHouseSubTab,
   getPrimaryNavId,
   type HashChecklistCategory,
@@ -163,7 +164,22 @@ function describeHashDiagnostics(diagnostics: HashDiagnostic[]): string {
       return `That walking trail (“${first.rawValue}”) was not recognised. Showing all local stories instead.`;
     case 'invalid_source':
       return `That source link parameter (“${first.rawValue}”) was not recognised on this tab.`;
+    case 'invalid_filter_param':
+      return `That filter setting (“${first.param}=${first.rawValue}”) was not recognised and has been reset to defaults.`;
+    case 'invalid_page_param':
+      return `That page number (“${first.rawValue}”) was not valid, so page 1 is shown.`;
   }
+}
+
+type ModalHistoryLayer = 'lightbox' | 'story';
+
+function getCurrentModalHistoryLayer(): ModalHistoryLayer | null {
+  if (typeof window === 'undefined') return null;
+  const state = window.history.state as { __archiveModalLayer?: unknown } | null;
+  if (state?.__archiveModalLayer === 'lightbox' || state?.__archiveModalLayer === 'story') {
+    return state.__archiveModalLayer;
+  }
+  return null;
 }
 
 function TabLoadingFallback() {
@@ -391,6 +407,7 @@ export default function App() {
   const lastHouseSubTabRef = useRef<HouseSubTabId>(lastHouseSubTab);
   lastHouseSubTabRef.current = lastHouseSubTab;
   const [focusRequestNonce, setFocusRequestNonce] = useState(0);
+  const [mapFocusStoryId, setMapFocusStoryId] = useState<string | null>(null);
   const [autoStartMapTour, setAutoStartMapTour] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [searchFocusTrigger, setSearchFocusTrigger] = useState(0);
@@ -468,6 +485,8 @@ export default function App() {
   const houseSubTabRefs = useRef<Partial<Record<HouseSubTabId, HTMLButtonElement | null>>>({});
   const deepLinkRequestRef = useRef(0);
   const storyDeepLinkRequestRef = useRef(0);
+  const decadeDeepLinkRequestRef = useRef(0);
+  const sourcesPageDeepLinkRequestRef = useRef(0);
   const compareDeepLinkRequestRef = useRef(0);
   const itemDeepLinkRequestRef = useRef(0);
   const queryHashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -526,40 +545,45 @@ export default function App() {
   const lastSyncedNavRef = useRef<{ hash: string; eventType: string } | null>(null);
 
   const pushUrlHash = useCallback(
-    (next: ArchiveUrlState) => {
+    (next: ArchiveUrlState, historyState: Record<string, unknown> | null = null) => {
       cancelPendingQueryHashUpdate();
       lastSyncedNavRef.current = null;
       if (typeof window === 'undefined') return;
       const nextHash = buildHashState(next);
       if (window.location.hash === nextHash) return;
       const targetUrl = nextHash || `${window.location.pathname}${window.location.search}`;
-      window.history.pushState(null, '', targetUrl);
+      window.history.pushState(historyState, '', targetUrl);
     },
     [cancelPendingQueryHashUpdate]
   );
 
   const replaceUrlHash = useCallback(
-    (next: ArchiveUrlState) => {
+    (next: ArchiveUrlState, historyState?: Record<string, unknown> | null) => {
       cancelPendingQueryHashUpdate();
       lastSyncedNavRef.current = null;
       if (typeof window === 'undefined') return;
       const nextHash = buildHashState(next);
-      if (window.location.hash === nextHash) return;
+      if (window.location.hash === nextHash && historyState === undefined) return;
       const targetUrl = nextHash || `${window.location.pathname}${window.location.search}`;
-      window.history.replaceState(null, '', targetUrl);
+      const nextState = historyState !== undefined ? historyState : window.history.state;
+      window.history.replaceState(nextState, '', targetUrl);
     },
     [cancelPendingQueryHashUpdate]
   );
 
   const commitUrlState = useCallback(
-    (patch: Partial<CanonicalUrlState>, historyMode: 'push' | 'replace' | 'none' = 'push') => {
+    (
+      patch: Partial<CanonicalUrlState>,
+      historyMode: 'push' | 'replace' | 'none' = 'push',
+      historyState?: Record<string, unknown> | null
+    ) => {
       const next: CanonicalUrlState = { ...urlStateRef.current, ...patch };
       urlStateRef.current = next;
       dispatchUrlState({ type: 'SET', state: next });
       if (historyMode === 'push') {
-        pushUrlHash(next);
+        pushUrlHash(next, historyState ?? null);
       } else if (historyMode === 'replace') {
-        replaceUrlHash(next);
+        replaceUrlHash(next, historyState);
       }
       return next;
     },
@@ -702,6 +726,62 @@ export default function App() {
     [commitUrlState]
   );
 
+  const resolveDeepLinkGalleryDecade = useCallback(
+    (tab: TabId, decade: string | null | undefined) => {
+      const requestId = ++decadeDeepLinkRequestRef.current;
+      if (tab !== 'gallery' || !decade) return;
+      import('./utils/deepLinkResolvers')
+        .then(({ hasDeepLinkGalleryDecade }) => hasDeepLinkGalleryDecade(decade))
+        .then((exists) => {
+          if (decadeDeepLinkRequestRef.current !== requestId) return;
+          if (
+            !exists &&
+            urlStateRef.current.tab === 'gallery' &&
+            urlStateRef.current.decade === decade
+          ) {
+            commitUrlState({ decade: null }, 'replace');
+            setRouteNotice({
+              message: describeHashDiagnostics([
+                { kind: 'invalid_filter_param', param: 'decade', rawValue: decade },
+              ]),
+            });
+          }
+        })
+        .catch(() => {
+          // Leave decade param untouched on transient chunk error
+        });
+    },
+    [commitUrlState]
+  );
+
+  const resolveDeepLinkSourcesPage = useCallback(
+    (tab: TabId, page: number | undefined) => {
+      const requestId = ++sourcesPageDeepLinkRequestRef.current;
+      if (tab !== 'sources' || !page || page <= 1) return;
+      import('./utils/deepLinkResolvers')
+        .then(({ resolveDeepLinkSourcesMaxPage }) => resolveDeepLinkSourcesMaxPage(25))
+        .then((maxPage) => {
+          if (sourcesPageDeepLinkRequestRef.current !== requestId) return;
+          if (
+            page > maxPage &&
+            urlStateRef.current.tab === 'sources' &&
+            urlStateRef.current.sourcePage === page
+          ) {
+            commitUrlState({ sourcePage: 1 }, 'replace');
+            setRouteNotice({
+              message: describeHashDiagnostics([
+                { kind: 'invalid_page_param', param: 'page', rawValue: String(page) },
+              ]),
+            });
+          }
+        })
+        .catch(() => {
+          // Leave page param untouched on transient chunk error
+        });
+    },
+    [commitUrlState]
+  );
+
   const resetOverlays = useCallback(
     (options?: { keepLightbox?: boolean; keepStory?: boolean; keepCollection?: boolean }) => {
       if (!options?.keepCollection) {
@@ -729,7 +809,7 @@ export default function App() {
     }
   }, [initialParse, replaceUrlHash]);
 
-  // Resolve initial #img=..., #story=..., #compare=..., and #item=... deep links asynchronously
+  // Resolve initial #img=..., #story=..., #compare=..., #item=..., #decade=..., and #page=... deep links asynchronously
   useEffect(() => {
     if (initialUrlState.img) {
       resolveDeepLinkImage(initialUrlState.img);
@@ -743,16 +823,26 @@ export default function App() {
     if (initialUrlState.item) {
       resolveDeepLinkItem(initialUrlState.tab, initialUrlState.item);
     }
+    if (initialUrlState.decade) {
+      resolveDeepLinkGalleryDecade(initialUrlState.tab, initialUrlState.decade);
+    }
+    if (initialUrlState.sourcePage > 1) {
+      resolveDeepLinkSourcesPage(initialUrlState.tab, initialUrlState.sourcePage);
+    }
   }, [
     initialUrlState.tab,
     initialUrlState.img,
     initialUrlState.story,
     initialUrlState.compare,
     initialUrlState.item,
+    initialUrlState.decade,
+    initialUrlState.sourcePage,
     resolveDeepLinkImage,
     resolveDeepLinkStory,
     resolveDeepLinkCompare,
     resolveDeepLinkItem,
+    resolveDeepLinkGalleryDecade,
+    resolveDeepLinkSourcesPage,
   ]);
 
   // Sync document title with active story (when open) or active tab
@@ -819,6 +909,8 @@ export default function App() {
       }
       resolveDeepLinkCompare(parsed.compare);
       resolveDeepLinkItem(parsed.tab, parsed.item);
+      resolveDeepLinkGalleryDecade(parsed.tab, parsed.decade);
+      resolveDeepLinkSourcesPage(parsed.tab, parsed.sourcePage);
     };
 
     window.addEventListener('hashchange', syncFromUrl);
@@ -834,6 +926,8 @@ export default function App() {
     resolveDeepLinkStory,
     resolveDeepLinkCompare,
     resolveDeepLinkItem,
+    resolveDeepLinkGalleryDecade,
+    resolveDeepLinkSourcesPage,
   ]);
 
   // Print dossier mode hooks (beforeprint/afterprint + matchMedia('print'))
@@ -1095,10 +1189,13 @@ export default function App() {
       const resolvedTab: TabId = tab === 'house' ? lastHouseSubTabRef.current : tab;
       setHasNavigatedTab(true);
       setAutoStartMapTour(false);
+      setMapFocusStoryId(null);
       setRouteNotice(null);
       setCollectionDrawerOpen(false);
+      setMobileSearchOpen(false);
       commitUrlState(
         {
+          ...DEFAULT_TAB_FILTER_RESET,
           tab: resolvedTab,
           img: lightboxFileRef.current,
           story: storyReaderIdRef.current,
@@ -1213,6 +1310,7 @@ export default function App() {
     (tourId?: string) => {
       setHasNavigatedTab(true);
       setAutoStartMapTour(false);
+      setMapFocusStoryId(null);
       commitUrlState(
         {
           tab: 'map',
@@ -1231,6 +1329,7 @@ export default function App() {
     (trailId: WalkingAdventureId) => {
       setHasNavigatedTab(true);
       setAutoStartMapTour(false);
+      setMapFocusStoryId(null);
       commitUrlState(
         {
           tab: 'map',
@@ -1248,6 +1347,7 @@ export default function App() {
   const handleSelectMapTrail = useCallback(
     (trailId: WalkingAdventureId | null) => {
       if ((urlStateRef.current.map.trail ?? null) === trailId) return;
+      setMapFocusStoryId(null);
       commitUrlState(
         {
           map: {
@@ -1263,9 +1363,10 @@ export default function App() {
   );
 
   const handleJumpToMapLandmark = useCallback(
-    (landmarkId: string, mapOverrides?: Partial<MapUrlParams>) => {
+    (landmarkId: string, mapOverrides?: Partial<MapUrlParams>, storyId?: string) => {
       setHasNavigatedTab(true);
       resetOverlays();
+      setMapFocusStoryId(storyId ?? null);
       setFocusRequestNonce((n) => n + 1);
       setAutoStartMapTour(false);
       commitUrlState(
@@ -1288,6 +1389,7 @@ export default function App() {
     (landmarkId: string | null) => {
       if (urlStateRef.current.tab !== 'map') return;
       if ((urlStateRef.current.item ?? null) === landmarkId) return;
+      setMapFocusStoryId(null);
       commitUrlState({ item: landmarkId }, 'push');
     },
     [commitUrlState]
@@ -1323,7 +1425,8 @@ export default function App() {
             item: null,
             q: null,
           },
-          'push'
+          'push',
+          { __archiveModalLayer: 'story' }
         );
         return;
       }
@@ -1664,6 +1767,48 @@ export default function App() {
     [commitUrlState, resetOverlays]
   );
 
+  const handleJumpToTimelineEra = useCallback(
+    (era: TimelineEvent['era']) => {
+      resetOverlays();
+      setHasNavigatedTab(true);
+      setFocusRequestNonce((n) => n + 1);
+      commitUrlState(
+        {
+          tab: 'timeline',
+          era,
+          item: null,
+          q: null,
+          img: null,
+          story: null,
+          col: null,
+        },
+        'push'
+      );
+    },
+    [commitUrlState, resetOverlays]
+  );
+
+  const handleJumpToResident = useCallback(
+    (residentRecordId: string) => {
+      resetOverlays();
+      setHasNavigatedTab(true);
+      setFocusRequestNonce((n) => n + 1);
+      commitUrlState(
+        {
+          tab: 'residents',
+          residentEra: 'all',
+          item: residentRecordId,
+          q: null,
+          img: null,
+          story: null,
+          col: null,
+        },
+        'push'
+      );
+    },
+    [commitUrlState, resetOverlays]
+  );
+
   const handleJumpToGalleryQuery = useCallback(
     (query: string) => {
       resetOverlays();
@@ -1800,7 +1945,8 @@ export default function App() {
           img: item.file,
           story: storyReaderIdRef.current,
         },
-        'push'
+        'push',
+        { __archiveModalLayer: 'lightbox' }
       );
     },
     [commitUrlState]
@@ -1819,7 +1965,8 @@ export default function App() {
           story: null,
           col: null,
         },
-        'push'
+        'push',
+        { __archiveModalLayer: 'lightbox' }
       );
     },
     [commitUrlState, resetOverlays]
@@ -1884,7 +2031,8 @@ export default function App() {
                 q: null,
                 col: null,
               },
-              'push'
+              'push',
+              { __archiveModalLayer: 'story' }
             );
           })
           .catch(() => {
@@ -1990,7 +2138,7 @@ export default function App() {
           img: item.file,
           story: storyReaderIdRef.current,
         },
-        'push'
+        'replace'
       );
     },
     [commitUrlState]
@@ -2000,12 +2148,24 @@ export default function App() {
     deepLinkRequestRef.current += 1;
     lightboxFileRef.current = null;
     setLightboxState(null);
+    if (getCurrentModalHistoryLayer() === 'lightbox') {
+      const next: CanonicalUrlState = {
+        ...urlStateRef.current,
+        img: null,
+        story: storyReaderIdRef.current,
+      };
+      urlStateRef.current = next;
+      dispatchUrlState({ type: 'SET', state: next });
+      window.history.back();
+      return;
+    }
     commitUrlState(
       {
         img: null,
         story: storyReaderIdRef.current,
       },
-      'replace'
+      'replace',
+      null
     );
   }, [commitUrlState]);
 
@@ -2056,7 +2216,8 @@ export default function App() {
           img: lightboxFileRef.current,
           story: storyId,
         },
-        'push'
+        'push',
+        { __archiveModalLayer: 'story' }
       );
     },
     [commitUrlState]
@@ -2083,12 +2244,24 @@ export default function App() {
     storyDeepLinkRequestRef.current += 1;
     storyReaderIdRef.current = null;
     setStoryReaderState(null);
+    if (getCurrentModalHistoryLayer() === 'story') {
+      const next: CanonicalUrlState = {
+        ...urlStateRef.current,
+        img: lightboxFileRef.current,
+        story: null,
+      };
+      urlStateRef.current = next;
+      dispatchUrlState({ type: 'SET', state: next });
+      window.history.back();
+      return;
+    }
     commitUrlState(
       {
         img: lightboxFileRef.current,
         story: null,
       },
-      'replace'
+      'replace',
+      null
     );
   }, [commitUrlState]);
 
@@ -2117,7 +2290,8 @@ export default function App() {
               story: storyId,
               col: null,
             },
-            'push'
+            'push',
+            { __archiveModalLayer: 'story' }
           );
         })
         .catch(() => {
@@ -2462,6 +2636,7 @@ export default function App() {
                           onQueryChange={handleSectionQueryChange}
                           focusedItemId={activeTab === 'explore' ? focusedItemId : null}
                           focusRequestNonce={focusRequestNonce}
+                          onClearFocus={handleClearFocus}
                           selectedAdventureId={exploreTrail}
                           onSelectAdventure={handleExploreTrailChange}
                           proximityFilter={exploreWalk}
@@ -2543,6 +2718,7 @@ export default function App() {
                             onPrintMap={handlePrintMap}
                             isPreparingPrint={isPreparingPrint}
                             focusedItemId={activeTab === 'map' ? focusedItemId : null}
+                            focusedStoryId={activeTab === 'map' ? mapFocusStoryId : null}
                             focusRequestNonce={activeTab === 'map' ? focusRequestNonce : 0}
                             initialQuery={activeTab === 'map' ? sectionQuery : undefined}
                             onQueryChange={handleSectionQueryChange}
@@ -2706,6 +2882,9 @@ export default function App() {
                         onJumpToSavedPlate={handleJumpToSavedPlate}
                         onJumpToCompare={handleJumpToCompare}
                         onJumpToGalleryQuery={handleJumpToGalleryQuery}
+                        onJumpToTimelineEvent={handleJumpToTimelineEvent}
+                        onJumpToTimelineEra={handleJumpToTimelineEra}
+                        onJumpToResident={handleJumpToResident}
                         onJumpToSavedSource={handleJumpToSavedSource}
                         onJumpToSavedStory={handleJumpToSavedStory}
                         onPlotPackOnMap={handlePlotPackOnMap}

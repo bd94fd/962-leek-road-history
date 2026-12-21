@@ -1367,16 +1367,25 @@ export default function ChecklistTab({
     filteredHomonyms.length +
     filteredSecondaryLeads.length;
 
-  // Auto-switch to Archive Research Queue when controlled URL params target a queue filter
+  // Auto-switch between Archive Research Queue and Homeowner Checklist when controlled URL params or View all handoffs update
+  const lastSubTabResetFocusNonceRef = useRef(focusRequestNonce);
+
   useEffect(() => {
-    if (
+    const hasControlledResearchFilter = Boolean(
       (controlledQueueTypeFilter !== undefined && controlledQueueTypeFilter !== 'all') ||
-      controlledParishFilter ||
-      controlledRepoFilter ||
-      controlledSecondaryLocalityFilter ||
-      controlledSecondaryCategoryFilter
-    ) {
+        controlledParishFilter ||
+        controlledRepoFilter ||
+        controlledSecondaryLocalityFilter ||
+        controlledSecondaryCategoryFilter
+    );
+    const isNewNavigationHandoff =
+      focusRequestNonce > 0 && focusRequestNonce !== lastSubTabResetFocusNonceRef.current;
+    lastSubTabResetFocusNonceRef.current = focusRequestNonce;
+
+    if (hasControlledResearchFilter) {
       setActiveSubTab('research');
+    } else if (isNewNavigationHandoff && controlledQueueTypeFilter === 'all' && !focusedItemId) {
+      setActiveSubTab('homeowner');
     }
   }, [
     controlledQueueTypeFilter,
@@ -1384,6 +1393,8 @@ export default function ChecklistTab({
     controlledRepoFilter,
     controlledSecondaryLocalityFilter,
     controlledSecondaryCategoryFilter,
+    focusedItemId,
+    focusRequestNonce,
   ]);
 
   const isFocusedVisible = useMemo(

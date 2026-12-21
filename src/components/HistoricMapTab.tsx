@@ -131,6 +131,7 @@ interface HistoricMapTabProps extends TabFocusQueryProps {
   autoStartTour?: boolean;
   isActive?: boolean;
   activeTrailId?: WalkingAdventureId | null;
+  focusedStoryId?: string | null;
   onSelectTrail?: (trailId: WalkingAdventureId | null) => void;
   initialMapParams?: MapUrlParams;
   onMapStateChange?: (params: MapUrlParams, replaceHistory: boolean) => void;
@@ -160,6 +161,7 @@ function HistoricMapTab({
   autoStartTour = false,
   isActive = true,
   activeTrailId = null,
+  focusedStoryId = null,
   onSelectTrail,
   initialMapParams,
   onMapStateChange,
@@ -276,6 +278,20 @@ function HistoricMapTab({
   const [selectedTrailId, setSelectedTrailId] = useState<WalkingAdventureId | null>(
     activeTrailId ?? initialMapParams?.trail ?? null
   );
+  const [trailStopIndex, setTrailStopIndex] = useState<number>(() => {
+    const initialTrail = activeTrailId ?? initialMapParams?.trail ?? null;
+    if (!initialTrail) return 0;
+    const stops = getStoriesForAdventure(initialTrail);
+    if (focusedStoryId) {
+      const storyIdx = stops.findIndex((s) => s.id === focusedStoryId);
+      if (storyIdx >= 0) return storyIdx;
+    }
+    if (focusedItemId) {
+      const itemIdx = stops.findIndex((s) => s.landmarkId === focusedItemId);
+      if (itemIdx >= 0) return itemIdx;
+    }
+    return 0;
+  });
   const [mapViewport, setMapViewport] = useState<{ lat: number; lon: number; zoom: number }>({
     lat: initialMapParams?.lat ?? initialTourLandmark?.lat ?? CORRIDOR_CENTER.lat,
     lon: initialMapParams?.lon ?? initialTourLandmark?.lon ?? CORRIDOR_CENTER.lon,
@@ -299,9 +315,22 @@ function HistoricMapTab({
   );
   const [pinFilter, setPinFilter] = useState<PinFilter>(initialMapParams?.pinFilter ?? 'All');
   const [keyword, setKeyword] = useState<string>(initialQuery ?? '');
-  const [selectedId, setSelectedId] = useState<string>(
-    initialTourLandmark?.id ?? MAP_LANDMARKS[0].id
-  );
+  const [selectedId, setSelectedId] = useState<string>(() => {
+    if (initialTourLandmark?.id) return initialTourLandmark.id;
+    const initialTrail = activeTrailId ?? initialMapParams?.trail ?? null;
+    if (initialTrail) {
+      const stops = getStoriesForAdventure(initialTrail);
+      if (focusedStoryId) {
+        const matched = stops.find((s) => s.id === focusedStoryId);
+        if (matched) return matched.landmarkId;
+      }
+      if (focusedItemId && stops.some((s) => s.landmarkId === focusedItemId)) {
+        return focusedItemId;
+      }
+      if (stops.length > 0) return stops[0].landmarkId;
+    }
+    return focusedItemId && LANDMARK_BY_ID.has(focusedItemId) ? focusedItemId : MAP_LANDMARKS[0].id;
+  });
   const [liveStatus, setLiveStatus] = useState<string>('');
   const [tileErrors, setTileErrors] = useState<Record<string, string>>({});
   const [activeTourId, setActiveTourId] = useState<string>(initialValidTour);
@@ -447,6 +476,7 @@ function HistoricMapTab({
           isSelected: entry.isSelected,
           isRovingTarget: isTarget,
           trailStopNumber: entry.trailStopNumber,
+          extraStopNumbers: entry.extraStopNumbers,
         });
         return;
       }
@@ -489,6 +519,7 @@ function HistoricMapTab({
     keyword,
     pinFilter,
     selectedTrailId,
+    trailStopIndex,
     tourActive,
     activeTourStops: currentGuidedTour.stops,
     selectedId,
@@ -837,8 +868,20 @@ function HistoricMapTab({
   }, []);
 
   const handleSelectLandmark = useCallback(
-    (landmark: MapLandmark, options?: { scrollAndFocus?: boolean }) => {
+    (landmark: MapLandmark, options?: { scrollAndFocus?: boolean; trailStopIndex?: number }) => {
       lastInternalLandmarkIdRef.current = landmark.id;
+      if (options?.trailStopIndex !== undefined) {
+        setTrailStopIndex(options.trailStopIndex);
+      } else if (selectedTrailId) {
+        const stops = getStoriesForAdventure(selectedTrailId);
+        setTrailStopIndex((prev) => {
+          if (prev >= 0 && prev < stops.length && stops[prev].landmarkId === landmark.id) {
+            return prev;
+          }
+          const matchedIdx = stops.findIndex((s) => s.landmarkId === landmark.id);
+          return matchedIdx >= 0 ? matchedIdx : prev;
+        });
+      }
       setSelectedId(landmark.id);
       updateRovingMarkerId(landmark.id);
       setRailMode('landmark');
@@ -857,7 +900,7 @@ function HistoricMapTab({
         Math.max(map?.getZoom?.() ?? CORRIDOR_CENTER.zoom, 16)
       );
     },
-    [onSelectLandmarkId, updateRovingMarkerId]
+    [onSelectLandmarkId, selectedTrailId, updateRovingMarkerId]
   );
 
   const handlePinSelect = useCallback(() => {
@@ -1074,6 +1117,7 @@ function HistoricMapTab({
     setLiveStatus,
     setTourActive,
     setShowAerialViews,
+    setActiveWmsIds,
     setSelectedTrailId,
     setPinFilter,
     setSelectedId,
@@ -1086,6 +1130,7 @@ function HistoricMapTab({
 
   const prevActiveTrailIdRef = useRef<WalkingAdventureId | null | undefined>(activeTrailId);
   useEffect(() => {
+    void focusRequestNonce;
     const prev = prevActiveTrailIdRef.current;
     prevActiveTrailIdRef.current = activeTrailId;
     if (activeTrailId) {
@@ -1093,11 +1138,50 @@ function HistoricMapTab({
       setTourActive(false);
       setRailMode('landmark');
       const stops = getStoriesForAdventure(activeTrailId);
-      if (stops.length > 0) setSelectedId(stops[0].landmarkId);
+      if (stops.length > 0) {
+        if (focusedStoryId) {
+          const storyIdx = stops.findIndex((s) => s.id === focusedStoryId);
+          if (storyIdx >= 0) {
+            setTrailStopIndex(storyIdx);
+            setSelectedId(stops[storyIdx].landmarkId);
+            updateRovingMarkerId(stops[storyIdx].landmarkId);
+            return;
+          }
+        }
+        if (focusedItemId) {
+          const itemIdx = stops.findIndex((s) => s.landmarkId === focusedItemId);
+          if (itemIdx >= 0) {
+            setTrailStopIndex((prevIdx) =>
+              prevIdx >= 0 && prevIdx < stops.length && stops[prevIdx].landmarkId === focusedItemId
+                ? prevIdx
+                : itemIdx
+            );
+            setSelectedId(focusedItemId);
+            updateRovingMarkerId(focusedItemId);
+            return;
+          }
+        }
+        const currentLandmarkId = selectedIdRef.current;
+        const currentIdx = stops.findIndex((s) => s.landmarkId === currentLandmarkId);
+        if (currentIdx >= 0) {
+          setTrailStopIndex((prevIdx) =>
+            prevIdx >= 0 &&
+            prevIdx < stops.length &&
+            stops[prevIdx].landmarkId === currentLandmarkId
+              ? prevIdx
+              : currentIdx
+          );
+          return;
+        }
+        setTrailStopIndex(0);
+        setSelectedId(stops[0].landmarkId);
+        updateRovingMarkerId(stops[0].landmarkId);
+      }
     } else if (prev && !activeTrailId) {
       setSelectedTrailId(null);
+      setTrailStopIndex(0);
     }
-  }, [activeTrailId]);
+  }, [activeTrailId, focusedItemId, focusedStoryId, focusRequestNonce, updateRovingMarkerId]);
 
   const handleSelectTrailFilter = useCallback(
     (trailId: WalkingAdventureId | null) => {
@@ -1108,9 +1192,13 @@ function HistoricMapTab({
         setRailMode('landmark');
         const adventure = getAdventureById(trailId);
         const stops = getStoriesForAdventure(trailId);
-        if (stops.length > 0 && !stops.some((s) => s.landmarkId === selectedIdRef.current)) {
+        const existingIdx = stops.findIndex((s) => s.landmarkId === selectedIdRef.current);
+        if (stops.length > 0 && existingIdx === -1) {
+          setTrailStopIndex(0);
           setSelectedId(stops[0].landmarkId);
           updateRovingMarkerId(stops[0].landmarkId);
+        } else if (existingIdx >= 0) {
+          setTrailStopIndex(existingIdx);
         }
         setLiveStatus(
           adventure
@@ -1118,6 +1206,7 @@ function HistoricMapTab({
             : `Showing ${stops.length} trail stops.`
         );
       } else {
+        setTrailStopIndex(0);
         setLiveStatus(`Showing all ${MAP_LANDMARKS.length} map stops.`);
       }
     },
@@ -1297,6 +1386,7 @@ function HistoricMapTab({
     mapZoomRef,
     activeAdventure: filters.activeAdventure,
     activeTrailStories: filters.activeTrailStories,
+    trailStopsByLandmarkId: filters.trailStopsByLandmarkId,
     trailStoryByLandmarkId: filters.trailStoryByLandmarkId,
     tourActive,
     activeTour,
@@ -1361,11 +1451,28 @@ function HistoricMapTab({
   }, [selectedTrailId, onSelectTrail]);
 
   const handlePreviousTrailStop = useCallback(() => {
-    if (filters.prevTrailStop) handleSelectLandmark(filters.prevTrailStop.landmark);
-  }, [filters.prevTrailStop, handleSelectLandmark]);
+    if (filters.prevTrailStop && filters.activeTrailStopIndex > 0) {
+      handleSelectLandmark(filters.prevTrailStop.landmark, {
+        trailStopIndex: filters.activeTrailStopIndex - 1,
+      });
+    }
+  }, [filters.prevTrailStop, filters.activeTrailStopIndex, handleSelectLandmark]);
   const handleAdvanceTrailStop = useCallback(() => {
-    if (filters.nextTrailStop) handleSelectLandmark(filters.nextTrailStop.landmark);
-  }, [filters.nextTrailStop, handleSelectLandmark]);
+    if (
+      filters.nextTrailStop &&
+      filters.activeTrailStopIndex >= 0 &&
+      filters.activeTrailStopIndex + 1 < filters.activeTrailStories.length
+    ) {
+      handleSelectLandmark(filters.nextTrailStop.landmark, {
+        trailStopIndex: filters.activeTrailStopIndex + 1,
+      });
+    }
+  }, [
+    filters.nextTrailStop,
+    filters.activeTrailStopIndex,
+    filters.activeTrailStories.length,
+    handleSelectLandmark,
+  ]);
 
   const handleActivateLocalPlate = useCallback((plate: LocalMapPlate) => {
     const isBase = plate.layerId === 'osm' || plate.layerId === 'esri-aerial';
@@ -1711,9 +1818,10 @@ function HistoricMapTab({
             } satisfies NextArrivalStopInfo;
           }
           if (selectedTrailId && filters.activeTrailStories.length > 0) {
-            const currentIdx = filters.activeTrailStories.findIndex(
-              (s) => s.landmarkId === arrival.stop.id
-            );
+            const currentIdx =
+              filters.activeTrailStories[trailStopIndex]?.landmarkId === arrival.stop.id
+                ? trailStopIndex
+                : filters.activeTrailStories.findIndex((s) => s.landmarkId === arrival.stop.id);
             if (currentIdx === -1) return null;
             if (currentIdx + 1 >= filters.activeTrailStories.length) {
               return {
@@ -1755,12 +1863,14 @@ function HistoricMapTab({
             return;
           }
           if (selectedTrailId && filters.activeTrailStories.length > 0) {
-            const currentIdx = filters.activeTrailStories.findIndex(
-              (s) => s.landmarkId === arrival.stop.id
-            );
+            const currentIdx =
+              filters.activeTrailStories[trailStopIndex]?.landmarkId === arrival.stop.id
+                ? trailStopIndex
+                : filters.activeTrailStories.findIndex((s) => s.landmarkId === arrival.stop.id);
             if (currentIdx >= 0 && currentIdx + 1 < filters.activeTrailStories.length) {
-              const nextLm = filters.activeTrailStories[currentIdx + 1].landmark;
-              handleSelectLandmark(nextLm, { scrollAndFocus: false });
+              const nextIdx = currentIdx + 1;
+              const nextLm = filters.activeTrailStories[nextIdx].landmark;
+              handleSelectLandmark(nextLm, { scrollAndFocus: false, trailStopIndex: nextIdx });
               gps.dismissArrivalBanner(arrival.stop.id);
             }
           }
@@ -1998,6 +2108,7 @@ function HistoricMapTab({
               totalMatchingLayersAndPlates={filters.totalMatchingLayersAndPlates}
               matchingHistoricOverlays={filters.matchingHistoricOverlays}
               matchingWmsOverlays={filters.matchingWmsOverlays}
+              matchingArcGisOverlays={filters.matchingArcGisOverlays}
               matchingAerialViews={filters.matchingAerialViews}
               matchingLocalPlates={filters.matchingLocalPlates}
               historicLayerId={historicLayerId}
@@ -2038,6 +2149,7 @@ function HistoricMapTab({
             totalMatchingLayersAndPlates={filters.totalMatchingLayersAndPlates}
             matchingHistoricOverlays={filters.matchingHistoricOverlays}
             matchingWmsOverlays={filters.matchingWmsOverlays}
+            matchingArcGisOverlays={filters.matchingArcGisOverlays}
             matchingAerialViews={filters.matchingAerialViews}
             matchingLocalPlates={filters.matchingLocalPlates}
             historicLayerId={historicLayerId}

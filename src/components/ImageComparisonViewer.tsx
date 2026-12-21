@@ -101,9 +101,15 @@ const COMPARISON_PAIR_INDEX_BY_ID = new Map<string, number>(
   COMPARISON_PAIRS.map((pair, idx) => [pair.id, idx])
 );
 
-const STORY_ID_BY_LANDMARK_ID = new Map<string, string>(
-  STORY_SUMMARY_BASES.map((story) => [story.landmarkId, story.id])
-);
+const STORY_ID_BY_LANDMARK_ID = (() => {
+  const map = new Map<string, string>();
+  for (const story of STORY_SUMMARY_BASES) {
+    if (!map.has(story.landmarkId)) {
+      map.set(story.landmarkId, story.id);
+    }
+  }
+  return map;
+})();
 const ALL_LOCAL_STORY_IDS: readonly string[] = STORY_SUMMARY_BASES.map((story) => story.id);
 
 const PICKER_CATEGORIES: readonly ('All' | GalleryCategory)[] = [

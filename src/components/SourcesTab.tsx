@@ -6,6 +6,7 @@ import {
   Copy,
   ExternalLink,
   SlidersHorizontal,
+  X,
 } from 'lucide-react';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { buildWaybackUrl, getSourceArchiveById } from '../data/sourceArchives';
@@ -79,6 +80,22 @@ const SUMMARY_REPOSITORY_CATALOG: RepositoryFamilyCatalog = {
 let cachedAllSources: readonly SourceRecord[] | null = null;
 const SOURCES_PER_PAGE = 25;
 const ARCHIVE_SLOT_QUERY_PREFIX = 'archive-slot:';
+
+function extractArchiveSlotId(rawKeyword: string): string | null {
+  const trimmed = rawKeyword.trim();
+  if (!trimmed.toLowerCase().startsWith(ARCHIVE_SLOT_QUERY_PREFIX)) return null;
+  const slotId = trimmed.slice(ARCHIVE_SLOT_QUERY_PREFIX.length).trim().toLowerCase();
+  return slotId.length > 0 ? slotId : null;
+}
+
+function formatArchiveSlotLabel(slotId: string): string {
+  return slotId
+    .replace(/^rec-/, '')
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}
 
 type ArchiveSlotSourceMap = ReadonlyMap<string, ReadonlySet<string>>;
 let cachedArchiveSlotSourceIds: ArchiveSlotSourceMap | null = null;
@@ -389,11 +406,16 @@ export default function SourcesTab({
   const [archiveSlotSourceIds, setArchiveSlotSourceIds] = useState<ArchiveSlotSourceMap | null>(
     () => cachedArchiveSlotSourceIds
   );
-  const normalizedKeyword = normalizeQuery(keyword);
-  const isArchiveSlotQueryActive = normalizedKeyword.startsWith(ARCHIVE_SLOT_QUERY_PREFIX);
+  const archiveSlotId = extractArchiveSlotId(keyword);
+  const isArchiveSlotQueryActive = archiveSlotId !== null;
+  const normalizedKeyword = isArchiveSlotQueryActive ? '' : normalizeQuery(keyword);
 
   const hasActiveQueryOrFilters =
-    tierFilter !== 'all' || repositoryFilter !== 'all' || savedOnly || normalizedKeyword.length > 0;
+    tierFilter !== 'all' ||
+    repositoryFilter !== 'all' ||
+    savedOnly ||
+    isArchiveSlotQueryActive ||
+    normalizedKeyword.length > 0;
   const needsFullSources = Boolean(
     isPrinting || currentPage > 1 || hasActiveQueryOrFilters || focusedItemId
   );
@@ -433,11 +455,8 @@ export default function SourcesTab({
     (sourceList: readonly SourceRecord[]): readonly SourceRecord[] => {
       if (isPrinting) return sourceList;
       const q = normalizedKeyword;
-      const isArchiveSlotQuery = q.startsWith(ARCHIVE_SLOT_QUERY_PREFIX);
-      const archiveSlotIds = isArchiveSlotQuery
-        ? archiveSlotSourceIds?.get(q.slice(ARCHIVE_SLOT_QUERY_PREFIX.length).trim())
-        : null;
-      const tokens = !isArchiveSlotQuery && q ? tokenizeQuery(q) : [];
+      const archiveSlotIds = archiveSlotId ? archiveSlotSourceIds?.get(archiveSlotId) : null;
+      const tokens = !isArchiveSlotQueryActive && q ? tokenizeQuery(q) : [];
       const haystackById = tokens.length > 0 ? getSourceHaystackMap(sourceList) : null;
       return sourceList.filter((src) => {
         if (tierFilter !== 'all' && src.sourceTier !== tierFilter) return false;
@@ -450,10 +469,10 @@ export default function SourcesTab({
           }
         }
         if (savedOnly && !sourceSet.has(src.id)) return false;
-        if (!q) return true;
-        if (isArchiveSlotQuery) {
+        if (isArchiveSlotQueryActive) {
           return archiveSlotIds?.has(src.id) ?? false;
         }
+        if (!q) return true;
         return haystackById
           ? matchesPreNormalizedTokens(haystackById.get(src.id) ?? '', tokens)
           : true;
@@ -462,6 +481,8 @@ export default function SourcesTab({
     [
       isPrinting,
       normalizedKeyword,
+      archiveSlotId,
+      isArchiveSlotQueryActive,
       archiveSlotSourceIds,
       tierFilter,
       repositoryFilter,
@@ -538,6 +559,7 @@ export default function SourcesTab({
   // Auto-clear conflicting filters when arriving from global search
   useEffect(() => {
     if (!focusedItemId || !focusedSource || focusRequestNonce < 0) return;
+    if (isArchiveSlotQueryActive && !archiveSlotSourceIds) return;
     const focusKey = `${focusedItemId}:${focusRequestNonce}`;
     if (lastHandledFocusKeyRef.current === focusKey) return;
     lastHandledFocusKeyRef.current = focusKey;
@@ -551,12 +573,13 @@ export default function SourcesTab({
       setSavedOnly(false);
     }
     setKeyword((prev) => {
+      const prevSlotId = extractArchiveSlotId(prev);
+      if (prevSlotId) {
+        if (!archiveSlotSourceIds) return prev;
+        return archiveSlotSourceIds.get(prevSlotId)?.has(focusedSource.id) ? prev : '';
+      }
       const q = normalizeQuery(prev);
       if (!q) return prev;
-      if (q.startsWith(ARCHIVE_SLOT_QUERY_PREFIX)) {
-        const slotId = q.slice(ARCHIVE_SLOT_QUERY_PREFIX.length).trim();
-        return archiveSlotSourceIds?.get(slotId)?.has(focusedSource.id) ? prev : '';
-      }
       const tokens = tokenizeQuery(q);
       const haystack =
         getSourceHaystackMap(allSources ?? SOURCES_SUMMARY_INDEX.firstPage).get(focusedSource.id) ??
@@ -567,6 +590,7 @@ export default function SourcesTab({
     focusedItemId,
     focusedSource,
     focusRequestNonce,
+    isArchiveSlotQueryActive,
     tierFilter,
     repositoryFilter,
     savedOnly,
@@ -582,6 +606,7 @@ export default function SourcesTab({
   // Sync current page to the page containing focusedSource once query & filter resets have settled
   useEffect(() => {
     if (isPrinting || !focusedItemId || !focusedSource || focusRequestNonce < 0) return;
+    if (isArchiveSlotQueryActive && !archiveSlotSourceIds) return;
     if (initialQuery !== undefined && keyword !== (initialQuery ?? '')) return;
     const focusKey = `${focusedItemId}:${focusRequestNonce}`;
     if (lastSyncedPageFocusKeyRef.current === focusKey) return;
@@ -597,6 +622,8 @@ export default function SourcesTab({
     focusedItemId,
     focusedSource,
     focusRequestNonce,
+    isArchiveSlotQueryActive,
+    archiveSlotSourceIds,
     initialQuery,
     keyword,
     filteredSources,
@@ -705,11 +732,32 @@ export default function SourcesTab({
             id="sources-search"
             inputRef={searchInputRef}
             label="Search sources by title, repository, or archive reference"
-            value={keyword}
+            value={isArchiveSlotQueryActive ? '' : keyword}
             onChange={handleKeywordChange}
             placeholder="Search sources or refs…"
             clearLabel="Clear sources search"
           />
+          {archiveSlotId && (
+            <div
+              data-testid="sources-archive-slot-badge"
+              className="mt-2 inline-flex flex-wrap items-center gap-2 rounded-xl bg-potteries-brick/10 border border-potteries-brick/30 px-3 py-1.5 text-xs text-ink-primary"
+            >
+              <span>
+                Filtered by archive record:{' '}
+                <strong className="font-semibold text-potteries-brick">
+                  {formatArchiveSlotLabel(archiveSlotId)}
+                </strong>
+              </span>
+              <button
+                type="button"
+                onClick={() => handleKeywordChange('')}
+                className="inline-flex items-center gap-1 rounded-full bg-white border border-control-border px-2.5 py-1 text-xs font-semibold text-ink-primary hover:bg-surface-muted cursor-pointer"
+              >
+                <X className="w-3 h-3" aria-hidden="true" />
+                <span>Clear record filter</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Mobile disclosure toggle for Filters & Citation Format */}

@@ -27,6 +27,7 @@ import {
 } from '../contexts/audioTourTypes';
 import { findComparisonIdsForStory, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { FEATURED_VIDEOS, VIDEOS_COUNT } from '../data/landingData';
+import { LOCAL_GLOSSARY_TERMS } from '../data/localGlossary';
 import {
   getStorySummariesForAdventure,
   LOCAL_STORY_SUMMARIES,
@@ -45,6 +46,12 @@ import { shouldUseExploreCardMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import type { OfflineTrailStatus } from '../utils/offlineTrailStatus';
 import { DISCLOSURE_REVEAL_CLASS, getRotatingChevronClass } from '../utils/overlayPrimitives';
+import {
+  matchesTokenInHaystack,
+  normalizeQuery,
+  normalizeSearchText,
+  tokenizeQuery,
+} from '../utils/searchPredicates';
 import { shareStoryLink } from '../utils/shareStory';
 import {
   buildMultiStopWalkingDirectionsUrl,
@@ -185,10 +192,10 @@ const ADVENTURE_BY_ID = new Map(
 );
 
 function matchesSummaryText(text: string, normalizedQuery: string): boolean {
-  const tokens = normalizedQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const tokens = tokenizeQuery(normalizedQuery);
   if (tokens.length === 0) return true;
-  const haystack = text.toLowerCase();
-  return tokens.every((token) => haystack.includes(token));
+  const haystack = normalizeSearchText(text);
+  return tokens.every((token) => matchesTokenInHaystack(haystack, token));
 }
 
 function matchesSummaryQuery(story: LocalStorySummary, normalizedQuery: string): boolean {
@@ -367,6 +374,7 @@ interface ExploreBelowFoldProps {
   onQueryChange?: (query: string) => void;
   focusedItemId?: string | null;
   focusRequestNonce: number;
+  onClearFocus?: () => void;
   initialAdventureId: WalkingAdventureId | null;
   controlledAdventureId?: WalkingAdventureId | null;
   isOnline: boolean;
@@ -769,6 +777,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
   onQueryChange,
   focusedItemId = null,
   focusRequestNonce,
+  onClearFocus,
   initialAdventureId,
   controlledAdventureId,
   isOnline,
@@ -828,9 +837,11 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
     id: string;
     message: string;
   } | null>(null);
+  const [dismissedGlossaryKey, setDismissedGlossaryKey] = useState<string | null>(null);
   const isMountedRef = useRef(true);
   const storiesSectionRef = useRef<HTMLElement | null>(null);
   const trailsDrawerRef = useRef<HTMLElement | null>(null);
+  const glossaryCardRef = useRef<HTMLElement | null>(null);
 
   const {
     savedTrailCount,
@@ -890,25 +901,49 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
     }
   }, [focusRequestNonce, initialQuery, initialAdventureId, controlledAdventureId]);
 
-  const normalizedQuery = query.trim().toLowerCase();
+  const glossaryFocusKey = focusedItemId ? `${focusedItemId}:${focusRequestNonce}` : null;
+  const focusedGlossaryTerm = useMemo(() => {
+    if (!focusedItemId?.startsWith('glossary-')) return null;
+    if (glossaryFocusKey && dismissedGlossaryKey === glossaryFocusKey) return null;
+    const termId = focusedItemId.slice('glossary-'.length);
+    return LOCAL_GLOSSARY_TERMS.find((entry) => entry.id === termId) ?? null;
+  }, [focusedItemId, glossaryFocusKey, dismissedGlossaryKey]);
 
-  // Auto-expand Trails & Passport when an active search query matches a walking trail or passport
   useEffect(() => {
-    if (!normalizedQuery) return;
-    const matchesTrail = WALKING_ADVENTURES_INDEX.some((adventure) =>
+    if (!focusedGlossaryTerm || !glossaryFocusKey) return;
+    glossaryCardRef.current?.scrollIntoView?.({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'nearest',
+    });
+  }, [focusedGlossaryTerm, glossaryFocusKey]);
+
+  const normalizedQuery = normalizeQuery(query);
+
+  const matchingAdventures = useMemo(() => {
+    if (!normalizedQuery) return WALKING_ADVENTURES_INDEX;
+    return WALKING_ADVENTURES_INDEX.filter((adventure) =>
       matchesSummaryText(
         `${adventure.title} ${adventure.subtitle} ${adventure.description} walking trail route`,
         normalizedQuery
       )
     );
-    const matchesPassport = matchesSummaryText(
+  }, [normalizedQuery]);
+
+  const matchesPassport = useMemo(() => {
+    if (!normalizedQuery) return false;
+    return matchesSummaryText(
       'explorer passport stamp book family walking stamps badge progress',
       normalizedQuery
     );
-    if (matchesTrail || matchesPassport) {
+  }, [normalizedQuery]);
+
+  // Auto-expand Trails & Passport when an active search query matches a walking trail or passport
+  useEffect(() => {
+    if (!normalizedQuery) return;
+    if (matchingAdventures.length > 0 || matchesPassport) {
       setTrailsPassportOpen(true);
     }
-  }, [normalizedQuery, setTrailsPassportOpen]);
+  }, [normalizedQuery, matchingAdventures.length, matchesPassport, setTrailsPassportOpen]);
 
   // Lazily load full localStories, searchPredicates, and audioManifest only when the user searches
   useEffect(() => {
@@ -1086,6 +1121,42 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
 
   return (
     <>
+      {focusedGlossaryTerm && (
+        <aside
+          ref={glossaryCardRef}
+          data-testid="explore-focused-glossary-note"
+          data-record-id={`glossary-${focusedGlossaryTerm.id}`}
+          aria-labelledby="focused-glossary-term-heading"
+          className="rounded-2xl bg-white border border-potteries-brick/35 shadow-card p-4 sm:p-5 flex items-start justify-between gap-3"
+        >
+          <div className="space-y-1 min-w-0">
+            <p className="text-micro-label font-mono-ref text-potteries-brick">
+              Local Glossary · Plain-English Note
+            </p>
+            <h2
+              id="focused-glossary-term-heading"
+              className="text-lg font-semibold text-ink-primary leading-snug"
+            >
+              {focusedGlossaryTerm.term}
+            </h2>
+            <p className="text-sm text-ink-secondary leading-relaxed">
+              {focusedGlossaryTerm.plainEnglish}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              if (glossaryFocusKey) setDismissedGlossaryKey(glossaryFocusKey);
+              onClearFocus?.();
+            }}
+            aria-label={`Dismiss glossary note for ${focusedGlossaryTerm.term}`}
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-muted text-ink-secondary hover:text-ink-primary hover:bg-border-hairline border border-control-border transition-colors cursor-pointer shrink-0"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </aside>
+      )}
+
       {/* Photo-Forward Local Stories Feed (First below compact Hero) */}
       <section
         ref={storiesSectionRef}
@@ -1237,15 +1308,60 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
         </div>
 
         {filteredStories.length === 0 ? (
-          <EmptyFilterState
-            message={
-              normalizedQuery
-                ? `No local stories match “${query.trim()}” with the current filters.`
-                : 'No stories match that combination of adventure and walking time.'
-            }
-            resetLabel={`Show all ${LOCAL_STORY_SUMMARIES.length} stories`}
-            onReset={handleResetFilters}
-          />
+          normalizedQuery && (matchingAdventures.length > 0 || matchesPassport) ? (
+            <div
+              data-testid="explore-trails-passport-match-notice"
+              role="status"
+              className="rounded-2xl bg-paper-bg border border-control-border p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3"
+            >
+              <div className="space-y-0.5 min-w-0">
+                <p className="text-sm font-semibold text-ink-primary">
+                  {matchesPassport && matchingAdventures.length > 0
+                    ? `Matched ${matchingAdventures.length} walking ${matchingAdventures.length === 1 ? 'trail' : 'trails'} and the Explorer Passport below.`
+                    : matchesPassport
+                      ? `“${query.trim()}” matches the Explorer Passport below.`
+                      : `Matched ${matchingAdventures.length} walking ${matchingAdventures.length === 1 ? 'trail' : 'trails'} below.`}
+                </p>
+                <p className="text-xs text-ink-secondary">
+                  No individual story cards matched “{query.trim()}”, so Trails &amp; Passport has
+                  been expanded for you.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTrailsPassportOpen(true);
+                    trailsDrawerRef.current?.scrollIntoView?.({
+                      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+                      block: 'start',
+                    });
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full bg-blue-brick text-white hover:bg-ink-primary text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Jump to Trails &amp; Passport</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="inline-flex items-center gap-1 px-3 py-2 min-h-[40px] rounded-full bg-white text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  <span>Show all {LOCAL_STORY_SUMMARIES.length} stories</span>
+                </button>
+              </div>
+            </div>
+          ) : (
+            <EmptyFilterState
+              message={
+                normalizedQuery
+                  ? `No local stories match “${query.trim()}” with the current filters.`
+                  : 'No stories match that combination of adventure and walking time.'
+              }
+              resetLabel={`Show all ${LOCAL_STORY_SUMMARIES.length} stories`}
+              onReset={handleResetFilters}
+            />
+          )
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredStories.map((story, idx) => {
@@ -1462,7 +1578,10 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
               </div>
 
               <div className="relative flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-3.5 px-3.5 pb-1 md:mx-0 md:px-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))] md:overflow-visible">
-                {WALKING_ADVENTURES_INDEX.map((adventure) => {
+                {(normalizedQuery && matchingAdventures.length > 0
+                  ? matchingAdventures
+                  : WALKING_ADVENTURES_INDEX
+                ).map((adventure) => {
                   const active = selectedAdventure === adventure.id;
                   const photo = getExploreMediaEntry(adventure.heroImageFile);
                   const trailStats = getTrailCount(adventure.id);
