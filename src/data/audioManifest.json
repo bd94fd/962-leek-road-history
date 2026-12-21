@@ -338,93 +338,97 @@
     "story:when-bombs-fell-1942": {
       "male": {
         "src": "/audio/male/story-when-bombs-fell-1942.mp3",
-        "durationSec": 52.94,
+        "durationSec": 45.02,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 2.55
+            "startSec": 0.0,
+            "endSec": 2.79
           },
           {
-            "startSec": 3.15,
-            "endSec": 20.98
+            "startSec": 3.39,
+            "endSec": 13.92
           },
           {
-            "startSec": 21.4,
-            "endSec": 42.09
+            "startSec": 14.34,
+            "endSec": 30.38
           },
           {
-            "startSec": 42.51,
-            "endSec": 52.94
+            "startSec": 30.8,
+            "endSec": 45.02
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-when-bombs-fell-1942.mp3",
-        "durationSec": 49.33,
+        "durationSec": 41.52,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 2.68
+            "startSec": 0.0,
+            "endSec": 2.53
           },
           {
-            "startSec": 3.28,
-            "endSec": 20.13
+            "startSec": 3.13,
+            "endSec": 14.11
           },
           {
-            "startSec": 20.55,
-            "endSec": 38.78
+            "startSec": 14.53,
+            "endSec": 28.5
           },
           {
-            "startSec": 39.2,
-            "endSec": 49.33
+            "startSec": 28.92,
+            "endSec": 41.52
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:secret-wwi-gas-depot": {
       "male": {
         "src": "/audio/male/story-secret-wwi-gas-depot.mp3",
-        "durationSec": 72.32,
+        "durationSec": 160.7,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 2.69
+            "startSec": 0.0,
+            "endSec": 6.14
           },
           {
-            "startSec": 3.29,
-            "endSec": 27.26
+            "startSec": 6.74,
+            "endSec": 49.44
           },
           {
-            "startSec": 27.68,
-            "endSec": 55.8
+            "startSec": 49.86,
+            "endSec": 106.63
           },
           {
-            "startSec": 56.22,
-            "endSec": 72.32
+            "startSec": 107.05,
+            "endSec": 160.7
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-secret-wwi-gas-depot.mp3",
-        "durationSec": 67.45,
+        "durationSec": 150.1,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 2.38
+            "startSec": 0.0,
+            "endSec": 5.2
           },
           {
-            "startSec": 2.98,
-            "endSec": 25.47
+            "startSec": 5.8,
+            "endSec": 45.82
           },
           {
-            "startSec": 25.89,
-            "endSec": 53.04
+            "startSec": 46.24,
+            "endSec": 104.29
           },
           {
-            "startSec": 53.46,
-            "endSec": 67.45
+            "startSec": 104.71,
+            "endSec": 150.1
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:coal-miners-under-bucknall": {
@@ -1074,47 +1078,49 @@
     "story:bucknall-hospital-and-ash-hall": {
       "male": {
         "src": "/audio/male/story-bucknall-hospital-and-ash-hall.mp3",
-        "durationSec": 90.73,
+        "durationSec": 97.02,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.64
+            "startSec": 0.0,
+            "endSec": 3.75
           },
           {
-            "startSec": 4.24,
-            "endSec": 36.92
+            "startSec": 4.35,
+            "endSec": 25.16
           },
           {
-            "startSec": 37.34,
-            "endSec": 60.36
+            "startSec": 25.58,
+            "endSec": 49.26
           },
           {
-            "startSec": 60.78,
-            "endSec": 90.73
+            "startSec": 49.68,
+            "endSec": 97.02
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-bucknall-hospital-and-ash-hall.mp3",
-        "durationSec": 86.12,
+        "durationSec": 92.73,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.39
+            "startSec": 0.0,
+            "endSec": 3.37
           },
           {
-            "startSec": 3.99,
-            "endSec": 35.26
+            "startSec": 3.97,
+            "endSec": 24.48
           },
           {
-            "startSec": 35.68,
-            "endSec": 57.33
+            "startSec": 24.9,
+            "endSec": 46.53
           },
           {
-            "startSec": 57.75,
-            "endSec": 86.12
+            "startSec": 46.95,
+            "endSec": 92.73
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:medieval-buckenhale-manor-and-subsidies": {
@@ -1212,47 +1218,49 @@
     "story:bagnall-and-corridor-churches": {
       "male": {
         "src": "/audio/male/story-bagnall-and-corridor-churches.mp3",
-        "durationSec": 76.98,
+        "durationSec": 84.3,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 2.62
+            "startSec": 0.0,
+            "endSec": 2.15
           },
           {
-            "startSec": 3.22,
-            "endSec": 34.08
+            "startSec": 2.75,
+            "endSec": 24.05
           },
           {
-            "startSec": 34.5,
-            "endSec": 59.44
+            "startSec": 24.47,
+            "endSec": 45.03
           },
           {
-            "startSec": 59.86,
-            "endSec": 76.98
+            "startSec": 45.45,
+            "endSec": 84.3
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-bagnall-and-corridor-churches.mp3",
-        "durationSec": 71.62,
+        "durationSec": 83.66,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 2.23
+            "startSec": 0.0,
+            "endSec": 2.47
           },
           {
-            "startSec": 2.83,
-            "endSec": 30.07
+            "startSec": 3.07,
+            "endSec": 21.86
           },
           {
-            "startSec": 30.49,
-            "endSec": 52.9
+            "startSec": 22.28,
+            "endSec": 42.86
           },
           {
-            "startSec": 53.32,
-            "endSec": 71.62
+            "startSec": 43.28,
+            "endSec": 83.66
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:hazelhurst-aqueduct-and-upper-caldon": {
