@@ -8,6 +8,7 @@
  * - dist/images/optimized/ present and containing WebP/AVIF derivatives
  * - Zero raw .png/.jpg/.jpeg files remaining directly inside dist/images/
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -17,8 +18,23 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const DEFAULT_DIST_DIR = path.join(ROOT, 'dist');
 const DEFAULT_PUBLIC_HEADERS_PATH = path.join(ROOT, 'public', '_headers');
 const DEFAULT_PUBLIC_SW_PATH = path.join(ROOT, 'public', 'sw.js');
+const DEFAULT_PUBLIC_STORIES_DIR = path.join(ROOT, 'public', 'data', 'stories');
 const DEFAULT_IMAGE_VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const DEFAULT_AUDIO_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'audioManifest.json');
+const TRAIL_CODE_CHUNK_PREFIXES = [
+  'HistoricMapTab',
+  'ExploreBelowFold',
+  'LookAroundYouPanel',
+  'AppModals',
+  'LightboxModal',
+  'StoryReaderModal',
+  'InlineThenNowCompare',
+  'TrailPrintSheet',
+  'AudioTourMiniPlayer',
+  'AudioTourContext',
+  'leaflet-vendor',
+  'offlineTrails',
+];
 const RAW_IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg']);
 const OPTIMIZED_EXTENSIONS = new Set(['.webp', '.avif']);
 export const MAX_INITIAL_JS_GZIP_BYTES = 115_000;
@@ -46,6 +62,7 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
       {
         name: 'deriveHistory',
         chunkPrefix: 'deriveHistory-',
+        allowAbsentInDist: true,
         hint: 'lazy-load src/data/archiveSlotSourceMap.json only on archive-slot: queries instead of importing deriveHistory',
       },
       {
@@ -72,6 +89,7 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
       {
         name: 'deriveHistory',
         chunkPrefix: 'deriveHistory-',
+        allowAbsentInDist: true,
         hint: 'read prebuilt src/data/bayNumberingBridge.json in terraceLedger.ts instead of deriveHistory',
       },
     ],
@@ -83,6 +101,7 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
       {
         name: 'deriveHistory',
         chunkPrefix: 'deriveHistory-',
+        allowAbsentInDist: true,
         hint: 'read prebuilt src/data/residentsSlice.json in residentsData.ts instead of deriveHistory',
       },
     ],
@@ -94,6 +113,7 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
       {
         name: 'deriveHistory',
         chunkPrefix: 'deriveHistory-',
+        allowAbsentInDist: true,
         hint: 'read prebuilt src/data/checklistSlice.json in checklistData.ts instead of deriveHistory',
       },
     ],
@@ -162,8 +182,8 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
     label: 'archiveSearch',
     forbiddenMarkers: [
       {
-        name: 'imageManifest',
-        chunkPrefix: 'imageManifest-',
+        name: 'galleryData / imageManifest',
+        chunkPrefix: 'galleryData-',
         hint: 'use prebuilt src/data/archiveSearchCoreIndex.json instead of importing imageManifest.json',
       },
       {
@@ -174,11 +194,12 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
       {
         name: 'deriveHistory',
         chunkPrefix: 'deriveHistory-',
+        allowAbsentInDist: true,
         hint: 'use prebuilt src/data/archiveSearchCoreIndex.json instead of importing deriveHistory.ts',
       },
       {
         name: 'sources',
-        chunkPrefix: 'sources-',
+        chunkPrefix: 'sourcesCore-',
         hint: 'use prebuilt src/data/archiveSearchCoreIndex.json instead of importing sources.ts',
       },
     ],
@@ -199,7 +220,7 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
       },
       {
         name: 'sources',
-        marker: 'GRO Marriage Certificate',
+        marker: 'Charges 1607 4040 0001 / 1514 1196 0001 / SF419010',
         hint: 'dynamically import sources in SavedCollectionDrawer only when sources are saved',
       },
     ],
@@ -211,12 +232,12 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
     forbiddenMarkers: [
       {
         name: 'sources',
-        marker: 'GRO Marriage Certificate',
+        marker: 'Charges 1607 4040 0001 / 1514 1196 0001 / SF419010',
         hint: 'resolve sources lazily via CitationList/lazySources instead of static sources import',
       },
       {
         name: 'galleryData / imageVariants',
-        marker: 'leek962_rear_yard_2025.jpg',
+        chunkPrefix: 'galleryData-',
         hint: 'use scoped mapPlatesIndex instead of full galleryData/imageManifest',
       },
       {
@@ -233,12 +254,12 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
     forbiddenMarkers: [
       {
         name: 'sources',
-        marker: 'GRO Marriage Certificate',
+        marker: 'Charges 1607 4040 0001 / 1514 1196 0001 / SF419010',
         hint: 'resolve sources lazily via CitationList/lazySources instead of static sources import',
       },
       {
         name: 'galleryData / imageVariants',
-        marker: 'leek962_rear_yard_2025.jpg',
+        chunkPrefix: 'galleryData-',
         hint: 'use scoped timelineSpatialPlatesIndex instead of full galleryData/imageManifest',
       },
     ],
@@ -257,7 +278,7 @@ const FORBIDDEN_EAGER_ENTRY_CHECKS = [
   },
   {
     label: 'HouseSubNav',
-    markers: ['Our House section navigation', 'OS Sheet XII.14'],
+    markers: ['962 Leek Road Overview', 'OS Sheet XII.14'],
     hint: 'lazy-load src/components/HouseSubNav.tsx via createRetryableLazy',
   },
   {
@@ -307,12 +328,12 @@ const FORBIDDEN_EAGER_ENTRY_CHECKS = [
   },
   {
     label: 'localStoriesIndex',
-    markers: ['STORY_SUMMARY_BASES', 'northwood-park-schools-and-loop-line'],
+    markers: ['corridor-inns-and-pubs', 'northwood-park-schools-and-loop-line'],
     hint: 'keep src/data/localStoriesIndex.ts out of the initial entry chunk (use src/data/landingData.ts for landing shell stats and featured story)',
   },
   {
     label: 'walkthroughsIndex',
-    markers: ['WALKTHROUGH_LANDMARK_META', 'GUIDED_TOUR_SEEDS'],
+    markers: ['St Chad Church & Bagnall Village', 'Bucknall & Trent Terrace'],
     hint: 'keep src/data/walkthroughsIndex.ts out of the initial entry chunk (lazy-load inside ExploreBelowFold)',
   },
 ];
@@ -516,6 +537,9 @@ export function verifyDistDirectory({
   publicSwPath = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR)
     ? DEFAULT_PUBLIC_SW_PATH
     : null,
+  publicStoriesDir = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR)
+    ? DEFAULT_PUBLIC_STORIES_DIR
+    : null,
   imageVariantsPath = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR)
     ? DEFAULT_IMAGE_VARIANTS_PATH
     : null,
@@ -536,6 +560,7 @@ export function verifyDistDirectory({
   let initialJsGzipBytes = 0;
   let installPrecacheGzipBytes = 0;
   let indexStylesheetAssets = [];
+  let initialJsAssets = [];
 
   if (!fs.existsSync(distDir) || !fs.statSync(distDir).isDirectory()) {
     errors.push(`Missing production dist directory: ${distDir} (run "npm run build:bundle")`);
@@ -626,7 +651,7 @@ export function verifyDistDirectory({
       }
     }
 
-    const initialJsAssets = extractInitialJsAssets(indexHtml);
+    initialJsAssets = extractInitialJsAssets(indexHtml);
     indexStylesheetAssets = extractIndexStylesheetAssets(indexHtml);
     for (const jsUrl of initialJsAssets) {
       const jsRelPath = jsUrl.replace(/^\/+/, '');
@@ -678,6 +703,41 @@ export function verifyDistDirectory({
           errors.push(
             `dist/assets/ contains ${sub1KbChunks.length} sub-1 kB JS chunks (budget <= ${MAX_SUB_1KB_JS_CHUNKS}); consolidate micro-chunks in vite.config.ts manualChunks.`
           );
+        }
+        // Self-check: verify every configured forbidden marker or chunkPrefix still matches >= 1 built chunk
+        const chunkContents = new Map(
+          assetFiles.map((file) => [file, fs.readFileSync(path.join(assetsDir, file), 'utf8')])
+        );
+        const hasMarkerInAnyChunk = (marker) => {
+          for (const content of chunkContents.values()) {
+            if (content.includes(marker)) return true;
+          }
+          return false;
+        };
+        for (const check of FORBIDDEN_EAGER_ENTRY_CHECKS) {
+          for (const marker of check.markers) {
+            if (!hasMarkerInAnyChunk(marker)) {
+              errors.push(
+                `Dead eager-entry guard marker in FORBIDDEN_EAGER_ENTRY_CHECKS (${check.label}): "${marker}" matched 0 built chunks in dist/assets/.`
+              );
+            }
+          }
+        }
+        for (const guard of STATIC_CHUNK_CLOSURE_GUARDS) {
+          for (const check of guard.forbiddenMarkers) {
+            if (check.chunkPrefix && !check.allowAbsentInDist) {
+              if (!assetFiles.some((file) => file.startsWith(check.chunkPrefix))) {
+                errors.push(
+                  `Dead static-closure chunkPrefix in STATIC_CHUNK_CLOSURE_GUARDS (${guard.label} -> ${check.name}): "${check.chunkPrefix}" matched 0 built chunks in dist/assets/.`
+                );
+              }
+            }
+            if (check.marker && !hasMarkerInAnyChunk(check.marker)) {
+              errors.push(
+                `Dead static-closure marker in STATIC_CHUNK_CLOSURE_GUARDS (${guard.label} -> ${check.name}): "${check.marker}" matched 0 built chunks in dist/assets/.`
+              );
+            }
+          }
         }
       }
       for (const guard of STATIC_CHUNK_CLOSURE_GUARDS) {
@@ -813,6 +873,45 @@ export function verifyDistDirectory({
     }
   }
 
+  // Validate dist/data/stories/ manifests against public/data/stories/
+  if (
+    publicStoriesDir &&
+    fs.existsSync(publicStoriesDir) &&
+    fs.statSync(publicStoriesDir).isDirectory()
+  ) {
+    const expectedStoryFiles = new Set(
+      fs.readdirSync(publicStoriesDir).filter((file) => file.endsWith('.json'))
+    );
+    const distStoriesDir = path.join(distDir, 'data', 'stories');
+    if (!fs.existsSync(distStoriesDir) || !fs.statSync(distStoriesDir).isDirectory()) {
+      errors.push(`Missing production story manifests directory: ${distStoriesDir}`);
+    } else {
+      const actualStoryFiles = new Set(
+        fs.readdirSync(distStoriesDir).filter((file) => file.endsWith('.json'))
+      );
+      for (const expectedFile of expectedStoryFiles) {
+        const distFile = path.join(distStoriesDir, expectedFile);
+        if (!actualStoryFiles.has(expectedFile)) {
+          errors.push(`Missing story manifest in dist/data/stories/: ${expectedFile}`);
+        } else if (fs.statSync(distFile).size === 0) {
+          errors.push(`Empty (0-byte) story manifest in dist/data/stories/: ${expectedFile}`);
+        } else if (
+          fs.readFileSync(distFile, 'utf8') !==
+          fs.readFileSync(path.join(publicStoriesDir, expectedFile), 'utf8')
+        ) {
+          errors.push(
+            `Story manifest in dist/data/stories/${expectedFile} drifted from public/data/stories/`
+          );
+        }
+      }
+      for (const actualFile of actualStoryFiles) {
+        if (!expectedStoryFiles.has(actualFile)) {
+          errors.push(`Unexpected orphan story manifest in dist/data/stories/: ${actualFile}`);
+        }
+      }
+    }
+  }
+
   // Validate PWA service worker (dist/sw.js) and SHELL_URLS precache targets
   const distSwPath = path.join(distDir, 'sw.js');
   const swExists = fs.existsSync(distSwPath) && fs.statSync(distSwPath).isFile();
@@ -871,6 +970,16 @@ export function verifyDistDirectory({
               );
             }
           }
+          if (requirePwaAssets) {
+            for (const jsUrl of initialJsAssets) {
+              const normalizedJs = jsUrl.startsWith('/') ? jsUrl : `/${jsUrl.replace(/^\.\//, '')}`;
+              if (!parsedCoreChunkUrls.includes(normalizedJs)) {
+                errors.push(
+                  `dist/sw.js CORE_CHUNK_URLS is missing initial JS asset: ${normalizedJs}`
+                );
+              }
+            }
+          }
         } catch (err) {
           errors.push(`dist/sw.js CORE_CHUNK_URLS is invalid JSON (${err.message})`);
         }
@@ -901,9 +1010,40 @@ export function verifyDistDirectory({
                 );
               }
             }
+            if (requirePwaAssets && path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR)) {
+              const trailBaseNames = trailChunkUrls.map((url) => path.posix.basename(String(url)));
+              for (const prefix of TRAIL_CODE_CHUNK_PREFIXES) {
+                if (
+                  !trailBaseNames.some(
+                    (name) => name.startsWith(`${prefix}-`) || name.startsWith(`${prefix}.`)
+                  )
+                ) {
+                  errors.push(
+                    `dist/sw.js TRAIL_CODE_CHUNK_URLS is missing required trail chunk prefix "${prefix}"`
+                  );
+                }
+              }
+            }
           }
         } catch (err) {
           errors.push(`dist/sw.js TRAIL_CODE_CHUNK_URLS is invalid JSON (${err.message})`);
+        }
+      }
+      if (requirePwaAssets && audioManifestPath && fs.existsSync(audioManifestPath)) {
+        const expectedAudioHash = crypto
+          .createHash('sha256')
+          .update(fs.readFileSync(audioManifestPath))
+          .digest('hex')
+          .slice(0, 8);
+        const audioCacheMatch = distSwContent.match(
+          /const\s+AUDIO_CACHE\s*=\s*['"](bucknall-archive-audio-v\d+(?:-[0-9a-f]{8})?)['"];/
+        );
+        if (!audioCacheMatch) {
+          errors.push('dist/sw.js: missing AUDIO_CACHE constant');
+        } else if (!audioCacheMatch[1].endsWith(`-${expectedAudioHash}`)) {
+          errors.push(
+            `dist/sw.js: AUDIO_CACHE ("${audioCacheMatch[1]}") does not carry expected 8-hex audioManifest.json SHA-256 suffix "-${expectedAudioHash}"`
+          );
         }
       }
       if (publicSwPath && fs.existsSync(publicSwPath)) {

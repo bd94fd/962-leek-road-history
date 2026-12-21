@@ -446,6 +446,15 @@ export function loadSpaHashValidators(rootDir) {
     }
   }
 
+  const validThemeIds = new Set();
+  const storyThemesPath = path.join(rootDir, 'src', 'data', 'storyThemes.ts');
+  if (fs.existsSync(storyThemesPath)) {
+    const content = fs.readFileSync(storyThemesPath, 'utf8');
+    for (const m of content.matchAll(/\bid:\s*'([^']+)'/g)) {
+      validThemeIds.add(m[1]);
+    }
+  }
+
   return {
     validTabs,
     validImageFiles,
@@ -459,11 +468,22 @@ export function loadSpaHashValidators(rootDir) {
     validTimelineEras,
     validCompareIds,
     validSourceIds,
+    validThemeIds,
   };
 }
 
 const SPA_HASH_KNOWN_PARAM_RE =
-  /(?:^|&)(?:tab|cat|category|img|image|file|story|landmark|item|q|bay|house|era|compare|cmode|cb|ca|cpos|gview|col|sort|lic|geo|decade|source|trail|walk|saved|tier|repo|page|status|queue|parish|locality|leadCat|dir|layer|base|historic|overlay|opacity|mapMode|mode|split|aerial|boreholes|heritage|tiles|wms|outline|pinFilter|tour|tourStep|lat|lon|lng|zoom|pin|spyglass)=/i;
+  /(?:^|&)(?:tab|cat|category|img|image|file|story|landmark|item|q|bay|house|era|compare|cmode|cb|ca|cpos|gview|col|sort|lic|geo|decade|source|trail|walk|saved|tier|repo|page|status|queue|parish|locality|leadCat|dir|layer|base|historic|overlay|opacity|mapMode|mode|split|aerial|boreholes|heritage|tiles|wms|outline|pinFilter|tour|tourStep|lat|lon|lng|zoom|pin|spyglass|theme|measure)=/i;
+
+const DEFAULT_VALID_STORY_THEMES_SET = new Set([
+  'all',
+  'canal',
+  'industry',
+  'pottery',
+  'village',
+  'corridor',
+]);
+const MAX_HASH_MEASURE_POINTS = 24;
 
 const VALID_GALLERY_CATEGORIES_SET = new Set([
   'All',
@@ -875,13 +895,66 @@ export function validateSpaHashRoute(dest, loc, spaValidators, addError) {
     }
   }
 
+  const theme = params.get('theme');
+  if (theme !== null) {
+    const allowedThemes =
+      spaValidators?.validThemeIds?.size > 0
+        ? spaValidators.validThemeIds
+        : DEFAULT_VALID_STORY_THEMES_SET;
+    if (!allowedThemes.has(theme.trim())) {
+      addError(`${loc}: invalid SPA hash route theme "${theme}" in "${dest}"`);
+    }
+  }
+
+  const measure = params.get('measure');
+  if (measure !== null) {
+    const trimmedMeasure = measure.trim();
+    const prefix = trimmedMeasure.slice(0, 2);
+    const body = trimmedMeasure.slice(2);
+    let measureValid = (prefix === 'd:' || prefix === 'a:') && body.length > 0;
+    if (measureValid) {
+      const rawPairs = body.split(';');
+      if (rawPairs.length < 1 || rawPairs.length > MAX_HASH_MEASURE_POINTS) {
+        measureValid = false;
+      } else {
+        for (const pair of rawPairs) {
+          const coords = pair.split(',');
+          if (coords.length !== 2 || coords[0].trim() === '' || coords[1].trim() === '') {
+            measureValid = false;
+            break;
+          }
+          const mLat = Number(coords[0].trim());
+          const mLon = Number(coords[1].trim());
+          if (
+            !Number.isFinite(mLat) ||
+            !Number.isFinite(mLon) ||
+            mLat < -90 ||
+            mLat > 90 ||
+            mLon < -180 ||
+            mLon > 180
+          ) {
+            measureValid = false;
+            break;
+          }
+        }
+      }
+    }
+    if (!measureValid) {
+      addError(`${loc}: invalid SPA hash route measure "${measure}" in "${dest}"`);
+    }
+  }
+
   const source = params.get('source');
-  if (
-    source !== null &&
-    spaValidators?.validSourceIds?.size > 0 &&
-    !spaValidators.validSourceIds.has(source)
-  ) {
-    addError(`${loc}: invalid SPA hash route source "${source}" in "${dest}"`);
+  if (source !== null) {
+    const effectiveTab = (params.get('tab') ?? '').trim();
+    if (effectiveTab !== 'gallery') {
+      addError(`${loc}: SPA hash route source "${source}" requires tab=gallery in "${dest}"`);
+    } else if (
+      spaValidators?.validSourceIds?.size > 0 &&
+      !spaValidators.validSourceIds.has(source)
+    ) {
+      addError(`${loc}: invalid SPA hash route source "${source}" in "${dest}"`);
+    }
   }
 
   const item = params.get('item');

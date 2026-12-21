@@ -252,6 +252,7 @@ export default function CollectionPrintSheet({
                         id: story.id,
                         title: story.title,
                         era: story.era,
+                        hook: story.hook,
                         landmarkId: story.landmarkId,
                         landmarkTitle: LANDMARK_BY_ID.get(story.landmarkId)?.title,
                       },
@@ -304,6 +305,7 @@ export default function CollectionPrintSheet({
                         gridRef: lm.gridRef,
                         lat: lm.lat,
                         lon: lm.lon,
+                        summary: lm.summary,
                       },
                       citationStyle
                     )}

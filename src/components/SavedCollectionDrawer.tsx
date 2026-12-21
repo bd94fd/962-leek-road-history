@@ -926,6 +926,7 @@ export default function SavedCollectionDrawer({
             id: story.id,
             title: story.title,
             era: story.era,
+            hook: story.hook,
             landmarkId: story.landmarkId,
             landmarkTitle: landmarkById?.get(story.landmarkId)?.title,
           },
@@ -943,6 +944,7 @@ export default function SavedCollectionDrawer({
             gridRef: lm.gridRef,
             lat: lm.lat,
             lon: lm.lon,
+            summary: lm.summary,
           },
           citationStyle
         )

@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { isExcludedTnaId, validateCandidateSecondaryLead } from './lib/ingestion-gate.mjs';
+import {
+  isExcludedHomonym,
+  isExcludedTnaId,
+  validateCandidateSecondaryLead,
+} from './lib/ingestion-gate.mjs';
 import {
   DISALLOWED_DOMAIN_REGEX,
   EXCLUDED_HOMONYM_RE as EXCLUDED_HOMONYM_REGEX,
@@ -107,6 +111,27 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
     }
   };
 
+  const checkSourceUrlParity = (sourceUrl, sourceIds, loc) => {
+    if (
+      sourceMetaById &&
+      typeof sourceUrl === 'string' &&
+      sourceUrl.trim() &&
+      Array.isArray(sourceIds) &&
+      sourceIds.length > 0
+    ) {
+      const normRecUrl = sourceUrl.trim().toLowerCase().replace(/\/+$/, '');
+      const idUrls = sourceIds
+        .map((sid) => sourceMetaById.get(sid)?.url)
+        .filter((u) => typeof u === 'string' && u.trim())
+        .map((u) => u.trim().toLowerCase().replace(/\/+$/, ''));
+      if (idUrls.length > 0 && !idUrls.includes(normRecUrl)) {
+        errors.push(
+          `${loc}.sourceUrl: "${sourceUrl}" does not match any URL in its own sourceIds (${sourceIds.join(', ')})`
+        );
+      }
+    }
+  };
+
   const checkExcludedTnaText = (text, loc) => {
     if (typeof text === 'string' && isExcludedTnaId(text)) {
       errors.push(`${loc}: contains excluded Lincolnshire homonym TNA Discovery ID`);
@@ -128,6 +153,7 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
       checkSourceIds(archive?.sourceIds, loc);
       checkSourceTier(archive?.sourceIds, loc);
       checkUrl(archive?.sourceUrl, loc);
+      checkSourceUrlParity(archive?.sourceUrl, archive?.sourceIds, loc);
       const stripDisambiguationCaveat = (text) =>
         text.replace(/\((?:exclude|distinct from)[^)]*\)/gi, '');
       for (const field of [
@@ -282,24 +308,7 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
       checkUrl(record?.sourceUrl, loc);
 
       // Wave 91: verify sourceUrl matches at least one URL in the record's own sourceIds
-      if (
-        sourceMetaById &&
-        typeof record?.sourceUrl === 'string' &&
-        record.sourceUrl.trim() &&
-        Array.isArray(record?.sourceIds) &&
-        record.sourceIds.length > 0
-      ) {
-        const normRecUrl = record.sourceUrl.trim().toLowerCase().replace(/\/+$/, '');
-        const idUrls = record.sourceIds
-          .map((sid) => sourceMetaById.get(sid)?.url)
-          .filter((u) => typeof u === 'string' && u.trim())
-          .map((u) => u.trim().toLowerCase().replace(/\/+$/, ''));
-        if (idUrls.length > 0 && !idUrls.includes(normRecUrl)) {
-          errors.push(
-            `${loc}.sourceUrl: "${record.sourceUrl}" does not match any URL in its own sourceIds (${record.sourceIds.join(', ')})`
-          );
-        }
-      }
+      checkSourceUrlParity(record?.sourceUrl, record?.sourceIds, loc);
 
       // Host-to-repositoryCode consistency guardrail
       if (
@@ -407,6 +416,46 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
           if (allUnverifiedAccessNotes) {
             errors.push(
               `${loc}: verified record cites only sources whose accessNote marks them unverified / secondary-only`
+            );
+          }
+        }
+        if (record.recordType === 'resident_attestation') {
+          const excludedFields = [
+            ['transcriptionText', record?.transcriptionText],
+            ['historicAddress.addressAsRecorded', record?.historicAddress?.addressAsRecorded],
+            ['modernAddress.addressAsRecorded', record?.modernAddress?.addressAsRecorded],
+            ['modernAddress.postcode', record?.modernAddress?.postcode],
+          ];
+          let excludedByPolicy = false;
+          for (const [fieldName, value] of excludedFields) {
+            if (typeof value === 'string' && isExcludedHomonym(value)) {
+              excludedByPolicy = true;
+              errors.push(
+                `${loc}.${fieldName}: verified resident_attestation triggers homonym/modern-bankruptcy exclusion policy and would be dropped by deriveResidents()/deriveModernResidents()`
+              );
+            }
+          }
+          const qualifiesHistoric = Boolean(
+            record?.resident &&
+              typeof record?.sourceCitation === 'string' &&
+              record.sourceCitation.trim() &&
+              Array.isArray(record?.sourceIds) &&
+              record.sourceIds.length > 0 &&
+              record?.historicAddress?.pre1950sNumber &&
+              typeof record?.historicAddress?.numericOrder === 'number'
+          );
+          const qualifiesModern = Boolean(
+            record?.resident &&
+              typeof record?.sourceCitation === 'string' &&
+              record.sourceCitation.trim() &&
+              Array.isArray(record?.sourceIds) &&
+              record.sourceIds.length > 0 &&
+              record?.modernAddress?.modernHouseNo &&
+              typeof record?.modernAddress?.bayIndexFromRiver === 'number'
+          );
+          if (!excludedByPolicy && !qualifiesHistoric && !qualifiesModern) {
+            errors.push(
+              `${loc}: verified resident_attestation would be silently dropped by both deriveResidents() and deriveModernResidents()`
             );
           }
         }

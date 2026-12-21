@@ -235,7 +235,7 @@ describe('check-dist verifyDistDirectory', () => {
     fs.writeFileSync(path.join(distDir, 'sw.js'), publicSwContent);
     fs.writeFileSync(
       path.join(assetsDir, 'index.js'),
-      'const a="1964 Terrace Rear & Railway";const b="Our House section navigation";const c="print-overview";const d="borehole bgs";'
+      'const a="1964 Terrace Rear & Railway";const b="962 Leek Road Overview";const c="print-overview";const d="borehole bgs";'
     );
 
     const result = verifyDistDirectory({
@@ -811,7 +811,7 @@ describe('vite.config.ts filtered public copy', () => {
     );
     fs.writeFileSync(
       path.join(assetsDir, 'leakedSources-444.js'),
-      'export const s="GRO Marriage Certificate";'
+      'export const s="Charges 1607 4040 0001 / 1514 1196 0001 / SF419010";'
     );
     // HistoricMapTab with landmarkIndex- exclusion passing, plus oversized payload exceeding 500 KiB gzipped
     fs.writeFileSync(

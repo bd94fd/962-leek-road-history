@@ -770,24 +770,26 @@ export default function PricesTab({
   };
 
   const handleExportCsv = () => {
+    const sold962Rows = filteredSoldPrices962.map((item) => item.sale);
     const rows = filteredAndSorted.map((item) => item.row);
     const epcRows = filteredEpcOnly.map((item) => item.entry);
     void import('../utils/dataExport').then(({ buildPricesCsv, downloadTextFile }) => {
       downloadTextFile(
         '962-leek-road-sold-prices.csv',
-        buildPricesCsv(rows, epcRows, SOLD_PRICES_962),
+        buildPricesCsv(rows, epcRows, sold962Rows),
         'text/csv;charset=utf-8'
       );
     });
   };
 
   const handleExportJson = () => {
+    const sold962Rows = filteredSoldPrices962.map((item) => item.sale);
     const rows = filteredAndSorted.map((item) => item.row);
     const epcRows = filteredEpcOnly.map((item) => item.entry);
     void import('../utils/dataExport').then(({ buildPricesJson, downloadTextFile }) => {
       downloadTextFile(
         '962-leek-road-sold-prices.json',
-        buildPricesJson(SOLD_PRICES_962, rows, epcRows),
+        buildPricesJson(sold962Rows, rows, epcRows),
         'application/json;charset=utf-8'
       );
     });

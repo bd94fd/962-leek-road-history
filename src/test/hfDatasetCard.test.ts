@@ -48,7 +48,7 @@ function getYamlList(frontmatter: string, key: string): string[] {
 }
 
 describe('Hugging Face Dataset Card YAML frontmatter', () => {
-  it('emits a valid lowercase license_name slug and valid frontmatter for all 29 splits', async () => {
+  it('emits a valid lowercase license_name slug and valid frontmatter for all 31 splits', async () => {
     const mod = (await import(
       pathToFileURL(path.join(REPO_ROOT, 'scripts', 'export-hf-dataset.mjs')).href
     )) as {
@@ -92,6 +92,8 @@ describe('Hugging Face Dataset Card YAML frontmatter', () => {
         corridorHighlights: 8,
         localGlossaryTerms: 22,
         overviewContextItems: 5,
+        audioNarrationScripts: 44,
+        storyThemes: 6,
       },
       residentSpan: '1911–1983',
       licenseSummary: [{ license: 'CC BY-SA 2.0', count: 1271 }],
@@ -136,5 +138,74 @@ describe('Hugging Face Dataset Card YAML frontmatter', () => {
     expect(card).toContain('## Licensing');
     expect(card).toContain('CC BY 4.0');
     expect(card).toContain('| Image Manifest Licence | Rows |');
+  });
+
+  it('verifyHfDatasetExport rejects malformed JSONL, quarantined IDs in README.md, and duplicate SHA256SUMS.txt entries', async () => {
+    const crypto = await import('node:crypto');
+    const fs = await import('node:fs');
+    const os = await import('node:os');
+    const path = await import('node:path');
+    const verifyScriptPath = '../../scripts/verify-hf-dataset.mjs';
+    const { verifyHfDatasetExport } = (await import(verifyScriptPath)) as {
+      verifyHfDatasetExport: (options: { dir: string }) => { errors: string[] };
+    };
+    const secondaryLeads = JSON.parse(
+      fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'secondaryLeads.json'), 'utf8')
+    ) as { leads: Array<{ id: string }> };
+    const quarantinedId = secondaryLeads.leads[0]?.id;
+    expect(quarantinedId).toBeTruthy();
+
+    const buildValidDir = () => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hf-verify-test-'));
+      const checksumLines: string[] = [];
+      for (const fileName of HF_EXPORT_SPLIT_FILES) {
+        const content = '{"id":"ok"}\n';
+        fs.writeFileSync(path.join(dir, fileName), content, 'utf8');
+        const digest = crypto.createHash('sha256').update(content).digest('hex');
+        checksumLines.push(`${digest}  ${fileName}`);
+      }
+      const readme = '# Dataset Card\n';
+      fs.writeFileSync(path.join(dir, 'README.md'), readme, 'utf8');
+      checksumLines.push(`${crypto.createHash('sha256').update(readme).digest('hex')}  README.md`);
+      fs.writeFileSync(path.join(dir, 'SHA256SUMS.txt'), `${checksumLines.join('\n')}\n`, 'utf8');
+      return dir;
+    };
+
+    // 1. Malformed JSONL
+    const badJsonlDir = buildValidDir();
+    try {
+      fs.writeFileSync(path.join(badJsonlDir, HF_EXPORT_SPLIT_FILES[0]), '{"broken":\n', 'utf8');
+      await expect(verifyHfDatasetExport({ dir: badJsonlDir })).rejects.toThrow(/Invalid JSON/);
+    } finally {
+      fs.rmSync(badJsonlDir, { recursive: true, force: true });
+    }
+
+    // 2. Quarantined ID leaked in README.md
+    const badReadmeDir = buildValidDir();
+    try {
+      fs.writeFileSync(
+        path.join(badReadmeDir, 'README.md'),
+        `# Dataset\nLeaked \`${quarantinedId}\`\n`,
+        'utf8'
+      );
+      await expect(verifyHfDatasetExport({ dir: badReadmeDir })).rejects.toThrow(
+        /Quarantined secondaryLeads\.json ID/
+      );
+    } finally {
+      fs.rmSync(badReadmeDir, { recursive: true, force: true });
+    }
+
+    // 3. Duplicate filename in SHA256SUMS.txt
+    const dupSumDir = buildValidDir();
+    try {
+      const existing = fs.readFileSync(path.join(dupSumDir, 'SHA256SUMS.txt'), 'utf8');
+      const firstLine = existing.split('\n')[0];
+      fs.writeFileSync(path.join(dupSumDir, 'SHA256SUMS.txt'), `${existing}${firstLine}\n`, 'utf8');
+      await expect(verifyHfDatasetExport({ dir: dupSumDir })).rejects.toThrow(
+        /Duplicate SHA256SUMS\.txt entry/
+      );
+    } finally {
+      fs.rmSync(dupSumDir, { recursive: true, force: true });
+    }
   });
 });

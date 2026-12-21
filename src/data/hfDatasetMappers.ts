@@ -18,6 +18,7 @@ import type {
 import type { OverviewContextItem } from './overviewData';
 import { buildWaybackUrl, getSourceArchiveById } from './sourceArchives';
 import type { SourceRecord } from './sources';
+import type { StoryThemeDefinition } from './storyThemes';
 import type { TerraceBay } from './terraceLedger';
 import type {
   SpatialLandmarkPin,
@@ -68,6 +69,17 @@ export interface AudioManifestJson {
   >;
 }
 
+export interface AudioNarrationScriptsJson {
+  version: number;
+  tracks: Record<
+    string,
+    {
+      slug: string;
+      segments: readonly string[];
+    }
+  >;
+}
+
 export const HF_EXPORT_SPLIT_FILES = [
   'terrace_ledger.jsonl',
   'timeline.jsonl',
@@ -98,6 +110,8 @@ export const HF_EXPORT_SPLIT_FILES = [
   'corridor_highlights.jsonl',
   'local_glossary_terms.jsonl',
   'overview_context_items.jsonl',
+  'audio_narration_scripts.jsonl',
+  'story_themes.jsonl',
 ] as const;
 
 export const HF_EXPORT_ALLOWED_FILES = [
@@ -287,6 +301,8 @@ export function mapSourceRows(sources: Record<string, SourceRecord>) {
       source_tier: src.sourceTier,
       archive_ref: src.archiveRef ?? null,
       url: src.url ?? null,
+      archive_status: archive.status,
+      archive_exempt_reason: archive.status === 'exempt' ? archive.reason : null,
       archived_url: captured?.archivedUrl ?? null,
       archived_at: captured?.capturedAt ?? null,
       access_note: src.accessNote ?? null,
@@ -319,13 +335,17 @@ export function mapLandmarkRows(
         ? {
             file_id: meta.file,
             caption: meta.caption,
+            alt: meta.alt,
             category: meta.category,
             source: meta.source,
+            source_id: meta.sourceId ?? null,
             date: meta.date,
             creator: meta.creator,
             license: meta.license,
+            license_url: meta.licenseUrl ?? null,
             archive_ref: meta.archiveRef ?? null,
             source_url: meta.sourceUrl ?? null,
+            linkage_scope: meta.linkageScope ?? null,
           }
         : null,
     };
@@ -485,6 +505,9 @@ export function mapLocalStoryRows(stories: readonly LocalStory[]) {
     title: story.title,
     hook: story.hook,
     adventure_id: story.adventureId,
+    route_tier: story.routeTier ?? null,
+    theme_ids: [...(story.themeIds ?? [])],
+    timeline_eras: [...(story.timelineEras ?? [])],
     era: story.era,
     landmark_id: story.landmarkId,
     hero_image_file: story.heroImageFile,
@@ -660,6 +683,8 @@ export function mapComparisonPairRows(pairs: readonly ComparisonPair[]) {
     after_label: pair.afterLabel,
     notes: pair.notes,
     landmark_id: pair.landmarkId ?? null,
+    timeline_event_id: pair.timelineEventId ?? null,
+    story_id: pair.storyId ?? null,
     source_ids: [...pair.sourceIds],
     alternate_before_files: [...(pair.alternates?.before ?? [])],
     alternate_after_files: [...(pair.alternates?.after ?? [])],
@@ -700,6 +725,7 @@ export function mapTimelineSpatialLayerRows(
     alternate_map_files: [...layer.alternateMapFiles],
     summary: layer.summary,
     era_plate_files: [...layer.eraPlateFiles],
+    plate_coverage_by_file: layer.plateCoverageByFile ?? null,
     map_handoff: layer.mapHandoff ? mapSpatialHandoff(layer.mapHandoff) : null,
     map_handoff_by_file: layer.mapHandoffByFile
       ? Object.fromEntries(
@@ -976,6 +1002,27 @@ export function mapOverviewContextItemRows(items: readonly OverviewContextItem[]
     id: item.id,
     heading: item.heading,
     search_text: item.searchText,
+  }));
+}
+
+export function mapAudioNarrationScriptRows(scripts: AudioNarrationScriptsJson) {
+  return Object.entries(scripts.tracks ?? {}).map(([trackKey, track], idx) => ({
+    order: idx + 1,
+    manifest_version: scripts.version,
+    track_key: trackKey,
+    slug: track.slug,
+    segment_count: track.segments.length,
+    segments: [...track.segments],
+    full_text: track.segments.join(' '),
+  }));
+}
+
+export function mapStoryThemeRows(themes: readonly StoryThemeDefinition[]) {
+  return themes.map((theme, idx) => ({
+    order: idx + 1,
+    id: theme.id,
+    label: theme.label,
+    is_all_filter: theme.id === 'all',
   }));
 }
 

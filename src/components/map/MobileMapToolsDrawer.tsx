@@ -48,8 +48,10 @@ import {
   sanitizeExportFilename,
   serializeLandmarksToGeoJson,
   serializeLandmarksToGpx,
+  serializeLandmarksToKml,
   serializeWalkthroughToGeoJson,
   serializeWalkthroughToGpx,
+  serializeWalkthroughToKml,
 } from '../../utils/spatialExport';
 import type { ComparisonMode, SpyglassLensCoords } from '../../utils/splitClip';
 import { SIMPLE_MAP_THEMES } from './HistoricMapToolbar';
@@ -872,6 +874,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                   disabled={totalExportableFeatures === 0}
                   gpxLabel="GPX"
                   geojsonLabel="GeoJSON"
+                  kmlLabel="KML"
                   className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-ink-primary border border-control-border text-xs font-semibold cursor-pointer disabled:opacity-50"
                   iconClassName="w-3.5 h-3.5 shrink-0 text-ink-secondary"
                   onExportGpx={() => {
@@ -888,11 +891,19 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                       'application/geo+json;charset=utf-8'
                     );
                   }}
+                  onExportKml={() => {
+                    downloadTextFile(
+                      sanitizeExportFilename('962-leek-road-landmarks', 'kml'),
+                      serializeLandmarksToKml(filteredLandmarks, undefined, activeExportLayers),
+                      'application/vnd.google-earth.kml+xml;charset=utf-8'
+                    );
+                  }}
                 />
                 {activeWalkthroughSummary && (
                   <SpatialExportButtons
                     gpxLabel={`${walkthroughExportLabel} GPX`}
                     geojsonLabel={`${walkthroughExportLabel} GeoJSON`}
+                    kmlLabel={`${walkthroughExportLabel} KML`}
                     className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-ink-primary border border-control-border text-xs font-semibold cursor-pointer"
                     iconClassName="w-3.5 h-3.5 shrink-0 text-ink-secondary"
                     onExportGpx={() => {
@@ -907,6 +918,13 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                         sanitizeExportFilename(activeWalkthroughSummary.title, 'geojson'),
                         serializeWalkthroughToGeoJson(activeWalkthroughSummary),
                         'application/geo+json;charset=utf-8'
+                      );
+                    }}
+                    onExportKml={() => {
+                      downloadTextFile(
+                        sanitizeExportFilename(activeWalkthroughSummary.title, 'kml'),
+                        serializeWalkthroughToKml(activeWalkthroughSummary),
+                        'application/vnd.google-earth.kml+xml;charset=utf-8'
                       );
                     }}
                   />

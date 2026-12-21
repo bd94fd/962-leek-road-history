@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
+import { countStatuses } from './archive-citations.mjs';
 import { validateArchives } from './check-citations.mjs';
 
 const TIMESTAMP = '20241105042318';
@@ -126,5 +127,30 @@ describe('scripts/check-citations.mjs validateArchives', () => {
     delete fixture.archives.exempt.offline_box;
     const { errors } = validateArchives(fixture);
     expect(errors[0]).toContain('no URL and no exemption');
+  });
+
+  it('validates archives.version as a positive integer when present', () => {
+    const fixture = buildFixture();
+    fixture.archives.version = 0;
+    const { errors } = validateArchives(fixture);
+    expect(errors.some((e) => e.includes('version'))).toBe(true);
+
+    const okFixture = buildFixture();
+    okFixture.archives.version = 1;
+    expect(validateArchives(okFixture).errors).toEqual([]);
+  });
+
+  it('excludes both captured and URL-bearing exempt entries from pending in archive-citations countStatuses', () => {
+    const entries = {
+      src_captured: { status: 'captured', timestamp: TIMESTAMP },
+      src_exempt_url: { status: 'exempt', reason: 'Paywalled' },
+      src_offline: { status: 'exempt', reason: 'Offline' },
+    };
+    const withUrl = [{ id: 'src_captured' }, { id: 'src_exempt_url' }, { id: 'src_pending' }];
+    expect(countStatuses(entries, withUrl)).toEqual({
+      captured: 1,
+      exempt: 2,
+      pending: 1,
+    });
   });
 });

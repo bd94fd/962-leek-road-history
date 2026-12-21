@@ -239,6 +239,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
         gridRef: selectedLandmark.gridRef,
         lat: selectedLandmark.lat,
         lon: selectedLandmark.lon,
+        summary: selectedLandmark.summary,
       },
       citationStyle
     );
@@ -251,6 +252,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
     selectedLandmark.id,
     selectedLandmark.lat,
     selectedLandmark.lon,
+    selectedLandmark.summary,
     selectedLandmark.title,
   ]);
   const linkedBoreholes = useMemo(

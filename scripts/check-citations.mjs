@@ -54,12 +54,16 @@ export function loadArchives(archivesPath = ARCHIVES_PATH) {
       throw new Error(`Expected "${key}" to be a JSON object keyed by source id`);
     }
   }
+  const version = Number(parsed.version);
+  if (!Number.isInteger(version) || version < 1) {
+    throw new Error('Expected "version" to be a positive integer');
+  }
   const pendingBudget = Number(parsed.pendingBudget ?? 0);
   if (!Number.isInteger(pendingBudget) || pendingBudget < 0) {
     throw new Error('Expected "pendingBudget" to be a non-negative integer');
   }
   return {
-    version: Number(parsed.version ?? 0),
+    version,
     pendingBudget,
     captured: parsed.captured ?? {},
     exempt: parsed.exempt ?? {},
@@ -78,6 +82,12 @@ export function loadArchives(archivesPath = ARCHIVES_PATH) {
  */
 export function validateArchives({ sources, archives, exemptions }) {
   const errors = [];
+  if (
+    archives.version !== undefined &&
+    (!Number.isInteger(archives.version) || archives.version < 1)
+  ) {
+    errors.push(`archives.version: expected a positive integer (got "${archives.version}")`);
+  }
   const counts = {
     total: sources.size,
     withUrl: 0,

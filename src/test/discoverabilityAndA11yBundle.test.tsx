@@ -195,10 +195,10 @@ describe('Discoverability & Search + WCAG 2.2 A/AA Bundle', () => {
       );
     });
 
-    it('never emits Archive self-links for single-source archive records', () => {
+    it('emits Archive backlinks with query context for single-source archive_slot records', () => {
       const backlinks = getSourceBacklinkIndex();
       const links = backlinks.get('sro_d3098_14_46') ?? [];
-      expect(links.some((l) => l.section === 'Archive')).toBe(false);
+      expect(links.some((l) => l.section === 'Archive' && Boolean(l.q))).toBe(true);
     });
   });
 

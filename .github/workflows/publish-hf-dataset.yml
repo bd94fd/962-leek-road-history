@@ -194,5 +194,5 @@ jobs:
             echo ""
             echo "- **Dataset:** [Bd94/962-leek-road-history-archive](https://huggingface.co/datasets/Bd94/962-leek-road-history-archive)"
             echo "- **Source commit:** \`${SHORT_SHA}\`"
-            echo "- **Files:** ${SUMMARY_FILES} (no image binaries)"
+            echo "- **Files:** ${SUMMARY_FILES} (no image or audio binaries)"
           } >> "$GITHUB_STEP_SUMMARY"

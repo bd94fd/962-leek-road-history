@@ -433,6 +433,7 @@ export function validateLandingHeroMedia({
 export function validateAudioManifest({
   audioManifestPath,
   publicAudioDir,
+  audioNarrationScriptsPath = null,
   expectedTrackKeys = null,
   generateAudioScriptPath = null,
   swPath = null,
@@ -510,7 +511,65 @@ export function validateAudioManifest({
     }
   }
 
+  let narrationScriptsTracks = null;
+  if (audioNarrationScriptsPath) {
+    if (!fs.existsSync(audioNarrationScriptsPath)) {
+      addError(`Missing required audio narration scripts file: ${audioNarrationScriptsPath}`);
+    } else {
+      try {
+        const scriptsJson = JSON.parse(fs.readFileSync(audioNarrationScriptsPath, 'utf8'));
+        if (
+          !scriptsJson ||
+          typeof scriptsJson !== 'object' ||
+          !scriptsJson.tracks ||
+          typeof scriptsJson.tracks !== 'object' ||
+          Array.isArray(scriptsJson.tracks)
+        ) {
+          addError('src/data/audioNarrationScripts.json: missing required "tracks" object');
+        } else {
+          narrationScriptsTracks = scriptsJson.tracks;
+          for (const scriptKey of Object.keys(narrationScriptsTracks)) {
+            if (!Object.hasOwn(tracks, scriptKey)) {
+              addError(
+                `src/data/audioManifest.json: missing track "${scriptKey}" defined in src/data/audioNarrationScripts.json`
+              );
+            }
+          }
+          for (const manifestKey of trackKeys) {
+            if (!Object.hasOwn(narrationScriptsTracks, manifestKey)) {
+              addError(
+                `src/data/audioNarrationScripts.json: missing narration script for track "${manifestKey}" in src/data/audioManifest.json`
+              );
+            }
+          }
+        }
+      } catch (err) {
+        addError(`Failed to parse src/data/audioNarrationScripts.json: ${err.message}`);
+      }
+    }
+  }
+
   for (const [trackId, voices] of Object.entries(tracks)) {
+    const maleRev = voices?.male?.revision;
+    const femaleRev = voices?.female?.revision;
+    if (maleRev !== undefined || femaleRev !== undefined) {
+      if (maleRev !== undefined && (!Number.isInteger(maleRev) || maleRev < 1)) {
+        addError(
+          `src/data/audioManifest.json (${trackId}.male): revision must be a positive integer (got ${maleRev})`
+        );
+      }
+      if (femaleRev !== undefined && (!Number.isInteger(femaleRev) || femaleRev < 1)) {
+        addError(
+          `src/data/audioManifest.json (${trackId}.female): revision must be a positive integer (got ${femaleRev})`
+        );
+      }
+      if (maleRev !== femaleRev) {
+        addError(
+          `src/data/audioManifest.json (${trackId}): male revision (${maleRev}) does not match female revision (${femaleRev})`
+        );
+      }
+    }
+    const expectedScriptSegments = narrationScriptsTracks?.[trackId]?.segments;
     for (const voiceKey of ['male', 'female']) {
       const track = voices?.[voiceKey];
       if (!track || typeof track.src !== 'string' || !track.src.trim()) {
@@ -565,6 +624,14 @@ export function validateAudioManifest({
           `src/data/audioManifest.json (${trackId}.${voiceKey}): missing or empty segments array`
         );
       } else {
+        if (
+          Array.isArray(expectedScriptSegments) &&
+          track.segments.length !== expectedScriptSegments.length
+        ) {
+          addError(
+            `src/data/audioManifest.json (${trackId}.${voiceKey}): segment count (${track.segments.length}) does not match src/data/audioNarrationScripts.json (${expectedScriptSegments.length})`
+          );
+        }
         let prevEnd = -0.01;
         for (let sIdx = 0; sIdx < track.segments.length; sIdx += 1) {
           const seg = track.segments[sIdx];
@@ -1860,11 +1927,27 @@ async function runCheckAssets() {
   validateAudioManifest({
     audioManifestPath: AUDIO_MANIFEST_PATH,
     publicAudioDir: PUBLIC_AUDIO_DIR,
+    audioNarrationScriptsPath: path.join(ROOT, 'src', 'data', 'audioNarrationScripts.json'),
     expectedTrackKeys: expectedAudioTrackKeys.size > 0 ? expectedAudioTrackKeys : null,
     generateAudioScriptPath: path.join(ROOT, 'scripts', 'generate-audio-tours.py'),
     swPath: path.join(ROOT, 'public', 'sw.js'),
     addError,
   });
+
+  // 5a-iii-b. Live documentation audio-engine parity (Chatterbox-Turbo v4; reject stale edge-tts/v3 claims)
+  for (const docRel of ['README.md', 'DESIGN.md', 'AGENTS.md']) {
+    const docFull = path.join(ROOT, docRel);
+    if (!fs.existsSync(docFull)) continue;
+    const docText = fs.readFileSync(docFull, 'utf8');
+    if (/\bedge-tts\b/i.test(docText)) {
+      addError(
+        `${docRel}: stale reference to retired "edge-tts" audio engine (live engine is Chatterbox-Turbo v4)`
+      );
+    }
+    if (!/Chatterbox-Turbo/i.test(docText)) {
+      addError(`${docRel}: missing live "Chatterbox-Turbo" audio engine reference`);
+    }
+  }
 
   // 5a-iv. Gallery metadata hygiene checks
   for (const entry of manifestEntries) {

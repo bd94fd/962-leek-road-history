@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import App from '../App';
@@ -72,14 +72,16 @@ describe('Wave 66 — Research Visual Presentation', () => {
     const postWarTab = screen.getByRole('button', { name: /Post-War/i });
     await user.click(postWarTab);
 
-    const layerGroup = screen.getByRole('group', { name: 'Era map layers' });
-    const layerButtons = within(layerGroup).getAllByRole('button');
-    const aerialBtn = layerButtons.find((btn) => /1950s/i.test(btn.textContent ?? ''));
-    expect(aerialBtn).toBeDefined();
-    expect(aerialBtn?.textContent).not.toMatch(/\bs aerial photo\b/i);
-    expect(aerialBtn?.textContent).toMatch(/c\.1950s\s*·\s*Aerial photo/i);
-    expect(aerialBtn?.className).toContain('whitespace-normal');
-    expect(aerialBtn?.querySelector('.line-clamp-2')).toBeTruthy();
+    await waitFor(() => {
+      const layerGroup = screen.getByRole('group', { name: 'Era map layers' });
+      const layerButtons = within(layerGroup).getAllByRole('button');
+      const aerialBtn = layerButtons.find((btn) => /1950s/i.test(btn.textContent ?? ''));
+      expect(aerialBtn).toBeDefined();
+      expect(aerialBtn?.textContent).not.toMatch(/\bs aerial photo\b/i);
+      expect(aerialBtn?.textContent).toMatch(/c\.1950s\s*·\s*Aerial photo/i);
+      expect(aerialBtn?.className).toContain('whitespace-normal');
+      expect(aerialBtn?.querySelector('.line-clamp-2')).toBeTruthy();
+    });
 
     // Dense era exposes interactive numbered legend on desktop too (no lg:hidden)
     const legend = screen.getByTestId('timeline-mobile-pin-legend');

@@ -466,6 +466,17 @@ def generate_track(
     }
 
 
+def resolve_track_revision(
+    existing_entry: dict | None, bump_revision: bool = False
+) -> int | None:
+    """Preserve an existing positive integer revision, or bump it when requested."""
+    existing_rev = existing_entry.get("revision") if isinstance(existing_entry, dict) else None
+    has_valid_rev = isinstance(existing_rev, int) and not isinstance(existing_rev, bool) and existing_rev >= 1
+    if bump_revision:
+        return (existing_rev + 1) if has_valid_rev else 2
+    return existing_rev if has_valid_rev else None
+
+
 def write_manifest(scripts_tracks: dict[str, dict], manifest_tracks: dict[str, dict]) -> None:
     """Persist audioManifest.json atomically with deterministic track ordering."""
     ordered_tracks: dict[str, dict] = {}
@@ -537,6 +548,11 @@ def main() -> None:
         type=int,
         default=0,
         help="Optional cap on tracks per invocation (0 = unlimited) to bound peak RSS on CPU.",
+    )
+    parser.add_argument(
+        "--bump-revision",
+        action="store_true",
+        help="Increment per-voice revision integer (or set to 2 if absent) when regenerating tracks.",
     )
     args = parser.parse_args()
 
@@ -621,6 +637,8 @@ def main() -> None:
         for track_key in voice_jobs:
             t_track = time.time()
             spec = scripts_tracks[track_key]
+            existing_entry = manifest_tracks.get(track_key, {}).get(voice_key)
+            revision = resolve_track_revision(existing_entry, bump_revision=args.bump_revision)
             entry = generate_track(
                 model=model,
                 track_key=track_key,
@@ -629,6 +647,8 @@ def main() -> None:
                 voice_key=voice_key,
                 ffmpeg_exe=ffmpeg_exe,
             )
+            if revision is not None:
+                entry["revision"] = revision
             manifest_tracks.setdefault(track_key, {})[voice_key] = entry
             write_manifest(scripts_tracks, manifest_tracks)
             gc.collect()

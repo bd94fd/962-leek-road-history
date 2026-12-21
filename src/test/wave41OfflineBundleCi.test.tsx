@@ -825,4 +825,105 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
       }
     }
   });
+
+  it('check-dist rejects missing dist/data/stories manifests, unstamped AUDIO_CACHE, and missing initialJsAssets in CORE_CHUNK_URLS', async () => {
+    const fs = await import('node:fs');
+    const os = await import('node:os');
+    const path = await import('node:path');
+    const checkDistScriptPath = '../../scripts/check-dist.mjs';
+    const { verifyDistDirectory } = (await import(checkDistScriptPath)) as {
+      verifyDistDirectory: (options: Record<string, unknown>) => { errors: string[] };
+    };
+
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'check-dist-hardening-'));
+    try {
+      const distDir = path.join(tmpRoot, 'dist');
+      const publicStoriesDir = path.join(tmpRoot, 'public-stories');
+      const audioManifestPath = path.join(tmpRoot, 'audioManifest.json');
+
+      fs.mkdirSync(path.join(distDir, 'assets'), { recursive: true });
+      fs.mkdirSync(path.join(distDir, 'images', 'optimized'), { recursive: true });
+      fs.mkdirSync(path.join(distDir, 'audio', 'male'), { recursive: true });
+      fs.mkdirSync(path.join(distDir, 'audio', 'female'), { recursive: true });
+      fs.mkdirSync(path.join(distDir, 'data', 'stories'), { recursive: true });
+      fs.mkdirSync(publicStoriesDir, { recursive: true });
+
+      fs.writeFileSync(path.join(distDir, '_headers'), '/*\n  X-Test: 1\n', 'utf8');
+      fs.writeFileSync(path.join(distDir, 'assets', 'index-abc123.js'), 'console.log(1);', 'utf8');
+      fs.writeFileSync(path.join(distDir, 'assets', 'index-abc123.css'), 'body{}', 'utf8');
+      fs.writeFileSync(path.join(distDir, 'images', 'optimized', 'a.webp'), 'RIFF', 'utf8');
+      fs.writeFileSync(path.join(distDir, 'audio', 'male', 't.mp3'), 'ID3', 'utf8');
+      fs.writeFileSync(path.join(distDir, 'audio', 'female', 't.mp3'), 'ID3', 'utf8');
+      fs.writeFileSync(
+        path.join(distDir, 'index.html'),
+        '<!doctype html><html><head><link rel="stylesheet" href="/assets/index-abc123.css"><script type="module" src="/assets/index-abc123.js"></script></head><body><div id="root"></div></body></html>',
+        'utf8'
+      );
+      fs.writeFileSync(
+        path.join(distDir, 'manifest.webmanifest'),
+        JSON.stringify({ icons: [{ src: '/images/optimized/a.webp' }] }),
+        'utf8'
+      );
+      fs.writeFileSync(
+        audioManifestPath,
+        JSON.stringify({
+          version: 4,
+          tracks: {
+            'story:t': {
+              male: {
+                src: '/audio/male/t.mp3',
+                durationSec: 1,
+                segments: [{ startSec: 0, endSec: 1 }],
+              },
+              female: {
+                src: '/audio/female/t.mp3',
+                durationSec: 1,
+                segments: [{ startSec: 0, endSec: 1 }],
+              },
+            },
+          },
+        }),
+        'utf8'
+      );
+      fs.writeFileSync(path.join(publicStoriesDir, 'demo.json'), '{"id":"demo"}', 'utf8');
+      // Deliberately omit demo.json from dist/data/stories, omit initial JS from CORE_CHUNK_URLS, and omit SHA-256 suffix on AUDIO_CACHE
+      fs.writeFileSync(
+        path.join(distDir, 'sw.js'),
+        [
+          "const AUDIO_CACHE = 'bucknall-archive-audio-v5';",
+          'const SHELL_URLS = ["/"];',
+          'const CORE_CHUNK_URLS = ["/assets/index-abc123.css"];',
+          'const TRAIL_CODE_CHUNK_URLS = ["/assets/index-abc123.js"];',
+        ].join('\n'),
+        'utf8'
+      );
+
+      const result = verifyDistDirectory({
+        distDir,
+        publicHeadersPath: null,
+        publicStoriesDir,
+        audioManifestPath,
+        requirePrerender: false,
+        requireFontPreloads: false,
+        requirePwaAssets: true,
+        requireStaticChunkGuards: false,
+      });
+
+      expect(
+        result.errors.some((e: string) =>
+          e.includes('Missing story manifest in dist/data/stories/: demo.json')
+        )
+      ).toBe(true);
+      expect(
+        result.errors.some((e: string) =>
+          e.includes('CORE_CHUNK_URLS is missing initial JS asset: /assets/index-abc123.js')
+        )
+      ).toBe(true);
+      expect(
+        result.errors.some((e: string) => e.includes('AUDIO_CACHE') && e.includes('SHA-256 suffix'))
+      ).toBe(true);
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
 });

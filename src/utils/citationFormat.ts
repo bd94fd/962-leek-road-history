@@ -1,6 +1,21 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import type { SourceRecord } from '../data/sources';
 import type { ComparisonPair, GalleryItem } from '../data/types';
+import {
+  ARCHIVE_SITE_TITLE,
+  type ArchivedCopyMeta,
+  extractFourDigitYear,
+  formatComparisonBibtexRecord,
+  formatComparisonRisRecord,
+  formatGalleryBibtexRecord,
+  formatGalleryRisRecord,
+  formatLandmarkBibtexRecord,
+  formatLandmarkRisRecord,
+  formatSourceBibtexRecord,
+  formatSourceRisRecord,
+  formatStoryBibtexRecord,
+  formatStoryRisRecord,
+} from './citationRecords';
 import { buildHashState } from './hashState';
 import { getSourceRecordId } from './recordIds';
 
@@ -23,7 +38,6 @@ export const CITATION_STYLES: readonly {
 const VALID_CITATION_STYLES = new Set<string>(CITATION_STYLES.map((s) => s.id));
 const CITATION_STYLE_STORAGE_KEY = 'bucknall-citation-style-v1';
 const CITATION_STYLE_CHANGE_EVENT = 'bucknall-citation-style-change';
-const ARCHIVE_SITE_TITLE = '962 Leek Road & Bucknall Local History Archive';
 
 let memoryCitationStyle: CitationStyle = 'bho';
 
@@ -153,72 +167,11 @@ function formatAccessDateIso(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
-function extractYear(text: string | undefined): string | null {
-  if (!text) return null;
-  const match = text.match(/\b(1[6-9]\d{2}|20\d{2})\b/);
-  return match ? match[1] : null;
-}
-
 function escapeWikiParam(value: string): string {
   return value
     .replace(/\r?\n+/g, ' ')
     .replace(/\|/g, '{{!}}')
     .trim();
-}
-
-function escapeBibtex(value: string): string {
-  return value
-    .replace(/\r?\n+/g, ' ')
-    .replace(/\\/g, '\\textbackslash{}')
-    .replace(/([{}%&#_$])/g, '\\$1')
-    .replace(/\^/g, '\\textasciicircum{}')
-    .replace(/~/g, '\\textasciitilde{}')
-    .trim();
-}
-
-function toBibtexKey(prefix: string, rawId: string): string {
-  const cleaned = rawId
-    .replace(/[^a-zA-Z0-9]+/g, '_')
-    .replace(/^_+|_+$/g, '')
-    .toLowerCase();
-  return `${prefix}_${cleaned || 'record'}`;
-}
-
-function formatBibtexEntryInline(
-  type: string,
-  citeKey: string,
-  fields: readonly [string, string | null | undefined][]
-): string {
-  const present = fields.filter(
-    (entry): entry is [string, string] => typeof entry[1] === 'string' && entry[1].trim().length > 0
-  );
-  const lines = [`@${type}{${citeKey},`];
-  present.forEach(([key, value], idx) => {
-    const suffix = idx < present.length - 1 ? ',' : '';
-    const formatted = key === 'url' ? value.trim() : escapeBibtex(value);
-    lines.push(`  ${key} = {${formatted}}${suffix}`);
-  });
-  lines.push('}');
-  return lines.join('\n');
-}
-
-function formatRisRecordInline(
-  typeCode: string,
-  fields: readonly [string, string | null | undefined][]
-): string {
-  const lines: string[] = [`TY  - ${typeCode}`];
-  for (const [tag, value] of fields) {
-    if (typeof value === 'string' && value.trim().length > 0) {
-      lines.push(`${tag}  - ${value.replace(/[\r\n]+/g, ' ').trim()}`);
-    }
-  }
-  lines.push('ER  -');
-  return lines.join('\r\n');
-}
-
-interface SourceArchivedCopy {
-  url: string;
-  capturedAt: string;
 }
 
 /**
@@ -228,7 +181,7 @@ export function formatSourceCitation(
   source: SourceRecord,
   style: CitationStyle = 'bho',
   accessDate: Date = new Date(),
-  archivedCopyInput: SourceArchivedCopy | null = null
+  archivedCopyInput: ArchivedCopyMeta | null = null
 ): string {
   const rawSourceUrl = source.url?.trim() || '';
   const effectiveUrl = rawSourceUrl || buildSourceArchivePermalink(source);
@@ -238,38 +191,14 @@ export function formatSourceCitation(
   const ukDate = formatAccessDateUk(accessDate);
   const usDate = formatAccessDateUs(accessDate);
   const isoDate = formatAccessDateIso(accessDate);
-  const year = extractYear(source.archiveRef) ?? extractYear(source.label);
+  const year = extractFourDigitYear(source.archiveRef) ?? extractFourDigitYear(source.label);
 
   if (style === 'bibtex') {
-    const noteParts = [
-      source.archiveRef ? `Archive ref: ${source.archiveRef}` : null,
-      `Source tier: ${source.sourceTier}`,
-      source.accessNote ? source.accessNote : null,
-      archivedCopy ? `Archived copy (${archivedCopy.capturedAt}): ${archivedCopy.url}` : null,
-    ].filter(Boolean);
-    return formatBibtexEntryInline('misc', toBibtexKey('src', source.id), [
-      ['title', source.label],
-      ['author', source.repository],
-      ['year', year],
-      ['howpublished', source.repository],
-      ['url', effectiveUrl],
-      ['note', noteParts.join('. ')],
-    ]);
+    return formatSourceBibtexRecord(source, { effectiveUrl, archivedCopy });
   }
 
   if (style === 'ris') {
-    return formatRisRecordInline('MANSCPT', [
-      ['ID', source.id],
-      ['TI', source.label],
-      ['AU', source.repository],
-      ['PB', source.repository],
-      ['PY', year],
-      ['CN', source.archiveRef],
-      ['UR', effectiveUrl],
-      ['L2', archivedCopy?.url ?? null],
-      ['N1', source.accessNote],
-      ['KW', `Source tier: ${source.sourceTier}`],
-    ]);
+    return formatSourceRisRecord(source, { effectiveUrl, archivedCopy });
   }
 
   if (style === 'harvard') {
@@ -345,7 +274,7 @@ export async function formatSourceCitationAsync(
         : buildSourcesRis([{ ...source, url: effectiveUrl }])
     ).trim();
   }
-  let archivedCopy: SourceArchivedCopy | null = null;
+  let archivedCopy: ArchivedCopyMeta | null = null;
   if (rawSourceUrl) {
     const { buildWaybackUrl, getSourceArchiveById } = await import('../data/sourceArchives');
     const archiveRecord = getSourceArchiveById(source.id);
@@ -373,36 +302,14 @@ export function formatGalleryCitation(
   const creator = item.creator?.trim();
   const ref = item.archiveRef?.trim();
   const effectiveUrl = item.sourceUrl?.trim() || buildGalleryArchivePermalink(item);
-  const year = extractYear(item.date);
+  const year = extractFourDigitYear(item.date);
 
   if (style === 'bibtex') {
-    const noteParts = [
-      `Category: ${item.category}`,
-      item.archiveRef ? `Archive ref: ${item.archiveRef}` : null,
-      `Licence: ${item.license}`,
-    ].filter(Boolean);
-    return formatBibtexEntryInline('misc', toBibtexKey('plate', item.file), [
-      ['title', item.caption],
-      ['author', item.creator || item.source],
-      ['year', year],
-      ['howpublished', item.source],
-      ['url', effectiveUrl],
-      ['note', noteParts.join('. ')],
-    ]);
+    return formatGalleryBibtexRecord(item, { effectiveUrl });
   }
 
   if (style === 'ris') {
-    return formatRisRecordInline('FIGURE', [
-      ['ID', item.file],
-      ['TI', item.caption],
-      ['AU', item.creator || item.source],
-      ['PB', item.source],
-      ['PY', year],
-      ['DA', item.date],
-      ['CN', item.archiveRef],
-      ['UR', effectiveUrl],
-      ['N1', `Category: ${item.category}; Licence: ${item.license}`],
-    ]);
+    return formatGalleryRisRecord(item, { effectiveUrl });
   }
 
   if (style === 'harvard') {
@@ -471,39 +378,14 @@ export function formatComparisonCitation(
   const isoDate = formatAccessDateIso(accessDate);
   const permalink = buildComparisonArchivePermalink(pair);
   const spanLabel = `${pair.beforeLabel} vs ${pair.afterLabel}`;
-  const year = extractYear(pair.beforeLabel) ?? extractYear(pair.afterLabel);
+  const year = extractFourDigitYear(pair.beforeLabel) ?? extractFourDigitYear(pair.afterLabel);
 
   if (style === 'bibtex') {
-    const citeKey = `cmp_${pair.id
-      .replace(/[^a-zA-Z0-9]+/g, '_')
-      .replace(/^_+|_+$/g, '')
-      .toLowerCase()}`;
-    const lines = [
-      `@misc{${citeKey || 'cmp_record'},`,
-      `  title = {${escapeBibtex(`${pair.title} (${spanLabel})`)}},`,
-      `  author = {${escapeBibtex(ARCHIVE_SITE_TITLE)}},`,
-      ...(year ? [`  year = {${year}},`] : []),
-      `  howpublished = {${escapeBibtex(pair.location)}},`,
-      `  url = {${permalink}},`,
-      `  note = {${escapeBibtex(pair.notes)}}`,
-      '}',
-    ];
-    return lines.join('\n');
+    return formatComparisonBibtexRecord(pair, { permalink });
   }
 
   if (style === 'ris') {
-    const lines = [
-      'TY  - COMP',
-      `ID  - ${pair.id}`,
-      `TI  - ${pair.title} (${spanLabel})`,
-      `PB  - ${ARCHIVE_SITE_TITLE}`,
-      ...(year ? [`PY  - ${year}`] : []),
-      `CY  - ${pair.location}`,
-      `UR  - ${permalink}`,
-      `N1  - ${pair.notes.replace(/[\r\n]+/g, ' ').trim()}`,
-      'ER  -',
-    ];
-    return lines.join('\r\n');
+    return formatComparisonRisRecord(pair, { permalink });
   }
 
   if (style === 'harvard') {
@@ -556,29 +438,14 @@ export function formatStoryCitation(
   const usDate = formatAccessDateUs(accessDate);
   const isoDate = formatAccessDateIso(accessDate);
   const permalink = buildStoryArchivePermalink(story.id);
-  const year = extractYear(story.era);
+  const year = extractFourDigitYear(story.era);
 
   if (style === 'bibtex') {
-    return formatBibtexEntryInline('misc', toBibtexKey('story', story.id), [
-      ['title', story.title],
-      ['author', ARCHIVE_SITE_TITLE],
-      ['year', year],
-      ['howpublished', ARCHIVE_SITE_TITLE],
-      ['url', permalink],
-      ['note', story.hook ? `${story.era}. ${story.hook}` : story.era],
-    ]);
+    return formatStoryBibtexRecord(story, { permalink });
   }
 
   if (style === 'ris') {
-    return formatRisRecordInline('ELEC', [
-      ['ID', story.id],
-      ['TI', story.title],
-      ['AU', ARCHIVE_SITE_TITLE],
-      ['PB', ARCHIVE_SITE_TITLE],
-      ['PY', year],
-      ['UR', permalink],
-      ['N1', story.hook ? `${story.era}. ${story.hook}` : story.era],
-    ]);
+    return formatStoryRisRecord(story, { permalink });
   }
 
   if (style === 'harvard') {
@@ -632,32 +499,15 @@ export function formatLandmarkCitation(
   const usDate = formatAccessDateUs(accessDate);
   const isoDate = formatAccessDateIso(accessDate);
   const permalink = buildLandmarkArchivePermalink(landmark.id);
-  const year = extractYear(landmark.era);
+  const year = extractFourDigitYear(landmark.era);
   const coordLabel = `OS Grid ${landmark.gridRef} (${landmark.lat.toFixed(5)}, ${landmark.lon.toFixed(5)})`;
 
   if (style === 'bibtex') {
-    const note = landmark.summary ? `${coordLabel}. ${landmark.summary}` : coordLabel;
-    return formatBibtexEntryInline('misc', toBibtexKey('landmark', landmark.id), [
-      ['title', landmark.title],
-      ['author', ARCHIVE_SITE_TITLE],
-      ['year', year],
-      ['howpublished', ARCHIVE_SITE_TITLE],
-      ['url', permalink],
-      ['note', note],
-    ]);
+    return formatLandmarkBibtexRecord(landmark, { permalink });
   }
 
   if (style === 'ris') {
-    return formatRisRecordInline('MAP', [
-      ['ID', landmark.id],
-      ['TI', landmark.title],
-      ['AU', ARCHIVE_SITE_TITLE],
-      ['PB', ARCHIVE_SITE_TITLE],
-      ['PY', year],
-      ['CY', coordLabel],
-      ['UR', permalink],
-      ['N1', landmark.summary ?? coordLabel],
-    ]);
+    return formatLandmarkRisRecord(landmark, { permalink });
   }
 
   if (style === 'harvard') {

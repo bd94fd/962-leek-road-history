@@ -332,7 +332,6 @@ function buildSourceBacklinkIndex(): ReadonlyMap<string, readonly SourceBacklink
   }
 
   for (const rec of deriveArchiveSlots()) {
-    if (rec.sourceIds.length <= 1) continue;
     for (const sid of rec.sourceIds) {
       add(sid, {
         id: `archive-slot-${rec.id}`,
