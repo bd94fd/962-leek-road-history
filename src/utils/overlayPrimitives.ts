@@ -5,7 +5,7 @@
  */
 
 export const MOBILE_SHEET_SCRIM_CLASS =
-  'print-hidden backdrop-reveal fixed inset-0 z-40 bg-black/45 sm:hidden';
+  'print-hidden backdrop-reveal fixed inset-0 z-40 bg-scrim-espresso/45 sm:hidden';
 
 export const MOBILE_DOCKED_SHEET_CLASS =
   'sheet-reveal sm:popover-reveal fixed inset-x-0 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px))] z-40 w-full rounded-t-2xl sm:rounded-2xl shadow-modal sm:shadow-floating';

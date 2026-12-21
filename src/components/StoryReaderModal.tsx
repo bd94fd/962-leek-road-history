@@ -54,7 +54,11 @@ import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { CITATION_STYLES, formatStoryCitation, useCitationStyle } from '../utils/citationFormat';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
-import { DESKTOP_MODAL_RADIUS_CLASS } from '../utils/overlayPrimitives';
+import {
+  DESKTOP_MODAL_RADIUS_CLASS,
+  DISCLOSURE_REVEAL_CLASS,
+  getRotatingChevronClass,
+} from '../utils/overlayPrimitives';
 import { createRetryableLazy } from '../utils/retryableLazy';
 import { toggleSavedStory, useIsSavedItem } from '../utils/savedCollection';
 import { shareStoryLink } from '../utils/shareStory';
@@ -416,10 +420,12 @@ function StoryReaderModalInner({
   const handleTogglePlayPause = useCallback(() => {
     if (fullStory) {
       audioActions.togglePlayPause(fullStory, queueIds);
+    } else if (isCurrentStoryAudio && isPlaying) {
+      audioActions.toggleMiniPlayPause();
     } else {
       void audioActions.playStoryById(story.id, queueIds);
     }
-  }, [audioActions, fullStory, story.id, queueIds]);
+  }, [audioActions, fullStory, isCurrentStoryAudio, isPlaying, story.id, queueIds]);
 
   const handleToggleSpeed = useCallback(() => {
     audioActions.cycleSpeechRate();
@@ -585,7 +591,10 @@ function StoryReaderModalInner({
     const detailsEl = sourcesDetailsRef.current;
     if (detailsEl) {
       detailsEl.open = true;
-      detailsEl.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+      detailsEl.scrollIntoView?.({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'nearest',
+      });
     }
   }, []);
 
@@ -709,7 +718,7 @@ function StoryReaderModalInner({
           handleClose();
         }
       }}
-      className={`lightbox-dialog fixed inset-0 z-40 m-0 sm:m-auto w-full h-full max-w-none max-h-none sm:w-[calc(100%-2rem)] sm:max-w-3xl sm:h-[92dvh] sm:max-h-[92dvh] bg-paper-bg text-ink-primary p-0 ${DESKTOP_MODAL_RADIUS_CLASS} shadow-modal overflow-hidden backdrop:bg-black/75 backdrop:backdrop-blur-xs`}
+      className={`lightbox-dialog fixed inset-0 z-40 m-0 sm:m-auto w-full h-full max-w-none max-h-none sm:w-[calc(100%-2rem)] sm:max-w-3xl sm:h-[92dvh] sm:max-h-[92dvh] bg-paper-bg text-ink-primary p-0 ${DESKTOP_MODAL_RADIUS_CLASS} shadow-modal overflow-hidden backdrop:bg-scrim-espresso/75 backdrop:backdrop-blur-xs`}
     >
       <div className="lightbox-panel-reveal flex flex-col h-full w-full overflow-hidden">
         {/* Top Trail Progress Bar */}
@@ -776,7 +785,7 @@ function StoryReaderModalInner({
                 <Copy className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
                 <span className="hidden sm:inline">Cite</span>
                 <ChevronDown
-                  className={`hidden sm:inline w-3.5 h-3.5 shrink-0 transition-transform ${citePanelOpen ? 'rotate-180' : ''}`}
+                  className={`hidden sm:inline ${getRotatingChevronClass(citePanelOpen)}`}
                   aria-hidden="true"
                 />
               </button>
@@ -831,7 +840,7 @@ function StoryReaderModalInner({
             <div
               id="story-citation-panel"
               data-testid="story-citation-panel"
-              className="px-4 sm:px-6 py-2 bg-surface-muted/80 border-t border-border-hairline flex flex-wrap items-center justify-between gap-2"
+              className={`${DISCLOSURE_REVEAL_CLASS} px-4 sm:px-6 py-2 bg-surface-muted/80 border-t border-border-hairline flex flex-wrap items-center justify-between gap-2`}
             >
               {/* biome-ignore lint/a11y/useSemanticElements: compact segmented citation format control uses ARIA group */}
               <div
@@ -938,8 +947,8 @@ function StoryReaderModalInner({
                         }
                         className={
                           useHeroMatte
-                            ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none'
-                            : 'w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none'
+                            ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
+                            : 'w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
                         }
                       />
                       {!useHeroMatte && (
@@ -947,7 +956,7 @@ function StoryReaderModalInner({
                           <div
                             data-testid="story-hero-scrim"
                             aria-hidden="true"
-                            className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/75 to-transparent"
+                            className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-scrim-espresso/75 to-transparent"
                           />
                           <div className="absolute bottom-3 left-3 right-3 sm:right-32 flex flex-wrap items-center gap-1.5 pointer-events-none">
                             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-white text-xs font-semibold shadow-card">
@@ -969,7 +978,7 @@ function StoryReaderModalInner({
                         className="absolute inset-0 z-10 flex items-start sm:items-end justify-end p-3 cursor-pointer focus:outline-hidden"
                       >
                         {!useHeroMatte && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-scrim-espresso/75 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
                             <Expand className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Tap to zoom</span>
                             <span className="sr-only"> photograph: {heroGalleryItem.caption}</span>
@@ -1462,7 +1471,7 @@ function StoryReaderModalInner({
                     return (
                       <section
                         aria-label={`Meaning of ${selected.term}`}
-                        className="rounded-xl bg-white border border-border-hairline p-3 space-y-1 text-copy-secondary"
+                        className={`${DISCLOSURE_REVEAL_CLASS} rounded-xl bg-white border border-border-hairline p-3 space-y-1 text-copy-secondary`}
                       >
                         <p className="font-semibold text-ink-primary">{selected.term}</p>
                         <p className="text-ink-secondary">{selected.plainEnglish}</p>
@@ -1537,8 +1546,8 @@ function StoryReaderModalInner({
                                 }
                                 className={
                                   useTileMatte
-                                    ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none'
-                                    : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 motion-reduce:transform-none'
+                                    ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
+                                    : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
                                 }
                               />
                             </span>

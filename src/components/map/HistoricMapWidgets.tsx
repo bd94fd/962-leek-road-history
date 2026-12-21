@@ -24,6 +24,7 @@ import {
 import {
   DISCLOSURE_REVEAL_CLASS,
   DROPDOWN_MENU_SURFACE_CLASS,
+  getRotatingChevronClass,
 } from '../../utils/overlayPrimitives';
 import { CopyActionButton } from '../CopyActionButton';
 
@@ -147,10 +148,7 @@ export function MeasureExportMenu({
       >
         <Download className="w-3 h-3" aria-hidden="true" />
         <span>Export</span>
-        <ChevronDown
-          className={`w-3 h-3 transition-transform ${open ? 'rotate-180' : ''}`}
-          aria-hidden="true"
-        />
+        <ChevronDown className={getRotatingChevronClass(open, 'w-3 h-3')} aria-hidden="true" />
       </button>
       {open && (
         <div

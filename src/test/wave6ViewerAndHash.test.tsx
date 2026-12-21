@@ -181,7 +181,7 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
     );
 
     const heading = screen.getByRole('heading', { name: /Archive Pictures/i });
-    expect(heading.closest('div')?.className).toContain('hidden sm:block');
+    expect(heading.className).toContain('sr-only');
   });
 
   it('round-trips Wave 2 map comparison params and all 9 layers in hashState while omitting defaults', () => {

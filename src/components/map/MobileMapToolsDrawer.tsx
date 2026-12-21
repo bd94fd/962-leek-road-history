@@ -40,6 +40,7 @@ import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { downloadTextFile } from '../../utils/dataExport';
 import {
   DISCLOSURE_REVEAL_CLASS,
+  getRotatingChevronClass,
   MOBILE_DOCKED_SHEET_CLASS,
   MOBILE_SHEET_SCRIM_CLASS,
 } from '../../utils/overlayPrimitives';
@@ -577,7 +578,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
               <span>Coal Seams, Boreholes &amp; Heritage Layers</span>
             </span>
             <ChevronDown
-              className={`w-4 h-4 shrink-0 transition-transform ${researchToolsOpen ? 'rotate-180' : ''}`}
+              className={getRotatingChevronClass(researchToolsOpen, 'w-4 h-4')}
               aria-hidden="true"
             />
           </button>
@@ -939,7 +940,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
               <span>Browse all places &amp; records ({filteredLandmarks.length})</span>
             </span>
             <ChevronDown
-              className={`w-4 h-4 shrink-0 transition-transform ${directoryOpen ? 'rotate-180' : ''}`}
+              className={getRotatingChevronClass(directoryOpen, 'w-4 h-4')}
               aria-hidden="true"
             />
           </button>

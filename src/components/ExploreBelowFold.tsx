@@ -45,7 +45,7 @@ import type { TabId } from '../utils/hashState';
 import { shouldUseExploreCardMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import type { OfflineTrailStatus } from '../utils/offlineTrailStatus';
-import { getRotatingChevronClass } from '../utils/overlayPrimitives';
+import { DISCLOSURE_REVEAL_CLASS, getRotatingChevronClass } from '../utils/overlayPrimitives';
 import { shareStoryLink } from '../utils/shareStory';
 import {
   buildMultiStopWalkingDirectionsUrl,
@@ -553,6 +553,8 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
   onJumpToCompare,
 }: ExploreStoryCardProps) {
   const photo = getExploreMediaEntry(story.heroImageFile);
+  const cardFrameAspect = !isSmUp ? 16 / 9 : isLeadCard && isLgUp ? 16 / 9 : 4 / 3;
+  const useMatte = photo ? shouldUseExploreCardMatte(photo.variant, cardFrameAspect) : false;
   const comparisonPairIds = findComparisonIdsForStory(story.id, story.landmarkId);
   const hasMultipleComparisonPairs = comparisonPairIds.length > 1;
 
@@ -564,64 +566,51 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
         isLeadCard ? 'sm:col-span-2 lg:col-span-3 lg:flex-row' : ''
       }`}
     >
-      {photo &&
-        (() => {
-          const cardFrameAspect = !isSmUp ? 16 / 9 : isLeadCard && isLgUp ? 16 / 9 : 4 / 3;
-          const useMatte = shouldUseExploreCardMatte(photo.variant, cardFrameAspect);
-          return (
-            <div
-              data-explore-media-mode={useMatte ? 'matte' : 'cover'}
-              className={`relative w-full overflow-hidden shrink-0 ${
-                useMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
-              } ${
-                isLeadCard
-                  ? 'aspect-[16/9] sm:aspect-[4/3] lg:w-1/2 lg:aspect-auto lg:min-h-[320px]'
-                  : 'aspect-[16/9] sm:aspect-[4/3]'
-              }`}
-            >
-              <ResponsivePicture
-                file={photo.file}
-                alt={photo.alt}
-                variant={photo.variant}
-                mode={isLeadCard ? 'display' : 'thumbnail'}
-                sizes={
-                  isLeadCard
-                    ? '(min-width: 1024px) 576px, (min-width: 640px) 96vw, 96vw'
-                    : '(min-width: 1024px) 380px, (min-width: 640px) 48vw, 96vw'
-                }
-                width={photo.variant?.width ?? 640}
-                height={photo.variant?.height ?? 480}
-                loading="lazy"
-                decoding="async"
-                pictureClassName={
-                  useMatte
-                    ? 'flex items-center justify-center w-full h-full p-2'
-                    : 'block w-full h-full'
-                }
-                className={
-                  useMatte
-                    ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none'
-                    : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none'
-                }
+      {photo && (
+        <div
+          data-explore-media-mode={useMatte ? 'matte' : 'cover'}
+          className={`relative w-full overflow-hidden shrink-0 ${
+            useMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
+          } ${
+            isLeadCard
+              ? 'aspect-[16/9] sm:aspect-[4/3] lg:w-1/2 lg:aspect-auto lg:min-h-[320px]'
+              : 'aspect-[16/9] sm:aspect-[4/3]'
+          }`}
+        >
+          <ResponsivePicture
+            file={photo.file}
+            alt={photo.alt}
+            variant={photo.variant}
+            mode={isLeadCard ? 'display' : 'thumbnail'}
+            sizes={
+              isLeadCard
+                ? '(min-width: 1024px) 576px, (min-width: 640px) 96vw, 96vw'
+                : '(min-width: 1024px) 380px, (min-width: 640px) 48vw, 96vw'
+            }
+            width={photo.variant?.width ?? 640}
+            height={photo.variant?.height ?? 480}
+            loading="lazy"
+            decoding="async"
+            pictureClassName={
+              useMatte
+                ? 'flex items-center justify-center w-full h-full p-2'
+                : 'block w-full h-full'
+            }
+            className={
+              useMatte
+                ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
+                : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
+            }
+          />
+          {!useMatte && (
+            <>
+              <div
+                aria-hidden="true"
+                data-testid="explore-card-scrim"
+                className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-scrim-espresso/70 to-transparent"
               />
-              {!useMatte && (
-                <div
-                  aria-hidden="true"
-                  data-testid="explore-card-scrim"
-                  className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/70 to-transparent"
-                />
-              )}
-              <span
-                className={`absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
-                  useMatte
-                    ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
-                    : 'bg-black/70 text-white backdrop-blur-xs border border-white/15'
-                }`}
-              >
-                <Images
-                  className={`w-3 h-3 ${useMatte ? 'text-potteries-brick' : 'text-[#F4D39E]'}`}
-                  aria-hidden="true"
-                />
+              <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums bg-scrim-espresso/70 text-white backdrop-blur-xs border border-white/15">
+                <Images className="w-3 h-3 text-[#F4D39E]" aria-hidden="true" />
                 <span>
                   {story.plateCount} {story.plateCount === 1 ? 'photo' : 'photos'}
                 </span>
@@ -631,37 +620,50 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
                   <span>Spotted ✓</span>
                 </span>
               )}
-              <span
-                className={`absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
-                  useMatte
-                    ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
-                    : 'bg-black/70 text-white backdrop-blur-xs'
-                }`}
-              >
-                <Footprints
-                  className={`w-3.5 h-3.5 ${useMatte ? 'text-potteries-brick' : 'text-[#F4D39E]'}`}
-                  aria-hidden="true"
-                />
+              <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums bg-scrim-espresso/70 text-white backdrop-blur-xs">
+                <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
                 <span>{story.walk.shortLabel}</span>
               </span>
-              <span
-                className={`absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
-                  useMatte
-                    ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
-                    : 'bg-white/90 text-ink-primary'
-                }`}
-              >
+              <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums bg-white/90 text-ink-primary">
                 {story.era}
               </span>
-            </div>
-          );
-        })()}
+            </>
+          )}
+        </div>
+      )}
 
       <div
         className={`flex-1 flex flex-col gap-2.5 ${
           isLeadCard ? 'p-5 sm:p-6 lg:p-8' : 'p-4 sm:p-5'
         }`}
       >
+        {photo && useMatte && (
+          <div
+            data-testid="explore-card-matte-meta"
+            className="flex flex-wrap items-center justify-between gap-1.5"
+          >
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold tabular-nums bg-paper-bg text-ink-primary border border-border-hairline">
+                <Footprints className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
+                <span>{story.walk.shortLabel}</span>
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold tabular-nums bg-paper-bg text-ink-primary border border-border-hairline">
+                <Images className="w-3 h-3 text-potteries-brick" aria-hidden="true" />
+                <span>
+                  {story.plateCount} {story.plateCount === 1 ? 'photo' : 'photos'}
+                </span>
+              </span>
+              {spotted && (
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#3E5C45] text-white text-xs font-semibold">
+                  <span>Spotted ✓</span>
+                </span>
+              )}
+            </div>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold tabular-nums bg-paper-bg text-ink-primary border border-border-hairline">
+              {story.era}
+            </span>
+          </div>
+        )}
         <h3
           className={`font-bold text-ink-primary leading-snug group-hover:text-potteries-brick transition-colors ${
             isLeadCard ? 'text-xl sm:text-2xl' : 'text-xl'
@@ -683,7 +685,7 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-potteries-brick"
           >
             <span>Read story</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform motion-reduce:transition-none" />
           </span>
           <div className="relative z-10 flex flex-wrap items-center gap-1.5">
             <button
@@ -1169,7 +1171,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
         {/* Walking Time & Search Bar (always visible on sm+, expandable via Filter button on mobile) */}
         <div
           id="explore-mobile-filters"
-          className={`${showMobileSearchAndProximity ? 'flex' : 'hidden sm:flex'} flex-col gap-2.5`}
+          className={`${showMobileSearchAndProximity ? `${DISCLOSURE_REVEAL_CLASS} flex` : 'hidden sm:flex'} flex-col gap-2.5`}
         >
           <HorizontalScrollStrip
             activeKey={proximityFilter}
@@ -1403,7 +1405,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
         {trailsPassportOpen && (
           <div
             id="trails-passport-drawer-body"
-            className="p-4 sm:p-5 border-t border-border-hairline space-y-6"
+            className={`${DISCLOSURE_REVEAL_CLASS} p-4 sm:p-5 border-t border-border-hairline space-y-6`}
           >
             {passportSection ?? (
               <ExplorePassportSection
@@ -1476,11 +1478,86 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
                     >
                       {(() => {
                         const useAdventureMatte = shouldUseExploreCardMatte(photo?.variant);
+                        if (useAdventureMatte) {
+                          return (
+                            <div className="relative rounded-t-2xl overflow-hidden flex flex-col flex-1 group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-blue-brick">
+                              <div
+                                data-adventure-media-mode="matte"
+                                className="relative aspect-[4/3] w-full bg-surface-muted/80 overflow-hidden shrink-0"
+                              >
+                                {photo && (
+                                  <ResponsivePicture
+                                    file={photo.file}
+                                    alt=""
+                                    variant={photo.variant}
+                                    mode="thumbnail"
+                                    sizes="(min-width: 768px) 380px, (min-width: 381px) 320px, 84vw"
+                                    width={photo.variant?.width ?? 640}
+                                    height={photo.variant?.height ?? 420}
+                                    loading="lazy"
+                                    decoding="async"
+                                    pictureClassName="flex items-center justify-center p-2 w-full h-full"
+                                    className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none"
+                                  />
+                                )}
+                              </div>
+                              <div
+                                data-testid="adventure-matte-caption"
+                                className="flex-1 bg-paper-bg border-t border-border-hairline p-3.5 space-y-1.5 text-ink-primary"
+                              >
+                                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                                  <span
+                                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold text-white shadow-card"
+                                    style={{ backgroundColor: adventure.accentColor }}
+                                  >
+                                    <Compass className="w-3 h-3" aria-hidden="true" />
+                                    <span>{adventure.durationLabel}</span>
+                                  </span>
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-surface-muted text-ink-primary border border-border-hairline">
+                                    {adventure.coreStopCount} core stops
+                                    {adventure.extensionStopCount > 0 && (
+                                      <span
+                                        data-testid={`adventure-extension-badge-${adventure.id}`}
+                                        className="font-normal opacity-95"
+                                      >
+                                        · +{adventure.extensionStopCount} corridor{' '}
+                                        {adventure.extensionStopCount === 1
+                                          ? 'extension'
+                                          : 'extensions'}
+                                      </span>
+                                    )}
+                                    {trailStats.spotted > 0 && (
+                                      <span className="text-[#2B593F]">
+                                        · {trailStats.spotted}/{trailStats.total} ✓
+                                      </span>
+                                    )}
+                                  </span>
+                                </div>
+                                <h3 className="text-lg font-medium leading-snug text-ink-primary">
+                                  <button
+                                    type="button"
+                                    aria-pressed={active}
+                                    onClick={() =>
+                                      setSelectedAdventure((prev) =>
+                                        prev === adventure.id ? null : adventure.id
+                                      )
+                                    }
+                                    className="text-left cursor-pointer focus:outline-hidden after:content-[''] after:absolute after:inset-0"
+                                  >
+                                    {adventure.title}
+                                  </button>
+                                </h3>
+                                <p className="text-copy-secondary text-ink-secondary">
+                                  {adventure.subtitle}
+                                </p>
+                              </div>
+                            </div>
+                          );
+                        }
                         return (
                           <div
-                            className={`relative aspect-[4/3] min-h-[220px] rounded-t-2xl overflow-hidden flex flex-col justify-end p-4 group flex-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-paper-bg ${
-                              useAdventureMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
-                            }`}
+                            data-adventure-media-mode="cover"
+                            className="relative aspect-[4/3] min-h-[220px] rounded-t-2xl overflow-hidden flex flex-col justify-end p-4 group flex-1 bg-ink-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-paper-bg"
                           >
                             {photo && (
                               <ResponsivePicture
@@ -1493,32 +1570,16 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
                                 height={photo.variant?.height ?? 420}
                                 loading="lazy"
                                 decoding="async"
-                                pictureClassName={
-                                  useAdventureMatte
-                                    ? 'absolute inset-0 flex items-center justify-center p-1.5 w-full h-full'
-                                    : 'absolute inset-0 block w-full h-full'
-                                }
-                                className={
-                                  useAdventureMatte
-                                    ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none'
-                                    : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none'
-                                }
+                                pictureClassName="absolute inset-0 block w-full h-full"
+                                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none"
                               />
                             )}
-                            {!useAdventureMatte && (
-                              <div
-                                aria-hidden="true"
-                                className="absolute inset-0 bg-linear-to-t from-black/92 via-black/62 to-black/15"
-                              />
-                            )}
-
                             <div
-                              className={`relative z-10 space-y-1.5 ${
-                                useAdventureMatte
-                                  ? 'rounded-xl bg-paper-bg/95 border border-border-hairline p-2.5 text-ink-primary'
-                                  : ''
-                              }`}
-                            >
+                              aria-hidden="true"
+                              className="absolute inset-0 bg-linear-to-t from-scrim-espresso/92 via-scrim-espresso/62 to-scrim-espresso/15"
+                            />
+
+                            <div className="relative z-10 space-y-1.5">
                               <div className="flex flex-wrap items-center justify-between gap-1.5">
                                 <span
                                   className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold text-white shadow-card"
@@ -1527,13 +1588,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
                                   <Compass className="w-3 h-3" aria-hidden="true" />
                                   <span>{adventure.durationLabel}</span>
                                 </span>
-                                <span
-                                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${
-                                    useAdventureMatte
-                                      ? 'bg-surface-muted text-ink-primary border border-border-hairline'
-                                      : 'bg-black/55 text-white backdrop-blur-xs'
-                                  }`}
-                                >
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-scrim-espresso/55 text-white backdrop-blur-xs">
                                   {adventure.coreStopCount} core stops
                                   {adventure.extensionStopCount > 0 && (
                                     <span
@@ -1547,21 +1602,13 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
                                     </span>
                                   )}
                                   {trailStats.spotted > 0 && (
-                                    <span
-                                      className={
-                                        useAdventureMatte ? 'text-[#2B593F]' : 'text-[#C8E6C9]'
-                                      }
-                                    >
+                                    <span className="text-[#C8E6C9]">
                                       · {trailStats.spotted}/{trailStats.total} ✓
                                     </span>
                                   )}
                                 </span>
                               </div>
-                              <h3
-                                className={`text-lg font-medium leading-snug ${
-                                  useAdventureMatte ? 'text-ink-primary' : 'text-white'
-                                }`}
-                              >
+                              <h3 className="text-lg font-medium leading-snug text-white">
                                 <button
                                   type="button"
                                   aria-pressed={active}
@@ -1575,11 +1622,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
                                   {adventure.title}
                                 </button>
                               </h3>
-                              <p
-                                className={`text-copy-secondary ${
-                                  useAdventureMatte ? 'text-ink-secondary' : 'text-white/95'
-                                }`}
-                              >
+                              <p className="text-copy-secondary text-white/95">
                                 {adventure.subtitle}
                               </p>
                             </div>

@@ -42,6 +42,7 @@ import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import { buildChecklistCsv, buildChecklistJson, downloadTextFile } from '../utils/dataExport';
 import type { HashChecklistQueue, HashChecklistStatus } from '../utils/hashState';
+import { getRotatingChevronClass } from '../utils/overlayPrimitives';
 import {
   getChecklistRecordId,
   getExcludedHomonymRecordId,
@@ -1726,7 +1727,7 @@ export default function ChecklistTab({
                       <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Manage data</span>
                       <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform ${manageMenuOpen ? 'rotate-180' : ''}`}
+                        className={getRotatingChevronClass(manageMenuOpen)}
                         aria-hidden="true"
                       />
                     </button>

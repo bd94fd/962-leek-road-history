@@ -54,7 +54,11 @@ import {
 } from '../utils/galleryFilters';
 import type { HashGalleryViewMode, HashImageCompareMode } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
-import { DISCLOSURE_REVEAL_CLASS, MOBILE_SHEET_SCRIM_CLASS } from '../utils/overlayPrimitives';
+import {
+  DISCLOSURE_REVEAL_CLASS,
+  getRotatingChevronClass,
+  MOBILE_SHEET_SCRIM_CLASS,
+} from '../utils/overlayPrimitives';
 import { createRetryableLazy } from '../utils/retryableLazy';
 import {
   toggleSavedPlate,
@@ -474,9 +478,7 @@ const GalleryPlateCard = memo(function GalleryPlateCard({
                     {landmarkIds.length}
                   </span>
                   <ChevronDown
-                    className={`w-3 h-3 shrink-0 transition-transform ${
-                      isMapPickerOpen ? 'rotate-180' : ''
-                    }`}
+                    className={getRotatingChevronClass(isMapPickerOpen, 'w-3 h-3')}
                     aria-hidden="true"
                   />
                 </button>
@@ -963,33 +965,101 @@ const GalleryView = memo(function GalleryView({
     });
   };
 
-  return (
-    <section className={isCompareMode ? 'space-y-2.5' : 'space-y-4'}>
-      <div
-        data-testid="gallery-header-card"
-        className={`relative bg-white rounded-2xl border border-border-hairline shadow-card ${
+  const viewModeSwitcher = (
+    /* biome-ignore lint/a11y/useSemanticElements: segmented mode switcher uses ARIA group */
+    <div
+      className={`print-hidden flex sm:inline-flex w-full sm:w-auto max-w-full items-center gap-0.5 rounded-xl bg-surface-muted border border-border-hairline sm:shrink-0 ${
+        isCompareMode ? 'p-0.5' : 'sm:gap-1 p-1'
+      }`}
+      role="group"
+      aria-label="Pictures view mode"
+    >
+      <button
+        type="button"
+        aria-pressed={!isCompareMode && !isMapView}
+        onClick={() => switchViewMode('grid')}
+        className={`flex-1 sm:flex-initial inline-flex items-center justify-center rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
           isCompareMode
-            ? 'p-2 sm:px-3.5 sm:py-2.5 space-y-2'
-            : 'p-2.5 sm:p-4 space-y-2 sm:space-y-2.5'
+            ? 'px-1.5 sm:px-2 py-1 min-h-[44px] sm:min-h-[34px]'
+            : 'px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px]'
+        } ${
+          !isCompareMode && !isMapView
+            ? 'bg-ink-primary text-white'
+            : 'text-ink-primary hover:bg-white/70'
         }`}
       >
-        {/* Row 1: Compact heading, live count, mode switch, inline search & Filters & sort popover trigger */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div
-            className={
-              isCompareMode
-                ? 'hidden sm:block min-w-0'
-                : 'flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0'
-            }
-          >
-            <h2 className="text-lg sm:text-xl font-semibold text-ink-primary leading-tight sm:whitespace-nowrap">
-              Verified Archive {ARCHIVE_MEDIA_LABELS.pluralTitle} ({GALLERY_ITEMS.length})
-            </h2>
-            <p className="sr-only prose-measure">
-              Tap any photograph, historic map, or aerial view to zoom full-screen and swipe through
-              the collection.
-            </p>
-            {!isCompareMode && (
+        All {ARCHIVE_MEDIA_LABELS.pluralTitle} ({GALLERY_ITEMS.length})
+      </button>
+      <button
+        type="button"
+        aria-pressed={isMapView}
+        onClick={() => switchViewMode('map')}
+        className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
+          isCompareMode
+            ? 'px-1.5 sm:px-2 py-1 min-h-[44px] sm:min-h-[34px]'
+            : 'sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px]'
+        } ${isMapView ? 'bg-[#1F4E5F] text-white' : 'text-ink-primary hover:bg-white/70'}`}
+      >
+        <MapIcon
+          className={
+            isCompareMode
+              ? 'hidden 2xl:inline-block w-3.5 h-3.5 shrink-0'
+              : 'hidden sm:inline-block w-3.5 h-3.5 shrink-0'
+          }
+          aria-hidden="true"
+        />
+        <span>Map View</span>
+      </button>
+      <button
+        type="button"
+        aria-pressed={isCompareMode}
+        onClick={() => setComparePair(activeComparePairId ?? COMPARISON_PAIRS[0].id)}
+        className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
+          isCompareMode
+            ? 'px-1.5 sm:px-2 py-1 min-h-[44px] sm:min-h-[34px]'
+            : 'sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px]'
+        } ${isCompareMode ? 'bg-potteries-brick text-white' : 'text-ink-primary hover:bg-white/70'}`}
+      >
+        <SquareAxisVertical
+          className={
+            isCompareMode
+              ? 'hidden 2xl:inline-block w-3.5 h-3.5 shrink-0'
+              : 'hidden sm:inline-block w-3.5 h-3.5 shrink-0'
+          }
+          aria-hidden="true"
+        />
+        <span>Then &amp; Now ({COMPARISON_PAIRS.length})</span>
+      </button>
+    </div>
+  );
+
+  return (
+    <section className={isCompareMode ? 'space-y-2' : 'space-y-4'}>
+      {isCompareMode ? (
+        <>
+          <h2 className="sr-only">
+            Verified Archive {ARCHIVE_MEDIA_LABELS.pluralTitle} ({GALLERY_ITEMS.length})
+          </h2>
+          <p className="sr-only prose-measure">
+            Tap any photograph, historic map, or aerial view to zoom full-screen and swipe through
+            the collection.
+          </p>
+        </>
+      ) : (
+        <div
+          data-testid="gallery-header-card"
+          className="relative bg-white rounded-2xl border border-border-hairline shadow-card p-2.5 sm:p-4 space-y-2 sm:space-y-2.5"
+        >
+          {/* Row 1: Compact heading, live count, mode switch, inline search & Filters & sort popover trigger */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
+              <h2 className="text-lg sm:text-xl font-semibold text-ink-primary leading-tight sm:whitespace-nowrap">
+                Verified Archive {ARCHIVE_MEDIA_LABELS.pluralTitle} ({GALLERY_ITEMS.length})
+              </h2>
+              <p className="sr-only prose-measure">
+                Tap any photograph, historic map, or aerial view to zoom full-screen and swipe
+                through the collection.
+              </p>
               <span
                 className={`text-xs font-mono-ref tabular-nums text-ink-secondary whitespace-nowrap ${
                   hasAnyResettableFilter ? '' : 'hidden sm:inline'
@@ -999,62 +1069,12 @@ const GalleryView = memo(function GalleryView({
               >
                 {filteredGallery.length} of {GALLERY_ITEMS.length} pictures
               </span>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:flex-initial sm:justify-end">
-            {/* Segmented Mode Switch: All Plates | Map View | Then & Now */}
-            {/* biome-ignore lint/a11y/useSemanticElements: segmented mode switcher uses ARIA group */}
-            <div
-              className="print-hidden flex sm:inline-flex w-full sm:w-auto max-w-full items-center gap-0.5 sm:gap-1 rounded-xl bg-surface-muted p-1 border border-border-hairline sm:shrink-0"
-              role="group"
-              aria-label="Pictures view mode"
-            >
-              <button
-                type="button"
-                aria-pressed={!isCompareMode && !isMapView}
-                onClick={() => switchViewMode('grid')}
-                className={`flex-1 sm:flex-initial inline-flex items-center justify-center px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
-                  !isCompareMode && !isMapView
-                    ? 'bg-ink-primary text-white'
-                    : 'text-ink-primary hover:bg-white/70'
-                }`}
-              >
-                All {ARCHIVE_MEDIA_LABELS.pluralTitle} ({GALLERY_ITEMS.length})
-              </button>
-              <button
-                type="button"
-                aria-pressed={isMapView}
-                onClick={() => switchViewMode('map')}
-                className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
-                  isMapView ? 'bg-[#1F4E5F] text-white' : 'text-ink-primary hover:bg-white/70'
-                }`}
-              >
-                <MapIcon
-                  className="hidden sm:inline-block w-3.5 h-3.5 shrink-0"
-                  aria-hidden="true"
-                />
-                <span>Map View</span>
-              </button>
-              <button
-                type="button"
-                aria-pressed={isCompareMode}
-                onClick={() => setComparePair(activeComparePairId ?? COMPARISON_PAIRS[0].id)}
-                className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
-                  isCompareMode
-                    ? 'bg-potteries-brick text-white'
-                    : 'text-ink-primary hover:bg-white/70'
-                }`}
-              >
-                <SquareAxisVertical
-                  className="hidden sm:inline-block w-3.5 h-3.5 shrink-0"
-                  aria-hidden="true"
-                />
-                <span>Then &amp; Now ({COMPARISON_PAIRS.length})</span>
-              </button>
             </div>
 
-            {!isCompareMode && (
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:flex-initial sm:justify-end">
+              {/* Segmented Mode Switch: All Plates | Map View | Then & Now */}
+              {viewModeSwitcher}
+
               <div className="print-hidden flex items-center gap-2 w-full sm:w-auto sm:flex-wrap sm:flex-initial min-w-0">
                 <SearchInput
                   id="gallery-search"
@@ -1113,357 +1133,355 @@ const GalleryView = memo(function GalleryView({
                       </span>
                     )}
                     <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 motion-reduce:transition-none ${
-                        filtersOpen ? 'rotate-180' : ''
-                      }`}
+                      className={getRotatingChevronClass(filtersOpen)}
                       aria-hidden="true"
                     />
                   </button>
                 </div>
               </div>
-            )}
+            </div>
           </div>
-        </div>
 
-        {/* Collapsible Mobile Bottom Sheet (< sm) & Desktop Popover (sm+) for Secondary Filters & Sort */}
-        {!isCompareMode && filtersOpen && (
-          <>
-            <div
-              ref={filtersBackdropRef}
-              data-testid="gallery-filters-backdrop"
-              aria-hidden="true"
-              onClick={() => closeFiltersPanel(true)}
-              className={MOBILE_SHEET_SCRIM_CLASS}
-            />
-            {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: aria-modal is applied only when role="dialog" is active on mobile viewports */}
-            <section
-              ref={filtersPopoverRef}
-              id={`${galleryId}-secondary-filters`}
-              role={isMobileViewport ? 'dialog' : undefined}
-              aria-modal={isMobileViewport ? 'true' : undefined}
-              aria-labelledby={isMobileViewport ? `${galleryId}-filters-heading` : undefined}
-              aria-label={isMobileViewport ? undefined : 'Pictures secondary filters and sort'}
-              className="print-hidden sheet-reveal sm:popover-reveal fixed inset-x-0 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px))] z-40 max-h-[min(78dvh,calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-env(safe-area-inset-bottom,0px)-1rem))] w-full rounded-t-2xl sm:rounded-2xl sm:inset-x-auto sm:bottom-auto sm:absolute sm:right-4 sm:top-full sm:mt-1.5 sm:z-20 sm:w-[min(calc(100vw-2rem),34rem)] sm:max-h-[min(75dvh,36rem)] bg-white border border-control-border shadow-modal sm:shadow-floating flex flex-col overflow-hidden"
-            >
-              <div className="shrink-0 flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5 border-b border-border-hairline">
-                <span
-                  id={`${galleryId}-filters-heading`}
-                  className="text-micro-label text-ink-secondary"
-                >
-                  Filter by Era &amp; Sort
-                </span>
-                <button
-                  type="button"
-                  onClick={() => closeFiltersPanel(true)}
-                  aria-label="Close filters and sort"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary cursor-pointer"
-                >
-                  <X className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-
-              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-3 space-y-3.5">
-                <div className="space-y-1.5">
-                  <span className="block text-xs font-semibold text-ink-secondary">Era</span>
-                  {/* biome-ignore lint/a11y/useSemanticElements: era filter pills use ARIA group */}
-                  <div
-                    className="flex flex-wrap items-center gap-1.5"
-                    role="group"
-                    aria-label="Filter gallery by era"
+          {/* Collapsible Mobile Bottom Sheet (< sm) & Desktop Popover (sm+) for Secondary Filters & Sort */}
+          {filtersOpen && (
+            <>
+              <div
+                ref={filtersBackdropRef}
+                data-testid="gallery-filters-backdrop"
+                aria-hidden="true"
+                onClick={() => closeFiltersPanel(true)}
+                className={MOBILE_SHEET_SCRIM_CLASS}
+              />
+              {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: aria-modal is applied only when role="dialog" is active on mobile viewports */}
+              <section
+                ref={filtersPopoverRef}
+                id={`${galleryId}-secondary-filters`}
+                role={isMobileViewport ? 'dialog' : undefined}
+                aria-modal={isMobileViewport ? 'true' : undefined}
+                aria-labelledby={isMobileViewport ? `${galleryId}-filters-heading` : undefined}
+                aria-label={isMobileViewport ? undefined : 'Pictures secondary filters and sort'}
+                className="print-hidden sheet-reveal sm:popover-reveal fixed inset-x-0 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px))] z-40 max-h-[min(78dvh,calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-env(safe-area-inset-bottom,0px)-1rem))] w-full rounded-t-2xl sm:rounded-2xl sm:inset-x-auto sm:bottom-auto sm:absolute sm:right-4 sm:top-full sm:mt-1.5 sm:z-20 sm:w-[min(calc(100vw-2rem),34rem)] sm:max-h-[min(75dvh,36rem)] bg-white border border-control-border shadow-modal sm:shadow-floating flex flex-col overflow-hidden"
+              >
+                <div className="shrink-0 flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5 border-b border-border-hairline">
+                  <span
+                    id={`${galleryId}-filters-heading`}
+                    className="text-micro-label text-ink-secondary"
                   >
-                    {GALLERY_ERA_OPTIONS.map((opt) => {
-                      const active = eraFacet === opt.value;
-                      return (
-                        <button
-                          key={opt.value}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => handleEraChange(opt.value)}
-                          className={`px-2.5 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-medium tabular-nums border cursor-pointer transition-colors ${
-                            active
-                              ? 'bg-blue-brick text-white border-blue-brick'
-                              : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-border-hairline">
-                  <div className="space-y-1">
-                    <label
-                      htmlFor="gallery-decade-select"
-                      className="block text-xs font-semibold text-ink-secondary"
-                    >
-                      Decade
-                    </label>
-                    <select
-                      id="gallery-decade-select"
-                      value={selectedDecade ?? ''}
-                      onChange={(e) => setDecade(e.target.value || null)}
-                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
-                    >
-                      <option value="">All decades ({decadeOptions.length})</option>
-                      {decadeOptions.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                          {opt.value} ({opt.count})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="space-y-1">
-                    <label
-                      htmlFor="gallery-source-select"
-                      className="block text-xs font-semibold text-ink-secondary"
-                    >
-                      Source
-                    </label>
-                    <select
-                      id="gallery-source-select"
-                      value={selectedSource ?? ''}
-                      onChange={(e) => setSource(e.target.value || null)}
-                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
-                    >
-                      <option value="">All archive sources ({sourceOptions.length})</option>
-                      {sourceOptions.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                          {opt.value} ({opt.count})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="space-y-1">
-                    <label
-                      htmlFor="gallery-licence-select"
-                      className="block text-xs font-semibold text-ink-secondary"
-                    >
-                      Licence
-                    </label>
-                    <select
-                      id="gallery-licence-select"
-                      value={licenceTier}
-                      onChange={(e) => setLicenceTier(e.target.value as LicenceTier)}
-                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
-                    >
-                      {LICENCE_TIER_OPTIONS.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="space-y-1">
-                    <label
-                      htmlFor="gallery-sort-select"
-                      className="block text-xs font-semibold text-ink-secondary"
-                    >
-                      Sort by
-                    </label>
-                    <select
-                      id="gallery-sort-select"
-                      value={sortOrder}
-                      onChange={(e) => setSortOrder(e.target.value as GallerySortOrder)}
-                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
-                    >
-                      {GALLERY_SORT_OPTIONS.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border-hairline">
+                    Filter by Era &amp; Sort
+                  </span>
                   <button
                     type="button"
-                    aria-pressed={geoOnly}
-                    onClick={() => setGeoOnly(!geoOnly)}
-                    className={`inline-flex items-center gap-1 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-medium tabular-nums border cursor-pointer transition-colors ${
-                      geoOnly
-                        ? 'bg-[#1F4E5F] text-white border-[#1F4E5F]'
-                        : 'bg-paper-bg text-[#1F4E5F] border-control-border hover:bg-surface-muted'
-                    }`}
+                    onClick={() => closeFiltersPanel(true)}
+                    aria-label="Close filters and sort"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary cursor-pointer"
                   >
-                    <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Georeferenced only ({georeferencedCount})</span>
+                    <X className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
 
-                {isMobileViewport && (
-                  <div
-                    data-testid="gallery-mobile-sheet-actions"
-                    className="sm:hidden flex flex-wrap items-center gap-2 pt-2 border-t border-border-hairline"
-                  >
+                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-3 space-y-3.5">
+                  <div className="space-y-1.5">
+                    <span className="block text-xs font-semibold text-ink-secondary">Era</span>
+                    {/* biome-ignore lint/a11y/useSemanticElements: era filter pills use ARIA group */}
+                    <div
+                      className="flex flex-wrap items-center gap-1.5"
+                      role="group"
+                      aria-label="Filter gallery by era"
+                    >
+                      {GALLERY_ERA_OPTIONS.map((opt) => {
+                        const active = eraFacet === opt.value;
+                        return (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => handleEraChange(opt.value)}
+                            className={`px-2.5 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-medium tabular-nums border cursor-pointer transition-colors ${
+                              active
+                                ? 'bg-blue-brick text-white border-blue-brick'
+                                : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-border-hairline">
+                    <div className="space-y-1">
+                      <label
+                        htmlFor="gallery-decade-select"
+                        className="block text-xs font-semibold text-ink-secondary"
+                      >
+                        Decade
+                      </label>
+                      <select
+                        id="gallery-decade-select"
+                        value={selectedDecade ?? ''}
+                        onChange={(e) => setDecade(e.target.value || null)}
+                        className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
+                      >
+                        <option value="">All decades ({decadeOptions.length})</option>
+                        {decadeOptions.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.value} ({opt.count})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="space-y-1">
+                      <label
+                        htmlFor="gallery-source-select"
+                        className="block text-xs font-semibold text-ink-secondary"
+                      >
+                        Source
+                      </label>
+                      <select
+                        id="gallery-source-select"
+                        value={selectedSource ?? ''}
+                        onChange={(e) => setSource(e.target.value || null)}
+                        className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
+                      >
+                        <option value="">All archive sources ({sourceOptions.length})</option>
+                        {sourceOptions.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.value} ({opt.count})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="space-y-1">
+                      <label
+                        htmlFor="gallery-licence-select"
+                        className="block text-xs font-semibold text-ink-secondary"
+                      >
+                        Licence
+                      </label>
+                      <select
+                        id="gallery-licence-select"
+                        value={licenceTier}
+                        onChange={(e) => setLicenceTier(e.target.value as LicenceTier)}
+                        className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
+                      >
+                        {LICENCE_TIER_OPTIONS.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="space-y-1">
+                      <label
+                        htmlFor="gallery-sort-select"
+                        className="block text-xs font-semibold text-ink-secondary"
+                      >
+                        Sort by
+                      </label>
+                      <select
+                        id="gallery-sort-select"
+                        value={sortOrder}
+                        onChange={(e) => setSortOrder(e.target.value as GallerySortOrder)}
+                        className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
+                      >
+                        {GALLERY_SORT_OPTIONS.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border-hairline">
                     <button
                       type="button"
-                      aria-pressed={savedOnly}
-                      onClick={() => setSavedOnly(!savedOnly)}
-                      className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl border text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
-                        savedOnly
-                          ? 'bg-potteries-brick text-white border-potteries-brick'
-                          : 'bg-paper-bg border-control-border text-ink-primary hover:bg-surface-muted'
+                      aria-pressed={geoOnly}
+                      onClick={() => setGeoOnly(!geoOnly)}
+                      className={`inline-flex items-center gap-1 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-medium tabular-nums border cursor-pointer transition-colors ${
+                        geoOnly
+                          ? 'bg-[#1F4E5F] text-white border-[#1F4E5F]'
+                          : 'bg-paper-bg text-[#1F4E5F] border-control-border hover:bg-surface-muted'
                       }`}
                     >
-                      <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <SavedPlatesCountLabel />
+                      <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Georeferenced only ({georeferencedCount})</span>
                     </button>
-                    <ExportMenu
-                      label="Export"
-                      itemCount={filteredGallery.length}
-                      filenamePrefix="962-leek-road-gallery"
-                      buildContent={handleBuildGalleryExport}
-                    />
                   </div>
-                )}
-              </div>
 
-              <div className="shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 border-t border-border-hairline bg-paper-bg">
-                {hasAnyResettableFilter ? (
+                  {isMobileViewport && (
+                    <div
+                      data-testid="gallery-mobile-sheet-actions"
+                      className="sm:hidden flex flex-wrap items-center gap-2 pt-2 border-t border-border-hairline"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={savedOnly}
+                        onClick={() => setSavedOnly(!savedOnly)}
+                        className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl border text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
+                          savedOnly
+                            ? 'bg-potteries-brick text-white border-potteries-brick'
+                            : 'bg-paper-bg border-control-border text-ink-primary hover:bg-surface-muted'
+                        }`}
+                      >
+                        <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <SavedPlatesCountLabel />
+                      </button>
+                      <ExportMenu
+                        label="Export"
+                        itemCount={filteredGallery.length}
+                        filenamePrefix="962-leek-road-gallery"
+                        buildContent={handleBuildGalleryExport}
+                      />
+                    </div>
+                  )}
+                </div>
+
+                <div className="shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 border-t border-border-hairline bg-paper-bg">
+                  {hasAnyResettableFilter ? (
+                    <button
+                      type="button"
+                      onClick={handleResetAllFilters}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-lg border border-control-border bg-white text-xs font-semibold text-potteries-brick hover:bg-surface-muted cursor-pointer transition-colors"
+                    >
+                      Reset all
+                    </button>
+                  ) : (
+                    <span className="text-xs font-mono-ref tabular-nums text-ink-secondary">
+                      {filteredGallery.length} of {GALLERY_ITEMS.length} pictures
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => closeFiltersPanel(true)}
+                    className="ml-auto inline-flex items-center justify-center px-4 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-lg bg-blue-brick text-white text-xs font-semibold hover:bg-ink-primary cursor-pointer transition-colors"
+                  >
+                    Done
+                  </button>
+                </div>
+              </section>
+            </>
+          )}
+
+          {/* Row 2: Single non-wrapping category pill strip */}
+          {!isCompareMode && (
+            <div className="print-hidden space-y-2 pt-2 border-t border-border-hairline">
+              <HorizontalScrollStrip
+                activeKey={galleryCategory}
+                surfaceColor="#FFFFFF"
+                nudgeLabel="gallery categories"
+                className="w-full"
+              >
+                {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+                <div
+                  className="flex flex-nowrap gap-1.5 pb-0.5 w-max"
+                  role="group"
+                  aria-label="Filter gallery by category"
+                >
+                  {GALLERY_CATEGORIES.map((cat) => {
+                    const count = categoryCounts.get(cat) ?? 0;
+                    const active = galleryCategory === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => handleCategoryChange(cat)}
+                        className={`shrink-0 whitespace-nowrap px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-semibold tabular-nums border cursor-pointer transition-colors ${
+                          active
+                            ? 'bg-ink-primary text-white border-ink-primary'
+                            : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        {cat} ({count})
+                      </button>
+                    );
+                  })}
+                </div>
+              </HorizontalScrollStrip>
+
+              {/* Compact dismissible active-filter chips shown only when secondary filters or non-default sort are active */}
+              {(hasActiveFacetChips || sortOrder !== 'archive') && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {eraFacet !== 'All' && (
+                    <FilterChipButton
+                      onClick={() => setEraFacet('All')}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-blue-brick text-white hover:bg-ink-primary cursor-pointer transition-colors"
+                    >
+                      <span>Era: {activeEraLabel}</span>
+                      <X className="w-3 h-3" aria-hidden="true" />
+                    </FilterChipButton>
+                  )}
+                  {selectedDecade && (
+                    <FilterChipButton
+                      onClick={() => setDecade(null)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-potteries-brick text-white hover:bg-potteries-brick-hover cursor-pointer transition-colors"
+                    >
+                      <span>Decade: {selectedDecade}</span>
+                      <X className="w-3 h-3" aria-hidden="true" />
+                    </FilterChipButton>
+                  )}
+                  {selectedSource && (
+                    <FilterChipButton
+                      onClick={() => setSource(null)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#3E5C45] text-white hover:bg-[#2B593F] cursor-pointer transition-colors max-w-full"
+                    >
+                      <span className="truncate max-w-[220px]">Source: {selectedSource}</span>
+                      <X className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    </FilterChipButton>
+                  )}
+                  {geoOnly && (
+                    <FilterChipButton
+                      onClick={() => setGeoOnly(false)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#1F4E5F] text-white hover:bg-[#163B49] cursor-pointer transition-colors"
+                    >
+                      <MapPin className="w-3 h-3" aria-hidden="true" />
+                      <span>Georeferenced only</span>
+                      <X className="w-3 h-3" aria-hidden="true" />
+                    </FilterChipButton>
+                  )}
+                  {savedOnly && (
+                    <FilterChipButton
+                      onClick={() => setSavedOnly(false)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-potteries-brick text-white hover:bg-potteries-brick-hover cursor-pointer transition-colors"
+                    >
+                      <Bookmark className="w-3 h-3" aria-hidden="true" />
+                      <span>Saved only</span>
+                      <X className="w-3 h-3" aria-hidden="true" />
+                    </FilterChipButton>
+                  )}
+                  {licenceTier !== 'All' && (
+                    <FilterChipButton
+                      onClick={() => setLicenceTier('All')}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-blue-brick text-white hover:bg-ink-primary cursor-pointer transition-colors"
+                    >
+                      <span>Licence: {activeLicenceLabel}</span>
+                      <X className="w-3 h-3" aria-hidden="true" />
+                    </FilterChipButton>
+                  )}
+                  {sortOrder !== 'archive' && (
+                    <FilterChipButton
+                      onClick={() => setSortOrder('archive')}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-ink-primary text-white hover:bg-blue-brick cursor-pointer transition-colors"
+                    >
+                      <span>Sort: {activeSortLabel}</span>
+                      <X className="w-3 h-3" aria-hidden="true" />
+                    </FilterChipButton>
+                  )}
                   <button
                     type="button"
                     onClick={handleResetAllFilters}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-lg border border-control-border bg-white text-xs font-semibold text-potteries-brick hover:bg-surface-muted cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-semibold text-potteries-brick border border-control-border bg-paper-bg hover:bg-surface-muted cursor-pointer transition-colors"
                   >
                     Reset all
                   </button>
-                ) : (
-                  <span className="text-xs font-mono-ref tabular-nums text-ink-secondary">
-                    {filteredGallery.length} of {GALLERY_ITEMS.length} pictures
-                  </span>
-                )}
-                <button
-                  type="button"
-                  onClick={() => closeFiltersPanel(true)}
-                  className="ml-auto inline-flex items-center justify-center px-4 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-lg bg-blue-brick text-white text-xs font-semibold hover:bg-ink-primary cursor-pointer transition-colors"
-                >
-                  Done
-                </button>
-              </div>
-            </section>
-          </>
-        )}
-
-        {/* Row 2: Single non-wrapping category pill strip */}
-        {!isCompareMode && (
-          <div className="print-hidden space-y-2 pt-2 border-t border-border-hairline">
-            <HorizontalScrollStrip
-              activeKey={galleryCategory}
-              surfaceColor="#FFFFFF"
-              nudgeLabel="gallery categories"
-              className="w-full"
-            >
-              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-              <div
-                className="flex flex-nowrap gap-1.5 pb-0.5 w-max"
-                role="group"
-                aria-label="Filter gallery by category"
-              >
-                {GALLERY_CATEGORIES.map((cat) => {
-                  const count = categoryCounts.get(cat) ?? 0;
-                  const active = galleryCategory === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => handleCategoryChange(cat)}
-                      className={`shrink-0 whitespace-nowrap px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-semibold tabular-nums border cursor-pointer transition-colors ${
-                        active
-                          ? 'bg-ink-primary text-white border-ink-primary'
-                          : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                      }`}
-                    >
-                      {cat} ({count})
-                    </button>
-                  );
-                })}
-              </div>
-            </HorizontalScrollStrip>
-
-            {/* Compact dismissible active-filter chips shown only when secondary filters or non-default sort are active */}
-            {(hasActiveFacetChips || sortOrder !== 'archive') && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                {eraFacet !== 'All' && (
-                  <FilterChipButton
-                    onClick={() => setEraFacet('All')}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-blue-brick text-white hover:bg-ink-primary cursor-pointer transition-colors"
-                  >
-                    <span>Era: {activeEraLabel}</span>
-                    <X className="w-3 h-3" aria-hidden="true" />
-                  </FilterChipButton>
-                )}
-                {selectedDecade && (
-                  <FilterChipButton
-                    onClick={() => setDecade(null)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-potteries-brick text-white hover:bg-potteries-brick-hover cursor-pointer transition-colors"
-                  >
-                    <span>Decade: {selectedDecade}</span>
-                    <X className="w-3 h-3" aria-hidden="true" />
-                  </FilterChipButton>
-                )}
-                {selectedSource && (
-                  <FilterChipButton
-                    onClick={() => setSource(null)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#3E5C45] text-white hover:bg-[#2B593F] cursor-pointer transition-colors max-w-full"
-                  >
-                    <span className="truncate max-w-[220px]">Source: {selectedSource}</span>
-                    <X className="w-3 h-3 shrink-0" aria-hidden="true" />
-                  </FilterChipButton>
-                )}
-                {geoOnly && (
-                  <FilterChipButton
-                    onClick={() => setGeoOnly(false)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#1F4E5F] text-white hover:bg-[#163B49] cursor-pointer transition-colors"
-                  >
-                    <MapPin className="w-3 h-3" aria-hidden="true" />
-                    <span>Georeferenced only</span>
-                    <X className="w-3 h-3" aria-hidden="true" />
-                  </FilterChipButton>
-                )}
-                {savedOnly && (
-                  <FilterChipButton
-                    onClick={() => setSavedOnly(false)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-potteries-brick text-white hover:bg-potteries-brick-hover cursor-pointer transition-colors"
-                  >
-                    <Bookmark className="w-3 h-3" aria-hidden="true" />
-                    <span>Saved only</span>
-                    <X className="w-3 h-3" aria-hidden="true" />
-                  </FilterChipButton>
-                )}
-                {licenceTier !== 'All' && (
-                  <FilterChipButton
-                    onClick={() => setLicenceTier('All')}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-blue-brick text-white hover:bg-ink-primary cursor-pointer transition-colors"
-                  >
-                    <span>Licence: {activeLicenceLabel}</span>
-                    <X className="w-3 h-3" aria-hidden="true" />
-                  </FilterChipButton>
-                )}
-                {sortOrder !== 'archive' && (
-                  <FilterChipButton
-                    onClick={() => setSortOrder('archive')}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-ink-primary text-white hover:bg-blue-brick cursor-pointer transition-colors"
-                  >
-                    <span>Sort: {activeSortLabel}</span>
-                    <X className="w-3 h-3" aria-hidden="true" />
-                  </FilterChipButton>
-                )}
-                <button
-                  type="button"
-                  onClick={handleResetAllFilters}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-semibold text-potteries-brick border border-control-border bg-paper-bg hover:bg-surface-muted cursor-pointer transition-colors"
-                >
-                  Reset all
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
       {isCompareMode && activeComparePairId ? (
         (() => {
@@ -1484,12 +1502,18 @@ const GalleryView = memo(function GalleryView({
               <Suspense
                 key={`gallery-compare-suspense:${compareRetryTick}`}
                 fallback={
-                  <div className="rounded-2xl border border-border-hairline bg-white p-8 text-center text-sm text-ink-secondary">
-                    Loading Then &amp; Now comparison viewer…
+                  <div className="space-y-2">
+                    <div className="bg-white rounded-2xl border border-border-hairline px-2.5 sm:px-3 py-1.5 sm:py-2 shadow-card">
+                      {viewModeSwitcher}
+                    </div>
+                    <div className="rounded-2xl border border-border-hairline bg-white p-8 text-center text-sm text-ink-secondary">
+                      Loading Then &amp; Now comparison viewer…
+                    </div>
                   </div>
                 }
               >
                 <ImageComparisonViewer
+                  viewModeSwitcher={viewModeSwitcher}
                   selectedPairId={activeComparePairId}
                   onSelectPair={(pairId, options) => setComparePair(pairId, options)}
                   onSelectImage={onSelectImage}

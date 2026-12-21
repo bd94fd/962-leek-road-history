@@ -39,6 +39,7 @@ import { WALKTHROUGH_SUMMARIES } from '../../data/walkthroughsIndex';
 import { downloadTextFile } from '../../utils/dataExport';
 import {
   DISCLOSURE_REVEAL_CLASS,
+  getRotatingChevronClass,
   MOBILE_DOCKED_SHEET_CLASS,
   MOBILE_SHEET_SCRIM_CLASS,
 } from '../../utils/overlayPrimitives';
@@ -515,10 +516,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   </span>
                 </>
               )}
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform ${moreToolsOpen ? 'rotate-180' : ''}`}
-                aria-hidden="true"
-              />
+              <ChevronDown className={getRotatingChevronClass(moreToolsOpen)} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -787,7 +785,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                 >
                   <span>More</span>
                   <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform ${moreMenuOpen ? 'rotate-180' : ''}`}
+                    className={getRotatingChevronClass(moreMenuOpen)}
                     aria-hidden="true"
                   />
                 </button>
@@ -1302,7 +1300,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                       <span>Research &amp; Map Layers</span>
                     </span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 shrink-0 transition-transform ${researchToolsOpen ? 'rotate-180' : ''}`}
+                      className={getRotatingChevronClass(researchToolsOpen)}
                       aria-hidden="true"
                     />
                   </button>

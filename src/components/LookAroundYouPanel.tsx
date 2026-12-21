@@ -23,6 +23,8 @@ import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
 import { useDeviceCompass } from '../hooks/useDeviceCompass';
 import { getExploreMediaEntry } from '../utils/exploreMedia';
+import { shouldUseArchivalMatte } from '../utils/mediaFraming';
+import { DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
 import { shareStoryLink } from '../utils/shareStory';
 import {
   buildWalkingDirectionsUrl,
@@ -261,7 +263,7 @@ export default function LookAroundYouPanel({
     <section
       aria-labelledby="look-around-you-heading"
       data-testid="look-around-you-panel"
-      className={`rounded-2xl bg-surface-muted border border-border-hairline shadow-card space-y-4 ${
+      className={`${DISCLOSURE_REVEAL_CLASS} rounded-2xl bg-surface-muted border border-border-hairline shadow-card space-y-4 ${
         compact ? 'p-3.5 sm:p-4' : 'p-4 sm:p-6'
       }`}
     >
@@ -377,7 +379,12 @@ export default function LookAroundYouPanel({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {closestStories.map(({ story, walk, bearingDeg, cardinal }) => {
             const photo = getExploreMediaEntry(story.heroImageFile);
+            const useMatte = photo ? shouldUseArchivalMatte(photo.variant, 16 / 10) : false;
             const showCompass = walk.meters >= 40;
+            const arrowAngle =
+              liveHeading !== null
+                ? Math.round((bearingDeg - liveHeading + 360) % 360)
+                : Math.round(bearingDeg);
             const isThisStoryActive =
               audioPlayback?.activeStory?.id === story.id && Boolean(audioPlayback.isPlaying);
             const isThisStoryPlaying = isThisStoryActive && !audioPlayback?.isPaused;
@@ -390,10 +397,15 @@ export default function LookAroundYouPanel({
               <article
                 key={story.id}
                 data-testid={`look-around-card-${story.id}`}
-                className="bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card flex flex-col"
+                className="bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card hover:shadow-floating hover:border-control-border transition-[border-color,box-shadow] flex flex-col group"
               >
                 {photo && (
-                  <div className="relative aspect-[16/10] w-full bg-[#141210] overflow-hidden shrink-0">
+                  <div
+                    data-look-around-media-mode={useMatte ? 'matte' : 'cover'}
+                    className={`relative aspect-[16/10] w-full overflow-hidden shrink-0 ${
+                      useMatte ? 'bg-surface-muted/80' : 'bg-scrim-espresso'
+                    }`}
+                  >
                     <ResponsivePicture
                       file={photo.file}
                       alt={photo.alt}
@@ -402,25 +414,34 @@ export default function LookAroundYouPanel({
                       sizes="(min-width: 768px) 340px, 95vw"
                       loading="lazy"
                       decoding="async"
-                      pictureClassName="block w-full h-full"
-                      className="w-full h-full object-cover"
+                      pictureClassName={
+                        useMatte
+                          ? 'flex items-center justify-center w-full h-full p-2'
+                          : 'block w-full h-full'
+                      }
+                      className={
+                        useMatte
+                          ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
+                          : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
+                      }
                     />
-                    <div className="absolute bottom-2 left-2 flex flex-wrap items-center gap-1">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/75 text-white text-xs font-semibold tabular-nums backdrop-blur-xs">
-                        <Footprints className="w-3 h-3 text-[#F4D39E]" aria-hidden="true" />
-                        <span>{walk.shortLabel}</span>
-                      </span>
-                      {showCompass &&
-                        (() => {
-                          const arrowAngle =
-                            liveHeading !== null
-                              ? Math.round((bearingDeg - liveHeading + 360) % 360)
-                              : Math.round(bearingDeg);
-                          return (
+                    {!useMatte && (
+                      <>
+                        <div
+                          aria-hidden="true"
+                          data-testid="look-around-card-scrim"
+                          className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-scrim-espresso/70 to-transparent"
+                        />
+                        <div className="absolute bottom-2 left-2 flex flex-wrap items-center gap-1">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-scrim-espresso/75 text-white text-xs font-semibold tabular-nums backdrop-blur-xs">
+                            <Footprints className="w-3 h-3 text-[#F4D39E]" aria-hidden="true" />
+                            <span>{walk.shortLabel}</span>
+                          </span>
+                          {showCompass && (
                             <span
                               data-testid={`look-around-bearing-${story.id}`}
                               data-compass-live={liveHeading !== null ? 'true' : 'false'}
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-black/75 text-white text-xs font-semibold tabular-nums backdrop-blur-xs"
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-scrim-espresso/75 text-white text-xs font-semibold tabular-nums backdrop-blur-xs"
                               title={
                                 liveHeading !== null
                                   ? `Live compass: bearing ${Math.round(bearingDeg)}° (${cardinal}), heading ${Math.round(liveHeading)}°`
@@ -434,16 +455,52 @@ export default function LookAroundYouPanel({
                               />
                               <span>{cardinal}</span>
                             </span>
-                          );
-                        })()}
-                    </div>
-                    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-white/92 text-ink-primary text-xs font-semibold tabular-nums">
-                      {story.era}
-                    </span>
+                          )}
+                        </div>
+                        <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-white/92 text-ink-primary text-xs font-semibold tabular-nums">
+                          {story.era}
+                        </span>
+                      </>
+                    )}
                   </div>
                 )}
 
                 <div className="p-3.5 flex-1 flex flex-col gap-2.5">
+                  {photo && useMatte && (
+                    <div
+                      data-testid="look-around-card-matte-meta"
+                      className="flex flex-wrap items-center justify-between gap-1.5"
+                    >
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-paper-bg text-ink-primary border border-border-hairline text-xs font-semibold tabular-nums">
+                          <Footprints className="w-3 h-3 text-potteries-brick" aria-hidden="true" />
+                          <span>{walk.shortLabel}</span>
+                        </span>
+                        {showCompass && (
+                          <span
+                            data-testid={`look-around-bearing-${story.id}`}
+                            data-compass-live={liveHeading !== null ? 'true' : 'false'}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-paper-bg text-ink-primary border border-border-hairline text-xs font-semibold tabular-nums"
+                            title={
+                              liveHeading !== null
+                                ? `Live compass: bearing ${Math.round(bearingDeg)}° (${cardinal}), heading ${Math.round(liveHeading)}°`
+                                : `Bearing ${Math.round(bearingDeg)}° (${cardinal})`
+                            }
+                          >
+                            <Navigation
+                              className="w-3 h-3 text-potteries-brick transition-transform motion-reduce:transition-none"
+                              style={{ transform: `rotate(${arrowAngle}deg)` }}
+                              aria-hidden="true"
+                            />
+                            <span>{cardinal}</span>
+                          </span>
+                        )}
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full bg-paper-bg text-ink-primary border border-border-hairline text-xs font-semibold tabular-nums">
+                        {story.era}
+                      </span>
+                    </div>
+                  )}
                   <h3 className="text-base font-bold text-ink-primary leading-snug">
                     {story.title}
                   </h3>

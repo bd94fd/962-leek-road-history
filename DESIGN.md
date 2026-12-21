@@ -20,6 +20,7 @@
 | `brass-gold` | `#B08434` | Heritage accents, WWI / civic callouts |
 | `border-hairline` | `#DFD8CC` | 1px editorial dividers and passive card borders |
 | `control-border` | `#8C8377` | WCAG 1.4.11 (>= 3:1) borders on interactive controls, inputs, buttons and cards |
+| `scrim-espresso` | `#141210` | Warm dark archival scrim for photo overlays, lightbox backdrops, and modal sheets |
 
 ## 3. Typography
 - **Display / Headings:** `Newsreader` (serif), weights 600–700, tight tracking (`-0.02em`).

@@ -95,6 +95,62 @@ const LITERAL_HEX_RE = /#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?![0-9a-
 const OFF_SCALE_SHADOW_RE =
   /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*shadow(?:-(?:xs|sm|md|lg|xl|2xl|inner))?(?=[\s"'`]|$)/g;
 
+const ARBITRARY_SHADOW_RE = /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*shadow-\[[^\]]+\]/g;
+
+const PURE_BLACK_UTILITY_RE =
+  /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*(?:bg|from|via|to|text|border|border-[trblxy]|ring|ring-offset|outline|accent|fill|stroke|decoration|divide|placeholder|caret)-black(?:\/[0-9]{1,3})?(?=[\s"'`]|$)/g;
+
+const PURE_BLACK_RGBA_RE = /rgba?\(\s*0\s*(?:,\s*0\s*,\s*0|\s+0\s+0)\b[^)]*\)/gi;
+
+export function findPureBlackAndArbitraryShadowViolations(line, file, lineNum) {
+  const found = [];
+  const trimmed = line.trim();
+  if (trimmed.startsWith('//') || trimmed.startsWith('*') || trimmed.startsWith('/*')) {
+    return found;
+  }
+
+  if (!file.endsWith('.css')) {
+    PURE_BLACK_UTILITY_RE.lastIndex = 0;
+    for (
+      let m = PURE_BLACK_UTILITY_RE.exec(line);
+      m !== null;
+      m = PURE_BLACK_UTILITY_RE.exec(line)
+    ) {
+      found.push({
+        file,
+        line: lineNum,
+        kind: 'pure-black-utility',
+        token: m[0].trim(),
+        detail: `Pure-black Tailwind utility "${m[0].trim()}" — use warm archival scrim-espresso or ink-primary tokens instead`,
+      });
+    }
+
+    ARBITRARY_SHADOW_RE.lastIndex = 0;
+    for (let m = ARBITRARY_SHADOW_RE.exec(line); m !== null; m = ARBITRARY_SHADOW_RE.exec(line)) {
+      found.push({
+        file,
+        line: lineNum,
+        kind: 'arbitrary-shadow',
+        token: m[0].trim(),
+        detail: `Arbitrary shadow utility "${m[0].trim()}" — use @theme elevation tokens (shadow-card, shadow-floating, shadow-modal, shadow-bottom-nav, shadow-divider-glow)`,
+      });
+    }
+  }
+
+  PURE_BLACK_RGBA_RE.lastIndex = 0;
+  for (let m = PURE_BLACK_RGBA_RE.exec(line); m !== null; m = PURE_BLACK_RGBA_RE.exec(line)) {
+    found.push({
+      file,
+      line: lineNum,
+      kind: 'pure-black-rgba',
+      token: m[0].trim(),
+      detail: `Raw pure-black "${m[0].trim()}" — use warm espresso rgba(20, 18, 16, ...) or warm ink rgba(30, 28, 26, ...)`,
+    });
+  }
+
+  return found;
+}
+
 const SUB_12PX_TAILWIND_RE = /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*text-\[(\d*\.\d+|\d+)(px|rem|pt)\]/gi;
 const SUB_12PX_CSS_RE = /font-size\s*:\s*(\d*\.\d+|\d+)(px|rem|pt)\b/gi;
 const SUB_12PX_INLINE_STYLE_STR_RE = /fontSize\s*:\s*['"](\d*\.\d+|\d+)(px|rem|pt)['"]/gi;
@@ -488,6 +544,9 @@ export function runTokenChecks() {
 
       // 4. Enforce 12px minimum typography floor across all non-test source files
       violations.push(...findSub12PxFontViolations(line, rel, i + 1));
+
+      // 5. Enforce warm archival espresso scrims and @theme elevation tokens
+      violations.push(...findPureBlackAndArbitraryShadowViolations(line, rel, i + 1));
     }
 
     // 3. Enforce WCAG 2.2 SC 1.4.11 non-text contrast and SC 2.4.7 focus visibility on interactive controls

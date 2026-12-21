@@ -15,6 +15,7 @@ import { type RefObject, useEffect, useId, useRef, useState } from 'react';
 import { ARCHIVE_MEDIA_LABELS, PRIMARY_NAV_LABELS } from '../constants/navigationLabels';
 import { GALLERY_COUNT, SOURCES_COUNT } from '../data/landingData';
 import type { HouseSubTabId, TabId } from '../utils/hashState';
+import { DISCLOSURE_REVEAL_CLASS, getRotatingChevronClass } from '../utils/overlayPrimitives';
 import { AccessibleTabList } from './AccessibleTabList';
 
 const HOUSE_SUB_TABS: {
@@ -140,7 +141,7 @@ export default function HouseSubNav({
           <span className="inline-flex items-center gap-1.5 shrink-0 text-xs font-medium text-ink-secondary">
             <span>{HOUSE_SUB_TABS.length} sections</span>
             <ChevronDown
-              className={`w-4 h-4 transition-transform duration-200 ${mobilePickerOpen ? 'rotate-180' : ''}`}
+              className={getRotatingChevronClass(mobilePickerOpen, 'w-4 h-4')}
               aria-hidden="true"
             />
           </span>
@@ -150,7 +151,7 @@ export default function HouseSubNav({
           <fieldset
             id={mobilePickerId}
             aria-label={`${PRIMARY_NAV_LABELS.house} section picker`}
-            className="mt-2 grid grid-cols-2 gap-1.5 pt-1 border-0 p-0 m-0"
+            className={`${DISCLOSURE_REVEAL_CLASS} mt-2 grid grid-cols-2 gap-1.5 pt-1 border-0 p-0 m-0`}
           >
             {HOUSE_SUB_TABS.map((item) => {
               const Icon = item.icon;

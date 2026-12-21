@@ -1,6 +1,7 @@
 import { ArrowLeftRight, Columns2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ComparisonPair, GalleryItem } from '../data/types';
+import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { ResponsivePicture } from './ResponsivePicture';
 
 interface InlineThenNowCompareProps {
@@ -139,6 +140,16 @@ export function InlineThenNowCompare({
   const afterItem = platesByFile?.get(pair.afterFile) ?? fallbackPlates?.get(pair.afterFile);
   if (!beforeItem || !afterItem) return null;
 
+  const useMatte =
+    shouldUseArchivalMatte(beforeItem.variant, 16 / 10) ||
+    shouldUseArchivalMatte(afterItem.variant, 16 / 10);
+  const layerPictureClassName = useMatte
+    ? 'flex items-center justify-center absolute inset-0 w-full h-full p-2'
+    : 'block absolute inset-0 w-full h-full';
+  const layerImgClassName = useMatte
+    ? 'max-w-full max-h-full w-auto h-auto object-contain'
+    : 'w-full h-full object-cover';
+
   return (
     <section
       aria-label={`Then and Now comparison: ${pair.title}`}
@@ -168,7 +179,12 @@ export function InlineThenNowCompare({
       </div>
 
       {/* Interactive Finger-Swipe Wipe Frame */}
-      <div className="group relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#141210] select-none touch-pan-y has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-brick">
+      <div
+        data-inline-compare-media-mode={useMatte ? 'matte' : 'cover'}
+        className={`group relative aspect-[16/10] w-full rounded-xl overflow-hidden select-none touch-pan-y has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-brick ${
+          useMatte ? 'bg-surface-muted/80' : 'bg-scrim-espresso'
+        }`}
+      >
         {/* After (Today / Newer) Layer */}
         <ResponsivePicture
           file={afterItem.file}
@@ -178,15 +194,15 @@ export function InlineThenNowCompare({
           sizes="(min-width: 768px) 620px, 95vw"
           loading="lazy"
           decoding="async"
-          pictureClassName="block absolute inset-0 w-full h-full"
-          className="w-full h-full object-cover"
+          pictureClassName={layerPictureClassName}
+          className={layerImgClassName}
         />
 
         {/* Before (Historic) Clipped Layer */}
         <div
           ref={beforeOverlayRef}
           aria-hidden="true"
-          className="absolute inset-0 overflow-hidden"
+          className={`absolute inset-0 overflow-hidden ${useMatte ? 'bg-surface-muted/80' : ''}`}
           style={{ clipPath: `inset(0 ${100 - splitPercent}% 0 0)` }}
         >
           <ResponsivePicture
@@ -197,8 +213,8 @@ export function InlineThenNowCompare({
             sizes="(min-width: 768px) 620px, 95vw"
             loading="lazy"
             decoding="async"
-            pictureClassName="block absolute inset-0 w-full h-full"
-            className="w-full h-full object-cover"
+            pictureClassName={layerPictureClassName}
+            className={layerImgClassName}
           />
         </div>
 
@@ -221,7 +237,7 @@ export function InlineThenNowCompare({
         >
           <span
             data-testid="inline-compare-before-badge"
-            className="min-w-0 max-w-[45%] truncate px-2.5 py-1 rounded-full bg-black/75 text-white text-xs font-semibold backdrop-blur-xs"
+            className="min-w-0 max-w-[45%] truncate px-2.5 py-1 rounded-full bg-scrim-espresso/75 text-white text-xs font-semibold backdrop-blur-xs"
           >
             {formatCompactEraBadge(pair.beforeLabel)}
           </span>

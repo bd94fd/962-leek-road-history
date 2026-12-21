@@ -60,7 +60,11 @@ import {
   stepLightboxRotation,
   stepLightboxZoom,
 } from '../utils/lightboxViewport';
-import { DESKTOP_MODAL_RADIUS_CLASS, DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
+import {
+  DESKTOP_MODAL_RADIUS_CLASS,
+  DISCLOSURE_REVEAL_CLASS,
+  getRotatingChevronClass,
+} from '../utils/overlayPrimitives';
 import { getSavedItemKey, useSavedCollection } from '../utils/savedCollection';
 import {
   computeBearingDegrees,
@@ -1032,7 +1036,7 @@ const LightboxModal = memo(function LightboxModal({
           onClose();
         }
       }}
-      className="lightbox-dialog lightbox-surface fixed inset-0 z-50 m-0 h-full w-full max-h-none max-w-none bg-black/95 sm:bg-black/85 p-0 sm:p-6 flex items-center justify-center border-0"
+      className="lightbox-dialog lightbox-surface fixed inset-0 z-50 m-0 h-full w-full max-h-none max-w-none bg-scrim-espresso/95 sm:bg-scrim-espresso/85 p-0 sm:p-6 flex items-center justify-center border-0"
     >
       <div
         data-testid="lightbox-panel"
@@ -1452,7 +1456,7 @@ const LightboxModal = memo(function LightboxModal({
         )}
 
         {/* Stage wrapper with pinned flanking Previous/Next controls on sm+ */}
-        <div className="relative flex-1 min-h-0 flex flex-col bg-black">
+        <div className="relative flex-1 min-h-0 flex flex-col bg-scrim-espresso">
           {hasGalleryNav && !isMobileViewport && (
             <button
               type="button"
@@ -1681,9 +1685,7 @@ const LightboxModal = memo(function LightboxModal({
               <Info className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Details</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform ${
-                  mobileDetailsOpen ? 'rotate-180' : ''
-                }`}
+                className={getRotatingChevronClass(mobileDetailsOpen)}
                 aria-hidden="true"
               />
             </button>
@@ -1818,7 +1820,7 @@ const LightboxModal = memo(function LightboxModal({
                   <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Cite photo</span>
                   <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform ${citePanelOpen ? 'rotate-180' : ''}`}
+                    className={getRotatingChevronClass(citePanelOpen)}
                     aria-hidden="true"
                   />
                 </button>
