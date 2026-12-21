@@ -285,6 +285,7 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'etruria-industrial-museum-bone-mill',
     'etruria-junction-caldon-milepost',
   ],
+  'corridor-poor-law-unions-and-workhouses': ['st-mary-church-bucknall'],
 };
 
 /**

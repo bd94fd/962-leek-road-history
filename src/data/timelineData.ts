@@ -1143,6 +1143,19 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1865-longton-bucknall-railway-bill-milton-chapelry',
+    year: '1865',
+    era: 'Victorian',
+    title: 'NSR Biddulph Line Parish Boundary & Bucknall Station Bill Attestation',
+    detail:
+      'Two visually verified London Gazette notices confirm the NSR Biddulph Valley line and Bucknall station in 1865: the 15 Sep 1865 Order in Council creating Milton Consolidated Chapelry (Issue 23014, p. 4463) uses the middle of the Biddulph Valley Railway as a parish boundary, and the 17 Nov 1865 Longton, Adderley Green and Bucknall Railway Bill notice (Issue 23038, pp. 5437–5438) grants running powers to Bucknall station on the NSR Biddulph branch.',
+    landmarkId: 'bucknall-northwood-station',
+    sourceIds: [
+      'london_gazette_1865_longton_bucknall_railway_23038',
+      'london_gazette_1865_milton_chapelry_23014',
+    ],
+  },
+  {
     id: '1869-hanley-bucknall-colliery-goodwin',
     year: '1867–1932',
     era: 'Victorian',
@@ -2186,6 +2199,19 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1954-1979-carmountside-methodist-registration',
+    year: '1954–1979',
+    era: 'Post-War',
+    title: 'Carmountside Methodist School Church Marriage Registration & Cancellation',
+    detail:
+      'Carmountside Methodist School Church on Abbots Road, Abbey Hulton was registered for marriages on 2 March 1954 (London Gazette Issue 40121, p. 1482) and cancelled by the Registrar General on 14 February 1979 (Issue 47777, p. 2451), framing post-war community worship on the northern Leek Road corridor.',
+    landmarkId: 'carmountside-crematorium-cemetery',
+    sourceIds: [
+      'london_gazette_1954_carmountside_methodist_40121',
+      'london_gazette_1979_carmountside_methodist_47777',
+    ],
+  },
+  {
     id: '1956-bucknall-park-bentley-survey',
     year: '1956–1964',
     era: 'Post-War',
@@ -2269,6 +2295,20 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_40063_ubberley_farm_estates_1954',
       'crt_d0901_02',
       'crt_d0901_18',
+    ],
+  },
+  {
+    id: '1967-1968-heath-house-lane-right-turn-order',
+    year: '1967–1968',
+    era: 'Post-War',
+    title: 'Leek Road / Heath House Lane Right-Turn Prohibition Order',
+    detail:
+      'Stoke-on-Trent City Council proposed (London Gazette Issue 44479, p. 14070, 21 Dec 1967) and made (Issue 44516, p. 1396, 2 Feb 1968, signed L. K. Robinson) a traffic regulation order prohibiting right-hand turns from Leek Road, Bucknall into Heath House Lane at the northern end of Trent Terrace, operational from 5 February 1968.',
+    landmarkId: '962-leek-road',
+    sourceIds: [
+      'london_gazette_1967_heath_house_turn_44479',
+      'london_gazette_1968_heath_house_turn_44516',
+      'london_gazette_1999_heath_house_stopping_up',
     ],
   },
   {

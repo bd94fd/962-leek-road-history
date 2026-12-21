@@ -351,6 +351,46 @@
         "tna_d4452_1_29_1_10_leek_road_hanley"
       ],
       "notes": "D4452/1/29/1 is the house-deed bundle series of the Cobridge builder-landlords Thomas Moss and Samuel Johnson Simpson. Item /10 covers six messuages on Leek Road, Hanley (Nos. 112–122) conveyed to S J Simpson on 29 January 1900, with an Alfred Henry Cook / Robert Audley trust schedule of 1907: evidence of speculative Leek Road house-building by the Moss/Simpson partnership at the turn of the twentieth century. The sibling items name Hamilton Road (Birches Head), Percy Street (Hanley), Abbey Street (Cobridge), Harold Street (Smallthorne), Macclesfield Street (Burslem) and the Jackfield Estate (Burslem), but no item in this series names Abbey Road, Bucknall, or Trent Terrace. Next step: search the wider D4452/1 catalogue (not only the /29 branch) for Abbey Road or Leek Road, Bucknall house bundles, and compare the /10 plan and schedule for any builder or surveyor name that recurs on the Trent Terrace deeds. This is a catalogue-level result only; no original document has been inspected."
+    },
+    {
+      "id": "fu-probate-1930s-trent-terrace-bridge",
+      "subject": "1930s Trent Terrace probate calendar households (Nos. 20, 22, 49, 63, 70, 82) & No. 57 negative check",
+      "repositoryCode": "HMLR",
+      "archiveReference": "HMCTS Probate Calendars 1930 p. 474, 1931 p. 401, 1937 p. 386, 1938 p. 151, 1939 pp. 633 & 668",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "GOV.UK Find a Will official probate calendar scans (1930–1939) — queued pending independent bay-mapping bridge (IR 58 / SD 1085 / SD 1222).",
+      "sourceIds": [
+        "tna_ir58_valuation",
+        "stoke_archives_renumbering"
+      ],
+      "notes": "Quarantined Notion Sync #33–#38 lead: Nos. 20 (Burdon 1939), 22 (Fenton 1937), 49 (Jones 1931), 63 (Locker 1938), 70 (Keeling 1939), and 82 (Goldstraw 1929/30, Bucknall); No. 57 Matthews negative check in 1919–1921 calendars; 8 out-of-area homonyms excluded. Do not promote to primary residents or claim bay mapping until IR 58 / renumbering schedule is inspected."
+    },
+    {
+      "id": "fu-sca-hanley-electoral-1955-booklet",
+      "subject": "Stoke City Archives Hanley electoral registers & March 1955 street renaming booklet",
+      "repositoryCode": "SCA",
+      "archiveReference": "Stoke-on-Trent City Archives Hanley Electoral Registers & March 1955 Renaming Booklet",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Stoke-on-Trent City Archives — Hanley electoral registers and March 1955 street renaming booklet (in-person reading room target).",
+      "sourceIds": [
+        "stoke_archives_renumbering"
+      ],
+      "notes": "Quarantined Notion Sync #33–#38 follow-up target to resolve the pre-1950s Trent Terrace to modern 938–1018 Leek Road numbering bridge."
+    },
+    {
+      "id": "fu-staffs-charity-inquisitions",
+      "subject": "Staffordshire Charity Inquisitions follow-up (Shallcross 1719 Bucknall school endowment)",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffordshire Charity Inquisitions / TNA C 93 (Bucknall endowed school)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Staffordshire Charity Inquisitions & VCH Staffs Vol. 8 pp. 307–328 follow-up target.",
+      "sourceIds": [
+        "vch_staffs_vol8_schools"
+      ],
+      "notes": "Quarantined Notion Sync #33–#38 follow-up target for primary charitable trust records behind William Shallcross's 1719 will (proved 25 May 1721) and the 1825 Blakelow Farm charge."
     }
   ],
   "excludedHomonyms": [
@@ -731,6 +771,54 @@
       "location": "Waterfoot (Lancs), Ilkley (Yorks), Liverpool, London, Birmingham, Folkestone, Cockfosters & Hanley Swan (Worcs)",
       "postcode": "N/A",
       "reason": "Verified out-of-area London Gazette homonyms excluded from Bucknall / Hanley, Staffordshire records: Waterfoot (1875), Ilkley (1878), Great Homer-street Liverpool (1884), London (1901), Birmingham (1895 & 1977), Folkestone (1975), Moyse-Bucknall (1919), Basil Charles Bucknall (1918), Charles Gordon Cowlishaw (1918), Trent Tavern Cockfosters (1983), Bucknall-street Oxford-street (1895), and Ivy House Hanley Swan, Worcestershire (1974)."
+    },
+    {
+      "name": "Track A Out-of-County Ford Hayes / Bourne Homonyms (Devon 50M/T1-8 & Z14/2/*, Hampshire ADM 188/1081/31873, Derbyshire D1820/M156 & D3580/T123)",
+      "location": "Devon, Hampshire & Derbyshire",
+      "postcode": "N/A",
+      "reason": "Verified out-of-county archival homonyms excluded during Track A Ford Hayes / Hugh Bourne verification (Devon Heritage Centre 50M/T1-8 & Z14/2/*, Royal Navy ADM 188/1081/31873 Hampshire, Derbyshire RO D1820/M156 & D3580/T123)."
+    },
+    {
+      "name": "London Gazette Issue 32424 (1921, p. 6524 — Julia Amelia Bendall, Moseley, Birmingham)",
+      "location": "Moseley, Birmingham, Warwickshire",
+      "postcode": "N/A",
+      "reason": "Visually inspected PDF of London Gazette Issue 32424 p. 6524 confirms Julia Amelia Bendall / Cowlishaw notice relates to Moseley, Birmingham rather than Ivy House, Hanley, Staffordshire."
+    },
+    {
+      "name": "London Gazette Notice 2665931 (2016 — Modern 1036A Leek Road Deceased Estate)",
+      "location": "1036A Leek Road (modern non-terrace personal estate notice)",
+      "postcode": "N/A",
+      "reason": "Modern 2016 personal deceased-estate notice (outside the 41-bay 938–1018 Trent Terrace range and modern personal privacy scope); rejected on lead_gazette_2016_1036a_leek_road_deceased_estate."
+    },
+    {
+      "name": "Historic England NHLE 1015861 (Feldon Smelt Mill, North Yorkshire)",
+      "location": "Feldon, North Yorkshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Scheduled Monument in North Yorkshire (NHLE 1015861) excluded from Stoke-on-Trent / Caldon Canal industrial records."
+    },
+    {
+      "name": "Track C 25 Excluded Homonyms & Gazette False Positives (10 Lewis 1831 Norton Homonyms, 5 TNA Discovery Homonyms & 10 PDF-Inspected Gazette False Positives)",
+      "location": "Multiple out-of-county English & Welsh parishes (non-Staffordshire Norton, Bagnall, Chell, Leek & Sacred Heart false positives)",
+      "postcode": "N/A",
+      "reason": "Comprehensive Track C exclusion log blocking 10 Samuel Lewis (1831) Vol. 3 non-Staffordshire Norton homonyms, 5 out-of-county TNA Discovery catalogue homonyms, and 10 PDF-inspected London Gazette false positives from re-ingestion."
+    },
+    {
+      "name": "1853 Congleton and Biddulph Valley Railway (London Gazette Issue 21496 p. 3260, QDP/319, BT 41/786/4249)",
+      "location": "Biddulph & Astbury, Cheshire (Red Cross to Congleton)",
+      "postcode": "N/A",
+      "reason": "Separate 1853 railway undertaking (Red Cross in Biddulph to NSR at Congleton station, Astbury parish, Cheshire; QDP/319 & BT 41/786/4249) — NOT the NSR Biddulph Valley branch serving Bucknall & Northwood; must not be cited as evidence for the Bucknall line."
+    },
+    {
+      "name": "Leek New Road (A53, Baddeley Green / Stockton Brook) Wikimedia Commons Homonyms",
+      "location": "Baddeley Green & Stockton Brook, Stoke-on-Trent (A53)",
+      "postcode": "N/A",
+      "reason": "A53 Leek New Road photographs at Baddeley Green and Stockton Brook returned by Commons searches for Leek Road Stoke-on-Trent are distinct from the A52/A5009 Leek Road at Bucknall / Trent Terrace."
+    },
+    {
+      "name": "Samuel Lewis (1831) Bucknall, Lincolnshire (Gartree Wapentake, Parts of Lindsey, St Margaret)",
+      "location": "Bucknall, Lincolnshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Lincolnshire parish (241 inhabitants, church St Margaret) appearing in Samuel Lewis (1831) alongside Bucknall-cum-Bagnall, Staffordshire; strictly excluded."
     }
   ]
 }

@@ -2164,6 +2164,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'crt_bw200_1_18_16',
       'crt_r2768',
       'crt_bw109_1_2_6',
+
+      'commons_geograph_2487952',
+      'commons_geograph_5564177',
+      'commons_geograph_7637948',
     ],
   },
   {
@@ -2681,6 +2685,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'pasttrack_35583',
       'commons_1970s_hanley_railway_station',
       'nrm_1988_7129',
+
+      'commons_geograph_3006990',
+      'commons_geograph_5706472',
+      'commons_geograph_7515043',
     ],
   },
   {
@@ -2959,6 +2967,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'tna_nsc62_56_joiners_sq_po_1966',
       'london_gazette_22753_joiners_sq_patent_1863',
       'london_gazette_48195_pastoral_measure_1980',
+
+      'commons_geograph_5747512',
+      'commons_geograph_4435765',
+      'commons_geograph_1992601',
     ],
   },
   {
@@ -4383,6 +4395,18 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1291067',
     sourceId: 'he_listed_1291067',
+  },
+  {
+    id: 'nhle-1195801',
+    designation: 'Grade II Listed Building',
+    reference: 'NHLE 1195801',
+    name: 'Ford Hayes Farmhouse, Hayes Lane, Bucknall / Ubberley',
+    lat: 53.012789,
+    lon: -2.113666,
+    distanceNote: '3.0 km SE of ST1 6AT (SJ9247146169; listed 27 Nov 1989)',
+    authority: 'Historic England',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1195801',
+    sourceId: 'he_listed_1195801',
   },
   {
     id: 'nhle-1297963',

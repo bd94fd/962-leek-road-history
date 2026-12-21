@@ -42,7 +42,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       return el;
     });
     const allCards = storyGrid?.querySelectorAll('article') ?? [];
-    expect(allCards.length).toBe(32);
+    expect(allCards.length).toBe(33);
 
     for (const card of allCards) {
       expect(card.innerHTML).not.toContain('line-clamp-2');
@@ -918,7 +918,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         />
       );
       await waitFor(() => {
-        expect(desktopExplore.container.querySelectorAll('article').length).toBe(32);
+        expect(desktopExplore.container.querySelectorAll('article').length).toBe(33);
       });
       const desktopNorthwood = desktopExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_aerial_northwood_park"]')
@@ -946,7 +946,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         />
       );
       await waitFor(() => {
-        expect(mobileExplore.container.querySelectorAll('article').length).toBe(32);
+        expect(mobileExplore.container.querySelectorAll('article').length).toBe(33);
       });
       const mobileNorthwood = mobileExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_aerial_northwood_park"]')

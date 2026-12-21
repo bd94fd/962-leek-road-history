@@ -21,82 +21,6 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
       ]
     },
     {
-      "oldNo": "No. 16",
-      "numericOrder": 16,
-      "name": "W. Callear",
-      "dates": "19 Jul 1913",
-      "tradeOrRole": "Resident at 16 Trent Terrace, Hanley (39th Bullets Competition winner)",
-      "biography": "Named in John Bull (Vol. 15, #372, 19 July 1913, p. 107) under 'RESULT OF 39TH BULLETS COMPETITION — Selection from List of 4,000 Special Prizes' at 16, Trent-terr., Hanley. Provides the earliest exact-date Hanley postal attestation for Trent Terrace (16 months before Sam Brereton's 7 Nov 1914 entry) and lowers the attested pre-1950s numbering floor from No. 24 to No. 16.",
-      "sourceIds": [
-        "ia_john_bull_1913"
-      ],
-      "highlight": "Lowest Pre-1950s No. (16) · Earliest Exact Date"
-    }
-  ],
-  "turnpike-road-and-buses": [
-    {
-      "oldNo": "No. 41",
-      "numericOrder": 41,
-      "name": "Sam Brereton",
-      "dates": "7 Nov 1914",
-      "tradeOrRole": "Resident at 41 Trent Terrace, Abbey Road, Hanley",
-      "biography": "Published in John Bull (#440, Vol. 17, 7 Nov 1914) with full early address \"41 Trent Terrace, Abbey Rd., Hanley\" — confirming Trent Terrace sat along Abbey Road prior to the 1950s Leek Road consolidation.",
-      "sourceIds": [
-        "ia_john_bull_1914"
-      ]
-    },
-    {
-      "oldNo": "No. 24",
-      "numericOrder": 24,
-      "name": "Private Francis James Leese & Louisa Emma Leese (née Bentley)",
-      "dates": "Attested 1918 (CWGC) · m. 1907",
-      "tradeOrRole": "2nd/5th Bn North Staffordshire Regiment (WWI Fallen)",
-      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural/Bucknall sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
-      "sourceIds": [
-        "cwgc_leese",
-        "staffs_bmd"
-      ],
-      "highlight": "WWI Fallen (21 Mar 1918)"
-    }
-  ],
-  "narrowboats-caldon-canal": [
-    {
-      "oldNo": "No. 41",
-      "numericOrder": 41,
-      "name": "Sam Brereton",
-      "dates": "7 Nov 1914",
-      "tradeOrRole": "Resident at 41 Trent Terrace, Abbey Road, Hanley",
-      "biography": "Published in John Bull (#440, Vol. 17, 7 Nov 1914) with full early address \"41 Trent Terrace, Abbey Rd., Hanley\" — confirming Trent Terrace sat along Abbey Road prior to the 1950s Leek Road consolidation.",
-      "sourceIds": [
-        "ia_john_bull_1914"
-      ]
-    },
-    {
-      "oldNo": "No. 16",
-      "numericOrder": 16,
-      "name": "W. Callear",
-      "dates": "19 Jul 1913",
-      "tradeOrRole": "Resident at 16 Trent Terrace, Hanley (39th Bullets Competition winner)",
-      "biography": "Named in John Bull (Vol. 15, #372, 19 July 1913, p. 107) under 'RESULT OF 39TH BULLETS COMPETITION — Selection from List of 4,000 Special Prizes' at 16, Trent-terr., Hanley. Provides the earliest exact-date Hanley postal attestation for Trent Terrace (16 months before Sam Brereton's 7 Nov 1914 entry) and lowers the attested pre-1950s numbering floor from No. 24 to No. 16.",
-      "sourceIds": [
-        "ia_john_bull_1913"
-      ],
-      "highlight": "Lowest Pre-1950s No. (16) · Earliest Exact Date"
-    }
-  ],
-  "northwood-park-schools-and-loop-line": [
-    {
-      "oldNo": "No. 41",
-      "numericOrder": 41,
-      "name": "Sam Brereton",
-      "dates": "7 Nov 1914",
-      "tradeOrRole": "Resident at 41 Trent Terrace, Abbey Road, Hanley",
-      "biography": "Published in John Bull (#440, Vol. 17, 7 Nov 1914) with full early address \"41 Trent Terrace, Abbey Rd., Hanley\" — confirming Trent Terrace sat along Abbey Road prior to the 1950s Leek Road consolidation.",
-      "sourceIds": [
-        "ia_john_bull_1914"
-      ]
-    },
-    {
       "oldNo": "No. 61",
       "numericOrder": 61,
       "name": "Alderman George James Timmis, J.P., O.B.E. & Gladys Timmis",
@@ -123,7 +47,122 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
       "highlight": "Lord Mayor (1937–38) · Deputy Lord Mayor (1939) · O.B.E. (1946)"
     }
   ],
+  "turnpike-road-and-buses": [
+    {
+      "oldNo": "No. 41",
+      "numericOrder": 41,
+      "name": "Sam Brereton",
+      "dates": "7 Nov 1914",
+      "tradeOrRole": "Resident at 41 Trent Terrace, Abbey Road, Hanley",
+      "biography": "Published in John Bull (#440, Vol. 17, 7 Nov 1914) with full early address \"41 Trent Terrace, Abbey Rd., Hanley\" — confirming Trent Terrace sat along Abbey Road prior to the 1950s Leek Road consolidation.",
+      "sourceIds": [
+        "ia_john_bull_1914"
+      ]
+    },
+    {
+      "oldNo": "No. 81",
+      "numericOrder": 81,
+      "name": "George Henry Dutton",
+      "dates": "30 Nov 1922 (Deed) · 10 Apr 1923 (Gazette)",
+      "tradeOrRole": "Potter's Manager (215 Leek Road, Abbey Hulton), formerly Grocer at 81 Trent Terrace, Hanley",
+      "biography": "Recorded in The London Gazette (Issue 32813, p. 2696, 10 April 1923) in a creditors' notice under a Deed of Assignment dated 30 November 1922: George Henry Dutton, Potter's Manager, of 215 Leek Road, Abbey Hulton, formerly carrying on business as a Grocer at 81 Trent Terrace, Hanley. Establishes No. 81 as the highest attested pre-1950s house number and confirms former grocery retail use on Trent Terrace.",
+      "sourceIds": [
+        "london_gazette_1923_dutton"
+      ],
+      "highlight": "Highest Pre-1950s No. (81) · Retail"
+    }
+  ],
+  "narrowboats-caldon-canal": [
+    {
+      "oldNo": "No. 41",
+      "numericOrder": 41,
+      "name": "Sam Brereton",
+      "dates": "7 Nov 1914",
+      "tradeOrRole": "Resident at 41 Trent Terrace, Abbey Road, Hanley",
+      "biography": "Published in John Bull (#440, Vol. 17, 7 Nov 1914) with full early address \"41 Trent Terrace, Abbey Rd., Hanley\" — confirming Trent Terrace sat along Abbey Road prior to the 1950s Leek Road consolidation.",
+      "sourceIds": [
+        "ia_john_bull_1914"
+      ]
+    },
+    {
+      "oldNo": "No. 81",
+      "numericOrder": 81,
+      "name": "George Henry Dutton",
+      "dates": "30 Nov 1922 (Deed) · 10 Apr 1923 (Gazette)",
+      "tradeOrRole": "Potter's Manager (215 Leek Road, Abbey Hulton), formerly Grocer at 81 Trent Terrace, Hanley",
+      "biography": "Recorded in The London Gazette (Issue 32813, p. 2696, 10 April 1923) in a creditors' notice under a Deed of Assignment dated 30 November 1922: George Henry Dutton, Potter's Manager, of 215 Leek Road, Abbey Hulton, formerly carrying on business as a Grocer at 81 Trent Terrace, Hanley. Establishes No. 81 as the highest attested pre-1950s house number and confirms former grocery retail use on Trent Terrace.",
+      "sourceIds": [
+        "london_gazette_1923_dutton"
+      ],
+      "highlight": "Highest Pre-1950s No. (81) · Retail"
+    }
+  ],
+  "northwood-park-schools-and-loop-line": [
+    {
+      "oldNo": "No. 61",
+      "numericOrder": 61,
+      "name": "Alderman George James Timmis, J.P., O.B.E. & Gladys Timmis",
+      "dates": "1911 (Bucknall) · 1934–1960 (civic record)",
+      "tradeOrRole": "Trade Union District Secretary, J.P., O.B.E. · Lord Mayor (1937–38) & Deputy Lord Mayor (1939)",
+      "biography": "Born 1881 in Hanley (HAN/062/040, mother's maiden name Steventon), educated at Bucknall & Hanley, married Gladys Jones in 1905 (Stoke civil marriage, SRO/46/046; Gladys d. 1960 aged 74, STO/08C/049). Son George Leslie Timmis was born in 1909 in Stoke Rural (SR/002/090) and married Gertrude Mountford in 1932 at Bucknall Ebenezer Methodist Church, Ruxley Road (235/01/007). Listed in Bucknall in 1911 and at 61 Trent Terrace in 1934. Stoke RDC (1918–21), Stoke City Council (from 1921), Chairman of Juvenile Employment (1924), J.P., and Lord Mayor of Stoke-on-Trent (1937–38). During the mayoralty, Lady Mayoress Mrs. G. J. Timmis officiated at the June 1938 Pottery Queen selection and Alderman Timmis contributed his Mayoral Ball donation to the North Staffordshire Royal Infirmary (NSRI Report 1938, b31699352 pp. 18 & leaf 118), sending an apology for indisposition in May 1938 (Incorporated Accountants' Journal, leaf 30) and serving as Deputy Lord Mayor on 27 January 1939 (Longton Hospital Report 1938, b31695358). Appointed O.B.E. (published 18 June 1946), he led clean-air reform for a decade as Vice-President of the National Smoke Abatement Society (1947–1957, b20277362 & b20278524), Stoke-on-Trent delegate at the 1949 Harrogate Conference (b20277647, leaf 332), West Midlands Division Chairman (1952), co-organiser of the 1952–53 Penkhull AGM, and recipient of a 1954 pioneer tribute. Served continuously on Stoke-on-Trent's Health Committee through December 1960 and exited the committee prior to December 1961 (confirmed absent in 1961 Health Report b30139727 p. 8 and 1962–1972 reports).",
+      "sourceIds": [
+        "thepotteries_timmis",
+        "stoke_archives_michelin",
+        "wellcome_longton_hospital_1938",
+        "london_gazette_1946_timmis_obe",
+        "wellcome_smokeless_air_1949",
+        "wellcome_stoke_health_1960",
+        "tna_1911_census_timmis",
+        "staffs_bmd",
+        "wellcome_stoke_health_1961_b30139727",
+        "wellcome_nsri_1938_pottery_queen_timmis",
+        "wellcome_nsri_1938_mayoral_ball_timmis",
+        "wellcome_nsas_yearbooks_1947_1957_timmis",
+        "wellcome_nsas_harrogate_1949_timmis",
+        "wellcome_nsas_annual_reports_1947_1948_timmis",
+        "ia_incorporated_accountants_1938_05_timmis"
+      ],
+      "highlight": "Lord Mayor (1937–38) · Deputy Lord Mayor (1939) · O.B.E. (1946)"
+    },
+    {
+      "oldNo": "No. 41",
+      "numericOrder": 41,
+      "name": "Sam Brereton",
+      "dates": "7 Nov 1914",
+      "tradeOrRole": "Resident at 41 Trent Terrace, Abbey Road, Hanley",
+      "biography": "Published in John Bull (#440, Vol. 17, 7 Nov 1914) with full early address \"41 Trent Terrace, Abbey Rd., Hanley\" — confirming Trent Terrace sat along Abbey Road prior to the 1950s Leek Road consolidation.",
+      "sourceIds": [
+        "ia_john_bull_1914"
+      ]
+    }
+  ],
   "statutory-heritage-caldon-and-abbey": [
+    {
+      "oldNo": "No. 61",
+      "numericOrder": 61,
+      "name": "Alderman George James Timmis, J.P., O.B.E. & Gladys Timmis",
+      "dates": "1911 (Bucknall) · 1934–1960 (civic record)",
+      "tradeOrRole": "Trade Union District Secretary, J.P., O.B.E. · Lord Mayor (1937–38) & Deputy Lord Mayor (1939)",
+      "biography": "Born 1881 in Hanley (HAN/062/040, mother's maiden name Steventon), educated at Bucknall & Hanley, married Gladys Jones in 1905 (Stoke civil marriage, SRO/46/046; Gladys d. 1960 aged 74, STO/08C/049). Son George Leslie Timmis was born in 1909 in Stoke Rural (SR/002/090) and married Gertrude Mountford in 1932 at Bucknall Ebenezer Methodist Church, Ruxley Road (235/01/007). Listed in Bucknall in 1911 and at 61 Trent Terrace in 1934. Stoke RDC (1918–21), Stoke City Council (from 1921), Chairman of Juvenile Employment (1924), J.P., and Lord Mayor of Stoke-on-Trent (1937–38). During the mayoralty, Lady Mayoress Mrs. G. J. Timmis officiated at the June 1938 Pottery Queen selection and Alderman Timmis contributed his Mayoral Ball donation to the North Staffordshire Royal Infirmary (NSRI Report 1938, b31699352 pp. 18 & leaf 118), sending an apology for indisposition in May 1938 (Incorporated Accountants' Journal, leaf 30) and serving as Deputy Lord Mayor on 27 January 1939 (Longton Hospital Report 1938, b31695358). Appointed O.B.E. (published 18 June 1946), he led clean-air reform for a decade as Vice-President of the National Smoke Abatement Society (1947–1957, b20277362 & b20278524), Stoke-on-Trent delegate at the 1949 Harrogate Conference (b20277647, leaf 332), West Midlands Division Chairman (1952), co-organiser of the 1952–53 Penkhull AGM, and recipient of a 1954 pioneer tribute. Served continuously on Stoke-on-Trent's Health Committee through December 1960 and exited the committee prior to December 1961 (confirmed absent in 1961 Health Report b30139727 p. 8 and 1962–1972 reports).",
+      "sourceIds": [
+        "thepotteries_timmis",
+        "stoke_archives_michelin",
+        "wellcome_longton_hospital_1938",
+        "london_gazette_1946_timmis_obe",
+        "wellcome_smokeless_air_1949",
+        "wellcome_stoke_health_1960",
+        "tna_1911_census_timmis",
+        "staffs_bmd",
+        "wellcome_stoke_health_1961_b30139727",
+        "wellcome_nsri_1938_pottery_queen_timmis",
+        "wellcome_nsri_1938_mayoral_ball_timmis",
+        "wellcome_nsas_yearbooks_1947_1957_timmis",
+        "wellcome_nsas_harrogate_1949_timmis",
+        "wellcome_nsas_annual_reports_1947_1948_timmis",
+        "ia_incorporated_accountants_1938_05_timmis"
+      ],
+      "highlight": "Lord Mayor (1937–38) · Deputy Lord Mayor (1939) · O.B.E. (1946)"
+    },
     {
       "oldNo": "No. 38",
       "numericOrder": 38,
@@ -136,17 +175,6 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
         "ia_ceramic_soc_v22",
         "ia_ceramic_soc_v23",
         "ia_ceramic_soc_v24"
-      ]
-    },
-    {
-      "oldNo": "No. 41",
-      "numericOrder": 41,
-      "name": "Sam Brereton",
-      "dates": "7 Nov 1914",
-      "tradeOrRole": "Resident at 41 Trent Terrace, Abbey Road, Hanley",
-      "biography": "Published in John Bull (#440, Vol. 17, 7 Nov 1914) with full early address \"41 Trent Terrace, Abbey Rd., Hanley\" — confirming Trent Terrace sat along Abbey Road prior to the 1950s Leek Road consolidation.",
-      "sourceIds": [
-        "ia_john_bull_1914"
       ]
     }
   ],
@@ -193,7 +221,7 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
       "name": "Private Francis James Leese & Louisa Emma Leese (née Bentley)",
       "dates": "Attested 1918 (CWGC) · m. 1907",
       "tradeOrRole": "2nd/5th Bn North Staffordshire Regiment (WWI Fallen)",
-      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural/Bucknall sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
+      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
       "sourceIds": [
         "cwgc_leese",
         "staffs_bmd"
@@ -208,7 +236,7 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
       "name": "Private Francis James Leese & Louisa Emma Leese (née Bentley)",
       "dates": "Attested 1918 (CWGC) · m. 1907",
       "tradeOrRole": "2nd/5th Bn North Staffordshire Regiment (WWI Fallen)",
-      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural/Bucknall sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
+      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
       "sourceIds": [
         "cwgc_leese",
         "staffs_bmd"
@@ -249,7 +277,7 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
       "name": "Private Francis James Leese & Louisa Emma Leese (née Bentley)",
       "dates": "Attested 1918 (CWGC) · m. 1907",
       "tradeOrRole": "2nd/5th Bn North Staffordshire Regiment (WWI Fallen)",
-      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural/Bucknall sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
+      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
       "sourceIds": [
         "cwgc_leese",
         "staffs_bmd"
@@ -301,7 +329,7 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
       "name": "Private Francis James Leese & Louisa Emma Leese (née Bentley)",
       "dates": "Attested 1918 (CWGC) · m. 1907",
       "tradeOrRole": "2nd/5th Bn North Staffordshire Regiment (WWI Fallen)",
-      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural/Bucknall sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
+      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
       "sourceIds": [
         "cwgc_leese",
         "staffs_bmd"
@@ -490,15 +518,16 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
       ]
     },
     {
-      "oldNo": "No. 41",
-      "numericOrder": 41,
-      "name": "Sam Brereton",
-      "dates": "7 Nov 1914",
-      "tradeOrRole": "Resident at 41 Trent Terrace, Abbey Road, Hanley",
-      "biography": "Published in John Bull (#440, Vol. 17, 7 Nov 1914) with full early address \"41 Trent Terrace, Abbey Rd., Hanley\" — confirming Trent Terrace sat along Abbey Road prior to the 1950s Leek Road consolidation.",
+      "oldNo": "No. 81",
+      "numericOrder": 81,
+      "name": "George Henry Dutton",
+      "dates": "30 Nov 1922 (Deed) · 10 Apr 1923 (Gazette)",
+      "tradeOrRole": "Potter's Manager (215 Leek Road, Abbey Hulton), formerly Grocer at 81 Trent Terrace, Hanley",
+      "biography": "Recorded in The London Gazette (Issue 32813, p. 2696, 10 April 1923) in a creditors' notice under a Deed of Assignment dated 30 November 1922: George Henry Dutton, Potter's Manager, of 215 Leek Road, Abbey Hulton, formerly carrying on business as a Grocer at 81 Trent Terrace, Hanley. Establishes No. 81 as the highest attested pre-1950s house number and confirms former grocery retail use on Trent Terrace.",
       "sourceIds": [
-        "ia_john_bull_1914"
-      ]
+        "london_gazette_1923_dutton"
+      ],
+      "highlight": "Highest Pre-1950s No. (81) · Retail"
     }
   ],
   "hanley-park-and-joiners-square": [
@@ -559,7 +588,7 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
       "name": "Private Francis James Leese & Louisa Emma Leese (née Bentley)",
       "dates": "Attested 1918 (CWGC) · m. 1907",
       "tradeOrRole": "2nd/5th Bn North Staffordshire Regiment (WWI Fallen)",
-      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural/Bucknall sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
+      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
       "sourceIds": [
         "cwgc_leese",
         "staffs_bmd"
@@ -639,7 +668,7 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
       "name": "Private Francis James Leese & Louisa Emma Leese (née Bentley)",
       "dates": "Attested 1918 (CWGC) · m. 1907",
       "tradeOrRole": "2nd/5th Bn North Staffordshire Regiment (WWI Fallen)",
-      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural/Bucknall sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
+      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
       "sourceIds": [
         "cwgc_leese",
         "staffs_bmd"
@@ -701,17 +730,16 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
       "highlight": "Lord Mayor (1937–38) · Deputy Lord Mayor (1939) · O.B.E. (1946)"
     },
     {
-      "oldNo": "No. 24",
-      "numericOrder": 24,
-      "name": "Private Francis James Leese & Louisa Emma Leese (née Bentley)",
-      "dates": "Attested 1918 (CWGC) · m. 1907",
-      "tradeOrRole": "2nd/5th Bn North Staffordshire Regiment (WWI Fallen)",
-      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural/Bucknall sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
+      "oldNo": "No. 16",
+      "numericOrder": 16,
+      "name": "W. Callear",
+      "dates": "19 Jul 1913",
+      "tradeOrRole": "Resident at 16 Trent Terrace, Hanley (39th Bullets Competition winner)",
+      "biography": "Named in John Bull (Vol. 15, #372, 19 July 1913, p. 107) under 'RESULT OF 39TH BULLETS COMPETITION — Selection from List of 4,000 Special Prizes' at 16, Trent-terr., Hanley. Provides the earliest exact-date Hanley postal attestation for Trent Terrace (16 months before Sam Brereton's 7 Nov 1914 entry) and lowers the attested pre-1950s numbering floor from No. 24 to No. 16.",
       "sourceIds": [
-        "cwgc_leese",
-        "staffs_bmd"
+        "ia_john_bull_1913"
       ],
-      "highlight": "WWI Fallen (21 Mar 1918)"
+      "highlight": "Lowest Pre-1950s No. (16) · Earliest Exact Date"
     }
   ],
   "corridor-inns-and-pubs": [
@@ -787,7 +815,7 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
       "name": "Private Francis James Leese & Louisa Emma Leese (née Bentley)",
       "dates": "Attested 1918 (CWGC) · m. 1907",
       "tradeOrRole": "2nd/5th Bn North Staffordshire Regiment (WWI Fallen)",
-      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural/Bucknall sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
+      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
       "sourceIds": [
         "cwgc_leese",
         "staffs_bmd"
@@ -874,16 +902,17 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
       "highlight": "Lord Mayor (1937–38) · Deputy Lord Mayor (1939) · O.B.E. (1946)"
     },
     {
-      "oldNo": "No. 81",
-      "numericOrder": 81,
-      "name": "George Henry Dutton",
-      "dates": "30 Nov 1922 (Deed) · 10 Apr 1923 (Gazette)",
-      "tradeOrRole": "Potter's Manager (215 Leek Road, Abbey Hulton), formerly Grocer at 81 Trent Terrace, Hanley",
-      "biography": "Recorded in The London Gazette (Issue 32813, p. 2696, 10 April 1923) in a creditors' notice under a Deed of Assignment dated 30 November 1922: George Henry Dutton, Potter's Manager, of 215 Leek Road, Abbey Hulton, formerly carrying on business as a Grocer at 81 Trent Terrace, Hanley. Establishes No. 81 as the highest attested pre-1950s house number and confirms former grocery retail use on Trent Terrace.",
+      "oldNo": "No. 24",
+      "numericOrder": 24,
+      "name": "Private Francis James Leese & Louisa Emma Leese (née Bentley)",
+      "dates": "Attested 1918 (CWGC) · m. 1907",
+      "tradeOrRole": "2nd/5th Bn North Staffordshire Regiment (WWI Fallen)",
+      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
       "sourceIds": [
-        "london_gazette_1923_dutton"
+        "cwgc_leese",
+        "staffs_bmd"
       ],
-      "highlight": "Highest Pre-1950s No. (81) · Retail"
+      "highlight": "WWI Fallen (21 Mar 1918)"
     }
   ],
   "hazelhurst-aqueduct-and-upper-caldon": [
@@ -1007,17 +1036,16 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
       "highlight": "Lord Mayor (1937–38) · Deputy Lord Mayor (1939) · O.B.E. (1946)"
     },
     {
-      "oldNo": "No. 24",
-      "numericOrder": 24,
-      "name": "Private Francis James Leese & Louisa Emma Leese (née Bentley)",
-      "dates": "Attested 1918 (CWGC) · m. 1907",
-      "tradeOrRole": "2nd/5th Bn North Staffordshire Regiment (WWI Fallen)",
-      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural/Bucknall sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
+      "oldNo": "No. 16",
+      "numericOrder": 16,
+      "name": "W. Callear",
+      "dates": "19 Jul 1913",
+      "tradeOrRole": "Resident at 16 Trent Terrace, Hanley (39th Bullets Competition winner)",
+      "biography": "Named in John Bull (Vol. 15, #372, 19 July 1913, p. 107) under 'RESULT OF 39TH BULLETS COMPETITION — Selection from List of 4,000 Special Prizes' at 16, Trent-terr., Hanley. Provides the earliest exact-date Hanley postal attestation for Trent Terrace (16 months before Sam Brereton's 7 Nov 1914 entry) and lowers the attested pre-1950s numbering floor from No. 24 to No. 16.",
       "sourceIds": [
-        "cwgc_leese",
-        "staffs_bmd"
+        "ia_john_bull_1913"
       ],
-      "highlight": "WWI Fallen (21 Mar 1918)"
+      "highlight": "Lowest Pre-1950s No. (16) · Earliest Exact Date"
     }
   ],
   "hanley-etruria-gasworks-and-junction": [
@@ -1043,6 +1071,46 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
       "sourceIds": [
         "ia_john_bull_1914"
       ]
+    }
+  ],
+  "corridor-poor-law-unions-and-workhouses": [
+    {
+      "oldNo": "No. 61",
+      "numericOrder": 61,
+      "name": "Alderman George James Timmis, J.P., O.B.E. & Gladys Timmis",
+      "dates": "1911 (Bucknall) · 1934–1960 (civic record)",
+      "tradeOrRole": "Trade Union District Secretary, J.P., O.B.E. · Lord Mayor (1937–38) & Deputy Lord Mayor (1939)",
+      "biography": "Born 1881 in Hanley (HAN/062/040, mother's maiden name Steventon), educated at Bucknall & Hanley, married Gladys Jones in 1905 (Stoke civil marriage, SRO/46/046; Gladys d. 1960 aged 74, STO/08C/049). Son George Leslie Timmis was born in 1909 in Stoke Rural (SR/002/090) and married Gertrude Mountford in 1932 at Bucknall Ebenezer Methodist Church, Ruxley Road (235/01/007). Listed in Bucknall in 1911 and at 61 Trent Terrace in 1934. Stoke RDC (1918–21), Stoke City Council (from 1921), Chairman of Juvenile Employment (1924), J.P., and Lord Mayor of Stoke-on-Trent (1937–38). During the mayoralty, Lady Mayoress Mrs. G. J. Timmis officiated at the June 1938 Pottery Queen selection and Alderman Timmis contributed his Mayoral Ball donation to the North Staffordshire Royal Infirmary (NSRI Report 1938, b31699352 pp. 18 & leaf 118), sending an apology for indisposition in May 1938 (Incorporated Accountants' Journal, leaf 30) and serving as Deputy Lord Mayor on 27 January 1939 (Longton Hospital Report 1938, b31695358). Appointed O.B.E. (published 18 June 1946), he led clean-air reform for a decade as Vice-President of the National Smoke Abatement Society (1947–1957, b20277362 & b20278524), Stoke-on-Trent delegate at the 1949 Harrogate Conference (b20277647, leaf 332), West Midlands Division Chairman (1952), co-organiser of the 1952–53 Penkhull AGM, and recipient of a 1954 pioneer tribute. Served continuously on Stoke-on-Trent's Health Committee through December 1960 and exited the committee prior to December 1961 (confirmed absent in 1961 Health Report b30139727 p. 8 and 1962–1972 reports).",
+      "sourceIds": [
+        "thepotteries_timmis",
+        "stoke_archives_michelin",
+        "wellcome_longton_hospital_1938",
+        "london_gazette_1946_timmis_obe",
+        "wellcome_smokeless_air_1949",
+        "wellcome_stoke_health_1960",
+        "tna_1911_census_timmis",
+        "staffs_bmd",
+        "wellcome_stoke_health_1961_b30139727",
+        "wellcome_nsri_1938_pottery_queen_timmis",
+        "wellcome_nsri_1938_mayoral_ball_timmis",
+        "wellcome_nsas_yearbooks_1947_1957_timmis",
+        "wellcome_nsas_harrogate_1949_timmis",
+        "wellcome_nsas_annual_reports_1947_1948_timmis",
+        "ia_incorporated_accountants_1938_05_timmis"
+      ],
+      "highlight": "Lord Mayor (1937–38) · Deputy Lord Mayor (1939) · O.B.E. (1946)"
+    },
+    {
+      "oldNo": "No. 81",
+      "numericOrder": 81,
+      "name": "George Henry Dutton",
+      "dates": "30 Nov 1922 (Deed) · 10 Apr 1923 (Gazette)",
+      "tradeOrRole": "Potter's Manager (215 Leek Road, Abbey Hulton), formerly Grocer at 81 Trent Terrace, Hanley",
+      "biography": "Recorded in The London Gazette (Issue 32813, p. 2696, 10 April 1923) in a creditors' notice under a Deed of Assignment dated 30 November 1922: George Henry Dutton, Potter's Manager, of 215 Leek Road, Abbey Hulton, formerly carrying on business as a Grocer at 81 Trent Terrace, Hanley. Establishes No. 81 as the highest attested pre-1950s house number and confirms former grocery retail use on Trent Terrace.",
+      "sourceIds": [
+        "london_gazette_1923_dutton"
+      ],
+      "highlight": "Highest Pre-1950s No. (81) · Retail"
     }
   ]
 };

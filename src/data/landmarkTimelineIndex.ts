@@ -327,6 +327,10 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "year": "1950–1986"
     },
     {
+      "id": "1967-1968-heath-house-lane-right-turn-order",
+      "year": "1967–1968"
+    },
+    {
       "id": "1998-land-registry-terrace-activity",
       "year": "1995–2026"
     }
@@ -391,6 +395,10 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
     {
       "id": "1859-biddulph-valley-railway",
       "year": "1859 / 1860 / 1864"
+    },
+    {
+      "id": "1865-longton-bucknall-railway-bill-milton-chapelry",
+      "year": "1865"
     },
     {
       "id": "1881-bucknall-railway-bill",
@@ -489,6 +497,10 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
     {
       "id": "1930-carmountside-estates-school-crematorium",
       "year": "1930–1973"
+    },
+    {
+      "id": "1954-1979-carmountside-methodist-registration",
+      "year": "1954–1979"
     }
   ],
   "trent-sanitary-works-caldon-canal": [

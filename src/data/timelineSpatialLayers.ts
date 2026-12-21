@@ -2374,6 +2374,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'left',
       },
       {
+        landmarkId: 'carmountside-crematorium-cemetery',
+        label: 'Carmountside',
+        xPercent: 72,
+        yPercent: 18,
+        labelPlacement: 'left',
+      },
+      {
         landmarkId: 'a5009-a52-bucknall-junction',
         label: 'Leek Rd Jct',
         xPercent: 36,

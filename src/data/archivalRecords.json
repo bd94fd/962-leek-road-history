@@ -388,6 +388,54 @@
       "location": "Waterfoot (Lancs), Ilkley (Yorks), Liverpool, London, Birmingham, Folkestone, Cockfosters & Hanley Swan (Worcs)",
       "postcode": "N/A",
       "reason": "Verified out-of-area London Gazette homonyms excluded from Bucknall / Hanley, Staffordshire records: Waterfoot (1875), Ilkley (1878), Great Homer-street Liverpool (1884), London (1901), Birmingham (1895 & 1977), Folkestone (1975), Moyse-Bucknall (1919), Basil Charles Bucknall (1918), Charles Gordon Cowlishaw (1918), Trent Tavern Cockfosters (1983), Bucknall-street Oxford-street (1895), and Ivy House Hanley Swan, Worcestershire (1974)."
+    },
+    {
+      "name": "Track A Out-of-County Ford Hayes / Bourne Homonyms (Devon 50M/T1-8 & Z14/2/*, Hampshire ADM 188/1081/31873, Derbyshire D1820/M156 & D3580/T123)",
+      "location": "Devon, Hampshire & Derbyshire",
+      "postcode": "N/A",
+      "reason": "Verified out-of-county archival homonyms excluded during Track A Ford Hayes / Hugh Bourne verification (Devon Heritage Centre 50M/T1-8 & Z14/2/*, Royal Navy ADM 188/1081/31873 Hampshire, Derbyshire RO D1820/M156 & D3580/T123)."
+    },
+    {
+      "name": "London Gazette Issue 32424 (1921, p. 6524 — Julia Amelia Bendall, Moseley, Birmingham)",
+      "location": "Moseley, Birmingham, Warwickshire",
+      "postcode": "N/A",
+      "reason": "Visually inspected PDF of London Gazette Issue 32424 p. 6524 confirms Julia Amelia Bendall / Cowlishaw notice relates to Moseley, Birmingham rather than Ivy House, Hanley, Staffordshire."
+    },
+    {
+      "name": "London Gazette Notice 2665931 (2016 — Modern 1036A Leek Road Deceased Estate)",
+      "location": "1036A Leek Road (modern non-terrace personal estate notice)",
+      "postcode": "N/A",
+      "reason": "Modern 2016 personal deceased-estate notice (outside the 41-bay 938–1018 Trent Terrace range and modern personal privacy scope); rejected on lead_gazette_2016_1036a_leek_road_deceased_estate."
+    },
+    {
+      "name": "Historic England NHLE 1015861 (Feldon Smelt Mill, North Yorkshire)",
+      "location": "Feldon, North Yorkshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Scheduled Monument in North Yorkshire (NHLE 1015861) excluded from Stoke-on-Trent / Caldon Canal industrial records."
+    },
+    {
+      "name": "Track C 25 Excluded Homonyms & Gazette False Positives (10 Lewis 1831 Norton Homonyms, 5 TNA Discovery Homonyms & 10 PDF-Inspected Gazette False Positives)",
+      "location": "Multiple out-of-county English & Welsh parishes (non-Staffordshire Norton, Bagnall, Chell, Leek & Sacred Heart false positives)",
+      "postcode": "N/A",
+      "reason": "Comprehensive Track C exclusion log blocking 10 Samuel Lewis (1831) Vol. 3 non-Staffordshire Norton homonyms, 5 out-of-county TNA Discovery catalogue homonyms, and 10 PDF-inspected London Gazette false positives from re-ingestion."
+    },
+    {
+      "name": "1853 Congleton and Biddulph Valley Railway (London Gazette Issue 21496 p. 3260, QDP/319, BT 41/786/4249)",
+      "location": "Biddulph & Astbury, Cheshire (Red Cross to Congleton)",
+      "postcode": "N/A",
+      "reason": "Separate 1853 railway undertaking (Red Cross in Biddulph to NSR at Congleton station, Astbury parish, Cheshire; QDP/319 & BT 41/786/4249) — NOT the NSR Biddulph Valley branch serving Bucknall & Northwood; must not be cited as evidence for the Bucknall line."
+    },
+    {
+      "name": "Leek New Road (A53, Baddeley Green / Stockton Brook) Wikimedia Commons Homonyms",
+      "location": "Baddeley Green & Stockton Brook, Stoke-on-Trent (A53)",
+      "postcode": "N/A",
+      "reason": "A53 Leek New Road photographs at Baddeley Green and Stockton Brook returned by Commons searches for Leek Road Stoke-on-Trent are distinct from the A52/A5009 Leek Road at Bucknall / Trent Terrace."
+    },
+    {
+      "name": "Samuel Lewis (1831) Bucknall, Lincolnshire (Gartree Wapentake, Parts of Lindsey, St Margaret)",
+      "location": "Bucknall, Lincolnshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Lincolnshire parish (241 inhabitants, church St Margaret) appearing in Samuel Lewis (1831) alongside Bucknall-cum-Bagnall, Staffordshire; strictly excluded."
     }
   ],
   "archives": [
@@ -752,7 +800,7 @@
         "earliestAttested": "1918-03-21",
         "latestAttested": "1918-03-21",
         "tradeOrRole": "2nd/5th Bn North Staffordshire Regiment (WWI Fallen)",
-        "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural/Bucknall sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
+        "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
         "highlight": "WWI Fallen (21 Mar 1918)"
       },
       "transcriptionText": "LEESE, Private, FRANCIS JAMES, 2nd/5th Bn., North Staffordshire Regiment. 21st March 1918. Age 33. Son of Thomas and Frances Leese; husband of Louisa Emma Leese, of 24, Trent Terrace, Abbey Road, Hanley."
@@ -1620,15 +1668,15 @@
       "recordType": "archive_slot",
       "repositoryCode": "TNA",
       "archiveReference": "TNA RAIL 1057/3039 (C2957976, 1954)",
-      "transcriptionStatus": "transcribed",
-      "evidenceConfidence": "unconfirmed",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives, Kew, RAIL 1057/3039 (C2957976, 1954): The Turnhurst Line – Biddulph Valley Line, historical paper by Dr J R Hollick.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C2957976",
       "sourceIds": [
         "tna_rail1057_3039"
       ],
-      "transcriptionText": "1954 historical paper by Dr J R Hollick on the Turnhurst Line and Biddulph Valley Line, preserved in British Transport Historical Records (RAIL 1057/3039).",
-      "notes": "Secondary historical paper (1954) held at The National Archives; reclassified from primary to secondary."
+      "transcriptionText": "TNA Discovery record C2957976 confirmed as RAIL 1057/3039 (1954, former reference MPR 519/4, parent C59292, item level, held at Kew, not digitised): \"The Turnhurst Line - Biddulph Valley Line. Historical paper by Dr J R Hollick\". Catalogue-level verified; because it is a 1954 secondary historical paper and not digitised, it supplies no primary station opening or closure date.",
+      "notes": "Upgraded to catalogue-level verified (Notion Sync #33–#38); secondary paper does not settle the 1864 Bucknall & Northwood station opening date."
     },
     {
       "id": "cat-sro-d3191-1-2",
@@ -6079,6 +6127,262 @@
       ],
       "transcriptionText": "Modern statutory open-data metadata queried at 962 Leek Road (53.02656, -2.15276 — strictly modern statutory metadata rather than historical archival records): (1) entity 12045481873 (title-boundary, title number 45481873, start 2010-05-24, entry 2026-12-07); (2) entity 65366123 (flood-risk-zone, ref 366124/2, Flood Risk Level 2, 'Fluvial Models', Environment Agency); and (3) entity 805455 (ward E05014559, 'Birches Head & Northwood'), with confirmation that no conservation-area entity covers the point.",
       "notes": "Modern statutory open-data metadata only; does not establish historical tenure or pre-1950s terrace numbering."
+    },
+    {
+      "id": "rec-nhle-abbey-farmhouse-1195823",
+      "recordType": "archive_slot",
+      "repositoryCode": "HE",
+      "archiveReference": "NHLE 1195823 (Grade II, listed 19 Apr 1972; NGR SJ 90239 49226)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Historic England National Heritage List for England Entry 1195823 — Abbey Farmhouse, Birches Head Road (north side), Abbey Hulton, Stoke-on-Trent (Grade II, listed 19 April 1972).",
+      "sourceUrl": "https://historicengland.org.uk/listing/the-list/list-entry/1195823",
+      "sourceIds": [
+        "he_listed_1195823"
+      ],
+      "transcriptionText": "Grade II listed Abbey Farmhouse, Birches Head Road (north side), Abbey Hulton (listed 19 April 1972, NGR SJ 90239 49226). Largely early 19th-century in its present form, incorporating an 18th-century building phase and earlier coursed/squared rubble walling in the rear wing said to have come from Hulton Abbey (the reused-stone attribution is hedged in the list text as tradition rather than proof).",
+      "notes": "Promotes lead_blb_abbey_farmhouse_1195823 with corrected early C19 main form / C18 & earlier walling phases (replacing unsupported single-date 1700s label). Corridor heritage context only; not linked to 962 Leek Road."
+    },
+    {
+      "id": "rec-nhle-holy-trinity-northwood-1297963",
+      "recordType": "archive_slot",
+      "repositoryCode": "HE",
+      "archiveReference": "NHLE 1297963 (Grade II, Church of the Holy Trinity, Northwood)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Historic England National Heritage List for England Entry 1297963 — Church of the Holy Trinity, Lower Mayer Street / Northwood, Hanley, Stoke-on-Trent (Grade II).",
+      "sourceUrl": "https://historicengland.org.uk/listing/the-list/list-entry/1297963",
+      "sourceIds": [
+        "he_listed_1297963"
+      ],
+      "transcriptionText": "Grade II listed Church of the Holy Trinity, Northwood, Hanley (53.029904, -2.16754), housing WWI and WWII memorial tablets (WMO 283884 / IWM 83839 and WMO 283885 / IWM 83841).",
+      "notes": "Promotes lead_blb_holy_trinity_1297963 to existing statutory NHLE 1297963 record."
+    },
+    {
+      "id": "rec-ford-hayes-hugh-bourne-1772-1889",
+      "recordType": "archive_slot",
+      "repositoryCode": "HE",
+      "archiveReference": "NHLE 1195801 (Grade II); SRO D5438/3 (1798–1868); TNA COPY 1/398/437 (1889) & COPY 1/15/231 (1869); Petty (1860)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Historic England NHLE 1195801 (Ford Hayes Farmhouse, listed 27 Nov 1989); Staffordshire RO D5438/3 (1798–1868); TNA COPY 1/398/437 (C9140162) & COPY 1/15/231 (C16368168); John Petty, History of the Primitive Methodist Connexion (1860, IA historyprimitiv01pettgoog).",
+      "sourceUrl": "https://historicengland.org.uk/listing/the-list/list-entry/1195801",
+      "sourceIds": [
+        "he_listed_1195801",
+        "sro_d5438_3_ford_hayes_1798_1868",
+        "tna_copy1_398_437_bourne_1889",
+        "tna_copy1_15_231_pm_ministers_1869",
+        "ia_petty_1860_primitive_methodist"
+      ],
+      "transcriptionText": "Grade II listed Ford Hayes Farmhouse, Hayes Lane, Bucknall / Ubberley (NHLE 1195801, Planning Data entity 31652548, 53.012789, -2.113666, SJ9247146169, listed 27 Nov 1989), corroborated by Staffordshire RO D5438/3 (1798–1868 deeds for Ford Hayes, Bucknall, Ginders/Shaw). John Petty (1860) confirms Primitive Methodist co-founder Hugh Bourne was born at Fordhays in Stoke-upon-Trent parish on 7 April 1772 (a documented date variant contrasting with 3 April 1772 in DNB/NHLE) before the family moved to Bemersley and his 1808 expulsion. TNA COPY 1/398/437 (3 Dec 1889, Fred Oswald Lane, 74 Waterloo Road, Burslem) and COPY 1/15/231 (1869) register Victorian photographs of Primitive Methodist founders and ministers.",
+      "notes": "Promotes lead_wave6_blb_ford_hayes_farmhouse_bucknall and lead_tp_lost_roads_11_ford_hayes_bourne. Explicitly excludes Devon, Hampshire, and Derbyshire homonyms."
+    },
+    {
+      "id": "rec-allied-insulators-milton-hanley-1860-1989",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "NHLE 1290918; TNA J 13/18632 (1948); SCA SD1237 (c.1860–1989); SRO 4531/4/13; London Gazette Issue 46480, p. 1337 (30 Jan 1975)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Historic England NHLE 1290918 (Allied Insulators bottle oven); TNA J 13/18632 (C5061699); Stoke City Archives SD1237 (N13953260); Staffordshire RO 4531/4/13; London Gazette Issue 46480, p. 1337 (30 Jan 1975).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/46480/page/1337",
+      "sourceIds": [
+        "he_listed_1290918",
+        "tna_j13_18632_allied_insulators_1948",
+        "sca_sd1237_allied_insulators",
+        "sro_4531_4_13_taylor_tunnicliffe_allied",
+        "london_gazette_1975_allied_insulators_46480",
+        "commons_geograph_5747512",
+        "commons_geograph_4435765",
+        "commons_geograph_1992601"
+      ],
+      "transcriptionText": "Verified primary records for Allied Insulators Ltd (formerly Buller's Works / Taylor Tunnicliffe) across Joiners Square, Hanley (Grade II bottle oven NHLE 1290918, photographed in Geograph 5747512, 4435765, 1992601) and Milton Works. London Gazette Issue 46480, p. 1337 (30 Jan 1975, Nottingham District Land Registry freehold notice 7) records freehold registration by Allied Insulators Ltd of part of Albion Works, Uttoxeter Road, Longton and part of Milton Works, Leek New Road, Milton, Stoke-on-Trent, corroborated by TNA J 13/18632 (1948), SCA SD1237 (c.1860–1989), and SRO 4531/4/13 plans.",
+      "notes": "Promotes lead_wave6_blb_allied_insulators_pot_bank."
+    },
+    {
+      "id": "rec-vch-stoke-turnpikes-tithes-1759-1849",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "VCH Staffordshire Vol. 8, pp. 173–188 (1963)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Victoria County History of Staffordshire, Vol. 8, pp. 173–188: Stoke-upon-Trent: Buildings, manors and estates (British History Online).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/44516/page/1396",
+      "sourceIds": [
+        "vch_staffs_vol8_stoke_buildings_manors",
+        "london_gazette_1968_heath_house_turn_44516"
+      ],
+      "transcriptionText": "Live British History Online text of VCH Staffs Vol. 8 pp. 173–188 confirms the 1759, 1763, and 1765 turnpike roads, ancient River Trent bridges, the 1840 Stoke-to-Endon road Act (3 & 4 Vic. c. 116) under which the new road to Leek from Glebe Street was built by 1842 (with railway bridge in 1868), and the 1849 Fenton and Botteslow tithe commutation (£183 0s. 1d.). Narrowed scope: Bucknall, Leek Road, Trent Terrace, and Abbey Road do not appear by name on pp. 173–188.",
+      "notes": "Promotes lead_vch_staffs_vol8_stoke_buildings_manors with narrowed geographic scope."
+    },
+    {
+      "id": "rec-gazette-heath-house-bq-1967-2004",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issues 44479 (1967), 44516 (1968), Notices L-55625-877 (1999) & L-57356-179 (2004)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette: Issues 44479 p. 14070 (21 Dec 1967) & 44516 p. 1396 (2 Feb 1968); Notices L-55625-877 (1 Oct 1999) & L-57356-179 (16 Jul 2004).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/44516/page/1396",
+      "sourceIds": [
+        "london_gazette_1967_heath_house_turn_44479",
+        "london_gazette_1968_heath_house_turn_44516",
+        "london_gazette_1999_heath_house_stopping_up",
+        "london_gazette_2004_bq_leek_road_storm_overflow"
+      ],
+      "transcriptionText": "Four official statutory London Gazette notices along the immediate Leek Road / Heath House Lane corridor at Bucknall: (1) Issues 44479 (21 Dec 1967, p. 14070) & 44516 (2 Feb 1968, p. 1396, signed L. K. Robinson) proposing and making the Stoke-on-Trent traffic regulation order prohibiting right-hand turns from Leek Road, Bucknall into Heath House Lane, operational 5 Feb 1968; (2) Notice L-55625-877 (1 Oct 1999) s. 247 highway stopping-up order SOT/35048 (Ref 5074/35/1/109) at Heath House Lane for a 20-flat development; (3) Notice L-57356-179 (16 Jul 2004) Severn Trent Water storm sewage overflow consent WA/UT/72974 at the rear of B&Q, Leek Road, Bucknall discharging to the River Trent at NGR SJ 8953 4715.",
+      "notes": "Promotes lead_gazette_1967_1968_leek_road_heath_house_lane_turn, lead_gazette_1999_heath_house_lane_stopping_up, and lead_gazette_2004_bq_leek_road_storm_overflow."
+    },
+    {
+      "id": "rec-gazette-ivy-house-contextual-1829-1905",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issues 18634 (1829), 21956 (1857), 21959 (1857) & 27842 (1905)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette: Issues 18634 p. 2263 (1829), 21956 pp. 100 & 102 (1857), 21959 p. 193 (1857), and 27842 p. 6734 (1905).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/21956/page/102",
+      "sourceIds": [
+        "london_gazette_1829_ivy_house_mill_18634",
+        "london_gazette_1857_ivy_house_shaw_21956",
+        "london_gazette_1857_ivy_house_colliery_21959",
+        "london_gazette_1905_ivy_house_mccluskie_27842"
+      ],
+      "transcriptionText": "Visually verified wider-corridor London Gazette notices for Ivy House, Hanley (strictly contextual, NOT linked to 962 Leek Road, preserving four-strand disambiguation between Ivy House Paper Mill, Ivy House Colliery, Ivy House Estate/residence, and Ivy House Road industrial/commercial premises): (1) Issue 18634 p. 2263 (1829) Baddeley & Fynney at Ivy-House-Mill; (2) Issue 21959 p. 193 (1857) Jennings v. Baddeley regarding Ivy House Colliery; (3) Issue 21956 pp. 100 & 102 (1857) Thomas Cotterill Shaw, surveyor/NSR clerk, Ivy House, Hanley; (4) Issue 27842 p. 6734 (1905) James McCluskie, tailor and draper, Ivy House, Hanley. Excludes Gazette Issue 32424 p. 6524 (1921, Julia Amelia Bendall) as an out-of-area Birmingham estate (logged in excludedHomonyms).",
+      "notes": "Wider-corridor Ivy House, Hanley contextual records only; strictly not linked to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-chatterley-iron-whitfield-1865-1916",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA BT 31/1062/1898C, BT 34/39/1898c, C 26/108–109, COAL 36/275, COAL 34/180; SRO D1798/684/26/6 & /8, D4890; Keele N13642417; Gazette 24647, 24661, 26141, 26146",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "TNA BT 31/1062/1898C, BT 34/39/1898c, C 26/108–109, COAL 36/275, COAL 34/180; Staffordshire RO D1798/684/26/6, D1798/684/26/8, D4890; Keele N13642417; London Gazette Issues 24647, 24661 (1878), 26141 & 26146 (1891).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C4799451",
+      "sourceIds": [
+        "tna_bt31_1062_1898c_chatterley_iron",
+        "tna_bt34_39_1898c_chatterley_iron",
+        "tna_c26_108_chatterley_iron",
+        "tna_c26_109_chatterley_iron",
+        "tna_coal36_275_chatterley_whitfield",
+        "tna_coal34_180_chatterley_whitfield",
+        "sro_d1798_684_26_6_chatterley_iron",
+        "sro_d1798_684_26_8_chatterley_iron",
+        "sro_d4890_chatterley_whitfield",
+        "keele_n13642417_chatterley_whitfield",
+        "london_gazette_1878_chatterley_iron_24647",
+        "london_gazette_1878_chatterley_iron_24661",
+        "london_gazette_1891_chatterley_iron_26141",
+        "london_gazette_1891_chatterley_iron_26146"
+      ],
+      "transcriptionText": "Verified primary corporate, liquidation, and National Coal Board records for Chatterley Iron Company Ltd (Company No. 1898C, 1865–1916) and successor Chatterley-Whitfield Collieries Ltd across TNA (BT 31/1062/1898C, BT 34/39/1898c, C 26/108–109, COAL 36/275, COAL 34/180), Staffordshire RO (D1798/684/26/6, D1798/684/26/8, D4890), Keele University Archives (N13642417), and visually verified London Gazette winding-up/reconstruction notices (Issues 24647, 24661 of 1878 and 26141, 26146 of 1891). Guardrail: none of the verified 1878 or 1891 Gazette liquidation orders name Charles James Homer as a director or liquidator.",
+      "notes": "Promotes lead_chatterley_iron_co_tna_sro_catalogue. Do NOT attribute Chatterley Iron Co. directorship or liquidation to Charles James Homer."
+    },
+    {
+      "id": "rec-johnson-bros-wedgwood-caldon-1894-1983",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issue 45662, p. 5240 (2 May 1972); TNA BT 51/75/227346 (1894) & BT 50/418/371877 (1901); Hansard HL Deb 25 Jul 1983; NHLE 1291067",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette Issue 45662, p. 5240 (2 May 1972); TNA BT 51/75/227346 (C10193797) & BT 50/418/371877 (C18354425); Hansard HL Deb 25 July 1983 (5694e7f3-e2d7-4945-b793-4a3e7edf5eb8); NHLE 1291067 (planning.data.gov.uk entity 31747259).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/45662/page/5240",
+      "sourceIds": [
+        "london_gazette_1972_wedgwood_freehold_45662",
+        "tna_bt51_75_227346_johnson_bros_1894",
+        "tna_bt50_418_371877_johnson_bros_1901",
+        "hansard_1983_07_25_caldon_canal",
+        "he_listed_1291067"
+      ],
+      "transcriptionText": "Visually verified London Gazette Issue 45662, p. 5240 (2 May 1972, H.M. Land Registry Gloucester District) records freehold registration uniting Milton Works, Eagle Pottery, Ivy House Road land, Eastwood Mill, Albion Bridge Mill, Imperial Pottery, Hanley Pottery, Eastwood Pottery, Trent Sanitary Works, and Botteslow land under Josiah Wedgwood & Sons Ltd. Corroborated by Johnson Brothers (Hanley) Ltd registered designs TNA BT 51/75/227346 (1894) and BT 50/418/371877 (1901), NHLE 1291067 (planning.data.gov.uk entity 31747259, 53.021067, -2.16822), and Hansard HL Deb 25 July 1983 documenting Caldon Canal commercial carrying decline.",
+      "notes": "Promotes lead_tp_potworks_087_johnson_bros_imperial. Unverified 1965–1978 CUCT cargo boat tonnage anecdotes remain quarantined on lead_cuct_cargo_boats."
+    },
+    {
+      "id": "rec-lewis-1831-bagnall-bermersley-norton-bucknall",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "Samuel Lewis (1831) Vol. 1 pp. 81, 148, 298 & Vol. 3 p. 420 (IA b28406679_0001, b28406679_0003, atopographicald02lewigoog)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Samuel Lewis, A Topographical Dictionary of England (1831): Vol. 1 pp. 81 (Bagnall), 148 (Bermersley), 298 (Bucknall) and Vol. 3 p. 420 (Norton-on-the-Moors).",
+      "sourceUrl": "https://archive.org/details/b28406679_0001",
+      "sourceIds": [
+        "ia_lewis_1831_vol1_bagnall",
+        "ia_lewis_1831_vol1_bermersley",
+        "ia_lewis_1831_vol3_norton_on_the_moors",
+        "ia_lewis_1831_bucknall"
+      ],
+      "transcriptionText": "Verified 1831 first-edition entries in Samuel Lewis, A Topographical Dictionary of England correcting half-mile fractions dropped by secondary transcriptions: (1) Bagnall (Vol. 1 p. 81): 3½ miles N.E. from Hanley, joint parish with Bucknall severed from Stoke-upon-Trent by the 1807 Act, £200 private benefaction & £400 royal bounty; (2) Bermersley (Vol. 1 p. 148): 6½ miles N.N.E. from Newcastle-under-Lyme, 190 inhabitants in Norton-on-the-Moors parish; (3) Norton-on-the-Moors (Vol. 3 p. 420): 2½ miles N. by E. from Hanley, 1,983 inhabitants (1,793 Norton + 190 Bermersley), Caldon Canal, Hugh Ford 1730 bequest for five poor children — noting Lewis misprinted the church dedication as St James (actual dedication: St Bartholomew); (4) Bucknall (p. 298): 1½ mile E. from Hanley (correcting 1 mile in Wishful Thinking), St Mary church, Rev. Edward Powys patron, 1807 separation, William Shallcross 1719 £5 rent-charge.",
+      "notes": "Promotes lead_wave6_wishful_bagnall_lewis_1831, lead_wave6_wishful_norton_lewis_1831, and lead_wave6_wishful_bucknall_lewis_1831."
+    },
+    {
+      "id": "rec-poor-law-unions-leek-wolstanton-1834-1889",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA MH 12/11297, MH 14/19, MH 13/229/150, MH 12/11196, MH 12/11196/7, MH 12/11196/54; Gazette 24141, 24733, 25382, 25996; NHLE 1268665",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "TNA MH 12/11297, MH 14/19, MH 13/229/150, MH 12/11196 (/7, /54); London Gazette Issues 24141 (1874), 24733 (1879), 25382 (1884), 25996 (1889); Historic England NHLE 1268665 (Moorlands Hospital, Grade II).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C3286110",
+      "sourceIds": [
+        "tna_mh12_11297_leek_union_1834_1839",
+        "tna_mh14_19_leek_workhouse_plans",
+        "tna_mh13_229_150_leek_mortality_1858",
+        "tna_mh12_11196_wolstanton_burslem_union",
+        "tna_mh12_11196_7_wolstanton_1836",
+        "tna_mh12_11196_54_wolstanton_1838",
+        "london_gazette_1889_leek_union_25996",
+        "london_gazette_1874_wolstanton_union_24141",
+        "london_gazette_1879_wolstanton_highway_24733",
+        "london_gazette_1884_wolstanton_union_25382",
+        "he_listed_1268665"
+      ],
+      "transcriptionText": "Verified primary Poor Law Union records for the two unions bordering Bucknall along the Caldon Canal / Leek Road corridor: (1) Leek Poor Law Union (Leek 419, covering Norton-in-the-Moors and Milton): TNA MH 12/11297 (1834–1839 founding correspondence), MH 14/19 (workhouse plans), MH 13/229/150 (1858 mortality report), London Gazette Issue 25996 p. 6506 (1889), and surviving Grade II Moorlands Hospital (NHLE 1268665, 53.102605, -2.009975); (2) Wolstanton and Burslem Poor Law Union (Wolstanton 415, covering Burslem, Chell, and Lordship of Abbey Hulton): TNA MH 12/11196, MH 12/11196/7 (Oct 1836 Spencer Rogers letter to Edwin Chadwick with Richard Hall's 19 Oct 1836 annotation rejecting Wolstanton's separate workhouse bid), MH 12/11196/54 (Jun 1838 return of 124 able-bodied paupers), and London Gazette Issues 24141 (1874), 24733 (1879 Highway District scheduling Chell & Lordship of Abbey Hulton), and 25382 (1884). Chell Workhouse verified unlisted.",
+      "notes": "Promotes lead_workhouses_leek and lead_workhouses_wolstanton_burslem."
+    },
+    {
+      "id": "rec-corridor-missions-trinity-sacred-heart-carmountside-1851-1979",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA C 54/19467/5, ED 21/16132, ED 21/39761, RG 4/2721; BAA P269, Z6/6/2/3, Z0001/1/4/8/8, Z0001/2/8/3/266/4; Gazette 26217, 33791, 40121, 47777; NHLE 1399864",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "TNA C 54/19467/5, ED 21/16132, ED 21/39761, RG 4/2721; Birmingham Archdiocesan Archives P269, Z6/6/2/3, Z0001/1/4/8/8, Z0001/2/8/3/266/4; London Gazette Issues 26217 (1891), 33791 (1932), 40121 (1954), 47777 (1979); NHLE 1399864.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C19328990",
+      "sourceIds": [
+        "tna_c54_19467_5_sacred_heart_1890",
+        "tna_ed21_16132_hanley_school",
+        "tna_ed21_39761_hanley_school",
+        "tna_rg4_2721_hanley_wesleyan_baptisms",
+        "baa_p269_sacred_heart_hanley",
+        "baa_z6_6_2_3_sacred_heart_plan",
+        "baa_z0001_1_4_8_8_sacred_heart_rescript",
+        "baa_z0001_2_8_3_266_4_sacred_heart_letter",
+        "london_gazette_1891_sacred_heart_26217",
+        "london_gazette_1932_abbey_hulton_pm_33791",
+        "london_gazette_1954_carmountside_methodist_40121",
+        "london_gazette_1979_carmountside_methodist_47777",
+        "he_listed_1399864"
+      ],
+      "transcriptionText": "Verified primary records for corridor Catholic and Methodist missions: (1) Church of the Sacred Heart, Jasper Street, Hanley (Grade II NHLE 1399864, 53.021341, -2.173673, 1889–91 by original architect H. V. Krolow and R. Scrivener & Sons; 1923 separation of Birches Head & Abbey Hulton; 1927 Boulton & Sons marble pulpit; 1949 Hardman war-memorial window): Chancery Close Roll trust deed TNA C 54/19467/5 (1890), BAA P269, Z6/6/2/3, Z0001/1/4/8/8, Z0001/2/8/3/266/4, and London Gazette Issue 26217 pp. 5596–5597 (23 Oct 1891 marriage registration substituting for Lower Foundry Street); (2) Hanley Wesleyan / Northwood Trinity Methodist corridor: TNA RG 4/2721 (Hanley Wesleyan baptisms), ED 21/16132 & ED 21/39761 (Trinity Methodist Northwood verified unlisted); (3) Abbey Hulton & Carmountside Methodist registrations: London Gazette Issue 33791 p. 439 (1932 Abbey Hulton Primitive Methodist), Issue 40121 p. 1482 (1954 Carmountside Methodist School Church, Abbots Road, registered 2 Mar 1954), and Issue 47777 p. 2451 (22 Feb 1979 Registrar General cancellation dated 14 Feb 1979).",
+      "notes": "Promotes lead_wave6_thepotteries_trinity_methodist_northwood and lead_wave6_taking_stock_sacred_heart_hanley. Pairs Track C Issue 40121 (1954) with Sync #33–#38 Issue 47777 (1979)."
+    },
+    {
+      "id": "rec-gazette-1865-longton-bucknall-railway-23038",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issues 23038, pp. 5437–5438 (17 Nov 1865) & 23014, p. 4463 (15 Sep 1865)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette: Issue 23038 pp. 5437–5438 (17 Nov 1865, Longton, Adderley Green and Bucknall Railway Bill) and Issue 23014 p. 4463 (15 Sep 1865, Consolidated Chapelry of St Philip & St James, Milton Order in Council).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/23038/page/5437",
+      "sourceIds": [
+        "london_gazette_1865_longton_bucknall_railway_23038",
+        "london_gazette_1865_milton_chapelry_23014"
+      ],
+      "transcriptionText": "Visually verified 1865 official Gazette attestations of the NSR Biddulph Valley branch and Bucknall station: (1) Issue 23038 pp. 5437–5438 (17 Nov 1865) Parliamentary Bill notice for the Longton, Adderley Green and Bucknall Railway describing Railway No. 1 terminating in Bucknall township (field 771A occupied by Walter Deaville) and running powers over the Biddulph branch between the junction of intended Railway No. 1 and \"the Bucknall station of the North Staffordshire Railway, together with that station\" — official 1865 proof that Bucknall station existed (consistent with, though not proving, the claimed 1864 opening); (2) Issue 23014 p. 4463 (15 Sep 1865, Order in Council 9 Sep 1865) using the middle of the Biddulph Valley Railway as the parish boundary between Christ Church Cobridge and Norton-in-the-Moors.",
+      "notes": "Notion Sync #33–#38 verified railway attestations. Distinct from unbuilt 1862 NSR Bill (Issue 22683 p. 5661, quarantined lead) and excluded 1853 Congleton & Biddulph Valley Railway (Issue 21496)."
     }
   ],
   "followUpTasks": [
@@ -6176,6 +6480,46 @@
         "tna_d4452_1_29_1_10_leek_road_hanley"
       ],
       "notes": "D4452/1/29/1 is the house-deed bundle series of the Cobridge builder-landlords Thomas Moss and Samuel Johnson Simpson. Item /10 covers six messuages on Leek Road, Hanley (Nos. 112–122) conveyed to S J Simpson on 29 January 1900, with an Alfred Henry Cook / Robert Audley trust schedule of 1907: evidence of speculative Leek Road house-building by the Moss/Simpson partnership at the turn of the twentieth century. The sibling items name Hamilton Road (Birches Head), Percy Street (Hanley), Abbey Street (Cobridge), Harold Street (Smallthorne), Macclesfield Street (Burslem) and the Jackfield Estate (Burslem), but no item in this series names Abbey Road, Bucknall, or Trent Terrace. Next step: search the wider D4452/1 catalogue (not only the /29 branch) for Abbey Road or Leek Road, Bucknall house bundles, and compare the /10 plan and schedule for any builder or surveyor name that recurs on the Trent Terrace deeds. This is a catalogue-level result only; no original document has been inspected."
+    },
+    {
+      "id": "fu-probate-1930s-trent-terrace-bridge",
+      "subject": "1930s Trent Terrace probate calendar households (Nos. 20, 22, 49, 63, 70, 82) & No. 57 negative check",
+      "repositoryCode": "HMLR",
+      "archiveReference": "HMCTS Probate Calendars 1930 p. 474, 1931 p. 401, 1937 p. 386, 1938 p. 151, 1939 pp. 633 & 668",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "GOV.UK Find a Will official probate calendar scans (1930–1939) — queued pending independent bay-mapping bridge (IR 58 / SD 1085 / SD 1222).",
+      "sourceIds": [
+        "tna_ir58_valuation",
+        "stoke_archives_renumbering"
+      ],
+      "notes": "Quarantined Notion Sync #33–#38 lead: Nos. 20 (Burdon 1939), 22 (Fenton 1937), 49 (Jones 1931), 63 (Locker 1938), 70 (Keeling 1939), and 82 (Goldstraw 1929/30, Bucknall); No. 57 Matthews negative check in 1919–1921 calendars; 8 out-of-area homonyms excluded. Do not promote to primary residents or claim bay mapping until IR 58 / renumbering schedule is inspected."
+    },
+    {
+      "id": "fu-sca-hanley-electoral-1955-booklet",
+      "subject": "Stoke City Archives Hanley electoral registers & March 1955 street renaming booklet",
+      "repositoryCode": "SCA",
+      "archiveReference": "Stoke-on-Trent City Archives Hanley Electoral Registers & March 1955 Renaming Booklet",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Stoke-on-Trent City Archives — Hanley electoral registers and March 1955 street renaming booklet (in-person reading room target).",
+      "sourceIds": [
+        "stoke_archives_renumbering"
+      ],
+      "notes": "Quarantined Notion Sync #33–#38 follow-up target to resolve the pre-1950s Trent Terrace to modern 938–1018 Leek Road numbering bridge."
+    },
+    {
+      "id": "fu-staffs-charity-inquisitions",
+      "subject": "Staffordshire Charity Inquisitions follow-up (Shallcross 1719 Bucknall school endowment)",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffordshire Charity Inquisitions / TNA C 93 (Bucknall endowed school)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Staffordshire Charity Inquisitions & VCH Staffs Vol. 8 pp. 307–328 follow-up target.",
+      "sourceIds": [
+        "vch_staffs_vol8_schools"
+      ],
+      "notes": "Quarantined Notion Sync #33–#38 follow-up target for primary charitable trust records behind William Shallcross's 1719 will (proved 25 May 1721) and the 1825 Blakelow Farm charge."
     }
   ]
 }

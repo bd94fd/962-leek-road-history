@@ -1,4 +1,19 @@
 {
+  "bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg": {
+    "file": "bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg",
+    "alt": "Post-war 18 May 1951 Aerofilms monochrome oblique aerial photograph over Hanley Pottery, bottle ovens, terraced housing, and Bucknall New Road leading east toward Bucknall",
+    "variant": {
+      "width": 580,
+      "height": 616,
+      "profile": "photo",
+      "full": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.full.69eee217.webp",
+      "w480": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.480w.550ad1ac.webp",
+      "avif": {
+        "full": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.full.566b33d0.avif",
+        "w480": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.480w.0dd45507.avif"
+      }
+    }
+  },
   "commons_1962_bucknall_northwood_station.jpg": {
     "file": "commons_1962_bucknall_northwood_station.jpg",
     "alt": "Black-and-white railway photograph taken on 3 August 1962 showing the recently closed platforms, single track and signal infrastructure at Bucknall and Northwood station",
@@ -11,6 +26,27 @@
       "avif": {
         "full": "/images/optimized/commons_1962_bucknall_northwood_station.full.f19ea1f7.avif",
         "w480": "/images/optimized/commons_1962_bucknall_northwood_station.480w.b36991b4.avif"
+      }
+    }
+  },
+  "commons_1978_etruria_bottom_lock_caldon_canal_4464810.jpg": {
+    "file": "commons_1978_etruria_bottom_lock_caldon_canal_4464810.jpg",
+    "alt": "April 1978 photograph by Guy Butler-Madden showing the timber lock gates and masonry chamber of Etruria Bottom Lock on the Caldon Canal",
+    "variant": {
+      "width": 2400,
+      "height": 1603,
+      "profile": "photo",
+      "full": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.full.12ad0db5.webp",
+      "w480": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.480w.7d04c9b9.webp",
+      "w800": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.800w.7e60a623.webp",
+      "w1200": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1200w.62c63373.webp",
+      "w1600": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1600w.1583d8f7.webp",
+      "avif": {
+        "full": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.full.60a6c4b1.avif",
+        "w480": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.480w.92d06329.avif",
+        "w800": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.800w.bd2182e8.avif",
+        "w1200": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1200w.98df3a95.avif",
+        "w1600": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1600w.18b90a00.avif"
       }
     }
   },
@@ -33,171 +69,18 @@
       }
     }
   },
-  "commons_2018_ivy_house_lift_bridge_no11_5748194.jpg": {
-    "file": "commons_2018_ivy_house_lift_bridge_no11_5748194.jpg",
-    "alt": "Colour photograph of Ivy House Lift Bridge No. 11 crossing the Caldon Canal in Hanley with road barriers, steel deck and canal towpath",
+  "commons_2006_bucknall_war_memorial_120594.jpg": {
+    "file": "commons_2006_bucknall_war_memorial_120594.jpg",
+    "alt": "January 2006 photograph of the stone Bucknall War Memorial obelisk beside the A52 Werrington Road junction commemorating parish WWI dead",
     "variant": {
-      "width": 2400,
-      "height": 1602,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.full.ad525ef8.webp",
-      "w480": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.480w.1a9655da.webp",
-      "w800": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.800w.f731dd4b.webp",
-      "w1200": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1200w.6b07601b.webp",
-      "w1600": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1600w.cdc42df2.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.full.3ee8ec6a.avif",
-        "w480": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.480w.eddfba1e.avif",
-        "w800": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.800w.675805ce.avif",
-        "w1200": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1200w.1073a42d.avif",
-        "w1600": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1600w.656aae19.avif"
-      }
-    }
-  },
-  "commons_2024_aerial_northwood_park.jpg": {
-    "file": "commons_2024_aerial_northwood_park.jpg",
-    "alt": "September 2024 drone aerial photograph looking across the parkland, paths, and surrounding streets of Northwood Park in Hanley",
-    "variant": {
-      "width": 2800,
-      "height": 1575,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2024_aerial_northwood_park.full.c12ebe7d.webp",
-      "w480": "/images/optimized/commons_2024_aerial_northwood_park.480w.abeb8f0c.webp",
-      "w800": "/images/optimized/commons_2024_aerial_northwood_park.800w.89080531.webp",
-      "w1200": "/images/optimized/commons_2024_aerial_northwood_park.1200w.6a0b8949.webp",
-      "w1600": "/images/optimized/commons_2024_aerial_northwood_park.1600w.9537bdfd.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2024_aerial_northwood_park.full.0210091e.avif",
-        "w480": "/images/optimized/commons_2024_aerial_northwood_park.480w.5207cb49.avif",
-        "w800": "/images/optimized/commons_2024_aerial_northwood_park.800w.d9887044.avif",
-        "w1200": "/images/optimized/commons_2024_aerial_northwood_park.1200w.3c8c1b16.avif",
-        "w1600": "/images/optimized/commons_2024_aerial_northwood_park.1600w.f5f57dff.avif"
-      }
-    }
-  },
-  "commons_2011_cromer_road_bridge_northwood_2483507.jpg": {
-    "file": "commons_2011_cromer_road_bridge_northwood_2483507.jpg",
-    "alt": "Colour photograph of the red-brick and masonry Cromer Road Bridge arching across the Caldon Canal and towpath at Northwood, Stoke-on-Trent",
-    "variant": {
-      "width": 800,
-      "height": 605,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.full.b210deed.webp",
-      "w480": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.480w.8b47f457.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.full.64e0123f.avif",
-        "w480": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.480w.04ca4f2d.avif"
-      }
-    }
-  },
-  "commons_2019_winding_hole_birches_head_6370349.jpg": {
-    "file": "commons_2019_winding_hole_birches_head_6370349.jpg",
-    "alt": "Colour photograph of the widened boat-turning basin and tree-lined banks of the Caldon Canal winding hole near Birches Head, Stoke-on-Trent",
-    "variant": {
-      "width": 1440,
-      "height": 960,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.full.5625bd83.webp",
-      "w480": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.480w.fd75c6f1.webp",
-      "w800": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.800w.9ae32161.webp",
-      "w1200": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.1200w.bcb30b3f.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.full.f6d8453e.avif",
-        "w480": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.480w.371ea700.avif",
-        "w800": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.800w.1c89a719.avif",
-        "w1200": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.1200w.9b4ba698.avif"
-      }
-    }
-  },
-  "pasttrack_1964_caldon_canal_milton_bridge_33171.jpg": {
-    "file": "pasttrack_1964_caldon_canal_milton_bridge_33171.jpg",
-    "alt": "Monochrome June 1964 Bert Bentley photograph looking north along the Caldon Canal waterway and towpath from the Leek Road bridge in Milton towards Buller’s works",
-    "variant": {
-      "width": 720,
+      "width": 640,
       "height": 480,
       "profile": "photo",
-      "full": "/images/optimized/pasttrack_1964_caldon_canal_milton_bridge_33171.full.713e41e5.webp",
-      "w480": "/images/optimized/pasttrack_1964_caldon_canal_milton_bridge_33171.480w.65f786e0.webp",
+      "full": "/images/optimized/commons_2006_bucknall_war_memorial_120594.full.69be6280.webp",
+      "w480": "/images/optimized/commons_2006_bucknall_war_memorial_120594.480w.05e8b241.webp",
       "avif": {
-        "full": "/images/optimized/pasttrack_1964_caldon_canal_milton_bridge_33171.full.0cc0ce71.avif",
-        "w480": "/images/optimized/pasttrack_1964_caldon_canal_milton_bridge_33171.480w.c3297773.avif"
-      }
-    }
-  },
-  "pasttrack_1942_bomb_damage_heath_house_lane.png": {
-    "file": "pasttrack_1942_bomb_damage_heath_house_lane.png",
-    "alt": "Black-and-white wartime photograph of a large bomb crater in open ground behind Heath House Lane in Bucknall following the 23 August 1942 air raid",
-    "variant": {
-      "width": 720,
-      "height": 520,
-      "profile": "photo",
-      "full": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.full.748548f8.webp",
-      "w480": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.480w.d4ecb9fa.webp",
-      "avif": {
-        "full": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.full.cae79c94.avif",
-        "w480": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.480w.90003283.avif"
-      }
-    }
-  },
-  "commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg": {
-    "file": "commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg",
-    "alt": "Colour street-level photograph looking along the tree-lined A5009 Leek Road corridor in Abbey Hulton with flanking red-brick houses and residential verges",
-    "variant": {
-      "width": 1024,
-      "height": 768,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.full.744404c4.webp",
-      "w480": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.480w.6cbeabde.webp",
-      "w800": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.800w.e6951d56.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.full.f502810b.avif",
-        "w480": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.480w.f7d7c110.avif",
-        "w800": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.800w.78fda584.avif"
-      }
-    }
-  },
-  "potteries_1925_adderley_green_colliery.jpg": {
-    "file": "potteries_1925_adderley_green_colliery.jpg",
-    "alt": "Interwar 1925 monochrome industrial photograph showing the winding headgear, brick engine houses, and coal wagons at Adderley Green Colliery near Bucknall",
-    "variant": {
-      "width": 502,
-      "height": 470,
-      "profile": "photo",
-      "full": "/images/optimized/potteries_1925_adderley_green_colliery.full.48bae0a4.webp",
-      "w480": "/images/optimized/potteries_1925_adderley_green_colliery.480w.6cdd9aac.webp",
-      "avif": {
-        "full": "/images/optimized/potteries_1925_adderley_green_colliery.full.2a0b64de.avif",
-        "w480": "/images/optimized/potteries_1925_adderley_green_colliery.480w.d6162db4.avif"
-      }
-    }
-  },
-  "pasttrack_1964_george_edwards_flint_mill_38984.jpg": {
-    "file": "pasttrack_1964_george_edwards_flint_mill_38984.jpg",
-    "alt": "Black-and-white October 1964 Bert Bentley industrial photograph of George Edwards Flint Mill buildings, chimney and yard on Ruxley Road in Bucknall",
-    "variant": {
-      "width": 720,
-      "height": 480,
-      "profile": "photo",
-      "full": "/images/optimized/pasttrack_1964_george_edwards_flint_mill_38984.full.0db14939.webp",
-      "w480": "/images/optimized/pasttrack_1964_george_edwards_flint_mill_38984.480w.c301d1e6.webp",
-      "avif": {
-        "full": "/images/optimized/pasttrack_1964_george_edwards_flint_mill_38984.full.c7b83a64.avif",
-        "w480": "/images/optimized/pasttrack_1964_george_edwards_flint_mill_38984.480w.3fef9607.avif"
-      }
-    }
-  },
-  "pasttrack_1964_cromer_road_destructor_38983.jpg": {
-    "file": "pasttrack_1964_cromer_road_destructor_38983.jpg",
-    "alt": "Monochrome October 1964 Bert Bentley photograph of the Stoke-on-Trent City refuse destructor works, brick chimney and industrial yard on Cromer Road, Hanley",
-    "variant": {
-      "width": 720,
-      "height": 480,
-      "profile": "photo",
-      "full": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.full.c3282759.webp",
-      "w480": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.480w.e2357c87.webp",
-      "avif": {
-        "full": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.full.7b016a53.avif",
-        "w480": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.480w.d7f34009.avif"
+        "full": "/images/optimized/commons_2006_bucknall_war_memorial_120594.full.3ae2b969.avif",
+        "w480": "/images/optimized/commons_2006_bucknall_war_memorial_120594.480w.b949bac2.avif"
       }
     }
   },
@@ -222,93 +105,6 @@
       }
     }
   },
-  "bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg": {
-    "file": "bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg",
-    "alt": "Post-war 18 May 1951 Aerofilms monochrome oblique aerial photograph over Hanley Pottery, bottle ovens, terraced housing, and Bucknall New Road leading east toward Bucknall",
-    "variant": {
-      "width": 580,
-      "height": 616,
-      "profile": "photo",
-      "full": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.full.69eee217.webp",
-      "w480": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.480w.550ad1ac.webp",
-      "avif": {
-        "full": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.full.566b33d0.avif",
-        "w480": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.480w.0dd45507.avif"
-      }
-    }
-  },
-  "pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.jpg": {
-    "file": "pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.jpg",
-    "alt": "August 1963 archival monochrome Bert Bentley photograph depicting Eastwood Pottery, Lichfield Street, Hanley in the Caldon Canal area along the Leek Road corridor, Stoke-on-Trent",
-    "variant": {
-      "width": 720,
-      "height": 480,
-      "profile": "photo",
-      "full": "/images/optimized/pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.full.2f8d61b7.webp",
-      "w480": "/images/optimized/pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.480w.e93d6ebd.webp",
-      "avif": {
-        "full": "/images/optimized/pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.full.fe377fd1.avif",
-        "w480": "/images/optimized/pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.480w.d0e31ba3.avif"
-      }
-    }
-  },
-  "pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.jpg": {
-    "file": "pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.jpg",
-    "alt": "Black-and-white August 1963 photograph of the Caldon Canal waterway, towpath and industrial works near Botteslow Street bridge in Hanley",
-    "variant": {
-      "width": 720,
-      "height": 480,
-      "profile": "photo",
-      "full": "/images/optimized/pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.full.678aad38.webp",
-      "w480": "/images/optimized/pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.480w.2bbd0902.webp",
-      "avif": {
-        "full": "/images/optimized/pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.full.fb8c5596.avif",
-        "w480": "/images/optimized/pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.480w.5bd026cc.avif"
-      }
-    }
-  },
-  "commons_2021_hanley_park_bandstand_and_pavilion_6758938.jpg": {
-    "file": "commons_2021_hanley_park_bandstand_and_pavilion_6758938.jpg",
-    "alt": "Photograph of Hanley Park Bandstand and Pavilion along the Stoke-on-Trent and Leek Road historic corridor, captured on 14 February 2021 by Brian Deegan (Geograph 6758938)",
-    "variant": {
-      "width": 2000,
-      "height": 1383,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.full.75f524a2.webp",
-      "w480": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.480w.791647da.webp",
-      "w800": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.800w.c4b7454d.webp",
-      "w1200": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.1200w.91422f6c.webp",
-      "w1600": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.1600w.46c88624.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.full.13beeb25.avif",
-        "w480": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.480w.3e254c26.avif",
-        "w800": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.800w.3173f137.avif",
-        "w1200": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.1200w.588997eb.avif",
-        "w1600": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.1600w.8983b0fd.avif"
-      }
-    }
-  },
-  "commons_2024_pithead_wheel_at_central_forest_park_7928041.jpg": {
-    "file": "commons_2024_pithead_wheel_at_central_forest_park_7928041.jpg",
-    "alt": "Photograph of Pithead wheel at Central Forest Park along the Stoke-on-Trent and Leek Road historic corridor, captured on 29 March 2024 by Jonathan Hutchins (Geograph 7928041)",
-    "variant": {
-      "width": 2400,
-      "height": 1817,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.full.85a237a6.webp",
-      "w480": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.480w.2226944a.webp",
-      "w800": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.800w.f734639c.webp",
-      "w1200": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1200w.bce9e119.webp",
-      "w1600": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1600w.61d87192.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.full.eabab14a.avif",
-        "w480": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.480w.bda6d256.avif",
-        "w800": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.800w.7dbe8991.avif",
-        "w1200": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1200w.ebfa689d.avif",
-        "w1600": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1600w.9b8bd605.avif"
-      }
-    }
-  },
   "commons_2009_river_trent_bucknall_park_1501636.jpg": {
     "file": "commons_2009_river_trent_bucknall_park_1501636.jpg",
     "alt": "Colour landscape photograph of the young River Trent winding between grassy tree-lined banks inside Bucknall Park east of Leek Road",
@@ -324,54 +120,71 @@
       }
     }
   },
-  "pasttrack_1964_bowling_greens_terrace.png": {
-    "file": "pasttrack_1964_bowling_greens_terrace.png",
-    "alt": "Black-and-white photograph of Bucknall Park bowling greens and pavilion in the foreground with the continuous pitched roofline of Trent Terrace visible across the far boundary",
+  "commons_2010_moorlands_hospital_leek_workhouse_1842141.jpg": {
+    "file": "commons_2010_moorlands_hospital_leek_workhouse_1842141.jpg",
+    "alt": "Historic brick and stone frontage of Staffordshire Moorlands Hospital in Leek, formerly the Leek Poor Law Union Workhouse, photographed in May 2010",
     "variant": {
-      "width": 720,
-      "height": 480,
+      "width": 2400,
+      "height": 1350,
       "profile": "photo",
-      "full": "/images/optimized/pasttrack_1964_bowling_greens_terrace.full.0560db50.webp",
-      "w480": "/images/optimized/pasttrack_1964_bowling_greens_terrace.480w.6e778ff7.webp",
+      "full": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.full.1b486882.webp",
+      "w480": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.480w.9d84c26e.webp",
+      "w800": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.800w.ca53e1da.webp",
+      "w1200": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.1200w.eb55ee4f.webp",
+      "w1600": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.1600w.f2848d12.webp",
       "avif": {
-        "full": "/images/optimized/pasttrack_1964_bowling_greens_terrace.full.50316293.avif",
-        "w480": "/images/optimized/pasttrack_1964_bowling_greens_terrace.480w.e3e1b314.avif"
+        "full": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.full.8ba4d01b.avif",
+        "w480": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.480w.0c03e8aa.avif",
+        "w800": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.800w.c05073cd.avif",
+        "w1200": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.1200w.f5759d28.avif",
+        "w1600": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.1600w.e02a3721.avif"
       }
     }
   },
-  "commons_2006_bucknall_war_memorial_120594.jpg": {
-    "file": "commons_2006_bucknall_war_memorial_120594.jpg",
-    "alt": "January 2006 photograph of the stone Bucknall War Memorial obelisk beside the A52 Werrington Road junction commemorating parish WWI dead",
+  "commons_2011_cromer_road_bridge_northwood_2483507.jpg": {
+    "file": "commons_2011_cromer_road_bridge_northwood_2483507.jpg",
+    "alt": "Colour photograph of the red-brick and masonry Cromer Road Bridge arching across the Caldon Canal and towpath at Northwood, Stoke-on-Trent",
+    "variant": {
+      "width": 800,
+      "height": 605,
+      "profile": "photo",
+      "full": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.full.b210deed.webp",
+      "w480": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.480w.8b47f457.webp",
+      "avif": {
+        "full": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.full.64e0123f.avif",
+        "w480": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.480w.04ca4f2d.avif"
+      }
+    }
+  },
+  "commons_2014_dividy_road_a5272_geograph_4068653.jpg": {
+    "file": "commons_2014_dividy_road_a5272_geograph_4068653.jpg",
+    "alt": "12 July 2014 documentary photograph: Dividy Road (A5272) linking Bucknall and Bentilee east of Trent Terrace (Geograph 4068653)",
     "variant": {
       "width": 640,
       "height": 480,
       "profile": "photo",
-      "full": "/images/optimized/commons_2006_bucknall_war_memorial_120594.full.69be6280.webp",
-      "w480": "/images/optimized/commons_2006_bucknall_war_memorial_120594.480w.05e8b241.webp",
+      "full": "/images/optimized/commons_2014_dividy_road_a5272_geograph_4068653.full.c2b30967.webp",
+      "w480": "/images/optimized/commons_2014_dividy_road_a5272_geograph_4068653.480w.527ea410.webp",
       "avif": {
-        "full": "/images/optimized/commons_2006_bucknall_war_memorial_120594.full.3ae2b969.avif",
-        "w480": "/images/optimized/commons_2006_bucknall_war_memorial_120594.480w.b949bac2.avif"
+        "full": "/images/optimized/commons_2014_dividy_road_a5272_geograph_4068653.full.8d0ce12d.avif",
+        "w480": "/images/optimized/commons_2014_dividy_road_a5272_geograph_4068653.480w.8d308cc6.avif"
       }
     }
   },
-  "commons_2020_st_mary_church_bucknall_6493201.jpg": {
-    "file": "commons_2020_st_mary_church_bucknall_6493201.jpg",
-    "alt": "Colour architectural photograph of St Mary the Virgin Parish Church in Bucknall showing its stone-dressed brick tower, gabled nave and churchyard trees under a bright spring sky",
+  "commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg": {
+    "file": "commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg",
+    "alt": "Colour street-level photograph looking along the tree-lined A5009 Leek Road corridor in Abbey Hulton with flanking red-brick houses and residential verges",
     "variant": {
-      "width": 2000,
-      "height": 1333,
+      "width": 1024,
+      "height": 768,
       "profile": "photo",
-      "full": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.full.8a48817f.webp",
-      "w480": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.480w.889edc92.webp",
-      "w800": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.800w.31d5b198.webp",
-      "w1200": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1200w.e1d76ad8.webp",
-      "w1600": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1600w.f76a1a85.webp",
+      "full": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.full.744404c4.webp",
+      "w480": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.480w.6cbeabde.webp",
+      "w800": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.800w.e6951d56.webp",
       "avif": {
-        "full": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.full.7310d29c.avif",
-        "w480": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.480w.7939a6a0.avif",
-        "w800": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.800w.bc5d754b.avif",
-        "w1200": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1200w.71fbbf99.avif",
-        "w1600": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1600w.290338bb.avif"
+        "full": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.full.f502810b.avif",
+        "w480": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.480w.f7d7c110.avif",
+        "w800": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.800w.78fda584.avif"
       }
     }
   },
@@ -387,21 +200,6 @@
       "avif": {
         "full": "/images/optimized/commons_2015_the_travellers_rest_4535448.full.481e69cb.avif",
         "w480": "/images/optimized/commons_2015_the_travellers_rest_4535448.480w.d8c65fd8.avif"
-      }
-    }
-  },
-  "pasttrack_1964_bucknall_hospital_gates_38833.jpg": {
-    "file": "pasttrack_1964_bucknall_hospital_gates_38833.jpg",
-    "alt": "Black-and-white October 1964 Bert Bentley photograph of the wrought-iron entrance gates, stone piers and lodge of Bucknall Hospital off Eaves Lane, Bucknall",
-    "variant": {
-      "width": 720,
-      "height": 480,
-      "profile": "photo",
-      "full": "/images/optimized/pasttrack_1964_bucknall_hospital_gates_38833.full.bcd084cf.webp",
-      "w480": "/images/optimized/pasttrack_1964_bucknall_hospital_gates_38833.480w.9d3b1e87.webp",
-      "avif": {
-        "full": "/images/optimized/pasttrack_1964_bucknall_hospital_gates_38833.full.0b6ee76a.avif",
-        "w480": "/images/optimized/pasttrack_1964_bucknall_hospital_gates_38833.480w.c5f186ea.avif"
       }
     }
   },
@@ -441,24 +239,106 @@
       }
     }
   },
-  "commons_2024_st_chads_church_bagnall_geograph_7949254.jpg": {
-    "file": "commons_2024_st_chads_church_bagnall_geograph_7949254.jpg",
-    "alt": "29 December 2024 documentary photograph: Church of St Chad, Bagnall (Grade II, NHLE 1038123) in the historic parish of Bucknall-cum-Bagnall (Geograph 7949254)",
+  "commons_2018_ivy_house_lift_bridge_no11_5748194.jpg": {
+    "file": "commons_2018_ivy_house_lift_bridge_no11_5748194.jpg",
+    "alt": "Colour photograph of Ivy House Lift Bridge No. 11 crossing the Caldon Canal in Hanley with road barriers, steel deck and canal towpath",
+    "variant": {
+      "width": 2400,
+      "height": 1602,
+      "profile": "photo",
+      "full": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.full.ad525ef8.webp",
+      "w480": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.480w.1a9655da.webp",
+      "w800": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.800w.f731dd4b.webp",
+      "w1200": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1200w.6b07601b.webp",
+      "w1600": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1600w.cdc42df2.webp",
+      "avif": {
+        "full": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.full.3ee8ec6a.avif",
+        "w480": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.480w.eddfba1e.avif",
+        "w800": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.800w.675805ce.avif",
+        "w1200": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1200w.1073a42d.avif",
+        "w1600": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1600w.656aae19.avif"
+      }
+    }
+  },
+  "commons_2019_winding_hole_birches_head_6370349.jpg": {
+    "file": "commons_2019_winding_hole_birches_head_6370349.jpg",
+    "alt": "Colour photograph of the widened boat-turning basin and tree-lined banks of the Caldon Canal winding hole near Birches Head, Stoke-on-Trent",
+    "variant": {
+      "width": 1440,
+      "height": 960,
+      "profile": "photo",
+      "full": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.full.5625bd83.webp",
+      "w480": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.480w.fd75c6f1.webp",
+      "w800": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.800w.9ae32161.webp",
+      "w1200": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.1200w.bcb30b3f.webp",
+      "avif": {
+        "full": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.full.f6d8453e.avif",
+        "w480": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.480w.371ea700.avif",
+        "w800": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.800w.1c89a719.avif",
+        "w1200": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.1200w.9b4ba698.avif"
+      }
+    }
+  },
+  "commons_2020_st_mary_church_bucknall_6493201.jpg": {
+    "file": "commons_2020_st_mary_church_bucknall_6493201.jpg",
+    "alt": "Colour architectural photograph of St Mary the Virgin Parish Church in Bucknall showing its stone-dressed brick tower, gabled nave and churchyard trees under a bright spring sky",
     "variant": {
       "width": 2000,
-      "height": 1334,
+      "height": 1333,
       "profile": "photo",
-      "full": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.full.63a2fbef.webp",
-      "w480": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.480w.6601bdb2.webp",
-      "w800": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.800w.266b4890.webp",
-      "w1200": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.1200w.6e0e434c.webp",
-      "w1600": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.1600w.2a58f25a.webp",
+      "full": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.full.8a48817f.webp",
+      "w480": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.480w.889edc92.webp",
+      "w800": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.800w.31d5b198.webp",
+      "w1200": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1200w.e1d76ad8.webp",
+      "w1600": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1600w.f76a1a85.webp",
       "avif": {
-        "full": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.full.7474aaf7.avif",
-        "w480": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.480w.446eb2ae.avif",
-        "w800": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.800w.de9811f0.avif",
-        "w1200": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.1200w.6676311c.avif",
-        "w1600": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.1600w.180871bd.avif"
+        "full": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.full.7310d29c.avif",
+        "w480": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.480w.7939a6a0.avif",
+        "w800": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.800w.bc5d754b.avif",
+        "w1200": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1200w.71fbbf99.avif",
+        "w1600": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1600w.290338bb.avif"
+      }
+    }
+  },
+  "commons_2021_hanley_park_bandstand_and_pavilion_6758938.jpg": {
+    "file": "commons_2021_hanley_park_bandstand_and_pavilion_6758938.jpg",
+    "alt": "Photograph of Hanley Park Bandstand and Pavilion along the Stoke-on-Trent and Leek Road historic corridor, captured on 14 February 2021 by Brian Deegan (Geograph 6758938)",
+    "variant": {
+      "width": 2000,
+      "height": 1383,
+      "profile": "photo",
+      "full": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.full.75f524a2.webp",
+      "w480": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.480w.791647da.webp",
+      "w800": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.800w.c4b7454d.webp",
+      "w1200": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.1200w.91422f6c.webp",
+      "w1600": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.1600w.46c88624.webp",
+      "avif": {
+        "full": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.full.13beeb25.avif",
+        "w480": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.480w.3e254c26.avif",
+        "w800": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.800w.3173f137.avif",
+        "w1200": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.1200w.588997eb.avif",
+        "w1600": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.1600w.8983b0fd.avif"
+      }
+    }
+  },
+  "commons_2024_aerial_northwood_park.jpg": {
+    "file": "commons_2024_aerial_northwood_park.jpg",
+    "alt": "September 2024 drone aerial photograph looking across the parkland, paths, and surrounding streets of Northwood Park in Hanley",
+    "variant": {
+      "width": 2800,
+      "height": 1575,
+      "profile": "photo",
+      "full": "/images/optimized/commons_2024_aerial_northwood_park.full.c12ebe7d.webp",
+      "w480": "/images/optimized/commons_2024_aerial_northwood_park.480w.abeb8f0c.webp",
+      "w800": "/images/optimized/commons_2024_aerial_northwood_park.800w.89080531.webp",
+      "w1200": "/images/optimized/commons_2024_aerial_northwood_park.1200w.6a0b8949.webp",
+      "w1600": "/images/optimized/commons_2024_aerial_northwood_park.1600w.9537bdfd.webp",
+      "avif": {
+        "full": "/images/optimized/commons_2024_aerial_northwood_park.full.0210091e.avif",
+        "w480": "/images/optimized/commons_2024_aerial_northwood_park.480w.5207cb49.avif",
+        "w800": "/images/optimized/commons_2024_aerial_northwood_park.800w.d9887044.avif",
+        "w1200": "/images/optimized/commons_2024_aerial_northwood_park.1200w.3c8c1b16.avif",
+        "w1600": "/images/optimized/commons_2024_aerial_northwood_park.1600w.f5f57dff.avif"
       }
     }
   },
@@ -483,18 +363,45 @@
       }
     }
   },
-  "facade_966_964_962_leek_road.png": {
-    "file": "facade_966_964_962_leek_road.png",
-    "alt": "Street-level colour photograph of Edwardian red-brick terraced houses at 966, 964 and 962 Leek Road with white-painted keystone lintels, Staffordshire blue-brick plinth and the 962 door plaque visible at the right edge",
+  "commons_2024_pithead_wheel_at_central_forest_park_7928041.jpg": {
+    "file": "commons_2024_pithead_wheel_at_central_forest_park_7928041.jpg",
+    "alt": "Photograph of Pithead wheel at Central Forest Park along the Stoke-on-Trent and Leek Road historic corridor, captured on 29 March 2024 by Jonathan Hutchins (Geograph 7928041)",
     "variant": {
-      "width": 760,
-      "height": 530,
+      "width": 2400,
+      "height": 1817,
       "profile": "photo",
-      "full": "/images/optimized/facade_966_964_962_leek_road.full.8ded55e3.webp",
-      "w480": "/images/optimized/facade_966_964_962_leek_road.480w.836ff0c6.webp",
+      "full": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.full.85a237a6.webp",
+      "w480": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.480w.2226944a.webp",
+      "w800": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.800w.f734639c.webp",
+      "w1200": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1200w.bce9e119.webp",
+      "w1600": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1600w.61d87192.webp",
       "avif": {
-        "full": "/images/optimized/facade_966_964_962_leek_road.full.15011660.avif",
-        "w480": "/images/optimized/facade_966_964_962_leek_road.480w.ee694d7e.avif"
+        "full": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.full.eabab14a.avif",
+        "w480": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.480w.bda6d256.avif",
+        "w800": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.800w.7dbe8991.avif",
+        "w1200": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1200w.ebfa689d.avif",
+        "w1600": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1600w.9b8bd605.avif"
+      }
+    }
+  },
+  "commons_2024_st_chads_church_bagnall_geograph_7949254.jpg": {
+    "file": "commons_2024_st_chads_church_bagnall_geograph_7949254.jpg",
+    "alt": "29 December 2024 documentary photograph: Church of St Chad, Bagnall (Grade II, NHLE 1038123) in the historic parish of Bucknall-cum-Bagnall (Geograph 7949254)",
+    "variant": {
+      "width": 2000,
+      "height": 1334,
+      "profile": "photo",
+      "full": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.full.63a2fbef.webp",
+      "w480": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.480w.6601bdb2.webp",
+      "w800": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.800w.266b4890.webp",
+      "w1200": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.1200w.6e0e434c.webp",
+      "w1600": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.1600w.2a58f25a.webp",
+      "avif": {
+        "full": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.full.7474aaf7.avif",
+        "w480": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.480w.446eb2ae.avif",
+        "w800": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.800w.de9811f0.avif",
+        "w1200": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.1200w.6676311c.avif",
+        "w1600": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.1600w.180871bd.avif"
       }
     }
   },
@@ -513,39 +420,153 @@
       }
     }
   },
-  "commons_2014_dividy_road_a5272_geograph_4068653.jpg": {
-    "file": "commons_2014_dividy_road_a5272_geograph_4068653.jpg",
-    "alt": "12 July 2014 documentary photograph: Dividy Road (A5272) linking Bucknall and Bentilee east of Trent Terrace (Geograph 4068653)",
+  "facade_966_964_962_leek_road.png": {
+    "file": "facade_966_964_962_leek_road.png",
+    "alt": "Street-level colour photograph of Edwardian red-brick terraced houses at 966, 964 and 962 Leek Road with white-painted keystone lintels, Staffordshire blue-brick plinth and the 962 door plaque visible at the right edge",
     "variant": {
-      "width": 640,
-      "height": 480,
+      "width": 760,
+      "height": 530,
       "profile": "photo",
-      "full": "/images/optimized/commons_2014_dividy_road_a5272_geograph_4068653.full.c2b30967.webp",
-      "w480": "/images/optimized/commons_2014_dividy_road_a5272_geograph_4068653.480w.527ea410.webp",
+      "full": "/images/optimized/facade_966_964_962_leek_road.full.8ded55e3.webp",
+      "w480": "/images/optimized/facade_966_964_962_leek_road.480w.836ff0c6.webp",
       "avif": {
-        "full": "/images/optimized/commons_2014_dividy_road_a5272_geograph_4068653.full.8d0ce12d.avif",
-        "w480": "/images/optimized/commons_2014_dividy_road_a5272_geograph_4068653.480w.8d308cc6.avif"
+        "full": "/images/optimized/facade_966_964_962_leek_road.full.15011660.avif",
+        "w480": "/images/optimized/facade_966_964_962_leek_road.480w.ee694d7e.avif"
       }
     }
   },
-  "commons_1978_etruria_bottom_lock_caldon_canal_4464810.jpg": {
-    "file": "commons_1978_etruria_bottom_lock_caldon_canal_4464810.jpg",
-    "alt": "April 1978 photograph by Guy Butler-Madden showing the timber lock gates and masonry chamber of Etruria Bottom Lock on the Caldon Canal",
+  "pasttrack_1942_bomb_damage_heath_house_lane.png": {
+    "file": "pasttrack_1942_bomb_damage_heath_house_lane.png",
+    "alt": "Black-and-white wartime photograph of a large bomb crater in open ground behind Heath House Lane in Bucknall following the 23 August 1942 air raid",
     "variant": {
-      "width": 2400,
-      "height": 1603,
+      "width": 720,
+      "height": 520,
       "profile": "photo",
-      "full": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.full.12ad0db5.webp",
-      "w480": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.480w.7d04c9b9.webp",
-      "w800": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.800w.7e60a623.webp",
-      "w1200": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1200w.62c63373.webp",
-      "w1600": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1600w.1583d8f7.webp",
+      "full": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.full.748548f8.webp",
+      "w480": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.480w.d4ecb9fa.webp",
       "avif": {
-        "full": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.full.60a6c4b1.avif",
-        "w480": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.480w.92d06329.avif",
-        "w800": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.800w.bd2182e8.avif",
-        "w1200": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1200w.98df3a95.avif",
-        "w1600": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1600w.18b90a00.avif"
+        "full": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.full.cae79c94.avif",
+        "w480": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.480w.90003283.avif"
+      }
+    }
+  },
+  "pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.jpg": {
+    "file": "pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.jpg",
+    "alt": "Black-and-white August 1963 photograph of the Caldon Canal waterway, towpath and industrial works near Botteslow Street bridge in Hanley",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.full.678aad38.webp",
+      "w480": "/images/optimized/pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.480w.2bbd0902.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.full.fb8c5596.avif",
+        "w480": "/images/optimized/pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.480w.5bd026cc.avif"
+      }
+    }
+  },
+  "pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.jpg": {
+    "file": "pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.jpg",
+    "alt": "August 1963 archival monochrome Bert Bentley photograph depicting Eastwood Pottery, Lichfield Street, Hanley in the Caldon Canal area along the Leek Road corridor, Stoke-on-Trent",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.full.2f8d61b7.webp",
+      "w480": "/images/optimized/pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.480w.e93d6ebd.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.full.fe377fd1.avif",
+        "w480": "/images/optimized/pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.480w.d0e31ba3.avif"
+      }
+    }
+  },
+  "pasttrack_1964_bowling_greens_terrace.png": {
+    "file": "pasttrack_1964_bowling_greens_terrace.png",
+    "alt": "Black-and-white photograph of Bucknall Park bowling greens and pavilion in the foreground with the continuous pitched roofline of Trent Terrace visible across the far boundary",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1964_bowling_greens_terrace.full.0560db50.webp",
+      "w480": "/images/optimized/pasttrack_1964_bowling_greens_terrace.480w.6e778ff7.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1964_bowling_greens_terrace.full.50316293.avif",
+        "w480": "/images/optimized/pasttrack_1964_bowling_greens_terrace.480w.e3e1b314.avif"
+      }
+    }
+  },
+  "pasttrack_1964_bucknall_hospital_gates_38833.jpg": {
+    "file": "pasttrack_1964_bucknall_hospital_gates_38833.jpg",
+    "alt": "Black-and-white October 1964 Bert Bentley photograph of the wrought-iron entrance gates, stone piers and lodge of Bucknall Hospital off Eaves Lane, Bucknall",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1964_bucknall_hospital_gates_38833.full.bcd084cf.webp",
+      "w480": "/images/optimized/pasttrack_1964_bucknall_hospital_gates_38833.480w.9d3b1e87.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1964_bucknall_hospital_gates_38833.full.0b6ee76a.avif",
+        "w480": "/images/optimized/pasttrack_1964_bucknall_hospital_gates_38833.480w.c5f186ea.avif"
+      }
+    }
+  },
+  "pasttrack_1964_caldon_canal_milton_bridge_33171.jpg": {
+    "file": "pasttrack_1964_caldon_canal_milton_bridge_33171.jpg",
+    "alt": "Monochrome June 1964 Bert Bentley photograph looking north along the Caldon Canal waterway and towpath from the Leek Road bridge in Milton towards Buller’s works",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1964_caldon_canal_milton_bridge_33171.full.713e41e5.webp",
+      "w480": "/images/optimized/pasttrack_1964_caldon_canal_milton_bridge_33171.480w.65f786e0.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1964_caldon_canal_milton_bridge_33171.full.0cc0ce71.avif",
+        "w480": "/images/optimized/pasttrack_1964_caldon_canal_milton_bridge_33171.480w.c3297773.avif"
+      }
+    }
+  },
+  "pasttrack_1964_cromer_road_destructor_38983.jpg": {
+    "file": "pasttrack_1964_cromer_road_destructor_38983.jpg",
+    "alt": "Monochrome October 1964 Bert Bentley photograph of the Stoke-on-Trent City refuse destructor works, brick chimney and industrial yard on Cromer Road, Hanley",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.full.c3282759.webp",
+      "w480": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.480w.e2357c87.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.full.7b016a53.avif",
+        "w480": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.480w.d7f34009.avif"
+      }
+    }
+  },
+  "pasttrack_1964_george_edwards_flint_mill_38984.jpg": {
+    "file": "pasttrack_1964_george_edwards_flint_mill_38984.jpg",
+    "alt": "Black-and-white October 1964 Bert Bentley industrial photograph of George Edwards Flint Mill buildings, chimney and yard on Ruxley Road in Bucknall",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1964_george_edwards_flint_mill_38984.full.0db14939.webp",
+      "w480": "/images/optimized/pasttrack_1964_george_edwards_flint_mill_38984.480w.c301d1e6.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1964_george_edwards_flint_mill_38984.full.c7b83a64.avif",
+        "w480": "/images/optimized/pasttrack_1964_george_edwards_flint_mill_38984.480w.3fef9607.avif"
+      }
+    }
+  },
+  "potteries_1925_adderley_green_colliery.jpg": {
+    "file": "potteries_1925_adderley_green_colliery.jpg",
+    "alt": "Interwar 1925 monochrome industrial photograph showing the winding headgear, brick engine houses, and coal wagons at Adderley Green Colliery near Bucknall",
+    "variant": {
+      "width": 502,
+      "height": 470,
+      "profile": "photo",
+      "full": "/images/optimized/potteries_1925_adderley_green_colliery.full.48bae0a4.webp",
+      "w480": "/images/optimized/potteries_1925_adderley_green_colliery.480w.6cdd9aac.webp",
+      "avif": {
+        "full": "/images/optimized/potteries_1925_adderley_green_colliery.full.2a0b64de.avif",
+        "w480": "/images/optimized/potteries_1925_adderley_green_colliery.480w.d6162db4.avif"
       }
     }
   }
