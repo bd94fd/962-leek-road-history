@@ -56,6 +56,9 @@ describe('leafletLayerHelper', () => {
         'ea-flood-zones-2-3',
         'ea-surface-water-1in100',
         'bgs-borehole-records',
+        'ea-historic-landfill',
+        'ea-statutory-main-river',
+        'ea-spatial-flood-defences',
       ])
     );
 
@@ -216,6 +219,143 @@ describe('leafletLayerHelper', () => {
       map.remove();
       container.remove();
     }
+  });
+
+  it('renders Coal Authority FEATURE_TY/HYPERLINK, Heritage at Risk EntryName/List_Entry, and Conservation Area metadata with simplified polygon queries', async () => {
+    const map = createMockMap();
+    const bindPopupSpies: ReturnType<typeof vi.fn>[] = [];
+    const bindTooltipSpies: ReturnType<typeof vi.fn>[] = [];
+
+    vi.spyOn(L, 'layerGroup').mockImplementation(
+      () => ({ addTo: vi.fn() }) as unknown as L.LayerGroup
+    );
+    vi.spyOn(L, 'geoJSON').mockImplementation((data, opts) => {
+      const fc = data as GeoJSON.FeatureCollection;
+      for (const feature of fc.features) {
+        const bindPopup = vi.fn();
+        const bindTooltip = vi.fn();
+        bindPopupSpies.push(bindPopup);
+        bindTooltipSpies.push(bindTooltip);
+        opts?.onEachFeature?.(feature, { bindPopup, bindTooltip } as unknown as L.Layer);
+      }
+      return { addTo: vi.fn() } as unknown as L.GeoJSON;
+    });
+
+    const fetchedUrls: string[] = [];
+    const mockFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      fetchedUrls.push(url);
+      if (url.includes('DevelopmentHighRiskArea')) {
+        return {
+          ok: true,
+          json: async () => ({
+            type: 'FeatureCollection',
+            features: [
+              {
+                type: 'Feature',
+                geometry: { type: 'Polygon', coordinates: [] },
+                properties: {
+                  FEATURE_TY: 'Development High Risk Area - Subject to Change',
+                  HYPERLINK:
+                    'https://www.gov.uk/guidance/planning-applications-coal-mining-risk-assessments',
+                },
+              },
+            ],
+          }),
+        } as unknown as Response;
+      }
+      if (url.includes('Heritage%20at%20Risk%20Register%202026')) {
+        return {
+          ok: true,
+          json: async () => ({
+            type: 'FeatureCollection',
+            features: [
+              {
+                type: 'Feature',
+                geometry: { type: 'Point', coordinates: [-2.139, 53.038] },
+                properties: {
+                  EntryName: 'Hulton Abbey',
+                  List_Entry: '1014690',
+                  HeritageCa: 'Scheduled Monument',
+                  URL: 'https://historicengland.org.uk/advice/heritage-at-risk/search-register/list-entry/1014690',
+                },
+              },
+            ],
+          }),
+        } as unknown as Response;
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          type: 'FeatureCollection',
+          features: [
+            {
+              type: 'Feature',
+              geometry: { type: 'Polygon', coordinates: [] },
+              properties: {
+                NAME: 'Caldon Canal',
+                LPA: 'Stoke-on-Trent',
+                DATE_OF_DE: '1993-07-22',
+              },
+            },
+          ],
+        }),
+      } as unknown as Response;
+    });
+
+    const cache = new Map<string, GeoJSON.GeoJsonObject>();
+    const mountedRef = { current: new Map<string, MountedGeoJsonOverlayEntry>() };
+    const loaded: string[] = [];
+
+    syncGeoJsonOverlays(
+      map,
+      [
+        'coal-authority-dev-high-risk',
+        'historic-england-conservation-areas',
+        'historic-england-heritage-at-risk-2026',
+      ],
+      mountedRef,
+      {
+        cache,
+        fetchImpl: mockFetch,
+        onLayerLoad: (id) => loaded.push(id),
+      }
+    );
+
+    await vi.waitFor(() => {
+      expect(loaded).toHaveLength(3);
+    });
+
+    const coalUrl = fetchedUrls.find((u) => u.includes('DevelopmentHighRiskArea')) ?? '';
+    expect(coalUrl).toContain('outFields=OBJECTID%2CFEATURE_TY%2CHYPERLINK');
+    expect(coalUrl).toContain('geometryPrecision=5&maxAllowableOffset=0.00005');
+
+    const caUrl = fetchedUrls.find((u) => u.includes('Conservation_Areas')) ?? '';
+    expect(caUrl).toContain('outFields=OBJECTID%2CNAME%2CDATE_OF_DE%2CLPA');
+    expect(caUrl).toContain('geometryPrecision=5&maxAllowableOffset=0.00005');
+
+    const harUrl =
+      fetchedUrls.find((u) => u.includes('Heritage%20at%20Risk%20Register%202026')) ?? '';
+    expect(harUrl).toContain('outFields=OBJECTID%2CEntryName%2CList_Entry%2CHeritageCa%2CURL');
+    expect(harUrl).not.toContain('geometryPrecision=5');
+
+    const popupHtmls = bindPopupSpies.map((spy) => String(spy.mock.calls[0]?.[0] ?? ''));
+    const coalPopup = popupHtmls.find((h) =>
+      h.includes('Development High Risk Area - Subject to Change')
+    );
+    expect(coalPopup).toContain('Open official record ↗');
+    expect(coalPopup).toContain(
+      'https://www.gov.uk/guidance/planning-applications-coal-mining-risk-assessments'
+    );
+
+    const harPopup = popupHtmls.find((h) => h.includes('Hulton Abbey'));
+    expect(harPopup).toContain('List Entry 1014690');
+    expect(harPopup).toContain('Scheduled Monument');
+    expect(harPopup).toContain('Open official record ↗');
+
+    const caPopup = popupHtmls.find((h) => h.includes('Caldon Canal'));
+    expect(caPopup).toContain('Stoke-on-Trent');
+    expect(caPopup).toContain('Designated 1993-07-22');
   });
 
   it('keeps all calibrated LOCAL_MAP_PLATES within 1.05x Mercator aspect-ratio tolerance', async () => {

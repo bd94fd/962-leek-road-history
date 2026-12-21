@@ -23,8 +23,8 @@ describe('Wave 88 — Maps, Then & Now Expansion & Product Excellence Polish', (
     document.documentElement.style.overflow = '';
   });
 
-  it('Part A: ships 77 unique Then & Now pairs with zero duplicate primary plates and 22 historic map overlays', () => {
-    expect(COMPARISON_PAIRS).toHaveLength(77);
+  it('Part A: ships 97 unique Then & Now pairs with zero duplicate primary plates and 22 historic map overlays', () => {
+    expect(COMPARISON_PAIRS).toHaveLength(97);
     const primaryKeys = COMPARISON_PAIRS.map((p) => `${p.beforeFile}::${p.afterFile}`);
     expect(new Set(primaryKeys).size).toBe(COMPARISON_PAIRS.length);
     for (const pair of COMPARISON_PAIRS) {

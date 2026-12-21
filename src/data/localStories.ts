@@ -115,6 +115,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2024_aerial_view_of_fenton_park.jpg',
       'commons_2025_aerial_view_of_stoke_on_trent_railway.jpg',
       'commons_2017_victoria_road_fenton_low_5546606.jpg',
+      'commons_2011_disused_railway_north_bucknall_2484137.jpg',
     ],
     paragraphs: [
       'Imagine standing near the bottom of Bucknall and hearing a sharp whistle echo across the valley. In August 1859, the North Staffordshire Railway opened the Biddulph Valley line right behind the houses, first hauling heavy wagons of coal and ironstone, and from 1 June 1864 welcoming families onto the platforms of Bucknall & Northwood Station.',
@@ -148,6 +149,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
 
       'london_gazette_1865_longton_bucknall_railway_23038',
       'london_gazette_1865_milton_chapelry_23014',
+      'commons_geograph_2484137',
     ],
   },
   'narrowboats-caldon-canal': {
@@ -277,6 +279,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2011_caldon_canal_milton_2487952.jpg',
       'commons_2017_caldon_canal_south_of_milton_5564177.jpg',
       'commons_2023_caldon_canal_milton_7637948.jpg',
+      'commons_2015_botany_bay_bridge_northwood_6868772.jpg',
+      'commons_2019_canal_near_abbey_hulton_6371204.jpg',
     ],
     paragraphs: [
       'Just across from Leek Road runs the Caldon Canal—a branch of the Trent & Mersey Canal that opened in 1779 (per Canal & River Trust history) to bring limestone from the Staffordshire hills straight into the Potteries. Long before lorries existed, painted wooden narrowboats pulled by horses glided slowly along this towpath laden with stone, flint, and coal.',
@@ -355,6 +359,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_geograph_2487952',
       'commons_geograph_5564177',
       'commons_geograph_7637948',
+      'commons_geograph_6868772',
+      'commons_geograph_6371204',
+      'tna_scro_d3191_1_1_caldon_canal',
     ],
   },
   'secret-wwi-gas-depot': {
@@ -431,6 +438,12 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'geograph_327425_berry_hill.jpg',
       'commons_2013_chatterley_whitfield_colliery_3350593.jpg',
       'commons_2017_chatterley_whitfield_colliery_5446173.jpg',
+      'bgs_1961_sj84ne_drift_10560_13461069.jpg',
+      'bgs_1961_sj84ne_solid_10560_13460389.jpg',
+      'bgs_1961_sj84ne_solid_drift_10560_13588608.jpg',
+      'bgs_1975_sj84ne_solid_drift_10000_13727525.jpg',
+      'bgs_1979_sj94nw_solid_drift_10000_13588412.jpg',
+      'bgs_1991_sj84ne_solid_drift_10000_13728510.jpg',
     ],
     paragraphs: [
       'More than 300 million years ago, Bucknall was a steamy prehistoric swamp whose fallen giant ferns became the Pennine Middle Coal Measures. By 1831, coal-masters notices already list William and John Forrister working Bucknall coal, and during the July 1842 Potteries colliery stoppages T. S. Duncombe read a 20 July letter from "Apsdall Hall" to the House of Commons on 21 July 1842 reporting that striking colliers had stopped every colliery within ten miles of Hanley—a radius encompassing Bucknall, though the parliamentary transcript does not name any individual Bucknall pit. Official 1856 and 1884 Mineral Statistics later list collieries at Brownfield, Townsend, Ubberley Hall, Standing’s Bucknall, Hanley & Bucknall, and Lillydale.',
@@ -440,7 +453,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     spotToday:
       'Look east up the slope from Abbey Lane and Bucknall Park—then switch to the Time Travel Map and toggle the underground "Coal Seams & Faults" layer to see where the coal beds run beneath your feet.',
     didYouKnow:
-      'Specialist mining casualty lists record nine named fatalities in the 3 May 1881 Lillydale Colliery disaster, while an 1883 published abstract of Inspector Thomas Wynne’s 1881 report prints eight deaths and notes manager Enoch Perrins was acquitted at trial—updating the interim parliamentary figure of "at least 7" given ten days later.',
+      'Specialist mining casualty lists record nine named fatalities in the 3 May 1881 Lillydale Colliery disaster, while an 1883 published abstract of Inspector Thomas Wynne’s 1881 report prints eight deaths and notes manager Enoch Perrins was acquitted at trial—updating the interim parliamentary figure of "at least 7" given ten days later. High-resolution 1961–1991 British Geological Survey SJ84NE and SJ94NW sheets and 66 adjacent Staffordshire colliery abandonment plan sheets (Lillydale, Ivy House, Botteslow, Townsend, Northwood, and Ubberley Hall) trace these exact seams beneath the valley.',
     sourceIds: [
       'pasttrack_16477_1831_coal_masters',
       'hansard_1842_07_21_vol65_c433_hanley_collieries',
@@ -493,6 +506,16 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'london_gazette_1891_chatterley_iron_26146',
       'commons_geograph_3350593',
       'commons_geograph_5446173',
+      'bgs_mapsportal_13461069',
+      'bgs_mapsportal_13460389',
+      'bgs_mapsportal_13588608',
+      'bgs_mapsportal_13727525',
+      'bgs_mapsportal_13588412',
+      'bgs_mapsportal_13728510',
+      'bgs_mra_lillydale_colliery',
+      'bgs_mra_townsend_colliery',
+      'bgs_mra_ubberley_hall_colliery',
+      'bgs_sj84ne_sj94nw_environmental_hazard_sheets',
     ],
   },
   'glowing-steel-ivy-house-foundry': {
@@ -737,6 +760,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_twigg_street_brookhouse_green_stoke_28419.jpg',
       'bfi_1969_bob_boote.jpg',
       'mace_1978_atv_today_23101978_arthur_berry_ha.jpg',
+      'commons_2015_corner_shop_werrington_road_4578290.jpg',
     ],
     paragraphs: [
       'Bucknall is much older than the streets of Stoke-on-Trent around it. Back in 1086, William the Conqueror’s inspectors wrote it into the Domesday Book as "Buchenole"—and by 1718 villagers built St Mary the Virgin parish church (later rebuilt in 1856 by Hanley architects Ward & Son), where Hugh Bourne (1772–1852), co-founder of Primitive Methodism born at Ford Hayes, was baptised.',
@@ -746,7 +770,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     spotToday:
       'Climb the gentle hill up to St Mary’s Church in Bucknall—look back across the valley from the ridge to see how the old hilltop village watched over the river, railway, and canal below.',
     didYouKnow:
-      'In the 1666 Hearth Tax roll, 41 chargeable households (plus 29 exempt) covered Bucknall, Eaves, and Ubberley combined—not Bucknall village alone—with John Beech assessed on 5 hearths!',
+      'In the 1666 Hearth Tax roll, 41 chargeable households (plus 29 exempt) covered Bucknall, Eaves, and Ubberley combined—not Bucknall village alone—with John Beech assessed on 5 hearths! The National Archives also preserves the 5 November 1926 Parish of Bucknall Tithe Redemption Map, recording twentieth-century parish tithe boundaries across Bucknall.',
     sourceIds: [
       'open_domesday_bucknall',
       'hearth_tax_1666',
@@ -776,6 +800,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'tna_copy1_15_231_pm_ministers_1869',
       'ia_petty_1860_primitive_methodist',
       'ia_lewis_1831_bucknall',
+      'commons_geograph_4578290',
+      'tna_maf19_7_bucknall_tithe_1926',
     ],
   },
   'young-river-trent': {
@@ -1117,6 +1143,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'flickr_40336415595.jpg',
       'pasttrack_1965_recycling_shraff_stoke_on_trent_33584.jpg',
       'commons_2017_millrise_road_milton.jpg',
+      'commons_2015_redhills_bridge_milton_6868599.jpg',
     ],
     paragraphs: [
       'Follow the Caldon Canal north-east from Bucknall and you arrive at Milton, a busy valley crossroads documented as early as 1724–1806 in Staffordshire Record Office Sparrow Papers recording Milton Mill and Hugh Ford’s Milton estate. By the mid-nineteenth century, the Caldon Canal wharves, timber lift bridges, and the North Staffordshire Railway’s Stoke-to-Leek branch turned this quiet settlement into a thriving industrial junction.',
@@ -1142,6 +1169,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'gazette_1919_31656_p14444_omnibus_route_3',
 
       'london_gazette_1975_allied_insulators_46480',
+      'commons_geograph_6868599',
     ],
   },
   'hanley-park-and-joiners-square': {
@@ -1227,6 +1255,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2018_allied_insulators_bottle_kiln_5747512.jpg',
       'commons_2010_former_bullers_works_hanley_4435765.jpg',
       'commons_2010_former_bullers_works_lichfield_road_1992601.jpg',
+      'commons_2016_hanley_park_lake_5182764.jpg',
+      'commons_2015_leek_road_joiners_square_4520527.jpg',
     ],
     paragraphs: [
       'Heading south-west along Leek Road and the Caldon Canal brings you into the wider southern corridor gateway around Joiners Square and Hanley Park—distinct from Bucknall village and Trent Terrace itself, yet directly linked to them by the same turnpike road, canal towpath, and commuter bus routes. Archival deeds and London Gazette notices document Joiners Square from an 1863 ceramic patent and an 1867 Honey Field conveyance through Bullers Ltd.’s Joiners Square Works and the Grade II listed Church of All Saints.',
@@ -1291,6 +1321,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_geograph_5747512',
       'commons_geograph_4435765',
       'commons_geograph_1992601',
+      'commons_geograph_5182764',
+      'commons_geograph_4520527',
     ],
   },
   'corridor-inns-and-pubs': {
@@ -1427,6 +1459,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_1965_shelton_bar_and_hanley_stoke_on_tr_49090.jpg',
       'pasttrack_1965_shelton_bar_and_hanley_stoke_on_tr_49095.jpg',
       'commons_2024_arial_view_of_central_forest_park.jpg',
+      'bgs_1906_sheet123_stoke_upon_trent_solid_1003264.jpg',
+      'bgs_1924_sheet123_stoke_upon_trent_drift_1004042.jpg',
     ],
     paragraphs: [
       'Beyond Bucknall’s own local pits, families along Leek Road and Northwood worked across the wider North Staffordshire coalfield—including Hanley Deep Pit (now Central Forest Park), Berry Hill Colliery, Mossfield Colliery, and Sneyd Colliery in Burslem. Primary records capture both extraordinary underground courage and devastating tragedy: on 23 August 1935, a London Gazette notice recorded an Edward Medal gallantry award following a roof fall at Hanley Deep Colliery.',
@@ -1436,7 +1470,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     spotToday:
       'Walk west past Northwood into Central Forest Park to see the preserved Hanley Deep Pit winding wheel overlooking the reclaimed spoil-heap hills and lakes where colliery headframes once dominated the skyline.',
     didYouKnow:
-      'Central Forest Park—built directly over the reclaimed spoil tips of Hanley Deep Pit in the late 1960s and early 1970s—became one of Britain’s landmark examples of turning former colliery land into urban parkland!',
+      'Central Forest Park—built directly over the reclaimed spoil tips of Hanley Deep Pit in the late 1960s and early 1970s—became one of Britain’s landmark examples of turning former colliery land into urban parkland! The 1906 Solid and 1924 Drift British Geological Survey Sheet 123 (Stoke-upon-Trent) plates chart the deep coal seams and glacial drift across Hanley, Sneyd Green, and Northwood.',
     sourceIds: [
       'pasttrack_7036',
       'pasttrack_21234',
@@ -1472,6 +1506,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'nmrs_sneyd_1942_cmd6412',
       'commons_2018_central_forest_park_5881539',
       'commons_drone_commons_2024_arial_view_of_central_forest_',
+      'bgs_mapsportal_1003264',
+      'bgs_mapsportal_1004042',
+      'bgs_mra_northwood_colliery',
     ],
   },
   'carmountside-and-bucknall-war-memorials': {
@@ -1813,6 +1850,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2012_fenton_court_house_geograph_3194105.jpg',
       'commons_2006_fenton_coat_of_arms_geograph_333055.jpg',
       'commons_2019_potteries_berry_hill_fields_geograph_6736792.jpg',
+      'commons_2017_former_wedgwood_bullers_works_hanley_5564155.jpg',
     ],
     paragraphs: [
       'South-west of Trent Terrace, where Leek Road crosses the Caldon Canal and descends towards Joiners Square, Botteslow Street and Eastwood Road formed one of Hanley’s densest Victorian industrial belts. Canal wharves, flint mills, iron foundries, and earthenware manufactories clustered tightly beside the water so coal, clay, and finished crates could move straight between kiln and narrowboat.',
@@ -1848,6 +1886,10 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'london_gazette_1857_ivy_house_colliery_21959',
       'london_gazette_1857_ivy_house_shaw_21956',
       'london_gazette_1905_ivy_house_mccluskie_27842',
+      'commons_geograph_5564155',
+      'bgs_mra_ivy_house_colliery',
+      'bgs_mra_botteslow_colliery',
+      'tna_scro_d5226_76_77_fenton_rd_caldon',
     ],
   },
   'eastwood-emma-bridgewater-pottery': {
@@ -2121,7 +2163,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     spotToday:
       'Walk along the eastern pavement of Leek Road from the River Trent bridge past 938/938a and count thirteen bays north to Number 962—notice the matching red-brick lintels, cellar grilles, and the central brick passage dividing bays 21 and 22.',
     didYouKnow:
-      'Trent Terrace contains 41 physical bays—21 south of the central passage and 20 to the north—and because 938 and 938a occupy bay 1 beside the river, Number 962 is the thirteenth bay from the River Trent bridge!',
+      'Trent Terrace contains 41 physical bays—21 south of the central passage and 20 to the north—and because 938 and 938a occupy bay 1 beside the river, Number 962 is the thirteenth bay from the River Trent bridge! National Archives Ordnance Survey revision records (1931–2005) alongside Cheshire Archives’ 1900 Staffordshire 25-inch map trace Trent Terrace across more than a century of surveying.',
     sourceIds: [
       'osm_terrace',
       'epc_962',
@@ -2141,6 +2183,13 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'planning_962_flood_risk_zone_65366123',
       'planning_962_ward_805455',
       'staffs_ro_d4452',
+      'tna_os42_7424_sj84ne',
+      'tna_os42_7425_sj84ne',
+      'tna_os42_18220_sj84ne',
+      'tna_os42_18221_sj84ne',
+      'tna_os42_18222_sj84ne',
+      'tna_os75_3242_sj8947',
+      'tna_cals_dcn_m36_staffs_xii_14_1900',
     ],
   },
   'hardmans-tar-works-milton-works': {

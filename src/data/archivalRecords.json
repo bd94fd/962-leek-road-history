@@ -5152,12 +5152,12 @@
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
       "sourceCitation": "Ordnance Survey 25-inch County Series, Staffordshire Sheet XII.14 (Revised 1922, Published 1924), National Library of Scotland.",
-      "sourceUrl": "https://maps.nls.uk/view/114590744",
+      "sourceUrl": "https://maps.nls.uk/os/25inch-england-and-wales/staffordshire/#xii-14-1924",
       "sourceIds": [
         "os_25inch_staffs_xii_14_1924"
       ],
       "transcriptionText": "Standalone 1924 1:2,500 Ordnance Survey revision of Staffordshire Sheet XII.14 showing the completed 41-bay Trent Terrace on Leek Road and adjacent Hanley & Bucknall Colliery marked disused.",
-      "notes": "Complements cat-tna-os-xii-14-valuation-coal (c.1910 IR 132/6/25 and c.1947 COAL 40/1744)."
+      "notes": "Complements cat-tna-os-xii-14-valuation-coal (c.1910 IR 132/6/25 and c.1947 COAL 40/1744). URL corrected to NLS Staffordshire 25-inch county series after live IIIF header inspection confirmed 114590744 is Derbyshire Sheet LIV.9 (Egginton Station)."
     },
     {
       "id": "cat-nls-os-25inch-staffs-xii-14-1937",
@@ -6015,6 +6015,70 @@
         "tna_w88_os69_10528_caldon_trig"
       ],
       "transcriptionText": "Verified Staffordshire cartographic holdings at The National Archives: OS 26/9576 (1851 Burslem/Abbey Hulton boundary remark book), OS 26/9751 (1864 Hanley boundary remark book), OS 26/9600 (1874 Stoke-upon-Trent boundary remark book), IR 30/32/32 (1850 Botteslow/Fenton tithe map), IR 30/32/112 (1850 Hanley & Shelton tithe map), IR 18/9247 (Bagnall incorporated with Bucknall tithe file), RAIL 1031/122 (Trent & Mersey and Caldon Branch navigation plan), RAIL 532/32 (1900 Leek, Caldon Low & Hartington Light Railways contract plans), and OS 69/10528 (Caldon Canal triangulation mark SJ/95/T102)."
+    },
+    {
+      "id": "cat-tna-discovery-corridor-cartography-10",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA MAF 19/7; OS 42/7424–7425; OS 42/18220–18222; OS 75/3242; SRO D3191/1/1, D5226/76-77; CALS DCN/M36",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "10 verified TNA Discovery cartographic records covering Bucknall, SJ 84 NE, SJ 8947, Staffordshire Sheet XII.14, and the Caldon Canal (early 19th century–2005).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C3007405",
+      "sourceIds": [
+        "tna_maf19_7_bucknall_tithe_1926",
+        "tna_os42_7424_sj84ne",
+        "tna_os42_7425_sj84ne",
+        "tna_os42_18220_sj84ne",
+        "tna_os42_18221_sj84ne",
+        "tna_os42_18222_sj84ne",
+        "tna_os75_3242_sj8947",
+        "tna_scro_d3191_1_1_caldon_canal",
+        "tna_scro_d5226_76_77_fenton_rd_caldon",
+        "tna_cals_dcn_m36_staffs_xii_14_1900"
+      ],
+      "transcriptionText": "Ten verified TNA Discovery records expanding Bucknall and Leek Road cartographic provenance: MAF 19/7 (C3007405, 5 Nov 1926 Parish of Bucknall, Staffordshire Tithe Redemption Map), OS 42/7424 (C1397529, 1931–1966 SJ 84 NE), OS 42/7425 (C1397530, 1955–1970 SJ 84 NE), OS 42/18220–18222 (C11157834–C11157836, 1979–1987 SJ 84 NE revision files), OS 75/3242 (C11577235, 2005 Stoke-on-Trent SJ 8947 Sheet 53 1:2,500 annotated map), Staffordshire Record Office D3191/1/1 (early 19th-century Caldon Canal plan from Etruria to Shelton naming riparian landowners) and D5226/76-77 (traced plans of land at Fenton Road, Hanley adjacent to the Caldon Canal), and Cheshire Archives DCN/M36 (1900 25-inch 2nd Edition Staffordshire Sheet XII.14 and XVIII.1–2)."
+    },
+    {
+      "id": "cat-bgs-opengeoscience-sj84ne-sj94nw-sheet123",
+      "recordType": "archive_slot",
+      "repositoryCode": "BGS",
+      "archiveReference": "BGS Maps Portal 1003264, 1004042, 13460389, 13461069, 13588608, 13727525, 13588412, 13728510",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "8 high-resolution BGS OpenGeoscience IIP geological map scans covering 1-inch Sheet 123 (1906 Solid, 1924 Drift), 1:10,560/1:10,000 SJ84NE (1961–1991), and SJ94NW (1979).",
+      "sourceUrl": "https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=13461069",
+      "sourceIds": [
+        "bgs_mapsportal_1003264",
+        "bgs_mapsportal_1004042",
+        "bgs_mapsportal_13460389",
+        "bgs_mapsportal_13461069",
+        "bgs_mapsportal_13588608",
+        "bgs_mapsportal_13727525",
+        "bgs_mapsportal_13588412",
+        "bgs_mapsportal_13728510"
+      ],
+      "transcriptionText": "Eight Open Government Licence v3.0 geological survey plates ingested from the BGS OpenGeoscience IIP Maps Portal: Sheet 123 Stoke-upon-Trent (1906 Solid 1003264 and 1924 Drift 1004042), 1:10,560 SJ84NE (1961 Solid 13460389, 1961 Drift 13461069, 1961 Solid & Drift 13588608), 1:10,000 SJ84NE (1975 Solid & Drift 13727525 and 1991 Solid & Drift 13728510), and 1:10,000 SJ94NW (1979 Solid & Drift 13588412), closing the 1961–1979 National Grid geological mapping gap over Trent Terrace, Hanley & Bucknall Colliery, and the River Trent valley."
+    },
+    {
+      "id": "cat-bgs-mra-adjacent-collieries-and-hazards-89",
+      "recordType": "archive_slot",
+      "repositoryCode": "BGS",
+      "archiveReference": "BGS/MRA 66 adjacent Staffordshire colliery sheets (Lillydale, Ivy House, Botteslow, Townsend, Northwood, Ubberley Hall) + 23 SJ84NE/SJ94NW hazard sheets",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "89 verified BGS/MRA mining and environmental geology sheets (66 adjacent Staffordshire colliery abandonment sheets across 6 collieries + 23 SJ84NE/SJ94NW environmental hazard sheets).",
+      "sourceUrl": "https://ogcapi.bgs.ac.uk/collections/mine_plans/items?mra_catalogue_number=WM732",
+      "sourceIds": [
+        "bgs_mra_lillydale_colliery",
+        "bgs_mra_ivy_house_colliery",
+        "bgs_mra_botteslow_colliery",
+        "bgs_mra_townsend_colliery",
+        "bgs_mra_northwood_colliery",
+        "bgs_mra_ubberley_hall_colliery",
+        "bgs_sj84ne_sj94nw_environmental_hazard_sheets"
+      ],
+      "transcriptionText": "89 statutory BGS/MRA mining and environmental geology sheets complementing w88_bgs_mra_colliery_abandonment_plans: 66 Staffordshire colliery abandonment plan sheets across Lillydale (6 sheets: WM732, 2467, 2801, 3193, 7423), Ivy House (22 sheets: WM792, WM305, 9312), Botteslow (7 sheets: 9298, 130, 1929, 9313), Townsend (12 sheets: WM295, 449), Northwood / Cromer Road (12 Staffordshire sheets: 9322, 6717, 3807, 7325, 7323, 6569, 6568, 1930), and Central / Ubberley Hall (7 sheets: 3872), plus 23 SJ84NE and SJ94NW environmental geology and shallow-mining hazard sheets."
     },
     {
       "id": "w88_historic_map_plates_backfill",

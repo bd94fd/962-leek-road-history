@@ -83,6 +83,8 @@ interface ArcGisGeoJsonSublayer {
   featureServerUrl: string;
   color: string;
   fillOpacity?: number;
+  outFields?: string;
+  simplifyGeometry?: boolean;
 }
 
 export interface ArcGisGeoJsonOverlay {
@@ -984,6 +986,49 @@ export const GEOLOGY_WMS_OVERLAYS: readonly GeologyWmsOverlay[] = [
     legendColor: MAP_DOMAIN_ACCENTS.miningEarth,
     defaultOpacity: 0.85,
   },
+  {
+    id: 'ea-historic-landfill',
+    label: 'Environment Agency Historic Landfill Sites',
+    shortLabel: 'Historic Landfill Sites',
+    description:
+      'Environment Agency authorised historic landfill boundaries across the Bucknall, Botteslow, and Hanley valley floor (including former colliery and municipal tipping grounds).',
+    wmsUrl: 'https://environment.data.gov.uk/spatialdata/historic-landfill/wms',
+    layers: 'Historic_Landfill_Sites',
+    version: '1.3.0',
+    attribution:
+      '&copy; <a href="https://www.data.gov.uk/" target="_blank" rel="noopener noreferrer">Environment Agency<span class="sr-only"> (opens in new tab)</span></a> copyright and/or database right (OGL v3.0)',
+    legendColor: MAP_DOMAIN_ACCENTS.miningEarth,
+    defaultOpacity: 0.6,
+  },
+  {
+    id: 'ea-statutory-main-river',
+    label: 'Environment Agency Statutory Main River Map',
+    shortLabel: 'Statutory Main River (Trent)',
+    description:
+      'Environment Agency Statutory Main River Map delineating the designated River Trent channel and tributaries through the Bucknall valley.',
+    wmsUrl: 'https://environment.data.gov.uk/spatialdata/statutory-main-river-map/wms',
+    layers: 'Statutory_Main_River_Map',
+    version: '1.3.0',
+    attribution:
+      '&copy; <a href="https://www.data.gov.uk/" target="_blank" rel="noopener noreferrer">Environment Agency<span class="sr-only"> (opens in new tab)</span></a> copyright and/or database right (OGL v3.0)',
+    legendColor: ARCHIVAL_PALETTE.blueBrick,
+    defaultOpacity: 0.85,
+  },
+  {
+    id: 'ea-spatial-flood-defences',
+    label: 'Environment Agency Spatial Flood Defences',
+    shortLabel: 'Flood Defences (EA)',
+    description:
+      'Environment Agency Spatial Flood Defences (with standardised attributes) mapping engineered embankments, walls, and culvert assets along the River Trent.',
+    wmsUrl:
+      'https://environment.data.gov.uk/spatialdata/spatial-flood-defences-including-standardised-attributes/wms',
+    layers: 'Spatial_Flood_Defences_Including_Standardised_Attributes',
+    version: '1.3.0',
+    attribution:
+      '&copy; <a href="https://www.data.gov.uk/" target="_blank" rel="noopener noreferrer">Environment Agency<span class="sr-only"> (opens in new tab)</span></a> copyright and/or database right (OGL v3.0)',
+    legendColor: MAP_DOMAIN_ACCENTS.canalTeal,
+    defaultOpacity: 0.8,
+  },
 ];
 
 export const ARCGIS_GEOJSON_OVERLAYS: readonly ArcGisGeoJsonOverlay[] = [
@@ -1003,6 +1048,8 @@ export const ARCGIS_GEOJSON_OVERLAYS: readonly ArcGisGeoJsonOverlay[] = [
           'https://services-eu1.arcgis.com/Qn4lKcPDVHNivEyr/arcgis/rest/services/DevelopmentHighRiskArea/FeatureServer/0',
         color: ARCHIVAL_PALETTE.potteriesBrick,
         fillOpacity: 0.24,
+        outFields: 'OBJECTID,FEATURE_TY,HYPERLINK',
+        simplifyGeometry: true,
       },
     ],
   },
@@ -1022,6 +1069,7 @@ export const ARCGIS_GEOJSON_OVERLAYS: readonly ArcGisGeoJsonOverlay[] = [
           'https://services-eu1.arcgis.com/ZOdPfBS3aqqDYPUQ/arcgis/rest/services/National_Heritage_List_for_England_NHLE_v02_VIEW/FeatureServer/0',
         color: MAP_DOMAIN_ACCENTS.heritagePurple,
         fillOpacity: 0.75,
+        outFields: 'OBJECTID,Name,Grade,ListEntry,hyperlink',
       },
       {
         label: 'Scheduled Monument',
@@ -1029,6 +1077,8 @@ export const ARCGIS_GEOJSON_OVERLAYS: readonly ArcGisGeoJsonOverlay[] = [
           'https://services-eu1.arcgis.com/ZOdPfBS3aqqDYPUQ/arcgis/rest/services/National_Heritage_List_for_England_NHLE_v02_VIEW/FeatureServer/6',
         color: ARCHIVAL_PALETTE.brassGold,
         fillOpacity: 0.28,
+        outFields: 'OBJECTID,Name,ListEntry,hyperlink',
+        simplifyGeometry: true,
       },
       {
         label: 'Registered Park & Garden',
@@ -1036,6 +1086,49 @@ export const ARCGIS_GEOJSON_OVERLAYS: readonly ArcGisGeoJsonOverlay[] = [
           'https://services-eu1.arcgis.com/ZOdPfBS3aqqDYPUQ/arcgis/rest/services/National_Heritage_List_for_England_NHLE_v02_VIEW/FeatureServer/7',
         color: MAP_DOMAIN_ACCENTS.forestGreen,
         fillOpacity: 0.22,
+        outFields: 'OBJECTID,Name,Grade,ListEntry,hyperlink',
+        simplifyGeometry: true,
+      },
+    ],
+  },
+  {
+    id: 'historic-england-conservation-areas',
+    label: 'Historic England Conservation Areas (Live Vector)',
+    shortLabel: 'Conservation Areas (Live)',
+    description:
+      'Live Historic England Conservation Area boundaries across Stoke-on-Trent, including the Caldon Canal, Hanley Park, City Centre, and Trent & Mersey Canal conservation corridors.',
+    attribution:
+      '&copy; <a href="https://historicengland.org.uk/listing/the-list/" target="_blank" rel="noopener noreferrer">Historic England<span class="sr-only"> (opens in new tab)</span></a> Conservation Areas (OGL v3.0)',
+    legendColor: MAP_DOMAIN_ACCENTS.forestGreen,
+    sublayers: [
+      {
+        label: 'Conservation Area',
+        featureServerUrl:
+          'https://services-eu1.arcgis.com/ZOdPfBS3aqqDYPUQ/arcgis/rest/services/Conservation_Areas/FeatureServer/0',
+        color: MAP_DOMAIN_ACCENTS.forestGreen,
+        fillOpacity: 0.2,
+        outFields: 'OBJECTID,NAME,DATE_OF_DE,LPA',
+        simplifyGeometry: true,
+      },
+    ],
+  },
+  {
+    id: 'historic-england-heritage-at-risk-2026',
+    label: 'Historic England Heritage at Risk Register 2026 (Live Vector)',
+    shortLabel: 'Heritage at Risk 2026 (Live)',
+    description:
+      'Live Historic England Heritage at Risk Register 2026 points highlighting monitored sites along the corridor including Hulton Abbey, the Caldon Canal, and Bethesda Methodist Chapel.',
+    attribution:
+      '&copy; <a href="https://historicengland.org.uk/advice/heritage-at-risk/" target="_blank" rel="noopener noreferrer">Historic England<span class="sr-only"> (opens in new tab)</span></a> Heritage at Risk Register 2026 (OGL v3.0)',
+    legendColor: ARCHIVAL_PALETTE.brassGold,
+    sublayers: [
+      {
+        label: 'Heritage at Risk (2026)',
+        featureServerUrl:
+          'https://services-eu1.arcgis.com/ZOdPfBS3aqqDYPUQ/arcgis/rest/services/Historic%20England%20Heritage%20at%20Risk%20Register%202026%20points/FeatureServer/0',
+        color: ARCHIVAL_PALETTE.brassGold,
+        fillOpacity: 0.88,
+        outFields: 'OBJECTID,EntryName,List_Entry,HeritageCa,URL',
       },
     ],
   },
@@ -3157,7 +3250,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: 'c.1953 / 2014–2019 (ThePotteries.org & Geograph)',
     summary:
-      'Former mineral railway level crossing and Bridge No. 15 carrying Birches Head Road across the Caldon Canal (53.0346, -2.1592).',
+      'Former mineral railway level crossing and Bridge No. 15 carrying Birches Head Road across the Caldon Canal (53.03868, -2.14917).',
     sourceIds: [
       'planning_caldon_conservation_21',
       'potteries_birches_head_crossing_1953',

@@ -38,7 +38,12 @@ export type HistoricOverlayId = (typeof HISTORIC_OVERLAY_IDS)[number];
 
 export const ALL_MAP_LAYER_IDS = [...HISTORIC_OVERLAY_IDS, ...BASE_LAYER_IDS] as const;
 
-const GEOJSON_OVERLAY_IDS = ['coal-authority-dev-high-risk', 'historic-england-nhle'] as const;
+const GEOJSON_OVERLAY_IDS = [
+  'coal-authority-dev-high-risk',
+  'historic-england-nhle',
+  'historic-england-conservation-areas',
+  'historic-england-heritage-at-risk-2026',
+] as const;
 export type CanonicalGeoJsonOverlayId = (typeof GEOJSON_OVERLAY_IDS)[number];
 
 export const WMS_LAYER_IDS = [
@@ -51,6 +56,9 @@ export const WMS_LAYER_IDS = [
   'ea-flood-zones-2-3',
   'ea-surface-water-1in100',
   'bgs-borehole-records',
+  'ea-historic-landfill',
+  'ea-statutory-main-river',
+  'ea-spatial-flood-defences',
   ...GEOJSON_OVERLAY_IDS,
 ] as const;
 
