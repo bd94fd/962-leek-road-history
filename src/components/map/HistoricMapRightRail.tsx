@@ -6,6 +6,7 @@ import {
   Clock,
   Columns2,
   Compass,
+  Copy,
   ExternalLink,
   Eye,
   Footprints,
@@ -20,7 +21,15 @@ import {
   TriangleExclamationPoint,
   WifiOff,
 } from 'lucide-react';
-import { type KeyboardEvent, memo, type RefObject, useMemo } from 'react';
+import {
+  type KeyboardEvent,
+  memo,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import {
   findComparisonIdsForLandmark,
   getComparisonPairLabel,
@@ -49,6 +58,12 @@ import { MAP_PLATE_ITEMS } from '../../data/mapPlatesIndex';
 import { TIMELINE } from '../../data/timelineData';
 import type { GalleryItem } from '../../data/types';
 import { WALKTHROUGH_SUMMARIES, type WalkthroughId } from '../../data/walkthroughsIndex';
+import { useCopyFeedback } from '../../hooks/useCopyFeedback';
+import {
+  CITATION_STYLES,
+  formatLandmarkCitation,
+  useCitationStyle,
+} from '../../utils/citationFormat';
 import type { OfflineWalkthroughId } from '../../utils/offlineTrails';
 import { DISCLOSURE_REVEAL_CLASS } from '../../utils/overlayPrimitives';
 import { toggleSavedLandmark, useIsSavedItem } from '../../utils/savedCollection';
@@ -201,6 +216,43 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
   secondaryGalleryItems,
 }: HistoricMapRightRailProps) {
   const isLandmarkSaved = useIsSavedItem('landmark', selectedLandmark.id);
+  const [citeLandmarkOpen, setCiteLandmarkOpen] = useState(false);
+  const [citationStyle, setCitationStyle] = useCitationStyle();
+  const {
+    copied: copiedLandmarkCitation,
+    copy: copyLandmarkCitation,
+    reset: resetLandmarkCitation,
+  } = useCopyFeedback();
+
+  useEffect(() => {
+    if (!selectedLandmark.id) return;
+    setCiteLandmarkOpen(false);
+    resetLandmarkCitation();
+  }, [selectedLandmark.id, resetLandmarkCitation]);
+
+  const handleCopyLandmarkCitation = useCallback(async () => {
+    const formatted = formatLandmarkCitation(
+      {
+        id: selectedLandmark.id,
+        title: selectedLandmark.title,
+        era: selectedLandmark.era,
+        gridRef: selectedLandmark.gridRef,
+        lat: selectedLandmark.lat,
+        lon: selectedLandmark.lon,
+      },
+      citationStyle
+    );
+    await copyLandmarkCitation(formatted);
+  }, [
+    citationStyle,
+    copyLandmarkCitation,
+    selectedLandmark.era,
+    selectedLandmark.gridRef,
+    selectedLandmark.id,
+    selectedLandmark.lat,
+    selectedLandmark.lon,
+    selectedLandmark.title,
+  ]);
   const linkedBoreholes = useMemo(
     () => BGS_BOREHOLES.filter((bh) => bh.landmarkId === selectedLandmark.id),
     [selectedLandmark.id]
@@ -644,6 +696,23 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                   </button>
                   <button
                     type="button"
+                    data-testid="landmark-cite-toggle"
+                    aria-expanded={citeLandmarkOpen}
+                    aria-controls="landmark-citation-panel"
+                    onClick={() => setCiteLandmarkOpen((prev) => !prev)}
+                    title={`Cite ${selectedLandmark.title}`}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-md border text-xs font-semibold cursor-pointer transition-colors ${
+                      citeLandmarkOpen
+                        ? 'bg-potteries-brick text-white border-potteries-brick'
+                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-white'
+                    }`}
+                  >
+                    <Copy className="w-3 h-3" aria-hidden="true" />
+                    <span>Cite</span>
+                    <span className="sr-only"> {selectedLandmark.title}</span>
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => void handleCopyMapLink(selectedLandmark.id)}
                     title="Copy link to landmark"
                     className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-md border text-xs font-mono-ref cursor-pointer transition-colors ${
@@ -677,6 +746,58 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                   </button>
                 </div>
               </div>
+              {citeLandmarkOpen && (
+                <div
+                  id="landmark-citation-panel"
+                  data-testid="landmark-citation-panel"
+                  className="mt-2 rounded-lg bg-surface-muted border border-border-hairline p-2 space-y-2"
+                >
+                  {/* biome-ignore lint/a11y/useSemanticElements: compact segmented citation format control uses ARIA group */}
+                  <div
+                    role="group"
+                    aria-label="Landmark citation format"
+                    className="flex flex-wrap items-center gap-1"
+                  >
+                    {CITATION_STYLES.map((style) => (
+                      <button
+                        key={style.id}
+                        type="button"
+                        aria-pressed={citationStyle === style.id}
+                        onClick={() => setCitationStyle(style.id)}
+                        className={`px-2 py-0.5 min-h-[28px] rounded text-xs font-mono-ref font-semibold cursor-pointer transition-colors ${
+                          citationStyle === style.id
+                            ? 'bg-potteries-brick text-white'
+                            : 'bg-white text-ink-secondary border border-control-border hover:text-ink-primary'
+                        }`}
+                      >
+                        {style.label}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    data-testid="landmark-copy-citation-btn"
+                    onClick={() => void handleCopyLandmarkCitation()}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-md text-xs font-semibold cursor-pointer transition-colors ${
+                      copiedLandmarkCitation
+                        ? 'bg-[#2B593F] text-white'
+                        : 'bg-ink-primary text-white hover:bg-blue-brick'
+                    }`}
+                  >
+                    {copiedLandmarkCitation ? (
+                      <>
+                        <Check className="w-3 h-3" aria-hidden="true" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3 h-3" aria-hidden="true" />
+                        <span>Copy citation</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* WAI-ARIA 3-Tab Switcher: Overview / Plates (N) / Sources (N) */}

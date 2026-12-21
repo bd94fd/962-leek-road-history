@@ -313,7 +313,10 @@ export interface MapUrlParams {
   zoom?: number;
   pin?: { lat: number; lon: number } | null;
   spyglass?: number;
+  measure?: { mode: 'distance' | 'area'; points: [number, number][] } | null;
 }
+
+const MAX_HASH_MEASURE_POINTS = 24;
 
 type HashDiagnosticKind =
   | 'invalid_tab'
@@ -682,6 +685,52 @@ function parseMapParamsWithDiagnostics(
       }
     } else {
       diagnostics.push({ kind: 'invalid_map_param', param: 'pin', rawValue: rawPin });
+    }
+  }
+
+  const rawMeasure = params.get('measure');
+  if (rawMeasure !== null && rawMeasure.trim() !== '') {
+    const trimmedMeasure = rawMeasure.trim();
+    const prefix = trimmedMeasure.slice(0, 2);
+    const body = trimmedMeasure.slice(2);
+    if ((prefix === 'd:' || prefix === 'a:') && body.length > 0) {
+      const mode: 'distance' | 'area' = prefix === 'a:' ? 'area' : 'distance';
+      const rawPairs = body.split(';');
+      if (rawPairs.length >= 1 && rawPairs.length <= MAX_HASH_MEASURE_POINTS) {
+        const parsedPoints: [number, number][] = [];
+        let valid = true;
+        for (const pair of rawPairs) {
+          const coords = pair.split(',');
+          if (coords.length !== 2 || coords[0].trim() === '' || coords[1].trim() === '') {
+            valid = false;
+            break;
+          }
+          const mLat = Number(coords[0].trim());
+          const mLon = Number(coords[1].trim());
+          if (
+            !Number.isFinite(mLat) ||
+            !Number.isFinite(mLon) ||
+            mLat < -90 ||
+            mLat > 90 ||
+            mLon < -180 ||
+            mLon > 180
+          ) {
+            valid = false;
+            break;
+          }
+          parsedPoints.push([Number(mLat.toFixed(5)), Number(mLon.toFixed(5))]);
+        }
+        if (valid && parsedPoints.length > 0) {
+          result.measure = { mode, points: parsedPoints };
+          hasAny = true;
+        } else {
+          diagnostics.push({ kind: 'invalid_map_param', param: 'measure', rawValue: rawMeasure });
+        }
+      } else {
+        diagnostics.push({ kind: 'invalid_map_param', param: 'measure', rawValue: rawMeasure });
+      }
+    } else {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'measure', rawValue: rawMeasure });
     }
   }
 
@@ -1292,6 +1341,21 @@ export function buildHashState(state: ArchiveUrlState): string {
       ? Math.max(60, Math.min(280, Math.round(mapParams.spyglass)))
       : null;
   const hasCustomSpyglass = clampedSpyglass !== null && clampedSpyglass !== 120;
+  const normalizedMeasurePoints =
+    mapParams?.measure && mapParams.measure.points.length > 0
+      ? mapParams.measure.points
+          .slice(0, MAX_HASH_MEASURE_POINTS)
+          .filter(
+            ([lat, lon]) =>
+              Number.isFinite(lat) &&
+              Number.isFinite(lon) &&
+              lat >= -90 &&
+              lat <= 90 &&
+              lon >= -180 &&
+              lon <= 180
+          )
+      : [];
+  const hasCustomMeasure = normalizedMeasurePoints.length > 0;
   const hasMapOverrides = Boolean(
     mapParams &&
       ((mapParams.base && mapParams.base !== 'osm') ||
@@ -1314,7 +1378,8 @@ export function buildHashState(state: ArchiveUrlState): string {
         hasCustomCoords ||
         hasCustomZoom ||
         hasCustomPin ||
-        hasCustomSpyglass)
+        hasCustomSpyglass ||
+        hasCustomMeasure)
   );
 
   const effectiveTab: TabId = state.tab === 'house' ? 'overview' : state.tab;
@@ -1513,6 +1578,13 @@ export function buildHashState(state: ArchiveUrlState): string {
     }
     if (hasCustomSpyglass && clampedSpyglass !== null) {
       params.set('spyglass', String(clampedSpyglass));
+    }
+    if (hasCustomMeasure && mapParams.measure) {
+      const prefix = mapParams.measure.mode === 'area' ? 'a' : 'd';
+      const serializedPts = normalizedMeasurePoints
+        .map(([lat, lon]) => `${lat.toFixed(5)},${lon.toFixed(5)}`)
+        .join(';');
+      params.set('measure', `${prefix}:${serializedPts}`);
     }
   }
   if (state.img) {

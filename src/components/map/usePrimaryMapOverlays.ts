@@ -30,6 +30,7 @@ import {
   type ProjectedPin,
 } from '../../utils/mapClustering';
 import { prefersReducedMotion } from '../../utils/motion';
+import { computeMeasureSegments } from '../../utils/osgb';
 import {
   type GeoPoint,
   getWalkingDistanceFromHome,
@@ -132,6 +133,8 @@ interface UsePrimaryMapOverlaysOptions {
   openPlateByFilename: (filename: string) => void;
   measureMode: MeasureMode;
   measurePoints: readonly [number, number][];
+  onUpdateMeasurePoint?: (index: number, next: [number, number]) => void;
+  measureDragSuppressRef?: RefObject<boolean>;
   activeWmsIds: readonly CanonicalWmsId[];
   isOnline: boolean;
   tileMode: 'live' | 'local';
@@ -196,6 +199,8 @@ export function usePrimaryMapOverlays({
   openPlateByFilename,
   measureMode,
   measurePoints,
+  onUpdateMeasurePoint,
+  measureDragSuppressRef,
   activeWmsIds,
   isOnline,
   tileMode,
@@ -505,26 +510,17 @@ export function usePrimaryMapOverlays({
     setLiveStatus,
   ]);
 
-  // Sync interactive Measure Tool geometry
+  // Sync interactive Measure Tool geometry (draggable vertices, segment labels & rubber-band preview)
   useEffect(() => {
     const group = measureLayerRef.current;
+    const map = mapInstanceRef.current;
     if (!group) return;
     group.clearLayers();
     if (measureMode === 'off' || measurePoints.length === 0) return;
 
-    for (const [lat, lon] of measurePoints) {
-      if (typeof L.circleMarker === 'function') {
-        L.circleMarker([lat, lon], {
-          radius: 5,
-          color: '#FFFFFF',
-          weight: 2,
-          fillColor: ARCHIVAL_PALETTE.potteriesBrick,
-          fillOpacity: 1,
-        }).addTo(group);
-      }
-    }
+    const isClosedPolygon = measureMode === 'area' && measurePoints.length >= 3;
 
-    if (measureMode === 'area' && measurePoints.length >= 3 && typeof L.polygon === 'function') {
+    if (isClosedPolygon && typeof L.polygon === 'function') {
       L.polygon([...measurePoints], {
         color: ARCHIVAL_PALETTE.potteriesBrick,
         weight: 2.5,
@@ -538,7 +534,139 @@ export function usePrimaryMapOverlays({
         dashArray: '6 4',
       }).addTo(group);
     }
-  }, [measureMode, measurePoints, measureLayerRef]);
+
+    // Per-segment length badges on segment midpoints
+    const segments = computeMeasureSegments(measurePoints, isClosedPolygon);
+    for (const seg of segments) {
+      if (typeof L.circleMarker === 'function') {
+        L.circleMarker(seg.midpoint, {
+          radius: 1,
+          opacity: 0,
+          fillOpacity: 0,
+          interactive: false,
+        })
+          .bindTooltip(seg.label, {
+            permanent: true,
+            direction: 'center',
+            className: 'measure-segment-tooltip',
+          })
+          .addTo(group);
+      }
+    }
+
+    // Draggable numbered vertex handles
+    measurePoints.forEach(([lat, lon], idx) => {
+      if (typeof L.marker === 'function' && typeof L.divIcon === 'function') {
+        const vertexIcon = L.divIcon({
+          className: 'measure-vertex-handle',
+          html: `<div style="width:24px;height:24px;border-radius:9999px;background:${ARCHIVAL_PALETTE.potteriesBrick};color:#FFFFFF;border:2px solid #FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:ui-monospace,monospace;cursor:grab;">${idx + 1}</div>`,
+          iconSize: [24, 24],
+          iconAnchor: [12, 12],
+        });
+        const vertexMarker = L.marker([lat, lon], {
+          icon: vertexIcon,
+          draggable: Boolean(onUpdateMeasurePoint),
+          keyboard: true,
+          title: `Measure vertex ${idx + 1} (drag to adjust)`,
+          alt: `Measure vertex ${idx + 1}`,
+          zIndexOffset: 750,
+        });
+        vertexMarker.on('click', (ev) => {
+          L.DomEvent?.stopPropagation?.(ev as unknown as Event);
+        });
+        if (onUpdateMeasurePoint) {
+          vertexMarker.on('dragstart', () => {
+            if (measureDragSuppressRef) {
+              measureDragSuppressRef.current = true;
+            }
+          });
+          vertexMarker.on('dragend', () => {
+            const nextLatLng = vertexMarker.getLatLng?.();
+            if (nextLatLng) {
+              onUpdateMeasurePoint(idx, [nextLatLng.lat, nextLatLng.lng]);
+            }
+            if (measureDragSuppressRef) {
+              window.setTimeout(() => {
+                measureDragSuppressRef.current = false;
+              }, 0);
+            }
+          });
+        }
+        vertexMarker.addTo(group);
+      } else if (typeof L.circleMarker === 'function') {
+        L.circleMarker([lat, lon], {
+          radius: 5,
+          color: '#FFFFFF',
+          weight: 2,
+          fillColor: ARCHIVAL_PALETTE.potteriesBrick,
+          fillOpacity: 1,
+        }).addTo(group);
+      }
+    });
+
+    // Desktop rubber-band preview line from last vertex to cursor
+    if (!map || typeof map.on !== 'function' || typeof L.polyline !== 'function') return;
+    let previewLine: L.Polyline | null = null;
+    let closingPreviewLine: L.Polyline | null = null;
+    const lastPt = measurePoints[measurePoints.length - 1];
+    const firstPt = measurePoints[0];
+
+    const clearPreview = () => {
+      if (previewLine) {
+        group.removeLayer?.(previewLine);
+        previewLine = null;
+      }
+      if (closingPreviewLine) {
+        group.removeLayer?.(closingPreviewLine);
+        closingPreviewLine = null;
+      }
+    };
+
+    const handleMouseMove = (ev: L.LeafletMouseEvent) => {
+      if (!ev?.latlng) return;
+      const cursor: [number, number] = [ev.latlng.lat, ev.latlng.lng];
+      if (!previewLine) {
+        previewLine = L.polyline([lastPt, cursor], {
+          color: ARCHIVAL_PALETTE.potteriesBrick,
+          weight: 2,
+          opacity: 0.65,
+          dashArray: '4 6',
+          interactive: false,
+        }).addTo(group);
+      } else {
+        previewLine.setLatLngs?.([lastPt, cursor]);
+      }
+      if (measureMode === 'area' && measurePoints.length >= 2) {
+        if (!closingPreviewLine) {
+          closingPreviewLine = L.polyline([cursor, firstPt], {
+            color: ARCHIVAL_PALETTE.potteriesBrick,
+            weight: 1.5,
+            opacity: 0.45,
+            dashArray: '4 6',
+            interactive: false,
+          }).addTo(group);
+        } else {
+          closingPreviewLine.setLatLngs?.([cursor, firstPt]);
+        }
+      }
+    };
+
+    map.on('mousemove', handleMouseMove);
+    map.on('mouseout', clearPreview);
+
+    return () => {
+      map.off?.('mousemove', handleMouseMove);
+      map.off?.('mouseout', clearPreview);
+      clearPreview();
+    };
+  }, [
+    measureMode,
+    measurePoints,
+    measureLayerRef,
+    mapInstanceRef,
+    onUpdateMeasurePoint,
+    measureDragSuppressRef,
+  ]);
 
   const geoJsonLayersRef = useRef<Map<string, MountedGeoJsonOverlayEntry>>(new Map());
 

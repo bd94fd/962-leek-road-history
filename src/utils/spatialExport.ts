@@ -27,7 +27,7 @@ function escapeXml(value: string): string {
 /**
  * Sanitizes a user-facing title into a safe lowercase export filename.
  */
-export function sanitizeExportFilename(base: string, ext: 'gpx' | 'geojson'): string {
+export function sanitizeExportFilename(base: string, ext: 'gpx' | 'geojson' | 'kml'): string {
   const slug = base
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
@@ -40,9 +40,16 @@ function formatCoord(value: number): string {
   return value.toFixed(6);
 }
 
+const ARCHIVE_BASE_URL = 'https://bd94fd.github.io/962-leek-road-history/';
+
+function buildLandmarkArchiveHref(landmarkId: string): string {
+  return `${ARCHIVE_BASE_URL}#tab=map&lm=${encodeURIComponent(landmarkId)}`;
+}
+
 /**
  * Serializes a walking trail or guided tour (`WalkthroughSummary`) into GPX 1.1 XML
- * containing ordered waypoints (`<wpt>`) and a connecting route (`<rte>`).
+ * containing ordered waypoints (`<wpt>`) with canonical archive links, a connecting route (`<rte>`),
+ * and a `<trk><trkseg><trkpt>` track when at least 2 stops exist.
  */
 export function serializeWalkthroughToGpx(walkthrough: WalkthroughSummary): string {
   const titleXml = escapeXml(walkthrough.title);
@@ -52,10 +59,12 @@ export function serializeWalkthroughToGpx(walkthrough: WalkthroughSummary): stri
     .map((stop, idx) => {
       const name = escapeXml(`${idx + 1}. ${stop.title}`);
       const desc = escapeXml(`${stop.era} — ${stop.shortTitle}`);
+      const archiveHref = buildLandmarkArchiveHref(stop.landmarkId);
       return [
         `  <wpt lat="${formatCoord(stop.lat)}" lon="${formatCoord(stop.lon)}">`,
         `    <name>${name}</name>`,
         `    <desc>${desc}</desc>`,
+        `    <link href="${escapeXml(archiveHref)}"><text>962 Leek Road Archive</text></link>`,
         `    <type>${escapeXml(stop.era)}</type>`,
         '  </wpt>',
       ].join('\n');
@@ -73,6 +82,22 @@ export function serializeWalkthroughToGpx(walkthrough: WalkthroughSummary): stri
     })
     .join('\n');
 
+  const trackBlock =
+    walkthrough.stops.length >= 2
+      ? [
+          '  <trk>',
+          `    <name>${titleXml}</name>`,
+          `    <desc>${descXml}</desc>`,
+          '    <trkseg>',
+          ...walkthrough.stops.map(
+            (stop) =>
+              `      <trkpt lat="${formatCoord(stop.lat)}" lon="${formatCoord(stop.lon)}" />`
+          ),
+          '    </trkseg>',
+          '  </trk>',
+        ].join('\n')
+      : null;
+
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<gpx version="1.1" creator="962 Leek Road Archive" xmlns="http://www.topografix.com/GPX/1/1">',
@@ -86,6 +111,7 @@ export function serializeWalkthroughToGpx(walkthrough: WalkthroughSummary): stri
     `    <desc>${descXml}</desc>`,
     routePointsXml,
     '  </rte>',
+    ...(trackBlock ? [trackBlock] : []),
     '</gpx>',
     '',
   ].join('\n');
@@ -435,4 +461,186 @@ export function serializeMeasureToGeoJson(
     null,
     2
   )}\n`;
+}
+
+function formatKmlCoord(lat: number, lon: number): string {
+  return `${formatCoord(lon)},${formatCoord(lat)},0`;
+}
+
+/**
+ * Serializes a walking trail or guided tour (`WalkthroughSummary`) into KML 2.2 XML
+ * with `<Placemark>` point stops and a `<LineString>` route path when >= 2 stops exist.
+ */
+export function serializeWalkthroughToKml(walkthrough: WalkthroughSummary): string {
+  const titleXml = escapeXml(walkthrough.title);
+  const descXml = escapeXml(walkthrough.subtitle);
+
+  const stopPlacemarks = walkthrough.stops
+    .map((stop, idx) => {
+      const name = escapeXml(`${idx + 1}. ${stop.title}`);
+      const archiveHref = buildLandmarkArchiveHref(stop.landmarkId);
+      const desc = escapeXml(`${stop.era} — ${stop.shortTitle} (${archiveHref})`);
+      return [
+        '    <Placemark>',
+        `      <name>${name}</name>`,
+        `      <description>${desc}</description>`,
+        `      <Point><coordinates>${formatKmlCoord(stop.lat, stop.lon)}</coordinates></Point>`,
+        '    </Placemark>',
+      ].join('\n');
+    })
+    .join('\n');
+
+  const linePlacemark =
+    walkthrough.stops.length >= 2
+      ? [
+          '    <Placemark>',
+          `      <name>${titleXml} (Route)</name>`,
+          `      <description>${descXml}</description>`,
+          '      <LineString>',
+          '        <tessellate>1</tessellate>',
+          `        <coordinates>${walkthrough.stops
+            .map((stop) => formatKmlCoord(stop.lat, stop.lon))
+            .join(' ')}</coordinates>`,
+          '      </LineString>',
+          '    </Placemark>',
+        ].join('\n')
+      : null;
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<kml xmlns="http://www.opengis.net/kml/2.2">',
+    '  <Document>',
+    `    <name>${titleXml}</name>`,
+    `    <description>${descXml}</description>`,
+    stopPlacemarks,
+    ...(linePlacemark ? [linePlacemark] : []),
+    '  </Document>',
+    '</kml>',
+    '',
+  ].join('\n');
+}
+
+/**
+ * Serializes a collection of `MapLandmark` records (plus optional active borehole,
+ * statutory heritage, and historic aerial viewpoint layers) into KML 2.2 XML.
+ */
+export function serializeLandmarksToKml(
+  landmarks: readonly MapLandmark[],
+  name = '962 Leek Road Corridor Landmarks',
+  layers?: SpatialExportLayers
+): string {
+  const placemarks: string[] = landmarks.map((lm) => {
+    const archiveHref = buildLandmarkArchiveHref(lm.id);
+    const desc = escapeXml(`${lm.era} · ${lm.gridRef} · ${lm.summary} (${archiveHref})`);
+    return [
+      '    <Placemark>',
+      `      <name>${escapeXml(lm.title)}</name>`,
+      `      <description>${desc}</description>`,
+      `      <Point><coordinates>${formatKmlCoord(lm.lat, lm.lon)}</coordinates></Point>`,
+      '    </Placemark>',
+    ].join('\n');
+  });
+
+  for (const bh of layers?.boreholes ?? []) {
+    const desc = escapeXml(
+      `${bh.series} · ${bh.depthLabel}${bh.scanUrl ? ` (${bh.scanUrl})` : ''}`
+    );
+    placemarks.push(
+      [
+        '    <Placemark>',
+        `      <name>${escapeXml(`${bh.id} (${bh.year})`)}</name>`,
+        `      <description>${desc}</description>`,
+        `      <Point><coordinates>${formatKmlCoord(bh.lat, bh.lon)}</coordinates></Point>`,
+        '    </Placemark>',
+      ].join('\n')
+    );
+  }
+
+  for (const rec of layers?.statutoryHeritage ?? []) {
+    const desc = escapeXml(
+      `${rec.designation} · ${rec.reference} · ${rec.authority}${rec.url ? ` (${rec.url})` : ''}`
+    );
+    placemarks.push(
+      [
+        '    <Placemark>',
+        `      <name>${escapeXml(rec.name)}</name>`,
+        `      <description>${desc}</description>`,
+        `      <Point><coordinates>${formatKmlCoord(rec.lat, rec.lon)}</coordinates></Point>`,
+        '    </Placemark>',
+      ].join('\n')
+    );
+  }
+
+  for (const view of layers?.aerialViews ?? []) {
+    const archiveHref = `${ARCHIVE_BASE_URL}#tab=gallery&img=${encodeURIComponent(view.imageFile)}`;
+    const desc = escapeXml(`${view.viewDirection} · ${view.title} (${view.year}) (${archiveHref})`);
+    placemarks.push(
+      [
+        '    <Placemark>',
+        `      <name>${escapeXml(`${view.archiveRef} (${view.year}) — ${view.title}`)}</name>`,
+        `      <description>${desc}</description>`,
+        `      <Point><coordinates>${formatKmlCoord(view.lat, view.lon)}</coordinates></Point>`,
+        '    </Placemark>',
+      ].join('\n')
+    );
+  }
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<kml xmlns="http://www.opengis.net/kml/2.2">',
+    '  <Document>',
+    `    <name>${escapeXml(name)}</name>`,
+    placemarks.join('\n'),
+    '  </Document>',
+    '</kml>',
+    '',
+  ].join('\n');
+}
+
+/**
+ * Serializes custom Measure-bar geometry (`[lat, lon]` points) into KML 2.2 XML:
+ * a `<LineString>` in distance mode (or when fewer than 3 points exist) or a closed `<Polygon>` in area mode.
+ */
+export function serializeMeasureToKml(
+  points: readonly [number, number][],
+  mode: 'distance' | 'area',
+  name?: string
+): string {
+  const title = name ?? (mode === 'area' ? 'Measured Area Boundary' : 'Measured Walking Path');
+  const isClosedPolygon = mode === 'area' && points.length >= 3;
+  const coordsList = (isClosedPolygon ? [...points, points[0]] : [...points])
+    .map(([lat, lon]) => formatKmlCoord(lat, lon))
+    .join(' ');
+
+  const geometryXml = isClosedPolygon
+    ? [
+        '      <Polygon>',
+        '        <tessellate>1</tessellate>',
+        '        <outerBoundaryIs>',
+        '          <LinearRing>',
+        `            <coordinates>${coordsList}</coordinates>`,
+        '          </LinearRing>',
+        '        </outerBoundaryIs>',
+        '      </Polygon>',
+      ].join('\n')
+    : [
+        '      <LineString>',
+        '        <tessellate>1</tessellate>',
+        `        <coordinates>${coordsList}</coordinates>`,
+        '      </LineString>',
+      ].join('\n');
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<kml xmlns="http://www.opengis.net/kml/2.2">',
+    '  <Document>',
+    `    <name>${escapeXml(title)}</name>`,
+    '    <Placemark>',
+    `      <name>${escapeXml(title)}</name>`,
+    geometryXml,
+    '    </Placemark>',
+    '  </Document>',
+    '</kml>',
+    '',
+  ].join('\n');
 }

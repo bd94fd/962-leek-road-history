@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Columns2,
   Compass,
+  Copy,
   Expand,
   Footprints,
   Images,
@@ -50,6 +51,7 @@ import type { MapLandmark } from '../data/mapData';
 import type { GalleryItem } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
+import { CITATION_STYLES, formatStoryCitation, useCitationStyle } from '../utils/citationFormat';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import { DESKTOP_MODAL_RADIUS_CLASS } from '../utils/overlayPrimitives';
@@ -493,6 +495,13 @@ function StoryReaderModalInner({
     failureDurationMs: 2600,
   });
   const [activeGlossaryTerm, setActiveGlossaryTerm] = useState<string | null>(null);
+  const [citePanelOpen, setCitePanelOpen] = useState(false);
+  const [citationStyle, setCitationStyle] = useCitationStyle();
+  const {
+    copied: copiedStoryCitation,
+    copy: copyStoryCitation,
+    reset: resetCitationStatus,
+  } = useCopyFeedback();
   const sourcesDetailsRef = useRef<HTMLDetailsElement | null>(null);
 
   const comparisonPairIds = useMemo(
@@ -529,8 +538,32 @@ function StoryReaderModalInner({
     if (!story.id) return;
     setActiveGlossaryTerm(null);
     setActiveComparisonPairId(comparisonPairIds[0] ?? null);
+    setCitePanelOpen(false);
     resetShareStatus();
-  }, [story.id, comparisonPairIds, resetShareStatus]);
+    resetCitationStatus();
+  }, [story.id, comparisonPairIds, resetShareStatus, resetCitationStatus]);
+
+  const handleCopyStoryCitation = useCallback(async () => {
+    const formatted = formatStoryCitation(
+      {
+        id: story.id,
+        title: story.title,
+        era: story.era,
+        landmarkId: story.landmarkId,
+        landmarkTitle: story.landmark?.title,
+      },
+      citationStyle
+    );
+    await copyStoryCitation(formatted);
+  }, [
+    citationStyle,
+    copyStoryCitation,
+    story.era,
+    story.id,
+    story.landmark?.title,
+    story.landmarkId,
+    story.title,
+  ]);
 
   const handleShareStory = useCallback(async () => {
     const outcome = await shareStoryLink({
@@ -727,6 +760,27 @@ function StoryReaderModalInner({
                 <span className="hidden sm:inline">{isStorySaved ? 'Saved' : 'Save'}</span>
               </button>
 
+              <button
+                type="button"
+                data-testid="story-cite-toggle"
+                aria-expanded={citePanelOpen}
+                aria-controls="story-citation-panel"
+                onClick={() => setCitePanelOpen((prev) => !prev)}
+                aria-label={`Cite story: ${story.title}`}
+                className={`inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[40px] px-2.5 sm:px-3 py-2 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
+                  citePanelOpen
+                    ? 'bg-potteries-brick text-white border-potteries-brick'
+                    : 'bg-surface-muted text-ink-primary hover:bg-white border-control-border'
+                }`}
+              >
+                <Copy className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
+                <span className="hidden sm:inline">Cite</span>
+                <ChevronDown
+                  className={`hidden sm:inline w-3.5 h-3.5 shrink-0 transition-transform ${citePanelOpen ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
+              </button>
+
               <CopyActionButton
                 copied={Boolean(shareStatus)}
                 idleLabel="Share"
@@ -771,6 +825,60 @@ function StoryReaderModalInner({
               </button>
             </div>
           </div>
+
+          {/* Collapsible 7-style Story Citation Panel */}
+          {citePanelOpen && (
+            <div
+              id="story-citation-panel"
+              data-testid="story-citation-panel"
+              className="px-4 sm:px-6 py-2 bg-surface-muted/80 border-t border-border-hairline flex flex-wrap items-center justify-between gap-2"
+            >
+              {/* biome-ignore lint/a11y/useSemanticElements: compact segmented citation format control uses ARIA group */}
+              <div
+                role="group"
+                aria-label="Story citation format"
+                className="inline-flex flex-wrap items-center gap-1"
+              >
+                {CITATION_STYLES.map((style) => (
+                  <button
+                    key={style.id}
+                    type="button"
+                    aria-pressed={citationStyle === style.id}
+                    onClick={() => setCitationStyle(style.id)}
+                    className={`px-2 py-1 min-h-[32px] rounded-md text-xs font-mono-ref font-semibold cursor-pointer transition-colors ${
+                      citationStyle === style.id
+                        ? 'bg-potteries-brick text-white'
+                        : 'bg-white text-ink-secondary border border-control-border hover:text-ink-primary'
+                    }`}
+                  >
+                    {style.label}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                data-testid="story-copy-citation-btn"
+                onClick={() => void handleCopyStoryCitation()}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                  copiedStoryCitation
+                    ? 'bg-[#2B593F] text-white'
+                    : 'bg-ink-primary text-white hover:bg-blue-brick'
+                }`}
+              >
+                {copiedStoryCitation ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>Copy citation</span>
+                  </>
+                )}
+              </button>
+            </div>
+          )}
 
           {/* Thin Trail-Coloured Progress Bar */}
           <div className="h-1 w-full bg-border-hairline overflow-hidden" aria-hidden="true">

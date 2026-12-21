@@ -1,3 +1,4 @@
+import { computeChainedRouteSummary } from '../utils/walkingDistance';
 import {
   ENRICHED_LOCAL_STORIES,
   type EnrichedLocalStory,
@@ -72,6 +73,24 @@ const WALKING_TRAIL_WALKTHROUGHS: readonly Walkthrough[] = WALKING_ADVENTURES.ma
 
 const GUIDED_TOUR_WALKTHROUGHS: readonly Walkthrough[] = GUIDED_TOURS.map((tour) => {
   const seenLandmarksInTour = new Set<string>();
+  const stops: WalkthroughStop[] = tour.stops.map((stop) => {
+    const landmark = LANDMARK_BY_ID.get(stop.landmarkId) ?? MAP_LANDMARKS[0];
+    const linkedStory = STORY_BY_LANDMARK_ID.get(stop.landmarkId);
+    const isDuplicateLandmark = seenLandmarksInTour.has(stop.landmarkId);
+    seenLandmarksInTour.add(stop.landmarkId);
+    return {
+      id: stop.id,
+      stampId: isDuplicateLandmark ? stop.id : (linkedStory?.id ?? stop.landmarkId),
+      landmarkId: stop.landmarkId,
+      title: stop.title,
+      shortTitle: stop.shortTitle,
+      era: stop.era,
+      lat: landmark.lat,
+      lon: landmark.lon,
+      story: linkedStory,
+      tourStop: stop,
+    };
+  });
   return {
     id: tour.id,
     kind: 'guided-tour',
@@ -80,25 +99,9 @@ const GUIDED_TOUR_WALKTHROUGHS: readonly Walkthrough[] = GUIDED_TOURS.map((tour)
     subtitle: tour.subtitle,
     accentColor: tour.routeColor,
     routeDashed: Boolean(tour.routeDashed),
+    durationLabel: computeChainedRouteSummary(stops).durationLabel,
     guidedTourId: tour.id,
-    stops: tour.stops.map((stop) => {
-      const landmark = LANDMARK_BY_ID.get(stop.landmarkId) ?? MAP_LANDMARKS[0];
-      const linkedStory = STORY_BY_LANDMARK_ID.get(stop.landmarkId);
-      const isDuplicateLandmark = seenLandmarksInTour.has(stop.landmarkId);
-      seenLandmarksInTour.add(stop.landmarkId);
-      return {
-        id: stop.id,
-        stampId: isDuplicateLandmark ? stop.id : (linkedStory?.id ?? stop.landmarkId),
-        landmarkId: stop.landmarkId,
-        title: stop.title,
-        shortTitle: stop.shortTitle,
-        era: stop.era,
-        lat: landmark.lat,
-        lon: landmark.lon,
-        story: linkedStory,
-        tourStop: stop,
-      };
-    }),
+    stops,
   };
 });
 

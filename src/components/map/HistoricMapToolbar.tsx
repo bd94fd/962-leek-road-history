@@ -46,8 +46,10 @@ import {
   sanitizeExportFilename,
   serializeLandmarksToGeoJson,
   serializeLandmarksToGpx,
+  serializeLandmarksToKml,
   serializeWalkthroughToGeoJson,
   serializeWalkthroughToGpx,
+  serializeWalkthroughToKml,
 } from '../../utils/spatialExport';
 import type { ComparisonMode, SpyglassLensCoords } from '../../utils/splitClip';
 import { HorizontalScrollStrip } from '../HorizontalScrollStrip';
@@ -885,6 +887,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                       disabled={totalExportableFeatures === 0}
                       gpxLabel="Download GPS Walk Pins (GPX)"
                       geojsonLabel="Download Map Data (GeoJSON)"
+                      kmlLabel="Download Google Earth Pins (KML)"
                       className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
                       iconClassName="w-3.5 h-3.5 shrink-0 text-ink-secondary"
                       onExportGpx={() => {
@@ -903,12 +906,21 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                         );
                         closeMoreMenu(false);
                       }}
+                      onExportKml={() => {
+                        downloadTextFile(
+                          sanitizeExportFilename('962-leek-road-landmarks', 'kml'),
+                          serializeLandmarksToKml(filteredLandmarks, undefined, activeExportLayers),
+                          'application/vnd.google-earth.kml+xml;charset=utf-8'
+                        );
+                        closeMoreMenu(false);
+                      }}
                     />
                     {activeWalkthroughSummary && (
                       <SpatialExportButtons
                         role="menuitem"
                         gpxLabel={`Download ${walkthroughExportLabel} for GPS (GPX)`}
                         geojsonLabel={`Download ${walkthroughExportLabel} Map Data (GeoJSON)`}
+                        kmlLabel={`Download ${walkthroughExportLabel} Overlay (KML)`}
                         className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg cursor-pointer transition-colors"
                         iconClassName="w-3.5 h-3.5 shrink-0 text-ink-secondary"
                         onExportGpx={() => {
@@ -924,6 +936,14 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                             sanitizeExportFilename(activeWalkthroughSummary.title, 'geojson'),
                             serializeWalkthroughToGeoJson(activeWalkthroughSummary),
                             'application/geo+json;charset=utf-8'
+                          );
+                          closeMoreMenu(false);
+                        }}
+                        onExportKml={() => {
+                          downloadTextFile(
+                            sanitizeExportFilename(activeWalkthroughSummary.title, 'kml'),
+                            serializeWalkthroughToKml(activeWalkthroughSummary),
+                            'application/vnd.google-earth.kml+xml;charset=utf-8'
                           );
                           closeMoreMenu(false);
                         }}

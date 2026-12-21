@@ -45,6 +45,7 @@ import type { ComparisonPair, GalleryCategory, GalleryItem } from '../data/types
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { computeComparisonStageAspect, getDefaultPlateFit } from '../utils/comparisonFraming';
 import { buildHashState, type HashImageCompareMode, type MapUrlParams } from '../utils/hashState';
+import { getLightboxZoomAction, isEditableTarget } from '../utils/keyboardShortcuts';
 import {
   clampLightboxPan,
   clampLightboxScale,
@@ -744,6 +745,24 @@ export default function ImageComparisonViewer({
       onSelectPair,
     ]
   );
+
+  const handleSwapPlates = useCallback(() => {
+    if (!beforeFile || !afterFile || beforeFile === afterFile) return;
+    setInternalCustomBefore(afterFile);
+    setInternalCustomAfter(beforeFile);
+    if (isCustomMode) {
+      onCustomBeforeFileChange?.(afterFile);
+      onCustomAfterFileChange?.(beforeFile);
+    }
+    onSelectPair?.('custom', { beforeFile: afterFile, afterFile: beforeFile });
+  }, [
+    beforeFile,
+    afterFile,
+    isCustomMode,
+    onCustomBeforeFileChange,
+    onCustomAfterFileChange,
+    onSelectPair,
+  ]);
 
   const [browserOpen, setBrowserOpen] = useState(false);
   const [browserQuery, setBrowserQuery] = useState('');
@@ -1668,6 +1687,24 @@ export default function ImageComparisonViewer({
 
   const handleStageKeyDown = useCallback(
     (event: ReactKeyboardEvent<HTMLDivElement>) => {
+      if (isEditableTarget(event.target)) return;
+      const zoomAction = getLightboxZoomAction(event.nativeEvent, true);
+      if (zoomAction === 'in') {
+        event.preventDefault();
+        handleZoomIn();
+        return;
+      }
+      if (zoomAction === 'out') {
+        event.preventDefault();
+        handleZoomOut();
+        return;
+      }
+      if (zoomAction === 'reset') {
+        event.preventDefault();
+        handleZoomReset();
+        return;
+      }
+
       if (scale <= LIGHTBOX_MIN_SCALE) return;
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.target !== event.currentTarget) return;
@@ -1699,7 +1736,7 @@ export default function ImageComparisonViewer({
         setPan({ x: 0, y: 0 });
       }
     },
-    [scale, getStageDimensions]
+    [scale, getStageDimensions, handleZoomIn, handleZoomOut, handleZoomReset]
   );
 
   const handleWipeStagePointerMove = useCallback(
@@ -1938,6 +1975,57 @@ export default function ImageComparisonViewer({
               })}
             </div>
 
+            {/* Inline Swap Then/Now Button */}
+            <button
+              type="button"
+              data-testid="comparison-swap-plates"
+              onClick={handleSwapPlates}
+              disabled={!beforeFile || !afterFile || beforeFile === afterFile}
+              aria-label="Swap Then and Now plates"
+              title="Swap Then and Now plates"
+              className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[34px] rounded-xl bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+            >
+              <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">Swap</span>
+            </button>
+
+            {/* Compact Synchronized Zoom Controls */}
+            {/* biome-ignore lint/a11y/useSemanticElements: zoom controls use ARIA group */}
+            <div
+              className="inline-flex items-center gap-0.5 rounded-xl bg-paper-bg p-0.5 border border-control-border"
+              role="group"
+              aria-label="Synchronized comparison zoom controls"
+            >
+              <button
+                type="button"
+                onClick={handleZoomOut}
+                disabled={scale <= LIGHTBOX_MIN_SCALE}
+                aria-label="Zoom out comparison"
+                className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] sm:min-w-[30px] sm:min-h-[30px] rounded-lg text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+              >
+                <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={handleZoomReset}
+                disabled={!isZoomed}
+                className="inline-flex items-center gap-1 px-1.5 min-h-[40px] sm:min-h-[30px] rounded-lg text-xs font-mono-ref font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-60 cursor-pointer tabular-nums transition-colors"
+              >
+                {isZoomed && <RotateCcw className="w-3 h-3" aria-hidden="true" />}
+                <span>{Math.round(scale * 100)}%</span>
+                <span className="sr-only">, reset comparison zoom</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleZoomIn}
+                disabled={scale >= LIGHTBOX_MAX_SCALE}
+                aria-label="Zoom in comparison"
+                className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] sm:min-w-[30px] sm:min-h-[30px] rounded-lg text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+              >
+                <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+
             <div className="relative" ref={moreMenuRef}>
               <button
                 ref={moreMenuTriggerRef}
@@ -1998,45 +2086,6 @@ export default function ImageComparisonViewer({
                       </div>
                     </div>
                   )}
-
-                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-border-hairline">
-                    <span className="text-xs font-semibold text-ink-secondary">Zoom</span>
-                    {/* biome-ignore lint/a11y/useSemanticElements: zoom controls use ARIA group */}
-                    <div
-                      className="inline-flex items-center gap-0.5 rounded-lg bg-paper-bg p-0.5 border border-border-hairline"
-                      role="group"
-                      aria-label="Synchronized comparison zoom controls"
-                    >
-                      <button
-                        type="button"
-                        onClick={handleZoomOut}
-                        disabled={scale <= LIGHTBOX_MIN_SCALE}
-                        aria-label="Zoom out comparison"
-                        className="inline-flex items-center justify-center w-8 h-8 rounded-md text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                      >
-                        <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleZoomReset}
-                        disabled={!isZoomed}
-                        className="inline-flex items-center gap-1 px-2 h-8 rounded-md text-xs font-mono-ref font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-60 cursor-pointer tabular-nums transition-colors"
-                      >
-                        {isZoomed && <RotateCcw className="w-3 h-3" aria-hidden="true" />}
-                        <span>{Math.round(scale * 100)}%</span>
-                        <span className="sr-only">, reset comparison zoom</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleZoomIn}
-                        disabled={scale >= LIGHTBOX_MAX_SCALE}
-                        aria-label="Zoom in comparison"
-                        className="inline-flex items-center justify-center w-8 h-8 rounded-md text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                      >
-                        <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
 
                   <div className="space-y-0.5">
                     <button
@@ -2273,8 +2322,8 @@ export default function ImageComparisonViewer({
                   tabIndex={0}
                   aria-label={
                     isZoomed
-                      ? `${activePair.title} wipe comparison stage, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan and Home to centre.`
-                      : `${activePair.title} wipe comparison stage`
+                      ? `${activePair.title} wipe comparison stage, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan, Home to centre, + or - to zoom, 0 to reset.`
+                      : `${activePair.title} wipe comparison stage. Press + or - to zoom, 0 to reset.`
                   }
                   onPointerDown={handleWipeStagePointerDown}
                   onPointerMove={handleWipeStagePointerMove}
@@ -2406,8 +2455,8 @@ export default function ImageComparisonViewer({
                   tabIndex={0}
                   aria-label={
                     isZoomed
-                      ? `${activePair.title} fade comparison stage, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan and Home to centre.`
-                      : `${activePair.title} fade comparison stage`
+                      ? `${activePair.title} fade comparison stage, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan, Home to centre, + or - to zoom, 0 to reset.`
+                      : `${activePair.title} fade comparison stage. Press + or - to zoom, 0 to reset.`
                   }
                   {...panStageInteractionProps}
                   style={stageBoundsStyle}
@@ -2528,8 +2577,8 @@ export default function ImageComparisonViewer({
                       tabIndex={0}
                       aria-label={
                         isZoomed
-                          ? `${activePair.title} ${plate.roleLabel}, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan and Home to centre.`
-                          : `${activePair.title} ${plate.roleLabel}`
+                          ? `${activePair.title} ${plate.roleLabel}, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan, Home to centre, + or - to zoom, 0 to reset.`
+                          : `${activePair.title} ${plate.roleLabel}. Press + or - to zoom, 0 to reset.`
                       }
                       {...panStageInteractionProps}
                       className={`relative w-full aspect-[4/3] overflow-hidden bg-surface-muted select-none p-2 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${panStageTouchClass}`}
@@ -2622,8 +2671,8 @@ export default function ImageComparisonViewer({
                   tabIndex={0}
                   aria-label={
                     isZoomed
-                      ? `${activePair.title} toggle comparison stage, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan and Home to centre.`
-                      : `${activePair.title} toggle comparison stage`
+                      ? `${activePair.title} toggle comparison stage, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan, Home to centre, + or - to zoom, 0 to reset.`
+                      : `${activePair.title} toggle comparison stage. Press + or - to zoom, 0 to reset.`
                   }
                   {...panStageInteractionProps}
                   style={stageBoundsStyle}

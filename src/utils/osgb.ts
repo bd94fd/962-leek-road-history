@@ -170,6 +170,17 @@ export function wgs84ToOsgb36GridRef(
   return formatOsgbGridRef(easting, northing, digits);
 }
 
+/**
+ * Formats WGS84 lat/lon as numeric OSGB36 Easting & Northing metres (e.g. `389824 E, 347714 N`).
+ * Returns `null` if coordinates fall outside the GB National Grid bounds.
+ */
+export function formatOsgbEastNorth(latDeg: number, lonDeg: number): string | null {
+  const { easting, northing } = wgs84ToOsgb36EastNorth(latDeg, lonDeg);
+  if (!Number.isFinite(easting) || !Number.isFinite(northing)) return null;
+  if (easting < 0 || easting >= 700000 || northing < 0 || northing >= 1300000) return null;
+  return `${Math.round(easting)} E, ${Math.round(northing)} N`;
+}
+
 interface OsGridResult {
   gridRef: string;
   gridSquare: string;
@@ -381,8 +392,53 @@ function parseOsgbGridRefToWgs84(raw: string): ParsedCoordinateQuery | null {
 }
 
 /**
+ * Parses numeric OSGB36 Easting/Northing coordinates (e.g. `389824, 347714`, `389824 347714`,
+ * `E389824 N347714`, `389824E 347714N`, `E:389824, N:347714`) into WGS84 coordinates.
+ * Rejects 4-digit year ranges like `1900 1914` and coordinates outside GB bounds.
+ */
+function parseOsgbEastNorthToWgs84(raw: string): ParsedCoordinateQuery | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+
+  const prefixMatch = /^E[:\s]*(\d{1,6}(?:\.\d+)?)\s*[,;\s]+\s*N[:\s]*(\d{1,7}(?:\.\d+)?)$/i.exec(
+    trimmed
+  );
+  const suffixMatch = /^(\d{1,6}(?:\.\d+)?)\s*E\s*[,;\s]+\s*(\d{1,7}(?:\.\d+)?)\s*N$/i.exec(
+    trimmed
+  );
+  const bareMatch = /^(\d{5,6}(?:\.\d+)?)\s*[,;\s]+\s*(\d{5,7}(?:\.\d+)?)$/.exec(trimmed);
+
+  const match = prefixMatch ?? suffixMatch ?? bareMatch;
+  if (!match) return null;
+
+  const easting = Number(match[1]);
+  const northing = Number(match[2]);
+  if (!Number.isFinite(easting) || !Number.isFinite(northing)) return null;
+  if (easting < 0 || easting >= 700000 || northing < 0 || northing >= 1300000) return null;
+
+  const { lat, lon } = osgb36EastNorthToWgs84(easting, northing);
+  const roundedE = Math.round(easting);
+  const roundedN = Math.round(northing);
+  const gridRef = formatOsgbGridRef(easting, northing, 8);
+  const enLabel = `${roundedE} E, ${roundedN} N`;
+  const displayLabel = gridRef ? `${gridRef} (${enLabel})` : enLabel;
+
+  return {
+    kind: 'osgb',
+    lat,
+    lon,
+    gridRef,
+    easting: roundedE,
+    northing: roundedN,
+    recommendedZoom: 17,
+    displayLabel,
+  };
+}
+
+/**
  * Parses either a British National Grid reference (4/6/8/10-figure, case-insensitive, with or
- * without spaces) or a decimal WGS84 `lat, lon` pair. Returns `null` for ordinary text queries.
+ * without spaces), numeric OSGB36 Easting/Northing metres, or a decimal WGS84 `lat, lon` pair.
+ * Returns `null` for ordinary text queries.
  */
 export function parseCoordinateQuery(raw: string): ParsedCoordinateQuery | null {
   const trimmed = raw.trim();
@@ -390,6 +446,9 @@ export function parseCoordinateQuery(raw: string): ParsedCoordinateQuery | null 
 
   const gridResult = parseOsgbGridRefToWgs84(trimmed);
   if (gridResult) return gridResult;
+
+  const eastNorthResult = parseOsgbEastNorthToWgs84(trimmed);
+  if (eastNorthResult) return eastNorthResult;
 
   // Decimal lat, lon pair (comma or whitespace separated, optional degree symbols)
   const decMatch = /^([+-]?\d{1,2}(?:\.\d+)?)\s*°?\s*[,\s]\s*([+-]?\d{1,3}(?:\.\d+)?)\s*°?$/.exec(
@@ -476,6 +535,55 @@ export function formatDistanceMetricImperial(meters: number): string {
     return `${km.toFixed(2)} km (${miles.toFixed(2)} mi)`;
   }
   return `${Math.round(meters)} m (${Math.round(feet)} ft)`;
+}
+
+export interface MeasureSegmentInfo {
+  index: number;
+  from: [number, number];
+  to: [number, number];
+  midpoint: [number, number];
+  meters: number;
+  label: string;
+}
+
+/**
+ * Computes per-segment geodesic lengths and midpoints for a polyline or closed polygon.
+ */
+export function computeMeasureSegments(
+  points: readonly [number, number][],
+  closed = false
+): MeasureSegmentInfo[] {
+  if (points.length < 2) return [];
+  const segments: MeasureSegmentInfo[] = [];
+  const limit = closed && points.length >= 3 ? points.length : points.length - 1;
+  for (let i = 0; i < limit; i += 1) {
+    const from = points[i];
+    const to = points[(i + 1) % points.length];
+    const meters = haversineMeters(from[0], from[1], to[0], to[1]);
+    segments.push({
+      index: i + 1,
+      from,
+      to,
+      midpoint: [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2],
+      meters,
+      label: formatDistanceMetricImperial(meters),
+    });
+  }
+  return segments;
+}
+
+/**
+ * Computes closed polygon perimeter in metres (including the closing edge from last to first vertex).
+ */
+export function computePolygonPerimeterMeters(points: readonly [number, number][]): number {
+  if (points.length < 2) return 0;
+  let total = computePolylineDistanceMeters(points);
+  if (points.length >= 3) {
+    const last = points[points.length - 1];
+    const first = points[0];
+    total += haversineMeters(last[0], last[1], first[0], first[1]);
+  }
+  return total;
 }
 
 /**

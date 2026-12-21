@@ -147,7 +147,7 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
                 }
               }}
               label="Filter corridor landmarks"
-              placeholder="Place, era, OS grid (SJ 906 471), or lat, lon…"
+              placeholder="Place, era, OS grid (SJ 906 471), Easting/Northing, or lat, lon…"
               clearLabel="Clear corridor landmarks filter"
             />
           </div>

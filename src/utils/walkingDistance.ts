@@ -216,3 +216,113 @@ export function computeChainedLoopWalkingTime(
     label: `${minutes} min loop`,
   };
 }
+
+export interface WalkingLegCue {
+  /** Straight-line Haversine distance in metres from previous stop */
+  meters: number;
+  /** Estimated walking time in minutes from previous stop */
+  minutes: number;
+  /** Formatted distance string (e.g. "260 m", "1.2 km", or "Same location") */
+  distanceLabel: string;
+  /** True when consecutive stops are under 40 m apart */
+  isSameLocation: boolean;
+  /** Compass bearing in degrees [0, 360), or null when stops are at the same location */
+  bearingDeg: number | null;
+  /** 8-point cardinal direction, or null when stops are at the same location */
+  cardinal: CardinalDirection | null;
+  /** Concise human-readable leg cue (e.g. "4 min · 260 m · NE" or "Same location as previous stop") */
+  label: string;
+}
+
+/**
+ * Computes sequential stop-to-stop walking leg cues for an ordered list of stops.
+ * Index 0 always returns `null` (starting stop). Consecutive stops under 40 m apart
+ * return a clean same-location cue without a meaningless compass bearing.
+ */
+export function computeWalkingLegs(
+  stops: readonly { lat: number; lon: number }[]
+): (WalkingLegCue | null)[] {
+  return stops.map((stop, index) => {
+    if (index === 0) return null;
+    const prev = stops[index - 1];
+    const walk = getWalkingDistanceFromOrigin({ lat: prev.lat, lon: prev.lon }, stop.lat, stop.lon);
+    if (walk.meters < 40) {
+      return {
+        meters: walk.meters,
+        minutes: 0,
+        distanceLabel: 'Same location',
+        isSameLocation: true,
+        bearingDeg: null,
+        cardinal: null,
+        label: 'Same location as previous stop',
+      };
+    }
+    const bearingDeg = computeBearingDegrees(prev.lat, prev.lon, stop.lat, stop.lon);
+    const cardinal = formatCardinalDirection(bearingDeg);
+    return {
+      meters: walk.meters,
+      minutes: walk.minutes,
+      distanceLabel: walk.distanceLabel,
+      isSameLocation: false,
+      bearingDeg,
+      cardinal,
+      label: `${walk.minutes} min · ${walk.distanceLabel} · ${cardinal}`,
+    };
+  });
+}
+
+export interface ChainedRouteSummary {
+  /** Total chained stop-to-stop straight-line distance in metres */
+  meters: number;
+  /** Estimated chained walking time in minutes */
+  minutes: number;
+  /** Formatted total distance (e.g. "1.8 km", "450 m", or "0 m") */
+  distanceLabel: string;
+  /** Formatted duration label (e.g. "25 min walk") */
+  durationLabel: string;
+}
+
+/**
+ * Computes total chained stop-to-stop distance and walking duration across an ordered stop list.
+ * Handles empty and single-stop routes cleanly without NaN.
+ */
+export function computeChainedRouteSummary(
+  stops: readonly { lat: number; lon: number }[]
+): ChainedRouteSummary {
+  if (stops.length < 2) {
+    return {
+      meters: 0,
+      minutes: 0,
+      distanceLabel: '0 m',
+      durationLabel: stops.length === 1 ? '1 stop' : '0 min walk',
+    };
+  }
+  let totalMeters = 0;
+  for (let i = 1; i < stops.length; i += 1) {
+    totalMeters += computeDistanceMeters(
+      stops[i - 1].lat,
+      stops[i - 1].lon,
+      stops[i].lat,
+      stops[i].lon
+    );
+  }
+  const meters = Math.round(totalMeters);
+  if (meters < 40) {
+    return {
+      meters,
+      minutes: 1,
+      distanceLabel: `${meters} m`,
+      durationLabel: '1 min walk',
+    };
+  }
+  const minutes = Math.max(
+    1,
+    Math.round((totalMeters * WALK_ROUTE_FACTOR) / WALKING_METERS_PER_MIN)
+  );
+  return {
+    meters,
+    minutes,
+    distanceLabel: formatDistanceLabel(meters),
+    durationLabel: `${minutes} min walk`,
+  };
+}

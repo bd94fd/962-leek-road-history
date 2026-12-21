@@ -121,6 +121,18 @@ function buildComparisonArchivePermalink(pair: ComparisonPair): string {
   );
 }
 
+function buildStoryArchivePermalink(storyId: string): string {
+  return buildArchivePermalink(
+    buildHashState({ tab: 'explore', cat: 'All', img: null, story: storyId })
+  );
+}
+
+function buildLandmarkArchivePermalink(landmarkId: string): string {
+  return buildArchivePermalink(
+    buildHashState({ tab: 'map', cat: 'All', img: null, item: landmarkId })
+  );
+}
+
 function formatAccessDateUk(date: Date): string {
   return date.toLocaleDateString('en-GB', {
     day: 'numeric',
@@ -204,15 +216,23 @@ function formatRisRecordInline(
   return lines.join('\r\n');
 }
 
+interface SourceArchivedCopy {
+  url: string;
+  capturedAt: string;
+}
+
 /**
  * Formats a SourceRecord into BHO, Chicago, MLA, Harvard, Wikipedia, BibTeX, or RIS style.
  */
 export function formatSourceCitation(
   source: SourceRecord,
   style: CitationStyle = 'bho',
-  accessDate: Date = new Date()
+  accessDate: Date = new Date(),
+  archivedCopyInput: SourceArchivedCopy | null = null
 ): string {
-  const effectiveUrl = source.url?.trim() || buildSourceArchivePermalink(source);
+  const rawSourceUrl = source.url?.trim() || '';
+  const effectiveUrl = rawSourceUrl || buildSourceArchivePermalink(source);
+  const archivedCopy = rawSourceUrl ? archivedCopyInput : null;
   const refPart = source.archiveRef ? ` [${source.archiveRef}]` : '';
   const urlPart = effectiveUrl ? ` ${effectiveUrl}` : '';
   const ukDate = formatAccessDateUk(accessDate);
@@ -225,6 +245,7 @@ export function formatSourceCitation(
       source.archiveRef ? `Archive ref: ${source.archiveRef}` : null,
       `Source tier: ${source.sourceTier}`,
       source.accessNote ? source.accessNote : null,
+      archivedCopy ? `Archived copy (${archivedCopy.capturedAt}): ${archivedCopy.url}` : null,
     ].filter(Boolean);
     return formatBibtexEntryInline('misc', toBibtexKey('src', source.id), [
       ['title', source.label],
@@ -245,6 +266,7 @@ export function formatSourceCitation(
       ['PY', year],
       ['CN', source.archiveRef],
       ['UR', effectiveUrl],
+      ['L2', archivedCopy?.url ?? null],
       ['N1', source.accessNote],
       ['KW', `Source tier: ${source.sourceTier}`],
     ]);
@@ -253,7 +275,10 @@ export function formatSourceCitation(
   if (style === 'harvard') {
     const yearPart = year ? `(${year})` : '(n.d.)';
     const refSegment = source.archiveRef ? ` [${source.archiveRef}].` : '.';
-    return `${source.repository} ${yearPart} '${source.label}'${refSegment} Available at: ${effectiveUrl} (Accessed: ${ukDate}).`;
+    const archiveSegment = archivedCopy
+      ? ` (Archived at: ${archivedCopy.url}, ${archivedCopy.capturedAt})`
+      : '';
+    return `${source.repository} ${yearPart} '${source.label}'${refSegment} Available at: ${effectiveUrl}${archiveSegment} (Accessed: ${ukDate}).`;
   }
 
   if (style === 'wikipedia') {
@@ -266,6 +291,11 @@ export function formatSourceCitation(
     ];
     if (year) parts.push(`date=${year}`);
     if (source.archiveRef) parts.push(`id=${escapeWikiParam(source.archiveRef)}`);
+    if (archivedCopy) {
+      parts.push(`archive-url=${escapeWikiParam(archivedCopy.url)}`);
+      parts.push(`archive-date=${archivedCopy.capturedAt}`);
+      parts.push('url-status=live');
+    }
     parts.push(`access-date=${isoDate}`);
     return `${parts.join(' | ')}}}`;
   }
@@ -273,31 +303,41 @@ export function formatSourceCitation(
   if (style === 'chicago') {
     const refSegment = source.archiveRef ? `, ${source.archiveRef}` : '';
     const urlSegment = effectiveUrl ? ` ${effectiveUrl}.` : '';
-    return `${source.repository}. "${source.label}."${refSegment} Accessed ${usDate}.${urlSegment}`.trim();
+    const archiveSegment = archivedCopy
+      ? ` Archived ${archivedCopy.capturedAt} at ${archivedCopy.url}.`
+      : '';
+    return `${source.repository}. "${source.label}."${refSegment} Accessed ${usDate}.${urlSegment}${archiveSegment}`.trim();
   }
 
   if (style === 'mla') {
     const refSegment = source.archiveRef ? `, ${source.archiveRef}` : '';
     const urlSegment = effectiveUrl ? `, ${effectiveUrl}` : '';
-    return `"${source.label}." ${source.repository}${refSegment}${urlSegment}. Accessed ${ukDate}.`;
+    const archiveSegment = archivedCopy
+      ? ` Archived ${archivedCopy.capturedAt} at ${archivedCopy.url}.`
+      : '';
+    return `"${source.label}." ${source.repository}${refSegment}${urlSegment}. Accessed ${ukDate}.${archiveSegment}`;
   }
 
   // BHO style (British History Online house style)
-  return `'${source.label}', ${source.repository}${refPart}${urlPart ? `,${urlPart}` : ''} [accessed ${ukDate}].`;
+  const archiveSegment = archivedCopy
+    ? ` (archived ${archivedCopy.capturedAt}: ${archivedCopy.url})`
+    : '';
+  return `'${source.label}', ${source.repository}${refPart}${urlPart ? `,${urlPart}` : ''}${archiveSegment} [accessed ${ukDate}].`;
 }
 
 /**
- * Formats a SourceRecord asynchronously, dynamically loading `dataExport.ts`
- * only for BibTeX and RIS citations (so Wayback archive metadata is included
- * without statically bundling `dataExport` into citation consumers).
+ * Formats a SourceRecord asynchronously, dynamically loading `sourceArchives.ts`
+ * (and `dataExport.ts` for BibTeX/RIS) so Wayback archive metadata is included
+ * without statically bundling `sourceArchives` into lightweight tab chunks.
  */
 export async function formatSourceCitationAsync(
   source: SourceRecord,
   style: CitationStyle = 'bho',
   accessDate: Date = new Date()
 ): Promise<string> {
+  const rawSourceUrl = source.url?.trim() || '';
   if (style === 'bibtex' || style === 'ris') {
-    const effectiveUrl = source.url?.trim() || buildSourceArchivePermalink(source);
+    const effectiveUrl = rawSourceUrl || buildSourceArchivePermalink(source);
     const { buildSourcesBibtex, buildSourcesRis } = await import('./dataExport');
     return (
       style === 'bibtex'
@@ -305,7 +345,18 @@ export async function formatSourceCitationAsync(
         : buildSourcesRis([{ ...source, url: effectiveUrl }])
     ).trim();
   }
-  return formatSourceCitation(source, style, accessDate);
+  let archivedCopy: SourceArchivedCopy | null = null;
+  if (rawSourceUrl) {
+    const { buildWaybackUrl, getSourceArchiveById } = await import('../data/sourceArchives');
+    const archiveRecord = getSourceArchiveById(source.id);
+    if (archiveRecord.status === 'captured') {
+      archivedCopy = {
+        url: buildWaybackUrl(archiveRecord.timestamp, rawSourceUrl),
+        capturedAt: archiveRecord.capturedAt,
+      };
+    }
+  }
+  return formatSourceCitation(source, style, accessDate, archivedCopy);
 }
 
 /**
@@ -482,6 +533,161 @@ export function formatComparisonCitation(
 
   // BHO style
   return `'${pair.title}' (${spanLabel}), ${pair.location}, ${ARCHIVE_SITE_TITLE}, ${permalink} [accessed ${ukDate}].`;
+}
+
+export interface StoryCitationInput {
+  id: string;
+  title: string;
+  era: string;
+  hook?: string;
+  landmarkId?: string;
+  landmarkTitle?: string;
+}
+
+/**
+ * Formats a Local Story (`LocalStorySummary` or `EnrichedLocalStory`) into any supported CitationStyle.
+ */
+export function formatStoryCitation(
+  story: StoryCitationInput,
+  style: CitationStyle = 'bho',
+  accessDate: Date = new Date()
+): string {
+  const ukDate = formatAccessDateUk(accessDate);
+  const usDate = formatAccessDateUs(accessDate);
+  const isoDate = formatAccessDateIso(accessDate);
+  const permalink = buildStoryArchivePermalink(story.id);
+  const year = extractYear(story.era);
+
+  if (style === 'bibtex') {
+    return formatBibtexEntryInline('misc', toBibtexKey('story', story.id), [
+      ['title', story.title],
+      ['author', ARCHIVE_SITE_TITLE],
+      ['year', year],
+      ['howpublished', ARCHIVE_SITE_TITLE],
+      ['url', permalink],
+      ['note', story.hook ? `${story.era}. ${story.hook}` : story.era],
+    ]);
+  }
+
+  if (style === 'ris') {
+    return formatRisRecordInline('ELEC', [
+      ['ID', story.id],
+      ['TI', story.title],
+      ['AU', ARCHIVE_SITE_TITLE],
+      ['PB', ARCHIVE_SITE_TITLE],
+      ['PY', year],
+      ['UR', permalink],
+      ['N1', story.hook ? `${story.era}. ${story.hook}` : story.era],
+    ]);
+  }
+
+  if (style === 'harvard') {
+    const yearPart = year ? `(${year})` : '(n.d.)';
+    return `${ARCHIVE_SITE_TITLE} ${yearPart} '${story.title}' (${story.era}). Available at: ${permalink} (Accessed: ${ukDate}).`;
+  }
+
+  if (style === 'wikipedia') {
+    const parts = [
+      '{{cite web',
+      `title=${escapeWikiParam(story.title)}`,
+      `url=${escapeWikiParam(permalink)}`,
+      `website=${escapeWikiParam(ARCHIVE_SITE_TITLE)}`,
+    ];
+    if (year) parts.push(`date=${year}`);
+    parts.push(`access-date=${isoDate}`);
+    return `${parts.join(' | ')}}}`;
+  }
+
+  if (style === 'chicago') {
+    return `${ARCHIVE_SITE_TITLE}. "${story.title}." ${story.era}. Accessed ${usDate}. ${permalink}.`;
+  }
+
+  if (style === 'mla') {
+    return `"${story.title}." ${ARCHIVE_SITE_TITLE}, ${story.era}, ${permalink}. Accessed ${ukDate}.`;
+  }
+
+  // BHO style
+  return `'${story.title}' (${story.era}), ${ARCHIVE_SITE_TITLE}, ${permalink} [accessed ${ukDate}].`;
+}
+
+export interface LandmarkCitationInput {
+  id: string;
+  title: string;
+  era: string;
+  gridRef: string;
+  lat: number;
+  lon: number;
+  summary?: string;
+}
+
+/**
+ * Formats a corridor `MapLandmark` into any supported CitationStyle.
+ */
+export function formatLandmarkCitation(
+  landmark: LandmarkCitationInput,
+  style: CitationStyle = 'bho',
+  accessDate: Date = new Date()
+): string {
+  const ukDate = formatAccessDateUk(accessDate);
+  const usDate = formatAccessDateUs(accessDate);
+  const isoDate = formatAccessDateIso(accessDate);
+  const permalink = buildLandmarkArchivePermalink(landmark.id);
+  const year = extractYear(landmark.era);
+  const coordLabel = `OS Grid ${landmark.gridRef} (${landmark.lat.toFixed(5)}, ${landmark.lon.toFixed(5)})`;
+
+  if (style === 'bibtex') {
+    const note = landmark.summary ? `${coordLabel}. ${landmark.summary}` : coordLabel;
+    return formatBibtexEntryInline('misc', toBibtexKey('landmark', landmark.id), [
+      ['title', landmark.title],
+      ['author', ARCHIVE_SITE_TITLE],
+      ['year', year],
+      ['howpublished', ARCHIVE_SITE_TITLE],
+      ['url', permalink],
+      ['note', note],
+    ]);
+  }
+
+  if (style === 'ris') {
+    return formatRisRecordInline('MAP', [
+      ['ID', landmark.id],
+      ['TI', landmark.title],
+      ['AU', ARCHIVE_SITE_TITLE],
+      ['PB', ARCHIVE_SITE_TITLE],
+      ['PY', year],
+      ['CY', coordLabel],
+      ['UR', permalink],
+      ['N1', landmark.summary ?? coordLabel],
+    ]);
+  }
+
+  if (style === 'harvard') {
+    const yearPart = year ? `(${year})` : '(n.d.)';
+    return `${ARCHIVE_SITE_TITLE} ${yearPart} '${landmark.title}', ${coordLabel}. Available at: ${permalink} (Accessed: ${ukDate}).`;
+  }
+
+  if (style === 'wikipedia') {
+    const parts = [
+      '{{cite web',
+      `title=${escapeWikiParam(landmark.title)}`,
+      `url=${escapeWikiParam(permalink)}`,
+      `website=${escapeWikiParam(ARCHIVE_SITE_TITLE)}`,
+      `location=${escapeWikiParam(coordLabel)}`,
+    ];
+    if (year) parts.push(`date=${year}`);
+    parts.push(`access-date=${isoDate}`);
+    return `${parts.join(' | ')}}}`;
+  }
+
+  if (style === 'chicago') {
+    return `${ARCHIVE_SITE_TITLE}. "${landmark.title}." ${coordLabel}. Accessed ${usDate}. ${permalink}.`;
+  }
+
+  if (style === 'mla') {
+    return `"${landmark.title}." ${ARCHIVE_SITE_TITLE}, ${coordLabel}, ${permalink}. Accessed ${ukDate}.`;
+  }
+
+  // BHO style
+  return `'${landmark.title}' (${landmark.era}), ${coordLabel}, ${ARCHIVE_SITE_TITLE}, ${permalink} [accessed ${ukDate}].`;
 }
 
 /**

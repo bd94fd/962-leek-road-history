@@ -37,7 +37,9 @@ import {
   type CitationStyle,
   formatComparisonCitation,
   formatGalleryCitation,
-  formatSourceCitation,
+  formatLandmarkCitation,
+  formatSourceCitationAsync,
+  formatStoryCitation,
   useCitationStyle,
 } from '../utils/citationFormat';
 import { collectPackMappedLandmarkIds, resolveSavedComparisons } from '../utils/comparisonResolver';
@@ -914,14 +916,35 @@ export default function SavedCollectionDrawer({
       lines.push(formatComparisonCitation(pair, citationStyle));
     }
     for (const src of resolvedSources) {
-      lines.push(formatSourceCitation(src, citationStyle));
+      lines.push(await formatSourceCitationAsync(src, citationStyle));
     }
     for (const story of resolvedStories) {
-      lines.push(`${story.title} (${story.era}), 962 Leek Road & Bucknall Local History Archive.`);
+      lines.push(
+        formatStoryCitation(
+          {
+            id: story.id,
+            title: story.title,
+            era: story.era,
+            landmarkId: story.landmarkId,
+            landmarkTitle: landmarkById?.get(story.landmarkId)?.title,
+          },
+          citationStyle
+        )
+      );
     }
     for (const lm of resolvedLandmarks) {
       lines.push(
-        `${lm.shortTitle} (${lm.lat.toFixed(5)}°N, ${Math.abs(lm.lon).toFixed(5)}°W), 962 Leek Road & Bucknall Local History Archive.`
+        formatLandmarkCitation(
+          {
+            id: lm.id,
+            title: lm.title,
+            era: lm.era,
+            gridRef: lm.gridRef,
+            lat: lm.lat,
+            lon: lm.lon,
+          },
+          citationStyle
+        )
       );
     }
     if (lines.length === 0) return;
