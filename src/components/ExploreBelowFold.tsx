@@ -246,7 +246,7 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
         <div
           data-explore-media-mode={useMatte ? 'matte' : 'cover'}
           className={`relative w-full overflow-hidden shrink-0 ${
-            useMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
+            useMatte ? 'bg-surface-muted/80' : 'bg-scrim-espresso'
           } ${
             isLeadCard
               ? 'aspect-[16/9] sm:aspect-[4/3] lg:w-1/2 lg:aspect-auto lg:min-h-[320px]'
@@ -295,7 +295,7 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
                 <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
                 <span>{story.walk.shortLabel}</span>
               </span>
-              <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums bg-white/92 text-ink-primary">
+              <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums bg-scrim-espresso/85 text-ink-primary border border-white/15 backdrop-blur-xs">
                 {story.era}
               </span>
             </>
@@ -304,9 +304,7 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
       )}
 
       <div
-        className={`flex-1 flex flex-col gap-2.5 ${
-          isLeadCard ? 'p-5 sm:p-6 lg:p-8' : 'p-4 sm:p-5'
-        }`}
+        className={`flex-1 flex flex-col gap-3 ${isLeadCard ? 'p-5 sm:p-6 lg:p-8' : 'p-4 sm:p-5'}`}
       >
         {photo && useMatte && (
           <div
@@ -344,10 +342,10 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
             <span className="sr-only"> — Read story</span>
           </button>
         </h3>
-        <p className="text-copy-secondary text-ink-secondary">{story.hook}</p>
+        <p className="text-copy-secondary text-ink-secondary leading-[1.65]">{story.hook}</p>
 
         {/* Option C: Audio-First Story Card Controls (Play/Pause + Duration + Story-Year Map) */}
-        <div className="mt-auto pt-3 border-t border-border-hairline/70 flex flex-wrap items-center justify-between gap-2">
+        <div className="mt-auto pt-3.5 border-t border-border-hairline flex flex-wrap items-center justify-between gap-2">
           <div className="relative z-10 flex flex-wrap items-center gap-2">
             {audioActions?.speechAvailable && (
               <button
@@ -363,10 +361,10 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
                   e.stopPropagation();
                   onPlayStoryCard(story.id);
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold transition-colors cursor-pointer shadow-card ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold transition-colors cursor-pointer shadow-card ${
                   isThisStoryPlaying
-                    ? 'bg-ink-primary text-white hover:bg-potteries-brick'
-                    : 'bg-potteries-brick text-white hover:bg-potteries-brick-hover'
+                    ? 'bg-ink-primary text-scrim-espresso hover:bg-potteries-brick'
+                    : 'bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover'
                 }`}
               >
                 {isThisStoryPlaying ? (
@@ -379,7 +377,7 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
                 </span>
                 <span
                   data-testid={`story-card-duration-${story.id}`}
-                  className="font-mono-ref tabular-nums text-white/90"
+                  className="font-mono-ref tabular-nums text-scrim-espresso/85"
                 >
                   {durationLabel}
                 </span>
@@ -395,9 +393,9 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
                   onExploreStoryMap(story, storyMapLayer.layerId);
                 }}
                 aria-label={`Explore ${story.title} on the ${storyMapLayer.yearLabel} Map`}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-full bg-paper-bg text-[#1F5E5B] border border-control-border hover:bg-surface-muted hover:border-[#1F5E5B] text-xs font-semibold cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted hover:border-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
               >
-                <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <MapPin className="w-3.5 h-3.5 shrink-0 text-potteries-brick" aria-hidden="true" />
                 <span>{storyMapLayer.yearLabel} Map</span>
               </button>
             )}
@@ -725,7 +723,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
           data-testid="explore-focused-glossary-note"
           data-record-id={`glossary-${focusedGlossaryTerm.id}`}
           aria-labelledby="focused-glossary-term-heading"
-          className="rounded-2xl bg-white border border-potteries-brick/35 shadow-card p-4 sm:p-5 flex items-start justify-between gap-3"
+          className="rounded-2xl bg-card-surface border border-potteries-brick/45 shadow-card p-4 sm:p-5 flex items-start justify-between gap-3"
         >
           <div className="space-y-1 min-w-0">
             <p className="text-micro-label font-mono-ref text-potteries-brick">
@@ -784,8 +782,8 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
               onClick={() => setMobileFiltersOpen((prev) => !prev)}
               className={`sm:hidden inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                 showMobileSearchAndProximity
-                  ? 'bg-ink-primary text-white border-ink-primary'
-                  : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                  ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                  : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -797,7 +795,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
         {/* Local Theme Pills for Quick Scanning */}
         <HorizontalScrollStrip
           activeKey={themeFilter}
-          surfaceColor="#F8F5EE"
+          surfaceColor="#171614"
           mobileControls="fade-only"
           nudgeLabel="story theme filters"
         >
@@ -817,8 +815,8 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
                   onClick={() => setThemeFilter(theme.id)}
                   className={`shrink-0 px-3.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'bg-potteries-brick text-white border-potteries-brick'
-                      : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                      ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                      : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                   }`}
                 >
                   {theme.label}
@@ -835,7 +833,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
         >
           <HorizontalScrollStrip
             activeKey={proximityFilter}
-            surfaceColor="#F8F5EE"
+            surfaceColor="#171614"
             mobileControls="fade-only"
             nudgeLabel="walking time filters"
           >
@@ -855,8 +853,8 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
                     onClick={() => setProximityFilter(filter.id)}
                     className={`shrink-0 px-3.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                       active
-                        ? 'bg-ink-primary text-white border-ink-primary'
-                        : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                        ? 'bg-ink-primary text-scrim-espresso border-ink-primary'
+                        : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     {filter.label}
@@ -929,7 +927,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
       {/* Curated Archival & Local Films Strip */}
       <section
         aria-labelledby="explore-films-heading"
-        className="explore-below-fold-section explore-films-section bg-white rounded-2xl border border-border-hairline p-5 sm:p-6 space-y-4 shadow-card"
+        className="explore-below-fold-section explore-films-section bg-card-surface rounded-2xl border border-border-hairline p-5 sm:p-6 space-y-4 shadow-card"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
@@ -990,7 +988,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
                 <button
                   type="button"
                   onClick={loadAllFilms}
-                  className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
+                  className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
                 >
                   Retry
                 </button>

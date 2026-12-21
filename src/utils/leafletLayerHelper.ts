@@ -166,7 +166,7 @@ function buildFeaturePopupHtml(
   const linkHtml = hyperlink
     ? `<br/><a href="${escapeGeoJsonHtml(hyperlink)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Open official record ↗</a>`
     : '';
-  const html = `<div style="font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.45;"><strong>${escapedTitle}</strong><br/><span style="color:#595149;">${metaParts.join(' · ')}</span>${linkHtml}<br/><span style="font-size:12px;color:#595149;">${overlay.attribution}</span></div>`;
+  const html = `<div style="font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.45;"><strong>${escapedTitle}</strong><br/><span style="color:#B8B0A2;">${metaParts.join(' · ')}</span>${linkHtml}<br/><span style="font-size:12px;color:#B8B0A2;">${overlay.attribution}</span></div>`;
   return { escapedTitle, html };
 }
 

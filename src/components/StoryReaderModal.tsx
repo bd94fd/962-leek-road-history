@@ -24,6 +24,7 @@ import {
   X,
 } from 'lucide-react';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ARCHIVAL_PALETTE } from '../constants/archivalPalette';
 import { AUDIO_NARRATION_ENABLED } from '../constants/featureFlags';
 import { AudioTourShellProvider } from '../contexts/AudioTourShellProvider';
 import {
@@ -229,7 +230,7 @@ function StoryAudioWaveformTimeline({
               <span
                 key={bar.id}
                 className={`flex-1 rounded-full transition-colors duration-150 ${
-                  isFilled ? 'bg-potteries-brick' : 'bg-border-hairline'
+                  isFilled ? 'bg-potteries-brick' : 'bg-control-border/45'
                 }`}
                 style={{ height: `${bar.heightPct}%` }}
               />
@@ -504,7 +505,7 @@ function StoryReaderModalInner({
     () => WALKING_ADVENTURES_INDEX.find((entry) => entry.id === story.adventureId),
     [story.adventureId]
   );
-  const trailAccent = adventure?.accentColor ?? '#9E3B24';
+  const trailAccent = adventure?.accentColor ?? ARCHIVAL_PALETTE.potteriesBrick;
   const trailProgressPercent =
     stories.length > 0 ? Math.round(((safeIndex + 1) / stories.length) * 100) : 100;
 
@@ -862,8 +863,8 @@ function StoryReaderModalInner({
                 }
                 className={`inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[40px] px-2.5 sm:px-3 py-2 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
                   isStorySaved
-                    ? 'bg-potteries-brick text-white border-potteries-brick hover:bg-potteries-brick-hover'
-                    : 'bg-surface-muted text-ink-primary hover:bg-white border-control-border'
+                    ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick hover:bg-potteries-brick-hover'
+                    : 'bg-surface-muted text-ink-primary hover:bg-card-surface border-control-border'
                 }`}
               >
                 <Bookmark
@@ -882,8 +883,8 @@ function StoryReaderModalInner({
                 aria-label={`Cite story: ${story.title}`}
                 className={`inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[40px] px-2.5 sm:px-3 py-2 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
                   citePanelOpen
-                    ? 'bg-potteries-brick text-white border-potteries-brick'
-                    : 'bg-surface-muted text-ink-primary hover:bg-white border-control-border'
+                    ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                    : 'bg-surface-muted text-ink-primary hover:bg-card-surface border-control-border'
                 }`}
               >
                 <Copy className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
@@ -910,7 +911,7 @@ function StoryReaderModalInner({
                 }
                 labelClassName="hidden sm:inline"
                 onClick={() => void handleShareStory()}
-                className="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[40px] px-2.5 sm:px-3 py-2 rounded-full bg-surface-muted text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[40px] px-2.5 sm:px-3 py-2 rounded-full bg-surface-muted text-ink-primary hover:bg-card-surface border border-control-border text-xs font-semibold transition-colors cursor-pointer"
               />
 
               <button
@@ -920,7 +921,7 @@ function StoryReaderModalInner({
                   onShowOnMap(story.landmarkId, story.adventureId, story.id, storyMapLayer.layerId);
                 }}
                 aria-label={`Explore on the ${storyMapLayer.yearLabel} Map`}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full bg-[#1F5E5B] text-white hover:bg-[#174846] text-xs font-semibold transition-colors cursor-pointer shadow-card"
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold transition-colors cursor-pointer shadow-card"
               >
                 <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>
@@ -962,8 +963,8 @@ function StoryReaderModalInner({
                     onClick={() => setCitationStyle(style.id)}
                     className={`px-2 py-1 min-h-[32px] rounded-md text-xs font-mono-ref font-semibold cursor-pointer transition-colors ${
                       citationStyle === style.id
-                        ? 'bg-potteries-brick text-white'
-                        : 'bg-white text-ink-secondary border border-control-border hover:text-ink-primary'
+                        ? 'bg-potteries-brick text-scrim-espresso'
+                        : 'bg-card-surface text-ink-secondary border border-control-border hover:text-ink-primary'
                     }`}
                   >
                     {style.label}
@@ -977,7 +978,7 @@ function StoryReaderModalInner({
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                   copiedStoryCitation
                     ? 'bg-[#2B593F] text-white'
-                    : 'bg-ink-primary text-white hover:bg-blue-brick'
+                    : 'bg-ink-primary text-scrim-espresso hover:bg-potteries-brick'
                 }`}
               >
                 {copiedStoryCitation ? (
@@ -1065,11 +1066,11 @@ function StoryReaderModalInner({
                             className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-scrim-espresso/75 to-transparent"
                           />
                           <div className="absolute bottom-3 left-3 right-3 sm:right-32 flex flex-wrap items-center gap-1.5 pointer-events-none">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-white text-xs font-semibold shadow-card">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
                               <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
                               <span>{story.walk.shortLabel}</span>
                             </span>
-                            <span className="px-2.5 py-1 rounded-full bg-white/92 text-ink-primary text-xs font-semibold tabular-nums shadow-card">
+                            <span className="px-2.5 py-1 rounded-full bg-scrim-espresso/85 text-ink-primary border border-white/15 backdrop-blur-xs text-xs font-semibold tabular-nums shadow-card">
                               {story.era}
                             </span>
                           </div>
@@ -1098,18 +1099,18 @@ function StoryReaderModalInner({
                         className="flex flex-wrap items-center justify-between gap-2 px-1"
                       >
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-white text-xs font-semibold shadow-card">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
                             <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>{story.walk.shortLabel}</span>
                           </span>
-                          <span className="px-2.5 py-1 rounded-full bg-white text-ink-primary border border-border-hairline text-xs font-semibold tabular-nums shadow-card">
+                          <span className="px-2.5 py-1 rounded-full bg-card-surface text-ink-primary border border-border-hairline text-xs font-semibold tabular-nums shadow-card">
                             {story.era}
                           </span>
                         </div>
                         <button
                           type="button"
                           onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-ink-primary text-white hover:bg-potteries-brick text-xs font-medium transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-card-surface text-ink-primary border border-control-border hover:bg-potteries-brick hover:text-scrim-espresso text-xs font-medium transition-colors cursor-pointer"
                         >
                           <Expand className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Tap to zoom</span>
@@ -1140,7 +1141,7 @@ function StoryReaderModalInner({
                 <button
                   type="button"
                   onClick={handleJumpToSources}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-surface-muted text-ink-secondary hover:text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-surface-muted text-ink-secondary hover:text-ink-primary hover:bg-card-surface border border-control-border text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <BookOpen
                     className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
@@ -1158,7 +1159,7 @@ function StoryReaderModalInner({
                         type="button"
                         data-testid="story-reader-timeline-link"
                         onClick={() => onJumpToTimelineEvent(linkedTimelineEvent.id)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-surface-muted text-ink-secondary hover:text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-surface-muted text-ink-secondary hover:text-ink-primary hover:bg-card-surface border border-control-border text-xs font-semibold transition-colors cursor-pointer"
                       >
                         <Clock
                           className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
@@ -1174,7 +1175,7 @@ function StoryReaderModalInner({
                         type="button"
                         data-testid="story-reader-timeline-link"
                         onClick={() => onJumpToTimelineEra(fallbackEra)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-surface-muted text-ink-secondary hover:text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-surface-muted text-ink-secondary hover:text-ink-primary hover:bg-card-surface border border-control-border text-xs font-semibold transition-colors cursor-pointer"
                       >
                         <Clock
                           className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
@@ -1196,7 +1197,7 @@ function StoryReaderModalInner({
                         block: 'nearest',
                       });
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-surface-muted text-[#1F4E5F] hover:text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-surface-muted text-blue-brick hover:text-ink-primary hover:bg-card-surface border border-control-border text-xs font-semibold transition-colors cursor-pointer"
                   >
                     <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>
@@ -1229,7 +1230,7 @@ function StoryReaderModalInner({
                                 ? 'Play this story instead'
                                 : 'Play read-aloud'
                           }
-                          className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0 shadow-card"
+                          className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0 shadow-card"
                         >
                           {isPlaying && !isPaused ? (
                             <Pause className="w-5 h-5" aria-hidden="true" />
@@ -1271,8 +1272,8 @@ function StoryReaderModalInner({
                                   onClick={() => audioActions.setNarratorVoice?.(voice)}
                                   className={`px-2.5 py-1.5 min-h-[36px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                                     active
-                                      ? 'bg-potteries-brick text-white shadow-card'
-                                      : 'text-ink-primary hover:bg-white/70'
+                                      ? 'bg-potteries-brick text-scrim-espresso shadow-card'
+                                      : 'text-ink-primary hover:bg-card-surface/70'
                                   }`}
                                 >
                                   {voice === 'female' ? 'Female' : 'Male'}
@@ -1322,7 +1323,7 @@ function StoryReaderModalInner({
                           onClick={() =>
                             audioActions.playStory(story, queueIds, currentSegmentIndex)
                           }
-                          className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-potteries-brick text-scrim-espresso font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
                         >
                           Retry
                         </button>
@@ -1344,14 +1345,14 @@ function StoryReaderModalInner({
                           <button
                             type="button"
                             onClick={handleTogglePlayPause}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full bg-potteries-brick text-scrim-espresso font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer"
                           >
                             Switch to this story
                           </button>
                           <button
                             type="button"
                             onClick={audioActions.stopSpeech}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full bg-surface-muted text-ink-primary border border-control-border hover:bg-white font-semibold transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full bg-surface-muted text-ink-primary border border-control-border hover:bg-card-surface font-semibold transition-colors cursor-pointer"
                           >
                             Stop
                           </button>
@@ -1375,7 +1376,7 @@ function StoryReaderModalInner({
                             onClick={() => setTranscriptOpen((prev) => !prev)}
                             className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                               transcriptOpen
-                                ? 'bg-ink-primary text-white border-ink-primary'
+                                ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                                 : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                             }`}
                           >
@@ -1454,10 +1455,10 @@ function StoryReaderModalInner({
               </section>
             )}
 
-            {/* Read-Aloud Story Paragraphs (narrative-first so mobile readers see the story immediately) */}
+            {/* Read-Aloud Story Paragraphs (airy Option A editorial typography) */}
             <div
               data-testid="story-reader-paragraphs"
-              className="space-y-3 text-[16.5px] sm:text-[17px] leading-[1.72] text-[#2B2723]"
+              className="space-y-4 sm:space-y-5 text-[17px] sm:text-[18px] leading-[1.8] text-ink-primary"
             >
               {!fullStory && manifestStatus === 'loading' ? (
                 <div
@@ -1498,7 +1499,7 @@ function StoryReaderModalInner({
                       setManifestStatus('loading');
                       setManifestRetryCount((prev) => prev + 1);
                     }}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
                   >
                     <span>Retry</span>
                   </button>
@@ -1518,7 +1519,7 @@ function StoryReaderModalInner({
                       data-active-segment={isActiveSegment ? 'true' : undefined}
                       className={`flex items-start gap-2.5 rounded-r-xl border-l-4 transition-[background-color,border-color] duration-200 ${
                         isActiveSegment
-                          ? 'border-[#1F5E5B] bg-[#1F5E5B]/8 pl-3.5 pr-2.5 py-2 text-ink-primary'
+                          ? 'border-potteries-brick bg-potteries-brick/10 pl-3.5 pr-2.5 py-2 text-ink-primary'
                           : 'border-transparent pl-0 py-0.5'
                       }`}
                     >
@@ -1531,8 +1532,8 @@ function StoryReaderModalInner({
                           title={`Listen from paragraph ${idx + 1}`}
                           className={`shrink-0 mt-0.5 inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border transition-colors cursor-pointer ${
                             isActiveSegment
-                              ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
-                              : 'bg-surface-muted text-[#1F5E5B] border-control-border hover:bg-[#1F5E5B] hover:text-white'
+                              ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                              : 'bg-surface-muted text-potteries-brick border-control-border hover:bg-potteries-brick hover:text-scrim-espresso'
                           }`}
                         >
                           <Volume2 className="w-4 h-4" aria-hidden="true" />
@@ -1552,17 +1553,19 @@ function StoryReaderModalInner({
                 }}
                 aria-current={isDidYouKnowActive ? 'true' : undefined}
                 data-active-segment={isDidYouKnowActive ? 'true' : undefined}
-                className={`rounded-2xl bg-[#FDF3E7] border p-4 sm:p-5 space-y-1.5 transition-[border-color,box-shadow] duration-200 ${
+                className={`rounded-2xl bg-card-surface border p-4 sm:p-5 space-y-1.5 transition-[border-color,box-shadow] duration-200 ${
                   isDidYouKnowActive
-                    ? 'border-[#E7D09D] border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
-                    : 'border-[#E7D09D]'
+                    ? 'border-potteries-brick border-l-4 ring-2 ring-potteries-brick/20'
+                    : 'border-potteries-brick/45'
                 }`}
               >
-                <div className="flex items-center gap-2 text-[#7A5714]">
+                <div className="flex items-center gap-2 text-potteries-brick">
                   <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <h3 className="text-micro-label font-sans">Quick Fact · Show a Kid</h3>
                 </div>
-                <p className="text-copy-secondary text-[#3A2B12]">{story.didYouKnow}</p>
+                <p className="text-copy-secondary text-ink-primary leading-relaxed">
+                  {story.didYouKnow}
+                </p>
               </section>
             )}
 
@@ -1575,16 +1578,18 @@ function StoryReaderModalInner({
                 aria-current={isSpotItActive ? 'true' : undefined}
                 data-active-segment={isSpotItActive ? 'true' : undefined}
                 aria-labelledby="spot-it-heading"
-                className="rounded-2xl bg-[#EEF4F0] border border-[#3E5C45]/45 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-card"
+                className="rounded-2xl bg-card-surface border border-[#3E5C45]/60 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-card"
               >
                 <div className="flex-1 min-w-0 space-y-1.5">
-                  <div className="flex items-center gap-2 text-[#3E5C45]">
+                  <div className="flex items-center gap-2 text-[#C8E6C9]">
                     <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <h3 id="spot-it-heading" className="text-micro-label font-sans">
                       Look for this today
                     </h3>
                   </div>
-                  <p className="text-copy-secondary text-[#1F3A26]">{story.spotToday}</p>
+                  <p className="text-copy-secondary text-ink-primary leading-relaxed">
+                    {story.spotToday}
+                  </p>
                 </div>
 
                 <button
@@ -1597,7 +1602,7 @@ function StoryReaderModalInner({
                       storyMapLayer.layerId
                     )
                   }
-                  className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#1F5E5B] text-white hover:bg-[#174846] text-xs font-semibold shadow-card transition-colors cursor-pointer"
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
                 >
                   <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Explore on the {storyMapLayer.yearLabel} Map</span>
@@ -1655,7 +1660,7 @@ function StoryReaderModalInner({
                         key={pairId}
                         type="button"
                         onClick={() => onJumpToCompare(pairId)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted hover:border-blue-brick text-xs font-semibold cursor-pointer transition-colors"
                       >
                         <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>
@@ -1693,9 +1698,9 @@ function StoryReaderModalInner({
                 return (
                   <section
                     aria-labelledby="who-lived-here-heading"
-                    className="rounded-2xl bg-white border border-border-hairline p-4 sm:p-5 space-y-3 shadow-card"
+                    className="rounded-2xl bg-card-surface border border-border-hairline p-4 sm:p-5 space-y-3 shadow-card"
                   >
-                    <div className="flex items-center gap-2 text-[#1F4E5F]">
+                    <div className="flex items-center gap-2 text-blue-brick">
                       <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <h3 id="who-lived-here-heading" className="text-micro-label font-sans">
                         Who Lived Nearby? · {residentSpanLabel}
@@ -1718,7 +1723,7 @@ function StoryReaderModalInner({
                                 {resident.oldNo}, Trent Terrace · {resident.dates}
                               </span>
                             </span>
-                            <span className="block text-copy-secondary font-medium text-[#1F5E5B]">
+                            <span className="block text-copy-secondary font-medium text-blue-brick">
                               {resident.tradeOrRole}
                             </span>
                             <span className="block text-copy-secondary text-ink-secondary">
@@ -1786,8 +1791,8 @@ function StoryReaderModalInner({
                         }
                         className={`px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                           isOpen
-                            ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
-                            : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                            ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                            : 'bg-card-surface text-ink-primary border-control-border hover:bg-paper-bg'
                         }`}
                       >
                         {entry.term}
@@ -1802,7 +1807,7 @@ function StoryReaderModalInner({
                     return (
                       <section
                         aria-label={`Meaning of ${selected.term}`}
-                        className={`${DISCLOSURE_REVEAL_CLASS} rounded-xl bg-white border border-border-hairline p-3 space-y-1 text-copy-secondary`}
+                        className={`${DISCLOSURE_REVEAL_CLASS} rounded-xl bg-card-surface border border-border-hairline p-3 space-y-1 text-copy-secondary`}
                       >
                         <p className="font-semibold text-ink-primary">{selected.term}</p>
                         <p className="text-ink-secondary">{selected.plainEnglish}</p>
@@ -1825,7 +1830,7 @@ function StoryReaderModalInner({
                     <button
                       type="button"
                       onClick={() => onJumpToGalleryQuery(story.galleryQuery)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-white text-ink-primary border border-control-border hover:bg-surface-muted hover:border-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-card-surface text-ink-primary border border-control-border hover:bg-surface-muted hover:border-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
                     >
                       <Images
                         className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
@@ -1839,7 +1844,7 @@ function StoryReaderModalInner({
                   <HorizontalScrollStrip
                     key={story.id}
                     alwaysScrollable
-                    surfaceColor="#F8F5EE"
+                    surfaceColor="#171614"
                     nudgeLabel="more photos from this place"
                     scrollerClassName="pb-1"
                   >
@@ -1851,7 +1856,7 @@ function StoryReaderModalInner({
                             key={photo.file}
                             type="button"
                             onClick={() => onSelectImage(photo, storyPhotos)}
-                            className="shrink-0 w-44 sm:w-48 text-left rounded-xl overflow-hidden bg-white border border-control-border hover:border-potteries-brick transition-colors cursor-pointer group"
+                            className="shrink-0 w-44 sm:w-48 text-left rounded-xl overflow-hidden bg-card-surface border border-control-border hover:border-potteries-brick transition-colors cursor-pointer group"
                           >
                             <span
                               className={
@@ -1932,7 +1937,7 @@ function StoryReaderModalInner({
               handleNavigate(prevStory);
             }}
             className={`inline-flex items-center justify-center gap-1 px-3 sm:px-3.5 py-2.5 min-w-[48px] min-h-[48px] rounded-xl bg-paper-bg text-ink-primary border border-control-border text-xs sm:text-sm font-semibold transition-colors shrink-0 ${
-              prevStory ? 'hover:bg-white cursor-pointer' : 'opacity-40 cursor-not-allowed'
+              prevStory ? 'hover:bg-card-surface cursor-pointer' : 'opacity-40 cursor-not-allowed'
             }`}
           >
             <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -1949,14 +1954,14 @@ function StoryReaderModalInner({
               if (!nextStory) return;
               handleNavigate(nextStory);
             }}
-            className={`flex-1 sm:flex-initial min-w-0 inline-flex items-center justify-between sm:justify-center gap-2 px-3.5 sm:px-4 py-2 min-h-[48px] rounded-xl bg-potteries-brick text-white text-xs sm:text-sm font-semibold transition-colors ${
+            className={`flex-1 sm:flex-initial min-w-0 inline-flex items-center justify-between sm:justify-center gap-2 px-3.5 sm:px-4 py-2 min-h-[48px] rounded-xl bg-potteries-brick text-scrim-espresso text-xs sm:text-sm font-semibold transition-colors ${
               nextStory
                 ? 'hover:bg-potteries-brick-hover cursor-pointer'
                 : 'opacity-40 cursor-not-allowed'
             }`}
           >
             <span className="flex flex-col items-start text-left min-w-0 sm:hidden">
-              <span className="text-xs uppercase tracking-wider text-white/80 font-semibold leading-tight">
+              <span className="text-xs uppercase tracking-wider text-scrim-espresso/75 font-semibold leading-tight">
                 {nextStory ? 'Next Stop' : 'Trail Complete'}
               </span>
               <span className="text-xs font-semibold leading-snug line-clamp-2">

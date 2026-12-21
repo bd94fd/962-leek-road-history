@@ -321,7 +321,7 @@ export const CitationList = memo(function CitationList({
                         rel="noopener noreferrer"
                         aria-label={`Archived copy of ${src.label}${archive.status === 'captured' ? ` captured ${archive.capturedAt}` : ''} (opens in new tab)`}
                         title={`Archived copy${archive.status === 'captured' ? ` · ${archive.capturedAt}` : ''}`}
-                        className="shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2 py-1 sm:px-1.5 sm:py-0.5 rounded border text-xs font-normal bg-white text-blue-brick border-control-border hover:bg-surface-muted transition-colors whitespace-normal"
+                        className="shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2 py-1 sm:px-1.5 sm:py-0.5 rounded border text-xs font-normal bg-card-surface text-blue-brick border-control-border hover:bg-surface-muted transition-colors whitespace-normal"
                       >
                         <Archive className="w-3 h-3 shrink-0" aria-hidden="true" />
                         <span className="hidden @[340px]:inline">Archived</span>
@@ -334,7 +334,7 @@ export const CitationList = memo(function CitationList({
                         onClick={() => onInspectSource(src.id)}
                         aria-label={`Inspect ${src.label} in Sources`}
                         title="Inspect in Sources"
-                        className="shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2 py-1 sm:px-1.5 sm:py-0.5 rounded border text-xs font-normal bg-white text-blue-brick border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
+                        className="shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2 py-1 sm:px-1.5 sm:py-0.5 rounded border text-xs font-normal bg-card-surface text-blue-brick border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
                       >
                         <BookOpen className="w-3 h-3 shrink-0" aria-hidden="true" />
                         <span className="hidden @[340px]:inline">Sources</span>
@@ -353,7 +353,7 @@ export const CitationList = memo(function CitationList({
                       className={`print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2 py-1 sm:px-1.5 sm:py-0.5 rounded border text-xs font-normal transition-colors cursor-pointer ${
                         isCopied
                           ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                          : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
+                          : 'bg-card-surface text-blue-brick border-control-border hover:bg-surface-muted'
                       }`}
                     >
                       {isCopied ? (
@@ -375,8 +375,8 @@ export const CitationList = memo(function CitationList({
                         onClick={() => toggleNote(id)}
                         className={`print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded border text-xs font-normal transition-colors cursor-pointer ${
                           isExpanded
-                            ? 'bg-blue-brick text-white border-blue-brick'
-                            : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
+                            ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                            : 'bg-card-surface text-blue-brick border-control-border hover:bg-surface-muted'
                         }`}
                       >
                         <Info className="w-3 h-3 shrink-0" aria-hidden="true" />

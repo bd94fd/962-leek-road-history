@@ -193,14 +193,14 @@ export const LANDMARK_WALK_BY_ID: ReadonlyMap<string, WalkingDistanceInfo> = new
 );
 
 export const MAP_PIN_CATEGORY_COLORS: Readonly<Record<PinFilter, string>> = {
-  All: '#141210',
+  All: ARCHIVAL_PALETTE.potteriesBrick,
   '962 & Terrace': ARCHIVAL_PALETTE.potteriesBrick,
-  'Core Landmark': ARCHIVAL_PALETTE.blueBrick,
-  'Terrace & Architecture': '#4A6378',
+  'Core Landmark': ARCHIVAL_PALETTE.potteriesBrick,
+  'Terrace & Architecture': ARCHIVAL_PALETTE.blueBrick,
   'Waterway & Canal': '#1F5E5B',
   'Railway & Transport': '#5C4738',
   'Civic & Heritage': '#3E5C45',
-  'Historic Photo': '#4A6378',
+  'Historic Photo': ARCHIVAL_PALETTE.blueBrick,
   'Geology & Mining': '#7C5A3B',
 };
 
@@ -245,8 +245,11 @@ function getPinColor(landmark: MapLandmark): string {
 export function createClusterIcon(count: number, hasSelected: boolean): L.DivIcon {
   const size = count >= 10 ? 40 : 34;
   const bg = hasSelected ? ARCHIVAL_PALETTE.potteriesBrick : ARCHIVAL_PALETTE.blueBrick;
+  const glow = hasSelected
+    ? '0 0 12px rgba(224,159,62,0.7), 0 2px 8px rgba(20,19,17,0.6)'
+    : '0 2px 8px rgba(20,19,17,0.55)';
   const html = `
-    <div style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:9999px;background:${bg};color:#FFFFFF;font-weight:700;font-size:13px;font-family:Inter,system-ui,sans-serif;border:2.5px solid #F8F5EE;box-shadow:0 2px 8px rgba(30,28,26,0.42);">
+    <div style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:9999px;background:${bg};color:${ARCHIVAL_PALETTE.scrimEspresso};font-weight:700;font-size:13px;font-family:Inter,system-ui,sans-serif;border:2.5px solid ${ARCHIVAL_PALETTE.paperBg};box-shadow:${glow};">
       <span>${count}</span>
     </div>
   `;
@@ -297,9 +300,13 @@ export function createStatutoryHeritageIcon(
             designation === 'Grade II* Listed Building'
           ? 'II*'
           : 'II';
+  const fg =
+    designation === 'Scheduled Monument' || designation === 'Conservation Area'
+      ? '#FFFFFF'
+      : ARCHIVAL_PALETTE.scrimEspresso;
   const html = `
     <div style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;">
-      <div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;background:${bg};color:#FFFFFF;font-weight:700;font-size:12px;font-family:Inter,system-ui,sans-serif;border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(30,28,26,0.42);">
+      <div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;background:${bg};color:${fg};font-weight:700;font-size:12px;font-family:Inter,system-ui,sans-serif;border:2px solid ${ARCHIVAL_PALETTE.paperBg};box-shadow:0 2px 6px rgba(20,19,17,0.55);">
         <span>${badge}</span>
       </div>
     </div>
@@ -314,16 +321,24 @@ export function createStatutoryHeritageIcon(
 }
 
 export function createPinIcon(landmark: MapLandmark, isSelected: boolean): L.DivIcon {
-  const fill = getPinColor(landmark);
-  const size = isSelected ? 34 : landmark.isTarget ? 30 : 24;
+  const fill = isSelected ? ARCHIVAL_PALETTE.potteriesBrick : getPinColor(landmark);
+  const size = isSelected ? 36 : landmark.isTarget ? 32 : 26;
   const ring = isSelected
-    ? 'stroke="#F8F5EE" stroke-width="2.5"'
-    : 'stroke="#FFFFFF" stroke-width="1.8"';
+    ? `stroke="${ARCHIVAL_PALETTE.inkPrimary}" stroke-width="2.6"`
+    : `stroke="${ARCHIVAL_PALETTE.paperBg}" stroke-width="2"`;
+  const isAmberPin = fill === ARCHIVAL_PALETTE.potteriesBrick;
+  const shadow =
+    isSelected || landmark.isTarget
+      ? 'drop-shadow(0 0 8px rgba(224,159,62,0.85)) drop-shadow(0 2px 5px rgba(20,19,17,0.72))'
+      : isAmberPin
+        ? 'drop-shadow(0 0 5px rgba(224,159,62,0.55)) drop-shadow(0 2px 4px rgba(20,19,17,0.6))'
+        : 'drop-shadow(0 2px 4px rgba(20,19,17,0.6))';
+  const dotFill = isAmberPin ? ARCHIVAL_PALETTE.scrimEspresso : ARCHIVAL_PALETTE.inkPrimary;
   const html = `
-    <div style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;filter:drop-shadow(0 2px 4px rgba(30,28,26,0.38));">
+    <div style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;filter:${shadow};">
       <svg viewBox="0 0 28 34" width="${size}" height="${Math.round(size * 1.2)}" aria-hidden="true">
         <path d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14c0 9.1 12.5 18.5 12.5 18.5S26.5 23.1 26.5 14C26.5 7.1 20.9 1.5 14 1.5z" fill="${fill}" ${ring} />
-        <circle cx="14" cy="13.5" r="${landmark.isTarget ? '4.8' : '3.8'}" fill="#F8F5EE" />
+        <circle cx="14" cy="13.5" r="${landmark.isTarget ? '4.8' : '3.8'}" fill="${dotFill}" />
       </svg>
     </div>
   `;

@@ -195,7 +195,7 @@ function MiniPlayerRetryButton() {
       onClick={() => {
         void retryLastSpeech();
       }}
-      className="inline-flex items-center justify-center gap-1 px-3 min-h-[36px] rounded-full bg-potteries-brick hover:bg-potteries-brick-hover text-white text-xs font-semibold transition-colors cursor-pointer"
+      className="inline-flex items-center justify-center gap-1 px-3 min-h-[36px] rounded-full bg-potteries-brick hover:bg-potteries-brick-hover text-scrim-espresso text-xs font-semibold transition-colors cursor-pointer"
     >
       <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
       <span>Retry</span>
@@ -221,7 +221,7 @@ function MiniPlayerErrorTranscriptButton({
       aria-label={transcriptOpen ? 'Hide live transcript' : 'Show live transcript'}
       className={`inline-flex items-center justify-center gap-1 px-3 min-h-[36px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
         transcriptOpen
-          ? 'bg-potteries-brick text-white'
+          ? 'bg-potteries-brick text-scrim-espresso'
           : 'bg-white/15 hover:bg-white/25 text-white'
       }`}
     >
@@ -286,7 +286,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
       ref={asideRef}
       aria-label="Audio tour mini-player"
       data-testid="audio-tour-mini-player"
-      className="dark-surface miniplayer-reveal print-hidden fixed left-2 right-2 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px)+0.75rem)] md:bottom-4 md:left-auto md:right-4 md:w-[540px] z-35 rounded-2xl bg-ink-primary text-paper-bg border border-white/15 shadow-modal px-3 py-2"
+      className="dark-surface miniplayer-reveal print-hidden fixed left-2 right-2 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px)+0.75rem)] md:bottom-4 md:left-auto md:right-4 md:w-[540px] z-35 rounded-2xl bg-scrim-espresso/95 backdrop-blur-md text-ink-primary border border-border-hairline shadow-modal px-3 py-2"
     >
       {speechError ? (
         <div>
@@ -296,7 +296,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
           >
             <div className="min-w-0 flex items-start gap-2 flex-1">
               <span
-                className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-potteries-brick text-white shrink-0 mt-0.5 sm:mt-0"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-potteries-brick text-scrim-espresso shrink-0 mt-0.5 sm:mt-0"
                 aria-hidden="true"
               >
                 <CircleAlert className="w-4 h-4" />
@@ -331,7 +331,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
             <div className="min-w-0 flex items-center justify-between gap-2">
               <div className="min-w-0 flex items-center gap-2 flex-1">
                 <span
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-potteries-brick text-white shrink-0"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-potteries-brick text-scrim-espresso shrink-0"
                   aria-hidden="true"
                 >
                   <Volume2 className="w-4 h-4" />
@@ -359,7 +359,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
                     aria-label="Midlands Female narrator"
                     className={`px-2 min-h-[34px] sm:min-h-[28px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                       narratorVoice === 'female'
-                        ? 'bg-potteries-brick text-white'
+                        ? 'bg-potteries-brick text-scrim-espresso'
                         : 'text-white/75 hover:text-white'
                     }`}
                   >
@@ -372,7 +372,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
                     aria-label="Midlands Male narrator"
                     className={`px-2 min-h-[34px] sm:min-h-[28px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                       narratorVoice === 'male'
-                        ? 'bg-potteries-brick text-white'
+                        ? 'bg-potteries-brick text-scrim-espresso'
                         : 'text-white/75 hover:text-white'
                     }`}
                   >
@@ -411,7 +411,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
                   type="button"
                   onClick={toggleMiniPlayPause}
                   aria-label={isPaused ? 'Resume audio tour' : 'Pause audio tour'}
-                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] md:min-w-[34px] md:min-h-[34px] rounded-full bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] md:min-w-[34px] md:min-h-[34px] rounded-full bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover transition-colors cursor-pointer"
                 >
                   {isPaused ? (
                     <Play className="w-4 h-4" aria-hidden="true" />
@@ -465,7 +465,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
                   aria-label={transcriptOpen ? 'Hide live transcript' : 'Show live transcript'}
                   className={`inline-flex items-center justify-center gap-1 px-2.5 min-w-[44px] min-h-[44px] md:min-h-[32px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                     transcriptOpen
-                      ? 'bg-potteries-brick text-white'
+                      ? 'bg-potteries-brick text-scrim-espresso'
                       : 'bg-white/10 hover:bg-white/20 text-white'
                   }`}
                 >

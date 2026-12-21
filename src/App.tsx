@@ -181,7 +181,7 @@ function TabLoadingFallback() {
       data-testid="tab-loading-fallback"
       role="status"
       aria-live="polite"
-      className="print-hidden min-h-screen bg-white rounded-xl border border-border-hairline p-6 space-y-4 animate-pulse motion-reduce:animate-none"
+      className="print-hidden min-h-screen bg-card-surface rounded-xl border border-border-hairline p-6 space-y-4 animate-pulse motion-reduce:animate-none"
     >
       <div className="h-6 w-64 rounded bg-surface-muted" />
       <div className="h-4 w-full max-w-2xl rounded bg-surface-muted/80" />
@@ -325,9 +325,9 @@ function AppModalsLoadingFallback({ onClose }: { onClose: () => void }) {
       role="status"
       aria-live="polite"
       data-testid="app-modals-loading-fallback"
-      className="print-hidden fixed inset-0 z-50 flex items-center justify-center bg-ink-primary/60 backdrop-blur-xs p-4"
+      className="print-hidden fixed inset-0 z-50 flex items-center justify-center bg-scrim-espresso/75 backdrop-blur-xs p-4"
     >
-      <div className="bg-white rounded-2xl border border-border-hairline shadow-modal px-5 py-4 flex items-center gap-4 max-w-sm w-full">
+      <div className="bg-card-surface rounded-2xl border border-border-hairline shadow-modal px-5 py-4 flex items-center gap-4 max-w-sm w-full">
         <span
           aria-hidden="true"
           className="w-5 h-5 rounded-full border-2 border-border-hairline border-t-potteries-brick animate-spin motion-reduce:animate-none shrink-0"
@@ -2346,7 +2346,7 @@ export default function App() {
             </a>
 
             {/* Sleek Editorial Masthead */}
-            <header className="relative z-40 border-b border-border-hairline bg-white/95 backdrop-blur-sm">
+            <header className="relative z-40 border-b border-border-hairline bg-scrim-espresso/95 backdrop-blur-sm">
               <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0 flex-1">
@@ -2426,7 +2426,7 @@ export default function App() {
             {/* Streamlined Sticky Top Navigation Bar (Desktop & Tablet >= md) */}
             <div
               ref={stickyNavRef}
-              className="print-hidden hidden md:block sticky top-0 z-30 border-b border-border-hairline bg-white/95 backdrop-blur-md"
+              className="print-hidden hidden md:block sticky top-0 z-30 border-b border-border-hairline bg-scrim-espresso/95 backdrop-blur-md"
             >
               <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative">
                 <nav
@@ -2444,10 +2444,10 @@ export default function App() {
                     tabRefs={primaryTabRefs}
                     className="flex items-center gap-2 w-max md:w-full"
                     getTabClassName={(active) =>
-                      `inline-flex items-center gap-2 shrink-0 min-h-[44px] px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                      `inline-flex items-center gap-2 shrink-0 min-h-[44px] px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                         active
-                          ? 'bg-potteries-brick text-white shadow-card'
-                          : 'bg-paper-bg/85 text-ink-secondary border border-control-border hover:bg-surface-muted hover:text-ink-primary'
+                          ? 'bg-potteries-brick text-scrim-espresso shadow-card'
+                          : 'bg-card-surface text-ink-secondary border border-control-border hover:bg-surface-muted hover:text-ink-primary'
                       }`
                     }
                     renderTabContent={(item) => {
@@ -2483,21 +2483,21 @@ export default function App() {
                 <div
                   role="alert"
                   data-testid="print-error-banner"
-                  className="print-hidden bg-paper-bg border border-[#E6B8AF] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
+                  className="print-hidden bg-card-surface border border-potteries-brick/45 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
                 >
-                  <p className="font-medium text-potteries-brick-hover">{printError.message}</p>
+                  <p className="font-medium text-potteries-brick">{printError.message}</p>
                   <div className="flex items-center gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={printError.retry}
-                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover cursor-pointer"
+                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover cursor-pointer"
                     >
                       Retry print
                     </button>
                     <button
                       type="button"
                       onClick={() => setPrintError(null)}
-                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-control-border hover:bg-paper-bg cursor-pointer"
+                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-surface-muted text-ink-primary border border-control-border hover:bg-paper-bg cursor-pointer"
                     >
                       Dismiss
                     </button>
@@ -2510,7 +2510,7 @@ export default function App() {
                   role="status"
                   aria-live="polite"
                   data-testid="route-notice-banner"
-                  className="print-hidden bg-paper-bg border border-border-hairline rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
+                  className="print-hidden bg-card-surface border border-border-hairline rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
                 >
                   <p className="text-blue-brick">{routeNotice.message}</p>
                   <div className="flex items-center gap-2 shrink-0">
@@ -2521,7 +2521,7 @@ export default function App() {
                           const target = routeNotice.actionTab;
                           if (target) handleSelectTab(target);
                         }}
-                        className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-blue-brick text-white hover:bg-blue-brick-hover cursor-pointer"
+                        className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-blue-brick text-scrim-espresso hover:bg-blue-brick-hover cursor-pointer"
                       >
                         {routeNotice.actionLabel}
                       </button>
@@ -2529,7 +2529,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setRouteNotice(null)}
-                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-control-border hover:bg-paper-bg cursor-pointer"
+                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-surface-muted text-ink-primary border border-control-border hover:bg-paper-bg cursor-pointer"
                     >
                       Dismiss
                     </button>
@@ -2539,12 +2539,12 @@ export default function App() {
 
               {isPrinting ? (
                 <>
-                  <div className="print-hidden mb-4 flex items-center justify-between gap-3 rounded-xl border border-border-hairline bg-paper-bg px-4 py-2.5 text-sm text-ink-secondary">
+                  <div className="print-hidden mb-4 flex items-center justify-between gap-3 rounded-xl border border-border-hairline bg-card-surface px-4 py-2.5 text-sm text-ink-secondary">
                     <span>Print preview active.</span>
                     <button
                       type="button"
                       onClick={handleExitPrintView}
-                      className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg cursor-pointer transition-colors"
+                      className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-surface-muted text-ink-primary border border-control-border hover:bg-paper-bg cursor-pointer transition-colors"
                     >
                       Exit print view
                     </button>
@@ -2669,7 +2669,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => handleSelectTab('explore')}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full bg-white text-ink-primary border border-control-border hover:bg-paper-bg text-xs font-semibold cursor-pointer transition-colors shrink-0"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full bg-card-surface text-ink-primary border border-control-border hover:bg-paper-bg text-xs font-semibold cursor-pointer transition-colors shrink-0"
                         >
                           <span>Return to Stories</span>
                         </button>
@@ -2770,7 +2770,7 @@ export default function App() {
             </main>
 
             {/* Editorial Footer Landmark */}
-            <footer className="border-t border-border-hairline bg-white mt-4 pb-[calc(5rem+var(--audio-miniplayer-clearance,0px))] md:pb-[var(--audio-miniplayer-clearance,0px)]">
+            <footer className="border-t border-border-hairline bg-scrim-espresso mt-4 pb-[calc(5rem+var(--audio-miniplayer-clearance,0px))] md:pb-[var(--audio-miniplayer-clearance,0px)]">
               <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-ink-secondary">
                 <p>
                   Verified local history from Stoke-on-Trent City Archives, Staffordshire Past
@@ -2780,7 +2780,7 @@ export default function App() {
                 <a
                   href="#top"
                   onClick={handleBackToTop}
-                  className="print-hidden inline-flex items-center min-h-[24px] py-0.5 font-semibold text-blue-brick hover:text-potteries-brick underline shrink-0"
+                  className="print-hidden inline-flex items-center min-h-[24px] py-0.5 font-semibold text-potteries-brick hover:text-potteries-brick-hover underline shrink-0"
                 >
                   Back to top ↑
                 </a>
@@ -2791,7 +2791,7 @@ export default function App() {
             <nav
               ref={mobileBottomNavRef}
               aria-label="Mobile navigation"
-              className="print-hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-border-hairline shadow-bottom-nav pb-[env(safe-area-inset-bottom)]"
+              className="print-hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-scrim-espresso/95 backdrop-blur-md border-t border-border-hairline shadow-bottom-nav pb-[env(safe-area-inset-bottom)]"
             >
               <div className="grid grid-cols-2 max-w-lg mx-auto">
                 {PRIMARY_TABS.map(({ id, mobileLabel, fullTitle, icon: Icon }) => {

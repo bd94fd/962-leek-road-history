@@ -242,7 +242,7 @@ export default function OverviewTab({
       )}
 
       {!(isFiltering && totalOverviewMatches === 0) && (
-        <section className="bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card">
+        <section className="bg-card-surface rounded-2xl border border-border-hairline overflow-hidden shadow-card">
           <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5 bg-[#1A1816] flex flex-col">
               <button
@@ -359,7 +359,7 @@ export default function OverviewTab({
         </section>
       )}
 
-      <div className="print-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-xl border border-border-hairline px-4 py-3">
+      <div className="print-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-card-surface rounded-xl border border-border-hairline px-4 py-3">
         <SearchInput
           id="overview-search"
           inputRef={searchInputRef}
@@ -391,7 +391,7 @@ export default function OverviewTab({
 
       {/* How we verified this (Collapsed by default; auto-expands for search focus or print) */}
       {filteredAuditRows.length > 0 && (
-        <section className="bg-white rounded-2xl border border-border-hairline shadow-card overflow-hidden">
+        <section className="bg-card-surface rounded-2xl border border-border-hairline shadow-card overflow-hidden">
           <details
             data-testid="overview-how-we-verified"
             open={isAuditExpanded}
@@ -435,7 +435,7 @@ export default function OverviewTab({
                     }`}
                   >
                     <div className="md:col-span-4">
-                      <span className="inline-block text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-potteries-brick text-white mb-1.5">
+                      <span className="inline-block text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-potteries-brick text-scrim-espresso font-semibold mb-1.5">
                         {row.verdict}
                       </span>
                       <p className="text-base font-semibold">{row.premise}</p>
@@ -480,7 +480,7 @@ export default function OverviewTab({
       {/* Ground, Geology, Environment & Videos (stacked full-width) */}
       <div className="space-y-6">
         {matchingContextIds.size > 0 && (
-          <section className="bg-white rounded-2xl border border-border-hairline p-6 shadow-card space-y-3">
+          <section className="bg-card-surface rounded-2xl border border-border-hairline p-6 shadow-card space-y-3">
             <div className="flex items-center gap-2 text-blue-brick">
               <Pickaxe className="w-5 h-5" aria-hidden="true" />
               <h2 className="text-xl font-semibold">Geology, Mining &amp; Environmental Context</h2>
@@ -546,7 +546,7 @@ export default function OverviewTab({
         )}
 
         {filteredVideos.length > 0 && (
-          <section className="bg-white rounded-2xl border border-border-hairline p-6 shadow-card flex flex-col gap-4 print:break-inside-auto">
+          <section className="bg-card-surface rounded-2xl border border-border-hairline p-6 shadow-card flex flex-col gap-4 print:break-inside-auto">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-potteries-brick">
                 <Film className="w-5 h-5" aria-hidden="true" />

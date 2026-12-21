@@ -1,26 +1,26 @@
 # DESIGN.md — Bucknall & the Caldon Canal Local History & House Archive
 
 ## 1. Visual Identity & Aesthetic Direction
-- **Theme:** Warm Heritage Editorial meets Audio-First Local Storytelling.
-- **Mood:** Warm, welcoming, photo- and audio-forward local-history guide for Bucknall, Hanley, Abbey Hulton, and the Caldon Canal — paired with an unlisted, museum-grade house-history dossier for **962 Leek Road** reachable via direct private link (`#private/962`, `#private/962/<subtab>`, or `?view=private-962`) inside the **962 & Archive** view. Evokes Staffordshire red-brick terraces, blue-brick plinths, Ordnance Survey paper maps, and warm editorial storytelling.
+- **Theme:** Dark Charcoal Archival Mood & Audio-First Storytelling (Option C) paired with Classic Book-Style Editorial Typography (Option A).
+- **Mood:** Atmospheric, warm-charcoal and espresso canvas (`#171614` / `#141311`) with elevated dark slate story cards (`#22201D`), warm ivory reading text (`#F5F0E6`), and burnished amber-gold accents (`#E09F3E` / `#D9932E`) for audio Play buttons, waveform bars, active tabs, and glowing Story-Year Map pins — paired with an unlisted, museum-grade house-history dossier for **962 Leek Road** reachable via direct private link (`#private/962`, `#private/962/<subtab>`, or `?view=private-962`) inside the **962 & Archive** view.
 - **Zero-Fake-Data Rule:** Every story, date, house number, resident biography, sold price, archive reference, and photograph in this repository is verified primary/secondary evidence. Never invent placeholder residents, synthetic prices, or unverified pre-1950s house numbers for No. 962.
 
 ## 2. Colour Palette
 | Token | Hex | Usage |
 | :--- | :--- | :--- |
-| `paper-bg` | `#F8F5EE` | Primary page canvas (warm archival rag paper) |
-| `card-surface` | `#FFFDF9` | Elevated story cards, tables, modals |
-| `surface-muted` | `#F0EBE1` | Subtle callouts, table headers, filter pills |
-| `ink-primary` | `#221D18` | Body copy & headings |
-| `ink-secondary` | `#595149` | Captions, metadata, secondary labels |
-| `potteries-brick` | `#9E3B24` | Primary accent (Staffordshire terracotta red brick, active tabs, PWA `theme_color`, audio controls) |
-| `potteries-brick-hover` | `#7E240F` | Hover and pressed state for primary red-brick buttons and interactive accents |
-| `blue-brick` | `#2B3A4A` | Secondary accent (Staffordshire blue-brick plinth, archive reference badges) |
-| `blue-brick-hover` | `#1E2A36` | Hover and pressed state for secondary blue-brick controls and links |
-| `brass-gold` | `#B08434` | Heritage accents, WWI / civic callouts |
-| `border-hairline` | `#E2DAD0` | 1px editorial dividers and passive card borders |
-| `control-border` | `#8B8175` | WCAG 1.4.11 (>= 3:1) borders on interactive controls, inputs, buttons and cards |
-| `scrim-espresso` | `#181411` | Warm dark archival scrim for photo overlays, lightbox backdrops, and modal sheets |
+| `paper-bg` | `#171614` | Primary page canvas (deep warm charcoal) |
+| `card-surface` | `#22201D` | Elevated dark slate story cards, tables, modals |
+| `surface-muted` | `#262420` | Subtle dark callouts, table headers, filter pills |
+| `ink-primary` | `#F5F0E6` | Warm ivory body copy & editorial headings |
+| `ink-secondary` | `#B8B0A2` | Muted warm stone captions, metadata, secondary labels |
+| `potteries-brick` | `#E09F3E` | Primary burnished amber-gold accent (Play buttons, active waveform bars, active tabs, glowing map pins, PWA `theme_color`) |
+| `potteries-brick-hover` | `#D9932E` | Hover and pressed state for burnished amber-gold buttons and interactive accents |
+| `blue-brick` | `#8BA4B8` | Secondary muted slate-blue accent for archive reference links and badges |
+| `blue-brick-hover` | `#A5BCD0` | Hover and pressed state for secondary slate-blue controls and links |
+| `brass-gold` | `#E09F3E` | Heritage amber-gold highlights and active audio indicators |
+| `border-hairline` | `#35312B` | Subtle 1px warm charcoal dividers and passive card borders |
+| `control-border` | `#7A7266` | WCAG 1.4.11 (>= 3:1) borders on interactive controls, inputs, buttons and cards |
+| `scrim-espresso` | `#141311` | Deep warm espresso scrim, top/bottom nav chrome, and high-contrast ink on filled amber controls |
 
 ## 3. Typography
 - **Display / Headings:** `Newsreader` (serif), weights 600–700, tight tracking (`-0.02em`).

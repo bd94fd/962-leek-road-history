@@ -228,7 +228,7 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
     <aside
       data-testid="mobile-map-pin-card"
       aria-label={`Selected place: ${landmark.shortTitle}`}
-      className="sheet-reveal md:hidden fixed inset-x-3 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+var(--audio-miniplayer-clearance,0px)+env(safe-area-inset-bottom,0px)+0.5rem)] z-40 max-h-[calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-var(--audio-miniplayer-clearance,0px)-10rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white border border-border-hairline shadow-modal p-3.5 space-y-3"
+      className="sheet-reveal md:hidden fixed inset-x-3 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+var(--audio-miniplayer-clearance,0px)+env(safe-area-inset-bottom,0px)+0.5rem)] z-40 max-h-[calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-var(--audio-miniplayer-clearance,0px)-10rem)] overflow-y-auto overscroll-contain rounded-2xl bg-card-surface/95 backdrop-blur-md border border-control-border/60 shadow-modal p-3.5 space-y-3"
     >
       <div className="flex items-start gap-3">
         {galleryItem && (
@@ -254,11 +254,11 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex items-start justify-between gap-1.5">
             <div className="min-w-0">
-              <h3 className="text-base font-bold text-ink-primary leading-snug">
+              <h3 className="font-serif text-base font-bold text-ink-primary leading-snug">
                 {landmark.shortTitle}
               </h3>
               <p className="inline-flex flex-wrap items-center gap-x-1.5 text-xs text-ink-secondary">
-                <span className="inline-flex items-center gap-1 text-[#1F5E5B] font-semibold">
+                <span className="inline-flex items-center gap-1 text-potteries-brick font-semibold">
                   <Footprints className="w-3 h-3 shrink-0" aria-hidden="true" />
                   <span>{hasUserLocation ? `${walk.label} from you` : walk.shortLabel}</span>
                 </span>
@@ -321,7 +321,7 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
           <button
             type="button"
             onClick={() => onOpenStory(story, storyQueue)}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
           >
             <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Read the story</span>
@@ -330,7 +330,7 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
           <button
             type="button"
             onClick={() => onSelectImage(galleryItem, allLandmarkPhotos)}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
           >
             <ImageIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>View photo</span>
@@ -352,7 +352,7 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
             onClick={handleListenClick}
             className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
               isThisActive
-                ? 'bg-ink-primary text-white border-ink-primary hover:bg-potteries-brick'
+                ? 'bg-ink-primary text-scrim-espresso border-ink-primary hover:bg-potteries-brick'
                 : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
             }`}
           >
@@ -412,7 +412,7 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
               href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-[#1F5E5B]/10 text-[#1F5E5B] border border-[#1F5E5B]/35 hover:bg-[#1F5E5B]/15 text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-semibold"
             >
               <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Directions</span>

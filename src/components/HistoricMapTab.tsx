@@ -1910,6 +1910,7 @@ function HistoricMapTab({
           locateMeBtnRef={locateMeBtnRef}
           osgbReadoutRef={osgbReadoutRef}
           comparisonMode={comparisonMode}
+          isHistoricSepiaActive={comparisonMode !== 'fade' || historicOpacity > 0}
           isSideBySide={isSideBySide}
           isStackedSideBySide={spyglass.isStackedSideBySide}
           activeHistoricBadgeLabel={layers.activeHistoricBadgeLabel}

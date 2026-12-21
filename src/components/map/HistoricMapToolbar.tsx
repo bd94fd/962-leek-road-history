@@ -242,7 +242,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
               onClick={handleSelectEraMap}
               className={`px-2.5 py-1.5 min-h-[44px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                 !isShowingTodayOnly
-                  ? 'bg-potteries-brick text-white shadow-card'
+                  ? 'bg-potteries-brick text-scrim-espresso shadow-card'
                   : 'text-ink-primary hover:bg-card-surface/70'
               }`}
             >
@@ -254,7 +254,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
               onClick={handleSelectTodayMap}
               className={`px-2.5 py-1.5 min-h-[44px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                 isShowingTodayOnly
-                  ? 'bg-ink-primary text-white shadow-card'
+                  ? 'bg-ink-primary text-scrim-espresso shadow-card'
                   : 'text-ink-primary hover:bg-card-surface/70'
               }`}
             >
@@ -270,7 +270,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
               onClick={handleToggleSpyglass}
               className={`inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-full text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
                 comparisonMode === 'spyglass'
-                  ? 'bg-potteries-brick text-white border-potteries-brick'
+                  ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                   : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
               }`}
             >
@@ -290,7 +290,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
               onClick={onToggleMoreTools}
               className={`inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-full text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
                 moreToolsOpen
-                  ? 'bg-ink-primary text-white border-ink-primary'
+                  ? 'bg-ink-primary text-scrim-espresso border-ink-primary'
                   : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
               }`}
             >
@@ -301,7 +301,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   {' '}
                   <span
                     data-testid="more-tools-active-count"
-                    className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-white text-xs font-mono-ref"
+                    className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-mono-ref"
                   >
                     {activeLayerFilterCount}
                   </span>
@@ -343,7 +343,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                         onClick={() => onSelectSpyglassPreset(preset.radius)}
                         className={`min-w-[36px] min-h-[36px] px-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                           active
-                            ? 'bg-potteries-brick text-white shadow-card'
+                            ? 'bg-potteries-brick text-scrim-espresso shadow-card'
                             : 'text-ink-primary hover:bg-card-surface/70'
                         }`}
                       >
@@ -371,7 +371,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   onSelectComparisonMode('fade');
                   setLiveStatus('Returned to standard map view.');
                 }}
-                className="inline-flex items-center gap-1 px-2.5 min-h-[36px] rounded-full text-xs font-semibold bg-ink-primary text-white hover:bg-ink-primary/90 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 min-h-[36px] rounded-full text-xs font-semibold bg-ink-primary text-scrim-espresso hover:bg-ink-primary/90 transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Exit</span>
@@ -389,7 +389,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
       className="bg-card-surface rounded-2xl border border-border-hairline px-3 sm:px-4 py-2.5 shadow-card relative z-30 space-y-2"
     >
       {/* Clean Top Row: Story-Year Map title, Era vs Today toggle, Spyglass, Era & Tools */}
-      <HorizontalScrollStrip surfaceColor="#FFFDF9" nudgeLabel="map controls">
+      <HorizontalScrollStrip surfaceColor="#22201D" nudgeLabel="map controls">
         <div className="flex flex-nowrap sm:flex-wrap items-center justify-between gap-2 min-w-full w-max sm:w-full">
           <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-3 shrink-0">
             <h2 className="sr-only sm:not-sr-only font-serif text-lg font-bold text-ink-primary leading-tight whitespace-nowrap">
@@ -409,7 +409,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                 onClick={handleSelectEraMap}
                 className={`px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   !isShowingTodayOnly
-                    ? 'bg-potteries-brick text-white shadow-card'
+                    ? 'bg-potteries-brick text-scrim-espresso shadow-card'
                     : 'text-ink-primary hover:bg-card-surface/70'
                 }`}
               >
@@ -421,7 +421,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                 onClick={handleSelectTodayMap}
                 className={`px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   isShowingTodayOnly
-                    ? 'bg-ink-primary text-white shadow-card'
+                    ? 'bg-ink-primary text-scrim-espresso shadow-card'
                     : 'text-ink-primary hover:bg-card-surface/70'
                 }`}
               >
@@ -438,7 +438,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
               onClick={handleToggleSpyglass}
               className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
                 comparisonMode === 'spyglass'
-                  ? 'bg-potteries-brick text-white border-potteries-brick'
+                  ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                   : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
               }`}
             >
@@ -458,7 +458,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
               onClick={onToggleMoreTools}
               className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
                 moreToolsOpen
-                  ? 'bg-ink-primary text-white border-ink-primary'
+                  ? 'bg-ink-primary text-scrim-espresso border-ink-primary'
                   : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
               }`}
             >
@@ -469,7 +469,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   {' '}
                   <span
                     data-testid="more-tools-active-count"
-                    className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-white text-xs font-mono-ref"
+                    className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-mono-ref"
                   >
                     {activeLayerFilterCount}
                   </span>
@@ -484,7 +484,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
       {/* Local Theme Pills */}
       <HorizontalScrollStrip
         activeKey={pinFilter}
-        surfaceColor="#FFFDF9"
+        surfaceColor="#22201D"
         nudgeLabel="map theme filters"
       >
         {/* biome-ignore lint/a11y/useSemanticElements: horizontal pill group uses ARIA group instead of fieldset */}
@@ -505,7 +505,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                 }}
                 className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                   active
-                    ? 'bg-ink-primary text-white border-ink-primary shadow-card'
+                    ? 'bg-ink-primary text-scrim-espresso border-ink-primary shadow-card'
                     : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                 }`}
               >
@@ -543,7 +543,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   onClick={() => onSelectComparisonMode('fade')}
                   className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     comparisonMode === 'fade'
-                      ? 'bg-potteries-brick text-white shadow-card'
+                      ? 'bg-potteries-brick text-scrim-espresso shadow-card'
                       : 'text-ink-primary hover:bg-card-surface/70'
                   }`}
                 >
@@ -556,7 +556,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   onClick={() => onSelectComparisonMode('spyglass')}
                   className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     comparisonMode === 'spyglass'
-                      ? 'bg-potteries-brick text-white shadow-card'
+                      ? 'bg-potteries-brick text-scrim-espresso shadow-card'
                       : 'text-ink-primary hover:bg-card-surface/70'
                   }`}
                 >
@@ -569,7 +569,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   onClick={() => onSelectComparisonMode('split')}
                   className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     comparisonMode === 'split'
-                      ? 'bg-potteries-brick text-white shadow-card'
+                      ? 'bg-potteries-brick text-scrim-espresso shadow-card'
                       : 'text-ink-primary hover:bg-card-surface/70'
                   }`}
                 >
@@ -582,7 +582,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   onClick={() => onSelectComparisonMode('side-by-side')}
                   className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     comparisonMode === 'side-by-side'
-                      ? 'bg-potteries-brick text-white shadow-card'
+                      ? 'bg-potteries-brick text-scrim-espresso shadow-card'
                       : 'text-ink-primary hover:bg-card-surface/70'
                   }`}
                 >
@@ -632,7 +632,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                           onClick={() => onSelectSpyglassPreset(preset.radius)}
                           className={`px-3 py-1 min-h-[32px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                             active
-                              ? 'bg-potteries-brick text-white shadow-card'
+                              ? 'bg-potteries-brick text-scrim-espresso shadow-card'
                               : 'text-ink-primary hover:bg-card-surface/70'
                           }`}
                         >
@@ -685,7 +685,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   onClick={() => setTileMode('live')}
                   className={`px-2 py-1 min-h-[32px] rounded-md text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     tileMode === 'live'
-                      ? 'bg-ink-primary text-white'
+                      ? 'bg-ink-primary text-scrim-espresso'
                       : 'text-ink-secondary hover:text-ink-primary'
                   }`}
                 >
@@ -697,7 +697,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   onClick={() => setTileMode('local')}
                   className={`px-2 py-1 min-h-[32px] rounded-md text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     tileMode === 'local'
-                      ? 'bg-potteries-brick text-white'
+                      ? 'bg-potteries-brick text-scrim-espresso'
                       : 'text-ink-secondary hover:text-ink-primary'
                   }`}
                 >
@@ -722,7 +722,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   copiedMapLink
                     ? 'bg-[#2B593F] text-white border-[#2B593F]'
                     : copyMapLinkFailed
-                      ? 'bg-potteries-brick text-white border-potteries-brick'
+                      ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                       : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                 }`}
               >
@@ -821,7 +821,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                       onClick={() => onSelectPlateSheetIndex(index)}
                       className={`px-2.5 py-1 min-h-[32px] rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
                         active
-                          ? 'bg-potteries-brick text-white border-potteries-brick'
+                          ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                           : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                       }`}
                     >

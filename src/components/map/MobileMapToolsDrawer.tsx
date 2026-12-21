@@ -224,7 +224,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                 }}
                 className={`px-2 py-1.5 min-h-[40px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   comparisonMode === item.id
-                    ? 'bg-potteries-brick text-white shadow-card'
+                    ? 'bg-potteries-brick text-scrim-espresso shadow-card'
                     : 'text-ink-primary hover:bg-card-surface/70'
                 }`}
               >
@@ -263,7 +263,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                     onClick={() => onSelectSpyglassPreset(preset.radius)}
                     className={`px-3 py-1 min-h-[40px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                       active
-                        ? 'bg-potteries-brick text-white shadow-card'
+                        ? 'bg-potteries-brick text-scrim-espresso shadow-card'
                         : 'text-ink-primary hover:bg-card-surface/70'
                     }`}
                   >
@@ -328,7 +328,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                   onClick={() => onSelectPlateSheetIndex(index)}
                   className={`px-2.5 py-1 min-h-[40px] rounded-lg border text-xs font-semibold cursor-pointer ${
                     index === activePlateSheetIndex
-                      ? 'bg-potteries-brick text-white border-potteries-brick'
+                      ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                       : 'bg-paper-bg text-ink-primary border-control-border'
                   }`}
                 >
@@ -365,7 +365,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                   }}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                     active
-                      ? 'bg-ink-primary text-white border-ink-primary shadow-card'
+                      ? 'bg-ink-primary text-scrim-espresso border-ink-primary shadow-card'
                       : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                   }`}
                 >
@@ -390,7 +390,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
               onClick={() => setTileMode('live')}
               className={`px-2.5 py-1.5 min-h-[40px] rounded-lg text-xs font-semibold border cursor-pointer ${
                 tileMode === 'live'
-                  ? 'bg-ink-primary text-white border-ink-primary'
+                  ? 'bg-ink-primary text-scrim-espresso border-ink-primary'
                   : 'bg-paper-bg text-ink-secondary border-control-border'
               }`}
             >
@@ -402,7 +402,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
               onClick={() => setTileMode('local')}
               className={`px-2.5 py-1.5 min-h-[40px] rounded-lg text-xs font-semibold border cursor-pointer ${
                 tileMode === 'local'
-                  ? 'bg-potteries-brick text-white border-potteries-brick'
+                  ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                   : 'bg-paper-bg text-ink-secondary border-control-border'
               }`}
             >
@@ -429,7 +429,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                 copiedMapLink
                   ? 'bg-[#2B593F] text-white border-[#2B593F]'
                   : copyMapLinkFailed
-                    ? 'bg-potteries-brick text-white border-potteries-brick'
+                    ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                     : 'bg-paper-bg text-ink-primary border-control-border'
               }`}
             >

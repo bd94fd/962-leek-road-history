@@ -19,6 +19,7 @@ interface HistoricMapCanvasProps {
   locateMeBtnRef: RefObject<HTMLButtonElement | null>;
   osgbReadoutRef: RefObject<LiveOsgbReadoutHandle | null>;
   comparisonMode: ComparisonMode;
+  isHistoricSepiaActive?: boolean;
   isSideBySide: boolean;
   isStackedSideBySide: boolean;
   activeHistoricBadgeLabel: string;
@@ -56,6 +57,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
   locateMeBtnRef,
   osgbReadoutRef,
   comparisonMode,
+  isHistoricSepiaActive = true,
   isSideBySide,
   isStackedSideBySide,
   activeHistoricBadgeLabel,
@@ -86,7 +88,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
   return (
     <section
       aria-label="Interactive corridor map"
-      className="lg:col-span-8 -mx-3.5 sm:mx-0 bg-white sm:rounded-2xl border-y sm:border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(480px,calc(100dvh-18rem),646px)]"
+      className="lg:col-span-8 -mx-3.5 sm:mx-0 bg-card-surface sm:rounded-2xl border-y sm:border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(480px,calc(100dvh-18rem),646px)]"
     >
       {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
       <a
@@ -99,7 +101,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
           });
           (inspectorHeadingRef.current ?? inspectorRef.current)?.focus({ preventScroll: true });
         }}
-        className="print-hidden sr-only focus:not-sr-only focus:inline-flex focus:items-center focus:justify-center focus:self-start focus:m-2 focus:px-3 focus:py-2 focus:min-h-[36px] focus:rounded-lg focus:bg-blue-brick focus:text-white focus:text-xs focus:font-semibold focus:outline-2 focus:outline-offset-2 focus:outline-potteries-brick"
+        className="print-hidden sr-only focus:not-sr-only focus:inline-flex focus:items-center focus:justify-center focus:self-start focus:m-2 focus:px-3 focus:py-2 focus:min-h-[36px] focus:rounded-lg focus:bg-potteries-brick focus:text-scrim-espresso focus:text-xs focus:font-semibold focus:outline-2 focus:outline-offset-2 focus:outline-potteries-brick"
       >
         Skip to landmark details
       </a>
@@ -123,12 +125,12 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
                 ? `${isStackedSideBySide ? 'Top' : 'Left'} comparison map pane showing ${activeHistoricBadgeLabel}`
                 : 'Interactive corridor map canvas centred on 962 Leek Road'
             }
-            className="w-full h-full relative z-10"
+            className={`w-full h-full relative z-10 ${isHistoricSepiaActive ? 'historic-map-sepia' : ''}`}
           />
           {isSideBySide && (
             <span
               data-testid="side-by-side-left-badge"
-              className="pointer-events-none absolute top-2 right-2 z-20 px-2.5 py-1 rounded-full bg-ink-primary/85 text-white text-xs font-mono-ref font-semibold shadow-card"
+              className="pointer-events-none absolute top-2 right-2 z-20 px-2.5 py-1 rounded-full bg-scrim-espresso/90 text-ink-primary border border-border-hairline text-xs font-mono-ref font-semibold shadow-card"
             >
               {isStackedSideBySide ? 'Top' : 'Left'}: {activeHistoricBadgeLabel}
             </span>
@@ -147,7 +149,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
             />
             <span
               data-testid="side-by-side-right-badge"
-              className="pointer-events-none absolute top-2 right-2 z-20 px-2.5 py-1 rounded-full bg-blue-brick/90 text-white text-xs font-mono-ref font-semibold shadow-card"
+              className="pointer-events-none absolute top-2 right-2 z-20 px-2.5 py-1 rounded-full bg-blue-brick text-scrim-espresso text-xs font-mono-ref font-semibold shadow-card"
             >
               {isStackedSideBySide ? 'Bottom' : 'Right'}: {activeBaseBadgeLabel}
             </span>
@@ -183,7 +185,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
               data-testid="map-tile-error-overlay"
               role="status"
               aria-live="polite"
-              className="pointer-events-auto w-full max-w-xl flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-[#FDF3E7]/95 backdrop-blur-xs border border-[#E7D09D] shadow-floating text-xs text-[#5C3A14]"
+              className="pointer-events-auto w-full max-w-xl flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-card-surface/95 backdrop-blur-xs border border-potteries-brick/45 shadow-floating text-xs text-ink-primary"
             >
               <div className="flex items-start gap-2 min-w-0">
                 <TriangleExclamationPoint
@@ -194,7 +196,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
                   <p className="font-semibold leading-snug">
                     External map tile service temporarily unavailable or blocked offline
                   </p>
-                  <p className="mt-0.5 leading-snug">
+                  <p className="mt-0.5 leading-snug text-ink-secondary">
                     Affected layer(s): {tileErrorLabels.join(', ')}. Calibrated local archival
                     plates and all {MAP_LANDMARKS.length} corridor landmarks remain available
                     offline.
@@ -206,7 +208,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
                   <button
                     type="button"
                     onClick={() => setTileMode('local')}
-                    className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-3 py-1.5 rounded bg-potteries-brick text-white text-xs font-semibold hover:bg-potteries-brick-hover cursor-pointer"
+                    className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-3 py-1.5 rounded bg-potteries-brick text-scrim-espresso text-xs font-semibold hover:bg-potteries-brick-hover cursor-pointer"
                   >
                     Use Offline Map Scans
                   </button>
@@ -215,7 +217,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
                   <button
                     type="button"
                     onClick={onClearTileErrors}
-                    className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1.5 rounded text-xs font-semibold underline shrink-0 hover:bg-[#5C3A14]/10 cursor-pointer"
+                    className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1.5 rounded text-xs font-semibold text-ink-secondary underline shrink-0 hover:bg-surface-muted hover:text-ink-primary cursor-pointer"
                   >
                     Dismiss
                   </button>
@@ -239,8 +241,8 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
               : 'top-24 left-3'
           } z-30 w-12 h-12 rounded-full border shadow-floating flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60 ${
             isTrackingGps
-              ? 'bg-[#1F5E5B] text-white border-[#1F5E5B] hover:bg-[#174846]'
-              : 'bg-paper-bg text-[#1F5E5B] border-control-border hover:bg-white hover:border-[#1F5E5B]'
+              ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick hover:bg-potteries-brick-hover'
+              : 'bg-card-surface text-potteries-brick border-control-border hover:bg-surface-muted hover:border-potteries-brick'
           }`}
         >
           <LocateFixed
@@ -257,7 +259,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="min-w-0 flex flex-wrap items-center gap-1.5 text-xs font-mono-ref">
-              <span className="px-2 py-0.5 rounded bg-potteries-brick text-white font-semibold whitespace-nowrap">
+              <span className="px-2 py-0.5 rounded bg-potteries-brick text-scrim-espresso font-semibold whitespace-nowrap">
                 Stop {activeTourStop.stepNumber}/{activeTourStopsLength}
               </span>
               <span className="text-ink-primary font-semibold">{activeTourStop.era}</span>
@@ -267,7 +269,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
                 type="button"
                 aria-expanded={mobileTourNarrativeOpen}
                 onClick={() => setMobileTourNarrativeOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-blue-brick hover:bg-surface-muted transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-card-surface border border-control-border text-xs font-semibold text-blue-brick hover:bg-surface-muted transition-colors cursor-pointer"
               >
                 <span>{mobileTourNarrativeOpen ? 'Hide' : 'Notes'}</span>
               </button>

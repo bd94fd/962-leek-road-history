@@ -715,7 +715,7 @@ export const WALKING_ADVENTURES_INDEX: readonly WalkingAdventure[] = [
     durationLabel: deriveAdventureDurationLabel('coal-mills-secrets'),
     coreStopCount: countAdventureStopsByTier('coal-mills-secrets', 'core'),
     extensionStopCount: countAdventureStopsByTier('coal-mills-secrets', 'extension'),
-    accentColor: '#9E3B24',
+    accentColor: '#E09F3E',
     heroImageFile: 'commons_2007_goodwin_transferring_molten_metal.jpg',
     description:
       'Discover coal seams deep beneath your shoes, glowing steel at Ivy House Foundry, Bucknall’s river water-mills and flint mill, and wartime secrets along Leek Road.',

@@ -1,24 +1,24 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-paper-bg: #f8f5ee;
-  --color-card-surface: #fffdf9;
-  --color-surface-muted: #f0ebe1;
-  --color-ink-primary: #221d18;
-  --color-ink-secondary: #595149;
-  --color-potteries-brick: #9e3b24;
-  --color-potteries-brick-hover: #7e240f;
-  --color-blue-brick: #2b3a4a;
-  --color-blue-brick-hover: #1e2a36;
-  --color-brass-gold: #b08434;
-  --color-border-hairline: #e2dad0;
-  --color-control-border: #8b8175;
-  --color-scrim-espresso: #181411;
-  --shadow-card: 0 1px 2px 0 rgba(34, 29, 24, 0.06);
-  --shadow-floating: 0 4px 12px -2px rgba(34, 29, 24, 0.14), 0 2px 4px -2px rgba(34, 29, 24, 0.08);
-  --shadow-modal: 0 18px 40px -12px rgba(34, 29, 24, 0.28), 0 6px 14px -6px rgba(34, 29, 24, 0.14);
-  --shadow-bottom-nav: 0 -2px 10px rgba(34, 29, 24, 0.06);
-  --shadow-divider-glow: 0 0 6px rgba(34, 29, 24, 0.7);
+  --color-paper-bg: #171614;
+  --color-card-surface: #22201d;
+  --color-surface-muted: #262420;
+  --color-ink-primary: #f5f0e6;
+  --color-ink-secondary: #b8b0a2;
+  --color-potteries-brick: #e09f3e;
+  --color-potteries-brick-hover: #d9932e;
+  --color-blue-brick: #8ba4b8;
+  --color-blue-brick-hover: #a5bcd0;
+  --color-brass-gold: #e09f3e;
+  --color-border-hairline: #35312b;
+  --color-control-border: #7a7266;
+  --color-scrim-espresso: #141311;
+  --shadow-card: 0 2px 6px 0 rgba(20, 18, 16, 0.35);
+  --shadow-floating: 0 8px 20px -4px rgba(20, 18, 16, 0.55), 0 3px 8px -2px rgba(20, 18, 16, 0.35);
+  --shadow-modal: 0 24px 48px -12px rgba(20, 18, 16, 0.72), 0 8px 18px -6px rgba(20, 18, 16, 0.45);
+  --shadow-bottom-nav: 0 -4px 16px rgba(20, 18, 16, 0.5);
+  --shadow-divider-glow: 0 0 8px rgba(224, 159, 62, 0.65);
   --font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
   --font-serif: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
   --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
@@ -114,9 +114,9 @@
   body {
     font-family: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
     font-size: 16px;
-    line-height: 1.6;
-    background-color: #f8f5ee;
-    color: #221d18;
+    line-height: 1.65;
+    background-color: #171614;
+    color: #f5f0e6;
   }
 
   h1,
@@ -147,7 +147,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #2b3a4a;
+    outline: 2px solid #e09f3e;
     outline-offset: 2px;
   }
 
@@ -185,7 +185,7 @@
 
   .archive-input-light {
     border: 1px solid var(--color-control-border);
-    background-color: #ffffff;
+    background-color: var(--color-paper-bg);
     color: var(--color-ink-primary);
   }
 
@@ -195,7 +195,7 @@
   }
 
   .archive-input-light:focus {
-    border-color: var(--color-blue-brick);
+    border-color: var(--color-potteries-brick);
   }
 
   .archive-input-dark {
@@ -231,7 +231,15 @@
   }
 }
 
-.leaflet-container .leaflet-control-attribution {
+.leaflet-container {
+  background-color: #141311;
+}
+
+.historic-map-sepia .leaflet-tile-pane {
+  filter: sepia(0.22) contrast(1.03) brightness(0.94);
+}
+
+.leaflet-container.leaflet-container .leaflet-control-attribution {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -239,14 +247,30 @@
   max-width: 100%;
   white-space: normal;
   line-height: 1.25;
+  background: rgba(20, 19, 17, 0.9);
+  color: #b8b0a2;
 }
 
-.leaflet-container .leaflet-control-attribution a {
+.leaflet-container.leaflet-container .leaflet-control-attribution a {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
   min-width: 24px;
   padding: 0 4px;
+  color: #e09f3e;
+}
+
+.leaflet-container.leaflet-container .leaflet-control-scale-line {
+  background: rgba(20, 19, 17, 0.88);
+  color: #f5f0e6;
+  border-color: #7a7266;
+}
+
+.leaflet-container.leaflet-container .leaflet-bar a,
+.leaflet-container.leaflet-container .leaflet-bar a:hover {
+  background-color: #22201d;
+  color: #f5f0e6;
+  border-bottom-color: #35312b;
 }
 
 /* Prevent Leaflet bottom-left scale bar and bottom-right attribution from colliding in Side-by-Side panes across all viewports */
@@ -289,10 +313,10 @@
 
 .leek962-map-pin:focus-visible,
 .leek962-trail-stop-pin:focus-visible {
-  outline: 3px solid #2b3a4a;
+  outline: 3px solid #e09f3e;
   outline-offset: 2px;
   border-radius: 9999px;
-  box-shadow: 0 0 0 5px #f7f4ee;
+  box-shadow: 0 0 0 5px #171614;
 }
 
 .lightbox-surface :focus-visible,
@@ -525,19 +549,19 @@ dialog.lightbox-dialog[open]::backdrop {
   width: 5px;
 }
 .spatial-scroll::-webkit-scrollbar-track {
-  background: rgba(223, 216, 204, 0.35);
+  background: rgba(53, 49, 43, 0.45);
   border-radius: 9999px;
 }
 .spatial-scroll::-webkit-scrollbar-thumb {
-  background: rgba(140, 131, 119, 0.45);
+  background: rgba(184, 176, 162, 0.38);
   border-radius: 9999px;
 }
 .spatial-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(140, 131, 119, 0.7);
+  background: rgba(224, 159, 62, 0.65);
 }
 .spatial-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(140, 131, 119, 0.45) rgba(223, 216, 204, 0.35);
+  scrollbar-color: rgba(184, 176, 162, 0.38) rgba(53, 49, 43, 0.45);
 }
 
 @media (min-width: 64rem) {

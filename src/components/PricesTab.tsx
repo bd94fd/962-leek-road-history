@@ -213,9 +213,9 @@ function ChartReferenceLine({
             width={labelWidth}
             height={17}
             rx={3}
-            fill="#F8F5EE"
+            fill="var(--color-paper-bg)"
             fillOpacity="0.95"
-            stroke="#E2DAD0"
+            stroke="var(--color-border-hairline)"
             strokeWidth="0.75"
           />
           <text
@@ -284,7 +284,7 @@ function ChartPointMarker({
         cx={cx}
         cy={cy}
         r={isSelected ? (point.isTarget ? 7.5 : 6) : point.isTarget ? 5.5 : 4}
-        fill={point.isTarget ? 'var(--color-potteries-brick)' : '#2B3A4A'}
+        fill={point.isTarget ? 'var(--color-potteries-brick)' : 'var(--color-blue-brick)'}
         fillOpacity={point.isTarget ? undefined : isSelected ? 1 : 0.7}
         stroke="#FFFFFF"
         strokeWidth={point.isTarget ? '1.5' : '1.25'}
@@ -437,7 +437,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
                     x2={SVG_W - PAD_R}
                     y1={y}
                     y2={y}
-                    stroke="#E2DAD0"
+                    stroke="var(--color-border-hairline)"
                     strokeWidth="1"
                   />
                   <text
@@ -445,7 +445,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
                     y={y + 4}
                     textAnchor="end"
                     fontSize="12"
-                    fill="#595149"
+                    fill="var(--color-ink-secondary)"
                     fontFamily="ui-monospace, SFMono-Regular, monospace"
                   >
                     {val === 0 ? '£0' : `£${val / 1000}k`}
@@ -464,7 +464,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
                     x2={x}
                     y1={PAD_T + plotH}
                     y2={PAD_T + plotH + 4}
-                    stroke="#8B8175"
+                    stroke="var(--color-control-border)"
                     strokeWidth="1"
                   />
                   <text
@@ -472,7 +472,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
                     y={SVG_H - 10}
                     textAnchor="middle"
                     fontSize="12"
-                    fill="#595149"
+                    fill="var(--color-ink-secondary)"
                     fontFamily="ui-monospace, SFMono-Regular, monospace"
                   >
                     {yr}
@@ -501,7 +501,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
               y={yForPrice(AVG_3YR_TERRACED)}
               x1={PAD_L}
               x2={SVG_W - PAD_R}
-              stroke="#2B3A4A"
+              stroke="var(--color-blue-brick)"
               strokeWidth="1"
               strokeDasharray="2 3"
               opacity="0.7"
