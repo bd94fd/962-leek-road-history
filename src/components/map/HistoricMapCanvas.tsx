@@ -8,6 +8,7 @@ import { SplitCurtainSlider } from '../SplitCurtainSlider';
 import { SpyglassLensOverlay } from '../SpyglassLensOverlay';
 import { StepperControls } from '../StepperControls';
 import { LiveOsgbReadout, type LiveOsgbReadoutHandle } from './HistoricMapWidgets';
+import { MAP_LEGEND_ITEMS } from './mapLeafletIcons';
 
 interface HistoricMapCanvasProps {
   mapWrapperRef: RefObject<HTMLDivElement | null>;
@@ -238,23 +239,20 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
 
       <div className="hidden md:block shrink-0 px-4 py-2.5 bg-paper-bg border-t border-border-hairline space-y-1.5 text-xs text-ink-secondary">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-potteries-brick" aria-hidden="true" />
-              <span>962 Target</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-brick" aria-hidden="true" />
-              <span>Core Landmark</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#4A6378]" aria-hidden="true" />
-              <span>Corridor Photo</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#7C5A3B]" aria-hidden="true" />
-              <span>Colliery / Mining</span>
-            </span>
+          <div
+            className="flex flex-wrap items-center gap-x-3 gap-y-1.5"
+            data-testid="historic-map-legend"
+          >
+            {MAP_LEGEND_ITEMS.map((item) => (
+              <span key={item.id} className="inline-flex items-center gap-1.5">
+                <span
+                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  style={{ backgroundColor: item.color }}
+                  aria-hidden="true"
+                />
+                <span>{item.label}</span>
+              </span>
+            ))}
           </div>
           <LiveOsgbReadout readoutRef={osgbReadoutRef} onJumpToCoordinate={onJumpToCoordinate} />
         </div>

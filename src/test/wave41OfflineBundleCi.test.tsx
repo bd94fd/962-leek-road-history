@@ -704,13 +704,36 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     expect(canalStoriesWithGallery.length).toBeGreaterThan(0);
     expect(canalUrls.length).toBeGreaterThan(corePlateUrls.length + 5);
 
-    // offlineTrails chunk is included in TRAIL_CODE_CHUNK_PREFIXES
+    // offlineTrails and InlineThenNowCompare chunks are included in TRAIL_CODE_CHUNK_PREFIXES
     const tmpDist = fs.mkdtempSync(path.join(os.tmpdir(), 'wave55-trail-chunks-'));
     tempDirs.push(tmpDist);
     fs.mkdirSync(path.join(tmpDist, 'assets'), { recursive: true });
     fs.writeFileSync(path.join(tmpDist, 'assets', 'offlineTrails-abc123.js'), 'export {};');
+    fs.writeFileSync(path.join(tmpDist, 'assets', 'InlineThenNowCompare-def456.js'), 'export {};');
     const chunks = collectTrailCodePrecacheChunks(tmpDist);
     expect(chunks).toContain('/assets/offlineTrails-abc123.js');
+    expect(chunks).toContain('/assets/InlineThenNowCompare-def456.js');
+
+    // Primary linked comparison beforeFile/afterFile plates are cached for walking adventures
+    const { COMPARISON_PAIRS } = await import('../data/comparisonPairs');
+    const stationPair = COMPARISON_PAIRS.find((p) => p.id === 'bucknall-northwood-station');
+    expect(stationPair).toBeDefined();
+    if (stationPair) {
+      const beforeUrl =
+        variantsMap[stationPair.beforeFile]?.w800 ??
+        variantsMap[stationPair.beforeFile]?.w640 ??
+        variantsMap[stationPair.beforeFile]?.w480 ??
+        variantsMap[stationPair.beforeFile]?.thumbNative ??
+        variantsMap[stationPair.beforeFile]?.full;
+      const afterUrl =
+        variantsMap[stationPair.afterFile]?.w800 ??
+        variantsMap[stationPair.afterFile]?.w640 ??
+        variantsMap[stationPair.afterFile]?.w480 ??
+        variantsMap[stationPair.afterFile]?.thumbNative ??
+        variantsMap[stationPair.afterFile]?.full;
+      expect(canalUrls).toContain(beforeUrl);
+      expect(canalUrls).toContain(afterUrl);
+    }
   });
 
   it('Wave 60: stamps LightboxModal into trail code chunks, fails PRECACHE_TRAIL on chunk errors, and prunes stale trails when VERIFY_TRAIL_CODE_CHUNKS fails', async () => {

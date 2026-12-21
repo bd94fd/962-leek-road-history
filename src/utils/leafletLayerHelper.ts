@@ -136,7 +136,7 @@ function buildFeaturePopupHtml(
   overlay: ArcGisGeoJsonOverlay,
   sublayerLabel: string,
   props: Record<string, unknown> | null | undefined
-): { title: string; html: string } {
+): { escapedTitle: string; html: string } {
   const name =
     props?.Name ??
     props?.NAME ??
@@ -151,7 +151,7 @@ function buildFeaturePopupHtml(
       ? props.hyperlink
       : null;
 
-  const title = String(name || sublayerLabel);
+  const escapedTitle = escapeGeoJsonHtml(String(name || sublayerLabel));
   const metaParts: string[] = [escapeGeoJsonHtml(sublayerLabel)];
   if (grade) metaParts.push(`Grade ${escapeGeoJsonHtml(grade)}`);
   if (listEntry) metaParts.push(`List Entry ${escapeGeoJsonHtml(listEntry)}`);
@@ -159,8 +159,8 @@ function buildFeaturePopupHtml(
   const linkHtml = hyperlink
     ? `<br/><a href="${escapeGeoJsonHtml(hyperlink)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Open official record ↗</a>`
     : '';
-  const html = `<div style="font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.45;"><strong>${escapeGeoJsonHtml(title)}</strong><br/><span style="color:#57524C;">${metaParts.join(' · ')}</span>${linkHtml}<br/><span style="font-size:12px;color:#57524C;">${overlay.attribution}</span></div>`;
-  return { title, html };
+  const html = `<div style="font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.45;"><strong>${escapedTitle}</strong><br/><span style="color:#57524C;">${metaParts.join(' · ')}</span>${linkHtml}<br/><span style="font-size:12px;color:#57524C;">${overlay.attribution}</span></div>`;
+  return { escapedTitle, html };
 }
 
 export interface MountedGeoJsonOverlayEntry {
@@ -255,12 +255,14 @@ export function syncGeoJsonOverlays(
                 pane,
               }),
             onEachFeature: (feature, featureLayer) => {
-              const { title, html } = buildFeaturePopupHtml(
+              const { escapedTitle, html } = buildFeaturePopupHtml(
                 def,
                 sub.label,
                 feature?.properties as Record<string, unknown> | null | undefined
               );
-              featureLayer.bindTooltip?.(`${title} (${sub.label})`, { sticky: true });
+              featureLayer.bindTooltip?.(`${escapedTitle} (${escapeGeoJsonHtml(sub.label)})`, {
+                sticky: true,
+              });
               featureLayer.bindPopup?.(html);
             },
           });

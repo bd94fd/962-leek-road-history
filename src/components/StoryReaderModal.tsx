@@ -36,7 +36,7 @@ import {
   useAudioTourProgress,
   useAudioTourTime,
 } from '../contexts/audioTourTypes';
-import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
+import { findComparisonIdsForStory, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { findGlossaryTermsInText } from '../data/localGlossary';
 import type { EnrichedLocalStory } from '../data/localStories';
 import {
@@ -112,7 +112,9 @@ function buildFallbackStoryFromSummary(summary: LocalStorySummary): EnrichedLoca
     title: summary.title,
     hook: summary.hook,
     adventureId: summary.adventureId,
+    routeTier: summary.routeTier,
     themeIds: summary.themeIds,
+    timelineEras: summary.timelineEras,
     era: summary.era,
     landmarkId: summary.landmarkId,
     heroImageFile: summary.heroImageFile,
@@ -461,9 +463,16 @@ function StoryReaderModalInner({
   const sourcesDetailsRef = useRef<HTMLDetailsElement | null>(null);
 
   const comparisonPairIds = useMemo(
-    () => findComparisonIdsForLandmark(story.landmarkId),
-    [story.landmarkId]
+    () => findComparisonIdsForStory(story.id, story.landmarkId),
+    [story.id, story.landmarkId]
   );
+  const [activeComparisonPairId, setActiveComparisonPairId] = useState<string | null>(
+    () => comparisonPairIds[0] ?? null
+  );
+  const resolvedComparisonPairId =
+    activeComparisonPairId && comparisonPairIds.includes(activeComparisonPairId)
+      ? activeComparisonPairId
+      : (comparisonPairIds[0] ?? null);
 
   const glossaryMatches = useMemo(() => {
     const combinedText = [
@@ -478,15 +487,17 @@ function StoryReaderModalInner({
 
   const storyResidents = activeManifest?.residents ?? [];
   const inlineComparisonPair = useMemo(
-    () => activeManifest?.comparisonPairs.find((pair) => pair.id === comparisonPairIds[0]) ?? null,
-    [activeManifest, comparisonPairIds]
+    () =>
+      activeManifest?.comparisonPairs.find((pair) => pair.id === resolvedComparisonPairId) ?? null,
+    [activeManifest, resolvedComparisonPairId]
   );
 
   useEffect(() => {
     if (!story.id) return;
     setActiveGlossaryTerm(null);
+    setActiveComparisonPairId(comparisonPairIds[0] ?? null);
     resetShareStatus();
-  }, [story.id, resetShareStatus]);
+  }, [story.id, comparisonPairIds, resetShareStatus]);
 
   const handleShareStory = useCallback(async () => {
     const shareUrl =
@@ -1136,15 +1147,46 @@ function StoryReaderModalInner({
             </div>
 
             {/* Inline Finger-Swipe Then & Now Comparison */}
-            {comparisonPairIds.length > 0 && (
-              <Suspense fallback={null}>
-                <LazyInlineThenNowCompare
-                  pairId={comparisonPairIds[0]}
-                  initialPair={inlineComparisonPair}
-                  platesByFile={activeManifest?.platesByFile}
-                  onOpenFullCompare={onJumpToCompare}
-                />
-              </Suspense>
+            {resolvedComparisonPairId && (
+              <div className="space-y-2.5">
+                {comparisonPairIds.length > 1 && (
+                  <fieldset
+                    data-testid="story-inline-comparison-switcher"
+                    aria-label="Choose Then & Now comparison plate"
+                    className="flex flex-wrap items-center gap-1.5 border-0 p-0 m-0"
+                  >
+                    <span className="text-micro-label text-ink-secondary mr-1">
+                      Then &amp; Now ({comparisonPairIds.length}):
+                    </span>
+                    {comparisonPairIds.map((pairId) => {
+                      const isSelected = pairId === resolvedComparisonPairId;
+                      return (
+                        <button
+                          key={pairId}
+                          type="button"
+                          onClick={() => setActiveComparisonPairId(pairId)}
+                          aria-pressed={isSelected}
+                          className={`min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                            isSelected
+                              ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
+                              : 'bg-surface-muted text-ink-primary border-control-border hover:border-[#1F5E5B] hover:text-[#1F5E5B]'
+                          }`}
+                        >
+                          {getComparisonPairLabel(pairId)}
+                        </button>
+                      );
+                    })}
+                  </fieldset>
+                )}
+                <Suspense fallback={null}>
+                  <LazyInlineThenNowCompare
+                    pairId={resolvedComparisonPairId}
+                    initialPair={inlineComparisonPair}
+                    platesByFile={activeManifest?.platesByFile}
+                    onOpenFullCompare={onJumpToCompare}
+                  />
+                </Suspense>
+              </div>
             )}
 
             {/* Factual Census & Directory Snapshot: Who Lived Nearby */}

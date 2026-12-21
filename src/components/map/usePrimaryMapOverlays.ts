@@ -62,6 +62,7 @@ export interface PrimaryLandmarkMarkerEntry {
   lon: number;
   tooltipLabel: string;
   trailStopNumber?: number;
+  extraStopNumbers?: readonly number[];
   trailAccentColor?: string;
   storyId?: string;
   spotted: boolean;
@@ -121,6 +122,8 @@ interface UsePrimaryMapOverlaysOptions {
   tourActive: boolean;
   activeTour: GuidedTour;
   activeTourStops: readonly GuidedTourStop[];
+  tourStepIndex: number;
+  onSelectTourStop?: (stopIndex: number) => void;
   showBoreholes: boolean;
   filteredBoreholes: readonly BgsBoreholeRecord[];
   showStatutoryHeritage: boolean;
@@ -183,6 +186,8 @@ export function usePrimaryMapOverlays({
   tourActive,
   activeTour,
   activeTourStops,
+  tourStepIndex,
+  onSelectTourStop,
   showBoreholes,
   filteredBoreholes,
   showStatutoryHeritage,
@@ -215,6 +220,14 @@ export function usePrimaryMapOverlays({
   userLocationRef.current = userLocation;
   const onPinSelectRef = useRef(onPinSelect);
   onPinSelectRef.current = onPinSelect;
+  const tourActiveRef = useRef(tourActive);
+  tourActiveRef.current = tourActive;
+  const activeTourStopsRef = useRef(activeTourStops);
+  activeTourStopsRef.current = activeTourStops;
+  const tourStepIndexRef = useRef(tourStepIndex);
+  tourStepIndexRef.current = tourStepIndex;
+  const onSelectTourStopRef = useRef(onSelectTourStop);
+  onSelectTourStopRef.current = onSelectTourStop;
 
   // Unified Walkthrough Route Polyline
   useEffect(() => {
@@ -672,17 +685,44 @@ export function usePrimaryMapOverlays({
 
     const canProject =
       !selectedTrailId &&
+      !tourActive &&
       Boolean(
         map &&
           typeof map.latLngToLayerPoint === 'function' &&
           typeof map.layerPointToLatLng === 'function'
       );
 
+    const tourStopsByLandmarkId = new Map<string, number[]>();
+    if (tourActive) {
+      activeTourStops.forEach((stop, idx) => {
+        const list = tourStopsByLandmarkId.get(stop.landmarkId) ?? [];
+        list.push(idx);
+        tourStopsByLandmarkId.set(stop.landmarkId, list);
+      });
+    }
+
     const buildLandmarkMarkerMeta = (landmark: MapLandmark) => {
       const isSelected = landmark.id === activeSelectedId;
       const isRovingTarget = landmark.id === rovingMarkerIdRef.current;
-      const trailInfo = selectedTrailId ? trailStoryByLandmarkId.get(landmark.id) : undefined;
-      const trailAccentColor = activeAdventure?.accentColor;
+      const trailInfo =
+        selectedTrailId && !tourActive ? trailStoryByLandmarkId.get(landmark.id) : undefined;
+      const tourStopIndices = tourActive ? tourStopsByLandmarkId.get(landmark.id) : undefined;
+      const activeTourStopIdx =
+        tourStopIndices && tourStopIndices.length > 0
+          ? tourStopIndices.includes(tourStepIndex)
+            ? tourStepIndex
+            : tourStopIndices[0]
+          : undefined;
+      const tourStopNumber =
+        activeTourStopIdx !== undefined
+          ? activeTourStops[activeTourStopIdx]?.stepNumber
+          : undefined;
+      const extraStopNumbers =
+        tourStopIndices && tourStopIndices.length > 1
+          ? tourStopIndices.map((idx) => activeTourStops[idx].stepNumber)
+          : undefined;
+      const stopNumber = tourStopNumber ?? trailInfo?.stopNumber;
+      const accentColor = tourStopNumber ? activeTour.routeColor : activeAdventure?.accentColor;
       const spotted = trailInfo ? spottedIdsRef.current.has(trailInfo.story.id) : false;
       const currentUserLocation = userLocationRef.current;
       const walk = currentUserLocation
@@ -690,19 +730,27 @@ export function usePrimaryMapOverlays({
         : (LANDMARK_WALK_BY_ID.get(landmark.id) ??
           getWalkingDistanceFromHome(landmark.lat, landmark.lon));
       const walkText = currentUserLocation ? `${walk.label} from you` : walk.shortLabel;
-      const tooltipLabel = trailInfo
-        ? `Stop ${trailInfo.stopNumber}: ${landmark.shortTitle} · ${walkText}`
+      const otherStops = (extraStopNumbers ?? []).filter((n) => n !== stopNumber);
+      const stopPrefix = stopNumber
+        ? otherStops.length > 0
+          ? `Stop ${stopNumber} (also Stop ${otherStops.join(', ')}): `
+          : `Stop ${stopNumber}: `
+        : '';
+      const tooltipLabel = stopNumber
+        ? `${stopPrefix}${landmark.shortTitle} · ${walkText}`
         : `${landmark.shortTitle} (${landmark.era}) · ${walkText}`;
       const zIndexOffset = isSelected ? 500 : landmark.isTarget ? 300 : 100;
       const createIcon = () =>
-        trailInfo && trailAccentColor
-          ? createNumberedStopIcon(trailInfo.stopNumber, trailAccentColor, isSelected, spotted)
+        stopNumber && accentColor
+          ? createNumberedStopIcon(stopNumber, accentColor, isSelected, spotted)
           : createPinIcon(landmark, isSelected);
       return {
         isSelected,
         isRovingTarget,
         trailInfo,
-        trailAccentColor,
+        stopNumber,
+        extraStopNumbers,
+        trailAccentColor: accentColor,
         spotted,
         tooltipLabel,
         zIndexOffset,
@@ -719,9 +767,7 @@ export function usePrimaryMapOverlays({
       const coords: [number, number] = overrideLatLng ?? [landmark.lat, landmark.lon];
       const marker = L.marker(coords, {
         icon: meta.createIcon(),
-        title: meta.trailInfo
-          ? `Stop ${meta.trailInfo.stopNumber}: ${landmark.title}`
-          : landmark.title,
+        title: meta.stopNumber ? `Stop ${meta.stopNumber}: ${landmark.title}` : landmark.title,
         alt: landmark.title,
         keyboard: false,
         zIndexOffset: meta.zIndexOffset,
@@ -733,6 +779,24 @@ export function usePrimaryMapOverlays({
       });
 
       const selectLandmarkNode = () => {
+        if (tourActiveRef.current && onSelectTourStopRef.current) {
+          const matchingIndices: number[] = [];
+          activeTourStopsRef.current.forEach((s, idx) => {
+            if (s.landmarkId === landmark.id) matchingIndices.push(idx);
+          });
+          if (matchingIndices.length > 0) {
+            const targetIdx = matchingIndices.includes(tourStepIndexRef.current)
+              ? tourStepIndexRef.current
+              : matchingIndices[0];
+            updateRovingMarkerId(landmark.id);
+            onSelectTourStopRef.current(targetIdx);
+            setLiveStatus(
+              `Stop ${activeTourStopsRef.current[targetIdx].stepNumber}: ${landmark.title} (${landmark.era}).`
+            );
+            onPinSelectRef.current?.(landmark);
+            return;
+          }
+        }
         setSelectedId(landmark.id);
         updateRovingMarkerId(landmark.id);
         setRailMode('landmark');
@@ -758,7 +822,8 @@ export function usePrimaryMapOverlays({
       syncMarkerA11y(marker, landmark, {
         isSelected: meta.isSelected,
         isRovingTarget: meta.isRovingTarget,
-        trailStopNumber: meta.trailInfo?.stopNumber,
+        trailStopNumber: meta.stopNumber,
+        extraStopNumbers: meta.extraStopNumbers,
       });
 
       markerByIdRef.current.set(landmark.id, {
@@ -767,7 +832,8 @@ export function usePrimaryMapOverlays({
         lat: coords[0],
         lon: coords[1],
         tooltipLabel: meta.tooltipLabel,
-        trailStopNumber: meta.trailInfo?.stopNumber,
+        trailStopNumber: meta.stopNumber,
+        extraStopNumbers: meta.extraStopNumbers,
         trailAccentColor: meta.trailAccentColor,
         storyId: meta.trailInfo?.story.id,
         spotted: meta.spotted,
@@ -803,18 +869,21 @@ export function usePrimaryMapOverlays({
       }
 
       const iconChanged =
-        existing.trailStopNumber !== meta.trailInfo?.stopNumber ||
+        existing.trailStopNumber !== meta.stopNumber ||
         existing.trailAccentColor !== meta.trailAccentColor ||
         existing.spotted !== meta.spotted ||
         existing.isSelected !== meta.isSelected;
       if (iconChanged) {
         existing.marker.setIcon(meta.createIcon());
         existing.marker.setZIndexOffset(meta.zIndexOffset);
-        existing.trailStopNumber = meta.trailInfo?.stopNumber;
+        existing.trailStopNumber = meta.stopNumber;
+        existing.extraStopNumbers = meta.extraStopNumbers;
         existing.trailAccentColor = meta.trailAccentColor;
         existing.storyId = meta.trailInfo?.story.id;
         existing.spotted = meta.spotted;
         existing.isSelected = meta.isSelected;
+      } else {
+        existing.extraStopNumbers = meta.extraStopNumbers;
       }
 
       if (existing.tooltipLabel !== meta.tooltipLabel) {
@@ -825,7 +894,8 @@ export function usePrimaryMapOverlays({
       syncMarkerA11y(existing.marker, landmark, {
         isSelected: meta.isSelected,
         isRovingTarget: meta.isRovingTarget,
-        trailStopNumber: meta.trailInfo?.stopNumber,
+        trailStopNumber: meta.stopNumber,
+        extraStopNumbers: meta.extraStopNumbers,
       });
       mountedInteractiveNodesRef.current.push({
         id: landmark.id,
@@ -1124,6 +1194,10 @@ export function usePrimaryMapOverlays({
     selectedTrailId,
     trailStoryByLandmarkId,
     activeAdventure,
+    tourActive,
+    activeTour,
+    activeTourStops,
+    tourStepIndex,
     mapZoom,
     expandedClusterId,
     updateRovingMarkerId,
@@ -1198,6 +1272,7 @@ export function usePrimaryMapOverlays({
           isSelected: false,
           isRovingTarget: prevId === rovingMarkerIdRef.current,
           trailStopNumber: prevEntry.trailStopNumber,
+          extraStopNumbers: prevEntry.extraStopNumbers,
         });
       }
     }
@@ -1231,6 +1306,7 @@ export function usePrimaryMapOverlays({
         isSelected: true,
         isRovingTarget: nextId === rovingMarkerIdRef.current,
         trailStopNumber: nextEntry.trailStopNumber,
+        extraStopNumbers: nextEntry.extraStopNumbers,
       });
       prevSelectedIdRef.current = nextId;
     } else if (nextCluster) {

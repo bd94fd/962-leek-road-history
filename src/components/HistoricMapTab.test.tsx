@@ -14,6 +14,8 @@ import {
   MAP_LANDMARKS,
 } from '../data/mapData';
 import { SOURCES } from '../data/sources';
+import { SIMPLE_MAP_THEMES } from './map/HistoricMapToolbar';
+import { MAP_LEGEND_ITEMS, MAP_PIN_CATEGORY_COLORS } from './map/mapLeafletIcons';
 
 const leafletState = vi.hoisted(() => ({
   tileLayerInstances: [] as import('./HistoricMapTab.testUtils').TileLayerRecord[],
@@ -539,33 +541,36 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     expect(screen.queryByText(/Affected layer\(s\):/i)).toBeNull();
   });
 
-  it('updates the inspector and switches out of the Guided Era Tour rail when a Leaflet marker is clicked directly', async () => {
+  it('renders unclustered numbered 1-6 pins during Guided Era Tour and advances to the clicked stop while keeping the tour rail open', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
     const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
     if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
-    // Enter Guided Era Tour mode first (docked rail switches from landmark inspector to tour panel)
+    // Enter Guided Era Tour mode
     await user.click(screen.getByRole('button', { name: 'Guided Era Tour' }));
     const tourAside = screen.getByRole('complementary', { name: 'Guided Era Tour' });
     expect(within(tourAside).getByText(/Era Evidence Photos/i)).toBeTruthy();
 
-    // Trigger Leaflet marker click on the 3rd landmark directly
-    const targetIndex = 2;
-    const targetLandmark = MAP_LANDMARKS[targetIndex];
+    // Tour mode focuses on the tour stop landmarks with numbered pins
+    const numberedMarkers = markerInstances.filter((m) =>
+      String(m.element?.getAttribute('aria-label') ?? '').startsWith('Stop ')
+    );
+    expect(numberedMarkers.length).toBeGreaterThanOrEqual(5);
+
+    // Click Stop 4 marker directly: tour rail remains open and advances to Stop 4
+    const stop4Marker = numberedMarkers.find((m) =>
+      String(m.element?.getAttribute('aria-label') ?? '').startsWith('Stop 4:')
+    );
+    expect(stop4Marker).toBeDefined();
     act(() => {
-      markerInstances[targetIndex].handlers.click?.forEach((cb) => {
+      stop4Marker?.handlers.click?.forEach((cb) => {
         cb();
       });
     });
 
-    const inspector = screen.getByRole('complementary', {
-      name: 'Selected map landmark details',
-    });
-    expect(within(inspector).queryByText(/Era Evidence Photos/i)).toBeNull();
-    expect(
-      within(inspector).getByRole('heading', { level: 3, name: targetLandmark.title })
-    ).toBeTruthy();
+    expect(screen.getByRole('complementary', { name: 'Guided Era Tour' })).toBeTruthy();
+    expect(screen.getAllByRole('status')[0].textContent).toContain('Stop 4:');
   });
 
   it('detaches the historic tile layer at 0% opacity, avoids creating new historic layers while hidden, suppresses stale tileerrors, and reattaches above 0%', async () => {
@@ -656,5 +661,17 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     expect(fades).toHaveLength(1);
     expect(fades[0].className).toContain('sm:hidden');
     expect(fades[0].style.background).toContain('linear-gradient');
+  });
+
+  it('renders all 7 legend categories and keeps toolbar theme dots aligned with MAP_PIN_CATEGORY_COLORS', () => {
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const legend = screen.getByTestId('historic-map-legend');
+    expect(MAP_LEGEND_ITEMS).toHaveLength(7);
+    for (const item of MAP_LEGEND_ITEMS) {
+      expect(within(legend).getByText(item.label)).toBeTruthy();
+    }
+    for (const theme of SIMPLE_MAP_THEMES) {
+      expect(theme.dotColor).toBe(MAP_PIN_CATEGORY_COLORS[theme.id]);
+    }
   });
 });

@@ -15,7 +15,7 @@ import { memo, useCallback, useContext, useEffect, useMemo, useRef, useState } f
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { TIMELINE_EVIDENCE } from '../data/evidenceLinkFiles';
 import { LANDMARK_INDEX_BY_ID, type LandmarkIndexEntry } from '../data/landmarkIndex';
-import { LOCAL_STORY_SUMMARIES, type LocalStorySummary } from '../data/localStoriesIndex';
+import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
 import type { SourceId } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 import {
@@ -63,7 +63,6 @@ interface StoryChapterMeta {
   summary: string;
   coverFile: string;
   coverSource: string;
-  storyIds: readonly string[];
 }
 
 const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
@@ -74,19 +73,6 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'Trent Terrace is built along Leek Road, steam trains arrive on the Bucknall branch, and Finney Gardens & Bucknall Hospital open.',
     coverFile: 'commons_1962_bucknall_northwood_station.jpg',
     coverSource: 'Wikimedia Commons / Geograph',
-    storyIds: [
-      'steam-trains-down-the-road',
-      'coal-miners-under-bucknall',
-      'village-school-and-st-marys',
-      'finney-gardens-brass-bands',
-      'bucknall-hospital-and-ash-hall',
-      'milton-canal-wharves-and-station',
-      'potteries-unrest-1842-and-clean-air',
-      'hanley-park-and-joiners-square',
-      'northwood-park-schools-and-loop-line',
-      'eastwood-emma-bridgewater-pottery',
-      'botteslow-eastwood-industrial-corridor',
-    ],
   },
   {
     era: 'Georgian',
@@ -95,14 +81,6 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'The Caldon Canal, Ivy House Lift Bridge, turnpike road, and water-powered flint mills reshape the Trent valley.',
     coverFile: 'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg',
     coverSource: 'Wikimedia Commons / Geograph',
-    storyIds: [
-      'narrowboats-caldon-canal',
-      'canal-milemarker-winding-hole',
-      'waterwheel-flint-mill',
-      'turnpike-road-and-buses',
-      'corridor-inns-and-pubs',
-      'milton-canal-wharves-and-station',
-    ],
   },
   {
     era: 'Edwardian & WWI',
@@ -111,13 +89,6 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'Early motor buses along Leek Road, bustling Bucknall streets, and the secret WWI chemical depot nearby.',
     coverFile: 'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
     coverSource: 'Wikimedia Commons / Geograph',
-    storyIds: [
-      'secret-wwi-gas-depot',
-      'turnpike-road-and-buses',
-      'glowing-steel-ivy-house-foundry',
-      'northwood-park-schools-and-loop-line',
-      'carmountside-and-bucknall-war-memorials',
-    ],
   },
   {
     era: 'Interwar & WWII',
@@ -126,13 +97,6 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'Interwar aerial photographs of Trent Terrace, the May 1942 air raid on Bucknall, and wartime life on the corridor.',
     coverFile: 'pasttrack_1942_bomb_damage_heath_house_lane.png',
     coverSource: 'Staffordshire Past Track',
-    storyIds: [
-      'when-bombs-fell-1942',
-      'bucknall-hospital-and-ash-hall',
-      'carmountside-and-bucknall-war-memorials',
-      'deep-pit-sneyd-and-mossfield-disasters',
-      'hanley-pottery-bucknall-new-road',
-    ],
   },
   {
     era: 'Post-War',
@@ -141,15 +105,6 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'Alderman Timmis receives the 1946 O.B.E., Trent Terrace is renumbered to 962 Leek Road in the early 1950s, and local steam closes.',
     coverFile: 'commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg',
     coverSource: 'Wikimedia Commons / Geograph',
-    storyIds: [
-      'steam-trains-down-the-road',
-      'glowing-steel-ivy-house-foundry',
-      'potteries-unrest-1842-and-clean-air',
-      'deep-pit-sneyd-and-mossfield-disasters',
-      'hanley-pottery-bucknall-new-road',
-      'eastwood-emma-bridgewater-pottery',
-      'botteslow-eastwood-industrial-corridor',
-    ],
   },
   {
     era: 'Modern',
@@ -158,12 +113,6 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'Statutory canal and abbey listings, modern heritage walking routes, and today’s Leek Road corridor.',
     coverFile: 'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
     coverSource: 'Wikimedia Commons / Geograph',
-    storyIds: [
-      'statutory-heritage-caldon-and-abbey',
-      'young-river-trent',
-      'hanley-park-and-joiners-square',
-      'eastwood-emma-bridgewater-pottery',
-    ],
   },
   {
     era: 'Medieval',
@@ -172,11 +121,6 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'Domesday Book Bucknall, Cistercian monks at Hulton Abbey, and early coal pits along the valley.',
     coverFile: 'commons_2017_hulton_abbey_5487625.jpg',
     coverSource: 'Wikimedia Commons / Geograph',
-    storyIds: [
-      'monks-of-hulton-abbey',
-      'statutory-heritage-caldon-and-abbey',
-      'medieval-buckenhale-manor-and-subsidies',
-    ],
   },
   {
     era: 'Tudor & Stuart',
@@ -185,7 +129,6 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'The Dissolution of Hulton Abbey, early Staffordshire estates, and village life before the canal age.',
     coverFile: 'commons_2020_st_mary_church_bucknall_6493201.jpg',
     coverSource: 'Wikimedia Commons / Geograph',
-    storyIds: ['monks-of-hulton-abbey', 'village-school-and-st-marys', 'corridor-inns-and-pubs'],
   },
   {
     era: 'Deep Time & Early',
@@ -194,13 +137,9 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
       'Carboniferous coal seams beneath Leek Road, River Trent gravels, Bronze Age & Roman Stoke, and Anglo-Saxon Bucknall.',
     coverFile: 'commons_2009_river_trent_bucknall_park_1501636.jpg',
     coverSource: 'Wikimedia Commons / Geograph',
-    storyIds: ['young-river-trent', 'coal-miners-under-bucknall'],
   },
 ];
 
-const STORY_SUMMARY_BY_ID = new Map<string, LocalStorySummary>(
-  LOCAL_STORY_SUMMARIES.map((story) => [story.id, story])
-);
 const ALL_LOCAL_STORY_IDS: readonly string[] = LOCAL_STORY_SUMMARIES.map((story) => story.id);
 const STORY_CHAPTER_BY_ERA = new Map<TimelineEraFilter, StoryChapterMeta>(
   STORY_CHAPTERS.map((chapter) => [chapter.era, chapter])
@@ -798,10 +737,9 @@ export default function TimelineTab({
     !focusedItemId;
   const hasVisibleEvents = filteredEvents.length > 0;
 
-  // Scroll-spy in All view so touch & scroll readers automatically sync the Era Map
+  // Scroll-spy in both full chronology and single-era Story Chapters so touch & scroll readers automatically sync the Era Map
   useEffect(() => {
-    if (showChapterBrowser || selectedEra !== 'All' || isPrinting || filteredEvents.length === 0)
-      return;
+    if (showChapterBrowser || isPrinting || filteredEvents.length === 0) return;
     if (typeof IntersectionObserver === 'undefined') return;
     const container = listRef.current;
     if (!container) return;
@@ -855,7 +793,6 @@ export default function TimelineTab({
     return () => observer.disconnect();
   }, [
     showChapterBrowser,
-    selectedEra,
     isPrinting,
     filteredEvents.length,
     focusedItemId,
@@ -1121,11 +1058,9 @@ export default function TimelineTab({
   const activeChapterMeta =
     selectedEra !== 'All' ? (STORY_CHAPTER_BY_ERA.get(selectedEra) ?? null) : null;
   const matchingChapterStories = useMemo(() => {
-    if (!activeChapterMeta) return [];
-    return activeChapterMeta.storyIds
-      .map((id) => STORY_SUMMARY_BY_ID.get(id))
-      .filter((story): story is LocalStorySummary => Boolean(story));
-  }, [activeChapterMeta]);
+    if (selectedEra === 'All') return [];
+    return LOCAL_STORY_SUMMARIES.filter((story) => story.timelineEras.includes(selectedEra));
+  }, [selectedEra]);
   const stickyEraBarRef = useRef<HTMLDivElement | null>(null);
 
   // Sync CSS custom property --sticky-subbar-height with sticky era bar height (WCAG 2.4.11)
@@ -1643,6 +1578,11 @@ export default function TimelineTab({
 
                       <EraMapPlateNotices
                         isAlternatePlateWithoutPins={isAlternatePlateWithoutPins}
+                        alternatePlateCoverageNotice={
+                          spatialLayer.plateCoverageByFile?.[activeMapFile]?.notice ?? null
+                        }
+                        onReturnToPrimaryPlate={() => setOverrideMapFile(null)}
+                        primaryMapLabel={spatialLayer.mapLabel}
                         isHighlightedLandmarkUnpinned={isHighlightedLandmarkUnpinned}
                         highlightedLandmark={highlightedLandmark}
                       />
@@ -1898,6 +1838,11 @@ export default function TimelineTab({
 
               <EraMapPlateNotices
                 isAlternatePlateWithoutPins={isAlternatePlateWithoutPins}
+                alternatePlateCoverageNotice={
+                  spatialLayer.plateCoverageByFile?.[activeMapFile]?.notice ?? null
+                }
+                onReturnToPrimaryPlate={() => setOverrideMapFile(null)}
+                primaryMapLabel={spatialLayer.mapLabel}
                 isHighlightedLandmarkUnpinned={isHighlightedLandmarkUnpinned}
                 highlightedLandmark={highlightedLandmark}
                 testIdPrefix="timeline-drawer"

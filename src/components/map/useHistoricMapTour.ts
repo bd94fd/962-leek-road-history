@@ -30,6 +30,7 @@ interface UseHistoricMapTourParams {
   setMobileTourNarrativeOpen: (open: boolean) => void;
   setSelectedTrailId: (id: WalkingAdventureId | null) => void;
   onSelectTrail?: (trailId: WalkingAdventureId | null) => void;
+  onPrepareForGuidedTour?: () => void;
   setMeasureMode: (mode: MeasureMode) => void;
   setMeasurePoints: (points: [number, number][]) => void;
   setPinFilter: (filter: PinFilter) => void;
@@ -59,6 +60,7 @@ export function useHistoricMapTour({
   setMobileTourNarrativeOpen,
   setSelectedTrailId,
   onSelectTrail,
+  onPrepareForGuidedTour,
   setMeasureMode,
   setMeasurePoints,
   setPinFilter,
@@ -97,12 +99,16 @@ export function useHistoricMapTour({
       const stop = tour.stops[clamped];
       const targetLandmark = LANDMARK_BY_ID.get(stop.landmarkId) ?? MAP_LANDMARKS[0];
       if (tourOverrideId && tourOverrideId !== activeTourId) setActiveTourId(tourOverrideId);
-      setSelectedTrailId(null);
-      onSelectTrail?.(null);
+      if (onPrepareForGuidedTour) {
+        onPrepareForGuidedTour();
+      } else {
+        setSelectedTrailId(null);
+        onSelectTrail?.(null);
+        setPinFilter('All');
+      }
       setMeasureMode('off');
       setMeasurePoints([]);
       setTourStepIndex(clamped);
-      setPinFilter('All');
       setSelectedId(targetLandmark.id);
       setBaseLayerId(stop.baseLayerId);
       setHistoricLayerId(stop.historicLayerId);
@@ -144,6 +150,7 @@ export function useHistoricMapTour({
       audioPlaybackRef,
       audioTour,
       mapInstanceRef,
+      onPrepareForGuidedTour,
       onSelectTrail,
       setActiveTourId,
       setActiveWmsIds,

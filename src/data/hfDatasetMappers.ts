@@ -100,6 +100,12 @@ export const HF_EXPORT_SPLIT_FILES = [
   'overview_context_items.jsonl',
 ] as const;
 
+export const HF_EXPORT_ALLOWED_FILES = [
+  ...HF_EXPORT_SPLIT_FILES,
+  'README.md',
+  'SHA256SUMS.txt',
+] as const;
+
 function parseGbpAmount(rawPrice: string): number {
   const match = rawPrice.match(/£\s*([\d,]+)/);
   if (!match) {

@@ -299,13 +299,105 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
         // Bottom-right Inspect map plate safe zone
         expect(pin.xPercent > 65 && pin.yPercent > 82, `${era}:${pin.landmarkId}`).toBe(false);
       }
-      // Every alternateMapFile has an explicit mapHandoffByFile entry
+      // Every alternateMapFile has an explicit mapHandoffByFile entry and either calibrated pins or explicit regional-sheet coverage metadata
       for (const altFile of layer.alternateMapFiles) {
         expect(
           layer.mapHandoffByFile && Object.hasOwn(layer.mapHandoffByFile, altFile),
           `${era} missing mapHandoffByFile for ${altFile}`
         ).toBe(true);
+        const altPins = layer.pinsByMapFile?.[altFile] ?? [];
+        const hasCoverageNote = Boolean(layer.plateCoverageByFile?.[altFile]);
+        expect(
+          altPins.length > 0 || hasCoverageNote,
+          `${era} alternate plate ${altFile} must define either calibrated pinsByMapFile or plateCoverageByFile`
+        ).toBe(true);
+        for (const pin of altPins) {
+          expect(pin.xPercent).toBeGreaterThanOrEqual(5);
+          expect(pin.xPercent).toBeLessThanOrEqual(95);
+          expect(pin.yPercent).toBeGreaterThanOrEqual(5);
+          expect(pin.yPercent).toBeLessThanOrEqual(95);
+          expect(
+            pin.xPercent > 65 && pin.yPercent > 82,
+            `${era}:${altFile}:${pin.landmarkId}`
+          ).toBe(false);
+        }
       }
+    }
+  });
+
+  it('Fix 1: keeps scroll-spy active inside single-era chapters, shows derived story strips, and offers quick return on out-of-corridor regional plates', async () => {
+    const user = userEvent.setup();
+    let capturedCallback: IntersectionObserverCallback | null = null;
+    const OriginalIO = window.IntersectionObserver;
+    class MockScrollSpyIO {
+      constructor(cb: IntersectionObserverCallback) {
+        capturedCallback = cb;
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return [];
+      }
+      root = null;
+      rootMargin = '';
+      thresholds = [];
+    }
+    window.IntersectionObserver = MockScrollSpyIO as unknown as typeof IntersectionObserver;
+
+    try {
+      const { container } = render(
+        <TimelineTab selectedEra="Georgian" onJumpToMap={vi.fn()} onSelectImage={vi.fn()} />
+      );
+
+      // Derived story strip in Georgian includes hazelhurst-aqueduct-and-upper-caldon and bagnall-and-corridor-churches
+      expect(screen.getByText(/Hazelhurst Aqueduct/i)).toBeTruthy();
+      expect(screen.getByText(/Bagnall St Chad/i)).toBeTruthy();
+
+      // Single-era scroll-spy updates highlighted landmark without switching away from Georgian
+      const eventCards = Array.from(container.querySelectorAll<HTMLElement>('[data-event-id]'));
+      expect(eventCards.length).toBeGreaterThan(1);
+      const targetCard =
+        eventCards.find((el) => {
+          const ev = TIMELINE.find((t) => t.id === el.dataset.eventId);
+          return Boolean(ev?.landmarkId);
+        }) ?? eventCards[0];
+
+      expect(capturedCallback).not.toBeNull();
+      act(() => {
+        capturedCallback?.(
+          [
+            {
+              target: targetCard,
+              isIntersecting: true,
+              intersectionRatio: 0.75,
+              boundingClientRect: { top: 180 } as DOMRectReadOnly,
+            } as unknown as IntersectionObserverEntry,
+          ],
+          {} as IntersectionObserver
+        );
+      });
+
+      // Selecting an adjacent regional OS Drawing sheet (Betley) shows regional-sheet notice + quick return button
+      const layerGroup = screen.getByRole('group', { name: 'Era map layers' });
+      const betleyBtn = within(layerGroup)
+        .getAllByRole('button')
+        .find((btn) =>
+          /Betley|OSD\s*329/i.test(
+            `${btn.textContent ?? ''} ${btn.getAttribute('title') ?? ''} ${btn.getAttribute('aria-label') ?? ''}`
+          )
+        );
+      expect(betleyBtn).toBeTruthy();
+      await user.click(betleyBtn as HTMLElement);
+
+      const regionalNote = screen.getByTestId('timeline-alternate-plate-note');
+      expect(regionalNote.textContent).toMatch(/Adjacent 1836 regional OS Drawing sheet/i);
+
+      const returnBtn = screen.getByTestId('timeline-return-primary-plate');
+      await user.click(returnBtn);
+      expect(screen.queryByTestId('timeline-alternate-plate-note')).toBeNull();
+    } finally {
+      window.IntersectionObserver = OriginalIO;
     }
   });
 

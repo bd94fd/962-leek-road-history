@@ -38,6 +38,7 @@ const SOURCE_BACKLINKS_INDEX_TS_PATH = path.join(SOURCE_BACKLINKS_DIR, 'index.ts
 const PUBLIC_STORIES_DIR = path.join(ROOT, 'public', 'data', 'stories');
 const STORY_MANIFEST_VERSION_PATH = path.join(ROOT, 'src', 'data', 'storyManifestVersion.ts');
 export const BACKLINK_BUCKET_COUNT = 32;
+export const BACKLINK_SHARD_FILE_RE = /^(?:b\d+|bucket-.*)\.json$/;
 
 /**
  * Legacy guided-tour stop landmarks that must remain in WALKTHROUGH_LANDMARK_META.
@@ -91,7 +92,23 @@ function formatStringArrayEntry(indent, key, items, maxLineWidth = 100) {
   return `${indent}${quoteStr(key)}: [\n${inner}\n${indent}],`;
 }
 
-function buildComparisonPairsIndexContent(comparisonPairs) {
+function matchComparisonPairsForStory(story, comparisonPairs) {
+  const matched = [];
+  const seen = new Set();
+  for (const pair of comparisonPairs) {
+    if (!pair?.id || seen.has(pair.id)) continue;
+    if (
+      (story.landmarkId && pair.landmarkId === story.landmarkId) ||
+      (pair.storyId && pair.storyId === story.id)
+    ) {
+      seen.add(pair.id);
+      matched.push(pair);
+    }
+  }
+  return matched;
+}
+
+function buildComparisonPairsIndexContent(comparisonPairs, localStories) {
   const byLandmark = new Map();
   for (const pair of comparisonPairs) {
     if (!pair.landmarkId) continue;
@@ -100,11 +117,24 @@ function buildComparisonPairsIndexContent(comparisonPairs) {
     byLandmark.set(pair.landmarkId, list);
   }
 
+  const byStory = new Map();
+  for (const story of localStories ?? []) {
+    const matchedIds = matchComparisonPairsForStory(story, comparisonPairs).map((p) => p.id);
+    if (matchedIds.length > 0) {
+      byStory.set(story.id, matchedIds);
+    }
+  }
+
   const singleLines = [];
   const multiLines = [];
   for (const [landmarkId, pairIds] of byLandmark.entries()) {
     singleLines.push(`  ${quoteStr(landmarkId)}: ${quoteStr(pairIds[0])},`);
     multiLines.push(formatStringArrayEntry('  ', landmarkId, pairIds));
+  }
+
+  const storyMultiLines = [];
+  for (const [storyId, pairIds] of byStory.entries()) {
+    storyMultiLines.push(formatStringArrayEntry('  ', storyId, pairIds));
   }
 
   const labelLines = comparisonPairs.map((pair) => {
@@ -138,6 +168,15 @@ ${multiLines.join('\n')}
 };
 
 /**
+ * Story-keyed eager index mapping Local Story IDs to ALL matching Then & Now
+ * comparison pair IDs matched by either exact \`landmarkId\` or explicit
+ * \`storyId\` in canonical \`COMPARISON_PAIRS\` order.
+ */
+const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> = {
+${storyMultiLines.join('\n')}
+};
+
+/**
  * Compact display labels for each Then & Now comparison pair so multi-pair
  * landmarks render distinct, concise buttons without pulling
  * \`src/data/comparisonPairs.ts\` into eager chunks.
@@ -163,10 +202,21 @@ export function findComparisonIdsForLandmark(landmarkId: string): readonly strin
     ? COMPARISON_PAIR_IDS_BY_LANDMARK[landmarkId]
     : [];
 }
+
+/**
+ * Returns all matching comparison pair IDs for a given Local Story ID
+ * (matched by exact landmarkId and/or explicit ComparisonPair.storyId).
+ */
+export function findComparisonIdsForStory(storyId: string, landmarkId?: string): readonly string[] {
+  if (Object.hasOwn(COMPARISON_PAIR_IDS_BY_STORY, storyId)) {
+    return COMPARISON_PAIR_IDS_BY_STORY[storyId];
+  }
+  return landmarkId ? findComparisonIdsForLandmark(landmarkId) : [];
+}
 `;
 }
 
-function buildWalkthroughLandmarkMetaBlock(landmarkIndex, guidedTours, localStorySummaries) {
+export function buildWalkthroughLandmarkMetaBlock(landmarkIndex, guidedTours, localStorySummaries) {
   const landmarkById = new Map(landmarkIndex.map((lm) => [lm.id, lm]));
   const neededIds = new Set(EXTRA_WALKTHROUGH_LANDMARK_IDS);
   for (const story of localStorySummaries) {
@@ -282,15 +332,20 @@ export function syncLocalStoriesIndexContent(currentSource, localStories, landma
       );
     }
     const nextPlateCount = 1 + (story.galleryImageFiles?.length ?? 0);
+    const routeTier = story.routeTier === 'extension' ? 'extension' : 'core';
     const themeIds = Array.isArray(story.themeIds) ? story.themeIds : [];
     const themeIdsLiteral = `[${themeIds.map((id) => quoteStr(id)).join(', ')}]`;
+    const timelineEras = Array.isArray(story.timelineEras) ? story.timelineEras : [];
+    const timelineErasLiteral = `[${timelineEras.map((era) => quoteStr(era)).join(', ')}]`;
     return [
       '  {',
       `    id: ${quoteStr(story.id)},`,
       formatStringProperty('    ', 'title', story.title),
       formatStringProperty('    ', 'hook', story.hook),
       `    adventureId: ${quoteStr(story.adventureId)},`,
+      `    routeTier: ${quoteStr(routeTier)},`,
       `    themeIds: ${themeIdsLiteral},`,
+      `    timelineEras: ${timelineErasLiteral},`,
       `    era: ${quoteStr(story.era)},`,
       `    landmarkId: ${quoteStr(story.landmarkId)},`,
       `    heroImageFile: ${quoteStr(story.heroImageFile)},`,
@@ -574,12 +629,93 @@ function buildResidentProfileSignals(resident) {
   return { weightedTerms, themeBonuses };
 }
 
+const RESIDENT_STOPWORDS = new Set([
+  'about',
+  'after',
+  'along',
+  'before',
+  'between',
+  'built',
+  'century',
+  'early',
+  'first',
+  'from',
+  'have',
+  'into',
+  'local',
+  'modern',
+  'north',
+  'other',
+  'over',
+  'part',
+  'road',
+  'since',
+  'some',
+  'south',
+  'still',
+  'stoke',
+  'street',
+  'that',
+  'their',
+  'there',
+  'these',
+  'this',
+  'through',
+  'today',
+  'trent',
+  'under',
+  'until',
+  'where',
+  'which',
+  'while',
+  'with',
+  'years',
+]);
+
+function extractSignificantTokens(text) {
+  const tokens = new Set();
+  const matches = String(text ?? '')
+    .toLowerCase()
+    .match(/[a-z]{4,}/g);
+  if (!matches) return tokens;
+  for (const token of matches) {
+    if (!RESIDENT_STOPWORDS.has(token)) {
+      tokens.add(token);
+    }
+  }
+  return tokens;
+}
+
+function extractYearRange(text) {
+  const matches = String(text ?? '').match(/\b(1[0-9]{3}|20[0-9]{2})\b/g);
+  if (!matches || matches.length === 0) return null;
+  const years = matches.map((y) => Number.parseInt(y, 10));
+  return { min: Math.min(...years), max: Math.max(...years) };
+}
+
 function scoreResidentForStory(story, resident, residentIndex) {
-  const titleHook = `${story.title} ${story.hook} ${story.era} ${story.galleryQuery}`.toLowerCase();
-  const bodyText = Array.isArray(story.paragraphs) ? story.paragraphs.join(' ').toLowerCase() : '';
+  const titleHook =
+    `${story.title ?? ''} ${story.hook ?? ''} ${story.era ?? ''} ${story.galleryQuery ?? ''}`.toLowerCase();
+  const bodyText = [
+    ...(Array.isArray(story.paragraphs) ? story.paragraphs : []),
+    story.spotToday ?? '',
+    story.didYouKnow ?? '',
+  ]
+    .join(' ')
+    .toLowerCase();
   const { weightedTerms, themeBonuses } = buildResidentProfileSignals(resident);
 
   let score = 0;
+
+  // 1. Shared archival sourceIds between story and resident
+  const storySources = new Set(Array.isArray(story.sourceIds) ? story.sourceIds : []);
+  for (const srcId of Array.isArray(resident.sourceIds) ? resident.sourceIds : []) {
+    if (storySources.has(srcId)) {
+      score += 8;
+    }
+  }
+
+  // 2. Domain profile terms grounded in resident biography
   for (const [term, weight] of weightedTerms) {
     if (titleHook.includes(term)) {
       score += weight * 2;
@@ -588,17 +724,53 @@ function scoreResidentForStory(story, resident, residentIndex) {
     }
   }
 
+  // 3. Direct token overlap between story metadata/body and resident biography
+  const residentTokens = extractSignificantTokens(
+    `${resident.name ?? ''} ${resident.tradeOrRole ?? ''} ${resident.biography ?? ''} ${resident.highlight ?? ''}`
+  );
+  const storyMetaTokens = extractSignificantTokens(titleHook);
+  const storyBodyTokens = extractSignificantTokens(bodyText);
+  let directOverlap = 0;
+  for (const token of residentTokens) {
+    if (storyMetaTokens.has(token)) {
+      directOverlap += 2;
+    } else if (storyBodyTokens.has(token)) {
+      directOverlap += 1;
+    }
+  }
+  score += Math.min(directOverlap, 12);
+
+  // 4. Overlapping historical date ranges
+  const storyRange = extractYearRange(
+    `${story.era ?? ''} ${story.title ?? ''} ${story.hook ?? ''}`
+  );
+  const residentRange = extractYearRange(`${resident.dates ?? ''} ${resident.biography ?? ''}`);
+  if (
+    storyRange &&
+    residentRange &&
+    storyRange.min <= residentRange.max &&
+    residentRange.min <= storyRange.max
+  ) {
+    score += 4;
+  }
+
+  // 5. Theme bonuses
   for (const themeId of story.themeIds ?? []) {
     score += themeBonuses.get(themeId) ?? 0;
   }
 
-  // Deterministic tie-breaker so ties vary across stories instead of always picking residents[0, 1]
-  const idHash = [...story.id].reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-  const tieBreaker = ((idHash + residentIndex * 7) % 11) * 0.01;
+  // Deterministic tie-breaker based on a stable hash of story.id so stories
+  // without direct overlaps distribute across verified residents cleanly
+  let hash = 2166136261;
+  for (const ch of String(story.id ?? '')) {
+    hash ^= ch.charCodeAt(0);
+    hash = Math.imul(hash, 16777619);
+  }
+  const tieBreaker = (((hash >>> 0) + residentIndex * 7) % 97) * 0.001;
   return score + tieBreaker;
 }
 
-function buildStoryResidentsMap(localStories, residents) {
+export function buildStoryResidentsMap(localStories, residents) {
   const mapObj = {};
   for (const story of localStories) {
     const ranked = residents
@@ -631,20 +803,13 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
 
 function buildPerStoryManifestOutputs(localStories, comparisonPairs, residents, galleryByFile) {
   const residentsByStoryId = buildStoryResidentsMap(localStories, residents);
-  const comparisonsByLandmark = new Map();
-  for (const pair of comparisonPairs) {
-    if (!pair?.landmarkId) continue;
-    const list = comparisonsByLandmark.get(pair.landmarkId) ?? [];
-    list.push(pair);
-    comparisonsByLandmark.set(pair.landmarkId, list);
-  }
 
   const manifests = [];
   const hasher = crypto.createHash('sha256');
   const sortedStories = [...localStories].sort((a, b) => a.id.localeCompare(b.id));
 
   for (const story of sortedStories) {
-    const matchedPairs = comparisonsByLandmark.get(story.landmarkId) ?? [];
+    const matchedPairs = matchComparisonPairsForStory(story, comparisonPairs);
     const plateFiles = new Set();
     if (story.heroImageFile) plateFiles.add(story.heroImageFile);
     for (const file of story.galleryImageFiles ?? []) {
@@ -930,7 +1095,6 @@ export async function computeStorytellingIndexOutputs() {
     landmarkMod,
     mapMod,
     localStoriesMod,
-    storiesIndexMod,
     timelineSpatialMod,
     timelineMod,
     residentsMod,
@@ -941,7 +1105,6 @@ export async function computeStorytellingIndexOutputs() {
     loadTsModule(LANDMARK_INDEX_PATH),
     loadTsModule(MAP_DATA_PATH),
     loadTsModule(LOCAL_STORIES_PATH),
-    loadTsModule(LOCAL_STORIES_INDEX_PATH),
     loadTsModule(TIMELINE_SPATIAL_LAYERS_PATH),
     loadTsModule(TIMELINE_DATA_PATH),
     loadTsModule(RESIDENTS_DATA_PATH),
@@ -981,7 +1144,10 @@ export async function computeStorytellingIndexOutputs() {
   const landmarkTimelineIndex = buildLandmarkTimelineIndexContent(timelineMod.TIMELINE);
   const sourceTierIndex = buildSourceTierIndexJson(sourcesMod.SOURCES);
 
-  const comparisonPairsIndex = buildComparisonPairsIndexContent(comparisonMod.COMPARISON_PAIRS);
+  const comparisonPairsIndex = buildComparisonPairsIndexContent(
+    comparisonMod.COMPARISON_PAIRS,
+    localStoriesMod.LOCAL_STORIES
+  );
 
   const currentLocalStoriesIndex = fs.readFileSync(LOCAL_STORIES_INDEX_PATH, 'utf8');
   const localStoriesIndex = syncLocalStoriesIndexContent(
@@ -994,7 +1160,7 @@ export async function computeStorytellingIndexOutputs() {
   const landmarkMetaBlock = buildWalkthroughLandmarkMetaBlock(
     landmarkMod.LANDMARK_INDEX,
     mapMod.GUIDED_TOURS,
-    storiesIndexMod.LOCAL_STORY_SUMMARIES
+    localStoriesMod.LOCAL_STORIES
   );
   const guidedTourSeedsBlock = buildGuidedTourSeedsBlock(mapMod.GUIDED_TOURS);
 
@@ -1105,7 +1271,7 @@ export async function checkStorytellingIndexParity() {
   }
   if (fs.existsSync(SOURCE_BACKLINKS_DIR)) {
     for (const fileName of fs.readdirSync(SOURCE_BACKLINKS_DIR)) {
-      if (/^bucket-.*\.json$/.test(fileName) && !expectedBucketNames.has(fileName)) {
+      if (BACKLINK_SHARD_FILE_RE.test(fileName) && !expectedBucketNames.has(fileName)) {
         drifted.push(`src/data/sourceBacklinks/${fileName} (orphaned shard)`);
       }
     }
@@ -1118,6 +1284,19 @@ export async function checkStorytellingIndexParity() {
     }
   }
   return drifted;
+}
+
+export function pruneOrphanedFiles(dir, pattern, expectedNames) {
+  if (!fs.existsSync(dir)) return [];
+  const removed = [];
+  for (const fileName of fs.readdirSync(dir)) {
+    if (fileName === 'index.ts' || !pattern.test(fileName)) continue;
+    if (!expectedNames.has(fileName)) {
+      fs.unlinkSync(path.join(dir, fileName));
+      removed.push(fileName);
+    }
+  }
+  return removed;
 }
 
 function writeIfChanged(filePath, content) {
@@ -1138,6 +1317,7 @@ async function main() {
 
   if (backlinksOnly) {
     const shards = await computeSourceBacklinksShards();
+    const expectedBucketNames = new Set(shards.buckets.map((bucket) => bucket.fileName));
     let updated = 0;
     if (writeIfChanged(SOURCE_BACKLINKS_INDEX_TS_PATH, shards.indexTs)) updated += 1;
     for (const bucket of shards.buckets) {
@@ -1145,8 +1325,15 @@ async function main() {
         updated += 1;
       }
     }
-    if (updated > 0) {
-      console.log(`Generated sharded source backlinks (${updated} file(s) updated).`);
+    const removedShards = pruneOrphanedFiles(
+      SOURCE_BACKLINKS_DIR,
+      BACKLINK_SHARD_FILE_RE,
+      expectedBucketNames
+    );
+    if (updated > 0 || removedShards.length > 0) {
+      console.log(
+        `Generated sharded source backlinks (${updated} file(s) updated, ${removedShards.length} orphan(s) pruned).`
+      );
     }
     return;
   }
@@ -1193,9 +1380,26 @@ async function main() {
       updated += 1;
     }
   }
+  const expectedBucketNames = new Set(
+    expected.sourceBacklinksShards.buckets.map((bucket) => bucket.fileName)
+  );
+  const expectedStoryManifestNames = new Set(
+    expected.storyManifests.manifests.map((manifest) => manifest.fileName)
+  );
+  const removedShards = pruneOrphanedFiles(
+    SOURCE_BACKLINKS_DIR,
+    BACKLINK_SHARD_FILE_RE,
+    expectedBucketNames
+  );
+  const removedManifests = pruneOrphanedFiles(
+    PUBLIC_STORIES_DIR,
+    /\.json$/,
+    expectedStoryManifestNames
+  );
+  const prunedTotal = removedShards.length + removedManifests.length;
   console.log(
-    updated > 0
-      ? `Synced storytelling indexes (${updated} file(s) updated).`
+    updated > 0 || prunedTotal > 0
+      ? `Synced storytelling indexes (${updated} file(s) updated, ${prunedTotal} orphan(s) pruned).`
       : 'Storytelling indexes already up to date (0 files changed).'
   );
 }

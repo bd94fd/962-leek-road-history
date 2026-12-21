@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ARCHIVAL_PALETTE, MAP_DOMAIN_ACCENTS } from '../constants/archivalPalette';
-import { LOCAL_MAP_PLATES, type LocalMapPlate } from '../data/mapData';
+import { LOCAL_MAP_PLATES, type LocalMapPlate, type TerraceCorridorOutline } from '../data/mapData';
 import { MAP_PLATES_BY_FILE } from '../data/mapPlatesIndex';
 import { detectAvifSupport, getCachedAvifSupport } from '../utils/avifSupport';
 import { resolveLocalPlateVariantUrl } from '../utils/localPlateUrl';
@@ -25,6 +25,7 @@ interface PrintableCorridorMapProps {
   sheetIndex?: number;
   pins: readonly PrintableMapPin[];
   extraPins?: readonly PrintableMapPin[];
+  corridorOutlines?: readonly TerraceCorridorOutline[];
   measurePoints?: readonly PrintableMapCoord[];
   measureMode?: 'off' | 'distance' | 'area';
   coordinatePin?: (PrintableMapCoord & { displayLabel?: string }) | null;
@@ -202,11 +203,110 @@ function projectBoundsRect(
   };
 }
 
+interface ClusteredExtraPin {
+  key: string;
+  badge: string;
+  color: string;
+  anchorX: number;
+  anchorY: number;
+  x: number;
+  y: number;
+  nudged: boolean;
+  count: number;
+  labels: string[];
+  ids: string[];
+}
+
+const EXTRA_PIN_CLUSTER_RADIUS = 16;
+
+function clusterAndSeparateExtraPins(
+  extraPins: readonly PrintableMapPin[],
+  bounds: readonly [readonly [number, number], readonly [number, number]]
+): ClusteredExtraPin[] {
+  const clusters: ClusteredExtraPin[] = [];
+
+  for (const pin of extraPins) {
+    const pt = projectLatLonToSvg(pin.lat, pin.lon, bounds);
+    const existing = clusters.find(
+      (c) =>
+        c.badge === pin.badge &&
+        Math.hypot(c.anchorX - pt.x, c.anchorY - pt.y) < EXTRA_PIN_CLUSTER_RADIUS
+    );
+    if (existing) {
+      const nextCount = existing.count + 1;
+      existing.anchorX = (existing.anchorX * existing.count + pt.x) / nextCount;
+      existing.anchorY = (existing.anchorY * existing.count + pt.y) / nextCount;
+      existing.x = existing.anchorX;
+      existing.y = existing.anchorY;
+      existing.count = nextCount;
+      existing.ids.push(pin.id);
+      if (!existing.labels.includes(pin.label)) {
+        existing.labels.push(pin.label);
+      }
+    } else {
+      clusters.push({
+        key: pin.id,
+        badge: pin.badge,
+        color: pin.color ?? ARCHIVAL_PALETTE.blueBrick,
+        anchorX: pt.x,
+        anchorY: pt.y,
+        x: pt.x,
+        y: pt.y,
+        nudged: false,
+        count: 1,
+        labels: [pin.label],
+        ids: [pin.id],
+      });
+    }
+  }
+
+  // Deterministic cross-type radial de-confliction when clusters of different types fall within 16px
+  const badgeAngles: Record<string, number> = {
+    B: -Math.PI / 4,
+    H: (3 * Math.PI) / 4,
+    A: Math.PI / 4,
+  };
+  for (let i = 0; i < clusters.length; i += 1) {
+    for (let j = i + 1; j < clusters.length; j += 1) {
+      const a = clusters[i];
+      const b = clusters[j];
+      if (a.badge === b.badge) continue;
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (dist < EXTRA_PIN_CLUSTER_RADIUS) {
+        const angleA = badgeAngles[a.badge] ?? (i * Math.PI) / 3;
+        const angleB = badgeAngles[b.badge] ?? angleA + Math.PI;
+        const nudgeDist = 11;
+        a.x = Math.max(
+          CLAMP_MARGIN,
+          Math.min(SVG_WIDTH - CLAMP_MARGIN, a.anchorX + Math.cos(angleA) * nudgeDist)
+        );
+        a.y = Math.max(
+          CLAMP_MARGIN,
+          Math.min(SVG_HEIGHT - CLAMP_MARGIN, a.anchorY + Math.sin(angleA) * nudgeDist)
+        );
+        b.x = Math.max(
+          CLAMP_MARGIN,
+          Math.min(SVG_WIDTH - CLAMP_MARGIN, b.anchorX + Math.cos(angleB) * nudgeDist)
+        );
+        b.y = Math.max(
+          CLAMP_MARGIN,
+          Math.min(SVG_HEIGHT - CLAMP_MARGIN, b.anchorY + Math.sin(angleB) * nudgeDist)
+        );
+        a.nudged = true;
+        b.nudged = true;
+      }
+    }
+  }
+
+  return clusters;
+}
+
 export function PrintableCorridorMap({
   plateKey = 'osm',
   sheetIndex = 0,
   pins,
   extraPins = [],
+  corridorOutlines = [],
   measurePoints = [],
   measureMode = 'off',
   coordinatePin = null,
@@ -226,9 +326,13 @@ export function PrintableCorridorMap({
   const activeExclusiveSheet = isExclusiveSheets ? plate.sheets?.[clampedSheetIdx] : undefined;
   const effectiveBounds = activeExclusiveSheet ? activeExclusiveSheet.bounds : plate.bounds;
 
+  const outlineCoords: PrintableMapCoord[] = corridorOutlines.flatMap((outline) =>
+    outline.coordinates.map(([lat, lon]) => ({ lat, lon }))
+  );
   const allCoords: PrintableMapCoord[] = [
     ...pins,
     ...extraPins,
+    ...outlineCoords,
     ...measurePoints,
     ...(coordinatePin ? [coordinatePin] : []),
   ];
@@ -289,10 +393,16 @@ export function PrintableCorridorMap({
   })();
 
   const { orderedPoints, groupedPins } = groupCoincidentPins(pins, frameBounds);
-  const projectedExtraPins = extraPins.map((ep) => ({
-    pin: ep,
-    pt: projectLatLonToSvg(ep.lat, ep.lon, frameBounds),
+  const clusteredExtraPins = clusterAndSeparateExtraPins(extraPins, frameBounds);
+  const projectedOutlines = corridorOutlines.map((outline) => ({
+    outline,
+    points: outline.coordinates
+      .map(([lat, lon]) => projectLatLonToSvg(lat, lon, frameBounds))
+      .map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`)
+      .join(' '),
   }));
+  const extraPinBadgeTypes = Array.from(new Set(clusteredExtraPins.map((c) => c.badge)));
+  const hasClusteredExtraPins = clusteredExtraPins.some((c) => c.count > 1);
   const projectedMeasurePoints = measurePoints.map((mp) =>
     projectLatLonToSvg(mp.lat, mp.lon, frameBounds)
   );
@@ -428,37 +538,82 @@ export function PrintableCorridorMap({
             </g>
           )}
 
-          {/* Optional extra GIS overlay pins (boreholes, statutory heritage, aerials) */}
-          {projectedExtraPins.map(({ pin, pt }) => (
-            <g
-              key={pin.id}
-              transform={`translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`}
-              data-testid={`printable-extra-pin-${pin.id}`}
-            >
-              <title>{pin.label}</title>
-              <rect
-                x={-8}
-                y={-8}
-                width={16}
-                height={16}
-                rx={4}
-                fill={pin.color ?? ARCHIVAL_PALETTE.blueBrick}
+          {/* Optional Trent Terrace corridor footprint outlines */}
+          {projectedOutlines.map(({ outline, points }) => (
+            <g key={outline.id} data-testid={`printable-terrace-outline-${outline.id}`}>
+              <title>{outline.label}</title>
+              <polyline
+                points={points}
+                fill="none"
                 stroke={ARCHIVAL_PALETTE.cardSurface}
-                strokeWidth={1.75}
+                strokeWidth={9}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeOpacity={0.9}
               />
-              <text
-                x={0}
-                y={3.5}
-                textAnchor="middle"
-                fill={ARCHIVAL_PALETTE.cardSurface}
-                fontSize={9}
-                fontWeight={700}
-                fontFamily="ui-monospace, monospace"
-              >
-                {pin.badge}
-              </text>
+              <polyline
+                points={points}
+                fill="none"
+                stroke={outline.color}
+                strokeWidth={5.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </g>
           ))}
+
+          {/* Optional extra GIS overlay pins (boreholes, statutory heritage, aerials) */}
+          {clusteredExtraPins.map((cluster) => {
+            const labelText =
+              cluster.count > 1 ? `${cluster.badge}${cluster.count}` : cluster.badge;
+            const pillWidth = cluster.count > 1 ? Math.max(24, labelText.length * 6.5 + 10) : 16;
+            return (
+              <g
+                key={cluster.key}
+                data-testid={`printable-extra-pin-${cluster.key}`}
+                data-extra-badge={cluster.badge}
+                data-cluster-count={cluster.count}
+                data-cluster-x={cluster.x.toFixed(1)}
+                data-cluster-y={cluster.y.toFixed(1)}
+              >
+                <title>{cluster.labels.join(' / ')}</title>
+                {cluster.nudged && (
+                  <line
+                    x1={cluster.anchorX.toFixed(1)}
+                    y1={cluster.anchorY.toFixed(1)}
+                    x2={cluster.x.toFixed(1)}
+                    y2={cluster.y.toFixed(1)}
+                    stroke={cluster.color}
+                    strokeWidth={1.25}
+                    strokeOpacity={0.75}
+                  />
+                )}
+                <g transform={`translate(${cluster.x.toFixed(1)}, ${cluster.y.toFixed(1)})`}>
+                  <rect
+                    x={-pillWidth / 2}
+                    y={-8}
+                    width={pillWidth}
+                    height={16}
+                    rx={cluster.count > 1 ? 8 : 4}
+                    fill={cluster.color}
+                    stroke={ARCHIVAL_PALETTE.cardSurface}
+                    strokeWidth={1.75}
+                  />
+                  <text
+                    x={0}
+                    y={3.5}
+                    textAnchor="middle"
+                    fill={ARCHIVAL_PALETTE.cardSurface}
+                    fontSize={9}
+                    fontWeight={700}
+                    fontFamily="ui-monospace, monospace"
+                  >
+                    {labelText}
+                  </text>
+                </g>
+              </g>
+            );
+          })}
 
           {/* Optional coordinate inspection pin */}
           {projectedCoordPin && coordinatePin && (
@@ -638,6 +793,23 @@ export function PrintableCorridorMap({
           <strong className="text-ink-primary">{title}:</strong> {caption ?? plate.label} (offline
           corridor plate — no external tiles required).
         </span>
+        {extraPinBadgeTypes.length > 0 && (
+          <span data-testid="printable-extra-pin-key" className="font-mono-ref text-ink-secondary">
+            Overlay key:{' '}
+            {extraPinBadgeTypes
+              .map((b) =>
+                b === 'B'
+                  ? 'B = BGS Borehole'
+                  : b === 'H'
+                    ? 'H = Statutory Heritage'
+                    : b === 'A'
+                      ? 'A = Historic Aerial'
+                      : b
+              )
+              .join(' · ')}
+            {hasClusteredExtraPins ? ' (number = clustered count within 16 px)' : ''}
+          </span>
+        )}
         {hasClampedPins && (
           <span className="font-mono-ref text-potteries-brick">
             Dashed ring = pin outside corridor frame (clamped to edge)

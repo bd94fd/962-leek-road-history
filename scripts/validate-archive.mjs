@@ -3097,7 +3097,9 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     }
   }
 
-  // 3) COMPARISON_PAIRS structured manifest, optional landmarkId, and zero-drift index check
+  // 3) COMPARISON_PAIRS structured manifest, optional landmarkId/timelineEventId/storyId, and zero-drift index check
+  const localStoriesMod = await loadTsModule(path.join(ROOT, 'src', 'data', 'localStories.ts'));
+  const localStoryIdSet = new Set(localStoriesMod.LOCAL_STORIES.map((story) => story.id));
   for (const pair of comparisonPairsMod.COMPARISON_PAIRS) {
     for (const field of ['beforeFile', 'afterFile']) {
       if (!manifestFiles.has(pair[field])) {
@@ -3120,6 +3122,16 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
         `src/data/comparisonPairs.ts (${pair.id}): landmarkId "${pair.landmarkId}" not found in MAP_LANDMARKS`
       );
     }
+    if (pair.timelineEventId && !timelineIdSet.has(pair.timelineEventId)) {
+      addError(
+        `src/data/comparisonPairs.ts (${pair.id}): timelineEventId "${pair.timelineEventId}" not found in TIMELINE`
+      );
+    }
+    if (pair.storyId && !localStoryIdSet.has(pair.storyId)) {
+      addError(
+        `src/data/comparisonPairs.ts (${pair.id}): storyId "${pair.storyId}" not found in LOCAL_STORIES`
+      );
+    }
   }
 
   const driftedIndexes = await checkStorytellingIndexParity();
@@ -3127,6 +3139,29 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     addError(
       `${driftedFile}: drifted from canonical data modules (run "npm run sync:storytelling-indexes")`
     );
+  }
+
+  // 3b) Walking adventure core-stop cap (<= 9 core stops for lossless Google Maps live GPS routing)
+  const coreStopCountByAdventure = new Map();
+  for (const story of localStoriesMod.LOCAL_STORIES) {
+    if (story.routeTier !== 'core' && story.routeTier !== 'extension') {
+      addError(
+        `src/data/localStories.ts (${story.id}): invalid routeTier "${story.routeTier}" (expected "core" or "extension")`
+      );
+    }
+    if (story.routeTier === 'core') {
+      coreStopCountByAdventure.set(
+        story.adventureId,
+        (coreStopCountByAdventure.get(story.adventureId) ?? 0) + 1
+      );
+    }
+  }
+  for (const [adventureId, coreCount] of coreStopCountByAdventure.entries()) {
+    if (coreCount > 9) {
+      addError(
+        `src/data/localStories.ts (${adventureId}): ${coreCount} core stops exceeds the 9-stop Google Maps live GPS cap`
+      );
+    }
   }
 
   // 4) TIMELINE_SPATIAL_LAYERS mapHandoff, mapHandoffByFile, pinsByMapFile, and pin bounds
@@ -3450,7 +3485,6 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   }
 
   // 12) Wave 77: Built-in Story Coverage Guardrail
-  const localStoriesMod = await loadTsModule(path.join(ROOT, 'src', 'data', 'localStories.ts'));
   const storyThemesMod = await loadTsModule(path.join(ROOT, 'src', 'data', 'storyThemes.ts'));
   const storyResidentsMod = await loadTsModule(
     path.join(ROOT, 'src', 'data', 'storyResidentsIndex.ts')

@@ -168,6 +168,110 @@ export const COMPARISON_PAIR_IDS_BY_LANDMARK: Readonly<Record<string, readonly s
 };
 
 /**
+ * Story-keyed eager index mapping Local Story IDs to ALL matching Then & Now
+ * comparison pair IDs matched by either exact `landmarkId` or explicit
+ * `storyId` in canonical `COMPARISON_PAIRS` order.
+ */
+const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> = {
+  'steam-trains-down-the-road': [
+    'bucknall-northwood-station',
+    'abbey-hulton-canal-rail-bridge',
+    'abbey-level-crossing-hulton',
+  ],
+  'turnpike-road-and-buses': [
+    'trent-terrace-facade',
+    'leek-road-cartography',
+    'abbey-lane-a5009',
+    'leek-road-a52-corridor',
+    'trent-terrace-rightmove-frontages',
+    'trent-terrace-rightmove-interiors-gardens',
+  ],
+  'narrowboats-caldon-canal': [
+    'ivy-house-lift-bridge',
+    'leek-road-a52-corridor',
+    'carmountside-caldon-canal',
+    'planet-lock-shelton-caldon-canal',
+    'etruria-staircase-lock-caldon-junction',
+    'caldon-canal-northwood-towpath-reach',
+    'etruria-industrial-museum-bone-mill',
+    'etruria-junction-caldon-milepost',
+    'caldon-canal-northwood-ivy-house-2012',
+  ],
+  'northwood-park-schools-and-loop-line': ['northwood-park-terrace', 'hanley-railway-station-site'],
+  'statutory-heritage-caldon-and-abbey': [
+    'birches-head-caldon-crossing',
+    'birches-head-road-bridge-15-canal',
+  ],
+  'canal-milemarker-winding-hole': [
+    'caldon-canal-bucknall-trent-valley-1954',
+    'caldon-canal-cast-iron-milestones',
+  ],
+  'milton-canal-wharves-and-station': [
+    'milton-railway-station',
+    'st-philip-st-james-milton',
+    'caldon-canal-milton-narrowboats',
+    'milton-bridge-no18-caldon-canal',
+    'millrise-road-milton',
+    'foxley-lift-bridge-caldon-canal',
+    'bagnall-road-milton-corridor',
+    'british-aluminium-factory-bridge-milton',
+    'milton-crossroads-leek-road',
+  ],
+  'coal-miners-under-bucknall': ['eaton-park-mineral-railway', 'adderley-green-colliery-greenway'],
+  'waterwheel-flint-mill': ['ruxley-road-bucknall'],
+  'glowing-steel-ivy-house-foundry': ['goodwin-ivy-house-foundry'],
+  'hanley-pottery-bucknall-new-road': [
+    'bucknall-new-road-hanley',
+    'bucknall-new-road-hanley-pottery-1937-1951',
+    'falcon-works-weatherby-hanley',
+  ],
+  'eastwood-emma-bridgewater-pottery': [
+    'eastwood-emma-bridgewater-pottery',
+    'johnson-brothers-hanley-pottery-eastwood',
+    'nelson-pottery-caldon-canal-hanley',
+    'nelson-pottery-elijah-cotton-2005',
+    'johnson-brothers-bottle-kilns-eastwood',
+    'eastwood-road-bridge-hanley-canal',
+  ],
+  'botteslow-eastwood-industrial-corridor': [
+    'lichfield-street-joiners-square-canal',
+    'trent-sanitary-works-1931-1951-aerials',
+    'caldon-canal-bedford-botteslow-hanley',
+    'botteslow-street-road-bridge-caldon-canal',
+    'lichfield-street-bridge-joiners-square',
+    'joiners-square-lichfield-street-corner',
+  ],
+  'hanley-park-and-joiners-square': [
+    'hanley-park-caldon-canal',
+    'hanley-park-canal-towpath-footbridge',
+    'hanley-park-pavilion-bandstand',
+    'hanley-park-lake-boathouse',
+    'joiners-square-lichfield-street-corner',
+  ],
+  'deep-pit-sneyd-and-mossfield-disasters': [
+    'central-forest-park-hanley-deep-pit',
+    'sneyd-colliery-sneyd-hill-park',
+    'central-forest-park-post-reclamation',
+  ],
+  'young-river-trent': ['river-trent-bucknall-park', 'trent-valley-overlook'],
+  'finney-gardens-brass-bands': ['finney-gardens-corridor'],
+  'village-school-and-st-marys': ['st-mary-church-bucknall'],
+  'corridor-inns-and-pubs': ['travellers-rest-milton-leek-road'],
+  'bucknall-hospital-and-ash-hall': [
+    'bucknall-hospital-eaves-lane',
+    'ash-hall-bucknall-cassel-hospital',
+  ],
+  'monks-of-hulton-abbey': ['hulton-abbey-ruins'],
+  'bagnall-and-corridor-churches': [
+    'werrington-road-methodist-church',
+    'st-benedict-church-abbey-hulton',
+    'millrise-congregational-milton-baptist-chapel',
+    'bethesda-methodist-chapel-hanley',
+    'bethesda-chapel-albion-street-1964',
+  ],
+};
+
+/**
  * Compact display labels for each Then & Now comparison pair so multi-pair
  * landmarks render distinct, concise buttons without pulling
  * `src/data/comparisonPairs.ts` into eager chunks.
@@ -268,4 +372,15 @@ export function findComparisonIdsForLandmark(landmarkId: string): readonly strin
   return Object.hasOwn(COMPARISON_PAIR_IDS_BY_LANDMARK, landmarkId)
     ? COMPARISON_PAIR_IDS_BY_LANDMARK[landmarkId]
     : [];
+}
+
+/**
+ * Returns all matching comparison pair IDs for a given Local Story ID
+ * (matched by exact landmarkId and/or explicit ComparisonPair.storyId).
+ */
+export function findComparisonIdsForStory(storyId: string, landmarkId?: string): readonly string[] {
+  if (Object.hasOwn(COMPARISON_PAIR_IDS_BY_STORY, storyId)) {
+    return COMPARISON_PAIR_IDS_BY_STORY[storyId];
+  }
+  return landmarkId ? findComparisonIdsForLandmark(landmarkId) : [];
 }

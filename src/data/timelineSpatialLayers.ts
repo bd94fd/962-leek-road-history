@@ -18,6 +18,12 @@ export interface SpatialLandmarkPin {
   labelPlacement?: SpatialPinLabelPlacement;
 }
 
+export interface AlternatePlateCoverageNote {
+  scope: 'adjacent-regional';
+  regionLabel: string;
+  notice: string;
+}
+
 export interface TimelineSpatialLayer {
   era: TimelineEraFilter;
   heading: string;
@@ -28,6 +34,7 @@ export interface TimelineSpatialLayer {
   eraPlateFiles: readonly string[];
   landmarks: readonly SpatialLandmarkPin[];
   pinsByMapFile?: Readonly<Record<string, readonly SpatialLandmarkPin[]>>;
+  plateCoverageByFile?: Readonly<Record<string, AlternatePlateCoverageNote>>;
   mapHandoff: TimelineMapHandoff;
   mapHandoffByFile?: Readonly<Record<string, Partial<TimelineMapHandoff>>>;
 }
@@ -586,6 +593,38 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       },
     ],
     pinsByMapFile: {
+      'commons_1671_hollar_blome_staffordshire.jpg': [
+        {
+          landmarkId: 'hulton-abbey-scheduled-monument',
+          label: 'Hulton Abbey',
+          xPercent: 44,
+          yPercent: 34,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 48,
+          yPercent: 42,
+          labelPlacement: 'right',
+        },
+      ],
+      'commons_1686_robert_plot_staffordshire.jpg': [
+        {
+          landmarkId: 'hulton-abbey-scheduled-monument',
+          label: 'Hulton Abbey',
+          xPercent: 46,
+          yPercent: 26,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 48,
+          yPercent: 34,
+          labelPlacement: 'right',
+        },
+      ],
       'commons_1818_1819_greenwood_walker_staffordshire.jpg': [
         {
           landmarkId: 'hulton-abbey-scheduled-monument',
@@ -771,6 +810,54 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       },
     ],
     pinsByMapFile: {
+      'commons_1724_moll_staffordshire.jpg': [
+        {
+          landmarkId: 'hulton-abbey-scheduled-monument',
+          label: 'Hulton Abbey',
+          xPercent: 44,
+          yPercent: 22,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 46,
+          yPercent: 28,
+          labelPlacement: 'right',
+        },
+      ],
+      'commons_1742_badeslade_toms_staffordshire.jpg': [
+        {
+          landmarkId: 'hulton-abbey-scheduled-monument',
+          label: 'Hulton Abbey',
+          xPercent: 56,
+          yPercent: 22,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 58,
+          yPercent: 28,
+          labelPlacement: 'right',
+        },
+      ],
+      'commons_1749_hinton_staffordshire.jpg': [
+        {
+          landmarkId: 'hulton-abbey-scheduled-monument',
+          label: 'Hulton Abbey',
+          xPercent: 44,
+          yPercent: 22,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 46,
+          yPercent: 28,
+          labelPlacement: 'right',
+        },
+      ],
       'commons_1771_grand_canal_trent_mersey.jpg': [
         {
           landmarkId: 'cauldon-canal',
@@ -778,6 +865,22 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
           xPercent: 48,
           yPercent: 48,
           labelPlacement: 'top',
+        },
+      ],
+      'commons_1800_aikin_staffordshire.jpg': [
+        {
+          landmarkId: 'cauldon-canal',
+          label: 'Caldon Canal',
+          xPercent: 48,
+          yPercent: 24,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 50,
+          yPercent: 30,
+          labelPlacement: 'right',
         },
       ],
       'commons_1818_1819_greenwood_walker_staffordshire.jpg': [
@@ -793,6 +896,22 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
           label: 'Bucknall',
           xPercent: 56,
           yPercent: 54,
+          labelPlacement: 'right',
+        },
+      ],
+      'commons_1824_gray_staffordshire.jpg': [
+        {
+          landmarkId: 'cauldon-canal',
+          label: 'Caldon Canal',
+          xPercent: 48,
+          yPercent: 26,
+          labelPlacement: 'top',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 50,
+          yPercent: 32,
           labelPlacement: 'right',
         },
       ],
@@ -844,6 +963,26 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
           labelPlacement: 'top',
         },
       ],
+    },
+    plateCoverageByFile: {
+      'commons_1836_osd_329_betley.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: 'OSD 329 — Betley (west of the Potteries)',
+        notice:
+          'Adjacent 1836 regional OS Drawing sheet (Betley, west of the Potteries) — outside the immediate Bucknall & Leek Road corridor, so corridor pins are omitted.',
+      },
+      'commons_1836_osd_333_sandon.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: 'OSD 333 — Sandon (south of Stoke-on-Trent)',
+        notice:
+          'Adjacent 1836 regional OS Drawing sheet (Sandon, south of Stoke-on-Trent) — outside the immediate Bucknall & Leek Road corridor, so corridor pins are omitted.',
+      },
+      'commons_1837_osd_351_macclesfield.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: 'OSD 351 — Macclesfield (north of the Biddulph Valley)',
+        notice:
+          'Adjacent 1837 regional OS Drawing sheet (Macclesfield, north of the Biddulph Valley) — outside the immediate Bucknall & Leek Road corridor, so corridor pins are omitted.',
+      },
     },
     mapHandoff: {
       base: 'osm',
@@ -1333,6 +1472,38 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
           xPercent: 42,
           yPercent: 68,
           labelPlacement: 'left',
+        },
+      ],
+      'commons_1843_dugdale_staffordshire.jpg': [
+        {
+          landmarkId: 'cauldon-canal',
+          label: 'Caldon Canal',
+          xPercent: 42,
+          yPercent: 26,
+          labelPlacement: 'left',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 46,
+          yPercent: 30,
+          labelPlacement: 'right',
+        },
+      ],
+      'commons_1868_national_gazetteer_staffordshire.jpg': [
+        {
+          landmarkId: 'bucknall-northwood-station',
+          label: 'Biddulph Line',
+          xPercent: 42,
+          yPercent: 34,
+          labelPlacement: 'left',
+        },
+        {
+          landmarkId: 'st-mary-the-virgin-church-bucknall',
+          label: 'Bucknall',
+          xPercent: 46,
+          yPercent: 30,
+          labelPlacement: 'right',
         },
       ],
     },

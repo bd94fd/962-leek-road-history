@@ -50,6 +50,7 @@ export const TRAIL_CODE_CHUNK_PREFIXES = [
   'AppModals',
   'LightboxModal',
   'StoryReaderModal',
+  'InlineThenNowCompare',
   'TrailPrintSheet',
   'AudioTourMiniPlayer',
   'AudioTourContext',

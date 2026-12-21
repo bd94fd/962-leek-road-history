@@ -206,14 +206,54 @@ export const LANDMARK_WALK_BY_ID: ReadonlyMap<string, WalkingDistanceInfo> = new
   ])
 );
 
+export const MAP_PIN_CATEGORY_COLORS: Readonly<Record<PinFilter, string>> = {
+  All: '#141210',
+  '962 & Terrace': ARCHIVAL_PALETTE.potteriesBrick,
+  'Core Landmark': ARCHIVAL_PALETTE.blueBrick,
+  'Terrace & Architecture': '#4A6378',
+  'Waterway & Canal': '#1F5E5B',
+  'Railway & Transport': '#5C4738',
+  'Civic & Heritage': '#3E5C45',
+  'Historic Photo': '#4A6378',
+  'Geology & Mining': '#7C5A3B',
+};
+
+export const MAP_LEGEND_ITEMS: readonly {
+  readonly id: string;
+  readonly label: string;
+  readonly color: string;
+}[] = [
+  { id: 'target', label: '962 Target', color: MAP_PIN_CATEGORY_COLORS['962 & Terrace'] },
+  { id: 'core', label: 'Core Landmark', color: MAP_PIN_CATEGORY_COLORS['Core Landmark'] },
+  { id: 'photo', label: 'Corridor Photo', color: MAP_PIN_CATEGORY_COLORS['Historic Photo'] },
+  { id: 'civic', label: 'Civic & Heritage', color: MAP_PIN_CATEGORY_COLORS['Civic & Heritage'] },
+  {
+    id: 'waterway',
+    label: 'Waterway & Canal',
+    color: MAP_PIN_CATEGORY_COLORS['Waterway & Canal'],
+  },
+  {
+    id: 'railway',
+    label: 'Railway & Transport',
+    color: MAP_PIN_CATEGORY_COLORS['Railway & Transport'],
+  },
+  {
+    id: 'geology',
+    label: 'Geology & Mining',
+    color: MAP_PIN_CATEGORY_COLORS['Geology & Mining'],
+  },
+];
+
 function getPinColor(landmark: MapLandmark): string {
-  if (landmark.isTarget) return ARCHIVAL_PALETTE.potteriesBrick;
-  if (landmark.category === 'Geology & Mining') return '#7C5A3B';
-  if (landmark.category === 'Waterway & Canal') return '#1F5E5B';
-  if (landmark.category === 'Railway & Transport') return '#5C4738';
-  if (landmark.category === 'Civic & Heritage') return '#3E5C45';
-  if (landmark.isCoreLandmark) return ARCHIVAL_PALETTE.blueBrick;
-  return '#4A6378';
+  if (landmark.isTarget) return MAP_PIN_CATEGORY_COLORS['962 & Terrace'];
+  if (landmark.category === 'Geology & Mining') return MAP_PIN_CATEGORY_COLORS['Geology & Mining'];
+  if (landmark.category === 'Waterway & Canal') return MAP_PIN_CATEGORY_COLORS['Waterway & Canal'];
+  if (landmark.category === 'Railway & Transport') {
+    return MAP_PIN_CATEGORY_COLORS['Railway & Transport'];
+  }
+  if (landmark.category === 'Civic & Heritage') return MAP_PIN_CATEGORY_COLORS['Civic & Heritage'];
+  if (landmark.isCoreLandmark) return MAP_PIN_CATEGORY_COLORS['Core Landmark'];
+  return MAP_PIN_CATEGORY_COLORS['Historic Photo'];
 }
 
 export function createClusterIcon(count: number, hasSelected: boolean): L.DivIcon {
@@ -361,15 +401,24 @@ export function createUserLocationIcon(heading?: number | null): L.DivIcon {
 export function syncMarkerA11y(
   marker: L.Marker,
   landmark: MapLandmark,
-  options: { isSelected: boolean; isRovingTarget: boolean; trailStopNumber?: number }
+  options: {
+    isSelected: boolean;
+    isRovingTarget: boolean;
+    trailStopNumber?: number;
+    extraStopNumbers?: readonly number[];
+  }
 ) {
   const el = marker.getElement?.();
   if (!el) return;
   el.setAttribute('role', 'button');
   el.setAttribute('tabindex', options.isRovingTarget ? '0' : '-1');
-  const label = options.trailStopNumber
-    ? `Stop ${options.trailStopNumber}: ${landmark.title} (${landmark.era})`
-    : `${landmark.title} (${landmark.era})`;
+  const otherStops = (options.extraStopNumbers ?? []).filter((n) => n !== options.trailStopNumber);
+  const stopPrefix = options.trailStopNumber
+    ? otherStops.length > 0
+      ? `Stop ${options.trailStopNumber} (also Stop ${otherStops.join(', ')}): `
+      : `Stop ${options.trailStopNumber}: `
+    : '';
+  const label = `${stopPrefix}${landmark.title} (${landmark.era})`;
   el.setAttribute('aria-label', label);
   el.setAttribute('aria-pressed', options.isSelected ? 'true' : 'false');
 }

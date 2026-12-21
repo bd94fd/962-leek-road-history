@@ -124,13 +124,19 @@ async function collectTieredTrailOfflineAssetUrls(
   const preferAvif = await detectAvifSupport();
   const activeVoice: NarratorVoice = readPersistedAudioTourState().prefs.narratorVoice ?? 'female';
 
-  const [variantsModule, mapDataModule, walkthroughsModule, audioManifestModule] =
-    await Promise.all([
-      import('../data/imageVariants.json').catch(() => null),
-      import('../data/mapData').catch(() => null),
-      import('../data/walkthroughs').catch(() => null),
-      import('../data/audioManifest.json').catch(() => null),
-    ]);
+  const [
+    variantsModule,
+    mapDataModule,
+    walkthroughsModule,
+    audioManifestModule,
+    comparisonPairsModule,
+  ] = await Promise.all([
+    import('../data/imageVariants.json').catch(() => null),
+    import('../data/mapData').catch(() => null),
+    import('../data/walkthroughs').catch(() => null),
+    import('../data/audioManifest.json').catch(() => null),
+    import('../data/comparisonPairs').catch(() => null),
+  ]);
 
   const rawVariantsMap = (variantsModule?.default ?? variantsModule ?? {}) as Record<
     string,
@@ -182,7 +188,8 @@ async function collectTieredTrailOfflineAssetUrls(
     }
   }
 
-  // Tier 1b (story manifests & stop hero/tour photos), Tier 2 (gallery), & Tier 3 (active narrator voice audio): Walkthrough stop assets
+  // Tier 1b (story manifests, stop hero/tour photos & primary inline comparison plates), Tier 2 (gallery & secondary comparison plates), & Tier 3 (active narrator voice audio): Walkthrough stop assets
+  const comparisonPairs = comparisonPairsModule?.COMPARISON_PAIRS ?? [];
   if (walkthrough) {
     for (const stop of walkthrough.stops) {
       if (stop.story?.id) {
@@ -196,6 +203,28 @@ async function collectTieredTrailOfflineAssetUrls(
         for (const stopFile of stop.tourStop.imageFiles) {
           const stopUrl = resolveMobileImage(stopFile);
           if (stopUrl) requiredSet.add(stopUrl);
+        }
+      }
+      if (stop.story && comparisonPairs.length > 0) {
+        const matchedPairs = comparisonPairs.filter(
+          (pair) =>
+            (stop.story?.landmarkId && pair.landmarkId === stop.story.landmarkId) ||
+            (pair.storyId && pair.storyId === stop.story?.id)
+        );
+        if (matchedPairs.length > 0) {
+          const primaryPair = matchedPairs[0];
+          for (const plateFile of [primaryPair.beforeFile, primaryPair.afterFile]) {
+            const plateUrl = resolveMobileImage(plateFile);
+            if (plateUrl) requiredSet.add(plateUrl);
+          }
+          for (const secondaryPair of matchedPairs.slice(1)) {
+            for (const plateFile of [secondaryPair.beforeFile, secondaryPair.afterFile]) {
+              const plateUrl = resolveMobileImage(plateFile);
+              if (plateUrl && !requiredSet.has(plateUrl)) {
+                gallerySet.add(plateUrl);
+              }
+            }
+          }
         }
       }
       if (stop.story?.galleryImageFiles) {

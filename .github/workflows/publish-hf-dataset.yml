@@ -125,99 +125,7 @@ jobs:
       - name: Verify exported dataset contains no binary files and valid SHA-256 checksums
         id: verify-export
         if: steps.hf-check.outputs.configured == 'true'
-        run: |
-          set -euo pipefail
-          FORBIDDEN=$(find dist/hf-dataset -type f \( \
-            -iname '*.jpg' -o \
-            -iname '*.jpeg' -o \
-            -iname '*.png' -o \
-            -iname '*.webp' -o \
-            -iname '*.avif' -o \
-            -iname '*.gif' -o \
-            -iname '*.svg' -o \
-            -iname '*.mp3' -o \
-            -iname '*.wav' -o \
-            -iname '*.ogg' -o \
-            -iname '*.pdf' \
-          \))
-          if [ -n "$FORBIDDEN" ]; then
-            echo "::error::Refusing to publish: forbidden binary file(s) detected in dist/hf-dataset/:"
-            echo "$FORBIDDEN"
-            exit 1
-          fi
-          node --input-type=module -e '
-            import fs from "node:fs";
-            const leads = JSON.parse(fs.readFileSync("src/data/secondaryLeads.json", "utf8")).leads ?? [];
-            const leadIds = leads.map((l) => l.id).filter(Boolean);
-            for (const file of fs.readdirSync("dist/hf-dataset").filter((f) => f.endsWith(".jsonl"))) {
-              const text = fs.readFileSync(`dist/hf-dataset/${file}`, "utf8");
-              for (const id of leadIds) {
-                if (text.includes(`"${id}"`)) {
-                  console.error(`Quarantined secondaryLeads.json ID "${id}" leaked into dist/hf-dataset/${file}`);
-                  process.exit(1);
-                }
-              }
-            }
-            console.log(`Quarantine check passed: 0 of ${leadIds.length} secondaryLeads.json IDs found in dist/hf-dataset/.`);
-          '
-          EXPECTED_FILES=(
-            terrace_ledger.jsonl
-            timeline.jsonl
-            residents.jsonl
-            sources.jsonl
-            landmarks.jsonl
-            prices.jsonl
-            guided_tour.jsonl
-            image_manifest.jsonl
-            local_stories.jsonl
-            walking_adventures.jsonl
-            archival_catalogue.jsonl
-            excluded_homonyms.jsonl
-            archives.jsonl
-            follow_up_tasks.jsonl
-            bgs_boreholes.jsonl
-            statutory_heritage.jsonl
-            comparison_pairs.jsonl
-            timeline_spatial_layers.jsonl
-            historic_aerial_views.jsonl
-            videos.jsonl
-            walkthroughs.jsonl
-            map_layers.jsonl
-            key_facts.jsonl
-            audit_corrections.jsonl
-            audio_manifest.jsonl
-            arcgis_geojson_overlays.jsonl
-            corridor_highlights.jsonl
-            local_glossary_terms.jsonl
-            overview_context_items.jsonl
-            README.md
-            SHA256SUMS.txt
-          )
-          for required in "${EXPECTED_FILES[@]}"; do
-            if [ ! -s "dist/hf-dataset/$required" ]; then
-              echo "::error::Expected exported file missing or empty: dist/hf-dataset/$required"
-              exit 1
-            fi
-          done
-          while IFS= read -r file; do
-            rel="${file#dist/hf-dataset/}"
-            matched=false
-            for allowed in "${EXPECTED_FILES[@]}"; do
-              if [ "$rel" = "$allowed" ]; then
-                matched=true
-                break
-              fi
-            done
-            if [ "$matched" != "true" ]; then
-              echo "::error::Refusing to publish: unexpected file outside allowlist in dist/hf-dataset/: $file"
-              exit 1
-            fi
-          done < <(find dist/hf-dataset -type f)
-          (cd dist/hf-dataset && sha256sum -c SHA256SUMS.txt)
-          SUMMARY_FILES=$(printf '`%s`, ' "${EXPECTED_FILES[@]}")
-          SUMMARY_FILES="${SUMMARY_FILES%, }"
-          echo "summary_files=${SUMMARY_FILES}" >> "$GITHUB_OUTPUT"
-          echo "Safety check passed: dist/hf-dataset/ contains only the ${#EXPECTED_FILES[@]} allowlisted structured text files, verified SHA-256 checksums, and no image/PDF binaries."
+        run: npm run verify:hf-dataset
 
       - name: Upload checksummed dataset artifact
         if: steps.hf-check.outputs.configured == 'true'
@@ -226,6 +134,7 @@ jobs:
           name: hf-dataset-${{ inputs.ref || github.event.workflow_run.head_sha || github.sha }}-${{ github.run_attempt }}
           path: dist/hf-dataset
           if-no-files-found: error
+          retention-days: 14
 
       - name: Setup Python
         if: steps.hf-check.outputs.configured == 'true'

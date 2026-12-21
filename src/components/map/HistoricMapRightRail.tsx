@@ -420,9 +420,13 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                   const tourSummary = WALKTHROUGH_SUMMARIES.find(
                     (wt) => wt.guidedTourId === activeTour.id
                   );
-                  const fullRouteUrl = tourSummary
-                    ? buildMultiStopWalkingDirectionsUrl(tourSummary.stops, userLocation)
-                    : null;
+                  const coreRouteStops = tourSummary
+                    ? tourSummary.stops.filter((stop) => stop.routeTier !== 'extension')
+                    : [];
+                  const fullRouteUrl =
+                    coreRouteStops.length > 0
+                      ? buildMultiStopWalkingDirectionsUrl(coreRouteStops, userLocation)
+                      : null;
                   return (
                     <>
                       {stopLm && (

@@ -1,5 +1,6 @@
 import {
   LOCAL_STORY_SUMMARIES,
+  type StoryRouteTier,
   WALKING_ADVENTURES_INDEX,
   type WalkingAdventureId,
 } from './localStoriesIndex';
@@ -188,6 +189,7 @@ interface WalkthroughStopSummary {
   lat: number;
   lon: number;
   storyId?: string;
+  routeTier?: StoryRouteTier;
 }
 
 export interface WalkthroughSummary {
@@ -363,6 +365,7 @@ const WALKING_TRAIL_SUMMARIES: readonly WalkthroughSummary[] = WALKING_ADVENTURE
       lat: story.lat,
       lon: story.lon,
       storyId: story.id,
+      routeTier: story.routeTier,
     }));
     return {
       id: adventure.id,

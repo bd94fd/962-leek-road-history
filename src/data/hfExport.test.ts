@@ -5,15 +5,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import audioManifestJson from './audioManifest.json';
 import { COMPARISON_PAIRS } from './comparisonPairs';
 import { ARCHIVAL_DATASET, deriveModernResidents, deriveResidents } from './deriveHistory';
 import { TIMELINE_EVIDENCE } from './evidenceLinkFiles';
-import { HF_EXPORT_SPLIT_FILES } from './hfDatasetMappers';
+import { HF_EXPORT_ALLOWED_FILES, HF_EXPORT_SPLIT_FILES } from './hfDatasetMappers';
 import { EXCLUDED_HOMONYM_REGEX } from './homonymExclusions';
-
-const HF_EXPORT_ALLOWED_FILES = [...HF_EXPORT_SPLIT_FILES, 'README.md', 'SHA256SUMS.txt'] as const;
-
-import audioManifestJson from './audioManifest.json';
 import imageManifestJson from './imageManifest.json';
 import { LOCAL_GLOSSARY_TERMS } from './localGlossary';
 import { LOCAL_STORIES, WALKING_ADVENTURES } from './localStories';
@@ -501,7 +498,7 @@ describe('Hugging Face open dataset export (offline)', () => {
     expect(EXCLUDED_HOMONYM_REGEX.test('Blakelow Farm')).toBe(false);
   });
 
-  it('keeps publish-hf-dataset.yml allowlist, workflow_call verification, relative-path check, and summary in sync', () => {
+  it('keeps publish-hf-dataset.yml delegated to verify:hf-dataset with 14-day artifact retention', () => {
     const workflowPath = path.resolve(
       process.cwd(),
       '.github',
@@ -509,27 +506,20 @@ describe('Hugging Face open dataset export (offline)', () => {
       'publish-hf-dataset.yml'
     );
     const workflowContent = fs.readFileSync(workflowPath, 'utf8');
-    const match = workflowContent.match(/EXPECTED_FILES=\(([\s\S]*?)\)/);
-    expect(match).not.toBeNull();
-    const workflowFiles = (match?.[1] ?? '')
-      .split(/\r?\n/)
-      .map((line) => line.trim())
-      .filter(Boolean);
-    expect(workflowFiles).toEqual([...HF_EXPORT_ALLOWED_FILES]);
-    expect(workflowFiles).toHaveLength(HF_EXPORT_ALLOWED_FILES.length);
+    expect(workflowContent).not.toMatch(/EXPECTED_FILES=\(/);
+    expect(workflowContent).toContain('run: npm run verify:hf-dataset');
     expect(workflowContent).toContain('skip_verify:');
     expect(workflowContent).toContain(
       "steps.hf-check.outputs.configured == 'true' && (github.event_name == 'workflow_dispatch' || (inputs.ref != '' && !inputs.skip_verify))"
     );
     expect(workflowContent).not.toContain("github.event_name == 'workflow_call'");
-    expect(workflowContent).toMatch(/rel="\$\{file#dist\/hf-dataset\/\}"/);
-    expect(workflowContent).not.toContain('base=$(basename "$file")');
     expect(workflowContent).toContain('steps.verify-export.outputs.summary_files');
-    expect(workflowContent).toContain('*.svg');
-    expect(workflowContent).toContain('*.mp3');
-    expect(workflowContent).toContain('*.wav');
-    expect(workflowContent).toContain('*.ogg');
-    expect(workflowContent).toContain('secondaryLeads.json');
+
+    const uploadStepMatch = workflowContent.match(
+      /- name: Upload checksummed dataset artifact[\s\S]*?(?=\n\s+- name:|\n$)/
+    );
+    expect(uploadStepMatch).not.toBeNull();
+    expect(uploadStepMatch?.[0]).toContain('retention-days: 14');
 
     const autoMergePath = path.resolve(
       process.cwd(),
@@ -539,5 +529,76 @@ describe('Hugging Face open dataset export (offline)', () => {
     );
     const autoMergeContent = fs.readFileSync(autoMergePath, 'utf8');
     expect(autoMergeContent).toContain('skip_verify: true');
+  });
+
+  it('verifies exported dataset via scripts/verify-hf-dataset.mjs and rejects safety gate violations', () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'leek962-hf-verify-'));
+    const ghOutputPath = path.join(tmpDir, 'github_output.txt');
+    const exportDir = path.join(tmpDir, 'out');
+    const exportScript = path.resolve(process.cwd(), 'scripts', 'export-hf-dataset.mjs');
+    const verifyScript = path.resolve(process.cwd(), 'scripts', 'verify-hf-dataset.mjs');
+
+    try {
+      execFileSync(process.execPath, [exportScript, '--out', exportDir], { encoding: 'utf8' });
+
+      // 1. Valid export passes and populates GITHUB_OUTPUT summary_files
+      const passOut = execFileSync(process.execPath, [verifyScript, '--dir', exportDir], {
+        encoding: 'utf8',
+        env: { ...process.env, GITHUB_OUTPUT: ghOutputPath },
+      });
+      expect(passOut).toContain('Safety check passed');
+      const ghOutput = fs.readFileSync(ghOutputPath, 'utf8');
+      expect(ghOutput).toContain(
+        `summary_files=${HF_EXPORT_ALLOWED_FILES.map((f) => `\`${f}\``).join(', ')}`
+      );
+
+      // 2. Rejects unexpected file outside allowlist
+      const extraFile = path.join(exportDir, 'unexpected.txt');
+      fs.writeFileSync(extraFile, 'oops', 'utf8');
+      expect(() =>
+        execFileSync(process.execPath, [verifyScript, '--dir', exportDir], { stdio: 'pipe' })
+      ).toThrow();
+      fs.rmSync(extraFile);
+
+      // 3. Rejects forbidden binary file
+      const binaryFile = path.join(exportDir, 'leak.jpg');
+      fs.writeFileSync(binaryFile, 'binary', 'utf8');
+      expect(() =>
+        execFileSync(process.execPath, [verifyScript, '--dir', exportDir], { stdio: 'pipe' })
+      ).toThrow();
+      fs.rmSync(binaryFile);
+
+      // 4. Rejects leaked secondaryLeads.json ID
+      const leads = JSON.parse(
+        fs.readFileSync(path.resolve(process.cwd(), 'src', 'data', 'secondaryLeads.json'), 'utf8')
+      ).leads;
+      const firstLeadId = leads[0]?.id;
+      expect(firstLeadId).toBeTruthy();
+      const targetSplit = path.join(exportDir, 'key_facts.jsonl');
+      const origSplit = fs.readFileSync(targetSplit, 'utf8');
+      fs.writeFileSync(targetSplit, `${origSplit}{"leaked":"${firstLeadId}"}\n`, 'utf8');
+      expect(() =>
+        execFileSync(process.execPath, [verifyScript, '--dir', exportDir], { stdio: 'pipe' })
+      ).toThrow();
+      fs.writeFileSync(targetSplit, origSplit, 'utf8');
+
+      // 5. Rejects missing allowlisted file
+      fs.rmSync(targetSplit);
+      expect(() =>
+        execFileSync(process.execPath, [verifyScript, '--dir', exportDir], { stdio: 'pipe' })
+      ).toThrow();
+      fs.writeFileSync(targetSplit, origSplit, 'utf8');
+
+      // 6. Rejects corrupted SHA256SUMS.txt digest
+      const sumsPath = path.join(exportDir, 'SHA256SUMS.txt');
+      const origSums = fs.readFileSync(sumsPath, 'utf8');
+      fs.writeFileSync(sumsPath, origSums.replace(/[0-9a-f]{64}/, '0'.repeat(64)), 'utf8');
+      expect(() =>
+        execFileSync(process.execPath, [verifyScript, '--dir', exportDir], { stdio: 'pipe' })
+      ).toThrow();
+      fs.writeFileSync(sumsPath, origSums, 'utf8');
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

@@ -75,18 +75,46 @@ describe('localStories verified archive dataset', () => {
     expect(getStoryForLandmark('nonexistent-landmark')).toBeUndefined();
   });
 
-  it('computes realistic chained-loop walking durations for WALKING_ADVENTURES', () => {
+  it('computes realistic chained-loop walking durations for WALKING_ADVENTURES core loops and tracks extension counts', () => {
     const landmarkById = new Map(MAP_LANDMARKS.map((l) => [l.id, l]));
+    const expectedCoreMinutes: Record<string, number> = {
+      'trains-canal': 49,
+      'coal-mills-secrets': 48,
+      'abbey-village': 68,
+    };
     for (const adventure of WALKING_ADVENTURES) {
-      const stops = LOCAL_STORIES.filter((s) => s.adventureId === adventure.id)
+      const coreStories = LOCAL_STORIES.filter(
+        (s) => s.adventureId === adventure.id && s.routeTier === 'core'
+      );
+      const extensionStories = LOCAL_STORIES.filter(
+        (s) => s.adventureId === adventure.id && s.routeTier === 'extension'
+      );
+      expect(coreStories.length).toBeLessThanOrEqual(8);
+      expect(adventure.coreStopCount).toBe(coreStories.length);
+      expect(adventure.extensionStopCount).toBe(extensionStories.length);
+
+      const stops = coreStories
         .map((s) => landmarkById.get(s.landmarkId))
         .filter((l): l is NonNullable<typeof l> => Boolean(l));
       const expected = computeChainedLoopWalkingTime(stops);
       expect(adventure.durationLabel).toBe(expected.label);
       expect(adventure.durationLabel).toMatch(/^\d+\s+min\s+loop$/);
-      expect(expected.minutes).toBeGreaterThanOrEqual(20);
-      expect(expected.minutes).toBeLessThanOrEqual(300);
+      expect(expected.minutes).toBe(expectedCoreMinutes[adventure.id]);
+      expect(expected.minutes).toBeLessThanOrEqual(75);
     }
+
+    // Fix 1: Every story in LOCAL_STORY_SUMMARIES carries valid timelineEras so 100% of stories appear in Story Chapters
+    expect(LOCAL_STORY_SUMMARIES).toHaveLength(28);
+    for (const story of LOCAL_STORY_SUMMARIES) {
+      expect(story.timelineEras.length, `${story.id} missing timelineEras`).toBeGreaterThan(0);
+      expect(['core', 'extension']).toContain(story.routeTier);
+    }
+    const bagnall = LOCAL_STORY_SUMMARIES.find((s) => s.id === 'bagnall-and-corridor-churches');
+    const hazelhurst = LOCAL_STORY_SUMMARIES.find(
+      (s) => s.id === 'hazelhurst-aqueduct-and-upper-caldon'
+    );
+    expect(bagnall?.timelineEras.length).toBeGreaterThan(0);
+    expect(hazelhurst?.timelineEras.length).toBeGreaterThan(0);
   });
 
   it('maintains monotonically non-decreasing start years in TIMELINE', () => {

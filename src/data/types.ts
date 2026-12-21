@@ -89,6 +89,7 @@ export interface ComparisonPair {
   notes: string;
   landmarkId?: string;
   timelineEventId?: string;
+  storyId?: string;
   sourceIds: SourceId[];
   alternates?: {
     before?: readonly string[];

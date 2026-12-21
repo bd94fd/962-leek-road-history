@@ -334,6 +334,9 @@ export function EraMapPlateStage({
 
 interface EraMapPlateNoticesProps {
   isAlternatePlateWithoutPins: boolean;
+  alternatePlateCoverageNotice?: string | null;
+  onReturnToPrimaryPlate?: () => void;
+  primaryMapLabel?: string;
   isHighlightedLandmarkUnpinned: boolean;
   highlightedLandmark: LandmarkIndexEntry | null;
   testIdPrefix?: string;
@@ -341,6 +344,9 @@ interface EraMapPlateNoticesProps {
 
 export function EraMapPlateNotices({
   isAlternatePlateWithoutPins,
+  alternatePlateCoverageNotice,
+  onReturnToPrimaryPlate,
+  primaryMapLabel,
   isHighlightedLandmarkUnpinned,
   highlightedLandmark,
   testIdPrefix = 'timeline',
@@ -348,14 +354,30 @@ export function EraMapPlateNotices({
   return (
     <>
       {isAlternatePlateWithoutPins && (
-        <p
+        <div
           data-testid={`${testIdPrefix}-alternate-plate-note`}
-          className="text-xs text-ink-secondary bg-white/80 border border-border-hairline rounded-lg px-2.5 py-1.5 leading-snug"
+          className="text-xs text-ink-secondary bg-white/80 border border-border-hairline rounded-lg px-2.5 py-2 leading-snug space-y-1.5"
         >
-          Corridor pin overlays are calibrated to the primary era map plate — use{' '}
-          <strong>Full Map</strong> or <strong>Inspect map plate</strong> to explore this alternate
-          plate.
-        </p>
+          <p>
+            {alternatePlateCoverageNotice ?? (
+              <>
+                Corridor pin overlays are calibrated to the primary era map plate — use{' '}
+                <strong>Full Map</strong> or <strong>Inspect map plate</strong> to explore this
+                alternate plate.
+              </>
+            )}
+          </p>
+          {onReturnToPrimaryPlate && (
+            <button
+              type="button"
+              data-testid={`${testIdPrefix}-return-primary-plate`}
+              onClick={onReturnToPrimaryPlate}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-potteries-brick hover:underline cursor-pointer min-h-[32px]"
+            >
+              Return to primary pinned plate{primaryMapLabel ? ` (${primaryMapLabel})` : ''}
+            </button>
+          )}
+        </div>
       )}
 
       {isHighlightedLandmarkUnpinned && highlightedLandmark && (
