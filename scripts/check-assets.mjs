@@ -217,6 +217,46 @@ export function validateGalleryMetadataHygiene(entry, addError) {
   if (rawSlugRe.test(alt)) {
     addError(`src/data/imageManifest.json (${file}): raw filename or slug leaked in alt "${alt}"`);
   }
+
+  if (/^on-Trent\b/i.test(alt)) {
+    addError(`src/data/imageManifest.json (${file}): broken leading "on-Trent" prefix in alt`);
+  }
+  if (/^on-Trent\b/i.test(caption)) {
+    addError(`src/data/imageManifest.json (${file}): broken leading "on-Trent" prefix in caption`);
+  }
+
+  if (/Artist:\s*$|drawn at\s*\(/i.test(alt)) {
+    addError(
+      `src/data/imageManifest.json (${file}): dangling label or truncated scale clause in alt "${alt}"`
+    );
+  }
+  if (alt.length === 260 && !/[.!?)"'’]$/.test(alt.trim())) {
+    addError(`src/data/imageManifest.json (${file}): alt appears hard-truncated at 260 characters`);
+  }
+  if (
+    file.startsWith('pasttrack_') &&
+    /\.\s+[A-Z]/.test(alt) &&
+    !/[.!?)"'’]$/.test(alt.trim()) &&
+    !/(?:Stoke-on-Trent|corridor|Bucknall|Canal|dismantling)$/.test(alt.trim())
+  ) {
+    addError(
+      `src/data/imageManifest.json (${file}): multi-sentence Past Track alt appears truncated mid-clause`
+    );
+  }
+
+  const VERIFIED_JAN_1_FILES = new Set();
+  if (/^1 January \d{4}$/i.test(date.trim()) && !VERIFIED_JAN_1_FILES.has(file)) {
+    addError(
+      `src/data/imageManifest.json (${file}): synthetic "1 January YYYY" placeholder date "${date}"`
+    );
+  }
+
+  const commonsYearMatch = file.match(/^commons_(1[6-9]\d{2}|20\d{2})_/);
+  if (commonsYearMatch && dateYears && !dateYears.includes(commonsYearMatch[1])) {
+    addError(
+      `src/data/imageManifest.json (${file}): Commons filename year ${commonsYearMatch[1]} contradicts date "${date}"`
+    );
+  }
 }
 
 export function estimateMp3DurationSec(buf) {

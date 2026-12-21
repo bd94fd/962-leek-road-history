@@ -32,7 +32,22 @@ export const HOMONYM_EXCLUSIONS = Object.freeze([...HOMONYM_POLICY.homonymPatter
 
 export const EXCLUDED_HOMONYM_REGEX = new RegExp(HOMONYM_POLICY.homonymPatterns.join('|'), 'i');
 
-export const EXCLUDED_TNA_IDS = Object.freeze(['C6284245', 'C5083351']);
+export const EXCLUDED_TNA_IDS = Object.freeze([
+  'C14151353',
+  'C18108581',
+  'C3117431',
+  'C3693585',
+  'C3699659',
+  'C3708937',
+  'C5083351',
+  'C5084866',
+  'C5234371',
+  'C5238084',
+  'C5239581',
+  'C6071021',
+  'C6072124',
+  'C6284245',
+]);
 export const EXCLUDED_TNA_ID_REGEX = new RegExp(`\\b(?:${EXCLUDED_TNA_IDS.join('|')})\\b`, 'i');
 
 const EXCLUDED_BANKRUPTCY_REGEX = new RegExp(
@@ -301,6 +316,11 @@ export function filterResearchRecords(records, options = {}) {
     const reasons = [];
     if (typeof record.hierarchyError === 'string' && record.hierarchyError.trim()) {
       reasons.push(`unresolved_tna_hierarchy (hierarchyError): ${record.hierarchyError.trim()}`);
+    }
+    if (record.excludedHomonym === true) {
+      reasons.push(
+        'excluded_homonym (excludedHomonym): flagged as excluded homonym or out-of-county record'
+      );
     }
     const textEntries = collectStringValues(record, options.textFields);
     for (const [field, value] of textEntries) {

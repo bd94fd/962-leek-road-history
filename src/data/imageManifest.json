@@ -3948,7 +3948,8 @@
     "creator": "Roger Kidd",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caldon_Canal,_near_Stockton_Brook,_Staffordshire_-_geograph.org.uk_-_597758.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caldon_Canal,_near_Stockton_Brook,_Staffordshire_-_geograph.org.uk_-_597758.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2023_caldon_canal_stockton_brook_7487676.jpg",
@@ -3962,7 +3963,8 @@
     "creator": "Stephen McKay",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caldon_Canal,_Stockton_Brook_-_geograph.org.uk_-_7487676.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caldon_Canal,_Stockton_Brook_-_geograph.org.uk_-_7487676.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2013_caldon_canal_stockton_brook_3716907.jpg",
@@ -3990,7 +3992,8 @@
     "creator": "Roger Kidd",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caldon_Canal_below_Stockton_Brook,_Staffordshire_-_geograph.org.uk_-_590891.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caldon_Canal_below_Stockton_Brook,_Staffordshire_-_geograph.org.uk_-_590891.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2019_caldon_canal_stockton_brook_6105684.jpg",
@@ -4338,7 +4341,7 @@
     "date": "1902–1924",
     "creator": "British Geological Survey (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
-    "sourceUrl": "https://maps.nls.uk/geo/explore/",
+    "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=14&lat=53.02656&lon=-2.15276&layers=168&b=1",
     "linkageScope": "wider_potteries_unpinned"
   },
   {
@@ -4998,7 +5001,8 @@
     "creator": "Steven Birks",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reclaimed_Coal_Spoil_Heap,_Hanley_-_geograph.org.uk_-_344864.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reclaimed_Coal_Spoil_Heap,_Hanley_-_geograph.org.uk_-_344864.jpg",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "potteries_1963_1964_abbey_lane_rc_junior_school.jpg",
@@ -6902,7 +6906,8 @@
     "creator": "Jonathan Hutchins",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Etruria,_gas_installation_on_A53_-_geograph.org.uk_-_5143886.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Etruria,_gas_installation_on_A53_-_geograph.org.uk_-_5143886.jpg",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "commons_2016_sneyd_green_from_sneyd_hill_park_5207752.jpg",
@@ -6930,7 +6935,8 @@
     "creator": "David Smith",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Holden_Viaduct_-_geograph.org.uk_-_5570159.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Holden_Viaduct_-_geograph.org.uk_-_5570159.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2018_allotments_by_the_caldon_canal_5748202.jpg",
@@ -6986,7 +6992,8 @@
     "creator": "Jonathan Hutchins",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_in_Central_Forest_Park,_Hanley_-_geograph.org.uk_-_6727670.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_in_Central_Forest_Park,_Hanley_-_geograph.org.uk_-_6727670.jpg",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "commons_2014_canal_by_hanley_cemetery_stoke_on_trent_6937297.jpg",
@@ -7056,7 +7063,8 @@
     "creator": "Steven Birks",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Bank_Farm,_Milton_-_geograph.org.uk_-_339296.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Bank_Farm,_Milton_-_geograph.org.uk_-_339296.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2009_bucknall_methodist_church_2449041.jpg",
@@ -8861,13 +8869,13 @@
   },
   {
     "file": "pasttrack_2004_etruria_railway_station_stoke_on_trent_49900.jpg",
-    "caption": "1 January 2004 archival photograph of Etruria railway station, Stoke-on-Trent (Potteries Loop Line / NSR corridor, Past Track 49900)",
-    "alt": "1 January 2004 archival photograph depicting Etruria railway station, Stoke-on-Trent in the Potteries Loop Line / NSR area along the Leek Road corridor, Stoke-on-Trent",
+    "caption": "2004 archival photograph of Etruria railway station, Stoke-on-Trent (Potteries Loop Line / NSR corridor, Past Track 49900)",
+    "alt": "2004 archival photograph depicting Etruria railway station, Stoke-on-Trent in the Potteries Loop Line / NSR area along the Leek Road corridor, Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Staffordshire Past Track",
     "archiveRef": "Past Track 49900",
     "sourceId": "pasttrack_49900",
-    "date": "1 January 2004",
+    "date": "2004",
     "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49900"
@@ -9158,7 +9166,8 @@
     "creator": "Ben Brooksbank",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stoke-on-Trent_Station_geograph-2158139.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stoke-on-Trent_Station_geograph-2158139.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1984_tower_block_uk_photo_m4_33.jpg",
@@ -9258,7 +9267,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:NSR_M_Class_No._11.jpg"
   },
   {
-    "file": "commons_2007_ivy_house_road_lift_bridge_hanley_geograph_34457.jpg",
+    "file": "commons_2000_ivy_house_road_lift_bridge_hanley_geograph_34457.jpg",
     "caption": "Ivy House Road lift bridge (Bridge No. 11) crossing the Caldon Canal in Hanley near Bucknall (Geograph 344576)",
     "alt": "2000 archival or documentary photograph showing Ivy House Road lift bridge (Bridge No. 11) crossing the Caldon Canal in Hanley near Bucknall in the Stoke-on-Trent Leek Road and Caldon Canal corridor",
     "category": "Historic Photographs",
@@ -9272,7 +9281,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ivy_House_Road_lift_bridge%2C_Hanley_-_geograph.org.uk_-_344576.jpg"
   },
   {
-    "file": "commons_2019_old_milemarker_by_the_caldon_canal_milton_geogra.jpg",
+    "file": "commons_2003_old_milemarker_by_the_caldon_canal_milton_geogra.jpg",
     "caption": "Historic cast-iron milemarker beside the Caldon Canal at Milton along the Leek Road corridor (Geograph 6077259)",
     "alt": "2003 archival or documentary photograph showing Historic cast-iron milemarker beside the Caldon Canal at Milton along the Leek Road corridor, Stoke-on-Trent",
     "category": "Historic Photographs",
@@ -9286,7 +9295,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_milemarker_by_the_Caldon_Canal%2C_Milton_-_geograph.org.uk_-_6077259.jpg"
   },
   {
-    "file": "commons_2019_replica_milemarker_by_the_caldon_canal_stoke_on.jpg",
+    "file": "commons_2003_replica_milemarker_by_the_caldon_canal_stoke_on.jpg",
     "caption": "Replica cast-iron milemarker on the Caldon Canal towpath in Stoke-on-Trent (Geograph 6077197)",
     "alt": "2003 archival or documentary photograph showing Replica cast-iron milemarker on the Caldon Canal towpath in Stoke-on-Trent along the Leek Road and Caldon Canal corridor",
     "category": "Historic Photographs",
@@ -9300,7 +9309,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Replica_milemarker_by_the_Caldon_Canal%2C_Stoke-on-Trent_-_geograph.org.uk_-_6077197.jpg"
   },
   {
-    "file": "commons_2019_old_milemarker_by_the_caldon_canal_etruria_junct.jpg",
+    "file": "commons_2008_old_milemarker_by_the_caldon_canal_etruria_junct.jpg",
     "caption": "Historic cast-iron milemarker at Etruria Junction marking the start of the Caldon Canal (Geograph 6095581)",
     "alt": "2008 archival or documentary photograph showing Historic cast-iron milemarker at Etruria Junction marking the start of the Caldon Canal in the Stoke-on-Trent Leek Road and Caldon Canal corridor",
     "category": "Historic Photographs",
@@ -9314,7 +9323,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_milemarker_by_the_Caldon_Canal%2C_Etruria_Junction_-_geograph.org.uk_-_6095581.jpg"
   },
   {
-    "file": "commons_2007_canal_footbridge_in_etruria_geograph_315835.jpg",
+    "file": "commons_2004_canal_footbridge_in_etruria_geograph_315835.jpg",
     "caption": "Cast-iron canal footbridge spanning the Caldon and Trent and Mersey Canal junction at Etruria (Geograph 315835)",
     "alt": "2004 archival or documentary photograph showing Cast-iron canal footbridge spanning the Caldon and Trent and Mersey Canal junction at Etruria in the Stoke-on-Trent Leek Road and Caldon Canal corridor",
     "category": "Historic Photographs",
@@ -9328,7 +9337,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canal_Footbridge_in_Etruria_-_geograph.org.uk_-_315835.jpg"
   },
   {
-    "file": "commons_2007_etruria_staircase_lock_geograph_315836.jpg",
+    "file": "commons_2004_etruria_staircase_lock_geograph_315836.jpg",
     "caption": "Etruria Staircase Lock on the Caldon Canal at Etruria (wider corridor context, Geograph 315836)",
     "alt": "2004 archival or documentary photograph showing Etruria Staircase Lock on the Caldon Canal at Etruria in the Stoke-on-Trent Leek Road and Caldon Canal corridor",
     "category": "Historic Photographs",
@@ -9426,7 +9435,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Preserved_Bottle_Kilns%2C_Hanley%2C_Staffordshire_-_geograph.org.uk_-_598198.jpg"
   },
   {
-    "file": "commons_2019_botteslow_road_bridge_near_hanley_stoke_on_trent.jpg",
+    "file": "commons_2009_botteslow_road_bridge_near_hanley_stoke_on_trent.jpg",
     "caption": "Botteslow Road Bridge crossing the Caldon Canal between Hanley and Bucknall (Geograph 6108898)",
     "alt": "2009 archival or documentary photograph showing Botteslow Road Bridge crossing the Caldon Canal between Hanley and Bucknall in the Stoke-on-Trent Leek Road and Caldon Canal corridor",
     "category": "Historic Photographs",
@@ -9440,7 +9449,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Botteslow_Road_Bridge_near_Hanley%2C_Stoke-on-Trent_-_geograph.org.uk_-_6108898.jpg"
   },
   {
-    "file": "commons_2019_canal_at_planet_lock_near_shelton_stoke_on_trent.jpg",
+    "file": "commons_2009_canal_at_planet_lock_near_shelton_stoke_on_trent.jpg",
     "caption": "Caldon Canal at Planet Lock near Shelton and Hanley Park (Geograph 6110626)",
     "alt": "2009 archival or documentary photograph showing Caldon Canal at Planet Lock near Shelton and Hanley Park in the Stoke-on-Trent Leek Road and Caldon Canal corridor",
     "category": "Historic Photographs",
@@ -9483,7 +9492,7 @@
     "linkageScope": "wider_potteries_unpinned"
   },
   {
-    "file": "commons_2008_dsc08449_hanley_railway_station.jpg",
+    "file": "commons_2023_dsc08449_hanley_railway_station.jpg",
     "caption": "Site of the former Hanley Railway Station on the Potteries Loop Line in Hanley",
     "alt": "2023 archival or documentary photograph showing Site of the former Hanley Railway Station on the Potteries Loop Line in Hanley in the Stoke-on-Trent Leek Road and Caldon Canal corridor",
     "category": "Historic Photographs",
@@ -9553,7 +9562,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanley_Park%2C_Caldon_Canal_and_footbridge_-_geograph.org.uk_-_5183357.jpg"
   },
   {
-    "file": "commons_2019_new_footbridge_across_the_caldon_canal_near_hanl.jpg",
+    "file": "commons_2009_new_footbridge_across_the_caldon_canal_near_hanl.jpg",
     "caption": "Pedestrian footbridge crossing the Caldon Canal near Hanley along the corridor (Geograph 6110295)",
     "alt": "2009 archival or documentary photograph showing Pedestrian footbridge crossing the Caldon Canal near Hanley along the corridor, Stoke-on-Trent",
     "category": "Historic Photographs",
@@ -9623,7 +9632,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caldon_Canal_-_Bridge_No._4_-_geograph.org.uk_-_7788193.jpg"
   },
   {
-    "file": "commons_2020_caldon_canal_by_stoke_on_trent_college_geograph.jpg",
+    "file": "commons_2019_caldon_canal_by_stoke_on_trent_college_geograph.jpg",
     "caption": "Caldon Canal passing Stoke-on-Trent College near Cauldon Place and Hanley Park (Geograph 6385623)",
     "alt": "2019 archival or documentary photograph showing Caldon Canal passing Stoke-on-Trent College near Cauldon Place and Hanley Park in the Stoke-on-Trent Leek Road and Caldon Canal corridor",
     "category": "Historic Photographs",
@@ -9637,7 +9646,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caldon_Canal_by_Stoke-on-Trent_College_-_geograph.org.uk_-_6385623.jpg"
   },
   {
-    "file": "commons_2019_caldon_canal_near_joiner_s_square_in_stoke_on_tr.jpg",
+    "file": "commons_2009_caldon_canal_near_joiner_s_square_in_stoke_on_tr.jpg",
     "caption": "Caldon Canal passing Joiner's Square on the approach toward Ivy House and Bucknall (Geograph 6110381)",
     "alt": "2009 archival or documentary photograph showing Caldon Canal passing Joiner's Square on the approach toward Ivy House and Bucknall in the Stoke-on-Trent Leek Road and Caldon Canal corridor",
     "category": "Historic Photographs",
@@ -9651,7 +9660,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caldon_Canal_near_Joiner%27s_Square_in_Stoke-on-Trent_-_geograph.org.uk_-_6110381.jpg"
   },
   {
-    "file": "commons_2008_birches_head_pub.jpg",
+    "file": "commons_2017_birches_head_pub.jpg",
     "caption": "The Birches Head public house on the ridge overlooking the Caldon Canal and Bucknall corridor",
     "alt": "2017 archival or documentary photograph showing The Birches Head public house on the ridge overlooking the Caldon Canal and Bucknall corridor, Stoke-on-Trent",
     "category": "Architecture & 962",
@@ -9679,7 +9688,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Severn_Trent_Reservoir_at_Birches_Head-Sneyd_Green_-_geograph.org.uk_-_358730.jpg"
   },
   {
-    "file": "commons_2021_lake_in_central_forest_park_hanley_geograph_6727.jpg",
+    "file": "commons_2018_lake_in_central_forest_park_hanley_geograph_6727.jpg",
     "caption": "Reclaimed colliery-tip lake in Central Forest Park (former Hanley Deep Pit site) near Birches Head (Geograph 6727643)",
     "alt": "2018 archival or documentary photograph showing Reclaimed colliery-tip lake in Central Forest Park (former Hanley Deep Pit site) near Birches Head in the Stoke-on-Trent Leek Road and Caldon Canal corridor",
     "category": "Historic Photographs",
@@ -9690,7 +9699,8 @@
     "creator": "Jonathan Hutchins",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_in_Central_Forest_Park%2C_Hanley_-_geograph.org.uk_-_6727643.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_in_Central_Forest_Park%2C_Hanley_-_geograph.org.uk_-_6727643.jpg",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "commons_2013_dean_street_bucknall_geograph_3569231.jpg",
@@ -9760,7 +9770,8 @@
     "creator": "Colin Park",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trig_Point_at_Townsend_near_Stoke-on-Trent_-_geograph.org.uk_-_6326959.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trig_Point_at_Townsend_near_Stoke-on-Trent_-_geograph.org.uk_-_6326959.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2015_werrington_road_a52_geograph_4578293.jpg",
@@ -11671,7 +11682,7 @@
   {
     "file": "pasttrack_beverley_drive_willfield_bentilee_28417.jpg",
     "caption": "1954 — Beverley Drive, Willfield, Bentilee (Past Track 28417)",
-    "alt": "This photograph shows part of Beverley Drive under construction. When built in the 1950s Bentilee was the largest post-war housing estate in Europe. It was a self-contained township in its own right",
+    "alt": "This photograph shows part of Beverley Drive under construction. When built in the 1950s Bentilee was the largest post-war housing estate in Europe.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 28417",
@@ -11684,7 +11695,7 @@
   {
     "file": "pasttrack_dawlish_drive_bentilee_17638.jpg",
     "caption": "1968 — Dawlish Drive, Bentilee (Past Track 17638)",
-    "alt": "Bentilee housing estate looking down Dawlish Drive towards the central shopping area and the church. When built in the 1950s this was the largest post-war housing estate in Europe. It was a self-contained",
+    "alt": "Bentilee housing estate looking down Dawlish Drive towards the central shopping area and the church. When built in the 1950s this was the largest post-war housing estate in Europe.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 17638",
@@ -11697,7 +11708,7 @@
   {
     "file": "pasttrack_the_thurston_inn_bentilee_stoke_on_t_39177.jpg",
     "caption": "September 1964 — The Thurston Inn, Bentilee, Stoke-on-Trent (Past Track 39177)",
-    "alt": "on-Trent - The Thurston Inn stood on the corner of Thurston Way and Tiverton Road in Bentilee. The public house has been demolished and replaced with housing.",
+    "alt": "The Thurston Inn stood on the corner of Thurston Way and Tiverton Road in Bentilee. The public house has been demolished and replaced with housing.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39177 (SD1480/200-02)",
@@ -11736,7 +11747,7 @@
   {
     "file": "pasttrack_beverley_drive_bentilee_stoke_on_tre_28415.jpg",
     "caption": "1954 — Beverley Drive, Bentilee, Stoke-on-Trent (Past Track 28415)",
-    "alt": "on-Trent - This photograph shows part of Beverley Drive under construction. When built in the 1950s Bentilee was the largest post-war housing estate in Europe. It was a self-contained township in its own right",
+    "alt": "This photograph shows part of Beverley Drive under construction in Bentilee, Stoke-on-Trent (Staffordshire Past Track 28415).",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 28415",
@@ -11749,7 +11760,7 @@
   {
     "file": "pasttrack_marl_hole_and_coal_mine_berry_hill_s_11787.jpg",
     "caption": "1937 — Marl Hole and Coal Mine, Berry Hill, Stoke-on-Trent (Past Track 11787)",
-    "alt": "on-Trent - View of open cast mine, pit had and slag heap, at Berry Hill, between Fenton, Hanley and Stoke on Trent. This early colour photograph is a Dufaycolour transparency, believed to have been taken by William",
+    "alt": "View of open cast mine, pit had and slag heap, at Berry Hill, between Fenton, Hanley and Stoke on Trent.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 11787",
@@ -11762,7 +11773,7 @@
   {
     "file": "pasttrack_visit_by_pottery_students_to_berryhi_548.jpg",
     "caption": "March 1926 — Visit by pottery students to Berryhill brickworks (Past Track 548)",
-    "alt": "This picture was taken on Saturday 27th March 1926 during a visit by pottery students to the brickworks department of Berryhill Collieries Ltd. As you can see from the photograph many of the students",
+    "alt": "This picture was taken on Saturday 27th March 1926 during a visit by pottery students to the brickworks department of Berryhill Collieries Ltd.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 548",
@@ -11814,7 +11825,7 @@
   {
     "file": "pasttrack_berryhill_secondary_school_stoke_on_39143.jpg",
     "caption": "September 1964 — Berryhill Secondary School, Stoke-on-Trent (Past Track 39143)",
-    "alt": "on-Trent - Berry Hill Secondary Modern School under construction in September 1964. The photograph was taken west of Arbourfield Drive looking eastwards.",
+    "alt": "Berry Hill Secondary Modern School under construction in September 1964. The photograph was taken west of Arbourfield Drive looking eastwards.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39143 (SD1480/198-10)",
@@ -11827,7 +11838,7 @@
   {
     "file": "pasttrack_lawn_farm_berry_hill_stoke_on_trent_39175.jpg",
     "caption": "September 1964 — Lawn Farm, Berry Hill, Stoke-on-Trent (Past Track 39175)",
-    "alt": "on-Trent - The farmhouse at LWN farm with Mossfields Colliery spoil tip in the background. This farm is close to the medieval (13th or 14th Century) moated farm or manor house, a short distance to the east.",
+    "alt": "The farmhouse at Lawn Farm with Mossfields Colliery spoil tip in the background. This farm is close to the medieval (13th or 14th Century) moated farm or manor house, a short distance to the east.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39175 (SD1480/199-14)",
@@ -11840,7 +11851,7 @@
   {
     "file": "pasttrack_marl_hole_and_coal_tip_berry_hill_st_10477.jpg",
     "caption": "1900–1910 — Marl Hole and Coal Tip, Berry Hill, Stoke-on-Trent (Past Track 10477)",
-    "alt": "on-Trent - Industrial landscape with a view of a coal tip and marl hole. Photograph taken by Longton photographer, William Blake (Past Track 10477)",
+    "alt": "Industrial landscape with a view of a coal tip and marl hole. Photograph taken by Longton photographer, William Blake (Past Track 10477)",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 10477",
@@ -11853,7 +11864,7 @@
   {
     "file": "pasttrack_coal_tip_and_marl_hole_berry_hill_st_11242.jpg",
     "caption": "1900–1910 — Coal Tip and Marl Hole, Berry Hill, Stoke-on-Trent (Past Track 11242)",
-    "alt": "on-Trent - Industrial landscape with a view of a coal tip and marl hole. Photograph taken by Longton photographer, William Blake (Past Track 11242)",
+    "alt": "Industrial landscape with a view of a coal tip and marl hole. Photograph taken by Longton photographer, William Blake (Past Track 11242)",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 11242",
@@ -11866,7 +11877,7 @@
   {
     "file": "pasttrack_berry_hill_colliery_fenton_7089.jpg",
     "caption": "1950–1960 — Berry Hill Colliery, Fenton (Past Track 7089)",
-    "alt": "Berry Hill colliery, Fenton (1863-1960). This colliery occupied three sites in the same area. For many years Berry Hill was the headquarters of the former Staffordshire and Western Areas of the National",
+    "alt": "Berry Hill colliery, Fenton (1863-1960). This colliery occupied three sites in the same area.",
     "category": "Geology & Mining",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 7089",
@@ -11879,7 +11890,7 @@
   {
     "file": "pasttrack_tiverton_road_berry_hill_estate_stok_39178.jpg",
     "caption": "September 1964 — Tiverton Road, Berry Hill estate, Stoke-on-Trent (Past Track 39178)",
-    "alt": "on-Trent - This photograph was taken looking south from the corner of Tring Close and Tiverton Road. Built from the 1950s, the estate was at one time one of then largest estates in Europe with over 4,500 houses.",
+    "alt": "This photograph was taken looking south from the corner of Tring Close and Tiverton Road. Built from the 1950s, the estate was at one time one of then largest estates in Europe with over 4,500 houses.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39178 (SD1480/200-03)",
@@ -11892,7 +11903,7 @@
   {
     "file": "pasttrack_lawn_farm_berry_hill_stoke_on_trent_39176.jpg",
     "caption": "September 1964 — Lawn Farm, Berry Hill, Stoke-on-Trent (Past Track 39176)",
-    "alt": "on-Trent - This photograph is looking towards Ubberley and Bentilee with the higher ground of Hulme Bank on the extreme right. In the foreground is the site of Lawn Farm moated manor or farmhouse.",
+    "alt": "This photograph is looking towards Ubberley and Bentilee with the higher ground of Hulme Bank on the extreme right. In the foreground is the site of Lawn Farm moated manor or farmhouse.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39176 (SD1480/199-22)",
@@ -11918,7 +11929,7 @@
   {
     "file": "pasttrack_stoke_upon_trent_staffordshire_botte_42602.jpg",
     "caption": "1849 — Stoke upon Trent, Staffordshire: Botteslow, Fenton Vivian and Fenton Culvert township tithe map (Past Track 42602)",
-    "alt": "Tithe maps and tithe awards are invaluable for the history of villages, properties, families, agriculture and landscape in England and Wales in the period 1837 – 1852. Tithe maps are usually drawn at (Past Track 42602)",
+    "alt": "1849 Tithe Map of Botteslow in the parish of Stoke-upon-Trent, Staffordshire (Staffordshire Past Track 42602).",
     "category": "Maps & Aerials",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 42602",
@@ -11944,7 +11955,7 @@
   {
     "file": "pasttrack_twigg_street_brookhouse_green_stoke_28419.jpg",
     "caption": "1954 — Twigg Street, Brookhouse Green, Stoke-on-Trent (Past Track 28419)",
-    "alt": "on-Trent - This photograph shows terraced housing at Twigg Street, Brookhouse Green, prior to demolition to make way for the Bentilee housing estate. When built in the 1950s Bentilee was the largest post-war housing",
+    "alt": "This photograph shows terraced housing at Twigg Street, Brookhouse Green, prior to demolition to make way for the Bentilee housing estate.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 28419",
@@ -11957,7 +11968,7 @@
   {
     "file": "pasttrack_bucknall_church_sepia_drawing_9530.jpg",
     "caption": "1838 — Bucknall Church: sepia drawing (Past Track 9530)",
-    "alt": "South west view, showing the tower with pinnacles, the south aisle and chapel, and the gate to the churchyard. Artist:",
+    "alt": "South west view of Bucknall Church, showing the tower with pinnacles, the south aisle and chapel, and the gate to the churchyard (sepia drawing).",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 9530",
@@ -11970,7 +11981,7 @@
   {
     "file": "pasttrack_stoke_upon_trent_staffordshire_buckn_42601.jpg",
     "caption": "1845 — Stoke upon Trent, Staffordshire: Bucknall and Bagnall township tithe map (Past Track 42601)",
-    "alt": "Tithe maps and tithe awards are invaluable for the history of villages, properties, families, agriculture and landscape in England and Wales in the period 1837 – 1852. Tithe maps are usually drawn at (Past Track 42601)",
+    "alt": "1845 Tithe Map of Bucknall in the parish of Stoke-upon-Trent, Staffordshire (Staffordshire Past Track 42601).",
     "category": "Maps & Aerials",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 42601",
@@ -11996,7 +12007,7 @@
   {
     "file": "pasttrack_font_in_bucknall_church_sepia_drawin_7498.jpg",
     "caption": "1848 — Font in Bucknall Church: sepia drawing (Past Track 7498)",
-    "alt": "Archival view of Font in Bucknall Church: sepia drawing: Plain octagonal font on a pillar. Artist:",
+    "alt": "Archival sepia drawing of the font in Bucknall Church showing a plain octagonal font on a pillar.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 7498",
@@ -12048,7 +12059,7 @@
   {
     "file": "pasttrack_junction_of_the_caldon_and_trent_mer_35941.jpg",
     "caption": "June 1963 — Junction of the Caldon and Trent & Mersey Canals at Etruria, Stoke-on-Trent (Past Track 35941)",
-    "alt": "on-Trent - The photograph shows the junction of the Trent & Mersey Canal (to the right) with the Caldon Canal (left) at Etruria.",
+    "alt": "The photograph shows the junction of the Trent & Mersey Canal (to the right) with the Caldon Canal (left) at Etruria.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 35941 (SD1480/136-11)",
@@ -12100,7 +12111,7 @@
   {
     "file": "pasttrack_howard_pottery_norfolk_street_hanley_38505.jpg",
     "caption": "September 1963 — Howard Pottery, Norfolk Street, Hanley (Past Track 38505)",
-    "alt": "Looking eastwards along Norfolk Street in Shelton. At the bottom ate the backs of houses on Harcourt Street. Norfolk Pottery is on the right and backed onto the Caldon Canal, which is just off the photograph",
+    "alt": "Looking eastwards along Norfolk Street in Shelton. At the bottom ate the backs of houses on Harcourt Street.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 38505 (SD1480/179-15)",
@@ -12126,7 +12137,7 @@
   {
     "file": "pasttrack_central_forest_park_hanley_stoke_on_35063.jpg",
     "caption": "1978 — Central Forest Park, Hanley, Stoke-on-Trent (Past Track 35063)",
-    "alt": "on-Trent - A winter view taken from near the top of the Forest Park looking towards Hanley. The spoil tips of Hanley Deep Pit coal mine were landscaped to form part of Central Forest Park.",
+    "alt": "A winter view taken from near the top of the Forest Park looking towards Hanley. The spoil tips of Hanley Deep Pit coal mine were landscaped to form part of Central Forest Park.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 35063",
@@ -12139,7 +12150,7 @@
   {
     "file": "pasttrack_protest_rally_at_central_forest_park_4700.jpg",
     "caption": "1984 — Protest Rally at Central Forest Park, Stoke-on-Trent (Past Track 4700)",
-    "alt": "on-Trent - This photograph shows miners and their supporters meeting at Hanley Forest Park before marching into the city centre during the miner",
+    "alt": "This photograph shows miners and their supporters meeting at Hanley Forest Park before marching into the city centre during the miner",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 4700",
@@ -12282,7 +12293,7 @@
   {
     "file": "pasttrack_ephraim_street_hanley_35842.jpg",
     "caption": "August 1963 — Ephraim Street, Hanley (Past Track 35842)",
-    "alt": "Ephraim Street runs westwards off Lichfield Street in Hanley. On the right hand side is part of the large Eastwood Sanitary Ware works of George Howson & Sons. These works extended southwards to Clifford",
+    "alt": "Ephraim Street runs westwards off Lichfield Street in Hanley. On the right hand side is part of the large Eastwood Sanitary Ware works of George Howson & Sons.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 35842 (SD1480/130-14)",
@@ -12360,7 +12371,7 @@
   {
     "file": "pasttrack_eastwood_works_hanley_stoke_on_trent_555.jpg",
     "caption": "1930–1950 — Eastwood Works, Hanley, Stoke-on-Trent (Past Track 555)",
-    "alt": "on-Trent - This is the Eastwood pottery works in Stoke-on-Trent which was owned by J. & G. Meakin.",
+    "alt": "This is the Eastwood pottery works in Stoke-on-Trent which was owned by J. & G. Meakin.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 555",
@@ -12373,7 +12384,7 @@
   {
     "file": "pasttrack_eastwood_works_stoke_on_trent_11347.jpg",
     "caption": "1950–1970 — Eastwood Works, Stoke-on-Trent. (Past Track 11347)",
-    "alt": "on-Trent. - This is the Eastwood pottery works in Stoke-on-Trent which was owned by J. & G. Meakin. The company was well known for its ironstone china and white granite ware, much of which was sold in America",
+    "alt": "This is the Eastwood pottery works in Stoke-on-Trent owned by J. & G. Meakin, well known for its ironstone china and white granite ware (Staffordshire Past Track 11347).",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 11347",
@@ -12464,7 +12475,7 @@
   {
     "file": "pasttrack_fenton_station_39858.jpg",
     "caption": "April 1963 — Fenton Station (Past Track 39858)",
-    "alt": "This photograph was taken from Fenton Station looking east towards Longton. Opened in 1864 as part of the North Staffordshire Railway",
+    "alt": "This photograph was taken from Fenton Station looking east towards Longton.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39858 (SD1480/216-01)",
@@ -12477,7 +12488,7 @@
   {
     "file": "pasttrack_city_road_and_christchurch_street_ju_39221.jpg",
     "caption": "March 1965 — City Road and Christchurch Street junction, Fenton (Past Track 39221)",
-    "alt": "This photograph was taken from Manor Road looking towards Christchurch Street. Opposite the District Bank building is the Royal Oak Inn. On this side on the corner of Manor Street was Fenton Working Man",
+    "alt": "This photograph was taken from Manor Road looking towards Christchurch Street. Opposite the District Bank building is the Royal Oak Inn.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39221 (SD1480/205-12)",
@@ -12516,7 +12527,7 @@
   {
     "file": "pasttrack_city_road_fenton_39233.jpg",
     "caption": "March 1965 — City Road, Fenton (Past Track 39233)",
-    "alt": "This photograph was taken from the City Road bridge over the Biddulph and Leek branch railway line. To the is left the marshalling yard and shed at Stoke Junction. The railings on the right mark the edge",
+    "alt": "This photograph was taken from the City Road bridge over the Biddulph and Leek branch railway line. To the is left the marshalling yard and shed at Stoke Junction.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39233 (SD1480/205-21)",
@@ -12529,7 +12540,7 @@
   {
     "file": "pasttrack_fenton_sixth_form_college_stoke_on_t_26616.jpg",
     "caption": "1986 — Fenton Sixth Form College, Stoke-on-Trent (Past Track 26616)",
-    "alt": "on-Trent - The college was established in 1970 on Victoria Road, Fenton, making it the first purpose-built Sixth Form College in the country.",
+    "alt": "The college was established in 1970 on Victoria Road, Fenton, making it the first purpose-built Sixth Form College in the country.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 26616",
@@ -12737,7 +12748,7 @@
   {
     "file": "pasttrack_bassilow_house_fenton_39207.jpg",
     "caption": "September 1964 — Bassilow House, Fenton (Past Track 39207)",
-    "alt": "Bassilow House (or farm) stood on Bassilow Road which ran north between Fenton Park and Fenton Cemetery. The cemetery is off to the right behind the house. At one time it belonged to Berry Hill Colliery",
+    "alt": "Bassilow House (or farm) stood on Bassilow Road which ran north between Fenton Park and Fenton Cemetery. The cemetery is off to the right behind the house.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39207 (SD1480/204-21)",
@@ -12763,7 +12774,7 @@
   {
     "file": "pasttrack_reclaimation_and_landscaping_in_the_39485.jpg",
     "caption": "September 1964 — Reclaimation and landscaping in the Fenton Park area, Stoke-on-Trent (Past Track 39485)",
-    "alt": "on-Trent - The camera is looking north east from the Fenton Park area over Victoria Road (hidden) towards Hanley. On the extreme right is the spoil tip of Berry Hill Colliery and Brickworks with the tips in Hanley",
+    "alt": "The camera is looking north east from the Fenton Park area over Victoria Road (hidden) towards Hanley.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39485 (SD1480/209-11)",
@@ -12776,7 +12787,7 @@
   {
     "file": "pasttrack_lawn_colliery_fenton_39487.jpg",
     "caption": "September 1964 — Lawn Colliery, Fenton (Past Track 39487)",
-    "alt": "These ruins are all that remained of site of the old Lawn Colliery. The photograph was taken from Glover",
+    "alt": "These ruins are all that remained of site of the old Lawn Colliery.",
     "category": "Geology & Mining",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39487 (SD1480/209-19)",
@@ -12789,7 +12800,7 @@
   {
     "file": "pasttrack_mossfield_colliery_dirt_tip_fenton_39484.jpg",
     "caption": "September 1964 — Mossfield Colliery dirt tip, Fenton (Past Track 39484)",
-    "alt": "The spoil tip on the right belonged to Mossfields Colliery. The creation of the tip has almost buried the site of Moss Fields farm. The camera is looking northwards and in the distance are the houses",
+    "alt": "The spoil tip on the right belonged to Mossfields Colliery. The creation of the tip has almost buried the site of Moss Fields farm.",
     "category": "Geology & Mining",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39484 (SD1480/209-06)",
@@ -12815,7 +12826,7 @@
   {
     "file": "pasttrack_the_view_north_from_greenhill_farm_f_39481.jpg",
     "caption": "December 1967 — The view north from Greenhill Farm, Fenton (Past Track 39481)",
-    "alt": "The camera is looking north eastwards from the site of Greenhill Farm in the Fenton Park area. The foreground was the site of the Castle Colliery. In the middle distance are the buildings of Northwood",
+    "alt": "The camera is looking north eastwards from the site of Greenhill Farm in the Fenton Park area. The foreground was the site of the Castle Colliery.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 39481 (SD1480/209-09)",
@@ -12867,7 +12878,7 @@
   {
     "file": "pasttrack_stoke_on_trent_college_college_road_35807.jpg",
     "caption": "September 1963 — Stoke on Trent College, College Road, Stoke-on-Trent (Past Track 35807)",
-    "alt": "on-Trent - The College of Building, part of Stoke on Trent College, on College Road. This later became a more general teaching building, home to languages, humanities and basic skills.",
+    "alt": "The College of Building, part of Stoke on Trent College, on College Road. This later became a more general teaching building, home to languages, humanities and basic skills.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 35807 (SD1480/129-22)",
@@ -12906,7 +12917,7 @@
   {
     "file": "pasttrack_sun_street_greyhound_stadium_hanley_35846.jpg",
     "caption": "September 1963 — Sun Street Greyhound Stadium, Hanley (Past Track 35846)",
-    "alt": "Hanley Greyhound and Speedway stadium (also known as Sun Street Stadium) lay between Clough Street, Mount Pleasant and Sun Street in Shelton. The area was also known as Tinkersclough. This is the view",
+    "alt": "Hanley Greyhound and Speedway stadium (also known as Sun Street Stadium) lay between Clough Street, Mount Pleasant and Sun Street in Shelton. The area was also known as Tinkersclough.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 35846 (SD1480/132-14)",
@@ -12932,7 +12943,7 @@
   {
     "file": "pasttrack_paper_mills_and_pottery_commercial_r_38453.jpg",
     "caption": "August 1963 — Paper mills and pottery, Commercial Road, Hanley (Past Track 38453)",
-    "alt": "The eastern end of Commercial Street in Hanley. The large building on the right is part of Brittain",
+    "alt": "The eastern end of Commercial Street in Hanley.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 38453 (SD1480/171-14)",
@@ -12984,7 +12995,7 @@
   {
     "file": "pasttrack_leek_new_road_at_daisy_bank_bridge_s_33172.jpg",
     "caption": "June 1964 — Leek New Road at Daisy Bank Bridge, Stoke-on-Trent (Past Track 33172)",
-    "alt": "on-Trent - Looking south west from close to the Daisy Bank Bridge along the A53 (Leek New Road) with Sneyd Green to the left and Holden Bridge in the centre distance. The photograph was taken from near Bellerton",
+    "alt": "Looking south west from close to the Daisy Bank Bridge along the A53 (Leek New Road) with Sneyd Green to the left and Holden Bridge in the centre distance.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 33172 (SD1480/032-18)",
@@ -12997,7 +13008,7 @@
   {
     "file": "pasttrack_holy_trinity_church_northwood_30237.jpg",
     "caption": "1860 — Holy Trinity Church, Northwood (Past Track 30237)",
-    "alt": "Holy Trinity Church, Northwood stands on Lower Mayer Street and was built in 1848-49 to designs by James Trubshaw of Little Haywood. The tower is still incomplete in this watercolour, still awaiting",
+    "alt": "Holy Trinity Church, Northwood stands on Lower Mayer Street and was built in 1848-49 to designs by James Trubshaw of Little Haywood.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 30237",
@@ -13010,7 +13021,7 @@
   {
     "file": "pasttrack_avoca_street_hanley_38281.jpg",
     "caption": "October 1963 — Avoca Street, Hanley (Past Track 38281)",
-    "alt": "The camera is looking south east along Avoca Street and into Rawlins Street beyond. This is in the Northwood area of Hanley. Before the renaming of streets in the 1950s, Avoca was Taylor Street and Rawlins",
+    "alt": "The camera is looking south east along Avoca Street and into Rawlins Street beyond. This is in the Northwood area of Hanley.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 38281 (SD1480/164-14)",
@@ -13049,7 +13060,7 @@
   {
     "file": "pasttrack_deep_pit_colliery_hanley_32784.jpg",
     "caption": "October 1963 — Deep Pit Colliery, Hanley (Past Track 32784)",
-    "alt": "Number 1 shaft winding gear at Hanley Deep Pit Colliery. The colliery was originally owned by the Shelton Iron, Steel & Coal Company and its coal was taken by rail to the coking ovens at the neighbouring",
+    "alt": "Number 1 shaft winding gear at Hanley Deep Pit Colliery.",
     "category": "Geology & Mining",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 32784 (SD1480/184-09)",
@@ -13101,7 +13112,7 @@
   {
     "file": "pasttrack_h_e_smith_britannia_works_hanley_38307.jpg",
     "caption": "October 1963 — H & E Smith, Britannia Works, Hanley (Past Track 38307)",
-    "alt": "H & E Smith is a specialist tile manufacturer with a factory on Old Town Road in Hanley. Founded in 1926 as Smith & Warrilow, the company became H & E Smith in 1948. They specialised in the manufacture",
+    "alt": "H & E Smith is a specialist tile manufacturer with a factory on Old Town Road in Hanley. Founded in 1926 as Smith & Warrilow, the company became H & E Smith in 1948.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 38307 (SD1480/184-05)",
@@ -13114,7 +13125,7 @@
   {
     "file": "pasttrack_old_town_road_and_deep_pit_colliery_38308.jpg",
     "caption": "October 1963 — Old Town Road and Deep Pit Colliery, Hanley (Past Track 38308)",
-    "alt": "The view from the end of Old Town road towards Deep Pit Colliery with the winding gear in the centre. The curved building on the right belongs to H & E Smith, tile and fireplace manufacturers. Deep Pit",
+    "alt": "The view from the end of Old Town road towards Deep Pit Colliery with the winding gear in the centre. The curved building on the right belongs to H & E Smith, tile and fireplace manufacturers.",
     "category": "Geology & Mining",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 38308 (SD1480/184-07)",
@@ -13140,7 +13151,7 @@
   {
     "file": "pasttrack_deep_pit_colliery_from_town_road_han_38765.jpg",
     "caption": "October 1963 — Deep Pit Colliery from Town Road, Hanley (Past Track 38765)",
-    "alt": "Looking northwards along the old route of Town road towards the winding gear of Hanley Deep Pit Colliery. The building on the right edge is part of J H Weatherby",
+    "alt": "Looking northwards along the old route of Town road towards the winding gear of Hanley Deep Pit Colliery.",
     "category": "Geology & Mining",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 38765 (SD1480/184-10)",
@@ -13153,7 +13164,7 @@
   {
     "file": "pasttrack_j_k_weatherby_sons_ltd_16028.jpg",
     "caption": "1975–1976 — J.K. Weatherby & Sons Ltd. (Past Track 16028)",
-    "alt": "Pottery factory exterior with a view of a disused bottle oven. There are stacks of saggars still in the oven, which has an almost conical shape. Taken from the Gladstone Pottery Museum Photographic",
+    "alt": "Pottery factory exterior with a view of a disused bottle oven. There are stacks of saggars still in the oven, which has an almost conical shape.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 16028",
@@ -13166,7 +13177,7 @@
   {
     "file": "pasttrack_north_staffordshire_lines_timetable_48786.jpg",
     "caption": "September 1963 — North Staffordshire Lines timetable (Past Track 48786)",
-    "alt": "A North Staffordshire Lines railway timetable valid for passenger services from September 9th 1963 to 14th June 1964. It includes the last Potteries Loop Line passenger services which closed to passengers",
+    "alt": "A North Staffordshire Lines railway timetable valid for passenger services from September 9th 1963 to 14th June 1964.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 48786",
@@ -13192,7 +13203,7 @@
   {
     "file": "pasttrack_ubberley_road_bentilee_stoke_on_tren_28416.jpg",
     "caption": "1954 — Ubberley Road, Bentilee, Stoke-on-Trent (Past Track 28416)",
-    "alt": "on-Trent - Ubberley Road, with Ubberley Hall visible off to the right in the distance. Ubberley Hall was demolished in 1958. When built in the 1950s Bentilee was the largest post-war housing estate in Europe.",
+    "alt": "Ubberley Road, with Ubberley Hall visible off to the right in the distance. Ubberley Hall was demolished in 1958. When built in the 1950s Bentilee was the largest post-war housing estate in Europe.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 28416",
@@ -13205,7 +13216,7 @@
   {
     "file": "pasttrack_ubberley_road_bentilee_stoke_on_tren_28418.jpg",
     "caption": "1954 — Ubberley Road, Bentilee, Stoke-on-Trent (Past Track 28418)",
-    "alt": "on-Trent - When built in the 1950s Bentilee was the largest post-war housing estate in Europe. It was a self-contained township in its own right and had a Woolworth",
+    "alt": "When built in the 1950s Bentilee was the largest post-war housing estate in Europe.",
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 28418",
@@ -13669,7 +13680,8 @@
     "creator": "Bill Boaden",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leek_New_Road,_Sneyd_Green_-_geograph.org.uk_-_2034183.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leek_New_Road,_Sneyd_Green_-_geograph.org.uk_-_2034183.jpg",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "commons_2013_hanley_road_sneyd_green_3579411.jpg",
@@ -13697,7 +13709,8 @@
     "creator": "David Weston",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Sneyd_Arms_-_geograph.org.uk_-_3579375.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Sneyd_Arms_-_geograph.org.uk_-_3579375.jpg",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "bfa_epw054097.jpg",
@@ -17835,13 +17848,13 @@
   },
   {
     "file": "commons_2000_old_milepost_a5009.jpg",
-    "caption": "Old Milepost by the A5009, Leek Road, Stoke on Trent Parish (geograph 6044141) (1 January 2000, Abbey Hulton / Leek Road (SJ9048))",
-    "alt": "Colour heritage photograph taken on 1 January 2000 by J Higgins showing Old Milepost by the A5009, Leek Road, Stoke on Trent Parish (geograph 6044141) at Abbey Hulton / Leek Road (SJ9048), Stoke-on-Trent",
+    "caption": "Old Milepost by the A5009, Leek Road, Stoke on Trent Parish (geograph 6044141) (2000, Abbey Hulton / Leek Road (SJ9048))",
+    "alt": "Colour heritage photograph taken on 2000 by J Higgins showing Old Milepost by the A5009, Leek Road, Stoke on Trent Parish (geograph 6044141) at Abbey Hulton / Leek Road (SJ9048), Stoke-on-Trent",
     "category": "Historic Photographs",
     "source": "Wikimedia Commons / Geograph",
     "archiveRef": "Geograph 6044141",
     "sourceId": "commons_2000_old_milepost_a5009",
-    "date": "1 January 2000",
+    "date": "2000",
     "creator": "J Higgins",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
@@ -21891,7 +21904,7 @@
   {
     "file": "smg_aa110067564.jpg",
     "caption": "Printed booklets of Special Rules and Regulations to be observed at specific collieries in England and Wales, made pursuant to the Coal Mines Regulations Act, 1872 (1890–1923) — Science Museum Group / National Railway Museum (aa110067564)",
-    "alt": "National Railway Museum North Staffordshire Railway archival drawing (1890–1923): Printed booklets of Special Rules and Regulations to be observed at specific collieries in England and Wales, made pursuant to the Coal Mines Regulations Act, 1872 in Stoke-on-Tr",
+    "alt": "National Railway Museum North Staffordshire Railway archival drawing (1890–1923): Printed booklets of Special Rules and Regulations to be observed at specific collieries in England and Wales, made pursuant to the Coal Mines Regulations Act, 1872 in Stoke-on-Trent.",
     "category": "Archive Records",
     "source": "Science Museum Group / National Railway Museum",
     "archiveRef": "NRM/SMG aa110067564",
@@ -22101,7 +22114,7 @@
   {
     "file": "bfa_1930_epw034087_epw034087_england_1930.jpg",
     "caption": "EPW034087 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and Burslem Park, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)",
-    "alt": "Oblique monochrome Aerofilms aerial photograph (1930) from Britain from Above: EPW034087 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and Burslem Park, Burslem, 1930 in Stoke-on-Trent and the Bucknall–Hanley corrido",
+    "alt": "Oblique monochrome Aerofilms aerial photograph (1930) from Britain from Above: EPW034087 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and Burslem Park, Burslem, 1930 in Stoke-on-Trent and the Bucknall–Hanley corridor.",
     "category": "Maps & Aerials",
     "source": "Historic England / Britain from Above (Aerofilms)",
     "archiveRef": "EPW034087",
@@ -22127,7 +22140,7 @@
   {
     "file": "bfa_1930_epw034094_epw034094_england_1930.jpg",
     "caption": "EPW034094 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and surroundings, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)",
-    "alt": "Oblique monochrome Aerofilms aerial photograph (1930) from Britain from Above: EPW034094 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and surroundings, Burslem, 1930 in Stoke-on-Trent and the Bucknall–Hanley corrido",
+    "alt": "Oblique monochrome Aerofilms aerial photograph (1930) from Britain from Above: EPW034094 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and surroundings, Burslem, 1930 in Stoke-on-Trent and the Bucknall–Hanley corridor.",
     "category": "Maps & Aerials",
     "source": "Historic England / Britain from Above (Aerofilms)",
     "archiveRef": "EPW034094",
@@ -22382,7 +22395,7 @@
   {
     "file": "bfa_1937_epw053362_epw053362_england_1937.jpg",
     "caption": "EPW053362 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937. This image has been affected by flare. (1937) — Historic England / Britain from Above (Aerofilms)",
-    "alt": "Oblique monochrome Aerofilms aerial photograph (1937) from Britain from Above: EPW053362 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937. This image has been affected by flare. in Stoke-on-Trent and the Buckna",
+    "alt": "Oblique monochrome Aerofilms aerial photograph (1937) from Britain from Above: EPW053362 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (affected by lens flare), in Stoke-on-Trent and the Bucknall–Hanley corridor.",
     "category": "Maps & Aerials",
     "source": "Historic England / Britain from Above (Aerofilms)",
     "archiveRef": "EPW053362",

@@ -131,7 +131,9 @@ export async function resolveTnaRecordHierarchy(
     );
     if (!response.ok) {
       await response.body?.cancel?.().catch(() => {});
-      throw new Error(`TNA Discovery details HTTP ${response.status} for ${id}`);
+      const err = new Error(`TNA Discovery details HTTP ${response.status} for ${id}`);
+      err.status = response.status;
+      throw err;
     }
     const body = await readBoundedResponseJson(response, maxResponseBytes);
     return {
@@ -182,19 +184,15 @@ export async function resolveTnaRecordHierarchy(
       currentParentId = summary.parentId;
       depth += 1;
     } catch (err) {
-      if (
-        err?.code === 'CIRCUIT_OPEN' ||
-        err?.code === 'HTTP_402' ||
-        err?.code === 'RATE_LIMITED'
-      ) {
-        throw err;
+      if (err?.status === 404) {
+        break;
       }
-      break;
+      throw err;
     }
   }
 
   const parentChainText = parentChain
-    .map((p) => [p.reference, p.title, p.scopeContent].filter(Boolean).join(' — '))
+    .map((p) => [p.reference, p.title, p.scopeContent, p.heldBy].filter(Boolean).join(' — '))
     .filter(Boolean)
     .join(' << ');
 
@@ -267,8 +265,10 @@ export async function enrichTnaSearchHits(hits, options = {}) {
           ...hit,
           coveringDates: hit.coveringDates || resolved.coveringDates || null,
           scopeContent: resolved.scopeContent || undefined,
+          heldBy: hit.heldBy || resolved.heldBy || null,
           parentChain: resolved.parentChain.map((p) => p.title || p.reference).filter(Boolean),
           parentChainText: resolved.parentChainText,
+          excludedHomonym: resolved.excludedHomonym,
           isSecondaryCandidate: resolved.isSecondaryPaper,
         };
       } catch (err) {

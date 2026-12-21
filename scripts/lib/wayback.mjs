@@ -11,7 +11,7 @@ const WAYBACK_TIMESTAMP_PATTERN = /^\d{14}$/;
 const WAYBACK_ARCHIVE_URL_PATTERN =
   /^https?:\/\/web\.archive\.org\/web\/(\d{14})(?:[a-z_]+)?\/(.+)$/i;
 
-const ACCEPTED_SNAPSHOT_STATUS_MAX = 400;
+const ACCEPTED_SNAPSHOT_STATUS = 200;
 
 /**
  * Builds the Wayback availability API URL for a target URL.
@@ -152,7 +152,7 @@ export function extractAvailabilitySnapshot(payload, fallbackOriginalUrl) {
   if (closest?.available !== true) return null;
 
   const status = Number(closest.status);
-  if (Number.isFinite(status) && status >= ACCEPTED_SNAPSHOT_STATUS_MAX) return null;
+  if (!Number.isFinite(status) || status !== ACCEPTED_SNAPSHOT_STATUS) return null;
 
   const parsed = parseArchiveUrl(String(closest.url ?? '').replace(/^http:/, 'https:'));
   const timestamp = parsed?.timestamp ?? String(closest.timestamp ?? '');

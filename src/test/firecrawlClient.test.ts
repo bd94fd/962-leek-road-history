@@ -1098,4 +1098,181 @@ describe('scripts/lib/firecrawl/ & scripts/research/crawl-firecrawl.mjs', () => 
     expect(okDraft.accepted).toBe(true);
     expect(UpstreamScrapeError).toBeDefined();
   });
+
+  it('reclaims stale malformed JSON locks, preserves foreign owner locks, and keeps reservations retryable after lock timeout', async () => {
+    const { createQuotaLedger, QuotaError } = await importScript('scripts/lib/firecrawl-guard.mjs');
+
+    // 1. Stale malformed {} and [] lockfiles are reclaimed via mtime fallback
+    for (const malformedBody of ['{}', '[]']) {
+      const dir = makeTempDir('firecrawl-malformed-lock-');
+      const ledgerPath = path.join(dir, 'quota-ledger.json');
+      const lockPath = `${ledgerPath}.lock`;
+      fs.writeFileSync(lockPath, malformedBody, 'utf8');
+      const past = new Date(Date.now() - 60_000);
+      fs.utimesSync(lockPath, past, past);
+
+      const ledger = createQuotaLedger({
+        ledgerPath,
+        monthlyPlanCredits: 5,
+        safetyReserveCredits: 0,
+        lockStaleMs: 1_000,
+        lockTimeoutMs: 250,
+      });
+      const res = ledger.reserve({ credits: 1 });
+      res.commit({ credits: 1 });
+      expect(ledger.getSummary().creditsUsed).toBe(1);
+      expect(ledger.getSummary().reservedCredits).toBe(0);
+    }
+
+    // 2. Owner-verified unlock does not unlink a lockfile replaced by another owner token
+    const ownerDir = makeTempDir('firecrawl-owner-lock-');
+    const ownerLedgerPath = path.join(ownerDir, 'quota-ledger.json');
+    const ownerLockPath = `${ownerLedgerPath}.lock`;
+    const ownerLedger = createQuotaLedger({
+      ledgerPath: ownerLedgerPath,
+      monthlyPlanCredits: 5,
+      safetyReserveCredits: 0,
+      lockTimeoutMs: 250,
+    });
+    const origRenameSync = fs.renameSync;
+    const foreignLockPayload = JSON.stringify({
+      pid: process.pid,
+      createdAt: Date.now(),
+      token: 'foreign-owner-token',
+    });
+    const renameSpy = vi.spyOn(fs, 'renameSync').mockImplementation((oldPath, newPath) => {
+      origRenameSync(oldPath, newPath);
+      if (String(newPath) === ownerLedgerPath) {
+        fs.writeFileSync(ownerLockPath, foreignLockPayload, 'utf8');
+      }
+    });
+    try {
+      const res = ownerLedger.reserve({ credits: 1 });
+      expect(res.credits).toBe(1);
+      expect(fs.existsSync(ownerLockPath)).toBe(true);
+      expect(JSON.parse(fs.readFileSync(ownerLockPath, 'utf8')).token).toBe('foreign-owner-token');
+    } finally {
+      renameSpy.mockRestore();
+      if (fs.existsSync(ownerLockPath)) fs.unlinkSync(ownerLockPath);
+    }
+
+    // 3. Transient LEDGER_LOCK_TIMEOUT leaves reservation unsettled so retry commit()/release() succeeds
+    const retryDir = makeTempDir('firecrawl-retry-settle-');
+    const retryLedgerPath = path.join(retryDir, 'quota-ledger.json');
+    const retryLockPath = `${retryLedgerPath}.lock`;
+    const retryLedger = createQuotaLedger({
+      ledgerPath: retryLedgerPath,
+      monthlyPlanCredits: 10,
+      safetyReserveCredits: 0,
+      lockTimeoutMs: 40,
+      lockStaleMs: 60_000,
+    });
+
+    const commitRes = retryLedger.reserve({ credits: 2 });
+    fs.writeFileSync(
+      retryLockPath,
+      JSON.stringify({ pid: process.pid, createdAt: Date.now(), token: 'blocker-1' }),
+      'utf8'
+    );
+    expect(() => commitRes.commit({ credits: 2 })).toThrow(QuotaError);
+    fs.unlinkSync(retryLockPath);
+    const committedSummary = commitRes.commit({ credits: 2 });
+    expect(committedSummary.creditsUsed).toBe(2);
+    expect(committedSummary.reservedCredits).toBe(0);
+
+    const releaseRes = retryLedger.reserve({ credits: 3 });
+    fs.writeFileSync(
+      retryLockPath,
+      JSON.stringify({ pid: process.pid, createdAt: Date.now(), token: 'blocker-2' }),
+      'utf8'
+    );
+    expect(() => releaseRes.release()).toThrow(QuotaError);
+    fs.unlinkSync(retryLockPath);
+    const releasedSummary = releaseRes.release();
+    expect(releasedSummary.creditsUsed).toBe(2);
+    expect(releasedSummary.reservedCredits).toBe(0);
+  });
+
+  it('rejects synchronous failed and cancelled extract responses without caching or polling and isolates them in processBatch', async () => {
+    const { createFirecrawlClient } = await importScript('scripts/lib/firecrawl/index.mjs');
+
+    for (const status of ['failed', 'CANCELLED']) {
+      for (const includeEmptyData of [true, false]) {
+        const dir = makeTempDir(`fc-extract-${status.toLowerCase()}-`);
+        const fetchMock = vi.fn(async () =>
+          makeJsonResponse({
+            success: true,
+            id: 'job-sync-fail',
+            status,
+            error: `Upstream job ${status.toLowerCase()}`,
+            ...(includeEmptyData ? { data: {} } : {}),
+          })
+        );
+        const client = createFirecrawlClient({
+          apiKey: 'fc-test-key',
+          cacheDir: dir,
+          autoReconcileLiveQuota: false,
+          fetchImpl: fetchMock,
+          sleep: async () => {},
+        });
+
+        await expect(
+          client.extract('https://www.thegazette.co.uk/London/issue/90001', {
+            prompt: 'Extract notices',
+          })
+        ).rejects.toMatchObject({ code: 'EXTRACT_JOB_FAILED' });
+
+        // Zero redundant GET /v1/extract/<id> polls
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+        // Local reservation released, zero credits charged
+        expect(client.ledger.getSummary().creditsUsed).toBe(0);
+        expect(client.ledger.getSummary().reservedCredits).toBe(0);
+        // Zero disk-cache files written (only quota-ledger.json may exist)
+        const files = fs.readdirSync(dir).filter((f) => f !== 'quota-ledger.json');
+        expect(files).toEqual([]);
+      }
+    }
+
+    // processBatch isolates EXTRACT_JOB_FAILED as non-fatal
+    const batchDir = makeTempDir('fc-extract-batch-fail-');
+    const batchFetch = vi.fn(async (_url: string, init?: RequestInit) => {
+      const parsed = JSON.parse(String(init?.body ?? '{}'));
+      const target = String(parsed.urls?.[0] ?? '');
+      if (target.includes('90002')) {
+        return makeJsonResponse({
+          success: true,
+          id: 'job-batch-fail',
+          status: 'failed',
+          error: 'Extraction failed',
+          data: {},
+        });
+      }
+      return makeJsonResponse({
+        success: true,
+        id: 'job-batch-ok',
+        status: 'completed',
+        data: { summary: 'Bucknall archive item 1891' },
+      });
+    });
+    const batchClient = createFirecrawlClient({
+      apiKey: 'fc-test-key',
+      cacheDir: batchDir,
+      autoReconcileLiveQuota: false,
+      fetchImpl: batchFetch,
+      sleep: async () => {},
+    });
+    const batch = await batchClient.processBatch(
+      [
+        'https://www.thegazette.co.uk/London/issue/90002',
+        'https://www.thegazette.co.uk/London/issue/90003',
+      ],
+      { mode: 'extract', prompt: 'Extract summary' }
+    );
+    expect(batch.halted).toBe(false);
+    expect(batch.failed).toHaveLength(1);
+    expect(batch.failed[0].code).toBe('EXTRACT_JOB_FAILED');
+    expect(batch.failed[0].fatal).toBe(false);
+    expect(batch.drafts).toHaveLength(1);
+    expect(batch.drafts[0].sourceUrl).toContain('90003');
+  });
 });

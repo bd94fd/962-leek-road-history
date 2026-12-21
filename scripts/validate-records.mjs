@@ -8,6 +8,7 @@ import {
 import {
   DISALLOWED_DOMAIN_REGEX,
   EXCLUDED_HOMONYM_RE as EXCLUDED_HOMONYM_REGEX,
+  isModernPersonalBankruptcy,
   parseSourceFiles,
 } from './lib/provenance.mjs';
 import { validateAgainstSchema } from './lib/schema-validator.mjs';
@@ -214,7 +215,11 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
     { hostRegex: /(?:^|\.)stoke\.gov\.uk$/i, expected: ['PLANNING', 'SCA'] },
     { hostRegex: /(?:^|\.)collections\.canalrivertrust\.org\.uk$/i, expected: ['CRT'] },
     { hostRegex: /(?:^|\.)archive\.org$/i, expected: ['IA', 'WELLCOME'] },
+    { hostRegex: /(?:^|\.)wellcomecollection\.org$/i, expected: ['WELLCOME'] },
+    { hostRegex: /(?:^|\.)thegazette\.co\.uk$/i, expected: ['GAZETTE'] },
   ];
+  const NON_TNA_DISCOVERY_ID_RE =
+    /^\/details\/r\/(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|N\d+)\b/i;
 
   function parseNormalizedRecordSourceUrl(rawUrl) {
     if (typeof rawUrl !== 'string') return { canonicalUrl: null, host: null };
@@ -317,13 +322,23 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
         record?.repositoryCode
       ) {
         try {
-          const host = new URL(record.sourceUrl.trim()).hostname.toLowerCase();
+          const parsedUrl = new URL(record.sourceUrl.trim());
+          const host = parsedUrl.hostname.toLowerCase();
           for (const rule of HOST_TO_EXPECTED_REPO_CODES) {
             if (rule.hostRegex.test(host) && !rule.expected.includes(record.repositoryCode)) {
               errors.push(
                 `${loc}.repositoryCode: host "${host}" expects repositoryCode ${rule.expected.join(' or ')}, got "${record.repositoryCode}"`
               );
             }
+          }
+          if (
+            /(?:^|\.)discovery\.nationalarchives\.gov\.uk$/i.test(host) &&
+            NON_TNA_DISCOVERY_ID_RE.test(parsedUrl.pathname) &&
+            record.repositoryCode === 'TNA'
+          ) {
+            errors.push(
+              `${loc}.repositoryCode: Discovery partner/NRA URL "${record.sourceUrl}" cannot use repositoryCode "TNA" (use holding repository code such as PARLIAMENT, CHESHIRE, SCA, SRO, or KEELE)`
+            );
           }
         } catch {
           // Malformed URL handled by schema/link checks
@@ -461,11 +476,16 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
         }
       }
 
-      // Strict Norton Green / ST6 8PE & Lincolnshire homonym exclusion across address, transcription, and notes
+      // Strict Norton Green / ST6 8PE & Lincolnshire homonym exclusion and modern personal bankruptcy guard across address, transcription, and notes
       for (const field of ['archiveReference', 'sourceCitation', 'transcriptionText', 'notes']) {
         if (typeof record?.[field] === 'string' && EXCLUDED_HOMONYM_REGEX.test(record[field])) {
           errors.push(
             `${loc}.${field}: contains excluded Norton Green / ST6 8PE / Lincolnshire homonym reference`
+          );
+        }
+        if (typeof record?.[field] === 'string' && isModernPersonalBankruptcy(record[field])) {
+          errors.push(
+            `${loc}.${field}: contains excluded modern personal bankruptcy PII reference`
           );
         }
         checkExcludedTnaText(record?.[field], `${loc}.${field}`);
@@ -639,6 +659,11 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
         if (typeof task?.[field] === 'string' && EXCLUDED_HOMONYM_REGEX.test(task[field])) {
           errors.push(
             `${loc}.${field}: contains excluded Norton Green / ST6 8PE / Lincolnshire homonym reference`
+          );
+        }
+        if (typeof task?.[field] === 'string' && isModernPersonalBankruptcy(task[field])) {
+          errors.push(
+            `${loc}.${field}: contains excluded modern personal bankruptcy PII reference`
           );
         }
         checkExcludedTnaText(task?.[field], `${loc}.${field}`);

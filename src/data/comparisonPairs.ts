@@ -1303,7 +1303,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     shortLabel: 'Etruria Staircase Lock (1978 vs 2004)',
     location: 'Etruria Junction, Caldon & Trent & Mersey Canals',
     beforeFile: 'commons_1978_etruria_bottom_lock_caldon_canal_4464810.jpg',
-    afterFile: 'commons_2007_etruria_staircase_lock_geograph_315836.jpg',
+    afterFile: 'commons_2004_etruria_staircase_lock_geograph_315836.jpg',
     beforeLabel: 'Apr 1978 (Etruria Bottom Lock)',
     afterLabel: '13 Aug 2004 (Etruria Staircase Lock)',
     notes:
@@ -1387,7 +1387,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     shortLabel: 'Botteslow Bridge (1963 vs 2009)',
     location: 'Botteslow Street / Caldon Canal, Hanley',
     beforeFile: 'pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.jpg',
-    afterFile: 'commons_2019_botteslow_road_bridge_near_hanley_stoke_on_trent.jpg',
+    afterFile: 'commons_2009_botteslow_road_bridge_near_hanley_stoke_on_trent.jpg',
     beforeLabel: 'Aug 1963 (Bert Bentley 38377)',
     afterLabel: '4 Sep 2009 (Botteslow Road Bridge)',
     notes:

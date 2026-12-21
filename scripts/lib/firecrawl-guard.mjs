@@ -350,12 +350,16 @@ export function createQuotaLedger({
       } catch {
         lockInfo = null;
       }
-      if (lockInfo && typeof lockInfo === 'object') {
-        const ownerPid = lockInfo.pid;
-        const createdAt = lockInfo.createdAt;
-        if (Number.isInteger(ownerPid) && !isPidAlive(ownerPid)) {
-          stale = true;
-        } else if (Number.isFinite(createdAt) && wallNowMs - createdAt >= lockStaleMs) {
+      const isPlainObject = lockInfo && typeof lockInfo === 'object' && !Array.isArray(lockInfo);
+      const ownerPid = isPlainObject ? lockInfo.pid : null;
+      const createdAt = isPlainObject ? lockInfo.createdAt : null;
+      const hasValidPid = Number.isInteger(ownerPid) && ownerPid > 0;
+      const hasValidCreatedAt = Number.isFinite(createdAt);
+
+      if (hasValidPid && !isPidAlive(ownerPid)) {
+        stale = true;
+      } else if (hasValidCreatedAt) {
+        if (wallNowMs - createdAt >= lockStaleMs) {
           stale = true;
         }
       } else {
@@ -379,6 +383,7 @@ export function createQuotaLedger({
   function withLedgerLock(fn) {
     fs.mkdirSync(path.dirname(resolvedPath), { recursive: true });
     const startWallMs = Date.now();
+    const ownerToken = crypto.randomUUID();
     let acquired = false;
     let attempt = 0;
 
@@ -386,7 +391,11 @@ export function createQuotaLedger({
       try {
         const fd = fs.openSync(lockPath, 'wx');
         try {
-          fs.writeFileSync(fd, JSON.stringify({ pid: process.pid, createdAt: Date.now() }), 'utf8');
+          fs.writeFileSync(
+            fd,
+            JSON.stringify({ pid: process.pid, createdAt: Date.now(), token: ownerToken }),
+            'utf8'
+          );
         } finally {
           fs.closeSync(fd);
         }
@@ -415,10 +424,19 @@ export function createQuotaLedger({
       return fn();
     } finally {
       try {
-        fs.unlinkSync(lockPath);
+        const currentRaw = fs.readFileSync(lockPath, 'utf8');
+        const currentLock = JSON.parse(currentRaw);
+        if (
+          currentLock &&
+          typeof currentLock === 'object' &&
+          !Array.isArray(currentLock) &&
+          currentLock.token === ownerToken
+        ) {
+          fs.unlinkSync(lockPath);
+        }
       } catch (err) {
         if (err?.code !== 'ENOENT') {
-          // Ignore cleanup errors if lock was already removed
+          // Ignore cleanup errors if lock was already removed or replaced
         }
       }
     }
@@ -679,19 +697,19 @@ export function createQuotaLedger({
 
     function release() {
       if (settled) return getSummary();
-      settled = true;
-      return withLedgerLock(() => {
+      const summary = withLedgerLock(() => {
         const state = loadState();
         state.reservations = state.reservations.filter((r) => r.id !== reservationId);
         localReservationIds.delete(reservationId);
         saveState(state);
         return buildSummary(state);
       });
+      settled = true;
+      return summary;
     }
 
     function commit(actualUsage = {}) {
       if (settled) return getSummary();
-      settled = true;
       const actualCredits =
         typeof actualUsage.credits === 'number' && Number.isFinite(actualUsage.credits)
           ? actualUsage.credits
@@ -700,7 +718,7 @@ export function createQuotaLedger({
         typeof actualUsage.extractTokens === 'number' && Number.isFinite(actualUsage.extractTokens)
           ? actualUsage.extractTokens
           : extractTokens;
-      return withLedgerLock(() => {
+      const summary = withLedgerLock(() => {
         const state = loadState();
         state.reservations = state.reservations.filter((r) => r.id !== reservationId);
         localReservationIds.delete(reservationId);
@@ -711,6 +729,8 @@ export function createQuotaLedger({
         saveState(state);
         return buildSummary(state);
       });
+      settled = true;
+      return summary;
     }
 
     return {

@@ -4437,7 +4437,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     designatedDate: '15 Dec 2022',
     authority: 'Stoke-on-Trent City Council / planning.data.gov.uk',
     url: 'https://www.planning.data.gov.uk/entity/44014432',
-    landmarkId: 'caldon-canal-cromer-road-bridge',
+    landmarkId: 'birches-head-st-matthew-corridor',
     sourceId: 'planning_caldon_conservation_21',
   },
   {
@@ -4686,7 +4686,6 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     distanceNote: 'Upper Caldon Canal north-east of Stockton Brook',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038091',
-    landmarkId: 'stockton-brook-top-lock-group',
     sourceId: 'he_listed_1038091',
   },
   {
@@ -4699,7 +4698,6 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     distanceNote: 'Upper Caldon Canal north-east of Stockton Brook',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1188955',
-    landmarkId: 'stockton-brook-top-lock-group',
     sourceId: 'he_listed_1188955',
   },
   {
@@ -4712,7 +4710,6 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     distanceNote: 'Upper Caldon Canal towards Endon',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1188897',
-    landmarkId: 'stockton-brook-top-lock-group',
     sourceId: 'he_listed_1188897',
   },
   {
@@ -4765,7 +4762,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     distanceNote: 'Western Shelton approach adjacent to Hanley Park',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1220134',
-    landmarkId: 'hanley-park-registered-garden',
+    landmarkId: 'bedford-street-locks-caldon-canal',
     sourceId: 'nhle_1220134_st_mark_shelton',
   },
   {
@@ -4817,7 +4814,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     distanceNote: 'Approx. 1.7 km south-south-east near Berry Hill',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1011060',
-    landmarkId: 'berry-hill-colliery',
+    landmarkId: 'eaton-park-mineral-railway-bridge',
     sourceId: 'he_scheduled_1011060_lawn_farm_moated_site',
   },
   {
@@ -5077,7 +5074,6 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     distanceNote: 'Upper Caldon Canal corridor (Hazelhurst–Cheddleton–Froghall)',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1074944',
-    landmarkId: 'hazelhurst-aqueduct-and-locks',
     sourceId: 'nhle_w86_1074944',
   },
   {
@@ -5168,7 +5164,6 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     distanceNote: 'Upper Caldon Canal corridor (Hazelhurst–Cheddleton–Froghall)',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1188818',
-    landmarkId: 'cheddleton-flint-mill',
     sourceId: 'nhle_w86_1188818',
   },
   {
@@ -5181,7 +5176,6 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     distanceNote: 'Upper Caldon Canal corridor (Hazelhurst–Cheddleton–Froghall)',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1189083',
-    landmarkId: 'froghall-basin-upper-caldon',
     sourceId: 'nhle_w86_1189083',
   },
   {

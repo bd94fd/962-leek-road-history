@@ -7,7 +7,7 @@ export const CORE_SOURCES = {
     repository: 'Companies House',
     sourceTier: 'official',
     archiveRef: 'Charges 1607 4040 0001 / 1514 1196 0001 / SF419010',
-    url: 'https://find-and-update.company-information.service.gov.uk/advanced-search',
+    url: 'https://find-and-update.company-information.service.gov.uk/search?q=Leek+Road+Bucknall',
     accessNote:
       'Search portal covering multiple terrace company charges (1607 4040 0001, 1514 1196 0001) and Title SF419010.',
   },

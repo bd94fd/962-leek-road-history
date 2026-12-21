@@ -819,6 +819,12 @@
       "location": "Bucknall, Lincolnshire",
       "postcode": "N/A",
       "reason": "Out-of-county Lincolnshire parish (241 inhabitants, church St Margaret) appearing in Samuel Lewis (1831) alongside Bucknall-cum-Bagnall, Staffordshire; strictly excluded."
+    },
+    {
+      "name": "Trent Terrace (out-of-area London & Edinburgh Gazette homonyms)",
+      "location": "Burton-upon-Trent, Shardlow & Litchurch (Derby), Aberystwyth, Sheffield, Crowle, Conisbrough",
+      "postcode": "N/A",
+      "reason": "Out-of-area Trent Terrace street and River Trent Terrace gravel notices (including London Gazette issues 51824 p. 8816, 50667 p. 12513, 34782 p. 629, 35263 p. 5114, 23367 p. 2083, 32890 p. 8933, 53982 p. 4029, 54819 p. 7518; Edinburgh Gazette issue 7839 p. 408) migrated from quarantined lead_gazette_trent_terrace_homonyms_out_of_area; strictly excluded from Trent Terrace, Bucknall / 962 Leek Road."
     }
   ]
 }

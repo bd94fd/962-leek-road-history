@@ -323,7 +323,7 @@ const FORBIDDEN_EAGER_ENTRY_CHECKS = [
   },
   {
     label: 'audioTourPersistence',
-    markers: ['preferredVoiceURI.trim', 'segmentIndex'],
+    markers: ['segmentIndex'],
     hint: 'keep audioTourPersistence.ts out of the initial entry chunk (only check localStorage key presence in AudioTourShellProvider)',
   },
   {

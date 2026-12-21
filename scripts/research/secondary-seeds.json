@@ -192,7 +192,7 @@
     {
       "id": "caldon_uttoxeter_canal_trust",
       "title": "Caldon & Uttoxeter Canals Trust — Society News & Heritage",
-      "url": "https://www.cuct.org.uk/",
+      "url": "https://cuct.org.uk/",
       "type": "html",
       "sourceCategory": "society_page",
       "localities": ["Caldon Canal", "Milton", "Foxley", "Birches Head"]
@@ -200,7 +200,7 @@
     {
       "id": "caldon_uttoxeter_canal_chronology",
       "title": "Caldon & Uttoxeter Canals Trust — Caldon Canal Chronology",
-      "url": "https://www.cuct.org.uk/caldon/chronology",
+      "url": "https://cuct.org.uk/caldon/chronology",
       "type": "html",
       "sourceCategory": "society_page",
       "localities": ["Caldon Canal", "Milton", "Foxley", "Birches Head"]
@@ -372,7 +372,7 @@
     {
       "id": "seed_rss_iwa",
       "title": "The Inland Waterways Association — News & Heritage RSS Feed",
-      "url": "https://www.waterways.org.uk/feed/",
+      "url": "https://waterways.org.uk/feed",
       "type": "rss",
       "sourceCategory": "society_page",
       "localities": ["Caldon Canal", "Milton", "Bucknall", "Foxley"]
@@ -388,7 +388,7 @@
     {
       "id": "seed_rss_industrial_archaeology",
       "title": "The Association for Industrial Archaeology — RSS Feed",
-      "url": "https://www.industrial-archaeology.org/feed/",
+      "url": "https://industrial-archaeology.org/feed/",
       "type": "rss",
       "sourceCategory": "society_page",
       "localities": ["Caldon Canal", "Bucknall", "Milton"]
@@ -396,7 +396,7 @@
     {
       "id": "seed_rss_apedale_heritage",
       "title": "The Apedale Heritage Centre — North Staffordshire Mining & Local History RSS Feed",
-      "url": "https://apedale.co.uk/feed/",
+      "url": "https://www.apedale.co.uk/feed/",
       "type": "rss",
       "sourceCategory": "heritage_site",
       "localities": ["Bucknall", "Birches Head"]
@@ -407,7 +407,9 @@
       "url": "https://etruriamuseum.org.uk/feed/",
       "type": "rss",
       "sourceCategory": "heritage_site",
-      "localities": ["Caldon Canal", "Birches Head"]
+      "localities": ["Caldon Canal", "Birches Head"],
+      "disabled": true,
+      "disabledReason": "Valid RSS XML with 0 items"
     },
     {
       "id": "seed_rss_british_history_online",
@@ -428,10 +430,12 @@
     {
       "id": "seed_rss_foxfield_railway",
       "title": "Foxfield Railway — North Staffordshire Colliery Railway Heritage RSS Feed",
-      "url": "https://www.foxfieldrailway.co.uk/feed/",
+      "url": "https://foxfieldrailway.co.uk/feed/",
       "type": "rss",
       "sourceCategory": "heritage_site",
-      "localities": ["Bucknall", "Caldon Canal"]
+      "localities": ["Bucknall", "Caldon Canal"],
+      "disabled": true,
+      "disabledReason": "Valid RSS XML with 0 items"
     },
     {
       "id": "wave6_vch_staffs_vol8_pp194_205",
@@ -447,7 +451,9 @@
       "url": "https://www.nsrsg.org.uk/sigbox.php",
       "type": "html",
       "sourceCategory": "society_page",
-      "localities": ["Bucknall", "Milton", "Caldon Canal", "962 Leek Road"]
+      "localities": ["Bucknall", "Milton", "Caldon Canal", "962 Leek Road"],
+      "disabled": true,
+      "disabledReason": "HTTP 429 rate-limited under harvester User-Agent"
     },
     {
       "id": "wave6_blb_ford_hayes_farmhouse_bucknall",
@@ -496,6 +502,30 @@
       "type": "html",
       "sourceCategory": "parish_page",
       "localities": ["Bucknall", "Milton"]
+    },
+    {
+      "id": "wave7_rss_geograph_caldon_canal",
+      "title": "Geograph Britain and Ireland — Caldon Canal GeoRSS Feed",
+      "url": "https://www.geograph.org.uk/syndicator.php?q=Caldon+Canal&format=GeoRSS",
+      "type": "rss",
+      "sourceCategory": "heritage_site",
+      "localities": ["Caldon Canal", "Milton", "Birches Head", "Bucknall"]
+    },
+    {
+      "id": "wave7_rss_reform_heritage",
+      "title": "Re-Form Heritage (Middleport Pottery & Stoke-on-Trent) — News RSS Feed",
+      "url": "https://re-form.org/feed/",
+      "type": "rss",
+      "sourceCategory": "heritage_site",
+      "localities": ["Bucknall", "Abbey Hulton", "Birches Head", "Caldon Canal"]
+    },
+    {
+      "id": "wave7_rss_midland_ancestors",
+      "title": "Midland Ancestors (Staffordshire Family History) — News RSS Feed",
+      "url": "https://midland-ancestors.uk/feed/",
+      "type": "rss",
+      "sourceCategory": "society_page",
+      "localities": ["Bucknall", "Milton", "Abbey Hulton"]
     }
   ]
 }

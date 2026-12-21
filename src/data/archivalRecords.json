@@ -436,6 +436,12 @@
       "location": "Bucknall, Lincolnshire",
       "postcode": "N/A",
       "reason": "Out-of-county Lincolnshire parish (241 inhabitants, church St Margaret) appearing in Samuel Lewis (1831) alongside Bucknall-cum-Bagnall, Staffordshire; strictly excluded."
+    },
+    {
+      "name": "Trent Terrace (out-of-area London & Edinburgh Gazette homonyms)",
+      "location": "Burton-upon-Trent, Shardlow & Litchurch (Derby), Aberystwyth, Sheffield, Crowle, Conisbrough",
+      "postcode": "N/A",
+      "reason": "Out-of-area Trent Terrace street and River Trent Terrace gravel notices (including London Gazette issues 51824 p. 8816, 50667 p. 12513, 34782 p. 629, 35263 p. 5114, 23367 p. 2083, 32890 p. 8933, 53982 p. 4029, 54819 p. 7518; Edinburgh Gazette issue 7839 p. 408) migrated from quarantined lead_gazette_trent_terrace_homonyms_out_of_area; strictly excluded from Trent Terrace, Bucknall / 962 Leek Road."
     }
   ],
   "archives": [
@@ -905,7 +911,7 @@
     {
       "id": "res-no61-timmis-1911-1960",
       "recordType": "resident_attestation",
-      "repositoryCode": "SCA",
+      "repositoryCode": "GAZETTE",
       "archiveReference": "Who's Who in Staffordshire (1934); SCA SD 1680/3/1 (Jun 1938); NSRI Annual Report 1938 (p. 18 & leaf 118, b31699352); Incorporated Accountants' Journal (May 1938, leaf 30); Longton Hospital Report 1938 (27 Jan 1939, b31695358); London Gazette 37617 pp. 3119 & 3124 (18 Jun 1946); NSAS Annual Reports 1947–48 (b20277362), Handbooks & Yearbooks 1947–57 (b20278524), Harrogate Delegate List 1949 (b20277647) & Smokeless Air (1949); Stoke Health Reports 1960 (p. 10) & 1961 (p. 8, b30139727); TNA RG 14 (XW76-CBT); Staffs BMD HAN/062/040, SRO/46/046, SR/002/090, 235/01/007, STO/08C/049",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -1546,7 +1552,7 @@
     {
       "id": "cat-yhl-po-pb-1866-l8",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "PARLIAMENT",
       "archiveReference": "YHL/PO/PB/3/plan1866/L8 (1866)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -1606,7 +1612,7 @@
     {
       "id": "cat-yhl-po-pb-1894-n145",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "PARLIAMENT",
       "archiveReference": "YHL/PO/PB/1/1894/57and58V1n145 (1894)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -1790,7 +1796,7 @@
     {
       "id": "cat-yhl-1771-turnpike",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "PARLIAMENT",
       "archiveReference": "YHL/PO/PU/1/1771/11G3n135 (11 Geo. III c. 87, 1771)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -1805,7 +1811,7 @@
     {
       "id": "cat-yhl-1792-turnpike",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "PARLIAMENT",
       "archiveReference": "YHL/PO/PU/1/1792/32G3n229 (32 Geo. III c. 160, 1792)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -2048,7 +2054,7 @@
     {
       "id": "cat-bucknall-hospital-statutory-foundation-1880-1921",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "PARLIAMENT",
       "archiveReference": "YHL/PO/PB/1/1880/43and44V1n70, 1896/59and60V1n19, 1898/61and62V1n277, 1902/2E7n102, 1904/4E7clxiv, YHL/PO/PB/3/plan1921/S1; TNA MH 12/11499, MH 12/11508, MH 48/311; Staffs RO 3399/Parcel 5; VCH Vol. 8 pp. 194–205",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -2301,7 +2307,7 @@
     {
       "id": "cat-yhl-1854-p10-biddulph",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "PARLIAMENT",
       "archiveReference": "Parliamentary Archives YHL/PO/PB/3/plan1854/P10 (7074137f-ffb9-4e56-8371-d992ebf59c0d)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -2316,7 +2322,7 @@
     {
       "id": "cat-yhl-1854-c12-biddulph",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "PARLIAMENT",
       "archiveReference": "Parliamentary Archives YHL/PO/PB/3/plan1854/C12 (4c769f88-1b2f-4aa1-9e5f-17d60412d1c8)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -2331,7 +2337,7 @@
     {
       "id": "cat-yhc-1854-22-43-biddulph",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "PARLIAMENT",
       "archiveReference": "Parliamentary Archives YHC/CL/PB/2/22/43 (ee88ea70-57b7-4298-8c02-de7f4b329f1c)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -2706,7 +2712,7 @@
     {
       "id": "cat-cheshire-ddx426-21",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "CHESHIRE",
       "archiveReference": "Cheshire Archives DDX426/21 (39c1bb71-3481-4136-ab5c-56b1f0fced0a, 1862)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -3247,7 +3253,7 @@
     {
       "id": "cat-yhl-1797-t1-caldon",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "PARLIAMENT",
       "archiveReference": "Parliamentary Archives YHL/PO/PB/3/plan1797/T1 (1797, f24861e0-b38b-419a-9f82-00a7b2b365db)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -3447,7 +3453,7 @@
     {
       "id": "rec-roman-stoke-rykeneld-trent-vale",
       "recordType": "archive_slot",
-      "repositoryCode": "SCA",
+      "repositoryCode": "PLANNING",
       "archiveReference": "Stoke-on-Trent Local Plan Heritage Topic Paper (Roman 1st–4th c. AD)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -3463,7 +3469,7 @@
     {
       "id": "rec-bronze-age-celtic-trent",
       "recordType": "archive_slot",
-      "repositoryCode": "SCA",
+      "repositoryCode": "PLANNING",
       "archiveReference": "Stoke-on-Trent Local Plan Heritage Topic Paper (Prehistoric c. 1400–900 BC)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -4044,7 +4050,7 @@
     {
       "id": "rec-corridor-flint-and-corn-mills",
       "recordType": "archive_slot",
-      "repositoryCode": "SRO",
+      "repositoryCode": "GAZETTE",
       "archiveReference": "SRO D1798/554/2/2, D3191/1/5, D1317/1/2/5/1; TNA BT 31/13930/122973, HLG 126/1328; MS 11936/376/583308",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -4066,7 +4072,7 @@
     {
       "id": "rec-hanley-cemetery-and-municipal-utilities",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "GAZETTE",
       "archiveReference": "TNA MH 13/84/53, 179–180, 218; MH 13/189/78, 92; HLG 6/853–862; HLG 1/742, 23/2, 23/114, 50/751, 127/55; POWE 12/135; BT 31/4805/31832, 5093/34286; SCA SD4842/35/2 & SD 2005",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -4183,7 +4189,7 @@
     {
       "id": "rec-corridor-historic-inns-and-breweries",
       "recordType": "archive_slot",
-      "repositoryCode": "SRO",
+      "repositoryCode": "GAZETTE",
       "archiveReference": "SRO Q/SR/146, D3272/5/20/2/2-35, D3612/8/2/1 & 6, D3612/8/6/1, D5272/1/3/2, 15 & 16, D3211/95; SCA SD1273",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -4251,7 +4257,7 @@
     {
       "id": "rec-ash-hall-cassel-hospital-and-farmsteads",
       "recordType": "archive_slot",
-      "repositoryCode": "PMC",
+      "repositoryCode": "WELLCOME",
       "archiveReference": "Historic England NHLE 1204508 & 1038007; Past Track 13137; Wellcome uhtgrsuz, dnjvbe35 & wxkv7hsb; PMC2159921–PMC5092971 (8 articles); PETA CASSEL; Keele 1929 menu; TNA COPY 1, C 1, IR 18/9343, HLG 23/29056; SRO D1798/685/387, DMW/6/46 & 91, D3272/5/20/2/1, B47/S21",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -4530,7 +4536,7 @@
     {
       "id": "rec-wave50-b6-keele-sneyd-abbey-hulton-manor",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "KEELE",
       "archiveReference": "Keele Sneyd S1838 (1640), S 2690 (1826, 1829–1840); SRO D1798/H.M.ASTON/6/4 (1543/4), 6/5 (1611), HM37/52 (1639–1763), D997/Maps/1/1 (1795), D3272/1/15/2/8 (1848), D5226/61 (c.1900)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -5102,7 +5108,7 @@
     {
       "id": "cat-yhl-plan1846-s73-south-union-railway",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "PARLIAMENT",
       "archiveReference": "Parliamentary Archives YHL/PO/PB/3/plan1846/S73 (1846)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -5117,7 +5123,7 @@
     {
       "id": "cat-yhl-plan1852-s14-potteries-waterworks",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "PARLIAMENT",
       "archiveReference": "Parliamentary Archives YHL/PO/PB/3/plan1852to1853/S14 (1852–1853)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -5775,7 +5781,7 @@
     {
       "id": "w86_pet_pmt_tramways_1896_1977",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "SCA",
       "archiveReference": "TNA MT 54/70–292; MT 58/3, 152; MT 6/833–1958; SD 1652; LG 26927–47039",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -6446,7 +6452,7 @@
         "london_gazette_1865_milton_chapelry_23014"
       ],
       "transcriptionText": "Visually verified 1865 official Gazette attestations of the NSR Biddulph Valley branch and Bucknall station: (1) Issue 23038 pp. 5437–5438 (17 Nov 1865) Parliamentary Bill notice for the Longton, Adderley Green and Bucknall Railway describing Railway No. 1 terminating in Bucknall township (field 771A occupied by Walter Deaville) and running powers over the Biddulph branch between the junction of intended Railway No. 1 and \"the Bucknall station of the North Staffordshire Railway, together with that station\" — official 1865 proof that Bucknall station existed (consistent with, though not proving, the claimed 1864 opening); (2) Issue 23014 p. 4463 (15 Sep 1865, Order in Council 9 Sep 1865) using the middle of the Biddulph Valley Railway as the parish boundary between Christ Church Cobridge and Norton-in-the-Moors.",
-      "notes": "Notion Sync #33–#38 verified railway attestations. Distinct from unbuilt 1862 NSR Bill (Issue 22683 p. 5661, quarantined lead) and excluded 1853 Congleton & Biddulph Valley Railway (Issue 21496)."
+      "notes": "Notion Sync #33–#38 verified railway attestations. Distinct from unbuilt 1862 NSR Bill (Issue 22683 p. 5661, quarantined lead) and excluded 1853 Congleton/Biddulph railway bill (Issue 21496, recorded in excludedHomonyms)."
     }
   ],
   "followUpTasks": [
