@@ -145,7 +145,7 @@ export function SplitCurtainSlider({
         onPointerCancel={finishDrag}
         onKeyDown={handleKeyDown}
         style={{ left: `clamp(28px, ${value}%, calc(100% - 28px))` }}
-        className="pointer-events-auto touch-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-potteries-brick text-white border-2 border-paper-bg shadow-floating flex items-center justify-center cursor-ew-resize hover:bg-potteries-brick-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-primary"
+        className="pointer-events-auto touch-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-potteries-brick text-scrim-espresso border-2 border-paper-bg shadow-floating flex items-center justify-center cursor-ew-resize hover:bg-potteries-brick-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-primary"
       >
         <ChevronLeft className="w-4 h-4 -mr-0.5" aria-hidden="true" />
         <ChevronRight className="w-4 h-4 -ml-0.5" aria-hidden="true" />

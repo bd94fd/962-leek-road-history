@@ -193,13 +193,13 @@ function ExteriorLabelBar({
       className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono-ref"
     >
       <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
-        <span className="px-1.5 py-0.5 rounded bg-potteries-brick text-white text-xs font-semibold uppercase tracking-wider shrink-0 leading-none">
+        <span className="px-1.5 py-0.5 rounded bg-potteries-brick text-scrim-espresso text-xs font-semibold uppercase tracking-wider shrink-0 leading-none">
           Then
         </span>
         <span className="font-semibold">{beforeDisplayLabel}</span>
       </span>
       <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
-        <span className="px-1.5 py-0.5 rounded bg-blue-brick text-white text-xs font-semibold uppercase tracking-wider shrink-0 leading-none">
+        <span className="px-1.5 py-0.5 rounded bg-blue-brick text-scrim-espresso text-xs font-semibold uppercase tracking-wider shrink-0 leading-none">
           Now
         </span>
         <span className="font-semibold">{afterDisplayLabel}</span>
@@ -442,7 +442,7 @@ function SearchablePlatePicker({
               }}
               className={`px-2 py-1 min-h-[28px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                 active
-                  ? 'bg-ink-primary text-white border-ink-primary'
+                  ? 'bg-ink-primary text-scrim-espresso border-ink-primary'
                   : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted hover:text-ink-primary'
               }`}
             >
@@ -1876,7 +1876,7 @@ export default function ImageComparisonViewer({
       {/* Compact Consolidated View Switcher, Site Selector & Mode/Framing/Zoom Toolbar */}
       <div
         data-testid="comparison-compact-toolbar"
-        className="bg-white rounded-2xl border border-border-hairline px-2 sm:px-3 py-1.5 sm:py-2 shadow-card space-y-1.5 xl:space-y-0"
+        className="bg-card-surface rounded-2xl border border-border-hairline px-2 sm:px-3 py-1.5 sm:py-2 shadow-card space-y-1.5 xl:space-y-0"
       >
         <h3 className="sr-only">
           {isCustomMode
@@ -1981,7 +1981,9 @@ export default function ImageComparisonViewer({
                     aria-label={opt.id === 'side-by-side' ? opt.label : undefined}
                     onClick={() => setMode(opt.id)}
                     className={`inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
-                      active ? 'bg-ink-primary text-white' : 'text-ink-primary hover:bg-white/70'
+                      active
+                        ? 'bg-ink-primary text-scrim-espresso'
+                        : 'text-ink-primary hover:bg-white/70'
                     }`}
                   >
                     <Icon
@@ -2065,7 +2067,7 @@ export default function ImageComparisonViewer({
                 onClick={() => setMoreMenuOpen((prev) => !prev)}
                 className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[34px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
                   moreMenuOpen || browserOpen
-                    ? 'bg-blue-brick text-white border-blue-brick'
+                    ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
                     : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                 }`}
               >
@@ -2078,7 +2080,7 @@ export default function ImageComparisonViewer({
                   ref={moreMenuPanelRef}
                   id="comparison-more-menu"
                   aria-label="More comparison controls"
-                  className="popover-reveal absolute right-0 top-full mt-1.5 z-30 w-64 max-w-[calc(100vw-2rem)] rounded-xl bg-white border border-control-border shadow-floating p-2.5 space-y-2"
+                  className="popover-reveal absolute right-0 top-full mt-1.5 z-30 w-64 max-w-[calc(100vw-2rem)] rounded-xl bg-card-surface border border-control-border shadow-floating p-2.5 space-y-2"
                 >
                   {showCompactControlsInMore && (
                     <div className="md:hidden space-y-2 pb-2 border-b border-border-hairline">
@@ -2147,7 +2149,7 @@ export default function ImageComparisonViewer({
                           onClick={() => setPlateFit('contain')}
                           className={`px-2.5 min-h-[32px] rounded-md text-xs font-semibold cursor-pointer transition-colors ${
                             plateFit === 'contain'
-                              ? 'bg-blue-brick text-white'
+                              ? 'bg-blue-brick text-scrim-espresso'
                               : 'text-ink-primary hover:bg-surface-muted'
                           }`}
                         >
@@ -2159,7 +2161,7 @@ export default function ImageComparisonViewer({
                           onClick={() => setPlateFit('cover')}
                           className={`px-2.5 min-h-[32px] rounded-md text-xs font-semibold cursor-pointer transition-colors ${
                             plateFit === 'cover'
-                              ? 'bg-blue-brick text-white'
+                              ? 'bg-blue-brick text-scrim-espresso'
                               : 'text-ink-primary hover:bg-surface-muted'
                           }`}
                         >
@@ -2176,7 +2178,7 @@ export default function ImageComparisonViewer({
                       onClick={() => toggleComparison(savedComparisonId)}
                       className={`w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold cursor-pointer transition-colors text-left ${
                         isSaved
-                          ? 'bg-potteries-brick text-white'
+                          ? 'bg-potteries-brick text-scrim-espresso'
                           : 'text-ink-primary hover:bg-surface-muted'
                       }`}
                     >
@@ -2216,7 +2218,7 @@ export default function ImageComparisonViewer({
                       }}
                       className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold cursor-pointer transition-colors text-left ${
                         browserOpen
-                          ? 'bg-blue-brick text-white'
+                          ? 'bg-blue-brick text-scrim-espresso'
                           : 'text-ink-primary hover:bg-surface-muted'
                       }`}
                     >
@@ -2267,7 +2269,7 @@ export default function ImageComparisonViewer({
                 <button
                   type="button"
                   onClick={() => setBrowserQuery('')}
-                  className="inline-flex items-center justify-center px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-white border border-control-border text-xs font-semibold text-potteries-brick hover:bg-surface-muted transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-card-surface border border-control-border text-xs font-semibold text-potteries-brick hover:bg-surface-muted transition-colors cursor-pointer"
                 >
                   Reset site search
                 </button>
@@ -2327,7 +2329,7 @@ export default function ImageComparisonViewer({
       </div>
 
       {/* Active Comparison Stage */}
-      <article className="bg-white rounded-2xl border border-border-hairline p-2.5 sm:p-3.5 space-y-2 shadow-card">
+      <article className="bg-card-surface rounded-2xl border border-border-hairline p-2.5 sm:p-3.5 space-y-2 shadow-card">
         <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
           <div className="min-w-0 flex-1 space-y-1">
             <p className="hidden sm:block text-xs font-mono-ref uppercase tracking-wider text-potteries-brick truncate leading-tight">
@@ -2470,7 +2472,7 @@ export default function ImageComparisonViewer({
                     onPointerUp={endWipeDrag}
                     onPointerCancel={endWipeDrag}
                     style={{ left: `clamp(24px, ${sliderPos}%, calc(100% - 24px))` }}
-                    className="pointer-events-auto touch-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-potteries-brick text-white border-2 border-white shadow-floating flex items-center justify-center cursor-ew-resize hover:bg-potteries-brick-hover"
+                    className="pointer-events-auto touch-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-potteries-brick text-scrim-espresso border-2 border-white shadow-floating flex items-center justify-center cursor-ew-resize hover:bg-potteries-brick-hover"
                   >
                     <ArrowLeftRight className="w-5 h-5" aria-hidden="true" />
                   </div>
@@ -2698,7 +2700,7 @@ export default function ImageComparisonViewer({
                     onClick={() => setShowAfterInToggle(false)}
                     className={`px-3.5 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border cursor-pointer ${
                       !showAfterInToggle
-                        ? 'bg-potteries-brick text-white border-potteries-brick'
+                        ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                         : 'bg-paper-bg text-ink-primary border-control-border'
                     }`}
                   >
@@ -2710,7 +2712,7 @@ export default function ImageComparisonViewer({
                     onClick={() => setShowAfterInToggle(true)}
                     className={`px-3.5 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border cursor-pointer ${
                       showAfterInToggle
-                        ? 'bg-blue-brick text-white border-blue-brick'
+                        ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
                         : 'bg-paper-bg text-ink-primary border-control-border'
                     }`}
                   >

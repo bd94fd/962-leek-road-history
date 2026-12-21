@@ -123,7 +123,7 @@ export function SavedItemAnnotations({
               className={
                 isDark
                   ? 'inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-md border border-white/50 bg-white/10 text-white hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-default transition-colors'
-                  : 'inline-flex items-center justify-center w-6 h-6 rounded-md border border-control-border bg-white text-ink-secondary hover:text-blue-brick hover:bg-surface-muted disabled:opacity-40 cursor-pointer disabled:cursor-default transition-colors'
+                  : 'inline-flex items-center justify-center w-6 h-6 rounded-md border border-control-border bg-card-surface text-ink-secondary hover:text-blue-brick hover:bg-surface-muted disabled:opacity-40 cursor-pointer disabled:cursor-default transition-colors'
               }
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />

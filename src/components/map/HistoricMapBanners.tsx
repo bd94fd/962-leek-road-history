@@ -239,7 +239,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
               type="button"
               disabled={measurePoints.length === 0}
               onClick={() => setMeasurePoints((prev) => prev.slice(0, -1))}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-blue-brick hover:bg-surface-muted disabled:opacity-45 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-card-surface border border-control-border text-blue-brick hover:bg-surface-muted disabled:opacity-45 cursor-pointer"
             >
               <Undo2 className="w-3 h-3" aria-hidden="true" />
               <span>Undo</span>
@@ -248,7 +248,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
               type="button"
               disabled={measurePoints.length === 0}
               onClick={() => setMeasurePoints([])}
-              className="inline-flex items-center px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-blue-brick hover:bg-surface-muted disabled:opacity-45 cursor-pointer"
+              className="inline-flex items-center px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-card-surface border border-control-border text-blue-brick hover:bg-surface-muted disabled:opacity-45 cursor-pointer"
             >
               Clear
             </button>
@@ -312,7 +312,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                 setMeasureMode('off');
                 setMeasurePoints([]);
               }}
-              className="inline-flex items-center px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-potteries-brick text-white font-semibold cursor-pointer"
+              className="inline-flex items-center px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-potteries-brick text-scrim-espresso font-semibold cursor-pointer"
             >
               Done
             </button>
@@ -339,7 +339,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
             <button
               type="button"
               onClick={onClearPlottedPack}
-              className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[30px] rounded-lg bg-white text-ink-primary border border-control-border hover:bg-surface-muted font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[30px] rounded-lg bg-card-surface text-ink-primary border border-control-border hover:bg-surface-muted font-semibold cursor-pointer"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Show all stops</span>
@@ -366,14 +366,14 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
             <button
               type="button"
               onClick={onFitPlateExtent}
-              className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg bg-white text-blue-brick border border-control-border hover:bg-paper-bg font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg bg-card-surface text-blue-brick border border-control-border hover:bg-paper-bg font-semibold cursor-pointer"
             >
               <span>Fit plate extent</span>
             </button>
             <button
               type="button"
               onClick={onReturnTo962}
-              className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover font-semibold cursor-pointer"
             >
               <RotateCcw className="w-3 h-3 shrink-0" aria-hidden="true" />
               <span>Return to 962 Leek Road</span>
@@ -428,7 +428,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
             <section
               aria-label="What's here spatial lookup"
               data-testid="coordinate-pin-card"
-              className="print-hidden rounded-xl bg-white border border-potteries-brick/45 shadow-card px-3.5 py-2.5 text-xs text-ink-primary space-y-2.5"
+              className="print-hidden rounded-xl bg-card-surface border border-potteries-brick/45 shadow-card px-3.5 py-2.5 text-xs text-ink-primary space-y-2.5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2 min-w-0">
@@ -733,7 +733,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                         audioTour.playStory(arrivalTarget.story, trailQueue);
                       }
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover font-semibold cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>Play Audio</span>
@@ -747,7 +747,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg font-semibold border transition-colors cursor-pointer ${
                       stamped
                         ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
-                        : 'bg-white text-[#2B593F] border-[#3E5C45] hover:bg-paper-bg'
+                        : 'bg-card-surface text-[#2B593F] border-[#3E5C45] hover:bg-paper-bg'
                     }`}
                   >
                     <Stamp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -759,7 +759,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                     onClick={() =>
                       onSelectLandmark(arrivalBannerStop.stop, { scrollAndFocus: false })
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-white text-blue-brick border border-control-border hover:bg-paper-bg font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-card-surface text-blue-brick border border-control-border hover:bg-paper-bg font-semibold cursor-pointer"
                   >
                     <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>Inspect Landmark</span>
@@ -769,7 +769,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                   type="button"
                   onClick={() => onDismissArrivalBanner(arrivalBannerStop.stop.id)}
                   aria-label="Dismiss arrival notification"
-                  className="inline-flex items-center justify-center px-2.5 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-white text-ink-secondary border border-control-border hover:bg-paper-bg font-semibold cursor-pointer"
+                  className="inline-flex items-center justify-center px-2.5 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-card-surface text-ink-secondary border border-control-border hover:bg-paper-bg font-semibold cursor-pointer"
                 >
                   Dismiss
                 </button>
@@ -816,7 +816,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                 <button
                   type="button"
                   onClick={() => onSelectLandmark(nearestStop.stop, { scrollAndFocus: false })}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-white text-[#1F5E5B] border border-[#1F5E5B] hover:bg-paper-bg font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-card-surface text-[#1F5E5B] border border-[#1F5E5B] hover:bg-paper-bg font-semibold cursor-pointer"
                 >
                   <Footprints className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>
@@ -849,7 +849,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                   type="button"
                   data-testid="map-enable-compass"
                   onClick={() => void onRequestCompassPermission()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-white text-potteries-brick border border-potteries-brick/45 hover:bg-paper-bg font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-card-surface text-potteries-brick border border-potteries-brick/45 hover:bg-paper-bg font-semibold cursor-pointer"
                 >
                   <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Enable Compass</span>
@@ -877,8 +877,8 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                     }}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full border font-semibold transition-colors cursor-pointer ${
                       handsFreeAudio
-                        ? 'bg-potteries-brick text-white border-potteries-brick'
-                        : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                        ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                        : 'bg-card-surface text-ink-primary border-control-border hover:bg-paper-bg'
                     }`}
                   >
                     <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -888,7 +888,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                   {handsFreeAudio && (
                     <fieldset
                       aria-label="Geofence trigger radius"
-                      className="inline-flex items-center rounded-full bg-white border border-control-border p-0.5 m-0"
+                      className="inline-flex items-center rounded-full bg-card-surface border border-control-border p-0.5 m-0"
                     >
                       {GEOFENCE_RADIUS_OPTIONS.map((radius) => (
                         <button

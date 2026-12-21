@@ -23,7 +23,7 @@ function ModalLoadingFallback({ label, onClose }: { label: string; onClose: () =
       data-testid="modal-loading-fallback"
       className="print-hidden fixed inset-0 z-50 flex items-center justify-center bg-ink-primary/60 backdrop-blur-xs p-4"
     >
-      <div className="bg-white rounded-2xl border border-border-hairline shadow-modal px-5 py-4 flex items-center gap-4 max-w-sm w-full">
+      <div className="bg-card-surface rounded-2xl border border-border-hairline shadow-modal px-5 py-4 flex items-center gap-4 max-w-sm w-full">
         <span
           aria-hidden="true"
           className="w-5 h-5 rounded-full border-2 border-border-hairline border-t-potteries-brick animate-spin motion-reduce:animate-none shrink-0"

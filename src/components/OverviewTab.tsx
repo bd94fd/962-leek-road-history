@@ -268,7 +268,7 @@ export default function OverviewTab({
                   className="w-full h-auto object-contain block group-hover:opacity-95 transition-opacity"
                 />
               </button>
-              <div className="bg-[#1A1816] text-paper-bg text-xs leading-relaxed px-4 py-2.5 border-t border-white/10">
+              <div className="bg-[#1A1816] text-ink-primary text-xs leading-relaxed px-4 py-2.5 border-t border-white/10">
                 Verified facade photograph showing 966, 964 and <strong>962 Leek Road</strong>{' '}
                 (number plaque visible at right edge). Select to inspect full resolution &amp;
                 provenance.

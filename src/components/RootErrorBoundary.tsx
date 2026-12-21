@@ -39,7 +39,7 @@ export class RootErrorBoundary extends Component<RootErrorBoundaryProps, RootErr
         <div className="min-h-screen bg-paper-bg text-ink-primary flex items-center justify-center p-6">
           <main
             role="alert"
-            className="max-w-md w-full bg-white rounded-2xl border border-border-hairline p-6 text-center space-y-3 shadow-card"
+            className="max-w-md w-full bg-card-surface rounded-2xl border border-border-hairline p-6 text-center space-y-3 shadow-card"
           >
             <h1 className="text-xl font-bold text-ink-primary">
               Something went wrong loading the archive
@@ -52,7 +52,7 @@ export class RootErrorBoundary extends Component<RootErrorBoundaryProps, RootErr
               <button
                 type="button"
                 onClick={this.handleRetry}
-                className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-lg text-sm font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-lg text-sm font-semibold bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover transition-colors cursor-pointer"
               >
                 Try again
               </button>

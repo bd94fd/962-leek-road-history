@@ -343,7 +343,7 @@ const ChecklistNoteEditor = memo(function ChecklistNoteEditor({
           onChange={handleChange}
           onBlur={handleBlur}
           placeholder="Add archive reference numbers, call slips, or personal findings…"
-          className="w-full min-h-[48px] rounded-lg border border-control-border bg-white px-3 py-1.5 text-xs text-ink-primary placeholder:text-ink-secondary focus:border-blue-brick"
+          className="w-full min-h-[48px] rounded-lg border border-control-border bg-card-surface px-3 py-1.5 text-xs text-ink-primary placeholder:text-ink-secondary focus:border-blue-brick"
         />
       </div>
       {draft && (
@@ -416,7 +416,7 @@ const ChecklistStepCard = memo(function ChecklistStepCard({
         )}
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-blue-brick text-white">
+            <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-blue-brick text-scrim-espresso">
               {item.priority}
             </span>
             {isRepoVerified && (
@@ -467,7 +467,7 @@ const UnconfirmedLeadCard = memo(function UnconfirmedLeadCard({
       className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
         isFocused
           ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
-          : 'bg-white border-control-border border-l-4 border-l-[#9A6E1C]'
+          : 'bg-card-surface border-control-border border-l-4 border-l-[#9A6E1C]'
       }`}
     >
       <div className="flex flex-wrap items-center gap-2">
@@ -517,7 +517,7 @@ const FollowUpTaskCard = memo(function FollowUpTaskCard({
       className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
         isFocused
           ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
-          : 'bg-white border-control-border border-l-4 border-l-ink-secondary'
+          : 'bg-card-surface border-control-border border-l-4 border-l-ink-secondary'
       }`}
     >
       <div className="flex flex-wrap items-center gap-2">
@@ -556,7 +556,7 @@ const SecondaryLeadCard = memo(function SecondaryLeadCard({
       className={`scroll-target-record rounded-xl border p-4 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
         isFocused
           ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
-          : 'bg-white border-control-border border-l-4 border-l-[#7A5714]'
+          : 'bg-card-surface border-control-border border-l-4 border-l-[#7A5714]'
       }`}
     >
       <div className="flex flex-wrap items-center gap-2">
@@ -661,7 +661,7 @@ const ExcludedHomonymCard = memo(function ExcludedHomonymCard({
       className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
         isFocused
           ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
-          : 'bg-white border-control-border border-l-4 border-l-border-interactive'
+          : 'bg-card-surface border-control-border border-l-4 border-l-border-interactive'
       }`}
     >
       <div className="flex flex-wrap items-center gap-1.5">
@@ -1564,7 +1564,7 @@ export default function ChecklistTab({
             getTabClassName={(active) =>
               `px-3.5 py-2 min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                 active
-                  ? 'bg-blue-brick text-white shadow-card border border-blue-brick'
+                  ? 'bg-blue-brick text-scrim-espresso shadow-card border border-blue-brick'
                   : 'bg-paper-bg text-ink-secondary border border-control-border hover:text-ink-primary hover:bg-white'
               }`
             }
@@ -1578,7 +1578,7 @@ export default function ChecklistTab({
           id="checklist-subpanel-homeowner"
           role={!isPrinting ? 'tabpanel' : undefined}
           aria-labelledby={!isPrinting ? 'checklist-subtab-homeowner' : undefined}
-          className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-4"
+          className="bg-card-surface rounded-2xl border border-border-hairline shadow-card p-6 space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -1616,14 +1616,14 @@ export default function ChecklistTab({
                 <button
                   type="button"
                   onClick={() => persistStateNow(doneIds, flushPendingNotes())}
-                  className="px-2.5 py-1 min-h-[28px] rounded bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover cursor-pointer"
+                  className="px-2.5 py-1 min-h-[28px] rounded bg-potteries-brick text-scrim-espresso font-semibold hover:bg-potteries-brick-hover cursor-pointer"
                 >
                   Retry save
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleCopyBackup()}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[28px] rounded bg-white border border-control-border text-blue-brick font-semibold hover:bg-surface-muted cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[28px] rounded bg-card-surface border border-control-border text-blue-brick font-semibold hover:bg-surface-muted cursor-pointer"
                 >
                   {copiedBackup ? (
                     <>
@@ -1685,7 +1685,7 @@ export default function ChecklistTab({
                       onClick={() => setStatusFilter(tab.id)}
                       className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                         active
-                          ? 'bg-blue-brick text-white border-blue-brick'
+                          ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
                           : 'bg-surface-muted text-ink-primary border-control-border hover:bg-border-hairline'
                       }`}
                     >
@@ -1715,14 +1715,14 @@ export default function ChecklistTab({
                       ref={confirmResetBtnRef}
                       type="button"
                       onClick={handleConfirmReset}
-                      className="px-2 py-0.5 min-h-[28px] rounded bg-potteries-brick text-white font-semibold cursor-pointer"
+                      className="px-2 py-0.5 min-h-[28px] rounded bg-potteries-brick text-scrim-espresso font-semibold cursor-pointer"
                     >
                       Confirm
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmingReset(false)}
-                      className="px-2 py-0.5 min-h-[28px] rounded bg-white border border-control-border text-ink-primary cursor-pointer"
+                      className="px-2 py-0.5 min-h-[28px] rounded bg-card-surface border border-control-border text-ink-primary cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -1753,7 +1753,7 @@ export default function ChecklistTab({
                         role="menu"
                         aria-label="Manage checklist data"
                         onKeyDown={handleManageMenuKeyDown}
-                        className="popover-reveal absolute right-0 top-full mt-1.5 z-30 w-52 rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-0.5"
+                        className="popover-reveal absolute right-0 top-full mt-1.5 z-30 w-52 rounded-xl bg-card-surface border border-control-border shadow-floating p-1.5 space-y-0.5"
                       >
                         <button
                           type="button"
@@ -2003,8 +2003,8 @@ export default function ChecklistTab({
                         onClick={() => setParishFilter('all')}
                         className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                           parishFilter === 'all'
-                            ? 'bg-blue-brick text-white border-blue-brick'
-                            : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                            ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                            : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                         }`}
                       >
                         All parishes
@@ -2019,8 +2019,8 @@ export default function ChecklistTab({
                             onClick={() => setParishFilter(parish)}
                             className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                               active
-                                ? 'bg-blue-brick text-white border-blue-brick'
-                                : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                                ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                                : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                             }`}
                           >
                             {parish}
@@ -2051,8 +2051,8 @@ export default function ChecklistTab({
                           onClick={() => setRepoFilter('all')}
                           className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                             repoFilter === 'all'
-                              ? 'bg-blue-brick text-white border-blue-brick'
-                              : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                              ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                              : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                           }`}
                         >
                           All archives
@@ -2067,8 +2067,8 @@ export default function ChecklistTab({
                               onClick={() => setRepoFilter(code)}
                               className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                                 active
-                                  ? 'bg-blue-brick text-white border-blue-brick'
-                                  : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                                  ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                                  : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                               }`}
                             >
                               {formatRepositoryName(code)}
@@ -2096,8 +2096,8 @@ export default function ChecklistTab({
                         onClick={() => setSecondaryLocalityFilter('all')}
                         className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                           secondaryLocalityFilter === 'all'
-                            ? 'bg-blue-brick text-white border-blue-brick'
-                            : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                            ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                            : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                         }`}
                       >
                         All localities
@@ -2112,8 +2112,8 @@ export default function ChecklistTab({
                             onClick={() => setSecondaryLocalityFilter(locality)}
                             className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                               active
-                                ? 'bg-blue-brick text-white border-blue-brick'
-                                : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                                ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                                : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                             }`}
                           >
                             {locality}
@@ -2139,8 +2139,8 @@ export default function ChecklistTab({
                         onClick={() => setSecondaryCategoryFilter('all')}
                         className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                           secondaryCategoryFilter === 'all'
-                            ? 'bg-blue-brick text-white border-blue-brick'
-                            : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                            ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                            : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                         }`}
                       >
                         All categories
@@ -2155,8 +2155,8 @@ export default function ChecklistTab({
                             onClick={() => setSecondaryCategoryFilter(category)}
                             className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                               active
-                                ? 'bg-blue-brick text-white border-blue-brick'
-                                : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                                ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                                : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                             }`}
                           >
                             {SECONDARY_LEAD_CATEGORY_LABELS[category]}
@@ -2258,8 +2258,8 @@ export default function ChecklistTab({
                               onClick={() => setSecondaryPage(entry)}
                               className={`min-w-[36px] min-h-[36px] px-2 rounded-lg text-xs font-mono-ref font-semibold transition-colors cursor-pointer ${
                                 entry === safeSecondaryPage
-                                  ? 'bg-ink-primary text-white'
-                                  : 'bg-white text-ink-primary border border-control-border hover:bg-surface-muted'
+                                  ? 'bg-ink-primary text-scrim-espresso'
+                                  : 'bg-card-surface text-ink-primary border border-control-border hover:bg-surface-muted'
                               }`}
                             >
                               {entry}

@@ -376,7 +376,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
     .join(' ');
 
   return (
-    <section className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-3">
+    <section className="bg-card-surface rounded-2xl border border-border-hairline shadow-card p-6 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <TrendingUp className="w-5 h-5 text-potteries-brick" aria-hidden="true" />
@@ -797,7 +797,7 @@ export default function PricesTab({
 
   return (
     <div ref={containerRef} className="space-y-6">
-      <section className="bg-white rounded-2xl border border-border-hairline shadow-card p-6">
+      <section className="bg-card-surface rounded-2xl border border-border-hairline shadow-card p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
           <div className="flex flex-wrap items-baseline gap-2">
             <h2 className="text-2xl font-semibold">962 Leek Road — Complete 4-Sale Record</h2>
@@ -880,7 +880,7 @@ export default function PricesTab({
 
       <section
         ref={benchmarkRef}
-        className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-4"
+        className="bg-card-surface rounded-2xl border border-border-hairline shadow-card p-6 space-y-4"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -1234,13 +1234,13 @@ export default function PricesTab({
                         <>No. {row.houseNo} Leek Road</>
                       )}
                       {row.isTarget && (
-                        <span className="ml-2 text-xs px-2 py-0.5 rounded bg-potteries-brick text-white">
+                        <span className="ml-2 text-xs px-2 py-0.5 rounded bg-potteries-brick text-scrim-espresso">
                           Target
                         </span>
                       )}
                     </h3>
                     <span className="inline-flex flex-wrap items-center justify-end gap-1">
-                      <span className="text-xs font-mono-ref text-blue-brick bg-white px-2 py-0.5 rounded border border-border-hairline">
+                      <span className="text-xs font-mono-ref text-blue-brick bg-card-surface px-2 py-0.5 rounded border border-border-hairline">
                         EPC {row.epc}
                       </span>
                       {row.epcStatus === 'expired' && (
@@ -1259,13 +1259,13 @@ export default function PricesTab({
                     </span>
                   </p>
                   <dl className="grid grid-cols-2 gap-2 pt-1">
-                    <div className="bg-white rounded-lg p-2.5 border border-border-hairline">
+                    <div className="bg-card-surface rounded-lg p-2.5 border border-border-hairline">
                       <dt className="text-xs text-ink-secondary">Earliest Sale</dt>
                       <dd className="font-mono-ref text-copy-value font-semibold text-ink-primary tabular-nums mt-0.5">
                         {row.earliest}
                       </dd>
                     </div>
-                    <div className="bg-white rounded-lg p-2.5 border border-border-hairline">
+                    <div className="bg-card-surface rounded-lg p-2.5 border border-border-hairline">
                       <dt className="text-xs text-ink-secondary">Most Recent</dt>
                       <dd className="font-mono-ref text-copy-value font-semibold text-potteries-brick tabular-nums mt-0.5">
                         {row.latest}

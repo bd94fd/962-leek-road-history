@@ -154,7 +154,7 @@ export function InlineThenNowCompare({
     <section
       aria-label={`Then and Now comparison: ${pair.title}`}
       data-testid="inline-then-now-compare"
-      className="rounded-2xl bg-white border border-border-hairline p-3.5 sm:p-4 space-y-3 shadow-card"
+      className="rounded-2xl bg-card-surface border border-border-hairline p-3.5 sm:p-4 space-y-3 shadow-card"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
@@ -225,7 +225,7 @@ export function InlineThenNowCompare({
           className="absolute inset-y-0 w-0.5 bg-white/95 shadow-card pointer-events-none"
           style={{ left: `${splitPercent}%` }}
         >
-          <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white text-ink-primary border border-control-border shadow-floating flex items-center justify-center group-has-[:focus-visible]:ring-2 group-has-[:focus-visible]:ring-blue-brick group-has-[:focus-visible]:ring-offset-2 group-has-[:focus-visible]:ring-offset-white">
+          <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-card-surface text-ink-primary border border-control-border shadow-floating flex items-center justify-center group-has-[:focus-visible]:ring-2 group-has-[:focus-visible]:ring-blue-brick group-has-[:focus-visible]:ring-offset-2 group-has-[:focus-visible]:ring-offset-white">
             <ArrowLeftRight className="w-4 h-4" />
           </span>
         </div>

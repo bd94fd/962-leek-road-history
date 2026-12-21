@@ -30,14 +30,14 @@ export const MobileMapTourCard = memo(function MobileMapTourCard({
     <nav
       data-testid="mobile-map-tour-card"
       aria-label={`Guided Era Tour: ${activeTourTitle}`}
-      className="sheet-reveal md:hidden fixed inset-x-3 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+var(--audio-miniplayer-clearance,0px)+env(safe-area-inset-bottom,0px)+0.5rem)] z-40 max-h-[calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-var(--audio-miniplayer-clearance,0px)-10rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white border-2 border-potteries-brick shadow-modal p-3 space-y-2.5"
+      className="sheet-reveal md:hidden fixed inset-x-3 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+var(--audio-miniplayer-clearance,0px)+env(safe-area-inset-bottom,0px)+0.5rem)] z-40 max-h-[calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-var(--audio-miniplayer-clearance,0px)-10rem)] overflow-y-auto overscroll-contain rounded-2xl bg-card-surface border-2 border-potteries-brick shadow-modal p-3 space-y-2.5"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono-ref">
             <span
               data-testid="mobile-tour-stop-badge"
-              className="px-2 py-0.5 rounded bg-potteries-brick text-white font-semibold whitespace-nowrap"
+              className="px-2 py-0.5 rounded bg-potteries-brick text-scrim-espresso font-semibold whitespace-nowrap"
             >
               Stop {activeTourStop.stepNumber}/{activeTourStopsLength}
             </span>

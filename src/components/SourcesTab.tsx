@@ -141,11 +141,11 @@ function getSourceHaystackMap(sources: readonly SourceRecord[]): ReadonlyMap<str
 const TIER_META: Record<SourceTier, { label: string; badgeClassName: string }> = {
   primary: {
     label: 'Primary',
-    badgeClassName: 'bg-potteries-brick text-white',
+    badgeClassName: 'bg-potteries-brick text-scrim-espresso',
   },
   official: {
     label: 'Official',
-    badgeClassName: 'bg-blue-brick text-white',
+    badgeClassName: 'bg-blue-brick text-scrim-espresso',
   },
   secondary: {
     label: 'Secondary',
@@ -221,8 +221,8 @@ function SourceSaveButton({
       }}
       className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] whitespace-nowrap rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
         saved
-          ? 'bg-potteries-brick text-white border-potteries-brick'
-          : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+          ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+          : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
       }`}
     >
       <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -690,7 +690,7 @@ export default function SourcesTab({
     <section
       ref={listRef}
       aria-labelledby="sources-bibliography-heading"
-      className="scroll-mt-20 bg-white rounded-2xl border border-border-hairline shadow-card p-5 sm:p-6 space-y-5"
+      className="scroll-mt-20 bg-card-surface rounded-2xl border border-border-hairline shadow-card p-5 sm:p-6 space-y-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
@@ -751,7 +751,7 @@ export default function SourcesTab({
               <button
                 type="button"
                 onClick={() => handleKeywordChange('')}
-                className="inline-flex items-center gap-1 rounded-full bg-white border border-control-border px-2.5 py-1 text-xs font-semibold text-ink-primary hover:bg-surface-muted cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full bg-card-surface border border-control-border px-2.5 py-1 text-xs font-semibold text-ink-primary hover:bg-surface-muted cursor-pointer"
               >
                 <X className="w-3 h-3" aria-hidden="true" />
                 <span>Clear record filter</span>
@@ -770,7 +770,7 @@ export default function SourcesTab({
             onClick={() => setMobileFiltersOpen((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
               mobileFiltersOpen || activeFilterCount > 0
-                ? 'bg-blue-brick text-white border-blue-brick'
+                ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
                 : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
             }`}
           >
@@ -849,7 +849,7 @@ export default function SourcesTab({
                     onClick={() => setCitationStyle(style.id)}
                     className={`px-2.5 py-1 min-h-[36px] rounded-md text-xs font-mono-ref font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       active
-                        ? 'bg-blue-brick text-white shadow-card'
+                        ? 'bg-blue-brick text-scrim-espresso shadow-card'
                         : 'text-ink-primary hover:bg-white/70'
                     }`}
                   >
@@ -884,7 +884,7 @@ export default function SourcesTab({
                     onClick={() => handleTierFilterChange(chip.id)}
                     className={`px-3 py-1.5 min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                       active
-                        ? 'bg-blue-brick text-white border-blue-brick'
+                        ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
                         : 'bg-surface-muted text-ink-primary border-control-border hover:bg-border-hairline'
                     }`}
                   >
@@ -904,7 +904,7 @@ export default function SourcesTab({
                 }}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer tabular-nums ${
                   savedOnly
-                    ? 'bg-potteries-brick text-white border-potteries-brick'
+                    ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                     : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                 }`}
               >
@@ -994,7 +994,7 @@ export default function SourcesTab({
                           {src.repository}
                         </span>
                         {src.archiveRef && (
-                          <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-white border border-border-hairline text-ink-secondary break-all">
+                          <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-card-surface border border-border-hairline text-ink-secondary break-all">
                             {src.archiveRef}
                           </span>
                         )}
@@ -1031,7 +1031,7 @@ export default function SourcesTab({
                             href={src.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] whitespace-nowrap rounded-lg bg-white text-blue-brick border border-control-border hover:bg-potteries-brick hover:text-white hover:border-potteries-brick text-xs font-semibold transition-colors"
+                            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] whitespace-nowrap rounded-lg bg-card-surface text-blue-brick border border-control-border hover:bg-potteries-brick hover:text-scrim-espresso hover:border-potteries-brick text-xs font-semibold transition-colors"
                           >
                             <span>Open record</span>
                             <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -1044,7 +1044,7 @@ export default function SourcesTab({
                           className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] whitespace-nowrap rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
                             isCopied
                               ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                              : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
+                              : 'bg-card-surface text-blue-brick border-control-border hover:bg-surface-muted'
                           }`}
                         >
                           {isCopied ? (
@@ -1103,7 +1103,7 @@ export default function SourcesTab({
                                     q: link.q ?? null,
                                   })
                                 }
-                                className="inline-flex items-baseline gap-1.5 px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-xl bg-white border border-control-border text-xs text-blue-brick hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer max-w-full text-left"
+                                className="inline-flex items-baseline gap-1.5 px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-xl bg-card-surface border border-control-border text-xs text-blue-brick hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer max-w-full text-left"
                               >
                                 <span className="font-sans font-semibold text-xs text-ink-secondary shrink-0">
                                   {displaySection}
@@ -1166,7 +1166,7 @@ export default function SourcesTab({
                         onClick={() => handlePageChange(entry)}
                         className={`inline-flex items-center justify-center min-w-[40px] min-h-[40px] px-2.5 rounded-lg text-xs font-mono-ref font-semibold border transition-colors cursor-pointer ${
                           entry === safePage
-                            ? 'bg-blue-brick text-white border-blue-brick'
+                            ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
                             : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                         }`}
                       >
@@ -1189,7 +1189,7 @@ export default function SourcesTab({
                 type="button"
                 disabled={safePage >= totalPages}
                 onClick={() => handlePageChange(safePage + 1)}
-                className="inline-flex items-center justify-center px-4 py-1.5 min-h-[40px] rounded-lg bg-blue-brick text-white border border-blue-brick hover:bg-blue-brick-hover text-xs font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:bg-paper-bg disabled:text-ink-secondary disabled:border-control-border disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center px-4 py-1.5 min-h-[40px] rounded-lg bg-blue-brick text-scrim-espresso border border-blue-brick hover:bg-blue-brick-hover text-xs font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:bg-paper-bg disabled:text-ink-secondary disabled:border-control-border disabled:cursor-not-allowed"
               >
                 Next
               </button>

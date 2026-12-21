@@ -310,7 +310,7 @@ export default function LookAroundYouPanel({
                   type="button"
                   data-testid="look-around-enable-compass"
                   onClick={() => void requestCompassPermission()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-white text-potteries-brick border border-potteries-brick/45 hover:bg-paper-bg text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-card-surface text-potteries-brick border border-potteries-brick/45 hover:bg-paper-bg text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Enable Live Compass</span>
@@ -320,7 +320,7 @@ export default function LookAroundYouPanel({
               type="button"
               onClick={handleUseMyLocation}
               disabled={gpsLoading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-white text-[#1F4E5F] border border-control-border hover:bg-paper-bg text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-card-surface text-[#1F4E5F] border border-control-border hover:bg-paper-bg text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
             >
               {gpsLoading ? (
                 <LoaderCircle className="w-3.5 h-3.5 animate-spin motion-reduce:animate-none" />
@@ -353,8 +353,8 @@ export default function LookAroundYouPanel({
                 }}
                 className={`px-3 py-2 min-h-[44px] sm:min-h-[38px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-potteries-brick text-white border-potteries-brick shadow-card'
-                    : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                    ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick shadow-card'
+                    : 'bg-card-surface text-ink-primary border-control-border hover:bg-paper-bg'
                 }`}
               >
                 {anchor.label}
@@ -397,7 +397,7 @@ export default function LookAroundYouPanel({
               <article
                 key={story.id}
                 data-testid={`look-around-card-${story.id}`}
-                className="bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card hover:shadow-floating hover:border-control-border transition-[border-color,box-shadow] flex flex-col group"
+                className="bg-card-surface rounded-2xl border border-border-hairline overflow-hidden shadow-card hover:shadow-floating hover:border-control-border transition-[border-color,box-shadow] flex flex-col group"
               >
                 {photo && (
                   <div
@@ -518,7 +518,7 @@ export default function LookAroundYouPanel({
                     <button
                       type="button"
                       onClick={() => onOpenStory(story.id, proximityStoryIds)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold transition-colors cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold transition-colors cursor-pointer"
                     >
                       <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>Read the story</span>
@@ -538,7 +538,7 @@ export default function LookAroundYouPanel({
                         onClick={() => audioActions.togglePlayPause(story, proximityStoryIds)}
                         className={`inline-flex items-center justify-center gap-1 px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                           isThisStoryActive
-                            ? 'bg-ink-primary text-white border-ink-primary hover:bg-potteries-brick'
+                            ? 'bg-ink-primary text-scrim-espresso border-ink-primary hover:bg-potteries-brick'
                             : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                         }`}
                       >

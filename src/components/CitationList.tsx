@@ -49,11 +49,11 @@ function loadSourceTierIndexModule(): Promise<SourceTierIndexModule> {
 const TIER_META: Record<SourceTier, { label: string; className: string }> = {
   primary: {
     label: 'Primary',
-    className: 'bg-potteries-brick text-white',
+    className: 'bg-potteries-brick text-scrim-espresso',
   },
   official: {
     label: 'Official',
-    className: 'bg-blue-brick text-white',
+    className: 'bg-blue-brick text-scrim-espresso',
   },
   secondary: {
     label: 'Secondary',

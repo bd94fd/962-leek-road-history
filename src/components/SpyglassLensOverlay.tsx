@@ -376,7 +376,7 @@ export function SpyglassLensOverlay({
           onTouchStart={(e) => e.stopPropagation()}
           onMouseDown={(e) => e.stopPropagation()}
           onKeyDown={handleKeyDown}
-          className="pointer-events-auto touch-none absolute -bottom-[22px] sm:-bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-8 sm:h-8 rounded-full bg-potteries-brick text-white border-2 border-paper-bg shadow-floating cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-primary"
+          className="pointer-events-auto touch-none absolute -bottom-[22px] sm:-bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-8 sm:h-8 rounded-full bg-potteries-brick text-scrim-espresso border-2 border-paper-bg shadow-floating cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-primary"
         >
           <Move className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
         </div>

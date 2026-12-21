@@ -285,7 +285,7 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
   return (
     <section
       data-testid="historic-map-print-summary"
-      className="bg-white rounded-2xl border border-border-hairline p-6 space-y-4"
+      className="bg-card-surface rounded-2xl border border-border-hairline p-6 space-y-4"
     >
       <h2 className="text-xl font-bold">
         Interactive Historic Map — Plotted Corridor Landmarks ({CORRIDOR_CENTER.gridRef})

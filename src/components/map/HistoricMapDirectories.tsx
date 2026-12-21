@@ -127,7 +127,7 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
   return (
     <>
       {/* Accessible Keyboard-Navigable Landmark & Corridor Photo Directory */}
-      <section className="bg-white rounded-2xl border border-border-hairline shadow-card p-5 sm:p-6 space-y-4">
+      <section className="bg-card-surface rounded-2xl border border-border-hairline shadow-card p-5 sm:p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
             <h3 className="text-lg font-medium text-ink-primary">
@@ -171,7 +171,7 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
             <button
               type="button"
               onClick={() => onJumpToCoordinate(parsedCoordinateQuery)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover font-semibold cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover font-semibold cursor-pointer shrink-0"
             >
               <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Jump to {parsedCoordinateQuery.displayLabel}</span>
@@ -203,8 +203,8 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
                     onClick={() => onActivateHistoricOverlay(layer.id)}
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-lg border text-xs font-medium cursor-pointer transition-colors ${
                       active
-                        ? 'bg-blue-brick text-white border-blue-brick'
-                        : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                        ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                        : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     <Layers className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -221,8 +221,8 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
                     onClick={() => onActivateWmsOverlay(layer.id)}
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-lg border text-xs font-medium cursor-pointer transition-colors ${
                       active
-                        ? 'bg-blue-brick text-white border-blue-brick'
-                        : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                        ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                        : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     <Pickaxe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -239,8 +239,8 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
                     onClick={() => onActivateWmsOverlay(layer.id)}
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-lg border text-xs font-medium cursor-pointer transition-colors ${
                       active
-                        ? 'bg-blue-brick text-white border-blue-brick'
-                        : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                        ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                        : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     <Layers className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -259,7 +259,7 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
                       onSelectImage(plate, [plate]);
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-lg border border-control-border bg-white text-ink-primary hover:bg-surface-muted text-xs font-medium cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-lg border border-control-border bg-card-surface text-ink-primary hover:bg-surface-muted text-xs font-medium cursor-pointer transition-colors"
                 >
                   <Camera
                     className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
@@ -275,7 +275,7 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
                   key={`plate-${plate.layerId}`}
                   type="button"
                   onClick={() => onActivateLocalPlate(plate)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-lg border border-control-border bg-white text-ink-primary hover:bg-surface-muted text-xs font-medium cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-lg border border-control-border bg-card-surface text-ink-primary hover:bg-surface-muted text-xs font-medium cursor-pointer transition-colors"
                 >
                   <ImageIcon className="w-3.5 h-3.5 shrink-0 text-blue-brick" aria-hidden="true" />
                   <span>{plate.label}</span>
@@ -341,7 +341,7 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
       <section
         ref={referenceSectionRef}
         aria-label="Geological Boreholes and Listed Heritage Records"
-        className="bg-white rounded-2xl border border-border-hairline shadow-card p-5 sm:p-6 space-y-5"
+        className="bg-card-surface rounded-2xl border border-border-hairline shadow-card p-5 sm:p-6 space-y-5"
       >
         <button
           type="button"
@@ -405,7 +405,7 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
                         }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-mono-ref font-semibold px-2 py-0.5 rounded bg-blue-brick text-white">
+                          <span className="text-xs font-mono-ref font-semibold px-2 py-0.5 rounded bg-blue-brick text-scrim-espresso">
                             {rec.reference}
                           </span>
                           <span className="text-xs text-ink-secondary">{rec.designation}</span>

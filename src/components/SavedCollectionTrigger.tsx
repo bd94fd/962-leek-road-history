@@ -27,7 +27,7 @@ export function SavedCollectionTrigger({
       onClick={onOpen}
       className={`print-hidden relative inline-flex items-center justify-center gap-1.5 px-3 min-w-[44px] min-h-[44px] md:min-h-[38px] rounded-full border text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
         hasSaved
-          ? 'bg-potteries-brick text-white border-potteries-brick hover:bg-potteries-brick-hover'
+          ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick hover:bg-potteries-brick-hover'
           : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
       }`}
     >

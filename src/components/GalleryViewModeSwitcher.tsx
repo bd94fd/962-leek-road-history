@@ -37,7 +37,7 @@ export function GalleryViewModeSwitcher({
             : 'px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px]'
         } ${
           !isCompareMode && !isMapView
-            ? 'bg-ink-primary text-white'
+            ? 'bg-ink-primary text-scrim-espresso'
             : 'text-ink-primary hover:bg-white/70'
         }`}
       >
@@ -71,7 +71,7 @@ export function GalleryViewModeSwitcher({
           isCompareMode
             ? 'px-1.5 sm:px-2 py-1 min-h-[44px] sm:min-h-[34px]'
             : 'sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px]'
-        } ${isCompareMode ? 'bg-potteries-brick text-white' : 'text-ink-primary hover:bg-white/70'}`}
+        } ${isCompareMode ? 'bg-potteries-brick text-scrim-espresso' : 'text-ink-primary hover:bg-white/70'}`}
       >
         <SquareAxisVertical
           className={

@@ -1094,7 +1094,7 @@ export default function SavedCollectionDrawer({
         aria-modal="true"
         aria-labelledby="saved-collection-heading"
         data-testid="saved-collection-drawer"
-        className="drawer-reveal relative z-10 w-full max-w-md h-full bg-white border-l border-control-border shadow-modal flex flex-col"
+        className="drawer-reveal relative z-10 w-full max-w-md h-full bg-card-surface border-l border-control-border shadow-modal flex flex-col"
       >
         <div className="shrink-0 px-4 py-3 border-b border-border-hairline bg-paper-bg space-y-2">
           <div className="flex items-center justify-between gap-2">
@@ -1118,8 +1118,8 @@ export default function SavedCollectionDrawer({
                   onClick={() => setPackToolsOpen((prev) => !prev)}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
                     packToolsOpen
-                      ? 'bg-blue-brick text-white border-blue-brick'
-                      : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                      ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                      : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                   }`}
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -1190,7 +1190,7 @@ export default function SavedCollectionDrawer({
             <button
               type="button"
               onClick={handleUndoLastAction}
-              className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-blue-brick text-white hover:bg-blue-brick-hover font-semibold transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-blue-brick text-scrim-espresso hover:bg-blue-brick-hover font-semibold transition-colors cursor-pointer shrink-0"
             >
               <Undo2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Undo</span>
@@ -1213,7 +1213,7 @@ export default function SavedCollectionDrawer({
               <button
                 type="button"
                 onClick={handleMergeShared}
-                className="px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-blue-brick text-white hover:bg-blue-brick-hover text-xs font-semibold cursor-pointer transition-colors"
+                className="px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-blue-brick text-scrim-espresso hover:bg-blue-brick-hover text-xs font-semibold cursor-pointer transition-colors"
               >
                 Merge into my collection
               </button>
@@ -1222,14 +1222,14 @@ export default function SavedCollectionDrawer({
                   <button
                     type="button"
                     onClick={handleReplaceWithShared}
-                    className="px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
+                    className="px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
                   >
                     Confirm
                   </button>
                   <button
                     type="button"
                     onClick={() => setPendingAction(null)}
-                    className="px-2.5 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-white border border-control-border text-xs font-semibold text-ink-secondary hover:bg-surface-muted cursor-pointer transition-colors"
+                    className="px-2.5 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-card-surface border border-control-border text-xs font-semibold text-ink-secondary hover:bg-surface-muted cursor-pointer transition-colors"
                   >
                     Cancel
                   </button>
@@ -1238,7 +1238,7 @@ export default function SavedCollectionDrawer({
                 <button
                   type="button"
                   onClick={() => setPendingAction('replace')}
-                  className="px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
+                  className="px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
                 >
                   Replace my collection
                 </button>
@@ -1247,7 +1247,7 @@ export default function SavedCollectionDrawer({
                 <button
                   type="button"
                   onClick={onDismissSharedPreview}
-                  className="px-2.5 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-white border border-control-border text-xs font-semibold text-ink-secondary hover:bg-surface-muted cursor-pointer transition-colors"
+                  className="px-2.5 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-card-surface border border-control-border text-xs font-semibold text-ink-secondary hover:bg-surface-muted cursor-pointer transition-colors"
                 >
                   Dismiss preview
                 </button>
@@ -1304,21 +1304,21 @@ export default function SavedCollectionDrawer({
               <button
                 type="button"
                 onClick={() => handleApplyImportedPack('merge')}
-                className="px-3 py-1.5 min-h-[36px] sm:min-h-[32px] rounded-lg bg-blue-brick text-white hover:bg-blue-brick-hover font-semibold cursor-pointer transition-colors"
+                className="px-3 py-1.5 min-h-[36px] sm:min-h-[32px] rounded-lg bg-blue-brick text-scrim-espresso hover:bg-blue-brick-hover font-semibold cursor-pointer transition-colors"
               >
                 Merge into pack
               </button>
               <button
                 type="button"
                 onClick={() => handleApplyImportedPack('replace')}
-                className="px-3 py-1.5 min-h-[36px] sm:min-h-[32px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover font-semibold cursor-pointer transition-colors"
+                className="px-3 py-1.5 min-h-[36px] sm:min-h-[32px] rounded-lg bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover font-semibold cursor-pointer transition-colors"
               >
                 Replace pack
               </button>
               <button
                 type="button"
                 onClick={() => setPendingImport(null)}
-                className="px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded-lg bg-white border border-control-border text-ink-secondary hover:bg-surface-muted font-semibold cursor-pointer transition-colors"
+                className="px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded-lg bg-card-surface border border-control-border text-ink-secondary hover:bg-surface-muted font-semibold cursor-pointer transition-colors"
               >
                 Cancel
               </button>
@@ -1331,7 +1331,7 @@ export default function SavedCollectionDrawer({
           <div
             id="saved-collection-pack-tools"
             data-testid="collection-pack-tools-panel"
-            className={`${DISCLOSURE_REVEAL_CLASS} shrink-0 px-4 py-2.5 border-b border-border-hairline bg-white space-y-2.5 max-h-[55vh] overflow-y-auto`}
+            className={`${DISCLOSURE_REVEAL_CLASS} shrink-0 px-4 py-2.5 border-b border-border-hairline bg-card-surface space-y-2.5 max-h-[55vh] overflow-y-auto`}
           >
             {!isPreviewMode && (
               <div className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-border-hairline">
@@ -1368,14 +1368,14 @@ export default function SavedCollectionDrawer({
                       <button
                         type="button"
                         onClick={handleConfirmDeletePack}
-                        className="px-2.5 py-1 min-h-[44px] sm:min-h-[36px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer"
+                        className="px-2.5 py-1 min-h-[44px] sm:min-h-[36px] rounded-lg bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer"
                       >
                         Delete pack
                       </button>
                       <button
                         type="button"
                         onClick={() => setPendingAction(null)}
-                        className="px-2.5 py-1 min-h-[44px] sm:min-h-[36px] rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-secondary hover:bg-surface-muted cursor-pointer"
+                        className="px-2.5 py-1 min-h-[44px] sm:min-h-[36px] rounded-lg border border-control-border bg-card-surface text-xs font-semibold text-ink-secondary hover:bg-surface-muted cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -1386,7 +1386,7 @@ export default function SavedCollectionDrawer({
                       onClick={() => setPendingAction('delete-pack')}
                       aria-label="Delete active research pack"
                       title="Delete active research pack"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[36px] rounded-lg border border-control-border bg-white text-xs font-semibold text-potteries-brick hover:bg-surface-muted cursor-pointer transition-colors"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[36px] rounded-lg border border-control-border bg-card-surface text-xs font-semibold text-potteries-brick hover:bg-surface-muted cursor-pointer transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>Delete</span>
@@ -1455,7 +1455,7 @@ export default function SavedCollectionDrawer({
                         );
                         onClose();
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-white text-blue-brick hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-card-surface text-blue-brick hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer transition-colors"
                     >
                       <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>Plot pack on Map</span>
@@ -1470,7 +1470,7 @@ export default function SavedCollectionDrawer({
                         onPrintResearchBrief(activeCollection, citationStyle);
                         onClose();
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-white text-ink-primary hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-card-surface text-ink-primary hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer transition-colors"
                     >
                       <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>Print Research Brief</span>
@@ -1482,14 +1482,14 @@ export default function SavedCollectionDrawer({
                         <button
                           type="button"
                           onClick={handleConfirmClearAll}
-                          className="inline-flex items-center px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
+                          className="inline-flex items-center px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
                         >
                           Confirm
                         </button>
                         <button
                           type="button"
                           onClick={() => setPendingAction(null)}
-                          className="inline-flex items-center px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-white text-xs font-semibold text-ink-secondary hover:bg-surface-muted cursor-pointer transition-colors"
+                          className="inline-flex items-center px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-card-surface text-xs font-semibold text-ink-secondary hover:bg-surface-muted cursor-pointer transition-colors"
                         >
                           Cancel
                         </button>
@@ -1498,7 +1498,7 @@ export default function SavedCollectionDrawer({
                       <button
                         type="button"
                         onClick={() => setPendingAction('clear')}
-                        className="ml-auto inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-white text-xs font-semibold text-potteries-brick hover:bg-surface-muted cursor-pointer transition-colors"
+                        className="ml-auto inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-card-surface text-xs font-semibold text-potteries-brick hover:bg-surface-muted cursor-pointer transition-colors"
                       >
                         <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>Clear</span>
@@ -1533,7 +1533,7 @@ export default function SavedCollectionDrawer({
                           onClick={() => setCitationStyle(style.id)}
                           className={`px-2 py-1 min-h-[32px] rounded-md text-xs font-mono-ref font-semibold cursor-pointer transition-colors ${
                             active
-                              ? 'bg-blue-brick text-white'
+                              ? 'bg-blue-brick text-scrim-espresso'
                               : 'text-ink-primary hover:bg-white/70'
                           }`}
                         >
@@ -1554,7 +1554,7 @@ export default function SavedCollectionDrawer({
                         ? 'bg-[#FDF3E7] text-potteries-brick border-potteries-brick'
                         : copiedCitations
                           ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                          : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
+                          : 'bg-card-surface text-blue-brick border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     {copiedCitations ? (
@@ -1621,7 +1621,7 @@ export default function SavedCollectionDrawer({
               <button
                 type="button"
                 onClick={handleRetryFailedDatasets}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[36px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[36px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Retry</span>
@@ -1675,7 +1675,7 @@ export default function SavedCollectionDrawer({
                   <button
                     type="button"
                     onClick={handleRetryFailedDatasets}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
                   >
                     <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Retry</span>
@@ -1705,7 +1705,7 @@ export default function SavedCollectionDrawer({
                       aria-controls="saved-collection-pack-details-form"
                       data-testid="collection-edit-details-toggle"
                       onClick={() => setEditingPackDetails((prev) => !prev)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-primary hover:bg-surface-muted cursor-pointer transition-colors shrink-0"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg border border-control-border bg-card-surface text-xs font-semibold text-ink-primary hover:bg-surface-muted cursor-pointer transition-colors shrink-0"
                     >
                       <Pencil className="w-3 h-3 shrink-0" aria-hidden="true" />
                       <span>{editingPackDetails ? 'Done' : 'Edit details'}</span>
@@ -1788,8 +1788,8 @@ export default function SavedCollectionDrawer({
                     onClick={() => setActiveTagFilter(null)}
                     className={`px-2 py-0.5 rounded-full text-xs font-semibold cursor-pointer transition-colors border ${
                       activeTagFilter === null
-                        ? 'bg-blue-brick text-white border-blue-brick'
-                        : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
+                        ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                        : 'bg-card-surface text-ink-secondary border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     All ({activeTotalCount})
@@ -1804,8 +1804,8 @@ export default function SavedCollectionDrawer({
                         onClick={() => setActiveTagFilter(active ? null : tag)}
                         className={`px-2 py-0.5 rounded-full text-xs font-semibold cursor-pointer transition-colors border ${
                           active
-                            ? 'bg-potteries-brick text-white border-potteries-brick'
-                            : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                            ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                            : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                         }`}
                       >
                         {tag}
