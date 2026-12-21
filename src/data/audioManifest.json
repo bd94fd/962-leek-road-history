@@ -2076,6 +2076,144 @@
         ],
         "revision": 2
       }
+    },
+    "story:corridor-nonconformist-chapels": {
+      "male": {
+        "src": "/audio/male/story-corridor-nonconformist-chapels.mp3",
+        "durationSec": 111.1,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 5.06
+          },
+          {
+            "startSec": 5.06,
+            "endSec": 40.62
+          },
+          {
+            "startSec": 40.62,
+            "endSec": 77.35
+          },
+          {
+            "startSec": 77.35,
+            "endSec": 111.1
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-nonconformist-chapels.mp3",
+        "durationSec": 124.7,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 5.62
+          },
+          {
+            "startSec": 5.62,
+            "endSec": 45.64
+          },
+          {
+            "startSec": 45.64,
+            "endSec": 87.36
+          },
+          {
+            "startSec": 87.36,
+            "endSec": 124.7
+          }
+        ]
+      }
+    },
+    "story:corridor-home-front-civil-defence": {
+      "male": {
+        "src": "/audio/male/story-corridor-home-front-civil-defence.mp3",
+        "durationSec": 108.82,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 5.57
+          },
+          {
+            "startSec": 5.57,
+            "endSec": 40.93
+          },
+          {
+            "startSec": 40.93,
+            "endSec": 69.53
+          },
+          {
+            "startSec": 69.53,
+            "endSec": 108.82
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-home-front-civil-defence.mp3",
+        "durationSec": 119.89,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 6.3
+          },
+          {
+            "startSec": 6.3,
+            "endSec": 44.85
+          },
+          {
+            "startSec": 44.85,
+            "endSec": 76.84
+          },
+          {
+            "startSec": 76.84,
+            "endSec": 119.89
+          }
+        ]
+      }
+    },
+    "story:corridor-post-office-savings-building-societies": {
+      "male": {
+        "src": "/audio/male/story-corridor-post-office-savings-building-societies.mp3",
+        "durationSec": 104.05,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 5.87
+          },
+          {
+            "startSec": 5.87,
+            "endSec": 44.5
+          },
+          {
+            "startSec": 44.5,
+            "endSec": 70.74
+          },
+          {
+            "startSec": 70.74,
+            "endSec": 104.05
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-post-office-savings-building-societies.mp3",
+        "durationSec": 115.25,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 6.45
+          },
+          {
+            "startSec": 6.45,
+            "endSec": 49.64
+          },
+          {
+            "startSec": 49.64,
+            "endSec": 78.54
+          },
+          {
+            "startSec": 78.54,
+            "endSec": 115.25
+          }
+        ]
+      }
     }
   }
 }

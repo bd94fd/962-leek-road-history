@@ -218,6 +218,23 @@
       }
     }
   },
+  "commons_2017_bethesda_chapel_albion_street_geograph_5614250.jpg": {
+    "file": "commons_2017_bethesda_chapel_albion_street_geograph_5614250.jpg",
+    "alt": "28 November 2017 documentary photograph: Bethesda Methodist Chapel frontage on Albion Street, Hanley (Geograph 5614250)",
+    "variant": {
+      "width": 1200,
+      "height": 1600,
+      "profile": "photo",
+      "full": "/images/optimized/commons_2017_bethesda_chapel_albion_street_geograph_5614250.full.60569df1.webp",
+      "w480": "/images/optimized/commons_2017_bethesda_chapel_albion_street_geograph_5614250.480w.0f72bd8a.webp",
+      "w800": "/images/optimized/commons_2017_bethesda_chapel_albion_street_geograph_5614250.800w.1dfacdf0.webp",
+      "avif": {
+        "full": "/images/optimized/commons_2017_bethesda_chapel_albion_street_geograph_5614250.full.794a6b4c.avif",
+        "w480": "/images/optimized/commons_2017_bethesda_chapel_albion_street_geograph_5614250.480w.9cf7c8d5.avif",
+        "w800": "/images/optimized/commons_2017_bethesda_chapel_albion_street_geograph_5614250.800w.df61e5f8.avif"
+      }
+    }
+  },
   "commons_2017_hulton_abbey_5487625.jpg": {
     "file": "commons_2017_hulton_abbey_5487625.jpg",
     "alt": "Colour photograph taken in July 2017 showing the low stone foundation walls and grassy grounds of the medieval Cistercian Hulton Abbey ruins beside Leek Road in Abbey Hulton",
@@ -567,6 +584,21 @@
       "avif": {
         "full": "/images/optimized/potteries_1925_adderley_green_colliery.full.2a0b64de.avif",
         "w480": "/images/optimized/potteries_1925_adderley_green_colliery.480w.d6162db4.avif"
+      }
+    }
+  },
+  "potteries_2009_view_telephone_buildings_corner_ma_pot021.jpg": {
+    "file": "potteries_2009_view_telephone_buildings_corner_ma_pot021.jpg",
+    "alt": "ThePotteries.org local heritage photograph (c.2009): Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "variant": {
+      "width": 602,
+      "height": 452,
+      "profile": "photo",
+      "full": "/images/optimized/potteries_2009_view_telephone_buildings_corner_ma_pot021.full.50ca195b.webp",
+      "w480": "/images/optimized/potteries_2009_view_telephone_buildings_corner_ma_pot021.480w.0d0af7a2.webp",
+      "avif": {
+        "full": "/images/optimized/potteries_2009_view_telephone_buildings_corner_ma_pot021.full.aea7017f.avif",
+        "w480": "/images/optimized/potteries_2009_view_telephone_buildings_corner_ma_pot021.480w.7a5621bf.avif"
       }
     }
   }

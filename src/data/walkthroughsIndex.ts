@@ -42,6 +42,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0285,
     lon: -2.13518,
   },
+  'bucknall-methodist-pentecostal-chapels': {
+    shortTitle: 'Bucknall Methodist & Pentecostal Chapels',
+    lat: 53.02836,
+    lon: -2.1344,
+  },
   'bucknall-northwood-station': {
     shortTitle: 'Bucknall & Northwood Station',
     lat: 53.0227,
@@ -126,6 +131,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Hanley Pottery & Bucknall New Road',
     lat: 53.0228,
     lon: -2.1675,
+  },
+  'hanley-railway-station': {
+    shortTitle: 'Hanley Railway Station (Loop Line)',
+    lat: 53.0257,
+    lon: -2.1805,
   },
   'hazelhurst-aqueduct-and-locks': {
     shortTitle: 'Hazelhurst Aqueduct & Locks',

@@ -10426,4 +10426,1204 @@ export const NATIONAL_SOURCES = {
     archiveRef: 'BGS Environmental Geology Series SJ84NE / SJ94NW (23 sheets)',
     url: 'https://webapps.bgs.ac.uk/data/MapsPortal/#sj84ne-sj94nw-hazards',
   },
+  tna_rg4_1871_hanley_tabernacle_1786_1816: {
+    id: 'tna_rg4_1871_hanley_tabernacle_1786_1816',
+    label:
+      'TNA RG 4/1871 (C2492994) — Hanley Tabernacle, Staffordshire (Independent): Non-Parochial Births and Baptisms Register (1786–1816)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RG 4/1871 (C2492994)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2492994',
+  },
+  tna_rg4_2881_hanley_independent_1816_1837: {
+    id: 'tna_rg4_2881_hanley_independent_1816_1837',
+    label:
+      'TNA RG 4/2881 (C2492995) — Hanley, Staffordshire (Independent): Non-Parochial Births and Baptisms Register (1816–1837)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RG 4/2881 (C2492995)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2492995',
+  },
+  tna_rg4_3199_bethesda_shelton_1797_1820: {
+    id: 'tna_rg4_3199_bethesda_shelton_1797_1820',
+    label:
+      'TNA RG 4/3199 (C2493020) — Shelton, Albion Street, Bethesda Chapel, Staffordshire (Methodist New Connexion): Births and Baptisms Register (1797–1820)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RG 4/3199 (C2493020)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2493020',
+  },
+  tna_rg4_2724_bethesda_shelton_1803_1837: {
+    id: 'tna_rg4_2724_bethesda_shelton_1803_1837',
+    label:
+      'TNA RG 4/2724 (C2493021) — Shelton, Albion Street, Bethesda Chapel, Staffordshire (Methodist New Connexion): Births and Baptisms Register (1803–1837)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RG 4/2724 (C2493021)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2493021',
+  },
+  tna_rg4_2723_hope_chapel_shelton_1809_1837: {
+    id: 'tna_rg4_2723_hope_chapel_shelton_1809_1837',
+    label:
+      'TNA RG 4/2723 (C2493019) — Shelton, Stoke-upon-Trent, Hope Chapel (Independent): Births and Baptisms Register (1809–1837)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RG 4/2723 (C2493019)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2493019',
+  },
+  tna_rg4_3091_stoke_wesley_chapel_1813_1837: {
+    id: 'tna_rg4_3091_stoke_wesley_chapel_1813_1837',
+    label:
+      'TNA RG 4/3091 (C2493025) — Stoke-upon-Trent, Wesley Chapel (Wesleyan): Births and Baptisms Register (1813–1837)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RG 4/3091 (C2493025)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2493025',
+  },
+  tna_ho129_371_4_hanley_tabernacle_1851: {
+    id: 'tna_ho129_371_4_hanley_tabernacle_1851',
+    label:
+      'TNA HO 129/371/4 (C17370000) — 1851 Religious Census Return: Hanley Tabernacle Independent Chapel (310 morning, 250 evening)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 129/371/4 (C17370000)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17370000',
+  },
+  tna_ho129_371_5_hanley_wesleyan_1851: {
+    id: 'tna_ho129_371_5_hanley_wesleyan_1851',
+    label:
+      'TNA HO 129/371/5 (C17370001) — 1851 Religious Census Return: Wesleyan Chapel, Hanley (30 March 1851)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 129/371/5 (C17370001)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17370001',
+  },
+  tna_ho129_371_7_hanley_new_street_baptist_1851: {
+    id: 'tna_ho129_371_7_hanley_new_street_baptist_1851',
+    label:
+      'TNA HO 129/371/7 (C17370003) — 1851 Religious Census Return: Baptist Chapel, New Street, Hanley (30 March 1851)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 129/371/7 (C17370003)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17370003',
+  },
+  tna_ho129_371_18_bethesda_shelton_1851: {
+    id: 'tna_ho129_371_18_bethesda_shelton_1851',
+    label:
+      'TNA HO 129/371/18 (C17370014) — 1851 Religious Census Return: Bethesda Chapel, Shelton (Methodist New Connexion: 632 morning, 760 evening)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 129/371/18 (C17370014)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17370014',
+  },
+  tna_ho129_371_19_eastwood_vale_mnc_1851: {
+    id: 'tna_ho129_371_19_eastwood_vale_mnc_1851',
+    label:
+      'TNA HO 129/371/19 (C17370015) — 1851 Religious Census Return: Eastwood Vale Methodist New Connexion Chapel (erected c. 1827; 126 afternoon, 70 evening)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 129/371/19 (C17370015)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17370015',
+  },
+  tna_ho129_371_20_brunswick_presbyterian_shelton_1851: {
+    id: 'tna_ho129_371_20_brunswick_presbyterian_shelton_1851',
+    label:
+      'TNA HO 129/371/20 (C17370016) — 1851 Religious Census Return: Brunswick Presbyterian Church, Shelton (30 March 1851)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 129/371/20 (C17370016)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17370016',
+  },
+  tna_ho129_371_21_hope_chapel_shelton_1851: {
+    id: 'tna_ho129_371_21_hope_chapel_shelton_1851',
+    label:
+      'TNA HO 129/371/21 (C17370017) — 1851 Religious Census Return: Hope Chapel, Shelton, Stoke-upon-Trent (30 March 1851)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 129/371/21 (C17370017)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17370017',
+  },
+  tna_ho129_371_35_friends_meeting_thomas_st_1851: {
+    id: 'tna_ho129_371_35_friends_meeting_thomas_st_1851',
+    label:
+      'TNA HO 129/371/35 (C17370031) — 1851 Religious Census Return: Society of Friends Meeting House, Thomas Street, Hanley/Shelton (30 March 1851)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 129/371/35 (C17370031)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17370031',
+  },
+  tna_c54_9941_11_hanley_methodists_1820: {
+    id: 'tna_c54_9941_11_hanley_methodists_1820',
+    label:
+      'TNA C 54/9941/11 (C19008943) — Chancery Close Roll Enrolled Charitable Trust Deed for Methodists in Hanley, Stoke-on-Trent (1820–1821)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 54/9941/11 (C19008943)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19008943',
+  },
+  tna_c54_9953_2_hanley_particular_baptists_1820: {
+    id: 'tna_c54_9953_2_hanley_particular_baptists_1820',
+    label:
+      'TNA C 54/9953/2 (C19008970) — Chancery Close Roll Enrolled Charitable Trust Deed for Particular Baptists in Hanley, Stoke-on-Trent (1820–1821)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 54/9953/2 (C19008970)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19008970',
+  },
+  tna_c54_10321_5_shelton_independents_1825: {
+    id: 'tna_c54_10321_5_shelton_independents_1825',
+    label:
+      'TNA C 54/10321/5 (C19010496) — Chancery Close Roll Enrolled Charitable Trust Deed for Independents in Shelton, Stoke-on-Trent (1825–1826)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 54/10321/5 (C19010496)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19010496',
+  },
+  tna_c54_13799_2_shelton_mnc_1849: {
+    id: 'tna_c54_13799_2_shelton_mnc_1849',
+    label:
+      'TNA C 54/13799/2 (C19094012) — Chancery Close Roll Enrolled Charitable Trust Deed for Methodists of the New Connexion in Shelton, Stoke-upon-Trent (1849)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 54/13799/2 (C19094012)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19094012',
+  },
+  tna_c54_17147_4_hanley_primitive_methodists_1870: {
+    id: 'tna_c54_17147_4_hanley_primitive_methodists_1870',
+    label:
+      'TNA C 54/17147/4 (C19283945) — Chancery Close Roll Enrolled Charitable Trust Deed for Primitive Methodists in Shelton/Hanley (1870)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 54/17147/4 (C19283945)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19283945',
+  },
+  tna_c54_17380_35_hanley_congregationalists_1872: {
+    id: 'tna_c54_17380_35_hanley_congregationalists_1872',
+    label:
+      'TNA C 54/17380/35 (C19288130) — Chancery Close Roll Enrolled Charitable Trust Deed for Independent Congregationalists at Hanley, Stoke-on-Trent (1872)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 54/17380/35 (C19288130)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19288130',
+  },
+  london_gazette_1837_hanley_tabernacle_19527: {
+    id: 'london_gazette_1837_hanley_tabernacle_19527',
+    label:
+      'The London Gazette, Issue 19527, p. 1987 (1837) — Marriage Act 1836 Registration of Hanley Tabernacle Chapel',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 19527, p. 1987 (1837)',
+    url: 'https://www.thegazette.co.uk/London/issue/19527/page/1987',
+  },
+  london_gazette_1837_bethesda_shelton_19542: {
+    id: 'london_gazette_1837_bethesda_shelton_19542',
+    label:
+      'The London Gazette, Issue 19542, p. 2449 (1837) — Marriage Act 1836 Registration of Bethesda Chapel, Shelton',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 19542, p. 2449 (1837)',
+    url: 'https://www.thegazette.co.uk/London/issue/19542/page/2449',
+  },
+  london_gazette_1932_hanley_clifford_st_baptist_33791: {
+    id: 'london_gazette_1932_hanley_clifford_st_baptist_33791',
+    label:
+      'The London Gazette, Issue 33791, p. 439, Notice 031 (19 January 1932) — Marriage Registration of Baptist Church, Clifford Street, Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33791, p. 439, Notice 031 (19 Jan 1932)',
+    url: 'https://www.thegazette.co.uk/London/issue/33791/page/439#notice-031',
+  },
+  london_gazette_1965_ebenezer_bucknall_43699: {
+    id: 'london_gazette_1965_ebenezer_bucknall_43699',
+    label:
+      'The London Gazette, Issue 43699, p. 6235 (1965) — Marriage Registration Cancellation of Ebenezer Methodist Chapel, Ruxley Road, Bucknall',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 43699, p. 6235 (1965)',
+    url: 'https://www.thegazette.co.uk/London/issue/43699/page/6235',
+  },
+  london_gazette_1968_townsend_bucknall_44645: {
+    id: 'london_gazette_1968_townsend_bucknall_44645',
+    label:
+      'The London Gazette, Issue 44645, p. 8382 (1968) — Marriage Registration Cancellation of Townsend Methodist Chapel, Ruxley Road, Bucknall',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 44645, p. 8382 (1968)',
+    url: 'https://www.thegazette.co.uk/London/issue/44645/page/8382',
+  },
+  london_gazette_1971_cauldon_road_hanley_45377: {
+    id: 'london_gazette_1971_cauldon_road_hanley_45377',
+    label:
+      'The London Gazette, Issue 45377, p. 5477 (1971) — Marriage Registration Cancellation of Cauldon Road Methodist Chapel, Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 45377, p. 5477 (1971)',
+    url: 'https://www.thegazette.co.uk/London/issue/45377/page/5477',
+  },
+  ia_1851_religious_worship_census_blue_book_1853: {
+    id: 'ia_1851_religious_worship_census_blue_book_1853',
+    label:
+      'Horace Mann (1853) — Census of Great Britain, 1851: Religious Worship, England and Wales Report and Tables (Stoke-upon-Trent Borough: 84,027 population, 40,723 sittings)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive 10448742bsb (1853 Parliamentary Blue Book)',
+    url: 'https://archive.org/details/10448742bsb',
+  },
+  ia_jubilee_methodist_new_connexion_1848: {
+    id: 'ia_jubilee_methodist_new_connexion_1848',
+    label:
+      'Methodist New Connexion (1848) — The Jubilee of the Methodist New Connexion (Bethesda Chapel, Shelton 1819 Rebuilding & Potteries Circuit)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive jubileemethodis00conngoog (1848)',
+    url: 'https://archive.org/details/jubileemethodis00conngoog',
+  },
+  ia_petty_history_primitive_methodist_1864: {
+    id: 'ia_petty_history_primitive_methodist_1864',
+    label:
+      'John Petty (1864) — The History of the Primitive Methodist Connexion from its Origin to the Conference of 1860 (Hugh Bourne & North Staffordshire Origins)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive cu31924010556227 (1864)',
+    url: 'https://archive.org/details/cu31924010556227',
+  },
+  ukla_1855_places_of_worship_registration_act: {
+    id: 'ukla_1855_places_of_worship_registration_act',
+    label:
+      'Places of Worship Registration Act 1855 (18 & 19 Vict. c. 81) — Statutory Framework for Certified Nonconformist Chapels',
+    repository: 'legislation.gov.uk (The National Archives)',
+    sourceTier: 'official',
+    archiveRef: '18 & 19 Vict. c. 81 (1855)',
+    url: 'https://www.legislation.gov.uk/ukpga/Vict/18-19/81',
+  },
+  ukla_1929_methodist_church_union_act: {
+    id: 'ukla_1929_methodist_church_union_act',
+    label:
+      'Methodist Church Union Act 1929 (19 & 20 Geo. 5 c. lix) — Statutory Union of Wesleyan, Primitive, and United Methodist Churches (1932)',
+    repository: 'legislation.gov.uk (The National Archives)',
+    sourceTier: 'official',
+    archiveRef: '19 & 20 Geo. 5 c. lix (1929)',
+    url: 'https://www.legislation.gov.uk/ukla/Geo5/19-20/59',
+  },
+  tna_mh48_310_stanfield_tb_hospital_1912_1919: {
+    id: 'tna_mh48_310_stanfield_tb_hospital_1912_1919',
+    label:
+      'TNA MH 48/310 (C1870567) — Stanfield Hospital, Stoke-on-Trent: Accommodation for Tuberculosis Cases (1912–1919)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 48/310 (C1870567)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1870567',
+  },
+  tna_mh66_906_stoke_health_survey_1931: {
+    id: 'tna_mh66_906_stoke_health_survey_1931',
+    label:
+      'TNA MH 66/906 (C3214019) — Ministry of Health Public Health Survey Report for Stoke-on-Trent County Borough (1931)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 66/906 (C3214019)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3214019',
+  },
+  tna_mh66_910_stoke_moh_report_1937: {
+    id: 'tna_mh66_910_stoke_moh_report_1937',
+    label:
+      'TNA MH 66/910 (C3214023) — Ministry of Health: Stoke-on-Trent Medical Officer of Health Annual Report File (1937)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 66/910 (C3214023)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3214023',
+  },
+  tna_mh66_912_stoke_health_resurvey_1937: {
+    id: 'tna_mh66_912_stoke_health_resurvey_1937',
+    label:
+      'TNA MH 66/912 (C3214025) — Ministry of Health Public Health Re-Survey Report for Stoke-on-Trent County Borough (1937)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 66/912 (C3214025)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3214025',
+  },
+  tna_mh52_730_shelton_dispensary_1934_1936: {
+    id: 'tna_mh52_730_shelton_dispensary_1934_1936',
+    label:
+      'TNA MH 52/730 (C1883675) — Stoke-on-Trent County Borough: New Dispensary at Shelton (1934–1936)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 52/730 (C1883675)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1883675',
+  },
+  tna_mh52_731_stoke_infectious_diseases_1948_1962: {
+    id: 'tna_mh52_731_stoke_infectious_diseases_1948_1962',
+    label:
+      'TNA MH 52/731 (C1883676) — Stoke-on-Trent County Borough: Outbreaks of Infectious Diseases (1948–1962)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 52/731 (C1883676)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1883676',
+  },
+  tna_mh52_733_hanley_charles_st_clinic_1949_1952: {
+    id: 'tna_mh52_733_hanley_charles_st_clinic_1949_1952',
+    label:
+      'TNA MH 52/733 (C1883678) — Stoke-on-Trent: Maternity and Child Welfare Centre, Charles Street, Hanley (1949–1952)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 52/733 (C1883678)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1883678',
+  },
+  tna_dt33_1540_nsri_stoke_1947_1970: {
+    id: 'tna_dt33_1540_nsri_stoke_1947_1970',
+    label:
+      'TNA DT 33/1540 (C2322823) — Stoke-on-Trent: North Staffordshire Royal Infirmary File (1947–1970)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA DT 33/1540 (C2322823)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2322823',
+  },
+  tna_bt31_982_1447c_hanley_gas_consumers_1864: {
+    id: 'tna_bt31_982_1447c_hanley_gas_consumers_1864',
+    label:
+      'TNA BT 31/982/1447C (C4799048) — Hanley Gas Consumers Company Ltd (Company No. 1447C, incorporated 1864)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/982/1447C (C4799048)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4799048',
+  },
+  tna_powe26_156_potteries_water_board_1928: {
+    id: 'tna_powe26_156_potteries_water_board_1928',
+    label:
+      'TNA POWE 26/156 (C2313361) — Staffordshire Potteries Water Board Bill 1928: Mines Department Report on Mining Subsidence & Waterworks',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA POWE 26/156 (C2313361)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2313361',
+  },
+  tna_powe12_637_strongford_power_station_1939: {
+    id: 'tna_powe12_637_strongford_power_station_1939',
+    label:
+      'TNA POWE 12/637 (C3325485) — Proposed Strongford/Barlaston Power Station: Public Enquiry, Objections, and Refusal of Consent (1939)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA POWE 12/637 (C3325485)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3325485',
+  },
+  tna_powe12_703_meaford_power_station_1940_1949: {
+    id: 'tna_powe12_703_meaford_power_station_1940_1949',
+    label:
+      'TNA POWE 12/703 (C3325490) — Establishment of Meaford Generating Station, North Staffordshire (1940–1949)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA POWE 12/703 (C3325490)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3325490',
+  },
+  tna_powe14_172_meaford_b_station_1947_1952: {
+    id: 'tna_powe14_172_meaford_b_station_1947_1952',
+    label:
+      'TNA POWE 14/172 (C2718698) — Meaford "B" Generating Station Siting and Construction File (1947–1952)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA POWE 14/172 (C2718698)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2718698',
+  },
+  tna_hlg4_2152_stoke_planning_scheme_506_1925_1938: {
+    id: 'tna_hlg4_2152_stoke_planning_scheme_506_1925_1938',
+    label:
+      'TNA HLG 4/2152 (C3582282) — Stoke-on-Trent County Borough (Authority No. 1680): Planning Scheme File 506 (1925–1938)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 4/2152 (C3582282)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3582282',
+  },
+  tna_hlg23_5733_hanley_housing_order_6_1935: {
+    id: 'tna_hlg23_5733_hanley_housing_order_6_1935',
+    label:
+      'TNA HLG 23/5733 (C4039544) — Stoke-on-Trent County Borough: Hanley No. 6 Housing Confirmation Order (1935)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 23/5733 (C4039544)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4039544',
+  },
+  tna_hlg47_870_hanley_clearance_area_17_1936_1937: {
+    id: 'tna_hlg47_870_hanley_clearance_area_17_1936_1937',
+    label:
+      'TNA HLG 47/870 (C4289988) — Stoke-on-Trent: Hanley Clearance Area No. 17 Slum Clearance File (1936–1937)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 47/870 (C4289988)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4289988',
+  },
+  tna_hlg23_28853_nelson_place_hanley_cpo_1950: {
+    id: 'tna_hlg23_28853_nelson_place_hanley_cpo_1950',
+    label:
+      'TNA HLG 23/28853 (C6053973) — Stoke-on-Trent City Council: Nelson Place, Hanley Compulsory Purchase Order (1950)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 23/28853 (C6053973)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6053973',
+  },
+  tna_powe52_5_ncb_stoke_mineworker_housing_1962_1963: {
+    id: 'tna_powe52_5_ncb_stoke_mineworker_housing_1962_1963',
+    label:
+      'TNA POWE 52/5 (C1704906) — Housing for Incoming Mineworkers: National Coal Board Agreement with Stoke-on-Trent City Council (1962–1963)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA POWE 52/5 (C1704906)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1704906',
+  },
+  london_gazette_1909_potteries_gaslight_28311: {
+    id: 'london_gazette_1909_potteries_gaslight_28311',
+    label:
+      'The London Gazette, Issue 28311, p. 8707 (23 November 1909) — British Gaslight Company Limited (Staffordshire Potteries) Statutory Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 28311, p. 8707 (23 Nov 1909)',
+    url: 'https://www.thegazette.co.uk/London/issue/28311/page/8707',
+  },
+  london_gazette_1921_british_gas_potteries_32193: {
+    id: 'london_gazette_1921_british_gas_potteries_32193',
+    label:
+      'The London Gazette, Issue 32193, p. 388 (14 January 1921) — British Gas Light Company Limited (Staffordshire Potteries) Gas Regulation Act 1920 Application',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 32193, p. 388 (14 Jan 1921)',
+    url: 'https://www.thegazette.co.uk/London/issue/32193/page/388',
+  },
+  london_gazette_1921_stoke_gas_order_32247: {
+    id: 'london_gazette_1921_stoke_gas_order_32247',
+    label:
+      'The London Gazette, Issue 32247, p. 1829 (4 March 1921) — Stoke-on-Trent Corporation Board of Trade Gas Application Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 32247, p. 1829 (4 Mar 1921)',
+    url: 'https://www.thegazette.co.uk/London/issue/32247/page/1829',
+  },
+  london_gazette_1921_stoke_gas_consolidation_32522: {
+    id: 'london_gazette_1921_stoke_gas_consolidation_32522',
+    label:
+      'The London Gazette, Issue 32522, pp. 9165–9166 (18 November 1921) — Stoke-on-Trent (Gas Consolidation) Bill Notice (Etruria/Hanley Purchase & Abbey Hulton Clause 9 Repeal)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 32522, pp. 9165–9166 (18 Nov 1921)',
+    url: 'https://www.thegazette.co.uk/London/issue/32522/page/9165',
+  },
+  london_gazette_1939_strongford_power_34614: {
+    id: 'london_gazette_1939_strongford_power_34614',
+    label:
+      'The London Gazette, Supplement 34614, p. 2348 (1939) — North West Midlands Joint Electricity Authority Strongford Power Station Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 34614, p. 2348 (1939)',
+    url: 'https://www.thegazette.co.uk/London/issue/34614/supplement/2348',
+  },
+  london_gazette_1941_meaford_power_35292: {
+    id: 'london_gazette_1941_meaford_power_35292',
+    label:
+      'The London Gazette, Issue 35292, p. 5676 (1941) — North West Midlands Joint Electricity Authority Meaford Generating Station Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 35292, p. 5676 (1941)',
+    url: 'https://www.thegazette.co.uk/London/issue/35292/page/5676',
+  },
+  ukla_1922_stoke_gas_consolidation_act: {
+    id: 'ukla_1922_stoke_gas_consolidation_act',
+    label:
+      'Stoke-on-Trent (Gas Consolidation) Act 1922 (12 & 13 Geo. 5 c. xxii) — Municipal Acquisition of Potteries Gas Undertaking & Abbey Hulton Clause 9 Repeal',
+    repository: 'legislation.gov.uk (The National Archives)',
+    sourceTier: 'official',
+    archiveRef: '12 & 13 Geo. 5 c. xxii (1922)',
+    url: 'https://www.legislation.gov.uk/ukla/Geo5/12-13/22',
+  },
+  ukla_1928_stoke_corporation_act: {
+    id: 'ukla_1928_stoke_corporation_act',
+    label:
+      'Stoke-on-Trent Corporation Act 1928 (18 & 19 Geo. 5 c. c) — Municipal Utilities, Gas, Electricity, and Public Health Powers',
+    repository: 'legislation.gov.uk (The National Archives)',
+    sourceTier: 'official',
+    archiveRef: '18 & 19 Geo. 5 c. c (1928)',
+    url: 'https://www.legislation.gov.uk/ukla/Geo5/18-19/100',
+  },
+  ukla_1949_stoke_utilities_local_act: {
+    id: 'ukla_1949_stoke_utilities_local_act',
+    label:
+      'Local Act 1949 (12, 13 & 14 Geo. 6 c. xl) — Post-War North Staffordshire Municipal & Public Works Statutory Powers',
+    repository: 'legislation.gov.uk (The National Archives)',
+    sourceTier: 'official',
+    archiveRef: '12, 13 & 14 Geo. 6 c. xl (1949)',
+    url: 'https://www.legislation.gov.uk/ukla/Geo6/12-13-14/40',
+  },
+  hansard_1946_02_19_stoke_gas_order: {
+    id: 'hansard_1946_02_19_stoke_gas_order',
+    label: 'UK Parliament Hansard (HL Deb 19 February 1946) — Stoke-on-Trent Gas Order, 1946',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HL Deb 19 February 1946 (Stoke-on-Trent Gas Order)',
+    url: 'https://hansard.parliament.uk/lords/1946-02-19/debates/19003406-d8cf-4626-91d9-2ad63d030082/debate',
+  },
+  hansard_1948_11_25_stoke_gas_order: {
+    id: 'hansard_1948_11_25_stoke_gas_order',
+    label: 'UK Parliament Hansard (HL Deb 25 November 1948) — Stoke-on-Trent Gas Order, 1948',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HL Deb 25 November 1948 (Stoke-on-Trent Gas Order)',
+    url: 'https://hansard.parliament.uk/lords/1948-11-25/debates/bf7d97bd-dc7c-4aea-afe2-e104a811d5b7/debate',
+  },
+  hansard_1972_11_27_stoke_urban_renewal_cant: {
+    id: 'hansard_1972_11_27_stoke_urban_renewal_cant',
+    label:
+      'UK Parliament Hansard (HC Deb 27 November 1972) — Land Compensation Bill: R. B. Cant MP on Stoke-on-Trent Central Urban Renewal and Clearance',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 27 November 1972 (R. B. Cant MP, Land Compensation Bill)',
+    url: 'https://hansard.parliament.uk/commons/1972-11-27/debates/604a5646-1cdf-41b3-894e-bdd1f26d9743/debate',
+  },
+  tna_ho207_1142_staffs_wardens_posts_1944_1950: {
+    id: 'tna_ho207_1142_staffs_wardens_posts_1944_1950',
+    label:
+      'TNA HO 207/1142 (C3457205) — Region No. 9 (Midland), Staffordshire: Disposal of Air Raid Wardens Posts (1944–1950)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 207/1142 (C3457205)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3457205',
+  },
+  tna_work28_178_campbell_place_tunnel_1952: {
+    id: 'tna_work28_178_campbell_place_tunnel_1952',
+    label:
+      'TNA WORK 28/178 (C11444920) — Underground Civil Defence Accommodation: Former Canal Tunnel, Campbell Place, Stoke-on-Trent (1952)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA WORK 28/178 (C11444920)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11444920',
+  },
+  tna_work28_179_clough_street_footpath_1952_1953: {
+    id: 'tna_work28_179_clough_street_footpath_1952_1953',
+    label:
+      'TNA WORK 28/179 (C11444921) — Underground Civil Defence Accommodation: Covered Footpath, Clough Street, Stoke-on-Trent (1952–1953)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA WORK 28/179 (C11444921)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11444921',
+  },
+  tna_ed134_186_stoke_lea_evacuation_1940_1944: {
+    id: 'tna_ed134_186_stoke_lea_evacuation_1940_1944',
+    label:
+      'TNA ED 134/186 (C2979543) — Board of Education Wartime Evacuation File: Stoke-on-Trent Local Education Authority (1940–1944)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 134/186 (C2979543)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2979543',
+  },
+  tna_ed66_137_stoke_nursery_evacuation_1942: {
+    id: 'tna_ed66_137_stoke_nursery_evacuation_1942',
+    label:
+      'TNA ED 66/137 (C1812538) — Board of Education Wartime Nursery & School Accommodation File: Stoke-on-Trent (1942)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 66/137 (C1812538)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1812538',
+  },
+  tna_wo199_3365_13th_bn_north_staffs_home_guard_1940_1945: {
+    id: 'tna_wo199_3365_13th_bn_north_staffs_home_guard_1940_1945',
+    label:
+      'TNA WO 199/3365 (C613453) — 13th Battalion North Staffordshire Home Guard War History & Records (1940–1945)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA WO 199/3365 (C613453)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C613453',
+  },
+  tna_supp5_1212_rof_swynnerton_accident_1944: {
+    id: 'tna_supp5_1212_rof_swynnerton_accident_1944',
+    label:
+      'TNA SUPP 5/1212 (C2628139) — Royal Ordnance Factory Swynnerton: Explosion at the Burning Ground on 20 December 1943 Accident Report (1944)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA SUPP 5/1212 (C2628139)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2628139',
+  },
+  tna_maf32_606_117_stoke_farm_survey_1941_1943: {
+    id: 'tna_maf32_606_117_stoke_farm_survey_1941_1943',
+    label:
+      'TNA MAF 32/606/117 (C7285409) — National Farm Survey: Parish No. 117, Stoke-on-Trent County Borough (1941–1943)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MAF 32/606/117 (C7285409)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7285409',
+  },
+  tna_hlg82_21_stoke_area_report_1943: {
+    id: 'tna_hlg82_21_stoke_area_report_1943',
+    label:
+      'TNA HLG 82/21 (C2077153) — Ministry of Town and Country Planning: Stoke-on-Trent Wartime Area Report (1943)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 82/21 (C2077153)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2077153',
+  },
+  tna_lab2_477_t10590_1919_wolfe_hanley: {
+    id: 'tna_lab2_477_t10590_1919_wolfe_hanley',
+    label:
+      'TNA LAB 2/477/T10590/1919 (C7791535) — Ministry of Labour Training Department: Interrupted Apprenticeships Scheme, B. Wolfe, Hanley (1919–1922)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA LAB 2/477/T10590/1919 (C7791535)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7791535',
+  },
+  london_gazette_1916_staffs_liquor_control_29552: {
+    id: 'london_gazette_1916_staffs_liquor_control_29552',
+    label:
+      'The London Gazette, Issue 29552, p. 4019 (18 April 1916) — Defence of the Realm (Liquor Control) Order for Staffordshire',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 29552, p. 4019 (18 Apr 1916)',
+    url: 'https://www.thegazette.co.uk/London/issue/29552/page/4019',
+  },
+  london_gazette_1941_lockett_arp_35184: {
+    id: 'london_gazette_1941_lockett_arp_35184',
+    label:
+      'The London Gazette, Supplement 35184, p. 3288 (12 June 1941) — Birthday Honours: Capt. Thomas Lockett, Deputy A.R.P. Controller, Stoke-on-Trent',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 35184, p. 3288 (12 Jun 1941)',
+    url: 'https://www.thegazette.co.uk/London/issue/35184/supplement/3288',
+  },
+  london_gazette_1942_civil_defence_35460: {
+    id: 'london_gazette_1942_civil_defence_35460',
+    label:
+      'The London Gazette, Issue 35460, p. 773 (17 February 1942) — Wartime Civil Defence & Emergency Service Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 35460, p. 773 (17 Feb 1942)',
+    url: 'https://www.thegazette.co.uk/London/issue/35460/page/773',
+  },
+  london_gazette_1942_singleton_bem_35843: {
+    id: 'london_gazette_1942_singleton_bem_35843',
+    label:
+      'The London Gazette, Supplement 35843, p. 76 (29 December 1942) — New Year Honours: Insp. William Edward Singleton, Stoke-on-Trent Civil Defence',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 35843, p. 76 (29 Dec 1942)',
+    url: 'https://www.thegazette.co.uk/London/issue/35843/supplement/76',
+  },
+  london_gazette_1943_calderbank_transport_36312: {
+    id: 'london_gazette_1943_calderbank_transport_36312',
+    label:
+      'The London Gazette, Supplement 36312, p. 64 (31 December 1943) — New Year Honours: William Arthur Calderbank, Emergency Road Transport Manager',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 36312, p. 64 (31 Dec 1943)',
+    url: 'https://www.thegazette.co.uk/London/issue/36312/supplement/64',
+  },
+  hansard_1918_02_19_wwi_civilian_clerks_tribunal: {
+    id: 'hansard_1918_02_19_wwi_civilian_clerks_tribunal',
+    label:
+      'UK Parliament Hansard (HC Deb 19 February 1918) — Temporary Male Civilian Clerks (War Bonus) & WWI Home Front Administration',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 19 February 1918',
+    url: 'https://hansard.parliament.uk/commons/1918-02-19/debates/84405091-3dc5-40ab-9675-58631da037a6/debate',
+  },
+  hansard_1918_03_12_ubberley_food_control_hanley: {
+    id: 'hansard_1918_03_12_ubberley_food_control_hanley',
+    label:
+      'UK Parliament Hansard (HC Deb 12 March 1918) — Maximum Prices (Penalties for Excess): Prosecution of Eliza Bancaster of Brassington Farm, Ubberley at Hanley',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 12 March 1918 (Ubberley Food Control Prosecution)',
+    url: 'https://hansard.parliament.uk/commons/1918-03-12/debates/96da8486-567b-4f6f-87f3-fedc58a54573/debate',
+  },
+  hansard_1918_07_31_fuel_lighting_order_hanley: {
+    id: 'hansard_1918_07_31_fuel_lighting_order_hanley',
+    label:
+      'UK Parliament Hansard (HC Deb 31 July 1918) — WWI Fuel and Lighting Order Debate (Potteries & Hanley Coal Rationing)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 31 July 1918 (Fuel and Lighting Order)',
+    url: 'https://hansard.parliament.uk/commons/1918-07-31/debates/3725b46c-23b9-4492-974f-bb1a594d713c/debate',
+  },
+  hansard_1939_09_21_stoke_wartime_finance: {
+    id: 'hansard_1939_09_21_stoke_wartime_finance',
+    label:
+      'UK Parliament Hansard (HC Deb 21 September 1939) — Local Authorities (Finance and Rating): Wartime Civil Defence Burden in Stoke-on-Trent',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 21 September 1939 (Local Authorities Finance and Rating)',
+    url: 'https://hansard.parliament.uk/commons/1939-09-21/debates/2494a576-233e-4466-ab3a-95f95874cab7/debate',
+  },
+  hansard_1939_10_31_stoke_petrol_rationing: {
+    id: 'hansard_1939_10_31_stoke_petrol_rationing',
+    label:
+      'UK Parliament Hansard (HC Deb 31 October 1939) — Wartime Petrol Rationing Affecting Stoke-on-Trent',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 31 October 1939 (Petrol Rationing)',
+    url: 'https://hansard.parliament.uk/commons/1939-10-31/debates/44526101-fbbc-4e07-a180-0a77aa53c769/debate',
+  },
+  hansard_1940_03_11_fire_helper_compensation_stoke: {
+    id: 'hansard_1940_03_11_fire_helper_compensation_stoke',
+    label:
+      'UK Parliament Hansard (HC Deb 11 March 1940) — Fire, Tunstall (Helper’s Injury, Compensation): Stoke-on-Trent Wartime Civil Defence Question',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 11 March 1940 (Helper’s Injury Compensation)',
+    url: 'https://hansard.parliament.uk/commons/1940-03-11/debates/87f69c77-c4fc-48f0-8fb4-fea8c691d84b/debate',
+  },
+  hansard_1940_04_11_evacuated_children_stoke: {
+    id: 'hansard_1940_04_11_evacuated_children_stoke',
+    label:
+      'UK Parliament Hansard (HC Deb 11 April 1940) — Evacuated Children: Stoke-on-Trent Wartime Evacuation Arrangements',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 11 April 1940 (Evacuated Children)',
+    url: 'https://hansard.parliament.uk/commons/1940-04-11/debates/787f2b91-1c78-435f-80a5-9a6633d54a9a/debate',
+  },
+  hansard_1941_07_29_morrey_air_raid_injury: {
+    id: 'hansard_1941_07_29_morrey_air_raid_injury',
+    label:
+      'UK Parliament Hansard (HC Deb 29 July 1941) — Personal Injuries (Civilians) Scheme: Air-Raid Injury Claim (B. Morrey, Stoke-on-Trent)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 29 July 1941 (Personal Injuries Civilians Scheme)',
+    url: 'https://hansard.parliament.uk/commons/1941-07-29/debates/dd461eab-1091-4a21-b76d-dd3ae22460d5/debate',
+  },
+  hansard_1943_02_23_british_restaurants_stoke: {
+    id: 'hansard_1943_02_23_british_restaurants_stoke',
+    label:
+      'UK Parliament Hansard (HC Deb 23 February 1943) — Transference of Labour & British Restaurants in Stoke-on-Trent',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 23 February 1943 (Transference of Labour)',
+    url: 'https://hansard.parliament.uk/commons/1943-02-23/debates/6c5e67d1-68e2-40ec-b2c7-d725bb367972/debate',
+  },
+  hansard_1944_03_15_stoke_wartime_housing_defence: {
+    id: 'hansard_1944_03_15_stoke_wartime_housing_defence',
+    label:
+      'UK Parliament Hansard (HC Deb 15 March 1944) — Wartime Housing and Post-War Rebuilding Debate (Stoke-on-Trent)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 15 March 1944 (Housing)',
+    url: 'https://hansard.parliament.uk/commons/1944-03-15/debates/ad0e05bc-bb42-4b7a-a0d1-23df9a5799e5/debate',
+  },
+  ia_wellcome_b30139326_stoke_moh_1914: {
+    id: 'ia_wellcome_b30139326_stoke_moh_1914',
+    label:
+      'Wellcome UKMHL / Internet Archive (b30139326) — Stoke-on-Trent Medical Officer of Health Annual Report (1914: Outbreak of WWI)',
+    repository: 'Internet Archive (Wellcome UKMHL)',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive b30139326 (Stoke-on-Trent MOH Report 1914)',
+    url: 'https://archive.org/details/b30139326',
+  },
+  ia_wellcome_b30139351_stoke_moh_1917: {
+    id: 'ia_wellcome_b30139351_stoke_moh_1917',
+    label:
+      'Wellcome UKMHL / Internet Archive (b30139351) — Stoke-on-Trent Medical Officer of Health Annual Report (1917: WWI Home Front)',
+    repository: 'Internet Archive (Wellcome UKMHL)',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive b30139351 (Stoke-on-Trent MOH Report 1917)',
+    url: 'https://archive.org/details/b30139351',
+  },
+  ia_wellcome_b3029907x_cassel_hospital_1940: {
+    id: 'ia_wellcome_b3029907x_cassel_hospital_1940',
+    label:
+      'Wellcome UKMHL / Internet Archive (b3029907x) — Cassel Hospital Report and Accounts for 1940 (Wartime Evacuation to Ash Hall, Bucknall)',
+    repository: 'Internet Archive (Wellcome UKMHL)',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive b3029907x (Cassel Hospital 1940 Report)',
+    url: 'https://archive.org/details/b3029907x',
+  },
+  ia_wellcome_b3013951x_stoke_moh_1940: {
+    id: 'ia_wellcome_b3013951x_stoke_moh_1940',
+    label:
+      'Wellcome UKMHL / Internet Archive (b3013951x) — Stoke-on-Trent Medical Officer of Health Annual Report (1940: 2,323 A.R.P. Public Shelter Inspections)',
+    repository: 'Internet Archive (Wellcome UKMHL)',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive b3013951x (Stoke-on-Trent MOH Report 1940)',
+    url: 'https://archive.org/details/b3013951x',
+  },
+  ia_wellcome_b30139521_stoke_moh_1941: {
+    id: 'ia_wellcome_b30139521_stoke_moh_1941',
+    label:
+      'Wellcome UKMHL / Internet Archive (b30139521) — Stoke-on-Trent Medical Officer of Health Annual Report (1941: 146 A.R.P. Shelter Inspections)',
+    repository: 'Internet Archive (Wellcome UKMHL)',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive b30139521 (Stoke-on-Trent MOH Report 1941)',
+    url: 'https://archive.org/details/b30139521',
+  },
+  ia_wellcome_b30139533_stoke_moh_1942: {
+    id: 'ia_wellcome_b30139533_stoke_moh_1942',
+    label:
+      'Wellcome UKMHL / Internet Archive (b30139533) — Stoke-on-Trent Medical Officer of Health Annual Report (1942: 20 Shelter & 246 Static Water Inspections)',
+    repository: 'Internet Archive (Wellcome UKMHL)',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive b30139533 (Stoke-on-Trent MOH Report 1942)',
+    url: 'https://archive.org/details/b30139533',
+  },
+  ia_wellcome_b31684993_haywood_hospital_1940: {
+    id: 'ia_wellcome_b31684993_haywood_hospital_1940',
+    label:
+      'Wellcome UKMHL / Internet Archive (b31684993) — Haywood Hospital Annual Report (1940: Hanley Air Raid Warden’s Service & Wartime Emergency Support)',
+    repository: 'Internet Archive (Wellcome UKMHL)',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive b31684993 (Haywood Hospital 1940 Report)',
+    url: 'https://archive.org/details/b31684993',
+  },
+  ia_okw_1941_industriestadt_hanley_bb16: {
+    id: 'ia_okw_1941_industriestadt_hanley_bb16',
+    label:
+      'Internet Archive (David Rumsey / OKW 1941) — German Military-Geographical Target View 122: Industriestadt Hanley (BB 16)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive dr_view-122-industriestadt-hanley-bb-16-7808200 (1941)',
+    url: 'https://archive.org/details/dr_view-122-industriestadt-hanley-bb-16-7808200',
+  },
+  ia_okw_1942_stadtplan_stoke_on_trent: {
+    id: 'ia_okw_1942_stadtplan_stoke_on_trent',
+    label:
+      'Internet Archive (David Rumsey / OKW 1942) — German Military-Geographical Target Map: Stadtplan von Stoke-on-Trent mit Militärgeographische-Eintragungen',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef:
+      'Internet Archive dr_stadtplan-street-map-von-stoke-on-trent-mit-militargeographische-eintragu-7807205 (1942)',
+    url: 'https://archive.org/details/dr_stadtplan-street-map-von-stoke-on-trent-mit-militargeographische-eintragu-7807205',
+  },
+  tna_t1_13371_hanley_post_office_1883: {
+    id: 'tna_t1_13371_hanley_post_office_1883',
+    label:
+      'TNA T 1/13371 (C5595773) — General Post Office: Hanley Branch Post Office, Staffordshire — Purchase of Site (1883)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA T 1/13371 (C5595773)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5595773',
+  },
+  tna_work13_181_hanley_post_office_1904: {
+    id: 'tna_work13_181_hanley_post_office_1904',
+    label:
+      'TNA WORK 13/181 (C2134509) — Hanley Post Office Erection Contract with Messrs. Meiklejohn (23 September 1904)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA WORK 13/181 (C2134509)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2134509',
+  },
+  tna_copy1_502_443_hanley_post_office_opening_1906: {
+    id: 'tna_copy1_502_443_hanley_post_office_opening_1906',
+    label:
+      'TNA COPY 1/502/443 (C9663827) — Copyright Registration: Photograph of Opening the New Post Office, Hanley, Staffs (24 October 1906)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COPY 1/502/443 (C9663827)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C9663827',
+  },
+  tna_t1_11452_16048_hanley_telephone_exchange_1912: {
+    id: 'tna_t1_11452_16048_hanley_telephone_exchange_1912',
+    label:
+      'TNA T 1/11452/16048 (C7671058) — Post Office: T. H. Schofield, Chief Clerk, Hanley Telephone Exchange (1912)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA T 1/11452/16048 (C7671058)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7671058',
+  },
+  sro_3399_parcel_27_hanley_telephone_exchange: {
+    id: 'sro_3399_parcel_27_hanley_telephone_exchange',
+    label:
+      'Staffordshire Record Office 3399/Parcel 27 — Hanley Telephone Exchange Deeds and Papers (via TNA Discovery)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO 3399/Parcel 27',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/55f3049b-9d65-41dc-9127-bf7d352e6b9d',
+  },
+  tna_nsc25_511_joiners_square_savings_1966: {
+    id: 'tna_nsc25_511_joiners_square_savings_1966',
+    label:
+      'TNA NSC 25/511 (C2741149) — National Savings Committee Photographic Campaign: "Wherever You Go: Joiner’s Square, Stoke-on-Trent" (1966)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA NSC 25/511 (C2741149)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2741149',
+  },
+  tna_ndo20_46_newcastle_savings_bank_1917_1918: {
+    id: 'tna_ndo20_46_newcastle_savings_bank_1917_1918',
+    label:
+      'TNA NDO 20/46 (C11162719) — National Debt Office: Amalgamation of the Newcastle-under-Lyme Savings Bank (Staffordshire) with Salop and Welshpool Savings Bank (1917–1918)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA NDO 20/46 (C11162719)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11162719',
+  },
+  tna_fs6_196_4staff_hanley_shelton_provident_1841_1850: {
+    id: 'tna_fs6_196_4staff_hanley_shelton_provident_1841_1850',
+    label:
+      'TNA FS 6/196/4STAFF (C6628802) — Hanley and Shelton Provident Building Society Rules and Files (1841–1850)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 6/196/4STAFF (C6628802)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6628802',
+  },
+  tna_fs6_199_126staff_hanley_169th_starr_bowkett_1850_1872: {
+    id: 'tna_fs6_199_126staff_hanley_169th_starr_bowkett_1850_1872',
+    label:
+      'TNA FS 6/199/126STAFF (C6628804) — Hanley 169th Starr-Bowkett Building Society Rules and Files (1850–1872)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 6/199/126STAFF (C6628804)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6628804',
+  },
+  tna_fs6_198_65staff_stoke_permanent_bs_1853_1872: {
+    id: 'tna_fs6_198_65staff_stoke_permanent_bs_1853_1872',
+    label:
+      'TNA FS 6/198/65STAFF (C6631322) — Stoke-on-Trent Permanent Building Society Rules and Files (1853–1872)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 6/198/65STAFF (C6631322)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6631322',
+  },
+  tna_fs13_118_north_staffs_50_benefit_bs_1850_1924: {
+    id: 'tna_fs13_118_north_staffs_50_benefit_bs_1850_1924',
+    label:
+      'TNA FS 13/118 (C3008999) — North Staffordshire Permanent Fifty Pounds Benefit Building Society Rules (1850–1924)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 13/118 (C3008999)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3008999',
+  },
+  tna_fs14_145_hanley_economic_bs_1913_1950: {
+    id: 'tna_fs14_145_hanley_economic_bs_1913_1950',
+    label: 'TNA FS 14/145 (C3009318) — Hanley Economic Building Society Annual Returns (1913–1950)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 14/145 (C3009318)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3009318',
+  },
+  tna_fs14_626_hanley_economic_bs_1951_1960: {
+    id: 'tna_fs14_626_hanley_economic_bs_1951_1960',
+    label: 'TNA FS 14/626 (C3009766) — Hanley Economic Building Society Annual Returns (1951–1960)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 14/626 (C3009766)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3009766',
+  },
+  tna_fs14_1028_hanley_economic_bs_1961_1970: {
+    id: 'tna_fs14_1028_hanley_economic_bs_1961_1970',
+    label:
+      'TNA FS 14/1028 (C3010168) — Hanley Economic Building Society Annual Returns (1961–1970)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 14/1028 (C3010168)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3010168',
+  },
+  tna_fs14_1416_hanley_economic_bs_1971_1980: {
+    id: 'tna_fs14_1416_hanley_economic_bs_1971_1980',
+    label:
+      'TNA FS 14/1416 (C3010556) — Hanley Economic Building Society Annual Returns (1971–1980)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 14/1416 (C3010556)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3010556',
+  },
+  tna_fs14_449_north_staffs_perm_economic_bs_1913_1950: {
+    id: 'tna_fs14_449_north_staffs_perm_economic_bs_1913_1950',
+    label:
+      'TNA FS 14/449 (C3009426) — North Staffordshire Permanent Economic Benefit Building Society Annual Returns (1913–1950)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 14/449 (C3009426)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3009426',
+  },
+  tna_fs14_726_north_staffs_perm_economic_bs_1951_1955: {
+    id: 'tna_fs14_726_north_staffs_perm_economic_bs_1951_1955',
+    label:
+      'TNA FS 14/726 (C3009866) — North Staffordshire Permanent Economic Benefit Building Society Annual Returns (1951–1955)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 14/726 (C3009866)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3009866',
+  },
+  tna_fs14_310_stoke_permanent_bs_1913_1950: {
+    id: 'tna_fs14_310_stoke_permanent_bs_1913_1950',
+    label:
+      'TNA FS 14/310 (C3009535) — Stoke-on-Trent Permanent Building Society Annual Returns (1913–1950)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 14/310 (C3009535)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3009535',
+  },
+  tna_bt31_32935_230079_hanley_trust_ltd_1928_1948: {
+    id: 'tna_bt31_32935_230079_hanley_trust_ltd_1928_1948',
+    label:
+      'TNA BT 31/32935/230079 (C5016740) — Hanley Trust Limited (Company No. 230079, incorporated 1928, dissolved 1948)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/32935/230079 (C5016740)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5016740',
+  },
+  london_gazette_1895_second_hanley_starr_bowkett_26686: {
+    id: 'london_gazette_1895_second_hanley_starr_bowkett_26686',
+    label:
+      'The London Gazette, Issue 26686, p. 7071 (6 December 1895) — Second Hanley 455th Starr-Bowkett Building Society Registry Cancellation',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26686, p. 7071 (6 Dec 1895)',
+    url: 'https://www.thegazette.co.uk/London/issue/26686/page/7071',
+  },
+  london_gazette_1955_north_staffs_bs_transfer_40618: {
+    id: 'london_gazette_1955_north_staffs_bs_transfer_40618',
+    label:
+      'The London Gazette, Supplement 40618, p. 6096 (28 October 1955) — North Staffordshire Permanent Economic Building Society Transfer to Leek and Moorlands',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 40618, p. 6096 (28 Oct 1955)',
+    url: 'https://www.thegazette.co.uk/London/issue/40618/supplement/6096',
+  },
+  edinburgh_gazette_1959_hanley_economic_trustee_17726: {
+    id: 'edinburgh_gazette_1959_hanley_economic_trustee_17726',
+    label:
+      'The Edinburgh Gazette, Issue 17726, p. 355 (19 June 1959) — Hanley Economic Building Society Trustee-Status Designation',
+    repository: 'The Edinburgh Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Edinburgh Gazette Issue 17726, p. 355 (19 Jun 1959)',
+    url: 'https://www.thegazette.co.uk/Edinburgh/issue/17726/page/355',
+  },
+  london_gazette_1971_tunstall_bs_transfer_45343: {
+    id: 'london_gazette_1971_tunstall_bs_transfer_45343',
+    label:
+      'The London Gazette, Issue 45343, p. 3693 (15 April 1971) — Tunstall Building Society Section 20 Transfer of Engagements Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 45343, p. 3693 (15 Apr 1971)',
+    url: 'https://www.thegazette.co.uk/London/issue/45343/page/3693',
+  },
+  london_gazette_1980_stoke_permanent_britannia_48293: {
+    id: 'london_gazette_1980_stoke_permanent_britannia_48293',
+    label:
+      'The London Gazette, Issue 48293, p. 12327 (1 September 1980) — Stoke-on-Trent Permanent Building Society Transfer to Britannia Building Society',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 48293, p. 12327 (1 Sep 1980)',
+    url: 'https://www.thegazette.co.uk/London/issue/48293/page/12327',
+  },
+  hansard_1899_07_27_hanley_post_office: {
+    id: 'hansard_1899_07_27_hanley_post_office',
+    label:
+      'UK Parliament Hansard (HC Deb 27 July 1899) — Hanley Post Office Accommodation Question',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 27 July 1899 (Hanley Post Office)',
+    url: 'https://hansard.parliament.uk/commons/1899-07-27/debates/1ac63e5e-2aaf-46e3-8d92-c7b2e518bab6/debate',
+  },
+  hansard_1905_04_05_hanley_telegraph_staff: {
+    id: 'hansard_1905_04_05_hanley_telegraph_staff',
+    label:
+      'UK Parliament Hansard (HC Deb 5 April 1905) — Hanley Telegraph Staff and Duties at Stoke',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 5 April 1905 (Hanley Telegraph Staff)',
+    url: 'https://hansard.parliament.uk/commons/1905-04-05/debates/cc36482b-42f2-4a06-8c26-3d9014c23281/debate',
+  },
+  hansard_1909_08_30_national_telephone_stoke: {
+    id: 'hansard_1909_08_30_national_telephone_stoke',
+    label:
+      'UK Parliament Hansard (HC Deb 30 August 1909) — National Telephone Company Employees at Stoke-on-Trent',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 30 August 1909 (National Telephone Company, Stoke-on-Trent)',
+    url: 'https://hansard.parliament.uk/commons/1909-08-30/debates/6188add7-a8ba-4c9e-84f9-4a4fdc5d62c8/debate',
+  },
+  hansard_1911_08_01_telephone_staff_stoke_district: {
+    id: 'hansard_1911_08_01_telephone_staff_stoke_district',
+    label:
+      'UK Parliament Hansard (HC Deb 1 August 1911) — Telephone Staff, Stoke-on-Trent District (GPO Transfer)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 1 August 1911 (Telephone Staff, Stoke-on-Trent District)',
+    url: 'https://hansard.parliament.uk/commons/1911-08-01/debates/b76682d0-79e7-4b4c-8959-fb8b54aae1fb/debate',
+  },
+  hansard_1914_03_17_post_office_wages_stoke: {
+    id: 'hansard_1914_03_17_post_office_wages_stoke',
+    label: 'UK Parliament Hansard (HC Deb 17 March 1914) — Post Office Wages (Stoke-on-Trent)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 17 March 1914 (Post Office Wages, Stoke-on-Trent)',
+    url: 'https://hansard.parliament.uk/commons/1914-03-17/debates/953673f0-6a7b-46da-a8ce-5c419b6e2032/debate',
+  },
+  hansard_1914_03_30_hanley_post_office: {
+    id: 'hansard_1914_03_30_hanley_post_office',
+    label:
+      'UK Parliament Hansard (HC Deb 30 March 1914) — Hanley Post Office Staffing and Facilities',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 30 March 1914 (Hanley Post Office)',
+    url: 'https://hansard.parliament.uk/commons/1914-03-30/debates/3dfb50e2-4840-41ad-bda4-1569e9e6470e/debate',
+  },
+  hansard_1914_05_18_girl_probation_class_hanley: {
+    id: 'hansard_1914_05_18_girl_probation_class_hanley',
+    label: 'UK Parliament Hansard (HC Deb 18 May 1914) — Girl Probation Class (Hanley Post Office)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 18 May 1914 (Girl Probation Class, Hanley)',
+    url: 'https://hansard.parliament.uk/commons/1914-05-18/debates/a3eeba2b-f438-4e08-aa7a-97977513bab0/debate',
+  },
+  hansard_1928_03_20_hanley_telephone_operators: {
+    id: 'hansard_1928_03_20_hanley_telephone_operators',
+    label:
+      'UK Parliament Hansard (HC Deb 20 March 1928) — Telephone Operators, Hanley (Automatic Telephone Exchange Conversion)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 20 March 1928 (Telephone Operators, Hanley)',
+    url: 'https://hansard.parliament.uk/commons/1928-03-20/debates/1a823b14-63d3-4e39-a559-5e95f1225742/debate',
+  },
+  hansard_1959_05_12_new_central_post_office_stoke: {
+    id: 'hansard_1959_05_12_new_central_post_office_stoke',
+    label: 'UK Parliament Hansard (HC Deb 12 May 1959) — New Central Post Office, Stoke-on-Trent',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 12 May 1959 (New Central Post Office, Stoke-on-Trent)',
+    url: 'https://hansard.parliament.uk/commons/1959-05-12/debates/679c31b1-709c-415a-8cab-866c11065dd5/debate',
+  },
+  ia_gpo_british_postal_guide_1856_may: {
+    id: 'ia_gpo_british_postal_guide_1856_may',
+    label:
+      'General Post Office (1 May 1856) — British Postal Guide (Hanley & Potteries Postal Services)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive BPOG1856MAY (1856)',
+    url: 'https://archive.org/details/BPOG1856MAY',
+  },
+  ia_gpo_british_postal_guide_1868: {
+    id: 'ia_gpo_british_postal_guide_1868',
+    label:
+      'General Post Office (1 July 1868) — British Postal Guide (Milton & Corridor Post Offices)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive BPOG1868 (1868)',
+    url: 'https://archive.org/details/BPOG1868',
+  },
+  ia_gpo_british_postal_guide_1875: {
+    id: 'ia_gpo_british_postal_guide_1875',
+    label:
+      'General Post Office (1 January 1875) — British Postal Guide (Northwood & Corridor Sub-Offices)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive BPOG1875 (1875)',
+    url: 'https://archive.org/details/BPOG1875',
+  },
+  ia_gpo_post_office_guide_1881: {
+    id: 'ia_gpo_post_office_guide_1881',
+    label:
+      'General Post Office (1 October 1881) — Post Office Guide (Bucknall Money Order & Post Office Savings Bank Office)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive BPOG1881 (1881)',
+    url: 'https://archive.org/details/BPOG1881',
+  },
+  ia_gpo_post_office_guide_1902: {
+    id: 'ia_gpo_post_office_guide_1902',
+    label:
+      'General Post Office (1 January 1902) — Post Office Guide (Bucknall Money Order & Telegraph Office)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive BPOG1902 (1902)',
+    url: 'https://archive.org/details/BPOG1902',
+  },
+  ia_gpo_post_office_guide_1911: {
+    id: 'ia_gpo_post_office_guide_1911',
+    label:
+      'General Post Office (1 January 1911) — Post Office Guide (Bucknall Road & Hanley Corridor Sub-Offices)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive BPOG1911-1 (1911)',
+    url: 'https://archive.org/details/BPOG1911-1',
+  },
 } as const satisfies Record<string, SourceRecord>;
