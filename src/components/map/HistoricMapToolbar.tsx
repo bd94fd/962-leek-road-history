@@ -147,9 +147,10 @@ interface HistoricMapToolbarProps {
   onToggleMoreTools: () => void;
   lookAroundOpen: boolean;
   onToggleLookAround: () => void;
+  isMobileViewport?: boolean;
 }
 
-const SIMPLE_MAP_THEMES: readonly {
+export const SIMPLE_MAP_THEMES: readonly {
   id: PinFilter;
   label: string;
   dotColor: string;
@@ -246,6 +247,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
   onToggleMoreTools,
   lookAroundOpen,
   onToggleLookAround,
+  isMobileViewport = false,
 }: HistoricMapToolbarProps) {
   const activeExportLayers = {
     ...(showBoreholes ? { boreholes: filteredBoreholes } : {}),
@@ -274,6 +276,106 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
   );
 
   const isShowingTodayOnly = comparisonMode === 'fade' && historicOpacity === 0;
+
+  if (isMobileViewport) {
+    const activeToolCount = activeLayerFilterCount + (tourActive ? 1 : 0);
+    return (
+      <section
+        aria-label="Time Travel Map Controls"
+        data-testid="mobile-map-toolbar"
+        className="bg-white rounded-2xl border border-border-hairline px-2 py-1.5 shadow-card relative z-30"
+      >
+        <div className="flex items-center justify-between gap-1.5">
+          {/* One Simple "1900 vs Today" Toggle */}
+          {/* biome-ignore lint/a11y/useSemanticElements: segmented toggle uses ARIA group instead of fieldset */}
+          <div
+            role="group"
+            aria-label="1900 vs Today map view"
+            className="inline-flex p-0.5 rounded-full bg-surface-muted border border-control-border shrink-0"
+          >
+            <button
+              type="button"
+              aria-pressed={!isShowingTodayOnly}
+              onClick={() => {
+                onSelectComparisonMode('fade');
+                setHistoricLayerId('nls-6inch');
+                setHistoricOpacity(85);
+                setLiveStatus('Showing c. 1900 Ordnance Survey map over today.');
+              }}
+              className={`px-2.5 py-1.5 min-h-[44px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                !isShowingTodayOnly
+                  ? 'bg-potteries-brick text-white shadow-card'
+                  : 'text-ink-primary hover:bg-white/70'
+              }`}
+            >
+              1900 Map
+            </button>
+            <button
+              type="button"
+              aria-pressed={isShowingTodayOnly}
+              onClick={() => {
+                onSelectComparisonMode('fade');
+                setHistoricOpacity(0);
+                setLiveStatus('Showing modern map of Bucknall and Leek Road.');
+              }}
+              className={`px-2.5 py-1.5 min-h-[44px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                isShowingTodayOnly
+                  ? 'bg-[#1F5E5B] text-white shadow-card'
+                  : 'text-ink-primary hover:bg-white/70'
+              }`}
+            >
+              Today
+            </button>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              aria-label="Walk — Look Around You"
+              aria-expanded={lookAroundOpen}
+              onClick={onToggleLookAround}
+              className={`inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-full text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
+                lookAroundOpen
+                  ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
+                  : 'bg-paper-bg text-[#1F5E5B] border-control-border hover:bg-surface-muted'
+              }`}
+            >
+              <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Walk</span>
+            </button>
+
+            <button
+              type="button"
+              aria-label={
+                activeToolCount > 0
+                  ? `More map tools (${activeToolCount} active)`
+                  : 'More map tools'
+              }
+              aria-expanded={moreToolsOpen}
+              aria-controls="historic-map-mobile-tools-drawer"
+              onClick={onToggleMoreTools}
+              className={`inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-full text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
+                moreToolsOpen
+                  ? 'bg-ink-primary text-white border-ink-primary'
+                  : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+              }`}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>More map tools</span>
+              {activeToolCount > 0 && (
+                <span
+                  data-testid="more-tools-active-count"
+                  className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-white text-xs font-mono-ref"
+                >
+                  {activeToolCount}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section

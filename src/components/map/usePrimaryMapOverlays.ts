@@ -147,6 +147,7 @@ interface UsePrimaryMapOverlaysOptions {
   setSelectedId: (id: string) => void;
   setRailMode: (mode: 'tour' | 'landmark') => void;
   setLiveStatus: (status: string) => void;
+  onPinSelect?: (landmark: MapLandmark) => void;
 }
 
 export function usePrimaryMapOverlays({
@@ -208,9 +209,12 @@ export function usePrimaryMapOverlays({
   setSelectedId,
   setRailMode,
   setLiveStatus,
+  onPinSelect,
 }: UsePrimaryMapOverlaysOptions): void {
   const userLocationRef = useRef<GeoPoint | null>(userLocation);
   userLocationRef.current = userLocation;
+  const onPinSelectRef = useRef(onPinSelect);
+  onPinSelectRef.current = onPinSelect;
 
   // Unified Walkthrough Route Polyline
   useEffect(() => {
@@ -733,6 +737,7 @@ export function usePrimaryMapOverlays({
         updateRovingMarkerId(landmark.id);
         setRailMode('landmark');
         setLiveStatus(`Selected ${landmark.title} (${landmark.era}). Details updated.`);
+        onPinSelectRef.current?.(landmark);
       };
 
       marker.on('click', () => {
