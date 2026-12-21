@@ -24,6 +24,7 @@ import {
   buildHashState,
   DEFAULT_CUSTOM_AFTER_FILE,
   DEFAULT_CUSTOM_BEFORE_FILE,
+  DEFAULT_GALLERY_FILTER_RESET,
   getHouseSubTab,
   getPrimaryNavId,
   type HashChecklistCategory,
@@ -40,6 +41,7 @@ import {
   type HashResidentEra,
   type HashSortDir,
   type HashSourceTier,
+  type HashStoryTheme,
   type HashWalkProximity,
   type HouseSubTabId,
   isHouseTab,
@@ -54,7 +56,7 @@ import { isEditableTarget, isGlobalSearchShortcut } from './utils/keyboardShortc
 import { prefersReducedMotion } from './utils/motion';
 import { useOfflineTrailStatus } from './utils/offlineTrailStatus';
 import { useOnlineStatus } from './utils/onlineStatus';
-import { getSourceRecordId } from './utils/recordIds';
+import { getSourceRecordId, getTimelineRecordId } from './utils/recordIds';
 import { createRetryableLazy } from './utils/retryableLazy';
 
 const loadAudioTourMiniPlayer = () => import('./components/AudioTourMiniPlayer');
@@ -156,6 +158,8 @@ function describeHashDiagnostics(diagnostics: HashDiagnostic[]): string {
       return 'Some map settings in the link were not recognised and have been reset to defaults.';
     case 'invalid_item':
       return `That linked record (“${first.rawValue}”) could not be found in the archive.`;
+    case 'invalid_explore_trail':
+      return `That walking trail (“${first.rawValue}”) was not recognised. Showing all local stories instead.`;
   }
 }
 
@@ -190,6 +194,7 @@ export interface CanonicalUrlState {
   era: HashEra;
   trail: WalkingAdventureId | null;
   walk: HashWalkProximity;
+  theme: HashStoryTheme;
   compare: string | null;
   cmode: HashImageCompareMode;
   cb: number | string;
@@ -231,6 +236,7 @@ function normalizeUrlState(parsed: ArchiveUrlState): CanonicalUrlState {
     era: parsed.era ?? 'All',
     trail: parsed.trail ?? null,
     walk: parsed.walk ?? 'all',
+    theme: parsed.theme ?? 'all',
     compare: parsed.compare ?? null,
     cmode: parsed.cmode ?? 'wipe',
     cb: parsed.cb ?? 0,
@@ -359,6 +365,7 @@ export default function App() {
     col: sharedColParam,
     trail: exploreTrail,
     walk: exploreWalk,
+    theme: exploreTheme,
     map: mapParams,
     item: focusedItemId,
     q: sectionQuery,
@@ -694,6 +701,26 @@ export default function App() {
     [commitUrlState]
   );
 
+  const resetOverlays = useCallback(
+    (options?: { keepLightbox?: boolean; keepStory?: boolean; keepCollection?: boolean }) => {
+      if (!options?.keepCollection) {
+        setCollectionDrawerOpen(false);
+      }
+      setMobileSearchOpen(false);
+      if (!options?.keepLightbox) {
+        deepLinkRequestRef.current += 1;
+        lightboxFileRef.current = null;
+        setLightboxState(null);
+      }
+      if (!options?.keepStory) {
+        storyDeepLinkRequestRef.current += 1;
+        storyReaderIdRef.current = null;
+        setStoryReaderState(null);
+      }
+    },
+    []
+  );
+
   // Clean up invalid initial deep-link URL params via history.replaceState on mount
   useEffect(() => {
     if (initialParse.shouldRewrite) {
@@ -751,6 +778,7 @@ export default function App() {
       setMobileSearchOpen(false);
       const result = parseHashStateWithDiagnostics(incomingHash);
       const parsed = normalizeUrlState(result.state);
+      setCollectionDrawerOpen(Boolean(parsed.col));
       setHasNavigatedTab(true);
       urlStateRef.current = parsed;
       dispatchUrlState({ type: 'SET', state: parsed });
@@ -1216,10 +1244,7 @@ export default function App() {
   const handleJumpToMapLandmark = useCallback(
     (landmarkId: string, mapOverrides?: Partial<MapUrlParams>) => {
       setHasNavigatedTab(true);
-      storyReaderIdRef.current = null;
-      setStoryReaderState(null);
-      setLightboxState(null);
-      lightboxFileRef.current = null;
+      resetOverlays();
       setFocusRequestNonce((n) => n + 1);
       setAutoStartMapTour(false);
       commitUrlState(
@@ -1227,6 +1252,7 @@ export default function App() {
           tab: 'map',
           img: null,
           story: null,
+          col: null,
           item: landmarkId,
           q: null,
           map: buildResetMapParams(mapOverrides),
@@ -1234,7 +1260,7 @@ export default function App() {
         'push'
       );
     },
-    [commitUrlState, buildResetMapParams]
+    [commitUrlState, buildResetMapParams, resetOverlays]
   );
 
   const handleSelectMapLandmarkId = useCallback(
@@ -1249,11 +1275,12 @@ export default function App() {
   const handleSelectSearchHit = useCallback(
     (hit: ArchiveSearchHit) => {
       setHasNavigatedTab(true);
-      setMobileSearchOpen(false);
+      resetOverlays({ keepStory: Boolean(hit.story) });
       setAutoStartMapTour(false);
 
       if (hit.story) {
         const hitStory = hit.story;
+        storyReaderIdRef.current = hitStory.id;
         setStoryReaderState({
           storyId: hitStory.id,
           storyIds: [hitStory.id],
@@ -1271,6 +1298,7 @@ export default function App() {
             tab: 'explore',
             img: null,
             story: hitStory.id,
+            col: null,
             item: null,
             q: null,
           },
@@ -1286,7 +1314,10 @@ export default function App() {
             tab: 'explore',
             trail: hit.adventureId,
             walk: 'all',
+            theme: 'all',
             img: null,
+            story: null,
+            col: null,
             item: null,
             q: null,
           },
@@ -1296,8 +1327,6 @@ export default function App() {
       }
 
       if (hit.comparePairId) {
-        storyReaderIdRef.current = null;
-        setStoryReaderState(null);
         commitUrlState(
           {
             tab: 'gallery',
@@ -1327,6 +1356,7 @@ export default function App() {
             tab: 'map',
             img: null,
             story: null,
+            col: null,
             item: null,
             q: null,
             map: nextMap,
@@ -1342,6 +1372,7 @@ export default function App() {
             tab: 'map',
             img: null,
             story: null,
+            col: null,
             item: null,
             q: null,
             map: buildResetMapParams({
@@ -1364,6 +1395,7 @@ export default function App() {
             tab: 'map',
             img: null,
             story: null,
+            col: null,
             item: null,
             q: null,
             map: buildResetMapParams({ wms: nextWms }),
@@ -1380,6 +1412,7 @@ export default function App() {
             tab: 'map',
             img: null,
             story: null,
+            col: null,
             item: hit.id,
             q: null,
             map: buildResetMapParams({ showAerialViews: true }),
@@ -1395,6 +1428,7 @@ export default function App() {
             tab: 'map',
             img: null,
             story: null,
+            col: null,
             item: null,
             q: null,
             map: buildResetMapParams({
@@ -1421,6 +1455,8 @@ export default function App() {
         {
           tab: hit.tab,
           img: null,
+          story: null,
+          col: null,
           item: targetItemId,
           q: null,
           ...(bayFromHit ? { bay: bayFromHit } : {}),
@@ -1436,7 +1472,7 @@ export default function App() {
         'push'
       );
     },
-    [commitUrlState, buildCleanTourLaunchMapParams, buildResetMapParams]
+    [commitUrlState, buildCleanTourLaunchMapParams, buildResetMapParams, resetOverlays]
   );
 
   const handleViewAllInSection = useCallback(
@@ -1453,11 +1489,12 @@ export default function App() {
       setHasNavigatedTab(true);
       setFocusRequestNonce((n) => n + 1);
       setAutoStartMapTour(false);
-      setMobileSearchOpen(false);
+      resetOverlays();
       commitUrlState(
         {
           tab,
           img: null,
+          story: null,
           item: null,
           q: trimmed,
           col: null,
@@ -1488,12 +1525,13 @@ export default function App() {
           era: 'All',
           trail: null,
           walk: 'all',
+          theme: 'all',
           map: buildResetMapParams({ pinFilter: 'All' }),
         },
         'push'
       );
     },
-    [commitUrlState, buildResetMapParams]
+    [commitUrlState, buildResetMapParams, resetOverlays]
   );
 
   const handleClearFocus = useCallback(() => {
@@ -1563,13 +1601,8 @@ export default function App() {
 
   const handleJumpToSavedSource = useCallback(
     (sourceId: string) => {
-      deepLinkRequestRef.current += 1;
-      storyReaderIdRef.current = null;
-      setStoryReaderState(null);
-      lightboxFileRef.current = null;
-      setLightboxState(null);
+      resetOverlays();
       setHasNavigatedTab(true);
-      setCollectionDrawerOpen(false);
       setFocusRequestNonce((n) => n + 1);
       commitUrlState(
         {
@@ -1583,24 +1616,22 @@ export default function App() {
         'push'
       );
     },
-    [commitUrlState]
+    [commitUrlState, resetOverlays]
   );
 
   const handleJumpToTimelineEvent = useCallback(
     (eventId: string) => {
-      deepLinkRequestRef.current += 1;
+      const normalizedEventId = eventId.startsWith('timeline-')
+        ? eventId
+        : getTimelineRecordId(eventId);
+      resetOverlays();
       setHasNavigatedTab(true);
-      setCollectionDrawerOpen(false);
-      storyReaderIdRef.current = null;
-      setStoryReaderState(null);
-      lightboxFileRef.current = null;
-      setLightboxState(null);
       setFocusRequestNonce((n) => n + 1);
       commitUrlState(
         {
           tab: 'timeline',
           era: 'All',
-          item: eventId,
+          item: normalizedEventId,
           q: null,
           img: null,
           story: null,
@@ -1609,28 +1640,23 @@ export default function App() {
         'push'
       );
     },
-    [commitUrlState]
+    [commitUrlState, resetOverlays]
   );
 
   const handleJumpToGalleryQuery = useCallback(
     (query: string) => {
-      deepLinkRequestRef.current += 1;
+      resetOverlays();
       setHasNavigatedTab(true);
-      setCollectionDrawerOpen(false);
-      storyReaderIdRef.current = null;
-      setStoryReaderState(null);
-      lightboxFileRef.current = null;
-      setLightboxState(null);
       commitUrlState(
         {
+          ...DEFAULT_GALLERY_FILTER_RESET,
           tab: 'gallery',
           q: query.trim() || null,
           compare: null,
-          cb: undefined,
-          ca: undefined,
+          cmode: 'wipe',
+          cb: 0,
+          ca: 0,
           cpos: undefined,
-          cat: 'All',
-          era: 'All',
           img: null,
           story: null,
           item: null,
@@ -1639,18 +1665,13 @@ export default function App() {
         'push'
       );
     },
-    [commitUrlState]
+    [commitUrlState, resetOverlays]
   );
 
   const handleJumpToCompare = useCallback(
     (pairId: string, indices?: { beforeIndex?: number; afterIndex?: number }) => {
-      deepLinkRequestRef.current += 1;
+      resetOverlays();
       setHasNavigatedTab(true);
-      setCollectionDrawerOpen(false);
-      storyReaderIdRef.current = null;
-      setStoryReaderState(null);
-      lightboxFileRef.current = null;
-      setLightboxState(null);
       if (pairId.startsWith('custom:')) {
         const parts = pairId.slice('custom:'.length).split('|');
         const beforeFile = parts[0]?.trim();
@@ -1692,7 +1713,7 @@ export default function App() {
         'push'
       );
     },
-    [commitUrlState]
+    [commitUrlState, resetOverlays]
   );
 
   const handleExploreTrailChange = useCallback(
@@ -1705,6 +1726,13 @@ export default function App() {
   const handleExploreWalkChange = useCallback(
     (walk: HashWalkProximity) => {
       commitWithLightbox({ walk }, 'push');
+    },
+    [commitWithLightbox]
+  );
+
+  const handleExploreThemeChange = useCallback(
+    (theme: HashStoryTheme) => {
+      commitWithLightbox({ theme }, 'push');
     },
     [commitWithLightbox]
   );
@@ -1759,21 +1787,21 @@ export default function App() {
 
   const handleJumpToSavedPlate = useCallback(
     (item: GalleryItem, items?: GalleryItem[]) => {
+      resetOverlays({ keepLightbox: true });
       deepLinkRequestRef.current += 1;
       lightboxFileRef.current = item.file;
-      setCollectionDrawerOpen(false);
       setRouteNotice(null);
       setLightboxState({ item, items });
       commitUrlState(
         {
           img: item.file,
-          story: storyReaderIdRef.current,
+          story: null,
           col: null,
         },
         'push'
       );
     },
-    [commitUrlState]
+    [commitUrlState, resetOverlays]
   );
 
   const handleNavigateFromSources = useCallback(
@@ -1790,10 +1818,7 @@ export default function App() {
       setHasNavigatedTab(true);
       setAutoStartMapTour(false);
       if (target.tourId) {
-        storyReaderIdRef.current = null;
-        setStoryReaderState(null);
-        lightboxFileRef.current = null;
-        setLightboxState(null);
+        resetOverlays();
         const nextMap = buildCleanTourLaunchMapParams(
           urlStateRef.current.map,
           target.tourId,
@@ -1816,8 +1841,17 @@ export default function App() {
       if (target.storyId) {
         const requestedStoryId = target.storyId;
         void resolveStoryIdsForHashAsync(requestedStoryId).then((resolved) => {
-          if (!resolved) return;
+          if (!resolved?.storyId) {
+            setRouteNotice({
+              message: `That story could not be found in the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
+              actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
+              actionTab: 'explore',
+            });
+            return;
+          }
+          resetOverlays({ keepStory: true });
           storyReaderIdRef.current = resolved.storyId;
+          setRouteNotice(null);
           setStoryReaderState(resolved);
           commitUrlState(
             {
@@ -1839,6 +1873,7 @@ export default function App() {
           .then(({ GALLERY_BY_FILE, GALLERY_ITEMS }) => {
             const found = GALLERY_BY_FILE.get(imgFile);
             if (found) {
+              resetOverlays({ keepLightbox: true });
               openLightbox(found, GALLERY_ITEMS);
             } else {
               setRouteNotice({
@@ -1858,10 +1893,7 @@ export default function App() {
         return;
       }
       if (target.comparePairId) {
-        storyReaderIdRef.current = null;
-        setStoryReaderState(null);
-        lightboxFileRef.current = null;
-        setLightboxState(null);
+        resetOverlays();
         commitUrlState(
           {
             tab: 'gallery',
@@ -1879,11 +1911,7 @@ export default function App() {
         );
         return;
       }
-      deepLinkRequestRef.current += 1;
-      storyReaderIdRef.current = null;
-      setStoryReaderState(null);
-      lightboxFileRef.current = null;
-      setLightboxState(null);
+      resetOverlays();
       setFocusRequestNonce((n) => n + 1);
       commitUrlState(
         {
@@ -1898,7 +1926,13 @@ export default function App() {
         'push'
       );
     },
-    [commitUrlState, openLightbox, buildCleanTourLaunchMapParams, buildResetMapParams]
+    [
+      commitUrlState,
+      openLightbox,
+      buildCleanTourLaunchMapParams,
+      buildResetMapParams,
+      resetOverlays,
+    ]
   );
 
   const openSearchGalleryItem = useCallback(
@@ -1942,7 +1976,7 @@ export default function App() {
         img: null,
         story: storyReaderIdRef.current,
       },
-      'push'
+      'replace'
     );
   }, [commitUrlState]);
 
@@ -2017,6 +2051,7 @@ export default function App() {
   );
 
   const closeStoryReader = useCallback(() => {
+    storyDeepLinkRequestRef.current += 1;
     storyReaderIdRef.current = null;
     setStoryReaderState(null);
     commitUrlState(
@@ -2024,17 +2059,39 @@ export default function App() {
         img: lightboxFileRef.current,
         story: null,
       },
-      'push'
+      'replace'
     );
   }, [commitUrlState]);
 
   const handleJumpToSavedStory = useCallback(
     (storyId: string) => {
+      resetOverlays({ keepStory: true });
       void resolveStoryIdsForHashAsync(storyId).then((resolved) => {
-        openStoryReader(storyId, resolved ? resolved.storyIds : [storyId]);
+        if (resolved && !resolved.storyId) {
+          setRouteNotice({
+            message: `That story could not be found in the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
+            actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
+            actionTab: 'explore',
+          });
+          return;
+        }
+        storyReaderIdRef.current = storyId;
+        setRouteNotice(null);
+        setStoryReaderState({
+          storyId,
+          storyIds: resolved && resolved.storyIds.length > 0 ? resolved.storyIds : [storyId],
+        });
+        commitUrlState(
+          {
+            img: null,
+            story: storyId,
+            col: null,
+          },
+          'push'
+        );
       });
     },
-    [openStoryReader]
+    [commitUrlState, resetOverlays]
   );
 
   const isOnline = useOnlineStatus();
@@ -2372,6 +2429,8 @@ export default function App() {
                           onSelectAdventure={handleExploreTrailChange}
                           proximityFilter={exploreWalk}
                           onProximityFilterChange={handleExploreWalkChange}
+                          themeFilter={exploreTheme}
+                          onThemeFilterChange={handleExploreThemeChange}
                           offlineTrailStatus={offlineTrailStatus}
                         />
                       </TabErrorBoundary>

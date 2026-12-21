@@ -1130,7 +1130,7 @@ export default function SavedCollectionDrawer({
                   setPendingAction(null);
                   setActiveTagFilter(null);
                 }}
-                className="flex-1 min-w-0 min-h-[36px] px-2.5 py-1 rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-primary focus:outline-hidden focus:border-blue-brick"
+                className="archive-input-light flex-1 min-w-0 min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-semibold"
               >
                 {packs.map((pack, index) => {
                   const count =
@@ -1253,7 +1253,7 @@ export default function SavedCollectionDrawer({
               type="button"
               onClick={() => setImportError(null)}
               aria-label="Dismiss import error"
-              className="shrink-0 text-ink-secondary hover:text-ink-primary cursor-pointer"
+              className="inline-flex items-center justify-center min-w-[28px] min-h-[28px] rounded-md shrink-0 text-ink-secondary hover:text-ink-primary cursor-pointer"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -1700,7 +1700,7 @@ export default function SavedCollectionDrawer({
                         maxLength={MAX_COLLECTION_TITLE_LENGTH}
                         placeholder="Name this research pack (e.g. Bucknall Colliery 1898)…"
                         aria-label="Research pack title"
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-primary placeholder:font-normal placeholder:text-ink-secondary/75 focus:outline-hidden focus:border-blue-brick"
+                        className="archive-input-light w-full px-2.5 py-1.5 rounded-lg text-xs font-semibold placeholder:font-normal"
                       />
                       <textarea
                         rows={2}
@@ -1715,7 +1715,7 @@ export default function SavedCollectionDrawer({
                         maxLength={MAX_COLLECTION_DESCRIPTION_LENGTH}
                         placeholder="Add a brief research summary or question…"
                         aria-label="Research pack description"
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-control-border bg-white text-xs text-ink-primary placeholder:text-ink-secondary/75 resize-none focus:outline-hidden focus:border-blue-brick"
+                        className="archive-input-light w-full px-2.5 py-1.5 rounded-lg text-xs resize-none"
                       />
                     </div>
                   )}

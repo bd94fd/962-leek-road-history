@@ -24,6 +24,7 @@ import {
   useAudioTourActionsOptional,
   useAudioTourPlaybackOptional,
 } from '../contexts/audioTourTypes';
+import audioManifest from '../data/audioManifest.json';
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { FEATURED_VIDEOS, VIDEOS_COUNT } from '../data/landingData';
 import {
@@ -33,6 +34,7 @@ import {
   WALKING_ADVENTURES_INDEX,
   type WalkingAdventureId,
 } from '../data/localStoriesIndex';
+import { STORY_THEMES, type StoryThemeFilterId } from '../data/storyThemes';
 import type { VideoLink } from '../data/types';
 import { WALKTHROUGH_SUMMARIES, type WalkthroughSummary } from '../data/walkthroughsIndex';
 import { useActionMenu } from '../hooks/useActionMenu';
@@ -53,70 +55,35 @@ import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 
 type ProximityFilter = 'all' | WalkingProximityBand;
-type StoryThemeId = 'all' | 'canal' | 'industry' | 'village' | 'corridor';
 
-const STORY_THEMES: readonly {
-  id: StoryThemeId;
-  label: string;
-  storyIds: readonly string[] | null;
-}[] = [
-  { id: 'all', label: 'All themes', storyIds: null },
-  {
-    id: 'canal',
-    label: 'Caldon Canal & Trent',
-    storyIds: [
-      'narrowboats-caldon-canal',
-      'canal-milemarker-winding-hole',
-      'statutory-heritage-caldon-and-abbey',
-      'young-river-trent',
-      'milton-canal-wharves-and-station',
-      'hanley-park-and-joiners-square',
-    ],
-  },
-  {
-    id: 'industry',
-    label: 'Railways, Coal & Foundry',
-    storyIds: [
-      'steam-trains-down-the-road',
-      'coal-miners-under-bucknall',
-      'glowing-steel-ivy-house-foundry',
-      'waterwheel-flint-mill',
-      'secret-wwi-gas-depot',
-      'deep-pit-sneyd-and-mossfield-disasters',
-      'potteries-unrest-1842-and-clean-air',
-      'milton-canal-wharves-and-station',
-      'northwood-park-schools-and-loop-line',
-    ],
-  },
-  {
-    id: 'village',
-    label: 'Bucknall Village & Abbey',
-    storyIds: [
-      'village-school-and-st-marys',
-      'monks-of-hulton-abbey',
-      'finney-gardens-brass-bands',
-      'bucknall-hospital-and-ash-hall',
-      'corridor-inns-and-pubs',
-      'carmountside-and-bucknall-war-memorials',
-      'medieval-buckenhale-manor-and-subsidies',
-      'northwood-park-schools-and-loop-line',
-    ],
-  },
-  {
-    id: 'corridor',
-    label: 'Leek Road & Wartime',
-    storyIds: [
-      'turnpike-road-and-buses',
-      'when-bombs-fell-1942',
-      'secret-wwi-gas-depot',
-      'steam-trains-down-the-road',
-      'hanley-park-and-joiners-square',
-      'carmountside-and-bucknall-war-memorials',
-      'corridor-inns-and-pubs',
-      'potteries-unrest-1842-and-clean-air',
-    ],
-  },
-];
+const AUDIO_VOICE_LABELS = Object.values(audioManifest.voices)
+  .map((voice) => voice.label)
+  .join(' ');
+const AUDIO_NARRATION_KEYWORDS = `audio narration audio tour spoken British ${AUDIO_VOICE_LABELS}`;
+
+function formatAudioDurationLabel(durationSec?: number): string {
+  if (!durationSec || !Number.isFinite(durationSec) || durationSec <= 0) return '';
+  const totalSec = Math.round(durationSec);
+  const mins = Math.floor(totalSec / 60);
+  const secs = totalSec % 60;
+  return mins > 0 ? `${mins}m ${String(secs).padStart(2, '0')}s` : `${secs}s`;
+}
+
+const AUDIO_SEARCH_EXTRA_BY_STORY_ID = new Map<string, string>(
+  Object.entries(
+    audioManifest.tracks as Record<
+      string,
+      { male?: { durationSec?: number }; female?: { durationSec?: number } }
+    >
+  )
+    .filter(([key]) => key.startsWith('story:'))
+    .map(([key, track]) => {
+      const durationLabel = formatAudioDurationLabel(
+        track.male?.durationSec ?? track.female?.durationSec
+      );
+      return [key.slice('story:'.length), `${AUDIO_NARRATION_KEYWORDS} ${durationLabel}`.trim()];
+    })
+);
 
 function StoryCompareMenu({
   storyId,
@@ -220,8 +187,9 @@ function matchesSummaryText(text: string, normalizedQuery: string): boolean {
 function matchesSummaryQuery(story: LocalStorySummary, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
   const adventure = ADVENTURE_BY_ID.get(story.adventureId);
+  const audioExtra = AUDIO_SEARCH_EXTRA_BY_STORY_ID.get(story.id) ?? '';
   return matchesSummaryText(
-    `${story.title} ${story.era} ${story.hook} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''}`,
+    `${story.title} ${story.era} ${story.hook} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''} ${audioExtra}`,
     normalizedQuery
   );
 }
@@ -373,6 +341,8 @@ interface ExploreBelowFoldProps {
   ) => void;
   proximityFilter: ProximityFilter;
   setProximityFilter: (next: ProximityFilter) => void;
+  themeFilter?: StoryThemeFilterId;
+  setThemeFilter?: (next: StoryThemeFilterId) => void;
   initialQuery: string | null;
   onQueryChange?: (query: string) => void;
   focusedItemId?: string | null;
@@ -411,6 +381,8 @@ export default function ExploreBelowFold({
   setSelectedAdventure,
   proximityFilter,
   setProximityFilter,
+  themeFilter: controlledThemeFilter,
+  setThemeFilter: setControlledThemeFilter,
   initialQuery,
   onQueryChange,
   focusedItemId = null,
@@ -453,7 +425,9 @@ export default function ExploreBelowFold({
   const isSmUp = useMediaQuery('(min-width: 640px)', { defaultValue: true });
   const isLgUp = useMediaQuery('(min-width: 1024px)', { defaultValue: true });
   const [query, setQuery] = useState<string>(initialQuery ?? '');
-  const [themeFilter, setThemeFilter] = useState<StoryThemeId>('all');
+  const [internalThemeFilter, setInternalThemeFilter] = useState<StoryThemeFilterId>('all');
+  const themeFilter = controlledThemeFilter ?? internalThemeFilter;
+  const setThemeFilter = setControlledThemeFilter ?? setInternalThemeFilter;
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(() =>
     Boolean(initialQuery || proximityFilter !== 'all')
   );
@@ -508,6 +482,24 @@ export default function ExploreBelowFold({
 
   const normalizedQuery = query.trim().toLowerCase();
 
+  // Auto-expand Trails & Passport when an active search query matches a walking trail or passport
+  useEffect(() => {
+    if (!normalizedQuery) return;
+    const matchesTrail = WALKING_ADVENTURES_INDEX.some((adventure) =>
+      matchesSummaryText(
+        `${adventure.title} ${adventure.subtitle} ${adventure.description} walking trail route`,
+        normalizedQuery
+      )
+    );
+    const matchesPassport = matchesSummaryText(
+      'explorer passport stamp book family walking stamps badge progress',
+      normalizedQuery
+    );
+    if (matchesTrail || matchesPassport) {
+      setTrailsPassportOpen(true);
+    }
+  }, [normalizedQuery, setTrailsPassportOpen]);
+
   // Lazily load full localStories and searchPredicates only when the user searches
   useEffect(() => {
     if (!normalizedQuery || fullMatcher) return;
@@ -518,7 +510,12 @@ export default function ExploreBelowFold({
         const matcher: FullStoryMatcher = (q: string) =>
           new Set(
             ENRICHED_LOCAL_STORIES.filter((story) =>
-              matchesStoryQuery(story, q, ADVENTURE_BY_ID.get(story.adventureId))
+              matchesStoryQuery(
+                story,
+                q,
+                ADVENTURE_BY_ID.get(story.adventureId),
+                AUDIO_SEARCH_EXTRA_BY_STORY_ID.get(story.id)
+              )
             ).map((story) => story.id)
           );
         setFullMatcher(() => matcher);
@@ -610,15 +607,10 @@ export default function ExploreBelowFold({
     return fullMatcher(normalizedQuery);
   }, [normalizedQuery, fullMatcher]);
 
-  const activeThemeStoryIds = useMemo(() => {
-    const theme = STORY_THEMES.find((entry) => entry.id === themeFilter);
-    return theme?.storyIds ? new Set(theme.storyIds) : null;
-  }, [themeFilter]);
-
   const filteredStories = useMemo(() => {
     return LOCAL_STORY_SUMMARIES.filter((story) => {
       if (selectedAdventure && story.adventureId !== selectedAdventure) return false;
-      if (activeThemeStoryIds && !activeThemeStoryIds.has(story.id)) return false;
+      if (themeFilter !== 'all' && !story.themeIds.includes(themeFilter)) return false;
       if (proximityFilter !== 'all' && story.walk.band !== proximityFilter) return false;
       if (normalizedQuery) {
         if (matchedStoryIds) {
@@ -629,7 +621,7 @@ export default function ExploreBelowFold({
       }
       return true;
     });
-  }, [selectedAdventure, activeThemeStoryIds, proximityFilter, normalizedQuery, matchedStoryIds]);
+  }, [selectedAdventure, themeFilter, proximityFilter, normalizedQuery, matchedStoryIds]);
 
   const filteredStoryIds = useMemo(
     () => filteredStories.map((story) => story.id),

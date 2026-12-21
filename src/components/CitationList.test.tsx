@@ -50,7 +50,7 @@ describe('CitationList — archived copy affordance', () => {
     renderCitation();
 
     const link = screen.getByRole('link', {
-      name: 'Archived copy captured 2024-11-05 (opens in new tab)',
+      name: 'Archived copy of Bucknall Colliery Plan captured 2024-11-05 (opens in new tab)',
     });
     expect(link.getAttribute('href')).toBe(
       'https://web.archive.org/web/20241105042318/https://www.example.org/record/1'

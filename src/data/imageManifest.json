@@ -89,7 +89,8 @@
     "date": "December 2026",
     "creator": "Historic England / Britain from Above",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/map?country=england&county=staffordshire&x=389800&y=347700&zoom=6"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/map?country=england&county=staffordshire&x=389800&y=347700&zoom=6",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_1950s_aerial_goodwin.png",
@@ -129,7 +130,8 @@
     "creator": "OpenStreetMap contributors",
     "license": "ODbL 1.0 / CC BY-SA 2.0",
     "licenseUrl": "https://www.openstreetmap.org/copyright",
-    "sourceUrl": "https://www.openstreetmap.org/#map=16/53.0265/-2.1528"
+    "sourceUrl": "https://www.openstreetmap.org/#map=16/53.0265/-2.1528",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "osm_terrace_blocks_zoom.png",
@@ -338,7 +340,8 @@
     "date": "March 1951",
     "creator": "Ordnance Survey",
     "license": "Public domain",
-    "sourceUrl": "https://www.sabre-roads.org.uk/maps/"
+    "sourceUrl": "https://www.sabre-roads.org.uk/maps/",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "sabre_1960_one_inch.png",
@@ -351,7 +354,8 @@
     "date": "1960",
     "creator": "Ordnance Survey",
     "license": "Public domain",
-    "sourceUrl": "https://www.sabre-roads.org.uk/maps/"
+    "sourceUrl": "https://www.sabre-roads.org.uk/maps/",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "pasttrack_1963_bucknall_station_35675.png",
@@ -604,7 +608,8 @@
     "creator": "Henry Stevens (Draughtsman)",
     "license": "Open Government Licence v1.0",
     "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1883_1894_os_six_inch_staffs_012_sw.jpg",
@@ -617,7 +622,8 @@
     "date": "1883–1894",
     "creator": "Ordnance Survey",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_012-SW,_Ordnance_Survey,_1883-1894.tiff"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_012-SW,_Ordnance_Survey,_1883-1894.tiff",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1947_os_one_inch_sheet_110.jpg",
@@ -726,7 +732,8 @@
     "date": "1818–1819",
     "creator": "Charles & John Greenwood and J. & C. Walker",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_the_county_of_Stafford,_from_an_actual_survey_made_in_the_years_1818_%26_1819_..._Corrected_to_the_present_period_and_(IA_dr_map-of-the-county-of-stafford-from-an-actual-survey-made-in-the-years-1818-13302034).jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_the_county_of_Stafford,_from_an_actual_survey_made_in_the_years_1818_%26_1819_..._Corrected_to_the_present_period_and_(IA_dr_map-of-the-county-of-stafford-from-an-actual-survey-made-in-the-years-1818-13302034).jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1913_wedgwood_staffordshire_pottery_map.jpg",
@@ -740,7 +747,8 @@
     "creator": "Wedgwood, Josiah C. (Josiah Clement), 1872–1943",
     "license": "No restrictions",
     "licenseUrl": "https://www.flickr.com/commons/usage/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Staffordshire_pottery_and_its_history_(1913)_(14586934407).jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Staffordshire_pottery_and_its_history_(1913)_(14586934407).jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1962_os_one_inch_sheet_110.jpg",
@@ -4022,7 +4030,8 @@
     "date": "1883–1894",
     "creator": "Ordnance Survey",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_012-NE,_Ordnance_Survey,_1883-1894.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_012-NE,_Ordnance_Survey,_1883-1894.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1837_osd_347_cheadle.jpg",
@@ -4036,7 +4045,8 @@
     "creator": "Henry Stevens (Draughtsman)",
     "license": "Open Government Licence v1.0",
     "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Cheadle_(OSD_347).jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Cheadle_(OSD_347).jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1771_grand_canal_trent_mersey.jpg",
@@ -4049,7 +4059,8 @@
     "date": "July 1771",
     "creator": "The Gentleman's Magazine (July 1771 engraving)",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Plan_of_the_Grand_Canal_from_the_Trent_to_the_Mersey,_The_Gentleman%27s_Magazine,_July_1771,_engraving_-_Wedgwood_Museum_-_Barlaston,_Stoke-on-Trent,_England_-_DSC09556.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Plan_of_the_Grand_Canal_from_the_Trent_to_the_Mersey,_The_Gentleman%27s_Magazine,_July_1771,_engraving_-_Wedgwood_Museum_-_Barlaston,_Stoke-on-Trent,_England_-_DSC09556.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1828_smith_geological_inland_navigation.jpg",
@@ -4062,7 +4073,8 @@
     "date": "1828",
     "creator": "William Smith & John Cary",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_new_geological_map_of_England_and_Wales_with_the_inland_navigations_;_exhibiting_the_Districts_of_Coal_and_other_Sites_of_Mineral_Tonnage_-_by_W._Smith,_Engineer,_1828_-_btv1b53098725g.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_new_geological_map_of_England_and_Wales_with_the_inland_navigations_;_exhibiting_the_Districts_of_Coal_and_other_Sites_of_Mineral_Tonnage_-_by_W._Smith,_Engineer,_1828_-_btv1b53098725g.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1920_north_staffordshire_railway_map.jpg",
@@ -4088,7 +4100,8 @@
     "date": "1898–1900",
     "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
-    "sourceUrl": "https://maps.nls.uk/os/25inch-england-and-wales/"
+    "sourceUrl": "https://maps.nls.uk/os/25inch-england-and-wales/",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png",
@@ -4101,7 +4114,8 @@
     "date": "1949–1969",
     "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
-    "sourceUrl": "https://maps.nls.uk/os/6inch-national-grid/"
+    "sourceUrl": "https://maps.nls.uk/os/6inch-national-grid/",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png",
@@ -4114,7 +4128,8 @@
     "date": "1937–1961",
     "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
-    "sourceUrl": "https://maps.nls.uk/os/25k-gb-1937-61/"
+    "sourceUrl": "https://maps.nls.uk/os/25k-gb-1937-61/",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png",
@@ -4127,7 +4142,8 @@
     "date": "1874–1890",
     "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
-    "sourceUrl": "https://maps.nls.uk/os/6inch-england-and-wales/"
+    "sourceUrl": "https://maps.nls.uk/os/6inch-england-and-wales/",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2015_baling_hay_off_eaves_lane_4574213.jpg",
@@ -4252,7 +4268,8 @@
     "date": "1888–1913",
     "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
-    "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=16&lat=53.02656&lon=-2.15276&layers=168&b=1"
+    "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=16&lat=53.02656&lon=-2.15276&layers=168&b=1",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nls_1898_1904_os_one_inch_2nd_ed_corridor.png",
@@ -4265,7 +4282,8 @@
     "date": "1898–1904",
     "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
-    "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=16&lat=53.02656&lon=-2.15276&layers=168&b=1"
+    "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=16&lat=53.02656&lon=-2.15276&layers=168&b=1",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nls_1919_1926_os_one_inch_popular_corridor.png",
@@ -4278,7 +4296,8 @@
     "date": "1919–1926",
     "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
-    "sourceUrl": "https://maps.nls.uk/os/one-inch-popular/"
+    "sourceUrl": "https://maps.nls.uk/os/one-inch-popular/",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nls_1930s_land_utilisation_survey_corridor.png",
@@ -4291,7 +4310,8 @@
     "date": "c.1930s",
     "creator": "Land Utilisation Survey of Britain (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
-    "sourceUrl": "https://maps.nls.uk/series/land-utilisation-britain/"
+    "sourceUrl": "https://maps.nls.uk/series/land-utilisation-britain/",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "nls_1945_1947_os_one_inch_new_popular_corridor.png",
@@ -4304,7 +4324,8 @@
     "date": "1945–1947",
     "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
-    "sourceUrl": "https://maps.nls.uk/os/one-inch-new-popular/"
+    "sourceUrl": "https://maps.nls.uk/os/one-inch-new-popular/",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nls_bgs_sheet123_geology_corridor.png",
@@ -4317,7 +4338,8 @@
     "date": "1902–1924",
     "creator": "British Geological Survey (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
-    "sourceUrl": "https://maps.nls.uk/geo/explore/"
+    "sourceUrl": "https://maps.nls.uk/geo/explore/",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2024_aerial_hanley_park.jpg",
@@ -10077,7 +10099,8 @@
     "date": "c.1930s",
     "creator": "London Midland and Scottish Railway (LMS)",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co228592"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co228592",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nrm_1930s_1986_9095_lms_north_stafford_hotel_poster.jpg",
@@ -10090,7 +10113,8 @@
     "date": "c.1930s",
     "creator": "London Midland and Scottish Railway (LMS)",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co230490"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co230490",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nrm_1960_1998_10076_stoke_golden_jubilee_poster.jpg",
@@ -10103,7 +10127,8 @@
     "date": "1960",
     "creator": "British Railways",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co445954"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co445954",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nrm_1900_1995_7850_2_nsr_stained_glass_loco8.jpg",
@@ -10116,7 +10141,8 @@
     "date": "c.1900",
     "creator": "North Staffordshire Railway",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co8184723"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co8184723",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nrm_1900_1995_7850_3_nsr_stained_glass_canal_boat.jpg",
@@ -10129,7 +10155,8 @@
     "date": "c.1900",
     "creator": "North Staffordshire Railway",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co8184724"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co8184724",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg",
@@ -11486,7 +11513,8 @@
     "date": "1577",
     "creator": "Christopher Saxton",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Staffordia_Atlas.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Staffordia_Atlas.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1610_speed_staffordshire_map.jpg",
@@ -11512,7 +11540,8 @@
     "date": "1667",
     "creator": "Joan Blaeu",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Staffordiensis_Comitatvs_-_Atlas_Maior,_vol_5,_map_33_-_Joan_Blaeu,_1667_-_BL_114.h(star).5.(33).jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Staffordiensis_Comitatvs_-_Atlas_Maior,_vol_5,_map_33_-_Joan_Blaeu,_1667_-_BL_114.h(star).5.(33).jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1695_morden_staffordshire_map.jpg",
@@ -11525,7 +11554,8 @@
     "date": "1695",
     "creator": "Robert Morden",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Staffordshire-Morden-1695.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Staffordshire-Morden-1695.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1760_bowen_staffordshire_map.jpg",
@@ -11538,7 +11568,8 @@
     "date": "c.1760",
     "creator": "Emanuel Bowen",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_improved_Map_of_the_county_of_Stafford,_divided_into_its_hundreds..._-_by_Eman_Bowen..._-_btv1b53022952w_(1_of_2).jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_improved_Map_of_the_county_of_Stafford,_divided_into_its_hundreds..._-_by_Eman_Bowen..._-_btv1b53022952w_(1_of_2).jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1805_cary_staffordshire_map.jpg",
@@ -11564,7 +11595,8 @@
     "date": "1806",
     "creator": "John Cary",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_new_Map_of_Staffordshire_divided_into_hundreds..._-_by_John_Cary,_1806_-_btv1b84431896.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_new_Map_of_Staffordshire_divided_into_hundreds..._-_by_John_Cary,_1806_-_btv1b84431896.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1842_pigot_staffordshire_map.jpg",
@@ -11577,7 +11609,8 @@
     "date": "1842",
     "creator": "Pigot & Co.",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pigot_and_Co_(1842)_p2.380_-_Map_of_Staffordshire.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pigot_and_Co_(1842)_p2.380_-_Map_of_Staffordshire.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nls_1944_1972_os_natgrid_1250_corridor.png",
@@ -11590,7 +11623,8 @@
     "date": "1944–1972",
     "creator": "Ordnance Survey (National Library of Scotland tile mosaic)",
     "license": "Public domain",
-    "sourceUrl": "https://maps.nls.uk/os/national-grid/"
+    "sourceUrl": "https://maps.nls.uk/os/national-grid/",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "nls_1897_1907_bartholomew_halfinch_corridor.png",
@@ -11603,7 +11637,8 @@
     "date": "1897–1907",
     "creator": "John Bartholomew & Son (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
-    "sourceUrl": "https://maps.nls.uk/bartholomew/gb/"
+    "sourceUrl": "https://maps.nls.uk/bartholomew/gb/",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nls_1898_1904_os_one_inch_revised_colour_corridor.png",
@@ -11616,7 +11651,8 @@
     "date": "1898–1904",
     "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
-    "sourceUrl": "https://maps.nls.uk/os/one-inch-revised-new-series/"
+    "sourceUrl": "https://maps.nls.uk/os/one-inch-revised-new-series/",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "esri_2026_world_imagery_corridor.png",
@@ -11629,7 +11665,8 @@
     "date": "2026",
     "creator": "Esri, Maxar, Earthstar Geographics, and the GIS User Community",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
+    "sourceUrl": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "pasttrack_beverley_drive_willfield_bentilee_28417.jpg",
@@ -16948,7 +16985,8 @@
     "date": "2 March 1790",
     "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=16823"
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=16823",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "pasttrack_1796_an_address_to_the_public_in_answer_15943.jpg",
@@ -16961,7 +16999,8 @@
     "date": "1 July 1796",
     "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=15943"
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=15943",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "pasttrack_1910_charles_lynam_10809.jpg",
@@ -18430,7 +18469,8 @@
     "date": "7 July 1869",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/d0835.3"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/d0835.3",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "crt_d0835_2.jpg",
@@ -18443,7 +18483,8 @@
     "date": "7 July 1869",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/d0835.2"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/d0835.2",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "crt_d0835_1.jpg",
@@ -18456,7 +18497,8 @@
     "date": "7 July 1869",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/d0835.1"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/d0835.1",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "crt_d0573.jpg",
@@ -18791,7 +18833,8 @@
     "date": "c.1890",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw152.12.5"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw152.12.5",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "crt_bw122_1.jpg",
@@ -18804,7 +18847,8 @@
     "date": "1 July 1948",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw122.1"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw122.1",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "rail_online_p1670081546.jpg",
@@ -19027,7 +19071,8 @@
     "date": "c.1850s",
     "creator": "Science Museum Group / National Railway Museum",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co8011451"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co8011451",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "smg_co206792.jpg",
@@ -19040,7 +19085,8 @@
     "date": "c.1870s",
     "creator": "Science Museum Group / National Railway Museum",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co206792"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co206792",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "smg_co430815.jpg",
@@ -19053,7 +19099,8 @@
     "date": "1906",
     "creator": "Science Museum Group / National Railway Museum",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co430815"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co430815",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "smg_co8412314.jpg",
@@ -19066,7 +19113,8 @@
     "date": "1988",
     "creator": "Science Museum Group / National Railway Museum",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co8412314"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co8412314",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "smg_co217174.jpg",
@@ -19079,7 +19127,8 @@
     "date": "1923–1947",
     "creator": "Science Museum Group / National Railway Museum",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co217174"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co217174",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "smg_co8664940.jpg",
@@ -19092,7 +19141,8 @@
     "date": "1923–1947",
     "creator": "Science Museum Group / National Railway Museum",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co8664940"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co8664940",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "smg_co216578.jpg",
@@ -19105,7 +19155,8 @@
     "date": "1900–1947",
     "creator": "Science Museum Group / National Railway Museum",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co216578"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co216578",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "smg_co225222.jpg",
@@ -19118,7 +19169,8 @@
     "date": "1900–1930",
     "creator": "Science Museum Group / National Railway Museum",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co225222"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co225222",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "smg_co8058313.jpg",
@@ -19131,7 +19183,8 @@
     "date": "1925–1931",
     "creator": "Science Museum Group / National Railway Museum",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co8058313"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co8058313",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "smg_co2751.jpg",
@@ -19144,7 +19197,8 @@
     "date": "1925–1931",
     "creator": "Science Museum Group / National Railway Museum",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co2751"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co2751",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "smg_co425965.jpg",
@@ -19157,7 +19211,8 @@
     "date": "1925–1931",
     "creator": "Science Museum Group / National Railway Museum",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co425965"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co425965",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "va_o1061765_evening_in_burslem_photogr.jpg",
@@ -19184,7 +19239,8 @@
     "date": "1943",
     "creator": "Louisa Puller",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.vam.ac.uk/item/O596454/"
+    "sourceUrl": "https://collections.vam.ac.uk/item/O596454/",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "va_o596446_general_view_of_hanley_and.jpg",
@@ -19197,7 +19253,8 @@
     "date": "1943",
     "creator": "Louisa Puller",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.vam.ac.uk/item/O596446/"
+    "sourceUrl": "https://collections.vam.ac.uk/item/O596446/",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "va_o17245_bethesda_methodist_chapel.jpg",
@@ -19223,7 +19280,8 @@
     "date": "1937",
     "creator": "Alan Ian Ronald",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.vam.ac.uk/item/O17240/"
+    "sourceUrl": "https://collections.vam.ac.uk/item/O17240/",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "va_o1271166_stoke_on_trent_but_shell_o.jpg",
@@ -19236,7 +19294,8 @@
     "date": "c.1935",
     "creator": "Edward Bawden",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.vam.ac.uk/item/O1271166/"
+    "sourceUrl": "https://collections.vam.ac.uk/item/O1271166/",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "wellcome_1902_bucknall_hospital_plan_hcb634vq.jpg",
@@ -19936,7 +19995,8 @@
     "date": "9 May 2023",
     "creator": "Mertbiol",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Stoke_on_Trent.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Stoke_on_Trent.jpg",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "commons_2024_aerial_view_of_fenton_park.jpg",
@@ -19964,7 +20024,8 @@
     "creator": "Gkbediako",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Hanley_bust_station_Stoke-on-Trent.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Hanley_bust_station_Stoke-on-Trent.jpg",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "commons_2024_aerial_view_of_potteries_museum.jpg",
@@ -19978,7 +20039,8 @@
     "creator": "Gkbediako",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Potteries_Museum_and_Art_Gallery_Stoke-on-Trent.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Potteries_Museum_and_Art_Gallery_Stoke-on-Trent.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2025_aerial_view_of_stoke_on_trent_railway.jpg",
@@ -19992,7 +20054,8 @@
     "creator": "Gkbediako",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Stoke-on-Trent_Railway_Station.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Stoke-on-Trent_Railway_Station.jpg",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "flickr_1956_35887536884_rally_in_bucknall_park_whole_pho.jpg",
@@ -21822,7 +21885,8 @@
     "creator": "Science Museum Group / National Railway Museum",
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/documents/aa110002836"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/documents/aa110002836",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "smg_aa110067564.jpg",
@@ -21836,7 +21900,8 @@
     "creator": "Science Museum Group / National Railway Museum",
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/documents/aa110067564"
+    "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/documents/aa110067564",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "rail_online_p604165383.jpg",
@@ -22148,7 +22213,8 @@
     "date": "1933",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW042659"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW042659",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "bfa_1933_epw042660_epw042660_england_1933.jpg",
@@ -22161,7 +22227,8 @@
     "date": "1933",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW042660"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW042660",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "bfa_1929_epw026990_epw026990_england_1929.jpg",
@@ -22174,7 +22241,8 @@
     "date": "1929",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW026990"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW026990",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "bfa_1929_epw026997_epw026997_england_1929.jpg",
@@ -22187,7 +22255,8 @@
     "date": "1929",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW026997"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW026997",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "bfa_1933_epw041807_epw041807_england_1933.jpg",
@@ -22200,7 +22269,8 @@
     "date": "1933",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW041807"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW041807",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "bfa_1933_epw041808_epw041808_england_1933.jpg",
@@ -22213,7 +22283,8 @@
     "date": "1933",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW041808"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW041808",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "bfa_1929_epw028018_epw028018_england_1929.jpg",
@@ -22226,7 +22297,8 @@
     "date": "1929",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW028018"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW028018",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "bfa_1930_epw034093_epw034093_england_1930.jpg",
@@ -22265,7 +22337,8 @@
     "date": "1937",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW054087"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW054087",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "bfa_1946_eaw001884_eaw001884_england_1946.jpg",
@@ -22460,7 +22533,8 @@
     "date": "1929",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW028093"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW028093",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "bfa_1929_epw028094_epw028094_england_1929.jpg",
@@ -22473,7 +22547,8 @@
     "date": "1929",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW028094"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW028094",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "bfa_1929_epw028096_epw028096_england_1929.jpg",
@@ -22486,7 +22561,8 @@
     "date": "1929",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW028096"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW028096",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "bfa_1929_epw028097_epw028097_england_1929.jpg",
@@ -22499,7 +22575,8 @@
     "date": "1929",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW028097"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW028097",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "bfa_1929_epw028098_epw028098_england_1929.jpg",
@@ -22512,7 +22589,8 @@
     "date": "1929",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW028098"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW028098",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "bfa_1929_epw026965_epw026965_england_1929.jpg",
@@ -22525,7 +22603,8 @@
     "date": "1929",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW026965"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW026965",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "bfa_1929_epw026966_epw026966_england_1929.jpg",
@@ -22538,7 +22617,8 @@
     "date": "1929",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW026966"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW026966",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "bfa_1929_epw026967_epw026967_england_1929.jpg",
@@ -22551,7 +22631,8 @@
     "date": "1929",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW026967"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW026967",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "bfa_1929_epw026972_epw026972_england_1929.jpg",
@@ -22564,7 +22645,8 @@
     "date": "1929",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW026972"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW026972",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "bfa_1929_epw026973_epw026973_england_1929.jpg",
@@ -22577,7 +22659,8 @@
     "date": "1929",
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW026973"
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW026973",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "mace_1958_midlands_news_07051958_wedgwood_pott.jpg",
@@ -22675,7 +22758,8 @@
     "creator": "Gkbediako",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arial_view_of_Holden_Lane_Pools_Nature_Reserve.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arial_view_of_Holden_Lane_Pools_Nature_Reserve.jpg",
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "commons_2024_arial_view_of_longton_park_stoke_on_tren.jpg",
@@ -22689,7 +22773,8 @@
     "creator": "Gkbediako",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arial_view_of_Longton_Park_Stoke-On-Trent.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arial_view_of_Longton_Park_Stoke-On-Trent.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2016_cobridge_former_railway_bridge_5141292.jpg",
@@ -23342,7 +23427,8 @@
     "date": "1671",
     "creator": "Wenceslaus Hollar & Richard Blome",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Mapp_of_Staffordshire_with_its_Hundreds_(BM_1864,1114.39).jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Mapp_of_Staffordshire_with_its_Hundreds_(BM_1864,1114.39).jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1686_robert_plot_staffordshire.jpg",
@@ -23355,7 +23441,8 @@
     "date": "1682–1686",
     "creator": "Robert Plot & Joseph Browne",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PlotStaffs.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PlotStaffs.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1724_moll_staffordshire.jpg",
@@ -23368,7 +23455,8 @@
     "date": "1724",
     "creator": "Herman Moll",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stafford_Shire_-_By_H._Moll_Geographer_-_btv1b53056263d.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stafford_Shire_-_By_H._Moll_Geographer_-_btv1b53056263d.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1742_badeslade_toms_staffordshire.jpg",
@@ -23381,7 +23469,8 @@
     "date": "1742",
     "creator": "Thomas Badeslade & William Henry Toms",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Map_of_Stafford_Shire_-_North_West_from_London_-_T._Badeslade_delin._;_W._H._Toms_sculpt._-_btv1b53056856m.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Map_of_Stafford_Shire_-_North_West_from_London_-_T._Badeslade_delin._;_W._H._Toms_sculpt._-_btv1b53056856m.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1749_hinton_staffordshire.jpg",
@@ -23394,7 +23483,8 @@
     "date": "1749",
     "creator": "John Hinton (Universal Magazine)",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:County_of_Stafford_divided_into_hundreds_-_1749.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:County_of_Stafford_divided_into_hundreds_-_1749.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1800_aikin_staffordshire.jpg",
@@ -23407,7 +23497,8 @@
     "date": "1800",
     "creator": "John Aikin",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aikin(1800)_p165_-_Staffordshire.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aikin(1800)_p165_-_Staffordshire.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1824_gray_staffordshire.jpg",
@@ -23420,7 +23511,8 @@
     "date": "1824",
     "creator": "George Carrington Gray",
     "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray1824.staffs.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray1824.staffs.jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1836_osd_329_betley.jpg",
@@ -23434,7 +23526,8 @@
     "creator": "Ordnance Survey (British Library)",
     "license": "Open Government Licence v1.0",
     "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Betley_(OSD_329).jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Betley_(OSD_329).jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1836_osd_333_sandon.jpg",
@@ -23448,7 +23541,8 @@
     "creator": "Henry Stevens (Draughtsman)",
     "license": "Open Government Licence v1.0",
     "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Sandon_(OSD_333).jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Sandon_(OSD_333).jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1837_osd_351_macclesfield.jpg",
@@ -23462,7 +23556,8 @@
     "creator": "Ordnance Survey (British Library)",
     "license": "Open Government Licence v1.0",
     "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Macclesfield_(OSD_351).jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Macclesfield_(OSD_351).jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1843_dugdale_staffordshire.jpg",
@@ -23476,7 +23571,8 @@
     "creator": "Thomas Dugdale & John Archer",
     "license": "No restrictions",
     "licenseUrl": "https://www.flickr.com/commons/usage/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:82_of_'England_and_Wales_Delineated,_etc'_(11032366643).jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:82_of_'England_and_Wales_Delineated,_etc'_(11032366643).jpg",
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1868_national_gazetteer_staffordshire.jpg",
@@ -23490,6 +23586,7 @@
     "creator": "William Hughes (Virtue & Co., National Gazetteer)",
     "license": "No restrictions",
     "licenseUrl": "https://www.flickr.com/commons/usage/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:572_of_'The_National_Gazetteer_of_Great_Britain_and_Ireland._(Edited_by_N._E._S._A._H.)'_(11085869205).jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:572_of_'The_National_Gazetteer_of_Great_Britain_and_Ireland._(Edited_by_N._E._S._A._H.)'_(11085869205).jpg",
+    "linkageScope": "wider_potteries_unpinned"
   }
 ]

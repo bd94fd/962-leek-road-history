@@ -42,6 +42,7 @@ interface ArchiveSearchPopoverProps {
   selectedSection: string;
   onSelectSection: (section: string) => void;
   includeResearchNotes?: boolean;
+  hiddenResearchHitCount?: number;
   onToggleResearchNotes?: () => void;
   onSelectSuggestion: (suggestion: string) => void;
   expandedProviders: ReadonlySet<string>;
@@ -316,6 +317,7 @@ const ArchiveSearchPopover = memo(function ArchiveSearchPopover({
   selectedSection,
   onSelectSection,
   includeResearchNotes = false,
+  hiddenResearchHitCount = 0,
   onToggleResearchNotes,
   onSelectSuggestion,
   expandedProviders,
@@ -403,6 +405,27 @@ const ArchiveSearchPopover = memo(function ArchiveSearchPopover({
                 No verified records match “{query.trim()}”. Try one of these verified archive
                 queries:
               </p>
+              {!includeResearchNotes && hiddenResearchHitCount > 0 && onToggleResearchNotes && (
+                <div
+                  data-testid="search-hidden-research-banner"
+                  className="p-3 rounded-lg bg-surface-muted border border-control-border flex flex-wrap items-center justify-between gap-2 text-xs text-ink-primary"
+                >
+                  <span>
+                    <strong>
+                      {hiddenResearchHitCount} {hiddenResearchHitCount === 1 ? 'match' : 'matches'}
+                    </strong>{' '}
+                    found in unverified research notes &amp; excluded lookalikes.
+                  </span>
+                  <button
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={onToggleResearchNotes}
+                    className="inline-flex items-center px-3 py-1.5 min-h-[32px] rounded-full bg-blue-brick text-white hover:bg-blue-brick-hover font-semibold transition-colors cursor-pointer"
+                  >
+                    Show research notes
+                  </button>
+                </div>
+              )}
               <div className="flex flex-wrap items-center gap-1.5">
                 {ZERO_RESULT_SUGGESTIONS.map((suggestion) => (
                   <button

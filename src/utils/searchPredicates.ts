@@ -1,7 +1,9 @@
 import type { ExcludedHomonymRecord } from '../data/checklistData';
 import type { FollowUpTask, UnconfirmedLeadItem } from '../data/deriveHistory';
+import type { LocalGlossaryTerm } from '../data/localGlossary';
 import type { EnrichedLocalStory, WalkingAdventure } from '../data/localStories';
 import type {
+  ArcGisGeoJsonOverlay,
   BgsBoreholeRecord,
   GeologyWmsOverlay,
   HistoricAerialView,
@@ -9,6 +11,7 @@ import type {
   LocalMapPlate,
   MapLandmark,
   StatutoryHeritageRecord,
+  TerraceCorridorOutline,
 } from '../data/mapData';
 import type { SecondaryLeadRecord } from '../data/secondaryLeadsData';
 import type {
@@ -303,16 +306,36 @@ export function matchesFollowUpTaskQuery(task: FollowUpTask, normalizedQuery: st
   );
 }
 
+export function getStorySearchText(
+  story: EnrichedLocalStory,
+  adventure?: StoryAdventureMetadata,
+  audioSearchExtra?: string
+): string {
+  const base = `${story.title} ${story.era} ${story.hook} ${story.paragraphs.join(' ')} ${story.spotToday} ${story.didYouKnow} ${story.landmark.title} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''}`;
+  return audioSearchExtra ? `${base} ${audioSearchExtra}` : base;
+}
+
 export function matchesStoryQuery(
   story: EnrichedLocalStory,
   normalizedQuery: string,
-  adventure?: StoryAdventureMetadata
+  adventure?: StoryAdventureMetadata,
+  audioSearchExtra?: string
 ): boolean {
   if (!normalizedQuery) return true;
-  return matchesQueryText(
-    `${story.title} ${story.era} ${story.hook} ${story.paragraphs.join(' ')} ${story.spotToday} ${story.didYouKnow} ${story.landmark.title} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''}`,
-    normalizedQuery
-  );
+  return matchesQueryText(getStorySearchText(story, adventure, audioSearchExtra), normalizedQuery);
+}
+
+export function getGlossaryTermSearchText(entry: LocalGlossaryTerm): string {
+  return `${entry.id} ${entry.term} ${entry.plainEnglish} glossary local term potteries`;
+}
+
+export function getArcGisOverlaySearchText(overlay: ArcGisGeoJsonOverlay): string {
+  const sublayerLabels = overlay.sublayers.map((s) => s.label).join(' ');
+  return `${overlay.id} ${overlay.label} ${overlay.shortLabel} ${overlay.description} ${overlay.attribution} ${sublayerLabels} live vector arcgis geojson overlay`;
+}
+
+export function getCorridorHighlightSearchText(outline: TerraceCorridorOutline): string {
+  return `${outline.id} ${outline.label} ${outline.description} corridor highlight terrace footprint osm`;
 }
 
 export function getHistoricOverlaySearchText(layer: HistoricOverlayLayer): string {

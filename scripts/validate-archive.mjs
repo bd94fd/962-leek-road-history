@@ -2874,13 +2874,12 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       );
     }
     if (
-      entry.category === 'Historic Photographs' &&
       !mappedFiles.has(entry.file) &&
       scope !== 'story_only_corridor' &&
       scope !== 'wider_potteries_unpinned'
     ) {
       addError(
-        `src/data/landmarkIndex.ts: Historic Photographs plate "${entry.file}" is not geo-mapped to any landmark and has no declarative linkageScope in src/data/imageManifest.json`
+        `src/data/landmarkIndex.ts: ${entry.category} plate "${entry.file}" is not geo-mapped to any landmark and has no declarative linkageScope in src/data/imageManifest.json`
       );
     }
     if (
@@ -3452,6 +3451,11 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
 
   // 12) Wave 77: Built-in Story Coverage Guardrail
   const localStoriesMod = await loadTsModule(path.join(ROOT, 'src', 'data', 'localStories.ts'));
+  const storyThemesMod = await loadTsModule(path.join(ROOT, 'src', 'data', 'storyThemes.ts'));
+  const storyResidentsMod = await loadTsModule(
+    path.join(ROOT, 'src', 'data', 'storyResidentsIndex.ts')
+  );
+  const residentsMod = await loadTsModule(path.join(ROOT, 'src', 'data', 'residentsData.ts'));
   const galleryMod = await loadTsModule(path.join(ROOT, 'src', 'data', 'galleryData.ts'));
   const manifestList = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'src', 'data', 'imageManifest.json'), 'utf8')
@@ -3459,6 +3463,12 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   const manifestFileSet = new Set(manifestList.map((entry) => entry.file));
   const storiesList = localStoriesMod.LOCAL_STORIES ?? [];
   const summariesList = localStoriesIndexMod.LOCAL_STORY_SUMMARIES ?? [];
+  const validStoryThemeIds = new Set(
+    (storyThemesMod.STORY_THEMES ?? []).map((t) => t.id).filter((id) => id !== 'all')
+  );
+  const storyResidentsMap = storyResidentsMod.STORY_RESIDENTS_BY_STORY_ID ?? {};
+  const historicalResidentNames = new Set((residentsMod.RESIDENTS ?? []).map((r) => r.name));
+  const representedResidentNames = new Set();
   const galleryItemsList = galleryMod.GALLERY_ITEMS ?? [];
   const landmarkIdSet = new Set((mapDataMod.MAP_LANDMARKS ?? []).map((lm) => lm.id));
 
@@ -3497,6 +3507,38 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   for (let i = 0; i < storiesList.length; i++) {
     const story = storiesList[i];
     const summary = summariesList[i];
+    if (!Array.isArray(story.themeIds) || story.themeIds.length === 0) {
+      addError(
+        `Story coverage guardrail (${story.id}): LOCAL_STORIES entry must define a non-empty themeIds array`
+      );
+    } else {
+      for (const themeId of story.themeIds) {
+        if (!validStoryThemeIds.has(themeId)) {
+          addError(
+            `Story coverage guardrail (${story.id}): invalid themeId "${themeId}" in src/data/localStories.ts`
+          );
+        }
+      }
+      if (
+        !summary ||
+        !Array.isArray(summary.themeIds) ||
+        JSON.stringify(summary.themeIds) !== JSON.stringify(story.themeIds)
+      ) {
+        addError(
+          `Story coverage guardrail (${story.id}): LOCAL_STORY_SUMMARIES.themeIds drifted from LOCAL_STORIES — run "npm run sync:storytelling-indexes"`
+        );
+      }
+    }
+    const storyResidents = storyResidentsMap[story.id];
+    if (!Array.isArray(storyResidents) || storyResidents.length === 0) {
+      addError(
+        `Story coverage guardrail (${story.id}): STORY_RESIDENTS_BY_STORY_ID has no mapped residents — run "npm run sync:storytelling-indexes"`
+      );
+    } else {
+      for (const resident of storyResidents) {
+        if (resident?.name) representedResidentNames.add(resident.name);
+      }
+    }
     if (!landmarkIdSet.has(story.landmarkId)) {
       addError(
         `Story coverage guardrail (${story.id}): landmarkId "${story.landmarkId}" not found in MAP_LANDMARKS`
@@ -3546,6 +3588,14 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
           `Story coverage guardrail (${story.id}): galleryQuery "${q}" matches only ${matchCount} gallery item(s) (minimum 3)`
         );
       }
+    }
+  }
+
+  for (const residentName of historicalResidentNames) {
+    if (!representedResidentNames.has(residentName)) {
+      addError(
+        `Story coverage guardrail: historical resident "${residentName}" never appears in STORY_RESIDENTS_BY_STORY_ID`
+      );
     }
   }
 

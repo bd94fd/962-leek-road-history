@@ -73,8 +73,8 @@ export function SavedItemAnnotations({
             key={tag}
             className={
               isDark
-                ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 border border-white/25 text-xs font-medium text-white'
-                : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-muted border border-control-border text-xs font-medium text-ink-primary'
+                ? 'inline-flex items-center gap-0.5 pl-2 pr-0.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-xs font-medium text-white'
+                : 'inline-flex items-center gap-0.5 pl-2 pr-0.5 py-0.5 rounded-full bg-surface-muted border border-control-border text-xs font-medium text-ink-primary'
             }
           >
             <span>{tag}</span>
@@ -85,8 +85,8 @@ export function SavedItemAnnotations({
                 aria-label={`Remove tag ${tag} from ${itemLabel}`}
                 className={
                   isDark
-                    ? 'inline-flex items-center justify-center rounded-full text-white/80 hover:text-white cursor-pointer'
-                    : 'inline-flex items-center justify-center rounded-full text-ink-secondary hover:text-potteries-brick cursor-pointer'
+                    ? 'inline-flex items-center justify-center min-w-[24px] min-h-[24px] rounded-full text-white/80 hover:text-white cursor-pointer'
+                    : 'inline-flex items-center justify-center min-w-[24px] min-h-[24px] rounded-full text-ink-secondary hover:text-potteries-brick cursor-pointer'
                 }
               >
                 <X className="w-3 h-3" aria-hidden="true" />
@@ -111,8 +111,8 @@ export function SavedItemAnnotations({
               aria-label={`Add tag for ${itemLabel}`}
               className={
                 isDark
-                  ? 'w-28 px-2.5 py-1.5 min-h-[36px] rounded-md border border-white/25 bg-black/40 text-xs text-white placeholder:text-white/55 focus:outline-hidden focus:border-white/60'
-                  : 'w-24 px-2 py-0.5 rounded-md border border-control-border bg-white text-xs text-ink-primary placeholder:text-ink-secondary/70 focus:outline-hidden focus:border-blue-brick'
+                  ? 'archive-input-dark w-28 px-2.5 py-1.5 min-h-[36px] rounded-md text-xs'
+                  : 'archive-input-light w-24 px-2 py-0.5 rounded-md text-xs'
               }
             />
             <button
@@ -122,7 +122,7 @@ export function SavedItemAnnotations({
               aria-label={`Save tag for ${itemLabel}`}
               className={
                 isDark
-                  ? 'inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-md border border-white/25 bg-white/10 text-white hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-default transition-colors'
+                  ? 'inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-md border border-white/50 bg-white/10 text-white hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-default transition-colors'
                   : 'inline-flex items-center justify-center w-6 h-6 rounded-md border border-control-border bg-white text-ink-secondary hover:text-blue-brick hover:bg-surface-muted disabled:opacity-40 cursor-pointer disabled:cursor-default transition-colors'
               }
             >
@@ -165,8 +165,8 @@ export function SavedItemAnnotations({
           aria-label={`Research note for ${itemLabel}`}
           className={
             isDark
-              ? 'w-full px-2.5 py-1.5 min-h-[36px] rounded-md border border-white/25 bg-black/40 text-xs text-white placeholder:text-white/55 focus:outline-hidden focus:border-white/60'
-              : 'w-full px-2 py-1 rounded-md border border-border-hairline bg-white text-xs text-ink-primary placeholder:text-ink-secondary/70 focus:outline-hidden focus:border-blue-brick'
+              ? 'archive-input-dark w-full px-2.5 py-1.5 min-h-[36px] rounded-md text-xs'
+              : 'archive-input-light w-full px-2 py-1 rounded-md text-xs'
           }
         />
       )}

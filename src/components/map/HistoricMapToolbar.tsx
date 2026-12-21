@@ -347,9 +347,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
             <button
               type="button"
               aria-label={
-                activeToolCount > 0
-                  ? `More map tools (${activeToolCount} active)`
-                  : 'More map tools'
+                activeToolCount > 0 ? `More map tools ${activeToolCount} active` : 'More map tools'
               }
               aria-expanded={moreToolsOpen}
               aria-controls="historic-map-mobile-tools-drawer"
@@ -363,12 +361,15 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
               <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>More map tools</span>
               {activeToolCount > 0 && (
-                <span
-                  data-testid="more-tools-active-count"
-                  className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-white text-xs font-mono-ref"
-                >
-                  {activeToolCount}
-                </span>
+                <>
+                  {' '}
+                  <span
+                    data-testid="more-tools-active-count"
+                    className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-white text-xs font-mono-ref"
+                  >
+                    {activeToolCount}
+                  </span>
+                </>
               )}
             </button>
           </div>
@@ -458,7 +459,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
               type="button"
               aria-label={
                 activeLayerFilterCount > 0 || tourActive
-                  ? `More map tools (${activeLayerFilterCount + (tourActive ? 1 : 0)} active)`
+                  ? `More map tools ${activeLayerFilterCount + (tourActive ? 1 : 0)} active`
                   : 'More map tools'
               }
               aria-expanded={moreToolsOpen}
@@ -478,12 +479,15 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                 More map tools
               </span>
               {(activeLayerFilterCount > 0 || tourActive) && (
-                <span
-                  data-testid="more-tools-active-count"
-                  className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-white text-xs font-mono-ref"
-                >
-                  {activeLayerFilterCount + (tourActive ? 1 : 0)}
-                </span>
+                <>
+                  {' '}
+                  <span
+                    data-testid="more-tools-active-count"
+                    className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-white text-xs font-mono-ref"
+                  >
+                    {activeLayerFilterCount + (tourActive ? 1 : 0)}
+                  </span>
+                </>
               )}
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform ${moreToolsOpen ? 'rotate-180' : ''}`}

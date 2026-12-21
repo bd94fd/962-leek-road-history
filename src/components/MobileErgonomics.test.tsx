@@ -700,7 +700,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     expect(sourcesLabel.className).toContain('@[340px]:inline');
     expect(sourcesLabel.className).not.toContain('sm:inline');
 
-    const link = screen.getByRole('link', { name: /HM Land Registry/i });
+    const link = screen.getByRole('link', { name: /^HM Land Registry/i });
     const nowrapJoin = link.querySelector('span.whitespace-nowrap');
     expect(nowrapJoin).toBeTruthy();
     expect(nowrapJoin?.querySelector('svg')).toBeTruthy();

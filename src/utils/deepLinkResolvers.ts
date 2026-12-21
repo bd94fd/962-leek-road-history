@@ -15,7 +15,6 @@ import {
   getSecondaryLeadRecordId,
   getSoldPrice962RecordId,
   getSourceRecordId,
-  getStoryRecordId,
   getTerraceBayRecordId,
   getTimelineRecordId,
   TERRACE_PASSAGE_RECORD_ID,
@@ -132,15 +131,10 @@ export async function hasDeepLinkItem(tab: TabId, itemId: string): Promise<boole
       );
     }
     case 'explore': {
-      if (itemId === 'family-stamp-book-heading') return true;
-      const { LOCAL_STORY_SUMMARIES } = await import('../data/localStoriesIndex');
-      return LOCAL_STORY_SUMMARIES.some(
-        (story) => getStoryRecordId(story.id) === itemId || story.id === itemId
-      );
+      return itemId === 'family-stamp-book-heading';
     }
     case 'gallery': {
-      const { GALLERY_BY_FILE } = await import('../data/galleryData');
-      return GALLERY_BY_FILE.has(itemId);
+      return false;
     }
   }
 }

@@ -880,7 +880,6 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
       'iwm_memorial_13561_nsr_arch',
       'smg_1919_st_pauls_railwaymen',
       'bho_vch_botteslow',
-      'sro_d3098_14_46',
     ];
     for (const sid of restoredSourceIds) {
       expect(
@@ -888,6 +887,10 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
         `Expected restored source ${sid} to have at least one backlink`
       ).toBeGreaterThan(0);
     }
+    // Single-source archive records (like sro_d3098_14_46) intentionally omit self-referential Archive backlinks
+    expect((backlinks.get('sro_d3098_14_46') ?? []).some((l) => l.section === 'Archive')).toBe(
+      false
+    );
 
     // Verify Compare backlinks exist and carry comparePairId
     const compareEntry = Array.from(backlinks.entries()).find(([, links]) =>

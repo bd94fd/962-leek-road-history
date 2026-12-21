@@ -259,7 +259,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
       name: /^Map \d+, choose a linked landmark$/,
     });
     expect(mapPickerButtons.length).toBeGreaterThan(0);
-    expect(mapPickerButtons[0].textContent).toMatch(/^Map\d+$/);
+    expect(mapPickerButtons[0].textContent).toMatch(/^Map \d+$/);
   });
 
   it('#6 AudioTourMiniPlayer renders playback rate cycler, segment progress, and Open Stop for guided tour stops', async () => {

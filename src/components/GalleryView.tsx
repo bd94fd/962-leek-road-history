@@ -1469,7 +1469,7 @@ const GalleryView = memo(function GalleryView({
                               className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
                             >
                               <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
-                              <span>Map</span>
+                              <span>Map</span>{' '}
                               <span className="inline-flex items-center justify-center min-w-[18px] h-4 px-1 rounded bg-[#1F4E5F]/15 text-xs font-mono-ref font-bold tabular-nums leading-none">
                                 {landmarkIds.length}
                               </span>

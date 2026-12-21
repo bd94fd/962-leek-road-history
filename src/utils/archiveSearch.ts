@@ -9,6 +9,7 @@ import {
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { deriveArchiveSlots } from '../data/deriveHistory';
 import imageManifest from '../data/imageManifest.json';
+import { LOCAL_GLOSSARY_TERMS } from '../data/localGlossary';
 import {
   ENRICHED_LOCAL_STORIES,
   type EnrichedLocalStory,
@@ -17,7 +18,9 @@ import {
   type WalkingAdventureId,
 } from '../data/localStories';
 import {
+  ARCGIS_GEOJSON_OVERLAYS,
   BGS_BOREHOLES,
+  CORRIDOR_HIGHLIGHTS,
   GEOLOGY_WMS_OVERLAYS,
   GUIDED_TOURS,
   HISTORIC_AERIAL_VIEWS,
@@ -63,13 +66,17 @@ import {
   TERRACE_PASSAGE_RECORD_ID,
 } from './recordIds';
 import {
+  getArcGisOverlaySearchText,
+  getCorridorHighlightSearchText,
   getExcludedHomonymSearchText,
   getGallerySearchText,
   getGeologyWmsSearchText,
+  getGlossaryTermSearchText,
   getHistoricAerialViewSearchText,
   getHistoricOverlaySearchText,
   getLocalMapPlateSearchText,
   getSecondaryLeadSearchText,
+  getStorySearchText,
   matchesPreNormalizedTokens,
   matchesTokenInHaystack,
   normalizeQuery,
@@ -321,7 +328,7 @@ function advanceSearchIndexChunk(): boolean {
               subtitle: `${story.era} · ${story.landmark.shortTitle}${audioSubtitle}`,
               story,
             },
-            `${story.title} ${story.era} ${story.hook} ${story.paragraphs.join(' ')} ${story.spotToday} ${story.didYouKnow} ${story.landmark.title} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''} ${audioMeta.searchExtra}`
+            getStorySearchText(story, adventure, audioMeta.searchExtra)
           );
         }),
       });
@@ -687,7 +694,55 @@ function advanceSearchIndexChunk(): boolean {
               getLocalMapPlateSearchText(plate)
             )
           ),
+          ...ARCGIS_GEOJSON_OVERLAYS.map((overlay) =>
+            createIndexedEntry(
+              {
+                id: `map-arcgis-${overlay.id}`,
+                section: 'Map',
+                tab: 'map',
+                title: overlay.label,
+                subtitle: `Live Vector Layer · ${overlay.shortLabel}`,
+              },
+              getArcGisOverlaySearchText(overlay)
+            )
+          ),
+          ...CORRIDOR_HIGHLIGHTS.map((outline) =>
+            createIndexedEntry(
+              {
+                id: `map-corridor-${outline.id}`,
+                focusTargetId: '962-leek-road',
+                section: 'Map',
+                tab: 'map',
+                title: outline.label,
+                subtitle: 'Trent Terrace Corridor Footprint',
+              },
+              getCorridorHighlightSearchText(outline)
+            )
+          ),
         ],
+      });
+      state.providers.push({
+        id: 'local-glossary',
+        section: buildNavSectionLabel('explore', 'Local Glossary'),
+        tab: 'explore',
+        overflowMode: 'inline-expand',
+        entries: LOCAL_GLOSSARY_TERMS.map((entry) => {
+          const matchingStory = ENRICHED_LOCAL_STORIES.find((story) => {
+            const text = `${story.title} ${story.hook} ${story.paragraphs.join(' ')}`;
+            return entry.patterns.some((pattern) => pattern.test(text));
+          });
+          return createIndexedEntry(
+            {
+              id: `glossary-${entry.id}`,
+              section: buildNavSectionLabel('explore', 'Local Glossary'),
+              tab: 'explore',
+              title: entry.term,
+              subtitle: entry.plainEnglish,
+              ...(matchingStory ? { story: matchingStory } : {}),
+            },
+            getGlossaryTermSearchText(entry)
+          );
+        }),
       });
       state.stepIndex += 1;
       return false;
@@ -1080,6 +1135,26 @@ const RESEARCH_NOTE_PROVIDER_IDS: ReadonlySet<string> = new Set([
 
 export interface ArchiveSearchOptions {
   includeResearchNotes?: boolean;
+}
+
+export function countHiddenResearchHits(rawQuery: string): number {
+  const q = normalizeQuery(rawQuery);
+  if (!q) return 0;
+  const tokens = tokenizeQuery(q);
+  if (tokens.length === 0) return 0;
+
+  const index = getSearchIndex();
+  let count = 0;
+  for (let i = 0; i < index.length; i += 1) {
+    const provider = index[i];
+    if (!RESEARCH_NOTE_PROVIDER_IDS.has(provider.id)) continue;
+    for (let j = 0; j < provider.entries.length; j += 1) {
+      if (matchesPreNormalizedTokens(provider.entries[j].haystackLower, tokens)) {
+        count += 1;
+      }
+    }
+  }
+  return count;
 }
 
 export function searchArchive(

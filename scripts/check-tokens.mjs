@@ -490,53 +490,70 @@ export function runTokenChecks() {
       violations.push(...findSub12PxFontViolations(line, rel, i + 1));
     }
 
-    // 3. Enforce WCAG 2.2 SC 1.4.11 non-text contrast: interactive <button> elements must not use border-border-hairline
+    // 3. Enforce WCAG 2.2 SC 1.4.11 non-text contrast and SC 2.4.7 focus visibility on interactive controls
     if (file.endsWith('.tsx')) {
-      let idx = 0;
-      while (idx < content.length) {
-        const start = content.indexOf('<button', idx);
-        if (start === -1) break;
-        const nextChar = content[start + 7] ?? '';
-        if (!/[\s/>]/.test(nextChar)) {
-          idx = start + 7;
-          continue;
-        }
-        // Scan to closing '>' of opening <button ...> tag, skipping JSX {...} expressions and quoted strings
-        let pos = start + 7;
-        let braceDepth = 0;
-        let quote = null;
-        while (pos < content.length) {
-          const ch = content[pos];
-          if (quote) {
-            if (ch === '\\') {
-              pos += 2;
-              continue;
-            }
-            if (ch === quote) quote = null;
-          } else if (ch === '"' || ch === "'" || ch === '`') {
-            quote = ch;
-          } else if (ch === '{') {
-            braceDepth += 1;
-          } else if (ch === '}' && braceDepth > 0) {
-            braceDepth -= 1;
-          } else if (ch === '>' && braceDepth === 0) {
-            break;
+      const controlTags = ['button', 'input', 'select', 'textarea'];
+      for (const tagName of controlTags) {
+        const needle = `<${tagName}`;
+        let idx = 0;
+        while (idx < content.length) {
+          const start = content.indexOf(needle, idx);
+          if (start === -1) break;
+          const nextChar = content[start + needle.length] ?? '';
+          if (!/[\s/>]/.test(nextChar)) {
+            idx = start + needle.length;
+            continue;
           }
-          pos += 1;
-        }
-        const openTag = content.slice(start, pos + 1);
-        if (/\bborder-border-hairline\b/.test(openTag)) {
+          // Scan to closing '>' of opening tag, skipping JSX {...} expressions and quoted strings
+          let pos = start + needle.length;
+          let braceDepth = 0;
+          let quote = null;
+          while (pos < content.length) {
+            const ch = content[pos];
+            if (quote) {
+              if (ch === '\\') {
+                pos += 2;
+                continue;
+              }
+              if (ch === quote) quote = null;
+            } else if (ch === '"' || ch === "'" || ch === '`') {
+              quote = ch;
+            } else if (ch === '{') {
+              braceDepth += 1;
+            } else if (ch === '}' && braceDepth > 0) {
+              braceDepth -= 1;
+            } else if (ch === '>' && braceDepth === 0) {
+              break;
+            }
+            pos += 1;
+          }
+          const openTag = content.slice(start, pos + 1);
           const lineNum = content.slice(0, start).split(/\r?\n/).length;
-          violations.push({
-            file: rel,
-            line: lineNum,
-            kind: 'button-border-contrast',
-            token: 'border-border-hairline',
-            detail:
-              'Interactive <button> uses low-contrast "border-border-hairline" (fails WCAG 2.2 SC 1.4.11) — use "border-control-border" instead',
-          });
+          if (/\bborder-border-hairline\b/.test(openTag)) {
+            violations.push({
+              file: rel,
+              line: lineNum,
+              kind:
+                tagName === 'button' ? 'button-border-contrast' : 'form-control-border-contrast',
+              token: 'border-border-hairline',
+              detail: `Interactive <${tagName}> uses low-contrast "border-border-hairline" (fails WCAG 2.2 SC 1.4.11) — use "border-control-border" or ".archive-input-light" instead`,
+            });
+          }
+          if (
+            tagName !== 'button' &&
+            /\bfocus:outline-hidden\b/.test(openTag) &&
+            !/\bfocus-visible:(?:outline-|ring-)/.test(openTag)
+          ) {
+            violations.push({
+              file: rel,
+              line: lineNum,
+              kind: 'form-control-focus-visible',
+              token: 'focus:outline-hidden',
+              detail: `Form control <${tagName}> strips focus outline with "focus:outline-hidden" without a "focus-visible:outline-" or "focus-visible:ring-" replacement (fails WCAG 2.2 SC 2.4.7)`,
+            });
+          }
+          idx = pos + 1;
         }
-        idx = pos + 1;
       }
     }
   }

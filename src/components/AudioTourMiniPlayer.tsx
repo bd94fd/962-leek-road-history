@@ -166,7 +166,7 @@ function MiniPlayerTranscriptDrawer() {
             aria-label="Select British or English speech voice"
             value={preferredVoiceURI ?? ''}
             onChange={(event) => setPreferredVoice?.(event.target.value || null)}
-            className="min-h-[36px] max-w-[240px] rounded-lg bg-white/10 text-white border border-white/20 px-2 py-1 text-xs focus:outline-hidden focus:ring-2 focus:ring-potteries-brick"
+            className="archive-input-dark min-h-[36px] max-w-[240px] rounded-lg px-2 py-1 text-xs"
           >
             <option value="" className="text-ink-primary bg-white">
               Automatic (en-GB)

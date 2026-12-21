@@ -19,5 +19,6 @@ export const ARCHIVE_MEDIA_LABELS = {
 } as const;
 
 export function buildNavSectionLabel(door: PrimaryNavId, subsection: string): string {
-  return `${PRIMARY_NAV_LABELS[door]} · ${subsection}`;
+  const doorLabel = PRIMARY_NAV_LABELS[door];
+  return subsection === doorLabel ? doorLabel : `${doorLabel} · ${subsection}`;
 }

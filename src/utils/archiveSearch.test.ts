@@ -97,7 +97,7 @@ describe('archiveSearch predicates', () => {
     }
 
     const storyGroups = searchArchive('Caldon Canal');
-    const storiesGroup = storyGroups.find((g) => g.section === 'Stories · Stories');
+    const storiesGroup = storyGroups.find((g) => g.section === 'Stories');
     expect(storiesGroup).toBeDefined();
     expect(storiesGroup?.hits[0].story).toBeDefined();
   });

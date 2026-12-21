@@ -64,6 +64,7 @@ import {
 } from '../utils/storyManifestLoader';
 import { useWalkPassport } from '../utils/walkPassport';
 import { CitationList } from './CitationList';
+import { CopyActionButton } from './CopyActionButton';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { ResponsivePicture } from './ResponsivePicture';
 
@@ -111,6 +112,7 @@ function buildFallbackStoryFromSummary(summary: LocalStorySummary): EnrichedLoca
     title: summary.title,
     hook: summary.hook,
     adventureId: summary.adventureId,
+    themeIds: summary.themeIds,
     era: summary.era,
     landmarkId: summary.landmarkId,
     heroImageFile: summary.heroImageFile,
@@ -676,7 +678,7 @@ function StoryReaderModalInner({
                 onClick={() => toggleSavedStory(story.id)}
                 aria-label={
                   isStorySaved
-                    ? `Remove story from research pack: ${story.title}`
+                    ? `Saved in research pack, remove: ${story.title}`
                     : `Save story to research pack: ${story.title}`
                 }
                 className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
@@ -692,19 +694,19 @@ function StoryReaderModalInner({
                 <span className="hidden sm:inline">{isStorySaved ? 'Saved' : 'Save'}</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => void handleShareStory()}
-                aria-label={`Share story: ${story.title}`}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full bg-surface-muted text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
-              >
-                {shareStatus ? (
+              <CopyActionButton
+                copied={Boolean(shareStatus)}
+                idleLabel="Share"
+                idleContext={`story: ${story.title}`}
+                copiedContext={`story link: ${story.title}`}
+                idleIcon={<Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
+                copiedIcon={
                   <Check className="w-3.5 h-3.5 shrink-0 text-[#3E5C45]" aria-hidden="true" />
-                ) : (
-                  <Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                )}
-                <span className="hidden sm:inline">{shareStatus ? 'Copied' : 'Share'}</span>
-              </button>
+                }
+                labelClassName="hidden sm:inline"
+                onClick={() => void handleShareStory()}
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full bg-surface-muted text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
+              />
 
               <button
                 type="button"

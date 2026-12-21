@@ -27,6 +27,12 @@ import type { HashSourceTier, TabId } from '../utils/hashState';
 import { prefersReducedMotion } from '../utils/motion';
 import { getSourceRecordId } from '../utils/recordIds';
 import {
+  buildRepositoryFamilyCatalog,
+  normalizeRepositoryFamily,
+  OTHER_REPOSITORIES_LABEL,
+  resolveCanonicalRepositoryFilter,
+} from '../utils/repositoryFamilies';
+import {
   toggleSavedSource,
   useIsSavedItem,
   useSavedKindCount,
@@ -204,11 +210,18 @@ export default function SourcesTab({
   const lastHandledFocusKeyRef = useRef<string | null>(null);
   const lastSyncedPageFocusKeyRef = useRef<string | null>(null);
 
+  const repositoryCatalog = useMemo(() => buildRepositoryFamilyCatalog(ALL_SOURCES), []);
+  const repositories = repositoryCatalog.options;
+
   const tierFilter = controlledTierFilter ?? internalTierFilter;
-  const repositoryFilter =
+  const rawRepositoryFilter =
     controlledRepositoryFilter !== undefined
       ? (controlledRepositoryFilter ?? 'all')
       : internalRepositoryFilter;
+  const repositoryFilter = useMemo(
+    () => resolveCanonicalRepositoryFilter(rawRepositoryFilter, repositoryCatalog),
+    [rawRepositoryFilter, repositoryCatalog]
+  );
   const savedOnly = controlledSavedOnly ?? internalSavedOnly;
   const sourceSet = useSavedKindSet('source', savedOnly);
   const currentPage = controlledCurrentPage ?? internalCurrentPage;
@@ -261,7 +274,13 @@ export default function SourcesTab({
     initialQuery,
     focusRequestNonce,
     onQueryChange,
-    onQuerySync: () => setCurrentPage(1),
+    onQuerySync: () => {
+      const activeFocusKey = focusedItemId ? `${focusedItemId}:${focusRequestNonce}` : null;
+      if (activeFocusKey && lastSyncedPageFocusKeyRef.current !== activeFocusKey) {
+        return;
+      }
+      setCurrentPage(1);
+    },
     onFocusRequest: () => {
       setTierFilter('all');
       setRepositoryFilter('all');
@@ -310,14 +329,6 @@ export default function SourcesTab({
     return { all: ALL_SOURCES.length, primary, official, secondary };
   }, []);
 
-  const repositories = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const src of ALL_SOURCES) {
-      counts.set(src.repository, (counts.get(src.repository) ?? 0) + 1);
-    }
-    return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  }, []);
-
   const focusedSource = useMemo(
     () =>
       focusedItemId
@@ -337,7 +348,14 @@ export default function SourcesTab({
     const haystackById = tokens.length > 0 ? getSourceHaystackMap(ALL_SOURCES) : null;
     return ALL_SOURCES.filter((src) => {
       if (tierFilter !== 'all' && src.sourceTier !== tierFilter) return false;
-      if (repositoryFilter !== 'all' && src.repository !== repositoryFilter) return false;
+      if (repositoryFilter !== 'all') {
+        const srcFamily = normalizeRepositoryFamily(src.repository);
+        if (repositoryFilter === OTHER_REPOSITORIES_LABEL) {
+          if (!repositoryCatalog.singletonFamilies.has(srcFamily)) return false;
+        } else if (srcFamily !== repositoryFilter) {
+          return false;
+        }
+      }
       if (savedOnly && !sourceSet.has(src.id)) return false;
       if (!q) return true;
       if (isArchiveSlotQuery) {
@@ -347,7 +365,7 @@ export default function SourcesTab({
         ? matchesPreNormalizedTokens(haystackById.get(src.id) ?? '', tokens)
         : true;
     });
-  }, [isPrinting, keyword, tierFilter, repositoryFilter, savedOnly, sourceSet]);
+  }, [isPrinting, keyword, tierFilter, repositoryFilter, repositoryCatalog, savedOnly, sourceSet]);
 
   const totalPages = Math.max(1, Math.ceil(filteredSources.length / SOURCES_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
@@ -440,9 +458,10 @@ export default function SourcesTab({
     setSavedOnly,
   ]);
 
-  // Sync current page to the page containing focusedSource once it is present in filteredSources
+  // Sync current page to the page containing focusedSource once query & filter resets have settled
   useEffect(() => {
     if (isPrinting || !focusedItemId || !focusedSource || focusRequestNonce < 0) return;
+    if (initialQuery !== undefined && keyword !== (initialQuery ?? '')) return;
     const focusKey = `${focusedItemId}:${focusRequestNonce}`;
     if (lastSyncedPageFocusKeyRef.current === focusKey) return;
     const focusedIndex = filteredSources.findIndex(
@@ -457,6 +476,8 @@ export default function SourcesTab({
     focusedItemId,
     focusedSource,
     focusRequestNonce,
+    initialQuery,
+    keyword,
     filteredSources,
     setCurrentPage,
   ]);
@@ -798,12 +819,12 @@ export default function SourcesTab({
                             href={archivedUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            aria-label={`Archived copy · ${archive.capturedAt} for ${src.label} (opens in new tab)`}
                             className="inline-flex items-center gap-1 min-h-[36px] sm:min-h-[28px] text-blue-brick hover:text-potteries-brick hover:underline transition-colors"
                           >
                             <span>Archived copy</span>
                             <span>· {archive.capturedAt}</span>
                             <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                            <span className="sr-only"> (opens in new tab)</span>
                           </a>
                         </span>
                       )}
