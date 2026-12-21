@@ -59,11 +59,9 @@ describe('comparisonPairsIndex', () => {
       'greasley-road-eaves-lane',
     ]);
     expect(findComparisonIdsForLandmark('milton-crossroads-caldon-canal')).toEqual([
-      'st-philip-st-james-milton',
       'caldon-canal-milton-narrowboats',
       'millrise-road-milton',
-      'bagnall-road-milton-corridor',
-      'milton-crossroads-leek-road',
+      'miners-arms-millrise-road-milton',
     ]);
     expect(findComparisonIdsForLandmark('unknown-landmark')).toEqual([]);
     expect(findComparisonIdsForLandmark('toString')).toEqual([]);

@@ -4906,7 +4906,7 @@ export const MEDIA_SOURCES = {
   crt_bw109_1_2_5: {
     id: 'crt_bw109_1_2_5',
     label:
-      'Canal & River Trust Collections — BW109/1/2/5: Henry Fowler survey of the Caldon Branch of the Trent and Mersey Canal (19th century to 1932, sheet 1; CRT BW109/1/2/5)',
+      'Canal & River Trust Collections — BW109/1/2/5: Henry Fowler survey of the Caldon Branch of the Trent and Mersey Canal (19th century to 1932, sheets 1 and 8; CRT BW109/1/2/5)',
     repository: 'Canal & River Trust Collections',
     sourceTier: 'primary',
     archiveRef: 'BW109/1/2/5',
@@ -9166,5 +9166,74 @@ export const MEDIA_SOURCES = {
     sourceTier: 'secondary',
     archiveRef: 'Geograph 7515043',
     url: 'https://commons.wikimedia.org/wiki/File:Sacred_Heart_Catholic_Church,_Hanley_-_geograph.org.uk_-_7515043.jpg',
+  },
+  commons_geograph_6868599: {
+    id: 'commons_geograph_6868599',
+    label:
+      'Redhills Bridge south of Milton, Stoke-on-Trent (Geograph 6868599) (2 August 2015, Roger D Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6868599',
+    url: 'https://commons.wikimedia.org/wiki/File:Redhills_Bridge_south_of_Milton,_Stoke-on-Trent_-_geograph.org.uk_-_6868599.jpg',
+  },
+  commons_geograph_2484137: {
+    id: 'commons_geograph_2484137',
+    label:
+      'Disused railway north of Bucknall, Stoke-on-Trent (Geograph 2484137) (27 May 2011, Roger Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2484137',
+    url: 'https://commons.wikimedia.org/wiki/File:Disused_railway_north_of_Bucknall,_Stoke-on-Trent_-_geograph.org.uk_-_2484137.jpg',
+  },
+  commons_geograph_6868772: {
+    id: 'commons_geograph_6868772',
+    label:
+      'Botany Bay Bridge near Northwood, Stoke-on-Trent (Geograph 6868772) (2 August 2015, Roger D Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6868772',
+    url: 'https://commons.wikimedia.org/wiki/File:Botany_Bay_Bridge_near_Northwood,_Stoke-on-Trent_-_geograph.org.uk_-_6868772.jpg',
+  },
+  commons_geograph_5182764: {
+    id: 'commons_geograph_5182764',
+    label: 'Hanley Park, lake (Geograph 5182764) (5 November 2016, Jonathan Hutchins)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5182764',
+    url: 'https://commons.wikimedia.org/wiki/File:Hanley_Park,_lake_-_geograph.org.uk_-_5182764.jpg',
+  },
+  commons_geograph_5564155: {
+    id: 'commons_geograph_5564155',
+    label:
+      'The Former Wedgwood Bullers Works, Hanley (Geograph 5564155) (3 October 2017, Chris Andrews)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5564155',
+    url: 'https://commons.wikimedia.org/wiki/File:The_Former_Wedgwood_Bullers_Works,_Hanley_-_geograph.org.uk_-_5564155.jpg',
+  },
+  commons_geograph_4520527: {
+    id: 'commons_geograph_4520527',
+    label: "Leek Road at Joiner's Square (Geograph 4520527) (10 June 2015, David Weston)",
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4520527',
+    url: "https://commons.wikimedia.org/wiki/File:Leek_Road_at_Joiner's_Square_-_geograph.org.uk_-_4520527.jpg",
+  },
+  commons_geograph_4578290: {
+    id: 'commons_geograph_4578290',
+    label: 'Corner shop on Werrington Road (A52) (Geograph 4578290) (20 June 2015, JThomas)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4578290',
+    url: 'https://commons.wikimedia.org/wiki/File:Corner_shop_on_Werrington_Road_(A52)_-_geograph.org.uk_-_4578290.jpg',
+  },
+  commons_geograph_6371204: {
+    id: 'commons_geograph_6371204',
+    label:
+      'Canal near Abbey Hulton, Stoke-on-Trent (Geograph 6371204) (12 September 2019, Roger D Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6371204',
+    url: 'https://commons.wikimedia.org/wiki/File:Canal_near_Abbey_Hulton,_Stoke-on-Trent_-_geograph.org.uk_-_6371204.jpg',
   },
 } as const satisfies Record<string, SourceRecord>;

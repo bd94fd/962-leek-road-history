@@ -324,17 +324,16 @@ export const STORY_RESIDENTS_BY_STORY_ID: Readonly<Record<string, readonly Resid
       "highlight": "Lord Mayor (1937–38) · Deputy Lord Mayor (1939) · O.B.E. (1946)"
     },
     {
-      "oldNo": "No. 24",
-      "numericOrder": 24,
-      "name": "Private Francis James Leese & Louisa Emma Leese (née Bentley)",
-      "dates": "Attested 1918 (CWGC) · m. 1907",
-      "tradeOrRole": "2nd/5th Bn North Staffordshire Regiment (WWI Fallen)",
-      "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
+      "oldNo": "No. 81",
+      "numericOrder": 81,
+      "name": "George Henry Dutton",
+      "dates": "30 Nov 1922 (Deed) · 10 Apr 1923 (Gazette)",
+      "tradeOrRole": "Potter's Manager (215 Leek Road, Abbey Hulton), formerly Grocer at 81 Trent Terrace, Hanley",
+      "biography": "Recorded in The London Gazette (Issue 32813, p. 2696, 10 April 1923) in a creditors' notice under a Deed of Assignment dated 30 November 1922: George Henry Dutton, Potter's Manager, of 215 Leek Road, Abbey Hulton, formerly carrying on business as a Grocer at 81 Trent Terrace, Hanley. Establishes No. 81 as the highest attested pre-1950s house number and confirms former grocery retail use on Trent Terrace.",
       "sourceIds": [
-        "cwgc_leese",
-        "staffs_bmd"
+        "london_gazette_1923_dutton"
       ],
-      "highlight": "WWI Fallen (21 Mar 1918)"
+      "highlight": "Highest Pre-1950s No. (81) · Retail"
     }
   ],
   "waterwheel-flint-mill": [

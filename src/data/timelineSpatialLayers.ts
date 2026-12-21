@@ -347,6 +347,14 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'commons_1828_smith_geological_inland_navigation.jpg',
       'coal_mine_entries_2026.png',
       'commons_1775_yates_north_staffordshire.jpg',
+      'bgs_1906_sheet123_stoke_upon_trent_solid_1003264.jpg',
+      'bgs_1924_sheet123_stoke_upon_trent_drift_1004042.jpg',
+      'bgs_1961_sj84ne_drift_10560_13461069.jpg',
+      'bgs_1961_sj84ne_solid_10560_13460389.jpg',
+      'bgs_1961_sj84ne_solid_drift_10560_13588608.jpg',
+      'bgs_1975_sj84ne_solid_drift_10000_13727525.jpg',
+      'bgs_1979_sj94nw_solid_drift_10000_13588412.jpg',
+      'bgs_1991_sj84ne_solid_drift_10000_13728510.jpg',
     ],
     landmarks: [
       {

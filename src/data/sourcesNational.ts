@@ -5935,13 +5935,13 @@ export const NATIONAL_SOURCES = {
   os_25inch_staffs_xii_14_1924: {
     id: 'os_25inch_staffs_xii_14_1924',
     label:
-      'Ordnance Survey 25-inch Staffordshire Sheet XII.14 (Revised 1922, Published 1924 — Trent Terrace & Disused Hanley & Bucknall Colliery)',
+      'Ordnance Survey 25-inch Staffordshire Sheet XII.14 (Revised 1922, Published 1924 — Trent Terrace & Disused Hanley & Bucknall Colliery; NLS County Index)',
     repository: 'National Library of Scotland / Ordnance Survey',
     sourceTier: 'primary',
-    archiveRef: 'OS 25-inch Staffs XII.14 (1924 edition)',
-    url: 'https://maps.nls.uk/view/114590744',
+    archiveRef: 'OS 25-inch Staffs XII.14 (1924 edition — NLS Staffordshire county series)',
+    url: 'https://maps.nls.uk/os/25inch-england-and-wales/staffordshire/#xii-14-1924',
     accessNote:
-      'Standalone 1924 1:2,500 revision of Staffordshire Sheet XII.14 showing completed 41-bay Trent Terrace and adjacent colliery marked disused.',
+      'Verified NLS Staffordshire 25-inch county series reference for the 1924 1:2,500 revision of Sheet XII.14 showing completed 41-bay Trent Terrace and adjacent colliery marked disused (corrected from mislinked Derbyshire Sheet LIV.9 viewer ID 114590744).',
   },
   os_25inch_staffs_xii_14_1937: {
     id: 'os_25inch_staffs_xii_14_1937',
@@ -10200,5 +10200,230 @@ export const NATIONAL_SOURCES = {
     sourceTier: 'official',
     archiveRef: 'London Gazette Issue 23038, pp. 5437–5438 (17 Nov 1865)',
     url: 'https://www.thegazette.co.uk/London/issue/23038/page/5437',
+  },
+  bgs_mapsportal_13461069: {
+    id: 'bgs_mapsportal_13461069',
+    label:
+      'BGS OpenGeoscience 1:10,560 Geological Sheet SJ84NE (Drift, 1961 — Bucknall, Hanley & Northwood; BGS Scan 13461069)',
+    repository: 'British Geological Survey (UKRI)',
+    sourceTier: 'primary',
+    archiveRef: 'BGS Maps Portal 13461069 (SJ84NE Drift, 1961)',
+    url: 'https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=13461069',
+  },
+  bgs_mapsportal_13460389: {
+    id: 'bgs_mapsportal_13460389',
+    label:
+      'BGS OpenGeoscience 1:10,560 Geological Sheet SJ84NE (Solid, 1961 — Pennine Middle Coal Measures & Seams; BGS Scan 13460389)',
+    repository: 'British Geological Survey (UKRI)',
+    sourceTier: 'primary',
+    archiveRef: 'BGS Maps Portal 13460389 (SJ84NE Solid, 1961)',
+    url: 'https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=13460389',
+  },
+  bgs_mapsportal_13588608: {
+    id: 'bgs_mapsportal_13588608',
+    label:
+      'BGS OpenGeoscience 1:10,560 Geological Sheet SJ84NE (Solid & Drift, 1961 — Bucknall & Trent Valley; BGS Scan 13588608)',
+    repository: 'British Geological Survey (UKRI)',
+    sourceTier: 'primary',
+    archiveRef: 'BGS Maps Portal 13588608 (SJ84NE Solid & Drift, 1961)',
+    url: 'https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=13588608',
+  },
+  bgs_mapsportal_13727525: {
+    id: 'bgs_mapsportal_13727525',
+    label:
+      'BGS OpenGeoscience 1:10,000 Geological Sheet SJ84NE (Solid & Drift, 1975 — Hanley, Northwood & Bucknall; BGS Scan 13727525)',
+    repository: 'British Geological Survey (UKRI)',
+    sourceTier: 'primary',
+    archiveRef: 'BGS Maps Portal 13727525 (SJ84NE Solid & Drift, 1975)',
+    url: 'https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=13727525',
+  },
+  bgs_mapsportal_13588412: {
+    id: 'bgs_mapsportal_13588412',
+    label:
+      'BGS OpenGeoscience 1:10,000 Geological Sheet SJ94NW (Solid & Drift, 1979 — Bucknall Village, Abbey Hulton & Ubberley; BGS Scan 13588412)',
+    repository: 'British Geological Survey (UKRI)',
+    sourceTier: 'primary',
+    archiveRef: 'BGS Maps Portal 13588412 (SJ94NW Solid & Drift, 1979)',
+    url: 'https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=13588412',
+  },
+  bgs_mapsportal_1003264: {
+    id: 'bgs_mapsportal_1003264',
+    label:
+      'BGS OpenGeoscience 1-inch Geological Sheet 123 (Stoke-upon-Trent, Solid, 1906; BGS Scan 1003264)',
+    repository: 'British Geological Survey (UKRI)',
+    sourceTier: 'primary',
+    archiveRef: 'BGS Maps Portal 1003264 (Sheet 123 Solid, 1906)',
+    url: 'https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=1003264',
+  },
+  bgs_mapsportal_1004042: {
+    id: 'bgs_mapsportal_1004042',
+    label:
+      'BGS OpenGeoscience 1-inch Geological Sheet 123 (Stoke-upon-Trent, Drift, 1924; BGS Scan 1004042)',
+    repository: 'British Geological Survey (UKRI)',
+    sourceTier: 'primary',
+    archiveRef: 'BGS Maps Portal 1004042 (Sheet 123 Drift, 1924)',
+    url: 'https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=1004042',
+  },
+  bgs_mapsportal_13728510: {
+    id: 'bgs_mapsportal_13728510',
+    label:
+      'BGS OpenGeoscience 1:10,000 Geological Sheet SJ84NE (Solid & Drift, 1991 — Bucknall & Hanley Coalfield Revision; BGS Scan 13728510)',
+    repository: 'British Geological Survey (UKRI)',
+    sourceTier: 'primary',
+    archiveRef: 'BGS Maps Portal 13728510 (SJ84NE Solid & Drift, 1991)',
+    url: 'https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=13728510',
+  },
+  tna_maf19_7_bucknall_tithe_1926: {
+    id: 'tna_maf19_7_bucknall_tithe_1926',
+    label:
+      'TNA MAF 19/7 (5 Nov 1926 — Parish of Bucknall, Staffordshire: Tithe Redemption Map & Certificate)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'MAF 19/7 (C3007405)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3007405',
+  },
+  tna_os42_7424_sj84ne: {
+    id: 'tna_os42_7424_sj84ne',
+    label:
+      'TNA OS 42/7424 (1931–1966 — Ordnance Survey National Grid Field Revision Sheet SJ 84 NE)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'OS 42/7424 (C1397529)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1397529',
+  },
+  tna_os42_7425_sj84ne: {
+    id: 'tna_os42_7425_sj84ne',
+    label:
+      'TNA OS 42/7425 (1955–1970 — Ordnance Survey National Grid Field Revision Sheet SJ 84 NE)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'OS 42/7425 (C1397530)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1397530',
+  },
+  tna_os42_18220_sj84ne: {
+    id: 'tna_os42_18220_sj84ne',
+    label:
+      'TNA OS 42/18220 (Jan–May 1979 — Ordnance Survey National Grid Sheet SJ 84 NE Revision File)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'OS 42/18220 (C11157834)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11157834',
+  },
+  tna_os42_18221_sj84ne: {
+    id: 'tna_os42_18221_sj84ne',
+    label:
+      'TNA OS 42/18221 (1979–1984 — Ordnance Survey National Grid Sheet SJ 84 NE Revision File)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'OS 42/18221 (C11157835)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11157835',
+  },
+  tna_os42_18222_sj84ne: {
+    id: 'tna_os42_18222_sj84ne',
+    label:
+      'TNA OS 42/18222 (1979–1987 — Ordnance Survey National Grid Sheet SJ 84 NE Revision File)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'OS 42/18222 (C11157836)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11157836',
+  },
+  tna_os75_3242_sj8947: {
+    id: 'tna_os75_3242_sj8947',
+    label:
+      'TNA OS 75/3242 (2005 — Stoke-on-Trent SJ 8947 Sheet 53, 1:2,500 Manuscript Annotated Map covering 962 Leek Road)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'OS 75/3242 (C11577235, SJ 8947)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11577235',
+  },
+  tna_scro_d3191_1_1_caldon_canal: {
+    id: 'tna_scro_d3191_1_1_caldon_canal',
+    label:
+      'Staffordshire Record Office D3191/1/1 (Early 19th century — Plan of Caldon Canal from Etruria to Shelton naming riparian landowners)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3191/1/1',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/f7dde842-549f-459d-9ce0-91978a4632ea',
+  },
+  tna_scro_d5226_76_77_fenton_rd_caldon: {
+    id: 'tna_scro_d5226_76_77_fenton_rd_caldon',
+    label:
+      'Staffordshire Record Office D5226/76-77 (Small traced plans of land at Fenton Road, Hanley, adjacent to the Caldon Canal)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D5226/76-77',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/1740c425-a4e0-4cf0-89b8-6709c6ae6761',
+  },
+  tna_cals_dcn_m36_staffs_xii_14_1900: {
+    id: 'tna_cals_dcn_m36_staffs_xii_14_1900',
+    label:
+      'Cheshire Archives DCN/M36 (1900 — OS 25-inch 2nd Edition Staffordshire Sheets XII.14 and XVIII.1–2)',
+    repository: 'Cheshire Archives and Local Studies (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'CALS DCN/M36 (Staffs XII.14, 1900)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/88f279dc-56d9-432b-9be6-9ef8568c3d93',
+  },
+  bgs_mra_lillydale_colliery: {
+    id: 'bgs_mra_lillydale_colliery',
+    label:
+      'BGS / MRA Colliery Abandonment Plans — Lillydale & Hanley and Bucknall Lillydale Colliery (6 sheets: MRA WM732, 2467, 2801, 3193, 7423; 1881–1922)',
+    repository: 'British Geological Survey / Mining Remediation Authority',
+    sourceTier: 'official',
+    archiveRef: 'MRA WM732, 2467, 2801, 3193, 7423 (6 sheets)',
+    url: 'https://ogcapi.bgs.ac.uk/collections/mine_plans/items?mra_catalogue_number=WM732',
+  },
+  bgs_mra_ivy_house_colliery: {
+    id: 'bgs_mra_ivy_house_colliery',
+    label:
+      'BGS / MRA Colliery Abandonment Plans — Ivy House Colliery, Hanley (22 sheets: MRA WM792, WM305, 9312; 1875)',
+    repository: 'British Geological Survey / Mining Remediation Authority',
+    sourceTier: 'official',
+    archiveRef: 'MRA WM792, WM305, 9312 (22 sheets)',
+    url: 'https://ogcapi.bgs.ac.uk/collections/mine_plans/items?mra_catalogue_number=WM792',
+  },
+  bgs_mra_botteslow_colliery: {
+    id: 'bgs_mra_botteslow_colliery',
+    label:
+      'BGS / MRA Colliery Abandonment Plans — Botteslow & Ivy House Colliery (7 sheets: MRA 9298, 130, 1929, 9313; 1871–1886)',
+    repository: 'British Geological Survey / Mining Remediation Authority',
+    sourceTier: 'official',
+    archiveRef: 'MRA 9298, 130, 1929, 9313 (7 sheets)',
+    url: 'https://ogcapi.bgs.ac.uk/collections/mine_plans/items?mra_catalogue_number=9298',
+  },
+  bgs_mra_townsend_colliery: {
+    id: 'bgs_mra_townsend_colliery',
+    label:
+      'BGS / MRA Colliery Abandonment Plans — Townsend Colliery, Bucknall (12 sheets: MRA WM295, 449; 1876–1883)',
+    repository: 'British Geological Survey / Mining Remediation Authority',
+    sourceTier: 'official',
+    archiveRef: 'MRA WM295, 449 (12 sheets)',
+    url: 'https://ogcapi.bgs.ac.uk/collections/mine_plans/items?mra_catalogue_number=WM295',
+  },
+  bgs_mra_northwood_colliery: {
+    id: 'bgs_mra_northwood_colliery',
+    label:
+      'BGS / MRA Colliery Abandonment Plans — Northwood / Cromer Road Colliery, Hanley (12 Staffordshire sheets: MRA 9322, 6717, 3807, 7325, 7323, 6569, 6568, 1930; 1886–1917)',
+    repository: 'British Geological Survey / Mining Remediation Authority',
+    sourceTier: 'official',
+    archiveRef: 'MRA 9322, 6717, 3807, 7325, 7323, 6569, 6568, 1930 (12 sheets)',
+    url: 'https://ogcapi.bgs.ac.uk/collections/mine_plans/items?mra_catalogue_number=9322',
+  },
+  bgs_mra_ubberley_hall_colliery: {
+    id: 'bgs_mra_ubberley_hall_colliery',
+    label:
+      'BGS / MRA Colliery Abandonment Plans — Central (Ubberley Hall) Colliery, Bucknall (7 sheets: MRA 3872; 1898)',
+    repository: 'British Geological Survey / Mining Remediation Authority',
+    sourceTier: 'official',
+    archiveRef: 'MRA 3872 (7 sheets)',
+    url: 'https://ogcapi.bgs.ac.uk/collections/mine_plans/items?mra_catalogue_number=3872',
+  },
+  bgs_sj84ne_sj94nw_environmental_hazard_sheets: {
+    id: 'bgs_sj84ne_sj94nw_environmental_hazard_sheets',
+    label:
+      'BGS OpenGeoscience Environmental Geology & Mining Hazard Maps — Sheets SJ84NE & SJ94NW (23 sheets: shallow mining, undermined ground, superficial thickness, and made ground)',
+    repository: 'British Geological Survey (UKRI)',
+    sourceTier: 'official',
+    archiveRef: 'BGS Environmental Geology Series SJ84NE / SJ94NW (23 sheets)',
+    url: 'https://webapps.bgs.ac.uk/data/MapsPortal/#sj84ne-sj94nw-hazards',
   },
 } as const satisfies Record<string, SourceRecord>;

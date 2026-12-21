@@ -140,21 +140,28 @@ function buildFeaturePopupHtml(
   const name =
     props?.Name ??
     props?.NAME ??
+    props?.EntryName ??
+    props?.FEATURE_TY ??
     props?.FEATURE_TYPE ??
     props?.DESCRIPTIO ??
     props?.DEV_RISK ??
     sublayerLabel;
   const grade = props?.Grade ?? props?.GRADE;
-  const listEntry = props?.ListEntry ?? props?.LISTENTRY;
+  const listEntry = props?.ListEntry ?? props?.LISTENTRY ?? props?.List_Entry;
+  const heritageCategory = props?.HeritageCa;
+  const lpa = props?.LPA;
+  const designatedDate = props?.DATE_OF_DE;
+  const rawHyperlink = props?.hyperlink ?? props?.HYPERLINK ?? props?.URL;
   const hyperlink =
-    typeof props?.hyperlink === 'string' && props.hyperlink.startsWith('https://')
-      ? props.hyperlink
-      : null;
+    typeof rawHyperlink === 'string' && rawHyperlink.startsWith('https://') ? rawHyperlink : null;
 
   const escapedTitle = escapeGeoJsonHtml(String(name || sublayerLabel));
   const metaParts: string[] = [escapeGeoJsonHtml(sublayerLabel)];
+  if (heritageCategory) metaParts.push(escapeGeoJsonHtml(heritageCategory));
   if (grade) metaParts.push(`Grade ${escapeGeoJsonHtml(grade)}`);
   if (listEntry) metaParts.push(`List Entry ${escapeGeoJsonHtml(listEntry)}`);
+  if (lpa) metaParts.push(escapeGeoJsonHtml(lpa));
+  if (designatedDate) metaParts.push(`Designated ${escapeGeoJsonHtml(designatedDate)}`);
 
   const linkHtml = hyperlink
     ? `<br/><a href="${escapeGeoJsonHtml(hyperlink)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Open official record ↗</a>`
@@ -216,12 +223,18 @@ export function syncGeoJsonOverlays(
 
     void Promise.all(
       def.sublayers.map(async (sub) => {
-        const cacheKey = `${sub.featureServerUrl}|${bbox}`;
+        const outFields = sub.outFields ?? '*';
+        const simplifyParams = sub.simplifyGeometry
+          ? '&geometryPrecision=5&maxAllowableOffset=0.00005'
+          : '';
+        const cacheKey = `${sub.featureServerUrl}|${bbox}|${outFields}|${sub.simplifyGeometry ? '1' : '0'}`;
         let geojson = cache.get(cacheKey);
         if (!geojson) {
           const queryUrl = `${sub.featureServerUrl}/query?where=1%3D1&geometry=${encodeURIComponent(
             bbox
-          )}&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson`;
+          )}&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=${encodeURIComponent(
+            outFields
+          )}&outSR=4326${simplifyParams}&f=geojson`;
           const response = await fetchFn(queryUrl, { signal: controller.signal });
           if (!response.ok) {
             throw new Error(`HTTP ${response.status} for ${sub.label}`);

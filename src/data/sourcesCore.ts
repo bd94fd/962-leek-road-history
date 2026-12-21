@@ -5501,6 +5501,15 @@ export const CORE_SOURCES = {
     archiveRef: 'ThePotteries.org maps/yates/abbey.jpg',
     url: 'https://www.thepotteries.org/maps/index.htm',
   },
+  potteries_maps_yates_werrington: {
+    id: 'potteries_maps_yates_werrington',
+    label:
+      'William Yates 1775 map extract (Werrington & eastern Bucknall corridor) — ThePotteries.org local history archive',
+    repository: 'ThePotteries.org Local Archive (Steven Birks)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org maps/yates/werrington.jpg',
+    url: 'https://www.thepotteries.org/maps/index.htm#yates-werrington',
+  },
   potteries_photo_wk_2010_sids_bott_sid: {
     id: 'potteries_photo_wk_2010_sids_bott_sid',
     label: '2010 sids bott sid — ThePotteries.org local history archive (photo_wk/136.htm)',
@@ -5517,6 +5526,15 @@ export const CORE_SOURCES = {
     sourceTier: 'secondary',
     archiveRef: 'ThePotteries.org districts/abbey_hulton/Map_1940_Abbey_Road.jpg',
     url: 'https://www.thepotteries.org/streets/abbey_hulton/Abbey_Road.htm',
+  },
+  potteries_districts_abbey_hulton_map_ng_1967_2: {
+    id: 'potteries_districts_abbey_hulton_map_ng_1967_2',
+    label:
+      '1967 Ordnance Survey National Grid map extract (Abbey Road, Abbey Hulton) — ThePotteries.org local history archive',
+    repository: 'ThePotteries.org Local Archive (Steven Birks)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org districts/abbey_hulton/Map_NG_1967_2.jpg',
+    url: 'https://www.thepotteries.org/streets/abbey_hulton/Abbey_Road.htm#ng-1967',
   },
   potteries_streets_abbey_hulton_leek_rd_coop_oct02: {
     id: 'potteries_streets_abbey_hulton_leek_rd_coop_oct02',
@@ -5579,6 +5597,15 @@ export const CORE_SOURCES = {
     sourceTier: 'secondary',
     archiveRef: 'ThePotteries.org listed/st_peters/ruins_arches.jpg',
     url: 'https://www.thepotteries.org/walks/11_abbey_rushton.htm',
+  },
+  potteries_walks_abbey_hulton_1577_map: {
+    id: 'potteries_walks_abbey_hulton_1577_map',
+    label:
+      'Christopher Saxton 1577 Staffordshire map extract (Abbey Hulton & Bucknall) — ThePotteries.org local history archive',
+    repository: 'ThePotteries.org Local Archive (Steven Birks)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org walks/abbey_hulton/1577_map.jpg',
+    url: 'https://www.thepotteries.org/walks/11_abbey_rushton.htm#saxton-1577',
   },
   potteries_walks_ash_hall_ash_hall_front: {
     id: 'potteries_walks_ash_hall_ash_hall_front',

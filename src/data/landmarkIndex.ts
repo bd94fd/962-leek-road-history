@@ -355,6 +355,14 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'coal_mine_entries_2026.png',
       'coal_shallow_workings_2026.png',
       'bgs_geology_st1_6at.png',
+      'bgs_1906_sheet123_stoke_upon_trent_solid_1003264.jpg',
+      'bgs_1924_sheet123_stoke_upon_trent_drift_1004042.jpg',
+      'bgs_1961_sj84ne_drift_10560_13461069.jpg',
+      'bgs_1961_sj84ne_solid_10560_13460389.jpg',
+      'bgs_1961_sj84ne_solid_drift_10560_13588608.jpg',
+      'bgs_1975_sj84ne_solid_drift_10000_13727525.jpg',
+      'bgs_1979_sj94nw_solid_drift_10000_13588412.jpg',
+      'bgs_1991_sj84ne_solid_drift_10000_13728510.jpg',
     ],
   },
   {
@@ -895,6 +903,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lon: -2.157565,
     imageFile: 'commons_2019_botany_bay_bridge_northwood_6370228.jpg',
     secondaryImageFiles: [
+      'commons_2015_botany_bay_bridge_northwood_6868772.jpg',
       'commons_2019_botany_bay_bridge_northwood_6370234.jpg',
       'commons_2015_caldon_canal_hanley_4578284.jpg',
       'crt_1954_bw192_3_2_1_5_20_caldon_canal_milestone.jpg',
@@ -933,6 +942,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lon: -2.146992,
     imageFile: 'commons_2019_railway_bridge_north_bucknall_6341108.jpg',
     secondaryImageFiles: [
+      'commons_2019_canal_near_abbey_hulton_6371204.jpg',
+      'commons_2011_disused_railway_north_bucknall_2484137.jpg',
       'commons_2019_railway_bridge_north_bucknall_6341155.jpg',
       'commons_2011_disused_railway_north_bucknall_2484135.jpg',
       'geograph_1421605_bucknall_abbey_hulton.jpg',
@@ -1035,6 +1046,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lon: -2.14906,
     imageFile: 'pasttrack_1900_1910_hardmans_railway_bridge_milton_30530.jpg',
     secondaryImageFiles: [
+      'commons_2015_redhills_bridge_milton_6868599.jpg',
       'pasttrack_1900_1910_hardmans_locomotive_leek_line_milton_31632.jpg',
       'pasttrack_1964_milton_aluminium_works_redhills_33196.jpg',
       'pasttrack_1964_stoke_leek_line_bullers_milton_33174.jpg',
@@ -1467,6 +1479,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lon: -2.1758,
     imageFile: 'pasttrack_1963_caldon_canal_hanley_park_35801.jpg',
     secondaryImageFiles: [
+      'commons_2016_hanley_park_lake_5182764.jpg',
       'pasttrack_1963_caldon_canal_hanley_park_38353.jpg',
       'commons_2010_caldon_canal_hanley_park_1682606.jpg',
       'pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.jpg',
@@ -1764,6 +1777,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lon: -2.1355,
     imageFile: 'commons_2015_the_travellers_rest_4535448.jpg',
     secondaryImageFiles: [
+      'commons_2015_corner_shop_werrington_road_4578290.jpg',
       'commons_2015_the_queen_of_hearts_lillydale_road_bucknal_4561639.jpg',
       'commons_2015_werrington_road_a52_geograph_4578293.jpg',
       'commons_2022_ash_road_terrace_werrington_road_7515022.jpg',
@@ -1779,6 +1793,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lon: -2.1674,
     imageFile: 'commons_2015_the_village_tavern_joiner_s_square_4520552.jpg',
     secondaryImageFiles: [
+      'commons_2015_leek_road_joiners_square_4520527.jpg',
       'commons_2014_the_village_tavern_4068564.jpg',
       'pasttrack_1974_lichfield_street_joiners_square_17667.jpg',
       'commons_1993_potteries_boats_caldon_canal_604019.jpg',
@@ -1949,14 +1964,12 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'birches-head-bridge-15-caldon-canal',
     shortTitle: 'Birches Head Bridge 15 & Crossing',
-    lat: 53.0366,
-    lon: -2.1578,
+    lat: 53.03874,
+    lon: -2.14917,
     imageFile: 'potteries_1953_birches_head_railway_crossing.jpg',
     secondaryImageFiles: [
-      'commons_2014_the_birches_head_3856888.jpg',
       'commons_2017_birches_head_bridge_15_5564170.jpg',
       'commons_2019_birches_head_bridge_15_6372217.jpg',
-      'commons_2013_hanley_road_sneyd_green_3579411.jpg',
     ],
   },
   {
@@ -2101,6 +2114,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lon: -2.1725,
     imageFile: 'pasttrack_1974_lichfield_street_bridge_inn_caldon_canal_17668.jpg',
     secondaryImageFiles: [
+      'commons_2017_former_wedgwood_bullers_works_hanley_5564155.jpg',
       'commons_2019_lichfield_street_bridge_joiners_square_6367629.jpg',
       'pasttrack_protest_rally_at_central_forest_park_4700.jpg',
       'pasttrack_stoke_on_trent_college_college_road_35807.jpg',
@@ -2345,6 +2359,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.04071,
     lon: -2.1708,
     imageFile: 'commons_2007_st_andrews_sneyd_green_geograph_358924.jpg',
+    secondaryImageFiles: ['commons_2013_hanley_road_sneyd_green_3579411.jpg'],
   },
   {
     id: 'hazelhurst-aqueduct-and-locks',
