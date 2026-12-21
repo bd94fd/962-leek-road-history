@@ -25,7 +25,12 @@
     "\\bBlakelow(?:,\\s*|\\s+)(?:Swynnerton|Cheshire)\\b",
     "\\bSneyd\\s+Park\\b",
     "\\bAvon\\s+Gorge\\b",
-    "\\bClifton\\s+Suspension\\s+Bridge\\b"
+    "\\bClifton\\s+Suspension\\s+Bridge\\b",
+    "\\bFeldon\\s+Smelt\\s+Mill\\b",
+    "\\b1015861\\b",
+    "\\bMoseley,\\s*Birmingham\\b",
+    "\\bCongleton\\s+and\\s+Biddulph\\s+Valley\\s+Railway\\b",
+    "\\bGartree\\s+wapentake\\b"
   ],
   "excludedBankruptcyPatterns": [
     "\\blondon_gazette_1975_tanners_rd_23\\b",

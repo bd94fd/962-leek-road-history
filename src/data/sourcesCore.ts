@@ -8070,4 +8070,94 @@ export const CORE_SOURCES = {
     archiveRef: 'VCH Staffs Vol. 8, pp. 205–224',
     url: 'https://www.british-history.ac.uk/vch/staffs/vol8/pp205-224',
   },
+  he_listed_1195801: {
+    id: 'he_listed_1195801',
+    label:
+      'Historic England Grade II Listed Building 1195801 — Ford Hayes Farmhouse, Hayes Lane, Bucknall / Ubberley (listed 27 November 1989; birthplace of Hugh Bourne)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1195801 (Grade II; SJ9247146169; Planning Data entity 31652548)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1195801',
+  },
+  ia_petty_1860_primitive_methodist: {
+    id: 'ia_petty_1860_primitive_methodist',
+    label:
+      'John Petty, The History of the Primitive Methodist Connexion (1860) — Hugh Bourne birthplace at Fordhays (noting 7 April 1772 date variant vs. 3 April 1772 in DNB/NHLE), Bemersley move, and 1808 expulsion',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive historyprimitiv01pettgoog (Petty 1860)',
+    url: 'https://archive.org/details/historyprimitiv01pettgoog',
+  },
+  vch_staffs_vol8_stoke_buildings_manors: {
+    id: 'vch_staffs_vol8_stoke_buildings_manors',
+    label:
+      'Victoria County History of Staffordshire, Vol. 8, pp. 173–188 — Stoke-upon-Trent: Buildings, manors and estates (1759/1763/1765 turnpikes, 1840 Stoke-to-Endon road Act 3 & 4 Vic. c. 116 built by 1842, 1868 railway bridge, ancient River Trent bridges, and 1849 Fenton & Botteslow tithe commutation £183 0s. 1d.)',
+    repository: 'British History Online (Victoria County History)',
+    sourceTier: 'secondary',
+    archiveRef: 'VCH Staffs Vol. 8, pp. 173–188 (1963)',
+    url: 'https://www.british-history.ac.uk/vch/staffs/vol8/pp173-188',
+  },
+  hansard_1983_07_25_caldon_canal: {
+    id: 'hansard_1983_07_25_caldon_canal',
+    label:
+      'UK Parliament Hansard HL Deb 25 July 1983 — Caldon Canal commercial carrying decline and British Waterways Board maintenance',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HL Deb 25 July 1983 (5694e7f3-e2d7-4945-b793-4a3e7edf5eb8)',
+    url: 'https://hansard.parliament.uk/Lords/1983-07-25/debates/5694e7f3-e2d7-4945-b793-4a3e7edf5eb8/BritishWaterwaysBoard',
+  },
+  ia_lewis_1831_vol1_bagnall: {
+    id: 'ia_lewis_1831_vol1_bagnall',
+    label:
+      'Samuel Lewis, A Topographical Dictionary of England (1831), Vol. 1, p. 81 — Bagnall (3½ miles N.E. from Hanley; 1807 statutory separation from Stoke-upon-Trent; £200 private benefaction & £400 royal bounty)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Samuel Lewis (1831) Vol. 1, p. 81 (b28406679_0001)',
+    url: 'https://archive.org/details/b28406679_0001',
+  },
+  ia_lewis_1831_vol1_bermersley: {
+    id: 'ia_lewis_1831_vol1_bermersley',
+    label:
+      'Samuel Lewis, A Topographical Dictionary of England (1831), Vol. 1, p. 148 — Bermersley (6½ miles N.N.E. from Newcastle-under-Lyme; 190 inhabitants in Norton-on-the-Moors parish)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Samuel Lewis (1831) Vol. 1, p. 148 (b28406679_0001)',
+    url: 'https://archive.org/details/b28406679_0001/page/148/mode/1up',
+  },
+  ia_lewis_1831_vol3_norton_on_the_moors: {
+    id: 'ia_lewis_1831_vol3_norton_on_the_moors',
+    label:
+      'Samuel Lewis, A Topographical Dictionary of England (1831), Vol. 3, p. 420 — Norton-on-the-Moors (2½ miles N. by E. from Hanley; 1,983 inhabitants; Caldon Canal; Hugh Ford 1730 bequest; note: Lewis misprints church dedication as St James—actual dedication is St Bartholomew)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Samuel Lewis (1831) Vol. 3, p. 420 (b28406679_0003)',
+    url: 'https://archive.org/details/b28406679_0003',
+  },
+  ia_lewis_1831_bucknall: {
+    id: 'ia_lewis_1831_bucknall',
+    label:
+      'Samuel Lewis, A Topographical Dictionary of England (1831), p. 298 — Bucknall (joint parish with Bagnall, 1½ mile E. from Hanley; 1807 separation from Stoke-upon-Trent; St Mary church; William Shallcross 1719 £5 rent-charge)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Samuel Lewis (1831) p. 298 (atopographicald02lewigoog)',
+    url: 'https://archive.org/details/atopographicald02lewigoog',
+  },
+  he_listed_1268665: {
+    id: 'he_listed_1268665',
+    label:
+      'Historic England Grade II Listed Building 1268665 — Moorlands Hospital (former Leek Poor Law Union Workhouse), Ashbourne Road, Leek (53.102605, -2.009975)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1268665 (Grade II)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1268665',
+  },
+  he_listed_1399864: {
+    id: 'he_listed_1399864',
+    label:
+      'Historic England Grade II Listed Building 1399864 — Church of the Sacred Heart and Boundary Walls, Jasper Street, Hanley (1889–91 by H. V. Krolow & R. Scrivener & Sons; 53.021341, -2.173673)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1399864 (Grade II)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1399864',
+  },
 } as const satisfies Record<string, SourceRecord>;

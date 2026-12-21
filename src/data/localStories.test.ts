@@ -112,7 +112,7 @@ describe('localStories verified archive dataset', () => {
     }
 
     // Fix 1: Every story in LOCAL_STORY_SUMMARIES carries valid timelineEras so 100% of stories appear in Story Chapters
-    expect(LOCAL_STORY_SUMMARIES).toHaveLength(32);
+    expect(LOCAL_STORY_SUMMARIES).toHaveLength(33);
     for (const story of LOCAL_STORY_SUMMARIES) {
       expect(story.timelineEras.length, `${story.id} missing timelineEras`).toBeGreaterThan(0);
       expect(['core', 'extension']).toContain(story.routeTier);

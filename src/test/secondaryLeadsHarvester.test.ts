@@ -638,9 +638,9 @@ describe('Secondary seed harvester, OCR draft schema alignment & secondaryLeads.
     );
 
     // Wave 91 pruned 14 already-promoted leads from 190 -> 176; Sync #27 added 5 (181); Sync #28 added 13 (194);
-    // Gazette Trent Terrace / Leek Road sweep added 5 (199); Sync #30 & #31 added 5 (204 total)
-    expect(leadsData.leads).toHaveLength(204);
-    expect(new Set(leadsData.leads.map((l: { id: string }) => l.id)).size).toBe(204);
+    // Gazette Trent Terrace / Leek Road sweep added 5 (199); Sync #30 & #31 added 5 (204); Syncs #33-#38 added 3 (207 total)
+    expect(leadsData.leads).toHaveLength(207);
+    expect(new Set(leadsData.leads.map((l: { id: string }) => l.id)).size).toBe(207);
     const rssSeeds = seedsData.seeds.filter((s: { type: string }) => s.type === 'rss');
     expect(rssSeeds).toHaveLength(13);
 

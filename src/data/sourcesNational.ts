@@ -9709,4 +9709,496 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Modern statutory open-data metadata queried at 53.02656, -2.15276 (not a historical archival record); query also confirms no conservation-area entity covers the point.',
   },
+  sro_d5438_3_ford_hayes_1798_1868: {
+    id: 'sro_d5438_3_ford_hayes_1798_1868',
+    label:
+      'Staffordshire County Record Office D5438/3 (1798–1868 — Deeds for a messuage, farmhouse or tenement at Bucknall called Ford Hayes, Ginders/Shaw)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D5438/3 (TNA Discovery ae6accc2-7bcf-4941-a325-2ba1e423bee4)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/ae6accc2-7bcf-4941-a325-2ba1e423bee4',
+  },
+  tna_copy1_398_437_bourne_1889: {
+    id: 'tna_copy1_398_437_bourne_1889',
+    label:
+      "TNA COPY 1/398/437 (3 Dec 1889 — Stationers' Hall copyright registration by Fred Oswald Lane, 74 Waterloo Road, Burslem, photograph of First Primitive Methodist Chapel with four founders including Hugh Bourne & William Clowes)",
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COPY 1/398/437 (C9140162)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C9140162',
+  },
+  tna_copy1_15_231_pm_ministers_1869: {
+    id: 'tna_copy1_15_231_pm_ministers_1869',
+    label:
+      "TNA COPY 1/15/231 (1869 — Stationers' Hall copyright registration of Primitive Methodist ministers photograph)",
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COPY 1/15/231 (C16368168)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16368168',
+  },
+  tna_j13_18632_allied_insulators_1948: {
+    id: 'tna_j13_18632_allied_insulators_1948',
+    label:
+      'TNA J 13/18632 (1948 — Supreme Court of Judicature, Companies Court: Allied Insulators Ltd)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA J 13/18632 (C5061699)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5061699',
+  },
+  sca_sd1237_allied_insulators: {
+    id: 'sca_sd1237_allied_insulators',
+    label:
+      'Stoke-on-Trent City Archives SD1237 (c.1860–1989 — Allied Insulators Ltd corporate and manufacturing records)',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SCA SD1237 (N13953260)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13953260',
+  },
+  sro_4531_4_13_taylor_tunnicliffe_allied: {
+    id: 'sro_4531_4_13_taylor_tunnicliffe_allied',
+    label:
+      'Staffordshire County Record Office 4531/4/13 — Taylor Tunnicliffe & Allied Insulators Ltd works plans',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO 4531/4/13 (TNA Discovery 321093c1-a5ff-492a-8ff7-3f2863e11a3a)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/321093c1-a5ff-492a-8ff7-3f2863e11a3a',
+  },
+  london_gazette_1975_allied_insulators_46480: {
+    id: 'london_gazette_1975_allied_insulators_46480',
+    label:
+      'The London Gazette, Issue 46480, p. 1337 (30 Jan 1975 — Nottingham District Land Registry freehold notice (7): Allied Insulators Ltd, part of Albion Works, Longton & part of Milton Works, Leek New Road, Milton)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 46480, p. 1337 (30 Jan 1975)',
+    url: 'https://www.thegazette.co.uk/London/issue/46480/page/1337',
+  },
+  london_gazette_1999_heath_house_stopping_up: {
+    id: 'london_gazette_1999_heath_house_stopping_up',
+    label:
+      'The London Gazette, Notice L-55625-877 (1 Oct 1999 — Heath House Lane s. 247 highway stopping-up order SOT/35048 for 20 flats, Ref 5074/35/1/109)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Notice L-55625-877 (1 Oct 1999)',
+    url: 'https://www.thegazette.co.uk/notice/L-55625-877',
+  },
+  london_gazette_2004_bq_leek_road_storm_overflow: {
+    id: 'london_gazette_2004_bq_leek_road_storm_overflow',
+    label:
+      'The London Gazette, Notice L-57356-179 (16 Jul 2004 — Severn Trent Water storm sewage overflow consent at rear of B&Q, Leek Road, Bucknall, Ref WA/UT/72974, NGR SJ 8953 4715)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Notice L-57356-179 (16 Jul 2004)',
+    url: 'https://www.thegazette.co.uk/notice/L-57356-179',
+  },
+  london_gazette_1857_ivy_house_shaw_21956: {
+    id: 'london_gazette_1857_ivy_house_shaw_21956',
+    label:
+      'The London Gazette, Issue 21956, pp. 100 & 102 (1857 — Visually verified notice for Thomas Cotterill Shaw, surveyor / NSR clerk, Ivy House, Hanley)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 21956, pp. 100 & 102 (1857)',
+    url: 'https://www.thegazette.co.uk/London/issue/21956/page/102',
+  },
+  london_gazette_1905_ivy_house_mccluskie_27842: {
+    id: 'london_gazette_1905_ivy_house_mccluskie_27842',
+    label:
+      'The London Gazette, Issue 27842, p. 6734 (1905 — Visually verified notice for James McCluskie, tailor and draper, Ivy House, Hanley)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27842, p. 6734 (1905)',
+    url: 'https://www.thegazette.co.uk/London/issue/27842/page/6734',
+  },
+  tna_bt31_1062_1898c_chatterley_iron: {
+    id: 'tna_bt31_1062_1898c_chatterley_iron',
+    label:
+      'TNA BT 31/1062/1898C (1865–1916 — Board of Trade company registration file: Chatterley Iron Company Ltd, No. 1898C)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/1062/1898C (C4799451)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4799451',
+  },
+  tna_bt34_39_1898c_chatterley_iron: {
+    id: 'tna_bt34_39_1898c_chatterley_iron',
+    label:
+      "TNA BT 34/39/1898c — Board of Trade dissolved company liquidators' accounts: Chatterley Iron Company Ltd (No. 1898C)",
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 34/39/1898c (C7067438)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7067438',
+  },
+  tna_c26_108_chatterley_iron: {
+    id: 'tna_c26_108_chatterley_iron',
+    label: 'TNA C 26/108 — Chancery liquidation proceedings Book II: Chatterley Iron Company Ltd',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 26/108 (C2165578)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2165578',
+  },
+  tna_c26_109_chatterley_iron: {
+    id: 'tna_c26_109_chatterley_iron',
+    label: 'TNA C 26/109 — Chancery liquidation proceedings Book I: Chatterley Iron Company Ltd',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 26/109 (C2165579)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2165579',
+  },
+  tna_coal36_275_chatterley_whitfield: {
+    id: 'tna_coal36_275_chatterley_whitfield',
+    label: 'TNA COAL 36/275 — National Coal Board records: Chatterley-Whitfield Collieries Ltd',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 36/275 (C5000051)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5000051',
+  },
+  tna_coal34_180_chatterley_whitfield: {
+    id: 'tna_coal34_180_chatterley_whitfield',
+    label:
+      'TNA COAL 34/180 — National Coal Board West Midlands Division: Chatterley-Whitfield Collieries Ltd',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 34/180 (C329565)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C329565',
+  },
+  sro_d1798_684_26_6_chatterley_iron: {
+    id: 'sro_d1798_684_26_6_chatterley_iron',
+    label:
+      'Staffordshire County Record Office D1798/684/26/6 — Agreement regarding shares in Chatterley Iron Company Ltd',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D1798/684/26/6 (TNA Discovery 1d5ed171-d16d-4ddd-a651-3971371473c8)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/1d5ed171-d16d-4ddd-a651-3971371473c8',
+  },
+  sro_d1798_684_26_8_chatterley_iron: {
+    id: 'sro_d1798_684_26_8_chatterley_iron',
+    label:
+      'Staffordshire County Record Office D1798/684/26/8 — Chatterley Iron Company Ltd memorandum of deposit of title deeds',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D1798/684/26/8 (TNA Discovery 33ef172d-2b28-4b49-9717-a5044d14e76e)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/33ef172d-2b28-4b49-9717-a5044d14e76e',
+  },
+  sro_d4890_chatterley_whitfield: {
+    id: 'sro_d4890_chatterley_whitfield',
+    label:
+      "Staffordshire County Record Office D4890 — Chatterley-Whitfield Collieries Ltd managing director's memorandum book",
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D4890 (N13819601)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13819601',
+  },
+  keele_n13642417_chatterley_whitfield: {
+    id: 'keele_n13642417_chatterley_whitfield',
+    label:
+      'Keele University Archives N13642417 — Chatterley-Whitfield Collieries archival collection',
+    repository: 'Keele University Special Collections & Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Keele N13642417',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13642417',
+  },
+  london_gazette_1878_chatterley_iron_24647: {
+    id: 'london_gazette_1878_chatterley_iron_24647',
+    label:
+      'The London Gazette, Issue 24647 (1878 — Visually verified winding-up notice for Chatterley Iron Company Ltd; does not name Charles James Homer)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24647 (1878)',
+    url: 'https://www.thegazette.co.uk/London/issue/24647',
+  },
+  london_gazette_1878_chatterley_iron_24661: {
+    id: 'london_gazette_1878_chatterley_iron_24661',
+    label:
+      'The London Gazette, Issue 24661, p. 7341 (24 Dec 1878 — Visually verified liquidation notice for Chatterley Iron Company Ltd; does not name Charles James Homer)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24661, p. 7341 (24 Dec 1878)',
+    url: 'https://www.thegazette.co.uk/London/issue/24661/page/7341',
+  },
+  london_gazette_1891_chatterley_iron_26141: {
+    id: 'london_gazette_1891_chatterley_iron_26141',
+    label:
+      'The London Gazette, Issue 26141 (1891 — Visually verified Chatterley Iron Company Ltd liquidation / reconstruction notice; does not name Charles James Homer)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26141 (1891)',
+    url: 'https://www.thegazette.co.uk/London/issue/26141',
+  },
+  london_gazette_1891_chatterley_iron_26146: {
+    id: 'london_gazette_1891_chatterley_iron_26146',
+    label:
+      'The London Gazette, Issue 26146 (1891 — Visually verified Chatterley Iron Company Ltd notice; does not name Charles James Homer)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26146 (1891)',
+    url: 'https://www.thegazette.co.uk/London/issue/26146',
+  },
+  london_gazette_1972_wedgwood_freehold_45662: {
+    id: 'london_gazette_1972_wedgwood_freehold_45662',
+    label:
+      'The London Gazette, Issue 45662, p. 5240 (2 May 1972 — H.M. Land Registry Gloucester District freehold registration uniting Milton Works, Eagle Pottery, Ivy House Road land, Eastwood Mill, Albion Bridge Mill, Imperial Pottery, Hanley Pottery, Eastwood Pottery, Trent Sanitary Works & Botteslow land under Josiah Wedgwood & Sons Ltd)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 45662, p. 5240 (2 May 1972)',
+    url: 'https://www.thegazette.co.uk/London/issue/45662/page/5240',
+  },
+  tna_bt51_75_227346_johnson_bros_1894: {
+    id: 'tna_bt51_75_227346_johnson_bros_1894',
+    label:
+      'TNA BT 51/75/227346 (1894 — Board of Trade Class 4 earthenware registered design No. 227346: Johnson Brothers (Hanley) Ltd)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 51/75/227346 (C10193797)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10193797',
+  },
+  tna_bt50_418_371877_johnson_bros_1901: {
+    id: 'tna_bt50_418_371877_johnson_bros_1901',
+    label:
+      'TNA BT 50/418/371877 (1901 — Board of Trade registered design No. 371877: Johnson Brothers (Hanley) Ltd)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 50/418/371877 (C18354425)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C18354425',
+  },
+  tna_mh12_11297_leek_union_1834_1839: {
+    id: 'tna_mh12_11297_leek_union_1834_1839',
+    label:
+      'TNA MH 12/11297 (1834–1839 — Founding Poor Law Union correspondence volume for Leek 419, anchoring the 27-volume 1834–1900 subseries covering Norton-in-the-Moors and Milton)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 12/11297 (C3286110)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3286110',
+  },
+  tna_mh14_19_leek_workhouse_plans: {
+    id: 'tna_mh14_19_leek_workhouse_plans',
+    label:
+      'TNA MH 14/19 — Poor Law Union workhouse plans including Leek Union Workhouse (Leek 419)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 14/19 (C2566900)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2566900',
+  },
+  tna_mh13_229_150_leek_mortality_1858: {
+    id: 'tna_mh13_229_150_leek_mortality_1858',
+    label:
+      'TNA MH 13/229/150 (1858 — General Board of Health / Poor Law mortality report for Leek Poor Law Union)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 13/229/150 (C16919573)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16919573',
+  },
+  tna_mh12_11196_wolstanton_burslem_union: {
+    id: 'tna_mh12_11196_wolstanton_burslem_union',
+    label:
+      'TNA MH 12/11196 — Poor Law Union correspondence for Wolstanton and Burslem Union (Wolstanton 415)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 12/11196 (C3286009)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3286009',
+  },
+  tna_mh12_11196_7_wolstanton_1836: {
+    id: 'tna_mh12_11196_7_wolstanton_1836',
+    label:
+      "TNA MH 12/11196/7 (Oct 1836 — Spencer Rogers letter to Edwin Chadwick with Assistant Poor Law Commissioner Richard Hall's 19 Oct 1836 annotation rejecting Wolstanton's separate workhouse bid)",
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 12/11196/7 (C10384136)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10384136',
+  },
+  tna_mh12_11196_54_wolstanton_1838: {
+    id: 'tna_mh12_11196_54_wolstanton_1838',
+    label:
+      'TNA MH 12/11196/54 (Jun 1838 — Wolstanton and Burslem Poor Law Union return listing 124 able-bodied paupers)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 12/11196/54 (C10384183)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10384183',
+  },
+  london_gazette_1889_leek_union_25996: {
+    id: 'london_gazette_1889_leek_union_25996',
+    label:
+      'The London Gazette, Issue 25996, p. 6506 (1889 — PDF-verified Poor Law / Sanitary Order for Leek Union)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 25996, p. 6506 (1889)',
+    url: 'https://www.thegazette.co.uk/London/issue/25996/page/6506',
+  },
+  london_gazette_1874_wolstanton_union_24141: {
+    id: 'london_gazette_1874_wolstanton_union_24141',
+    label:
+      'The London Gazette, Issue 24141, p. 4731 (1874 — PDF-verified Poor Law / Sanitary Order for Wolstanton and Burslem Union)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24141, p. 4731 (1874)',
+    url: 'https://www.thegazette.co.uk/London/issue/24141/page/4731',
+  },
+  london_gazette_1879_wolstanton_highway_24733: {
+    id: 'london_gazette_1879_wolstanton_highway_24733',
+    label:
+      'The London Gazette, Issue 24733, p. 3908 (1879 — PDF-verified Staffordshire Quarter Sessions Provisional Order for Wolstanton and Burslem Highway District scheduling Chell and Lordship of Abbey Hulton)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24733, p. 3908 (1879)',
+    url: 'https://www.thegazette.co.uk/London/issue/24733/page/3908',
+  },
+  london_gazette_1884_wolstanton_union_25382: {
+    id: 'london_gazette_1884_wolstanton_union_25382',
+    label:
+      'The London Gazette, Issue 25382, p. 3429 (1884 — PDF-verified Poor Law / Sanitary Order for Wolstanton and Burslem Union)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 25382, p. 3429 (1884)',
+    url: 'https://www.thegazette.co.uk/London/issue/25382/page/3429',
+  },
+  tna_c54_19467_5_sacred_heart_1890: {
+    id: 'tna_c54_19467_5_sacred_heart_1890',
+    label:
+      'TNA C 54/19467/5 (1890 — Enrolled Chancery Close Roll trust deed for Sacred Heart Catholic Church, Hanley, bounded by Jasper Street, Regent Street, Gladstone Place, and Eastwood Place)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 54/19467/5 (C19328990)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19328990',
+  },
+  tna_ed21_16132_hanley_school: {
+    id: 'tna_ed21_16132_hanley_school',
+    label:
+      'TNA ED 21/16132 — Board of Education public elementary school file (Hanley Wesleyan / Northwood & Sacred Heart corridor)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/16132 (C5088633)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5088633',
+  },
+  tna_ed21_39761_hanley_school: {
+    id: 'tna_ed21_39761_hanley_school',
+    label:
+      'TNA ED 21/39761 — Board of Education elementary school file (Hanley corridor mission school)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/39761 (C5259080)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5259080',
+  },
+  tna_rg4_2721_hanley_wesleyan_baptisms: {
+    id: 'tna_rg4_2721_hanley_wesleyan_baptisms',
+    label:
+      'TNA RG 4/2721 — Non-parochial register of baptisms for the Hanley Wesleyan Methodist Circuit (serving Northwood and Bucknall corridor)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RG 4/2721 (C2492996)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2492996',
+  },
+  baa_p269_sacred_heart_hanley: {
+    id: 'baa_p269_sacred_heart_hanley',
+    label:
+      'Birmingham Archdiocesan Archives P269 — Stoke-on-Trent, Hanley, Sacred Heart parish collection',
+    repository: 'Birmingham Archdiocesan Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'BAA P269 (TNA Discovery b3b64ee0-5a8c-4b8a-af63-ee2f2b6d0e70)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/b3b64ee0-5a8c-4b8a-af63-ee2f2b6d0e70',
+  },
+  baa_z6_6_2_3_sacred_heart_plan: {
+    id: 'baa_z6_6_2_3_sacred_heart_plan',
+    label:
+      'Birmingham Archdiocesan Archives Z6/6/2/3 — Architectural plan of Roman Catholic Church of the Sacred Heart, Hanley',
+    repository: 'Birmingham Archdiocesan Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'BAA Z6/6/2/3 (TNA Discovery 94cd6496-d5b3-4899-af09-82a012d96703)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/94cd6496-d5b3-4899-af09-82a012d96703',
+  },
+  baa_z0001_1_4_8_8_sacred_heart_rescript: {
+    id: 'baa_z0001_1_4_8_8_sacred_heart_rescript',
+    label:
+      'Birmingham Archdiocesan Archives Z0001/1/4/8/8 — Petition and Rescript relating to the Sacred Heart Church, Hanley',
+    repository: 'Birmingham Archdiocesan Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'BAA Z0001/1/4/8/8 (TNA Discovery a0053469-bca3-4f65-b15e-d9b18dde010e)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/a0053469-bca3-4f65-b15e-d9b18dde010e',
+  },
+  baa_z0001_2_8_3_266_4_sacred_heart_letter: {
+    id: 'baa_z0001_2_8_3_266_4_sacred_heart_letter',
+    label:
+      "Birmingham Archdiocesan Archives Z0001/2/8/3/266/4 — Correspondence from Fr. M. O'Rourke to Fr. Glancey relating to Sacred Heart, Hanley",
+    repository: 'Birmingham Archdiocesan Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'BAA Z0001/2/8/3/266/4 (TNA Discovery ae3ebd70-0316-43cd-a417-e0ba07d58a38)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/ae3ebd70-0316-43cd-a417-e0ba07d58a38',
+  },
+  london_gazette_1891_sacred_heart_26217: {
+    id: 'london_gazette_1891_sacred_heart_26217',
+    label:
+      'The London Gazette, Issue 26217, pp. 5596–5597 (23 Oct 1891 — PDF-verified marriage registration of Church of the Sacred Heart, Jasper Street, Hanley, substituting for Lower Foundry Street Catholic Church School)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26217, pp. 5596–5597 (23 Oct 1891)',
+    url: 'https://www.thegazette.co.uk/London/issue/26217/page/5596',
+  },
+  london_gazette_1932_abbey_hulton_pm_33791: {
+    id: 'london_gazette_1932_abbey_hulton_pm_33791',
+    label:
+      'The London Gazette, Issue 33791, p. 439 (1932 — PDF-verified marriage registration of Abbey Hulton Primitive Methodist Church)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33791, p. 439 (1932)',
+    url: 'https://www.thegazette.co.uk/London/issue/33791/page/439',
+  },
+  london_gazette_1954_carmountside_methodist_40121: {
+    id: 'london_gazette_1954_carmountside_methodist_40121',
+    label:
+      'The London Gazette, Issue 40121, p. 1482 (1954 — PDF-verified marriage registration of Carmountside Methodist School Church, Abbots Road, Abbey Hulton, registered 2 March 1954)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 40121, p. 1482 (1954)',
+    url: 'https://www.thegazette.co.uk/London/issue/40121/page/1482',
+  },
+  london_gazette_1967_heath_house_turn_44479: {
+    id: 'london_gazette_1967_heath_house_turn_44479',
+    label:
+      'The London Gazette, Issue 44479, p. 14070 (21 Dec 1967 — Proposed Stoke-on-Trent traffic regulation order prohibiting right-hand turn from Leek Road, Bucknall into Heath House Lane)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 44479, p. 14070 (21 Dec 1967)',
+    url: 'https://www.thegazette.co.uk/London/issue/44479/page/14070',
+  },
+  london_gazette_1968_heath_house_turn_44516: {
+    id: 'london_gazette_1968_heath_house_turn_44516',
+    label:
+      'The London Gazette, Issue 44516, p. 1396 (2 Feb 1968 — Made Stoke-on-Trent traffic regulation order prohibiting right-hand turn from Leek Road, Bucknall into Heath House Lane, operational 5 Feb 1968, signed L. K. Robinson)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 44516, p. 1396 (2 Feb 1968)',
+    url: 'https://www.thegazette.co.uk/London/issue/44516/page/1396',
+  },
+  london_gazette_1979_carmountside_methodist_47777: {
+    id: 'london_gazette_1979_carmountside_methodist_47777',
+    label:
+      'The London Gazette, Issue 47777, p. 2451 (22 Feb 1979 — Registrar General cancellation dated 14 Feb 1979 of marriage registration for Carmountside Methodist School Church, Abbots Road, Abbey Hulton, originally registered 2 Mar 1954)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 47777, p. 2451 (22 Feb 1979)',
+    url: 'https://www.thegazette.co.uk/London/issue/47777/page/2451',
+  },
+  london_gazette_1829_ivy_house_mill_18634: {
+    id: 'london_gazette_1829_ivy_house_mill_18634',
+    label:
+      'The London Gazette, Issue 18634, p. 2263 (1829 — Contextual wider-corridor notice: Baddeley & Fynney, Ivy-House-Mill, Hanley; not linked to 962 Leek Road)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 18634, p. 2263 (1829)',
+    url: 'https://www.thegazette.co.uk/London/issue/18634/page/2263',
+  },
+  london_gazette_1857_ivy_house_colliery_21959: {
+    id: 'london_gazette_1857_ivy_house_colliery_21959',
+    label:
+      'The London Gazette, Issue 21959, p. 193 (1857 — Contextual wider-corridor notice: Jennings v. Baddeley, Ivy House Colliery, Hanley; not linked to 962 Leek Road)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 21959, p. 193 (1857)',
+    url: 'https://www.thegazette.co.uk/London/issue/21959/page/193',
+  },
+  london_gazette_1865_longton_bucknall_railway_23038: {
+    id: 'london_gazette_1865_longton_bucknall_railway_23038',
+    label:
+      'The London Gazette, Issue 23038, pp. 5437–5438 (17 Nov 1865 — Visually verified Parliamentary Bill notice for the Longton, Adderley Green and Bucknall Railway, attesting Bucknall station on the NSR Biddulph branch)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23038, pp. 5437–5438 (17 Nov 1865)',
+    url: 'https://www.thegazette.co.uk/London/issue/23038/page/5437',
+  },
 } as const satisfies Record<string, SourceRecord>;

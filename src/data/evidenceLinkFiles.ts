@@ -1118,6 +1118,18 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'commons_2019_caldon_canal_stockton_brook_6105684.jpg',
     'commons_2009_stockton_brook_top_lock_1479151.jpg',
   ],
+  '1865-longton-bucknall-railway-bill-milton-chapelry': [
+    'commons_1962_bucknall_northwood_station.jpg',
+    'pasttrack_1963_bucknall_station_35675.png',
+  ],
+  '1954-1979-carmountside-methodist-registration': [
+    'commons_2012_sacred_heart_church_hanley_3006990.jpg',
+    'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
+  ],
+  '1967-1968-heath-house-lane-right-turn-order': [
+    'facade_966_964_962_leek_road.png',
+    'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
+  ],
   '2011-aqma-stoke-leek-rail-debate': [
     'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
     'commons_2014_course_disused_railway_4068618.jpg',

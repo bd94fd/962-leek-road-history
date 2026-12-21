@@ -17,7 +17,7 @@ describe('Wave 52 — Bundled Integration of Remaining 6 Primary-Record Insights
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(1833);
     expect(MAP_LANDMARKS).toHaveLength(127);
-    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(65);
+    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(66);
     expect(BGS_BOREHOLES).toHaveLength(69);
     expect(BGS_BOREHOLES.filter((b) => b.depthRecorded)).toHaveLength(60);
     expect(BGS_BOREHOLES.filter((b) => !b.depthRecorded)).toHaveLength(9);

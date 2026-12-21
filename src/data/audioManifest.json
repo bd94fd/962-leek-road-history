@@ -341,7 +341,7 @@
         "durationSec": 45.02,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.79
           },
           {
@@ -364,7 +364,7 @@
         "durationSec": 41.52,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.53
           },
           {
@@ -389,7 +389,7 @@
         "durationSec": 160.7,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 6.14
           },
           {
@@ -412,7 +412,7 @@
         "durationSec": 150.1,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 5.2
           },
           {
@@ -1081,7 +1081,7 @@
         "durationSec": 97.02,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.75
           },
           {
@@ -1104,7 +1104,7 @@
         "durationSec": 92.73,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.37
           },
           {
@@ -1221,7 +1221,7 @@
         "durationSec": 84.3,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.15
           },
           {
@@ -1244,7 +1244,7 @@
         "durationSec": 83.66,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.47
           },
           {
@@ -1945,6 +1945,52 @@
           {
             "startSec": 59.56,
             "endSec": 81.67
+          }
+        ]
+      }
+    },
+    "story:corridor-poor-law-unions-and-workhouses": {
+      "male": {
+        "src": "/audio/male/story-corridor-poor-law-unions-and-workhouses.mp3",
+        "durationSec": 69.55,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 4.06
+          },
+          {
+            "startSec": 4.06,
+            "endSec": 28.06
+          },
+          {
+            "startSec": 28.06,
+            "endSec": 49.32
+          },
+          {
+            "startSec": 49.32,
+            "endSec": 69.55
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-poor-law-unions-and-workhouses.mp3",
+        "durationSec": 77.04,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 4.46
+          },
+          {
+            "startSec": 4.46,
+            "endSec": 31.27
+          },
+          {
+            "startSec": 31.27,
+            "endSec": 54.33
+          },
+          {
+            "startSec": 54.33,
+            "endSec": 77.04
           }
         ]
       }
