@@ -42,14 +42,14 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       return el;
     });
     const allCards = storyGrid?.querySelectorAll('article') ?? [];
-    expect(allCards.length).toBe(36);
+    expect(allCards.length).toBe(39);
 
     for (const card of allCards) {
       expect(card.innerHTML).not.toContain('line-clamp-2');
     }
     unmount();
 
-    // Filter to a subset with count % 3 === 1 ('coal-mills-secrets' -> 13 stories) so the lead story card is promoted to lg:col-span-3
+    // Filter to a subset with count % 3 === 1 ('abbey-village' -> 13 stories) so the lead story card is promoted to lg:col-span-3
     render(
       <ExploreTab
         onSelectTab={vi.fn()}
@@ -57,7 +57,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         onJumpToMapLandmark={vi.fn()}
         onWalkTrailOnMap={vi.fn()}
         onOpenStory={vi.fn()}
-        initialAdventureId="coal-mills-secrets"
+        initialAdventureId="abbey-village"
       />
     );
     const filteredGrid = await waitFor(() => {
@@ -918,7 +918,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         />
       );
       await waitFor(() => {
-        expect(desktopExplore.container.querySelectorAll('article').length).toBe(36);
+        expect(desktopExplore.container.querySelectorAll('article').length).toBe(39);
       });
       const desktopNorthwood = desktopExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_aerial_northwood_park"]')
@@ -946,7 +946,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         />
       );
       await waitFor(() => {
-        expect(mobileExplore.container.querySelectorAll('article').length).toBe(36);
+        expect(mobileExplore.container.querySelectorAll('article').length).toBe(39);
       });
       const mobileNorthwood = mobileExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_aerial_northwood_park"]')

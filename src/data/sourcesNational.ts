@@ -11626,4 +11626,1185 @@ export const NATIONAL_SOURCES = {
     archiveRef: 'Internet Archive BPOG1911-1 (1911)',
     url: 'https://archive.org/details/BPOG1911-1',
   },
+  tna_ed16_272_stoke_lea_supply_1870_1878: {
+    id: 'tna_ed16_272_stoke_lea_supply_1870_1878',
+    label:
+      'TNA ED 16/272 (C1815875) — Stoke-upon-Trent County Borough Council incl. Burslem, Hanley & Longton: LEA School Supply (1870–1878)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 16/272 (C1815875)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1815875',
+  },
+  tna_ed16_273_stoke_lea_supply_1879_1908: {
+    id: 'tna_ed16_273_stoke_lea_supply_1879_1908',
+    label:
+      'TNA ED 16/273 (C1815876) — Stoke-upon-Trent County Borough Council: LEA School Supply Files (1879–1908)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 16/273 (C1815876)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1815876',
+  },
+  tna_ed16_274_stoke_lea_supply_1908_1921: {
+    id: 'tna_ed16_274_stoke_lea_supply_1908_1921',
+    label:
+      'TNA ED 16/274 (C1815877) — Stoke-upon-Trent County Borough Council: Post-Federation LEA School Supply Files (1908–1921)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 16/274 (C1815877)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1815877',
+  },
+  tna_ed21_510_hanley_higher_grade_1892_1905: {
+    id: 'tna_ed21_510_hanley_higher_grade_1892_1905',
+    label:
+      'TNA ED 21/510 (C5072024) — Hanley Higher Grade School, Staffordshire: Public Elementary School File (1892–1905)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/510 (C5072024)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5072024',
+  },
+  tna_ed21_16128_hanley_eastwood_vale_1879_1912: {
+    id: 'tna_ed21_16128_hanley_eastwood_vale_1879_1912',
+    label:
+      'TNA ED 21/16128 (C5088629) — Hanley Eastwood Vale Council School, Staffordshire: Elementary School File (1879–1912)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/16128 (C5088629)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5088629',
+  },
+  tna_ed21_39699_eastwood_council_1921_1932: {
+    id: 'tna_ed21_39699_eastwood_council_1921_1932',
+    label:
+      'TNA ED 21/39699 (C5259017) — Eastwood Council School (formerly Hanley Eastwood Vale Council School): Elementary School File (1921–1932)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/39699 (C5259017)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5259017',
+  },
+  tna_ed21_16124_hanley_broom_street_1878_1911: {
+    id: 'tna_ed21_16124_hanley_broom_street_1878_1911',
+    label:
+      'TNA ED 21/16124 (C5088624) — Hanley Broom Street Council School, Staffordshire: Elementary School File (1878–1911)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/16124 (C5088624)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5088624',
+  },
+  tna_ed21_16126_hanley_cauldon_road_1890_1913: {
+    id: 'tna_ed21_16126_hanley_cauldon_road_1890_1913',
+    label:
+      'TNA ED 21/16126 (C5088626) — Hanley Cauldon Road Council School, Staffordshire: Elementary School File (1890–1913)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/16126 (C5088626)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5088626',
+  },
+  tna_ed21_16127a_hanley_central_1890_1913: {
+    id: 'tna_ed21_16127a_hanley_central_1890_1913',
+    label:
+      'TNA ED 21/16127a (C5088627) — Hanley Central Council School, Staffordshire: Elementary School File (1890–1913)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/16127a (C5088627)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5088627',
+  },
+  tna_ed21_39709_glass_street_council_1921_1935: {
+    id: 'tna_ed21_39709_glass_street_council_1921_1935',
+    label:
+      'TNA ED 21/39709 (C5259027) — Glass Street Council School (formerly Hanley Central Council School): Elementary School File (1921–1935)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/39709 (C5259027)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5259027',
+  },
+  tna_ed21_16133_hanley_wellington_1891_1913: {
+    id: 'tna_ed21_16133_hanley_wellington_1891_1913',
+    label:
+      'TNA ED 21/16133 (C5088634) — Hanley Wellington Council School (formerly National School): Elementary School File (1891–1913)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/16133 (C5088634)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5088634',
+  },
+  tna_ed21_39787_wellington_road_council_1922_1935: {
+    id: 'tna_ed21_39787_wellington_road_council_1922_1935',
+    label:
+      'TNA ED 21/39787 (C5259106) — Wellington Road Council School (formerly Hanley Wellington Council School): Elementary School File (1922–1935)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/39787 (C5259106)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5259106',
+  },
+  tna_ed21_39738_milton_girls_council_1923: {
+    id: 'tna_ed21_39738_milton_girls_council_1923',
+    label:
+      'TNA ED 21/39738 (C5259057) — Milton Girls Council School (formerly Staffordshire Smallthorne Milton Girls Council School, 1923)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/39738 (C5259057)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5259057',
+  },
+  tna_ed29_132_hanley_school_of_design_1866_1902: {
+    id: 'tna_ed29_132_hanley_school_of_design_1866_1902',
+    label:
+      'TNA ED 29/132 (C1785164) — Hanley School of Design, Staffordshire: Science and Art Department Endowment & Building File (1866–1902)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 29/132 (C1785164)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1785164',
+  },
+  tna_ed35_2275_hanley_secondary_school_1902_1921: {
+    id: 'tna_ed35_2275_hanley_secondary_school_1902_1921',
+    label:
+      'TNA ED 35/2275 (C3592984) — Stoke-on-Trent, Hanley Secondary School (S.7445): Board of Education Secondary Institution General File (1902–1921)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 35/2275 (C3592984)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3592984',
+  },
+  tna_ed41_645_hanley_technical_evening_1921_1926: {
+    id: 'tna_ed41_645_hanley_technical_evening_1921_1926',
+    label:
+      'TNA ED 41/645 (C1814634) — Stoke-on-Trent Hanley Technical Evening School: Further Education Evening Institute File (1921–1926)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 41/645 (C1814634)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1814634',
+  },
+  tna_ed49_7045_smallthorne_milton_national_1905_1908: {
+    id: 'tna_ed49_7045_smallthorne_milton_national_1905_1908',
+    label:
+      'TNA ED 49/7045 (C3992723) — Smallthorne Milton National School, Staffordshire: Elementary Education Endowment File (1905–1908)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 49/7045 (C3992723)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3992723',
+  },
+  tna_ed57_21_potteries_pupil_teachers_centre_1899_1902: {
+    id: 'tna_ed57_21_potteries_pupil_teachers_centre_1899_1902',
+    label:
+      'TNA ED 57/21 (C1792444) — Hanley, Staffordshire: Potteries Pupil Teachers Centre Training File (1899–1902)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 57/21 (C1792444)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1792444',
+  },
+  tna_ed103_94_25_wellington_hanley_national_1833_1881: {
+    id: 'tna_ed103_94_25_wellington_hanley_national_1833_1881',
+    label:
+      'TNA ED 103/94/25 (C10308113) — School Building Application for Wellington (Hanley) National School, Staffordshire (School No. 2209, 1833–1881)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 103/94/25 (C10308113)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10308113',
+  },
+  tna_ed109_5309_hanley_high_inspection_1905: {
+    id: 'tna_ed109_5309_hanley_high_inspection_1905',
+    label:
+      'TNA ED 109/5309 (C3176821) — Stoke-on-Trent: Hanley High School (formerly Hanley Secondary School) HM Inspectorate Full Inspection Report (1905)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 109/5309 (C3176821)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3176821',
+  },
+  tna_ed109_5313_hanley_high_inspection_1935: {
+    id: 'tna_ed109_5313_hanley_high_inspection_1935',
+    label:
+      'TNA ED 109/5313 (C3176825) — Stoke-on-Trent: Hanley High School HM Inspectorate Full Inspection Report (1935)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 109/5313 (C3176825)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3176825',
+  },
+  tna_ed109_9084_10_hanley_high_1948_1955: {
+    id: 'tna_ed109_9084_10_hanley_high_1948_1955',
+    label:
+      'TNA ED 109/9084/10 (C6650473) — Stoke-on-Trent: Hanley High School Post-War HM Inspectorate File (1948–1955, Bucknall Relocation Era)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 109/9084/10 (C6650473)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6650473',
+  },
+  tna_c54_15984_6_hanley_school_trust_deed_1862: {
+    id: 'tna_c54_15984_6_hanley_school_trust_deed_1862',
+    label:
+      'TNA C 54/15984/6 (C19141039) — Chancery Close Roll Enrolled Charitable Trust Deed for a School in Hanley, Stoke-on-Trent, Staffordshire (1862)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 54/15984/6 (C19141039)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19141039',
+  },
+  london_gazette_1871_hanley_school_board_23769: {
+    id: 'london_gazette_1871_hanley_school_board_23769',
+    label:
+      'The London Gazette, Issue 23769, p. 3713 (22 August 1871) — Order in Council Approving Hanley School Board Compulsory Attendance Bye-Laws',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23769, p. 3713 (22 Aug 1871)',
+    url: 'https://www.thegazette.co.uk/London/issue/23769/page/3713',
+  },
+  london_gazette_1872_stoke_school_board_23831: {
+    id: 'london_gazette_1872_stoke_school_board_23831',
+    label:
+      'The London Gazette, Issue 23831, p. 704 (23 February 1872) — Order in Council Approving Stoke-upon-Trent School Board Compulsory Attendance Bye-Laws',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23831, p. 704 (23 Feb 1872)',
+    url: 'https://www.thegazette.co.uk/London/issue/23831/page/704',
+  },
+  london_gazette_1877_hanley_school_board_24497: {
+    id: 'london_gazette_1877_hanley_school_board_24497',
+    label:
+      'The London Gazette, Issue 24497, p. 4947 (24 August 1877) — Order in Council Approving Revised Hanley School Board Attendance Bye-Laws',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24497, p. 4947 (24 Aug 1877)',
+    url: 'https://www.thegazette.co.uk/London/issue/24497/page/4947',
+  },
+  london_gazette_1893_stoke_school_board_26419: {
+    id: 'london_gazette_1893_stoke_school_board_26419',
+    label:
+      'The London Gazette, Issue 26419, p. 3841 (7 July 1893) — Education Department Order for Stoke-upon-Trent United School District Board Election',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26419, p. 3841 (7 Jul 1893)',
+    url: 'https://www.thegazette.co.uk/London/issue/26419/page/3841',
+  },
+  london_gazette_1898_stoke_school_board_26933: {
+    id: 'london_gazette_1898_stoke_school_board_26933',
+    label:
+      'The London Gazette, Issue 26933, p. 514 (28 January 1898) — Education Department Triennial Order for Stoke-upon-Trent United School District',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26933, p. 514 (28 Jan 1898)',
+    url: 'https://www.thegazette.co.uk/London/issue/26933/page/514',
+  },
+  hansard_1937_12_14_stoke_school_subsidence: {
+    id: 'hansard_1937_12_14_stoke_school_subsidence',
+    label:
+      'UK Parliament Hansard (HC Deb 14 December 1937) — Stoke-on-Trent Mining Subsidence & £22,000 Reinforced Concrete School Underpinning Across Six Schools',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 14 December 1937 (Mining Subsidence — Schools)',
+    url: 'https://hansard.parliament.uk/commons/1937-12-14/debates/ab7c71c5-d44b-4379-bca6-1c56e466541d',
+  },
+  hansard_1945_04_24_hanley_high_school_subsidence: {
+    id: 'hansard_1945_04_24_hanley_high_school_subsidence',
+    label:
+      'UK Parliament Hansard (HC Deb 24 April 1945) — Requisitioned Schools (Release): Mining Subsidence Displacing Hanley High School Boys in Stoke-on-Trent',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 24 April 1945 (Requisitioned Schools Release)',
+    url: 'https://hansard.parliament.uk/Commons/1945-04-24/debates/ee73094e-e154-45a6-8f86-f2f26c7c8147/RequisitionedSchools(Release)',
+  },
+  tna_c16_1065_s14a_shelton_bar_iron_1875: {
+    id: 'tna_c16_1065_s14a_shelton_bar_iron_1875',
+    label:
+      'TNA C 16/1065/S14A (C7922553) — Chancery Writ of Summons: The Shelton Bar Iron Company v. James Turner Donald (1875)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 16/1065/S14A (C7922553)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7922553',
+  },
+  tna_bt31_3655_22608_shelton_iron_steel_1886: {
+    id: 'tna_bt31_3655_22608_shelton_iron_steel_1886',
+    label:
+      'TNA BT 31/3655/22608 (C4816991) — Company No. 22608: Shelton Iron and Steel Company Ltd. Dissolved Company Registration File (1886–1916)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/3655/22608 (C4816991)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4816991',
+  },
+  tna_bt34_421_22608_shelton_iron_steel_liquidator: {
+    id: 'tna_bt34_421_22608_shelton_iron_steel_liquidator',
+    label:
+      'TNA BT 34/421/22608 (C7070777) — Company No. 22608: Shelton Iron and Steel Company Ltd. Liquidator Accounts on Dissolution (1890–1932)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 34/421/22608 (C7070777)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7070777',
+  },
+  tna_j13_6733_shelton_iron_steel_coal_1913: {
+    id: 'tna_j13_6733_shelton_iron_steel_coal_1913',
+    label:
+      'TNA J 13/6733 (C5049713) — Supreme Court of Judicature Companies Winding-Up / Proceedings File: Shelton Iron, Steel & Coal Co. Ltd. (1913)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA J 13/6733 (C5049713)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5049713',
+  },
+  tna_coal36_91_shelton_nationalisation_1946_1949: {
+    id: 'tna_coal36_91_shelton_nationalisation_1946_1949',
+    label:
+      'TNA COAL 36/91 (C330461) — National Coal Board Valuation File: Shelton Iron, Steel and Coal Co. Ltd. (Dec 1946–Aug 1949)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 36/91 (C330461)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C330461',
+  },
+  tna_coal36_92_shelton_nationalisation_1949_1952: {
+    id: 'tna_coal36_92_shelton_nationalisation_1949_1952',
+    label:
+      'TNA COAL 36/92 (C330462) — National Coal Board Valuation File: Shelton Iron, Steel and Coal Co. Ltd. (Oct 1949–June 1952)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 36/92 (C330462)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C330462',
+  },
+  tna_coal38_679_shelton_valuation_1946_1952: {
+    id: 'tna_coal38_679_shelton_valuation_1946_1952',
+    label:
+      'TNA COAL 38/679 (C562678) — National Coal Board Compensation & Asset Register: Shelton Iron, Coal and Steel Co. Ltd. (c. 1946–1952)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 38/679 (C562678)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C562678',
+  },
+  tna_ts74_384_shelton_correspondence_1950_1951: {
+    id: 'tna_ts74_384_shelton_correspondence_1950_1951',
+    label:
+      'TNA TS 74/384 (C180959) — Treasury Solicitor Iron and Steel Nationalisation Correspondence: Shelton Iron, Steel and Coal Co. Ltd. (1950–1951)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA TS 74/384 (C180959)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C180959',
+  },
+  tna_bt31_1027_1697c_north_staffs_brick_tile_1864: {
+    id: 'tna_bt31_1027_1697c_north_staffs_brick_tile_1864',
+    label:
+      'TNA BT 31/1027/1697C (C4799271) — Company No. 1697C: North Staffordshire Brick and Tile Company Ltd. Incorporated 1864 (1864–1916)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/1027/1697C (C4799271)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4799271',
+  },
+  tna_bt43_67_153823_baddeley_eastwood_vale_1862: {
+    id: 'tna_bt43_67_153823_baddeley_eastwood_vale_1862',
+    label:
+      'TNA BT 43/67/153823 (C13177685) — Registered Earthenware Design No. 153823: James Henry Baddeley, Eastwood Vale, Hanley (16 August 1862)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 43/67/153823 (C13177685)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C13177685',
+  },
+  tna_bt43_68_193844_dudson_hanley_1865: {
+    id: 'tna_bt43_68_193844_dudson_hanley_1865',
+    label:
+      'TNA BT 43/68/193844 (C13261382) — Registered Earthenware Design No. 193844 ("Argyle" Jug): James Dudson, Hope Street, Hanley (23 December 1865)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 43/68/193844 (C13261382)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C13261382',
+  },
+  tna_bt43_72_367418_davis_trent_pottery_hanley_1881: {
+    id: 'tna_bt43_72_367418_davis_trent_pottery_hanley_1881',
+    label:
+      'TNA BT 43/72/367418 (C13161901) — Registered Earthenware Design No. 367418: John H. Davis, Trent Pottery, Hanley, Staffordshire (25 July 1881)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 43/72/367418 (C13161901)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C13161901',
+  },
+  tna_bt45_30_6571_twyford_hanley_1882: {
+    id: 'tna_bt45_30_6571_twyford_hanley_1882',
+    label:
+      'TNA BT 45/30/6571 (C14038460) — Useful Registered Design No. 6571: Thomas W. Twyford, Sanitary Ware Manufacturer, Bath Street, Hanley (17 August 1882)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 45/30/6571 (C14038460)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14038460',
+  },
+  tna_bt50_45_34175_davis_trent_pottery_hanley_1885: {
+    id: 'tna_bt50_45_34175_davis_trent_pottery_hanley_1885',
+    label:
+      'TNA BT 50/45/34175 (C21112228) — Registered Design No. 34175: John H. Davis, Earthenware Manufacturers, Trent Pottery, Hanley (25 September 1885)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 50/45/34175 (C21112228)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C21112228',
+  },
+  tna_bt50_419_372095_woolliscroft_hanley_1901: {
+    id: 'tna_bt50_419_372095_woolliscroft_hanley_1901',
+    label:
+      'TNA BT 50/419/372095 (C18351867) — Registered Design No. 372095: G. Woolliscroft & Son Ltd., Brick & Tile Manufacturers, Melville Street, Hanley (29 March 1901)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 50/419/372095 (C18351867)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C18351867',
+  },
+  tna_ir62_1019_twyford_hanley_museum_bequest_1921_1924: {
+    id: 'tna_ir62_1019_twyford_hanley_museum_bequest_1921_1924',
+    label:
+      'TNA IR 62/1019 (C6124245) — Board of Inland Revenue Estate Duty Office: Bequest to Hanley Museum by T. W. Twyford (1921–1924)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA IR 62/1019 (C6124245)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6124245',
+  },
+  london_gazette_1877_north_staffs_brick_tile_24526: {
+    id: 'london_gazette_1877_north_staffs_brick_tile_24526',
+    label:
+      'The London Gazette, Issue 24526, p. 6834 (27 November 1877) — North Staffordshire Brick and Tile Company Limited Statutory Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24526, p. 6834 (27 Nov 1877)',
+    url: 'https://www.thegazette.co.uk/London/issue/24526/page/6834',
+  },
+  london_gazette_1891_shelton_iron_steel_26149: {
+    id: 'london_gazette_1891_shelton_iron_steel_26149',
+    label:
+      'The London Gazette, Issue 26149, p. 1888 (3 April 1891) — Shelton Iron and Steel Company Limited Winding-Up & Reconstruction into Shelton Iron, Steel & Coal Co. Ltd.',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26149, p. 1888 (3 Apr 1891)',
+    url: 'https://www.thegazette.co.uk/London/issue/26149/page/1888',
+  },
+  london_gazette_1896_enoch_hampton_eastwood_brick_26705: {
+    id: 'london_gazette_1896_enoch_hampton_eastwood_brick_26705',
+    label:
+      'The London Gazette, Issue 26705, p. 611 (31 January 1896) — Enoch Hampton and Sons, Eastwood Brick and Marl Works, Hanley Partnership Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26705, p. 611 (31 Jan 1896)',
+    url: 'https://www.thegazette.co.uk/London/issue/26705/page/611',
+  },
+  london_gazette_1896_taylor_tunnicliff_eastwood_vale_26758: {
+    id: 'london_gazette_1896_taylor_tunnicliff_eastwood_vale_26758',
+    label:
+      'The London Gazette, Issue 26758, p. 4047 (14 July 1896) — Taylor, Tunnicliff and Co., Eastwood Vale, Hanley Partnership & Corporate Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26758, p. 4047 (14 Jul 1896)',
+    url: 'https://www.thegazette.co.uk/London/issue/26758/page/4047',
+  },
+  london_gazette_1906_shelton_branch_railway_27968: {
+    id: 'london_gazette_1906_shelton_branch_railway_27968',
+    label:
+      'The London Gazette, Issue 27968, p. 7740 (16 November 1906) — Shelton Iron, Steel and Coal Company Limited Branch Railway & Works Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27968, p. 7740 (16 Nov 1906)',
+    url: 'https://www.thegazette.co.uk/London/issue/27968/page/7740',
+  },
+  london_gazette_1913_shelton_iron_steel_coal_28695: {
+    id: 'london_gazette_1913_shelton_iron_steel_coal_28695',
+    label:
+      'The London Gazette, Issue 28695, p. 1593 (28 February 1913) — Shelton Iron, Steel and Coal Company Limited Capital & Debenture Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 28695, p. 1593 (28 Feb 1913)',
+    url: 'https://www.thegazette.co.uk/London/issue/28695/page/1593',
+  },
+  london_gazette_1925_johnson_bros_trent_pottery_33016: {
+    id: 'london_gazette_1925_johnson_bros_trent_pottery_33016',
+    label:
+      'The London Gazette, Issue 33016, p. 737 (30 January 1925) — Johnson Brothers (Hanley) Limited, Trent Pottery Corporate Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33016, p. 737 (30 Jan 1925)',
+    url: 'https://www.thegazette.co.uk/London/issue/33016/page/737',
+  },
+  london_gazette_1951_shelton_steel_nationalisation_39156: {
+    id: 'london_gazette_1951_shelton_steel_nationalisation_39156',
+    label:
+      'The London Gazette, Issue 39156, p. 987 (23 February 1951) — Iron and Steel Act 1949 Vesting & Compensation Notice for Shelton Iron, Steel & Coal Co. Ltd.',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 39156, p. 987 (23 Feb 1951)',
+    url: 'https://www.thegazette.co.uk/London/issue/39156/page/987',
+  },
+  ia_pottery_gazette_v34_1909_johnson_bros: {
+    id: 'ia_pottery_gazette_v34_1909_johnson_bros',
+    label:
+      'The Pottery Gazette and Glass Trade Review, Vol. 34 (1909) — Johnson Brothers (Hanley) Ltd. & Trent Pottery Trade Profile',
+    repository: 'Internet Archive (Trade Periodicals)',
+    sourceTier: 'primary',
+    archiveRef: 'The Pottery Gazette Vol. 34 (IA potterygazettegl3419unse — Johnson Bros)',
+    url: 'https://archive.org/details/potterygazettegl3419unse?q=%22Johnson+Brothers%22',
+  },
+  ia_pottery_gazette_v34_1909_twyford: {
+    id: 'ia_pottery_gazette_v34_1909_twyford',
+    label:
+      'The Pottery Gazette and Glass Trade Review, Vol. 34 (1909) — T. W. Twyford Sanitary Ware Works, Hanley Trade Profile',
+    repository: 'Internet Archive (Trade Periodicals)',
+    sourceTier: 'primary',
+    archiveRef: 'The Pottery Gazette Vol. 34 (IA potterygazettegl3419unse — Twyford)',
+    url: 'https://archive.org/details/potterygazettegl3419unse?q=%22Twyford%22',
+  },
+  ia_pottery_gazette_v36_1911_johnson_bros: {
+    id: 'ia_pottery_gazette_v36_1911_johnson_bros',
+    label:
+      'The Pottery Gazette and Glass Trade Review, Vol. 36 (1911) — Johnson Brothers (Hanley) Ltd. Earthenware & Sanitary Expansion Notes',
+    repository: 'Internet Archive (Trade Periodicals)',
+    sourceTier: 'primary',
+    archiveRef: 'The Pottery Gazette Vol. 36 (IA potterygazetteg3619unse_0 — Johnson Bros)',
+    url: 'https://archive.org/details/potterygazetteg3619unse_0?q=%22Johnson+Brothers%22',
+  },
+  ia_pottery_gazette_v36_1911_twyford: {
+    id: 'ia_pottery_gazette_v36_1911_twyford',
+    label:
+      'The Pottery Gazette and Glass Trade Review, Vol. 36 (1911) — Twyfords Ltd., Hanley Sanitary Pottery Trade Coverage',
+    repository: 'Internet Archive (Trade Periodicals)',
+    sourceTier: 'primary',
+    archiveRef: 'The Pottery Gazette Vol. 36 (IA potterygazetteg3619unse_0 — Twyford)',
+    url: 'https://archive.org/details/potterygazetteg3619unse_0?q=%22Twyford%22',
+  },
+  ia_colliery_guardian_v104_1912_shelton_electrification: {
+    id: 'ia_colliery_guardian_v104_1912_shelton_electrification',
+    label:
+      'The Colliery Guardian, Vol. 104 (1912) — Shelton Iron, Steel & Coal Co. Ltd. Colliery & Ironworks Electrification Feature',
+    repository: 'Internet Archive (Trade Periodicals)',
+    sourceTier: 'primary',
+    archiveRef: 'The Colliery Guardian Vol. 104 (IA collieryguardian1041unse)',
+    url: 'https://archive.org/details/collieryguardian1041unse?q=%22Shelton+Iron%22',
+  },
+  ia_colliery_guardian_v114_1917_shelton_works: {
+    id: 'ia_colliery_guardian_v114_1917_shelton_works',
+    label:
+      'The Colliery Guardian, Vol. 114 (1917) — Wartime Coal, Coke & Steel Production at Shelton Iron, Steel & Coal Co. Ltd.',
+    repository: 'Internet Archive (Trade Periodicals)',
+    sourceTier: 'primary',
+    archiveRef: 'The Colliery Guardian Vol. 114 (IA collieryguardian1141unse)',
+    url: 'https://archive.org/details/collieryguardian1141unse?q=%22Shelton+Iron%22',
+  },
+  ia_ceramic_soc_v18_1918_1919: {
+    id: 'ia_ceramic_soc_v18_1918_1919',
+    label:
+      'Transactions of the Ceramic Society, Vol. 18 (1918–19) — 12 October 1918 Collective Member Proposal for Shelton Iron & Steel Co. & Negative Audit for H. F. Cooper',
+    repository: 'Internet Archive (Ceramic Society)',
+    sourceTier: 'primary',
+    archiveRef: 'Transactions of the Ceramic Society Vol. 18 (IA transactionsofce18stok)',
+    url: 'https://archive.org/details/transactionsofce18stok',
+  },
+  hansard_1949_03_03_pottery_industry_development: {
+    id: 'hansard_1949_03_03_pottery_industry_development',
+    label:
+      'UK Parliament Hansard (HC Deb 3 March 1949, Vol. 462) — Pottery Industry (Development): Post-War Modernisation & Export Policy',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 3 March 1949, Vol. 462 (Pottery Industry Development)',
+    url: 'https://hansard.parliament.uk/Commons/1949-03-03/debates/f274eba6-a29c-41d7-893a-0b30e6377939/PotteryIndustry(Development)',
+  },
+  hansard_1958_05_13_clean_air_pottery_kilns: {
+    id: 'hansard_1958_05_13_clean_air_pottery_kilns',
+    label:
+      'UK Parliament Hansard (HC Deb 13 May 1958, Vol. 588) — Clean Air Act Transfer of Pottery Kilns to the Alkali Inspectorate',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 13 May 1958, Vol. 588 (Clean Air — Pottery Kilns)',
+    url: 'https://hansard.parliament.uk/Commons/1958-05-13/debates/7e303e45-b2de-49f9-b278-7a96d30c613c/CleanAir',
+  },
+  hansard_1972_04_10_shelton_steel_closure_disquiet: {
+    id: 'hansard_1972_04_10_shelton_steel_closure_disquiet',
+    label:
+      'UK Parliament Hansard (HC Deb 10 April 1972, Vol. 834) — Steel Industry: North Staffordshire Disquiet Over Proposed Closure of Shelton Iron & Steel Works',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 10 April 1972, Vol. 834 (Steel Industry — Shelton)',
+    url: 'https://hansard.parliament.uk/Commons/1972-04-10/debates/f4a56607-686f-4c3e-af85-888fb57cf5c7/SteelIndustry',
+  },
+  hansard_1975_02_04_shelton_beswick_closure_review: {
+    id: 'hansard_1975_02_04_shelton_beswick_closure_review',
+    label:
+      'UK Parliament Hansard (HC Deb 4 February 1975, Vol. 885) — Steel Industry (Closure Review): Beswick Review Table Listing Shelton Iron & Steelmaking',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 4 February 1975, Vol. 885 (Steel Industry Closure Review)',
+    url: 'https://hansard.parliament.uk/Commons/1975-02-04/debates/9d62770a-4f32-4466-81c8-6f4185cbfa7f/SteelIndustry(ClosureReview)',
+  },
+  tna_ho64_7_48_hanley_canal_murder_1837: {
+    id: 'tna_ho64_7_48_hanley_canal_murder_1837',
+    label:
+      'TNA HO 64/7/48 (C9447343) — Letter from R. Stevenson, Hanley, Staffordshire, Concerning Supposed Murder of a Woman Found in a Canal (24 April 1837)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 64/7/48 (C9447343)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C9447343',
+  },
+  tna_ho45_3601_harding_coroner_mines_1851: {
+    id: 'tna_ho45_3601_harding_coroner_mines_1851',
+    label:
+      'TNA HO 45/3601 (C5096731) — Coroners and Inquests (Mines): Letter from William Harding, Coroner at Burslem for No. 1 Hanley District (Jan–June 1851)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 45/3601 (C5096731)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5096731',
+  },
+  tna_ts25_1675_stipendiary_justices_1870: {
+    id: 'tna_ts25_1675_stipendiary_justices_1870',
+    label:
+      'TNA TS 25/1675 (C3146506) — Treasury Solicitor Opinion: Staffordshire Potteries Stipendiary Justices Act 1839 Further Case (22 April 1870)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA TS 25/1675 (C3146506)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3146506',
+  },
+  tna_ho45_9569_76574_hanley_quarter_sessions_1878_1880: {
+    id: 'tna_ho45_9569_76574_hanley_quarter_sessions_1878_1880',
+    label:
+      'TNA HO 45/9569/76574 (C4742420) — Home Office Quarter Sessions File: Hanley, Staffordshire — Separate Court of Quarter Sessions Granted (1878–1880)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 45/9569/76574 (C4742420)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4742420',
+  },
+  tna_yhc_cl_jo_10_185_41_hanley_polling_1896: {
+    id: 'tna_yhc_cl_jo_10_185_41_hanley_polling_1896',
+    label:
+      'TNA YHC/CL/JO/10/185/41 — Parliamentary Polling Districts Order for the Borough of Hanley (11 February 1896)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA YHC/CL/JO/10/185/41',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/8f9b2bdc-d51a-410a-897c-4cb086ca467b',
+  },
+  tna_ho45_10590_184418_stoke_borough_police_1909_1919: {
+    id: 'tna_ho45_10590_184418_stoke_borough_police_1909_1919',
+    label:
+      'TNA HO 45/10590/184418 (C4753805) — Home Office Police File: Stoke-on-Trent — Formation of Borough Police Force Post-Federation (1909–1919)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 45/10590/184418 (C4753805)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4753805',
+  },
+  tna_yhc_cl_jo_10_245_169_stoke_polling_1913: {
+    id: 'tna_yhc_cl_jo_10_245_169_stoke_polling_1913',
+    label:
+      'TNA YHC/CL/JO/10/245/169 — Polling Districts Order Made by the Council of the Borough of Stoke-on-Trent (13 August 1913)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA YHC/CL/JO/10/245/169',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/64838361-ff86-4878-974d-1a83e80ce77a',
+  },
+  tna_ho45_24713_stoke_police_strength_1929_1940: {
+    id: 'tna_ho45_24713_stoke_police_strength_1929_1940',
+    label:
+      'TNA HO 45/24713 (C4767770) — Home Office Police File: Stoke-on-Trent Force — Departmental Insistence on Increase of Strength (1929–1940)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 45/24713 (C4767770)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4767770',
+  },
+  tna_ho45_19858_stipendiary_justice_bill_1944_1945: {
+    id: 'tna_ho45_19858_stipendiary_justice_bill_1944_1945',
+    label:
+      'TNA HO 45/19858 (C4764690) — Home Office Magistrates File: Staffordshire Potteries Stipendiary Justice Bill 1944 (Magistrates & Clerks Salaries, 1944–1945)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 45/19858 (C4764690)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4764690',
+  },
+  tna_af1_258_stoke_boundary_commission_1953_1954: {
+    id: 'tna_af1_258_stoke_boundary_commission_1953_1954',
+    label:
+      'TNA AF 1/258 (C592872) — Parliamentary Boundary Commission for England: Stoke-on-Trent Parliamentary Borough Review (1953–1954)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA AF 1/258 (C592872)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C592872',
+  },
+  tna_lco2_7730_potteries_stipendiary_magistracy_1959_1965: {
+    id: 'tna_lco2_7730_potteries_stipendiary_magistracy_1959_1965',
+    label:
+      'TNA LCO 2/7730 (C3638910) — Lord Chancellor Office File: Stipendiary Magistracy for the Staffordshire Potteries (1959–1965)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA LCO 2/7730 (C3638910)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3638910',
+  },
+  london_gazette_1838_staffs_polling_places_19587: {
+    id: 'london_gazette_1838_staffs_polling_places_19587',
+    label:
+      'The London Gazette, Issue 19587, p. 257 (6 February 1838) — Order in Council Appointing Northern Staffordshire Parliamentary Polling Places',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 19587, p. 257 (6 Feb 1838)',
+    url: 'https://www.thegazette.co.uk/London/issue/19587/page/257',
+  },
+  london_gazette_1845_hanley_coroner_district_20471: {
+    id: 'london_gazette_1845_hanley_coroner_district_20471',
+    label:
+      'The London Gazette, Issue 20471, p. 1469 (16 May 1845) — Order in Council Dividing Staffordshire into Coroner Districts & Assigning No. 1 Hanley District to William Harding',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 20471, p. 1469 (16 May 1845)',
+    url: 'https://www.thegazette.co.uk/London/issue/20471/page/1469',
+  },
+  london_gazette_1847_staffs_polling_places_20796: {
+    id: 'london_gazette_1847_staffs_polling_places_20796',
+    label:
+      'The London Gazette, Issue 20796, p. 4236 (19 November 1847) — Order in Council Updating Staffordshire Parliamentary Polling Places',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 20796, p. 4236 (19 Nov 1847)',
+    url: 'https://www.thegazette.co.uk/London/issue/20796/page/4236',
+  },
+  london_gazette_1870_hanley_magistracy_23612: {
+    id: 'london_gazette_1870_hanley_magistracy_23612',
+    label:
+      'The London Gazette, Issue 23612, p. 2397 (3 May 1870) — Official Notice on Hanley Borough Magistracy & Potteries Judicial Appointments',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23612, p. 2397 (3 May 1870)',
+    url: 'https://www.thegazette.co.uk/London/issue/23612/page/2397',
+  },
+  london_gazette_1885_hanley_mp_woodall_25541: {
+    id: 'london_gazette_1885_hanley_mp_woodall_25541',
+    label:
+      'The London Gazette, Issue 25541, p. 6134 (18 December 1885) — Crown Office Return of William Woodall as First Member of Parliament for Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 25541, p. 6134 (18 Dec 1885)',
+    url: 'https://www.thegazette.co.uk/London/issue/25541/page/6134',
+  },
+  london_gazette_1897_hanley_chief_constable_26876: {
+    id: 'london_gazette_1897_hanley_chief_constable_26876',
+    label:
+      'The London Gazette, Issue 26876, p. 4126 (23 July 1897) — Official Police & Civic Notice for Hanley Borough Police',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26876, p. 4126 (23 Jul 1897)',
+    url: 'https://www.thegazette.co.uk/London/issue/26876/page/4126',
+  },
+  london_gazette_1910_hanley_mp_edwards_28338: {
+    id: 'london_gazette_1910_hanley_mp_edwards_28338',
+    label:
+      'The London Gazette, Issue 28338, p. 1031 (11 February 1910) — Crown Office Return of Miners Leader Enoch Edwards as Member of Parliament for Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 28338, p. 1031 (11 Feb 1910)',
+    url: 'https://www.thegazette.co.uk/London/issue/28338/page/1031',
+  },
+  london_gazette_1951_stoke_chief_constable_39104: {
+    id: 'london_gazette_1951_stoke_chief_constable_39104',
+    label:
+      'The London Gazette, Supplement 39104, p. 32 (1 January 1951) — New Year Honours & Chief Constable Citation for Stoke-on-Trent City Police',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 39104, p. 32 (1 Jan 1951)',
+    url: 'https://www.thegazette.co.uk/London/issue/39104/supplement/32',
+  },
+  ukla_1839_potteries_stipendiary_justice_act: {
+    id: 'ukla_1839_potteries_stipendiary_justice_act',
+    label:
+      'Staffordshire Potteries Stipendiary Justice Act 1839 (2 & 3 Vict. c. 15) — Enacted Statute Establishing the Potteries Stipendiary Magistrate',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '2 & 3 Vict. c. 15 (1839)',
+    url: 'https://www.legislation.gov.uk/ukpga/Vict/2-3/15/contents/enacted',
+  },
+  ukla_1918_representation_of_the_people_act: {
+    id: 'ukla_1918_representation_of_the_people_act',
+    label:
+      'Representation of the People Act 1918 (7 & 8 Geo. 5 c. 64) — Enacted Statute Creating Stoke-on-Trent Three-Division Parliamentary Borough (Hanley, Burslem, Stoke)',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '7 & 8 Geo. 5 c. 64 (1918)',
+    url: 'https://www.legislation.gov.uk/ukpga/Geo5/7-8/64/contents/enacted',
+  },
+  ukla_1945_potteries_stipendiary_justice_act: {
+    id: 'ukla_1945_potteries_stipendiary_justice_act',
+    label:
+      'Staffordshire Potteries Stipendiary Justice Act 1945 (8 & 9 Geo. 6 c. iv) — Local Act Revising Potteries Stipendiary Court Jurisdiction & Salaries',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '8 & 9 Geo. 6 c. iv (1945)',
+    url: 'https://www.legislation.gov.uk/ukla/Geo6/8-9/4/contents/enacted',
+  },
+  ukla_1948_representation_of_the_people_act: {
+    id: 'ukla_1948_representation_of_the_people_act',
+    label:
+      'Representation of the People Act 1948 (11 & 12 Geo. 6 c. 65) — Enacted Statute Reorganising Stoke-on-Trent into North, Central & South Constituencies',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '11 & 12 Geo. 6 c. 65 (1948)',
+    url: 'https://www.legislation.gov.uk/ukpga/Geo6/11-12/65/contents/enacted',
+  },
+  hansard_1879_05_09_hanley_criminal_law: {
+    id: 'hansard_1879_05_09_hanley_criminal_law',
+    label:
+      'UK Parliament Hansard (HC Deb 9 May 1879) — Criminal Law: Alleged Cruelty at Hanley Question & Magisterial Proceedings',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 9 May 1879 (Criminal Law — Hanley)',
+    url: 'https://hansard.parliament.uk/Commons/1879-05-09/debates/58c60c79-3f3b-4294-8e31-71ff11d55c87/CriminalLaw%E2%80%94AllegedCrueltyAtHanley%E2%80%94Question',
+  },
+  hansard_1880_03_05_hanley_martin_leonard: {
+    id: 'hansard_1880_03_05_hanley_martin_leonard',
+    label:
+      'UK Parliament Hansard (HC Deb 5 March 1880) — Criminal Law: Case of Martin Leonard Before Hanley Justices',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 5 March 1880 (Case of Martin Leonard — Hanley)',
+    url: 'https://hansard.parliament.uk/Commons/1880-03-05/debates/a0baf902-6293-4d8c-b009-bddb6793a192/CriminalLaw%E2%80%94CaseOfMartinLeonard',
+  },
+  hansard_1887_05_19_hanley_magistracy: {
+    id: 'hansard_1887_05_19_hanley_magistracy',
+    label:
+      'UK Parliament Hansard (HC Deb 19 May 1887) — The Magistracy (England and Wales): Borough of Hanley Bench Appointments',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 19 May 1887 (Borough of Hanley Magistracy)',
+    url: 'https://hansard.parliament.uk/Commons/1887-05-19/debates/57cc3819-abcf-4bf5-83f6-d64bb993c516/TheMagistracy(EnglandAndWales)%E2%80%94BoroughOfHanley',
+  },
+  hansard_1917_12_10_hanley_prohibited_meeting: {
+    id: 'hansard_1917_12_10_hanley_prohibited_meeting',
+    label:
+      'UK Parliament Hansard (HC Deb 10 December 1917) — Prohibited Meeting, Hanley (Victoria Hall Wartime Policing & DORA Debate)',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 10 December 1917 (Prohibited Meeting, Hanley)',
+    url: 'https://hansard.parliament.uk/Commons/1917-12-10/debates/ef3f2e7e-014f-4ee7-9d77-633921380029/ProhibitedMeetingHanley',
+  },
+  hansard_1959_02_19_civil_defence_policy: {
+    id: 'hansard_1959_02_19_civil_defence_policy',
+    label:
+      'UK Parliament Hansard (HC Deb 19 February 1959) — Civil Defence (Policy): Post-War Policing & Local Authority Civil Defence Duties',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 19 February 1959 (Civil Defence Policy)',
+    url: 'https://hansard.parliament.uk/Commons/1959-02-19/debates/a2db3c26-ecca-487b-b7b0-2cc2f3ec541e/CivilDefence(Policy)',
+  },
+  ia_representation_of_people_act_1918_mayer: {
+    id: 'ia_representation_of_people_act_1918_mayer',
+    label:
+      'Sylvain Mayer (1918), Representation of the People Act 1918 (p. 157) — Statutory Schedule of Stoke-on-Trent & Hanley Parliamentary Wards',
+    repository: 'Internet Archive (Legal & Parliamentary Works)',
+    sourceTier: 'official',
+    archiveRef: 'Mayer 1918, p. 157 (IA representationof00grearich)',
+    url: 'https://archive.org/details/representationof00grearich/page/157/mode/1up',
+  },
+  ia_collections_history_staffs_1917_1918: {
+    id: 'ia_collections_history_staffs_1917_1918',
+    label:
+      'Staffordshire Record Society — Collections for a History of Staffordshire (1917–18, p. 91): Staffordshire Parliamentary & Civic History',
+    repository: 'Internet Archive (Staffordshire Record Society)',
+    sourceTier: 'primary',
+    archiveRef:
+      'Collections for a History of Staffordshire 1917–18, p. 91 (IA collectionsforhi191719183staf)',
+    url: 'https://archive.org/details/collectionsforhi191719183staf/page/91/mode/1up',
+  },
+  ia_collections_history_staffs_vol3_1919: {
+    id: 'ia_collections_history_staffs_vol3_1919',
+    label:
+      'Staffordshire Record Society — Collections for a History of Staffordshire (1919, pp. 138, 259, 263, 298): Staffordshire MPs & Borough Representation',
+    repository: 'Internet Archive (Staffordshire Record Society)',
+    sourceTier: 'primary',
+    archiveRef:
+      'Collections for a History of Staffordshire 1919, pp. 138–298 (IA collectionsforhi03staf_7)',
+    url: 'https://archive.org/details/collectionsforhi03staf_7/page/138/mode/1up',
+  },
+  tna_fs9_15_2278_northwood_loan_society_1864_1865: {
+    id: 'tna_fs9_15_2278_northwood_loan_society_1864_1865',
+    label:
+      'TNA FS 9/15/2278 (C6626120) — Registry of Friendly Societies: Northwood and District Loan Society, Hanley Rules (1864–1865)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 9/15/2278 (C6626120)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6626120',
+  },
+  tna_fs9_6_530_potteries_loan_society_shelton_1852_1854: {
+    id: 'tna_fs9_6_530_potteries_loan_society_shelton_1852_1854',
+    label:
+      'TNA FS 9/6/530 (C6626521) — Registry of Friendly Societies: Staffordshire Potteries Loan Society, 7 Piccadilly, Shelton Rules (1852–1854)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 9/6/530 (C6626521)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6626521',
+  },
+  tna_fs9_7_683_staffs_economic_loan_hanley_1854_1859: {
+    id: 'tna_fs9_7_683_staffs_economic_loan_hanley_1854_1859',
+    label:
+      'TNA FS 9/7/683 (C6626519) — Registry of Friendly Societies: Staffordshire Economic Loan Society, Hanley Rules (1854–1859)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 9/7/683 (C6626519)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6626519',
+  },
+  tna_fs8_11_332_potteries_industrial_coop_1850_1863: {
+    id: 'tna_fs8_11_332_potteries_industrial_coop_1850_1863',
+    label:
+      'TNA FS 8/11/332 (C6633552) — Registry of Friendly Societies: Staffordshire Potteries Industrial Provident Co-operative Society Ltd. (1850–1863)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 8/11/332 (C6633552)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6633552',
+  },
+  tna_fs8_29_1426_staffs_coop_printing_1854_1871: {
+    id: 'tna_fs8_29_1426_staffs_coop_printing_1854_1871',
+    label:
+      'TNA FS 8/29/1426 (C6633551) — Registry of Friendly Societies: Staffordshire Co-operative Newspaper and General Printing Society Ltd. (1854–1871)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 8/29/1426 (C6633551)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6633551',
+  },
+  tna_fs7_3_110_potteries_flat_pressers_1873: {
+    id: 'tna_fs7_3_110_potteries_flat_pressers_1873',
+    label:
+      'TNA FS 7/3/110 (C6624060) — Registry of Friendly Societies: Staffordshire Potteries Operative Flat Pressers Society Rules (1873)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 7/3/110 (C6624060)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6624060',
+  },
+  tna_fs7_4_148_potteries_mould_makers_1873_1874: {
+    id: 'tna_fs7_4_148_potteries_mould_makers_1873_1874',
+    label:
+      'TNA FS 7/4/148 (C6624058) — Registry of Friendly Societies: Staffordshire Potteries Mould Makers Trade Association Rules (1873–1874)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 7/4/148 (C6624058)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6624058',
+  },
+  tna_fs7_6_241_north_staffs_western_miners_1876_1877: {
+    id: 'tna_fs7_6_241_north_staffs_western_miners_1876_1877',
+    label:
+      'TNA FS 7/6/241 (C6624150) — Registry of Friendly Societies: Western Miners Association of North Staffordshire Rules (1876–1877)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 7/6/241 (C6624150)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6624150',
+  },
+  tna_fs7_26_1253_potteries_cratemakers_1900_1902: {
+    id: 'tna_fs7_26_1253_potteries_cratemakers_1900_1902',
+    label:
+      'TNA FS 7/26/1253 (C7185036) — Registry of Friendly Societies: Staffordshire Potteries Operative Cratemakers Society (1900–1902)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 7/26/1253 (C7185036)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7185036',
+  },
+  tna_fs12_196_north_staffs_colliery_overmen_1912_1950: {
+    id: 'tna_fs12_196_north_staffs_colliery_overmen_1912_1950',
+    label:
+      'TNA FS 12/196 (C3008598) — Trade Union Annual Returns: National Association of Colliery Overmen, Deputies & Shotfirers (North Staffordshire Area, 1912–1950)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 12/196 (C3008598)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3008598',
+  },
+  tna_fs12_214_national_society_pottery_workers_1914_1919: {
+    id: 'tna_fs12_214_national_society_pottery_workers_1914_1919',
+    label:
+      'TNA FS 12/214 (C3008642) — Trade Union Annual Returns: National Society of Pottery Workers (1914–1919)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 12/214 (C3008642)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3008642',
+  },
+  tna_fs12_213_national_society_pottery_workers_1920_1950: {
+    id: 'tna_fs12_213_national_society_pottery_workers_1920_1950',
+    label:
+      'TNA FS 12/213 (C3008641) — Trade Union Annual Returns: National Society of Pottery Workers (1920–1950)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 12/213 (C3008641)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3008641',
+  },
+  tna_fs15_617_earl_talbot_lodge_staffs_1856_1914: {
+    id: 'tna_fs15_617_earl_talbot_lodge_staffs_1856_1914',
+    label:
+      'TNA FS 15/617 (C3116844) — Friendly Societies Act 1896 s. 8(1): Staffordshire Friendly Society Lodge Registration File (Earl Talbot Lodge No. 1, 1856–1914)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 15/617 (C3116844)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3116844',
+  },
+  tna_fs16_63_north_staffs_provident_friendly_1927_1950: {
+    id: 'tna_fs16_63_north_staffs_provident_friendly_1927_1950',
+    label:
+      'TNA FS 16/63 (C1966608) — Registry of Friendly Societies: North Staffordshire Provident Friendly Society (Reg. No. 683 Staffs. Coll., 1927–1950)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 16/63 (C1966608)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1966608',
+  },
+  tna_lab2_139_ic2887_potteries_arbitration_1916: {
+    id: 'tna_lab2_139_ic2887_potteries_arbitration_1916',
+    label:
+      'TNA LAB 2/139/IC2887/1916 (C7785002) — Chief Industrial Commissioner Pottery Arbitration Awards: Staffordshire Potteries Manufacturers Assn v. National Union (1916)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA LAB 2/139/IC2887/1916 (C7785002)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7785002',
+  },
+  tna_lab2_452_ir277_pottery_jic_whitley_1921: {
+    id: 'tna_lab2_452_ir277_pottery_jic_whitley_1921',
+    label:
+      'TNA LAB 2/452/IR277/1921 (C7791081) — Ministry of Labour Industrial Relations Division: Pottery Industry Joint Industrial Council (Whitley) Minutes & Reports (1921)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA LAB 2/452/IR277/1921 (C7791081)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7791081',
+  },
+  tna_lab83_1692_pottery_north_staffs_1919_1926: {
+    id: 'tna_lab83_1692_pottery_north_staffs_1919_1926',
+    label:
+      'TNA LAB 83/1692 (C2062254) — Ministry of Labour Collective Agreements & Wage Rates: Pottery — North Staffordshire (1919–1926)',
+    repository: 'The National Archives (Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA LAB 83/1692 (C2062254)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2062254',
+  },
+  london_gazette_1899_oddfellows_bucknall_road_27055: {
+    id: 'london_gazette_1899_oddfellows_bucknall_road_27055',
+    label:
+      'The London Gazette, Issue 27055, p. 1119 (21 February 1899) — Friendly Societies Act 1896 Cancellation Notice: Oddfellows Juvenile Friendly Society (Reg. No. 2353) at 16 Bucknall-road, Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27055, p. 1119 (21 Feb 1899)',
+    url: 'https://www.thegazette.co.uk/London/issue/27055/page/1119',
+  },
+  london_gazette_1901_shelton_hanley_friendly_27297: {
+    id: 'london_gazette_1901_shelton_hanley_friendly_27297',
+    label:
+      'The London Gazette, Supplement 27297, p. 2038 (22 March 1901) — Friendly Societies Act Notice for Shelton, Hanley Lodge Registration',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 27297, p. 2038 (22 Mar 1901)',
+    url: 'https://www.thegazette.co.uk/London/issue/27297/supplement/2038',
+  },
+  london_gazette_1905_lichfield_st_hanley_society_27788: {
+    id: 'london_gazette_1905_lichfield_st_hanley_society_27788',
+    label:
+      'The London Gazette, Issue 27788, p. 3116 (28 April 1905) — Friendly Societies Act Registration Notice at Lichfield-street, Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27788, p. 3116 (28 Apr 1905)',
+    url: 'https://www.thegazette.co.uk/London/issue/27788/page/3116',
+  },
+  london_gazette_1912_mollart_st_hanley_society_28599: {
+    id: 'london_gazette_1912_mollart_st_hanley_society_28599',
+    label:
+      'The London Gazette, Issue 28599, p. 2744 (16 April 1912) — Friendly & Mutual Society Statutory Notice at Mollart-street, Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 28599, p. 2744 (16 Apr 1912)',
+    url: 'https://www.thegazette.co.uk/London/issue/28599/page/2744',
+  },
+  london_gazette_1913_lichfield_st_hanley_society_28698: {
+    id: 'london_gazette_1913_lichfield_st_hanley_society_28698',
+    label:
+      'The London Gazette, Issue 28698, p. 1889 (11 March 1913) — Friendly Societies Act Statutory Notice at Lichfield-street, Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 28698, p. 1889 (11 Mar 1913)',
+    url: 'https://www.thegazette.co.uk/London/issue/28698/page/1889',
+  },
+  london_gazette_1922_derwent_st_hanley_society_32645: {
+    id: 'london_gazette_1922_derwent_st_hanley_society_32645',
+    label:
+      'The London Gazette, Issue 32645, p. 2359 (21 March 1922) — Mutual Society & Ex-Servicemen Club Statutory Notice at Derwent-street, Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 32645, p. 2359 (21 Mar 1922)',
+    url: 'https://www.thegazette.co.uk/London/issue/32645/page/2359',
+  },
+  london_gazette_1926_mollart_st_hanley_society_33208: {
+    id: 'london_gazette_1926_mollart_st_hanley_society_33208',
+    label:
+      'The London Gazette, Issue 33208, p. 6400 (5 October 1926) — Industrial and Provident Societies Act Notice at Mollart-street, Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33208, p. 6400 (5 Oct 1926)',
+    url: 'https://www.thegazette.co.uk/London/issue/33208/page/6400',
+  },
+  hansard_1843_03_28_outbreak_north_magistrates: {
+    id: 'hansard_1843_03_28_outbreak_north_magistrates',
+    label:
+      'UK Parliament Hansard (HC Deb 28 March 1843) — Outbreak in the North (Conduct of the Magistrates): Inquiry into 1842 Potteries Wages & Colliers Dispute',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 28 March 1843 (Outbreak in the North)',
+    url: 'https://hansard.parliament.uk/Commons/1843-03-28/debates/74d55c25-3d4e-4454-b2a6-975104ac3c04/OutbreakInTheNorth%E2%80%94ConductOfTheMagistrates',
+  },
+  hansard_1912_03_26_coal_mines_minimum_wage_north_staffs: {
+    id: 'hansard_1912_03_26_coal_mines_minimum_wage_north_staffs',
+    label:
+      'UK Parliament Hansard (HC Deb 26 March 1912) — Coal Mines (Minimum Wage) Bill Schedule: North Staffordshire Mining District During 1912 Coal Strike',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 26 March 1912 (Coal Mines Minimum Wage — Districts)',
+    url: 'https://hansard.parliament.uk/Commons/1912-03-26/debates/91efed77-84a6-4e18-9522-55f2c3fff5be/Schedule%E2%80%94Districts',
+  },
+  hansard_1912_03_27_staffs_potteries_water_labour: {
+    id: 'hansard_1912_03_27_staffs_potteries_water_labour',
+    label:
+      'UK Parliament Hansard (HC Deb 27 March 1912) — Staffordshire Potteries Water Bill: North Staffordshire Labour Party Intervention',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 27 March 1912 (Staffordshire Potteries Water Bill)',
+    url: 'https://hansard.parliament.uk/Commons/1912-03-27/debates/85ab6ffb-7ee7-432e-849d-6efe8345feaa/StaffordshirePotteriesWaterBill(ByOrder)',
+  },
+  hansard_1918_04_23_pottery_first_whitley_council: {
+    id: 'hansard_1918_04_23_pottery_first_whitley_council',
+    label:
+      "UK Parliament Hansard (HC Deb 23 April 1918) — Confirmation by Parliamentary Secretary Mr. Bridgeman that Pottery Formed Britain's First National Joint Industrial (Whitley) Council",
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 23 April 1918 (First National Joint Industrial Council — Pottery)',
+    url: 'https://hansard.parliament.uk/commons/1918-04-23/debates/5d691354-e2ab-46f9-97e1-c3100e584b38',
+  },
+  hansard_1926_07_05_coal_mines_bill_north_staffs: {
+    id: 'hansard_1926_07_05_coal_mines_bill_north_staffs',
+    label:
+      'UK Parliament Hansard (HL Deb 5 July 1926) — Coal Mines Bill: 1926 Lock-Out, North Staffordshire Colliery Losses & 35s.–40s. Day-Wage Earnings',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HL Deb 5 July 1926 (Coal Mines Bill — North Staffordshire)',
+    url: 'https://hansard.parliament.uk/Lords/1926-07-05/debates/0d4c9a7e-03eb-41d1-a2fe-70eea67ecc61/CoalMinesBill',
+  },
+  hansard_1934_02_23_industrial_councils_bill_pottery: {
+    id: 'hansard_1934_02_23_industrial_councils_bill_pottery',
+    label:
+      'UK Parliament Hansard (HC Deb 23 February 1934) — Industrial Councils Bill: Pottery Industry Origins & Experience of the Whitley Council System',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 23 February 1934 (Industrial Councils Bill)',
+    url: 'https://hansard.parliament.uk/Commons/1934-02-23/debates/0319031a-a40a-49fd-9688-f6afdc55df0c/IndustrialCouncilsBill',
+  },
+  ia_board_of_trade_1913_strikes_lockouts_cu31924091712293: {
+    id: 'ia_board_of_trade_1913_strikes_lockouts_cu31924091712293',
+    label:
+      'Board of Trade Dept. of Labour Statistics (1914), Report on Strikes and Lock-Outs in 1913 (pp. 74, 190) — 1900 Potteries Earthenware Strike (20,000 Workers & 640,000 Lost Days)',
+    repository: 'Internet Archive (UK Government Reports)',
+    sourceTier: 'official',
+    archiveRef: 'Board of Trade Strikes Report 1913, pp. 74, 190 (IA cu31924091712293)',
+    url: 'https://archive.org/details/cu31924091712293/page/74/mode/1up',
+  },
+  ia_board_of_trade_1911_trade_union_benefits_b32178013: {
+    id: 'ia_board_of_trade_1911_trade_union_benefits_b32178013',
+    label:
+      'Board of Trade (1911) — Tables Showing Rules and Expenditure of Trade Unions in Respect of Unemployed Benefits (North Staffordshire Pottery & Mining Unions)',
+    repository: 'Internet Archive (UK Government Reports)',
+    sourceTier: 'official',
+    archiveRef: 'Board of Trade Trade Union Benefits 1911 (IA b32178013)',
+    url: 'https://archive.org/details/b32178013',
+  },
+  ia_board_of_trade_trade_unions_report: {
+    id: 'ia_board_of_trade_trade_unions_report',
+    label:
+      'Board of Trade (Labour Department) — Report on Trade Unions: Membership & Lock-Out Benefits for North Staffordshire Pottery & Colliery Unions',
+    repository: 'Internet Archive (UK Government Reports)',
+    sourceTier: 'official',
+    archiveRef: 'Board of Trade Report on Trade Unions (IA tradeunionsboar00tradgoog)',
+    url: 'https://archive.org/details/tradeunionsboar00tradgoog',
+  },
+  ia_royal_commission_labour_1892_group_a: {
+    id: 'ia_royal_commission_labour_1892_group_a',
+    label:
+      'Royal Commission on Labour (1892) — Minutes of Evidence Taken Before Group "A" (Mining, Iron & Engineering: North Staffordshire Coalfield Evidence)',
+    repository: 'Internet Archive (UK Parliamentary Papers)',
+    sourceTier: 'official',
+    archiveRef: 'Royal Commission on Labour Group A 1892 (IA minutesevidence00labogoog)',
+    url: 'https://archive.org/details/minutesevidence00labogoog',
+  },
+  ia_mines_eight_hours_bill_1893_labour_digest: {
+    id: 'ia_mines_eight_hours_bill_1893_labour_digest',
+    label:
+      'Royal Commission on Labour (1893) — Mines (Eight Hours) Bill Summary & Digest of Evidence (North Staffordshire Colliers Testimony)',
+    repository: 'Internet Archive (UK Parliamentary Papers)',
+    sourceTier: 'official',
+    archiveRef: 'Mines Eight Hours Bill Digest 1893 (IA mineseighthoursb00greaiala)',
+    url: 'https://archive.org/details/mineseighthoursb00greaiala',
+  },
 } as const satisfies Record<string, SourceRecord>;

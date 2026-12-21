@@ -301,7 +301,7 @@ describe('check-links markdown & allowlist helpers', () => {
     expect(validators.validLandmarkIds.size).toBe(127);
     expect(validators.validLandmarkIds.has('962-leek-road')).toBe(true);
     expect(validators.validLandmarkIds.has('nls-6inch')).toBe(false);
-    expect(validators.validStoryIds.size).toBe(36);
+    expect(validators.validStoryIds.size).toBe(39);
     expect(validators.validStoryIds.has('steam-trains-down-the-road')).toBe(true);
     expect(validators.validStoryIds.has('trains-canal')).toBe(false);
     expect(validators.validTrailIds.has('trains-canal')).toBe(true);

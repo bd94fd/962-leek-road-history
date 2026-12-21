@@ -361,6 +361,12 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
   ],
   'corridor-poor-law-unions-and-workhouses': ['st-mary-church-bucknall'],
   'corridor-post-office-savings-building-societies': ['hanley-railway-station-site'],
+  'shelton-bar-ironworks-and-corridor-industry': [
+    'central-forest-park-hanley-deep-pit',
+    'central-forest-park-post-reclamation',
+  ],
+  'corridor-policing-courts-and-elections': ['hanley-railway-station-site'],
+  'corridor-friendly-societies-unions-whitley-council': ['northwood-park-terrace'],
 };
 
 /**

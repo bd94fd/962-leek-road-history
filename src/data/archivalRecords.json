@@ -442,6 +442,24 @@
       "location": "Burton-upon-Trent, Shardlow & Litchurch (Derby), Aberystwyth, Sheffield, Crowle, Conisbrough",
       "postcode": "N/A",
       "reason": "Out-of-area Trent Terrace street and River Trent Terrace gravel notices (including London Gazette issues 51824 p. 8816, 50667 p. 12513, 34782 p. 629, 35263 p. 5114, 23367 p. 2083, 32890 p. 8933, 53982 p. 4029, 54819 p. 7518; Edinburgh Gazette issue 7839 p. 408) migrated from quarantined lead_gazette_trent_terrace_homonyms_out_of_area; strictly excluded from Trent Terrace, Bucknall / 962 Leek Road."
+    },
+    {
+      "name": "Bucknall, Lincolnshire education & friendly-society homonyms (ED 21/34084, ED 21/56461, IR 30/20/61, FS 15/408, Gazette 29224/6738)",
+      "location": "Bucknall, Lincolnshire",
+      "postcode": "N/A",
+      "reason": "Confirmed Lincolnshire parish records during Bundle 3 school, industrial, and friendly-society audits (including Bucknall Pig Club TNA FS 15/408 & London Gazette Issue 29224 p. 6738, Committee of Council on Education 1891–92 p. 730, ED 21/34084, ED 21/56461, and IR 30/20/61); strictly excluded from Bucknall, Staffordshire."
+    },
+    {
+      "name": "Eastwood, Essex & Eastwood, Nottinghamshire school and brickworks homonyms (ED 161/5505, RAIL 783/462, RAIL 783/533, BT 31/15725/51093, BT 34/2774/51093)",
+      "location": "Eastwood, Essex & Eastwood, Nottinghamshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county school and brickworks records for Eastwood in Essex and Nottinghamshire confirmed during Bundle 3 education and industrial audits; strictly excluded from Eastwood Vale, Hanley, Staffordshire."
+    },
+    {
+      "name": "Hanley Castle, Hanley Child & Hanley Swan (Worcestershire) and Tamworth / unrelated surname homonyms (Gazette 26049/2688, 39979/5307, HLG 111/296, 5249/1/15-30, HO 45/14236, CUST 119/250)",
+      "location": "Worcestershire & Tamworth",
+      "postcode": "N/A",
+      "reason": "Out-of-county Worcestershire parishes (Hanley Castle, Hanley Child, Hanley Swan), Tamworth fire committee files, and unrelated personal surname files confirmed during Bundle 3 school and policing audits; strictly excluded from Hanley, Staffordshire."
     }
   ],
   "archives": [
@@ -6787,6 +6805,316 @@
         "ia_gpo_post_office_guide_1911"
       ],
       "transcriptionText": "Fifteen parliamentary and GPO directory records tracing corridor postal, telegraph, and telephone expansion from 1856 to 1959, including Bucknall’s Money Order & Savings Bank office (1881), Telegraph office (1902), and Bucknall Road sub-office (1911)."
+    },
+    {
+      "id": "bundle3-tna-ed16-ed21-corridor-elementary-schools",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "ED 16/272–274; ED 21/16124, 16126, 16127a, 16128, 16133, 39699, 39709, 39738, 39787; ED 49/7045; ED 103/94/25; C 54/15984/6 (1833–1935)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives Stoke-upon-Trent LEA supply files (ED 16/272–274), Hanley/Eastwood Vale/Wellington/Broom Street/Cauldon Road/Glass Street/Milton elementary school files (ED 21), endowments (ED 49/7045), building application (ED 103/94/25), and 1862 Chancery Close Roll trust deed (C 54/15984/6).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1815875",
+      "sourceIds": [
+        "tna_ed16_272_stoke_lea_supply_1870_1878",
+        "tna_ed16_273_stoke_lea_supply_1879_1908",
+        "tna_ed16_274_stoke_lea_supply_1908_1921",
+        "tna_ed21_16128_hanley_eastwood_vale_1879_1912",
+        "tna_ed21_39699_eastwood_council_1921_1932",
+        "tna_ed21_16124_hanley_broom_street_1878_1911",
+        "tna_ed21_16126_hanley_cauldon_road_1890_1913",
+        "tna_ed21_16127a_hanley_central_1890_1913",
+        "tna_ed21_39709_glass_street_council_1921_1935",
+        "tna_ed21_16133_hanley_wellington_1891_1913",
+        "tna_ed21_39787_wellington_road_council_1922_1935",
+        "tna_ed21_39738_milton_girls_council_1923",
+        "tna_ed49_7045_smallthorne_milton_national_1905_1908",
+        "tna_ed103_94_25_wellington_hanley_national_1833_1881",
+        "tna_c54_15984_6_hanley_school_trust_deed_1862"
+      ],
+      "transcriptionText": "Fifteen Staffordshire-provenanced National Archives education files tracing public elementary school supply across Stoke-upon-Trent, Hanley, Eastwood Vale, Wellington, Broom Street, Cauldon Road, Glass Street, and Milton from 1833 through 1935."
+    },
+    {
+      "id": "bundle3-tna-secondary-technical-art-schools-hanley",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "ED 21/510; ED 29/132; ED 35/2275; ED 41/645; ED 57/21; ED 109/5309, 5313, 9084/10 (1866–1955)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives post-elementary files for Hanley School of Design (ED 29/132), Hanley Higher Grade School (ED 21/510), Potteries Pupil Teachers Centre (ED 57/21), Hanley Secondary/High School (ED 35/2275, ED 109/5309, 5313, 9084/10), and Hanley Technical Evening School (ED 41/645).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5072024",
+      "sourceIds": [
+        "tna_ed21_510_hanley_higher_grade_1892_1905",
+        "tna_ed29_132_hanley_school_of_design_1866_1902",
+        "tna_ed35_2275_hanley_secondary_school_1902_1921",
+        "tna_ed41_645_hanley_technical_evening_1921_1926",
+        "tna_ed57_21_potteries_pupil_teachers_centre_1899_1902",
+        "tna_ed109_5309_hanley_high_inspection_1905",
+        "tna_ed109_5313_hanley_high_inspection_1935",
+        "tna_ed109_9084_10_hanley_high_1948_1955"
+      ],
+      "transcriptionText": "Eight National Archives files documenting post-elementary, art, technical, teacher-training, and grammar schooling available to Leek Road corridor youths from 1866 to 1955, including Hanley High School HM Inspectorate reports across its Bucknall relocation era."
+    },
+    {
+      "id": "bundle3-gazette-school-board-byelaws-and-sca-sd1532",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issues 23769/3713, 23831/704, 24497/4947, 26419/3841, 26933/514 (1871–1898); SCA SD 1532 (1888–1911)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Five London Gazette Orders in Council approving Hanley and Stoke-upon-Trent School Board compulsory attendance bye-laws and triennial elections (1871–1898), paired with Stoke-on-Trent City Archives SD 1532 Eastwood Vale Infants School punishment book (1888–1911).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/23769/page/3713",
+      "sourceIds": [
+        "london_gazette_1871_hanley_school_board_23769",
+        "london_gazette_1872_stoke_school_board_23831",
+        "london_gazette_1877_hanley_school_board_24497",
+        "london_gazette_1893_stoke_school_board_26419",
+        "london_gazette_1898_stoke_school_board_26933",
+        "sca_sd1532_eastwood_vale_infants_punishment_book"
+      ],
+      "transcriptionText": "Statutory Orders in Council enacting compulsory school attendance bye-laws for Hanley (1871, 1877) and Stoke-upon-Trent United School District (1872, 1893, 1898), alongside the surviving Eastwood Vale Infants punishment book (SD 1532, 1888–1911) at Stoke-on-Trent City Archives."
+    },
+    {
+      "id": "bundle3-ia-cce-grants-and-hansard-school-subsidence",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "Committee of Council on Education Reports (1868–1892); HC Deb 14 Dec 1937 & 24 Apr 1945",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Four Internet Archive Committee of Council on Education parliamentary grant returns (1868–1892) and two UK Parliament Hansard debates (14 December 1937 and 24 April 1945) documenting Bucknall attendance expansion and mining subsidence school underpinning.",
+      "sourceUrl": "https://archive.org/details/reportofcommitte1891grea/page/765/mode/1up",
+      "sourceIds": [
+        "ia_cce_1868_69_report_106851",
+        "ia_cce_1869_70_report_112436",
+        "ia_cce_1891_92_report_grea",
+        "ia_board_of_ed_schools_parliamentary_grants",
+        "hansard_1937_12_14_stoke_school_subsidence",
+        "hansard_1945_04_24_hanley_high_school_subsidence"
+      ],
+      "transcriptionText": "Parliamentary Education Department grant returns trace Bucknall National School expanding from 45 pupils in 1869–70 to 428 school places and 302 average attendance by 1891–92 (pp. 765–769), while 1937 and 1945 Commons debates record £22,000 reinforced-concrete underpinning across six Stoke-on-Trent schools and mining subsidence displacing Hanley High School boys."
+    },
+    {
+      "id": "bundle3-tna-shelton-iron-steel-corporate-nationalisation",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "C 16/1065/S14A; BT 31/3655/22608; BT 34/421/22608; J 13/6733; COAL 36/91–92; COAL 38/679; TS 74/384 (1875–1952)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Eight National Archives corporate, court, coal-nationalisation, and steel-nationalisation files for Shelton Bar Iron Co. / Shelton Iron, Steel & Coal Co. Ltd. (1875–1952).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C4816991",
+      "sourceIds": [
+        "tna_c16_1065_s14a_shelton_bar_iron_1875",
+        "tna_bt31_3655_22608_shelton_iron_steel_1886",
+        "tna_bt34_421_22608_shelton_iron_steel_liquidator",
+        "tna_j13_6733_shelton_iron_steel_coal_1913",
+        "tna_coal36_91_shelton_nationalisation_1946_1949",
+        "tna_coal36_92_shelton_nationalisation_1949_1952",
+        "tna_coal38_679_shelton_valuation_1946_1952",
+        "tna_ts74_384_shelton_correspondence_1950_1951"
+      ],
+      "transcriptionText": "Eight National Archives files documenting Shelton Bar Ironworks across the wider Leek Road/Hanley industrial corridor: the 1875 Chancery writ, 1886 incorporation and liquidator accounts (Company No. 22608), 1913 Supreme Court proceedings, and 1946–1952 National Coal Board and Iron & Steel nationalisation valuations."
+    },
+    {
+      "id": "bundle3-tna-eastwood-hanley-pottery-brick-designs",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "BT 31/1027/1697C; BT 43/67/153823; BT 43/68/193844; BT 43/72/367418; BT 45/30/6571; BT 50/45/34175; BT 50/419/372095; IR 62/1019 (1862–1924)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Eight National Archives company, registered ceramic design, and estate-duty files for Eastwood Vale, Trent Pottery, Hanley brickworks, Dudson, Twyford, and Woolliscroft (1862–1924).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C13177685",
+      "sourceIds": [
+        "tna_bt31_1027_1697c_north_staffs_brick_tile_1864",
+        "tna_bt43_67_153823_baddeley_eastwood_vale_1862",
+        "tna_bt43_68_193844_dudson_hanley_1865",
+        "tna_bt43_72_367418_davis_trent_pottery_hanley_1881",
+        "tna_bt45_30_6571_twyford_hanley_1882",
+        "tna_bt50_45_34175_davis_trent_pottery_hanley_1885",
+        "tna_bt50_419_372095_woolliscroft_hanley_1901",
+        "tna_ir62_1019_twyford_hanley_museum_bequest_1921_1924"
+      ],
+      "transcriptionText": "Verified Victorian and Edwardian design registrations and company files for wider-corridor Hanley and Eastwood Vale firms: James Henry Baddeley at Eastwood Vale (1862), North Staffordshire Brick & Tile Co. (1864), James Dudson (1865), John H. Davis at Trent Pottery (1881, 1885), Thomas W. Twyford sanitary ware (1882) and Hanley Museum bequest (1921–24), and G. Woolliscroft & Son brick and tile works (1901)."
+    },
+    {
+      "id": "bundle3-gazette-shelton-eastwood-hanley-industry",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issues 24526, 26149, 26705, 26758, 27968, 28695, 33016, 39156 (1877–1951)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Eight statutory London Gazette notices covering North Staffordshire Brick & Tile Co. (1877), Shelton Iron & Steel reconstruction/branch/nationalisation (1891, 1906, 1913, 1951), Enoch Hampton Eastwood Brick & Marl Works (1896), Taylor, Tunnicliff Eastwood Vale (1896), and Johnson Brothers Trent Pottery (1925).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/26705/page/611",
+      "sourceIds": [
+        "london_gazette_1877_north_staffs_brick_tile_24526",
+        "london_gazette_1891_shelton_iron_steel_26149",
+        "london_gazette_1896_enoch_hampton_eastwood_brick_26705",
+        "london_gazette_1896_taylor_tunnicliff_eastwood_vale_26758",
+        "london_gazette_1906_shelton_branch_railway_27968",
+        "london_gazette_1913_shelton_iron_steel_coal_28695",
+        "london_gazette_1925_johnson_bros_trent_pottery_33016",
+        "london_gazette_1951_shelton_steel_nationalisation_39156"
+      ],
+      "transcriptionText": "Eight official London Gazette corporate, partnership, railway, and nationalisation notices tracing industrial firms along the wider Hanley–Eastwood Vale–Shelton corridor from 1877 to 1951."
+    },
+    {
+      "id": "bundle3-ia-trade-periodicals-and-hansard-industry-closure",
+      "recordType": "archive_slot",
+      "repositoryCode": "HANSARD",
+      "archiveReference": "Pottery Gazette Vols. 34 & 36; Colliery Guardian Vols. 104 & 114; Ceramic Society Vol. 18; HC Deb 1949–1975",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Seven Internet Archive trade periodical records (1909–1919) and four UK Parliament Hansard debates (3 Mar 1949, 13 May 1958, 10 Apr 1972, 4 Feb 1975) documenting corridor pottery modernisation, Shelton electrification, Clean Air kiln rules, and the 1975 Beswick steel closure review.",
+      "sourceUrl": "https://hansard.parliament.uk/Commons/1975-02-04/debates/9d62770a-4f32-4466-81c8-6f4185cbfa7f/SteelIndustry(ClosureReview)",
+      "sourceIds": [
+        "ia_pottery_gazette_v34_1909_johnson_bros",
+        "ia_pottery_gazette_v34_1909_twyford",
+        "ia_pottery_gazette_v36_1911_johnson_bros",
+        "ia_pottery_gazette_v36_1911_twyford",
+        "ia_colliery_guardian_v104_1912_shelton_electrification",
+        "ia_colliery_guardian_v114_1917_shelton_works",
+        "ia_ceramic_soc_v18_1918_1919",
+        "hansard_1949_03_03_pottery_industry_development",
+        "hansard_1958_05_13_clean_air_pottery_kilns",
+        "hansard_1972_04_10_shelton_steel_closure_disquiet",
+        "hansard_1975_02_04_shelton_beswick_closure_review"
+      ],
+      "transcriptionText": "Trade periodical reports in The Pottery Gazette (Vols. 34, 36), The Colliery Guardian (Vols. 104, 114), and Transactions of the Ceramic Society (Vol. 18, recording the 12 October 1918 Collective Member proposal for Shelton Iron & Steel Co. and zero hits for H. F. Cooper / 38 Trent Terrace), paired with four Commons debates from 1949 pottery development and 1958 Clean Air kiln transfers to the 1972–1975 Beswick closure review for Shelton iron and steelmaking."
+    },
+    {
+      "id": "bundle3-tna-sca-policing-quarter-sessions-coroners",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "HO 64/7/48; HO 45/3601, 9569/76574, 10590/184418, 19858, 24713; TS 25/1675; LCO 2/7730; SCA C/PC/14 (1837–1968)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Eight National Archives Home Office, Treasury Solicitor, and Lord Chancellor files paired with Stoke-on-Trent City Archives C/PC/14 documenting Hanley and Stoke-on-Trent policing, quarter sessions, coroner inquests, and stipendiary magistracy (1837–1968).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C4753805",
+      "sourceIds": [
+        "tna_ho64_7_48_hanley_canal_murder_1837",
+        "tna_ho45_3601_harding_coroner_mines_1851",
+        "tna_ts25_1675_stipendiary_justices_1870",
+        "tna_ho45_9569_76574_hanley_quarter_sessions_1878_1880",
+        "tna_ho45_10590_184418_stoke_borough_police_1909_1919",
+        "tna_ho45_24713_stoke_police_strength_1929_1940",
+        "tna_ho45_19858_stipendiary_justice_bill_1944_1945",
+        "tna_lco2_7730_potteries_stipendiary_magistracy_1959_1965",
+        "sca_c_pc_14_stoke_borough_police_1885_1968"
+      ],
+      "transcriptionText": "Primary Home Office, judicial, and city police files spanning the 1837 Hanley canal inquiry, William Harding's 1851 mining-inquest correspondence, the 1878–1880 grant of a Separate Court of Quarter Sessions for Hanley, the 1910 post-Federation amalgamation into the Stoke-on-Trent Borough Police Force, and Potteries stipendiary magistracy governance through 1965."
+    },
+    {
+      "id": "bundle3-sro-stipendiary-licensing-and-lucy-wedgwood-diary",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "SRO Q/RUa/7 (1863); D3612/8/2/2 (1882–1898); D4347/B/3/46 (1920–1924)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Three Staffordshire Record Office judicial records: 1863 Potteries Stipendiary Justice accounts (Q/RUa/7), 1882–1898 Hanley Licensing Justices minute book (D3612/8/2/2), and Lucy Wedgwood's 1920–1924 Hanley Police Court Diary (D4347/B/3/46).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/16aaabf4-31b7-4e45-b8b0-8e1db55dd54f",
+      "sourceIds": [
+        "sro_q_rua_7_stipendiary_justice_accounts_1863",
+        "sro_d3612_8_2_2_hanley_licensing_minutes_1882_1898",
+        "sro_d4347_b_3_46_lucy_wedgwood_police_court_diary_1920_1924"
+      ],
+      "transcriptionText": "Staffordshire Record Office bench records extending Hanley licensing minutes from 1882 to 1898 (D3612/8/2/2), preserving 1863 stipendiary justice account abstracts (Q/RUa/7), and recording Lucy Wedgwood's Police Court Diary after she was sworn as one of Hanley's first women Justices of the Peace on 27 September 1920 (D4347/B/3/46)."
+    },
+    {
+      "id": "bundle3-gazette-coroner-polling-and-hanley-mp-returns",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issues 19587, 20471, 20796, 23612, 25541, 26876, 28338, 39104 (1838–1951)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Eight London Gazette notices establishing Staffordshire polling places (1838, 1847), No. 1 Hanley Coroner District under William Harding (16 May 1845), Hanley magistracy/police notices (1870, 1897, 1951), and Crown Office MP returns for William Woodall (1885) and Enoch Edwards (1910).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/20471/page/1469",
+      "sourceIds": [
+        "london_gazette_1838_staffs_polling_places_19587",
+        "london_gazette_1845_hanley_coroner_district_20471",
+        "london_gazette_1847_staffs_polling_places_20796",
+        "london_gazette_1870_hanley_magistracy_23612",
+        "london_gazette_1885_hanley_mp_woodall_25541",
+        "london_gazette_1897_hanley_chief_constable_26876",
+        "london_gazette_1910_hanley_mp_edwards_28338",
+        "london_gazette_1951_stoke_chief_constable_39104"
+      ],
+      "transcriptionText": "Eight official London Gazette instruments tracing parliamentary polling places (1838, 1847), creation of No. 1 Hanley Coroner District under William Harding (1845), Hanley's first MP William Woodall (1885) and miners' leader Enoch Edwards (1910), and Hanley/Stoke-on-Trent police leadership (1897, 1951)."
+    },
+    {
+      "id": "bundle3-ukla-hansard-ia-electoral-and-magisterial-governance",
+      "recordType": "archive_slot",
+      "repositoryCode": "UKLA",
+      "archiveReference": "2 & 3 Vict. c. 15; 7 & 8 Geo. 5 c. 64; 8 & 9 Geo. 6 c. iv; 11 & 12 Geo. 6 c. 65; YHC/CL/JO/10; AF 1/258; HC Deb 1879–1959; IA (1839–1959)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Four enacted UK statutes (1839, 1918, 1945, 1948), three TNA polling/boundary files (1896, 1913, 1953–54), five Hansard Commons debates (1879–1959), and three Internet Archive parliamentary/civic volumes.",
+      "sourceUrl": "https://www.legislation.gov.uk/ukpga/Vict/2-3/15/contents/enacted",
+      "sourceIds": [
+        "ukla_1839_potteries_stipendiary_justice_act",
+        "ukla_1918_representation_of_the_people_act",
+        "ukla_1945_potteries_stipendiary_justice_act",
+        "ukla_1948_representation_of_the_people_act",
+        "tna_yhc_cl_jo_10_185_41_hanley_polling_1896",
+        "tna_yhc_cl_jo_10_245_169_stoke_polling_1913",
+        "tna_af1_258_stoke_boundary_commission_1953_1954",
+        "hansard_1879_05_09_hanley_criminal_law",
+        "hansard_1880_03_05_hanley_martin_leonard",
+        "hansard_1887_05_19_hanley_magistracy",
+        "hansard_1917_12_10_hanley_prohibited_meeting",
+        "hansard_1959_02_19_civil_defence_policy",
+        "ia_representation_of_people_act_1918_mayer",
+        "ia_collections_history_staffs_1917_1918",
+        "ia_collections_history_staffs_vol3_1919"
+      ],
+      "transcriptionText": "Enacted statutory framework from the 1839 Potteries Stipendiary Justice Act through the 1918 and 1948 Representation of the People Acts, paired with 1896/1913 polling district orders, the 1953–54 Boundary Commission review, and Commons debates including the December 1917 Victoria Hall wartime policing debate."
+    },
+    {
+      "id": "bundle3-friendly-societies-unions-strikes-whitley-council",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA FS 7, FS 8, FS 9, FS 12, FS 15, FS 16, LAB 2, LAB 83; SRO Q/RSl/26; London Gazette 27055–33208; HC/HL Deb 1843–1934; Board of Trade IA Reports (1843–1963)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Thirty-five verified primary records across The National Archives (17 FS/LAB files anchored by FS 9/15/2278), The London Gazette (7 notices 1899–1926 anchored by Issue 27055 p. 1119 at 16 Bucknall-road, Hanley), UK Parliament Hansard (6 debates 1843–1934 incl. 23 April 1918 first Whitley Council), and Board of Trade / Royal Commission on Labour Internet Archive volumes (5 reports 1892–1914), linked with existing SRO Q/RSl/26.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C6626120",
+      "sourceIds": [
+        "sro_qrsl_26_northwood_loan_society",
+        "tna_fs9_15_2278_northwood_loan_society_1864_1865",
+        "tna_fs9_6_530_potteries_loan_society_shelton_1852_1854",
+        "tna_fs9_7_683_staffs_economic_loan_hanley_1854_1859",
+        "tna_fs8_11_332_potteries_industrial_coop_1850_1863",
+        "tna_fs8_29_1426_staffs_coop_printing_1854_1871",
+        "tna_fs7_3_110_potteries_flat_pressers_1873",
+        "tna_fs7_4_148_potteries_mould_makers_1873_1874",
+        "tna_fs7_6_241_north_staffs_western_miners_1876_1877",
+        "tna_fs7_26_1253_potteries_cratemakers_1900_1902",
+        "tna_fs12_196_north_staffs_colliery_overmen_1912_1950",
+        "tna_fs12_214_national_society_pottery_workers_1914_1919",
+        "tna_fs12_213_national_society_pottery_workers_1920_1950",
+        "tna_fs15_617_earl_talbot_lodge_staffs_1856_1914",
+        "tna_fs16_63_north_staffs_provident_friendly_1927_1950",
+        "tna_lab2_139_ic2887_potteries_arbitration_1916",
+        "tna_lab2_452_ir277_pottery_jic_whitley_1921",
+        "tna_lab83_1692_pottery_north_staffs_1919_1926",
+        "london_gazette_1899_oddfellows_bucknall_road_27055",
+        "london_gazette_1901_shelton_hanley_friendly_27297",
+        "london_gazette_1905_lichfield_st_hanley_society_27788",
+        "london_gazette_1912_mollart_st_hanley_society_28599",
+        "london_gazette_1913_lichfield_st_hanley_society_28698",
+        "london_gazette_1922_derwent_st_hanley_society_32645",
+        "london_gazette_1926_mollart_st_hanley_society_33208",
+        "hansard_1843_03_28_outbreak_north_magistrates",
+        "hansard_1912_03_26_coal_mines_minimum_wage_north_staffs",
+        "hansard_1912_03_27_staffs_potteries_water_labour",
+        "hansard_1918_04_23_pottery_first_whitley_council",
+        "hansard_1926_07_05_coal_mines_bill_north_staffs",
+        "hansard_1934_02_23_industrial_councils_bill_pottery",
+        "ia_board_of_trade_1913_strikes_lockouts_cu31924091712293",
+        "ia_board_of_trade_1911_trade_union_benefits_b32178013",
+        "ia_board_of_trade_trade_unions_report",
+        "ia_royal_commission_labour_1892_group_a",
+        "ia_mines_eight_hours_bill_1893_labour_digest"
+      ],
+      "transcriptionText": "Primary mutual-aid, co-operative, trade-union, and industrial-dispute dossier spanning 1843 to 1963: Northwood and District Loan Society (1864–65), Oddfellows Juvenile Friendly Society at 16 Bucknall-road, Hanley (1899), Potteries craft and mining unions, the 26 March–28 May 1900 Potteries Earthenware Strike (20,000 workers and 640,000 lost days), 1912 and 1926 coal disputes, and Parliamentary confirmation on 23 April 1918 that pottery formed Britain's first National Joint Industrial (Whitley) Council."
     }
   ],
   "followUpTasks": [
@@ -6851,9 +7179,10 @@
       "sourceCitation": "Transactions of the Ceramic Society Vols. 25+ (continuation of Vols. 21–24 membership lists on Internet Archive / library holdings).",
       "sourceUrl": "https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22",
       "sourceIds": [
-        "ia_ceramic_soc_v24"
+        "ia_ceramic_soc_v24",
+        "ia_ceramic_soc_v18_1918_1919"
       ],
-      "notes": "Check Vol. 25 (1925–26) and later annual membership lists to establish the final attested year of H. F. Cooper at 38 Trent Terrace, Hanley."
+      "notes": "Vol. 18 (1918–19, IA transactionsofce18stok) full-text audit completed: zero hits for H. F. Cooper or 38 Trent Terrace; records the 12 October 1918 Collective Member proposal for Messrs. The Shelton Iron & Steel Co. Open-access Internet Archive coverage stops at Vol. 24 (1925, transactionsofce24stok), while Vol. 38 (ceramicsociety0038unse) is borrow-restricted. Remaining Vol. 25+ membership checks for H. F. Cooper at 38 Trent Terrace are therefore scoped strictly to offline library holdings (British Library / Stoke-on-Trent City Archives)."
     },
     {
       "id": "followup-bucknall-saw-mills-location-conflict",
