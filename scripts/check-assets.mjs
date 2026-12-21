@@ -1413,9 +1413,23 @@ async function runCheckAssets() {
             if (!/type="image\/avif"/i.test(preloadTag)) {
               addError('index.html: Explore hero preload must declare type="image/avif"');
             }
-            if (!preloadTag.includes('imagesizes="(min-width: 1200px) 1152px, 100vw"')) {
+            const preloadSizesMatch = preloadTag.match(/imagesizes="([^"]+)"/i);
+            const exploreTabSource = fs.existsSync(EXPLORE_TAB_PATH)
+              ? fs.readFileSync(EXPLORE_TAB_PATH, 'utf8')
+              : '';
+            const exploreHeroPictureMatch = exploreTabSource.match(
+              /<ResponsivePicture\b[\s\S]*?fetchPriority="high"[\s\S]*?\/>/
+            );
+            const exploreHeroSizesMatch = exploreHeroPictureMatch?.[0].match(/sizes="([^"]+)"/);
+            if (!preloadSizesMatch) {
+              addError('index.html: Explore hero preload must declare an imagesizes attribute');
+            } else if (!exploreHeroSizesMatch) {
               addError(
-                'index.html: Explore hero preload must declare imagesizes="(min-width: 1200px) 1152px, 100vw"'
+                'src/components/ExploreTab.tsx: could not locate split hero ResponsivePicture sizes prop'
+              );
+            } else if (preloadSizesMatch[1] !== exploreHeroSizesMatch[1]) {
+              addError(
+                `index.html: Explore hero preload imagesizes="${preloadSizesMatch[1]}" must match src/components/ExploreTab.tsx sizes="${exploreHeroSizesMatch[1]}"`
               );
             }
             if (!/fetchpriority="high"/i.test(preloadTag)) {

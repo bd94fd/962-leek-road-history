@@ -113,10 +113,6 @@ interface HistoricMapBannersProps {
   isSpotted: (id: string) => boolean;
   toggleSpotted: (id: string) => void;
   onDismissArrivalBanner: (landmarkId: string) => void;
-  tileErrorLabels: readonly string[];
-  tileMode: 'live' | 'local';
-  setTileMode: (mode: 'live' | 'local') => void;
-  onClearTileErrors: () => void;
   locationStatus: string | null;
   setLocationStatus: (status: string | null) => void;
   locateMeBtnRef: RefObject<HTMLButtonElement | null>;
@@ -165,10 +161,6 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
   isSpotted,
   toggleSpotted,
   onDismissArrivalBanner,
-  tileErrorLabels,
-  tileMode,
-  setTileMode,
-  onClearTileErrors,
   locationStatus,
   setLocationStatus,
   locateMeBtnRef,
@@ -785,49 +777,6 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
             </div>
           );
         })()}
-
-      {/* Graceful Fallback Notice if an External Tile/WMS Endpoint Fails */}
-      {tileErrorLabels.length > 0 && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="flex items-start justify-between gap-3 p-3 rounded-lg bg-[#FDF3E7] border border-[#E7D09D] text-xs text-[#5C3A14]"
-        >
-          <div className="flex items-start gap-2">
-            <TriangleExclamationPoint
-              className="w-4 h-4 shrink-0 mt-0.5 text-potteries-brick"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="font-semibold">
-                External map tile service temporarily unavailable or blocked offline
-              </p>
-              <p className="mt-0.5">
-                Affected layer(s): {tileErrorLabels.join(', ')}. Calibrated local archival plates
-                and all {MAP_LANDMARKS.length} corridor landmarks remain available offline.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            {tileMode === 'live' && (
-              <button
-                type="button"
-                onClick={() => setTileMode('local')}
-                className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-3 py-1.5 rounded bg-potteries-brick text-white text-xs font-semibold hover:bg-potteries-brick-hover cursor-pointer"
-              >
-                Use Offline Map Scans
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={onClearTileErrors}
-              className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1.5 rounded text-xs font-semibold underline shrink-0 hover:bg-[#5C3A14]/10 cursor-pointer"
-            >
-              Dismiss
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* Friendly Geolocation Status Banner + Nearest Stop & Recenter Chips */}
       <MapStatusBanner

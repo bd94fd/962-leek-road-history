@@ -1,5 +1,7 @@
 import { type ReactNode, type RefObject, Suspense, useCallback } from 'react';
 import type { CanonicalUrlState } from '../App';
+import { ARCHIVE_MEDIA_LABELS } from '../constants/navigationLabels';
+import { GALLERY_COUNT } from '../data/landingData';
 import type { GalleryCategory, GalleryItem } from '../data/types';
 import {
   DEFAULT_CUSTOM_AFTER_FILE,
@@ -26,12 +28,14 @@ import {
   resolveDistinctCustomFallback,
   type TabId,
 } from '../utils/hashState';
+import { GalleryViewModeSwitcher } from './GalleryViewModeSwitcher';
 import { TabErrorBoundary } from './TabErrorBoundary';
 import type { TabFocusQueryProps } from './tabFocusQueryProps';
 import {
   checklistLazy,
   galleryLazy,
   houseSubNavLazy,
+  imageComparisonViewerLazy,
   overviewLazy,
   pricesLazy,
   residentsLazy,
@@ -467,6 +471,7 @@ export default function SecondaryTabPanels({
   const ResidentsTab = residentsLazy.getComponent();
   const PricesTab = pricesLazy.getComponent();
   const GalleryView = galleryLazy.getComponent();
+  const ImageComparisonViewer = imageComparisonViewerLazy.getComponent();
   const ChecklistTab = checklistLazy.getComponent();
   const SourcesTab = sourcesLazy.getComponent();
 
@@ -508,7 +513,8 @@ export default function SecondaryTabPanels({
                   if (activeTab === 'overview' || activeTab === 'house') onRetryLazy(overviewLazy);
                   else if (activeTab === 'terrace') onRetryLazy(terraceLazy);
                   else if (activeTab === 'residents') onRetryLazy(residentsLazy);
-                  else if (activeTab === 'gallery') onRetryLazy(galleryLazy);
+                  else if (activeTab === 'gallery')
+                    onRetryLazy(urlState.compare ? imageComparisonViewerLazy : galleryLazy);
                   else if (activeTab === 'timeline') onRetryLazy(timelineLazy);
                   else if (activeTab === 'prices') onRetryLazy(pricesLazy);
                   else if (activeTab === 'checklist') onRetryLazy(checklistLazy);
@@ -553,7 +559,52 @@ export default function SecondaryTabPanels({
                       onEraChange={handleTimelineEraChange}
                     />
                   )}
-                  {activeTab === 'gallery' && (
+                  {activeTab === 'gallery' && urlState.compare ? (
+                    <section className="space-y-2">
+                      <h2 className="sr-only">
+                        Verified Archive {ARCHIVE_MEDIA_LABELS.pluralTitle} ({GALLERY_COUNT})
+                      </h2>
+                      <p className="sr-only prose-measure">
+                        Tap any photograph, historic map, or aerial view to zoom full-screen and
+                        swipe through the collection.
+                      </p>
+                      <ImageComparisonViewer
+                        viewModeSwitcher={
+                          <GalleryViewModeSwitcher
+                            isCompareMode
+                            isMapView={false}
+                            onSelectGrid={() => handleSwitchGalleryViewMode('grid')}
+                            onSelectMap={() => handleSwitchGalleryViewMode('map')}
+                            onSelectCompare={() => {
+                              if (urlState.compare) {
+                                handleGalleryCompareChange(urlState.compare);
+                              }
+                            }}
+                          />
+                        }
+                        selectedPairId={urlState.compare}
+                        onSelectPair={(pairId, options) =>
+                          handleGalleryCompareChange(pairId, options)
+                        }
+                        onSelectImage={openLightbox}
+                        onJumpToMap={onJumpToMapLandmark}
+                        onJumpToTimelineEvent={onJumpToTimelineEvent}
+                        onOpenStory={onOpenStory}
+                        compareMode={urlState.cmode}
+                        onCompareModeChange={handleGalleryCompareModeChange}
+                        beforeIndex={typeof urlState.cb === 'number' ? urlState.cb : 0}
+                        onBeforeIndexChange={handleGalleryCompareBeforeIndexChange}
+                        afterIndex={typeof urlState.ca === 'number' ? urlState.ca : 0}
+                        onAfterIndexChange={handleGalleryCompareAfterIndexChange}
+                        customBeforeFile={typeof urlState.cb === 'string' ? urlState.cb : null}
+                        customAfterFile={typeof urlState.ca === 'string' ? urlState.ca : null}
+                        onCustomBeforeFileChange={handleGalleryCustomCompareBeforeChange}
+                        onCustomAfterFileChange={handleGalleryCustomCompareAfterChange}
+                        comparePosition={urlState.cpos}
+                        onComparePositionChange={handleGalleryComparePositionChange}
+                      />
+                    </section>
+                  ) : activeTab === 'gallery' ? (
                     <GalleryView
                       category={urlState.cat}
                       onCategoryChange={handleGalleryCategoryChange}
@@ -598,7 +649,7 @@ export default function SecondaryTabPanels({
                       onSourceChange={handleGallerySourceChange}
                       onResetFilters={handleResetGalleryFilters}
                     />
-                  )}
+                  ) : null}
                   {activeTab === 'prices' && (
                     <PricesTab
                       {...sharedTabFocusQueryProps}

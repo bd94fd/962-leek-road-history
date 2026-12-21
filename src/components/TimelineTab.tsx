@@ -33,6 +33,7 @@ import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import { buildArchivePermalink } from '../utils/citationFormat';
 import { getExploreMediaEntry } from '../utils/exploreMedia';
 import { buildHashState, type MapUrlParams } from '../utils/hashState';
+import { hydrateImageVariant, type RawImageVariantEntry } from '../utils/imageVariantHydration';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import { DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
@@ -196,14 +197,27 @@ let cachedFullTimelineMetaById: ReadonlyMap<string, PrecomputedTimelineEventMeta
 let fullTimelineMetaPromise: Promise<ReadonlyMap<string, PrecomputedTimelineEventMeta>> | null =
   null;
 
+type CompactTimelinePlateRecord = Omit<GalleryItem, 'variant'> & {
+  v?: RawImageVariantEntry;
+};
+
 function loadFullTimelineMetaById(): Promise<ReadonlyMap<string, PrecomputedTimelineEventMeta>> {
   if (cachedFullTimelineMetaById) {
     return Promise.resolve(cachedFullTimelineMetaById);
   }
   if (!fullTimelineMetaPromise) {
-    fullTimelineMetaPromise = import('../data/galleryData')
-      .then(({ GALLERY_BY_FILE }) => {
-        cachedFullTimelineMetaById = buildTimelineMetaById(GALLERY_BY_FILE);
+    fullTimelineMetaPromise = import('../data/timelinePlatesIndex.json')
+      .then((mod) => {
+        const rawList = mod.default as readonly CompactTimelinePlateRecord[];
+        const platesByFile = new Map<string, GalleryItem>();
+        for (const raw of rawList) {
+          const { v, ...rest } = raw;
+          platesByFile.set(raw.file, {
+            ...rest,
+            ...(v ? { variant: hydrateImageVariant(raw.file, v) } : {}),
+          });
+        }
+        cachedFullTimelineMetaById = buildTimelineMetaById(platesByFile);
         return cachedFullTimelineMetaById;
       })
       .catch(() => {

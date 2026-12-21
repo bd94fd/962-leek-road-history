@@ -168,7 +168,7 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
       {
         name: 'comparisonPairs',
         chunkPrefix: 'comparisonPairs-',
-        hint: 'use findComparisonMetaForFile from src/data/comparisonPairsIndex.ts instead of comparisonPairs.ts',
+        hint: 'use findComparisonMetaForFile from src/data/comparisonFileMatchIndex.ts instead of comparisonPairs.ts',
       },
       {
         name: 'mapPlatesIndex',

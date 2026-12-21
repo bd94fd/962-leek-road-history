@@ -1,6 +1,6 @@
 const APP_CACHE = 'bucknall-archive-app-__BUILD_CACHE_VERSION__';
 const IMAGE_CACHE = 'bucknall-archive-images-v1';
-const AUDIO_CACHE = 'bucknall-archive-audio-v5';
+const AUDIO_CACHE = 'bucknall-archive-audio-v6';
 const SAVED_TRAIL_CACHE = 'bucknall-archive-saved-trails-v1';
 const MAX_IMAGE_CACHE_ENTRIES = 150;
 const MAX_AUDIO_CACHE_ENTRIES = 120;
@@ -145,6 +145,7 @@ self.addEventListener('message', (event) => {
 
   const trailId = typeof payload.trailId === 'string' ? payload.trailId : '';
   const rawUrls = Array.isArray(payload.urls) ? payload.urls : [];
+  const shouldCacheCodeChunks = payload.includeCodeChunks !== false;
 
   const validUrls = [
     ...new Set(
@@ -171,7 +172,7 @@ self.addEventListener('message', (event) => {
     let failedCount = 0;
     let codeChunkCachedCount = 0;
     let codeChunkFailedCount = 0;
-    const trailCodeUrls = getValidTrailCodeUrls();
+    const trailCodeUrls = shouldCacheCodeChunks ? getValidTrailCodeUrls() : [];
     let quotaExceeded = false;
     const PRECACHE_CONCURRENCY = 6;
     try {

@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "voices": {
     "male": {
       "id": "male",
@@ -34,7 +34,8 @@
             "startSec": 46.91,
             "endSec": 76.49
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-steam-trains-down-the-road.mp3",
@@ -56,7 +57,8 @@
             "startSec": 42.74,
             "endSec": 69.64
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:turnpike-road-and-buses": {
@@ -80,7 +82,8 @@
             "startSec": 68.91,
             "endSec": 101.78
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-turnpike-road-and-buses.mp3",
@@ -102,7 +105,8 @@
             "startSec": 62.23,
             "endSec": 92.75
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:narrowboats-caldon-canal": {
@@ -126,7 +130,8 @@
             "startSec": 57.7,
             "endSec": 82.19
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-narrowboats-caldon-canal.mp3",
@@ -148,7 +153,8 @@
             "startSec": 54.52,
             "endSec": 77.88
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:northwood-park-schools-and-loop-line": {
@@ -172,7 +178,8 @@
             "startSec": 50.7,
             "endSec": 71.71
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-northwood-park-schools-and-loop-line.mp3",
@@ -194,7 +201,8 @@
             "startSec": 50.45,
             "endSec": 69.51
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:statutory-heritage-caldon-and-abbey": {
@@ -218,7 +226,8 @@
             "startSec": 66.86,
             "endSec": 90.45
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-statutory-heritage-caldon-and-abbey.mp3",
@@ -240,7 +249,8 @@
             "startSec": 64.57,
             "endSec": 85.6
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:canal-milemarker-winding-hole": {
@@ -264,7 +274,8 @@
             "startSec": 42.81,
             "endSec": 60.47
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-canal-milemarker-winding-hole.mp3",
@@ -286,7 +297,8 @@
             "startSec": 39.99,
             "endSec": 57.01
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:milton-canal-wharves-and-station": {
@@ -310,7 +322,8 @@
             "startSec": 56.33,
             "endSec": 80.54
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-milton-canal-wharves-and-station.mp3",
@@ -332,7 +345,8 @@
             "startSec": 57.28,
             "endSec": 77.58
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:when-bombs-fell-1942": {
@@ -357,7 +371,7 @@
             "endSec": 45.02
           }
         ],
-        "revision": 2
+        "revision": 3
       },
       "female": {
         "src": "/audio/female/story-when-bombs-fell-1942.mp3",
@@ -380,7 +394,7 @@
             "endSec": 41.52
           }
         ],
-        "revision": 2
+        "revision": 3
       }
     },
     "story:secret-wwi-gas-depot": {
@@ -405,7 +419,7 @@
             "endSec": 160.7
           }
         ],
-        "revision": 2
+        "revision": 3
       },
       "female": {
         "src": "/audio/female/story-secret-wwi-gas-depot.mp3",
@@ -428,7 +442,7 @@
             "endSec": 150.1
           }
         ],
-        "revision": 2
+        "revision": 3
       }
     },
     "story:coal-miners-under-bucknall": {
@@ -452,7 +466,8 @@
             "startSec": 75.83,
             "endSec": 99.29
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-coal-miners-under-bucknall.mp3",
@@ -474,7 +489,8 @@
             "startSec": 70.04,
             "endSec": 90.92
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:waterwheel-flint-mill": {
@@ -498,7 +514,8 @@
             "startSec": 56.3,
             "endSec": 87.18
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-waterwheel-flint-mill.mp3",
@@ -520,7 +537,8 @@
             "startSec": 51.18,
             "endSec": 82.77
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:potteries-unrest-1842-and-clean-air": {
@@ -544,7 +562,8 @@
             "startSec": 70.49,
             "endSec": 90.94
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-potteries-unrest-1842-and-clean-air.mp3",
@@ -566,7 +585,8 @@
             "startSec": 63.27,
             "endSec": 82.81
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:glowing-steel-ivy-house-foundry": {
@@ -590,7 +610,8 @@
             "startSec": 44.59,
             "endSec": 62.44
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-glowing-steel-ivy-house-foundry.mp3",
@@ -612,7 +633,8 @@
             "startSec": 43.02,
             "endSec": 59.55
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:hanley-pottery-bucknall-new-road": {
@@ -636,7 +658,8 @@
             "startSec": 63.53,
             "endSec": 85.26
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-hanley-pottery-bucknall-new-road.mp3",
@@ -658,7 +681,8 @@
             "startSec": 60.26,
             "endSec": 78.54
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:eastwood-emma-bridgewater-pottery": {
@@ -682,7 +706,8 @@
             "startSec": 49.36,
             "endSec": 72.37
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-eastwood-emma-bridgewater-pottery.mp3",
@@ -704,7 +729,8 @@
             "startSec": 47.8,
             "endSec": 68.29
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:botteslow-eastwood-industrial-corridor": {
@@ -728,7 +754,8 @@
             "startSec": 49.38,
             "endSec": 76
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-botteslow-eastwood-industrial-corridor.mp3",
@@ -750,7 +777,8 @@
             "startSec": 45.41,
             "endSec": 71.69
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:hanley-park-and-joiners-square": {
@@ -774,7 +802,8 @@
             "startSec": 57.64,
             "endSec": 82.52
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-hanley-park-and-joiners-square.mp3",
@@ -796,7 +825,8 @@
             "startSec": 54.84,
             "endSec": 78.52
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:deep-pit-sneyd-and-mossfield-disasters": {
@@ -820,7 +850,8 @@
             "startSec": 56.76,
             "endSec": 82.38
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-deep-pit-sneyd-and-mossfield-disasters.mp3",
@@ -842,7 +873,8 @@
             "startSec": 52.43,
             "endSec": 74.38
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:young-river-trent": {
@@ -866,7 +898,8 @@
             "startSec": 38.16,
             "endSec": 56.63
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-young-river-trent.mp3",
@@ -888,7 +921,8 @@
             "startSec": 36.34,
             "endSec": 52.46
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:finney-gardens-brass-bands": {
@@ -912,7 +946,8 @@
             "startSec": 45.45,
             "endSec": 70.26
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-finney-gardens-brass-bands.mp3",
@@ -934,7 +969,8 @@
             "startSec": 41.63,
             "endSec": 64.69
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:carmountside-and-bucknall-war-memorials": {
@@ -958,7 +994,8 @@
             "startSec": 49.59,
             "endSec": 71.73
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-carmountside-and-bucknall-war-memorials.mp3",
@@ -980,7 +1017,8 @@
             "startSec": 43.11,
             "endSec": 63.24
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:village-school-and-st-marys": {
@@ -1004,7 +1042,8 @@
             "startSec": 60.41,
             "endSec": 84.3
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-village-school-and-st-marys.mp3",
@@ -1026,7 +1065,8 @@
             "startSec": 58.98,
             "endSec": 80.82
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:corridor-inns-and-pubs": {
@@ -1050,7 +1090,8 @@
             "startSec": 55.77,
             "endSec": 77.12
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-corridor-inns-and-pubs.mp3",
@@ -1072,7 +1113,8 @@
             "startSec": 52.92,
             "endSec": 71.73
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:bucknall-hospital-and-ash-hall": {
@@ -1097,7 +1139,7 @@
             "endSec": 97.02
           }
         ],
-        "revision": 2
+        "revision": 3
       },
       "female": {
         "src": "/audio/female/story-bucknall-hospital-and-ash-hall.mp3",
@@ -1120,7 +1162,7 @@
             "endSec": 92.73
           }
         ],
-        "revision": 2
+        "revision": 3
       }
     },
     "story:medieval-buckenhale-manor-and-subsidies": {
@@ -1144,7 +1186,8 @@
             "startSec": 75.61,
             "endSec": 93.84
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-medieval-buckenhale-manor-and-subsidies.mp3",
@@ -1166,7 +1209,8 @@
             "startSec": 69.37,
             "endSec": 86.05
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:monks-of-hulton-abbey": {
@@ -1190,7 +1234,8 @@
             "startSec": 53.01,
             "endSec": 71.29
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-monks-of-hulton-abbey.mp3",
@@ -1212,7 +1257,8 @@
             "startSec": 50.28,
             "endSec": 69.24
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:bagnall-and-corridor-churches": {
@@ -1237,7 +1283,7 @@
             "endSec": 84.3
           }
         ],
-        "revision": 2
+        "revision": 3
       },
       "female": {
         "src": "/audio/female/story-bagnall-and-corridor-churches.mp3",
@@ -1260,7 +1306,7 @@
             "endSec": 83.66
           }
         ],
-        "revision": 2
+        "revision": 3
       }
     },
     "story:hazelhurst-aqueduct-and-upper-caldon": {
@@ -1284,7 +1330,8 @@
             "startSec": 56.15,
             "endSec": 73.1
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-hazelhurst-aqueduct-and-upper-caldon.mp3",
@@ -1306,7 +1353,8 @@
             "startSec": 48.97,
             "endSec": 64.24
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "guided:chronological-era:tour-1840-turnpike-tithe": {
@@ -1326,7 +1374,8 @@
             "startSec": 18.99,
             "endSec": 31.06
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/guided-chronological-era-tour-1840-turnpike-tithe.mp3",
@@ -1344,7 +1393,8 @@
             "startSec": 15.45,
             "endSec": 26.49
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "guided:chronological-era:tour-1859-railway-colliery": {
@@ -1364,7 +1414,8 @@
             "startSec": 17.84,
             "endSec": 27.43
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/guided-chronological-era-tour-1859-railway-colliery.mp3",
@@ -1382,7 +1433,8 @@
             "startSec": 16.07,
             "endSec": 26.19
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "guided:chronological-era:tour-1900-trent-terrace": {
@@ -1402,7 +1454,8 @@
             "startSec": 25.03,
             "endSec": 36.54
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/guided-chronological-era-tour-1900-trent-terrace.mp3",
@@ -1420,7 +1473,8 @@
             "startSec": 23.58,
             "endSec": 35.54
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "guided:chronological-era:tour-1917-wwi-wwii": {
@@ -1440,7 +1494,8 @@
             "startSec": 34.65,
             "endSec": 48.62
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/guided-chronological-era-tour-1917-wwi-wwii.mp3",
@@ -1458,7 +1513,8 @@
             "startSec": 30.73,
             "endSec": 42.99
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "guided:chronological-era:tour-1950s-renumbering-bentley": {
@@ -1478,7 +1534,8 @@
             "startSec": 29.45,
             "endSec": 46.53
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/guided-chronological-era-tour-1950s-renumbering-bentley.mp3",
@@ -1496,7 +1553,8 @@
             "startSec": 28,
             "endSec": 44.46
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "guided:chronological-era:tour-2009-2026-modern-corridor": {
@@ -1516,7 +1574,8 @@
             "startSec": 18.22,
             "endSec": 32.47
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/guided-chronological-era-tour-2009-2026-modern-corridor.mp3",
@@ -1534,7 +1593,8 @@
             "startSec": 15.77,
             "endSec": 28.92
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "guided:industrial-mining-railway:ind-hanley-bucknall-colliery": {
@@ -1554,7 +1614,8 @@
             "startSec": 7.95,
             "endSec": 18.82
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/guided-industrial-mining-railway-ind-hanley-bucknall-colliery.mp3",
@@ -1572,7 +1633,8 @@
             "startSec": 7.9,
             "endSec": 16.91
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "guided:industrial-mining-railway:ind-berry-hill-colliery": {
@@ -1592,7 +1654,8 @@
             "startSec": 14.66,
             "endSec": 21.65
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/guided-industrial-mining-railway-ind-berry-hill-colliery.mp3",
@@ -1610,7 +1673,8 @@
             "startSec": 13,
             "endSec": 19.54
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "guided:industrial-mining-railway:ind-bucknall-northwood-station": {
@@ -1630,7 +1694,8 @@
             "startSec": 16.73,
             "endSec": 26.13
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/guided-industrial-mining-railway-ind-bucknall-northwood-station.mp3",
@@ -1648,7 +1713,8 @@
             "startSec": 15.3,
             "endSec": 24.15
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "guided:industrial-mining-railway:ind-potteries-loop-line": {
@@ -1668,7 +1734,8 @@
             "startSec": 11.61,
             "endSec": 21.63
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/guided-industrial-mining-railway-ind-potteries-loop-line.mp3",
@@ -1686,7 +1753,8 @@
             "startSec": 10.67,
             "endSec": 19.3
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "guided:industrial-mining-railway:ind-caldon-canal-corridor": {
@@ -1706,7 +1774,8 @@
             "startSec": 16.43,
             "endSec": 25.15
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/guided-industrial-mining-railway-ind-caldon-canal-corridor.mp3",
@@ -1724,7 +1793,8 @@
             "startSec": 14.38,
             "endSec": 24.06
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "guided:industrial-mining-railway:ind-trent-terrace-miners-railmen": {
@@ -1744,7 +1814,8 @@
             "startSec": 19.07,
             "endSec": 33.36
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/guided-industrial-mining-railway-ind-trent-terrace-miners-railmen.mp3",
@@ -1762,7 +1833,8 @@
             "startSec": 16.92,
             "endSec": 30.61
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:962-leek-road-trent-terrace": {
@@ -1786,7 +1858,8 @@
             "startSec": 68.79,
             "endSec": 104.78
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-962-leek-road-trent-terrace.mp3",
@@ -1808,7 +1881,8 @@
             "startSec": 75.47,
             "endSec": 115.3
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:hardmans-tar-works-milton-works": {
@@ -1832,7 +1906,8 @@
             "startSec": 54.65,
             "endSec": 76.13
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-hardmans-tar-works-milton-works.mp3",
@@ -1854,7 +1929,8 @@
             "startSec": 59.56,
             "endSec": 82.98
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:bentilee-ubberley-postwar-renewal": {
@@ -1878,7 +1954,8 @@
             "startSec": 51.45,
             "endSec": 73.29
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-bentilee-ubberley-postwar-renewal.mp3",
@@ -1900,7 +1977,8 @@
             "startSec": 58.13,
             "endSec": 82.27
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:hanley-etruria-gasworks-and-junction": {
@@ -1924,7 +2002,8 @@
             "startSec": 54.29,
             "endSec": 74.14
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-hanley-etruria-gasworks-and-junction.mp3",
@@ -1946,7 +2025,8 @@
             "startSec": 59.56,
             "endSec": 81.67
           }
-        ]
+        ],
+        "revision": 2
       }
     },
     "story:corridor-poor-law-unions-and-workhouses": {
@@ -1970,7 +2050,8 @@
             "startSec": 49.32,
             "endSec": 69.55
           }
-        ]
+        ],
+        "revision": 2
       },
       "female": {
         "src": "/audio/female/story-corridor-poor-law-unions-and-workhouses.mp3",
@@ -1992,7 +2073,8 @@
             "startSec": 54.33,
             "endSec": 77.04
           }
-        ]
+        ],
+        "revision": 2
       }
     }
   }

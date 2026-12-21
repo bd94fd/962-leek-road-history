@@ -9,7 +9,6 @@ import {
 } from 'react';
 import { AUDIO_NARRATION_ENABLED } from '../constants/featureFlags';
 import audioManifestData from '../data/audioManifest.json';
-import audioNarrationScriptsData from '../data/audioNarrationScripts.json';
 import type { EnrichedLocalStory } from '../data/localStories';
 import { getStorySummariesForAdventure, WALKING_ADVENTURES_INDEX } from '../data/localStoriesIndex';
 import { getExploreMediaVariant } from '../utils/exploreMedia';
@@ -30,7 +29,6 @@ import {
   type AudioTourTimeStore,
   AudioTourTimeStoreContext,
   createAudioTourTimeStore,
-  getSpeechRateMeta,
   isAudioTourPlaybackSupported,
   isHtmlAudioSupported,
   isSpeechSynthesisSupported,
@@ -47,7 +45,6 @@ export {
   type AudioTourContextValue,
   type AudioTourPlaybackContextValue,
   type AudioTourProgressContextValue,
-  getSpeechRateMeta,
   type SpeechRate,
   useAudioTour,
 };
@@ -75,14 +72,34 @@ interface AudioNarrationScripts {
 }
 
 const AUDIO_MANIFEST = audioManifestData as AudioManifest;
-const AUDIO_NARRATION_SCRIPTS = audioNarrationScriptsData as AudioNarrationScripts;
+
+let cachedAudioNarrationScripts: AudioNarrationScripts | null = null;
+let audioNarrationScriptsPromise: Promise<AudioNarrationScripts | null> | null = null;
+
+function loadAudioNarrationScripts(): Promise<AudioNarrationScripts | null> {
+  if (cachedAudioNarrationScripts) {
+    return Promise.resolve(cachedAudioNarrationScripts);
+  }
+  if (!audioNarrationScriptsPromise) {
+    audioNarrationScriptsPromise = import('../data/audioNarrationScripts.json')
+      .then((mod) => {
+        cachedAudioNarrationScripts = mod.default as AudioNarrationScripts;
+        return cachedAudioNarrationScripts;
+      })
+      .catch(() => {
+        audioNarrationScriptsPromise = null;
+        return null;
+      });
+  }
+  return audioNarrationScriptsPromise;
+}
 
 // Minimal valid 1-sample silent WAV data URI for priming mobile HTML5 audio on user gesture
 const SILENT_WAV_DATA_URI =
   'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
 export function buildStorySpeechSegments(story: EnrichedLocalStory): string[] {
-  const scripted = AUDIO_NARRATION_SCRIPTS.tracks?.[`story:${story.id}`]?.segments;
+  const scripted = cachedAudioNarrationScripts?.tracks?.[`story:${story.id}`]?.segments;
   if (scripted && scripted.length > 0) {
     return scripted;
   }
@@ -93,7 +110,7 @@ function buildGuidedStopSpeechSegments(
   stop: Pick<ActiveGuidedStop, 'tourId' | 'stopId' | 'stopTitle' | 'layerNote' | 'narrative'>
 ): string[] {
   const scripted =
-    AUDIO_NARRATION_SCRIPTS.tracks?.[`guided:${stop.tourId}:${stop.stopId}`]?.segments;
+    cachedAudioNarrationScripts?.tracks?.[`guided:${stop.tourId}:${stop.stopId}`]?.segments;
   if (scripted && scripted.length > 0) {
     return scripted;
   }
@@ -693,6 +710,7 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
 
   const speakSegmentsWithTts = useCallback(
     (
+      trackKey: string,
       segs: readonly string[],
       startIndex: number,
       rate: SpeechRate,
@@ -712,60 +730,96 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
       setPlaybackBackend('tts');
       playbackBackendRef.current = 'tts';
 
-      try {
-        window.speechSynthesis.cancel();
-      } catch {
-        // Ignore cancel errors
-      }
-
-      const speakNext = (idx: number) => {
+      const startSpeaking = (activeSegs: readonly string[]) => {
         if (speechSessionRef.current !== sessionId) return;
-        if (idx >= segs.length) {
-          onComplete();
-          return;
+        const clampedStart = Math.max(0, Math.min(startIndex, Math.max(0, activeSegs.length - 1)));
+        try {
+          window.speechSynthesis.cancel();
+        } catch {
+          // Ignore cancel errors
         }
 
-        setCurrentSegmentIndex(idx);
-        currentSegmentIndexRef.current = idx;
-        persistState();
-
-        const utterance = new SpeechSynthesisUtterance(segs[idx]);
-        utterance.lang = 'en-GB';
-        utterance.rate = rate;
-        const preferredVoice =
-          preferredVoiceRef.current ?? selectPreferredVoice(preferredVoiceURIRef.current);
-        if (preferredVoice) {
-          preferredVoiceRef.current = preferredVoice;
-          utterance.voice = preferredVoice;
-        }
-        utterance.onend = () => {
-          if (speechSessionRef.current === sessionId) {
-            speakNext(idx + 1);
-          }
-        };
-        utterance.onerror = (event) => {
+        const speakNext = (idx: number) => {
           if (speechSessionRef.current !== sessionId) return;
-          const errorCode = (event as SpeechSynthesisErrorEvent | undefined)?.error;
-          setIsPlaying(false);
-          isPlayingRef.current = false;
-          setIsPaused(false);
-          isPausedRef.current = false;
-          if (errorCode !== 'canceled' && errorCode !== 'interrupted') {
+          if (idx >= activeSegs.length) {
+            onComplete();
+            return;
+          }
+
+          setCurrentSegmentIndex(idx);
+          currentSegmentIndexRef.current = idx;
+          persistState();
+
+          const utterance = new SpeechSynthesisUtterance(activeSegs[idx]);
+          utterance.lang = 'en-GB';
+          utterance.rate = rate;
+          const preferredVoice =
+            preferredVoiceRef.current ?? selectPreferredVoice(preferredVoiceURIRef.current);
+          if (preferredVoice) {
+            preferredVoiceRef.current = preferredVoice;
+            utterance.voice = preferredVoice;
+          }
+          utterance.onend = () => {
+            if (speechSessionRef.current === sessionId) {
+              speakNext(idx + 1);
+            }
+          };
+          utterance.onerror = (event) => {
+            if (speechSessionRef.current !== sessionId) return;
+            const errorCode = (event as SpeechSynthesisErrorEvent | undefined)?.error;
+            setIsPlaying(false);
+            isPlayingRef.current = false;
+            setIsPaused(false);
+            isPausedRef.current = false;
+            if (errorCode !== 'canceled' && errorCode !== 'interrupted') {
+              setSpeechError(errorMessage);
+            }
+          };
+          try {
+            window.speechSynthesis.speak(utterance);
+          } catch {
+            setIsPlaying(false);
+            isPlayingRef.current = false;
+            setIsPaused(false);
+            isPausedRef.current = false;
             setSpeechError(errorMessage);
           }
         };
-        try {
-          window.speechSynthesis.speak(utterance);
-        } catch {
-          setIsPlaying(false);
-          isPlayingRef.current = false;
-          setIsPaused(false);
-          isPausedRef.current = false;
-          setSpeechError(errorMessage);
-        }
+
+        speakNext(clampedStart);
       };
 
-      speakNext(startIndex);
+      if (cachedAudioNarrationScripts && startIndex === 0) {
+        const scripted = cachedAudioNarrationScripts.tracks?.[trackKey]?.segments;
+        if (scripted && scripted.length > 0 && scripted !== segs) {
+          setSegments(scripted);
+          segmentsRef.current = scripted;
+          startSpeaking(scripted);
+          return;
+        }
+        startSpeaking(segs);
+        return;
+      }
+
+      if (segs.length > 0) {
+        // Start synchronously inside the user gesture (required by iOS Safari SpeechSynthesis)
+        // while warming scripted TTS segments in the background for subsequent tracks.
+        startSpeaking(segs);
+        void loadAudioNarrationScripts();
+        return;
+      }
+
+      void loadAudioNarrationScripts().then((scripts) => {
+        if (speechSessionRef.current !== sessionId) return;
+        const scripted = scripts?.tracks?.[trackKey]?.segments;
+        if (scripted && scripted.length > 0) {
+          setSegments(scripted);
+          segmentsRef.current = scripted;
+          startSpeaking(scripted);
+          return;
+        }
+        startSpeaking(segs);
+      });
     },
     [persistState]
   );
@@ -790,7 +844,15 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
       const track = isHtmlAudioSupported() ? lookupNeuralTrack(trackKey, voice) : null;
       if (!track) {
         stopAudioElement();
-        speakSegmentsWithTts(segs, clampedStart, rate, sessionId, onComplete, errorMessage);
+        speakSegmentsWithTts(
+          trackKey,
+          segs,
+          clampedStart,
+          rate,
+          sessionId,
+          onComplete,
+          errorMessage
+        );
         return;
       }
 
@@ -847,6 +909,7 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
         if (speechSessionRef.current !== sessionId) return;
         stopAudioElement();
         speakSegmentsWithTts(
+          trackKey,
           segs,
           currentSegmentIndexRef.current,
           speechRateRef.current,
@@ -1000,6 +1063,10 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
             ? queueStoryIdsRef.current
             : getStorySummariesForAdventure(story.adventureId).map((s) => s.id);
 
+      const isSameStoryMidTrack =
+        activeStoryRef.current?.id === story.id && startIndex > 0 && segmentsRef.current.length > 0;
+      const segs = isSameStoryMidTrack ? segmentsRef.current : buildStorySpeechSegments(story);
+
       setActiveGuidedStop(null);
       activeGuidedStopRef.current = null;
       setGuidedStopQueue([]);
@@ -1009,7 +1076,6 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
       setQueueStoryIds(nextQueue);
       queueStoryIdsRef.current = nextQueue;
 
-      const segs = buildStorySpeechSegments(story);
       setSegments(segs);
       segmentsRef.current = segs;
       const sessionId = ++speechSessionRef.current;

@@ -9,6 +9,14 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 
 const COMPARISON_PAIRS_PATH = path.join(ROOT, 'src', 'data', 'comparisonPairs.ts');
 const COMPARISON_PAIRS_INDEX_PATH = path.join(ROOT, 'src', 'data', 'comparisonPairsIndex.ts');
+const COMPARISON_FILE_MATCH_INDEX_PATH = path.join(
+  ROOT,
+  'src',
+  'data',
+  'comparisonFileMatchIndex.ts'
+);
+const EVIDENCE_LINK_FILES_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinkFiles.ts');
+const REPOSITORY_FAMILIES_PATH = path.join(ROOT, 'src', 'utils', 'repositoryFamilies.ts');
 const LANDMARK_INDEX_PATH = path.join(ROOT, 'src', 'data', 'landmarkIndex.ts');
 const MAP_DATA_PATH = path.join(ROOT, 'src', 'data', 'mapData.ts');
 const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
@@ -28,6 +36,8 @@ const TIMELINE_SPATIAL_PLATES_INDEX_PATH = path.join(
   'data',
   'timelineSpatialPlatesIndex.json'
 );
+const TIMELINE_PLATES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'timelinePlatesIndex.json');
+const SOURCES_SUMMARY_INDEX_PATH = path.join(ROOT, 'src', 'data', 'sourcesSummaryIndex.json');
 const STORY_PLATES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'storyPlatesIndex.json');
 const COMPARISON_PLATES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'comparisonPlatesIndex.json');
 const STORY_RESIDENTS_INDEX_PATH = path.join(ROOT, 'src', 'data', 'storyResidentsIndex.ts');
@@ -162,46 +172,6 @@ function buildComparisonPairsIndexContent(comparisonPairs, localStories) {
     return `  ${quoteStr(pair.id)}: ${quoteStr(label)},`;
   });
 
-  const pairMetaLines = comparisonPairs.map(
-    (pair) =>
-      `  ${quoteStr(pair.id)}: [${quoteStr(pair.title)}, ${pair.landmarkId ? quoteStr(pair.landmarkId) : 'undefined'}],`
-  );
-
-  // Build file -> [pairId, role ('b'|'a'), beforeIndex, afterIndex] matching comparisonPairs.ts
-  const fileMatchMap = new Map();
-  for (const pair of comparisonPairs) {
-    if (pair.beforeFile && !fileMatchMap.has(pair.beforeFile)) {
-      const beforeList = pair.alternates?.before?.length
-        ? pair.alternates.before
-        : [pair.beforeFile];
-      const idx = Math.max(beforeList.indexOf(pair.beforeFile), 0);
-      fileMatchMap.set(pair.beforeFile, [pair.id, 'b', idx, 0]);
-    }
-    if (pair.afterFile && !fileMatchMap.has(pair.afterFile)) {
-      const afterList = pair.alternates?.after?.length ? pair.alternates.after : [pair.afterFile];
-      const idx = Math.max(afterList.indexOf(pair.afterFile), 0);
-      fileMatchMap.set(pair.afterFile, [pair.id, 'a', 0, idx]);
-    }
-  }
-  for (const pair of comparisonPairs) {
-    const altBefore = pair.alternates?.before ?? [];
-    for (let i = 0; i < altBefore.length; i += 1) {
-      if (!fileMatchMap.has(altBefore[i])) {
-        fileMatchMap.set(altBefore[i], [pair.id, 'b', i, 0]);
-      }
-    }
-    const altAfter = pair.alternates?.after ?? [];
-    for (let i = 0; i < altAfter.length; i += 1) {
-      if (!fileMatchMap.has(altAfter[i])) {
-        fileMatchMap.set(altAfter[i], [pair.id, 'a', 0, i]);
-      }
-    }
-  }
-  const fileMatchLines = [...fileMatchMap.entries()].map(
-    ([file, [pairId, role, beforeIndex, afterIndex]]) =>
-      `  ${quoteStr(file)}: [${quoteStr(pairId)}, ${quoteStr(role)}, ${beforeIndex}, ${afterIndex}],`
-  );
-
   const pairCount = comparisonPairs.length;
 
   return `/**
@@ -214,6 +184,8 @@ function buildComparisonPairsIndexContent(comparisonPairs, localStories) {
  * 1:1 parity (including first-match semantics for duplicate landmarkIds) is
  * enforced by \`src/data/comparisonPairsIndex.test.ts\` and \`npm run check:archive\`.
  */
+export const COMPARISON_PAIRS_COUNT = ${pairCount};
+
 export const COMPARISON_PAIR_ID_BY_LANDMARK: Readonly<Record<string, string>> = {
 ${singleLines.join('\n')}
 };
@@ -273,7 +245,59 @@ export function findComparisonIdsForStory(storyId: string, landmarkId?: string):
   }
   return landmarkId ? findComparisonIdsForLandmark(landmarkId) : [];
 }
+`;
+}
 
+function buildComparisonFileMatchIndexContent(comparisonPairs) {
+  const pairMetaLines = comparisonPairs.map(
+    (pair) =>
+      `  ${quoteStr(pair.id)}: [${quoteStr(pair.title)}, ${pair.landmarkId ? quoteStr(pair.landmarkId) : 'undefined'}],`
+  );
+
+  // Build file -> [pairId, role ('b'|'a'), beforeIndex, afterIndex] matching comparisonPairs.ts
+  const fileMatchMap = new Map();
+  for (const pair of comparisonPairs) {
+    if (pair.beforeFile && !fileMatchMap.has(pair.beforeFile)) {
+      const beforeList = pair.alternates?.before?.length
+        ? pair.alternates.before
+        : [pair.beforeFile];
+      const idx = Math.max(beforeList.indexOf(pair.beforeFile), 0);
+      fileMatchMap.set(pair.beforeFile, [pair.id, 'b', idx, 0]);
+    }
+    if (pair.afterFile && !fileMatchMap.has(pair.afterFile)) {
+      const afterList = pair.alternates?.after?.length ? pair.alternates.after : [pair.afterFile];
+      const idx = Math.max(afterList.indexOf(pair.afterFile), 0);
+      fileMatchMap.set(pair.afterFile, [pair.id, 'a', 0, idx]);
+    }
+  }
+  for (const pair of comparisonPairs) {
+    const altBefore = pair.alternates?.before ?? [];
+    for (let i = 0; i < altBefore.length; i += 1) {
+      if (!fileMatchMap.has(altBefore[i])) {
+        fileMatchMap.set(altBefore[i], [pair.id, 'b', i, 0]);
+      }
+    }
+    const altAfter = pair.alternates?.after ?? [];
+    for (let i = 0; i < altAfter.length; i += 1) {
+      if (!fileMatchMap.has(altAfter[i])) {
+        fileMatchMap.set(altAfter[i], [pair.id, 'a', 0, i]);
+      }
+    }
+  }
+  const fileMatchLines = [...fileMatchMap.entries()].map(
+    ([file, [pairId, role, beforeIndex, afterIndex]]) =>
+      `  ${quoteStr(file)}: [${quoteStr(pairId)}, ${quoteStr(role)}, ${beforeIndex}, ${afterIndex}],`
+  );
+
+  return `import { getComparisonPairLabel } from './comparisonPairsIndex';
+
+/**
+ * Lightbox-only file-to-comparison lookup table.
+ *
+ * Generated by \`npm run sync:storytelling-indexes\` from \`src/data/comparisonPairs.ts\`
+ * and intentionally split out of \`src/data/comparisonPairsIndex.ts\` so landing-page
+ * bundles (\`ExploreBelowFold\`) do not download the 40 kB filename map.
+ */
 export interface ComparisonFileMetaMatch {
   pairId: string;
   role: 'before' | 'after';
@@ -531,6 +555,47 @@ function collectTimelineSpatialPlateFiles(timelineSpatialMod) {
     }
   }
   return [...files].sort((a, b) => a.localeCompare(b));
+}
+
+function collectTimelinePlateFiles(timelineSpatialMod, evidenceLinkFilesMod) {
+  const files = new Set(collectTimelineSpatialPlateFiles(timelineSpatialMod));
+  for (const file of TIMELINE_CHAPTER_COVER_FILES) {
+    if (file) files.add(file);
+  }
+  for (const list of Object.values(evidenceLinkFilesMod.TIMELINE_EVIDENCE ?? {})) {
+    for (const file of list ?? []) {
+      if (file) files.add(file);
+    }
+  }
+  return [...files].sort((a, b) => a.localeCompare(b));
+}
+
+function buildSourcesSummaryIndexJson(sourcesMap, buildRepositoryFamilyCatalog) {
+  const allSources = Object.values(sourcesMap);
+  let primary = 0;
+  let official = 0;
+  let secondary = 0;
+  for (const src of allSources) {
+    if (src.sourceTier === 'primary') primary += 1;
+    else if (src.sourceTier === 'official') official += 1;
+    else secondary += 1;
+  }
+  const catalog = buildRepositoryFamilyCatalog(allSources);
+  return JSON.stringify({
+    totalCount: allSources.length,
+    tierCounts: {
+      all: allSources.length,
+      primary,
+      official,
+      secondary,
+    },
+    repositoryCatalog: {
+      options: catalog.options,
+      singletonFamilies: [...catalog.singletonFamilies],
+      directFamilies: [...catalog.directFamilies],
+    },
+    firstPage: allSources.slice(0, 25),
+  });
 }
 
 function collectStoryPlateFiles(localStoriesMod) {
@@ -981,18 +1046,18 @@ function buildLandmarkTimelineIndexContent(timeline) {
   for (const ev of timeline) {
     if (!ev?.landmarkId) continue;
     const list = byLandmark.get(ev.landmarkId) ?? [];
-    list.push({ id: ev.id, year: ev.year });
+    list.push({ id: ev.id, year: ev.year, title: ev.title });
     byLandmark.set(ev.landmarkId, list);
   }
   const obj = Object.fromEntries(byLandmark.entries());
   return `/**
- * Compact lookup mapping Historic Map landmark IDs to linked Timeline event IDs and years.
+ * Compact lookup mapping Historic Map landmark IDs to linked Timeline event IDs, years, and titles.
  *
  * Generated by \`npm run sync:storytelling-indexes\` from \`src/data/timelineData.ts\`
- * so ImageComparisonViewer does not statically import the full 115-event timeline dataset.
+ * so HistoricMapRightRail and ImageComparisonViewer do not statically import the full timeline dataset.
  */
 export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
-  Record<string, readonly { id: string; year: string }[]>
+  Record<string, readonly { id: string; year: string; title: string }[]>
 > = ${JSON.stringify(obj, null, 2)};
 `;
 }
@@ -1437,6 +1502,9 @@ export async function computeStorytellingIndexOutputs() {
     deriveHistoryMod,
     sourcesMod,
     archiveSearchBuilderMod,
+    _sourceBacklinksUtilMod,
+    evidenceLinkFilesMod,
+    repositoryFamiliesMod,
   ] = await loadTsModules([
     COMPARISON_PAIRS_PATH,
     LANDMARK_INDEX_PATH,
@@ -1448,6 +1516,8 @@ export async function computeStorytellingIndexOutputs() {
     SOURCES_DATA_PATH,
     ARCHIVE_SEARCH_BUILDER_PATH,
     SOURCE_BACKLINKS_UTIL_PATH,
+    EVIDENCE_LINK_FILES_PATH,
+    REPOSITORY_FAMILIES_PATH,
   ]);
   const sourceBacklinksShards = await computeSourceBacklinksShards();
 
@@ -1507,6 +1577,15 @@ export async function computeStorytellingIndexOutputs() {
     files: timelineSpatialPlateFiles,
     galleryByFile,
   });
+  const timelinePlatesIndex = buildScopedPlateIndexJson({
+    files: collectTimelinePlateFiles(timelineSpatialMod, evidenceLinkFilesMod),
+    galleryByFile,
+    minify: true,
+  });
+  const sourcesSummaryIndex = buildSourcesSummaryIndexJson(
+    sourcesMod.SOURCES,
+    repositoryFamiliesMod.buildRepositoryFamilyCatalog
+  );
   const storyPlatesIndex = buildScopedPlateIndexJson({
     files: collectStoryPlateFiles(localStoriesMod),
     galleryByFile,
@@ -1550,6 +1629,9 @@ export async function computeStorytellingIndexOutputs() {
     comparisonMod.COMPARISON_PAIRS,
     localStoriesMod.LOCAL_STORIES
   );
+  const comparisonFileMatchIndex = buildComparisonFileMatchIndexContent(
+    comparisonMod.COMPARISON_PAIRS
+  );
 
   const currentLocalStoriesIndex = fs.readFileSync(LOCAL_STORIES_INDEX_PATH, 'utf8');
   const localStoriesIndex = syncLocalStoriesIndexContent(
@@ -1583,10 +1665,13 @@ export async function computeStorytellingIndexOutputs() {
 
   return {
     comparisonPairsIndex,
+    comparisonFileMatchIndex,
     walkthroughsIndex,
     localStoriesIndex,
     mapPlatesIndex,
     timelineSpatialPlatesIndex,
+    timelinePlatesIndex,
+    sourcesSummaryIndex,
     storyPlatesIndex,
     comparisonPlatesIndex,
     storyResidentsIndex,
@@ -1621,6 +1706,11 @@ export async function checkStorytellingIndexParity() {
       expected.comparisonPairsIndex,
       'src/data/comparisonPairsIndex.ts',
     ],
+    [
+      COMPARISON_FILE_MATCH_INDEX_PATH,
+      expected.comparisonFileMatchIndex,
+      'src/data/comparisonFileMatchIndex.ts',
+    ],
     [WALKTHROUGHS_INDEX_PATH, expected.walkthroughsIndex, 'src/data/walkthroughsIndex.ts'],
     [LOCAL_STORIES_INDEX_PATH, expected.localStoriesIndex, 'src/data/localStoriesIndex.ts'],
     [MAP_PLATES_INDEX_PATH, expected.mapPlatesIndex, 'src/data/mapPlatesIndex.json'],
@@ -1629,6 +1719,8 @@ export async function checkStorytellingIndexParity() {
       expected.timelineSpatialPlatesIndex,
       'src/data/timelineSpatialPlatesIndex.json',
     ],
+    [TIMELINE_PLATES_INDEX_PATH, expected.timelinePlatesIndex, 'src/data/timelinePlatesIndex.json'],
+    [SOURCES_SUMMARY_INDEX_PATH, expected.sourcesSummaryIndex, 'src/data/sourcesSummaryIndex.json'],
     [STORY_PLATES_INDEX_PATH, expected.storyPlatesIndex, 'src/data/storyPlatesIndex.json'],
     [
       COMPARISON_PLATES_INDEX_PATH,
@@ -1845,10 +1937,13 @@ async function main() {
   let updated = 0;
   const targets = [
     [COMPARISON_PAIRS_INDEX_PATH, expected.comparisonPairsIndex],
+    [COMPARISON_FILE_MATCH_INDEX_PATH, expected.comparisonFileMatchIndex],
     [WALKTHROUGHS_INDEX_PATH, expected.walkthroughsIndex],
     [LOCAL_STORIES_INDEX_PATH, expected.localStoriesIndex],
     [MAP_PLATES_INDEX_PATH, expected.mapPlatesIndex],
     [TIMELINE_SPATIAL_PLATES_INDEX_PATH, expected.timelineSpatialPlatesIndex],
+    [TIMELINE_PLATES_INDEX_PATH, expected.timelinePlatesIndex],
+    [SOURCES_SUMMARY_INDEX_PATH, expected.sourcesSummaryIndex],
     [STORY_PLATES_INDEX_PATH, expected.storyPlatesIndex],
     [COMPARISON_PLATES_INDEX_PATH, expected.comparisonPlatesIndex],
     [STORY_RESIDENTS_INDEX_PATH, expected.storyResidentsIndex],

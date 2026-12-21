@@ -14,7 +14,8 @@ export type OfflineWalkthroughId = WalkingAdventureId | CanonicalGuidedTourId;
 const OFFLINE_TRAILS_STORAGE_KEY = 'bucknall-archive:offline-trails:v1';
 const SAVED_TRAIL_CACHE_NAME = 'bucknall-archive-saved-trails-v1';
 const DIRECT_CACHE_CONCURRENCY = 6;
-const SW_PRECACHE_TIMEOUT_MS = 60_000;
+const SW_PRECACHE_BATCH_SIZE = 20;
+const SW_PRECACHE_BATCH_TIMEOUT_MS = 25_000;
 
 interface StoredOfflineTrailRecord {
   savedAt: string;
@@ -66,6 +67,30 @@ function pickMobileVariantUrl(
     variant.w800 ??
     variant.w640 ??
     variant.w480 ??
+    variant.thumbNative ??
+    variant.full;
+  return typeof candidate === 'string' && candidate.startsWith('/images/optimized/')
+    ? candidate
+    : null;
+}
+
+function pickMobileGalleryVariantUrl(
+  variant: VariantEntry | undefined,
+  preferAvif = false
+): string | null {
+  if (!variant) return null;
+  const avifCandidate = preferAvif
+    ? (variant.avif?.w480 ??
+      variant.avif?.w640 ??
+      variant.avif?.w800 ??
+      variant.avif?.thumbNative ??
+      variant.avif?.full)
+    : undefined;
+  const candidate =
+    avifCandidate ??
+    variant.w480 ??
+    variant.w640 ??
+    variant.w800 ??
     variant.thumbNative ??
     variant.full;
   return typeof candidate === 'string' && candidate.startsWith('/images/optimized/')
@@ -158,6 +183,10 @@ async function collectTieredTrailOfflineAssetUrls(
     pickMobileVariantUrl(getExploreMediaVariant(file), preferAvif) ??
     pickMobileVariantUrl(getVariant(file), preferAvif);
 
+  const resolveMobileGalleryImage = (file: string): string | null =>
+    pickMobileGalleryVariantUrl(getExploreMediaVariant(file), preferAvif) ??
+    pickMobileGalleryVariantUrl(getVariant(file), preferAvif);
+
   const walkthrough = walkthroughsModule?.getWalkthroughById(walkthroughId);
 
   // Tier 1a: Scoped local map plates for core base layers, default historic overlay,
@@ -225,7 +254,7 @@ async function collectTieredTrailOfflineAssetUrls(
           }
           for (const secondaryPair of matchedPairs.slice(1)) {
             for (const plateFile of [secondaryPair.beforeFile, secondaryPair.afterFile]) {
-              const plateUrl = resolveMobileImage(plateFile);
+              const plateUrl = resolveMobileGalleryImage(plateFile);
               if (plateUrl && !requiredSet.has(plateUrl)) {
                 gallerySet.add(plateUrl);
               }
@@ -235,7 +264,7 @@ async function collectTieredTrailOfflineAssetUrls(
       }
       if (stop.story?.galleryImageFiles) {
         for (const galleryFile of stop.story.galleryImageFiles) {
-          const galleryUrl = resolveMobileImage(galleryFile);
+          const galleryUrl = resolveMobileGalleryImage(galleryFile);
           if (galleryUrl && !requiredSet.has(galleryUrl)) {
             gallerySet.add(galleryUrl);
           }
@@ -302,7 +331,8 @@ async function getActiveServiceWorker(): Promise<ServiceWorker | null> {
 
 async function precacheViaServiceWorker(
   trailId: string,
-  urls: string[]
+  urls: string[],
+  includeCodeChunks = true
 ): Promise<SaveTrailOfflineResult | null> {
   const worker = await getActiveServiceWorker();
   if (!worker) {
@@ -310,7 +340,7 @@ async function precacheViaServiceWorker(
   }
 
   return new Promise<SaveTrailOfflineResult | null>((resolve) => {
-    const timeoutId = window.setTimeout(() => resolve(null), SW_PRECACHE_TIMEOUT_MS);
+    const timeoutId = window.setTimeout(() => resolve(null), SW_PRECACHE_BATCH_TIMEOUT_MS);
     if (typeof MessageChannel !== 'undefined') {
       const channel = new MessageChannel();
       channel.port1.onmessage = (event) => {
@@ -325,7 +355,9 @@ async function precacheViaServiceWorker(
           });
         }
       };
-      worker.postMessage({ type: 'PRECACHE_TRAIL', trailId, urls }, [channel.port2]);
+      worker.postMessage({ type: 'PRECACHE_TRAIL', trailId, urls, includeCodeChunks }, [
+        channel.port2,
+      ]);
       return;
     }
 
@@ -343,7 +375,7 @@ async function precacheViaServiceWorker(
       }
     };
     navigator.serviceWorker.addEventListener('message', onMessage);
-    worker.postMessage({ type: 'PRECACHE_TRAIL', trailId, urls });
+    worker.postMessage({ type: 'PRECACHE_TRAIL', trailId, urls, includeCodeChunks });
   });
 }
 
@@ -415,7 +447,11 @@ async function filterUncachedUrls(urls: string[]): Promise<{
   }
 }
 
-async function precacheTierUrls(cacheKey: string, urls: string[]): Promise<SaveTrailOfflineResult> {
+async function precacheTierUrls(
+  cacheKey: string,
+  urls: string[],
+  includeCodeChunks = false
+): Promise<SaveTrailOfflineResult> {
   if (urls.length === 0) {
     return { ok: true, cachedCount: 0, totalCount: 0, viaServiceWorker: false };
   }
@@ -428,13 +464,51 @@ async function precacheTierUrls(cacheKey: string, urls: string[]): Promise<SaveT
       viaServiceWorker: false,
     };
   }
-  const swResult = await precacheViaServiceWorker(cacheKey, missing);
-  const directResult = swResult ?? (await precacheDirectlyInCacheApi(missing));
+
+  let cachedInThisPass = 0;
+  let allBatchesOk = true;
+  let usedServiceWorker = false;
+  let fallbackStartIndex = -1;
+
+  for (let start = 0; start < missing.length; start += SW_PRECACHE_BATCH_SIZE) {
+    const batchIndex = Math.floor(start / SW_PRECACHE_BATCH_SIZE);
+    const batch = missing.slice(start, start + SW_PRECACHE_BATCH_SIZE);
+    const batchKey =
+      missing.length > SW_PRECACHE_BATCH_SIZE ? `${cacheKey}:b${batchIndex}` : cacheKey;
+    const swBatchResult = await precacheViaServiceWorker(
+      batchKey,
+      batch,
+      includeCodeChunks && batchIndex === 0
+    );
+    if (!swBatchResult) {
+      fallbackStartIndex = start;
+      break;
+    }
+    usedServiceWorker = true;
+    cachedInThisPass += swBatchResult.cachedCount;
+    if (!swBatchResult.ok) {
+      allBatchesOk = false;
+    }
+  }
+
+  if (fallbackStartIndex >= 0) {
+    const remaining = missing.slice(fallbackStartIndex);
+    const directResult = await precacheDirectlyInCacheApi(remaining);
+    cachedInThisPass += directResult.cachedCount;
+    allBatchesOk = allBatchesOk && directResult.ok;
+    return {
+      ok: allBatchesOk,
+      cachedCount: alreadyCachedCount + cachedInThisPass,
+      totalCount: urls.length,
+      viaServiceWorker: usedServiceWorker,
+    };
+  }
+
   return {
-    ok: directResult.ok,
-    cachedCount: alreadyCachedCount + directResult.cachedCount,
+    ok: allBatchesOk,
+    cachedCount: alreadyCachedCount + cachedInThisPass,
     totalCount: urls.length,
-    viaServiceWorker: directResult.viaServiceWorker,
+    viaServiceWorker: usedServiceWorker,
   };
 }
 
@@ -455,7 +529,7 @@ export async function saveTrailForOffline(
     return { ok: false, cachedCount: 0, totalCount: 0, viaServiceWorker: false };
   }
 
-  const tier1Result = await precacheTierUrls(walkthroughId, requiredUrls);
+  const tier1Result = await precacheTierUrls(walkthroughId, requiredUrls, true);
 
   if (!tier1Result.ok) {
     return {
@@ -468,7 +542,7 @@ export async function saveTrailForOffline(
 
   const tier2Result =
     galleryUrls.length > 0
-      ? await precacheTierUrls(`${walkthroughId}:gallery`, galleryUrls)
+      ? await precacheTierUrls(`${walkthroughId}:gallery`, galleryUrls, false)
       : {
           ok: true,
           cachedCount: 0,
@@ -478,7 +552,7 @@ export async function saveTrailForOffline(
 
   const audioResult =
     audioUrls.length > 0
-      ? await precacheTierUrls(`${walkthroughId}:audio`, audioUrls)
+      ? await precacheTierUrls(`${walkthroughId}:audio`, audioUrls, false)
       : {
           ok: true,
           cachedCount: 0,

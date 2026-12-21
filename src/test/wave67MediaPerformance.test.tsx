@@ -14,7 +14,7 @@ import {
 } from '../utils/offlineTrails';
 
 const SAVED_TRAIL_CACHE_NAME = 'bucknall-archive-saved-trails-v1';
-const AUDIO_CACHE_NAME = 'bucknall-archive-audio-v5';
+const AUDIO_CACHE_NAME = 'bucknall-archive-audio-v6';
 
 afterEach(() => {
   window.localStorage.clear();

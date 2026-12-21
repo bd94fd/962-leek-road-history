@@ -19,7 +19,7 @@ afterEach(() => {
 describe('British Midlands Audio Narration Rollout — Live Controls, Voices & 88 Manifest MP3s', () => {
   it('enables AUDIO_NARRATION_ENABLED, publishes Midlands Male & Female voices, and ships all 88 non-empty MP3s on disk', () => {
     expect(AUDIO_NARRATION_ENABLED).toBe(true);
-    expect(audioManifest.version).toBe(4);
+    expect(audioManifest.version).toBe(5);
     expect(audioManifest.voices.male).toEqual({
       id: 'male',
       label: 'Midlands Male',

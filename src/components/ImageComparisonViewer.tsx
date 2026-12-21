@@ -2887,7 +2887,7 @@ export default function ImageComparisonViewer({
               />
             </div>
           )}
-          <CitationList sourceIds={activePair.sourceIds} compact />
+          <CitationList sourceIds={activePair.sourceIds} compact collapsible />
         </div>
       </article>
     </div>

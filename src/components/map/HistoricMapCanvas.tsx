@@ -1,6 +1,6 @@
-import { LocateFixed } from 'lucide-react';
+import { LocateFixed, TriangleExclamationPoint } from 'lucide-react';
 import { memo, type RefObject } from 'react';
-import type { GuidedTourStop } from '../../data/mapData';
+import { type GuidedTourStop, MAP_LANDMARKS } from '../../data/mapData';
 import { prefersReducedMotion } from '../../utils/motion';
 import type { ParsedCoordinateQuery } from '../../utils/osgb';
 import type { ComparisonMode, SpyglassLensCoords } from '../../utils/splitClip';
@@ -41,6 +41,10 @@ interface HistoricMapCanvasProps {
   setMobileTourNarrativeOpen: (updater: (prev: boolean) => boolean) => void;
   applyTourStop: (index: number) => void;
   onJumpToCoordinate: (parsed: ParsedCoordinateQuery) => void;
+  tileErrorLabels?: readonly string[];
+  tileMode?: 'live' | 'local';
+  setTileMode?: (mode: 'live' | 'local') => void;
+  onClearTileErrors?: () => void;
 }
 
 export const HistoricMapCanvas = memo(function HistoricMapCanvas({
@@ -74,6 +78,10 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
   setMobileTourNarrativeOpen,
   applyTourStop,
   onJumpToCoordinate,
+  tileErrorLabels = [],
+  tileMode = 'live',
+  setTileMode,
+  onClearTileErrors,
 }: HistoricMapCanvasProps) {
   return (
     <section
@@ -167,6 +175,54 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
             baseLabel={activeBaseBadgeLabel}
             bottomSafeInsetPx={spyglassBottomSafeInset}
           />
+        )}
+
+        {tileErrorLabels.length > 0 && (
+          <div className="print-hidden pointer-events-none absolute top-2 left-14 right-2 sm:left-16 sm:right-3 z-30 flex justify-end sm:justify-center">
+            <div
+              data-testid="map-tile-error-overlay"
+              role="status"
+              aria-live="polite"
+              className="pointer-events-auto w-full max-w-xl flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-[#FDF3E7]/95 backdrop-blur-xs border border-[#E7D09D] shadow-floating text-xs text-[#5C3A14]"
+            >
+              <div className="flex items-start gap-2 min-w-0">
+                <TriangleExclamationPoint
+                  className="w-4 h-4 shrink-0 mt-0.5 text-potteries-brick"
+                  aria-hidden="true"
+                />
+                <div className="min-w-0">
+                  <p className="font-semibold leading-snug">
+                    External map tile service temporarily unavailable or blocked offline
+                  </p>
+                  <p className="mt-0.5 leading-snug">
+                    Affected layer(s): {tileErrorLabels.join(', ')}. Calibrated local archival
+                    plates and all {MAP_LANDMARKS.length} corridor landmarks remain available
+                    offline.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                {tileMode === 'live' && setTileMode && (
+                  <button
+                    type="button"
+                    onClick={() => setTileMode('local')}
+                    className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-3 py-1.5 rounded bg-potteries-brick text-white text-xs font-semibold hover:bg-potteries-brick-hover cursor-pointer"
+                  >
+                    Use Offline Map Scans
+                  </button>
+                )}
+                {onClearTileErrors && (
+                  <button
+                    type="button"
+                    onClick={onClearTileErrors}
+                    className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1.5 rounded text-xs font-semibold underline shrink-0 hover:bg-[#5C3A14]/10 cursor-pointer"
+                  >
+                    Dismiss
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
         )}
 
         <button

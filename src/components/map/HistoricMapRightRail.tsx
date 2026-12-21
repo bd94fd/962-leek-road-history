@@ -34,6 +34,7 @@ import {
   findComparisonIdsForLandmark,
   getComparisonPairLabel,
 } from '../../data/comparisonPairsIndex';
+import { TIMELINE_EVENTS_BY_LANDMARK_ID } from '../../data/landmarkTimelineIndex';
 import {
   ENRICHED_LOCAL_STORIES,
   type EnrichedLocalStory,
@@ -55,7 +56,6 @@ import {
   type StatutoryHeritageRecord,
 } from '../../data/mapData';
 import { MAP_PLATE_ITEMS } from '../../data/mapPlatesIndex';
-import { TIMELINE } from '../../data/timelineData';
 import type { GalleryItem } from '../../data/types';
 import { WALKTHROUGH_SUMMARIES, type WalkthroughId } from '../../data/walkthroughsIndex';
 import { useCopyFeedback } from '../../hooks/useCopyFeedback';
@@ -264,7 +264,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
     [selectedLandmark.id]
   );
   const linkedTimelineEvents = useMemo(
-    () => TIMELINE.filter((ev) => ev.landmarkId === selectedLandmark.id),
+    () => TIMELINE_EVENTS_BY_LANDMARK_ID[selectedLandmark.id] ?? [],
     [selectedLandmark.id]
   );
   const hasLinkedRecords =

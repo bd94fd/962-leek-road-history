@@ -5,8 +5,8 @@ import ExploreTab from '../components/ExploreTab';
 import archiveSlotSourceMapJson from '../data/archiveSlotSourceMap.json';
 import bayNumberingBridgeJson from '../data/bayNumberingBridge.json';
 import checklistSliceJson from '../data/checklistSlice.json';
+import { findComparisonMetaForFile } from '../data/comparisonFileMatchIndex';
 import { findComparisonForFile } from '../data/comparisonPairs';
-import { findComparisonMetaForFile } from '../data/comparisonPairsIndex';
 import { loadComparisonPlatesByFiles } from '../data/comparisonPlatesShards';
 import {
   deriveBayNumberingBridge,

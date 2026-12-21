@@ -22,6 +22,7 @@
       "!src/data/comparisonPlatesShards",
       "!src/data/mapPlatesShards",
       "!src/data/comparisonPairsIndex.ts",
+      "!src/data/comparisonFileMatchIndex.ts",
       "!src/data/storyResidentsIndex.ts",
       "!src/data/landmarkTimelineIndex.ts"
     ]

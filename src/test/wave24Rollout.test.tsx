@@ -1,4 +1,12 @@
-import { act, fireEvent, render, renderHook, screen, within } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ExploreTab from '../components/ExploreTab';
@@ -188,9 +196,12 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
     );
 
     await user.click(screen.getByRole('button', { name: /Play read-aloud/i }));
-    expect(speakMock).toHaveBeenCalledTimes(1);
+    await waitFor(() => {
+      expect(speakMock).toHaveBeenCalledTimes(1);
+    });
 
-    await user.click(screen.getByRole('button', { name: /Pause read-aloud/i }));
+    const pauseBtn = await screen.findByRole('button', { name: /Pause read-aloud/i });
+    await user.click(pauseBtn);
     expect(cancelMock).toHaveBeenCalled();
 
     await user.click(screen.getByRole('button', { name: /Read-aloud speed/i }));
