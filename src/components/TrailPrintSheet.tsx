@@ -1,4 +1,4 @@
-import { Check, Compass, Footprints, MapPin, Navigation, Stamp } from 'lucide-react';
+import { Check, Compass, Footprints, Link2, MapPin, Navigation, Stamp } from 'lucide-react';
 import { getAdventureById, type WalkingAdventureId } from '../data/localStories';
 import {
   getWalkthroughById,
@@ -6,9 +6,77 @@ import {
   type Walkthrough,
   type WalkthroughStop,
 } from '../data/walkthroughs';
+import { buildHashState } from '../utils/hashState';
 import { wgs84ToOsGrid } from '../utils/osgb';
+import { buildQrSvgData } from '../utils/qrCodeSvg';
+import {
+  computeChainedRouteSummary,
+  computeWalkingLegs,
+  type WalkingLegCue,
+} from '../utils/walkingDistance';
 import { readSpottedStoryIds } from '../utils/walkPassport';
 import { PrintableCorridorMap } from './PrintableCorridorMap';
+
+const CANONICAL_ARCHIVE_BASE_URL = 'https://bd94fd.github.io/962-leek-road-history/';
+
+function buildLiveUrl(hash: string): string {
+  const normalized = hash.startsWith('#') ? hash : `#${hash}`;
+  return `${CANONICAL_ARCHIVE_BASE_URL}${normalized}`;
+}
+
+function buildWalkthroughLiveUrl(walkthrough: Walkthrough): string {
+  if (walkthrough.kind === 'guided-tour' && walkthrough.guidedTourId) {
+    return buildLiveUrl(
+      buildHashState({
+        tab: 'map',
+        cat: 'All',
+        img: null,
+        map: { tour: walkthrough.guidedTourId, tourStep: 1 },
+      })
+    );
+  }
+  return buildLiveUrl(
+    buildHashState({
+      tab: 'explore',
+      cat: 'All',
+      img: null,
+      trail: walkthrough.adventureId ?? null,
+    })
+  );
+}
+
+function buildStopLiveUrl(walkthrough: Walkthrough, stop: WalkthroughStop, index: number): string {
+  if (walkthrough.kind === 'guided-tour' && walkthrough.guidedTourId) {
+    return buildLiveUrl(
+      buildHashState({
+        tab: 'map',
+        cat: 'All',
+        img: null,
+        item: stop.landmarkId,
+        map: { tour: walkthrough.guidedTourId, tourStep: index + 1 },
+      })
+    );
+  }
+  if (stop.story) {
+    return buildLiveUrl(
+      buildHashState({
+        tab: 'explore',
+        cat: 'All',
+        img: null,
+        story: stop.story.id,
+        trail: walkthrough.adventureId ?? null,
+      })
+    );
+  }
+  return buildLiveUrl(
+    buildHashState({
+      tab: 'map',
+      cat: 'All',
+      img: null,
+      item: stop.landmarkId,
+    })
+  );
+}
 
 interface TrailPrintSheetProps {
   adventureId: WalkingAdventureId | 'all' | (string & {});
@@ -23,15 +91,24 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
   const stampedCount = uniqueStampIds.filter((id) => spottedSet.has(id)).length;
   const coreStops = walkthrough.stops.filter((stop) => stop.story?.routeTier !== 'extension');
   const extensionStops = walkthrough.stops.filter((stop) => stop.story?.routeTier === 'extension');
+  const routeSummary = computeChainedRouteSummary(coreStops);
+  const coreLegs = computeWalkingLegs(coreStops);
+  const extensionLegs = computeWalkingLegs(extensionStops);
+  const trailLiveUrl = buildWalkthroughLiveUrl(walkthrough);
+  const trailQr = buildQrSvgData(trailLiveUrl);
+  const displayDuration = walkthrough.durationLabel ?? routeSummary.durationLabel;
 
   const renderStopItem = (
     stop: WalkthroughStop,
     index: number,
     badgeLabel: string,
-    isExtension: boolean
+    isExtension: boolean,
+    legCue: WalkingLegCue | null,
+    prevBadgeLabel: string | null
   ) => {
     const gridRef = stop.story?.landmark.gridRef || wgs84ToOsGrid(stop.lat, stop.lon).gridRef;
     const isStamped = spottedSet.has(stop.stampId);
+    const stopLiveUrl = buildStopLiveUrl(walkthrough, stop, index);
     const leadText = isGuidedTour
       ? (stop.tourStop?.narrative ?? stop.story?.hook ?? '')
       : (stop.story?.hook ?? stop.tourStop?.narrative ?? '');
@@ -76,12 +153,21 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
               </p>
             </div>
           </div>
-          <div className="text-right text-xs font-mono-ref text-blue-brick tabular-nums shrink-0">
-            {stop.story ? (
-              <div>{stop.story.walk.label} from 962</div>
+          <div className="text-right text-xs font-mono-ref text-blue-brick tabular-nums shrink-0 space-y-0.5">
+            {legCue ? (
+              <div data-testid={`print-leg-${walkthrough.id}-${stop.id}`}>
+                {legCue.isSameLocation
+                  ? `Same location as Stop ${prevBadgeLabel ?? index}`
+                  : `From Stop ${prevBadgeLabel ?? index}: ${legCue.label}`}
+              </div>
             ) : (
-              <div>Guided stop {index + 1}</div>
+              <div data-testid={`print-leg-${walkthrough.id}-${stop.id}`}>
+                {isExtension ? 'Extension stop 1' : 'Start of route'}
+              </div>
             )}
+            <div className="text-ink-secondary">
+              {stop.story ? `${stop.story.walk.label} from 962` : `Guided stop ${index + 1}`}
+            </div>
             <div className="inline-flex items-center gap-1 text-ink-secondary">
               <MapPin className="w-3 h-3" aria-hidden="true" />
               <span>
@@ -124,6 +210,17 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
             <p className="leading-relaxed text-ink-secondary">{factText}</p>
           </div>
         </div>
+
+        <p
+          data-testid={`print-stop-link-${walkthrough.id}-${stop.id}`}
+          className="flex items-center gap-1.5 pt-1 text-xs font-mono-ref text-ink-secondary break-all"
+        >
+          <Link2 className="w-3 h-3 shrink-0 text-blue-brick" aria-hidden="true" />
+          <span>Live stop link:</span>
+          <a href={stopLiveUrl} className="text-blue-brick underline">
+            {stopLiveUrl}
+          </a>
+        </p>
       </li>
     );
   };
@@ -134,7 +231,7 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
       aria-labelledby={`print-trail-${walkthrough.id}`}
       className="print-section space-y-4 border border-border-hairline rounded-2xl bg-white p-5"
     >
-      <header className="border-b border-border-hairline pb-3 space-y-1.5">
+      <header className="border-b border-border-hairline pb-3 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span
             className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold text-white"
@@ -149,24 +246,61 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
               {isGuidedTour ? 'Guided Map Tour Field Guide' : 'Walking Adventure Field Guide'}
             </span>
           </span>
-          <span className="text-xs font-mono-ref text-ink-secondary tabular-nums">
-            {walkthrough.durationLabel ? `${walkthrough.durationLabel} · ` : ''}
+          <span
+            data-testid={`print-route-totals-${walkthrough.id}`}
+            className="text-xs font-mono-ref text-ink-secondary tabular-nums"
+          >
+            {displayDuration ? `${displayDuration} · ` : ''}
+            {routeSummary.meters > 0 ? `${routeSummary.distanceLabel} total · ` : ''}
             {coreStops.length} {extensionStops.length > 0 ? 'core ' : ''}
             {coreStops.length === 1 ? 'stop' : 'stops'}
             {extensionStops.length > 0 ? ` (+${extensionStops.length} extensions)` : ''} ·{' '}
             {stampedCount}/{uniqueStampIds.length} stamped
           </span>
         </div>
-        <h2
-          id={`print-trail-${walkthrough.id}`}
-          className="text-2xl font-semibold text-ink-primary leading-tight"
-        >
-          {walkthrough.title}
-        </h2>
-        <p className="text-sm font-medium text-ink-secondary">{walkthrough.subtitle}</p>
-        {adventureMeta?.description && (
-          <p className="text-sm text-[#2B2723] leading-relaxed">{adventureMeta.description}</p>
-        )}
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0 flex-1 space-y-1">
+            <h2
+              id={`print-trail-${walkthrough.id}`}
+              className="text-2xl font-semibold text-ink-primary leading-tight"
+            >
+              {walkthrough.title}
+            </h2>
+            <p className="text-sm font-medium text-ink-secondary">{walkthrough.subtitle}</p>
+            {adventureMeta?.description && (
+              <p className="text-sm text-[#2B2723] leading-relaxed">{adventureMeta.description}</p>
+            )}
+            <p
+              data-testid={`print-trail-link-${walkthrough.id}`}
+              className="flex items-center gap-1.5 pt-1 text-xs font-mono-ref text-ink-secondary break-all"
+            >
+              <Link2 className="w-3.5 h-3.5 shrink-0 text-blue-brick" aria-hidden="true" />
+              <span>Live guide:</span>
+              <a href={trailLiveUrl} className="text-blue-brick underline">
+                {trailLiveUrl}
+              </a>
+            </p>
+          </div>
+          {trailQr && (
+            <div
+              data-testid={`print-trail-qr-${walkthrough.id}`}
+              className="shrink-0 flex flex-col items-center gap-1 rounded-lg border border-border-hairline bg-white p-1.5"
+            >
+              <svg
+                viewBox={trailQr.viewBox}
+                width={72}
+                height={72}
+                role="img"
+                aria-label={`QR code for ${walkthrough.title} live guide`}
+                shapeRendering="crispEdges"
+              >
+                <rect width={trailQr.size} height={trailQr.size} fill="#FFFFFF" />
+                <path d={trailQr.pathD} fill="#1E1C1A" />
+              </svg>
+              <span className="text-xs font-mono-ref text-ink-secondary">Scan live guide</span>
+            </div>
+          )}
+        </div>
       </header>
 
       <PrintableCorridorMap
@@ -187,7 +321,14 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
 
       <ol className="space-y-4 list-none p-0 m-0">
         {coreStops.map((stop: WalkthroughStop, index: number) =>
-          renderStopItem(stop, index, String(index + 1), false)
+          renderStopItem(
+            stop,
+            index,
+            String(index + 1),
+            false,
+            coreLegs[index] ?? null,
+            index > 0 ? String(index) : null
+          )
         )}
       </ol>
 
@@ -207,7 +348,14 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
           </div>
           <ol className="space-y-4 list-none p-0 m-0">
             {extensionStops.map((stop: WalkthroughStop, index: number) =>
-              renderStopItem(stop, coreStops.length + index, `E${index + 1}`, true)
+              renderStopItem(
+                stop,
+                coreStops.length + index,
+                `E${index + 1}`,
+                true,
+                extensionLegs[index] ?? null,
+                index > 0 ? `E${index}` : null
+              )
             )}
           </ol>
         </div>

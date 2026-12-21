@@ -16,6 +16,7 @@ import { BASE_LAYERS, CORRIDOR_CENTER, HISTORIC_OVERLAYS } from '../../data/mapD
 import { useActionMenu } from '../../hooks/useActionMenu';
 import { useCopyFeedback } from '../../hooks/useCopyFeedback';
 import {
+  formatOsgbEastNorth,
   type ParsedCoordinateQuery,
   parseCoordinateQuery,
   wgs84ToOsgb36GridRef,
@@ -50,19 +51,23 @@ export function ComparisonLayerOptions() {
 export function SpatialExportButtons({
   onExportGpx,
   onExportGeoJson,
+  onExportKml,
   className,
   iconClassName,
   gpxLabel = 'GPX',
   geojsonLabel = 'GeoJSON',
+  kmlLabel = 'KML',
   role,
   disabled,
 }: {
   onExportGpx: () => void;
   onExportGeoJson: () => void;
+  onExportKml?: () => void;
   className: string;
   iconClassName: string;
   gpxLabel?: string;
   geojsonLabel?: string;
+  kmlLabel?: string;
   role?: 'menuitem';
   disabled?: boolean;
 }) {
@@ -91,6 +96,19 @@ export function SpatialExportButtons({
         <Download className={iconClassName} aria-hidden="true" />
         <span>{geojsonLabel}</span>
       </button>
+      {onExportKml && (
+        <button
+          type="button"
+          role={role}
+          tabIndex={itemTabIndex}
+          disabled={disabled}
+          onClick={onExportKml}
+          className={className}
+        >
+          <Download className={iconClassName} aria-hidden="true" />
+          <span>{kmlLabel}</span>
+        </button>
+      )}
     </>
   );
 }
@@ -98,9 +116,11 @@ export function SpatialExportButtons({
 export function MeasureExportMenu({
   onExportGpx,
   onExportGeoJson,
+  onExportKml,
 }: {
   onExportGpx: () => void;
   onExportGeoJson: () => void;
+  onExportKml?: () => void;
 }) {
   const {
     open,
@@ -167,6 +187,21 @@ export function MeasureExportMenu({
             <Download className="w-3 h-3 shrink-0 text-ink-secondary" aria-hidden="true" />
             <span>Export GeoJSON</span>
           </button>
+          {onExportKml && (
+            <button
+              type="button"
+              role="menuitem"
+              tabIndex={-1}
+              onClick={() => {
+                onExportKml();
+                closeMenu(false);
+              }}
+              className="w-full flex items-center gap-2 px-2.5 py-1.5 min-h-[32px] rounded text-xs font-semibold text-ink-primary hover:bg-paper-bg cursor-pointer"
+            >
+              <Download className="w-3 h-3 shrink-0 text-ink-secondary" aria-hidden="true" />
+              <span>Export KML</span>
+            </button>
+          )}
         </div>
       )}
     </div>
@@ -263,11 +298,14 @@ export const LiveOsgbReadout = memo(function LiveOsgbReadout({
   );
 
   const gridRef = wgs84ToOsgb36GridRef(coords.lat, coords.lon, 8) ?? CORRIDOR_CENTER.gridRef;
+  const eastNorth = formatOsgbEastNorth(coords.lat, coords.lon);
 
   const handleSubmitGoto = () => {
     const parsed = parseCoordinateQuery(gotoInput);
     if (!parsed) {
-      setGotoError('Enter a valid OS grid ref (e.g. SJ 906 471) or lat, lon pair.');
+      setGotoError(
+        'Enter an OS grid ref (SJ 906 471), Easting/Northing (389824, 347714), or lat, lon.'
+      );
       return;
     }
     setGotoError(null);
@@ -281,6 +319,16 @@ export const LiveOsgbReadout = memo(function LiveOsgbReadout({
       <span data-testid="live-osgb-readout">
         OS Grid: <strong>{gridRef}</strong>
       </span>
+      {eastNorth && (
+        <>
+          <span className="text-ink-secondary hidden sm:inline" aria-hidden="true">
+            ·
+          </span>
+          <span data-testid="live-osgb-eastnorth" className="hidden sm:inline tabular-nums">
+            {eastNorth}
+          </span>
+        </>
+      )}
       <span className="text-ink-secondary" aria-hidden="true">
         ·
       </span>
@@ -299,7 +347,10 @@ export const LiveOsgbReadout = memo(function LiveOsgbReadout({
         onClick={() => {
           const latest = coordsRef.current;
           const grid = wgs84ToOsgb36GridRef(latest.lat, latest.lon, 8) ?? CORRIDOR_CENTER.gridRef;
-          const text = `${grid} (${latest.lat.toFixed(5)}, ${latest.lon.toFixed(5)})`;
+          const en = formatOsgbEastNorth(latest.lat, latest.lon);
+          const text = en
+            ? `${grid} · ${en} (${latest.lat.toFixed(5)}, ${latest.lon.toFixed(5)})`
+            : `${grid} (${latest.lat.toFixed(5)}, ${latest.lon.toFixed(5)})`;
           void copyCoords(text);
         }}
         className="inline-flex items-center gap-0.5 min-h-[32px] sm:min-h-[28px] px-2 sm:px-1.5 py-0.5 rounded bg-paper-bg hover:bg-surface-muted text-blue-brick cursor-pointer"
@@ -337,7 +388,7 @@ export const LiveOsgbReadout = memo(function LiveOsgbReadout({
               setGotoInput(e.target.value);
               if (gotoError) setGotoError(null);
             }}
-            placeholder="SJ 906 471 or 53.0265, -2.1527"
+            placeholder="SJ 906 471, 389824 347714, or 53.0265, -2.1527"
             className="flex-1 min-w-[170px] px-2 py-1 min-h-[34px] rounded bg-paper-bg border border-control-border text-xs text-ink-primary"
           />
           <button

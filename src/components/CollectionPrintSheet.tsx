@@ -3,13 +3,16 @@ import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
 import { MAP_LANDMARKS } from '../data/mapData';
+import { buildWaybackUrl, getSourceArchiveById } from '../data/sourceArchives';
 import type { SourceId, SourceRecord } from '../data/sources';
 import type { ComparisonPair, GalleryItem } from '../data/types';
 import {
   type CitationStyle,
   formatComparisonCitation,
   formatGalleryCitation,
+  formatLandmarkCitation,
   formatSourceCitation,
+  formatStoryCitation,
 } from '../utils/citationFormat';
 import { collectPackMappedLandmarkIds, resolveSavedComparisons } from '../utils/comparisonResolver';
 import { LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
@@ -243,6 +246,19 @@ export default function CollectionPrintSheet({
                   </p>
                   <p className="text-sm font-semibold text-ink-primary">{story.title}</p>
                   <p className="text-xs text-ink-secondary leading-relaxed">{story.hook}</p>
+                  <CitationText
+                    text={formatStoryCitation(
+                      {
+                        id: story.id,
+                        title: story.title,
+                        era: story.era,
+                        landmarkId: story.landmarkId,
+                        landmarkTitle: LANDMARK_BY_ID.get(story.landmarkId)?.title,
+                      },
+                      citationStyle
+                    )}
+                    style={citationStyle}
+                  />
                   {tags.length > 0 && (
                     <p className="text-xs font-mono-ref text-blue-brick">Tags: {tags.join(', ')}</p>
                   )}
@@ -279,6 +295,20 @@ export default function CollectionPrintSheet({
                   </p>
                   <p className="text-sm font-semibold text-ink-primary">{lm.title}</p>
                   <p className="text-xs text-ink-secondary leading-relaxed">{lm.summary}</p>
+                  <CitationText
+                    text={formatLandmarkCitation(
+                      {
+                        id: lm.id,
+                        title: lm.title,
+                        era: lm.era,
+                        gridRef: lm.gridRef,
+                        lat: lm.lat,
+                        lon: lm.lon,
+                      },
+                      citationStyle
+                    )}
+                    style={citationStyle}
+                  />
                   {tags.length > 0 && (
                     <p className="text-xs font-mono-ref text-blue-brick">Tags: {tags.join(', ')}</p>
                   )}
@@ -305,6 +335,14 @@ export default function CollectionPrintSheet({
               const key = getSavedItemKey('source', src.id);
               const note = collection.notes?.[key];
               const tags = collection.tags?.[key] ?? [];
+              const archiveRecord = src.url?.trim() ? getSourceArchiveById(src.id) : null;
+              const archivedCopy =
+                archiveRecord && archiveRecord.status === 'captured' && src.url?.trim()
+                  ? {
+                      url: buildWaybackUrl(archiveRecord.timestamp, src.url.trim()),
+                      capturedAt: archiveRecord.capturedAt,
+                    }
+                  : null;
               return (
                 <li
                   key={src.id}
@@ -314,7 +352,7 @@ export default function CollectionPrintSheet({
                     {src.repository}
                   </p>
                   <CitationText
-                    text={formatSourceCitation(src, citationStyle)}
+                    text={formatSourceCitation(src, citationStyle, new Date(), archivedCopy)}
                     style={citationStyle}
                   />
                   {tags.length > 0 && (

@@ -1,5 +1,7 @@
 import {
+  ArrowRight,
   Check,
+  Compass,
   Copy,
   Footprints,
   LinkHorizontal,
@@ -15,7 +17,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
-import { memo, type RefObject } from 'react';
+import { memo, type RefObject, useState } from 'react';
 import type { AudioTourActionsContextValue } from '../../contexts/audioTourTypes';
 import { getStoriesForAdventure } from '../../data/localStories';
 import {
@@ -26,12 +28,16 @@ import {
   type MapLandmark,
   STATUTORY_HERITAGE_RECORDS,
 } from '../../data/mapData';
+import { useKeyedCopyFeedback } from '../../hooks/useCopyFeedback';
 import { downloadTextFile } from '../../utils/dataExport';
 import {
+  computeMeasureSegments,
   computePolygonAreaSqMeters,
+  computePolygonPerimeterMeters,
   computePolylineDistanceMeters,
   formatAreaMetricImperial,
   formatDistanceMetricImperial,
+  formatOsgbEastNorth,
   type ParsedCoordinateQuery,
   wgs84ToOsgb36GridRef,
 } from '../../utils/osgb';
@@ -39,15 +45,16 @@ import {
   sanitizeExportFilename,
   serializeMeasureToGeoJson,
   serializeMeasureToGpx,
+  serializeMeasureToKml,
 } from '../../utils/spatialExport';
 import {
   computeBearingDegrees,
   computeDistanceMeters,
   formatCardinalDirection,
-  type GeoPoint,
   getWalkingDistanceFromHome,
   type WalkingDistanceInfo,
 } from '../../utils/walkingDistance';
+import { CopyActionButton } from '../CopyActionButton';
 import { MapStatusBanner } from '../MapStatusBanner';
 import { MeasureExportMenu } from './HistoricMapWidgets';
 import {
@@ -57,6 +64,20 @@ import {
   resolveGpsArrivalTarget,
   saveHandsFreeAudioPrefs,
 } from './mapLeafletIcons';
+
+export type NextArrivalStopInfo =
+  | {
+      isFinalStop: false;
+      landmark: MapLandmark;
+      label: string;
+      walk: WalkingDistanceInfo;
+      bearingDeg: number;
+      cardinal: string;
+    }
+  | {
+      isFinalStop: true;
+      trailTitle: string;
+    };
 
 interface HistoricMapBannersProps {
   measureMode: MeasureMode;
@@ -83,6 +104,8 @@ interface HistoricMapBannersProps {
   onSelectLandmark: (landmark: MapLandmark, opts?: { scrollAndFocus?: boolean }) => void;
   openPlateByFilename: (filename: string) => void;
   arrivalBannerStop: { stop: MapLandmark; walk: WalkingDistanceInfo } | null;
+  nextArrivalStop?: NextArrivalStopInfo | null;
+  onAdvanceToNextStop?: () => void;
   tourActive: boolean;
   activeTourId: string;
   tourStepIndex: number;
@@ -97,7 +120,9 @@ interface HistoricMapBannersProps {
   locationStatus: string | null;
   setLocationStatus: (status: string | null) => void;
   locateMeBtnRef: RefObject<HTMLButtonElement | null>;
-  userLocation: GeoPoint | null;
+  userLocation: { lat: number; lon: number; accuracy?: number; heading?: number | null } | null;
+  compassPermissionState?: 'prompt' | 'granted' | 'denied' | 'unsupported';
+  onRequestCompassPermission?: () => Promise<unknown>;
   nearestStop: { stop: MapLandmark; walk: WalkingDistanceInfo } | null;
   gpsFollowPaused: boolean;
   handsFreeAudio: boolean;
@@ -131,6 +156,8 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
   onSelectLandmark,
   openPlateByFilename,
   arrivalBannerStop,
+  nextArrivalStop = null,
+  onAdvanceToNextStop,
   tourActive,
   activeTourId,
   tourStepIndex,
@@ -146,6 +173,8 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
   setLocationStatus,
   locateMeBtnRef,
   userLocation,
+  compassPermissionState,
+  onRequestCompassPermission,
   nearestStop,
   gpsFollowPaused,
   handsFreeAudio,
@@ -155,6 +184,24 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
   setLiveStatus,
   onRecenterOnUser,
 }: HistoricMapBannersProps) {
+  const {
+    isCopied: isCoordCopied,
+    isFailed: isCoordCopyFailed,
+    copy: copyCoordValue,
+  } = useKeyedCopyFeedback<'grid' | 'eastnorth' | 'latlon'>({
+    successDurationMs: 1800,
+    failureDurationMs: 2200,
+  });
+  const [coordCopyAnnouncement, setCoordCopyAnnouncement] = useState<string>('');
+  const measureSegments =
+    measureMode !== 'off' && measurePoints.length >= 2
+      ? computeMeasureSegments(measurePoints, measureMode === 'area' && measurePoints.length >= 3)
+      : [];
+  const polygonPerimeterMeters =
+    measureMode === 'area' && measurePoints.length >= 3
+      ? computePolygonPerimeterMeters(measurePoints)
+      : 0;
+
   return (
     <>
       {/* Active Measure Tool Readout Bar */}
@@ -175,11 +222,24 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                   ? formatDistanceMetricImperial(computePolylineDistanceMeters(measurePoints))
                   : 'Click two or more points on the map'
                 : measurePoints.length >= 3
-                  ? formatAreaMetricImperial(computePolygonAreaSqMeters(measurePoints))
+                  ? `${formatAreaMetricImperial(computePolygonAreaSqMeters(measurePoints))} · Perimeter ${formatDistanceMetricImperial(polygonPerimeterMeters)}`
                   : 'Click three or more points to enclose an area'}
             </span>
+            {measureSegments.length > 0 && (
+              <span
+                data-testid="measure-segments-summary"
+                className="text-xs font-mono-ref text-ink-secondary"
+              >
+                {measureSegments
+                  .slice(0, 4)
+                  .map((seg) => `Seg ${seg.index}: ${Math.round(seg.meters)} m`)
+                  .join(' · ')}
+                {measureSegments.length > 4 ? ` · +${measureSegments.length - 4} more` : ''}
+              </span>
+            )}
             <span className="text-xs font-mono-ref text-ink-secondary">
-              ({measurePoints.length} pt{measurePoints.length === 1 ? '' : 's'} · Esc to exit)
+              ({measurePoints.length} pt{measurePoints.length === 1 ? '' : 's'} · drag vertices to
+              adjust · Esc to exit)
             </span>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
@@ -209,7 +269,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                     const summary =
                       measureMode === 'distance'
                         ? formatDistanceMetricImperial(computePolylineDistanceMeters(measurePoints))
-                        : formatAreaMetricImperial(computePolygonAreaSqMeters(measurePoints));
+                        : `${formatAreaMetricImperial(computePolygonAreaSqMeters(measurePoints))} (Perimeter: ${formatDistanceMetricImperial(polygonPerimeterMeters)})`;
                     onCopyMeasure(summary);
                   }}
                   className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded text-white cursor-pointer transition-colors ${
@@ -242,6 +302,13 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                       sanitizeExportFilename(`measured-${measureMode}`, 'geojson'),
                       serializeMeasureToGeoJson(measurePoints, measureMode),
                       'application/geo+json;charset=utf-8'
+                    )
+                  }
+                  onExportKml={() =>
+                    downloadTextFile(
+                      sanitizeExportFilename(`measured-${measureMode}`, 'kml'),
+                      serializeMeasureToKml(measurePoints, measureMode),
+                      'application/vnd.google-earth.kml+xml;charset=utf-8'
                     )
                   }
                 />
@@ -329,6 +396,8 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
           const grid8 =
             coordinatePin.gridRef ?? wgs84ToOsgb36GridRef(coordinatePin.lat, coordinatePin.lon, 8);
           const grid10 = wgs84ToOsgb36GridRef(coordinatePin.lat, coordinatePin.lon, 10);
+          const eastNorth = formatOsgbEastNorth(coordinatePin.lat, coordinatePin.lon);
+          const latLonText = `${coordinatePin.lat.toFixed(5)}, ${coordinatePin.lon.toFixed(5)}`;
           const walkFromHome = getWalkingDistanceFromHome(coordinatePin.lat, coordinatePin.lon);
           const nearestLandmarks = MAP_LANDMARKS.map((lm) => ({
             lm,
@@ -381,8 +450,16 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                       (10-fig {grid10})
                     </span>
                   )}
+                  {eastNorth && (
+                    <span
+                      data-testid="coordinate-pin-eastnorth"
+                      className="font-mono-ref text-ink-primary tabular-nums"
+                    >
+                      {eastNorth}
+                    </span>
+                  )}
                   <span className="font-mono-ref text-ink-secondary tabular-nums">
-                    ({coordinatePin.lat.toFixed(5)}, {coordinatePin.lon.toFixed(5)})
+                    ({latLonText})
                   </span>
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-paper-bg border border-border-hairline text-xs text-ink-secondary">
                     <Footprints
@@ -392,7 +469,63 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                     {walkFromHome.label} from 962 Leek Rd
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                  {grid8 && (
+                    <CopyActionButton
+                      copied={isCoordCopied('grid')}
+                      copyFailed={isCoordCopyFailed('grid')}
+                      idleLabel="Copy Grid"
+                      idleContext={`OS Grid reference ${grid8}`}
+                      copiedContext={`OS Grid reference ${grid8}`}
+                      failedContext="OS Grid reference"
+                      idleIcon={<Copy className="w-3 h-3" aria-hidden="true" />}
+                      copiedIcon={<Check className="w-3 h-3 text-[#2B593F]" aria-hidden="true" />}
+                      onClick={() => {
+                        void copyCoordValue('grid', grid8, {
+                          onSuccess: () => setCoordCopyAnnouncement(`Copied OS Grid ${grid8}.`),
+                        });
+                      }}
+                      className="inline-flex items-center gap-1 px-2 py-1 min-h-[36px] sm:min-h-[30px] rounded-lg bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted font-semibold cursor-pointer"
+                    />
+                  )}
+                  {eastNorth && (
+                    <CopyActionButton
+                      copied={isCoordCopied('eastnorth')}
+                      copyFailed={isCoordCopyFailed('eastnorth')}
+                      idleLabel="Copy E/N"
+                      idleContext={`OSGB36 Easting and Northing ${eastNorth}`}
+                      copiedContext={`OSGB36 Easting and Northing ${eastNorth}`}
+                      failedContext="OSGB36 Easting and Northing"
+                      idleIcon={<Copy className="w-3 h-3" aria-hidden="true" />}
+                      copiedIcon={<Check className="w-3 h-3 text-[#2B593F]" aria-hidden="true" />}
+                      onClick={() => {
+                        void copyCoordValue('eastnorth', eastNorth, {
+                          onSuccess: () =>
+                            setCoordCopyAnnouncement(`Copied Easting/Northing ${eastNorth}.`),
+                        });
+                      }}
+                      className="inline-flex items-center gap-1 px-2 py-1 min-h-[36px] sm:min-h-[30px] rounded-lg bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted font-semibold cursor-pointer"
+                    />
+                  )}
+                  <CopyActionButton
+                    copied={isCoordCopied('latlon')}
+                    copyFailed={isCoordCopyFailed('latlon')}
+                    idleLabel="Copy Lat/Lon"
+                    idleContext={`WGS84 coordinates ${latLonText}`}
+                    copiedContext={`WGS84 coordinates ${latLonText}`}
+                    failedContext="WGS84 coordinates"
+                    idleIcon={<Copy className="w-3 h-3" aria-hidden="true" />}
+                    copiedIcon={<Check className="w-3 h-3 text-[#2B593F]" aria-hidden="true" />}
+                    onClick={() => {
+                      void copyCoordValue('latlon', latLonText, {
+                        onSuccess: () => setCoordCopyAnnouncement(`Copied Lat/Lon ${latLonText}.`),
+                      });
+                    }}
+                    className="inline-flex items-center gap-1 px-2 py-1 min-h-[36px] sm:min-h-[30px] rounded-lg bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted font-semibold cursor-pointer"
+                  />
+                  <span role="status" aria-live="polite" className="sr-only">
+                    {coordCopyAnnouncement}
+                  </span>
                   <button
                     type="button"
                     onClick={() => void onCopyCoordinatePinLink()}
@@ -566,10 +699,35 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                   </p>
                   <p className="text-xs text-ink-secondary truncate">
                     {arrivalBannerStop.stop.era}
+                    {nextArrivalStop && !nextArrivalStop.isFinalStop && (
+                      <span>
+                        {' '}
+                        · Next:{' '}
+                        <strong className="text-ink-primary">{nextArrivalStop.label}</strong> (
+                        {nextArrivalStop.walk.shortLabel} {nextArrivalStop.cardinal})
+                      </span>
+                    )}
+                    {nextArrivalStop?.isFinalStop && (
+                      <span className="text-[#2B593F] font-semibold">
+                        {' '}
+                        · Final stop of {nextArrivalStop.trailTitle} reached
+                      </span>
+                    )}
                   </p>
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                {nextArrivalStop && !nextArrivalStop.isFinalStop && onAdvanceToNextStop && (
+                  <button
+                    type="button"
+                    data-testid="gps-arrival-next-stop"
+                    onClick={onAdvanceToNextStop}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-[#1F5E5B] text-white hover:bg-[#174846] font-semibold cursor-pointer"
+                  >
+                    <span>Next Stop</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </button>
+                )}
                 {hasAudio && audioTour?.speechAvailable && (
                   <button
                     type="button"
@@ -690,6 +848,16 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
               )
             : null;
           const cardinalDir = bearingDeg !== null ? formatCardinalDirection(bearingDeg) : null;
+          const liveHeading =
+            typeof userLocation.heading === 'number' && Number.isFinite(userLocation.heading)
+              ? userLocation.heading
+              : null;
+          const arrowAngle =
+            bearingDeg !== null
+              ? liveHeading !== null
+                ? Math.round((bearingDeg - liveHeading + 360) % 360)
+                : Math.round(bearingDeg)
+              : null;
           return (
             <section
               aria-label="Live walking controls"
@@ -705,20 +873,37 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                   <span>
                     Nearest stop: {nearestStop.stop.shortTitle} ({nearestStop.walk.label})
                   </span>
-                  {bearingDeg !== null && cardinalDir && (
+                  {bearingDeg !== null && arrowAngle !== null && cardinalDir && (
                     <span
                       data-testid="nearest-stop-bearing"
+                      data-compass-live={liveHeading !== null ? 'true' : 'false'}
                       className="inline-flex items-center gap-0.5 pl-1 border-l border-[#1F5E5B]/30 font-mono-ref text-xs"
-                      title={`Bearing ${Math.round(bearingDeg)}° (${cardinalDir})`}
+                      title={
+                        liveHeading !== null
+                          ? `Live compass: bearing ${Math.round(bearingDeg)}° (${cardinalDir}), heading ${Math.round(liveHeading)}°`
+                          : `Bearing ${Math.round(bearingDeg)}° (${cardinalDir})`
+                      }
                     >
                       <Navigation
                         className="w-3 h-3 shrink-0 motion-reduce:transition-none transition-transform"
-                        style={{ transform: `rotate(${Math.round(bearingDeg)}deg)` }}
+                        style={{ transform: `rotate(${arrowAngle}deg)` }}
                         aria-hidden="true"
                       />
                       <span>{cardinalDir}</span>
                     </span>
                   )}
+                </button>
+              )}
+
+              {compassPermissionState === 'prompt' && onRequestCompassPermission && (
+                <button
+                  type="button"
+                  data-testid="map-enable-compass"
+                  onClick={() => void onRequestCompassPermission()}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-white text-potteries-brick border border-potteries-brick/45 hover:bg-paper-bg font-semibold cursor-pointer"
+                >
+                  <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Enable Compass</span>
                 </button>
               )}
 

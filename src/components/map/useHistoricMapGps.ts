@@ -6,6 +6,7 @@ import type {
 } from '../../contexts/audioTourTypes';
 import { getStoriesForAdventure } from '../../data/localStories';
 import type { MapLandmark } from '../../data/mapData';
+import { useDeviceCompass } from '../../hooks/useDeviceCompass';
 import { wgs84ToOsgb36GridRef } from '../../utils/osgb';
 import {
   computeDistanceMeters,
@@ -78,6 +79,7 @@ export function useHistoricMapGps({
   );
 
   const watchIdRef = useRef<number | null>(null);
+  const userMarkerRef = useRef<L.Marker | null>(null);
   const lastGpsFixRef = useRef<GeoPoint | null>(null);
   const consecutiveGpsErrorsRef = useRef(0);
   const autoPlayedStopIdsRef = useRef<Set<string>>(new Set());
@@ -86,6 +88,26 @@ export function useHistoricMapGps({
   isTrackingGpsRef.current = isTrackingGps;
   const gpsFollowPausedRef = useRef<boolean>(false);
   gpsFollowPausedRef.current = gpsFollowPaused;
+
+  const {
+    heading: compassHeading,
+    permissionState: compassPermissionState,
+    requestPermission: requestCompassPermission,
+  } = useDeviceCompass(isTrackingGps && isActive && !isPrinting);
+  const compassHeadingRef = useRef<number | null>(compassHeading);
+  compassHeadingRef.current = compassHeading;
+
+  const fusedUserLocation = useMemo(() => {
+    if (!userLocation) return null;
+    const fusedHeading = compassHeading ?? userLocation.heading ?? null;
+    if (fusedHeading === userLocation.heading) return userLocation;
+    return { ...userLocation, heading: fusedHeading };
+  }, [userLocation, compassHeading]);
+
+  useEffect(() => {
+    if (!userMarkerRef.current || !fusedUserLocation) return;
+    userMarkerRef.current.setIcon(createUserLocationIcon(fusedUserLocation.heading));
+  }, [fusedUserLocation]);
 
   const stopGpsTracking = useCallback(
     (clearMarker = true) => {
@@ -106,6 +128,7 @@ export function useHistoricMapGps({
       setGpsFollowPaused(false);
       if (clearMarker) {
         userLocationLayerRef.current?.clearLayers();
+        userMarkerRef.current = null;
         setUserLocation(null);
       }
     },
@@ -136,6 +159,7 @@ export function useHistoricMapGps({
       const map = mapInstanceRef.current;
       const group = userLocationLayerRef.current;
       const userGridRef = wgs84ToOsgb36GridRef(latitude, longitude, 8);
+      const effectiveHeading = compassHeadingRef.current ?? validHeading;
       if (group) {
         group.clearLayers();
         if (Number.isFinite(accuracy) && accuracy > 0 && typeof L.circle === 'function') {
@@ -147,8 +171,8 @@ export function useHistoricMapGps({
             fillOpacity: 0.14,
           }).addTo(group);
         }
-        L.marker([latitude, longitude], {
-          icon: createUserLocationIcon(validHeading),
+        const marker = L.marker([latitude, longitude], {
+          icon: createUserLocationIcon(effectiveHeading),
           title: 'You are here',
           alt: 'You are here',
           zIndexOffset: 700,
@@ -158,6 +182,7 @@ export function useHistoricMapGps({
             offset: [0, -14],
           })
           .addTo(group);
+        userMarkerRef.current = marker;
       }
       if (!gpsFollowPausedRef.current) {
         setMapView(map, latitude, longitude, Math.max(map?.getZoom?.() ?? 16, 16));
@@ -340,7 +365,10 @@ export function useHistoricMapGps({
     setLocationStatus,
     gpsFollowPaused,
     setGpsFollowPaused,
-    userLocation,
+    userLocation: fusedUserLocation,
+    compassHeading,
+    compassPermissionState,
+    requestCompassPermission,
     nearestStop,
     arrivalBannerStop,
     dismissArrivalBanner,

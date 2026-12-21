@@ -14,7 +14,11 @@ import { SOURCES, type SourceRecord, type SourceTier } from '../data/sources';
 import { useKeyedCopyFeedback } from '../hooks/useCopyFeedback';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
-import { CITATION_STYLES, formatSourceCitation, useCitationStyle } from '../utils/citationFormat';
+import {
+  CITATION_STYLES,
+  formatSourceCitationAsync,
+  useCitationStyle,
+} from '../utils/citationFormat';
 import {
   buildSourcesBibtex,
   buildSourcesCsv,
@@ -550,7 +554,7 @@ export default function SourcesTab({
   });
 
   const handleCopyCitation = async (source: SourceRecord) => {
-    const formatted = formatSourceCitation(source, citationStyle);
+    const formatted = await formatSourceCitationAsync(source, citationStyle);
     await copyCitation(source.id, formatted, {
       onSuccess: () =>
         setLiveNotice(`Copied ${citationStyle.toUpperCase()} citation for ${source.label}`),

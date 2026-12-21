@@ -59,6 +59,10 @@ interface UseHistoricMapUrlSyncOptions {
   setSpyglassLens: (
     updater: SpyglassLensCoords | ((prev: SpyglassLensCoords) => SpyglassLensCoords)
   ) => void;
+  measureMode: 'off' | 'distance' | 'area';
+  setMeasureMode: (mode: 'off' | 'distance' | 'area') => void;
+  measurePoints: [number, number][];
+  setMeasurePoints: (points: [number, number][]) => void;
 }
 
 function serializeMapParamsKey(params?: MapUrlParams): string {
@@ -82,7 +86,14 @@ function serializeMapParamsKey(params?: MapUrlParams): string {
   const zoom = params?.zoom ?? CORRIDOR_CENTER.zoom;
   const pin = params?.pin ? `${params.pin.lat.toFixed(5)},${params.pin.lon.toFixed(5)}` : '';
   const spyglass = mode === 'spyglass' ? (params?.spyglass ?? 120) : '';
-  return `${base}|${historic}|${opacity}|${mode}|${split}|${aerial}|${boreholes}|${heritage}|${tiles}|${wms}|${outline}|${pinFilterVal}|${trail}|${tour}|${tourStep}|${lat}|${lon}|${zoom}|${pin}|${spyglass}`;
+  const measure =
+    params?.measure && params.measure.points.length > 0
+      ? `${params.measure.mode === 'area' ? 'a' : 'd'}:${params.measure.points
+          .slice(0, 24)
+          .map(([mLat, mLon]) => `${mLat.toFixed(5)},${mLon.toFixed(5)}`)
+          .join(';')}`
+      : '';
+  return `${base}|${historic}|${opacity}|${mode}|${split}|${aerial}|${boreholes}|${heritage}|${tiles}|${wms}|${outline}|${pinFilterVal}|${trail}|${tour}|${tourStep}|${lat}|${lon}|${zoom}|${pin}|${spyglass}|${measure}`;
 }
 
 function serializeDiscreteMapParamsKey(params?: MapUrlParams): string {
@@ -136,6 +147,10 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
     setCoordinatePin,
     spyglassLens,
     setSpyglassLens,
+    measureMode,
+    setMeasureMode,
+    measurePoints,
+    setMeasurePoints,
   } = opts;
 
   const buildCurrentMapUrlParams = useCallback(
@@ -162,6 +177,15 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
         ? { lat: Number(coordinatePin.lat.toFixed(5)), lon: Number(coordinatePin.lon.toFixed(5)) }
         : null,
       spyglass: comparisonMode === 'spyglass' ? Math.round(spyglassLens.radius) : undefined,
+      measure:
+        measureMode !== 'off' && measurePoints.length > 0
+          ? {
+              mode: measureMode,
+              points: measurePoints
+                .slice(0, 24)
+                .map(([mLat, mLon]) => [Number(mLat.toFixed(5)), Number(mLon.toFixed(5))]),
+            }
+          : null,
     }),
     [
       baseLayerId,
@@ -185,6 +209,8 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
       mapViewport.zoom,
       coordinatePin,
       spyglassLens.radius,
+      measureMode,
+      measurePoints,
     ]
   );
 
@@ -279,6 +305,14 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
       );
     }
 
+    if (initialMapParams?.measure && initialMapParams.measure.points.length > 0) {
+      setMeasureMode(initialMapParams.measure.mode);
+      setMeasurePoints(initialMapParams.measure.points.map(([mLat, mLon]) => [mLat, mLon]));
+    } else if (initialMapParams?.measure === null || initialMapParams?.measure === undefined) {
+      setMeasureMode('off');
+      setMeasurePoints([]);
+    }
+
     if (initialMapParams?.lat != null && initialMapParams?.lon != null) {
       hadExplicitCoordsRef.current = true;
       const nextLat = Number(initialMapParams.lat.toFixed(5));
@@ -312,6 +346,8 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
     setHistoricLayerId,
     setHistoricOpacity,
     setMapViewport,
+    setMeasureMode,
+    setMeasurePoints,
     setPinFilter,
     setRailMode,
     setSelectedTrailId,

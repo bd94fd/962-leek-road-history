@@ -63,12 +63,17 @@ import {
   type SpyglassLensCoords,
   setHistoricLayerOpacity,
 } from '../utils/splitClip';
-import { getWalkingDistanceFromHome, getWalkingDistanceFromOrigin } from '../utils/walkingDistance';
+import {
+  computeBearingDegrees,
+  formatCardinalDirection,
+  getWalkingDistanceFromHome,
+  getWalkingDistanceFromOrigin,
+} from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
 import HistoricMapPrintSummary, {
   type HistoricMapPrintSummaryProps,
 } from './HistoricMapPrintSummary';
-import { HistoricMapBanners } from './map/HistoricMapBanners';
+import { HistoricMapBanners, type NextArrivalStopInfo } from './map/HistoricMapBanners';
 import { HistoricMapCanvas } from './map/HistoricMapCanvas';
 import { HistoricMapDirectories } from './map/HistoricMapDirectories';
 import { HistoricMapRightRail } from './map/HistoricMapRightRail';
@@ -306,8 +311,14 @@ function HistoricMapTab({
     initialMatchedTour ? 'tour' : 'landmark'
   );
   const [inspectorTab, setInspectorTab] = useState<'overview' | 'plates' | 'sources'>('overview');
-  const [measureMode, setMeasureMode] = useState<MeasureMode>('off');
-  const [measurePoints, setMeasurePoints] = useState<[number, number][]>([]);
+  const [measureMode, setMeasureMode] = useState<MeasureMode>(
+    () => initialMapParams?.measure?.mode ?? 'off'
+  );
+  const [measurePoints, setMeasurePoints] = useState<[number, number][]>(() =>
+    initialMapParams?.measure?.points
+      ? initialMapParams.measure.points.map(([mLat, mLon]) => [mLat, mLon])
+      : []
+  );
   const [mobileTourNarrativeOpen, setMobileTourNarrativeOpen] = useState(false);
   const [mobilePinCardOpen, setMobilePinCardOpen] = useState<boolean>(() =>
     Boolean(focusedItemId || activeTrailId)
@@ -391,6 +402,7 @@ function HistoricMapTab({
   });
   const measureModeRef = useRef<MeasureMode>('off');
   measureModeRef.current = measureMode;
+  const measureDragSuppressRef = useRef<boolean>(false);
   const markerByIdRef = useRef<Map<string, PrimaryLandmarkMarkerEntry>>(new Map());
   const clusterMarkerByIdRef = useRef<Map<string, PrimaryClusterMarkerEntry>>(new Map());
   const mapZoomRef = useRef<number>(mapZoom);
@@ -708,6 +720,10 @@ function HistoricMapTab({
     setCoordinatePin,
     spyglassLens,
     setSpyglassLens,
+    measureMode,
+    setMeasureMode,
+    measurePoints,
+    setMeasurePoints,
   });
 
   const gps = useHistoricMapGps({
@@ -992,10 +1008,15 @@ function HistoricMapTab({
     );
   }, [onSelectLandmarkId]);
 
+  const handleUpdateMeasurePoint = useCallback((index: number, next: [number, number]) => {
+    setMeasurePoints((prev) => prev.map((pt, i) => (i === index ? next : pt)));
+  }, []);
+
   const handleMapClick = useCallback(
     (e: L.LeafletMouseEvent) => {
       if (!e?.latlng) return;
       if (measureModeRef.current !== 'off') {
+        if (measureDragSuppressRef.current) return;
         setMeasurePoints((prev) => [...prev, [e.latlng.lat, e.latlng.lng]]);
         return;
       }
@@ -1290,6 +1311,8 @@ function HistoricMapTab({
     openPlateByFilename,
     measureMode,
     measurePoints,
+    onUpdateMeasurePoint: handleUpdateMeasurePoint,
+    measureDragSuppressRef,
     activeWmsIds,
     isOnline,
     tileMode,
@@ -1653,6 +1676,95 @@ function HistoricMapTab({
         onSelectLandmark={handleSelectLandmark}
         openPlateByFilename={openPlateByFilename}
         arrivalBannerStop={gps.arrivalBannerStop}
+        nextArrivalStop={(() => {
+          const arrival = gps.arrivalBannerStop;
+          if (!arrival) return null;
+          const origin = gps.userLocation ?? { lat: arrival.stop.lat, lon: arrival.stop.lon };
+          if (tourActive && activeTourStops.length > 0) {
+            const currentIdx =
+              activeTourStops[tourStepIndex]?.landmarkId === arrival.stop.id
+                ? tourStepIndex
+                : activeTourStops.findIndex((s) => s.landmarkId === arrival.stop.id);
+            if (currentIdx === -1) return null;
+            if (currentIdx + 1 >= activeTourStops.length) {
+              return {
+                isFinalStop: true,
+                trailTitle: activeTour.title,
+              } satisfies NextArrivalStopInfo;
+            }
+            const nextStop = activeTourStops[currentIdx + 1];
+            const nextLm = LANDMARK_BY_ID.get(nextStop.landmarkId);
+            if (!nextLm) return null;
+            const bearingDeg = computeBearingDegrees(
+              origin.lat,
+              origin.lon,
+              nextLm.lat,
+              nextLm.lon
+            );
+            return {
+              isFinalStop: false,
+              landmark: nextLm,
+              label: nextLm.shortTitle,
+              walk: getWalkingDistanceFromOrigin(origin, nextLm.lat, nextLm.lon),
+              bearingDeg,
+              cardinal: formatCardinalDirection(bearingDeg),
+            } satisfies NextArrivalStopInfo;
+          }
+          if (selectedTrailId && filters.activeTrailStories.length > 0) {
+            const currentIdx = filters.activeTrailStories.findIndex(
+              (s) => s.landmarkId === arrival.stop.id
+            );
+            if (currentIdx === -1) return null;
+            if (currentIdx + 1 >= filters.activeTrailStories.length) {
+              return {
+                isFinalStop: true,
+                trailTitle: filters.activeAdventure?.title ?? 'walking trail',
+              } satisfies NextArrivalStopInfo;
+            }
+            const nextStory = filters.activeTrailStories[currentIdx + 1];
+            const nextLm = nextStory.landmark;
+            const bearingDeg = computeBearingDegrees(
+              origin.lat,
+              origin.lon,
+              nextLm.lat,
+              nextLm.lon
+            );
+            return {
+              isFinalStop: false,
+              landmark: nextLm,
+              label: nextLm.shortTitle,
+              walk: getWalkingDistanceFromOrigin(origin, nextLm.lat, nextLm.lon),
+              bearingDeg,
+              cardinal: formatCardinalDirection(bearingDeg),
+            } satisfies NextArrivalStopInfo;
+          }
+          return null;
+        })()}
+        onAdvanceToNextStop={() => {
+          const arrival = gps.arrivalBannerStop;
+          if (!arrival) return;
+          if (tourActive && activeTourStops.length > 0) {
+            const currentIdx =
+              activeTourStops[tourStepIndex]?.landmarkId === arrival.stop.id
+                ? tourStepIndex
+                : activeTourStops.findIndex((s) => s.landmarkId === arrival.stop.id);
+            if (currentIdx >= 0 && currentIdx + 1 < activeTourStops.length) {
+              applyTourStop(currentIdx + 1);
+              gps.dismissArrivalBanner(arrival.stop.id);
+            }
+            return;
+          }
+          if (selectedTrailId && filters.activeTrailStories.length > 0) {
+            const currentIdx = filters.activeTrailStories.findIndex(
+              (s) => s.landmarkId === arrival.stop.id
+            );
+            if (currentIdx >= 0 && currentIdx + 1 < filters.activeTrailStories.length) {
+              const nextLm = filters.activeTrailStories[currentIdx + 1].landmark;
+              handleSelectLandmark(nextLm, { scrollAndFocus: false });
+              gps.dismissArrivalBanner(arrival.stop.id);
+            }
+          }
+        }}
         tourActive={tourActive}
         activeTourId={activeTourId}
         tourStepIndex={tourStepIndex}
@@ -1668,6 +1780,8 @@ function HistoricMapTab({
         setLocationStatus={gps.setLocationStatus}
         locateMeBtnRef={locateMeBtnRef}
         userLocation={gps.userLocation}
+        compassPermissionState={gps.compassPermissionState}
+        onRequestCompassPermission={gps.requestCompassPermission}
         nearestStop={nearestStop}
         gpsFollowPaused={gps.gpsFollowPaused}
         handsFreeAudio={gps.handsFreeAudio}

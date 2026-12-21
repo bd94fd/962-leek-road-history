@@ -212,7 +212,7 @@ interface TrailMoreMenuProps {
   walkthrough: WalkthroughSummary | undefined;
   onDownloadWalkthrough: (
     walkthrough: WalkthroughSummary,
-    format: 'gpx' | 'geojson'
+    format: 'gpx' | 'geojson' | 'kml'
   ) => Promise<void>;
 }
 
@@ -326,6 +326,20 @@ function TrailMoreMenu({
               >
                 <Download className="w-3.5 h-3.5 text-blue-brick shrink-0" aria-hidden="true" />
                 <span>Download map data (GeoJSON)</span>
+                <span className="sr-only"> — {adventureTitle}</span>
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                tabIndex={-1}
+                onClick={() => {
+                  closeMenu(true);
+                  void onDownloadWalkthrough(walkthrough, 'kml');
+                }}
+                className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted transition-colors cursor-pointer text-left"
+              >
+                <Download className="w-3.5 h-3.5 text-blue-brick shrink-0" aria-hidden="true" />
+                <span>Download Google Earth (KML)</span>
                 <span className="sr-only"> — {adventureTitle}</span>
               </button>
             </>
@@ -958,17 +972,30 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
 
   const handleDownloadWalkthrough = async (
     walkthrough: WalkthroughSummary,
-    format: 'gpx' | 'geojson'
+    format: 'gpx' | 'geojson' | 'kml'
   ) => {
     const [
       { downloadTextFile },
-      { sanitizeExportFilename, serializeWalkthroughToGeoJson, serializeWalkthroughToGpx },
+      {
+        sanitizeExportFilename,
+        serializeWalkthroughToGeoJson,
+        serializeWalkthroughToGpx,
+        serializeWalkthroughToKml,
+      },
     ] = await Promise.all([import('../utils/dataExport'), import('../utils/spatialExport')]);
     if (format === 'gpx') {
       downloadTextFile(
         sanitizeExportFilename(walkthrough.title, 'gpx'),
         serializeWalkthroughToGpx(walkthrough),
         'application/gpx+xml;charset=utf-8'
+      );
+      return;
+    }
+    if (format === 'kml') {
+      downloadTextFile(
+        sanitizeExportFilename(walkthrough.title, 'kml'),
+        serializeWalkthroughToKml(walkthrough),
+        'application/vnd.google-earth.kml+xml;charset=utf-8'
       );
       return;
     }

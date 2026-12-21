@@ -21,6 +21,7 @@ import {
 } from '../contexts/audioTourTypes';
 import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
+import { useDeviceCompass } from '../hooks/useDeviceCompass';
 import { getExploreMediaEntry } from '../utils/exploreMedia';
 import { shareStoryLink } from '../utils/shareStory';
 import {
@@ -121,7 +122,7 @@ interface LookAroundYouPanelProps {
   onShowOnMap?: (landmarkId: string) => void;
   onClose?: () => void;
   compact?: boolean;
-  externalUserLocation?: { lat: number; lon: number } | null;
+  externalUserLocation?: { lat: number; lon: number; heading?: number | null } | null;
 }
 
 export default function LookAroundYouPanel({
@@ -177,6 +178,21 @@ export default function LookAroundYouPanel({
     !manualAnchorOverride && externalUserLocation
       ? { lat: externalUserLocation.lat, lon: externalUserLocation.lon }
       : gpsCoords;
+
+  const externalHeading =
+    !manualAnchorOverride &&
+    typeof externalUserLocation?.heading === 'number' &&
+    Number.isFinite(externalUserLocation.heading)
+      ? externalUserLocation.heading
+      : null;
+
+  const {
+    heading: deviceCompassHeading,
+    permissionState: compassPermissionState,
+    requestPermission: requestCompassPermission,
+  } = useDeviceCompass(Boolean(effectiveGpsCoords) && externalHeading === null);
+
+  const liveHeading = externalHeading ?? deviceCompassHeading;
 
   const origin = useMemo(
     () =>
@@ -237,7 +253,7 @@ export default function LookAroundYouPanel({
           'Could not read GPS right now — pick any nearby Bucknall landmark above instead.'
         );
       },
-      { enableHighAccuracy: false, timeout: 8000, maximumAge: 60_000 }
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 60_000 }
     );
   }, [externalUserLocation]);
 
@@ -284,19 +300,34 @@ export default function LookAroundYouPanel({
           <span className="text-xs font-semibold uppercase tracking-wider text-ink-secondary">
             I’m near…
           </span>
-          <button
-            type="button"
-            onClick={handleUseMyLocation}
-            disabled={gpsLoading}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-white text-[#1F4E5F] border border-control-border hover:bg-paper-bg text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
-          >
-            {gpsLoading ? (
-              <LoaderCircle className="w-3.5 h-3.5 animate-spin motion-reduce:animate-none" />
-            ) : (
-              <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            )}
-            <span>{gpsLoading ? 'Locating…' : 'Use my location'}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {effectiveGpsCoords &&
+              externalHeading === null &&
+              compassPermissionState === 'prompt' && (
+                <button
+                  type="button"
+                  data-testid="look-around-enable-compass"
+                  onClick={() => void requestCompassPermission()}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-white text-potteries-brick border border-potteries-brick/45 hover:bg-paper-bg text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Enable Live Compass</span>
+                </button>
+              )}
+            <button
+              type="button"
+              onClick={handleUseMyLocation}
+              disabled={gpsLoading}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-white text-[#1F4E5F] border border-control-border hover:bg-paper-bg text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
+            >
+              {gpsLoading ? (
+                <LoaderCircle className="w-3.5 h-3.5 animate-spin motion-reduce:animate-none" />
+              ) : (
+                <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              )}
+              <span>{gpsLoading ? 'Locating…' : 'Use my location'}</span>
+            </button>
+          </div>
         </div>
 
         {/* biome-ignore lint/a11y/useSemanticElements: compact local landmark selector uses ARIA group */}
@@ -379,20 +410,32 @@ export default function LookAroundYouPanel({
                         <Footprints className="w-3 h-3 text-[#F4D39E]" aria-hidden="true" />
                         <span>{walk.shortLabel}</span>
                       </span>
-                      {showCompass && (
-                        <span
-                          data-testid={`look-around-bearing-${story.id}`}
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-black/75 text-white text-xs font-semibold tabular-nums backdrop-blur-xs"
-                          title={`Bearing ${Math.round(bearingDeg)}° (${cardinal})`}
-                        >
-                          <Navigation
-                            className="w-3 h-3 text-[#F4D39E] transition-transform motion-reduce:transition-none"
-                            style={{ transform: `rotate(${Math.round(bearingDeg)}deg)` }}
-                            aria-hidden="true"
-                          />
-                          <span>{cardinal}</span>
-                        </span>
-                      )}
+                      {showCompass &&
+                        (() => {
+                          const arrowAngle =
+                            liveHeading !== null
+                              ? Math.round((bearingDeg - liveHeading + 360) % 360)
+                              : Math.round(bearingDeg);
+                          return (
+                            <span
+                              data-testid={`look-around-bearing-${story.id}`}
+                              data-compass-live={liveHeading !== null ? 'true' : 'false'}
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-black/75 text-white text-xs font-semibold tabular-nums backdrop-blur-xs"
+                              title={
+                                liveHeading !== null
+                                  ? `Live compass: bearing ${Math.round(bearingDeg)}° (${cardinal}), heading ${Math.round(liveHeading)}°`
+                                  : `Bearing ${Math.round(bearingDeg)}° (${cardinal})`
+                              }
+                            >
+                              <Navigation
+                                className="w-3 h-3 text-[#F4D39E] transition-transform motion-reduce:transition-none"
+                                style={{ transform: `rotate(${arrowAngle}deg)` }}
+                                aria-hidden="true"
+                              />
+                              <span>{cardinal}</span>
+                            </span>
+                          );
+                        })()}
                     </div>
                     <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-white/92 text-ink-primary text-xs font-semibold tabular-nums">
                       {story.era}

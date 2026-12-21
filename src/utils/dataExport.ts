@@ -42,8 +42,7 @@ function toPrettyJson(data: unknown): string {
   return `${JSON.stringify(data, null, 2)}\n`;
 }
 
-function buildComparisonExportPermalink(pair: ComparisonPair): string {
-  const hash = buildHashState({ tab: 'gallery', cat: 'All', img: null, compare: pair.id });
+function buildExportArchivePermalink(hash: string): string {
   const normalizedHash = hash.startsWith('#') ? hash : `#${hash}`;
   if (typeof window === 'undefined' || !window.location) {
     return normalizedHash;
@@ -54,6 +53,24 @@ function buildComparisonExportPermalink(pair: ComparisonPair): string {
     return normalizedHash;
   }
   return `${origin}${pathname}${normalizedHash}`;
+}
+
+function buildComparisonExportPermalink(pair: ComparisonPair): string {
+  return buildExportArchivePermalink(
+    buildHashState({ tab: 'gallery', cat: 'All', img: null, compare: pair.id })
+  );
+}
+
+function buildStoryExportPermalink(storyId: string): string {
+  return buildExportArchivePermalink(
+    buildHashState({ tab: 'explore', cat: 'All', img: null, story: storyId })
+  );
+}
+
+function buildLandmarkExportPermalink(landmarkId: string): string {
+  return buildExportArchivePermalink(
+    buildHashState({ tab: 'map', cat: 'All', img: null, item: landmarkId })
+  );
 }
 
 export function buildPricesCsv(
@@ -582,10 +599,12 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       const itemNote = getItemNote('source', src.id);
       const itemTags = getItemTags('source', src.id);
       const issued = buildCslIssued(src.archiveRef) ?? buildCslIssued(src.label);
+      const archive = capturedArchive(src);
       const noteParts = [
         src.archiveRef ? `Archive ref: ${src.archiveRef}` : null,
         `Source tier: ${src.sourceTier}`,
         src.accessNote || null,
+        archive ? `Archived copy (${archive.capturedAt}): ${archive.archivedUrl}` : null,
         itemNote ? `Research note: ${itemNote}` : null,
         itemTags.length > 0 ? `Tags: ${itemTags.join(', ')}` : null,
       ].filter(Boolean);
@@ -605,6 +624,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       const itemNote = getItemNote('story', story.id);
       const itemTags = getItemTags('story', story.id);
       const issued = buildCslIssued(story.era);
+      const permalink = buildStoryExportPermalink(story.id);
       const noteParts = [
         story.hook,
         itemNote ? `Research note: ${itemNote}` : null,
@@ -617,6 +637,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         author: [{ literal: '962 Leek Road & Bucknall Local History Archive' }],
         'container-title': '962 Leek Road & Bucknall Local History Archive',
         ...(issued ? { issued } : {}),
+        URL: permalink,
         note: noteParts.join(' '),
       });
     }
@@ -624,6 +645,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       const itemNote = getItemNote('landmark', lm.id);
       const itemTags = getItemTags('landmark', lm.id);
       const issued = buildCslIssued(lm.era);
+      const permalink = buildLandmarkExportPermalink(lm.id);
       const noteParts = [
         `OS Grid ${lm.gridRef} (${lm.lat.toFixed(5)}, ${lm.lon.toFixed(5)}). ${lm.summary}`,
         itemNote ? `Research note: ${itemNote}` : null,
@@ -635,6 +657,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         title: lm.title,
         author: [{ literal: '962 Leek Road & Bucknall Local History Archive' }],
         ...(issued ? { issued } : {}),
+        URL: permalink,
         note: noteParts.join(' '),
       });
     }
@@ -694,9 +717,11 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       for (const story of stories) {
         const itemNote = getItemNote('story', story.id);
         const itemTags = getItemTags('story', story.id);
+        const permalink = buildStoryExportPermalink(story.id);
         lines.push(`- **${story.title}** (${story.era})`);
         lines.push(`  - ${story.hook}`);
         if (story.landmarkTitle) lines.push(`  - Landmark: ${story.landmarkTitle}`);
+        lines.push(`  - URL: ${permalink}`);
         if (itemTags.length > 0)
           lines.push(`  - Tags: ${itemTags.map((t) => `\`${t}\``).join(', ')}`);
         if (itemNote) lines.push(`  - *Research note:* ${itemNote}`);
@@ -708,11 +733,13 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       for (const lm of landmarks) {
         const itemNote = getItemNote('landmark', lm.id);
         const itemTags = getItemTags('landmark', lm.id);
+        const permalink = buildLandmarkExportPermalink(lm.id);
         lines.push(`- **${lm.title}** (${lm.era})`);
         lines.push(
           `  - Coordinates: OS Grid ${lm.gridRef} (${lm.lat.toFixed(5)}, ${lm.lon.toFixed(5)})`
         );
         lines.push(`  - ${lm.summary}`);
+        lines.push(`  - URL: ${permalink}`);
         if (itemTags.length > 0)
           lines.push(`  - Tags: ${itemTags.map((t) => `\`${t}\``).join(', ')}`);
         if (itemNote) lines.push(`  - *Research note:* ${itemNote}`);
@@ -724,10 +751,13 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       for (const src of sources) {
         const itemNote = getItemNote('source', src.id);
         const itemTags = getItemTags('source', src.id);
+        const archive = capturedArchive(src);
         lines.push(
           `- **${src.label}** — ${src.repository}${src.archiveRef ? ` [${src.archiveRef}]` : ''}`
         );
         if (src.url) lines.push(`  - URL: ${src.url}`);
+        if (archive)
+          lines.push(`  - Archived copy (${archive.capturedAt}): ${archive.archivedUrl}`);
         if (src.accessNote) lines.push(`  - Access note: ${src.accessNote}`);
         if (itemTags.length > 0)
           lines.push(`  - Tags: ${itemTags.map((t) => `\`${t}\``).join(', ')}`);
@@ -797,6 +827,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       sources: sources.map((src) => {
         const itemNote = getItemNote('source', src.id);
         const itemTags = getItemTags('source', src.id);
+        const archive = capturedArchive(src);
         return {
           id: src.id,
           sourceTier: src.sourceTier,
@@ -804,6 +835,8 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
           label: src.label,
           archiveRef: src.archiveRef ?? null,
           url: src.url ?? null,
+          archivedUrl: archive?.archivedUrl ?? null,
+          archivedAt: archive?.capturedAt ?? null,
           accessNote: src.accessNote ?? null,
           ...(itemNote ? { note: itemNote } : {}),
           ...(itemTags.length > 0 ? { tags: [...itemTags] } : {}),
@@ -821,6 +854,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
                 hook: story.hook,
                 landmarkId: story.landmarkId,
                 ...(story.landmarkTitle ? { landmarkTitle: story.landmarkTitle } : {}),
+                url: buildStoryExportPermalink(story.id),
                 sourceIds: [...(story.sourceIds ?? [])],
                 ...(itemNote ? { note: itemNote } : {}),
                 ...(itemTags.length > 0 ? { tags: [...itemTags] } : {}),
@@ -841,6 +875,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
                 lat: lm.lat,
                 lon: lm.lon,
                 summary: lm.summary,
+                url: buildLandmarkExportPermalink(lm.id),
                 sourceIds: [...(lm.sourceIds ?? [])],
                 ...(itemNote ? { note: itemNote } : {}),
                 ...(itemTags.length > 0 ? { tags: [...itemTags] } : {}),
@@ -875,6 +910,8 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       'Landmark ID',
       'Alternates',
       'Linkage Scope',
+      'Archived Copy',
+      'Archived At',
     ];
     const rows: unknown[][] = [];
     for (const item of plates) {
@@ -901,6 +938,8 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         '',
         item.linkageScope ?? '',
+        '',
+        '',
       ]);
     }
     for (const pair of comparisons) {
@@ -930,9 +969,12 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         pair.landmarkId ?? '',
         altFiles,
         '',
+        '',
+        '',
       ]);
     }
     for (const src of sources) {
+      const archive = capturedArchive(src);
       rows.push([
         `Bibliography (${src.sourceTier})`,
         src.id,
@@ -956,6 +998,8 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         '',
         '',
+        archive?.archivedUrl ?? '',
+        archive?.capturedAt ?? '',
       ]);
     }
     for (const story of stories) {
@@ -970,7 +1014,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         '',
         (story.sourceIds ?? []).join('; '),
-        '',
+        buildStoryExportPermalink(story.id),
         getItemNote('story', story.id),
         getItemTags('story', story.id).join('; '),
         '',
@@ -980,6 +1024,8 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         '',
         story.landmarkId,
+        '',
+        '',
         '',
         '',
       ]);
@@ -996,7 +1042,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         '',
         (lm.sourceIds ?? []).join('; '),
-        '',
+        buildLandmarkExportPermalink(lm.id),
         getItemNote('landmark', lm.id),
         getItemTags('landmark', lm.id).join('; '),
         '',
@@ -1006,6 +1052,8 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
         '',
         '',
         lm.id,
+        '',
+        '',
         '',
         '',
       ]);
@@ -1065,10 +1113,12 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       const year = extractFourDigitYear(src.archiveRef) ?? extractFourDigitYear(src.label);
       const itemNote = getItemNote('source', src.id);
       const itemTags = getItemTags('source', src.id);
+      const archive = capturedArchive(src);
       const noteParts = [
         src.archiveRef ? `Archive ref: ${src.archiveRef}` : null,
         `Source tier: ${src.sourceTier}`,
         src.accessNote ? src.accessNote : null,
+        archive ? `Archived copy (${archive.capturedAt}): ${archive.archivedUrl}` : null,
         itemNote ? `Research note: ${itemNote}` : null,
       ].filter(Boolean);
       blocks.push(
@@ -1087,14 +1137,17 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       const year = extractFourDigitYear(story.era);
       const itemNote = getItemNote('story', story.id);
       const itemTags = getItemTags('story', story.id);
+      const permalink = buildStoryExportPermalink(story.id);
       const noteParts = [story.hook, itemNote ? `Research note: ${itemNote}` : null].filter(
         Boolean
       );
       blocks.push(
         formatBibtexEntry('misc', toBibtexKey('story', story.id), [
           ['title', story.title],
+          ['author', '962 Leek Road & Bucknall Local History Archive'],
           ['howpublished', '962 Leek Road & Bucknall Local History Archive'],
           ['year', year],
+          ['url', permalink],
           ['note', noteParts.join(' ')],
           ['keywords', itemTags.length > 0 ? itemTags.join(', ') : null],
         ])
@@ -1104,6 +1157,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       const year = extractFourDigitYear(lm.era);
       const itemNote = getItemNote('landmark', lm.id);
       const itemTags = getItemTags('landmark', lm.id);
+      const permalink = buildLandmarkExportPermalink(lm.id);
       const noteParts = [
         `OS Grid ${lm.gridRef} (${lm.lat.toFixed(5)}, ${lm.lon.toFixed(5)}). ${lm.summary}`,
         itemNote ? `Research note: ${itemNote}` : null,
@@ -1111,8 +1165,10 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       blocks.push(
         formatBibtexEntry('misc', toBibtexKey('landmark', lm.id), [
           ['title', lm.title],
+          ['author', '962 Leek Road & Bucknall Local History Archive'],
           ['howpublished', '962 Leek Road & Bucknall Local History Archive'],
           ['year', year],
+          ['url', permalink],
           ['note', noteParts.join(' ')],
           ['keywords', itemTags.length > 0 ? itemTags.join(', ') : null],
         ])
@@ -1172,6 +1228,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
     const year = extractFourDigitYear(src.archiveRef) ?? extractFourDigitYear(src.label);
     const itemNote = getItemNote('source', src.id);
     const itemTags = getItemTags('source', src.id);
+    const archive = capturedArchive(src);
     const fields: [string, string | null | undefined][] = [
       ['ID', src.id],
       ['TI', src.label],
@@ -1180,6 +1237,7 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
       ['PY', year],
       ['CN', src.archiveRef],
       ['UR', src.url],
+      ['L2', archive?.archivedUrl ?? null],
       ['N1', src.accessNote],
       ['N1', itemNote || null],
       ['N1', packTitle ? `Research Pack: ${packTitle}` : null],
@@ -1194,11 +1252,14 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
     const year = extractFourDigitYear(story.era);
     const itemNote = getItemNote('story', story.id);
     const itemTags = getItemTags('story', story.id);
+    const permalink = buildStoryExportPermalink(story.id);
     const fields: [string, string | null | undefined][] = [
       ['ID', story.id],
       ['TI', story.title],
+      ['AU', '962 Leek Road & Bucknall Local History Archive'],
       ['PB', '962 Leek Road & Bucknall Local History Archive'],
       ['PY', year],
+      ['UR', permalink],
       ['N1', story.hook],
       ['N1', itemNote || null],
       ['N1', packTitle ? `Research Pack: ${packTitle}` : null],
@@ -1212,12 +1273,15 @@ export function buildCollectionExport(input: CollectionExportInput, format: Expo
     const year = extractFourDigitYear(lm.era);
     const itemNote = getItemNote('landmark', lm.id);
     const itemTags = getItemTags('landmark', lm.id);
+    const permalink = buildLandmarkExportPermalink(lm.id);
     const fields: [string, string | null | undefined][] = [
       ['ID', lm.id],
       ['TI', lm.title],
+      ['AU', '962 Leek Road & Bucknall Local History Archive'],
       ['PB', '962 Leek Road & Bucknall Local History Archive'],
       ['PY', year],
       ['CY', `${lm.gridRef} (${lm.lat.toFixed(5)}, ${lm.lon.toFixed(5)})`],
+      ['UR', permalink],
       ['N1', lm.summary],
       ['N1', itemNote || null],
       ['N1', packTitle ? `Research Pack: ${packTitle}` : null],
