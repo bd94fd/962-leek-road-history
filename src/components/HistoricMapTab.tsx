@@ -37,6 +37,7 @@ import type { GalleryItem } from '../data/types';
 import type { WalkthroughId } from '../data/walkthroughsIndex';
 import { useActionMenu } from '../hooks/useActionMenu';
 import { useKeyedCopyFeedback } from '../hooks/useCopyFeedback';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { detectAvifSupport, getCachedAvifSupport } from '../utils/avifSupport';
 import {
@@ -67,6 +68,8 @@ import { HistoricMapDirectories } from './map/HistoricMapDirectories';
 import { HistoricMapRightRail } from './map/HistoricMapRightRail';
 import { HistoricMapToolbar } from './map/HistoricMapToolbar';
 import type { LiveOsgbReadoutHandle } from './map/HistoricMapWidgets';
+import { MobileMapPinCard } from './map/MobileMapPinCard';
+import { MobileMapToolsDrawer } from './map/MobileMapToolsDrawer';
 import {
   buildCoordinatePinFromLatLon,
   getBoreholeRecordId,
@@ -154,6 +157,13 @@ function HistoricMapTab({
   onClearPlottedPack,
 }: HistoricMapTabProps) {
   const isPrinting = useContext(PrintModeContext);
+  const isDesktopViewport = useMediaQuery('(min-width: 768px)', {
+    defaultValue: true,
+    listenToResize: true,
+  });
+  const isMobileViewport = !isDesktopViewport;
+  const isMobileViewportRef = useRef(isMobileViewport);
+  isMobileViewportRef.current = isMobileViewport;
   const { spottedIds, isSpotted, toggleSpotted } = useWalkPassport();
   const spottedIdsRef = useRef<ReadonlySet<string>>(spottedIds);
   spottedIdsRef.current = spottedIds;
@@ -290,6 +300,9 @@ function HistoricMapTab({
   const [measureMode, setMeasureMode] = useState<MeasureMode>('off');
   const [measurePoints, setMeasurePoints] = useState<[number, number][]>([]);
   const [mobileTourNarrativeOpen, setMobileTourNarrativeOpen] = useState(false);
+  const [mobilePinCardOpen, setMobilePinCardOpen] = useState<boolean>(() =>
+    Boolean(focusedItemId || activeTrailId)
+  );
   const [layersPopoverOpen, setLayersPopoverOpen] = useState(false);
   const [researchToolsOpen, setResearchToolsOpen] = useState(false);
   const [externalLinksOpen, setExternalLinksOpen] = useState(false);
@@ -430,6 +443,13 @@ function HistoricMapTab({
     if (isActive && initialQuery !== undefined) setKeyword(initialQuery ?? '');
   }, [isActive, initialQuery, focusRequestNonce]);
 
+  useEffect(() => {
+    void focusRequestNonce;
+    if (isActive && focusedItemId) {
+      setMobilePinCardOpen(true);
+    }
+  }, [isActive, focusedItemId, focusRequestNonce]);
+
   const handleKeywordChange = useCallback(
     (value: string) => {
       setKeyword(value);
@@ -509,7 +529,16 @@ function HistoricMapTab({
   }, [layersPopoverOpen]);
 
   useEffect(() => {
-    if (!layersPopoverOpen && !expandedClusterId && !tourActive && measureMode === 'off') return;
+    if (
+      !layersPopoverOpen &&
+      !expandedClusterId &&
+      !tourActive &&
+      measureMode === 'off' &&
+      !(isMobileViewport && moreToolsOpen) &&
+      !(isMobileViewport && mobilePinCardOpen)
+    ) {
+      return;
+    }
     const handleEscape = (event: globalThis.KeyboardEvent) => {
       if (event.key !== 'Escape' || event.defaultPrevented) return;
       if (document.querySelector('dialog[open]')) return;
@@ -518,6 +547,10 @@ function HistoricMapTab({
       if (layersPopoverOpen) {
         setLayersPopoverOpen(false);
         layersBtnRef.current?.focus();
+      } else if (isMobileViewport && moreToolsOpen) {
+        setMoreToolsOpen(false);
+      } else if (isMobileViewport && mobilePinCardOpen) {
+        setMobilePinCardOpen(false);
       } else if (expandedClusterId) {
         setExpandedClusterId(null);
       } else if (measureMode !== 'off') {
@@ -530,7 +563,16 @@ function HistoricMapTab({
     };
     window.addEventListener('keydown', handleEscape);
     return () => window.removeEventListener('keydown', handleEscape);
-  }, [layersPopoverOpen, expandedClusterId, tourActive, measureMode, handleExitTour]);
+  }, [
+    layersPopoverOpen,
+    expandedClusterId,
+    tourActive,
+    measureMode,
+    handleExitTour,
+    isMobileViewport,
+    moreToolsOpen,
+    mobilePinCardOpen,
+  ]);
 
   const recordTileError = useCallback((layerKey: string, layerLabel: string) => {
     setTileErrors((prev) =>
@@ -708,6 +750,10 @@ function HistoricMapTab({
       setSelectedId(landmark.id);
       updateRovingMarkerId(landmark.id);
       setRailMode('landmark');
+      setMobilePinCardOpen(true);
+      if (isMobileViewportRef.current) {
+        setMoreToolsOpen(false);
+      }
       setLiveStatus(`Selected ${landmark.title} (${landmark.era}). Details updated.`);
       onSelectLandmarkId?.(landmark.id);
       if (options?.scrollAndFocus) setInspectorFocusRequest((n) => n + 1);
@@ -721,6 +767,13 @@ function HistoricMapTab({
     },
     [onSelectLandmarkId, updateRovingMarkerId]
   );
+
+  const handlePinSelect = useCallback(() => {
+    setMobilePinCardOpen(true);
+    if (isMobileViewportRef.current) {
+      setMoreToolsOpen(false);
+    }
+  }, []);
 
   const handleFocusBorehole = useCallback(
     (bh: BgsBoreholeRecord) => {
@@ -788,6 +841,7 @@ function HistoricMapTab({
   const handleRecenter = useCallback(() => {
     lastInternalLandmarkIdRef.current = null;
     setSelectedId(MAP_LANDMARKS[0].id);
+    setMobilePinCardOpen(false);
     onSelectLandmarkId?.(null);
     setMapView(
       mapInstanceRef.current,
@@ -802,6 +856,10 @@ function HistoricMapTab({
       if (!e?.latlng) return;
       if (measureModeRef.current !== 'off') {
         setMeasurePoints((prev) => [...prev, [e.latlng.lat, e.latlng.lng]]);
+        return;
+      }
+      if (isMobileViewportRef.current) {
+        setMobilePinCardOpen(false);
         return;
       }
       const nextPin = buildCoordinatePinFromLatLon(e.latlng.lat, e.latlng.lng);
@@ -1100,6 +1158,7 @@ function HistoricMapTab({
     setSelectedId,
     setRailMode,
     setLiveStatus,
+    onPinSelect: handlePinSelect,
   });
 
   const activeLayerFilterCount =
@@ -1210,11 +1269,32 @@ function HistoricMapTab({
   );
 
   const handleToggleMoreTools = useCallback(() => {
-    setMoreToolsOpen((prev) => !prev);
+    setMoreToolsOpen((prev) => {
+      const next = !prev;
+      if (next && isMobileViewportRef.current) {
+        setLookAroundOpen(false);
+      }
+      return next;
+    });
+  }, []);
+
+  const handleCloseMoreTools = useCallback(() => {
+    setMoreToolsOpen(false);
+  }, []);
+
+  const handleCloseMobilePinCard = useCallback(() => {
+    setMobilePinCardOpen(false);
   }, []);
 
   const handleToggleLookAround = useCallback(() => {
-    setLookAroundOpen((prev) => !prev);
+    setLookAroundOpen((prev) => {
+      const next = !prev;
+      if (next && isMobileViewportRef.current) {
+        setMoreToolsOpen(false);
+        setMobilePinCardOpen(false);
+      }
+      return next;
+    });
   }, []);
 
   const handleCopyMeasure = useCallback(
@@ -1347,6 +1427,7 @@ function HistoricMapTab({
         onToggleMoreTools={handleToggleMoreTools}
         lookAroundOpen={lookAroundOpen}
         onToggleLookAround={handleToggleLookAround}
+        isMobileViewport={isMobileViewport}
       />
 
       {lookAroundOpen &&
@@ -1481,110 +1562,231 @@ function HistoricMapTab({
           onJumpToCoordinate={handleJumpToCoordinate}
         />
 
-        <HistoricMapRightRail
-          inspectorCardRef={inspectorRef}
-          inspectorHeadingRef={inspectorHeadingRef}
-          inspectorTabRefs={inspectorTabRefs}
-          tourActive={tourActive}
-          railMode={railMode}
-          setRailMode={setRailMode}
-          activeTour={activeTour}
-          activeTourStops={activeTourStops}
-          activeTourStop={activeTourStop}
-          tourStepIndex={tourStepIndex}
-          applyTourStop={applyTourStop}
-          activeTourLandmarkWalk={activeTourLandmarkWalk}
-          activeTourStopStory={activeTourStopStory}
-          activeTourGalleryItems={activeTourGalleryItems}
-          isOnline={isOnline}
-          savingTrailId={savingTrailId}
-          isTrailSaved={isTrailSaved}
-          hasTrailUpdate={hasTrailUpdate}
-          saveTrail={saveTrail}
-          isSpotted={isSpotted}
-          toggleSpotted={toggleSpotted}
-          userLocation={gps.userLocation}
-          onSelectImage={onSelectImage}
-          onOpenStory={onOpenStory}
-          onPrintTrail={onPrintTrail}
-          isPreparingPrint={isPreparingPrint}
-          focusedItemId={focusedItemId}
-          onReturnToSearch={onReturnToSearch}
-          onClearFocus={onClearFocus}
-          selectedLandmark={filters.selectedLandmark}
-          selectedLandmarkWalk={selectedLandmarkWalk}
-          selectedLandmarkStory={filters.selectedLandmarkStory}
-          selectedGalleryItem={filters.selectedGalleryItem}
-          activeAdventure={filters.activeAdventure}
-          activeTrailStories={filters.activeTrailStories}
-          activeTrailStopIndex={filters.activeTrailStopIndex}
-          prevTrailStop={filters.prevTrailStop}
-          nextTrailStop={filters.nextTrailStop}
-          handlePreviousTrailStop={handlePreviousTrailStop}
-          handleAdvanceTrailStop={handleAdvanceTrailStop}
-          copiedInspectorLink={isMapCopySuccess('inspector')}
-          copyInspectorLinkFailed={isMapCopyFailed('inspector')}
-          handleCopyMapLink={handleCopyMapLink}
-          inspectorTabs={filters.inspectorTabs}
-          inspectorTab={inspectorTab}
-          setInspectorTab={setInspectorTab}
-          handleInspectorTabKeyDown={filters.handleInspectorTabKeyDown}
-          onJumpToCompare={onJumpToCompare}
-          onJumpToGallery={onJumpToGallery}
-          onJumpToTimelineEvent={onJumpToTimelineEvent}
-          onFocusBorehole={handleFocusBorehole}
-          onFocusStatutoryHeritage={handleFocusStatutoryHeritage}
-          externalLinksOpen={externalLinksOpen}
-          setExternalLinksOpen={setExternalLinksOpen}
-          currentZoom={mapZoom}
-          historicLayerId={historicLayerId}
-          baseLayerId={baseLayerId}
-          secondaryImageFiles={filters.secondaryImageFiles}
-          secondaryPlatesError={filters.secondaryPlatesError}
-          setSecondaryPlatesRetryNonce={filters.setSecondaryPlatesRetryNonce}
-          secondaryPlatesLoading={filters.secondaryPlatesLoading}
-          galleryDataMod={filters.galleryDataMod}
-          secondaryGalleryItems={filters.secondaryGalleryItems}
-        />
+        {!isMobileViewport && (
+          <HistoricMapRightRail
+            inspectorCardRef={inspectorRef}
+            inspectorHeadingRef={inspectorHeadingRef}
+            inspectorTabRefs={inspectorTabRefs}
+            tourActive={tourActive}
+            railMode={railMode}
+            setRailMode={setRailMode}
+            activeTour={activeTour}
+            activeTourStops={activeTourStops}
+            activeTourStop={activeTourStop}
+            tourStepIndex={tourStepIndex}
+            applyTourStop={applyTourStop}
+            activeTourLandmarkWalk={activeTourLandmarkWalk}
+            activeTourStopStory={activeTourStopStory}
+            activeTourGalleryItems={activeTourGalleryItems}
+            isOnline={isOnline}
+            savingTrailId={savingTrailId}
+            isTrailSaved={isTrailSaved}
+            hasTrailUpdate={hasTrailUpdate}
+            saveTrail={saveTrail}
+            isSpotted={isSpotted}
+            toggleSpotted={toggleSpotted}
+            userLocation={gps.userLocation}
+            onSelectImage={onSelectImage}
+            onOpenStory={onOpenStory}
+            onPrintTrail={onPrintTrail}
+            isPreparingPrint={isPreparingPrint}
+            focusedItemId={focusedItemId}
+            onReturnToSearch={onReturnToSearch}
+            onClearFocus={onClearFocus}
+            selectedLandmark={filters.selectedLandmark}
+            selectedLandmarkWalk={selectedLandmarkWalk}
+            selectedLandmarkStory={filters.selectedLandmarkStory}
+            selectedGalleryItem={filters.selectedGalleryItem}
+            activeAdventure={filters.activeAdventure}
+            activeTrailStories={filters.activeTrailStories}
+            activeTrailStopIndex={filters.activeTrailStopIndex}
+            prevTrailStop={filters.prevTrailStop}
+            nextTrailStop={filters.nextTrailStop}
+            handlePreviousTrailStop={handlePreviousTrailStop}
+            handleAdvanceTrailStop={handleAdvanceTrailStop}
+            copiedInspectorLink={isMapCopySuccess('inspector')}
+            copyInspectorLinkFailed={isMapCopyFailed('inspector')}
+            handleCopyMapLink={handleCopyMapLink}
+            inspectorTabs={filters.inspectorTabs}
+            inspectorTab={inspectorTab}
+            setInspectorTab={setInspectorTab}
+            handleInspectorTabKeyDown={filters.handleInspectorTabKeyDown}
+            onJumpToCompare={onJumpToCompare}
+            onJumpToGallery={onJumpToGallery}
+            onJumpToTimelineEvent={onJumpToTimelineEvent}
+            onFocusBorehole={handleFocusBorehole}
+            onFocusStatutoryHeritage={handleFocusStatutoryHeritage}
+            externalLinksOpen={externalLinksOpen}
+            setExternalLinksOpen={setExternalLinksOpen}
+            currentZoom={mapZoom}
+            historicLayerId={historicLayerId}
+            baseLayerId={baseLayerId}
+            secondaryImageFiles={filters.secondaryImageFiles}
+            secondaryPlatesError={filters.secondaryPlatesError}
+            setSecondaryPlatesRetryNonce={filters.setSecondaryPlatesRetryNonce}
+            secondaryPlatesLoading={filters.secondaryPlatesLoading}
+            galleryDataMod={filters.galleryDataMod}
+            secondaryGalleryItems={filters.secondaryGalleryItems}
+          />
+        )}
       </div>
 
-      {(moreToolsOpen || Boolean(keyword) || isReferenceRecordFocused) && (
-        <HistoricMapDirectories
-          keyword={keyword}
-          q={filters.q}
-          onKeywordChange={handleKeywordChange}
-          parsedCoordinateQuery={filters.parsedCoordinateQuery}
-          onJumpToCoordinate={handleJumpToCoordinate}
-          totalMatchingLayersAndPlates={filters.totalMatchingLayersAndPlates}
-          matchingHistoricOverlays={filters.matchingHistoricOverlays}
-          matchingWmsOverlays={filters.matchingWmsOverlays}
-          matchingAerialViews={filters.matchingAerialViews}
-          matchingLocalPlates={filters.matchingLocalPlates}
-          historicLayerId={historicLayerId}
-          activeWmsIds={activeWmsIds}
-          comparisonMode={comparisonMode}
-          onActivateHistoricOverlay={handleActivateHistoricOverlay}
-          onActivateWmsOverlay={handleToggleWms}
-          onActivateAerialView={handleActivateAerialView}
-          onActivateLocalPlate={handleActivateLocalPlate}
-          filteredLandmarks={filters.filteredLandmarks}
-          selectedLandmarkId={filters.selectedLandmark.id}
-          userLocation={gps.userLocation}
-          selectedTrailId={selectedTrailId}
-          onSelectLandmark={handleSelectLandmark}
-          onResetFilters={handleResetDirectoryFilters}
+      {isMobileViewport && mobilePinCardOpen && !moreToolsOpen && !tourActive && (
+        <MobileMapPinCard
+          landmark={filters.selectedLandmark}
+          walk={selectedLandmarkWalk}
+          hasUserLocation={Boolean(gps.userLocation)}
+          story={filters.selectedLandmarkStory}
+          activeTrailStories={filters.activeTrailStories}
+          galleryItem={filters.selectedGalleryItem}
+          onClose={handleCloseMobilePinCard}
+          onOpenStory={onOpenStory}
           onSelectImage={onSelectImage}
+        />
+      )}
+
+      {isMobileViewport ? (
+        <MobileMapToolsDrawer
+          open={moreToolsOpen}
+          onClose={handleCloseMoreTools}
+          activeLayerFilterCount={activeLayerFilterCount}
+          onResetAllLayersAndFilters={handleResetAllLayersAndFilters}
+          pinFilter={pinFilter}
+          setPinFilter={setPinFilter}
+          selectedTrailId={selectedTrailId}
+          onSelectTrailFilter={handleSelectTrailFilter}
+          onSelectTrail={onSelectTrail}
+          tourActive={tourActive}
+          activeTour={activeTour}
+          onToggleTour={handleToggleTour}
+          onRecenter={handleRecenter}
+          comparisonMode={comparisonMode}
+          onSelectComparisonMode={spyglass.handleSelectComparisonMode}
+          historicOpacity={historicOpacity}
+          activeBaseBadgeLabel={layers.activeBaseBadgeLabel}
+          activeHistoricOverlayLabel={layers.activeHistoricOverlay.label}
+          activeHistoricOverlayShortLabel={layers.activeHistoricOverlay.shortLabel}
+          activeHistoricOverlayEra={layers.activeHistoricOverlay.era}
+          onPreviewOpacity={handlePreviewOpacity}
+          onCommitOpacity={handleCommitOpacity}
+          spyglassPresets={spyglass.spyglassPresets}
+          spyglassLens={spyglassLens}
+          onSelectSpyglassPreset={spyglass.handleSelectSpyglassPreset}
+          historicLayerId={historicLayerId}
+          setHistoricLayerId={setHistoricLayerId}
+          baseLayerId={baseLayerId}
+          setBaseLayerId={setBaseLayerId}
+          onSwapComparisonLayers={layers.handleSwapComparisonLayers}
+          activeExclusivePlate={layers.activeExclusivePlate}
+          activePlateSheetIndex={layers.activePlateSheetIndex}
+          onSelectPlateSheetIndex={handleSelectPlateSheetIndex}
+          showAerialViews={showAerialViews}
+          setShowAerialViews={setShowAerialViews}
+          researchToolsOpen={researchToolsOpen}
+          setResearchToolsOpen={setResearchToolsOpen}
+          tileMode={tileMode}
+          setTileMode={setTileMode}
+          showBoreholes={showBoreholes}
+          setShowBoreholes={setShowBoreholes}
+          showStatutoryHeritage={showStatutoryHeritage}
+          setShowStatutoryHeritage={setShowStatutoryHeritage}
+          measureMode={measureMode}
+          setMeasureMode={setMeasureMode}
+          setMeasurePoints={setMeasurePoints}
+          activeWmsIds={activeWmsIds}
+          onToggleWms={handleToggleWms}
+          showTerraceOutline={showTerraceOutline}
+          setShowTerraceOutline={setShowTerraceOutline}
+          openPlateByFilename={openPlateByFilename}
+          setLiveStatus={setLiveStatus}
+          copiedMapLink={isMapCopySuccess('map')}
+          copyMapLinkFailed={isMapCopyFailed('map')}
+          onCopyMapLink={handleCopyMapLinkToolbar}
+          onPrintMap={handlePrintMapToolbar}
+          isPreparingPrint={isPreparingPrint}
+          filteredLandmarks={filters.filteredLandmarks}
           filteredBoreholes={filters.filteredBoreholes}
           filteredStatutoryHeritage={filters.filteredStatutoryHeritage}
-          focusedItemId={focusedItemId}
-          referenceSectionRef={referenceSectionRef}
-          referencePanelOpen={referencePanelOpen}
-          onToggleReferencePanel={handleToggleReferencePanel}
-          isReferenceRecordFocused={isReferenceRecordFocused}
-          isPrinting={isPrinting}
-          onFocusStatutoryHeritage={handleFocusStatutoryHeritage}
-          onFocusBorehole={handleFocusBorehole}
+          liveCenter={stableLiveCenter}
+          liveZoom={liveZoom}
+          directoryContent={
+            <HistoricMapDirectories
+              keyword={keyword}
+              q={filters.q}
+              onKeywordChange={handleKeywordChange}
+              parsedCoordinateQuery={filters.parsedCoordinateQuery}
+              onJumpToCoordinate={handleJumpToCoordinate}
+              totalMatchingLayersAndPlates={filters.totalMatchingLayersAndPlates}
+              matchingHistoricOverlays={filters.matchingHistoricOverlays}
+              matchingWmsOverlays={filters.matchingWmsOverlays}
+              matchingAerialViews={filters.matchingAerialViews}
+              matchingLocalPlates={filters.matchingLocalPlates}
+              historicLayerId={historicLayerId}
+              activeWmsIds={activeWmsIds}
+              comparisonMode={comparisonMode}
+              onActivateHistoricOverlay={handleActivateHistoricOverlay}
+              onActivateWmsOverlay={handleToggleWms}
+              onActivateAerialView={handleActivateAerialView}
+              onActivateLocalPlate={handleActivateLocalPlate}
+              filteredLandmarks={filters.filteredLandmarks}
+              selectedLandmarkId={filters.selectedLandmark.id}
+              userLocation={gps.userLocation}
+              selectedTrailId={selectedTrailId}
+              onSelectLandmark={handleSelectLandmark}
+              onResetFilters={handleResetDirectoryFilters}
+              onSelectImage={onSelectImage}
+              filteredBoreholes={filters.filteredBoreholes}
+              filteredStatutoryHeritage={filters.filteredStatutoryHeritage}
+              focusedItemId={focusedItemId}
+              referenceSectionRef={referenceSectionRef}
+              referencePanelOpen={referencePanelOpen}
+              onToggleReferencePanel={handleToggleReferencePanel}
+              isReferenceRecordFocused={isReferenceRecordFocused}
+              isPrinting={isPrinting}
+              onFocusStatutoryHeritage={handleFocusStatutoryHeritage}
+              onFocusBorehole={handleFocusBorehole}
+            />
+          }
         />
+      ) : (
+        (moreToolsOpen || Boolean(keyword) || isReferenceRecordFocused) && (
+          <HistoricMapDirectories
+            keyword={keyword}
+            q={filters.q}
+            onKeywordChange={handleKeywordChange}
+            parsedCoordinateQuery={filters.parsedCoordinateQuery}
+            onJumpToCoordinate={handleJumpToCoordinate}
+            totalMatchingLayersAndPlates={filters.totalMatchingLayersAndPlates}
+            matchingHistoricOverlays={filters.matchingHistoricOverlays}
+            matchingWmsOverlays={filters.matchingWmsOverlays}
+            matchingAerialViews={filters.matchingAerialViews}
+            matchingLocalPlates={filters.matchingLocalPlates}
+            historicLayerId={historicLayerId}
+            activeWmsIds={activeWmsIds}
+            comparisonMode={comparisonMode}
+            onActivateHistoricOverlay={handleActivateHistoricOverlay}
+            onActivateWmsOverlay={handleToggleWms}
+            onActivateAerialView={handleActivateAerialView}
+            onActivateLocalPlate={handleActivateLocalPlate}
+            filteredLandmarks={filters.filteredLandmarks}
+            selectedLandmarkId={filters.selectedLandmark.id}
+            userLocation={gps.userLocation}
+            selectedTrailId={selectedTrailId}
+            onSelectLandmark={handleSelectLandmark}
+            onResetFilters={handleResetDirectoryFilters}
+            onSelectImage={onSelectImage}
+            filteredBoreholes={filters.filteredBoreholes}
+            filteredStatutoryHeritage={filters.filteredStatutoryHeritage}
+            focusedItemId={focusedItemId}
+            referenceSectionRef={referenceSectionRef}
+            referencePanelOpen={referencePanelOpen}
+            onToggleReferencePanel={handleToggleReferencePanel}
+            isReferenceRecordFocused={isReferenceRecordFocused}
+            isPrinting={isPrinting}
+            onFocusStatutoryHeritage={handleFocusStatutoryHeritage}
+            onFocusBorehole={handleFocusBorehole}
+          />
+        )
       )}
     </div>
   );
