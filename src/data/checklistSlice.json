@@ -1,0 +1,736 @@
+{
+  "checklist": [
+    {
+      "id": "ir58",
+      "priority": "Priority 1",
+      "title": "Order TNA 1910 Valuation Survey (Field Book + Plot Map)",
+      "reference": "TNA IR 58/79861–80011 + IR 132/6/128 (Staffs XII.14 SE)",
+      "detail": "Strongest single route to 962’s original Trent Terrace number: match assessment numbers on IR 132/6/128 (13th bay from the River Trent bridge; 12th house north of 940) directly to owner, occupier and house number in the IR 58 field book.",
+      "sourceIds": [
+        "tna_ir58_valuation",
+        "tna_ir132_plan"
+      ],
+      "repositoryStatus": "pending"
+    },
+    {
+      "id": "archives",
+      "priority": "Priority 1",
+      "title": "Send Enquiry to Stoke-on-Trent City Archives",
+      "reference": "stoke.archives@stoke.gov.uk · SD 1085 / SD 1222 / SD 1680/3/1",
+      "detail": "Request the early-1950s street-renumbering schedule (Trent Terrace → 938–1018 Leek Road), 1950 vs 1955 Stoke-on-Trent Central electoral registers (Ward 28, S.I. 1955/172, per Staffordshire Archive Service Guide No. 9; note City Archives relocation to Potteries Museum & Art Gallery, ST1 3DW, and copying restrictions), and c.1900–1920 building plans / rate books to lock surnames across the renaming.",
+      "sourceIds": [
+        "stoke_archives_renumbering",
+        "staffs_history_centre",
+        "staffs_archive_guide_9_electoral"
+      ],
+      "repositoryStatus": "pending"
+    },
+    {
+      "id": "hmlr",
+      "priority": "Priority 1",
+      "title": "Download £7 HM Land Registry Title Register & Title Plan",
+      "reference": "gov.uk/search-property-information-land-registry (Neighbour 988 = SF419010)",
+      "detail": "Check the Property and Charges Registers of 962 Leek Road, ST1 6AT for the original 1900–1910 conveyance deed, builder/estate covenants, and any cited Trent Terrace plot number.",
+      "sourceIds": [
+        "hmlr_search_service",
+        "companies_house"
+      ],
+      "repositoryStatus": "pending"
+    },
+    {
+      "id": "nls-maps",
+      "priority": "Priority 2",
+      "title": "Inspect OS County Series & National Grid Sheets for SJ 898 477 on NLS & TNA",
+      "reference": "SJ 898 477 · Staffs XII.14, Staffs XII.SW, SJ8947NE, SJ8947, SJ84NE, SJ94NW, SJ84 & Sheet 110",
+      "detail": "Cross-check the 41 physical bays along the east side from River Trent Bridge (bay 1 = 938/938a) to Heath House Lane (bay 41 = 1018), confirming bay 13 (962) and the dividing passage between 978 and 980 across Staffs XII.14, Staffs XII.SW, SJ8947NE, SJ8947, SJ84NE, SJ94NW, SJ84, and Sheet 110.",
+      "sourceIds": [
+        "nls_os_maps",
+        "nls_os_6inch_1st",
+        "nls_os_25inch_staffs",
+        "nls_os_25k_first_series",
+        "nls_os_natgrid_10k",
+        "alan_godfrey_12_14"
+      ],
+      "repositoryStatus": "pending"
+    },
+    {
+      "id": "staffs-ro",
+      "priority": "Priority 2",
+      "title": "Check Staffordshire Record Office Abbey Road / Leek Road Deeds",
+      "reference": "Staffs RO D4452/2/3/1/1–19 (1875–1970, incl. /1/1 1917, /1/2 1917, /1/3 1924–38, /1/4–8 1875–1924, /1/9 1938, /1/10 1963, /1/11 1964, /1/12–13 1965, /1/14–16 1967, /1/17–18 1969, /1/19 1970)",
+      "detail": "Inspect the 1875–1970 \"Leek Road (formerly Abbey Road), Bucknall\" deeds (D4452/2/3/1/1–19, including the July 1917 Cadman lease D4452/2/3/1/1, 1924 requisitions/abstracts/contract/conveyance /1/4–/1/8 reciting the 28 June 1875 conveyance to C. J. Homer, 1924–1938 schedules /1/3, 28 July 1938 dedication deed /1/9, 1963–1964 conveyancing recital transition /1/10–/1/11, 1965–1969 conveyances /1/12–/1/18, and 1970 deed) and 1980–1981 liquidation records for neighbouring frontage and street-renaming context.",
+      "sourceIds": [
+        "staffs_ro_d4452",
+        "tna_d4452_1_1",
+        "tna_d4452_1_2",
+        "tna_d4452_1_3",
+        "tna_d4452_1_4",
+        "tna_d4452_1_5",
+        "tna_d4452_1_6",
+        "tna_d4452_1_7",
+        "tna_d4452_1_8",
+        "tna_d4452_1_9",
+        "tna_d4452_1_10",
+        "tna_d4452_1_11",
+        "tna_d4452_1_12",
+        "tna_d4452_1_13",
+        "tna_d4452_1_14",
+        "tna_d4452_1_15",
+        "tna_d4452_1_16",
+        "tna_d4452_1_17",
+        "tna_d4452_1_18",
+        "tna_d4452_1_19",
+        "london_gazette_1980_liquidation",
+        "london_gazette_1980_liquidator",
+        "london_gazette_1981_sawmills_final"
+      ],
+      "repositoryStatus": "pending"
+    },
+    {
+      "id": "census",
+      "priority": "Priority 2",
+      "title": "Walk the 1911 & 1921 Censuses + 1939 Register on Findmypast / Ancestry",
+      "reference": "Trent Terrace, Bucknall / Hanley (exclude Norton Green ST6 8PE)",
+      "detail": "Locate anchor households No. 16 (Callear), No. 24 (Leese), No. 38 (Cooper), No. 41 (Brereton), No. 57 (Matthews — verify RG 14 piece), No. 61 (Timmis), No. 77 (Proctor/Procter) and No. 81 (Dutton) in enumerator order, then count to the 13th bay from the River Trent bridge (12th house north of 940).",
+      "sourceIds": [
+        "tna_1911_census_rg14",
+        "london_gazette_1923_dutton"
+      ],
+      "repositoryStatus": "pending"
+    },
+    {
+      "id": "tithe-aerials",
+      "priority": "Priority 3",
+      "title": "Check Historic England Aerial Photo Explorer & TNA Tithe Originals",
+      "reference": "Historic England SJ 898 477 · TNA IR 29/32/43 & IR 30/32/43",
+      "detail": "Search Historic England for 1940s RAF and 1960s OS vertical aerials over SJ 898 477, and inspect TNA tithe originals for pre-development Finney field boundaries.",
+      "sourceIds": [
+        "historic_england_aerials",
+        "tna_tithe_1845"
+      ],
+      "repositoryStatus": "pending"
+    },
+    {
+      "id": "mining",
+      "priority": "Priority 3",
+      "title": "Order CON29M Coal Mining Search & Verify 962 Interior",
+      "reference": "Mining Remediation Authority 2026 Layers · EA Flood 033FWF3TRENT03",
+      "detail": "No mine entry is recorded at 962, but dense shafts lie east and west and the terrace sits between bands of probable shallow workings. Also confirm physically whether 962 has a cellar (956 has one; 1018 does not).",
+      "sourceIds": [
+        "coal_authority_2026",
+        "ea_flood_warning"
+      ],
+      "repositoryStatus": "pending"
+    },
+    {
+      "id": "sro-turnpike-accounts",
+      "priority": "Priority 3",
+      "title": "Inspect Hanley & Bucknall Turnpike Trust Annual Accounts (1822–1875)",
+      "reference": "Staffs RO Q/RUt/3/31/1-51 (51 annual account volumes, 1822–1875)",
+      "detail": "Offline Quarter Sessions annual turnpike account volumes (51 volumes, 1822–1875) for the Hanley & Bucknall Turnpike Trust established under the 1813 Act (53 Geo. III c. 135) and renewed in 1840. Inspect at Staffordshire County Record Office / Staffordshire History Centre for tollgate revenues, Bucknall Bridge maintenance, and pre-terrace frontage works.",
+      "sourceIds": [
+        "sro_qrut_3_31_1_51"
+      ],
+      "repositoryStatus": "pending"
+    }
+  ],
+  "unconfirmedLeads": [
+    {
+      "id": "res-no57-matthews-1911-1919",
+      "recordType": "resident_attestation",
+      "title": "No. 57 Trent Terrace — John Frederick & Annie Maude Mary Matthews",
+      "oldNo": "No. 57",
+      "parish": "Bucknall",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA RG 14 (1911 Census transcription) & Staffs BMD HAN/096/063",
+      "transcriptionStatus": "transcribed",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "1911 Census of England & Wales (TNA RG 14 transcription, awaiting direct piece check) and Staffordshire BMD death index HAN/096/063 (1919).",
+      "sourceIds": [
+        "tna_1911_census_rg14",
+        "staffs_bmd"
+      ],
+      "summary": "Recorded in a 1911 Census (TNA RG 14) transcription at \"57 Leek Road Trent Terrace, Bucknall\" (awaiting direct RG 14 piece check). Annie born c.1865 in Caverswall. John Frederick Matthews died in 1919 aged 55 in Hanley (Staffordshire BMD HAN/096/063)."
+    },
+    {
+      "id": "res-no77-proctor-1918-1947",
+      "recordType": "resident_attestation",
+      "title": "No. 77 Trent Terrace — Frank, Amy (née Smart) & Private Frank Proctor (Procter)",
+      "oldNo": "No. 77",
+      "parish": "Hanley",
+      "repositoryCode": "FRP",
+      "archiveReference": "Fallen Railwaymen 47800 / Service No. 41423; IWM WMR 13561; SMG 1998-9566 / 2009-7188; Staffs BMD SRO/35/011 & LGN/12B/093",
+      "transcriptionStatus": "transcribed",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Fallen Railwaymen Project Item 47800 (Pte Frank Proctor, 41423), IWM War Memorials Register 13561 (NSR Arch, 1922: 'F Proctor'), Science Museum Group 1998-9566 / 2009-7188 (1919 St Paul's Order of Service), Findmypast WWI Memorials (41423), and Staffordshire BMD (SRO/35/011 marriage 1897; Longton death index LGN/12B/093 Mar 1947, registered as 'Procter').",
+      "sourceIds": [
+        "fallen_railwaymen_proctor",
+        "findmypast_proctor",
+        "iwm_memorial_13561_nsr_arch",
+        "smg_1919_st_pauls_railwaymen",
+        "staffs_bmd"
+      ],
+      "summary": "Frank Proctor married Amy Smart in 1897 (Stoke civil marriage, SRO/35/011). CWGC additional-information notes (reproduced via Fallen Railwaymen 47800 and A Street Near You 661673) list parents Frank and Amy Proctor at 77 Trent Terrace, Leek Road, Hanley—which may reflect a post-war next-of-kin address rather than proof that Frank lived there or that the family moved from 28 Heathcote Street by 1918. Son Frank (b. 1900, sisters Dorothy & Gladys) worked as an Apprentice Fitter on the North Staffordshire Railway, enlisted in the 4th Reserve Bn Dorsetshire Regt (41423), died 15 Aug 1918 aged 18 (Londonderry City Cemetery), and is inscribed as \"F Proctor\" on the 1922 NSR Memorial Arch at Stoke-on-Trent station (IWM 13561). Father Frank died Mar 1947 aged 74 (registered as \"Procter\", LGN/12B/093).",
+      "notes": "Unconfirmed pending primary census, directory, or electoral-register proof of the family's residence dates at 77 Trent Terrace: CWGC additional-information notes (reproduced via Fallen Railwaymen 47800 and A Street Near You 661673) list parents Frank and Amy Proctor at 77 Trent Terrace, Leek Road, Hanley, which may be a post-war next-of-kin address rather than proof that Frank lived there or moved by 1918. Source-reliability guardrail (Sync #14): the secondary blog page Londonderry's War — \"Proctor, F (Frank)\" (quarantined in src/data/secondaryLeads.json as lead_londonderrys_war_proctor_1918) repeats CWGC next-of-kin wording rather than providing independent proof of residence, and its claims of a 54-day stay at Foyle Infectious Disease Hospital with cerebrospinal meningitis or Spanish flu are unsubstantiated (footnotes [1] and [2] are generic definitions and global pandemic statistics with no medical or hospital record) and must remain excluded. Verified museum records confirm \"F Proctor\" (Dorsetshire Regiment) on the 1922 NSR Memorial Arch (IWM 13561) and the Wednesday 14 May 1919 St Paul's Cathedral Order of Service booklet in the Science Museum Group Collection (1998-9566 / 2009-7188; nominal roll not yet digitised in public IIIF, accessible via NRM Inreach; retain Wednesday 14 May 1919 as the calendrically coherent SMG catalogue date since 14 May 1919 was a Wednesday whereas 12 May 1919 was a Monday, while noting that an apparent cover-image reading of \"May 12th\" requires a high-resolution visual check before quoting verbatim). CWGC blocks automated lookup with HTTP 403, Findmypast flags its linked matches as AI-generated, and TNA Discovery holds no WO 372 WWI medal index card for service number 41423."
+    },
+    {
+      "id": "lead-cooper-shelton-iron-steel",
+      "recordType": "unconfirmed_lead",
+      "title": "No. 38 Trent Terrace — Cooper Shelton Iron Steel",
+      "oldNo": "No. 38",
+      "parish": "Hanley",
+      "repositoryCode": "IA",
+      "archiveReference": "Transactions of the Ceramic Society (unconfirmed employment lead)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Unconfirmed lead from Ceramic Society membership context; not verified as H. F. Cooper of 38 Trent Terrace.",
+      "sourceIds": [
+        "ia_ceramic_soc_v24"
+      ],
+      "summary": "Unconfirmed hypothesis linking H. F. Cooper to Shelton Iron, Steel & Coal Co. Inspection of Transactions of the Ceramic Society Vol. 21 p. 32 shows admission in a cohort secured by Ashley Myott with no Shelton Iron link found. Strictly excluded from verified resident biographies until primary employment or 1921 Census confirmation.",
+      "notes": "Unconfirmed hypothesis linking H. F. Cooper to Shelton Iron, Steel & Coal Co. Inspection of Transactions of the Ceramic Society Vol. 21 p. 32 shows admission in a cohort secured by Ashley Myott with no Shelton Iron link found. Strictly excluded from verified resident biographies until primary employment or 1921 Census confirmation."
+    },
+    {
+      "id": "lead-unproven-death-candidates",
+      "recordType": "unconfirmed_lead",
+      "title": "Unproven Death Candidates",
+      "parish": "Stoke-on-Trent",
+      "repositoryCode": "SBMD",
+      "archiveReference": "Staffordshire BMD / GRO candidate index entries (unverified)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Unproven civil registration death candidates for Louisa Emma Leese (No. 24) and George James Timmis (No. 61); requires certificate or probate confirmation.",
+      "sourceIds": [
+        "staffs_bmd"
+      ],
+      "summary": "Retained strictly as unconfirmed leads; excluded from verified date spans until GRO certificate or probate verification.",
+      "notes": "Retained strictly as unconfirmed leads; excluded from verified date spans until GRO certificate or probate verification."
+    },
+    {
+      "id": "rec-anglo-saxon-bucknall-etymology",
+      "recordType": "unconfirmed_lead",
+      "title": "Rec Anglo Saxon Bucknall Etymology",
+      "parish": "Stoke-on-Trent",
+      "repositoryCode": "PASTTRACK",
+      "archiveReference": "Staffordshire Past Track ResourceID 21120",
+      "transcriptionStatus": "transcribed",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Staffordshire Past Track, ResourceID 21120 (Bucknall).",
+      "sourceIds": [
+        "pasttrack_bucknall_etymology"
+      ],
+      "summary": "The place-name Bucknall derives from the Old English 'bucca' (buck / male deer, or personal name Bucca) and 'halh' (nook, corner of land, or remote valley), indicating an Anglo-Saxon settlement predating the 1086 Domesday Survey.",
+      "notes": "Quarantined secondary local-history exhibition text (Staffordshire Past Track ResourceID 21120, dated 1086 - 2015 (c.)); does not constitute a primary Anglo-Saxon source."
+    },
+    {
+      "id": "lead-toms-wills-1931-1939-leek-road-renumbering",
+      "recordType": "unconfirmed_lead",
+      "title": "Toms Wills 1931 1939 Leek Road Renumbering",
+      "parish": "Stoke-on-Trent",
+      "repositoryCode": "WEB_SECONDARY",
+      "archiveReference": "Tom's Wills Stoke-on-Trent Card Index (1931–1939, page 3)",
+      "transcriptionStatus": "transcribed",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Tom's Wills Stoke-on-Trent Probate Card Index (derivative card-index leads pending original probate calendar verification).",
+      "sourceIds": [
+        "toms_wills_stoke_index",
+        "stoke_archives_renumbering"
+      ],
+      "summary": "Derivative 1931–1939 probate card-index leads for Stoke-on-Trent list entries at 940, 946, 976, 978 Trent Terrace (Brereton), 994, and 1108 Leek Road, alongside 14 low-numbered Trent Terrace leads (Nos. 4 to 84A) and 4 Abbey Terrace leads (91, Mayfair, 120). Qualifies earlier categorical statements that 1930s 900-series numbering on Leek Road was disproven, pending verification against original National Probate Calendar entries. Detail-page anomaly on 978 Trent Terrace (Brereton): opening the detail view on haine.org.uk (index titled 1931–1939) returned Year: 1958 and truncated name \"BRERE..\" with no forename, grant date, or folio.",
+      "notes": "Strictly quarantined as derivative card-index leads pending original probate calendar checks; does not establish a verified bay bridge for 962 Leek Road. The 978 Trent Terrace (Brereton) entry's date and identity are disputed/unverified pending inspection of the original National Probate Calendar image—do not treat it as proof of a 1930s or 1958 978 Trent Terrace address or conflate it with Sam Brereton of No. 41 Trent Terrace (1914)."
+    },
+    {
+      "id": "lead-pasttrack-21120-brook-house-local-traditions",
+      "recordType": "unconfirmed_lead",
+      "title": "Pasttrack 21120 Brook House Local Traditions",
+      "parish": "Stoke-on-Trent",
+      "repositoryCode": "PASTTRACK",
+      "archiveReference": "Staffordshire Past Track 21120 (Local-History Exhibition Leads)",
+      "transcriptionStatus": "transcribed",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Staffordshire Past Track ResourceID 21120 (Bucknall local-history exhibition text; primary verification pending).",
+      "sourceIds": [
+        "pasttrack_21120"
+      ],
+      "summary": "Local-history exhibition leads preserved in Staffordshire Past Track 21120 record Brook House's c. 1636 date and 1974 reconstruction at Knighton, Bucknall Pickled Onion Wakes, John Tomlinson's 1868 school land gift, and traditions of reused Hulton Abbey stone in Bucknall buildings.",
+      "notes": "Explicitly framed as local-history exhibition leads pending independent primary archival verification."
+    }
+  ],
+  "followUpTasks": [
+    {
+      "id": "followup-brereton-vital-records",
+      "relatedOldNo": "No. 41",
+      "subject": "Sam Brereton — 1911/1921 Census and civil BMD vital-record lookups",
+      "repositoryCode": "IA",
+      "archiveReference": "John Bull #440 Vol. 17 (7 Nov 1914) -> TNA RG 14 / RG 15 & Staffs BMD",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "John Bull, Issue #440 Vol. 17 (7 Nov 1914), Internet Archive; follow-up against 1911/1921 Censuses and Staffordshire BMD.",
+      "sourceUrl": "https://archive.org/details/john-bull/1910-1919/1914/John%20Bull%20%230440v017%20%281914-11-07%29%20%28BNA%29/page/n30/mode/1up?q=%22Trent+Terrace%22",
+      "sourceIds": [
+        "ia_john_bull_1914",
+        "staffs_bmd"
+      ],
+      "notes": "Verify Sam Brereton's household composition, occupation, and birth/death registrations at 41 Trent Terrace, Abbey Road, Hanley."
+    },
+    {
+      "id": "followup-cooper-vital-records",
+      "relatedOldNo": "No. 38",
+      "subject": "H. F. Cooper — full forenames, occupation, and vital-record lookups",
+      "repositoryCode": "IA",
+      "archiveReference": "Transactions of the Ceramic Society Vol. 24 p. xii -> 1921 Census & Staffs BMD",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Transactions of the Ceramic Society Vol. 24 (1925, p. xii), Internet Archive; follow-up against 1921 Census and Staffordshire BMD.",
+      "sourceUrl": "https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22",
+      "sourceIds": [
+        "ia_ceramic_soc_v24",
+        "staffs_bmd"
+      ],
+      "notes": "Confirm H. F. Cooper's full forenames, employer, and civil BMD dates at 38 Trent Terrace, Hanley without conflating unconfirmed industrial leads."
+    },
+    {
+      "id": "followup-leslie-timmis",
+      "relatedOldNo": "No. 61",
+      "subject": "G. J. Timmis post-1960 exit from 61 Trent Terrace & death registration (son George Leslie Timmis resolved)",
+      "repositoryCode": "WELLCOME",
+      "archiveReference": "Stoke Health Reports 1960 (b30139715 p. 10) & 1961 (b30139727 p. 8) -> Offline GRO Death Index / Evening Sentinel / Electoral Registers",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Stoke-on-Trent Annual Health Reports (1960 p. 10; 1961 p. 8, Wellcome b30139727), Who's Who in Staffordshire (1934), and Staffordshire BMD (SR/002/090; 235/01/007).",
+      "sourceUrl": "https://archive.org/details/b30139715/page/10/mode/1up",
+      "sourceIds": [
+        "wellcome_stoke_health_1960",
+        "thepotteries_timmis",
+        "staffs_bmd",
+        "wellcome_stoke_health_1961_b30139727"
+      ],
+      "notes": "Son George Leslie Timmis resolved (b. 1909 Stoke Rural, SR/002/090; m. Gertrude Mountford 1932 at Bucknall Ebenezer Methodist Church, 235/01/007). Alderman G. J. Timmis's exit from Stoke-on-Trent's Health Committee is confirmed by December 1961 (Wellcome b30139727 p. 8). Completed negative-search audit: 1962–1972 Stoke-on-Trent MOH reports (Wellcome b30139739–b30139867), The London Gazette (1955–1995), and Staffordshire BMD (1960–1985) returned zero death notices for George James Timmis. Remaining offline checks: GRO death index, Evening Sentinel obituary, and post-1960 electoral registers for 61 Trent Terrace."
+    },
+    {
+      "id": "followup-ceramic-society-later-vols",
+      "relatedOldNo": "No. 38",
+      "subject": "Later Transactions of the Ceramic Society volumes (Vol. 25+, 1926 onwards)",
+      "repositoryCode": "IA",
+      "archiveReference": "Transactions of the Ceramic Society Vol. 25+ (1926+)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Transactions of the Ceramic Society Vols. 25+ (continuation of Vols. 21–24 membership lists on Internet Archive / library holdings).",
+      "sourceUrl": "https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22",
+      "sourceIds": [
+        "ia_ceramic_soc_v24"
+      ],
+      "notes": "Check Vol. 25 (1925–26) and later annual membership lists to establish the final attested year of H. F. Cooper at 38 Trent Terrace, Hanley."
+    },
+    {
+      "id": "followup-bucknall-saw-mills-location-conflict",
+      "subject": "Reconcile ~600 m Bucknall Saw Mills / H.M. Cylinder Depot map-location conflict before moving any map pin",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D4452/2/3/1/1 (July 1917 Cadman lease & plan) vs. OS Staffordshire XII.14 (1880/1900/1924) & Past Track 35675",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Pringle et al. (2026) BJMH Figs. 4 & 7 (Staffordshire XII.14 panels at ~389740, 347520), Staffordshire Past Track 35675 (SD1480/195-18, Sept 1963), and Staffs RO D4452/2/3/1/1.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/e56d7617-e60e-472e-b3d4-772adfb63f37",
+      "sourceIds": [
+        "bjmh_pringle_2026_cylinder_depot",
+        "pasttrack_35675",
+        "tna_d4452_1_1"
+      ],
+      "notes": "Pringle et al. (2026) Figs. 4 & 7 (OS Staffordshire XII.14 1880/1900/1924 panels at ~389740, 347520) and Past Track 35675 (Sept 1963 travelling-crane legs behind Bucknall Station) place a Bucknall Saw Mill immediately behind Bucknall Station (~600 m south-west of the current 53.0291, -2.1489 pin). Inspect original Staffs RO D4452/2/3/1/1 July 1917 Cadman lease plan and full OS XII.14 sheets before moving any map marker."
+    },
+    {
+      "id": "followup-d4452-1-29-moss-simpson-house-bundles",
+      "subject": "Moss & Simpson builder-estate house bundles (Staffs RO D4452/1/29) — search the wider D4452/1 series for Abbey Road / Trent Terrace house deeds",
+      "repositoryCode": "SRO",
+      "archiveReference": "D4452/1/29/1/10 and siblings D4452/1/29/1/1–16",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Staffordshire Record Office D4452/1/29/1/10, 'Papers relating to 6 houses in Leek Road, Hanley (No.s 112, 114, 116, 118, 120 and 122)', 1900–1907; catalogue description read through The National Archives Discovery on 20 December 2026.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/fd2cfa3b-fd7a-4cfc-9b16-fd4b530f56f0",
+      "sourceIds": [
+        "tna_d4452_1_29_1_10_leek_road_hanley"
+      ],
+      "notes": "D4452/1/29/1 is the house-deed bundle series of the Cobridge builder-landlords Thomas Moss and Samuel Johnson Simpson. Item /10 covers six messuages on Leek Road, Hanley (Nos. 112–122) conveyed to S J Simpson on 29 January 1900, with an Alfred Henry Cook / Robert Audley trust schedule of 1907: evidence of speculative Leek Road house-building by the Moss/Simpson partnership at the turn of the twentieth century. The sibling items name Hamilton Road (Birches Head), Percy Street (Hanley), Abbey Street (Cobridge), Harold Street (Smallthorne), Macclesfield Street (Burslem) and the Jackfield Estate (Burslem), but no item in this series names Abbey Road, Bucknall, or Trent Terrace. Next step: search the wider D4452/1 catalogue (not only the /29 branch) for Abbey Road or Leek Road, Bucknall house bundles, and compare the /10 plan and schedule for any builder or surveyor name that recurs on the Trent Terrace deeds. This is a catalogue-level result only; no original document has been inspected."
+    }
+  ],
+  "excludedHomonyms": [
+    {
+      "name": "Trent Terrace, Ball Lane",
+      "location": "Norton Green, Stoke-on-Trent",
+      "postcode": "ST6 8PE",
+      "reason": "Distinct terrace ~2.5 km north-north-east in Norton Green; strictly excluded from all Bucknall / Hanley / ST1 6AT transcriptions, census walks, and directory records."
+    },
+    {
+      "name": "Bucknall, Lincolnshire (Lindsey)",
+      "location": "Horncastle district, Lincolnshire",
+      "postcode": "LN10",
+      "reason": "Out-of-county parish homonym in Lindsey, Lincolnshire; TNA Board of Education files ED 2/294/13 (C6284245) and ED 21/10857 (C5083351) belong to Bucknall, Lincolnshire and are strictly excluded from Bucknall, Staffordshire records. Lincolnshire Archives manor rolls MON/7/5 and MON/3/14 and Valuation Office files IR 58/10267–10271 also belong to Bucknall, Lincolnshire and are strictly excluded."
+    },
+    {
+      "name": "Blakelow (Swynnerton, Stone & Cheshire)",
+      "location": "Swynnerton / Stone, Staffordshire & Cheshire",
+      "postcode": "ST15 / CW5",
+      "reason": "Out-of-parish place-name homonyms distinct from Blakelow Farm and Blakelow Colliery in Bucknall / Abbey Hulton; strictly excluded from Bucknall colliery and deed transcriptions."
+    },
+    {
+      "name": "Hadleigh Road (Suffolk)",
+      "location": "Ipswich / Hadleigh, Suffolk",
+      "postcode": "IP2 / IP7",
+      "reason": "Out-of-county street-name homonym distinct from Hadleigh Road in Bucknall / Abbey Hulton; strictly excluded from 1950s Stoke-on-Trent street-renaming records."
+    },
+    {
+      "name": "Tanners Road (Paignton, Devon)",
+      "location": "Paignton, Devon",
+      "postcode": "TQ3",
+      "reason": "Out-of-county street-name homonym distinct from Tanners Road, Abbey Hulton, Stoke-on-Trent; strictly excluded."
+    },
+    {
+      "name": "Sutton Dwellings Trust Estate, Trent Vale",
+      "location": "Trent Vale, Stoke-on-Trent",
+      "postcode": "ST4",
+      "reason": "Distinct Stoke-on-Trent Sutton Dwellings estate in Trent Vale (south-west of Stoke); must not be conflated with the Abbey Hulton Sutton Dwellings Trust estate (TLA ACC/2983/219, ACC/2983/221, ACC/2983/298)."
+    },
+    {
+      "name": "Unrelated Beard Records & Uncorroborated Beard Grove / 1947-48 Lord Mayor Claim",
+      "location": "Stoke-on-Trent / Staffordshire",
+      "postcode": "ST1 / ST2",
+      "reason": "Uncorroborated secondary claims that Alderman George William Beard served as 1947-48 Lord Mayor or gave his name to Beard Grove, along with unrelated Beard personal records, are strictly excluded pending primary civic verification."
+    },
+    {
+      "name": "Thorney Abbey Road (Nottinghamshire)",
+      "location": "Thorney / Newark, Nottinghamshire",
+      "postcode": "NG23",
+      "reason": "Out-of-county road-name homonym distinct from Abbey Road (now Leek Road) in Bucknall / Hanley / Abbey Hulton; strictly excluded."
+    },
+    {
+      "name": "Brunswick Wharf (Poplar / Blackwall, London & Barnstaple, Devon)",
+      "location": "Poplar, London & Barnstaple, Devon",
+      "postcode": "E14 / EX31",
+      "reason": "Out-of-county homonyms distinct from Brunswick Wharf in Stoke-on-Trent on the Heath Junction to Brunswick Wharf mineral branch (TNA AN 155/334); strictly excluded."
+    },
+    {
+      "name": "Heath Junction (Cardiff, Nottingham-Sheffield, Washwood Heath & Brindle Heath)",
+      "location": "Cardiff; Nottinghamshire/Yorkshire; Birmingham; Salford",
+      "postcode": "CF14 / B8 / M6",
+      "reason": "Out-of-county railway junction homonyms distinct from Heath Junction on the North Staffordshire / Biddulph Valley corridor (TNA AN 155/334); strictly excluded."
+    },
+    {
+      "name": "Mossfield (Oban, Alness & Fermanagh / Tyrone)",
+      "location": "Argyll & Easter Ross, Scotland; Co. Fermanagh / Co. Tyrone, Northern Ireland",
+      "postcode": "PA34 / IV17 / BT74",
+      "reason": "Out-of-county place-name homonyms distinct from Mossfield Colliery in Longton / Adderley Green, Stoke-on-Trent (TNA COAL 36/634, COAL 34/1497, COAL 77/4823-4824); strictly excluded."
+    },
+    {
+      "name": "Northwood School — TNA ED 161/13651 (C3699659, Hillingdon LEA)",
+      "location": "Northwood, Hillingdon, Middlesex",
+      "postcode": "HA6",
+      "reason": "Out-of-county Middlesex school file (Hillingdon LEA, TNA ED 161/13651, C3699659); strictly excluded from Northwood, Hanley (Stoke-on-Trent) school records."
+    },
+    {
+      "name": "Northwood School — TNA ED 21/35582 (C5239581, Ruislip-Northwood)",
+      "location": "Ruislip-Northwood, Middlesex",
+      "postcode": "HA6",
+      "reason": "Out-of-county Middlesex school file (Ruislip-Northwood, TNA ED 21/35582, C5239581); strictly excluded from Northwood, Hanley records."
+    },
+    {
+      "name": "Northwood Hills School — TNA ED 21/57565 (C6072124, Middlesex)",
+      "location": "Northwood Hills, Middlesex",
+      "postcode": "HA6",
+      "reason": "Out-of-county Middlesex school file (Northwood Hills, TNA ED 21/57565, C6072124); strictly excluded from Northwood, Hanley records."
+    },
+    {
+      "name": "Half Mile Lane School, Northwood — TNA ED 21/12372 (C5084866, Middlesex)",
+      "location": "Northwood, Middlesex",
+      "postcode": "HA6",
+      "reason": "Out-of-county Middlesex school file (Half Mile Lane, TNA ED 21/12372, C5084866); strictly excluded from Northwood, Hanley records."
+    },
+    {
+      "name": "Northwood School, Cowes — TNA ED 21/30389 (C5234371) & ED 161/7577 (C3693585)",
+      "location": "Northwood, Cowes, Isle of Wight",
+      "postcode": "PO31",
+      "reason": "Out-of-county Isle of Wight school files (Cowes, TNA ED 21/30389 and ED 161/7577); strictly excluded from Northwood, Hanley records."
+    },
+    {
+      "name": "Northwood — TNA E 134/24Chas2/East5 (C3708937, Somerset & Dorset)",
+      "location": "Somerset and Dorset",
+      "postcode": "BA / DT",
+      "reason": "Out-of-county Exchequer deposition (TNA E 134/24Chas2/East5, C3708937, Somerset & Dorset); strictly excluded from Northwood, Hanley records."
+    },
+    {
+      "name": "Fenton Record — Stoke City Archives SD4842/12/3/29 (c48976b1-45f0-4d5c-a3b4-29d4dcc3e547)",
+      "location": "Fenton, Stoke-on-Trent",
+      "postcode": "ST4",
+      "reason": "Distinct Fenton township record (SD4842/12/3/29); strictly excluded from Northwood, Hanley archive citations."
+    },
+    {
+      "name": "Modern Personal Bankruptcy Notices (1994-2024, Northwood Park Road & Shrewsbury County Court)",
+      "location": "Northwood Park Road / Shrewsbury County Court",
+      "postcode": "SY1 / ST1",
+      "reason": "Modern personal insolvency/bankruptcy notices (1994-2024, including London Gazette Issue 53637, p. 5456) are non-historical personal data and strictly excluded from the archive."
+    },
+    {
+      "name": "Bucknall, Lincolnshire (TNA CLARKE/3/50 & Thor 1/2/K10/2)",
+      "location": "Bucknall, Horncastle, Lincolnshire",
+      "postcode": "LN10",
+      "reason": "Out-of-county village homonym in Lincolnshire (including TNA CLARKE/3/50 and Thor 1/2/K10/2); strictly excluded from Bucknall, Stoke-on-Trent records."
+    },
+    {
+      "name": "Taunton, Somerset (TNA CRES 38/2410)",
+      "location": "Taunton, Somerset",
+      "postcode": "TA1",
+      "reason": "Out-of-county Crown Estate file (TNA CRES 38/2410, Taunton, Somerset); strictly excluded from Northwood / Birches Head / Bucknall corridor records."
+    },
+    {
+      "name": "Northwood, Ruislip, Middlesex (London Gazette Issue 43725, p. 7322)",
+      "location": "Ruislip-Northwood, Middlesex",
+      "postcode": "HA6",
+      "reason": "Out-of-county Middlesex ecclesiastical/civic notice (London Gazette Issue 43725, p. 7322); strictly excluded from Northwood, Hanley records."
+    },
+    {
+      "name": "St. Matthew's Etruria (1848–1849) & Stoke Old Road (1873 / 1922)",
+      "location": "Etruria & Stoke Old Road, Stoke-on-Trent",
+      "postcode": "ST1 / ST4",
+      "reason": "Distinct Stoke-on-Trent churches/districts (St. Matthew Etruria 1848–1849 and Stoke Old Road 1873/1922); must not be conflated with St. Matthew, Birches Head (Conventional District 1932, Parish 1952, church completed 1959)."
+    },
+    {
+      "name": "Lancashire Hulton (Little Hulton, Over Hulton & Middle Hulton)",
+      "location": "Bolton / Salford, Lancashire (Greater Manchester)",
+      "postcode": "M38 / BL5",
+      "reason": "Out-of-county Lancashire place-name homonyms (Little Hulton, Over Hulton, Middle Hulton); strictly excluded from Hulton Abbey and Abbey Hulton, Staffordshire records."
+    },
+    {
+      "name": "Out-of-Area Bucknall / Abbey Road Gazette Homonyms (Baddeley Green, Norton Green & Stockton Brook)",
+      "location": "Baddeley Green, Norton Green & Stockton Brook",
+      "postcode": "ST2 / ST6 / ST9",
+      "reason": "Excluded address homonym notices in London Gazette Issue 44085 p. 9120 (Baddeley Green), Issue 52018 p. 653 (Norton Green ST6 8PE), and Issue 52107 p. 7711 (Stockton Brook), plus out-of-county Milton/Caldon homonyms (London Gazette 33097, 26226; TNA YHL/PO/PB/5/65/22; DDKE/acc. 7840)."
+    },
+    {
+      "name": "Bucknall, Lincolnshire War Memorials (WMO 156898 & WMO 266061)",
+      "location": "Bucknall, Horncastle, Lincolnshire",
+      "postcode": "LN10 5DT",
+      "reason": "Out-of-county Lincolnshire parish war memorials (WMO 156898 and WMO 266061, LN10 5DT); strictly excluded from Bucknall, Stoke-on-Trent (WMO 110138 / IWM 13666)."
+    },
+    {
+      "name": "Milton, Cambridgeshire War Memorial (WMO 142326)",
+      "location": "Milton, Cambridgeshire",
+      "postcode": "CB24",
+      "reason": "Out-of-county Cambridgeshire parish war memorial (WMO 142326); strictly excluded from Milton, Stoke-on-Trent records."
+    },
+    {
+      "name": "Banbury, Oxfordshire War Memorial (WMO 251197)",
+      "location": "Banbury, Oxfordshire",
+      "postcode": "OX16 2DJ",
+      "reason": "Out-of-county Oxfordshire war memorial (WMO 251197, OX16 2DJ); strictly excluded from Staffordshire corridor memorial records."
+    },
+    {
+      "name": "Norton Green & Norton-le-Moors War Memorials (WMO 268164 & WMO 268593)",
+      "location": "Norton Green / Norton-le-Moors, Stoke-on-Trent",
+      "postcode": "ST6 8PE",
+      "reason": "Distinct northern Stoke-on-Trent parishes (Norton Green WMO 268164, ST6 8PE; Norton-le-Moors WMO 268593); strictly excluded under the Norton Green homonym guardrail."
+    },
+    {
+      "name": "Uncorroborated WWII Carmountside Air-Raid Shelters & Surname-Only TNA Hits (C14151353, C18108581)",
+      "location": "Carmountside / Unlocalised",
+      "postcode": "ST2",
+      "reason": "TNA Discovery returned zero primary records corroborating WWII Carmountside air-raid shelter blog claims, and surname-only TNA hits (C14151353, C18108581) lack verified corridor provenance; strictly excluded."
+    },
+    {
+      "name": "Out-of-County Berry Hill Collieries (Forest of Dean & Mansfield)",
+      "location": "Coleford, Gloucestershire & Mansfield, Nottinghamshire",
+      "postcode": "GL16 / NG18",
+      "reason": "Out-of-county Berry Hill colliery homonyms in the Forest of Dean (Gloucestershire) and Mansfield (Nottinghamshire); strictly excluded from Berry Hill Colliery & Brickworks, Stoke-on-Trent."
+    },
+    {
+      "name": "1945 Portsmouth Gazette False Match (Milton, Portsmouth / s.s. Loch Etive)",
+      "location": "Milton, Portsmouth, Hampshire",
+      "postcode": "PO4",
+      "reason": "False-positive 1945 London Gazette match conflating Milton, Portsmouth with British Aluminium s.s. Loch Etive; strictly excluded from British Aluminium Co. Ltd, Milton, Stoke-on-Trent."
+    },
+    {
+      "name": "Unlocalised Parent-HQ Industrial Notices (London & Worksop) & Modern Personal Bankruptcies (2003–2021)",
+      "location": "London; Worksop, Nottinghamshire; Stoke-on-Trent",
+      "postcode": "EC2 / S80 / ST1",
+      "reason": "Unlocalised London and Worksop parent-HQ corporate notices for Bullers/British Aluminium, modern 2003–2021 personal bankruptcy and probate notices, 2014–2023 administrative ephemera, and unverified HTTP 403 CWGC pages are strictly excluded."
+    },
+    {
+      "name": "Milton Mill (Cumbria, Somerset, Bedfordshire & Berkshire)",
+      "location": "Cumbria; Somerset; Bedfordshire; Berkshire",
+      "postcode": "CA8 / BA7 / MK43 / OX14",
+      "reason": "Out-of-county mill homonyms distinct from Milton Mill on the Caldon Canal / River Trent corridor in Staffordshire; strictly excluded."
+    },
+    {
+      "name": "Endon Mill (Shropshire) & Abbey Mill (Tewkesbury)",
+      "location": "Shropshire & Tewkesbury, Gloucestershire",
+      "postcode": "SY5 / GL20",
+      "reason": "Out-of-county mill homonyms distinct from Abbey Mill (Abbey Hulton) and corridor water mills; strictly excluded."
+    },
+    {
+      "name": "Sneyd Homonyms (London, Bristol, Essington & Bloxwich)",
+      "location": "London; Bristol; Essington & Bloxwich (South Staffordshire / Walsall)",
+      "postcode": "NW2 / BS9 / WV11 / WS3",
+      "reason": "Unrelated Sneyd place-name and street homonyms distinct from Sneyd Colliery, Sneyd Green, and the Keele Sneyd estates in North Staffordshire; strictly excluded."
+    },
+    {
+      "name": "Hanley Castle, Hanley Child, Hanley Hall, Harborne, Henley & Hanley Cemetery (Michigan)",
+      "location": "Worcestershire; Birmingham; Oxfordshire; Michigan, USA",
+      "postcode": "WR8 / B17 / RG9",
+      "reason": "Out-of-county and overseas homonyms distinct from Hanley Municipal Cemetery and municipal utilities in Stoke-on-Trent, Staffordshire; strictly excluded."
+    },
+    {
+      "name": "Hanley William & Hanley Park Homonyms (Worcestershire, Cheshire, Hertfordshire & Anfield, Liverpool)",
+      "location": "Hanley William (Worcs, lat 52.29); Cheshire; Hertfordshire; Liverpool",
+      "postcode": "WR15 / L4",
+      "reason": "Out-of-county homonyms including Geograph 8235403 and 24 sibling Worcestershire photos plus unrelated personal bankruptcy notices; strictly excluded from Hanley Park (NHLE 1001328) and Joiners Square records."
+    },
+    {
+      "name": "Bucknall, Lincolnshire Farm Survey — TNA MAF 32/268/179/17 & MAF 32/268/179/51",
+      "location": "Bucknall, Horncastle, Lincolnshire",
+      "postcode": "LN10",
+      "reason": "Out-of-county National Farm Survey files for Bucknall, Lincolnshire; strictly excluded from Bucknall, Staffordshire records."
+    },
+    {
+      "name": "Devizes Post Office (Wiltshire) — TNA HO 52/11/13 & HO 52/11/36",
+      "location": "Devizes, Wiltshire",
+      "postcode": "SN10",
+      "reason": "Out-of-county Post Office files erroneously surfaced by postal searches; strictly excluded from Ubberley and Joiners Square Post Office records."
+    },
+    {
+      "name": "Non-Corridor Stoke Smoke Control & Border Notices (Gazette 42437, 43243, 44419, 45894, 46388, 46834) & Post-War Bankruptcies (41790, 46031, 46213, 47620)",
+      "location": "Non-corridor Stoke wards & Baddeley Green border",
+      "postcode": "ST2 / ST6 / ST9",
+      "reason": "Out-of-corridor Smoke Control Orders, Baddeley Green border notices, Staffordshire CRO D3164/2/2–2/6, 4641/F/2/51, D997/XI/20, and personal bankruptcy notices; strictly excluded."
+    },
+    {
+      "name": "Bucknall Surname Records (PROB 11/1896/236, MS 11936/557/1236901), Milton Lilbourne (2623/320) & Rejected Inn Gazette Notices (25775, 32888, 33181, 26090)",
+      "location": "Wiltshire & non-corridor surname/insolvency records",
+      "postcode": "SN9",
+      "reason": "Audited surname homonyms, Milton Lilbourne (Wiltshire) pub deed, Land Tax Q/RPL/5/22, and four rejected Gazette pages (Issues 25775 p. 336, 32888 p. 8795, 33181 p. 4611, 26090 p. 5122); strictly excluded from corridor inn records."
+    },
+    {
+      "name": "Bucknall (Lincolnshire) Religious Census & Chapel Deeds — HO 129/429/1/22 & C 54 Lincolnshire Deeds",
+      "location": "Bucknall, Horncastle, Lincolnshire",
+      "postcode": "LN10",
+      "reason": "Out-of-county 1851 Religious Census (HO 129/429/1/22) and three Chancery C 54 chapel deeds for Bucknall, Lincolnshire; strictly excluded."
+    },
+    {
+      "name": "Non-Corridor Northwood & Milton Chapel Homonyms (Shropshire, Derbyshire, Middlesex, Isle of Wight, Gnosall C 54/17155/15, Kent, Cheshire, Somerset, Northants, Oxon, Hants) & Stockton Brook HO 129/372/10",
+      "location": "Multiple out-of-county parishes & Stockton Brook",
+      "postcode": "HA6 / PO31 / ST20 / ST9",
+      "reason": "27 audited out-of-county chapel/charity homonyms, Stockton Brook (HO 129/372/10), and modern personal Gazette notices (L-59501-1172740, L-59566-1219279); strictly excluded."
+    },
+    {
+      "name": "Knightley Eaves Farm (D615/M/4/49, D615/M/4/52) & Ashley Estate (D3272/1/9/9)",
+      "location": "Knightley / Gnosall & Ashley, Staffordshire",
+      "postcode": "ST20 / TF9",
+      "reason": "Distinct Staffordshire parishes outside the Bucknall / Leek Road corridor; strictly excluded from Eaves Farmhouse and Ash Hall records."
+    },
+    {
+      "name": "Swaylands Kent (MAF 32/1034/342/39) & Post-1948 Ham Common Surrey Cassel Hospital Files (MH 115/612, MH 160/1100, BN 37/76, A/KE/736/7)",
+      "location": "Penshurst, Kent & Ham Common, Richmond, Surrey",
+      "postcode": "TN11 / TW10",
+      "reason": "Pre-1940 Kent and post-December 1947 Surrey Cassel Hospital premises files; kept strictly separate from the 1940–1947 wartime tenure at Ash Hall, Bucknall."
+    },
+    {
+      "name": "London Gazette Issue 54007 p. 5616 (13 April 1995) — Moated Site & Limekilns",
+      "location": "Norton Green, Stoke-on-Trent",
+      "postcode": "ST6 8PE",
+      "reason": "Visual PDF inspection confirmed this statutory notice designates a moated site and limekilns in Norton Green (ST6 8PE), not Hulton Abbey (NHLE 1021284) or Lawn Farm (NHLE 1011060)."
+    },
+    {
+      "name": "Rushton Grange (Yorkshire & Northamptonshire)",
+      "location": "Yorkshire / Northamptonshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county homonyms excluded from Staffordshire Rushton Grange (Burslem / Abbey Hulton) archival corpus."
+    },
+    {
+      "name": "Stanley Pool (Congo) & Stanley Reservoir (Mettur Dam, India)",
+      "location": "DR Congo / Tamil Nadu, India",
+      "postcode": "N/A",
+      "reason": "International homonyms excluded from Stanley Reservoir (Stanley Pool, Staffordshire Moorlands) Caldon Canal feeder records."
+    },
+    {
+      "name": "London Gazette Issue 20144, p. 2597 (1842 — Lancaster Special Commission at Liverpool)",
+      "location": "Liverpool, Lancashire",
+      "postcode": "N/A",
+      "reason": "Out-of-county 1842 Special Commission notice for Lancashire (sitting at Liverpool), excluded from the Staffordshire Potteries / Stafford Special Commission corpus."
+    },
+    {
+      "name": "TNA HO 45/268 (1842 — Unconfirmed Staffordshire provenance)",
+      "location": "Non-Staffordshire / Unconfirmed",
+      "postcode": "N/A",
+      "reason": "Excluded from 1842 Staffordshire Potteries disturbances bundle because Staffordshire/Hanley provenance is unconfirmed in TNA catalogue metadata."
+    },
+    {
+      "name": "TNA HO 52 Wiltshire Bucknall Estcourt correspondence",
+      "location": "Wiltshire",
+      "postcode": "N/A",
+      "reason": "Surname/place homonym (Thomas Grimston Bucknall Estcourt MP, Wiltshire correspondence), unrelated to Bucknall, Staffordshire."
+    },
+    {
+      "name": "Bucknall, Shropshire (incl. TNA WO 69/14/87)",
+      "location": "Bucknell / Bucknall, Shropshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Shropshire homonym excluded from Bucknall, Staffordshire military and civil-order registries."
+    },
+    {
+      "name": "Bucknall, Lincolnshire (CCEd locKey=8018, TNA PROB 11/125/318, WO 97/1226/153)",
+      "location": "Bucknall, Lindsey, Lincolnshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Lincolnshire parish homonym strictly excluded from Diocese of Coventry & Lichfield, PCC probate, and military records for Bucknall, Staffordshire."
+    },
+    {
+      "name": "TNA MH 14/74 (Stoke Damerel, Devon) & MH 12/14023/414 (Kidderminster)",
+      "location": "Devon / Worcestershire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Poor Law homonyms (Stoke Damerel, Devon; Kidderminster Union) excluded from Stoke-upon-Trent 425 Poor Law Union records."
+    },
+    {
+      "name": "TNA PROB 11/334/264 (Himley Hall), E 134/9Chas1/Mich41 & Lancashire DL 1/DL 4 Hulton suits",
+      "location": "South Staffordshire / Lancashire",
+      "postcode": "N/A",
+      "reason": "Out-of-corridor estate and Lancashire Little/Over/Middle Hulton suits excluded from Abbey Hulton and Bucknall, North Staffordshire primary records."
+    },
+    {
+      "name": "TNA WO 69/81/126 (Gloucestershire), MH 55/2711, HO 45/13724 & surname-only periodicals",
+      "location": "National / Out-of-County",
+      "postcode": "N/A",
+      "reason": "Excluded out-of-county military/national health files (WO 69/81/126, MH 55/2711, HO 45/13724), inaccessible URL childrensemploym0008grea, and surname-only periodical hits (collieryguardian1061unse p. 153, collectionsfor1921stafuoft)."
+    },
+    {
+      "name": "TNA FS 15/408 (C3117431) — Pig Club Society (Bucknall), 1865–1915 (Reg. no. 439 Lincs. C.I.)",
+      "location": "Bucknall, Lindsey, Lincolnshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Bucknall, Lincolnshire friendly society file (former ref Reg. no. 439 Lincs. C.I., 1865–1915) strictly excluded from Bucknall, Staffordshire social and parish registries."
+    },
+    {
+      "name": "TNA ED 21/34084 (C5238084) — Board of Education School No: 41 (Bucknall), 1919–1932",
+      "location": "Bucknall, Lindsey, Lincolnshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Bucknall, Lincolnshire Board of Education elementary school file (School No: 41, 1919–1932) strictly excluded from Bucknall, Staffordshire school records."
+    },
+    {
+      "name": "TNA ED 21/56461 (C6071021) — Board of Education School No: 41 (Bucknall), 1936",
+      "location": "Bucknall, Lindsey, Lincolnshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Bucknall, Lincolnshire Board of Education elementary school file (School No: 41, 1936) strictly excluded from Bucknall, Staffordshire school records."
+    },
+    {
+      "name": "Sheffield City Archives SY/385/K63/3 (March Street to Wood View, 1910–1913)",
+      "location": "Sheffield, South Yorkshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Sheffield City Archives highway/property record (TNA Discovery 0396a1fa-dccb-454b-ac13-21dfe7b25425, 1910–1913) strictly excluded from Bucknall, Staffordshire corridor records."
+    },
+    {
+      "name": "London Gazette Issue 42582 (26 Jan 1962, p. 712 — Hucknall UDC OCR misread)",
+      "location": "Hucknall, Nottinghamshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Hucknall Urban District Council notice (https://www.thegazette.co.uk/London/issue/42582/page/712) misread by OCR as Bucknall; strictly excluded from Bucknall, Staffordshire records."
+    },
+    {
+      "name": "Out-of-Area Homer, Bucknall, Cowlishaw, Trent Tavern & Ivy House Gazette Homonyms (1875–1983)",
+      "location": "Waterfoot (Lancs), Ilkley (Yorks), Liverpool, London, Birmingham, Folkestone, Cockfosters & Hanley Swan (Worcs)",
+      "postcode": "N/A",
+      "reason": "Verified out-of-area London Gazette homonyms excluded from Bucknall / Hanley, Staffordshire records: Waterfoot (1875), Ilkley (1878), Great Homer-street Liverpool (1884), London (1901), Birmingham (1895 & 1977), Folkestone (1975), Moyse-Bucknall (1919), Basil Charles Bucknall (1918), Charles Gordon Cowlishaw (1918), Trent Tavern Cockfosters (1983), Bucknall-street Oxford-street (1895), and Ivy House Hanley Swan, Worcestershire (1974)."
+    }
+  ]
+}

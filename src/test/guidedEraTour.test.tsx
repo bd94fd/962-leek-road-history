@@ -34,8 +34,8 @@ vi.mock('leaflet', async () => {
   return createLeafletModuleMock(state);
 });
 
-import { PrintModeContext } from '../components/CitationList';
 import HistoricMapTab from '../components/HistoricMapTab';
+import { PrintModeContext } from '../components/PrintModeContext';
 
 describe('MAP_LANDMARKS & GUIDED_TOUR_STOPS data integrity', () => {
   it('ensures every landmark and guided tour stop references valid imageManifest.json files and SOURCES IDs', () => {

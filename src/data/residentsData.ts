@@ -1,5 +1,6 @@
-import { deriveModernResidents, deriveResidents } from './deriveHistory';
+import residentsSlice from './residentsSlice.json';
 import type { ModernResidentRecord, ResidentRecord } from './types';
 
-export const RESIDENTS: ResidentRecord[] = deriveResidents();
-export const MODERN_RESIDENTS: ModernResidentRecord[] = deriveModernResidents();
+export const RESIDENTS: ResidentRecord[] = residentsSlice.residents as ResidentRecord[];
+export const MODERN_RESIDENTS: ModernResidentRecord[] =
+  residentsSlice.modernResidents as ModernResidentRecord[];

@@ -30,9 +30,9 @@ import {
   useState,
 } from 'react';
 import { AERIAL_INDEX, AERIAL_INDEX_BY_FILE } from '../data/aerialIndex';
-import { findComparisonForFile } from '../data/comparisonPairs';
+import { findComparisonMetaForFile } from '../data/comparisonPairsIndex';
 import { LANDMARK_INDEX, LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
-import { MAP_PLATES_BY_FILE } from '../data/mapPlatesIndex';
+import { getCachedMapPlate, loadMapPlatesByFiles } from '../data/mapPlatesShards';
 import type { GalleryItem } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
@@ -823,6 +823,10 @@ const LightboxModal = memo(function LightboxModal({
     GalleryItem
   > | null>(null);
 
+  const [shardedMapPlates, setShardedMapPlates] = useState<ReadonlyMap<string, GalleryItem>>(
+    () => new Map()
+  );
+
   const callerItemsByFile = useMemo(() => {
     const map = new Map<string, GalleryItem>();
     if (item) map.set(item.file, item);
@@ -836,8 +840,11 @@ const LightboxModal = memo(function LightboxModal({
 
   const resolvePlateByFile = useCallback(
     (file: string): GalleryItem | undefined =>
-      callerItemsByFile.get(file) ?? MAP_PLATES_BY_FILE.get(file) ?? lazyGalleryByFile?.get(file),
-    [callerItemsByFile, lazyGalleryByFile]
+      callerItemsByFile.get(file) ??
+      shardedMapPlates.get(file) ??
+      getCachedMapPlate(file) ??
+      lazyGalleryByFile?.get(file),
+    [callerItemsByFile, shardedMapPlates, lazyGalleryByFile]
   );
 
   const { collection, isPlateSaved, togglePlate, setItemNote, setItemTags } = useSavedCollection();
@@ -868,37 +875,8 @@ const LightboxModal = memo(function LightboxModal({
     return files.length >= 2 ? files : [];
   }, [landmarkIds]);
 
-  useEffect(() => {
-    if (lazyGalleryByFile || siblingFiles.length < 2) return;
-    const hasUnindexed = siblingFiles.some(
-      (file) => !callerItemsByFile.has(file) && !MAP_PLATES_BY_FILE.has(file)
-    );
-    if (!hasUnindexed) return;
-    let active = true;
-    void import('../data/galleryData')
-      .then((mod) => {
-        if (active) setLazyGalleryByFile(mod.GALLERY_BY_FILE);
-      })
-      .catch(() => {
-        // Non-fatal: already-indexed sibling plates remain visible
-      });
-    return () => {
-      active = false;
-    };
-  }, [callerItemsByFile, lazyGalleryByFile, siblingFiles]);
-
-  const siblingPlates = useMemo(() => {
-    if (siblingFiles.length < 2) return [];
-    const resolved: GalleryItem[] = [];
-    for (const file of siblingFiles) {
-      const entry = resolvePlateByFile(file);
-      if (entry) resolved.push(entry);
-    }
-    return resolved.length >= 2 ? resolved : [];
-  }, [resolvePlateByFile, siblingFiles]);
-
-  const nearbyPlates = useMemo(() => {
-    if (!item || siblingPlates.length >= 2) return [];
+  const nearbyCandidatesMeta = useMemo(() => {
+    if (!item || siblingFiles.length >= 2) return [];
     let origin: { lat: number; lon: number } | null = null;
     if (landmarkIds.length > 0) {
       const lm = LANDMARK_INDEX_BY_ID.get(landmarkIds[0]);
@@ -912,21 +890,19 @@ const LightboxModal = memo(function LightboxModal({
 
     const seen = new Set<string>([item.file]);
     const candidates: {
-      item: GalleryItem;
+      file: string;
       meters: number;
       distanceBadge: string;
     }[] = [];
 
     const consider = (file: string, lat: number, lon: number) => {
       if (!file || seen.has(file)) return;
-      const galleryItem = resolvePlateByFile(file);
-      if (!galleryItem) return;
       seen.add(file);
       const meters = computeDistanceMeters(origin.lat, origin.lon, lat, lon);
       const bearing = computeBearingDegrees(origin.lat, origin.lon, lat, lon);
       const cardinal = formatCardinalDirection(bearing);
       candidates.push({
-        item: galleryItem,
+        file,
         meters,
         distanceBadge: `${formatNearbyDistance(meters)} ${cardinal}`,
       });
@@ -941,7 +917,87 @@ const LightboxModal = memo(function LightboxModal({
 
     candidates.sort((a, b) => a.meters - b.meters);
     return candidates.slice(0, 6);
-  }, [item, landmarkIds, resolvePlateByFile, siblingPlates.length]);
+  }, [item, landmarkIds, siblingFiles.length]);
+
+  useEffect(() => {
+    const filesToLoad = new Set<string>();
+    for (const file of siblingFiles) {
+      if (!resolvePlateByFile(file)) filesToLoad.add(file);
+    }
+    for (const candidate of nearbyCandidatesMeta) {
+      if (!resolvePlateByFile(candidate.file)) filesToLoad.add(candidate.file);
+    }
+    if (filesToLoad.size === 0) return;
+
+    let active = true;
+    void loadMapPlatesByFiles([...filesToLoad])
+      .then((loaded) => {
+        if (!active) return;
+        if (loaded.size > 0) {
+          setShardedMapPlates((prev) => {
+            const next = new Map(prev);
+            for (const [k, v] of loaded.entries()) {
+              next.set(k, v);
+            }
+            return next;
+          });
+        }
+        if (lazyGalleryByFile || siblingFiles.length < 2) return;
+        const stillMissingSibling = siblingFiles.some(
+          (file) => !callerItemsByFile.has(file) && !loaded.has(file) && !getCachedMapPlate(file)
+        );
+        if (!stillMissingSibling) return;
+        void import('../data/galleryData')
+          .then((mod) => {
+            if (active) setLazyGalleryByFile(mod.GALLERY_BY_FILE);
+          })
+          .catch(() => {
+            // Non-fatal: already-indexed sibling plates remain visible
+          });
+      })
+      .catch(() => {
+        // Non-fatal: caller-provided plates remain visible
+      });
+    return () => {
+      active = false;
+    };
+  }, [
+    callerItemsByFile,
+    lazyGalleryByFile,
+    nearbyCandidatesMeta,
+    resolvePlateByFile,
+    siblingFiles,
+  ]);
+
+  const siblingPlates = useMemo(() => {
+    if (siblingFiles.length < 2) return [];
+    const resolved: GalleryItem[] = [];
+    for (const file of siblingFiles) {
+      const entry = resolvePlateByFile(file);
+      if (entry) resolved.push(entry);
+    }
+    return resolved.length >= 2 ? resolved : [];
+  }, [resolvePlateByFile, siblingFiles]);
+
+  const nearbyPlates = useMemo(() => {
+    if (!item || siblingPlates.length >= 2 || nearbyCandidatesMeta.length === 0) return [];
+    const resolved: {
+      item: GalleryItem;
+      meters: number;
+      distanceBadge: string;
+    }[] = [];
+    for (const candidate of nearbyCandidatesMeta) {
+      const galleryItem = resolvePlateByFile(candidate.file);
+      if (galleryItem) {
+        resolved.push({
+          item: galleryItem,
+          meters: candidate.meters,
+          distanceBadge: candidate.distanceBadge,
+        });
+      }
+    }
+    return resolved;
+  }, [item, nearbyCandidatesMeta, resolvePlateByFile, siblingPlates.length]);
 
   if (!item) return null;
 
@@ -949,7 +1005,7 @@ const LightboxModal = memo(function LightboxModal({
   const isImageFailed = failedFile === item.file;
   const downloadUrl = getLightboxDownloadUrl(item);
   const downloadFilename = getLightboxDownloadFilename(item);
-  const comparisonMatch = findComparisonForFile(item.file) ?? null;
+  const comparisonMatch = findComparisonMetaForFile(item.file) ?? null;
   const detailsVisible = !isMobileViewport || mobileDetailsOpen;
   const plateFilterCss = isImageFailed
     ? undefined
@@ -1714,7 +1770,7 @@ const LightboxModal = memo(function LightboxModal({
                   <button
                     type="button"
                     onClick={() =>
-                      onCompare(comparisonMatch.pair.id, {
+                      onCompare(comparisonMatch.pairId, {
                         beforeIndex: comparisonMatch.beforeIndex,
                         afterIndex: comparisonMatch.afterIndex,
                       })

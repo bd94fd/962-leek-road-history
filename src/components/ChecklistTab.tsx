@@ -63,8 +63,9 @@ import {
   tokenizeQuery,
 } from '../utils/searchPredicates';
 import { type AccessibleTabItem, AccessibleTabList } from './AccessibleTabList';
-import { CitationList, PrintModeContext } from './CitationList';
+import { CitationList } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
+import { PrintModeContext } from './PrintModeContext';
 import { SearchInput } from './SearchInput';
 import { SearchMatchBanner } from './SearchMatchBanner';
 import type { TabFocusQueryProps } from './tabFocusQueryProps';

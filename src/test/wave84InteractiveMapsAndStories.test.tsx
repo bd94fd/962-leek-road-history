@@ -241,7 +241,7 @@ describe('Wave 84 — Area 5: Offline printable map AVIF plate resolution', () =
 });
 
 describe('Wave 84 — Area 6: Comparison viewer keyboard guard, plate picker & story cross-link', () => {
-  it('guards ArrowRight/ArrowLeft in Custom mode, paginates SearchablePlatePicker, and opens linked story', () => {
+  it('guards ArrowRight/ArrowLeft in Custom mode, paginates SearchablePlatePicker, and opens linked story', async () => {
     const onOpenStory = vi.fn();
     const onSelectPair = vi.fn();
 
@@ -264,7 +264,7 @@ describe('Wave 84 — Area 6: Comparison viewer keyboard guard, plate picker & s
     // SearchablePlatePicker should expose category filter chips & incremental pagination
     const allChips = screen.getAllByRole('button', { name: 'Historic Photographs' });
     expect(allChips.length).toBeGreaterThanOrEqual(1);
-    const loadMoreButtons = screen.getAllByRole('button', { name: /Load \d+ more/i });
+    const loadMoreButtons = await screen.findAllByRole('button', { name: /Load \d+ more/i });
     expect(loadMoreButtons.length).toBeGreaterThanOrEqual(1);
   });
 

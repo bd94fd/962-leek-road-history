@@ -156,11 +156,18 @@ export function ArchiveSearch({
 
   const deferredQuery = useDeferredValue(query);
   const groups = useMemo(
-    () => (searchFn ? searchFn(deferredQuery, { includeResearchNotes }) : []),
-    [searchFn, deferredQuery, includeResearchNotes]
+    () =>
+      searchFn
+        ? searchFn(deferredQuery, {
+            includeResearchNotes,
+            maxHitsPerGroup: 6,
+            expandedProviderIds: expandedProviders,
+          })
+        : [],
+    [searchFn, deferredQuery, includeResearchNotes, expandedProviders]
   );
   const totalHits = useMemo(
-    () => groups.reduce((sum, group) => sum + group.hits.length, 0),
+    () => groups.reduce((sum, group) => sum + (group.totalHitCount ?? group.hits.length), 0),
     [groups]
   );
   const hiddenResearchHitCount = useMemo(
@@ -188,6 +195,7 @@ export function ArchiveSearch({
     const items: FlatSearchOption[] = [];
     for (const group of visibleGroups) {
       const isExpanded = expandedProviders.has(group.providerId);
+      const groupTotal = group.totalHitCount ?? group.hits.length;
       const visibleHits = isExpanded ? group.hits : group.hits.slice(0, 6);
       for (const hit of visibleHits) {
         const index = items.length;
@@ -198,7 +206,7 @@ export function ArchiveSearch({
           hit,
         });
       }
-      if (!isExpanded && group.hits.length > 6) {
+      if (!isExpanded && groupTotal > 6) {
         const index = items.length;
         items.push({
           kind: 'overflow',
@@ -207,8 +215,8 @@ export function ArchiveSearch({
           providerId: group.providerId,
           tab: group.tab,
           section: group.section,
-          count: group.hits.length,
-          remainingCount: group.hits.length - 6,
+          count: groupTotal,
+          remainingCount: groupTotal - 6,
           overflowMode: group.overflowMode,
         });
       }
@@ -330,6 +338,16 @@ export function ArchiveSearch({
               if (resolved) {
                 onSelectGalleryItem(resolved);
               }
+            })
+            .catch(() => {
+              onSelectHit(option.hit);
+            });
+        } else if (option.hit.storyId && !option.hit.story) {
+          const targetStoryId = option.hit.storyId;
+          void import('../data/localStories')
+            .then(({ ENRICHED_LOCAL_STORIES }) => {
+              const resolvedStory = ENRICHED_LOCAL_STORIES.find((s) => s.id === targetStoryId);
+              onSelectHit(resolvedStory ? { ...option.hit, story: resolvedStory } : option.hit);
             })
             .catch(() => {
               onSelectHit(option.hit);
@@ -467,9 +485,7 @@ export function ArchiveSearch({
               suppressNextFocusOpenRef.current = false;
               return;
             }
-            if (query.trim().length > 0) {
-              ensureSearchLoaded();
-            }
+            ensureSearchLoaded();
             setOpen(true);
           }}
           onChange={(e) => {

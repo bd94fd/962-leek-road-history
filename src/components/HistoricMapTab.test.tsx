@@ -58,9 +58,9 @@ vi.mock('leaflet', async () => {
   return createLeafletModuleMock(leafletState);
 });
 
-import { PrintModeContext } from './CitationList';
 import HistoricMapTab from './HistoricMapTab';
 import { resetLeafletMockState } from './HistoricMapTab.testUtils';
+import { PrintModeContext } from './PrintModeContext';
 
 describe('mapData integrity', () => {
   it('references only valid gallery files, valid SourceIds, and Stoke-on-Trent corridor coordinates', () => {

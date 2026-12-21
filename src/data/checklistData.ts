@@ -1,11 +1,5 @@
-import archivalRecords from './archivalRecords.json';
-import {
-  deriveChecklist,
-  deriveFollowUpTasks,
-  deriveUnconfirmedLeads,
-  type FollowUpTask,
-  type UnconfirmedLeadItem,
-} from './deriveHistory';
+import checklistSlice from './checklistSlice.json';
+import type { FollowUpTask, UnconfirmedLeadItem } from './deriveHistory';
 import type { ChecklistItem } from './types';
 
 export interface ExcludedHomonymRecord {
@@ -15,8 +9,9 @@ export interface ExcludedHomonymRecord {
   reason: string;
 }
 
-export const CHECKLIST: ChecklistItem[] = deriveChecklist();
-export const UNCONFIRMED_LEADS: UnconfirmedLeadItem[] = deriveUnconfirmedLeads();
-export const FOLLOW_UP_TASKS: FollowUpTask[] = deriveFollowUpTasks();
+export const CHECKLIST: ChecklistItem[] = checklistSlice.checklist as ChecklistItem[];
+export const UNCONFIRMED_LEADS: UnconfirmedLeadItem[] =
+  checklistSlice.unconfirmedLeads as UnconfirmedLeadItem[];
+export const FOLLOW_UP_TASKS: FollowUpTask[] = checklistSlice.followUpTasks as FollowUpTask[];
 export const EXCLUDED_HOMONYMS: readonly ExcludedHomonymRecord[] =
-  (archivalRecords as { excludedHomonyms?: ExcludedHomonymRecord[] }).excludedHomonyms ?? [];
+  checklistSlice.excludedHomonyms as ExcludedHomonymRecord[];

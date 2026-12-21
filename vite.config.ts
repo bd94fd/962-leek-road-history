@@ -22,6 +22,54 @@ export function shouldCopyPublicFile(srcPath: string, publicDir: string): boolea
   return true;
 }
 
+const PUBLIC_COPY_CONCURRENCY = 32;
+
+export async function copyFilteredPublicAssets(
+  publicDir: string,
+  outDir: string,
+  concurrency = PUBLIC_COPY_CONCURRENCY
+): Promise<void> {
+  if (!publicDir || !fs.existsSync(publicDir)) return;
+
+  const targetDirs = new Set<string>([outDir]);
+  const filesToCopy: Array<{ src: string; dest: string }> = [];
+
+  async function walk(currentSrcDir: string, currentDestDir: string): Promise<void> {
+    const entries = await fs.promises.readdir(currentSrcDir, { withFileTypes: true });
+    for (const entry of entries) {
+      const srcPath = path.join(currentSrcDir, entry.name);
+      if (!shouldCopyPublicFile(srcPath, publicDir)) continue;
+      const destPath = path.join(currentDestDir, entry.name);
+      if (entry.isDirectory()) {
+        targetDirs.add(destPath);
+        await walk(srcPath, destPath);
+      } else if (entry.isFile()) {
+        filesToCopy.push({ src: srcPath, dest: destPath });
+      }
+    }
+  }
+
+  await walk(publicDir, outDir);
+
+  await Promise.all(Array.from(targetDirs, (dir) => fs.promises.mkdir(dir, { recursive: true })));
+
+  if (filesToCopy.length === 0) return;
+
+  const workerCount = Math.max(1, Math.min(concurrency, filesToCopy.length));
+  let nextIndex = 0;
+
+  async function worker(): Promise<void> {
+    while (nextIndex < filesToCopy.length) {
+      const idx = nextIndex++;
+      const item = filesToCopy[idx];
+      if (!item) break;
+      await fs.promises.copyFile(item.src, item.dest, fs.constants.COPYFILE_FICLONE);
+    }
+  }
+
+  await Promise.all(Array.from({ length: workerCount }, () => worker()));
+}
+
 function copyFilteredPublicDir(): Plugin {
   let resolvedPublicDir = path.resolve(import.meta.dirname, 'public');
   let resolvedOutDir = path.resolve(import.meta.dirname, 'dist');
@@ -33,12 +81,8 @@ function copyFilteredPublicDir(): Plugin {
       resolvedPublicDir = config.publicDir;
       resolvedOutDir = path.resolve(config.root, config.build.outDir);
     },
-    writeBundle() {
-      if (!resolvedPublicDir || !fs.existsSync(resolvedPublicDir)) return;
-      fs.cpSync(resolvedPublicDir, resolvedOutDir, {
-        recursive: true,
-        filter: (src) => shouldCopyPublicFile(src, resolvedPublicDir),
-      });
+    async writeBundle() {
+      await copyFilteredPublicAssets(resolvedPublicDir, resolvedOutDir);
     },
   };
 }

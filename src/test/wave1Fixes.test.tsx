@@ -11,10 +11,10 @@ vi.mock('leaflet', async () => {
 
 import App from '../App';
 import ChecklistTab from '../components/ChecklistTab';
-import { PrintModeContext } from '../components/CitationList';
 import GalleryView from '../components/GalleryView';
 import { HorizontalScrollStrip } from '../components/HorizontalScrollStrip';
 import OverviewTab from '../components/OverviewTab';
+import { PrintModeContext } from '../components/PrintModeContext';
 import TerraceTab from '../components/TerraceTab';
 import TimelineTab from '../components/TimelineTab';
 import { GALLERY_ITEMS } from '../data/galleryData';

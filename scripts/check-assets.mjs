@@ -4,6 +4,7 @@ import path from 'node:path';
 import { loadTsModule } from './generate-storytelling-indexes.mjs';
 import { hydrateImageVariantsMap } from './lib/image-variant-hydration.mjs';
 import { MEDIA_CATALOGS, resolveCatalogPath } from './lib/media-catalogs.mjs';
+import { loadTsModules } from './lib/ts-module-loader.mjs';
 import { isRawCatalogCreator as isRawCatalogCreatorString } from './sync-commons-assets.mjs';
 import {
   escapeMarkdownAlt,
@@ -1839,9 +1840,9 @@ async function runCheckAssets() {
   const PUBLIC_AUDIO_DIR = path.join(ROOT, 'public', 'audio');
   const expectedAudioTrackKeys = new Set();
   try {
-    const [storiesMod, mapDataMod] = await Promise.all([
-      loadTsModule(LOCAL_STORIES_PATH),
-      loadTsModule(path.join(ROOT, 'src', 'data', 'mapData.ts')),
+    const [storiesMod, mapDataMod] = await loadTsModules([
+      LOCAL_STORIES_PATH,
+      path.join(ROOT, 'src', 'data', 'mapData.ts'),
     ]);
     for (const story of storiesMod.LOCAL_STORIES ?? []) {
       if (story?.id) expectedAudioTrackKeys.add(`story:${story.id}`);

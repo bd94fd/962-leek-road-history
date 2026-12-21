@@ -29,14 +29,33 @@ const IGNORED_SRC_FILES = new Set(['src/main.tsx', 'src/vite-env.d.ts']);
  */
 const ALLOWED_UNUSED_EXPORTS = new Set([
   // Referenced by scripts/validate-archive.mjs parity checks
+  'src/data/comparisonPairsIndex.ts:COMPARISON_FILE_MATCH_BY_FILE',
   'src/data/comparisonPairsIndex.ts:COMPARISON_PAIR_ID_BY_LANDMARK',
   'src/data/comparisonPairsIndex.ts:COMPARISON_PAIR_IDS_BY_LANDMARK',
   'src/data/comparisonPairsIndex.ts:COMPARISON_PAIR_SHORT_LABELS',
   // Validated via regex parity checks in scripts/check-assets.mjs
   'src/data/overviewData.ts:GALLERY_COUNT',
   'src/data/overviewData.ts:HERO_FILE',
-  // Consumed at build time by scripts/generate-storytelling-indexes.mjs (via esbuild loadTsModule)
+  // Consumed at build time by scripts/generate-storytelling-indexes.mjs & validate-archive.mjs (via loadTsModule)
+  'src/data/deriveHistory.ts:ARCHIVAL_DATASET',
+  'src/data/deriveHistory.ts:deriveBayNumberingBridge',
+  'src/data/deriveHistory.ts:deriveChecklist',
+  'src/data/deriveHistory.ts:deriveFollowUpTasks',
+  'src/data/deriveHistory.ts:deriveModernResidents',
+  'src/data/deriveHistory.ts:deriveResidents',
+  'src/data/deriveHistory.ts:deriveUnconfirmedLeads',
+  'src/utils/archiveSearchBuilder.ts:buildArchiveSearchArtifacts',
   'src/utils/sourceBacklinks.ts:getSourceBacklinkIndex',
+  // Dynamically imported on demand by CitationList.tsx when collapsed source IDs lack inline tiers
+  'src/data/sourceTierIndex.ts:getSourceTierById',
+  // Retained public helpers after sharded plate and in-place map marker migrations
+  'src/data/timelinePlatesShards/index.ts:loadAllTimelinePlates',
+  'src/data/timelineSpatialPlatesIndex.ts:TIMELINE_SPATIAL_PLATES_BY_FILE',
+  'src/data/timelineSpatialPlatesIndex.ts:resolveTimelineSpatialPlates',
+  'src/hooks/useLeafletClusteredPins.ts:renderClusteredLeafletPins',
+  // Diagnostic/test helpers for batched esbuild TS module loader
+  'scripts/lib/ts-module-loader.mjs:getTsModuleLoaderTempDir',
+  'scripts/lib/ts-module-loader.mjs:resetTsModuleLoaderCache',
   // Public combined audio hook retained for backwards compatibility after Wave 87 split context migration
   'src/contexts/AudioTourContext.tsx:useAudioTour',
   // Retained gallery resolver utility covered by evidenceLinks.test.ts and wave27Performance.test.tsx

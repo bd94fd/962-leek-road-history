@@ -1,5 +1,5 @@
 import { BookOpen, Compass, Footprints, Map as MapIcon } from 'lucide-react';
-import { Suspense, useEffect, useState } from 'react';
+import { memo, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { PRIMARY_NAV_LABELS } from '../constants/navigationLabels';
 import { FEATURED_STORY, STORIES_COUNT } from '../data/landingData';
 import landingHeroMediaJson from '../data/landingHeroMedia.json';
@@ -67,7 +67,7 @@ function ExploreBelowFoldPlaceholder() {
   );
 }
 
-export default function ExploreTab({
+const ExploreTab = memo(function ExploreTab({
   onSelectTab,
   onStartGuidedWalk,
   onJumpToMapLandmark,
@@ -99,35 +99,47 @@ export default function ExploreTab({
   const proximityFilter: ProximityFilter = controlledProximityFilter ?? internalProximityFilter;
   const themeFilter: HashStoryTheme = controlledThemeFilter ?? internalThemeFilter;
 
-  const setSelectedAdventure = (
-    next:
-      | WalkingAdventureId
-      | null
-      | ((prev: WalkingAdventureId | null) => WalkingAdventureId | null)
-  ) => {
-    const resolved = typeof next === 'function' ? next(selectedAdventure) : next;
-    if (onSelectAdventure) {
-      onSelectAdventure(resolved);
-    } else {
-      setInternalSelectedAdventure(resolved);
-    }
-  };
+  const selectedAdventureRef = useRef<WalkingAdventureId | null>(selectedAdventure);
+  selectedAdventureRef.current = selectedAdventure;
 
-  const setProximityFilter = (next: ProximityFilter) => {
-    if (onProximityFilterChange) {
-      onProximityFilterChange(next);
-    } else {
-      setInternalProximityFilter(next);
-    }
-  };
+  const setSelectedAdventure = useCallback(
+    (
+      next:
+        | WalkingAdventureId
+        | null
+        | ((prev: WalkingAdventureId | null) => WalkingAdventureId | null)
+    ) => {
+      const resolved = typeof next === 'function' ? next(selectedAdventureRef.current) : next;
+      if (onSelectAdventure) {
+        onSelectAdventure(resolved);
+      } else {
+        setInternalSelectedAdventure(resolved);
+      }
+    },
+    [onSelectAdventure]
+  );
 
-  const setThemeFilter = (next: HashStoryTheme) => {
-    if (onThemeFilterChange) {
-      onThemeFilterChange(next);
-    } else {
-      setInternalThemeFilter(next);
-    }
-  };
+  const setProximityFilter = useCallback(
+    (next: ProximityFilter) => {
+      if (onProximityFilterChange) {
+        onProximityFilterChange(next);
+      } else {
+        setInternalProximityFilter(next);
+      }
+    },
+    [onProximityFilterChange]
+  );
+
+  const setThemeFilter = useCallback(
+    (next: HashStoryTheme) => {
+      if (onThemeFilterChange) {
+        onThemeFilterChange(next);
+      } else {
+        setInternalThemeFilter(next);
+      }
+    },
+    [onThemeFilterChange]
+  );
 
   const [belowFoldRetryTick, setBelowFoldRetryTick] = useState(0);
   const [lookAroundOpen, setLookAroundOpen] = useState(false);
@@ -175,7 +187,7 @@ export default function ExploreTab({
   const resolvedOfflineTrailStatus = externalOfflineTrailStatus ?? fallbackOfflineTrailStatus;
   const heroPhoto = landingHeroMediaJson as ExploreMediaEntry;
 
-  const handleStartFeaturedStory = () => {
+  const handleStartFeaturedStory = useCallback(() => {
     void import('../data/localStoriesIndex')
       .then(({ LOCAL_STORY_SUMMARIES }) => {
         onOpenStory(
@@ -186,7 +198,7 @@ export default function ExploreTab({
       .catch(() => {
         onOpenStory(FEATURED_STORY.id, [FEATURED_STORY.id]);
       });
-  };
+  }, [onOpenStory]);
 
   return (
     <div className="space-y-3 sm:space-y-8">
@@ -356,4 +368,6 @@ export default function ExploreTab({
       )}
     </div>
   );
-}
+});
+
+export default ExploreTab;

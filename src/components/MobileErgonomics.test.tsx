@@ -429,13 +429,14 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
 
     // Switching to Victorian 012-SE (calibrated in Wave 73) shows calibrated mobile badges and legend
     await user.click(screen.getByRole('button', { name: /Victorian \(/i }));
-    const layerBtns = within(
-      within(eraPanel).getByRole('group', { name: 'Era map layers' })
-    ).getAllByRole('button');
-    const altPlateBtn = layerBtns.find((btn) =>
-      (btn.getAttribute('title') ?? '').includes('012-SE')
-    );
-    expect(altPlateBtn).toBeTruthy();
+    let altPlateBtn: HTMLElement | undefined;
+    await waitFor(() => {
+      const layerBtns = within(
+        within(eraPanel).getByRole('group', { name: 'Era map layers' })
+      ).getAllByRole('button');
+      altPlateBtn = layerBtns.find((btn) => (btn.getAttribute('title') ?? '').includes('012-SE'));
+      expect(altPlateBtn).toBeTruthy();
+    });
     if (altPlateBtn) {
       await user.click(altPlateBtn);
     }

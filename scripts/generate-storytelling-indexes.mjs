@@ -2,8 +2,8 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import * as esbuild from 'esbuild';
 import { compactImageVariant, hydrateImageVariantsMap } from './lib/image-variant-hydration.mjs';
+import { loadTsModule, loadTsModules } from './lib/ts-module-loader.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -16,8 +16,9 @@ const LOCAL_STORIES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'localStoriesInd
 const WALKTHROUGHS_INDEX_PATH = path.join(ROOT, 'src', 'data', 'walkthroughsIndex.ts');
 const TIMELINE_SPATIAL_LAYERS_PATH = path.join(ROOT, 'src', 'data', 'timelineSpatialLayers.ts');
 const TIMELINE_DATA_PATH = path.join(ROOT, 'src', 'data', 'timelineData.ts');
-const RESIDENTS_DATA_PATH = path.join(ROOT, 'src', 'data', 'residentsData.ts');
+const DERIVE_HISTORY_PATH = path.join(ROOT, 'src', 'data', 'deriveHistory.ts');
 const SOURCES_DATA_PATH = path.join(ROOT, 'src', 'data', 'sources.ts');
+const ARCHIVE_SEARCH_BUILDER_PATH = path.join(ROOT, 'src', 'utils', 'archiveSearchBuilder.ts');
 const IMAGE_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 const IMAGE_VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const MAP_PLATES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'mapPlatesIndex.json');
@@ -32,6 +33,25 @@ const COMPARISON_PLATES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'comparisonP
 const STORY_RESIDENTS_INDEX_PATH = path.join(ROOT, 'src', 'data', 'storyResidentsIndex.ts');
 const LANDMARK_TIMELINE_INDEX_PATH = path.join(ROOT, 'src', 'data', 'landmarkTimelineIndex.ts');
 const SOURCE_TIER_INDEX_PATH = path.join(ROOT, 'src', 'data', 'sourceTierIndex.json');
+const RESIDENTS_SLICE_PATH = path.join(ROOT, 'src', 'data', 'residentsSlice.json');
+const BAY_NUMBERING_BRIDGE_PATH = path.join(ROOT, 'src', 'data', 'bayNumberingBridge.json');
+const CHECKLIST_SLICE_PATH = path.join(ROOT, 'src', 'data', 'checklistSlice.json');
+const ARCHIVE_SLOT_SOURCE_MAP_PATH = path.join(ROOT, 'src', 'data', 'archiveSlotSourceMap.json');
+const ARCHIVE_SEARCH_CORE_INDEX_PATH = path.join(
+  ROOT,
+  'src',
+  'data',
+  'archiveSearchCoreIndex.json'
+);
+const ARCHIVE_SEARCH_RESEARCH_INDEX_PATH = path.join(
+  ROOT,
+  'src',
+  'data',
+  'archiveSearchResearchIndex.json'
+);
+const TIMELINE_PLATES_SHARDS_DIR = path.join(ROOT, 'src', 'data', 'timelinePlatesShards');
+const COMPARISON_PLATES_SHARDS_DIR = path.join(ROOT, 'src', 'data', 'comparisonPlatesShards');
+const MAP_PLATES_SHARDS_DIR = path.join(ROOT, 'src', 'data', 'mapPlatesShards');
 const SOURCE_BACKLINKS_UTIL_PATH = path.join(ROOT, 'src', 'utils', 'sourceBacklinks.ts');
 const SOURCE_BACKLINKS_DIR = path.join(ROOT, 'src', 'data', 'sourceBacklinks');
 const SOURCE_BACKLINKS_INDEX_TS_PATH = path.join(SOURCE_BACKLINKS_DIR, 'index.ts');
@@ -39,6 +59,19 @@ const PUBLIC_STORIES_DIR = path.join(ROOT, 'public', 'data', 'stories');
 const STORY_MANIFEST_VERSION_PATH = path.join(ROOT, 'src', 'data', 'storyManifestVersion.ts');
 export const BACKLINK_BUCKET_COUNT = 32;
 export const BACKLINK_SHARD_FILE_RE = /^(?:b\d+|bucket-.*)\.json$/;
+export const PLATE_BUCKET_COUNT = 16;
+const PLATE_SHARD_FILE_RE = /^(?:b\d+|era-.*|core)\.json$/;
+const TIMELINE_CHAPTER_COVER_FILES = [
+  'commons_1962_bucknall_northwood_station.jpg',
+  'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg',
+  'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
+  'pasttrack_1942_bomb_damage_heath_house_lane.png',
+  'commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg',
+  'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
+  'commons_2017_hulton_abbey_5487625.jpg',
+  'commons_2020_st_mary_church_bucknall_6493201.jpg',
+  'commons_2009_river_trent_bucknall_park_1501636.jpg',
+];
 
 /**
  * Legacy guided-tour stop landmarks that must remain in WALKTHROUGH_LANDMARK_META.
@@ -46,22 +79,9 @@ export const BACKLINK_SHARD_FILE_RE = /^(?:b\d+|bucket-.*)\.json$/;
 const EXTRA_WALKTHROUGH_LANDMARK_IDS = ['heath-house-1942-bomb'];
 
 /**
- * Loads a TypeScript module into Node ESM in memory via esbuild without writing
- * temporary files to disk.
+ * Re-exported from `scripts/lib/ts-module-loader.mjs` for backward compatibility.
  */
-export async function loadTsModule(absPath) {
-  const result = await esbuild.build({
-    entryPoints: [absPath],
-    bundle: true,
-    format: 'esm',
-    platform: 'node',
-    write: false,
-    logLevel: 'silent',
-  });
-  const code = result.outputFiles[0].text;
-  const dataUrl = `data:text/javascript;base64,${Buffer.from(code, 'utf8').toString('base64')}`;
-  return import(dataUrl);
-}
+export { loadTsModule };
 
 function quoteStr(value) {
   return `'${String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
@@ -142,6 +162,46 @@ function buildComparisonPairsIndexContent(comparisonPairs, localStories) {
     return `  ${quoteStr(pair.id)}: ${quoteStr(label)},`;
   });
 
+  const pairMetaLines = comparisonPairs.map(
+    (pair) =>
+      `  ${quoteStr(pair.id)}: [${quoteStr(pair.title)}, ${pair.landmarkId ? quoteStr(pair.landmarkId) : 'undefined'}],`
+  );
+
+  // Build file -> [pairId, role ('b'|'a'), beforeIndex, afterIndex] matching comparisonPairs.ts
+  const fileMatchMap = new Map();
+  for (const pair of comparisonPairs) {
+    if (pair.beforeFile && !fileMatchMap.has(pair.beforeFile)) {
+      const beforeList = pair.alternates?.before?.length
+        ? pair.alternates.before
+        : [pair.beforeFile];
+      const idx = Math.max(beforeList.indexOf(pair.beforeFile), 0);
+      fileMatchMap.set(pair.beforeFile, [pair.id, 'b', idx, 0]);
+    }
+    if (pair.afterFile && !fileMatchMap.has(pair.afterFile)) {
+      const afterList = pair.alternates?.after?.length ? pair.alternates.after : [pair.afterFile];
+      const idx = Math.max(afterList.indexOf(pair.afterFile), 0);
+      fileMatchMap.set(pair.afterFile, [pair.id, 'a', 0, idx]);
+    }
+  }
+  for (const pair of comparisonPairs) {
+    const altBefore = pair.alternates?.before ?? [];
+    for (let i = 0; i < altBefore.length; i += 1) {
+      if (!fileMatchMap.has(altBefore[i])) {
+        fileMatchMap.set(altBefore[i], [pair.id, 'b', i, 0]);
+      }
+    }
+    const altAfter = pair.alternates?.after ?? [];
+    for (let i = 0; i < altAfter.length; i += 1) {
+      if (!fileMatchMap.has(altAfter[i])) {
+        fileMatchMap.set(altAfter[i], [pair.id, 'a', 0, i]);
+      }
+    }
+  }
+  const fileMatchLines = [...fileMatchMap.entries()].map(
+    ([file, [pairId, role, beforeIndex, afterIndex]]) =>
+      `  ${quoteStr(file)}: [${quoteStr(pairId)}, ${quoteStr(role)}, ${beforeIndex}, ${afterIndex}],`
+  );
+
   const pairCount = comparisonPairs.length;
 
   return `/**
@@ -212,6 +272,43 @@ export function findComparisonIdsForStory(storyId: string, landmarkId?: string):
     return COMPARISON_PAIR_IDS_BY_STORY[storyId];
   }
   return landmarkId ? findComparisonIdsForLandmark(landmarkId) : [];
+}
+
+export interface ComparisonFileMetaMatch {
+  pairId: string;
+  role: 'before' | 'after';
+  title: string;
+  landmarkId?: string;
+  beforeIndex: number;
+  afterIndex: number;
+}
+
+const COMPARISON_PAIR_META_BY_ID: Readonly<Record<string, readonly [string, string | undefined]>> = {
+${pairMetaLines.join('\n')}
+};
+
+export const COMPARISON_FILE_MATCH_BY_FILE: Readonly<
+  Record<string, readonly [string, 'b' | 'a', number, number]>
+> = {
+${fileMatchLines.join('\n')}
+};
+
+/**
+ * Resolves compact Then & Now comparison metadata for a gallery filename without
+ * statically importing \`src/data/comparisonPairs.ts\`.
+ */
+export function findComparisonMetaForFile(file: string): ComparisonFileMetaMatch | undefined {
+  if (!Object.hasOwn(COMPARISON_FILE_MATCH_BY_FILE, file)) return undefined;
+  const [pairId, roleCode, beforeIndex, afterIndex] = COMPARISON_FILE_MATCH_BY_FILE[file];
+  const pairMeta = COMPARISON_PAIR_META_BY_ID[pairId];
+  return {
+    pairId,
+    role: roleCode === 'b' ? 'before' : 'after',
+    title: pairMeta?.[0] ?? getComparisonPairLabel(pairId),
+    landmarkId: pairMeta?.[1],
+    beforeIndex,
+    afterIndex,
+  };
 }
 `;
 }
@@ -1089,6 +1186,236 @@ export async function computeSourceBacklinksShards() {
  * Computes the expected contents of all derived eager storytelling indexes
  * from the canonical data modules without writing to disk.
  */
+function slugifyTimelineEra(era) {
+  return String(era)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function buildPlateShards({ files, galleryByFile, bucketCount, exportPrefix }) {
+  const sorted = [...files].sort((a, b) => a.localeCompare(b));
+  const perBucket = Math.max(1, Math.ceil(sorted.length / bucketCount));
+  const buckets = [];
+  const maxKeys = [];
+
+  for (let i = 0; i < bucketCount; i += 1) {
+    const slice = sorted.slice(i * perBucket, (i + 1) * perBucket);
+    const maxKey = slice.length > 0 ? slice[slice.length - 1] : (maxKeys[i - 1] ?? '');
+    maxKeys.push(maxKey);
+    buckets.push({
+      fileName: formatBucketFileName(i),
+      content: buildScopedPlateIndexJson({ files: slice, galleryByFile, minify: true }),
+    });
+  }
+
+  const loaderLines = buckets.map(
+    (b, idx) =>
+      `  ${idx}: () => import('./${b.fileName}').then((m) => m.default as CompactPlateRecord[]),`
+  );
+
+  const indexTs = `/**
+ * Auto-generated by \`npm run sync:storytelling-indexes\`.
+ * Sharded plate lookup buckets (${bucketCount} sorted-key-range chunks).
+ */
+import { hydrateImageVariant, type RawImageVariantEntry } from '../../utils/imageVariantHydration';
+import type { GalleryItem } from '../types';
+
+type CompactPlateRecord = Omit<GalleryItem, 'variant'> & { v?: RawImageVariantEntry };
+
+const MAX_KEYS: readonly string[] = ${JSON.stringify(maxKeys)};
+
+const BUCKET_LOADERS: Readonly<Record<number, () => Promise<CompactPlateRecord[]>>> = {
+${loaderLines.join('\n')}
+};
+
+const loadedBuckets = new Map<number, ReadonlyMap<string, GalleryItem>>();
+const inflightBuckets = new Map<number, Promise<ReadonlyMap<string, GalleryItem>>>();
+
+function bucketIndexForFile(file: string): number {
+  let lo = 0;
+  let hi = MAX_KEYS.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (file.localeCompare(MAX_KEYS[mid]) <= 0) {
+      hi = mid;
+    } else {
+      lo = mid + 1;
+    }
+  }
+  return lo;
+}
+
+function hydrateBucket(records: readonly CompactPlateRecord[]): ReadonlyMap<string, GalleryItem> {
+  const map = new Map<string, GalleryItem>();
+  for (const { v, ...item } of records) {
+    map.set(item.file, { ...item, variant: hydrateImageVariant(item.file, v) });
+  }
+  return map;
+}
+
+async function loadBucket(idx: number): Promise<ReadonlyMap<string, GalleryItem>> {
+  const cached = loadedBuckets.get(idx);
+  if (cached) return cached;
+  let pending = inflightBuckets.get(idx);
+  if (!pending) {
+    const loader = BUCKET_LOADERS[idx];
+    if (!loader) return new Map();
+    pending = loader().then((records) => {
+      const hydrated = hydrateBucket(records);
+      loadedBuckets.set(idx, hydrated);
+      inflightBuckets.delete(idx);
+      return hydrated;
+    });
+    inflightBuckets.set(idx, pending);
+  }
+  return pending;
+}
+
+export function getCached${exportPrefix}Plate(file: string): GalleryItem | undefined {
+  return loadedBuckets.get(bucketIndexForFile(file))?.get(file);
+}
+
+export async function load${exportPrefix}PlatesByFiles(
+  files: readonly string[]
+): Promise<ReadonlyMap<string, GalleryItem>> {
+  const bucketIds = new Set<number>();
+  for (const file of files) {
+    if (file) bucketIds.add(bucketIndexForFile(file));
+  }
+  await Promise.all([...bucketIds].map((id) => loadBucket(id)));
+  const result = new Map<string, GalleryItem>();
+  for (const file of files) {
+    const item = getCached${exportPrefix}Plate(file);
+    if (item) result.set(file, item);
+  }
+  return result;
+}
+`;
+
+  return { buckets, indexTs };
+}
+
+function buildTimelinePlatesShards(timelineSpatialMod, galleryByFile) {
+  const layers = timelineSpatialMod.TIMELINE_SPATIAL_LAYERS ?? {};
+  const coreFiles = new Set(TIMELINE_CHAPTER_COVER_FILES);
+  const allLayer = layers.All;
+  if (allLayer) {
+    if (allLayer.mapFile) coreFiles.add(allLayer.mapFile);
+    for (const f of allLayer.alternateMapFiles ?? []) coreFiles.add(f);
+    for (const f of allLayer.eraPlateFiles ?? []) coreFiles.add(f);
+    for (const f of Object.keys(allLayer.pinsByMapFile ?? {})) coreFiles.add(f);
+    for (const f of Object.keys(allLayer.mapHandoffByFile ?? {})) coreFiles.add(f);
+  }
+  // Include each era's primary mapFile in core so chapter cards & era headers always resolve immediately
+  for (const layer of Object.values(layers)) {
+    if (layer?.mapFile) coreFiles.add(layer.mapFile);
+  }
+
+  const coreSorted = [...coreFiles]
+    .filter((f) => galleryByFile.has(f))
+    .sort((a, b) => a.localeCompare(b));
+  const buckets = [
+    {
+      fileName: 'core.json',
+      content: buildScopedPlateIndexJson({ files: coreSorted, galleryByFile, minify: true }),
+    },
+  ];
+
+  const eraEntries = [];
+  for (const [era, layer] of Object.entries(layers)) {
+    if (era === 'All') continue;
+    const eraFiles = new Set();
+    if (layer?.mapFile) eraFiles.add(layer.mapFile);
+    for (const f of layer?.alternateMapFiles ?? []) eraFiles.add(f);
+    for (const f of layer?.eraPlateFiles ?? []) eraFiles.add(f);
+    for (const f of Object.keys(layer?.pinsByMapFile ?? {})) eraFiles.add(f);
+    for (const f of Object.keys(layer?.mapHandoffByFile ?? {})) eraFiles.add(f);
+    const extraFiles = [...eraFiles]
+      .filter((f) => !coreFiles.has(f) && galleryByFile.has(f))
+      .sort((a, b) => a.localeCompare(b));
+    if (extraFiles.length === 0) continue;
+    const fileName = `era-${slugifyTimelineEra(era)}.json`;
+    buckets.push({
+      fileName,
+      content: buildScopedPlateIndexJson({ files: extraFiles, galleryByFile, minify: true }),
+    });
+    eraEntries.push([era, fileName]);
+  }
+
+  const loaderLines = eraEntries.map(
+    ([era, fileName]) =>
+      `  ${quoteStr(era)}: () => import('./${fileName}').then((m) => m.default as CompactPlateRecord[]),`
+  );
+
+  const indexTs = `/**
+ * Auto-generated by \`npm run sync:storytelling-indexes\`.
+ * Sharded Timeline plate index: eager \`core.json\` (All era + chapter covers)
+ * plus per-era dynamic shards loaded on demand.
+ */
+import { hydrateImageVariant, type RawImageVariantEntry } from '../../utils/imageVariantHydration';
+import type { GalleryItem } from '../types';
+import coreRaw from './core.json';
+
+type CompactPlateRecord = Omit<GalleryItem, 'variant'> & { v?: RawImageVariantEntry };
+
+function hydratePlates(records: readonly CompactPlateRecord[]): GalleryItem[] {
+  return records.map(({ v, ...item }) => ({
+    ...item,
+    variant: hydrateImageVariant(item.file, v),
+  }));
+}
+
+export const TIMELINE_CORE_PLATES_BY_FILE: ReadonlyMap<string, GalleryItem> = new Map(
+  hydratePlates(coreRaw as unknown as CompactPlateRecord[]).map((item) => [item.file, item])
+);
+
+const ERA_LOADERS: Readonly<Record<string, () => Promise<CompactPlateRecord[]>>> = {
+${loaderLines.join('\n')}
+};
+
+const loadedEraPlates = new Map<string, ReadonlyMap<string, GalleryItem>>();
+const inflightEraPlates = new Map<string, Promise<ReadonlyMap<string, GalleryItem>>>();
+
+export async function loadTimelineEraPlates(
+  era: string
+): Promise<ReadonlyMap<string, GalleryItem>> {
+  if (era === 'All' || !Object.hasOwn(ERA_LOADERS, era)) {
+    return TIMELINE_CORE_PLATES_BY_FILE;
+  }
+  const cached = loadedEraPlates.get(era);
+  if (cached) return cached;
+  let pending = inflightEraPlates.get(era);
+  if (!pending) {
+    pending = ERA_LOADERS[era]().then((records) => {
+      const merged = new Map<string, GalleryItem>(TIMELINE_CORE_PLATES_BY_FILE);
+      for (const item of hydratePlates(records)) {
+        merged.set(item.file, item);
+      }
+      loadedEraPlates.set(era, merged);
+      inflightEraPlates.delete(era);
+      return merged;
+    });
+    inflightEraPlates.set(era, pending);
+  }
+  return pending;
+}
+
+export async function loadAllTimelinePlates(): Promise<ReadonlyMap<string, GalleryItem>> {
+  const maps = await Promise.all(Object.keys(ERA_LOADERS).map((era) => loadTimelineEraPlates(era)));
+  const merged = new Map<string, GalleryItem>(TIMELINE_CORE_PLATES_BY_FILE);
+  for (const m of maps) {
+    for (const [k, v] of m.entries()) {
+      merged.set(k, v);
+    }
+  }
+  return merged;
+}
+`;
+
+  return { buckets, indexTs };
+}
+
 export async function computeStorytellingIndexOutputs() {
   const [
     comparisonMod,
@@ -1097,28 +1424,77 @@ export async function computeStorytellingIndexOutputs() {
     localStoriesMod,
     timelineSpatialMod,
     timelineMod,
-    residentsMod,
+    deriveHistoryMod,
     sourcesMod,
-    sourceBacklinksShards,
-  ] = await Promise.all([
-    loadTsModule(COMPARISON_PAIRS_PATH),
-    loadTsModule(LANDMARK_INDEX_PATH),
-    loadTsModule(MAP_DATA_PATH),
-    loadTsModule(LOCAL_STORIES_PATH),
-    loadTsModule(TIMELINE_SPATIAL_LAYERS_PATH),
-    loadTsModule(TIMELINE_DATA_PATH),
-    loadTsModule(RESIDENTS_DATA_PATH),
-    loadTsModule(SOURCES_DATA_PATH),
-    computeSourceBacklinksShards(),
+    archiveSearchBuilderMod,
+  ] = await loadTsModules([
+    COMPARISON_PAIRS_PATH,
+    LANDMARK_INDEX_PATH,
+    MAP_DATA_PATH,
+    LOCAL_STORIES_PATH,
+    TIMELINE_SPATIAL_LAYERS_PATH,
+    TIMELINE_DATA_PATH,
+    DERIVE_HISTORY_PATH,
+    SOURCES_DATA_PATH,
+    ARCHIVE_SEARCH_BUILDER_PATH,
+    SOURCE_BACKLINKS_UTIL_PATH,
   ]);
+  const sourceBacklinksShards = await computeSourceBacklinksShards();
+
+  // Fix 2: Prebuilt scoped archival slices from deriveHistory.ts
+  const derivedResidents = deriveHistoryMod.deriveResidents();
+  const derivedModernResidents = deriveHistoryMod.deriveModernResidents();
+  const residentsSlice = `${JSON.stringify(
+    {
+      residents: derivedResidents,
+      modernResidents: derivedModernResidents,
+    },
+    null,
+    2
+  )}\n`;
+
+  const bayNumberingBridgeMap = {};
+  for (let bayIndex = 1; bayIndex <= 41; bayIndex += 1) {
+    bayNumberingBridgeMap[String(bayIndex)] = deriveHistoryMod.deriveBayNumberingBridge(
+      bayIndex,
+      deriveHistoryMod.ARCHIVAL_DATASET
+    );
+  }
+  const bayNumberingBridge = `${JSON.stringify(bayNumberingBridgeMap, null, 2)}\n`;
+
+  const checklistSlice = `${JSON.stringify(
+    {
+      checklist: deriveHistoryMod.deriveChecklist(),
+      unconfirmedLeads: deriveHistoryMod.deriveUnconfirmedLeads(),
+      followUpTasks: deriveHistoryMod.deriveFollowUpTasks(),
+      excludedHomonyms: deriveHistoryMod.ARCHIVAL_DATASET.excludedHomonyms ?? [],
+    },
+    null,
+    2
+  )}\n`;
+
+  const archiveSlotSourceMapObj = {};
+  for (const rec of deriveHistoryMod.deriveArchiveSlots()) {
+    archiveSlotSourceMapObj[rec.id.toLowerCase()] = rec.sourceIds;
+  }
+  const archiveSlotSourceMap = JSON.stringify(archiveSlotSourceMapObj);
+
+  // Fix 1: Compact pre-normalized archive search indexes
+  const searchArtifacts = archiveSearchBuilderMod.buildArchiveSearchArtifacts();
+  const archiveSearchCoreIndex = JSON.stringify(searchArtifacts.coreProviders);
+  const archiveSearchResearchIndex = JSON.stringify(searchArtifacts.researchProviders);
 
   const galleryByFile = loadHydratedGalleryMap();
+  const mapPlateFiles = collectMapPlateFiles(mapMod);
+  const timelineSpatialPlateFiles = collectTimelineSpatialPlateFiles(timelineSpatialMod);
+  const comparisonPlateFiles = collectComparisonPlateFiles(comparisonMod);
+
   const mapPlatesIndex = buildScopedPlateIndexJson({
-    files: collectMapPlateFiles(mapMod),
+    files: mapPlateFiles,
     galleryByFile,
   });
   const timelineSpatialPlatesIndex = buildScopedPlateIndexJson({
-    files: collectTimelineSpatialPlateFiles(timelineSpatialMod),
+    files: timelineSpatialPlateFiles,
     galleryByFile,
   });
   const storyPlatesIndex = buildScopedPlateIndexJson({
@@ -1127,18 +1503,34 @@ export async function computeStorytellingIndexOutputs() {
     minify: true,
   });
   const comparisonPlatesIndex = buildScopedPlateIndexJson({
-    files: collectComparisonPlateFiles(comparisonMod),
+    files: comparisonPlateFiles,
     galleryByFile,
     minify: true,
   });
+
+  // Fix 4: Sharded plate indexes
+  const timelinePlatesShards = buildTimelinePlatesShards(timelineSpatialMod, galleryByFile);
+  const comparisonPlatesShards = buildPlateShards({
+    files: comparisonPlateFiles,
+    galleryByFile,
+    bucketCount: PLATE_BUCKET_COUNT,
+    exportPrefix: 'Comparison',
+  });
+  const mapPlatesShards = buildPlateShards({
+    files: mapPlateFiles,
+    galleryByFile,
+    bucketCount: PLATE_BUCKET_COUNT,
+    exportPrefix: 'Map',
+  });
+
   const storyResidentsIndex = buildStoryResidentsIndexContent(
     localStoriesMod.LOCAL_STORIES,
-    residentsMod.RESIDENTS
+    derivedResidents
   );
   const storyManifests = buildPerStoryManifestOutputs(
     localStoriesMod.LOCAL_STORIES,
     comparisonMod.COMPARISON_PAIRS,
-    residentsMod.RESIDENTS,
+    derivedResidents,
     galleryByFile
   );
   const landmarkTimelineIndex = buildLandmarkTimelineIndexContent(timelineMod.TIMELINE);
@@ -1192,6 +1584,15 @@ export async function computeStorytellingIndexOutputs() {
     landmarkTimelineIndex,
     sourceTierIndex,
     sourceBacklinksShards,
+    residentsSlice,
+    bayNumberingBridge,
+    checklistSlice,
+    archiveSlotSourceMap,
+    archiveSearchCoreIndex,
+    archiveSearchResearchIndex,
+    timelinePlatesShards,
+    comparisonPlatesShards,
+    mapPlatesShards,
   };
 }
 
@@ -1241,7 +1642,61 @@ export async function checkStorytellingIndexParity() {
       expected.storyManifests.versionTs,
       'src/data/storyManifestVersion.ts',
     ],
+    [RESIDENTS_SLICE_PATH, expected.residentsSlice, 'src/data/residentsSlice.json'],
+    [BAY_NUMBERING_BRIDGE_PATH, expected.bayNumberingBridge, 'src/data/bayNumberingBridge.json'],
+    [CHECKLIST_SLICE_PATH, expected.checklistSlice, 'src/data/checklistSlice.json'],
+    [
+      ARCHIVE_SLOT_SOURCE_MAP_PATH,
+      expected.archiveSlotSourceMap,
+      'src/data/archiveSlotSourceMap.json',
+    ],
+    [
+      ARCHIVE_SEARCH_CORE_INDEX_PATH,
+      expected.archiveSearchCoreIndex,
+      'src/data/archiveSearchCoreIndex.json',
+    ],
+    [
+      ARCHIVE_SEARCH_RESEARCH_INDEX_PATH,
+      expected.archiveSearchResearchIndex,
+      'src/data/archiveSearchResearchIndex.json',
+    ],
+    [
+      path.join(TIMELINE_PLATES_SHARDS_DIR, 'index.ts'),
+      expected.timelinePlatesShards.indexTs,
+      'src/data/timelinePlatesShards/index.ts',
+    ],
+    [
+      path.join(COMPARISON_PLATES_SHARDS_DIR, 'index.ts'),
+      expected.comparisonPlatesShards.indexTs,
+      'src/data/comparisonPlatesShards/index.ts',
+    ],
+    [
+      path.join(MAP_PLATES_SHARDS_DIR, 'index.ts'),
+      expected.mapPlatesShards.indexTs,
+      'src/data/mapPlatesShards/index.ts',
+    ],
   ];
+  for (const bucket of expected.timelinePlatesShards.buckets) {
+    checks.push([
+      path.join(TIMELINE_PLATES_SHARDS_DIR, bucket.fileName),
+      bucket.content,
+      `src/data/timelinePlatesShards/${bucket.fileName}`,
+    ]);
+  }
+  for (const bucket of expected.comparisonPlatesShards.buckets) {
+    checks.push([
+      path.join(COMPARISON_PLATES_SHARDS_DIR, bucket.fileName),
+      bucket.content,
+      `src/data/comparisonPlatesShards/${bucket.fileName}`,
+    ]);
+  }
+  for (const bucket of expected.mapPlatesShards.buckets) {
+    checks.push([
+      path.join(MAP_PLATES_SHARDS_DIR, bucket.fileName),
+      bucket.content,
+      `src/data/mapPlatesShards/${bucket.fileName}`,
+    ]);
+  }
   const expectedBucketNames = new Set(
     expected.sourceBacklinksShards.buckets.map((bucket) => bucket.fileName)
   );
@@ -1366,6 +1821,27 @@ async function main() {
     [SOURCE_TIER_INDEX_PATH, expected.sourceTierIndex],
     [SOURCE_BACKLINKS_INDEX_TS_PATH, expected.sourceBacklinksShards.indexTs],
     [STORY_MANIFEST_VERSION_PATH, expected.storyManifests.versionTs],
+    [RESIDENTS_SLICE_PATH, expected.residentsSlice],
+    [BAY_NUMBERING_BRIDGE_PATH, expected.bayNumberingBridge],
+    [CHECKLIST_SLICE_PATH, expected.checklistSlice],
+    [ARCHIVE_SLOT_SOURCE_MAP_PATH, expected.archiveSlotSourceMap],
+    [ARCHIVE_SEARCH_CORE_INDEX_PATH, expected.archiveSearchCoreIndex],
+    [ARCHIVE_SEARCH_RESEARCH_INDEX_PATH, expected.archiveSearchResearchIndex],
+    [path.join(TIMELINE_PLATES_SHARDS_DIR, 'index.ts'), expected.timelinePlatesShards.indexTs],
+    [path.join(COMPARISON_PLATES_SHARDS_DIR, 'index.ts'), expected.comparisonPlatesShards.indexTs],
+    [path.join(MAP_PLATES_SHARDS_DIR, 'index.ts'), expected.mapPlatesShards.indexTs],
+    ...expected.timelinePlatesShards.buckets.map((bucket) => [
+      path.join(TIMELINE_PLATES_SHARDS_DIR, bucket.fileName),
+      bucket.content,
+    ]),
+    ...expected.comparisonPlatesShards.buckets.map((bucket) => [
+      path.join(COMPARISON_PLATES_SHARDS_DIR, bucket.fileName),
+      bucket.content,
+    ]),
+    ...expected.mapPlatesShards.buckets.map((bucket) => [
+      path.join(MAP_PLATES_SHARDS_DIR, bucket.fileName),
+      bucket.content,
+    ]),
     ...expected.sourceBacklinksShards.buckets.map((bucket) => [
       path.join(SOURCE_BACKLINKS_DIR, bucket.fileName),
       bucket.content,
@@ -1391,12 +1867,32 @@ async function main() {
     BACKLINK_SHARD_FILE_RE,
     expectedBucketNames
   );
+  const removedTimelineShards = pruneOrphanedFiles(
+    TIMELINE_PLATES_SHARDS_DIR,
+    PLATE_SHARD_FILE_RE,
+    new Set(expected.timelinePlatesShards.buckets.map((b) => b.fileName))
+  );
+  const removedComparisonShards = pruneOrphanedFiles(
+    COMPARISON_PLATES_SHARDS_DIR,
+    PLATE_SHARD_FILE_RE,
+    new Set(expected.comparisonPlatesShards.buckets.map((b) => b.fileName))
+  );
+  const removedMapShards = pruneOrphanedFiles(
+    MAP_PLATES_SHARDS_DIR,
+    PLATE_SHARD_FILE_RE,
+    new Set(expected.mapPlatesShards.buckets.map((b) => b.fileName))
+  );
   const removedManifests = pruneOrphanedFiles(
     PUBLIC_STORIES_DIR,
     /\.json$/,
     expectedStoryManifestNames
   );
-  const prunedTotal = removedShards.length + removedManifests.length;
+  const prunedTotal =
+    removedShards.length +
+    removedTimelineShards.length +
+    removedComparisonShards.length +
+    removedMapShards.length +
+    removedManifests.length;
   console.log(
     updated > 0 || prunedTotal > 0
       ? `Synced storytelling indexes (${updated} file(s) updated, ${prunedTotal} orphan(s) pruned).`

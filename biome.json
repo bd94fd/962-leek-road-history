@@ -18,6 +18,10 @@
       "!src/data/*.json",
       "!src/data/sourceBacklinks/*.json",
       "!src/data/sourceBacklinks/index.ts",
+      "!src/data/timelinePlatesShards",
+      "!src/data/comparisonPlatesShards",
+      "!src/data/mapPlatesShards",
+      "!src/data/comparisonPairsIndex.ts",
       "!src/data/storyResidentsIndex.ts",
       "!src/data/landmarkTimelineIndex.ts"
     ]

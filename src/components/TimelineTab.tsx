@@ -18,15 +18,12 @@ import { LANDMARK_INDEX_BY_ID, type LandmarkIndexEntry } from '../data/landmarkI
 import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
 import type { SourceId } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
+import { loadTimelineEraPlates, TIMELINE_CORE_PLATES_BY_FILE } from '../data/timelinePlatesShards';
 import {
   resolveTimelineMapHandoff,
   TIMELINE_SPATIAL_LAYERS,
   type TimelineEraFilter,
 } from '../data/timelineSpatialLayers';
-import {
-  resolveTimelineSpatialPlates,
-  TIMELINE_SPATIAL_PLATES_BY_FILE,
-} from '../data/timelineSpatialPlatesIndex';
 import { type GalleryItem, TIMELINE_ERAS, type TimelineEvent } from '../data/types';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { useCssHeightVar } from '../hooks/useCssHeightVar';
@@ -41,7 +38,7 @@ import { prefersReducedMotion } from '../utils/motion';
 import { getTimelineRecordId } from '../utils/recordIds';
 import { matchesTimelineQuery, normalizeQuery } from '../utils/searchPredicates';
 import { getWalkingDistanceFromHome, type WalkingDistanceInfo } from '../utils/walkingDistance';
-import { CitationList, PrintModeContext } from './CitationList';
+import { CitationList } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import {
   EraMapPlateNotices,
@@ -50,6 +47,7 @@ import {
 } from './EraMapPlateStage';
 import { EvidencePills } from './EvidencePills';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
+import { PrintModeContext } from './PrintModeContext';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 import { SearchMatchBanner } from './SearchMatchBanner';
@@ -191,7 +189,7 @@ function buildTimelineMetaById(
   );
 }
 
-const INITIAL_TIMELINE_META_BY_ID = buildTimelineMetaById(TIMELINE_SPATIAL_PLATES_BY_FILE);
+const INITIAL_TIMELINE_META_BY_ID = buildTimelineMetaById(TIMELINE_CORE_PLATES_BY_FILE);
 
 let cachedFullTimelineMetaById: ReadonlyMap<string, PrecomputedTimelineEventMeta> | null = null;
 let fullTimelineMetaPromise: Promise<ReadonlyMap<string, PrecomputedTimelineEventMeta>> | null =
@@ -214,13 +212,6 @@ function loadFullTimelineMetaById(): Promise<ReadonlyMap<string, PrecomputedTime
   }
   return fullTimelineMetaPromise;
 }
-
-const ERA_PLATE_ITEMS_BY_ERA: Record<TimelineEraFilter, GalleryItem[]> = Object.fromEntries(
-  (Object.keys(TIMELINE_SPATIAL_LAYERS) as TimelineEraFilter[]).map((era) => [
-    era,
-    resolveTimelineSpatialPlates(TIMELINE_SPATIAL_LAYERS[era].eraPlateFiles),
-  ])
-) as Record<TimelineEraFilter, GalleryItem[]>;
 
 interface TimelineCardBodyProps {
   meta: PrecomputedTimelineEventMeta;
@@ -837,6 +828,30 @@ export default function TimelineTab({
     };
   }, []);
 
+  const [eraPlatesByFile, setEraPlatesByFile] = useState<ReadonlyMap<string, GalleryItem>>(
+    TIMELINE_CORE_PLATES_BY_FILE
+  );
+
+  useEffect(() => {
+    if (effectiveSpatialEra === 'All') {
+      setEraPlatesByFile(TIMELINE_CORE_PLATES_BY_FILE);
+      return;
+    }
+    let active = true;
+    void loadTimelineEraPlates(effectiveSpatialEra)
+      .then((loaded) => {
+        if (active) {
+          setEraPlatesByFile(loaded);
+        }
+      })
+      .catch(() => {
+        // Non-fatal: core timeline plates remain usable
+      });
+    return () => {
+      active = false;
+    };
+  }, [effectiveSpatialEra]);
+
   const validSpatialMapFiles = [spatialLayer.mapFile, ...spatialLayer.alternateMapFiles];
   const activeMapFile =
     overrideMapFile &&
@@ -845,8 +860,7 @@ export default function TimelineTab({
       ? overrideMapFile.file
       : spatialLayer.mapFile;
   const activeMapItem =
-    TIMELINE_SPATIAL_PLATES_BY_FILE.get(activeMapFile) ??
-    TIMELINE_SPATIAL_PLATES_BY_FILE.get(spatialLayer.mapFile);
+    eraPlatesByFile.get(activeMapFile) ?? eraPlatesByFile.get(spatialLayer.mapFile);
 
   const spatialMapStateRef = useRef({ effectiveSpatialEra, activeMapFile });
   spatialMapStateRef.current = { effectiveSpatialEra, activeMapFile };
@@ -880,7 +894,14 @@ export default function TimelineTab({
     },
     [onJumpToMap]
   );
-  const eraStripItems = ERA_PLATE_ITEMS_BY_ERA[effectiveSpatialEra];
+  const eraStripItems = useMemo(() => {
+    const resolved: GalleryItem[] = [];
+    for (const file of TIMELINE_SPATIAL_LAYERS[effectiveSpatialEra].eraPlateFiles) {
+      const item = eraPlatesByFile.get(file);
+      if (item) resolved.push(item);
+    }
+    return resolved;
+  }, [effectiveSpatialEra, eraPlatesByFile]);
   const activeMapHandoff = useMemo(
     () => resolveTimelineMapHandoff(effectiveSpatialEra, activeMapFile),
     [effectiveSpatialEra, activeMapFile]
@@ -1142,11 +1163,11 @@ export default function TimelineTab({
             {STORY_CHAPTERS.map((chapter) => {
               const count = eraCounts.get(chapter.era) ?? 0;
               const curatedCover =
-                TIMELINE_SPATIAL_PLATES_BY_FILE.get(chapter.coverFile) ??
+                TIMELINE_CORE_PLATES_BY_FILE.get(chapter.coverFile) ??
                 getExploreMediaEntry(chapter.coverFile);
               const fallbackPlate =
-                ERA_PLATE_ITEMS_BY_ERA[chapter.era]?.[0] ??
-                TIMELINE_SPATIAL_PLATES_BY_FILE.get(TIMELINE_SPATIAL_LAYERS[chapter.era].mapFile);
+                eraPlatesByFile.get(TIMELINE_SPATIAL_LAYERS[chapter.era].mapFile) ??
+                TIMELINE_CORE_PLATES_BY_FILE.get(TIMELINE_SPATIAL_LAYERS[chapter.era].mapFile);
               const chapterPlate = curatedCover ?? fallbackPlate;
               const chapterPlateSource =
                 (curatedCover && 'source' in curatedCover ? curatedCover.source : undefined) ??
@@ -1601,7 +1622,7 @@ export default function TimelineTab({
                           >
                             {[spatialLayer.mapFile, ...spatialLayer.alternateMapFiles].map(
                               (file) => {
-                                const item = TIMELINE_SPATIAL_PLATES_BY_FILE.get(file);
+                                const item = eraPlatesByFile.get(file);
                                 const active = activeMapFile === file;
                                 const buttonLabel = formatEraMapLayerLabel(file, item);
                                 return (
@@ -1897,7 +1918,7 @@ export default function TimelineTab({
                   className="flex flex-wrap items-center gap-1.5"
                 >
                   {[spatialLayer.mapFile, ...spatialLayer.alternateMapFiles].map((file) => {
-                    const item = TIMELINE_SPATIAL_PLATES_BY_FILE.get(file);
+                    const item = eraPlatesByFile.get(file);
                     const active = activeMapFile === file;
                     return (
                       <button

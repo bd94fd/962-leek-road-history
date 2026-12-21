@@ -44,6 +44,11 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
         hint: 'keep SourcesTab on sharded src/data/sourceBacklinks/ without importing gallery/imageManifest',
       },
       {
+        name: 'deriveHistory',
+        chunkPrefix: 'deriveHistory-',
+        hint: 'lazy-load src/data/archiveSlotSourceMap.json only on archive-slot: queries instead of importing deriveHistory',
+      },
+      {
         name: 'localStories',
         chunkPrefix: 'localStories-',
         hint: 'keep SourcesTab decoupled from localStories',
@@ -57,6 +62,124 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
         name: 'checklistData',
         chunkPrefix: 'checklistData-',
         hint: 'keep SourcesTab decoupled from checklistData',
+      },
+    ],
+  },
+  {
+    chunkPrefix: 'TerraceTab-',
+    label: 'TerraceTab',
+    forbiddenMarkers: [
+      {
+        name: 'deriveHistory',
+        chunkPrefix: 'deriveHistory-',
+        hint: 'read prebuilt src/data/bayNumberingBridge.json in terraceLedger.ts instead of deriveHistory',
+      },
+    ],
+  },
+  {
+    chunkPrefix: 'ResidentsTab-',
+    label: 'ResidentsTab',
+    forbiddenMarkers: [
+      {
+        name: 'deriveHistory',
+        chunkPrefix: 'deriveHistory-',
+        hint: 'read prebuilt src/data/residentsSlice.json in residentsData.ts instead of deriveHistory',
+      },
+    ],
+  },
+  {
+    chunkPrefix: 'ChecklistTab-',
+    label: 'ChecklistTab',
+    forbiddenMarkers: [
+      {
+        name: 'deriveHistory',
+        chunkPrefix: 'deriveHistory-',
+        hint: 'read prebuilt src/data/checklistSlice.json in checklistData.ts instead of deriveHistory',
+      },
+    ],
+  },
+  {
+    chunkPrefix: 'GalleryView-',
+    label: 'GalleryView',
+    forbiddenMarkers: [
+      {
+        name: 'CitationList',
+        chunkPrefix: 'CitationList-',
+        hint: 'import PrintModeContext directly from src/components/PrintModeContext.tsx instead of CitationList.tsx',
+      },
+    ],
+  },
+  {
+    chunkPrefix: 'OverviewTab-',
+    label: 'OverviewTab',
+    forbiddenMarkers: [
+      {
+        name: 'dataExport',
+        chunkPrefix: 'dataExport-',
+        hint: 'lazy-load dataExport.ts inside CitationList copy handler instead of static import',
+      },
+      {
+        name: 'sourceArchives',
+        chunkPrefix: 'sourceArchives-',
+        hint: 'lazy-load sourceArchives.ts inside CitationList only when expanded',
+      },
+    ],
+  },
+  {
+    chunkPrefix: 'PricesTab-',
+    label: 'PricesTab',
+    forbiddenMarkers: [
+      {
+        name: 'dataExport',
+        chunkPrefix: 'dataExport-',
+        hint: 'lazy-load dataExport.ts inside CitationList copy handler instead of static import',
+      },
+      {
+        name: 'sourceArchives',
+        chunkPrefix: 'sourceArchives-',
+        hint: 'lazy-load sourceArchives.ts inside CitationList only when expanded',
+      },
+    ],
+  },
+  {
+    chunkPrefix: 'LightboxModal-',
+    label: 'LightboxModal',
+    forbiddenMarkers: [
+      {
+        name: 'comparisonPairs',
+        chunkPrefix: 'comparisonPairs-',
+        hint: 'use findComparisonMetaForFile from src/data/comparisonPairsIndex.ts instead of comparisonPairs.ts',
+      },
+      {
+        name: 'mapPlatesIndex',
+        chunkPrefix: 'mapPlatesIndex-',
+        hint: 'use sharded src/data/mapPlatesShards/ instead of monolithic mapPlatesIndex.ts',
+      },
+    ],
+  },
+  {
+    chunkPrefix: 'archiveSearch-',
+    label: 'archiveSearch',
+    forbiddenMarkers: [
+      {
+        name: 'imageManifest',
+        chunkPrefix: 'imageManifest-',
+        hint: 'use prebuilt src/data/archiveSearchCoreIndex.json instead of importing imageManifest.json',
+      },
+      {
+        name: 'secondaryLeadsData',
+        chunkPrefix: 'secondaryLeadsData-',
+        hint: 'use prebuilt src/data/archiveSearchResearchIndex.json instead of importing secondaryLeadsData.ts',
+      },
+      {
+        name: 'deriveHistory',
+        chunkPrefix: 'deriveHistory-',
+        hint: 'use prebuilt src/data/archiveSearchCoreIndex.json instead of importing deriveHistory.ts',
+      },
+      {
+        name: 'sources',
+        chunkPrefix: 'sources-',
+        hint: 'use prebuilt src/data/archiveSearchCoreIndex.json instead of importing sources.ts',
       },
     ],
   },

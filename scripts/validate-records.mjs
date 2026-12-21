@@ -190,24 +190,33 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
     { hostRegex: /(?:^|\.)archive\.org$/i, expected: ['IA', 'WELLCOME'] },
   ];
 
-  function normalizeRecordSourceUrl(rawUrl) {
-    if (typeof rawUrl !== 'string' || !rawUrl.trim()) return null;
+  function parseNormalizedRecordSourceUrl(rawUrl) {
+    if (typeof rawUrl !== 'string') return { canonicalUrl: null, host: null };
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return { canonicalUrl: null, host: null };
     try {
-      const parsed = new URL(rawUrl.trim());
+      const parsed = new URL(trimmed);
+      const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
       parsed.hash = '';
       parsed.hostname = parsed.hostname.toLowerCase();
       parsed.pathname = parsed.pathname.toLowerCase().replace(/\/+$/, '') || '/';
-      const sortedParams = [...parsed.searchParams.entries()]
-        .filter(([k]) => Boolean(k))
-        .sort(([a], [b]) => a.localeCompare(b));
-      parsed.search = '';
-      for (const [k, v] of sortedParams) {
-        parsed.searchParams.append(k.toLowerCase(), v);
+      if (parsed.search !== '') {
+        const sortedParams = [...parsed.searchParams.entries()]
+          .filter(([k]) => Boolean(k))
+          .sort(([a], [b]) => a.localeCompare(b));
+        parsed.search = '';
+        for (const [k, v] of sortedParams) {
+          parsed.searchParams.append(k.toLowerCase(), v);
+        }
       }
-      return parsed.toString();
+      return { canonicalUrl: parsed.toString(), host };
     } catch {
-      return rawUrl.trim().toLowerCase();
+      return { canonicalUrl: trimmed.toLowerCase(), host: null };
     }
+  }
+
+  function normalizeRecordSourceUrl(rawUrl) {
+    return parseNormalizedRecordSourceUrl(rawUrl).canonicalUrl;
   }
 
   const CURATED_SCHOLARLY_PORTAL_HOSTS = new Set([
@@ -222,24 +231,19 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
     const hostTiers = new Map();
     for (const meta of sourceMetaById.values()) {
       if (!meta?.url) continue;
-      const canonUrl = normalizeRecordSourceUrl(meta.url);
+      const { canonicalUrl: canonUrl, host } = parseNormalizedRecordSourceUrl(meta.url);
       if (canonUrl) {
         const list = sourcesByCanonicalUrl.get(canonUrl);
         if (list) list.push(meta);
         else sourcesByCanonicalUrl.set(canonUrl, [meta]);
       }
-      if (!meta?.sourceTier) continue;
-      try {
-        const host = new URL(meta.url).hostname.replace(/^www\./, '').toLowerCase();
-        let tiers = hostTiers.get(host);
-        if (!tiers) {
-          tiers = new Set();
-          hostTiers.set(host, tiers);
-        }
-        tiers.add(meta.sourceTier);
-      } catch {
-        // Malformed URL handled elsewhere
+      if (!meta?.sourceTier || !host) continue;
+      let tiers = hostTiers.get(host);
+      if (!tiers) {
+        tiers = new Set();
+        hostTiers.set(host, tiers);
       }
+      tiers.add(meta.sourceTier);
     }
     for (const [host, tiers] of hostTiers.entries()) {
       if (tiers.size === 1 && tiers.has('secondary')) {
@@ -630,7 +634,10 @@ export function validateSecondaryLeadsDataset(
         leadIds.add(lead.id);
       }
 
-      const gate = validateCandidateSecondaryLead(lead, { schema: secondarySchema });
+      const gate = validateCandidateSecondaryLead(lead, {
+        schema: secondarySchema,
+        skipSchemaValidation: true,
+      });
       for (const reason of gate.errors) {
         errors.push(`${loc}: ${reason}`);
       }

@@ -13,6 +13,7 @@ import {
   parseSourcesContent,
   readSourcesRegistryContent,
 } from './lib/provenance.mjs';
+import { loadTsModules } from './lib/ts-module-loader.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -282,11 +283,12 @@ if (/\bEXCLUDED_HOMONYMS\b/.test(ledgerContent)) {
   );
 }
 if (
-  !/from\s+['"]\.\/deriveHistory['"]/.test(ledgerContent) ||
-  !/\bderiveBayNumberingBridge\s*\(/.test(ledgerContent)
+  !/from\s+['"]\.\/bayNumberingBridge\.json['"]/.test(ledgerContent) &&
+  (!/from\s+['"]\.\/deriveHistory['"]/.test(ledgerContent) ||
+    !/\bderiveBayNumberingBridge\s*\(/.test(ledgerContent))
 ) {
   addError(
-    'src/data/terraceLedger.ts: must derive bay numbering bridges via deriveBayNumberingBridge from ./deriveHistory'
+    'src/data/terraceLedger.ts: must derive bay numbering bridges via prebuilt ./bayNumberingBridge.json (or deriveBayNumberingBridge from ./deriveHistory)'
   );
 }
 
@@ -2348,6 +2350,28 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
         }
       }
     }
+
+    await loadTsModules([
+      localStoriesIndexFile,
+      LOCAL_STORIES_PATH,
+      LANDMARK_INDEX_PATH,
+      HOUSE_PLATE_STUBS_PATH,
+      EVIDENCE_LINKS_PATH,
+      path.join(ROOT, 'src', 'data', 'mapRegistry.ts'),
+      MAP_DATA_PATH,
+      COMPARISON_PAIRS_PATH,
+      TIMELINE_SPATIAL_LAYERS_PATH,
+      SOURCES_PATH,
+      OVERVIEW_SOURCES_PATH,
+      TIMELINE_DATA_PATH,
+      path.join(ROOT, 'src', 'data', 'storyThemes.ts'),
+      path.join(ROOT, 'src', 'data', 'storyResidentsIndex.ts'),
+      RESIDENTS_DATA_PATH,
+      path.join(ROOT, 'src', 'data', 'galleryData.ts'),
+      OVERVIEW_DATA_PATH,
+      PRICES_DATA_PATH,
+      path.join(ROOT, 'src', 'utils', 'sourceBacklinks.ts'),
+    ]);
 
     const [lsiMod, lsMod, lmiMod] = await Promise.all([
       loadTsModule(localStoriesIndexFile),
