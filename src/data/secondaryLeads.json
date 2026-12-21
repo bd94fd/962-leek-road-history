@@ -3730,10 +3730,10 @@
         {
           "repository": "Historic England (NHLE)",
           "reference": "Historic England National Heritage List Entry 1195835 (listed 2 October 1951)",
-          "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
+          "notes": "NHLE 1195835 is verified in primary record w63_norton_st_bartholomew_primary; the remaining 1180, 1609, 1737, and 1915 parish narrative dates remain unverified."
         }
       ],
-      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification."
+      "notes": "NHLE 1195835 is verified in archivalRecords.json (w63_norton_st_bartholomew_primary); lead remains quarantined (verificationStatus: unverified, promotedRecordId: null) because the 1180, 1609, 1737, and 1915 narrative dates still require primary archive verification."
     },
     {
       "id": "lead_acny_shelton_st_mark",
@@ -7866,64 +7866,6 @@
       "promotedRecordId": null
     },
     {
-      "id": "lead_gazette_trent_terrace_homonyms_out_of_area",
-      "sourceCategory": "heritage_site",
-      "sourceTitle": "The Gazette (London and Edinburgh) - out-of-area 'Trent Terrace' homonyms: Burton-upon-Trent, Shardlow and Litchurch (Derby), Aberystwyth, and 'River Trent Terrace' gravels",
-      "sourceUrl": "https://www.thegazette.co.uk/London/issue/51824/page/8816",
-      "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
-      "evidenceConfidence": "unconfirmed",
-      "claims": [
-        "A London Gazette notice of 28 July 1989 (issue 51824, page 8816) records an order sought for 1 September 1989 stopping up 'a certain part of the highway forming part of Trent Terrace and formerly part of Wetmore Bus Park, Burton-upon-Trent, in the County of Stafford'.",
-        "A Burton-upon-Trent waiting-restriction notice of 26 September 1986 (issue 50667, page 12513) lists 'Trent Terrace, north-west side, for a distance of 36 metres in a south-westerly direction from its junction with Shobnall Street'.",
-        "A conservation-area schedule of 13 August 1970 (issue 45171, page 8999) lists 'Trent Terrace' among High Street and Bridge Street addresses and Abbey Arcade; the retrieved snippet does not name the town.",
-        "A Trustee Act notice of 30 January 1940 (issue 34782, page 629) concerns Samuel Halford, 'late of Trent Terrace, Shardlow, in the county of Derby, Retired Butler', who died on 19 August 1939.",
-        "A partnership-dissolution notice of 2 September 1941 (issue 35263, page 5114) concerns Edward Birkin of 'Trent Terrace Shardlow in the county of Derby, Nurseryman' and Ronald Edward Birkin of Weston Road, Aston-on-Trent.",
-        "Derby county court notices published in 1868 (issues 23367 page 2083, 23374 page 2480 and 23381 page 2926, repeated in Edinburgh Gazette issue 7839 page 408) name 'John Colbourn, of No. 2, Trent-terrace, London-road, in the township of Litchurch, in the county of Derby, Higgler and Coal Dealer'.",
-        "A solicitors list of 21 December 1923 (issue 32890, page 8933) gives an Aberystwyth address OCR'd as 'Old Post Office Chambers, Trent. Terrace Eoad [Road], Aberystwyth'.",
-        "'River Trent Terrace Sands and Gravels' is a geological and water-abstraction term used at Barton Pit, Barton-under-Needwood, and at the Marley Building Materials works, Branston (issues 53982 page 4029 and 54819 page 7518; notice L-56995-520), not a street name.",
-        "Negative result: a Gazette full-text search for the exact phrase '962 Leek Road' returns no notices, 'Trent-terr' returns none, and the exact phrase 'Trent Terrace' returns no Hanley or Bucknall notice later than the 1923 George Henry Dutton entry already in this archive."
-      ],
-      "dates": [
-        "1989-07-28",
-        "1986-09-26",
-        "1970-08-13",
-        "1940-01-30",
-        "1941-09-02",
-        "1868-04-03",
-        "1868-04-28",
-        "1868-05-19",
-        "1923-12-21"
-      ],
-      "personalNames": [
-        "Samuel Halford",
-        "Edward Birkin",
-        "Ronald Edward Birkin",
-        "John Colbourn"
-      ],
-      "placeNames": [
-        "Burton-upon-Trent",
-        "Shardlow",
-        "Litchurch",
-        "Derby",
-        "Aberystwyth",
-        "Barton-under-Needwood",
-        "Branston",
-        "Hanley"
-      ],
-      "localityTags": [
-        "Trent Terrace"
-      ],
-      "citedPrimaryReferences": [
-        {
-          "repository": "The Gazette (The Stationery Office, published by Authority)",
-          "reference": "London Gazette issues 51824 p. 8816, 50667 p. 12513, 45171 p. 8999, 34782 p. 629, 35263 p. 5114, 23367 p. 2083, 23374 p. 2480, 23381 p. 2926, 32890 p. 8933, 53982 p. 4029 and 54819 p. 7518; Edinburgh Gazette issue 7839 p. 408; notice L-56995-520",
-          "notes": "Read only as The Gazette's own OCR search-result snippets from https://www.thegazette.co.uk/all-notices/notice/data.json (text='Trent Terrace'), 20 December 2026; the scanned page images were not visually inspected. Notice L-56995-520 was read in full through its data.xml."
-        }
-      ],
-      "notes": "Purpose is quarantine, not history: these notices show 'Trent Terrace' is not a unique street name. If adopted, promote into archivalRecords.json excludedHomonyms (name 'Trent Terrace', locations Burton-upon-Trent, Shardlow, Litchurch (Derby) and Aberystwyth) rather than into a transcription record."
-    },
-    {
       "id": "lead_bucknall_home_guard_band_holman_1941",
       "sourceCategory": "heritage_site",
       "sourceTitle": "Gavin Holman, 'Fighting at home — the brass bands that became part of the civil defence war effort on the home front during WW2' (11 June 2020, DOI 10.17613/N5N2-V292, p. 7) & Staffs Home Guard Memories",
@@ -7961,7 +7903,7 @@
           "notes": "Secondary compilation (Holman 2020) and web reminiscence (Staffs Home Guard Memories); requires primary corroboration of band minutes, battalion affiliation, and 2nd-vs-4th Battalion discrepancy before promotion."
         }
       ],
-      "notes": "Quarantined secondary lead (Notion Sync #31, 84dc3a67-510d-4798-a53d-796eba147dd0). Explicitly records the unresolved 2nd-vs-4th Battalion discrepancy and confirms this does not establish operational boundaries or coverage of Trent Terrace / 962 Leek Road.",
+      "notes": "Quarantined secondary lead (Notion Sync #31, 84dc3a67-510d-4798-a53d-796eba147dd0). Explicitly records the unresolved 2nd-vs-4th Battalion discrepancy and confirms this does not establish operational boundaries or coverage of Trent Terrace / 962 Leek Road. Live TLS audit recorded ERR_TLS_CERT_ALTNAME_INVALID on ibew.org.uk (certificate hostname mismatch); retain quarantined until a verified HTTP 200 mirror or primary corroboration is obtained.",
       "promotedRecordId": null
     },
     {
@@ -7998,7 +7940,7 @@
           "notes": "Uncorroborated directory lineage entry; keep strictly quarantined until verified against primary records."
         }
       ],
-      "notes": "Quarantined secondary lead (Notion Sync #31, 84dc3a67-510d-4798-a53d-796eba147dd0). Do not promote into primary records without independent primary corroboration.",
+      "notes": "Quarantined secondary lead (Notion Sync #31, 84dc3a67-510d-4798-a53d-796eba147dd0). Do not promote into primary records without independent primary corroboration. Live TLS audit recorded ERR_TLS_CERT_ALTNAME_INVALID on ibew.org.uk (certificate hostname mismatch); retain quarantined until a verified HTTP 200 mirror or primary corroboration is obtained.",
       "promotedRecordId": null
     },
     {
@@ -8227,6 +8169,139 @@
       ],
       "promotedRecordId": null,
       "notes": "Strictly quarantined numbering-bridge lead (Notion Sync #33–#38); do NOT promote to primary residents or claim bay mapping to 962 Leek Road."
+    },
+    {
+      "id": "lead_wave7_nsrsg_accidents",
+      "sourceCategory": "society_page",
+      "sourceTitle": "North Staffordshire Railway Study Group — Accidents involving NSR trains (1854–1923)",
+      "sourceUrl": "https://www.nsrsg.org.uk/accidents.php",
+      "retrievedDate": "2026-12-21",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Chronological society register of railway accidents involving North Staffordshire Railway trains across the NSR network from 1854 onward, providing secondary leads for Board of Trade Railway Inspectorate accident reports on the Biddulph Valley and Caldon branches."
+      ],
+      "dates": [
+        "1854"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "Milton",
+        "Stoke-on-Trent",
+        "North Staffordshire"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Milton",
+        "Caldon Canal"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The National Archives (MT 6 / RAIL 532)",
+          "reference": "Board of Trade Railway Department accident reports and NSR records",
+          "notes": "Secondary society index; requires primary corroboration via TNA MT 6 or RAIL 532 before promotion."
+        }
+      ],
+      "notes": "Wave 7 quarantined lead added directly to secondaryLeads.json rather than active harvester seeds because nsrsg.org.uk returns HTTP 429 under the harvester User-Agent."
+    },
+    {
+      "id": "lead_wave7_nsrsg_nsrail",
+      "sourceCategory": "society_page",
+      "sourceTitle": "North Staffordshire Railway Study Group — nsrail Discussion Group & Research Resources",
+      "sourceUrl": "https://www.nsrsg.org.uk/nsrail.php",
+      "retrievedDate": "2026-12-21",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "North Staffordshire Railway Study Group portal describing the member nsrail research discussion group hosted on groups.io for North Staffordshire Railway historical enquiries covering the Biddulph Valley and Stoke-to-Leek corridors."
+      ],
+      "dates": [],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "Milton",
+        "North Staffordshire"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Milton"
+      ],
+      "citedPrimaryReferences": [],
+      "notes": "Wave 7 quarantined lead added directly to secondaryLeads.json rather than active harvester seeds because nsrsg.org.uk returns HTTP 429 under the harvester User-Agent."
+    },
+    {
+      "id": "lead_wave7_nsrsg_rail532",
+      "sourceCategory": "society_page",
+      "sourceTitle": "North Staffordshire Railway Study Group — National Archives Catalogue Index (RAIL 532)",
+      "sourceUrl": "https://www.nsrsg.org.uk/rail532.php",
+      "retrievedDate": "2026-12-21",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Society finding aid indexing The National Archives RAIL 532 holdings for the North Staffordshire Railway, including proprietors meetings (RAIL 532/1, 1846–1902), board minutes, and branch-line records relevant to the Biddulph Valley line through Bucknall and Milton."
+      ],
+      "dates": [
+        "1846",
+        "1902"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "Milton",
+        "North Staffordshire"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Milton",
+        "Caldon Canal"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The National Archives (RAIL 532)",
+          "reference": "RAIL 532 (North Staffordshire Railway Company records, 1846–1923)",
+          "notes": "Finding aid to primary TNA RAIL 532 series; verify individual piece references directly in TNA Discovery before promotion."
+        }
+      ],
+      "notes": "Wave 7 quarantined lead added directly to secondaryLeads.json rather than active harvester seeds because nsrsg.org.uk returns HTTP 429 under the harvester User-Agent."
+    },
+    {
+      "id": "lead_wave7_nsrsg_remembrance",
+      "sourceCategory": "society_page",
+      "sourceTitle": "North Staffordshire Railway Study Group — The NSR and the Great War (146 Fallen Employees)",
+      "sourceUrl": "https://www.nsrsg.org.uk/remembrance.php",
+      "retrievedDate": "2026-12-21",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Society remembrance page recording that 146 employees of the North Staffordshire Railway who died in the First World War are commemorated, providing a secondary lead for cross-checking CWGC and NSR staff records for Bucknall and Trent Terrace railmen."
+      ],
+      "dates": [
+        "1914",
+        "1918"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "Stoke-on-Trent",
+        "North Staffordshire"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Commonwealth War Graves Commission / The National Archives",
+          "reference": "NSR Roll of Honour and CWGC records (1914–1918)",
+          "notes": "Secondary society memorial page; cross-check individual employee names and addresses against primary CWGC and census records before promotion."
+        }
+      ],
+      "notes": "Wave 7 quarantined lead added directly to secondaryLeads.json rather than active harvester seeds because nsrsg.org.uk returns HTTP 429 under the harvester User-Agent."
     }
   ]
 }

@@ -163,7 +163,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2014_caldon_canal_passes_through_hanley_park_st.jpg',
       'geograph_2018_botany_bat_bridge_no_14_caldon_can_5748207.jpg',
       'geograph_2018_redhills_bridge_no_16_caldon_canal_5748298.jpg',
-      'commons_2019_replica_milemarker_by_the_caldon_canal_stoke_on.jpg',
+      'commons_2003_replica_milemarker_by_the_caldon_canal_stoke_on.jpg',
       'pasttrack_1760_resource_details_35852.jpg',
       'pasttrack_1964_resource_details_35947.jpg',
       'pasttrack_1964_resource_details_32968.jpg',
@@ -375,7 +375,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'potteries_1900_os_abbey_hulton.jpg',
     ],
     paragraphs: [
-      'Staffordshire Record Office deed catalogues (from solicitors Knight and Sons of Newcastle-under-Lyme) and eight London Gazette notices trace the Bucknall Saw Mills ground landlord across a century. Charles James Homer—styled Ironmaster of Chatterley Hall, Tunstall in 1871 liquidation-trustee notices—acquired Bucknall land by a 28 June 1875 conveyance from Thomas Bourdillon and others (recited in a 1924 title requisition). He died on 4 November 1893 at Ivy House, Hanley as a Mining Engineer, with his will proved at Lichfield on 7 December 1893 by executors Mary Ann Rixon and Potteries insolvency practitioner William Adams Cowlishaw.',
+      'Staffordshire Record Office deed catalogues (from solicitors Knight and Sons of Newcastle-under-Lyme) and six London Gazette notices trace the Bucknall Saw Mills ground landlord across a century. Charles James Homer—styled Ironmaster of Chatterley Hall, Tunstall in 1871 liquidation-trustee notices—acquired Bucknall land by a 28 June 1875 conveyance from Thomas Bourdillon and others (recited in a 1924 title requisition). He died on 4 November 1893 at Ivy House, Hanley as a Mining Engineer, with his will proved at Lichfield on 7 December 1893 by executors Mary Ann Rixon and Potteries insolvency practitioner William Adams Cowlishaw.',
       'In 1917 Homer’s trustees leased 2 acres 1 rood 36 perches—bounded by Bucknall Road, the River Trent, the North Staffordshire Railway, and Abbey Road, with a plan by F. Heaton & Sons of Endon—to James Cadman at £53 a year for seven years from 29 September 1916. Beginning with a 1916 Bucknall Saw Mills contract and nationalised in July 1917 as H.M. Cylinder Depot, the site’s all-female workforce processed over 650,000 First World War gas cylinders (459 gas-escape incidents in the official Ministry of Munitions history; North Staffordshire Infirmary oxygen wards confirmed in Dr Frank Shufflebotham’s 1920 paper) before surplus stock was advertised from "Cylinder Depot, Abbey-road, Hanley, Staffs." in January 1920.',
       'On 29 September 1924, Bucknall Saw Mills Ltd bought the estate outright for £3,509 10s, later carving off plots including a 31 January 1963 conveyance on the south-easterly side of Abbey Road to Gulf Oil (Great Britain) Limited for £19,050 and a 20 January 1970 draft conveyance to motor car dealers William Thomas Tideswell and Reginald Rose the younger for £4,000. Because only the catalogue descriptions have been read—and neither the 1917 leases nor the 1924 requisition name Trent Terrace—whether Trent Terrace or 962 Leek Road stood on Homer land remains unproven until the original Staffordshire Record Office deed plans are inspected.',
     ],
@@ -1069,11 +1069,11 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
     paragraphs: [
       'Across the wider Bucknall, Northwood, and Trent Valley corridor around Trent Terrace, 66 official statutory heritage designations protect the physical evidence of the corridor’s past (3 Conservation Areas, 1 Grade II* Registered Park and Garden, 6 Grade II* listed buildings at Cheddleton Flint Mill, 52 Grade II listed buildings spanning Bucknall, Hanley, Bagnall, and the Upper Caldon Canal, and 4 Scheduled Monuments). Closest of all is the Caldon Canal Conservation Area, designated by Stoke-on-Trent City Council to safeguard the historic bridges, locks, and brick towpath boundaries less than 500 metres west of Leek Road.',
-      'Within the surrounding corridor, Historic England’s National Heritage List protects 22 Grade II listed buildings—including the Pair of Bottle Ovens at Johnson’s Pottery, the Pot Bank in Occupation of Allied Insulators Limited, Hanley St Luke’s C of E Primary School Infant Building, Church of All Saints, Church of the Holy Trinity, Eaves Farmhouse, Brookhouse Lane Farmhouse, and Abbey Farmhouse.',
+      'Within the surrounding corridor, Historic England’s National Heritage List protects 52 Grade II listed buildings and 6 Grade II* buildings at Cheddleton Flint Mill—including the Pair of Bottle Ovens at Johnson’s Pottery, the Pot Bank in Occupation of Allied Insulators Limited, Hanley St Luke’s C of E Primary School Infant Building, Church of All Saints, Church of the Holy Trinity, Eaves Farmhouse, Brookhouse Lane Farmhouse, and Abbey Farmhouse.',
       'Further north along the Trent Valley stands Hulton Abbey, one of four nationally protected Scheduled Monuments alongside Simfields Moated Site, Lawn Farm Moated Site, and Consall Lime Kilns, preserving the Cistercian monastery where monks arrived in 1219 under Henry de Audley. Beyond the immediate canal bank, Grade II listed Ford Hayes Farmhouse on Hayes Lane preserves the birthplace of Primitive Methodist co-founder Hugh Bourne, while Grade II Abbey Farmhouse on Birches Head Road is largely early 19th-century in its present form while incorporating an 18th-century phase and earlier coursed rubble walling linked by tradition to Hulton Abbey.',
     ],
     spotToday:
-      'Stand on Cromer Road Bridge over the Caldon Canal to see the red-brick towpath wall inside the Caldon Canal Conservation Area, then switch on the Statutory Heritage layer on the Historic Map to inspect all 29 protected sites.',
+      'Stand on Cromer Road Bridge over the Caldon Canal to see the red-brick towpath wall inside the Caldon Canal Conservation Area, then switch on the Statutory Heritage layer on the Historic Map to inspect all 66 protected sites.',
     didYouKnow:
       'The Statutory Heritage layer plots 66 verified designations across the corridor—3 Conservation Areas (two Caldon Canal zones and Hanley Park), 1 Grade II* Registered Park and Garden (Hanley Park), 6 Grade II* listed buildings (Cheddleton Flint Mill), 52 Grade II listed buildings (including Church of St Chad and Bagnall village plus Hazlehurst Aqueduct and Froghall Wharf), and 4 Scheduled Monuments (Hulton Abbey, Simfields Moated Site, Lawn Farm Moated Site, and Consall Lime Kilns).',
     sourceIds: [
@@ -1346,7 +1346,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_1982_bowden_hotel_26_leek_road_stoke_436.jpg',
       'pasttrack_1982_miners_arms_125_millrise_road_milton_324.jpg',
       'commons_1999_the_smithfield_public_house_hanley_geograph_3448.jpg',
-      'commons_2008_birches_head_pub.jpg',
+      'commons_2017_birches_head_pub.jpg',
       'pasttrack_the_thurston_inn_bentilee_stoke_on_t_39177.jpg',
       'commons_2017_red_lion_bucknall_5441386.jpg',
       'potteries_inns_hanley_botteslow_arms.jpg',
@@ -1429,7 +1429,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_1963_deep_pit_from_broom_street_hanley_38375.jpg',
       'pasttrack_1963_the_route_of_the_deep_pit_mineral_railway_35790.jpg',
       'commons_2007_severn_trent_reservoir_at_birches_head_sneyd_gre.jpg',
-      'commons_2021_lake_in_central_forest_park_hanley_geograph_6727.jpg',
+      'commons_2018_lake_in_central_forest_park_hanley_geograph_6727.jpg',
       'pasttrack_central_forest_park_hanley_stoke_on_35063.jpg',
       'pasttrack_protest_rally_at_central_forest_park_4700.jpg',
       'pasttrack_mossfield_colliery_dirt_tip_fenton_39484.jpg',
@@ -2285,13 +2285,13 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     themeIds: ['canal', 'industry'],
     timelineEras: ['Victorian', 'Post-War', 'Modern'],
     galleryImageFiles: [
-      'commons_2007_etruria_staircase_lock_geograph_315836.jpg',
+      'commons_2004_etruria_staircase_lock_geograph_315836.jpg',
       'commons_1986_shirleys_etruscan_bone_stone_mill_637717.jpg',
       'commons_1993_etruria_caldon_canal_junction.jpg',
       'commons_1974_stoke_on_trent_gas_works_etruria_steam_eng_6250216.jpg',
       'commons_2015_gas_works_bridge_no_116_4574930.jpg',
       'commons_2016_etruria_gas_installation_on_a53_5143886.jpg',
-      'commons_2019_old_milemarker_by_the_caldon_canal_etruria_junct.jpg',
+      'commons_2008_old_milemarker_by_the_caldon_canal_etruria_junct.jpg',
       'commons_2009_bridge_over_the_canal_to_the_etruria_industrial.jpg',
     ],
     paragraphs: [

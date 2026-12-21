@@ -9,6 +9,7 @@ import {
 } from './lib/archive-parity.mjs';
 import { validateComparisonPairsGeoProximity } from './lib/comparison-geo.mjs';
 import { hydrateImageVariantsMap } from './lib/image-variant-hydration.mjs';
+import { isExcludedBankruptcyReference } from './lib/ingestion-gate.mjs';
 import { loadMediaCatalog, MEDIA_CATALOGS, resolveCatalogPath } from './lib/media-catalogs.mjs';
 import {
   createDisallowedDomainUrlRegex,
@@ -800,6 +801,31 @@ if (!fs.existsSync(ARCHIVAL_RECORDS_PATH)) {
           `src/data/archivalRecords.json (${r.id}): verified resident must not include Norton Green / Ball Lane (ST6 8PE)`
         );
       }
+      if (isExcludedBankruptcyReference(combined)) {
+        addError(
+          `src/data/archivalRecords.json (${r.id}): verified resident must not reference an excluded modern personal bankruptcy notice`
+        );
+      }
+    }
+    for (const [lineIdx, line] of dossierContent.split(/\r?\n/).entries()) {
+      if (/Wave 92 —|Modern Bankruptcy Privacy Enforcement|strictly excluded/i.test(line)) {
+        continue;
+      }
+      if (isExcludedBankruptcyReference(line)) {
+        addError(
+          `docs/962_leek_road_dossier.md:${lineIdx + 1}: must not reference an excluded modern personal bankruptcy notice`
+        );
+      }
+    }
+    if (/!\[[^\]]*EAW015070[^\]]*\]|\bbfa_eaw015070\.jpg\b|BFA\s+EAW015070/i.test(dossierContent)) {
+      addError(
+        'docs/962_leek_road_dossier.md: orphaned removed Bristol homonym caption/image (EAW015070) detected'
+      );
+    }
+    if (/D4452\/2\/3\/1(?:\/1)?[^.\n]*south of Trent Terrace/i.test(dossierContent)) {
+      addError(
+        'docs/962_leek_road_dossier.md: D4452/2/3/1 (Bucknall Saw Mills) must not be described as "south of Trent Terrace"'
+      );
     }
     if (!/RESIDENT_SUMMARY\s*=/.test(overviewContent)) {
       addError('src/data/overviewData.ts: missing RESIDENT_SUMMARY export');
@@ -2104,9 +2130,9 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
         const boundCoord = landmarkCoordsById.get(rec.landmarkId);
         if (boundCoord) {
           const boundDist = haversineMeters(rec.lat, rec.lon, boundCoord.lat, boundCoord.lon);
-          if (boundDist > 2000) {
+          if (boundDist > 500) {
             addError(
-              `src/data/mapData.ts (${rec.id}): landmarkId "${rec.landmarkId}" is ${Math.round(boundDist)} m away (> 2000 m); bind to a closer corridor landmark`
+              `src/data/mapData.ts (${rec.id}): landmarkId "${rec.landmarkId}" is ${Math.round(boundDist)} m away (> 500 m); bind to a closer corridor landmark or omit landmarkId`
             );
           }
           if (rec.sourceId) {
@@ -2678,8 +2704,8 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   const evidenceContent = fs.readFileSync(evidenceFilesPath, 'utf8');
 
   const MAX_HISTORIC_PHOTO_SITE_DISTANCE_METRES = 350;
-  const MAX_COMMONS_PHOTO_SITE_DISTANCE_METRES = 1000;
-  const MAX_AERIAL_CORRIDOR_DISTANCE_METRES = 3500;
+  const MAX_COMMONS_PHOTO_SITE_DISTANCE_METRES = 500;
+  const MAX_AERIAL_CORRIDOR_DISTANCE_METRES = 1000;
 
   // Verified site coordinates for distant/corridor-wide plates (preventing re-pinning onto unrelated landmarks)
   const VERIFIED_PLATE_SITE_COORDINATES = new Map([
@@ -2812,12 +2838,16 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   );
 
   const mappedFiles = new Set();
+  const landmarkCoordsByIdLocal = new Map();
   const landmarkBlocks = landmarkContent.split(/\n {2}\{\n/).slice(1);
   for (const block of landmarkBlocks) {
     const id = block.match(/\bid:\s*'([^']+)'/)?.[1];
     if (!id) continue;
     const landmarkLat = Number(block.match(/\blat:\s*([0-9.-]+)/)?.[1]);
     const landmarkLon = Number(block.match(/\blon:\s*([0-9.-]+)/)?.[1]);
+    if (Number.isFinite(landmarkLat) && Number.isFinite(landmarkLon)) {
+      landmarkCoordsByIdLocal.set(id, { lat: landmarkLat, lon: landmarkLon });
+    }
     const filesInBlock = [...block.matchAll(/'([^']+\.(?:png|jpe?g|webp))'/g)].map((m) => m[1]);
     const validFiles = filesInBlock.filter((file) => manifestFiles.has(file));
     if (validFiles.length === 0) {
@@ -2856,6 +2886,53 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
             `src/data/landmarkIndex.ts (${id}): plate "${file}" is mapped ${distanceM} m from its verified site coordinates (max ${maxAllowedM} m)`
           );
         }
+      }
+    }
+  }
+
+  // Inline summary coordinate parity check against LANDMARK_INDEX
+  const mapDataRawForSpatial = fs.readFileSync(path.join(ROOT, 'src/data/mapData.ts'), 'utf8');
+  const mapLandmarkBlocks = mapDataRawForSpatial.split(/\n {2}\{\n/).slice(1);
+  for (const mBlock of mapLandmarkBlocks) {
+    const mId = mBlock.match(/\bid:\s*'([^']+)'/)?.[1];
+    if (!mId) continue;
+    const pin = landmarkCoordsByIdLocal.get(mId);
+    if (!pin) continue;
+    const summaryBlock =
+      mBlock.match(/summary:\s*([\s\S]*?),\n\s*(?:sourceIds|imageFile|era|category)/)?.[1] ?? '';
+    for (const cm of summaryBlock.matchAll(/\b(5[23]\.\d{3,6})[°,\s]+(-2\.\d{3,6})\b/g)) {
+      const sLat = Number(cm[1]);
+      const sLon = Number(cm[2]);
+      const dist = Math.round(haversineMetres(pin.lat, pin.lon, sLat, sLon));
+      if (dist > 50) {
+        addError(
+          `src/data/mapData.ts (${mId}): inline summary coordinates (${sLat}, ${sLon}) drift ${dist} m from landmarkIndex.ts (${pin.lat}, ${pin.lon}) (max 50 m)`
+        );
+      }
+    }
+  }
+
+  // Then & Now COMPARISON_PAIRS proximity check against linked landmarkId
+  const comparisonPairsRaw = fs.readFileSync(
+    path.join(ROOT, 'src/data/comparisonPairs.ts'),
+    'utf8'
+  );
+  const pairBlocks = comparisonPairsRaw.split(/\n {2}\{\n/).slice(1);
+  for (const pBlock of pairBlocks) {
+    const pId = pBlock.match(/\bid:\s*'([^']+)'/)?.[1];
+    const lmId = pBlock.match(/\blandmarkId:\s*'([^']+)'/)?.[1];
+    if (!pId || !lmId) continue;
+    const pin = landmarkCoordsByIdLocal.get(lmId);
+    if (!pin) continue;
+    for (const fileMatch of pBlock.matchAll(/(?:beforeImage|afterImage):\s*'([^']+)'/g)) {
+      const pFile = fileMatch[1];
+      const pCoords = commonsByFile.get(pFile);
+      if (!pCoords) continue;
+      const dist = Math.round(haversineMetres(pin.lat, pin.lon, pCoords.lat, pCoords.lon));
+      if (dist > MAX_COMMONS_PHOTO_SITE_DISTANCE_METRES) {
+        addError(
+          `src/data/comparisonPairs.ts (${pId}): photo "${pFile}" is ${dist} m from linked landmark "${lmId}" (max ${MAX_COMMONS_PHOTO_SITE_DISTANCE_METRES} m)`
+        );
       }
     }
   }
@@ -3950,7 +4027,9 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     (s) => s.id === 'statutory-heritage-caldon-and-abbey'
   );
   if (story5) {
-    const story5Text = [story5.didYouKnow, ...(story5.paragraphs || [])].join(' ');
+    const story5Text = [story5.didYouKnow, story5.spotToday, ...(story5.paragraphs || [])].join(
+      ' '
+    );
     if (!story5Text.includes(String(totalStatutory))) {
       addError(
         `Story 5 (statutory-heritage-caldon-and-abbey): prose does not state current STATUTORY_HERITAGE_RECORDS total (${totalStatutory})`
@@ -3961,6 +4040,18 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
         `Story 5 (statutory-heritage-caldon-and-abbey): prose does not state current Grade II count (${gradeIICount})`
       );
     }
+    const staleStatutoryPatterns = [
+      /\b22\s+Grade\s+II\b/i,
+      /\bthree\s+Scheduled\s+Monuments\b/i,
+      /\b29\s+(?:protected\s+sites|designations)\b/i,
+    ];
+    for (const pat of staleStatutoryPatterns) {
+      if (pat.test(story5Text)) {
+        addError(
+          `Story 5 (statutory-heritage-caldon-and-abbey): contains stale statutory heritage sub-count matching ${pat}`
+        );
+      }
+    }
   }
   if (story5Summary && !String(story5Summary.hook ?? '').includes(String(totalStatutory))) {
     addError(
@@ -3968,18 +4059,44 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     );
   }
 
-  // 13h. Timeline title-year parity check
+  // 13h. Timeline title-year parity check (parenthesized and non-parenthesized ranges + end-year)
   for (const ev of timelineMod.TIMELINE || []) {
-    const titleRange = String(ev.title ?? '').match(/\((\d{4})[–-](\d{4})\)/);
-    const yearStart = String(ev.year ?? '').match(/^(\d{4})/);
-    if (
-      titleRange &&
-      yearStart &&
-      titleRange[1] !== yearStart[1] &&
-      !String(ev.title ?? '').includes(`(${yearStart[1]})`)
-    ) {
+    const titleStr = String(ev.title ?? '');
+    const yearStr = String(ev.year ?? '');
+    const parenRange = titleStr.match(/\((\d{4})[–-](\d{4})\)/);
+    const inlineRange = titleStr.match(/\b(1[0-9]{3}|20[0-9]{2})[–-](1[0-9]{3}|20[0-9]{2})\b/);
+    const titleRange = parenRange || inlineRange;
+    const yearRange = yearStr.match(/^(\d{4})(?:[–-](\d{4}))?/);
+    if (titleRange && yearRange) {
+      const titleStart = Number(titleRange[1]);
+      const titleEnd = Number(titleRange[2]);
+      const evStart = Number(yearRange[1]);
+      const evEnd = yearRange[2] ? Number(yearRange[2]) : evStart;
+      if (parenRange) {
+        if (titleStart !== evStart && !titleStr.includes(`(${yearRange[1]})`)) {
+          addError(
+            `src/data/timelineData.ts (${ev.id}): year "${ev.year}" start (${evStart}) contradicts title range "${titleRange[0]}"`
+          );
+        }
+      } else if (titleStart < evStart) {
+        addError(
+          `src/data/timelineData.ts (${ev.id}): year "${ev.year}" start (${evStart}) excludes earlier title range "${titleRange[0]}"`
+        );
+      }
+      if (titleEnd > evEnd) {
+        addError(
+          `src/data/timelineData.ts (${ev.id}): year "${ev.year}" end (${evEnd}) truncates title range "${titleRange[0]}"`
+        );
+      }
+    }
+  }
+
+  // 13h-extra. Source registry modern personal bankruptcy check
+  for (const src of combinedSources) {
+    const combinedSrc = `${src.label ?? ''} ${src.url ?? ''}`;
+    if (isExcludedBankruptcyReference(combinedSrc)) {
       addError(
-        `src/data/timelineData.ts (${ev.id}): year "${ev.year}" start (${yearStart[1]}) contradicts title range "${titleRange[0]}"`
+        `src/data/sources.ts (${src.id}): must not reference an excluded modern personal bankruptcy notice`
       );
     }
   }
@@ -4004,6 +4121,59 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   const audioManifestJson = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'src', 'data', 'audioManifest.json'), 'utf8')
   );
+  const audioVersion = Number(audioManifestJson.version);
+  if (Number.isFinite(audioVersion)) {
+    const readmeText = fs.existsSync(README_PATH) ? fs.readFileSync(README_PATH, 'utf8') : '';
+    if (/\b(?:RyanNeural|SoniaNeural)\b/.test(dossierContent)) {
+      addError(
+        'docs/962_leek_road_dossier.md: must not cite legacy Edge-TTS voices (RyanNeural/SoniaNeural)'
+      );
+    }
+    if (/\b(?:RyanNeural|SoniaNeural)\b/.test(readmeText)) {
+      addError('README.md: must not cite legacy Edge-TTS voices (RyanNeural/SoniaNeural)');
+    }
+    if (
+      !new RegExp(`\\b(?:v${audioVersion}|version\\s*:\\s*${audioVersion})\\b`, 'i').test(
+        dossierContent
+      )
+    ) {
+      addError(
+        `docs/962_leek_road_dossier.md: must reference current audioManifest.json version (v${audioVersion})`
+      );
+    }
+    if (
+      readmeText &&
+      !new RegExp(`\\b(?:v${audioVersion}|version\\s*:\\s*${audioVersion})\\b`, 'i').test(
+        readmeText
+      )
+    ) {
+      addError(`README.md: must reference current audioManifest.json version (v${audioVersion})`);
+    }
+  }
+  const narrationScriptsPath = path.join(ROOT, 'src', 'data', 'audioNarrationScripts.json');
+  if (fs.existsSync(narrationScriptsPath)) {
+    const narrationScripts = JSON.parse(fs.readFileSync(narrationScriptsPath, 'utf8'));
+    const frankTrack =
+      narrationScripts['guided:industrial-mining-railway:ind-trent-terrace-miners-railmen'];
+    if (
+      frankTrack &&
+      /Frank Proctor/i.test(frankTrack.script || '') &&
+      !/\bunconfirmed\b/i.test(frankTrack.script || '')
+    ) {
+      addError(
+        'src/data/audioNarrationScripts.json (guided:industrial-mining-railway:ind-trent-terrace-miners-railmen): Frank Proctor reference must retain explicit "unconfirmed" secondary-lead caveat'
+      );
+    }
+    const buckenhaleTrack = narrationScripts['story:medieval-buckenhale-manor-and-subsidies'];
+    if (
+      buckenhaleTrack &&
+      /Earlier still,\s*in November 1302/i.test(buckenhaleTrack.script || '')
+    ) {
+      addError(
+        'src/data/audioNarrationScripts.json (story:medieval-buckenhale-manor-and-subsidies): must not say "Earlier still, in November 1302" (1302 is later than 1272)'
+      );
+    }
+  }
   const audioTracks = Object.values(audioManifestJson.tracks || {});
   const audioFilesCount = audioTracks.reduce(
     (sum, track) => sum + (track?.male?.src ? 1 : 0) + (track?.female?.src ? 1 : 0),

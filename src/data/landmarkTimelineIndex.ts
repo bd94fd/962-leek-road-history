@@ -94,7 +94,7 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
     },
     {
       "id": "1719-bucknall-school",
-      "year": "1716 / 1868",
+      "year": "1715–1868",
       "title": "1715–1716 Mellor & Brunt Wills, Bucknall School, Hugh Bourne & Village Heritage"
     },
     {
@@ -109,7 +109,7 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
     },
     {
       "id": "1834-stoke-poor-law-union-sanitary-orders",
-      "year": "1834–1894",
+      "year": "1834–1912",
       "title": "Stoke-upon-Trent Poor Law Union, Sanitary Papers & 1909–1912 Workhouse Orders"
     },
     {
@@ -163,7 +163,7 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
     },
     {
       "id": "1841-bucknall-cum-bagnall-censuses",
-      "year": "1841–1851",
+      "year": "1841–1901",
       "title": "1841–1901 Censuses — Parish of Bucknall-cum-Bagnall & Hanley Pieces"
     }
   ],

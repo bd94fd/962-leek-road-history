@@ -125,6 +125,25 @@ export class UpstreamScrapeError extends Error {
   }
 }
 
+function normalizeFirecrawlStatus(status) {
+  return typeof status === 'string' ? status.trim().toLowerCase() : '';
+}
+
+function isFailedFirecrawlStatus(status) {
+  const normalized = normalizeFirecrawlStatus(status);
+  return normalized === 'failed' || normalized === 'cancelled';
+}
+
+function throwIfExtractJobFailed(body, jobId = null) {
+  const status = normalizeFirecrawlStatus(body?.status);
+  if (status === 'failed' || status === 'cancelled') {
+    const label = jobId ? `Firecrawl extract job ${jobId}` : 'Firecrawl extract job';
+    const err = new Error(`${label} ${status}: ${body?.error ?? 'unknown error'}`);
+    err.code = 'EXTRACT_JOB_FAILED';
+    throw err;
+  }
+}
+
 function isValidFirecrawlSuccessBody(body) {
   if (
     !body ||
@@ -132,7 +151,8 @@ function isValidFirecrawlSuccessBody(body) {
     Array.isArray(body) ||
     body.success !== true ||
     body.data === undefined ||
-    body.data === null
+    body.data === null ||
+    isFailedFirecrawlStatus(body.status)
   ) {
     return false;
   }
@@ -186,16 +206,32 @@ function assertValidFirecrawlSuccessBody(body, canonicalUrl, mode) {
         : Number(String(metadata.statusCode).trim())
       : null;
   const upstreamStatus = Number.isFinite(rawStatus) ? rawStatus : null;
+  const topLevelStatus =
+    body && typeof body === 'object' && !Array.isArray(body)
+      ? normalizeFirecrawlStatus(body.status)
+      : '';
+  const topLevelError =
+    body &&
+    typeof body === 'object' &&
+    !Array.isArray(body) &&
+    body.error !== undefined &&
+    body.error !== null
+      ? typeof body.error === 'string'
+        ? body.error.trim()
+        : String(body.error)
+      : '';
   const rawError =
     metadata && metadata.error !== undefined && metadata.error !== null
       ? typeof metadata.error === 'string'
         ? metadata.error.trim()
         : String(metadata.error)
-      : '';
-  const upstreamError = rawError || null;
+      : topLevelError;
+  const upstreamError =
+    rawError || (isFailedFirecrawlStatus(topLevelStatus) ? `status=${topLevelStatus}` : null);
   const details = [
     upstreamStatus !== null ? `HTTP ${upstreamStatus}` : null,
-    upstreamError ? upstreamError : null,
+    isFailedFirecrawlStatus(topLevelStatus) ? `status=${topLevelStatus}` : null,
+    rawError ? rawError : null,
   ]
     .filter(Boolean)
     .join(' — ');
@@ -579,12 +615,14 @@ export function createFirecrawlClient({
           );
 
           const jobId = typeof response.body?.id === 'string' ? response.body.id : null;
+          throwIfExtractJobFailed(response.body, jobId);
+          const initialStatus = normalizeFirecrawlStatus(response.body?.status);
           const isPending =
             jobId &&
             (response.body?.data === undefined ||
               response.body?.data === null ||
-              response.body?.status === 'processing' ||
-              response.body?.status === 'pending');
+              initialStatus === 'processing' ||
+              initialStatus === 'pending');
 
           if (isPending) {
             let completed = false;
@@ -598,14 +636,8 @@ export function createFirecrawlClient({
                   requireSuccess: true,
                 })
               );
-              const pollStatus = pollRes.body?.status;
-              if (pollStatus === 'failed' || pollStatus === 'cancelled') {
-                const err = new Error(
-                  `Firecrawl extract job ${jobId} ${pollStatus}: ${pollRes.body?.error ?? 'unknown error'}`
-                );
-                err.code = 'EXTRACT_JOB_FAILED';
-                throw err;
-              }
+              throwIfExtractJobFailed(pollRes.body, jobId);
+              const pollStatus = normalizeFirecrawlStatus(pollRes.body?.status);
               if (
                 pollStatus === 'completed' ||
                 (pollRes.body?.data !== undefined &&

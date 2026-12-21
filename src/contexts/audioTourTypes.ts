@@ -8,7 +8,7 @@ export const SPEECH_RATES: readonly SpeechRate[] = [1, 0.85, 1.25, 1.5];
 
 export type NarratorVoice = 'male' | 'female';
 
-export type AudioPlaybackBackend = 'neural' | 'tts';
+export type AudioPlaybackBackend = 'neural';
 
 export const AUDIO_TOUR_STORAGE_KEY = 'leek962_audio_tour_v1';
 
@@ -16,7 +16,6 @@ export interface PersistedAudioTourPreferences {
   speechRate: SpeechRate;
   autoAdvance: boolean;
   narratorVoice: NarratorVoice;
-  preferredVoiceURI: string | null;
 }
 
 export type PersistedAudioTourSession =
@@ -43,7 +42,6 @@ export const DEFAULT_AUDIO_PREFS: PersistedAudioTourPreferences = {
   speechRate: 1,
   autoAdvance: false,
   narratorVoice: 'female',
-  preferredVoiceURI: null,
 };
 
 export function getSpeechRateMeta(rate: SpeechRate): { prefix: string; badge: string } {
@@ -82,7 +80,6 @@ export interface AudioTourActionsContextValue {
   toggleAutoAdvance: () => void;
   setAutoAdvance: (enabled: boolean) => void;
   setNarratorVoice?: (voice: NarratorVoice) => void;
-  setPreferredVoice?: (voiceURI: string | null) => void;
   seekToSegment?: (index: number) => void;
   seekToTime?: (seconds: number) => void;
   seekBySeconds?: (deltaSeconds: number) => void;
@@ -108,9 +105,8 @@ export interface AudioTourPlaybackContextValue {
   queueStoryIds: readonly string[];
   autoAdvance: boolean;
   narratorVoice?: NarratorVoice;
+  narratorLabel?: string;
   playbackBackend?: AudioPlaybackBackend;
-  availableVoices?: readonly SpeechSynthesisVoice[];
-  preferredVoiceURI?: string | null;
   hasPrev: boolean;
   hasNext: boolean;
 }
@@ -189,20 +185,9 @@ export function isHtmlAudioSupported(): boolean {
   }
 }
 
-export function isSpeechSynthesisSupported(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.speechSynthesis !== 'undefined' &&
-    window.speechSynthesis !== null &&
-    typeof window.speechSynthesis.speak === 'function' &&
-    typeof window.speechSynthesis.cancel === 'function' &&
-    typeof SpeechSynthesisUtterance !== 'undefined'
-  );
-}
-
 export function isAudioTourPlaybackSupported(): boolean {
   if (!AUDIO_NARRATION_ENABLED) return false;
-  return isHtmlAudioSupported() || isSpeechSynthesisSupported();
+  return isHtmlAudioSupported();
 }
 
 export function formatAudioTime(seconds: number): string {

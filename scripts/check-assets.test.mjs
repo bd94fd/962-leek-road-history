@@ -48,6 +48,47 @@ describe('check-assets Wave 91 guardrails', () => {
     expect(cleanErrors).toEqual([]);
   });
 
+  it('flags broken on-Trent prefixes, truncated alts, synthetic 1 January dates, and Commons filename-year mismatches', () => {
+    const errors = [];
+    const addError = (msg) => errors.push(msg);
+
+    validateGalleryMetadataHygiene(
+      {
+        file: 'pasttrack_sample_123.jpg',
+        date: '1 January 2004',
+        caption: 'Sample Past Track view',
+        alt: 'on-Trent - First complete sentence. This second sentence is cut off mid',
+      },
+      addError
+    );
+    validateGalleryMetadataHygiene(
+      {
+        file: 'pasttrack_artist_456.jpg',
+        date: '1846',
+        caption: 'Drawing of church',
+        alt: 'View of tower and nave. Artist:',
+      },
+      addError
+    );
+    validateGalleryMetadataHygiene(
+      {
+        file: 'commons_2008_sample_view.jpg',
+        date: '22 September 2023',
+        caption: 'Sample Commons photograph',
+        alt: '2023 photograph of sample site',
+      },
+      addError
+    );
+
+    expect(errors.some((e) => e.includes('broken leading "on-Trent" prefix'))).toBe(true);
+    expect(errors.some((e) => e.includes('truncated mid-clause'))).toBe(true);
+    expect(errors.some((e) => e.includes('synthetic "1 January YYYY"'))).toBe(true);
+    expect(errors.some((e) => e.includes('dangling label or truncated scale clause'))).toBe(true);
+    expect(errors.some((e) => e.includes('Commons filename year 2008 contradicts date'))).toBe(
+      true
+    );
+  });
+
   it('catches unqualified stale image counts and WebP/AVIF derivative sub-counts in docs', () => {
     const errors = [];
     const addError = (msg) => errors.push(msg);

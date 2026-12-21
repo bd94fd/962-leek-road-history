@@ -116,21 +116,21 @@ export const OVERVIEW_SOURCES = {
   },
   mace_archive: {
     id: 'mace_archive',
-    label: 'Media Archive for Central England (MACE) / BFI',
+    label: 'Media Archive for Central England (MACE) / BFI — Caldon Canal Film',
     repository: 'MACE / BFI',
-    sourceTier: 'secondary',
-    url: 'https://www.macearchive.org/films',
+    sourceTier: 'primary',
+    url: 'https://www.macearchive.org/films/caldon-canal-cut-above-rest',
     accessNote:
-      'MACE film catalogue portal; direct film deep links are provided on each card in Archival & Local Films.',
+      'Representative MACE archival film for the Caldon Canal corridor; additional direct film links appear on each card in Archival & Local Films.',
   },
   youtube_local_films: {
     id: 'youtube_local_films',
-    label: 'YouTube Archival & Local Walkthrough Footage',
+    label: 'YouTube Archival & Local Walkthrough Footage — Potteries & Caldon Canal',
     repository: 'YouTube',
     sourceTier: 'secondary',
-    url: 'https://www.youtube.com/',
+    url: 'https://www.youtube.com/watch?v=k0Hcpi4JNOg',
     accessNote:
-      'Video platform portal; direct video links are provided on each card in Archival & Local Films.',
+      'Representative local archival film walkthrough; additional direct video links appear on each card in Archival & Local Films.',
   },
   bgs_geology: {
     id: 'bgs_geology',

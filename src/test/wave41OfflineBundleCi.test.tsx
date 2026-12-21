@@ -128,8 +128,7 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
   });
 
   it('Part 1.2: populates MediaMetadata.artwork for every story in AudioTourContext', async () => {
-    const originalSpeech = window.speechSynthesis;
-    const originalUtterance = globalThis.SpeechSynthesisUtterance;
+    const originalAudio = window.Audio;
     const originalMediaSession = navigator.mediaSession;
     const originalMediaMetadata = globalThis.MediaMetadata;
 
@@ -147,16 +146,26 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
       setActionHandler: vi.fn(),
     };
 
-    class MockUtterance {
-      text: string;
-      lang = '';
-      rate = 1;
-      voice: SpeechSynthesisVoice | null = null;
-      onend: (() => void) | null = null;
-      onerror: ((ev: unknown) => void) | null = null;
-      constructor(text: string) {
-        this.text = text;
+    class MockHtmlAudio {
+      src = '';
+      playbackRate = 1;
+      currentTime = 0;
+      duration = 90;
+      readyState = 4;
+      muted = false;
+      error: { code: number } | null = null;
+      onended: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      ontimeupdate: (() => void) | null = null;
+      onloadedmetadata: (() => void) | null = null;
+      oncanplay: (() => void) | null = null;
+      canPlayType(type: string) {
+        return type === 'audio/mpeg' ? 'probably' : '';
       }
+      play() {
+        return Promise.resolve();
+      }
+      pause() {}
     }
 
     class MockMediaMetadata {
@@ -177,19 +186,10 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
       }
     }
 
-    Object.defineProperty(window, 'speechSynthesis', {
+    Object.defineProperty(window, 'Audio', {
       configurable: true,
-      value: {
-        speak: vi.fn(),
-        cancel: vi.fn(),
-        getVoices: vi.fn(() => []),
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-      },
-    });
-    Object.defineProperty(globalThis, 'SpeechSynthesisUtterance', {
-      configurable: true,
-      value: MockUtterance,
+      writable: true,
+      value: MockHtmlAudio,
     });
     Object.defineProperty(navigator, 'mediaSession', {
       configurable: true,
@@ -225,13 +225,10 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
         });
       }
     } finally {
-      Object.defineProperty(window, 'speechSynthesis', {
+      Object.defineProperty(window, 'Audio', {
         configurable: true,
-        value: originalSpeech,
-      });
-      Object.defineProperty(globalThis, 'SpeechSynthesisUtterance', {
-        configurable: true,
-        value: originalUtterance,
+        writable: true,
+        value: originalAudio,
       });
       Object.defineProperty(navigator, 'mediaSession', {
         configurable: true,

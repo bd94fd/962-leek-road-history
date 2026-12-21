@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { countStatuses } from './archive-citations.mjs';
 import { validateArchives } from './check-citations.mjs';
+import { extractAvailabilitySnapshot } from './lib/wayback.mjs';
 
 const TIMESTAMP = '20241105042318';
 
@@ -152,5 +153,38 @@ describe('scripts/check-citations.mjs validateArchives', () => {
       exempt: 2,
       pending: 1,
     });
+  });
+
+  it('requires HTTP 200 in extractAvailabilitySnapshot and rejects 204 and 302 captures', () => {
+    const okPayload = {
+      url: 'https://www.gov.uk/example',
+      archived_snapshots: {
+        closest: {
+          available: true,
+          status: '200',
+          timestamp: TIMESTAMP,
+          url: `http://web.archive.org/web/${TIMESTAMP}/https://www.gov.uk/example`,
+        },
+      },
+    };
+    expect(extractAvailabilitySnapshot(okPayload)).toEqual({
+      timestamp: TIMESTAMP,
+      archivedUrl: `https://web.archive.org/web/${TIMESTAMP}/https://www.gov.uk/example`,
+    });
+
+    for (const badStatus of ['204', '301', '302', '404', '500', undefined]) {
+      const badPayload = {
+        url: 'https://www.gov.uk/example',
+        archived_snapshots: {
+          closest: {
+            available: true,
+            status: badStatus,
+            timestamp: TIMESTAMP,
+            url: `http://web.archive.org/web/${TIMESTAMP}/https://www.gov.uk/example`,
+          },
+        },
+      };
+      expect(extractAvailabilitySnapshot(badPayload)).toBeNull();
+    }
   });
 });

@@ -18,7 +18,6 @@ import {
   createAudioTourTimeStore,
   DEFAULT_AUDIO_PREFS,
   isAudioTourPlaybackSupported,
-  isHtmlAudioSupported,
   type NarratorVoice,
 } from './audioTourTypes';
 
@@ -46,7 +45,6 @@ export type PendingAudioAction =
   | { type: 'toggleAutoAdvance' }
   | { type: 'setAutoAdvance'; enabled: boolean }
   | { type: 'setNarratorVoice'; voice: NarratorVoice }
-  | { type: 'setPreferredVoice'; voiceURI: string | null }
   | { type: 'seekToSegment'; index: number }
   | { type: 'seekToTime'; seconds: number }
   | { type: 'seekBySeconds'; deltaSeconds: number }
@@ -154,9 +152,6 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
       setNarratorVoice: (voice) => {
         enqueueAction({ type: 'setNarratorVoice', voice });
       },
-      setPreferredVoice: (voiceURI) => {
-        enqueueAction({ type: 'setPreferredVoice', voiceURI });
-      },
       seekToSegment: (index) => {
         enqueueAction({ type: 'seekToSegment', index });
       },
@@ -195,9 +190,7 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
       queueStoryIds: [],
       autoAdvance: DEFAULT_AUDIO_PREFS.autoAdvance,
       narratorVoice: DEFAULT_AUDIO_PREFS.narratorVoice,
-      playbackBackend: isHtmlAudioSupported() ? 'neural' : 'tts',
-      availableVoices: [],
-      preferredVoiceURI: DEFAULT_AUDIO_PREFS.preferredVoiceURI,
+      playbackBackend: 'neural',
       hasPrev: false,
       hasNext: false,
     }),

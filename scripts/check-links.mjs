@@ -1235,14 +1235,23 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       addError(`${location}: disallowed secondary source domain "${hostname}" in URL "${trimmed}"`);
       return;
     }
-    const skipLive =
-      Boolean(options.skipLive) ||
-      /\{[zxy]\}|\$\{/.test(trimmed) ||
-      /\/WMSServer\/?$/i.test(parsed.pathname);
     const linkLabel =
       typeof options.linkLabel === 'string' && options.linkLabel.trim()
         ? options.linkLabel.trim()
         : undefined;
+    if (
+      isExcludedBankruptcyReference(trimmed) ||
+      (linkLabel && isExcludedBankruptcyReference(linkLabel))
+    ) {
+      addError(
+        `${location}: excluded personal bankruptcy reference in URL or label ("${trimmed}")`
+      );
+      return;
+    }
+    const skipLive =
+      Boolean(options.skipLive) ||
+      /\{[zxy]\}|\$\{/.test(trimmed) ||
+      /\/WMSServer\/?$/i.test(parsed.pathname);
     externalLinks.push({
       url: trimmed,
       hostname,

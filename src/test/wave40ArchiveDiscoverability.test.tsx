@@ -562,7 +562,10 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
       'commons_2024_arial_view_of_longton_park_stoke_on_tren.jpg',
     ]);
     const siteMappableItems = GALLERY_ITEMS.filter(
-      (item) => !allowlistedUnmappedPlates.has(item.file)
+      (item) =>
+        !allowlistedUnmappedPlates.has(item.file) &&
+        item.linkageScope !== 'wider_potteries_unpinned' &&
+        item.linkageScope !== 'story_only_corridor'
     );
     const mappedCount = siteMappableItems.filter((item) =>
       LANDMARKS_BY_GALLERY_FILE.has(item.file)
@@ -582,7 +585,8 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
     expect(bedfordLocks?.secondaryImageFiles).not.toContain(
       'crt_1969_bw200_1_18_12_etruria_junction_1.jpg'
     );
-    expect(bedfordLocks?.secondaryImageFiles).toContain(
+    const etruriaStaircase = LANDMARK_INDEX_BY_ID.get('etruria-staircase-lock-caldon-junction');
+    expect(etruriaStaircase?.secondaryImageFiles).toContain(
       'commons_1981_bedford_street_staircase_caldon_canal_603944.jpg'
     );
 
@@ -592,7 +596,7 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
     // Wave 55: Six Wave 49 landmarks paired with verified pre-2000 archival plates
     expect(
       LANDMARK_INDEX_BY_ID.get('hanley-deep-pit-central-forest-park')?.secondaryImageFiles
-    ).toContain('commons_1999_reclaimed_coal_spoil_heap_hanley_344864.jpg');
+    ).toContain('pasttrack_1965_shelton_bar_and_hanley_stoke_on_tr_49087.jpg');
     expect(
       LANDMARK_INDEX_BY_ID.get('botteslow-bucknall-mill-corridor')?.secondaryImageFiles
     ).toEqual(
@@ -646,14 +650,14 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
     );
     expect(hanleyStation?.secondaryImageFiles).not.toContain(hanleyStation?.imageFile);
 
-    const mineralRail = LANDMARK_INDEX_BY_ID.get('adderley-green-bucknall-mineral-railway');
-    expect(mineralRail?.secondaryImageFiles).toEqual(
+    const anchorRoad = LANDMARK_INDEX_BY_ID.get('adderley-green-colliery-anchor-road');
+    expect(anchorRoad?.secondaryImageFiles).toEqual(
       expect.arrayContaining([
         'commons_2014_path_anchor_road_adderley_green_4068716.jpg',
         'commons_2014_anchor_road_adderley_green_4068718.jpg',
       ])
     );
-    expect(mineralRail?.secondaryImageFiles).not.toContain(mineralRail?.imageFile);
+    expect(anchorRoad?.secondaryImageFiles).not.toContain(anchorRoad?.imageFile);
 
     // Wave 73: Four historic-only landmarks paired with 5 verified 2012–2026 modern photos
     const bentleyFront = LANDMARK_INDEX_BY_ID.get('bentley-1964-front');
@@ -670,14 +674,11 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
     );
     expect(bowlingGreens?.secondaryImageFiles).not.toContain(bowlingGreens?.imageFile);
 
-    const trentSanitary = LANDMARK_INDEX_BY_ID.get('trent-sanitary-works-caldon-canal');
-    expect(trentSanitary?.secondaryImageFiles).toEqual(
-      expect.arrayContaining([
-        'commons_2015_joiners_square_caldon_canal_5576721.jpg',
-        'commons_2012_joiners_square_3234064.jpg',
-      ])
+    const joinersSquare = LANDMARK_INDEX_BY_ID.get('joiners-square-caldon-gateway');
+    expect(joinersSquare?.secondaryImageFiles).toContain(
+      'commons_2015_joiners_square_caldon_canal_5576721.jpg'
     );
-    expect(trentSanitary?.secondaryImageFiles).not.toContain(trentSanitary?.imageFile);
+    expect(joinersSquare?.secondaryImageFiles).not.toContain(joinersSquare?.imageFile);
 
     // Wave 73: Seven modern-only landmarks paired with 17 verified pre-2000 archival plates
     const wave73HistoricPairings: Array<[string, string[]]> = [

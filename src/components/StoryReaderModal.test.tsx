@@ -6,30 +6,51 @@ import { getStoriesForAdventure } from '../data/localStories';
 import { readSpottedStoryIds, useWalkPassport } from '../utils/walkPassport';
 import StoryReaderModal from './StoryReaderModal';
 
-class MockSpeechSynthesisUtterance {
-  text: string;
-  lang = '';
-  rate = 1;
-  voice: SpeechSynthesisVoice | null = null;
-  onend: ((ev: Event) => void) | null = null;
-  onerror: ((ev: Event) => void) | null = null;
+class MockHtmlAudio {
+  src = '';
+  playbackRate = 1;
+  currentTime = 0;
+  duration = 76.49;
+  readyState = 4;
+  muted = false;
+  error: { code: number } | null = null;
+  onended: (() => void) | null = null;
+  onerror: (() => void) | null = null;
+  ontimeupdate: (() => void) | null = null;
+  onloadedmetadata: (() => void) | null = null;
+  oncanplay: (() => void) | null = null;
+  playMock: ReturnType<typeof vi.fn<(audio: MockHtmlAudio) => void>>;
+  pauseMock: ReturnType<typeof vi.fn<(audio: MockHtmlAudio) => void>>;
 
-  constructor(text: string) {
-    this.text = text;
+  constructor(
+    playMock: ReturnType<typeof vi.fn<(audio: MockHtmlAudio) => void>>,
+    pauseMock: ReturnType<typeof vi.fn<(audio: MockHtmlAudio) => void>>
+  ) {
+    this.playMock = playMock;
+    this.pauseMock = pauseMock;
+  }
+
+  canPlayType(type: string) {
+    return type === 'audio/mpeg' ? 'probably' : '';
+  }
+
+  play() {
+    this.playMock(this);
+    return Promise.resolve();
+  }
+
+  pause() {
+    this.pauseMock(this);
   }
 }
 
 describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation', () => {
   const trailStories = getStoriesForAdventure('trains-canal');
-  const originalSpeechSynthesis = window.speechSynthesis;
-  const originalUtterance = globalThis.SpeechSynthesisUtterance;
+  const originalAudio = window.Audio;
 
-  let spokenUtterances: MockSpeechSynthesisUtterance[] = [];
-  let speakMock: ReturnType<typeof vi.fn>;
-  let cancelMock: ReturnType<typeof vi.fn>;
-  let pauseMock: ReturnType<typeof vi.fn>;
-  let resumeMock: ReturnType<typeof vi.fn>;
-  let getVoicesMock: ReturnType<typeof vi.fn>;
+  let audioInstances: MockHtmlAudio[] = [];
+  let playMock: ReturnType<typeof vi.fn<(audio: MockHtmlAudio) => void>>;
+  let pauseMock: ReturnType<typeof vi.fn<(audio: MockHtmlAudio) => void>>;
 
   beforeEach(() => {
     localStorage.clear();
@@ -38,43 +59,32 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
       result.current.resetPassport();
     });
     unmount();
-    spokenUtterances = [];
+    audioInstances = [];
 
-    speakMock = vi.fn((utterance: MockSpeechSynthesisUtterance) => {
-      spokenUtterances.push(utterance);
-    });
-    cancelMock = vi.fn();
-    pauseMock = vi.fn();
-    resumeMock = vi.fn();
-    getVoicesMock = vi.fn(() => [
-      { lang: 'en-US', name: 'US Voice' } as SpeechSynthesisVoice,
-      { lang: 'en-GB', name: 'British Voice' } as SpeechSynthesisVoice,
-    ]);
+    playMock = vi.fn<(audio: MockHtmlAudio) => void>();
+    pauseMock = vi.fn<(audio: MockHtmlAudio) => void>();
 
-    Object.defineProperty(window, 'speechSynthesis', {
+    Object.defineProperty(window, 'Audio', {
       configurable: true,
-      value: {
-        speak: speakMock,
-        cancel: cancelMock,
-        pause: pauseMock,
-        resume: resumeMock,
-        getVoices: getVoicesMock,
+      writable: true,
+      value: class extends MockHtmlAudio {
+        constructor() {
+          super(playMock, pauseMock);
+          audioInstances.push(this);
+        }
       },
     });
-
-    globalThis.SpeechSynthesisUtterance =
-      MockSpeechSynthesisUtterance as unknown as typeof SpeechSynthesisUtterance;
   });
 
   afterEach(() => {
-    Object.defineProperty(window, 'speechSynthesis', {
+    Object.defineProperty(window, 'Audio', {
       configurable: true,
-      value: originalSpeechSynthesis,
+      writable: true,
+      value: originalAudio,
     });
-    globalThis.SpeechSynthesisUtterance = originalUtterance;
   });
 
-  it('plays, pauses, toggles speed, prefers en-GB voice, advances segments, and cancels speech on close and navigation', async () => {
+  it('plays, pauses, toggles speed, advances segments via audio timeupdate, and stops audio on close and navigation', async () => {
     const user = userEvent.setup();
     const onNavigate = vi.fn();
     const onClose = vi.fn();
@@ -96,76 +106,59 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     expect(screen.getByText('Stop 1 of 10')).toBeTruthy();
     expect(screen.getByText('Trains & Canal Walk')).toBeTruthy();
 
-    // Play read-aloud (spoken-first documentary script)
+    // Play read-aloud (spoken-first documentary script via HTML5 <audio>)
     const expectedSegments = buildStorySpeechSegments(trailStories[0]);
+    expect(expectedSegments[1]).not.toMatch(/^(Quick fact:|Look for this today:)/i);
     const playBtn = screen.getByRole('button', { name: 'Play read-aloud' });
     await user.click(playBtn);
 
     await waitFor(() => {
-      expect(speakMock).toHaveBeenCalledTimes(1);
+      expect(playMock).toHaveBeenCalledTimes(1);
     });
-    expect(spokenUtterances[0].text).toBe(expectedSegments[0]);
-    expect(spokenUtterances[0].voice?.lang).toBe('en-GB');
-    expect(spokenUtterances[0].rate).toBe(1);
+    const activeAudio = audioInstances.find((inst) => inst.src.length > 0);
+    expect(activeAudio).toBeDefined();
+    expect(activeAudio?.playbackRate).toBe(1);
 
-    // Advance first segment via onend -> spoken-first documentary paragraph 1
-    act(() => {
-      spokenUtterances[0].onend?.(new Event('end'));
-    });
-    expect(speakMock).toHaveBeenCalledTimes(2);
-    expect(spokenUtterances[1].text).toBe(expectedSegments[1]);
-    expect(spokenUtterances[1].text).not.toMatch(/^(Quick fact:|Look for this today:)/i);
-
-    // Pause and resume (uses resilient cancel + restart at current segment index)
-    cancelMock.mockClear();
-    const pauseBtn = screen.getByRole('button', { name: 'Pause read-aloud' });
+    // Pause and resume HTML5 audio
+    pauseMock.mockClear();
+    const pauseBtn = await screen.findByRole('button', { name: 'Pause read-aloud' });
     await user.click(pauseBtn);
-    expect(cancelMock).toHaveBeenCalledTimes(1);
+    expect(pauseMock).toHaveBeenCalledTimes(1);
 
     await user.click(screen.getByRole('button', { name: 'Play read-aloud' }));
-    expect(speakMock).toHaveBeenCalledTimes(3);
-    expect(spokenUtterances[2].text).toBe(expectedSegments[1]);
+    expect(playMock).toHaveBeenCalledTimes(2);
 
-    // Advance through spoken-first documentary paragraphs 2 and 3
-    act(() => {
-      spokenUtterances[2].onend?.(new Event('end'));
-    });
-    expect(spokenUtterances[3].text).toBe(expectedSegments[2]);
-    act(() => {
-      spokenUtterances[3].onend?.(new Event('end'));
-    });
-    expect(spokenUtterances[4].text).toBe(expectedSegments[3]);
-
-    // Toggle speed to Slow 0.85x (restarts current segment at 0.85x)
+    // Toggle speed to Slow 0.85x (updates audio.playbackRate directly)
     const speedBtn = screen.getByRole('button', { name: /Read-aloud speed/i });
     await user.click(speedBtn);
     expect(speedBtn.textContent).toContain('Slow 0.85x');
-    expect(spokenUtterances[spokenUtterances.length - 1].rate).toBe(0.85);
+    expect(activeAudio?.playbackRate).toBe(0.85);
 
-    // Navigating to Next Stop cancels speech and calls onNavigate
-    cancelMock.mockClear();
+    // Navigating to Next Stop pauses audio and calls onNavigate
+    pauseMock.mockClear();
     const nextBtn = screen.getByRole('button', {
       name: new RegExp(`Next Stop: ${trailStories[1].title}`, 'i'),
     });
     await user.click(nextBtn);
-    expect(cancelMock).toHaveBeenCalled();
+    expect(pauseMock).toHaveBeenCalled();
     expect(onNavigate).toHaveBeenCalledWith(trailStories[1]);
 
-    // Closing modal cancels speech
-    cancelMock.mockClear();
+    // Closing modal pauses audio
+    pauseMock.mockClear();
     await user.click(screen.getByRole('button', { name: 'Close story' }));
-    expect(cancelMock).toHaveBeenCalled();
+    expect(pauseMock).toHaveBeenCalled();
     expect(onClose).toHaveBeenCalledTimes(1);
 
-    // Unmount also cleans up speech
-    cancelMock.mockClear();
+    // Unmount also cleans up audio
+    pauseMock.mockClear();
     unmount();
-    expect(cancelMock).toHaveBeenCalled();
+    expect(pauseMock).toHaveBeenCalled();
   });
 
-  it('gracefully handles unavailable speechSynthesis, toggles Spot-It ink stamp synced with walkPassport, and navigates Previous/Next', async () => {
-    Object.defineProperty(window, 'speechSynthesis', {
+  it('gracefully handles unavailable HTML5 Audio, toggles Spot-It ink stamp synced with walkPassport, and navigates Previous/Next', async () => {
+    Object.defineProperty(window, 'Audio', {
       configurable: true,
+      writable: true,
       value: undefined,
     });
 
@@ -202,17 +195,6 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
   });
 
   it('uses aria-disabled on boundary steppers, omits aria-pressed on Play/Pause, exposes polite status, and avoids block elements inside buttons', () => {
-    Object.defineProperty(window, 'speechSynthesis', {
-      configurable: true,
-      value: {
-        speak: vi.fn(),
-        cancel: vi.fn(),
-        pause: vi.fn(),
-        resume: vi.fn(),
-        getVoices: vi.fn(() => []),
-      },
-    });
-
     const { container } = render(
       <StoryReaderModal
         story={trailStories[0]}

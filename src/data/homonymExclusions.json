@@ -29,8 +29,13 @@
     "\\bFeldon\\s+Smelt\\s+Mill\\b",
     "\\b1015861\\b",
     "\\bMoseley,\\s*Birmingham\\b",
-    "\\bCongleton\\s+and\\s+Biddulph\\s+Valley\\s+Railway\\b",
-    "\\bGartree\\s+wapentake\\b"
+    "\\bCongleton\\s*(?:&|and)\\s*Biddulph\\s+Valley\\s+Railway\\b",
+    "\\bGartree\\s+wapentake\\b",
+    "\\bBucknall(?:,\\s*|\\s+(?:in\\s+)?)Shropshire\\b",
+    "\\bEastwood(?:,\\s*|\\s+(?:in\\s+)?)(?:Essex|Nottinghamshire|Notts)\\b",
+    "\\bHanley\\s+(?:Castle|Swan|Child|William)\\b",
+    "\\b(?:962\\s+Leek\\s+New\\s+Road|Leek\\s+New\\s+Road(?:\\s*\\(A53\\))?(?:,\\s*|\\s+(?:at|in|near|through)\\s+)(?:Cobridge|Baddeley\\s+Green|Stockton\\s+Brook|Endon|Norton\\s+Heights|Brown\\s+Edge|Burslem|Smallthorne|Chell))\\b",
+    "\\b(?:Trent[-\\s]+Terrace[^.\\n]{0,80}(?:Burton[-\\s]+upon[-\\s]+Trent|Shardlow|Litchurch|Aberystwyth|Sheffield|Crowle|Conisbrough)|(?:Burton[-\\s]+upon[-\\s]+Trent|Shardlow|Litchurch|Aberystwyth|Sheffield|Crowle|Conisbrough)[^.\\n]{0,80}Trent[-\\s]+Terrace)\\b"
   ],
   "excludedBankruptcyPatterns": [
     "\\blondon_gazette_1975_tanners_rd_23\\b",

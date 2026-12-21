@@ -12,7 +12,7 @@ import ExploreTab from '../components/ExploreTab';
 import { OfflineStatusBanner } from '../components/OfflineStatusBanner';
 import { SpyglassLensOverlay } from '../components/SpyglassLensOverlay';
 import StoryReaderModal from '../components/StoryReaderModal';
-import { AudioTourProvider, buildStorySpeechSegments } from '../contexts/AudioTourContext';
+import { AudioTourProvider } from '../contexts/AudioTourContext';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
 import { MAP_LANDMARKS } from '../data/mapData';
 import { buildHashState, parseHashState } from '../utils/hashState';
@@ -560,38 +560,49 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
   });
 
   it('Feature 5: persists audio tour across modal close, auto-advances stops, wires mediaSession/wakeLock, and shows 45m GPS arrival banner with 75m hysteresis', async () => {
-    // Mock speechSynthesis + SpeechSynthesisUtterance
-    const spokenUtterances: Array<{
-      text: string;
-      onend: ((ev: Event) => void) | null;
-      onerror: ((ev: Event) => void) | null;
+    const originalAudio = window.Audio;
+    const audioInstances: Array<{
+      src: string;
+      playbackRate: number;
+      currentTime: number;
+      duration: number;
+      onended: (() => void) | null;
+      onerror: (() => void) | null;
     }> = [];
-    const speakMock = vi.fn((utt) => {
-      spokenUtterances.push(utt);
-    });
-    const cancelMock = vi.fn();
+    const playMock = vi.fn();
+    const pauseMock = vi.fn();
 
-    class MockUtterance {
-      text: string;
-      rate = 1;
-      lang = '';
-      voice: SpeechSynthesisVoice | null = null;
-      onend: ((ev: Event) => void) | null = null;
-      onerror: ((ev: Event) => void) | null = null;
-      constructor(text: string) {
-        this.text = text;
+    class MockHtmlAudio {
+      src = '';
+      playbackRate = 1;
+      currentTime = 0;
+      duration = 90;
+      readyState = 4;
+      muted = false;
+      error: { code: number } | null = null;
+      onended: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      ontimeupdate: (() => void) | null = null;
+      onloadedmetadata: (() => void) | null = null;
+      oncanplay: (() => void) | null = null;
+      constructor() {
+        audioInstances.push(this);
+      }
+      canPlayType(type: string) {
+        return type === 'audio/mpeg' ? 'probably' : '';
+      }
+      play() {
+        playMock();
+        return Promise.resolve();
+      }
+      pause() {
+        pauseMock();
       }
     }
-    vi.stubGlobal('SpeechSynthesisUtterance', MockUtterance);
-    Object.defineProperty(window, 'speechSynthesis', {
+    Object.defineProperty(window, 'Audio', {
       configurable: true,
-      value: {
-        speak: speakMock,
-        cancel: cancelMock,
-        getVoices: () => [{ lang: 'en-GB', name: 'UK English' } as SpeechSynthesisVoice],
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-      },
+      writable: true,
+      value: MockHtmlAudio,
     });
 
     // Mock navigator.mediaSession and navigator.wakeLock
@@ -611,124 +622,132 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
       value: { request: wakeLockRequestMock },
     });
 
-    const user = userEvent.setup();
-    const trailStories = ENRICHED_LOCAL_STORIES.filter((s) => s.adventureId === 'trains-canal');
-    const onOpenStory = vi.fn();
-    const onClose = vi.fn();
+    try {
+      const user = userEvent.setup();
+      const trailStories = ENRICHED_LOCAL_STORIES.filter((s) => s.adventureId === 'trains-canal');
+      const onOpenStory = vi.fn();
+      const onClose = vi.fn();
 
-    const { rerender } = render(
-      <PersistentAudioHarness
-        modalOpen={true}
-        stories={trailStories}
-        onClose={onClose}
-        onOpenStory={onOpenStory}
-      />
-    );
-    await user.click(screen.getByRole('button', { name: 'Play read-aloud' }));
-    expect(speakMock).toHaveBeenCalledTimes(1);
-    expect(setActionHandlerMock).toHaveBeenCalledWith('play', expect.any(Function));
-    expect(wakeLockRequestMock).toHaveBeenCalledWith('screen');
-
-    // Close modal -> speech must NOT be cancelled; mini-player takes over
-    cancelMock.mockClear();
-    await user.click(screen.getByRole('button', { name: 'Close story' }));
-    expect(cancelMock).not.toHaveBeenCalled();
-
-    rerender(
-      <PersistentAudioHarness
-        modalOpen={false}
-        stories={trailStories}
-        onClose={onClose}
-        onOpenStory={onOpenStory}
-      />
-    );
-    const miniPlayer = screen.getByTestId('audio-tour-mini-player');
-    expect(miniPlayer.textContent).toContain(trailStories[0].title);
-
-    // Enable Auto-advance and finish every segment of stop 1 -> should auto-advance to stop 2
-    await user.click(screen.getByRole('button', { name: 'Auto-advance off' }));
-    const totalSegments = buildStorySpeechSegments(trailStories[0]).length;
-    for (let i = 0; i < totalSegments; i += 1) {
-      act(() => {
-        spokenUtterances[spokenUtterances.length - 1].onend?.(new Event('end'));
-      });
-    }
-
-    await waitFor(() => {
-      expect(screen.getByTestId('audio-tour-mini-player').textContent).toContain(
-        trailStories[1].title
+      const { rerender } = render(
+        <PersistentAudioHarness
+          modalOpen={true}
+          stories={trailStories}
+          onClose={onClose}
+          onOpenStory={onOpenStory}
+        />
       );
-    });
+      await user.click(screen.getByRole('button', { name: 'Play read-aloud' }));
+      await waitFor(() => {
+        expect(playMock).toHaveBeenCalledTimes(1);
+      });
+      expect(setActionHandlerMock).toHaveBeenCalledWith('play', expect.any(Function));
+      expect(wakeLockRequestMock).toHaveBeenCalledWith('screen');
 
-    // Test 45m GPS arrival banner with 75m hysteresis in HistoricMapTab
-    let geoSuccessCb: ((pos: GeolocationPosition) => void) | null = null;
-    watchPositionMock.mockImplementation((success: (pos: GeolocationPosition) => void) => {
-      geoSuccessCb = success;
-      return 77;
-    });
-    Object.defineProperty(navigator, 'geolocation', {
-      configurable: true,
-      value: {
-        watchPosition: watchPositionMock,
-        clearWatch: clearWatchMock,
-      },
-    });
+      // Close modal -> audio must NOT be paused; mini-player takes over
+      pauseMock.mockClear();
+      await user.click(screen.getByRole('button', { name: 'Close story' }));
+      expect(pauseMock).not.toHaveBeenCalled();
 
-    const targetLandmark = MAP_LANDMARKS.find((lm) => lm.id === trailStories[0].landmarkId);
-    if (!targetLandmark) throw new Error('Expected matching landmark for first trail story');
-    render(
-      <AudioTourProvider>
-        <HistoricMapTab onSelectImage={vi.fn()} />
-      </AudioTourProvider>
-    );
+      rerender(
+        <PersistentAudioHarness
+          modalOpen={false}
+          stories={trailStories}
+          onClose={onClose}
+          onOpenStory={onOpenStory}
+        />
+      );
+      const miniPlayer = screen.getByTestId('audio-tour-mini-player');
+      expect(miniPlayer.textContent).toContain(trailStories[0].title);
 
-    await user.click(screen.getByRole('button', { name: /Locate Me/i }));
-    expect(watchPositionMock).toHaveBeenCalled();
+      // Enable Auto-advance and finish stop 1 audio -> should auto-advance to stop 2
+      await user.click(screen.getByRole('button', { name: 'Auto-advance off' }));
+      const activeAudio = audioInstances.find((a) => a.src.length > 0);
+      expect(activeAudio).toBeDefined();
+      act(() => {
+        activeAudio?.onended?.();
+      });
 
-    // Emit position right at the landmark (< 45m) -> arrival banner appears
-    act(() => {
-      geoSuccessCb?.({
-        coords: {
-          latitude: targetLandmark.lat,
-          longitude: targetLandmark.lon,
-          accuracy: 10,
-          altitude: null,
-          altitudeAccuracy: null,
-          heading: null,
-          speed: null,
+      await waitFor(() => {
+        expect(screen.getByTestId('audio-tour-mini-player').textContent).toContain(
+          trailStories[1].title
+        );
+      });
+
+      // Test 45m GPS arrival banner with 75m hysteresis in HistoricMapTab
+      let geoSuccessCb: ((pos: GeolocationPosition) => void) | null = null;
+      watchPositionMock.mockImplementation((success: (pos: GeolocationPosition) => void) => {
+        geoSuccessCb = success;
+        return 77;
+      });
+      Object.defineProperty(navigator, 'geolocation', {
+        configurable: true,
+        value: {
+          watchPosition: watchPositionMock,
+          clearWatch: clearWatchMock,
         },
-        timestamp: Date.now(),
-      } as GeolocationPosition);
-    });
+      });
 
-    const arrivalBanner = await screen.findByTestId('gps-arrival-banner');
-    expect(arrivalBanner.textContent).toContain(targetLandmark.shortTitle);
-    expect(screen.getByRole('button', { name: /Play Audio/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Stamp Passport/i })).toBeTruthy();
+      const targetLandmark = MAP_LANDMARKS.find((lm) => lm.id === trailStories[0].landmarkId);
+      if (!targetLandmark) throw new Error('Expected matching landmark for first trail story');
+      render(
+        <AudioTourProvider>
+          <HistoricMapTab onSelectImage={vi.fn()} />
+        </AudioTourProvider>
+      );
 
-    // Dismiss banner; staying within 75m should NOT re-trigger banner
-    await user.click(
-      within(arrivalBanner).getByRole('button', { name: 'Dismiss arrival notification' })
-    );
-    expect(screen.queryByTestId('gps-arrival-banner')).toBeNull();
+      await user.click(screen.getByRole('button', { name: /Locate Me/i }));
+      expect(watchPositionMock).toHaveBeenCalled();
 
-    act(() => {
-      geoSuccessCb?.({
-        coords: {
-          latitude: targetLandmark.lat + 0.0001,
-          longitude: targetLandmark.lon,
-          accuracy: 10,
-          altitude: null,
-          altitudeAccuracy: null,
-          heading: null,
-          speed: null,
-        },
-        timestamp: Date.now(),
-      } as GeolocationPosition);
-    });
-    expect(screen.queryByTestId('gps-arrival-banner')).toBeNull();
+      // Emit position right at the landmark (< 45m) -> arrival banner appears
+      act(() => {
+        geoSuccessCb?.({
+          coords: {
+            latitude: targetLandmark.lat,
+            longitude: targetLandmark.lon,
+            accuracy: 10,
+            altitude: null,
+            altitudeAccuracy: null,
+            heading: null,
+            speed: null,
+          },
+          timestamp: Date.now(),
+        } as GeolocationPosition);
+      });
 
-    vi.unstubAllGlobals();
+      const arrivalBanner = await screen.findByTestId('gps-arrival-banner');
+      expect(arrivalBanner.textContent).toContain(targetLandmark.shortTitle);
+      expect(screen.getByRole('button', { name: /Play Audio/i })).toBeTruthy();
+      expect(screen.getByRole('button', { name: /Stamp Passport/i })).toBeTruthy();
+
+      // Dismiss banner; staying within 75m should NOT re-trigger banner
+      await user.click(
+        within(arrivalBanner).getByRole('button', { name: 'Dismiss arrival notification' })
+      );
+      expect(screen.queryByTestId('gps-arrival-banner')).toBeNull();
+
+      act(() => {
+        geoSuccessCb?.({
+          coords: {
+            latitude: targetLandmark.lat + 0.0001,
+            longitude: targetLandmark.lon,
+            accuracy: 10,
+            altitude: null,
+            altitudeAccuracy: null,
+            heading: null,
+            speed: null,
+          },
+          timestamp: Date.now(),
+        } as GeolocationPosition);
+      });
+      expect(screen.queryByTestId('gps-arrival-banner')).toBeNull();
+    } finally {
+      Object.defineProperty(window, 'Audio', {
+        configurable: true,
+        writable: true,
+        value: originalAudio,
+      });
+      vi.unstubAllGlobals();
+    }
   });
 
   it('Wave 43: renders exactly one truthful OfflineStatusBanner in App on Explore and Historic Map when offline', async () => {

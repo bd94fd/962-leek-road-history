@@ -363,4 +363,55 @@ describe('Wave 90 — Edge Neural British Voices, v4 SW Cache Busting & Playback
     });
     expect(speakSpy).not.toHaveBeenCalled();
   });
+
+  it('sets speechError with readable transcript and never invokes speechSynthesis on fatal audio.onerror or missing track', async () => {
+    const { default: AudioTourMiniPlayer } = await import('../components/AudioTourMiniPlayer');
+    const { fireEvent, screen } = await import('@testing-library/react');
+    const { instances } = createMockAudioHarness(() => Promise.resolve());
+
+    const speakSpy = vi.fn();
+    vi.stubGlobal('speechSynthesis', {
+      speak: speakSpy,
+      cancel: vi.fn(),
+      getVoices: () => [],
+    });
+
+    const ctxBox: { current: ReturnType<typeof useAudioTour> | null } = { current: null };
+
+    render(
+      <AudioTourProvider>
+        <AudioTourHarness ctxBox={ctxBox} />
+        <AudioTourMiniPlayer onOpenStory={vi.fn()} />
+      </AudioTourProvider>
+    );
+
+    const story = ENRICHED_LOCAL_STORIES[0];
+    act(() => {
+      ctxBox.current?.playStory(story, [story.id], 0);
+    });
+
+    expect(ctxBox.current?.narratorLabel).toBe('Midlands Female');
+
+    const player = instances.find((inst) => inst.src.length > 0);
+    expect(player).toBeDefined();
+
+    // Trigger fatal audio.onerror (code 4 = MEDIA_ERR_SRC_NOT_SUPPORTED)
+    act(() => {
+      if (player) {
+        player.error = { code: 4 };
+        player.onerror?.();
+      }
+    });
+
+    await waitFor(() => {
+      expect(ctxBox.current?.speechError).toBeTruthy();
+    });
+    expect(speakSpy).not.toHaveBeenCalled();
+    expect(ctxBox.current?.segments?.length ?? 0).toBeGreaterThan(0);
+
+    // Mini-player error alert exposes both Retry and Transcript toggle
+    const transcriptBtn = screen.getByRole('button', { name: /show live transcript/i });
+    fireEvent.click(transcriptBtn);
+    expect(screen.getByTestId('audio-tour-transcript-drawer')).toBeTruthy();
+  });
 });

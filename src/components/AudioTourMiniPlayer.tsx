@@ -41,12 +41,11 @@ function MiniPlayerTimelineScrubber() {
   const { currentSegmentIndex, totalSegments } = useAudioTourProgress();
   const { currentTimeSec, durationSec } = useAudioTourTime();
   const { seekToTime, seekToSegment } = useAudioTourActions();
-  const { playbackBackend = 'neural' } = useAudioTourPlayback();
 
-  const isNeuralTimed = playbackBackend === 'neural' && durationSec > 0;
-  if (!isNeuralTimed && totalSegments <= 1) return null;
+  const isTimed = durationSec > 0;
+  if (!isTimed && totalSegments <= 1) return null;
 
-  if (isNeuralTimed) {
+  if (isTimed) {
     const maxSec = Math.max(1, Math.ceil(durationSec));
     const currentVal = Math.max(0, Math.min(Math.round(currentTimeSec), maxSec));
     return (
@@ -142,12 +141,7 @@ function MiniPlayerSegmentStepper() {
 
 function MiniPlayerTranscriptDrawer() {
   const { currentSegmentIndex, segments = [] } = useAudioTourProgress();
-  const { seekToSegment, setPreferredVoice } = useAudioTourActions();
-  const {
-    playbackBackend = 'neural',
-    availableVoices = [],
-    preferredVoiceURI = null,
-  } = useAudioTourPlayback();
+  const { seekToSegment } = useAudioTourActions();
 
   if (segments.length === 0) return null;
 
@@ -156,34 +150,6 @@ function MiniPlayerTranscriptDrawer() {
       data-testid="audio-tour-transcript-drawer"
       className="popover-reveal-up mt-2 pt-2 border-t border-white/15 space-y-2"
     >
-      {playbackBackend === 'tts' && availableVoices.length > 1 && (
-        <div className="flex items-center justify-between gap-2 text-xs">
-          <label htmlFor="audio-tour-device-voice" className="text-white/75 shrink-0">
-            Device voice
-          </label>
-          <select
-            id="audio-tour-device-voice"
-            aria-label="Select British or English speech voice"
-            value={preferredVoiceURI ?? ''}
-            onChange={(event) => setPreferredVoice?.(event.target.value || null)}
-            className="archive-input-dark min-h-[36px] max-w-[240px] rounded-lg px-2 py-1 text-xs"
-          >
-            <option value="" className="text-ink-primary bg-white">
-              Automatic (en-GB)
-            </option>
-            {availableVoices.map((voice) => (
-              <option
-                key={voice.voiceURI}
-                value={voice.voiceURI}
-                className="text-ink-primary bg-white"
-              >
-                {voice.name} ({voice.lang})
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
-
       <section
         aria-label="Live narration transcript"
         className="max-h-44 overflow-y-auto pr-1 space-y-1"
@@ -237,6 +203,34 @@ function MiniPlayerRetryButton() {
   );
 }
 
+function MiniPlayerErrorTranscriptButton({
+  transcriptOpen,
+  onToggle,
+}: {
+  transcriptOpen: boolean;
+  onToggle: () => void;
+}) {
+  const { totalSegments } = useAudioTourProgress();
+  if (totalSegments <= 0) return null;
+
+  return (
+    <button
+      type="button"
+      aria-expanded={transcriptOpen}
+      onClick={onToggle}
+      aria-label={transcriptOpen ? 'Hide live transcript' : 'Show live transcript'}
+      className={`inline-flex items-center justify-center gap-1 px-3 min-h-[36px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+        transcriptOpen
+          ? 'bg-potteries-brick text-white'
+          : 'bg-white/15 hover:bg-white/25 text-white'
+      }`}
+    >
+      <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <span>Transcript</span>
+    </button>
+  );
+}
+
 function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPlayerProps) {
   const {
     activeStory,
@@ -248,7 +242,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
     speechError,
     autoAdvance,
     narratorVoice = 'female',
-    playbackBackend = 'neural',
+    narratorLabel,
     hasPrev,
     hasNext,
   } = useAudioTourPlayback();
@@ -285,11 +279,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
   const activeTitle = activeStory?.title ?? activeGuidedStop?.stopTitle ?? 'Audio tour';
   const rateMeta = getSpeechRateMeta(speechRate);
   const narratorBadge =
-    playbackBackend === 'neural'
-      ? narratorVoice === 'male'
-        ? 'Midlands Male'
-        : 'Midlands Female'
-      : 'Device voice';
+    narratorLabel?.trim() || (narratorVoice === 'male' ? 'Male narrator' : 'Female narrator');
 
   return (
     <aside
@@ -299,33 +289,40 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
       className="dark-surface miniplayer-reveal print-hidden fixed left-2 right-2 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px)+0.75rem)] md:bottom-4 md:left-auto md:right-4 md:w-[540px] z-35 rounded-2xl bg-ink-primary text-paper-bg border border-white/15 shadow-modal px-3 py-2"
     >
       {speechError ? (
-        <div
-          role="alert"
-          className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
-        >
-          <div className="min-w-0 flex items-start gap-2 flex-1">
-            <span
-              className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-potteries-brick text-white shrink-0 mt-0.5 sm:mt-0"
-              aria-hidden="true"
-            >
-              <CircleAlert className="w-4 h-4" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-white truncate">{activeTitle}</p>
-              <p className="text-xs text-white/85 leading-snug">{speechError}</p>
+        <div>
+          <div
+            role="alert"
+            className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="min-w-0 flex items-start gap-2 flex-1">
+              <span
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-potteries-brick text-white shrink-0 mt-0.5 sm:mt-0"
+                aria-hidden="true"
+              >
+                <CircleAlert className="w-4 h-4" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-semibold text-white truncate">{activeTitle}</p>
+                <p className="text-xs text-white/85 leading-snug">{speechError}</p>
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-1.5 shrink-0">
+              <MiniPlayerErrorTranscriptButton
+                transcriptOpen={transcriptOpen}
+                onToggle={() => setTranscriptOpen((prev) => !prev)}
+              />
+              <MiniPlayerRetryButton />
+              <button
+                type="button"
+                onClick={stopSpeech}
+                className="inline-flex items-center justify-center gap-1 px-3 min-h-[36px] rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Dismiss</span>
+              </button>
             </div>
           </div>
-          <div className="flex items-center justify-end gap-1.5 shrink-0">
-            <MiniPlayerRetryButton />
-            <button
-              type="button"
-              onClick={stopSpeech}
-              className="inline-flex items-center justify-center gap-1 px-3 min-h-[36px] rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors cursor-pointer"
-            >
-              <X className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Dismiss</span>
-            </button>
-          </div>
+          {transcriptOpen && <MiniPlayerTranscriptDrawer />}
         </div>
       ) : (
         <div>

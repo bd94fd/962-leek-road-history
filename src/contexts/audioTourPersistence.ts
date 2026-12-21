@@ -46,11 +46,6 @@ export function readPersistedAudioTourState(): PersistedAudioTourState {
       narratorVoice: isValidNarratorVoice(rawPrefs.narratorVoice)
         ? rawPrefs.narratorVoice
         : DEFAULT_AUDIO_PREFS.narratorVoice,
-      preferredVoiceURI:
-        typeof rawPrefs.preferredVoiceURI === 'string' &&
-        rawPrefs.preferredVoiceURI.trim().length > 0
-          ? rawPrefs.preferredVoiceURI.trim()
-          : null,
     };
 
     let session: PersistedAudioTourSession | null = null;

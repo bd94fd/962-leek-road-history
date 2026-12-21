@@ -156,14 +156,12 @@ interface StoryReaderModalProps {
 function StoryAudioTimeline({
   isCurrentStoryAudio,
   isPlaying,
-  playbackBackend,
   currentSegmentIndex,
   speechSegmentsLength,
   readAloudPercent,
 }: {
   isCurrentStoryAudio: boolean;
   isPlaying: boolean;
-  playbackBackend: 'neural' | 'tts';
   currentSegmentIndex: number;
   speechSegmentsLength: number;
   readAloudPercent: number;
@@ -174,7 +172,7 @@ function StoryAudioTimeline({
   const currentTimeSec = isCurrentStoryAudio ? rawCurrentTimeSec : 0;
   const durationSec = isCurrentStoryAudio ? rawDurationSec : 0;
 
-  if (isPlaying && playbackBackend === 'neural' && durationSec > 0) {
+  if (isPlaying && durationSec > 0) {
     const maxSec = Math.max(1, Math.ceil(durationSec));
     return (
       <div className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 flex items-center gap-2">
@@ -388,7 +386,6 @@ function StoryReaderModalInner({
       : null;
   const speechRate = audioPlayback.speechRate;
   const currentSegmentIndex = isCurrentStoryAudio ? audioProgress.currentSegmentIndex : 0;
-  const playbackBackend = audioPlayback.playbackBackend ?? 'neural';
   const speechError = isCurrentStoryAudio ? audioPlayback.speechError : null;
   const autoAdvance = audioPlayback.autoAdvance;
   const segmentRefs = useRef<(HTMLElement | null)[]>([]);
@@ -1177,7 +1174,6 @@ function StoryReaderModalInner({
                       <StoryAudioTimeline
                         isCurrentStoryAudio={isCurrentStoryAudio}
                         isPlaying={isPlaying}
-                        playbackBackend={playbackBackend}
                         currentSegmentIndex={currentSegmentIndex}
                         speechSegmentsLength={speechSegments.length}
                         readAloudPercent={readAloudPercent}

@@ -406,4 +406,133 @@ describe('scripts/lib/tna-discovery.mjs — hierarchy resolution, retries, circu
       true
     );
   });
+
+  it('fails closed on HTTP 500 and network errors during parent lookup while preserving 404 graceful stop', async () => {
+    const { resolveTnaRecordHierarchy, enrichTnaSearchHits } = await importScript(
+      'scripts/lib/tna-discovery.mjs'
+    );
+    const { filterResearchRecords } = await importScript('scripts/lib/ingestion-gate.mjs');
+
+    const parent500Fetch = vi.fn(async (url: string) => {
+      if (url.endsWith('/C701')) {
+        return makeJsonResponse({
+          id: 'C701',
+          citableReference: 'IR 58/701',
+          title: 'Bucknall Parish Assessment',
+          parentId: 'C701P',
+        });
+      }
+      return makeJsonResponse({ error: 'Internal Server Error' }, 500);
+    });
+
+    await expect(
+      resolveTnaRecordHierarchy('C701', {
+        cacheDir: makeTempDir('tna-500-parent-'),
+        maxRetries: 0,
+        fetchImpl: parent500Fetch,
+        sleep: async () => {},
+      })
+    ).rejects.toThrow(/HTTP 500/);
+
+    const enriched500 = await enrichTnaSearchHits(
+      [{ id: 'C701', title: 'Bucknall Parish Assessment' }],
+      {
+        cacheDir: makeTempDir('tna-500-enrich-'),
+        maxRetries: 0,
+        fetchImpl: parent500Fetch,
+        sleep: async () => {},
+      }
+    );
+    expect(enriched500[0].hierarchyError).toMatch(/HTTP 500/);
+    const filtered500 = filterResearchRecords(enriched500);
+    expect(filtered500.accepted).toHaveLength(0);
+    expect(filtered500.rejected).toHaveLength(1);
+    expect(
+      filtered500.rejected[0].reasons.some((r: string) => r.startsWith('unresolved_tna_hierarchy'))
+    ).toBe(true);
+
+    const networkErrFetch = vi.fn(async (url: string) => {
+      if (url.endsWith('/C702')) {
+        return makeJsonResponse({
+          id: 'C702',
+          citableReference: 'IR 58/702',
+          title: 'Bucknall Tithe Reference',
+          parentId: 'C702P',
+        });
+      }
+      throw new TypeError('network timeout');
+    });
+
+    await expect(
+      resolveTnaRecordHierarchy('C702', {
+        cacheDir: makeTempDir('tna-neterr-parent-'),
+        maxRetries: 0,
+        fetchImpl: networkErrFetch,
+        sleep: async () => {},
+      })
+    ).rejects.toThrow(/network timeout/);
+  });
+
+  it('includes parent heldBy in parentChainText and propagates heldBy and excludedHomonym into filterResearchRecords', async () => {
+    const { enrichTnaSearchHits } = await importScript('scripts/lib/tna-discovery.mjs');
+    const { filterResearchRecords } = await importScript('scripts/lib/ingestion-gate.mjs');
+
+    const heldByFetch = vi.fn(async (url: string) => {
+      if (url.endsWith('/C801')) {
+        return makeJsonResponse({
+          id: 'C801',
+          citableReference: 'LINC/1',
+          title: 'Bucknall Parish Register',
+          heldBy: 'Lincolnshire Archives',
+          parentId: null,
+        });
+      }
+      if (url.endsWith('/C802')) {
+        return makeJsonResponse({
+          id: 'C802',
+          citableReference: 'DOC/2',
+          title: 'Bucknall Tithe Award',
+          parentId: 'C802P',
+        });
+      }
+      if (url.endsWith('/C802P')) {
+        return makeJsonResponse({
+          id: 'C802P',
+          citableReference: 'DOC',
+          title: 'Parish Collection',
+          heldBy: 'Lincolnshire Archives',
+          parentId: null,
+        });
+      }
+      return makeJsonResponse({ error: 'Not found' }, 404);
+    });
+
+    const enriched = await enrichTnaSearchHits(
+      [
+        { id: 'C801', title: 'Bucknall Parish Register' },
+        { id: 'C802', title: 'Bucknall Tithe Award' },
+      ],
+      {
+        cacheDir: makeTempDir('tna-heldby-'),
+        maxRetries: 0,
+        fetchImpl: heldByFetch,
+        sleep: async () => {},
+      }
+    );
+
+    expect(enriched[0].heldBy).toBe('Lincolnshire Archives');
+    expect(enriched[0].excludedHomonym).toBe(true);
+    expect(enriched[1].parentChainText).toContain('Lincolnshire Archives');
+    expect(enriched[1].excludedHomonym).toBe(true);
+
+    const filtered = filterResearchRecords(enriched);
+    expect(filtered.accepted).toHaveLength(0);
+    expect(filtered.rejected).toHaveLength(2);
+    expect(filtered.rejected[0].reasons.some((r: string) => r.includes('excluded_homonym'))).toBe(
+      true
+    );
+    expect(filtered.rejected[1].reasons.some((r: string) => r.includes('excluded_homonym'))).toBe(
+      true
+    );
+  });
 });

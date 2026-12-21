@@ -539,7 +539,7 @@ export const NATIONAL_SOURCES = {
     repository: 'National Library of Scotland / British Geological Survey',
     sourceTier: 'official',
     archiveRef: 'BGS One-Inch Geological Survey Sheet 123 Stoke-upon-Trent (SJ 898 477)',
-    url: 'https://maps.nls.uk/geo/explore/',
+    url: 'https://maps.nls.uk/geo/explore/#zoom=14&lat=53.02656&lon=-2.15276&layers=168&b=1',
     accessNote: 'Open in browser; live XYZ tiles served via mapseries-tilesets.s3.amazonaws.com.',
   },
   historic_england_aerials: {

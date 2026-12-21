@@ -390,7 +390,7 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1719-bucknall-school',
-    year: '1716 / 1868',
+    year: '1715–1868',
     era: 'Georgian',
     title: '1715–1716 Mellor & Brunt Wills, Bucknall School, Hugh Bourne & Village Heritage',
     detail:
@@ -735,7 +735,7 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1834-stoke-poor-law-union-sanitary-orders',
-    year: '1834–1894',
+    year: '1834–1912',
     era: 'Georgian',
     title: 'Stoke-upon-Trent Poor Law Union, Sanitary Papers & 1909–1912 Workhouse Orders',
     detail:
@@ -772,7 +772,7 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1841-bucknall-cum-bagnall-censuses',
-    year: '1841–1851',
+    year: '1841–1901',
     era: 'Victorian',
     title: '1841–1901 Censuses — Parish of Bucknall-cum-Bagnall & Hanley Pieces',
     detail:
@@ -1240,7 +1240,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Victorian',
     title: 'Bucknall Saw Mills Ground Landlord Charles James Homer & Estate Deed Chain',
     detail:
-      'Staffordshire Record Office catalogue descriptions (D4452 Knight and Sons, solicitors of Newcastle-under-Lyme > Business Clients > Bucknall Saw Mills Ltd > D4452/2/3/1; no original deeds or plans inspected) and eight verified London Gazette notices trace ground landlord Charles James Homer across a century of Bucknall landholding. Styled Ironmaster of Chatterley Hall, Tunstall in 1871 liquidation-trustee notices (Issues 23753, 23758, 23794; Samuel Hingley of Corbyn’s Hall Ironworks — not described as a colliery owner or Chatterley Iron Co. director), Homer acquired Bucknall land by a 28 June 1875 conveyance from Thomas Bourdillon & others (recited in 1924 requisition D4452/2/3/1/4), alongside earlier/neighbouring SRO catalogue records D3272/5/20/2/46 (1862 Homer/Warburton mineral indemnity) and D1798/684/10/81 (1874 Chatterley Iron Co. Mossfield land-tax redemption with plan). Homer died on 4 November 1893 at Ivy House, Hanley (Mining Engineer; will proved 7 December 1893 at Lichfield District Registry; Gazette Issue 26484 p. 936, 13 Feb 1894, naming executors Mary Ann Rixon and William Adams Cowlishaw — resolving the SRO catalogue variant "William Adam Cowlishaw" and cross-linking Cowlishaw’s Potteries insolvency practice in Issues 27067 p. 2172 and 28187 p. 7583). In 1917 his trustees leased 2a 1r 36p bounded by Bucknall Road, River Trent, NSR, and Abbey Road to James Cadman (£53, 7 yrs from 29 Sep 1916, plan by F. Heaton & Sons, Endon; D4452/2/3/1/1–2, which do not name Trent Terrace), before Bucknall Saw Mills Ltd purchased the estate on 29 September 1924 for £3,509 10s (D4452/2/3/1/8; 1924 deed namesakes Joseph Edward Homer and Theodore Graham Homer appear in Gazette 26075 and Supplements 30477 & 30657, though family relationship is inferred from D4452/2/3/1/5 rather than proved by those notices). Later sell-offs included the 31 January 1963 conveyance on the south-easterly side of Abbey Road to Gulf Oil (Great Britain) Limited for £19,050 (/1/10) and the 20 January 1970 draft conveyance to motor car dealers William Thomas Tideswell & Reginald Rose the younger for £4,000 (/1/19). Whether Trent Terrace / 962 Leek Road stood on Homer land remains unproven until the original D4452/2/3/1/1, /2, and /4 deed plans are inspected.',
+      'Staffordshire Record Office catalogue descriptions (D4452 Knight and Sons, solicitors of Newcastle-under-Lyme > Business Clients > Bucknall Saw Mills Ltd > D4452/2/3/1; no original deeds or plans inspected) and nine verified London Gazette notices trace ground landlord Charles James Homer across a century of Bucknall landholding. Styled Ironmaster of Chatterley Hall, Tunstall in 1871 liquidation-trustee notices (Issues 23753, 23758, 23794; Samuel Hingley of Corbyn’s Hall Ironworks — not described as a colliery owner or Chatterley Iron Co. director), Homer acquired Bucknall land by a 28 June 1875 conveyance from Thomas Bourdillon & others (recited in 1924 requisition D4452/2/3/1/4), alongside earlier/neighbouring SRO catalogue records D3272/5/20/2/46 (1862 Homer/Warburton mineral indemnity) and D1798/684/10/81 (1874 Chatterley Iron Co. Mossfield land-tax redemption with plan). Homer died on 4 November 1893 at Ivy House, Hanley (Mining Engineer; will proved 7 December 1893 at Lichfield District Registry; Gazette Issue 26484 p. 936, 13 Feb 1894, naming executors Mary Ann Rixon and William Adams Cowlishaw — resolving the SRO catalogue variant "William Adam Cowlishaw" and cross-linking Cowlishaw’s Potteries insolvency practice in Issues 27067 p. 2172 and 28187 p. 7583). In 1917 his trustees leased 2a 1r 36p bounded by Bucknall Road, River Trent, NSR, and Abbey Road to James Cadman (£53, 7 yrs from 29 Sep 1916, plan by F. Heaton & Sons, Endon; D4452/2/3/1/1–2, which do not name Trent Terrace), before Bucknall Saw Mills Ltd purchased the estate on 29 September 1924 for £3,509 10s (D4452/2/3/1/8; 1924 deed namesakes Joseph Edward Homer and Theodore Graham Homer appear in Gazette 26075 and Supplements 30477 & 30657, though family relationship is inferred from D4452/2/3/1/5 rather than proved by those notices). Later sell-offs included the 31 January 1963 conveyance on the south-easterly side of Abbey Road to Gulf Oil (Great Britain) Limited for £19,050 (/1/10) and the 20 January 1970 draft conveyance to motor car dealers William Thomas Tideswell & Reginald Rose the younger for £4,000 (/1/19). Whether Trent Terrace / 962 Leek Road stood on Homer land remains unproven until the original D4452/2/3/1/1, /2, and /4 deed plans are inspected.',
     landmarkId: 'bucknall-saw-mills-gas-depot',
     sourceIds: [
       'sro_d3272_5_20_2_46_homer_warburton_1862',

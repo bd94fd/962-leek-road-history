@@ -540,26 +540,20 @@ describe('Wave 79 — Competitor Parity Bundle (all 8 workstreams)', () => {
 
   describe('Workstream 7: Nearby compass bearings, one-tap audio, walking directions & quick tour bar', () => {
     it('renders LookAroundYouPanel with compass bearings, one-tap audio button, and walking directions', () => {
-      const origSpeech = window.speechSynthesis;
-      const origUtterance = (globalThis as Record<string, unknown>).SpeechSynthesisUtterance;
-      Object.defineProperty(window, 'speechSynthesis', {
+      const origAudio = window.Audio;
+      Object.defineProperty(window, 'Audio', {
         configurable: true,
-        value: {
-          speak: vi.fn(),
-          cancel: vi.fn(),
-          pause: vi.fn(),
-          resume: vi.fn(),
-          getVoices: () => [],
-          addEventListener: vi.fn(),
-          removeEventListener: vi.fn(),
+        writable: true,
+        value: class {
+          canPlayType(type: string) {
+            return type === 'audio/mpeg' ? 'probably' : '';
+          }
+          play() {
+            return Promise.resolve();
+          }
+          pause() {}
         },
       });
-      (globalThis as Record<string, unknown>).SpeechSynthesisUtterance = class {
-        text: string;
-        constructor(text = '') {
-          this.text = text;
-        }
-      };
       try {
         render(
           <AudioTourProvider>
@@ -577,11 +571,11 @@ describe('Wave 79 — Competitor Parity Bundle (all 8 workstreams)', () => {
         expect(directionLinks.length).toBeGreaterThan(0);
         expect(directionLinks[0].getAttribute('href')).toContain('google.com/maps/dir');
       } finally {
-        Object.defineProperty(window, 'speechSynthesis', {
+        Object.defineProperty(window, 'Audio', {
           configurable: true,
-          value: origSpeech,
+          writable: true,
+          value: origAudio,
         });
-        (globalThis as Record<string, unknown>).SpeechSynthesisUtterance = origUtterance;
       }
     });
 

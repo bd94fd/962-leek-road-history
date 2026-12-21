@@ -434,7 +434,7 @@
   {
     "file": "bfa_1930_epw034087_epw034087_england_1930.jpg",
     "caption": "EPW034087 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and Burslem Park, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)",
-    "alt": "Oblique monochrome Aerofilms aerial photograph (1930) from Britain from Above: EPW034087 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and Burslem Park, Burslem, 1930 in Stoke-on-Trent and the Bucknall–Hanley corrido",
+    "alt": "Oblique monochrome Aerofilms aerial photograph (1930) from Britain from Above: EPW034087 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and Burslem Park, Burslem, 1930 in Stoke-on-Trent and the Bucknall–Hanley corridor.",
     "category": "Maps & Aerials",
     "source": "Historic England / Britain from Above (Aerofilms)",
     "archiveRef": "EPW034087",
@@ -530,7 +530,7 @@
   {
     "file": "bfa_1930_epw034094_epw034094_england_1930.jpg",
     "caption": "EPW034094 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and surroundings, Burslem, 1930 (1930) — Historic England / Britain from Above (Aerofilms)",
-    "alt": "Oblique monochrome Aerofilms aerial photograph (1930) from Britain from Above: EPW034094 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and surroundings, Burslem, 1930 in Stoke-on-Trent and the Bucknall–Hanley corrido",
+    "alt": "Oblique monochrome Aerofilms aerial photograph (1930) from Britain from Above: EPW034094 ENGLAND (1930). The Sneyd Colliery and Brick Works, the China and Earthenware Manufactory and surroundings, Burslem, 1930 in Stoke-on-Trent and the Bucknall–Hanley corridor.",
     "category": "Maps & Aerials",
     "source": "Historic England / Britain from Above (Aerofilms)",
     "archiveRef": "EPW034094",
@@ -1346,7 +1346,7 @@
   {
     "file": "bfa_1937_epw053362_epw053362_england_1937.jpg",
     "caption": "EPW053362 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937. This image has been affected by flare. (1937) — Historic England / Britain from Above (Aerofilms)",
-    "alt": "Oblique monochrome Aerofilms aerial photograph (1937) from Britain from Above: EPW053362 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937. This image has been affected by flare. in Stoke-on-Trent and the Buckna",
+    "alt": "Oblique monochrome Aerofilms aerial photograph (1937) from Britain from Above: EPW053362 ENGLAND (1937). The Elder Works (Earthenware) and St Peter's Roman Catholic Church, Cobridge, 1937 (affected by lens flare), in Stoke-on-Trent and the Bucknall–Hanley corridor.",
     "category": "Maps & Aerials",
     "source": "Historic England / Britain from Above (Aerofilms)",
     "archiveRef": "EPW053362",
@@ -7945,7 +7945,7 @@
     "date": "1902–1924",
     "creator": "British Geological Survey (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
-    "sourceUrl": "https://maps.nls.uk/geo/explore/",
+    "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=14&lat=53.02656&lon=-2.15276&layers=168&b=1",
     "v": {
       "480": "c0ddcafe",
       "800": "3510f385",
@@ -8144,7 +8144,7 @@
   {
     "file": "pasttrack_stoke_upon_trent_staffordshire_botte_42602.jpg",
     "caption": "1849 — Stoke upon Trent, Staffordshire: Botteslow, Fenton Vivian and Fenton Culvert township tithe map (Past Track 42602)",
-    "alt": "Tithe maps and tithe awards are invaluable for the history of villages, properties, families, agriculture and landscape in England and Wales in the period 1837 – 1852. Tithe maps are usually drawn at (Past Track 42602)",
+    "alt": "1849 Tithe Map of Botteslow in the parish of Stoke-upon-Trent, Staffordshire (Staffordshire Past Track 42602).",
     "category": "Maps & Aerials",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 42602",
@@ -8170,7 +8170,7 @@
   {
     "file": "pasttrack_stoke_upon_trent_staffordshire_buckn_42601.jpg",
     "caption": "1845 — Stoke upon Trent, Staffordshire: Bucknall and Bagnall township tithe map (Past Track 42601)",
-    "alt": "Tithe maps and tithe awards are invaluable for the history of villages, properties, families, agriculture and landscape in England and Wales in the period 1837 – 1852. Tithe maps are usually drawn at (Past Track 42601)",
+    "alt": "1845 Tithe Map of Bucknall in the parish of Stoke-upon-Trent, Staffordshire (Staffordshire Past Track 42601).",
     "category": "Maps & Aerials",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 42601",

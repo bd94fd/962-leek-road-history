@@ -234,7 +234,7 @@ async function fetchAvailability(
       options,
       bypassCache
     );
-    if (availability.ok) return availability.snapshot;
+    if (availability.ok && availability.snapshot) return availability.snapshot;
   } catch {
     // Fall through to the CDX index
   }
@@ -295,6 +295,18 @@ async function main() {
     }
   }
 
+  // Seed from the previous run so a partial or throttled pass never discards
+  // snapshots that were already verified, and prioritize pending sources first.
+  const previousDocument = fs.existsSync(ARCHIVES_PATH)
+    ? JSON.parse(fs.readFileSync(ARCHIVES_PATH, 'utf8'))
+    : {};
+  const previouslyCaptured = new Set(Object.keys(previousDocument?.captured ?? {}));
+  toQuery.sort((a, b) => {
+    const aPending = previouslyCaptured.has(a.id) ? 1 : 0;
+    const bPending = previouslyCaptured.has(b.id) ? 1 : 0;
+    return aPending - bPending || a.id.localeCompare(b.id);
+  });
+
   const hostPools = new Map();
   const getHostPool = (hostname) => {
     let pool = hostPools.get(hostname);
@@ -331,11 +343,6 @@ async function main() {
     }
   );
 
-  // Seed from the previous run so a partial or throttled pass never discards
-  // snapshots that were already verified.
-  const previousDocument = fs.existsSync(ARCHIVES_PATH)
-    ? JSON.parse(fs.readFileSync(ARCHIVES_PATH, 'utf8'))
-    : {};
   const archiveEntries = {};
   for (const [id, timestamp] of Object.entries(previousDocument?.captured ?? {})) {
     archiveEntries[id] = { status: 'captured', timestamp };
@@ -408,7 +415,9 @@ async function main() {
 
   const statusCounts = countStatuses(archiveEntries, withUrl);
   const previousBudget = Number(previousDocument?.pendingBudget ?? 0);
-  const pendingBudget = options.raiseBudget ? statusCounts.pending : Math.max(previousBudget, 0);
+  const pendingBudget = options.raiseBudget
+    ? statusCounts.pending
+    : Math.min(Math.max(previousBudget, 0), statusCounts.pending);
   fs.writeFileSync(ARCHIVES_PATH, serializeArchives(archiveEntries, pendingBudget), 'utf8');
   if (statusCounts.pending > pendingBudget) {
     console.warn(

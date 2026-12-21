@@ -155,58 +155,70 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
 
   it('Workstream 3: StoryReaderModal does not resume speech when toggling playback speed while paused', async () => {
     const user = userEvent.setup();
-    const speakMock = vi.fn();
-    const cancelMock = vi.fn();
+    const playMock = vi.fn();
     const pauseMock = vi.fn();
-    const resumeMock = vi.fn();
+    const originalAudio = window.Audio;
 
-    class MockSpeechSynthesisUtterance {
-      text: string;
-      lang = 'en-GB';
-      rate = 1;
-      onend: (() => void) | null = null;
+    class MockHtmlAudio {
+      src = '';
+      playbackRate = 1;
+      currentTime = 0;
+      duration = 90;
+      readyState = 4;
+      muted = false;
+      error: { code: number } | null = null;
+      onended: (() => void) | null = null;
       onerror: (() => void) | null = null;
-      constructor(text: string) {
-        this.text = text;
+      ontimeupdate: (() => void) | null = null;
+      onloadedmetadata: (() => void) | null = null;
+      oncanplay: (() => void) | null = null;
+      canPlayType(type: string) {
+        return type === 'audio/mpeg' ? 'probably' : '';
+      }
+      play() {
+        playMock();
+        return Promise.resolve();
+      }
+      pause() {
+        pauseMock();
       }
     }
 
-    Object.defineProperty(window, 'speechSynthesis', {
+    Object.defineProperty(window, 'Audio', {
       configurable: true,
-      value: {
-        speak: speakMock,
-        cancel: cancelMock,
-        pause: pauseMock,
-        resume: resumeMock,
-        getVoices: () => [],
-      },
-    });
-    Object.defineProperty(window, 'SpeechSynthesisUtterance', {
-      configurable: true,
-      value: MockSpeechSynthesisUtterance,
+      writable: true,
+      value: MockHtmlAudio,
     });
 
-    render(
-      <StoryReaderModal
-        storyId={LOCAL_STORIES[0].id}
-        onClose={vi.fn()}
-        onShowOnMap={vi.fn()}
-        onSelectImage={vi.fn()}
-      />
-    );
+    try {
+      render(
+        <StoryReaderModal
+          storyId={LOCAL_STORIES[0].id}
+          onClose={vi.fn()}
+          onShowOnMap={vi.fn()}
+          onSelectImage={vi.fn()}
+        />
+      );
 
-    await user.click(screen.getByRole('button', { name: /Play read-aloud/i }));
-    await waitFor(() => {
-      expect(speakMock).toHaveBeenCalledTimes(1);
-    });
+      await user.click(screen.getByRole('button', { name: /Play read-aloud/i }));
+      await waitFor(() => {
+        expect(playMock).toHaveBeenCalledTimes(1);
+      });
 
-    const pauseBtn = await screen.findByRole('button', { name: /Pause read-aloud/i });
-    await user.click(pauseBtn);
-    expect(cancelMock).toHaveBeenCalled();
+      const pauseBtn = await screen.findByRole('button', { name: /Pause read-aloud/i });
+      await user.click(pauseBtn);
+      expect(pauseMock).toHaveBeenCalled();
 
-    await user.click(screen.getByRole('button', { name: /Read-aloud speed/i }));
-    // Should update speed state without calling speak() while paused
-    expect(speakMock).toHaveBeenCalledTimes(1);
+      await user.click(screen.getByRole('button', { name: /Read-aloud speed/i }));
+      // Should update speed state without calling play() while paused
+      expect(playMock).toHaveBeenCalledTimes(1);
+    } finally {
+      Object.defineProperty(window, 'Audio', {
+        configurable: true,
+        writable: true,
+        value: originalAudio,
+      });
+    }
   });
 
   it('Workstream 5: resolves data-driven timeline map handoffs and deduplicates LightboxModal items', async () => {

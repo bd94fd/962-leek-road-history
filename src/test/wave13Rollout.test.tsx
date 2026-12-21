@@ -176,36 +176,44 @@ describe('Wave 13 cohesive rollout — all 8 workstreams', () => {
 
   it('WS6: supports 4 audio playback speeds (1.0x, 0.85x, 1.25x, 1.5x) and paragraph tap-to-seek in StoryReaderModal', async () => {
     const user = userEvent.setup();
-    const spoken: Array<{ text: string; rate: number }> = [];
-    const originalSpeech = window.speechSynthesis;
-    const originalUtterance = globalThis.SpeechSynthesisUtterance;
+    const originalAudio = window.Audio;
+    const audioInstances: Array<{
+      src: string;
+      playbackRate: number;
+      currentTime: number;
+      duration: number;
+    }> = [];
 
-    class FakeUtterance {
-      text: string;
-      rate = 1;
-      lang = 'en-GB';
-      voice: SpeechSynthesisVoice | null = null;
-      onend: (() => void) | null = null;
+    class MockHtmlAudio {
+      src = '';
+      playbackRate = 1;
+      currentTime = 0;
+      duration = 90;
+      readyState = 4;
+      muted = false;
+      error: { code: number } | null = null;
+      onended: (() => void) | null = null;
       onerror: (() => void) | null = null;
-      constructor(text: string) {
-        this.text = text;
+      ontimeupdate: (() => void) | null = null;
+      onloadedmetadata: (() => void) | null = null;
+      oncanplay: (() => void) | null = null;
+      constructor() {
+        audioInstances.push(this);
       }
+      canPlayType(type: string) {
+        return type === 'audio/mpeg' ? 'probably' : '';
+      }
+      play() {
+        return Promise.resolve();
+      }
+      pause() {}
     }
 
-    Object.defineProperty(window, 'speechSynthesis', {
+    Object.defineProperty(window, 'Audio', {
       configurable: true,
-      value: {
-        speak: vi.fn((u: FakeUtterance) => {
-          spoken.push({ text: u.text, rate: u.rate });
-        }),
-        cancel: vi.fn(),
-        pause: vi.fn(),
-        resume: vi.fn(),
-        getVoices: vi.fn(() => []),
-      },
+      writable: true,
+      value: MockHtmlAudio,
     });
-    globalThis.SpeechSynthesisUtterance =
-      FakeUtterance as unknown as typeof SpeechSynthesisUtterance;
 
     try {
       const story = ENRICHED_LOCAL_STORIES[0];
@@ -222,30 +230,34 @@ describe('Wave 13 cohesive rollout — all 8 workstreams', () => {
 
       await user.click(screen.getByRole('button', { name: 'Play read-aloud' }));
       await waitFor(() => {
-        expect(spoken[0]?.rate).toBe(1);
+        const active = audioInstances.find((a) => a.src.length > 0);
+        expect(active?.playbackRate).toBe(1);
       });
+      const activeAudio = audioInstances.find((a) => a.src.length > 0);
+      if (!activeAudio) throw new Error('Expected active HTMLAudioElement instance');
 
       // Cycle speeds: 1.0 -> 0.85 -> 1.25 -> 1.5
       const speedBtn = screen.getByRole('button', { name: /Read-aloud speed/i });
       await user.click(speedBtn);
-      expect(spoken[spoken.length - 1]?.rate).toBe(0.85);
+      expect(activeAudio.playbackRate).toBe(0.85);
       await user.click(speedBtn);
-      expect(spoken[spoken.length - 1]?.rate).toBe(1.25);
+      expect(activeAudio.playbackRate).toBe(1.25);
       await user.click(speedBtn);
-      expect(spoken[spoken.length - 1]?.rate).toBe(1.5);
+      expect(activeAudio.playbackRate).toBe(1.5);
 
       // Paragraph tap-to-seek button seeks directly to the first spoken documentary paragraph
       const expectedSegments = buildStorySpeechSegments(story);
+      expect(expectedSegments.length).toBeGreaterThan(1);
       const seekButtons = screen.getAllByRole('button', { name: /Read aloud from paragraph/i });
       expect(seekButtons.length).toBeGreaterThanOrEqual(story.paragraphs.length);
       await user.click(seekButtons[0]);
-      expect(spoken[spoken.length - 1]?.text).toBe(expectedSegments[1]);
+      expect(activeAudio.currentTime).toBeGreaterThan(0);
     } finally {
-      Object.defineProperty(window, 'speechSynthesis', {
+      Object.defineProperty(window, 'Audio', {
         configurable: true,
-        value: originalSpeech,
+        writable: true,
+        value: originalAudio,
       });
-      globalThis.SpeechSynthesisUtterance = originalUtterance;
     }
   });
 

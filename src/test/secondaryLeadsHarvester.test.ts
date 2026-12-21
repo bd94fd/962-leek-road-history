@@ -638,11 +638,12 @@ describe('Secondary seed harvester, OCR draft schema alignment & secondaryLeads.
     );
 
     // Wave 91 pruned 14 already-promoted leads from 190 -> 176; Sync #27 added 5 (181); Sync #28 added 13 (194);
-    // Gazette Trent Terrace / Leek Road sweep added 5 (199); Sync #30 & #31 added 5 (204); Syncs #33-#38 added 3 (207 total)
-    expect(leadsData.leads).toHaveLength(207);
-    expect(new Set(leadsData.leads.map((l: { id: string }) => l.id)).size).toBe(207);
+    // Gazette Trent Terrace / Leek Road sweep added 5 (199); Sync #30 & #31 added 5 (204); Syncs #33-#38 added 3 (207);
+    // Migrated 1 out-of-area Trent Terrace homonym lead to archivalRecords.json excludedHomonyms (206) and added 4 verified Wave 7 NSRSG leads (210 total)
+    expect(leadsData.leads).toHaveLength(210);
+    expect(new Set(leadsData.leads.map((l: { id: string }) => l.id)).size).toBe(210);
     const rssSeeds = seedsData.seeds.filter((s: { type: string }) => s.type === 'rss');
-    expect(rssSeeds).toHaveLength(13);
+    expect(rssSeeds).toHaveLength(16);
 
     // #12: 8 promoted links and 7 quarantined unverified leads
     const byId = new Map<string, { verificationStatus: string; promotedRecordId: string | null }>(
@@ -693,5 +694,40 @@ describe('Secondary seed harvester, OCR draft schema alignment & secondaryLeads.
     );
     expect(seedById.get('nmrs_rss')?.disabled).toBe(true);
     expect(seedById.get('nsrsg_chronology')?.disabled).toBe(true);
+
+    // Newly disabled rate-limited / empty seeds and normalized canonical URLs
+    for (const disabledId of [
+      'wave6_nsrsg_signal_cabins_1919',
+      'seed_rss_etruria_industrial_museum',
+      'seed_rss_foxfield_railway',
+    ]) {
+      const seed = seedById.get(disabledId);
+      expect(seed?.disabled).toBe(true);
+      expect(typeof seed?.disabledReason).toBe('string');
+      expect((seed?.disabledReason ?? '').length).toBeGreaterThan(0);
+    }
+    expect(seedById.get('caldon_uttoxeter_canal_trust')?.url).toBe('https://cuct.org.uk/');
+    expect(seedById.get('caldon_uttoxeter_canal_chronology')?.url).toBe(
+      'https://cuct.org.uk/caldon/chronology'
+    );
+    expect(seedById.get('seed_rss_iwa')?.url).toBe('https://waterways.org.uk/feed');
+    expect(seedById.get('seed_rss_industrial_archaeology')?.url).toBe(
+      'https://industrial-archaeology.org/feed/'
+    );
+    expect(seedById.get('seed_rss_apedale_heritage')?.url).toBe('https://www.apedale.co.uk/feed/');
+    expect(seedById.get('seed_rss_foxfield_railway')?.url).toBe(
+      'https://foxfieldrailway.co.uk/feed/'
+    );
+
+    const enabledByDefault = seedsData.seeds.filter((s: { disabled?: boolean }) => !s.disabled);
+    expect(
+      enabledByDefault.some((s: { id: string }) => s.id === 'wave6_nsrsg_signal_cabins_1919')
+    ).toBe(false);
+    expect(
+      enabledByDefault.some((s: { id: string }) => s.id === 'seed_rss_etruria_industrial_museum')
+    ).toBe(false);
+    expect(enabledByDefault.some((s: { id: string }) => s.id === 'seed_rss_foxfield_railway')).toBe(
+      false
+    );
   });
 });

@@ -127,6 +127,65 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
     expect(isExcludedHomonym('Mossfield Colliery, Longton')).toBe(false);
     expect(isExcludedHomonym('Mossfield, Bucknall')).toBe(false);
     expect(isExcludedHomonym('Blakelow Farm, Abbey Hulton')).toBe(false);
+
+    // Expanded corridor homonym patterns (Shropshire, Eastwood, Hanley Worcs, Leek New Road, Congleton & Biddulph, out-of-area Trent Terrace)
+    expect(isExcludedHomonym('Bucknall, Shropshire')).toBe(true);
+    expect(isExcludedHomonym('Bucknall in Shropshire')).toBe(true);
+    expect(isExcludedHomonym('Eastwood, Essex')).toBe(true);
+    expect(isExcludedHomonym('Eastwood, Nottinghamshire')).toBe(true);
+    expect(isExcludedHomonym('Eastwood Notts')).toBe(true);
+    expect(isExcludedHomonym('Hanley Castle')).toBe(true);
+    expect(isExcludedHomonym('Hanley Swan')).toBe(true);
+    expect(isExcludedHomonym('Hanley Child')).toBe(true);
+    expect(isExcludedHomonym('Hanley William')).toBe(true);
+    expect(isExcludedHomonym('Congleton & Biddulph Valley Railway')).toBe(true);
+    expect(isExcludedHomonym('Congleton and Biddulph Valley Railway')).toBe(true);
+    expect(isExcludedHomonym('962 Leek New Road')).toBe(true);
+    expect(isExcludedHomonym('Leek New Road, Cobridge')).toBe(true);
+    expect(isExcludedHomonym('Leek New Road, Endon')).toBe(true);
+    expect(isExcludedHomonym('Trent Terrace, Burton-upon-Trent')).toBe(true);
+    expect(isExcludedHomonym('Trent Terrace, Shardlow, Derby')).toBe(true);
+    expect(isExcludedHomonym('No. 2, Trent-terrace, Litchurch')).toBe(true);
+    expect(isExcludedHomonym('Trent Terrace Road, Aberystwyth')).toBe(true);
+    expect(isExcludedHomonym('Trent Terrace, Sheffield')).toBe(true);
+    expect(isExcludedHomonym('Trent Terrace, Crowle')).toBe(true);
+    expect(isExcludedHomonym('Trent Terrace, Conisbrough')).toBe(true);
+
+    // Corridor collision guards must remain allowed
+    expect(isExcludedHomonym('Buckenhale comparative note referencing Shropshire border')).toBe(
+      false
+    );
+    expect(isExcludedHomonym('Caldon Canal crossing near A53')).toBe(false);
+    expect(isExcludedHomonym('Bullers Limited at Milton on Leek New Road')).toBe(false);
+    expect(isExcludedHomonym('Leek New Road (A53) through Sneyd Green')).toBe(false);
+    expect(isExcludedHomonym('Trent Terrace, Bucknall, Stoke-on-Trent')).toBe(false);
+  });
+
+  it('blocks all 14 documented out-of-county TNA Discovery IDs via EXCLUDED_TNA_IDS', async () => {
+    const { EXCLUDED_TNA_IDS, isExcludedTnaId } = await importScript(
+      'scripts/lib/ingestion-gate.mjs'
+    );
+    const expected = [
+      'C14151353',
+      'C18108581',
+      'C3117431',
+      'C3693585',
+      'C3699659',
+      'C3708937',
+      'C5083351',
+      'C5084866',
+      'C5234371',
+      'C5238084',
+      'C5239581',
+      'C6071021',
+      'C6072124',
+      'C6284245',
+    ];
+    expect(EXCLUDED_TNA_IDS).toHaveLength(expected.length);
+    for (const id of expected) {
+      expect(isExcludedTnaId(id)).toBe(true);
+    }
+    expect(isExcludedTnaId('C1234567')).toBe(false);
   });
 
   it('filters modern post-2000 personal bankruptcy notices while preserving historical 1890s/1927 bankruptcies', async () => {

@@ -96,7 +96,6 @@ const ALLOWED_UNUSED_EXPORTS = new Set([
   'scripts/lib/provenance.mjs:EXCLUDED_TNA_ID_REGEX',
   'scripts/lib/provenance.mjs:HOMONYM_EXCLUSIONS',
   'scripts/lib/provenance.mjs:checkHomonymExclusion',
-  'scripts/lib/provenance.mjs:isModernPersonalBankruptcy',
 ]);
 
 function toPosixRel(absPath) {
