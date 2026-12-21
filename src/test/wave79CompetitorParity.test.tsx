@@ -570,7 +570,8 @@ describe('Wave 79 — Competitor Parity Bundle (all 8 workstreams)', () => {
         const bearingBadges = screen.getAllByTestId(/^look-around-bearing-/);
         expect(bearingBadges.length).toBeGreaterThan(0);
 
-        expect(screen.queryAllByTestId(/^look-around-listen-/)).toHaveLength(0);
+        const audioButtons = screen.getAllByTestId(/^look-around-listen-/);
+        expect(audioButtons.length).toBeGreaterThan(0);
 
         const directionLinks = screen.getAllByTestId(/^look-around-directions-/);
         expect(directionLinks.length).toBeGreaterThan(0);

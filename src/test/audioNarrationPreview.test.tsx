@@ -1,23 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
 import { AUDIO_NARRATION_ENABLED } from '../constants/featureFlags';
-import { AUDIO_TOUR_STORAGE_KEY } from '../contexts/audioTourTypes';
-import { isAudioPreviewHash } from '../utils/hashState';
-
-const EXPECTED_PREVIEW_MP3S = [
-  'steam-trains-midlands-male.mp3',
-  'steam-trains-midlands-female.mp3',
-  'when-bombs-fell-1942-midlands-male.mp3',
-  'when-bombs-fell-1942-midlands-female.mp3',
-  'steam-trains-stuart-bell.mp3',
-  'steam-trains-caro-davy.mp3',
-  'when-bombs-fell-1942-stuart-bell.mp3',
-  'when-bombs-fell-1942-caro-davy.mp3',
-] as const;
+import audioManifest from '../data/audioManifest.json';
+import audioNarrationScripts from '../data/audioNarrationScripts.json';
+import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
+import { GUIDED_TOURS } from '../data/mapData';
 
 afterEach(() => {
   window.localStorage.clear();
@@ -25,140 +16,135 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('Audio Narration Overhaul — Feature Flag & Unlisted #/audio-preview Route', () => {
-  it('sets AUDIO_NARRATION_ENABLED to false and ships all 8 non-empty preview MP3s on disk', () => {
-    expect(AUDIO_NARRATION_ENABLED).toBe(false);
-
-    const previewDir = path.resolve(process.cwd(), 'public', 'audio', 'preview');
-    for (const fileName of EXPECTED_PREVIEW_MP3S) {
-      const fullPath = path.join(previewDir, fileName);
-      expect(fs.existsSync(fullPath), `Missing ${fileName}`).toBe(true);
-      const sizeBytes = fs.statSync(fullPath).size;
-      expect(sizeBytes, `${fileName} should be a full continuous MP3`).toBeGreaterThan(100_000);
-    }
-  });
-
-  it('recognizes #/audio-preview hash variants via isAudioPreviewHash', () => {
-    expect(isAudioPreviewHash('#/audio-preview')).toBe(true);
-    expect(isAudioPreviewHash('#/audio-preview/')).toBe(true);
-    expect(isAudioPreviewHash('#audio-preview')).toBe(true);
-    expect(isAudioPreviewHash('#/AUDIO-PREVIEW?ref=test')).toBe(true);
-    expect(isAudioPreviewHash('#tab=explore')).toBe(false);
-    expect(isAudioPreviewHash('')).toBe(false);
-  });
-
-  it('hides all legacy main-site audio controls and never links #/audio-preview in main navigation or footer', async () => {
-    // Seed persisted legacy audio tour state to confirm AudioTourShellProvider does not hydrate or show mini-player
-    window.localStorage.setItem(
-      AUDIO_TOUR_STORAGE_KEY,
-      JSON.stringify({
-        version: 1,
-        prefs: {
-          speechRate: 1,
-          autoAdvance: true,
-          narratorVoice: 'female',
-          preferredVoiceURI: null,
-        },
-        session: {
-          kind: 'story',
-          storyId: 'steam-trains-down-the-road',
-          queueStoryIds: ['steam-trains-down-the-road'],
-          segmentIndex: 0,
-        },
-      })
-    );
-
-    const user = userEvent.setup();
-    const { container } = render(<App />);
-
-    // Wait for Explore below-fold to mount
-    const readBtns = await screen.findAllByRole('button', { name: /Read story/i });
-    expect(readBtns.length).toBeGreaterThan(0);
-
-    // No Start Audio Tour buttons or Mini-Player on main site
-    expect(screen.queryByTestId('quick-start-audio-tour')).toBeNull();
-    expect(screen.queryByTestId('audio-tour-mini-player')).toBeNull();
-    expect(screen.queryByRole('button', { name: /Start Audio Tour/i })).toBeNull();
-
-    // Unlisted route must NOT appear in main navigation, footer, or anywhere on main site
-    expect(container.innerHTML).not.toContain('audio-preview');
-
-    // Opening a story hides Listen Together and paragraph listen buttons
-    await user.click(readBtns[0]);
-    const dialog = await screen.findByRole('dialog');
-    expect(
-      within(dialog).queryByRole('region', { name: 'Listen Together read-aloud player' })
-    ).toBeNull();
-    expect(within(dialog).queryByRole('button', { name: /Play read-aloud/i })).toBeNull();
-    expect(within(dialog).queryByRole('button', { name: /Read aloud from paragraph/i })).toBeNull();
-  });
-
-  it('renders the unlisted #/audio-preview route with both stories, featured Midlands voices above earlier comparison tracks, Bucknall transcripts, mutual pause, and Back to main archive', async () => {
-    window.history.replaceState(null, '', '/#/audio-preview');
-    const user = userEvent.setup();
-    render(<App />);
-
-    const page = await screen.findByTestId('audio-preview-page');
-    expect(page).toBeTruthy();
-
-    // Both stories are shown
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'When Steam Trains Stopped Down the Road' })
-    ).toBeTruthy();
-    expect(
-      screen.getByRole('heading', {
-        level: 2,
-        name: 'When a Wartime Bomb Fell Behind Heath House Lane',
-      })
-    ).toBeTruthy();
-
-    // Featured Midlands voices appear above earlier comparison tracks on each story card
-    for (const storyId of ['steam-trains-down-the-road', 'when-bombs-fell-1942']) {
-      const featured = screen.getByTestId(`audio-preview-featured-${storyId}`);
-      const comparison = screen.getByTestId(`audio-preview-comparison-${storyId}`);
-      expect(
-        Boolean(featured.compareDocumentPosition(comparison) & Node.DOCUMENT_POSITION_FOLLOWING),
-        `Featured Midlands section should precede comparison section for ${storyId}`
-      ).toBe(true);
-      expect(within(featured).getByText('Midlands Male')).toBeTruthy();
-      expect(within(featured).getByText('Midlands Female')).toBeTruthy();
-      expect(within(comparison).getByText('Stuart Bell')).toBeTruthy();
-      expect(within(comparison).getByText('Caro Davy')).toBeTruthy();
-    }
-
-    // All 8 native <audio controls> players exist with expected preview MP3 paths
-    const audioEls = Array.from(page.querySelectorAll('audio'));
-    expect(audioEls).toHaveLength(8);
-    for (const fileName of EXPECTED_PREVIEW_MP3S) {
-      const match = audioEls.find((el) =>
-        el.getAttribute('src')?.endsWith(`/audio/preview/${fileName}`)
-      );
-      expect(match, `Expected <audio> for ${fileName}`).toBeTruthy();
-      expect(match?.hasAttribute('controls')).toBe(true);
-    }
-
-    // Playing a second track (including across featured and comparison tracks) pauses the first track if playing
-    const pauseSpy = vi.spyOn(audioEls[0], 'pause').mockImplementation(() => {});
-    Object.defineProperty(audioEls[0], 'paused', { configurable: true, get: () => false });
-    fireEvent.play(audioEls[2]);
-    expect(pauseSpy).toHaveBeenCalledTimes(1);
-
-    // Collapsible read-along transcript uses proper "Bucknall" spelling (never "Bucknel")
-    const transcriptBtns = screen.getAllByRole('button', { name: /Show read-along transcript/i });
-    expect(transcriptBtns).toHaveLength(2);
-    await user.click(transcriptBtns[0]);
-    expect(page.textContent).toContain('Bucknall and Northwood Station');
-    expect(page.textContent).not.toContain('Bucknel');
-
-    await user.click(transcriptBtns[1]);
-    expect(page.textContent).toContain("Bucknall's doorstep");
-    expect(page.textContent).not.toContain('Bucknel');
-
-    // Clicking "Back to main archive" returns to the main Stories view cleanly
-    await user.click(screen.getByRole('button', { name: /Back to main archive/i }));
-    await waitFor(() => {
-      expect(screen.queryByTestId('audio-preview-page')).toBeNull();
-      expect(screen.getByTestId('explore-stories-hero')).toBeTruthy();
+describe('British Midlands Audio Narration Rollout — Live Controls, Voices & 80 Manifest MP3s', () => {
+  it('enables AUDIO_NARRATION_ENABLED, publishes Midlands Male & Female voices, and ships all 80 non-empty MP3s on disk', () => {
+    expect(AUDIO_NARRATION_ENABLED).toBe(true);
+    expect(audioManifest.version).toBe(4);
+    expect(audioManifest.voices.male).toEqual({
+      id: 'male',
+      label: 'Midlands Male',
+      engine: 'chatterbox-turbo:midlands-male',
     });
+    expect(audioManifest.voices.female).toEqual({
+      id: 'female',
+      label: 'Midlands Female',
+      engine: 'chatterbox-turbo:midlands-female',
+    });
+
+    const expectedTrackKeys = [
+      ...ENRICHED_LOCAL_STORIES.map((story) => `story:${story.id}`),
+      ...GUIDED_TOURS.flatMap((tour) => tour.stops.map((stop) => `guided:${tour.id}:${stop.id}`)),
+    ];
+    expect(expectedTrackKeys).toHaveLength(40);
+
+    const tracks = audioManifest.tracks as Record<
+      string,
+      Record<
+        'male' | 'female',
+        { src: string; durationSec: number; segments: { startSec: number; endSec: number }[] }
+      >
+    >;
+    const scripts = audioNarrationScripts.tracks as Record<
+      string,
+      { slug: string; segments: string[] }
+    >;
+
+    const publicDir = path.resolve(process.cwd(), 'public');
+    let mp3Count = 0;
+
+    for (const key of expectedTrackKeys) {
+      expect(scripts[key], `Missing spoken-first script for ${key}`).toBeDefined();
+      expect(scripts[key].segments.length).toBeGreaterThanOrEqual(3);
+      for (const seg of scripts[key].segments) {
+        expect(seg).not.toMatch(/^(Quick fact:|Look for this today:|Why it matters:)/i);
+        expect(seg).not.toMatch(/\(Ref\.|NHLE\s+\d|Past Track\s+\d/i);
+      }
+
+      const entry = tracks[key];
+      expect(entry, `Missing audioManifest entry for ${key}`).toBeDefined();
+      for (const voice of ['male', 'female'] as const) {
+        const track = entry[voice];
+        expect(track.src).toMatch(/^\/audio\/(male|female)\/.+\.mp3$/);
+        expect(track.durationSec).toBeGreaterThan(5);
+        expect(track.segments).toHaveLength(scripts[key].segments.length);
+        const fullPath = path.join(publicDir, track.src.replace(/^\//, ''));
+        expect(fs.existsSync(fullPath), `Missing MP3 on disk: ${track.src}`).toBe(true);
+        expect(fs.statSync(fullPath).size, `Empty MP3 on disk: ${track.src}`).toBeGreaterThan(
+          50_000
+        );
+        mp3Count += 1;
+      }
+    }
+
+    expect(mp3Count).toBe(80);
+    // Temporary preview directory has been cleanly removed
+    expect(fs.existsSync(path.join(publicDir, 'audio', 'preview'))).toBe(false);
+  });
+
+  it('shows Listen controls on Stories and Map and switches between Midlands Female and Midlands Male voices', async () => {
+    const canPlayTypeSpy = vi
+      .spyOn(HTMLMediaElement.prototype, 'canPlayType')
+      .mockImplementation(() => 'probably');
+    const audioPlaySpy = vi
+      .spyOn(HTMLMediaElement.prototype, 'play')
+      .mockImplementation(() => Promise.resolve());
+
+    try {
+      const user = userEvent.setup();
+      render(<App />);
+
+      // Stories Listen controls are visible
+      const readBtns = await screen.findAllByRole('button', { name: /Read story/i });
+      expect(readBtns.length).toBeGreaterThan(0);
+
+      await user.click(readBtns[0]);
+      const dialog = await screen.findByRole('dialog');
+      const playBtn = within(dialog).getByRole('button', { name: /Play read-aloud/i });
+      await user.click(playBtn);
+
+      await waitFor(() => {
+        expect(audioPlaySpy).toHaveBeenCalled();
+      });
+
+      await user.click(within(dialog).getByRole('button', { name: 'Close story' }));
+
+      // Mini-player displays Midlands Female and switches cleanly to Midlands Male
+      const miniPlayer = await screen.findByTestId('audio-tour-mini-player');
+      expect(miniPlayer.textContent).toContain('Midlands Female');
+
+      const maleBtn = within(miniPlayer).getByRole('button', { name: 'Midlands Male narrator' });
+      await user.click(maleBtn);
+      await waitFor(() => {
+        expect(maleBtn.getAttribute('aria-pressed')).toBe('true');
+        expect(miniPlayer.textContent).toContain('Midlands Male');
+      });
+
+      const femaleBtn = within(miniPlayer).getByRole('button', {
+        name: 'Midlands Female narrator',
+      });
+      await user.click(femaleBtn);
+      await waitFor(() => {
+        expect(femaleBtn.getAttribute('aria-pressed')).toBe('true');
+        expect(miniPlayer.textContent).toContain('Midlands Female');
+      });
+
+      await user.click(within(miniPlayer).getByRole('button', { name: 'Stop audio tour' }));
+      await waitFor(() => {
+        expect(screen.queryByTestId('audio-tour-mini-player')).toBeNull();
+      });
+
+      // Map guided tour Listen button is visible
+      window.history.replaceState(null, '', '/#tab=map&tour=chronological-era&tourStep=1');
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+      const mapListenBtn = await screen.findByTestId(
+        'guided-tour-listen-btn',
+        {},
+        { timeout: 5000 }
+      );
+      expect(mapListenBtn).toBeTruthy();
+    } finally {
+      canPlayTypeSpy.mockRestore();
+      audioPlaySpy.mockRestore();
+    }
   });
 });

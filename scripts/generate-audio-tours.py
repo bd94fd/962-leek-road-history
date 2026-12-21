@@ -1,42 +1,47 @@
 #!/usr/bin/env python3
 """
-Pre-generate natural British Male & Female neural audio tour tracks for
-962 Leek Road (formerly Trent Terrace) using Microsoft Edge Neural TTS
-(`edge-tts`) with warm British documentary narrators:
-  - Male:   en-GB-RyanNeural  ("British Male (Ryan)")
-  - Female: en-GB-SoniaNeural ("British Female (Sonia)")
+Pre-generate natural British Midlands Male & Female neural audio tour tracks for
+962 Leek Road (formerly Trent Terrace) using ResembleAI Chatterbox-Turbo
+(100% free local CPU synthesis) with CC-BY-SA-4.0 British Midlands reference
+voices from `ylacombe/english_dialects`:
+  - Male:   midlands_male   ("Midlands Male")
+  - Female: midlands_female ("Midlands Female")
 
-Applies British English date/number/ordinal normalization and a clean
-North Staffordshire & archival pronunciation lexicon for TTS input only —
-visible display transcript text in src/data/ remains untouched.
+Reads spoken-first documentary scripts from `src/data/audioNarrationScripts.json`
+and applies British English date/number normalization plus a North Staffordshire
+& Potteries phonetic pronunciation lexicon to TTS input ONLY — visible written
+story/walk text in `src/data/` remains untouched.
 
 Outputs:
-  - Clean 128 kbps mono MP3 tracks (44.1 kHz, gentle EBU R128 -16 LUFS
-    loudness normalization ONLY — no harsh EQ or dynamic compression)
-    under public/audio/{male,female}/
-  - src/data/audioManifest.json (version 3) with per-segment exact
+  - Clean 160 kbps mono MP3 tracks (44.1 kHz, -16 LUFS integrated loudness,
+    -1.0 dB true-peak limiter, natural documentary pauses, 10ms cosine edge fades)
+    under `public/audio/{male,female}/`
+  - `src/data/audioManifest.json` (version 4) with per-segment exact
     [startSec, endSec] timings and voice metadata
 
 Usage:
   python3 scripts/generate-audio-tours.py
   python3 scripts/generate-audio-tours.py --only-missing
-  python3 scripts/generate-audio-tours.py --workers 4
+  python3 scripts/generate-audio-tours.py --voice male
+  python3 scripts/generate-audio-tours.py --track story:steam-trains-down-the-road
   npm run generate:audio
 """
 
 from __future__ import annotations
 
 import argparse
-import asyncio
+import gc
+import io
 import json
+import os
 import re
 import shutil
 import subprocess
 import tempfile
-import wave
+import time
 from pathlib import Path
 
-import edge_tts
+import numpy as np
 
 try:
     import imageio_ffmpeg
@@ -46,65 +51,63 @@ except ImportError:  # pragma: no cover - optional when system ffmpeg is install
 ROOT = Path(__file__).resolve().parent.parent
 AUDIO_DIR = ROOT / "public" / "audio"
 MANIFEST_PATH = ROOT / "src" / "data" / "audioManifest.json"
+SCRIPTS_PATH = ROOT / "src" / "data" / "audioNarrationScripts.json"
+DEFAULT_REF_DIR = Path("/tmp/midlands_refs")
 
-MANIFEST_VERSION = 3
-SAMPLE_RATE = 44100
-TARGET_BITRATE = "128k"
+MANIFEST_VERSION = 4
+OUTPUT_SAMPLE_RATE = 44100
+TARGET_BITRATE = "160k"
+TARGET_LUFS = -16.0
+TRUE_PEAK_LINEAR = 0.89125  # -1.0 dBFS
+
+# Natural documentary breathing pauses (in seconds)
+TITLE_PAUSE_SEC = 0.60
+PARAGRAPH_PAUSE_SEC = 0.42
+SUBSENTENCE_PAUSE_SEC = 0.20
+EDGE_FADE_SEC = 0.010  # 10ms cosine edge fades
+MAX_WORDS_PER_CALL = 55
 
 VOICES = {
     "male": {
-        "edge_voice": "en-GB-RyanNeural",
-        "engine": "edge-tts:en-GB-RyanNeural",
-        "label": "British Male (Ryan)",
+        "ref_name": "midlands_male",
+        "parquet": "midlands_male/train-00000-of-00001-49c48937e7376123.parquet",
+        "engine": "chatterbox-turbo:midlands-male",
+        "label": "Midlands Male",
     },
     "female": {
-        "edge_voice": "en-GB-SoniaNeural",
-        "engine": "edge-tts:en-GB-SoniaNeural",
-        "label": "British Female (Sonia)",
+        "ref_name": "midlands_female",
+        "parquet": "midlands_female/train-00000-of-00001-1b72e37a96191510.parquet",
+        "engine": "chatterbox-turbo:midlands-female",
+        "label": "Midlands Female",
     },
 }
-
-# Pause inserted between consecutive narration segments (in seconds)
-SEGMENT_GAP_SEC = 0.38
-
-# Clean loudness normalization ONLY — no harsh EQ boosts, no aggressive compression,
-# no low-bitrate crushing. Preserves the natural warmth of en-GB-RyanNeural & SoniaNeural.
-LOUDNORM_FILTER = "loudnorm=I=-16:TP=-1.5:LRA=11"
 
 MONTH_NAMES = (
     "January|February|March|April|May|June|July|August|"
     "September|October|November|December"
 )
 
-# Full date: "1 June 1864" -> "1st of June, 1864"
-FULL_DATE_RE = re.compile(
-    rf"\b(\d{{1,2}})\s+({MONTH_NAMES})\s+(\d{{4}})\b"
-)
+FULL_DATE_RE = re.compile(rf"\b(\d{{1,2}})\s+({MONTH_NAMES})\s+(\d{{4}})\b")
+DAY_MONTH_RE = re.compile(rf"\b(\d{{1,2}})\s+({MONTH_NAMES})\b")
+MONTH_RANGE_RE = re.compile(rf"\b({MONTH_NAMES})[–-]({MONTH_NAMES})\b")
 
-# Day + Month without year: "20 July" -> "20th of July"
-DAY_MONTH_RE = re.compile(
-    rf"\b(\d{{1,2}})\s+({MONTH_NAMES})\b"
-)
-
-# Month range: "August–October" -> "August to October"
-MONTH_RANGE_RE = re.compile(
-    rf"\b({MONTH_NAMES})[–-]({MONTH_NAMES})\b"
-)
-
-# North Staffordshire & archival pronunciation lexicon (TTS input only;
-# visible transcript text in src/data/ remains untouched).
-# Avoids awkward hyphenated splits that disrupt neural prosody.
+# North Staffordshire & Potteries phonetic pronunciation map (TTS input ONLY;
+# never shown on screen). Verified via Midlands Male & Female audition clips.
 PRONUNCIATION_RULES: list[tuple[re.Pattern[str], str]] = [
-    # Em-dashes without spaces: give neural prosody a clean pause
-    (re.compile(r"(\S)—(\S)"), r"\1 — \2"),
-    # North Staffordshire / Potteries local place names
+    (re.compile(r"(\S)—(\S)"), r"\1, \2"),
+    # North Staffordshire & Potteries place names
     (re.compile(r"\bStoke-on-Trent\b", re.IGNORECASE), "Stoke on Trent"),
-    (re.compile(r"\bBucknall\b", re.IGNORECASE), "Bucknel"),
-    (re.compile(r"\bTunstall\b", re.IGNORECASE), "Tunstel"),
-    (re.compile(r"\bBagnall\b", re.IGNORECASE), "Bagnel"),
+    (re.compile(r"\bBucknall-cum-Bagnall\b", re.IGNORECASE), "Bucknall cum Bagnall"),
     (re.compile(r"\bSneyd\b", re.IGNORECASE), "Sneed"),
-    (re.compile(r"\bMeir\b", re.IGNORECASE), "Mare"),
-    (re.compile(r"\bBaddeley\b", re.IGNORECASE), "Badley"),
+    (re.compile(r"\bCaldon\b", re.IGNORECASE), "Cawldon"),
+    (re.compile(r"\bCauldon\b", re.IGNORECASE), "Cawldon"),
+    (re.compile(r"\bChatterley\b", re.IGNORECASE), "Chatterly"),
+    (re.compile(r"\bFinney\b", re.IGNORECASE), "Finny"),
+    (re.compile(r"\bBurslem\b", re.IGNORECASE), "Burzlem"),
+    (re.compile(r"\bWolstanton\b", re.IGNORECASE), "Woolstanton"),
+    (re.compile(r"\bBaddeley\b", re.IGNORECASE), "Badly"),
+    (re.compile(r"\bMeir\b", re.IGNORECASE), "Meer"),
+    (re.compile(r"\bBasford\b", re.IGNORECASE), "Bassford"),
     # Heritage listings & historical abbreviations
     (re.compile(r"\bGrade\s+II\*", re.IGNORECASE), "Grade Two Star"),
     (re.compile(r"\bGrade\s+II\b", re.IGNORECASE), "Grade Two"),
@@ -116,18 +119,9 @@ PRONUNCIATION_RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bNos\.\s*(\d+)[–-](\d+)"), r"Numbers \1 to \2"),
     (re.compile(r"\bNos\.\s*(\d+)"), r"Numbers \1"),
     (re.compile(r"\bNo\.\s*(\d+)"), r"Number \1"),
-    (re.compile(r"\bpp\.\s*(\d+)[–-](\d+)"), r"pages \1 to \2"),
-    (re.compile(r"\bp\.\s*(\d+)\b"), r"page \1"),
-    (re.compile(r"\bOSGB36\b"), "O S G B 36"),
-    (re.compile(r"\bTNA\b"), "T N A"),
-    (re.compile(r"\bBGS\b"), "B G S"),
-    (re.compile(r"\bNHLE\b"), "N H L E"),
-    (re.compile(r"\bNLS\b"), "N L S"),
     (re.compile(r"\bST1\s+6AT\b"), "S T 1, 6 A T"),
     (re.compile(r"\bc\.\s*(\d{4})\b"), r"circa \1"),
-    # Year ranges: "1888–1913" -> "1888 to 1913"
     (re.compile(r"\b(\d{4})[–-](\d{4})\b"), r"\1 to \2"),
-    # House / bay number ranges: "938–978" -> "938 to 978"
     (re.compile(r"\b(\d{2,4})[–-](\d{2,4})\b"), r"\1 to \2"),
 ]
 
@@ -168,6 +162,31 @@ def apply_pronunciation_lexicon(text: str) -> str:
     return re.sub(r"\s+", " ", result).strip()
 
 
+def split_into_synth_chunks(text: str, max_words: int = MAX_WORDS_PER_CALL) -> list[str]:
+    """Keep each Chatterbox-Turbo call concise (<= ~55 words) to prevent attention drift."""
+    words = text.split()
+    if len(words) <= max_words:
+        return [text]
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
+    if len(sentences) <= 1:
+        return [text]
+    chunks: list[str] = []
+    current: list[str] = []
+    current_words = 0
+    for sent in sentences:
+        sw = len(sent.split())
+        if current and current_words + sw > max_words:
+            chunks.append(" ".join(current))
+            current = [sent]
+            current_words = sw
+        else:
+            current.append(sent)
+            current_words += sw
+    if current:
+        chunks.append(" ".join(current))
+    return chunks
+
+
 def resolve_ffmpeg_exe() -> str:
     system_ffmpeg = shutil.which("ffmpeg")
     if system_ffmpeg:
@@ -179,59 +198,79 @@ def resolve_ffmpeg_exe() -> str:
     )
 
 
-def load_tour_tracks() -> list[dict]:
-    """Load all walking story stops and guided era tour stops via Node + esbuild."""
-    node_script = r"""
-import * as esbuild from 'esbuild';
-async function load(p) {
-  const r = await esbuild.build({
-    entryPoints: [p],
-    bundle: true,
-    format: 'esm',
-    platform: 'node',
-    write: false,
-    logLevel: 'silent',
-  });
-  return import('data:text/javascript;base64,' + Buffer.from(r.outputFiles[0].text).toString('base64'));
-}
-const { ENRICHED_LOCAL_STORIES } = await load('src/data/localStories.ts');
-const { GUIDED_TOURS } = await load('src/data/mapData.ts');
+def ensure_reference_wavs(ref_dir: Path) -> dict[str, Path]:
+    """Ensure clean ~10s 48 kHz mono Midlands Male & Female reference WAVs exist."""
+    ref_dir.mkdir(parents=True, exist_ok=True)
+    paths: dict[str, Path] = {}
+    for voice_key, cfg in VOICES.items():
+        out_wav = ref_dir / f"{cfg['ref_name']}.wav"
+        if out_wav.exists() and out_wav.stat().st_size > 100_000:
+            paths[voice_key] = out_wav
+            continue
 
-const tracks = [];
-for (const story of ENRICHED_LOCAL_STORIES) {
-  tracks.push({
-    key: `story:${story.id}`,
-    slug: `story-${story.id}`,
-    // Must match buildStorySpeechSegments() in src/contexts/AudioTourContext.tsx
-    segments: [
-      story.title,
-      `Quick fact: ${story.didYouKnow}`,
-      `Look for this today: ${story.spotToday}`,
-      ...story.paragraphs,
-    ].filter((s) => typeof s === 'string' && s.trim().length > 0),
-  });
-}
-for (const tour of GUIDED_TOURS) {
-  for (const stop of tour.stops) {
-    tracks.push({
-      key: `guided:${tour.id}:${stop.id}`,
-      slug: `guided-${tour.id}-${stop.id}`,
-      segments: [stop.title, stop.layerNote, stop.narrative].filter(
-        (s) => typeof s === 'string' && s.trim().length > 0
-      ),
-    });
-  }
-}
-process.stdout.write(JSON.stringify(tracks));
-"""
-    proc = subprocess.run(
-        ["node", "--input-type=module", "-e", node_script],
-        cwd=str(ROOT),
-        check=True,
-        capture_output=True,
-        text=True,
+        import librosa
+        import pyarrow.parquet as pq
+        import soundfile as sf
+        from huggingface_hub import hf_hub_download
+
+        pq_path = hf_hub_download("ylacombe/english_dialects", cfg["parquet"], repo_type="dataset")
+        table = pq.read_table(pq_path)
+        speakers = table["speaker_id"].to_pylist() if "speaker_id" in table.column_names else None
+        target_spk = speakers[0] if speakers else None
+        sr_target = 48000
+        chunks: list[np.ndarray] = []
+        total_sec = 0.0
+        for idx in range(len(table)):
+            if target_spk is not None and speakers[idx] != target_spk:
+                continue
+            raw_bytes = table["audio"][idx].as_py()["bytes"]
+            wav, sr = sf.read(io.BytesIO(raw_bytes), dtype="float32")
+            if wav.ndim > 1:
+                wav = wav.mean(axis=1)
+            if sr != sr_target:
+                wav = librosa.resample(wav, orig_sr=sr, target_sr=sr_target).astype(np.float32)
+            wav, _ = librosa.effects.trim(wav, top_db=30)
+            wav = wav.astype(np.float32)
+            dur = len(wav) / sr_target
+            if dur < 1.5:
+                continue
+            chunks.append(wav)
+            chunks.append(np.zeros(int(0.25 * sr_target), dtype=np.float32))
+            total_sec += dur + 0.25
+            if total_sec >= 10.0:
+                break
+        combined = np.concatenate(chunks[:-1]).astype(np.float32)[: 10 * sr_target]
+        peak = float(np.max(np.abs(combined)))
+        if peak > 0:
+            combined = (combined / peak * 0.85).astype(np.float32)
+        sf.write(out_wav, combined, sr_target, subtype="PCM_16")
+        paths[voice_key] = out_wav
+    return paths
+
+
+def apply_cosine_edge_fades(arr: np.ndarray, sr: int, fade_sec: float = EDGE_FADE_SEC) -> np.ndarray:
+    """Apply gentle 10ms cosine fade-in and fade-out to prevent clicks at segment joins."""
+    n_fade = min(int(sr * fade_sec), len(arr) // 4)
+    if n_fade <= 1:
+        return arr
+    out = arr.copy()
+    ramp = (0.5 * (1.0 - np.cos(np.linspace(0.0, np.pi, n_fade, dtype=np.float32)))).astype(
+        np.float32
     )
-    return json.loads(proc.stdout)
+    out[:n_fade] *= ramp
+    out[-n_fade:] *= ramp[::-1]
+    return out
+
+
+def trim_silence_edges(arr: np.ndarray, sr: int) -> np.ndarray:
+    """Trim excessive leading/trailing dead air while keeping a soft 40ms breath margin."""
+    import librosa
+
+    trimmed, idx = librosa.effects.trim(arr.astype(np.float32), top_db=38)
+    pad = int(0.04 * sr)
+    start = max(0, int(idx[0]) - pad)
+    end = min(len(arr), int(idx[1]) + pad)
+    return arr[start:end].astype(np.float32)
 
 
 def probe_duration_sec(ffmpeg_exe: str, file_path: Path) -> float:
@@ -252,129 +291,159 @@ def probe_duration_sec(ffmpeg_exe: str, file_path: Path) -> float:
     raise RuntimeError(f"Could not determine duration for {file_path}")
 
 
-async def synthesize_segment_mp3(
-    text: str, edge_voice: str, dest_mp3: Path, max_retries: int = 4
-) -> None:
-    """Synthesize a single narration segment with edge-tts and bounded retries."""
-    last_err: Exception | None = None
-    for attempt in range(1, max_retries + 1):
-        try:
-            communicate = edge_tts.Communicate(text, edge_voice)
-            await communicate.save(str(dest_mp3))
-            if dest_mp3.exists() and dest_mp3.stat().st_size > 0:
-                return
-            raise RuntimeError(f"Empty MP3 returned by edge-tts for voice {edge_voice}")
-        except Exception as err:  # noqa: BLE001
-            last_err = err
-            if attempt < max_retries:
-                await asyncio.sleep(1.5 * attempt)
-    raise RuntimeError(
-        f"edge-tts failed after {max_retries} attempts for voice {edge_voice}: {last_err}"
-    ) from last_err
+def normalize_and_limit(arr: np.ndarray, sr: int) -> np.ndarray:
+    """Normalize cleanly to -16 LUFS with soft-knee peak limiting at -1.0 dBFS."""
+    import pyloudnorm as pyln
+
+    arr = arr.astype(np.float32)
+    meter = pyln.Meter(sr)
+    loudness = meter.integrated_loudness(arr)
+    if np.isfinite(loudness):
+        arr = pyln.normalize.loudness(arr, loudness, TARGET_LUFS).astype(np.float32)
+    # Soft-knee limiter strictly capping peaks at <= -1.0 dBFS (0.89125)
+    threshold = 0.78
+    ceiling = TRUE_PEAK_LINEAR
+    abs_arr = np.abs(arr)
+    over = abs_arr > threshold
+    if np.any(over):
+        excess = abs_arr[over] - threshold
+        span = ceiling - threshold
+        compressed = threshold + span * np.tanh(excess / span)
+        arr = arr.copy()
+        arr[over] = (np.sign(arr[over]) * compressed).astype(np.float32)
+    peak = float(np.max(np.abs(arr)))
+    if peak > ceiling:
+        arr = (arr * (ceiling / peak)).astype(np.float32)
+    return arr
 
 
-def decode_mp3_to_pcm_frames(ffmpeg_exe: str, mp3_path: Path, wav_path: Path) -> bytes:
-    """Decode an edge-tts MP3 segment to 44.1 kHz mono 16-bit PCM frames."""
-    subprocess.run(
-        [
-            ffmpeg_exe,
-            "-y",
-            "-i",
-            str(mp3_path),
-            "-ac",
-            "1",
-            "-ar",
-            str(SAMPLE_RATE),
-            "-c:a",
-            "pcm_s16le",
-            str(wav_path),
-        ],
-        check=True,
-        capture_output=True,
-    )
-    with wave.open(str(wav_path), "rb") as wf:
-        if wf.getnchannels() != 1 or wf.getsampwidth() != 2 or wf.getframerate() != SAMPLE_RATE:
-            raise RuntimeError(f"Unexpected WAV format decoded from {mp3_path}")
-        return wf.readframes(wf.getnframes())
+def release_unused_memory() -> None:
+    """Reclaim freed PyTorch CPU buffers back to the OS to avoid swap thrashing."""
+    gc.collect()
+    try:
+        import ctypes
+
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except Exception:
+        pass
 
 
-async def generate_track(
-    track: dict,
+def synthesize_chunk_safe(model, text: str, max_attempts: int = 3) -> np.ndarray:
+    """Synthesize a single concise chunk with duration-rate anomaly checks and retries."""
+    import torch
+
+    words = max(1, len(text.split()))
+    best_arr: np.ndarray | None = None
+    best_score = float("inf")
+
+    for attempt in range(max_attempts):
+        if attempt > 0:
+            torch.manual_seed(1000 + attempt * 97 + len(text))
+        with torch.inference_mode():
+            wav = model.generate(text)
+        arr = wav.squeeze().cpu().numpy().astype(np.float32)
+        del wav
+        arr = trim_silence_edges(arr, model.sr)
+        release_unused_memory()
+        dur = len(arr) / float(model.sr)
+        wps = words / max(0.25, dur)
+        # Normal natural British documentary speech: ~1.9 to 3.6 words/sec
+        # Short titles (<= 8 words) can be slower (~1.2 to 4.2 wps)
+        min_wps = 1.1 if words <= 8 else 1.55
+        max_wps = 4.5 if words <= 8 else 4.2
+        score = abs(wps - 2.65)
+        if best_arr is None or score < best_score:
+            best_arr = arr
+            best_score = score
+        if min_wps <= wps <= max_wps and dur > 0.3:
+            return arr
+        print(
+            f"    [retry {attempt + 1}/{max_attempts}] wps={wps:.2f} ({words}w / {dur:.2f}s) for: {text[:60]}...",
+            flush=True,
+        )
+    assert best_arr is not None
+    return best_arr
+
+
+def generate_track(
+    model,
+    track_key: str,
+    slug: str,
+    segments: list[str],
     voice_key: str,
-    edge_voice: str,
     ffmpeg_exe: str,
-    semaphore: asyncio.Semaphore,
-) -> tuple[str, str, dict]:
+) -> dict:
+    """Synthesize all segments of a track, polish audio, encode MP3, and return manifest entry."""
+    import soundfile as sf
+
     out_dir = AUDIO_DIR / voice_key
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_mp3 = out_dir / f"{track['slug']}.mp3"
+    out_mp3 = out_dir / f"{slug}.mp3"
 
-    gap_frame_count = int(SAMPLE_RATE * SEGMENT_GAP_SEC)
-    gap_pcm = b"\x00\x00" * gap_frame_count
+    sr = model.sr
+    title_gap = np.zeros(int(sr * TITLE_PAUSE_SEC), dtype=np.float32)
+    para_gap = np.zeros(int(sr * PARAGRAPH_PAUSE_SEC), dtype=np.float32)
+    sub_gap = np.zeros(int(sr * SUBSENTENCE_PAUSE_SEC), dtype=np.float32)
 
-    pcm_chunks: list[bytes] = []
+    audio_parts: list[np.ndarray] = []
     raw_timings: list[tuple[float, float]] = []
     cursor = 0.0
 
-    with tempfile.TemporaryDirectory(prefix="leek962-edgetts-") as tmp:
-        tmp_dir = Path(tmp)
+    for idx, seg_text in enumerate(segments):
+        spoken = apply_pronunciation_lexicon(seg_text)
+        sub_chunks = split_into_synth_chunks(spoken)
+        sub_waves: list[np.ndarray] = []
+        for c_idx, chunk in enumerate(sub_chunks):
+            chunk_wav = synthesize_chunk_safe(model, chunk)
+            chunk_wav = apply_cosine_edge_fades(chunk_wav, sr)
+            sub_waves.append(chunk_wav)
+            if c_idx < len(sub_chunks) - 1:
+                sub_waves.append(sub_gap)
 
-        async def _synth_and_decode(idx: int, seg_text: str) -> bytes:
-            spoken = apply_pronunciation_lexicon(seg_text)
-            seg_mp3 = tmp_dir / f"seg-{idx:02d}.mp3"
-            seg_wav = tmp_dir / f"seg-{idx:02d}.wav"
-            async with semaphore:
-                await synthesize_segment_mp3(spoken, edge_voice, seg_mp3)
-            return await asyncio.to_thread(decode_mp3_to_pcm_frames, ffmpeg_exe, seg_mp3, seg_wav)
+        seg_wav = np.concatenate(sub_waves).astype(np.float32)
+        seg_dur = len(seg_wav) / float(sr)
+        raw_timings.append((cursor, cursor + seg_dur))
+        audio_parts.append(seg_wav)
+        cursor += seg_dur
 
-        decoded_segments = await asyncio.gather(
-            *(_synth_and_decode(idx, seg_text) for idx, seg_text in enumerate(track["segments"]))
-        )
+        if idx < len(segments) - 1:
+            gap = title_gap if idx == 0 else para_gap
+            audio_parts.append(gap)
+            cursor += len(gap) / float(sr)
 
-        for idx, pcm_frames in enumerate(decoded_segments):
-            frame_count = len(pcm_frames) // 2
-            dur = frame_count / float(SAMPLE_RATE)
-            raw_timings.append((cursor, cursor + dur))
-            pcm_chunks.append(pcm_frames)
-            cursor += dur
-            if idx < len(decoded_segments) - 1:
-                pcm_chunks.append(gap_pcm)
-                cursor += SEGMENT_GAP_SEC
+    combined = np.concatenate(audio_parts).astype(np.float32)
+    polished = normalize_and_limit(combined, sr)
 
-        combined_wav = tmp_dir / "combined.wav"
-        with wave.open(str(combined_wav), "wb") as wf:
-            wf.setnchannels(1)
-            wf.setsampwidth(2)
-            wf.setframerate(SAMPLE_RATE)
-            wf.writeframes(b"".join(pcm_chunks) if pcm_chunks else (b"\x00\x00" * SAMPLE_RATE))
-
-        # Encode cleanly at 128 kbps 44.1 kHz mono MP3 with gentle -16 LUFS loudnorm ONLY
-        await asyncio.to_thread(
-            subprocess.run,
+    with tempfile.TemporaryDirectory(prefix="leek962-chatterbox-") as tmp:
+        tmp_wav = Path(tmp) / "combined.wav"
+        tmp_mp3 = Path(tmp) / f"{slug}.mp3"
+        sf.write(tmp_wav, polished, sr, subtype="PCM_16")
+        subprocess.run(
             [
                 ffmpeg_exe,
                 "-y",
                 "-i",
-                str(combined_wav),
+                str(tmp_wav),
                 "-af",
-                LOUDNORM_FILTER,
+                "alimiter=limit=0.891:attack=5:release=50:level=disabled",
                 "-ac",
                 "1",
                 "-ar",
-                str(SAMPLE_RATE),
+                str(OUTPUT_SAMPLE_RATE),
                 "-c:a",
                 "libmp3lame",
                 "-b:a",
                 TARGET_BITRATE,
                 "-write_xing",
                 "1",
-                str(out_mp3),
+                str(tmp_mp3),
             ],
             check=True,
             capture_output=True,
         )
+        shutil.move(str(tmp_mp3), str(out_mp3))
 
-    total_dur = round(await asyncio.to_thread(probe_duration_sec, ffmpeg_exe, out_mp3), 2)
+    total_dur = round(probe_duration_sec(ffmpeg_exe, out_mp3), 2)
     raw_total = cursor if cursor > 0 else total_dur
     scale = total_dur / raw_total if raw_total > 0 else 1.0
 
@@ -390,82 +459,24 @@ async def generate_track(
         seg_timings.append({"startSec": start_sec, "endSec": end_sec})
         prev_end = end_sec
 
-    return (
-        track["key"],
-        voice_key,
-        {
-            "src": f"/audio/{voice_key}/{track['slug']}.mp3",
-            "durationSec": total_dur,
-            "segments": seg_timings,
-        },
-    )
-
-
-async def run_generation(only_missing: bool, workers: int) -> None:
-    ffmpeg_exe = resolve_ffmpeg_exe()
-    tracks = load_tour_tracks()
-
-    existing_manifest_tracks: dict[str, dict] = {}
-    if only_missing and MANIFEST_PATH.exists():
-        existing_manifest_tracks = json.loads(MANIFEST_PATH.read_text(encoding="utf-8")).get(
-            "tracks", {}
-        )
-
-    print(
-        f"Loaded {len(tracks)} audio tour stops ({len(tracks) * len(VOICES)} tracks total) "
-        f"using edge-tts ({VOICES['male']['edge_voice']} / {VOICES['female']['edge_voice']}, "
-        f"{TARGET_BITRATE} {SAMPLE_RATE} Hz MP3, {LOUDNORM_FILTER}, {workers} worker(s))."
-    )
-
-    manifest_tracks: dict[str, dict] = {}
-    jobs: list[tuple[dict, str, str]] = []
-
-    for track in tracks:
-        for voice_key, voice_cfg in VOICES.items():
-            existing_entry = existing_manifest_tracks.get(track["key"], {}).get(voice_key)
-            out_mp3 = AUDIO_DIR / voice_key / f"{track['slug']}.mp3"
-            if (
-                only_missing
-                and existing_entry
-                and out_mp3.exists()
-                and out_mp3.stat().st_size > 0
-            ):
-                manifest_tracks.setdefault(track["key"], {})[voice_key] = existing_entry
-                continue
-            jobs.append((track, voice_key, voice_cfg["edge_voice"]))
-
-    if only_missing:
-        print(
-            f"Preserving {len(tracks) * len(VOICES) - len(jobs)} existing tracks; "
-            f"generating {len(jobs)} missing tracks..."
-        )
-
-    if jobs:
-        semaphore = asyncio.Semaphore(max(1, workers))
-        completed = 0
-
-        async def _run_job(job: tuple[dict, str, str]) -> tuple[str, str, dict]:
-            track, voice_key, edge_voice = job
-            return await generate_track(track, voice_key, edge_voice, ffmpeg_exe, semaphore)
-
-        tasks = [asyncio.create_task(_run_job(job)) for job in jobs]
-        for coro in asyncio.as_completed(tasks):
-            track_key, voice_key, entry = await coro
-            manifest_tracks.setdefault(track_key, {})[voice_key] = entry
-            completed += 1
-            print(
-                f"[{completed}/{len(jobs)}] {track_key} ({voice_key}) -> {entry['durationSec']}s",
-                flush=True,
-            )
-
-    # Deterministic key ordering for clean diffs
-    ordered_tracks = {
-        track["key"]: {
-            "male": manifest_tracks[track["key"]]["male"],
-            "female": manifest_tracks[track["key"]]["female"],
-        }
-        for track in tracks
+    return {
+        "src": f"/audio/{voice_key}/{slug}.mp3",
+        "durationSec": total_dur,
+        "segments": seg_timings,
     }
+
+
+def write_manifest(scripts_tracks: dict[str, dict], manifest_tracks: dict[str, dict]) -> None:
+    """Persist audioManifest.json atomically with deterministic track ordering."""
+    ordered_tracks: dict[str, dict] = {}
+    for track_key in scripts_tracks:
+        if track_key in manifest_tracks:
+            entry: dict[str, dict] = {}
+            for voice_key in ("male", "female"):
+                if voice_key in manifest_tracks[track_key]:
+                    entry[voice_key] = manifest_tracks[track_key][voice_key]
+            if entry:
+                ordered_tracks[track_key] = entry
 
     manifest = {
         "version": MANIFEST_VERSION,
@@ -483,51 +494,173 @@ async def run_generation(only_missing: bool, workers: int) -> None:
         },
         "tracks": ordered_tracks,
     }
-    MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-
-    # Remove any orphaned MP3 files under public/audio/{male,female}/ not referenced in manifest
-    referenced_rel_paths = {
-        entry["src"].removeprefix("/audio/")
-        for voices in ordered_tracks.values()
-        for entry in voices.values()
-    }
-    removed_orphans = 0
-    for voice_key in VOICES:
-        voice_dir = AUDIO_DIR / voice_key
-        if not voice_dir.exists():
-            continue
-        for mp3_path in voice_dir.glob("*.mp3"):
-            rel = f"{voice_key}/{mp3_path.name}"
-            if rel not in referenced_rel_paths:
-                mp3_path.unlink()
-                removed_orphans += 1
-    if removed_orphans:
-        print(f"Removed {removed_orphans} orphaned MP3 file(s) from public/audio/.")
-
-    total_bytes = sum(p.stat().st_size for p in AUDIO_DIR.rglob("*.mp3"))
-    print(
-        f"Done! Wrote {len(ordered_tracks) * 2} MP3 files "
-        f"({total_bytes / (1024 * 1024):.2f} MB total) and {MANIFEST_PATH.relative_to(ROOT)}."
-    )
+    tmp_path = MANIFEST_PATH.with_suffix(".json.tmp")
+    tmp_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    tmp_path.replace(MANIFEST_PATH)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Generate natural British neural audio tour tracks using edge-tts."
+        description="Generate British Midlands audio tour tracks using ResembleAI Chatterbox-Turbo."
     )
     parser.add_argument(
         "--only-missing",
         action="store_true",
-        help="Preserve existing tracks in audioManifest.json and generate only missing MP3s.",
+        help="Skip tracks already recorded in v4 audioManifest.json with non-empty MP3s on disk.",
     )
     parser.add_argument(
-        "--workers",
+        "--voice",
+        choices=["male", "female", "both"],
+        default="both",
+        help="Generate only male, female, or both voices (default: both).",
+    )
+    parser.add_argument(
+        "--track",
+        action="append",
+        default=[],
+        help="Specific track key(s) to regenerate (e.g., story:steam-trains-down-the-road).",
+    )
+    parser.add_argument(
+        "--threads",
         type=int,
         default=4,
-        help="Maximum concurrent edge-tts synthesis requests (default: 4).",
+        help="PyTorch CPU thread count (default: 4).",
+    )
+    parser.add_argument(
+        "--ref-dir",
+        type=Path,
+        default=DEFAULT_REF_DIR,
+        help="Directory for cached British Midlands reference WAVs.",
+    )
+    parser.add_argument(
+        "--max-tracks",
+        type=int,
+        default=0,
+        help="Optional cap on tracks per invocation (0 = unlimited) to bound peak RSS on CPU.",
     )
     args = parser.parse_args()
-    asyncio.run(run_generation(only_missing=args.only_missing, workers=args.workers))
+
+    ffmpeg_exe = resolve_ffmpeg_exe()
+    scripts_data = json.loads(SCRIPTS_PATH.read_text(encoding="utf-8"))
+    scripts_tracks: dict[str, dict] = scripts_data["tracks"]
+
+    # Load existing v4 manifest entries if resuming or partially regenerating
+    manifest_tracks: dict[str, dict] = {}
+    if MANIFEST_PATH.exists():
+        existing = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        if existing.get("version") == MANIFEST_VERSION:
+            manifest_tracks = existing.get("tracks", {})
+
+    selected_voices = ["male", "female"] if args.voice == "both" else [args.voice]
+    target_keys = args.track if args.track else list(scripts_tracks.keys())
+
+    # Determine pending jobs grouped by voice so prepare_conditionals() runs ONCE per voice
+    jobs_by_voice: dict[str, list[str]] = {v: [] for v in selected_voices}
+    for voice_key in selected_voices:
+        for track_key in target_keys:
+            if track_key not in scripts_tracks:
+                raise KeyError(f"Unknown track key: {track_key}")
+            slug = scripts_tracks[track_key]["slug"]
+            out_mp3 = AUDIO_DIR / voice_key / f"{slug}.mp3"
+            existing_entry = manifest_tracks.get(track_key, {}).get(voice_key)
+            if (
+                args.only_missing
+                and not args.track
+                and existing_entry
+                and out_mp3.exists()
+                and out_mp3.stat().st_size > 10_000
+                and len(existing_entry.get("segments", []))
+                == len(scripts_tracks[track_key]["segments"])
+            ):
+                continue
+            jobs_by_voice[voice_key].append(track_key)
+
+    total_jobs = sum(len(v) for v in jobs_by_voice.values())
+    print(
+        f"Loaded {len(scripts_tracks)} scripts; {total_jobs} track(s) queued "
+        f"(voices={selected_voices}, only_missing={args.only_missing}, threads={args.threads}).",
+        flush=True,
+    )
+
+    if total_jobs == 0:
+        write_manifest(scripts_tracks, manifest_tracks)
+        print("All requested tracks already complete!", flush=True)
+        return
+
+    ref_wavs = ensure_reference_wavs(args.ref_dir)
+
+    import perth
+    import torch
+
+    if perth.PerthImplicitWatermarker is None:
+        perth.PerthImplicitWatermarker = perth.DummyWatermarker
+
+    torch.set_num_threads(max(1, args.threads))
+    os.environ["OMP_NUM_THREADS"] = str(max(1, args.threads))
+
+    t_load = time.time()
+    from chatterbox.tts_turbo import ChatterboxTurboTTS
+
+    model = ChatterboxTurboTTS.from_pretrained(device="cpu")
+    release_unused_memory()
+    print(f"Loaded ChatterboxTurboTTS in {time.time() - t_load:.1f}s (sr={model.sr}).", flush=True)
+
+    done = 0
+    t_start = time.time()
+    for voice_key in selected_voices:
+        voice_jobs = jobs_by_voice[voice_key]
+        if not voice_jobs:
+            continue
+        t_cond = time.time()
+        model.prepare_conditionals(str(ref_wavs[voice_key]))
+        print(
+            f"Prepared {VOICES[voice_key]['label']} conditionals in {time.time() - t_cond:.1f}s "
+            f"({len(voice_jobs)} tracks).",
+            flush=True,
+        )
+        for track_key in voice_jobs:
+            t_track = time.time()
+            spec = scripts_tracks[track_key]
+            entry = generate_track(
+                model=model,
+                track_key=track_key,
+                slug=spec["slug"],
+                segments=spec["segments"],
+                voice_key=voice_key,
+                ffmpeg_exe=ffmpeg_exe,
+            )
+            manifest_tracks.setdefault(track_key, {})[voice_key] = entry
+            write_manifest(scripts_tracks, manifest_tracks)
+            gc.collect()
+            try:
+                import ctypes
+
+                ctypes.CDLL("libc.so.6").malloc_trim(0)
+            except Exception:
+                pass
+            done += 1
+            dt = time.time() - t_track
+            elapsed = time.time() - t_start
+            eta_min = ((elapsed / done) * (total_jobs - done)) / 60.0
+            print(
+                f"[{done}/{total_jobs}] {track_key} ({voice_key}) -> "
+                f"{entry['durationSec']}s audio in {dt:.1f}s (ETA ~{eta_min:.1f}m)",
+                flush=True,
+            )
+            if args.max_tracks > 0 and done >= args.max_tracks:
+                print(
+                    f"Reached --max-tracks={args.max_tracks}; exiting cleanly so caller can resume.",
+                    flush=True,
+                )
+                return
+
+    total_bytes = sum(p.stat().st_size for p in (AUDIO_DIR / "male").glob("*.mp3")) + sum(
+        p.stat().st_size for p in (AUDIO_DIR / "female").glob("*.mp3")
+    )
+    print(
+        f"Done! {done} track(s) generated. Total MP3 size: {total_bytes / (1024 * 1024):.2f} MB.",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

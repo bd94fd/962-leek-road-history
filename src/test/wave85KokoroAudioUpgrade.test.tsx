@@ -224,12 +224,12 @@ describe('Wave 85 — Kokoro-82M Audio Upgrade & Service Worker Cache Busting', 
     expect(v4Bucket?.has('/audio/female/story-trent-terrace.mp3?v=3')).toBe(true);
   });
 
-  it('publishes edge-tts v3 audioManifest metadata covering all stories and guided stops with monotonic timings', () => {
-    expect(audioManifest.version).toBeGreaterThanOrEqual(3);
-    expect(audioManifest.voices.male.engine).toBe('edge-tts:en-GB-RyanNeural');
-    expect(audioManifest.voices.female.engine).toBe('edge-tts:en-GB-SoniaNeural');
-    expect(audioManifest.voices.male.label).toBe('British Male (Ryan)');
-    expect(audioManifest.voices.female.label).toBe('British Female (Sonia)');
+  it('publishes Chatterbox-Turbo v4 audioManifest metadata covering all stories and guided stops with monotonic timings', () => {
+    expect(audioManifest.version).toBeGreaterThanOrEqual(4);
+    expect(audioManifest.voices.male.engine).toBe('chatterbox-turbo:midlands-male');
+    expect(audioManifest.voices.female.engine).toBe('chatterbox-turbo:midlands-female');
+    expect(audioManifest.voices.male.label).toBe('Midlands Male');
+    expect(audioManifest.voices.female.label).toBe('Midlands Female');
 
     const expectedCount =
       ENRICHED_LOCAL_STORIES.length +
@@ -260,19 +260,19 @@ describe('Wave 85 — Kokoro-82M Audio Upgrade & Service Worker Cache Busting', 
     }
   });
 
-  it('displays British Female (Sonia) and British Male (Ryan) narrator labels in AudioTourMiniPlayer', () => {
+  it('displays Midlands Female and Midlands Male narrator labels in AudioTourMiniPlayer', () => {
     const { rerender } = render(
       <AudioTourContext value={makeMockAudioContext('female')}>
         <AudioTourMiniPlayer onOpenStory={vi.fn()} />
       </AudioTourContext>
     );
-    expect(screen.getByText(/British Female \(Sonia\)/i)).toBeTruthy();
+    expect(screen.getByText(/Midlands Female/i)).toBeTruthy();
 
     rerender(
       <AudioTourContext value={makeMockAudioContext('male')}>
         <AudioTourMiniPlayer onOpenStory={vi.fn()} />
       </AudioTourContext>
     );
-    expect(screen.getByText(/British Male \(Ryan\)/i)).toBeTruthy();
+    expect(screen.getByText(/Midlands Male/i)).toBeTruthy();
   });
 });

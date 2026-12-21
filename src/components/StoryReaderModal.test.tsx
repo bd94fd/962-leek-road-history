@@ -1,6 +1,7 @@
 import { act, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { buildStorySpeechSegments } from '../contexts/AudioTourContext';
 import { getStoriesForAdventure } from '../data/localStories';
 import { readSpottedStoryIds, useWalkPassport } from '../utils/walkPassport';
 import StoryReaderModal from './StoryReaderModal';
@@ -73,14 +74,14 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     globalThis.SpeechSynthesisUtterance = originalUtterance;
   });
 
-  it('hides legacy Listen Together controls when AUDIO_NARRATION_ENABLED is false while preserving trail navigation and close', async () => {
+  it('plays, pauses, toggles speed, prefers en-GB voice, advances segments, and cancels speech on close and navigation', async () => {
     const user = userEvent.setup();
     const onNavigate = vi.fn();
     const onClose = vi.fn();
     const onShowOnMap = vi.fn();
     const onSelectImage = vi.fn();
 
-    render(
+    const { unmount } = render(
       <StoryReaderModal
         story={trailStories[0]}
         stories={trailStories}
@@ -95,26 +96,72 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     expect(screen.getByText('Stop 1 of 8')).toBeTruthy();
     expect(screen.getByText('Trains & Canal Walk')).toBeTruthy();
 
-    // Legacy read-aloud player and paragraph listen buttons are hidden while audio is disabled
-    expect(screen.queryByRole('region', { name: 'Listen Together read-aloud player' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Play read-aloud' })).toBeNull();
-    expect(screen.queryByRole('button', { name: /Read aloud from paragraph/i })).toBeNull();
-    expect(speakMock).not.toHaveBeenCalled();
+    // Play read-aloud (spoken-first documentary script)
+    const expectedSegments = buildStorySpeechSegments(trailStories[0]);
+    const playBtn = screen.getByRole('button', { name: 'Play read-aloud' });
+    await user.click(playBtn);
 
-    // Navigating to Next Stop calls onNavigate cleanly
+    expect(speakMock).toHaveBeenCalledTimes(1);
+    expect(spokenUtterances[0].text).toBe(expectedSegments[0]);
+    expect(spokenUtterances[0].voice?.lang).toBe('en-GB');
+    expect(spokenUtterances[0].rate).toBe(1);
+
+    // Advance first segment via onend -> spoken-first documentary paragraph 1
+    act(() => {
+      spokenUtterances[0].onend?.(new Event('end'));
+    });
+    expect(speakMock).toHaveBeenCalledTimes(2);
+    expect(spokenUtterances[1].text).toBe(expectedSegments[1]);
+    expect(spokenUtterances[1].text).not.toMatch(/^(Quick fact:|Look for this today:)/i);
+
+    // Pause and resume (uses resilient cancel + restart at current segment index)
+    cancelMock.mockClear();
+    const pauseBtn = screen.getByRole('button', { name: 'Pause read-aloud' });
+    await user.click(pauseBtn);
+    expect(cancelMock).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByRole('button', { name: 'Play read-aloud' }));
+    expect(speakMock).toHaveBeenCalledTimes(3);
+    expect(spokenUtterances[2].text).toBe(expectedSegments[1]);
+
+    // Advance through spoken-first documentary paragraphs 2 and 3
+    act(() => {
+      spokenUtterances[2].onend?.(new Event('end'));
+    });
+    expect(spokenUtterances[3].text).toBe(expectedSegments[2]);
+    act(() => {
+      spokenUtterances[3].onend?.(new Event('end'));
+    });
+    expect(spokenUtterances[4].text).toBe(expectedSegments[3]);
+
+    // Toggle speed to Slow 0.85x (restarts current segment at 0.85x)
+    const speedBtn = screen.getByRole('button', { name: /Read-aloud speed/i });
+    await user.click(speedBtn);
+    expect(speedBtn.textContent).toContain('Slow 0.85x');
+    expect(spokenUtterances[spokenUtterances.length - 1].rate).toBe(0.85);
+
+    // Navigating to Next Stop cancels speech and calls onNavigate
+    cancelMock.mockClear();
     const nextBtn = screen.getByRole('button', {
       name: new RegExp(`Next Stop: ${trailStories[1].title}`, 'i'),
     });
     await user.click(nextBtn);
+    expect(cancelMock).toHaveBeenCalled();
     expect(onNavigate).toHaveBeenCalledWith(trailStories[1]);
 
-    // Closing modal calls onClose cleanly
+    // Closing modal cancels speech
+    cancelMock.mockClear();
     await user.click(screen.getByRole('button', { name: 'Close story' }));
+    expect(cancelMock).toHaveBeenCalled();
     expect(onClose).toHaveBeenCalledTimes(1);
-    expect(speakMock).not.toHaveBeenCalled();
+
+    // Unmount also cleans up speech
+    cancelMock.mockClear();
+    unmount();
+    expect(cancelMock).toHaveBeenCalled();
   });
 
-  it('keeps Listen Together hidden when speechSynthesis is absent, toggles Spot-It ink stamp synced with walkPassport, and navigates Previous/Next', async () => {
+  it('gracefully handles unavailable speechSynthesis, toggles Spot-It ink stamp synced with walkPassport, and navigates Previous/Next', async () => {
     Object.defineProperty(window, 'speechSynthesis', {
       configurable: true,
       value: undefined,
@@ -134,8 +181,8 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
       />
     );
 
-    // Entire Listen Together card (including fallback notice) stays hidden while audio is disabled
-    expect(screen.queryByText(/Read-aloud audio is unavailable in this browser/i)).toBeNull();
+    // Graceful unavailable notice
+    expect(screen.getByText(/Read-aloud audio is unavailable in this browser/i)).toBeTruthy();
 
     // Interactive Spot-It ink-stamp button synced with walkPassport
     const stampBtn = screen.getByRole('button', { name: /Tap to Stamp: Spotted!/i });
@@ -152,7 +199,7 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     expect(onNavigate).toHaveBeenCalledWith(trailStories[0]);
   });
 
-  it('uses aria-disabled on boundary steppers and avoids block elements inside buttons', () => {
+  it('uses aria-disabled on boundary steppers, omits aria-pressed on Play/Pause, exposes polite status, and avoids block elements inside buttons', () => {
     Object.defineProperty(window, 'speechSynthesis', {
       configurable: true,
       value: {
@@ -180,8 +227,13 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     expect(prevBtn.getAttribute('aria-disabled')).toBe('true');
     expect(prevBtn.hasAttribute('disabled')).toBe(false);
 
-    // Legacy read-aloud button is hidden while AUDIO_NARRATION_ENABLED is false
-    expect(screen.queryByRole('button', { name: 'Play read-aloud' })).toBeNull();
+    // Play/Pause toggle changes its accessible name and omits aria-pressed
+    const playBtn = screen.getByRole('button', { name: 'Play read-aloud' });
+    expect(playBtn.hasAttribute('aria-pressed')).toBe(false);
+
+    // Listen Together card exposes a polite status live region
+    const statusRegions = container.querySelectorAll('[role="status"]');
+    expect(statusRegions.length).toBeGreaterThanOrEqual(1);
 
     // Zero block-level elements (<div>, <p>, <h3>) inside any <button>
     const buttons = container.querySelectorAll('button');

@@ -287,8 +287,8 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
   const narratorBadge =
     playbackBackend === 'neural'
       ? narratorVoice === 'male'
-        ? 'British Male (Ryan)'
-        : 'British Female (Sonia)'
+        ? 'Midlands Male'
+        : 'Midlands Female'
       : 'Device voice';
 
   return (
@@ -352,14 +352,14 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
 
               <div className="flex items-center gap-1 shrink-0">
                 <fieldset
-                  aria-label="British narrator voice"
+                  aria-label="Midlands narrator voice"
                   className="inline-flex items-center rounded-full bg-white/10 p-0.5 border-0 m-0"
                 >
                   <button
                     type="button"
                     aria-pressed={narratorVoice === 'female'}
                     onClick={() => setNarratorVoice?.('female')}
-                    aria-label="British Female narrator"
+                    aria-label="Midlands Female narrator"
                     className={`px-2 min-h-[34px] sm:min-h-[28px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                       narratorVoice === 'female'
                         ? 'bg-potteries-brick text-white'
@@ -372,7 +372,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
                     type="button"
                     aria-pressed={narratorVoice === 'male'}
                     onClick={() => setNarratorVoice?.('male')}
-                    aria-label="British Male narrator"
+                    aria-label="Midlands Male narrator"
                     className={`px-2 min-h-[34px] sm:min-h-[28px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                       narratorVoice === 'male'
                         ? 'bg-potteries-brick text-white'

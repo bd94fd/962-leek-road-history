@@ -42,7 +42,6 @@ import {
   type HashSourceTier,
   type HashWalkProximity,
   type HouseSubTabId,
-  isAudioPreviewHash,
   isHouseTab,
   isLandmarkHash,
   type MapUrlParams,
@@ -59,7 +58,6 @@ import { getSourceRecordId } from './utils/recordIds';
 import { createRetryableLazy } from './utils/retryableLazy';
 
 const loadAudioTourMiniPlayer = () => import('./components/AudioTourMiniPlayer');
-const loadAudioPreviewPage = () => import('./components/AudioPreviewPage');
 const loadSecondaryTabPanels = () => import('./components/SecondaryTabPanels');
 const loadAppModals = () => import('./components/AppModals');
 const loadHistoricMapTab = () => import('./components/HistoricMapTab');
@@ -69,7 +67,6 @@ const loadCollectionPrintSheet = () => import('./components/CollectionPrintSheet
 const loadHistoricMapPrintSummary = () => import('./components/HistoricMapPrintSummary');
 
 const audioTourMiniPlayerLazy = createRetryableLazy(loadAudioTourMiniPlayer);
-const audioPreviewPageLazy = createRetryableLazy(loadAudioPreviewPage);
 const secondaryTabPanelsLazy = createRetryableLazy(loadSecondaryTabPanels);
 const appModalsLazy = createRetryableLazy(loadAppModals);
 const historicMapLazy = createRetryableLazy(loadHistoricMapTab);
@@ -332,11 +329,8 @@ function AppModalsLoadingFallback({ onClose }: { onClose: () => void }) {
 }
 
 export default function App() {
-  const [isAudioPreviewRoute, setIsAudioPreviewRoute] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? isAudioPreviewHash(window.location.hash) : false
-  );
   const initialParse = useMemo(() => {
-    if (typeof window === 'undefined' || isAudioPreviewHash(window.location.hash)) {
+    if (typeof window === 'undefined') {
       return {
         state: normalizeUrlState({
           tab: 'explore',
@@ -735,25 +729,15 @@ export default function App() {
 
   // Sync document title with active tab
   useEffect(() => {
-    if (isAudioPreviewRoute) return;
     const subtitle = TAB_TITLES[activeTab] ?? TAB_TITLES.explore;
     const prefix = isHouseTab(activeTab) ? '962 Leek Road' : 'Bucknall & the Caldon Canal';
     document.title = `${prefix} — ${subtitle}`;
-  }, [activeTab, isAudioPreviewRoute]);
+  }, [activeTab]);
 
   // Listen to browser hashchange & popstate for back/forward and deep links
   useEffect(() => {
     const syncFromUrl = (event: Event) => {
       const incomingHash = window.location.hash;
-      if (isAudioPreviewHash(incomingHash)) {
-        cancelPendingQueryHashUpdate();
-        setMobileSearchOpen(false);
-        setRouteNotice(null);
-        setIsAudioPreviewRoute(true);
-        lastSyncedNavRef.current = { hash: incomingHash, eventType: event.type };
-        return;
-      }
-      setIsAudioPreviewRoute(false);
       if (isLandmarkHash(incomingHash)) return;
       if (
         lastSyncedNavRef.current &&
@@ -2075,35 +2059,6 @@ export default function App() {
         ? 'You are offline. No trails are saved for offline use yet; previously viewed pages and local archival OS plates remain available.'
         : 'You are offline. No trails are saved for offline use yet; previously viewed pages and cached assets remain available.';
   const showUseLocalPlatesAction = activeTab === 'map' && mapTileMode === 'live';
-
-  if (isAudioPreviewRoute) {
-    const AudioPreviewPage = audioPreviewPageLazy.getComponent();
-    return (
-      <TabErrorBoundary
-        variant="inline"
-        title="Could not load the audio preview page"
-        description="The unlisted narration preview could not load right now. Check your connection and try again."
-        resetKey={`audio-preview-${lazyRetryTick}`}
-        onRetry={() => handleRetryLazy(audioPreviewPageLazy)}
-      >
-        <Suspense
-          key={lazyRetryTick}
-          fallback={
-            <div className="min-h-screen bg-paper-bg p-6 max-w-4xl mx-auto">
-              <TabLoadingFallback />
-            </div>
-          }
-        >
-          <AudioPreviewPage
-            onBackToArchive={() => {
-              setIsAudioPreviewRoute(false);
-              commitUrlState({ tab: 'explore' }, 'push');
-            }}
-          />
-        </Suspense>
-      </TabErrorBoundary>
-    );
-  }
 
   return (
     <AudioTourShellProvider>

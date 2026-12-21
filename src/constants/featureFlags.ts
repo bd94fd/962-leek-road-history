@@ -1,7 +1,7 @@
 /**
- * Central feature flag controlling legacy audio narration playback across the main site.
+ * Central feature flag controlling audio narration playback across the main site.
  *
- * Temporarily disabled while replacement continuous-passage Kyutai Pocket-TTS narration
- * is evaluated via the unlisted `#/audio-preview` route.
+ * Enabled for the full-site British Midlands (Midlands Male & Midlands Female)
+ * spoken-first Chatterbox-Turbo audio narration rollout.
  */
-export const AUDIO_NARRATION_ENABLED = false;
+export const AUDIO_NARRATION_ENABLED = true;
