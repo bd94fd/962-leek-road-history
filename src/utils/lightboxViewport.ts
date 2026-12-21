@@ -83,14 +83,13 @@ export function clampLightboxPan(
   stageHeight: number
 ): LightboxPan {
   if (scale <= 1 || stageWidth <= 0 || stageHeight <= 0) {
-    return { x: 0, y: 0 };
+    return pan.x === 0 && pan.y === 0 ? pan : { x: 0, y: 0 };
   }
   const maxX = ((scale - 1) * stageWidth) / 2;
   const maxY = ((scale - 1) * stageHeight) / 2;
-  return {
-    x: Math.max(-maxX, Math.min(maxX, pan.x)),
-    y: Math.max(-maxY, Math.min(maxY, pan.y)),
-  };
+  const x = Math.max(-maxX, Math.min(maxX, pan.x));
+  const y = Math.max(-maxY, Math.min(maxY, pan.y));
+  return x === pan.x && y === pan.y ? pan : { x, y };
 }
 
 /**

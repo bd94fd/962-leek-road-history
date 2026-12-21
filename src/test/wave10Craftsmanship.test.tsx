@@ -4,11 +4,12 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ChecklistTab from '../components/ChecklistTab';
-import { CitationList, PrintModeContext } from '../components/CitationList';
+import { CitationList } from '../components/CitationList';
 import ExploreTab from '../components/ExploreTab';
 import GalleryView from '../components/GalleryView';
 import HouseSubNav from '../components/HouseSubNav';
 import OverviewTab from '../components/OverviewTab';
+import { PrintModeContext } from '../components/PrintModeContext';
 import ResidentsTab from '../components/ResidentsTab';
 import StoryReaderModal from '../components/StoryReaderModal';
 import { CHECKLIST, UNCONFIRMED_LEADS } from '../data/checklistData';

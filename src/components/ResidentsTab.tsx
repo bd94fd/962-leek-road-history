@@ -14,9 +14,10 @@ import {
   matchesResidentQuery,
   normalizeQuery,
 } from '../utils/searchPredicates';
-import { CitationList, PrintModeContext } from './CitationList';
+import { CitationList } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { EvidencePills } from './EvidencePills';
+import { PrintModeContext } from './PrintModeContext';
 import { SearchInput } from './SearchInput';
 import { SearchMatchBanner } from './SearchMatchBanner';
 import type { TabFocusQueryProps } from './tabFocusQueryProps';

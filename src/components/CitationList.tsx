@@ -1,17 +1,50 @@
 import { Archive, BookOpen, Check, ChevronDown, Copy, ExternalLink, Info } from 'lucide-react';
-import { memo, type KeyboardEvent as ReactKeyboardEvent, useContext, useId, useState } from 'react';
+import {
+  memo,
+  type KeyboardEvent as ReactKeyboardEvent,
+  useContext,
+  useEffect,
+  useId,
+  useState,
+} from 'react';
 import { OVERVIEW_SOURCES } from '../data/overviewSources';
-import { buildWaybackUrl, getSourceArchiveById } from '../data/sourceArchives';
 import type { SourceId, SourceRecord, SourceTier } from '../data/sources';
-import { getSourceTierById } from '../data/sourceTierIndex';
 import { useKeyedCopyFeedback } from '../hooks/useCopyFeedback';
-import { formatSourceCitation, useCitationStyle } from '../utils/citationFormat';
+import { formatSourceCitationAsync, useCitationStyle } from '../utils/citationFormat';
 import { useResolvedSources } from '../utils/lazySources';
 import { DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
 import { PrintModeContext } from './PrintModeContext';
 import { SourceNavigationContext } from './SourceNavigationContext';
 
-export { PrintModeContext };
+type SourceArchivesModule = typeof import('../data/sourceArchives');
+type SourceTierIndexModule = typeof import('../data/sourceTierIndex');
+
+let cachedSourceArchivesMod: SourceArchivesModule | null = null;
+let sourceArchivesLoadPromise: Promise<SourceArchivesModule> | null = null;
+let cachedSourceTierIndexMod: SourceTierIndexModule | null = null;
+let sourceTierIndexLoadPromise: Promise<SourceTierIndexModule> | null = null;
+
+function loadSourceArchivesModule(): Promise<SourceArchivesModule> {
+  if (cachedSourceArchivesMod) return Promise.resolve(cachedSourceArchivesMod);
+  if (!sourceArchivesLoadPromise) {
+    sourceArchivesLoadPromise = import('../data/sourceArchives').then((mod) => {
+      cachedSourceArchivesMod = mod;
+      return mod;
+    });
+  }
+  return sourceArchivesLoadPromise;
+}
+
+function loadSourceTierIndexModule(): Promise<SourceTierIndexModule> {
+  if (cachedSourceTierIndexMod) return Promise.resolve(cachedSourceTierIndexMod);
+  if (!sourceTierIndexLoadPromise) {
+    sourceTierIndexLoadPromise = import('../data/sourceTierIndex').then((mod) => {
+      cachedSourceTierIndexMod = mod;
+      return mod;
+    });
+  }
+  return sourceTierIndexLoadPromise;
+}
 
 const TIER_META: Record<SourceTier, { label: string; className: string }> = {
   primary: {
@@ -85,7 +118,7 @@ export const CitationList = memo(function CitationList({
   };
 
   const handleCopyCitation = async (src: SourceRecord) => {
-    const text = formatSourceCitation(src, citationStyle);
+    const text = await formatSourceCitationAsync(src, citationStyle);
     await copyCitation(src.id, text);
   };
 
@@ -102,6 +135,37 @@ export const CitationList = memo(function CitationList({
 
   const isExpandedList = !collapsible || isPrinting || isListExpanded;
   const resolvedSources = useResolvedSources(sourceIds, sources, isExpandedList);
+  const [sourceArchivesMod, setSourceArchivesMod] = useState<SourceArchivesModule | null>(
+    () => cachedSourceArchivesMod
+  );
+  const [sourceTierIndexMod, setSourceTierIndexMod] = useState<SourceTierIndexModule | null>(
+    () => cachedSourceTierIndexMod
+  );
+
+  const needsCollapsedTierIndex =
+    !isExpandedList && sourceIds.some((id) => resolvedSources[id]?.sourceTier === undefined);
+
+  useEffect(() => {
+    if (!isExpandedList || sourceArchivesMod) return;
+    let cancelled = false;
+    void loadSourceArchivesModule().then((mod) => {
+      if (!cancelled) setSourceArchivesMod(mod);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isExpandedList, sourceArchivesMod]);
+
+  useEffect(() => {
+    if (!needsCollapsedTierIndex || sourceTierIndexMod) return;
+    let cancelled = false;
+    void loadSourceTierIndexModule().then((mod) => {
+      if (!cancelled) setSourceTierIndexMod(mod);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [needsCollapsedTierIndex, sourceTierIndexMod]);
 
   const resolvedRecords = sourceIds
     .map((id) => resolvedSources[id])
@@ -110,13 +174,17 @@ export const CitationList = memo(function CitationList({
   const collapsedTiers: SourceTier[] = [];
   let knownSourceCount = 0;
   for (const id of sourceIds) {
-    const tier = resolvedSources[id]?.sourceTier ?? getSourceTierById(id);
+    const tier = resolvedSources[id]?.sourceTier ?? sourceTierIndexMod?.getSourceTierById(id);
     if (tier) {
       collapsedTiers.push(tier);
       knownSourceCount += 1;
     }
   }
-  const summaryCount = isExpandedList ? resolvedRecords.length : knownSourceCount;
+  const summaryCount = isExpandedList
+    ? resolvedRecords.length
+    : knownSourceCount > 0
+      ? knownSourceCount
+      : sourceIds.length;
   const effectiveMaxVisible = isPrinting ? undefined : maxVisible;
   const hasOverflow =
     effectiveMaxVisible !== undefined && resolvedRecords.length > effectiveMaxVisible;
@@ -177,10 +245,12 @@ export const CitationList = memo(function CitationList({
             const isExpanded = Boolean(expandedIds[id]);
             const isCopied = isCitationCopied(id);
             const notePanelId = `${instanceId}-note-${id}`;
-            const archive = getSourceArchiveById(id);
+            const archive = sourceArchivesMod
+              ? sourceArchivesMod.getSourceArchiveById(id)
+              : ({ status: 'pending' } as const);
             const archivedUrl =
-              archive.status === 'captured' && src.url
-                ? buildWaybackUrl(archive.timestamp, src.url)
+              sourceArchivesMod && archive.status === 'captured' && src.url
+                ? sourceArchivesMod.buildWaybackUrl(archive.timestamp, src.url)
                 : undefined;
             const nonLinkLabel = src.archiveRef ? `${src.label} [${src.archiveRef}]` : src.label;
             const { prefix: labelPrefix, trailing: labelTrailing } = splitTrailingWord(src.label);

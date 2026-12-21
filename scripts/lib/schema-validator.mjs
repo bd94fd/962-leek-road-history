@@ -31,6 +31,17 @@ function matchesType(value, expectedType) {
   return typeof value === expectedType;
 }
 
+const PATTERN_REGEX_CACHE = new Map();
+
+function getCachedPatternRegex(pattern) {
+  let re = PATTERN_REGEX_CACHE.get(pattern);
+  if (!re) {
+    re = new RegExp(pattern);
+    PATTERN_REGEX_CACHE.set(pattern, re);
+  }
+  return re;
+}
+
 export function validateAgainstSchema(value, schemaNode, rootSchema, instancePath = '$') {
   const errors = [];
   if (!schemaNode || typeof schemaNode !== 'object') return errors;
@@ -66,7 +77,7 @@ export function validateAgainstSchema(value, schemaNode, rootSchema, instancePat
       );
     }
     if (typeof node.pattern === 'string') {
-      const re = new RegExp(node.pattern);
+      const re = getCachedPatternRegex(node.pattern);
       if (!re.test(value)) {
         errors.push(
           `${instancePath}: string ${JSON.stringify(value)} does not match pattern ${node.pattern}`

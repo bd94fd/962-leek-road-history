@@ -84,10 +84,16 @@ export function createDisallowedDomainUrlRegex() {
  * @param {string} fieldName
  * @returns {string | null}
  */
+const QUOTED_FIELD_REGEX_CACHE = new Map();
+
 export function extractQuotedField(block, fieldName) {
-  const regex = new RegExp(
-    `\\b${fieldName}\\s*:\\s*(?:'((?:\\\\.|[^'\\\\])*)'|"((?:\\\\.|[^"\\\\])*)")`
-  );
+  let regex = QUOTED_FIELD_REGEX_CACHE.get(fieldName);
+  if (!regex) {
+    regex = new RegExp(
+      `\\b${fieldName}\\s*:\\s*(?:'((?:\\\\.|[^'\\\\])*)'|"((?:\\\\.|[^"\\\\])*)")`
+    );
+    QUOTED_FIELD_REGEX_CACHE.set(fieldName, regex);
+  }
   const match = block.match(regex);
   if (!match) return null;
   const raw = match[1] ?? match[2] ?? '';

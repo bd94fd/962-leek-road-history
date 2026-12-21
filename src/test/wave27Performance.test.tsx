@@ -4,8 +4,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ArchiveSearch } from '../components/ArchiveSearch';
-import { PrintModeContext } from '../components/CitationList';
 import PricesTab from '../components/PricesTab';
+import { PrintModeContext } from '../components/PrintModeContext';
 import StoryReaderModal from '../components/StoryReaderModal';
 import TimelineTab from '../components/TimelineTab';
 import * as evidenceLinks from '../data/evidenceLinks';

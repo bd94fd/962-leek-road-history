@@ -1,12 +1,6 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import type { SourceRecord } from '../data/sources';
 import type { ComparisonPair, GalleryItem } from '../data/types';
-import {
-  buildGalleryBibtex,
-  buildGalleryRis,
-  buildSourcesBibtex,
-  buildSourcesRis,
-} from './dataExport';
 import { buildHashState } from './hashState';
 import { getSourceRecordId } from './recordIds';
 
@@ -170,6 +164,46 @@ function escapeBibtex(value: string): string {
     .trim();
 }
 
+function toBibtexKey(prefix: string, rawId: string): string {
+  const cleaned = rawId
+    .replace(/[^a-zA-Z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .toLowerCase();
+  return `${prefix}_${cleaned || 'record'}`;
+}
+
+function formatBibtexEntryInline(
+  type: string,
+  citeKey: string,
+  fields: readonly [string, string | null | undefined][]
+): string {
+  const present = fields.filter(
+    (entry): entry is [string, string] => typeof entry[1] === 'string' && entry[1].trim().length > 0
+  );
+  const lines = [`@${type}{${citeKey},`];
+  present.forEach(([key, value], idx) => {
+    const suffix = idx < present.length - 1 ? ',' : '';
+    const formatted = key === 'url' ? value.trim() : escapeBibtex(value);
+    lines.push(`  ${key} = {${formatted}}${suffix}`);
+  });
+  lines.push('}');
+  return lines.join('\n');
+}
+
+function formatRisRecordInline(
+  typeCode: string,
+  fields: readonly [string, string | null | undefined][]
+): string {
+  const lines: string[] = [`TY  - ${typeCode}`];
+  for (const [tag, value] of fields) {
+    if (typeof value === 'string' && value.trim().length > 0) {
+      lines.push(`${tag}  - ${value.replace(/[\r\n]+/g, ' ').trim()}`);
+    }
+  }
+  lines.push('ER  -');
+  return lines.join('\r\n');
+}
+
 /**
  * Formats a SourceRecord into BHO, Chicago, MLA, Harvard, Wikipedia, BibTeX, or RIS style.
  */
@@ -187,11 +221,33 @@ export function formatSourceCitation(
   const year = extractYear(source.archiveRef) ?? extractYear(source.label);
 
   if (style === 'bibtex') {
-    return buildSourcesBibtex([{ ...source, url: effectiveUrl }]).trim();
+    const noteParts = [
+      source.archiveRef ? `Archive ref: ${source.archiveRef}` : null,
+      `Source tier: ${source.sourceTier}`,
+      source.accessNote ? source.accessNote : null,
+    ].filter(Boolean);
+    return formatBibtexEntryInline('misc', toBibtexKey('src', source.id), [
+      ['title', source.label],
+      ['author', source.repository],
+      ['year', year],
+      ['howpublished', source.repository],
+      ['url', effectiveUrl],
+      ['note', noteParts.join('. ')],
+    ]);
   }
 
   if (style === 'ris') {
-    return buildSourcesRis([{ ...source, url: effectiveUrl }]).trim();
+    return formatRisRecordInline('MANSCPT', [
+      ['ID', source.id],
+      ['TI', source.label],
+      ['AU', source.repository],
+      ['PB', source.repository],
+      ['PY', year],
+      ['CN', source.archiveRef],
+      ['UR', effectiveUrl],
+      ['N1', source.accessNote],
+      ['KW', `Source tier: ${source.sourceTier}`],
+    ]);
   }
 
   if (style === 'harvard') {
@@ -231,6 +287,28 @@ export function formatSourceCitation(
 }
 
 /**
+ * Formats a SourceRecord asynchronously, dynamically loading `dataExport.ts`
+ * only for BibTeX and RIS citations (so Wayback archive metadata is included
+ * without statically bundling `dataExport` into citation consumers).
+ */
+export async function formatSourceCitationAsync(
+  source: SourceRecord,
+  style: CitationStyle = 'bho',
+  accessDate: Date = new Date()
+): Promise<string> {
+  if (style === 'bibtex' || style === 'ris') {
+    const effectiveUrl = source.url?.trim() || buildSourceArchivePermalink(source);
+    const { buildSourcesBibtex, buildSourcesRis } = await import('./dataExport');
+    return (
+      style === 'bibtex'
+        ? buildSourcesBibtex([{ ...source, url: effectiveUrl }])
+        : buildSourcesRis([{ ...source, url: effectiveUrl }])
+    ).trim();
+  }
+  return formatSourceCitation(source, style, accessDate);
+}
+
+/**
  * Formats a GalleryItem into BHO, Chicago, MLA, Harvard, Wikipedia, BibTeX, or RIS style.
  */
 export function formatGalleryCitation(
@@ -247,11 +325,33 @@ export function formatGalleryCitation(
   const year = extractYear(item.date);
 
   if (style === 'bibtex') {
-    return buildGalleryBibtex([{ ...item, sourceUrl: effectiveUrl }]).trim();
+    const noteParts = [
+      `Category: ${item.category}`,
+      item.archiveRef ? `Archive ref: ${item.archiveRef}` : null,
+      `Licence: ${item.license}`,
+    ].filter(Boolean);
+    return formatBibtexEntryInline('misc', toBibtexKey('plate', item.file), [
+      ['title', item.caption],
+      ['author', item.creator || item.source],
+      ['year', year],
+      ['howpublished', item.source],
+      ['url', effectiveUrl],
+      ['note', noteParts.join('. ')],
+    ]);
   }
 
   if (style === 'ris') {
-    return buildGalleryRis([{ ...item, sourceUrl: effectiveUrl }]).trim();
+    return formatRisRecordInline('FIGURE', [
+      ['ID', item.file],
+      ['TI', item.caption],
+      ['AU', item.creator || item.source],
+      ['PB', item.source],
+      ['PY', year],
+      ['DA', item.date],
+      ['CN', item.archiveRef],
+      ['UR', effectiveUrl],
+      ['N1', `Category: ${item.category}; Licence: ${item.license}`],
+    ]);
   }
 
   if (style === 'harvard') {

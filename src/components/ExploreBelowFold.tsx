@@ -20,7 +20,7 @@ import {
   WifiOff,
   X,
 } from 'lucide-react';
-import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   useAudioTourActionsOptional,
   useAudioTourPlaybackOptional,
@@ -398,7 +398,350 @@ interface ExploreBelowFoldProps {
   passportTotalCount?: number;
 }
 
-export default function ExploreBelowFold({
+interface QuickAudioTourButtonProps {
+  adventureId: WalkingAdventureId;
+}
+
+const QuickAudioTourButton = memo(function QuickAudioTourButton({
+  adventureId,
+}: QuickAudioTourButtonProps) {
+  const audioPlayback = useAudioTourPlaybackOptional();
+  const audioActions = useAudioTourActionsOptional();
+  if (!audioActions?.speechAvailable || !audioPlayback) return null;
+
+  const primaryStories = getStorySummariesForAdventure(adventureId);
+  const primaryStoryIds = primaryStories.map((s) => s.id);
+  const isQuickActive =
+    audioPlayback.activeStory?.adventureId === adventureId && audioPlayback.isPlaying;
+  const isQuickPlaying = isQuickActive && !audioPlayback.isPaused;
+
+  return (
+    <button
+      type="button"
+      data-testid="quick-start-audio-tour"
+      aria-pressed={isQuickActive}
+      onClick={() => {
+        if (isQuickActive) {
+          audioActions.toggleMiniPlayPause();
+          return;
+        }
+        if (primaryStoryIds.length === 0) return;
+        audioActions.setAutoAdvance(true);
+        void audioActions.playStoryById(primaryStoryIds[0], primaryStoryIds);
+      }}
+      className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+        isQuickActive
+          ? 'bg-ink-primary text-white border-ink-primary hover:bg-potteries-brick'
+          : 'bg-potteries-brick text-white border-potteries-brick hover:bg-potteries-brick-hover'
+      }`}
+    >
+      {isQuickPlaying ? (
+        <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      ) : isQuickActive ? (
+        <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      ) : (
+        <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      )}
+      <span>
+        {isQuickPlaying
+          ? 'Pause Audio Tour'
+          : isQuickActive
+            ? 'Resume Audio Tour'
+            : 'Start Audio Tour'}
+      </span>
+    </button>
+  );
+});
+
+interface TrailAudioTourButtonProps {
+  adventureId: WalkingAdventureId;
+  adventureTitle: string;
+}
+
+const TrailAudioTourButton = memo(function TrailAudioTourButton({
+  adventureId,
+  adventureTitle,
+}: TrailAudioTourButtonProps) {
+  const audioPlayback = useAudioTourPlaybackOptional();
+  const audioActions = useAudioTourActionsOptional();
+  if (!audioActions?.speechAvailable || !audioPlayback) return null;
+
+  const adventureStories = getStorySummariesForAdventure(adventureId);
+  const adventureStoryIds = adventureStories.map((s) => s.id);
+  const isThisAdventureActive =
+    audioPlayback.activeStory?.adventureId === adventureId && audioPlayback.isPlaying;
+  const isThisAdventurePlaying = isThisAdventureActive && !audioPlayback.isPaused;
+
+  return (
+    <button
+      type="button"
+      data-testid={`start-audio-tour-${adventureId}`}
+      aria-pressed={isThisAdventureActive}
+      onClick={() => {
+        if (isThisAdventureActive) {
+          audioActions.toggleMiniPlayPause();
+          return;
+        }
+        if (adventureStoryIds.length === 0) return;
+        audioActions.setAutoAdvance(true);
+        void audioActions.playStoryById(adventureStoryIds[0], adventureStoryIds);
+      }}
+      className={`relative inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
+        isThisAdventureActive
+          ? 'bg-ink-primary text-white border-ink-primary hover:bg-potteries-brick'
+          : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+      }`}
+    >
+      {isThisAdventurePlaying ? (
+        <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      ) : isThisAdventureActive ? (
+        <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      ) : (
+        <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      )}
+      <span>
+        {isThisAdventurePlaying
+          ? 'Pause Audio'
+          : isThisAdventureActive
+            ? 'Resume Audio'
+            : 'Start Audio Tour'}
+      </span>
+      <span className="sr-only"> — {adventureTitle}</span>
+    </button>
+  );
+});
+
+interface ExploreStoryCardProps {
+  story: LocalStorySummary;
+  idx: number;
+  isLeadCard: boolean;
+  isSmUp: boolean;
+  isLgUp: boolean;
+  spotted: boolean;
+  shareFeedbackMessage: string | null;
+  onOpenStoryCard: (storyId: string) => void;
+  onShareStoryCard: (story: LocalStorySummary) => void;
+  onJumpToGalleryQuery?: (query: string) => void;
+  onJumpToCompare?: (pairId: string) => void;
+}
+
+const ExploreStoryCard = memo(function ExploreStoryCard({
+  story,
+  idx,
+  isLeadCard,
+  isSmUp,
+  isLgUp,
+  spotted,
+  shareFeedbackMessage,
+  onOpenStoryCard,
+  onShareStoryCard,
+  onJumpToGalleryQuery,
+  onJumpToCompare,
+}: ExploreStoryCardProps) {
+  const photo = getExploreMediaEntry(story.heroImageFile);
+  const comparisonPairIds = findComparisonIdsForStory(story.id, story.landmarkId);
+  const hasMultipleComparisonPairs = comparisonPairIds.length > 1;
+
+  return (
+    <article
+      data-lead-story={isLeadCard ? 'true' : undefined}
+      data-testid={idx === 0 ? 'explore-first-story-card' : undefined}
+      className={`relative bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card hover:shadow-floating hover:border-control-border transition-[border-color,box-shadow] flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-brick ${
+        isLeadCard ? 'sm:col-span-2 lg:col-span-3 lg:flex-row' : ''
+      }`}
+    >
+      {photo &&
+        (() => {
+          const cardFrameAspect = !isSmUp ? 16 / 9 : isLeadCard && isLgUp ? 16 / 9 : 4 / 3;
+          const useMatte = shouldUseExploreCardMatte(photo.variant, cardFrameAspect);
+          return (
+            <div
+              data-explore-media-mode={useMatte ? 'matte' : 'cover'}
+              className={`relative w-full overflow-hidden shrink-0 ${
+                useMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
+              } ${
+                isLeadCard
+                  ? 'aspect-[16/9] sm:aspect-[4/3] lg:w-1/2 lg:aspect-auto lg:min-h-[320px]'
+                  : 'aspect-[16/9] sm:aspect-[4/3]'
+              }`}
+            >
+              <ResponsivePicture
+                file={photo.file}
+                alt={photo.alt}
+                variant={photo.variant}
+                mode={isLeadCard ? 'display' : 'thumbnail'}
+                sizes={
+                  isLeadCard
+                    ? '(min-width: 1024px) 576px, (min-width: 640px) 96vw, 96vw'
+                    : '(min-width: 1024px) 380px, (min-width: 640px) 48vw, 96vw'
+                }
+                width={photo.variant?.width ?? 640}
+                height={photo.variant?.height ?? 480}
+                loading="lazy"
+                decoding="async"
+                pictureClassName={
+                  useMatte
+                    ? 'flex items-center justify-center w-full h-full p-2'
+                    : 'block w-full h-full'
+                }
+                className={
+                  useMatte
+                    ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none'
+                    : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none'
+                }
+              />
+              {!useMatte && (
+                <div
+                  aria-hidden="true"
+                  data-testid="explore-card-scrim"
+                  className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/70 to-transparent"
+                />
+              )}
+              <span
+                className={`absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
+                  useMatte
+                    ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
+                    : 'bg-black/70 text-white backdrop-blur-xs border border-white/15'
+                }`}
+              >
+                <Images
+                  className={`w-3 h-3 ${useMatte ? 'text-potteries-brick' : 'text-[#F4D39E]'}`}
+                  aria-hidden="true"
+                />
+                <span>
+                  {story.plateCount} {story.plateCount === 1 ? 'photo' : 'photos'}
+                </span>
+              </span>
+              {spotted && (
+                <span className="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 rounded-full bg-[#3E5C45] text-white text-xs font-semibold shadow-card border border-white/25">
+                  <span>Spotted ✓</span>
+                </span>
+              )}
+              <span
+                className={`absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
+                  useMatte
+                    ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
+                    : 'bg-black/70 text-white backdrop-blur-xs'
+                }`}
+              >
+                <Footprints
+                  className={`w-3.5 h-3.5 ${useMatte ? 'text-potteries-brick' : 'text-[#F4D39E]'}`}
+                  aria-hidden="true"
+                />
+                <span>{story.walk.shortLabel}</span>
+              </span>
+              <span
+                className={`absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
+                  useMatte
+                    ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
+                    : 'bg-white/90 text-ink-primary'
+                }`}
+              >
+                {story.era}
+              </span>
+            </div>
+          );
+        })()}
+
+      <div
+        className={`flex-1 flex flex-col gap-2.5 ${
+          isLeadCard ? 'p-5 sm:p-6 lg:p-8' : 'p-4 sm:p-5'
+        }`}
+      >
+        <h3
+          className={`font-bold text-ink-primary leading-snug group-hover:text-potteries-brick transition-colors ${
+            isLeadCard ? 'text-xl sm:text-2xl' : 'text-xl'
+          }`}
+        >
+          <button
+            type="button"
+            onClick={() => onOpenStoryCard(story.id)}
+            className="text-left cursor-pointer focus:outline-hidden after:content-[''] after:absolute after:inset-0"
+          >
+            {story.title}
+            <span className="sr-only"> — Read story</span>
+          </button>
+        </h3>
+        <p className="text-copy-secondary text-ink-secondary">{story.hook}</p>
+        <div className="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2">
+          <span
+            aria-hidden="true"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-potteries-brick"
+          >
+            <span>Read story</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+          </span>
+          <div className="relative z-10 flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              data-testid={`story-card-share-${story.id}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onShareStoryCard(story);
+              }}
+              aria-label={
+                shareFeedbackMessage
+                  ? `${shareFeedbackMessage}: ${story.title}`
+                  : `Share story: ${story.title}`
+              }
+              className="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-h-[40px] px-3 py-1.5 rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted hover:border-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
+            >
+              {shareFeedbackMessage ? (
+                <>
+                  <Check className="w-3.5 h-3.5 shrink-0 text-[#3E5C45]" aria-hidden="true" />
+                  <span>{shareFeedbackMessage}</span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Share</span>
+                </>
+              )}
+            </button>
+            {onJumpToGalleryQuery && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onJumpToGalleryQuery(story.galleryQuery);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted hover:border-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
+              >
+                <Images className="w-3.5 h-3.5 shrink-0 text-potteries-brick" aria-hidden="true" />
+                <span>See all nearby photos</span>
+                <span className="sr-only"> for {story.title}</span>
+              </button>
+            )}
+            {comparisonPairIds.length > 0 &&
+              onJumpToCompare &&
+              (hasMultipleComparisonPairs ? (
+                <StoryCompareMenu
+                  storyId={story.id}
+                  storyTitle={story.title}
+                  pairIds={comparisonPairIds}
+                  onJumpToCompare={onJumpToCompare}
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onJumpToCompare(comparisonPairIds[0]);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
+                >
+                  <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Compare Then &amp; Now</span>
+                </button>
+              ))}
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+});
+
+const ExploreBelowFold = memo(function ExploreBelowFold({
   selectedAdventure,
   setSelectedAdventure,
   proximityFilter,
@@ -472,8 +815,6 @@ export default function ExploreBelowFold({
   const storiesSectionRef = useRef<HTMLElement | null>(null);
   const trailsDrawerRef = useRef<HTMLElement | null>(null);
 
-  const audioPlayback = useAudioTourPlaybackOptional();
-  const audioActions = useAudioTourActionsOptional();
   const {
     savedTrailCount,
     updateAvailableCount = 0,
@@ -501,7 +842,7 @@ export default function ExploreBelowFold({
     return () => window.clearTimeout(timer);
   }, [sharedStoryFeedback]);
 
-  const handleShareStoryCard = async (story: LocalStorySummary) => {
+  const handleShareStoryCard = useCallback(async (story: LocalStorySummary) => {
     const outcome = await shareStoryLink({
       storyId: story.id,
       title: story.title,
@@ -515,7 +856,7 @@ export default function ExploreBelowFold({
     } else if (outcome === 'failed') {
       setSharedStoryFeedback({ id: story.id, message: 'Copy link from address bar' });
     }
-  };
+  }, []);
 
   // Sync external search query (e.g. "View all in Explore" or URL #q=)
   useEffect(() => {
@@ -670,6 +1011,15 @@ export default function ExploreBelowFold({
   const filteredStoryIds = useMemo(
     () => filteredStories.map((story) => story.id),
     [filteredStories]
+  );
+  const filteredStoryIdsRef = useRef<readonly string[]>(filteredStoryIds);
+  filteredStoryIdsRef.current = filteredStoryIds;
+
+  const handleOpenStoryCard = useCallback(
+    (storyId: string) => {
+      onOpenStory(storyId, filteredStoryIdsRef.current);
+    },
+    [onOpenStory]
   );
 
   const activeAdventureObj = selectedAdventure
@@ -862,223 +1212,26 @@ export default function ExploreBelowFold({
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredStories.map((story, idx) => {
-              const photo = getExploreMediaEntry(story.heroImageFile);
               const spotted = isSpotted(story.id);
-              const comparisonPairIds = findComparisonIdsForStory(story.id, story.landmarkId);
-              const hasMultipleComparisonPairs = comparisonPairIds.length > 1;
               const isLeadCard =
                 idx === 0 && filteredStories.length >= 4 && filteredStories.length % 3 === 1;
               return (
-                <article
+                <ExploreStoryCard
                   key={story.id}
-                  data-lead-story={isLeadCard ? 'true' : undefined}
-                  data-testid={idx === 0 ? 'explore-first-story-card' : undefined}
-                  className={`relative bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card hover:shadow-floating hover:border-control-border transition-[border-color,box-shadow] flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-brick ${
-                    isLeadCard ? 'sm:col-span-2 lg:col-span-3 lg:flex-row' : ''
-                  }`}
-                >
-                  {photo &&
-                    (() => {
-                      const cardFrameAspect = !isSmUp
-                        ? 16 / 9
-                        : isLeadCard && isLgUp
-                          ? 16 / 9
-                          : 4 / 3;
-                      const useMatte = shouldUseExploreCardMatte(photo.variant, cardFrameAspect);
-                      return (
-                        <div
-                          data-explore-media-mode={useMatte ? 'matte' : 'cover'}
-                          className={`relative w-full overflow-hidden shrink-0 ${
-                            useMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
-                          } ${
-                            isLeadCard
-                              ? 'aspect-[16/9] sm:aspect-[4/3] lg:w-1/2 lg:aspect-auto lg:min-h-[320px]'
-                              : 'aspect-[16/9] sm:aspect-[4/3]'
-                          }`}
-                        >
-                          <ResponsivePicture
-                            file={photo.file}
-                            alt={photo.alt}
-                            variant={photo.variant}
-                            mode={isLeadCard ? 'display' : 'thumbnail'}
-                            sizes={
-                              isLeadCard
-                                ? '(min-width: 1024px) 576px, (min-width: 640px) 96vw, 96vw'
-                                : '(min-width: 1024px) 380px, (min-width: 640px) 48vw, 96vw'
-                            }
-                            width={photo.variant?.width ?? 640}
-                            height={photo.variant?.height ?? 480}
-                            loading="lazy"
-                            decoding="async"
-                            pictureClassName={
-                              useMatte
-                                ? 'flex items-center justify-center w-full h-full p-2'
-                                : 'block w-full h-full'
-                            }
-                            className={
-                              useMatte
-                                ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none'
-                                : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none'
-                            }
-                          />
-                          {!useMatte && (
-                            <div
-                              aria-hidden="true"
-                              data-testid="explore-card-scrim"
-                              className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/70 to-transparent"
-                            />
-                          )}
-                          <span
-                            className={`absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
-                              useMatte
-                                ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
-                                : 'bg-black/70 text-white backdrop-blur-xs border border-white/15'
-                            }`}
-                          >
-                            <Images
-                              className={`w-3 h-3 ${
-                                useMatte ? 'text-potteries-brick' : 'text-[#F4D39E]'
-                              }`}
-                              aria-hidden="true"
-                            />
-                            <span>
-                              {story.plateCount} {story.plateCount === 1 ? 'photo' : 'photos'}
-                            </span>
-                          </span>
-                          {spotted && (
-                            <span className="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 rounded-full bg-[#3E5C45] text-white text-xs font-semibold shadow-card border border-white/25">
-                              <span>Spotted ✓</span>
-                            </span>
-                          )}
-                          <span
-                            className={`absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
-                              useMatte
-                                ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
-                                : 'bg-black/70 text-white backdrop-blur-xs'
-                            }`}
-                          >
-                            <Footprints
-                              className={`w-3.5 h-3.5 ${
-                                useMatte ? 'text-potteries-brick' : 'text-[#F4D39E]'
-                              }`}
-                              aria-hidden="true"
-                            />
-                            <span>{story.walk.shortLabel}</span>
-                          </span>
-                          <span
-                            className={`absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
-                              useMatte
-                                ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
-                                : 'bg-white/90 text-ink-primary'
-                            }`}
-                          >
-                            {story.era}
-                          </span>
-                        </div>
-                      );
-                    })()}
-
-                  <div
-                    className={`flex-1 flex flex-col gap-2.5 ${
-                      isLeadCard ? 'p-5 sm:p-6 lg:p-8' : 'p-4 sm:p-5'
-                    }`}
-                  >
-                    <h3
-                      className={`font-bold text-ink-primary leading-snug group-hover:text-potteries-brick transition-colors ${
-                        isLeadCard ? 'text-xl sm:text-2xl' : 'text-xl'
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => onOpenStory(story.id, filteredStoryIds)}
-                        className="text-left cursor-pointer focus:outline-hidden after:content-[''] after:absolute after:inset-0"
-                      >
-                        {story.title}
-                        <span className="sr-only"> — Read story</span>
-                      </button>
-                    </h3>
-                    <p className="text-copy-secondary text-ink-secondary">{story.hook}</p>
-                    <div className="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-potteries-brick"
-                      >
-                        <span>Read story</span>
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                      </span>
-                      <div className="relative z-10 flex flex-wrap items-center gap-1.5">
-                        <button
-                          type="button"
-                          data-testid={`story-card-share-${story.id}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            void handleShareStoryCard(story);
-                          }}
-                          aria-label={
-                            sharedStoryFeedback?.id === story.id
-                              ? `${sharedStoryFeedback.message}: ${story.title}`
-                              : `Share story: ${story.title}`
-                          }
-                          className="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-h-[40px] px-3 py-1.5 rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted hover:border-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
-                        >
-                          {sharedStoryFeedback?.id === story.id ? (
-                            <>
-                              <Check
-                                className="w-3.5 h-3.5 shrink-0 text-[#3E5C45]"
-                                aria-hidden="true"
-                              />
-                              <span>{sharedStoryFeedback.message}</span>
-                            </>
-                          ) : (
-                            <>
-                              <Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              <span>Share</span>
-                            </>
-                          )}
-                        </button>
-                        {onJumpToGalleryQuery && (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onJumpToGalleryQuery(story.galleryQuery);
-                            }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted hover:border-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
-                          >
-                            <Images
-                              className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
-                              aria-hidden="true"
-                            />
-                            <span>See all nearby photos</span>
-                            <span className="sr-only"> for {story.title}</span>
-                          </button>
-                        )}
-                        {comparisonPairIds.length > 0 &&
-                          onJumpToCompare &&
-                          (hasMultipleComparisonPairs ? (
-                            <StoryCompareMenu
-                              storyId={story.id}
-                              storyTitle={story.title}
-                              pairIds={comparisonPairIds}
-                              onJumpToCompare={onJumpToCompare}
-                            />
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onJumpToCompare(comparisonPairIds[0]);
-                              }}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
-                            >
-                              <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              <span>Compare Then &amp; Now</span>
-                            </button>
-                          ))}
-                      </div>
-                    </div>
-                  </div>
-                </article>
+                  story={story}
+                  idx={idx}
+                  isLeadCard={isLeadCard}
+                  isSmUp={isSmUp}
+                  isLgUp={isLgUp}
+                  spotted={spotted}
+                  shareFeedbackMessage={
+                    sharedStoryFeedback?.id === story.id ? sharedStoryFeedback.message : null
+                  }
+                  onOpenStoryCard={handleOpenStoryCard}
+                  onShareStoryCard={handleShareStoryCard}
+                  onJumpToGalleryQuery={onJumpToGalleryQuery}
+                  onJumpToCompare={onJumpToCompare}
+                />
               );
             })}
           </div>
@@ -1116,53 +1269,9 @@ export default function ExploreBelowFold({
                 data-testid="trails-quick-action-bar"
                 className="flex flex-wrap items-center gap-1.5"
               >
-                {audioActions?.speechAvailable &&
-                  audioPlayback &&
-                  (() => {
-                    const primaryAdventure = activeAdventureObj ?? WALKING_ADVENTURES_INDEX[0];
-                    const primaryStories = getStorySummariesForAdventure(primaryAdventure.id);
-                    const primaryStoryIds = primaryStories.map((s) => s.id);
-                    const isQuickActive =
-                      audioPlayback.activeStory?.adventureId === primaryAdventure.id &&
-                      audioPlayback.isPlaying;
-                    const isQuickPlaying = isQuickActive && !audioPlayback.isPaused;
-                    return (
-                      <button
-                        type="button"
-                        data-testid="quick-start-audio-tour"
-                        aria-pressed={isQuickActive}
-                        onClick={() => {
-                          if (isQuickActive) {
-                            audioActions.toggleMiniPlayPause();
-                            return;
-                          }
-                          if (primaryStoryIds.length === 0) return;
-                          audioActions.setAutoAdvance(true);
-                          void audioActions.playStoryById(primaryStoryIds[0], primaryStoryIds);
-                        }}
-                        className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                          isQuickActive
-                            ? 'bg-ink-primary text-white border-ink-primary hover:bg-potteries-brick'
-                            : 'bg-potteries-brick text-white border-potteries-brick hover:bg-potteries-brick-hover'
-                        }`}
-                      >
-                        {isQuickPlaying ? (
-                          <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        ) : isQuickActive ? (
-                          <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        ) : (
-                          <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        )}
-                        <span>
-                          {isQuickPlaying
-                            ? 'Pause Audio Tour'
-                            : isQuickActive
-                              ? 'Resume Audio Tour'
-                              : 'Start Audio Tour'}
-                        </span>
-                      </button>
-                    );
-                  })()}
+                <QuickAudioTourButton
+                  adventureId={(activeAdventureObj ?? WALKING_ADVENTURES_INDEX[0]).id}
+                />
                 <button
                   type="button"
                   data-testid="quick-offline-trails-btn"
@@ -1484,62 +1593,10 @@ export default function ExploreBelowFold({
                               ))}
                           </span>
                           <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                            {audioActions?.speechAvailable &&
-                              audioPlayback &&
-                              (() => {
-                                const adventureStories = getStorySummariesForAdventure(
-                                  adventure.id
-                                );
-                                const adventureStoryIds = adventureStories.map((s) => s.id);
-                                const isThisAdventureActive =
-                                  audioPlayback.activeStory?.adventureId === adventure.id &&
-                                  audioPlayback.isPlaying;
-                                const isThisAdventurePlaying =
-                                  isThisAdventureActive && !audioPlayback.isPaused;
-                                return (
-                                  <button
-                                    type="button"
-                                    data-testid={`start-audio-tour-${adventure.id}`}
-                                    aria-pressed={isThisAdventureActive}
-                                    onClick={() => {
-                                      if (isThisAdventureActive) {
-                                        audioActions.toggleMiniPlayPause();
-                                        return;
-                                      }
-                                      if (adventureStoryIds.length === 0) return;
-                                      audioActions.setAutoAdvance(true);
-                                      void audioActions.playStoryById(
-                                        adventureStoryIds[0],
-                                        adventureStoryIds
-                                      );
-                                    }}
-                                    className={`relative inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
-                                      isThisAdventureActive
-                                        ? 'bg-ink-primary text-white border-ink-primary hover:bg-potteries-brick'
-                                        : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
-                                    }`}
-                                  >
-                                    {isThisAdventurePlaying ? (
-                                      <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                                    ) : isThisAdventureActive ? (
-                                      <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                                    ) : (
-                                      <Volume2
-                                        className="w-3.5 h-3.5 shrink-0"
-                                        aria-hidden="true"
-                                      />
-                                    )}
-                                    <span>
-                                      {isThisAdventurePlaying
-                                        ? 'Pause Audio'
-                                        : isThisAdventureActive
-                                          ? 'Resume Audio'
-                                          : 'Start Audio Tour'}
-                                    </span>
-                                    <span className="sr-only"> — {adventure.title}</span>
-                                  </button>
-                                );
-                              })()}
+                            <TrailAudioTourButton
+                              adventureId={adventure.id}
+                              adventureTitle={adventure.title}
+                            />
                             <button
                               type="button"
                               onClick={() => {
@@ -1786,4 +1843,6 @@ export default function ExploreBelowFold({
       </section>
     </>
   );
-}
+});
+
+export default ExploreBelowFold;

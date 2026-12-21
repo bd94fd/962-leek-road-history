@@ -1,11 +1,11 @@
-import {
-  ARCHIVAL_DATASET,
-  type ArchivalDataset,
-  deriveBayNumberingBridge,
-  type NumberingBridge,
-} from './deriveHistory';
+import bayNumberingBridgeRaw from './bayNumberingBridge.json';
+import type { NumberingBridge } from './deriveHistory';
 
 export type { NumberingBridge };
+
+const BAY_NUMBERING_BRIDGE_BY_INDEX = bayNumberingBridgeRaw as unknown as Readonly<
+  Record<string, NumberingBridge>
+>;
 
 export interface TerraceBay {
   bayIndexFromRiver: number; // 1..41
@@ -70,7 +70,7 @@ const NORTH_SPECS: { label: string; postalAddresses: string[]; isHighlighted?: b
   { label: '1018', postalAddresses: ['1018'], isHighlighted: true },
 ];
 
-function buildTerraceBays(dataset: ArchivalDataset = ARCHIVAL_DATASET): TerraceBay[] {
+function buildTerraceBays(): TerraceBay[] {
   return [
     ...SOUTH_SPECS.map((spec, idx): TerraceBay => {
       const bayIndexFromRiver = idx + 1;
@@ -82,7 +82,7 @@ function buildTerraceBays(dataset: ArchivalDataset = ARCHIVAL_DATASET): TerraceB
         postalAddresses: spec.postalAddresses,
         isTarget: spec.isTarget,
         isHighlighted: spec.isHighlighted,
-        numberingBridge: deriveBayNumberingBridge(bayIndexFromRiver, dataset),
+        numberingBridge: BAY_NUMBERING_BRIDGE_BY_INDEX[String(bayIndexFromRiver)],
       };
     }),
     ...NORTH_SPECS.map((spec, idx): TerraceBay => {
@@ -94,7 +94,7 @@ function buildTerraceBays(dataset: ArchivalDataset = ARCHIVAL_DATASET): TerraceB
         displayLabel: spec.label,
         postalAddresses: spec.postalAddresses,
         isHighlighted: spec.isHighlighted,
-        numberingBridge: deriveBayNumberingBridge(bayIndexFromRiver, dataset),
+        numberingBridge: BAY_NUMBERING_BRIDGE_BY_INDEX[String(bayIndexFromRiver)],
       };
     }),
   ];

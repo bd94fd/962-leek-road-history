@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Profiler } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -501,10 +501,13 @@ describe('Wave 8 UI components', () => {
       ).toBeTruthy();
     }
 
-    const altPlateBtn = within(eraPanel)
-      .getAllByRole('button')
-      .find((b) => /012-SE/i.test(b.getAttribute('title') ?? ''));
-    expect(altPlateBtn).toBeTruthy();
+    let altPlateBtn: HTMLElement | undefined;
+    await waitFor(() => {
+      altPlateBtn = within(eraPanel)
+        .getAllByRole('button')
+        .find((b) => /012-SE/i.test(b.getAttribute('title') ?? ''));
+      expect(altPlateBtn).toBeTruthy();
+    });
     if (altPlateBtn) await user.click(altPlateBtn);
     const calibratedPins =
       TIMELINE_SPATIAL_LAYERS.Victorian.pinsByMapFile?.[

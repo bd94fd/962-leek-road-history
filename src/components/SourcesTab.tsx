@@ -8,7 +8,6 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { deriveArchiveSlots } from '../data/deriveHistory';
 import { buildWaybackUrl, getSourceArchiveById } from '../data/sourceArchives';
 import { loadBacklinksForSourceIds } from '../data/sourceBacklinks';
 import { SOURCES, type SourceRecord, type SourceTier } from '../data/sources';
@@ -55,9 +54,26 @@ import type { TabFocusQueryProps } from './tabFocusQueryProps';
 const ALL_SOURCES: readonly SourceRecord[] = Object.values(SOURCES);
 const SOURCES_PER_PAGE = 25;
 const ARCHIVE_SLOT_QUERY_PREFIX = 'archive-slot:';
-const ARCHIVE_SLOT_SOURCE_IDS: ReadonlyMap<string, ReadonlySet<string>> = new Map(
-  deriveArchiveSlots().map((rec) => [rec.id.toLowerCase(), new Set<string>(rec.sourceIds)])
-);
+
+type ArchiveSlotSourceMap = ReadonlyMap<string, ReadonlySet<string>>;
+let cachedArchiveSlotSourceIds: ArchiveSlotSourceMap | null = null;
+let archiveSlotSourceIdsPromise: Promise<ArchiveSlotSourceMap> | null = null;
+
+function loadArchiveSlotSourceIds(): Promise<ArchiveSlotSourceMap> {
+  if (cachedArchiveSlotSourceIds) return Promise.resolve(cachedArchiveSlotSourceIds);
+  if (!archiveSlotSourceIdsPromise) {
+    archiveSlotSourceIdsPromise = import('../data/archiveSlotSourceMap.json').then((mod) => {
+      const raw = mod.default as Record<string, string[]>;
+      const map = new Map<string, ReadonlySet<string>>();
+      for (const [slotId, ids] of Object.entries(raw)) {
+        map.set(slotId, new Set<string>(ids));
+      }
+      cachedArchiveSlotSourceIds = map;
+      return map;
+    });
+  }
+  return archiveSlotSourceIdsPromise;
+}
 
 const sourceHaystackCache = new WeakMap<readonly SourceRecord[], ReadonlyMap<string, string>>();
 
@@ -337,12 +353,29 @@ export default function SourcesTab({
     [focusedItemId]
   );
 
+  const [archiveSlotSourceIds, setArchiveSlotSourceIds] = useState<ArchiveSlotSourceMap | null>(
+    () => cachedArchiveSlotSourceIds
+  );
+  const normalizedKeyword = normalizeQuery(keyword);
+  const isArchiveSlotQueryActive = normalizedKeyword.startsWith(ARCHIVE_SLOT_QUERY_PREFIX);
+
+  useEffect(() => {
+    if (!isArchiveSlotQueryActive || archiveSlotSourceIds) return;
+    let cancelled = false;
+    void loadArchiveSlotSourceIds().then((map) => {
+      if (!cancelled) setArchiveSlotSourceIds(map);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isArchiveSlotQueryActive, archiveSlotSourceIds]);
+
   const filteredSources = useMemo(() => {
     if (isPrinting) return ALL_SOURCES;
-    const q = normalizeQuery(keyword);
+    const q = normalizedKeyword;
     const isArchiveSlotQuery = q.startsWith(ARCHIVE_SLOT_QUERY_PREFIX);
     const archiveSlotIds = isArchiveSlotQuery
-      ? ARCHIVE_SLOT_SOURCE_IDS.get(q.slice(ARCHIVE_SLOT_QUERY_PREFIX.length).trim())
+      ? archiveSlotSourceIds?.get(q.slice(ARCHIVE_SLOT_QUERY_PREFIX.length).trim())
       : null;
     const tokens = !isArchiveSlotQuery && q ? tokenizeQuery(q) : [];
     const haystackById = tokens.length > 0 ? getSourceHaystackMap(ALL_SOURCES) : null;
@@ -365,7 +398,16 @@ export default function SourcesTab({
         ? matchesPreNormalizedTokens(haystackById.get(src.id) ?? '', tokens)
         : true;
     });
-  }, [isPrinting, keyword, tierFilter, repositoryFilter, repositoryCatalog, savedOnly, sourceSet]);
+  }, [
+    isPrinting,
+    normalizedKeyword,
+    archiveSlotSourceIds,
+    tierFilter,
+    repositoryFilter,
+    repositoryCatalog,
+    savedOnly,
+    sourceSet,
+  ]);
 
   const totalPages = Math.max(1, Math.ceil(filteredSources.length / SOURCES_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
@@ -438,7 +480,7 @@ export default function SourcesTab({
       if (!q) return prev;
       if (q.startsWith(ARCHIVE_SLOT_QUERY_PREFIX)) {
         const slotId = q.slice(ARCHIVE_SLOT_QUERY_PREFIX.length).trim();
-        return ARCHIVE_SLOT_SOURCE_IDS.get(slotId)?.has(focusedSource.id) ? prev : '';
+        return archiveSlotSourceIds?.get(slotId)?.has(focusedSource.id) ? prev : '';
       }
       const tokens = tokenizeQuery(q);
       const haystack = getSourceHaystackMap(ALL_SOURCES).get(focusedSource.id) ?? '';
@@ -456,6 +498,7 @@ export default function SourcesTab({
     setTierFilter,
     setRepositoryFilter,
     setSavedOnly,
+    archiveSlotSourceIds,
   ]);
 
   // Sync current page to the page containing focusedSource once query & filter resets have settled

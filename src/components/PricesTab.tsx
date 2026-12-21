@@ -5,7 +5,6 @@ import type { SourceId } from '../data/sources';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
-import { buildPricesCsv, buildPricesJson, downloadTextFile } from '../utils/dataExport';
 import { normalizeTerraceBayParam } from '../utils/hashState';
 import {
   computePricePerSqm,
@@ -21,8 +20,9 @@ import {
   matchesSoldPrice962Query,
   normalizeQuery,
 } from '../utils/searchPredicates';
-import { CitationList, PrintModeContext } from './CitationList';
+import { CitationList } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
+import { PrintModeContext } from './PrintModeContext';
 import { SearchInput } from './SearchInput';
 import { SearchMatchBanner } from './SearchMatchBanner';
 import type { TabFocusQueryProps } from './tabFocusQueryProps';
@@ -770,27 +770,27 @@ export default function PricesTab({
   };
 
   const handleExportCsv = () => {
-    downloadTextFile(
-      '962-leek-road-sold-prices.csv',
-      buildPricesCsv(
-        filteredAndSorted.map((item) => item.row),
-        filteredEpcOnly.map((item) => item.entry),
-        SOLD_PRICES_962
-      ),
-      'text/csv;charset=utf-8'
-    );
+    const rows = filteredAndSorted.map((item) => item.row);
+    const epcRows = filteredEpcOnly.map((item) => item.entry);
+    void import('../utils/dataExport').then(({ buildPricesCsv, downloadTextFile }) => {
+      downloadTextFile(
+        '962-leek-road-sold-prices.csv',
+        buildPricesCsv(rows, epcRows, SOLD_PRICES_962),
+        'text/csv;charset=utf-8'
+      );
+    });
   };
 
   const handleExportJson = () => {
-    downloadTextFile(
-      '962-leek-road-sold-prices.json',
-      buildPricesJson(
-        SOLD_PRICES_962,
-        filteredAndSorted.map((item) => item.row),
-        filteredEpcOnly.map((item) => item.entry)
-      ),
-      'application/json;charset=utf-8'
-    );
+    const rows = filteredAndSorted.map((item) => item.row);
+    const epcRows = filteredEpcOnly.map((item) => item.entry);
+    void import('../utils/dataExport').then(({ buildPricesJson, downloadTextFile }) => {
+      downloadTextFile(
+        '962-leek-road-sold-prices.json',
+        buildPricesJson(SOLD_PRICES_962, rows, epcRows),
+        'application/json;charset=utf-8'
+      );
+    });
   };
 
   return (

@@ -11,6 +11,7 @@ import {
   memo,
   Suspense,
   startTransition,
+  useCallback,
   useContext,
   useEffect,
   useId,
@@ -69,12 +70,12 @@ import {
   normalizeSearchText,
   tokenizeQuery,
 } from '../utils/searchPredicates';
-import { PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { ExportMenu } from './ExportMenu';
 import { FilterChipButton } from './FilterChipButton';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { PlateTriggerButton } from './PlateTriggerButton';
+import { PrintModeContext } from './PrintModeContext';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 import { TabErrorBoundary } from './TabErrorBoundary';
@@ -299,6 +300,229 @@ function PlateSaveButton({ file, caption }: { file: string; caption: string }) {
   );
 }
 
+interface GalleryPlateCardProps {
+  item: GalleryItem;
+  captionId: string;
+  isPrinting: boolean;
+  isMapPickerOpen: boolean;
+  hasJumpToMap: boolean;
+  onSelectCardImage: (item: GalleryItem) => void;
+  onComparePair: (pairId: string, indices?: { beforeIndex?: number; afterIndex?: number }) => void;
+  onStartCustomCompare: (file: string) => void;
+  onToggleMapPicker: (file: string) => void;
+  onCloseMapPicker: () => void;
+  onJumpToCardMap: (landmarkId: string) => void;
+}
+
+const GalleryPlateCard = memo(function GalleryPlateCard({
+  item,
+  captionId,
+  isPrinting,
+  isMapPickerOpen,
+  hasJumpToMap,
+  onSelectCardImage,
+  onComparePair,
+  onStartCustomCompare,
+  onToggleMapPicker,
+  onCloseMapPicker,
+  onJumpToCardMap,
+}: GalleryPlateCardProps) {
+  const useMatte = shouldUseArchivalMatte(item.variant, 4 / 3);
+  const plateWidth = item.variant?.width ?? 400;
+  const plateHeight = item.variant?.height ?? 300;
+  const isNarrowerThanFrame = plateWidth / plateHeight < 4 / 3;
+  const comparisonMatch = findComparisonForFile(item.file);
+  const landmarkIds = LANDMARKS_BY_GALLERY_FILE.get(item.file) ?? [];
+  const { eyebrow, title: cardTitle } = formatGalleryCardCaption(item.caption, item.date);
+
+  return (
+    <figure className="gallery-card relative flex flex-col h-full bg-white rounded-2xl border border-border-hairline shadow-card overflow-hidden group hover:border-potteries-brick hover:shadow-floating transition-[border-color,box-shadow]">
+      <PlateTriggerButton
+        onClick={() => onSelectCardImage(item)}
+        ariaLabelledBy={captionId}
+        className="w-full text-left block cursor-pointer focus-visible:outline-offset-[-2px] after:absolute after:inset-0 after:content-['']"
+      >
+        <span
+          className={
+            useMatte
+              ? 'aspect-[4/3] w-full flex items-center justify-center bg-surface-muted/80 p-2.5 ring-1 ring-inset ring-border-hairline/80 overflow-hidden'
+              : 'aspect-[4/3] w-full block bg-surface-muted overflow-hidden'
+          }
+        >
+          <ResponsivePicture
+            file={item.file}
+            alt={item.alt}
+            variant={item.variant}
+            mode="thumbnail"
+            sizes={GALLERY_CARD_SIZES}
+            width={plateWidth}
+            height={plateHeight}
+            loading={isPrinting ? 'eager' : 'lazy'}
+            decoding="async"
+            pictureClassName={
+              useMatte ? 'flex h-full w-full items-center justify-center' : 'block h-full w-full'
+            }
+            style={useMatte ? { aspectRatio: `${plateWidth} / ${plateHeight}` } : undefined}
+            className={
+              useMatte
+                ? `${
+                    isNarrowerThanFrame ? 'h-full w-auto max-w-full' : 'w-full h-auto max-h-full'
+                  } object-contain bg-white p-0.5 border border-border-hairline shadow-card group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none`
+                : 'h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
+            }
+          />
+        </span>
+      </PlateTriggerButton>
+      <figcaption
+        id={captionId}
+        className="flex-1 flex flex-col p-3 sm:p-3.5 gap-2 border-t border-border-hairline"
+      >
+        <div className="space-y-1">
+          {eyebrow && (
+            <span
+              data-testid="gallery-series-eyebrow"
+              className="block text-xs font-mono-ref font-semibold uppercase tracking-wide text-potteries-brick truncate"
+            >
+              {eyebrow}
+            </span>
+          )}
+          <p
+            title={item.caption}
+            className="text-copy-value font-medium text-ink-primary line-clamp-3"
+          >
+            {cardTitle}
+          </p>
+        </div>
+        <div className="pt-0.5 space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+            <span className="text-xs font-mono-ref font-semibold text-potteries-brick">
+              {item.date}
+            </span>
+          </div>
+          {item.source && (
+            <p title={item.source} className="text-copy-secondary text-ink-secondary line-clamp-2">
+              {item.source}
+            </p>
+          )}
+        </div>
+        {!isPrinting && (
+          <div className="print-hidden relative z-10 mt-auto pt-2 border-t border-border-hairline/80 flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-1 min-h-[36px] sm:min-h-[34px]">
+            <PlateSaveButton file={item.file} caption={item.caption} />
+            {comparisonMatch ? (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onComparePair(comparisonMatch.pair.id, {
+                    beforeIndex: comparisonMatch.beforeIndex,
+                    afterIndex: comparisonMatch.afterIndex,
+                  });
+                }}
+                className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/75 hover:bg-potteries-brick hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+              >
+                <SquareAxisVertical className="w-3 h-3 shrink-0" aria-hidden="true" />
+                <span>Compare</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onStartCustomCompare(item.file);
+                }}
+                className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-paper-bg text-blue-brick border border-control-border hover:bg-blue-brick hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+              >
+                <SquareAxisVertical className="w-3 h-3 shrink-0" aria-hidden="true" />
+                <span>Compare</span>
+              </button>
+            )}
+            {landmarkIds.length === 1 && hasJumpToMap && (
+              <button
+                type="button"
+                aria-label="View on map"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onJumpToCardMap(landmarkIds[0]);
+                }}
+                className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+              >
+                <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
+                <span>Map</span>
+              </button>
+            )}
+            {landmarkIds.length > 1 && hasJumpToMap && (
+              <div className="relative">
+                <button
+                  type="button"
+                  aria-expanded={isMapPickerOpen}
+                  aria-label={`Map ${landmarkIds.length}, choose a linked landmark`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onToggleMapPicker(item.file);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape' && isMapPickerOpen) {
+                      e.stopPropagation();
+                      onCloseMapPicker();
+                    }
+                  }}
+                  className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                >
+                  <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span>Map</span>{' '}
+                  <span className="inline-flex items-center justify-center min-w-[18px] h-4 px-1 rounded bg-[#1F4E5F]/15 text-xs font-mono-ref font-bold tabular-nums leading-none">
+                    {landmarkIds.length}
+                  </span>
+                  <ChevronDown
+                    className={`w-3 h-3 shrink-0 transition-transform ${
+                      isMapPickerOpen ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+            )}
+            {!comparisonMatch && !(landmarkIds.length > 0 && hasJumpToMap) && (
+              <span
+                aria-hidden="true"
+                className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-ink-secondary group-hover:text-potteries-brick transition-colors pointer-events-none"
+              >
+                <span>View {ARCHIVE_MEDIA_LABELS.singular}</span>
+              </span>
+            )}
+          </div>
+        )}
+        {!isPrinting && isMapPickerOpen && landmarkIds.length > 1 && hasJumpToMap && (
+          <div
+            data-testid="gallery-multi-landmark-picker"
+            className={`${DISCLOSURE_REVEAL_CLASS} print-hidden relative z-10 mt-1.5 pt-2 border-t border-border-hairline/70 flex flex-wrap gap-1.5`}
+          >
+            {landmarkIds.map((lmId) => {
+              const shortTitle = LANDMARK_INDEX_BY_ID.get(lmId)?.shortTitle ?? lmId;
+              return (
+                <button
+                  key={lmId}
+                  type="button"
+                  aria-label={`View ${shortTitle} on map`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onCloseMapPicker();
+                    onJumpToCardMap(lmId);
+                  }}
+                  className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold cursor-pointer transition-colors"
+                >
+                  <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span>{shortTitle}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </figcaption>
+    </figure>
+  );
+});
+
 const GalleryView = memo(function GalleryView({
   category,
   onCategoryChange,
@@ -420,31 +644,34 @@ const GalleryView = memo(function GalleryView({
     },
   });
 
-  const setComparePair = (
-    nextPairId: string | null,
-    indices?: {
-      beforeIndex?: number;
-      afterIndex?: number;
-      beforeFile?: string;
-      afterFile?: string;
-    }
-  ) => {
-    const nextBefore = Math.max(0, Math.floor(indices?.beforeIndex ?? 0));
-    const nextAfter = Math.max(0, Math.floor(indices?.afterIndex ?? 0));
-    if (onComparePairChange) {
-      onComparePairChange(nextPairId, indices);
-    } else {
-      setInternalComparePairId(nextPairId);
-      if (nextPairId === 'custom') {
-        if (indices?.beforeFile) setInternalCustomBeforeFile(indices.beforeFile);
-        if (indices?.afterFile) setInternalCustomAfterFile(indices.afterFile);
-      } else {
-        setInternalCompareBeforeIndex(nextPairId ? nextBefore : 0);
-        setInternalCompareAfterIndex(nextPairId ? nextAfter : 0);
+  const setComparePair = useCallback(
+    (
+      nextPairId: string | null,
+      indices?: {
+        beforeIndex?: number;
+        afterIndex?: number;
+        beforeFile?: string;
+        afterFile?: string;
       }
-      setInternalComparePos(50);
-    }
-  };
+    ) => {
+      const nextBefore = Math.max(0, Math.floor(indices?.beforeIndex ?? 0));
+      const nextAfter = Math.max(0, Math.floor(indices?.afterIndex ?? 0));
+      if (onComparePairChange) {
+        onComparePairChange(nextPairId, indices);
+      } else {
+        setInternalComparePairId(nextPairId);
+        if (nextPairId === 'custom') {
+          if (indices?.beforeFile) setInternalCustomBeforeFile(indices.beforeFile);
+          if (indices?.afterFile) setInternalCustomAfterFile(indices.afterFile);
+        } else {
+          setInternalCompareBeforeIndex(nextPairId ? nextBefore : 0);
+          setInternalCompareAfterIndex(nextPairId ? nextAfter : 0);
+        }
+        setInternalComparePos(50);
+      }
+    },
+    [onComparePairChange]
+  );
 
   const setSortOrder = (next: GallerySortOrder) => {
     if (onSortOrderChange) {
@@ -641,6 +868,43 @@ const GalleryView = memo(function GalleryView({
   const visibleGallery = useMemo(
     () => (isPrinting ? filteredGallery : filteredGallery.slice(0, visibleCount)),
     [filteredGallery, isPrinting, visibleCount]
+  );
+
+  const filteredGalleryRef = useRef<GalleryItem[]>(filteredGallery);
+  filteredGalleryRef.current = filteredGallery;
+
+  const handleSelectCardImage = useCallback(
+    (item: GalleryItem) => {
+      onSelectImage(item, filteredGalleryRef.current);
+    },
+    [onSelectImage]
+  );
+
+  const handleStartCardCustomCompare = useCallback(
+    (file: string) => {
+      if (onStartCustomCompare) {
+        onStartCustomCompare(file);
+      } else {
+        setInternalCustomBeforeFile(file);
+        setComparePair('custom');
+      }
+    },
+    [onStartCustomCompare, setComparePair]
+  );
+
+  const handleToggleMapPicker = useCallback((file: string) => {
+    setOpenMapPickerFile((prev) => (prev === file ? null : file));
+  }, []);
+
+  const handleCloseMapPicker = useCallback(() => {
+    setOpenMapPickerFile(null);
+  }, []);
+
+  const handleJumpToCardMap = useCallback(
+    (landmarkId: string) => {
+      onJumpToMap?.(landmarkId);
+    },
+    [onJumpToMap]
   );
 
   const remainingCount = Math.max(0, filteredGallery.length - visibleGallery.length);
@@ -1299,229 +1563,22 @@ const GalleryView = memo(function GalleryView({
       ) : (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 items-stretch">
-            {visibleGallery.map((item, idx) => {
-              const useMatte = shouldUseArchivalMatte(item.variant, 4 / 3);
-              const plateWidth = item.variant?.width ?? 400;
-              const plateHeight = item.variant?.height ?? 300;
-              const isNarrowerThanFrame = plateWidth / plateHeight < 4 / 3;
-              const captionId = `${galleryId}-caption-${idx}`;
-              const comparisonMatch = findComparisonForFile(item.file);
-              const landmarkIds = LANDMARKS_BY_GALLERY_FILE.get(item.file) ?? [];
-              const isMapPickerOpen = openMapPickerFile === item.file;
-              return (
-                <figure
-                  key={item.file}
-                  className="gallery-card relative flex flex-col h-full bg-white rounded-2xl border border-border-hairline shadow-card overflow-hidden group hover:border-potteries-brick hover:shadow-floating transition-[border-color,box-shadow]"
-                >
-                  <PlateTriggerButton
-                    onClick={() => onSelectImage(item, filteredGallery)}
-                    ariaLabelledBy={captionId}
-                    className="w-full text-left block cursor-pointer focus-visible:outline-offset-[-2px] after:absolute after:inset-0 after:content-['']"
-                  >
-                    <span
-                      className={
-                        useMatte
-                          ? 'aspect-[4/3] w-full flex items-center justify-center bg-surface-muted/80 p-2.5 ring-1 ring-inset ring-border-hairline/80 overflow-hidden'
-                          : 'aspect-[4/3] w-full block bg-surface-muted overflow-hidden'
-                      }
-                    >
-                      <ResponsivePicture
-                        file={item.file}
-                        alt={item.alt}
-                        variant={item.variant}
-                        mode="thumbnail"
-                        sizes={GALLERY_CARD_SIZES}
-                        width={plateWidth}
-                        height={plateHeight}
-                        loading={isPrinting ? 'eager' : 'lazy'}
-                        decoding="async"
-                        pictureClassName={
-                          useMatte
-                            ? 'flex h-full w-full items-center justify-center'
-                            : 'block h-full w-full'
-                        }
-                        style={
-                          useMatte ? { aspectRatio: `${plateWidth} / ${plateHeight}` } : undefined
-                        }
-                        className={
-                          useMatte
-                            ? `${
-                                isNarrowerThanFrame
-                                  ? 'h-full w-auto max-w-full'
-                                  : 'w-full h-auto max-h-full'
-                              } object-contain bg-white p-0.5 border border-border-hairline shadow-card group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none`
-                            : 'h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
-                        }
-                      />
-                    </span>
-                  </PlateTriggerButton>
-                  <figcaption
-                    id={captionId}
-                    className="flex-1 flex flex-col p-3 sm:p-3.5 gap-2 border-t border-border-hairline"
-                  >
-                    {(() => {
-                      const { eyebrow, title: cardTitle } = formatGalleryCardCaption(
-                        item.caption,
-                        item.date
-                      );
-                      return (
-                        <div className="space-y-1">
-                          {eyebrow && (
-                            <span
-                              data-testid="gallery-series-eyebrow"
-                              className="block text-xs font-mono-ref font-semibold uppercase tracking-wide text-potteries-brick truncate"
-                            >
-                              {eyebrow}
-                            </span>
-                          )}
-                          <p
-                            title={item.caption}
-                            className="text-copy-value font-medium text-ink-primary line-clamp-3"
-                          >
-                            {cardTitle}
-                          </p>
-                        </div>
-                      );
-                    })()}
-                    <div className="pt-0.5 space-y-1.5">
-                      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                        <span className="text-xs font-mono-ref font-semibold text-potteries-brick">
-                          {item.date}
-                        </span>
-                      </div>
-                      {item.source && (
-                        <p
-                          title={item.source}
-                          className="text-copy-secondary text-ink-secondary line-clamp-2"
-                        >
-                          {item.source}
-                        </p>
-                      )}
-                    </div>
-                    {!isPrinting && (
-                      <div className="print-hidden relative z-10 mt-auto pt-2 border-t border-border-hairline/80 flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-1 min-h-[36px] sm:min-h-[34px]">
-                        <PlateSaveButton file={item.file} caption={item.caption} />
-                        {comparisonMatch ? (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setComparePair(comparisonMatch.pair.id, {
-                                beforeIndex: comparisonMatch.beforeIndex,
-                                afterIndex: comparisonMatch.afterIndex,
-                              });
-                            }}
-                            className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/75 hover:bg-potteries-brick hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
-                          >
-                            <SquareAxisVertical className="w-3 h-3 shrink-0" aria-hidden="true" />
-                            <span>Compare</span>
-                          </button>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              if (onStartCustomCompare) {
-                                onStartCustomCompare(item.file);
-                              } else {
-                                setInternalCustomBeforeFile(item.file);
-                                setComparePair('custom');
-                              }
-                            }}
-                            className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-paper-bg text-blue-brick border border-control-border hover:bg-blue-brick hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
-                          >
-                            <SquareAxisVertical className="w-3 h-3 shrink-0" aria-hidden="true" />
-                            <span>Compare</span>
-                          </button>
-                        )}
-                        {landmarkIds.length === 1 && onJumpToMap && (
-                          <button
-                            type="button"
-                            aria-label="View on map"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onJumpToMap(landmarkIds[0]);
-                            }}
-                            className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
-                          >
-                            <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
-                            <span>Map</span>
-                          </button>
-                        )}
-                        {landmarkIds.length > 1 && onJumpToMap && (
-                          <div className="relative">
-                            <button
-                              type="button"
-                              aria-expanded={isMapPickerOpen}
-                              aria-label={`Map ${landmarkIds.length}, choose a linked landmark`}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setOpenMapPickerFile((prev) =>
-                                  prev === item.file ? null : item.file
-                                );
-                              }}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Escape' && isMapPickerOpen) {
-                                  e.stopPropagation();
-                                  setOpenMapPickerFile(null);
-                                }
-                              }}
-                              className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
-                            >
-                              <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
-                              <span>Map</span>{' '}
-                              <span className="inline-flex items-center justify-center min-w-[18px] h-4 px-1 rounded bg-[#1F4E5F]/15 text-xs font-mono-ref font-bold tabular-nums leading-none">
-                                {landmarkIds.length}
-                              </span>
-                              <ChevronDown
-                                className={`w-3 h-3 shrink-0 transition-transform ${
-                                  isMapPickerOpen ? 'rotate-180' : ''
-                                }`}
-                                aria-hidden="true"
-                              />
-                            </button>
-                          </div>
-                        )}
-                        {!comparisonMatch && !(landmarkIds.length > 0 && onJumpToMap) && (
-                          <span
-                            aria-hidden="true"
-                            className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-ink-secondary group-hover:text-potteries-brick transition-colors pointer-events-none"
-                          >
-                            <span>View {ARCHIVE_MEDIA_LABELS.singular}</span>
-                          </span>
-                        )}
-                      </div>
-                    )}
-                    {!isPrinting && isMapPickerOpen && landmarkIds.length > 1 && onJumpToMap && (
-                      <div
-                        data-testid="gallery-multi-landmark-picker"
-                        className={`${DISCLOSURE_REVEAL_CLASS} print-hidden relative z-10 mt-1.5 pt-2 border-t border-border-hairline/70 flex flex-wrap gap-1.5`}
-                      >
-                        {landmarkIds.map((lmId) => {
-                          const shortTitle = LANDMARK_INDEX_BY_ID.get(lmId)?.shortTitle ?? lmId;
-                          return (
-                            <button
-                              key={lmId}
-                              type="button"
-                              aria-label={`View ${shortTitle} on map`}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setOpenMapPickerFile(null);
-                                onJumpToMap(lmId);
-                              }}
-                              className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold cursor-pointer transition-colors"
-                            >
-                              <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
-                              <span>{shortTitle}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </figcaption>
-                </figure>
-              );
-            })}
+            {visibleGallery.map((item, idx) => (
+              <GalleryPlateCard
+                key={item.file}
+                item={item}
+                captionId={`${galleryId}-caption-${idx}`}
+                isPrinting={isPrinting}
+                isMapPickerOpen={openMapPickerFile === item.file}
+                hasJumpToMap={Boolean(onJumpToMap)}
+                onSelectCardImage={handleSelectCardImage}
+                onComparePair={setComparePair}
+                onStartCustomCompare={handleStartCardCustomCompare}
+                onToggleMapPicker={handleToggleMapPicker}
+                onCloseMapPicker={handleCloseMapPicker}
+                onJumpToCardMap={handleJumpToCardMap}
+              />
+            ))}
           </div>
 
           {!isPrinting && remainingCount > 0 && (

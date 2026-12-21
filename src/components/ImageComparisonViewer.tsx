@@ -34,7 +34,10 @@ import {
   useState,
 } from 'react';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
-import { COMPARISON_PLATES_BY_FILE } from '../data/comparisonPlatesIndex';
+import {
+  getCachedComparisonPlate,
+  loadComparisonPlatesByFiles,
+} from '../data/comparisonPlatesShards';
 import { GALLERY_COUNT } from '../data/landingData';
 import { TIMELINE_EVENTS_BY_LANDMARK_ID } from '../data/landmarkTimelineIndex';
 import { STORY_SUMMARY_BASES } from '../data/localStoriesIndex';
@@ -321,7 +324,7 @@ function AlternatePlateSelect({
         className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs text-ink-primary"
       >
         {alternates.map((file) => {
-          const entry = COMPARISON_PLATES_BY_FILE.get(file);
+          const entry = getCachedComparisonPlate(file);
           return (
             <option key={file} value={file}>
               {entry ? `${entry.date} — ${entry.caption}` : file}
@@ -399,7 +402,7 @@ function SearchablePlatePicker({
     const combined = [...curatedFirst, ...rest];
     // Ensure currently selected plate is always present in the options list
     if (!combined.some((item) => item.file === value)) {
-      const current = galleryByFile.get(value) ?? COMPARISON_PLATES_BY_FILE.get(value);
+      const current = galleryByFile.get(value) ?? getCachedComparisonPlate(value);
       if (current) combined.unshift(current);
     }
     return {
@@ -532,6 +535,9 @@ export default function ImageComparisonViewer({
   const isCustomMode = selectedPairId === 'custom';
   const activeIndex = isCustomMode ? -1 : (COMPARISON_PAIR_INDEX_BY_ID.get(selectedPairId) ?? 0);
 
+  const [shardedPlates, setShardedPlates] = useState<ReadonlyMap<string, GalleryItem>>(
+    () => new Map()
+  );
   const [lazyGallery, setLazyGallery] = useState<{
     items: readonly GalleryItem[];
     byFile: ReadonlyMap<string, GalleryItem>;
@@ -539,7 +545,8 @@ export default function ImageComparisonViewer({
 
   const resolvePlate = useCallback(
     (file: string): GalleryItem | undefined => {
-      const indexed = COMPARISON_PLATES_BY_FILE.get(file) ?? lazyGallery?.byFile.get(file);
+      const indexed =
+        shardedPlates.get(file) ?? getCachedComparisonPlate(file) ?? lazyGallery?.byFile.get(file);
       if (indexed) return indexed;
       if (!lazyGallery && file) {
         return {
@@ -555,13 +562,15 @@ export default function ImageComparisonViewer({
       }
       return undefined;
     },
-    [lazyGallery]
+    [shardedPlates, lazyGallery]
   );
 
   const hasPlate = useCallback(
     (file: string): boolean =>
-      COMPARISON_PLATES_BY_FILE.has(file) || Boolean(lazyGallery?.byFile.has(file)),
-    [lazyGallery]
+      shardedPlates.has(file) ||
+      Boolean(getCachedComparisonPlate(file)) ||
+      Boolean(lazyGallery?.byFile.has(file)),
+    [shardedPlates, lazyGallery]
   );
 
   const defaultCustomBefore = lazyGallery?.items[0]?.file ?? COMPARISON_PAIRS[0].beforeFile;
@@ -880,6 +889,17 @@ export default function ImageComparisonViewer({
     }
   }, []);
 
+  const zoomRafIdRef = useRef<number | null>(null);
+  const pendingScaleRef = useRef<number | null>(null);
+  const pinchStageRectRef = useRef<{ width: number; height: number } | null>(null);
+
+  const cancelZoomRaf = useCallback(() => {
+    if (zoomRafIdRef.current !== null && typeof window !== 'undefined') {
+      window.cancelAnimationFrame?.(zoomRafIdRef.current);
+      zoomRafIdRef.current = null;
+    }
+  }, []);
+
   const applyFadeDomPercent = useCallback((pct: number) => {
     if (fadeOverlayRef.current) {
       fadeOverlayRef.current.style.opacity = String(pct / 100);
@@ -982,6 +1002,9 @@ export default function ImageComparisonViewer({
     cancelWipeRaf();
     cancelFadeRaf();
     cancelPanRaf();
+    cancelZoomRaf();
+    pendingScaleRef.current = null;
+    pinchStageRectRef.current = null;
     const nextPos =
       typeof controlledComparePosition === 'number' && Number.isFinite(controlledComparePosition)
         ? clampPercent(controlledComparePosition)
@@ -1005,6 +1028,7 @@ export default function ImageComparisonViewer({
     cancelFadeRaf,
     cancelPanRaf,
     cancelWipeRaf,
+    cancelZoomRaf,
     resetComparisonLink,
   ]);
 
@@ -1073,32 +1097,107 @@ export default function ImageComparisonViewer({
       cancelWipeRaf();
       cancelFadeRaf();
       cancelPanRaf();
+      cancelZoomRaf();
+      pendingScaleRef.current = null;
+      pinchStageRectRef.current = null;
     };
-  }, [cancelWipeRaf, cancelFadeRaf, cancelPanRaf]);
+  }, [cancelWipeRaf, cancelFadeRaf, cancelPanRaf, cancelZoomRaf]);
 
-  // Re-clamp pan when mode or window size changes
+  // Re-clamp pan when mode or window size changes (reads scaleRef so resize listener is not re-attached on every zoom tick)
   useEffect(() => {
     const clampCurrentPan = () => {
       const stage = mode === 'wipe' ? wipeStageRef.current : activeStageRef.current;
       if (!stage) return;
       const rect = stage.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
-        setPan((prev) => clampLightboxPan(prev, scale, rect.width, rect.height));
+        setPan((prev) => clampLightboxPan(prev, scaleRef.current, rect.width, rect.height));
       }
     };
     clampCurrentPan();
     if (typeof window === 'undefined') return;
     window.addEventListener('resize', clampCurrentPan);
     return () => window.removeEventListener('resize', clampCurrentPan);
-  }, [mode, scale]);
+  }, [mode]);
+
+  const filteredBrowserPairs = useMemo(() => {
+    const tokens = tokenizeQuery(browserQuery);
+    if (tokens.length === 0) return COMPARISON_PAIRS;
+    return COMPARISON_PAIRS.filter((pair) =>
+      matchesPreNormalizedTokens(
+        normalizeSearchText(`${pair.title} ${pair.location} ${pair.notes}`),
+        tokens
+      )
+    );
+  }, [browserQuery]);
+
+  const activeShardFiles = useMemo(() => {
+    const files = new Set<string>([
+      activePair.beforeFile,
+      activePair.afterFile,
+      beforeFile,
+      afterFile,
+      ...beforeAlternates,
+      ...afterAlternates,
+    ]);
+    if (controlledCustomBeforeFile) files.add(controlledCustomBeforeFile);
+    if (controlledCustomAfterFile) files.add(controlledCustomAfterFile);
+    if (browserOpen) {
+      for (const pair of filteredBrowserPairs) {
+        files.add(pair.beforeFile);
+      }
+    }
+    return [...files].filter(Boolean);
+  }, [
+    activePair.beforeFile,
+    activePair.afterFile,
+    beforeFile,
+    afterFile,
+    beforeAlternates,
+    afterAlternates,
+    controlledCustomBeforeFile,
+    controlledCustomAfterFile,
+    browserOpen,
+    filteredBrowserPairs,
+  ]);
+
+  useEffect(() => {
+    const missing = activeShardFiles.filter(
+      (file) => !shardedPlates.has(file) && !getCachedComparisonPlate(file)
+    );
+    if (missing.length === 0) return;
+    let active = true;
+    void loadComparisonPlatesByFiles(missing)
+      .then((loaded) => {
+        if (!active || loaded.size === 0) return;
+        setShardedPlates((prev) => {
+          const next = new Map(prev);
+          for (const [k, v] of loaded.entries()) {
+            next.set(k, v);
+          }
+          return next;
+        });
+      })
+      .catch(() => {
+        // Non-fatal: fallback metadata remains usable
+      });
+    return () => {
+      active = false;
+    };
+  }, [activeShardFiles, shardedPlates]);
 
   const needsFullGallery =
     isCustomMode ||
     customPickerOpen ||
     Boolean(
-      controlledCustomBeforeFile && !COMPARISON_PLATES_BY_FILE.has(controlledCustomBeforeFile)
+      controlledCustomBeforeFile &&
+        !shardedPlates.has(controlledCustomBeforeFile) &&
+        !getCachedComparisonPlate(controlledCustomBeforeFile)
     ) ||
-    Boolean(controlledCustomAfterFile && !COMPARISON_PLATES_BY_FILE.has(controlledCustomAfterFile));
+    Boolean(
+      controlledCustomAfterFile &&
+        !shardedPlates.has(controlledCustomAfterFile) &&
+        !getCachedComparisonPlate(controlledCustomAfterFile)
+    );
 
   useEffect(() => {
     if (!needsFullGallery || lazyGallery) return;
@@ -1171,17 +1270,6 @@ export default function ImageComparisonViewer({
 
   const plateFitClass = plateFit === 'contain' ? 'object-contain' : 'object-cover';
 
-  const filteredBrowserPairs = useMemo(() => {
-    const tokens = tokenizeQuery(browserQuery);
-    if (tokens.length === 0) return COMPARISON_PAIRS;
-    return COMPARISON_PAIRS.filter((pair) =>
-      matchesPreNormalizedTokens(
-        normalizeSearchText(`${pair.title} ${pair.location} ${pair.notes}`),
-        tokens
-      )
-    );
-  }, [browserQuery]);
-
   const handleCopyComparisonLink = useCallback(async () => {
     const includePosition = mode === 'wipe' || mode === 'fade';
     const currentPos = mode === 'fade' ? fadeOpacity : sliderPos;
@@ -1244,44 +1332,77 @@ export default function ImageComparisonViewer({
   }, [mode]);
 
   const updateScale = useCallback(
-    (nextRaw: number) => {
+    (nextRaw: number, cachedStageDims?: { width: number; height: number }) => {
       const nextScale = clampLightboxScale(nextRaw);
+      scaleRef.current = nextScale;
       setScale(nextScale);
       if (nextScale <= LIGHTBOX_MIN_SCALE) {
-        setPan({ x: 0, y: 0 });
+        setPan((prev) => (prev.x === 0 && prev.y === 0 ? prev : { x: 0, y: 0 }));
       } else {
-        const { width, height } = getStageDimensions();
+        const { width, height } = cachedStageDims ?? getStageDimensions();
         setPan((prev) => clampLightboxPan(prev, nextScale, width, height));
       }
     },
     [getStageDimensions]
   );
 
+  const scheduleScaleCommit = useCallback(
+    (nextRaw: number, cachedStageDims?: { width: number; height: number }) => {
+      const nextScale = clampLightboxScale(nextRaw);
+      pendingScaleRef.current = nextScale;
+      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        if (zoomRafIdRef.current === null) {
+          zoomRafIdRef.current = window.requestAnimationFrame(() => {
+            zoomRafIdRef.current = null;
+            const target = pendingScaleRef.current;
+            pendingScaleRef.current = null;
+            if (target !== null) {
+              updateScale(target, pinchStageRectRef.current ?? cachedStageDims);
+            }
+          });
+        }
+      } else {
+        pendingScaleRef.current = null;
+        updateScale(nextScale, cachedStageDims);
+      }
+    },
+    [updateScale]
+  );
+
   const handleZoomIn = useCallback(() => {
+    cancelZoomRaf();
+    pendingScaleRef.current = null;
     updateScale(stepLightboxZoom(scale, 'in'));
-  }, [scale, updateScale]);
+  }, [scale, updateScale, cancelZoomRaf]);
 
   const handleZoomOut = useCallback(() => {
+    cancelZoomRaf();
+    pendingScaleRef.current = null;
     updateScale(stepLightboxZoom(scale, 'out'));
-  }, [scale, updateScale]);
+  }, [scale, updateScale, cancelZoomRaf]);
 
   const handleZoomReset = useCallback(() => {
+    cancelZoomRaf();
+    pendingScaleRef.current = null;
+    scaleRef.current = LIGHTBOX_MIN_SCALE;
     setScale(LIGHTBOX_MIN_SCALE);
-    setPan({ x: 0, y: 0 });
-  }, []);
+    setPan((prev) => (prev.x === 0 && prev.y === 0 ? prev : { x: 0, y: 0 }));
+  }, [cancelZoomRaf]);
 
   const handleStageDoubleClick = useCallback(() => {
     if (scale > LIGHTBOX_MIN_SCALE) {
       handleZoomReset();
     } else {
+      cancelZoomRaf();
+      pendingScaleRef.current = null;
       updateScale(2);
     }
-  }, [scale, handleZoomReset, updateScale]);
+  }, [scale, handleZoomReset, updateScale, cancelZoomRaf]);
 
   const scaleRef = useRef(scale);
   scaleRef.current = scale;
-  const updateScaleRef = useRef(updateScale);
-  updateScaleRef.current = updateScale;
+  const scheduleScaleCommitRef = useRef(scheduleScaleCommit);
+  scheduleScaleCommitRef.current = scheduleScaleCommit;
 
   // Attach native non-passive wheel listeners to every active stage element so zooming suppresses page scroll
   // biome-ignore lint/correctness/useExhaustiveDependencies: re-attach listeners when active mode or pair mounts new stage refs
@@ -1292,11 +1413,11 @@ export default function ImageComparisonViewer({
     if (stages.length === 0) return;
 
     const handleNativeWheel = (event: WheelEvent) => {
-      const currentScale = scaleRef.current;
+      const currentScale = pendingScaleRef.current ?? scaleRef.current;
       if (!event.ctrlKey && !event.metaKey && currentScale <= LIGHTBOX_MIN_SCALE) return;
       event.preventDefault();
       const direction = event.deltaY < 0 ? 'in' : 'out';
-      updateScaleRef.current(stepLightboxZoom(currentScale, direction));
+      scheduleScaleCommitRef.current(stepLightboxZoom(currentScale, direction));
     };
 
     for (const stage of stages) {
@@ -1482,7 +1603,8 @@ export default function ImageComparisonViewer({
         const dist = Math.hypot(dx, dy);
         if (dist > 0) {
           pinchStartDistRef.current = dist;
-          pinchStartScaleRef.current = scaleRef.current;
+          pinchStartScaleRef.current = pendingScaleRef.current ?? scaleRef.current;
+          pinchStageRectRef.current = getStageDimensions();
         }
         return;
       }
@@ -1508,7 +1630,7 @@ export default function ImageComparisonViewer({
         }
       }
     },
-    [cancelPanRaf, cancelWipeRaf, handleStageDoubleClick]
+    [cancelPanRaf, cancelWipeRaf, getStageDimensions, handleStageDoubleClick]
   );
 
   const handleStageTouchMove = useCallback(
@@ -1518,18 +1640,31 @@ export default function ImageComparisonViewer({
         const dy = event.touches[0].clientY - event.touches[1].clientY;
         const dist = Math.hypot(dx, dy);
         if (dist > 0) {
-          updateScale((pinchStartScaleRef.current * dist) / pinchStartDistRef.current);
+          scheduleScaleCommit(
+            (pinchStartScaleRef.current * dist) / pinchStartDistRef.current,
+            pinchStageRectRef.current ?? undefined
+          );
         }
       }
     },
-    [updateScale]
+    [scheduleScaleCommit]
   );
 
-  const handleStageTouchEnd = useCallback((event: ReactTouchEvent<HTMLDivElement>) => {
-    if (event.touches.length < 2) {
-      pinchStartDistRef.current = null;
-    }
-  }, []);
+  const handleStageTouchEnd = useCallback(
+    (event: ReactTouchEvent<HTMLDivElement>) => {
+      if (event.touches.length < 2) {
+        if (pendingScaleRef.current !== null) {
+          const finalScale = pendingScaleRef.current;
+          cancelZoomRaf();
+          pendingScaleRef.current = null;
+          updateScale(finalScale, pinchStageRectRef.current ?? undefined);
+        }
+        pinchStartDistRef.current = null;
+        pinchStageRectRef.current = null;
+      }
+    },
+    [cancelZoomRaf, updateScale]
+  );
 
   const handleStageKeyDown = useCallback(
     (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -2013,7 +2148,8 @@ export default function ImageComparisonViewer({
                 {filteredBrowserPairs.map((pair) => {
                   const pairIdx = COMPARISON_PAIR_INDEX_BY_ID.get(pair.id) ?? 0;
                   const isCurrent = pair.id === activePair.id;
-                  const thumbItem = COMPARISON_PLATES_BY_FILE.get(pair.beforeFile);
+                  const thumbItem =
+                    shardedPlates.get(pair.beforeFile) ?? getCachedComparisonPlate(pair.beforeFile);
                   return (
                     <button
                       key={pair.id}
@@ -2588,10 +2724,8 @@ export default function ImageComparisonViewer({
                   label="Historic (“Then”) plate:"
                   value={beforeFile}
                   curatedAlternates={beforeAlternates}
-                  galleryItems={
-                    lazyGallery?.items ?? Array.from(COMPARISON_PLATES_BY_FILE.values())
-                  }
-                  galleryByFile={lazyGallery?.byFile ?? COMPARISON_PLATES_BY_FILE}
+                  galleryItems={lazyGallery?.items ?? Array.from(shardedPlates.values())}
+                  galleryByFile={lazyGallery?.byFile ?? shardedPlates}
                   onChange={(file) => handleSelectAnyPlate('before', file)}
                 />
                 <SearchablePlatePicker
@@ -2599,10 +2733,8 @@ export default function ImageComparisonViewer({
                   label="Modern (“Now”) plate:"
                   value={afterFile}
                   curatedAlternates={afterAlternates}
-                  galleryItems={
-                    lazyGallery?.items ?? Array.from(COMPARISON_PLATES_BY_FILE.values())
-                  }
-                  galleryByFile={lazyGallery?.byFile ?? COMPARISON_PLATES_BY_FILE}
+                  galleryItems={lazyGallery?.items ?? Array.from(shardedPlates.values())}
+                  galleryByFile={lazyGallery?.byFile ?? shardedPlates}
                   onChange={(file) => handleSelectAnyPlate('after', file)}
                 />
               </div>

@@ -451,12 +451,17 @@ export function validateCandidateTranscription(draft, options = {}) {
  * excluded homonyms, excluded TNA IDs, and disallowed domains.
  *
  * @param {unknown} draft
- * @param {{ schema?: Record<string, unknown> }} [options]
+ * @param {{ schema?: Record<string, unknown>, skipSchemaValidation?: boolean }} [options]
  * @returns {{ valid: boolean, errors: string[] }}
  */
 export function validateCandidateSecondaryLead(draft, options = {}) {
-  const schema = options.schema ?? loadSecondaryLeadsSchema();
-  const errors = validateAgainstSchema(draft, { $ref: '#/$defs/SecondaryLead' }, schema, '$');
+  let errors;
+  if (options.skipSchemaValidation) {
+    errors = [];
+  } else {
+    const schema = options.schema ?? loadSecondaryLeadsSchema();
+    errors = validateAgainstSchema(draft, { $ref: '#/$defs/SecondaryLead' }, schema, '$');
+  }
 
   if (!draft || typeof draft !== 'object' || Array.isArray(draft)) {
     return { valid: false, errors };

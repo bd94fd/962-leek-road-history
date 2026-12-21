@@ -20,13 +20,19 @@ import {
   type StatutoryHeritageRecord,
 } from '../../data/mapData';
 import type { CanonicalWmsId } from '../../data/mapRegistry';
-import { renderClusteredLeafletPins } from '../../hooks/useLeafletClusteredPins';
 import {
   ensureComparisonPanes,
   type MountedGeoJsonOverlayEntry,
   syncGeoJsonOverlays,
   syncWmsOverlays,
 } from '../../utils/leafletLayerHelper';
+import {
+  clusterProjectedPins,
+  computeSpiderfyPositions,
+  findCoincidentPinGroups,
+  getClusterRadiusForZoom,
+  type ProjectedPin,
+} from '../../utils/mapClustering';
 import type { ParsedCoordinateQuery } from '../../utils/osgb';
 import type { HistoricOverlayInstance } from '../../utils/splitClip';
 import type { LiveOsgbReadoutHandle } from './HistoricMapWidgets';
@@ -181,16 +187,37 @@ export function useSideBySideRightMap({
   const onSelectTourStopRef = useRef(onSelectTourStop);
   onSelectTourStopRef.current = onSelectTourStop;
   const rightPrevSelectedIdRef = useRef<string | null>(null);
+  const rightPrevSpiderfyKeyRef = useRef<string>('');
+  const rightMapZoomRef = useRef<number>(mapZoom);
+  rightMapZoomRef.current = mapZoom;
+  const rightSpottedIdsRef = useRef<ReadonlySet<string> | undefined>(spottedIds);
+  rightSpottedIdsRef.current = spottedIds;
   const rightMarkerByIdRef = useRef<
     Map<
       string,
       {
         marker: L.Marker;
         landmark: MapLandmark;
+        lat: number;
+        lon: number;
         trailStopNumber?: number;
         trailAccentColor?: string;
+        storyId?: string;
         spotted: boolean;
         isSelected: boolean;
+      }
+    >
+  >(new Map());
+  const rightClusterMarkerByIdRef = useRef<
+    Map<
+      string,
+      {
+        id: string;
+        marker: L.Marker;
+        lat: number;
+        lon: number;
+        count: number;
+        hasSelected: boolean;
       }
     >
   >(new Map());
@@ -291,8 +318,28 @@ export function useSideBySideRightMap({
     const leftCrosshair = createCrosshairMarker(leftMap);
     const rightCrosshair = createCrosshairMarker(rightMap);
 
+    const VIEWPORT_SYNC_EPSILON = 1e-7;
+    const isSameViewport = (source: L.Map, target: L.Map): boolean => {
+      if (
+        typeof source.getCenter !== 'function' ||
+        typeof source.getZoom !== 'function' ||
+        typeof target.getCenter !== 'function' ||
+        typeof target.getZoom !== 'function'
+      ) {
+        return false;
+      }
+      const srcCenter = source.getCenter();
+      const dstCenter = target.getCenter();
+      return (
+        Math.abs(srcCenter.lat - dstCenter.lat) < VIEWPORT_SYNC_EPSILON &&
+        Math.abs(srcCenter.lng - dstCenter.lng) < VIEWPORT_SYNC_EPSILON &&
+        source.getZoom() === target.getZoom()
+      );
+    };
+
     const syncLeftToRight = () => {
       if (isSyncingMapsRef.current) return;
+      if (isSameViewport(leftMap, rightMap)) return;
       isSyncingMapsRef.current = true;
       try {
         rightMap.setView(leftMap.getCenter(), leftMap.getZoom(), { animate: false });
@@ -303,6 +350,7 @@ export function useSideBySideRightMap({
 
     const syncRightToLeft = () => {
       if (isSyncingMapsRef.current) return;
+      if (isSameViewport(rightMap, leftMap)) return;
       isSyncingMapsRef.current = true;
       try {
         leftMap.setView(rightMap.getCenter(), rightMap.getZoom(), { animate: false });
@@ -311,21 +359,75 @@ export function useSideBySideRightMap({
       }
     };
 
+    let leftMoveRafId: number | null = null;
+    let pendingLeftLatLng: L.LatLng | null = null;
+    let rightMoveRafId: number | null = null;
+    let pendingRightLatLng: L.LatLng | null = null;
+
+    const cancelLeftMoveRaf = () => {
+      if (leftMoveRafId !== null && typeof window !== 'undefined') {
+        window.cancelAnimationFrame?.(leftMoveRafId);
+        leftMoveRafId = null;
+      }
+      pendingLeftLatLng = null;
+    };
+
+    const cancelRightMoveRaf = () => {
+      if (rightMoveRafId !== null && typeof window !== 'undefined') {
+        window.cancelAnimationFrame?.(rightMoveRafId);
+        rightMoveRafId = null;
+      }
+      pendingRightLatLng = null;
+    };
+
     const handleLeftMouseMove = (event: L.LeafletMouseEvent) => {
-      if (event?.latlng) {
-        rightCrosshair.move(event.latlng);
+      if (!event?.latlng) return;
+      pendingLeftLatLng = event.latlng;
+      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        if (leftMoveRafId === null) {
+          leftMoveRafId = window.requestAnimationFrame(() => {
+            leftMoveRafId = null;
+            const latlng = pendingLeftLatLng;
+            pendingLeftLatLng = null;
+            if (latlng) {
+              rightCrosshair.move(latlng);
+            }
+          });
+        }
+      } else {
+        const latlng = pendingLeftLatLng;
+        pendingLeftLatLng = null;
+        rightCrosshair.move(latlng);
       }
     };
     const handleLeftMouseOut = () => {
+      cancelLeftMoveRaf();
       rightCrosshair.hide();
     };
     const handleRightMouseMove = (event: L.LeafletMouseEvent) => {
-      if (event?.latlng) {
-        leftCrosshair.move(event.latlng);
-        osgbReadoutRef.current?.setCoords(event.latlng.lat, event.latlng.lng);
+      if (!event?.latlng) return;
+      pendingRightLatLng = event.latlng;
+      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        if (rightMoveRafId === null) {
+          rightMoveRafId = window.requestAnimationFrame(() => {
+            rightMoveRafId = null;
+            const latlng = pendingRightLatLng;
+            pendingRightLatLng = null;
+            if (latlng) {
+              leftCrosshair.move(latlng);
+              osgbReadoutRef.current?.setCoords(latlng.lat, latlng.lng);
+            }
+          });
+        }
+      } else {
+        const latlng = pendingRightLatLng;
+        pendingRightLatLng = null;
+        leftCrosshair.move(latlng);
+        osgbReadoutRef.current?.setCoords(latlng.lat, latlng.lng);
       }
     };
     const handleRightMouseOut = () => {
+      cancelRightMoveRaf();
       leftCrosshair.hide();
     };
 
@@ -358,6 +460,8 @@ export function useSideBySideRightMap({
       rightMap.off?.('mousemove', handleRightMouseMove);
       rightMap.off?.('mouseout', handleRightMouseOut);
       rightMap.off?.('click', onMapClick);
+      cancelLeftMoveRaf();
+      cancelRightMoveRaf();
       leftCrosshair.hide();
       rightCrosshair.hide();
       unmountComparisonLayer(rightBaseTileRef, 'right-base', { slot: 'base', map: rightMap });
@@ -377,7 +481,9 @@ export function useSideBySideRightMap({
       rightUserLocGroupRef.current = null;
       rightRouteGroupRef.current = null;
       rightMarkerByIdRef.current.clear();
+      rightClusterMarkerByIdRef.current.clear();
       rightClusterByLandmarkIdRef.current.clear();
+      rightPrevSpiderfyKeyRef.current = '';
       rightPrevSelectedIdRef.current = null;
       rightMap.remove();
       rightMapInstanceRef.current = null;
@@ -431,7 +537,7 @@ export function useSideBySideRightMap({
     rightBaseTileRef,
   ]);
 
-  // 1. Landmark & clustered pin markers (excludes selectedLandmarkId; selection updates in place)
+  // 1. Landmark & clustered pin markers (reconciled in place; excludes selectedLandmarkId & spottedIds)
   useEffect(() => {
     const rightMap = rightMapInstanceRef.current;
     const markersGroup = rightMarkersGroupRef.current;
@@ -440,9 +546,9 @@ export function useSideBySideRightMap({
       return;
     }
 
-    rightMarkerByIdRef.current.clear();
-    rightClusterByLandmarkIdRef.current.clear();
     const activeSelectedId = rightSelectedIdRef.current;
+    const currentSpottedIds = rightSpottedIdsRef.current;
+    rightClusterByLandmarkIdRef.current.clear();
 
     const handleRightMarkerClick = (lm: MapLandmark) => {
       if (measureModeRef.current !== 'off') return;
@@ -462,42 +568,224 @@ export function useSideBySideRightMap({
       onSelectLandmark(lm, { scrollAndFocus: false });
     };
 
-    if (selectedTrailId || tourActive) {
-      markersGroup.clearLayers();
-      spiderfyGroup.clearLayers();
-      const trailAccentColor = selectedTrailId
-        ? (activeAdventure?.accentColor ?? getAdventureById(selectedTrailId)?.accentColor)
-        : undefined;
-      const tourStopsByLandmarkId = new Map<string, number[]>();
-      if (tourActive) {
-        activeTourStops.forEach((stop, idx) => {
-          const list = tourStopsByLandmarkId.get(stop.landmarkId) ?? [];
-          list.push(idx);
-          tourStopsByLandmarkId.set(stop.landmarkId, list);
-        });
+    const trailAccentColor = selectedTrailId
+      ? (activeAdventure?.accentColor ?? getAdventureById(selectedTrailId)?.accentColor)
+      : undefined;
+    const tourStopsByLandmarkId = new Map<string, number[]>();
+    if (tourActive) {
+      activeTourStops.forEach((stop, idx) => {
+        const list = tourStopsByLandmarkId.get(stop.landmarkId) ?? [];
+        list.push(idx);
+        tourStopsByLandmarkId.set(stop.landmarkId, list);
+      });
+    }
+
+    const desiredLandmarks = new Map<string, { landmark: MapLandmark; lat: number; lon: number }>();
+    const desiredClusters = new Map<
+      string,
+      {
+        id: string;
+        lat: number;
+        lon: number;
+        pins: ProjectedPin<MapLandmark>[];
+        hasSelected: boolean;
       }
+    >();
+    const desiredSpiderfyLines: {
+      from: [number, number];
+      to: [number, number];
+      dashArray: string;
+      opacity: number;
+    }[] = [];
+
+    const canProject =
+      typeof rightMap.latLngToLayerPoint === 'function' &&
+      typeof rightMap.layerPointToLatLng === 'function';
+
+    if (selectedTrailId || tourActive || !canProject) {
       for (const lm of filteredLandmarks) {
-        const isSelected = activeSelectedId === lm.id;
-        const trailInfo =
-          selectedTrailId && !tourActive ? trailStoryByLandmarkId?.get(lm.id) : undefined;
-        const tourStopIndices = tourActive ? tourStopsByLandmarkId.get(lm.id) : undefined;
-        const activeTourStopIdx =
-          tourStopIndices && tourStopIndices.length > 0
-            ? tourStopIndices.includes(tourStepIndex)
-              ? tourStepIndex
-              : tourStopIndices[0]
-            : undefined;
-        const stopNumber =
-          activeTourStopIdx !== undefined
-            ? activeTourStops[activeTourStopIdx]?.stepNumber
-            : trailInfo?.stopNumber;
-        const accentColor = tourActive ? activeTour.routeColor : trailAccentColor;
-        const spotted = trailInfo ? Boolean(spottedIds?.has(trailInfo.story.id)) : false;
+        desiredLandmarks.set(lm.id, { landmark: lm, lat: lm.lat, lon: lm.lon });
+      }
+    } else {
+      const projected: ProjectedPin<MapLandmark>[] = filteredLandmarks.map((landmark) => {
+        const pt = rightMap.latLngToLayerPoint([landmark.lat, landmark.lon]);
+        return {
+          id: landmark.id,
+          lat: landmark.lat,
+          lon: landmark.lon,
+          x: pt.x,
+          y: pt.y,
+          item: landmark,
+        };
+      });
+
+      const fanOutSpiderfyPins = (
+        pins: ProjectedPin<MapLandmark>[],
+        centerPoint: { x: number; y: number },
+        hubLatLng: [number, number],
+        dashArray: string,
+        opacity: number,
+        radiusPx?: number
+      ) => {
+        const offsets = computeSpiderfyPositions(centerPoint, pins.length, radiusPx);
+        pins.forEach((pin, idx) => {
+          const offset = offsets[idx];
+          const fannedLatLng = rightMap.layerPointToLatLng(L.point(offset.x, offset.y));
+          desiredSpiderfyLines.push({
+            from: hubLatLng,
+            to: [fannedLatLng.lat, fannedLatLng.lng],
+            dashArray,
+            opacity,
+          });
+          desiredLandmarks.set(pin.item.id, {
+            landmark: pin.item,
+            lat: fannedLatLng.lat,
+            lon: fannedLatLng.lng,
+          });
+        });
+      };
+
+      const radius = getClusterRadiusForZoom(mapZoom);
+      if (radius === 0) {
+        const { coincidentGroups, standalonePins } = findCoincidentPinGroups(projected, 5);
+        for (const pin of standalonePins) {
+          desiredLandmarks.set(pin.item.id, {
+            landmark: pin.item,
+            lat: pin.item.lat,
+            lon: pin.item.lon,
+          });
+        }
+        for (const groupPins of coincidentGroups) {
+          const cx = groupPins.reduce((acc, p) => acc + p.x, 0) / groupPins.length;
+          const cy = groupPins.reduce((acc, p) => acc + p.y, 0) / groupPins.length;
+          const hubLat = groupPins.reduce((acc, p) => acc + p.lat, 0) / groupPins.length;
+          const hubLon = groupPins.reduce((acc, p) => acc + p.lon, 0) / groupPins.length;
+          fanOutSpiderfyPins(groupPins, { x: cx, y: cy }, [hubLat, hubLon], '3 3', 0.75, 32);
+        }
+      } else {
+        const nodes = clusterProjectedPins(projected, radius);
+        for (const node of nodes) {
+          if (node.kind === 'single') {
+            desiredLandmarks.set(node.pin.item.id, {
+              landmark: node.pin.item,
+              lat: node.pin.item.lat,
+              lon: node.pin.item.lon,
+            });
+          } else if (expandedClusterId === node.id) {
+            fanOutSpiderfyPins(
+              node.pins,
+              { x: node.x, y: node.y },
+              [node.lat, node.lon],
+              '4 3',
+              0.8
+            );
+          } else {
+            desiredClusters.set(node.id, {
+              id: node.id,
+              lat: node.lat,
+              lon: node.lon,
+              pins: node.pins,
+              hasSelected: node.pins.some((p) => p.id === activeSelectedId),
+            });
+          }
+        }
+      }
+    }
+
+    const nextSpiderfyKey =
+      desiredSpiderfyLines.length === 0
+        ? ''
+        : desiredSpiderfyLines
+            .map(
+              (line) =>
+                `${line.from[0].toFixed(6)},${line.from[1].toFixed(6)}>${line.to[0].toFixed(6)},${line.to[1].toFixed(6)}:${line.dashArray}`
+            )
+            .join('|');
+    if (nextSpiderfyKey !== rightPrevSpiderfyKeyRef.current) {
+      spiderfyGroup.clearLayers();
+      for (const line of desiredSpiderfyLines) {
+        L.polyline([line.from, line.to], {
+          color: '#57524C',
+          weight: 1.5,
+          dashArray: line.dashArray,
+          opacity: line.opacity,
+        }).addTo(spiderfyGroup);
+      }
+      rightPrevSpiderfyKeyRef.current = nextSpiderfyKey;
+    }
+
+    const hasRemoveLayer = typeof markersGroup.removeLayer === 'function';
+    if (!hasRemoveLayer) {
+      markersGroup.clearLayers();
+      rightMarkerByIdRef.current.clear();
+      rightClusterMarkerByIdRef.current.clear();
+    } else {
+      for (const [id, entry] of rightMarkerByIdRef.current.entries()) {
+        if (!desiredLandmarks.has(id)) {
+          markersGroup.removeLayer(entry.marker);
+          rightMarkerByIdRef.current.delete(id);
+        }
+      }
+      for (const [id, entry] of rightClusterMarkerByIdRef.current.entries()) {
+        if (!desiredClusters.has(id)) {
+          markersGroup.removeLayer(entry.marker);
+          rightClusterMarkerByIdRef.current.delete(id);
+        }
+      }
+    }
+
+    for (const { landmark: lm, lat, lon } of desiredLandmarks.values()) {
+      const isSelected = activeSelectedId === lm.id;
+      const trailInfo =
+        selectedTrailId && !tourActive ? trailStoryByLandmarkId?.get(lm.id) : undefined;
+      const tourStopIndices = tourActive ? tourStopsByLandmarkId.get(lm.id) : undefined;
+      const activeTourStopIdx =
+        tourStopIndices && tourStopIndices.length > 0
+          ? tourStopIndices.includes(tourStepIndex)
+            ? tourStepIndex
+            : tourStopIndices[0]
+          : undefined;
+      const stopNumber =
+        activeTourStopIdx !== undefined
+          ? activeTourStops[activeTourStopIdx]?.stepNumber
+          : trailInfo?.stopNumber;
+      const accentColor = tourActive ? activeTour.routeColor : trailAccentColor;
+      const storyId = trailInfo?.story.id;
+      const spotted = storyId ? Boolean(currentSpottedIds?.has(storyId)) : false;
+
+      const existing = rightMarkerByIdRef.current.get(lm.id);
+      if (existing) {
+        if (existing.lat !== lat || existing.lon !== lon) {
+          existing.marker.setLatLng?.([lat, lon]);
+          existing.lat = lat;
+          existing.lon = lon;
+        }
+        const appearanceChanged =
+          existing.trailStopNumber !== stopNumber ||
+          existing.trailAccentColor !== accentColor ||
+          existing.spotted !== spotted ||
+          existing.isSelected !== isSelected ||
+          existing.landmark !== lm;
+        if (appearanceChanged) {
+          const icon =
+            stopNumber && accentColor
+              ? createNumberedStopIcon(stopNumber, accentColor, isSelected, spotted)
+              : createPinIcon(lm, isSelected);
+          existing.marker.setIcon(icon);
+          existing.marker.setZIndexOffset(isSelected ? 500 : lm.isTarget ? 450 : 200);
+          existing.landmark = lm;
+          existing.trailStopNumber = stopNumber;
+          existing.trailAccentColor = accentColor;
+          existing.spotted = spotted;
+          existing.isSelected = isSelected;
+        }
+        existing.storyId = storyId;
+      } else {
         const icon =
           stopNumber && accentColor
             ? createNumberedStopIcon(stopNumber, accentColor, isSelected, spotted)
             : createPinIcon(lm, isSelected);
-        const marker = L.marker([lm.lat, lm.lon], {
+        const marker = L.marker([lat, lon], {
           icon,
           title: stopNumber ? `Stop ${stopNumber}: ${lm.shortTitle}` : lm.shortTitle,
           alt: lm.shortTitle,
@@ -508,64 +796,75 @@ export function useSideBySideRightMap({
         rightMarkerByIdRef.current.set(lm.id, {
           marker,
           landmark: lm,
+          lat,
+          lon,
           trailStopNumber: stopNumber,
           trailAccentColor: accentColor,
+          storyId,
           spotted,
           isSelected,
         });
       }
-    } else {
-      renderClusteredLeafletPins({
-        map: rightMap,
-        items: filteredLandmarks,
-        markersLayer: markersGroup,
-        spiderfyLayer: spiderfyGroup,
-        expandedClusterId,
-        zoom: mapZoom,
-        selectedId: activeSelectedId,
-        renderSingleMarker: (lm, latLng, { isSelected }) => {
-          const marker = L.marker(latLng, {
-            icon: createPinIcon(lm, isSelected),
-            title: lm.shortTitle,
-            alt: lm.shortTitle,
-            zIndexOffset: isSelected ? 500 : lm.isTarget ? 450 : 200,
-          });
-          marker.on('click', () => handleRightMarkerClick(lm));
-          rightMarkerByIdRef.current.set(lm.id, {
-            marker,
-            landmark: lm,
-            spotted: false,
-            isSelected,
-          });
-          return marker;
-        },
-        renderClusterMarker: (cluster) => {
-          const hasSelected = cluster.pins.some((p) => p.id === activeSelectedId);
-          const marker = L.marker([cluster.lat, cluster.lon], {
-            icon: createClusterIcon(cluster.pins.length, hasSelected),
-            title: `${cluster.pins.length} landmarks clustered`,
-            alt: `${cluster.pins.length} landmarks clustered`,
-            zIndexOffset: hasSelected ? 450 : 250,
-          });
-          marker.on('click', () => {
-            if (mapZoom >= 17) {
-              setExpandedClusterId(cluster.id);
-            } else {
-              setMapView(rightMap, cluster.lat, cluster.lon, Math.min(18, mapZoom + 2));
-            }
-          });
-          const clusterEntry = {
-            id: cluster.id,
-            marker,
-            count: cluster.pins.length,
-            hasSelected,
-          };
-          for (const pin of cluster.pins) {
-            rightClusterByLandmarkIdRef.current.set(pin.id, clusterEntry);
+    }
+
+    for (const node of desiredClusters.values()) {
+      const count = node.pins.length;
+      const existingCluster = rightClusterMarkerByIdRef.current.get(node.id);
+      let clusterMarker: L.Marker;
+      if (existingCluster) {
+        clusterMarker = existingCluster.marker;
+        if (existingCluster.lat !== node.lat || existingCluster.lon !== node.lon) {
+          clusterMarker.setLatLng?.([node.lat, node.lon]);
+          existingCluster.lat = node.lat;
+          existingCluster.lon = node.lon;
+        }
+        if (existingCluster.count !== count || existingCluster.hasSelected !== node.hasSelected) {
+          clusterMarker.setIcon(createClusterIcon(count, node.hasSelected));
+          clusterMarker.setZIndexOffset(node.hasSelected ? 450 : 250);
+          existingCluster.count = count;
+          existingCluster.hasSelected = node.hasSelected;
+        }
+      } else {
+        clusterMarker = L.marker([node.lat, node.lon], {
+          icon: createClusterIcon(count, node.hasSelected),
+          title: `${count} landmarks clustered`,
+          alt: `${count} landmarks clustered`,
+          zIndexOffset: node.hasSelected ? 450 : 250,
+        });
+        clusterMarker.on('click', () => {
+          const latest = rightClusterMarkerByIdRef.current.get(node.id);
+          const currentZoom = rightMapZoomRef.current;
+          if (currentZoom >= 17) {
+            setExpandedClusterId(node.id);
+          } else {
+            setMapView(
+              rightMap,
+              latest?.lat ?? node.lat,
+              latest?.lon ?? node.lon,
+              Math.min(18, currentZoom + 2)
+            );
           }
-          return marker;
-        },
-      });
+        });
+        clusterMarker.addTo(markersGroup);
+        rightClusterMarkerByIdRef.current.set(node.id, {
+          id: node.id,
+          marker: clusterMarker,
+          lat: node.lat,
+          lon: node.lon,
+          count,
+          hasSelected: node.hasSelected,
+        });
+      }
+
+      const clusterEntry = {
+        id: node.id,
+        marker: clusterMarker,
+        count,
+        hasSelected: node.hasSelected,
+      };
+      for (const pin of node.pins) {
+        rightClusterByLandmarkIdRef.current.set(pin.id, clusterEntry);
+      }
     }
 
     rightPrevSelectedIdRef.current =
@@ -588,7 +887,6 @@ export function useSideBySideRightMap({
     activeTour,
     activeTourStops,
     tourStepIndex,
-    spottedIds,
     rightMapInstanceRef,
   ]);
 
@@ -652,6 +950,25 @@ export function useSideBySideRightMap({
       rightPrevSelectedIdRef.current = null;
     }
   }, [selectedLandmarkId, isSideBySide, rightMapReady]);
+
+  // 1c. Update only trail markers whose spotted state changed when a walking trail is active
+  useEffect(() => {
+    if (!isSideBySide || !rightMapReady || !selectedTrailId) return;
+    for (const entry of rightMarkerByIdRef.current.values()) {
+      if (!entry.storyId || !entry.trailStopNumber || !entry.trailAccentColor) continue;
+      const nextSpotted = Boolean(spottedIds?.has(entry.storyId));
+      if (nextSpotted === entry.spotted) continue;
+      entry.spotted = nextSpotted;
+      entry.marker.setIcon(
+        createNumberedStopIcon(
+          entry.trailStopNumber,
+          entry.trailAccentColor,
+          entry.isSelected,
+          nextSpotted
+        )
+      );
+    }
+  }, [selectedTrailId, spottedIds, isSideBySide, rightMapReady]);
 
   // 2. BGS Boreholes on rightMap
   useEffect(() => {

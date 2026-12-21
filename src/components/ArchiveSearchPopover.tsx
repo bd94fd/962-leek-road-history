@@ -158,7 +158,7 @@ const SearchSectionPillBar = memo(function SearchSectionPillBar({
                   : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
               }`}
             >
-              {group.section} ({group.hits.length})
+              {group.section} ({group.totalHitCount ?? group.hits.length})
             </button>
           );
         })}
@@ -466,7 +466,7 @@ const ArchiveSearchPopover = memo(function ArchiveSearchPopover({
                       className="px-2 py-1 text-xs font-mono-ref uppercase tracking-wider text-potteries-brick flex items-center justify-between"
                     >
                       <span>{group.section}</span>
-                      <span>{group.hits.length}</span>
+                      <span>{group.totalHitCount ?? group.hits.length}</span>
                     </div>
                     <div className="space-y-0.5">
                       {visibleHits.map((hit) => {
@@ -487,7 +487,7 @@ const ArchiveSearchPopover = memo(function ArchiveSearchPopover({
                         <SearchOverflowRow
                           option={overflowOption}
                           groupSection={group.section}
-                          groupHitCount={group.hits.length}
+                          groupHitCount={group.totalHitCount ?? group.hits.length}
                           isActive={overflowOption.index === activeIndex}
                           onRegisterRef={registerOptionRef}
                           onHoverIndex={onSetActiveIndex}

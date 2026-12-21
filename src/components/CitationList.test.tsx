@@ -41,7 +41,7 @@ afterEach(() => {
 });
 
 describe('CitationList — archived copy affordance', () => {
-  it('renders an archived copy link with a safe target and an accessible name', () => {
+  it('renders an archived copy link with a safe target and an accessible name', async () => {
     archiveById.set('test_source', {
       status: 'captured',
       timestamp: '20241105042318',
@@ -49,7 +49,7 @@ describe('CitationList — archived copy affordance', () => {
     });
     renderCitation();
 
-    const link = screen.getByRole('link', {
+    const link = await screen.findByRole('link', {
       name: 'Archived copy of Bucknall Colliery Plan captured 2024-11-05 (opens in new tab)',
     });
     expect(link.getAttribute('href')).toBe(
