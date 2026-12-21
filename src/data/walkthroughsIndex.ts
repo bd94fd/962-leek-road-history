@@ -72,6 +72,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0273,
     lon: -2.1566,
   },
+  'dividy-road-bucknall': {
+    shortTitle: 'Dividy Road (A5272), Bucknall',
+    lat: 53.0202,
+    lon: -2.1446,
+  },
   'eastwood-emma-bridgewater-pottery': {
     shortTitle: 'Eastwood & Emma Bridgewater Pottery',
     lat: 53.0209,
@@ -81,6 +86,16 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Eaves Farmhouse (Grade II, NHLE 1281183)',
     lat: 53.033405,
     lon: -2.12332,
+  },
+  'etruria-staircase-lock-caldon-junction': {
+    shortTitle: 'Etruria Staircase Lock & Junction',
+    lat: 53.0191,
+    lon: -2.1901,
+  },
+  'factory-bridge-british-aluminium-milton': {
+    shortTitle: 'Factory Bridge & British Aluminium, Milton',
+    lat: 53.0462,
+    lon: -2.1515,
   },
   'finney-gardens': {
     shortTitle: 'Finney Gardens',

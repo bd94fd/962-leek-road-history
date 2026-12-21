@@ -481,12 +481,14 @@ export function validateAudioManifest({
   }
   if (swPath && fs.existsSync(swPath)) {
     const swText = fs.readFileSync(swPath, 'utf8');
-    const swMatch = swText.match(/const\s+AUDIO_CACHE\s*=\s*['"]bucknall-archive-audio-v(\d+)['"]/);
+    const swMatch = swText.match(
+      /const\s+AUDIO_CACHE\s*=\s*['"]bucknall-archive-audio-v(\d+)(?:-[a-f0-9]+)?['"]/
+    );
     if (!swMatch) {
       addError('public/sw.js: missing AUDIO_CACHE bucknall-archive-audio-v<N> constant');
-    } else if (Number(swMatch[1]) < manifestVersion) {
+    } else if (Number(swMatch[1]) <= manifestVersion) {
       addError(
-        `Audio cache version lag: public/sw.js AUDIO_CACHE=v${swMatch[1]} lags behind src/data/audioManifest.json version=${manifestVersion}`
+        `Audio cache version lag: public/sw.js AUDIO_CACHE=v${swMatch[1]} lags behind src/data/audioManifest.json version=${manifestVersion} (expected v${manifestVersion + 1} or newer)`
       );
     }
   }
@@ -1325,63 +1327,48 @@ async function runCheckAssets() {
           `src/data/heroVariant.json is out of sync with src/data/imageVariants.json["${HERO_FILE}"]`
         );
       }
-      if (fs.existsSync(INDEX_HTML_PATH) && fs.existsSync(LOCAL_STORIES_INDEX_PATH)) {
+      if (fs.existsSync(INDEX_HTML_PATH) && fs.existsSync(LANDING_HERO_MEDIA_PATH)) {
         const html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
-        const localStoriesSource = fs.readFileSync(LOCAL_STORIES_INDEX_PATH, 'utf8');
-        const storiesStart = localStoriesSource.indexOf('STORY_SUMMARY_BASES');
-        if (storiesStart < 0) {
-          addError('src/data/localStoriesIndex.ts: could not locate STORY_SUMMARY_BASES');
+        const landingHeroFile = 'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg';
+        const landingVariant = variantsMap[landingHeroFile];
+        const landingAvif = landingVariant?.avif;
+        if (!landingVariant || !landingAvif) {
+          addError(
+            `src/data/imageVariants.json: missing AVIF variants for Explore landing hero "${landingHeroFile}"`
+          );
         } else {
-          const firstStoryHeroMatch = localStoriesSource
-            .slice(storiesStart)
-            .match(/heroImageFile:\s*['"]([^'"]+)['"]/);
-          const landingHeroFile = firstStoryHeroMatch?.[1];
-          if (!landingHeroFile) {
-            addError(
-              'src/data/localStoriesIndex.ts: could not extract STORY_SUMMARY_BASES[0].heroImageFile'
-            );
+          const preloadTagMatch = html.match(/<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/i);
+          if (!preloadTagMatch) {
+            addError('index.html: missing <link rel="preload" as="image"> for Explore hero');
           } else {
-            const landingVariant = variantsMap[landingHeroFile];
-            const landingAvif = landingVariant?.avif;
-            if (!landingVariant || !landingAvif) {
+            const preloadTag = preloadTagMatch[0];
+            if (!/type="image\/avif"/i.test(preloadTag)) {
+              addError('index.html: Explore hero preload must declare type="image/avif"');
+            }
+            if (!preloadTag.includes('imagesizes="(min-width: 1200px) 1152px, 100vw"')) {
               addError(
-                `src/data/imageVariants.json: missing AVIF variants for Explore landing hero "${landingHeroFile}"`
+                'index.html: Explore hero preload must declare imagesizes="(min-width: 1200px) 1152px, 100vw"'
               );
-            } else {
-              const preloadTagMatch = html.match(/<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/i);
-              if (!preloadTagMatch) {
-                addError('index.html: missing <link rel="preload" as="image"> for Explore hero');
-              } else {
-                const preloadTag = preloadTagMatch[0];
-                if (!/type="image\/avif"/i.test(preloadTag)) {
-                  addError('index.html: Explore hero preload must declare type="image/avif"');
-                }
-                if (!preloadTag.includes('imagesizes="(min-width: 1200px) 1152px, 100vw"')) {
-                  addError(
-                    'index.html: Explore hero preload must declare imagesizes="(min-width: 1200px) 1152px, 100vw"'
-                  );
-                }
-                if (!/fetchpriority="high"/i.test(preloadTag)) {
-                  addError('index.html: Explore hero preload must declare fetchpriority="high"');
-                }
-                if (preloadTag.includes('facade_966_964_962_leek_road')) {
-                  addError(
-                    'index.html: Explore hero preload must not preload stale facade_966_964_962_leek_road'
-                  );
-                }
-                const expectedAvifPaths = [
-                  landingAvif.w480,
-                  landingAvif.w640,
-                  landingAvif.w800,
-                  landingAvif.w1200,
-                  landingAvif.w1600,
-                  landingAvif.thumbNative ?? landingAvif.full,
-                ].filter(Boolean);
-                for (const expectedPath of expectedAvifPaths) {
-                  if (!preloadTag.includes(expectedPath)) {
-                    addError(`index.html: Explore hero AVIF preload is missing "${expectedPath}"`);
-                  }
-                }
+            }
+            if (!/fetchpriority="high"/i.test(preloadTag)) {
+              addError('index.html: Explore hero preload must declare fetchpriority="high"');
+            }
+            if (preloadTag.includes('facade_966_964_962_leek_road')) {
+              addError(
+                'index.html: Explore hero preload must not preload stale facade_966_964_962_leek_road'
+              );
+            }
+            const expectedAvifPaths = [
+              landingAvif.w480,
+              landingAvif.w640,
+              landingAvif.w800,
+              landingAvif.w1200,
+              landingAvif.w1600,
+              ...(landingAvif.w1600 ? [] : [landingAvif.thumbNative ?? landingAvif.full]),
+            ].filter(Boolean);
+            for (const expectedPath of expectedAvifPaths) {
+              if (!preloadTag.includes(expectedPath)) {
+                addError(`index.html: Explore hero AVIF preload is missing "${expectedPath}"`);
               }
             }
           }
@@ -1498,16 +1485,9 @@ async function runCheckAssets() {
       addError(`Failed to validate src/data/exploreMedia.json: ${err.message}`);
     }
 
-    const storiesStartIdx = localStoriesIndexContent.indexOf('STORY_SUMMARY_BASES');
-    const firstLandingHeroFile =
-      storiesStartIdx >= 0
-        ? localStoriesIndexContent
-            .slice(storiesStartIdx)
-            .match(/heroImageFile:\s*['"]([^'"]+)['"]/)?.[1]
-        : null;
     validateLandingHeroMedia({
       landingHeroMediaPath: LANDING_HERO_MEDIA_PATH,
-      expectedHeroFile: firstLandingHeroFile,
+      expectedHeroFile: 'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg',
       manifestByFile,
       variantsMap,
       addError,

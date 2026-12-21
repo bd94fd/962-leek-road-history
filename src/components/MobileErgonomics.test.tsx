@@ -42,14 +42,14 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       return el;
     });
     const allCards = storyGrid?.querySelectorAll('article') ?? [];
-    expect(allCards.length).toBe(28);
+    expect(allCards.length).toBe(32);
 
     for (const card of allCards) {
       expect(card.innerHTML).not.toContain('line-clamp-2');
     }
     unmount();
 
-    // Filter to a subset with count % 3 === 1 ('abbey' -> 7 stories) so the lead story card is promoted to lg:col-span-3
+    // Filter to a subset with count % 3 === 1 ('trains-canal' -> 10 stories) so the lead story card is promoted to lg:col-span-3
     render(
       <ExploreTab
         onSelectTab={vi.fn()}
@@ -57,7 +57,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         onJumpToMapLandmark={vi.fn()}
         onWalkTrailOnMap={vi.fn()}
         onOpenStory={vi.fn()}
-        initialQuery=""
+        initialAdventureId="trains-canal"
       />
     );
     const filteredGrid = await waitFor(() => {
@@ -839,9 +839,9 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     );
 
     const heroMedia = container.querySelector('section picture')?.parentElement?.parentElement;
-    expect(heroMedia?.className).toContain('aspect-[16/9]');
+    expect(heroMedia?.className).toContain('min-h-[188px]');
     expect(heroMedia?.className).toContain('sm:aspect-[19/10]');
-    expect(heroMedia?.className).toContain('min-h-[240px]');
+    expect(heroMedia?.className).toContain('sm:min-h-[360px]');
 
     const storyGrid = await waitFor(() => {
       const el = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3');
@@ -919,7 +919,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         />
       );
       await waitFor(() => {
-        expect(desktopExplore.container.querySelectorAll('article').length).toBe(28);
+        expect(desktopExplore.container.querySelectorAll('article').length).toBe(32);
       });
       const desktopNorthwood = desktopExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_aerial_northwood_park"]')
@@ -947,7 +947,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         />
       );
       await waitFor(() => {
-        expect(mobileExplore.container.querySelectorAll('article').length).toBe(28);
+        expect(mobileExplore.container.querySelectorAll('article').length).toBe(32);
       });
       const mobileNorthwood = mobileExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_aerial_northwood_park"]')
@@ -959,7 +959,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       expect(mobileWarMemorial?.getAttribute('data-explore-media-mode')).toBe('matte');
       mobileExplore.unmount();
 
-      // StoryReaderModal: wide 1.78:1 - 1.90:1 covers use archival matte on mobile 4:3 and cover on desktop 16:10
+      // StoryReaderModal: wide 1.78:1 - 1.90:1 covers stay cover on mobile 16:9 and desktop 16:10 (while 4:3 covers use matte on mobile 16:9)
       const wideIds = [
         'steam-trains-down-the-road',
         'northwood-park-schools-and-loop-line',
@@ -984,7 +984,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
             mobileReader.container
               .querySelector('[data-story-hero-media-mode]')
               ?.getAttribute('data-story-hero-media-mode')
-          ).toBe('matte');
+          ).toBe('cover');
         });
         mobileReader.unmount();
 

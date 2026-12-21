@@ -98,7 +98,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
       <div
         ref={mapWrapperRef}
         data-comparison-mode={comparisonMode}
-        className={`relative isolate z-0 w-full h-[76svh] min-h-[640px] sm:h-[520px] sm:min-h-0 lg:h-auto lg:flex-1 lg:min-h-0 ${
+        className={`relative isolate z-0 w-full h-[calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-env(safe-area-inset-bottom,0px)-10.75rem)] min-h-[340px] sm:h-[520px] sm:min-h-0 lg:h-auto lg:flex-1 lg:min-h-0 ${
           isSideBySide
             ? 'grid grid-cols-1 grid-rows-2 sm:grid-cols-2 sm:grid-rows-1 gap-1 bg-border-hairline'
             : 'bg-surface-muted'
@@ -197,7 +197,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
       {tourActive && (
         <nav
           aria-label="Mobile era tour controls"
-          className="lg:hidden px-3 py-2.5 bg-paper-bg border-t-2 border-potteries-brick space-y-2"
+          className="hidden md:block lg:hidden px-3 py-2.5 bg-paper-bg border-t-2 border-potteries-brick space-y-2"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="min-w-0 flex flex-wrap items-center gap-1.5 text-xs font-mono-ref">

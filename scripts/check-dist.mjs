@@ -197,12 +197,14 @@ const SW_BUILD_CACHE_PLACEHOLDER = '__BUILD_CACHE_VERSION__';
 const SW_PRECACHE_CHUNKS_PLACEHOLDER = '__PRECACHE_CORE_CHUNKS__';
 const SW_PRECACHE_TRAIL_CHUNKS_PLACEHOLDER = '__PRECACHE_TRAIL_CHUNKS__';
 const SW_STAMPED_CACHE_REGEX = /bucknall-archive-app-[0-9a-f]{12}/g;
+const SW_STAMPED_AUDIO_CACHE_REGEX = /(bucknall-archive-audio-v\d+)-[0-9a-f]{8}/g;
 const SW_STAMPED_CHUNKS_REGEX = /const CORE_CHUNK_URLS = \[[^\]]*\];/g;
 const SW_STAMPED_TRAIL_CHUNKS_REGEX = /const TRAIL_CODE_CHUNK_URLS = \[[^\]]*\];/g;
 
 function normalizeSwCacheVersion(swContent) {
   return swContent
     .replace(SW_STAMPED_CACHE_REGEX, `bucknall-archive-app-${SW_BUILD_CACHE_PLACEHOLDER}`)
+    .replace(SW_STAMPED_AUDIO_CACHE_REGEX, '$1')
     .replace(
       SW_STAMPED_CHUNKS_REGEX,
       `const CORE_CHUNK_URLS = /* ${SW_PRECACHE_CHUNKS_PLACEHOLDER} */ [];`

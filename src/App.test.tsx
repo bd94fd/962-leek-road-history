@@ -751,7 +751,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       screen.getByRole('heading', { level: 2, name: /Walks Through Time in Bucknall & Hanley/i })
     ).toBeTruthy();
     expect(
-      screen.getByRole('heading', { level: 2, name: /Stories Around Every Corner/i })
+      await screen.findByRole('heading', { level: 2, name: /Stories Around Every Corner/i })
     ).toBeTruthy();
     await user.click(screen.getByTestId('trails-passport-toggle'));
     expect(screen.getByRole('heading', { level: 2, name: /Walking Adventures/i })).toBeTruthy();
@@ -775,7 +775,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     await user.click(readStoryButtons[0]);
 
     const dialog = await screen.findByRole('dialog');
-    expect(within(dialog).getByText(/Look for this today/i)).toBeTruthy();
+    expect(await within(dialog).findByText(/Look for this today/i)).toBeTruthy();
     expect(within(dialog).getByText(/Quick Fact · Show a Kid/i)).toBeTruthy();
     expect(within(dialog).getByText(/Archive sources/i)).toBeTruthy();
 

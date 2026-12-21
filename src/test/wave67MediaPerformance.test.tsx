@@ -14,7 +14,7 @@ import {
 } from '../utils/offlineTrails';
 
 const SAVED_TRAIL_CACHE_NAME = 'bucknall-archive-saved-trails-v1';
-const AUDIO_CACHE_NAME = 'bucknall-archive-audio-v4';
+const AUDIO_CACHE_NAME = 'bucknall-archive-audio-v5';
 
 afterEach(() => {
   window.localStorage.clear();
@@ -304,7 +304,7 @@ describe('Wave 67 — Frontend Media & Page-Load Performance', () => {
         expect(walkResult.ok).toBe(true);
         const walkAudioUrls = [...mock.stored.keys()].filter((u) => u.startsWith('/audio/'));
         // Wave 91 precaches only the active narrator voice (halving offline audio storage footprint)
-        expect(walkAudioUrls).toHaveLength(8);
+        expect(walkAudioUrls).toHaveLength(10);
         expect(walkAudioUrls.every((u) => u.startsWith('/audio/male/'))).toBe(true);
 
         mock.stored.clear();

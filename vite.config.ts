@@ -214,11 +214,30 @@ function stampServiceWorkerCacheVersion(): Plugin {
         .slice(0, 12);
       const coreChunks = collectAppShellPrecacheAssets(distDir);
       const trailCodeChunks = collectTrailCodePrecacheChunks(distDir);
+      const audioManifestPath = path.resolve(
+        import.meta.dirname,
+        'src',
+        'data',
+        'audioManifest.json'
+      );
+      const audioManifestHash = fs.existsSync(audioManifestPath)
+        ? crypto
+            .createHash('sha256')
+            .update(fs.readFileSync(audioManifestPath))
+            .digest('hex')
+            .slice(0, 8)
+        : '';
       const swContent = fs.readFileSync(distSwPath, 'utf8');
-      const stamped = swContent
+      let stamped = swContent
         .replaceAll('__BUILD_CACHE_VERSION__', hash)
         .replaceAll('/* __PRECACHE_CORE_CHUNKS__ */ []', JSON.stringify(coreChunks))
         .replaceAll('/* __PRECACHE_TRAIL_CHUNKS__ */ []', JSON.stringify(trailCodeChunks));
+      if (audioManifestHash) {
+        stamped = stamped.replace(
+          /const\s+AUDIO_CACHE\s*=\s*['"](bucknall-archive-audio-v\d+)['"];/,
+          `const AUDIO_CACHE = '$1-${audioManifestHash}';`
+        );
+      }
       if (stamped !== swContent) {
         fs.writeFileSync(distSwPath, stamped, 'utf8');
       }

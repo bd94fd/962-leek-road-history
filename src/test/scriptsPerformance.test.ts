@@ -1228,12 +1228,14 @@ describe('scripts/lib/firecrawl-guard.mjs — concurrency cap <= 2, quota ledger
 });
 
 describe('index.html Explore hero AVIF preload parity & scripts/check-dist.mjs', () => {
-  it('preloads LOCAL_STORIES[0].heroImageFile as AVIF matching ResponsivePicture display srcSet and ExploreTab sizes', async () => {
-    const { LOCAL_STORIES } = await import('../data/localStories');
+  it('preloads the distinct landingHeroMedia.json Explore hero as AVIF matching ResponsivePicture display srcSet and ExploreTab sizes', async () => {
     const { buildAvifSrcSet } = await import('../components/ResponsivePicture');
     const { hydrateImageVariantsMap } = await import('../utils/imageVariantHydration');
     const imageVariants = hydrateImageVariantsMap(
       JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src', 'data', 'imageVariants.json'), 'utf8'))
+    );
+    const landingHeroMedia = JSON.parse(
+      fs.readFileSync(path.join(REPO_ROOT, 'src', 'data', 'landingHeroMedia.json'), 'utf8')
     );
     const html = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
     const exploreTabSource = fs.readFileSync(
@@ -1241,7 +1243,7 @@ describe('index.html Explore hero AVIF preload parity & scripts/check-dist.mjs',
       'utf8'
     );
 
-    const landingHeroFile = LOCAL_STORIES[0].heroImageFile;
+    const landingHeroFile = landingHeroMedia.file;
     const expectedSrcSet = buildAvifSrcSet(imageVariants[landingHeroFile], 'display');
     expect(expectedSrcSet).toBeTruthy();
 

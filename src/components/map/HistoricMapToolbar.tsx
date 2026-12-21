@@ -383,7 +383,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>More map tools</span>
+              <span>Tools</span>
               {activeToolCount > 0 && (
                 <>
                   {' '}

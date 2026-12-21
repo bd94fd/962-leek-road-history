@@ -296,14 +296,14 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
     expect(coverCardImg?.className).toContain('object-cover');
     expect(coverCardImg?.className).not.toContain('object-contain');
 
-    // Wave 80: 1962 Bucknall & Northwood station photo (640x337, 1.90:1 <= 2.0:1) renders full-bleed object-cover in its Explore story card
+    // 1962 Bucknall & Northwood station photo (640x337, 1.90:1) uses archival matte inside a standard 4:3 Explore card (1.43x mismatch > 1.25x) so locomotive edges are never cropped
     const stationImg = container.querySelector(
       '[data-explore-media-mode] img[src*="commons_1962_bucknall_northwood_station"]'
     );
     expect(stationImg).toBeTruthy();
-    expect(stationImg?.className).toContain('object-cover');
+    expect(stationImg?.className).toContain('object-contain');
     expect(
       stationImg?.closest('[data-explore-media-mode]')?.getAttribute('data-explore-media-mode')
-    ).toBe('cover');
+    ).toBe('matte');
   });
 });
