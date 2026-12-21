@@ -99,6 +99,21 @@
       }
     }
   },
+  "commons_2007_ash_hall_bucknall_335671.jpg": {
+    "file": "commons_2007_ash_hall_bucknall_335671.jpg",
+    "alt": "Colour February 2007 photograph of Ash Hall mansion in Bucknall built by Job Meigh in 1837 and used as the Cassel Hospital during WWII",
+    "variant": {
+      "width": 640,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/commons_2007_ash_hall_bucknall_335671.full.fa18c70e.webp",
+      "w480": "/images/optimized/commons_2007_ash_hall_bucknall_335671.480w.24b8dffb.webp",
+      "avif": {
+        "full": "/images/optimized/commons_2007_ash_hall_bucknall_335671.full.66b58f70.avif",
+        "w480": "/images/optimized/commons_2007_ash_hall_bucknall_335671.480w.8d6f4c17.avif"
+      }
+    }
+  },
   "commons_2007_goodwin_transferring_molten_metal.jpg": {
     "file": "commons_2007_goodwin_transferring_molten_metal.jpg",
     "alt": "Colour industrial photograph inside Goodwin Steel Castings Ivy House Foundry showing sparks and bright orange molten steel pouring from a furnace into a ladle",
@@ -186,20 +201,18 @@
       }
     }
   },
-  "commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg": {
-    "file": "commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg",
-    "alt": "Colour street-level photograph looking along the tree-lined A5009 Leek Road corridor in Abbey Hulton with flanking red-brick houses and residential verges",
+  "commons_2015_abbey_hulton_low_bridge_4630742.jpg": {
+    "file": "commons_2015_abbey_hulton_low_bridge_4630742.jpg",
+    "alt": "Colour street photograph taken in August 2015 looking toward Abbey Hulton's low railway bridge on the Biddulph Valley line beside the Leek Road corridor",
     "variant": {
-      "width": 1024,
-      "height": 768,
+      "width": 640,
+      "height": 430,
       "profile": "photo",
-      "full": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.full.744404c4.webp",
-      "w480": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.480w.6cbeabde.webp",
-      "w800": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.800w.e6951d56.webp",
+      "full": "/images/optimized/commons_2015_abbey_hulton_low_bridge_4630742.full.e3e785fe.webp",
+      "w480": "/images/optimized/commons_2015_abbey_hulton_low_bridge_4630742.480w.7589f177.webp",
       "avif": {
-        "full": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.full.f502810b.avif",
-        "w480": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.480w.f7d7c110.avif",
-        "w800": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.800w.78fda584.avif"
+        "full": "/images/optimized/commons_2015_abbey_hulton_low_bridge_4630742.full.6437bf3e.avif",
+        "w480": "/images/optimized/commons_2015_abbey_hulton_low_bridge_4630742.480w.ce7c2304.avif"
       }
     }
   },
@@ -353,27 +366,6 @@
       }
     }
   },
-  "commons_2024_aerial_northwood_park.jpg": {
-    "file": "commons_2024_aerial_northwood_park.jpg",
-    "alt": "September 2024 drone aerial photograph looking across the parkland, paths, and surrounding streets of Northwood Park in Hanley",
-    "variant": {
-      "width": 2800,
-      "height": 1575,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2024_aerial_northwood_park.full.c12ebe7d.webp",
-      "w480": "/images/optimized/commons_2024_aerial_northwood_park.480w.abeb8f0c.webp",
-      "w800": "/images/optimized/commons_2024_aerial_northwood_park.800w.89080531.webp",
-      "w1200": "/images/optimized/commons_2024_aerial_northwood_park.1200w.6a0b8949.webp",
-      "w1600": "/images/optimized/commons_2024_aerial_northwood_park.1600w.9537bdfd.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2024_aerial_northwood_park.full.0210091e.avif",
-        "w480": "/images/optimized/commons_2024_aerial_northwood_park.480w.5207cb49.avif",
-        "w800": "/images/optimized/commons_2024_aerial_northwood_park.800w.d9887044.avif",
-        "w1200": "/images/optimized/commons_2024_aerial_northwood_park.1200w.3c8c1b16.avif",
-        "w1600": "/images/optimized/commons_2024_aerial_northwood_park.1600w.f5f57dff.avif"
-      }
-    }
-  },
   "commons_2024_hazelhurst_aqueduct_geograph_7935040.jpg": {
     "file": "commons_2024_hazelhurst_aqueduct_geograph_7935040.jpg",
     "alt": "22 June 2024 documentary photograph: Hazelhurst Aqueduct carrying the Leek Branch over the Caldon Canal at Denford (Grade II, NHLE 1038095, Geograph 7935040)",
@@ -464,6 +456,23 @@
       "avif": {
         "full": "/images/optimized/facade_966_964_962_leek_road.full.15011660.avif",
         "w480": "/images/optimized/facade_966_964_962_leek_road.480w.ee694d7e.avif"
+      }
+    }
+  },
+  "flickr_1975_40340023341_end_of_the_line.jpg": {
+    "file": "flickr_1975_40340023341_end_of_the_line.jpg",
+    "alt": "Archival photograph (27 April 1975) by David Blower: End of the Line in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "variant": {
+      "width": 1024,
+      "height": 670,
+      "profile": "photo",
+      "full": "/images/optimized/flickr_1975_40340023341_end_of_the_line.full.61cd2bab.webp",
+      "w480": "/images/optimized/flickr_1975_40340023341_end_of_the_line.480w.3e54b5ed.webp",
+      "w800": "/images/optimized/flickr_1975_40340023341_end_of_the_line.800w.225c1bc9.webp",
+      "avif": {
+        "full": "/images/optimized/flickr_1975_40340023341_end_of_the_line.full.7550a4da.avif",
+        "w480": "/images/optimized/flickr_1975_40340023341_end_of_the_line.480w.5c02e171.avif",
+        "w800": "/images/optimized/flickr_1975_40340023341_end_of_the_line.800w.9d63b6f3.avif"
       }
     }
   },

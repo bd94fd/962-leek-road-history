@@ -1437,7 +1437,7 @@ async function runCheckAssets() {
       }
       if (fs.existsSync(INDEX_HTML_PATH) && fs.existsSync(LANDING_HERO_MEDIA_PATH)) {
         const html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
-        const landingHeroFile = 'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg';
+        const landingHeroFile = 'commons_2011_goodwin_filling_the_ladle.jpg';
         const landingVariant = variantsMap[landingHeroFile];
         const landingAvif = landingVariant?.avif;
         if (!landingVariant || !landingAvif) {
@@ -1609,7 +1609,7 @@ async function runCheckAssets() {
 
     validateLandingHeroMedia({
       landingHeroMediaPath: LANDING_HERO_MEDIA_PATH,
-      expectedHeroFile: 'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg',
+      expectedHeroFile: 'commons_2011_goodwin_filling_the_ladle.jpg',
       manifestByFile,
       variantsMap,
       addError,

@@ -43,6 +43,7 @@ import {
   tokenizeQuery,
 } from '../utils/searchPredicates';
 import { shareStoryLink } from '../utils/shareStory';
+import { orderStoriesForEditorialFeed } from '../utils/storyFeedOrder';
 import { selectHistoricLayerForStory } from '../utils/storyMapLayer';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { EmptyFilterState } from './EmptyFilterState';
@@ -638,7 +639,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
   }, [normalizedQuery, fullMatcher]);
 
   const filteredStories = useMemo(() => {
-    return LOCAL_STORY_SUMMARIES.filter((story) => {
+    const matching = LOCAL_STORY_SUMMARIES.filter((story) => {
       if (selectedAdventure && story.adventureId !== selectedAdventure) return false;
       if (themeFilter !== 'all' && !story.themeIds.includes(themeFilter)) return false;
       if (proximityFilter !== 'all' && story.walk.band !== proximityFilter) return false;
@@ -651,6 +652,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
       }
       return true;
     });
+    return selectedAdventure ? matching : orderStoriesForEditorialFeed(matching);
   }, [selectedAdventure, themeFilter, proximityFilter, normalizedQuery, matchedStoryIds]);
 
   const filteredStoryIds = useMemo(

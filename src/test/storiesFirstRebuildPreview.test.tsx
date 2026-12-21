@@ -4,8 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
 import StoryReaderModal from '../components/StoryReaderModal';
 import { AudioTourProvider } from '../contexts/AudioTourContext';
+import imageManifest from '../data/imageManifest.json';
+import landingHeroMedia from '../data/landingHeroMedia.json';
 import { getStoriesForAdventure } from '../data/localStories';
+import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
 import { parseHashStateWithDiagnostics } from '../utils/hashState';
+import { orderStoriesForEditorialFeed } from '../utils/storyFeedOrder';
 import { selectHistoricLayerForStory } from '../utils/storyMapLayer';
 
 describe('Stories-First Rebuild Preview (Option A + Option C)', () => {
@@ -126,6 +130,56 @@ describe('Stories-First Rebuild Preview (Option A + Option C)', () => {
       const mapButtons = await screen.findAllByTestId(/^story-card-map-/);
       expect(mapButtons.length).toBeGreaterThan(0);
       expect(mapButtons[0].textContent).toMatch(/\b(1880s|1900|1920s|1930s|1945|1950s) Map\b/);
+    });
+
+    it('gives every single Story card and the Hero banner a unique, verified cover photograph', () => {
+      const manifestFiles = new Set(imageManifest.map((entry) => entry.file));
+      const seenCoverFiles = new Set<string>();
+
+      expect(manifestFiles.has(landingHeroMedia.file)).toBe(true);
+      seenCoverFiles.add(landingHeroMedia.file);
+
+      expect(LOCAL_STORY_SUMMARIES).toHaveLength(39);
+      for (const story of LOCAL_STORY_SUMMARIES) {
+        expect(
+          manifestFiles.has(story.heroImageFile),
+          `${story.id} cover ${story.heroImageFile} must exist in imageManifest.json`
+        ).toBe(true);
+        expect(
+          seenCoverFiles.has(story.heroImageFile),
+          `Duplicate cover photo "${story.heroImageFile}" on story "${story.id}"`
+        ).toBe(false);
+        seenCoverFiles.add(story.heroImageFile);
+      }
+
+      // 1 distinct hero banner photo + 39 distinct story card cover photos = 40 unique photos
+      expect(seenCoverFiles.size).toBe(40);
+    });
+
+    it('leads the Stories feed with dramatic verified stories instead of canal lift-bridge cards', async () => {
+      const ordered = orderStoriesForEditorialFeed(LOCAL_STORY_SUMMARIES);
+      const topSixIds = ordered.slice(0, 6).map((story) => story.id);
+      expect(topSixIds).toEqual([
+        'monks-of-hulton-abbey',
+        'when-bombs-fell-1942',
+        'secret-wwi-gas-depot',
+        'northwood-park-schools-and-loop-line',
+        'deep-pit-sneyd-and-mossfield-disasters',
+        'coal-miners-under-bucknall',
+      ]);
+
+      // Routine canal lift bridge story is pushed well down the feed
+      const liftBridgeRank = ordered.findIndex((story) => story.id === 'narrowboats-caldon-canal');
+      expect(liftBridgeRank).toBeGreaterThanOrEqual(25);
+
+      // Rendered feed leads with Hulton Abbey monks, 1942 WWII bomb, and WWI gas depot
+      render(<App />);
+      const playButtons = await screen.findAllByTestId(/^story-card-play-/, {}, { timeout: 5000 });
+      expect(playButtons.slice(0, 3).map((el) => el.getAttribute('data-testid'))).toEqual([
+        'story-card-play-monks-of-hulton-abbey',
+        'story-card-play-when-bombs-fell-1942',
+        'story-card-play-secret-wwi-gas-depot',
+      ]);
     });
   });
 

@@ -197,11 +197,13 @@ const ExploreTab = memo(function ExploreTab({
   const heroUseMatte = shouldUseArchivalMatte(heroPhoto?.variant, 3 / 2);
 
   const handleStartFeaturedStory = useCallback(() => {
-    void import('../data/localStoriesIndex')
-      .then(({ LOCAL_STORY_SUMMARIES }) => {
+    void Promise.all([import('../data/localStoriesIndex'), import('../utils/storyFeedOrder')])
+      .then(([{ LOCAL_STORY_SUMMARIES }, { orderStoriesForEditorialFeed }]) => {
+        const ordered = orderStoriesForEditorialFeed(LOCAL_STORY_SUMMARIES);
+        const leadStoryId = ordered[0]?.id ?? FEATURED_STORY.id;
         onOpenStory(
-          FEATURED_STORY.id,
-          LOCAL_STORY_SUMMARIES.map((story) => story.id)
+          leadStoryId,
+          ordered.map((story) => story.id)
         );
       })
       .catch(() => {
@@ -262,9 +264,9 @@ const ExploreTab = memo(function ExploreTab({
               </h2>
 
               <p className="hidden sm:block text-base text-ink-secondary leading-[1.7] max-w-prose">
-                Steam trains behind the gardens, a canal bridge that lifts into the air, medieval
-                monks, glowing steel furnaces, and wartime secrets—all real stories within walking
-                distance.
+                Medieval monks at Hulton Abbey, a 1942 wartime bomb crater, a secret WWI poison-gas
+                depot, vanished railways reclaimed by woodland, deep coal pits, and glowing steel
+                furnaces—all real stories within walking distance.
               </p>
             </div>
 
