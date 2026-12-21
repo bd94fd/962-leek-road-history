@@ -228,7 +228,7 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
       }
     }
 
-    // Item 4: Quick Fact & Look for this today appear in DOM before paragraph 1 in StoryReaderModal
+    // Item 4: Narrative paragraph 1 appears in DOM before Quick Fact & Look for this today in StoryReaderModal
     const firstStory = ENRICHED_LOCAL_STORIES[0];
     const { unmount: unmountModal } = render(
       <StoryReaderModal
@@ -244,10 +244,10 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     const spotTodayEl = within(dialog).getByText(/Look for this today/i);
     const firstParaEl = within(dialog).getByText(firstStory.paragraphs[0]);
     expect(
-      quickFactEl.compareDocumentPosition(firstParaEl) & Node.DOCUMENT_POSITION_FOLLOWING
+      firstParaEl.compareDocumentPosition(quickFactEl) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy();
     expect(
-      spotTodayEl.compareDocumentPosition(firstParaEl) & Node.DOCUMENT_POSITION_FOLLOWING
+      firstParaEl.compareDocumentPosition(spotTodayEl) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy();
     unmountModal();
 

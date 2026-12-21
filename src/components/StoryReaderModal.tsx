@@ -519,6 +519,7 @@ function StoryReaderModalInner({
     reset: resetCitationStatus,
   } = useCopyFeedback();
   const sourcesDetailsRef = useRef<HTMLDetailsElement | null>(null);
+  const thenAndNowSectionRef = useRef<HTMLDivElement | null>(null);
 
   const comparisonPairIds = useMemo(
     () => findComparisonIdsForStory(story.id, story.landmarkId),
@@ -1092,27 +1093,24 @@ function StoryReaderModalInner({
                   }
                   return null;
                 })()}
-                {onJumpToCompare && comparisonPairIds.length > 0 && (
-                  <div
-                    data-testid="story-reader-compare-actions"
-                    className="flex flex-wrap items-center gap-2"
+                {comparisonPairIds.length > 0 && (
+                  <button
+                    type="button"
+                    data-testid="story-reader-then-now-jump"
+                    onClick={() => {
+                      thenAndNowSectionRef.current?.scrollIntoView?.({
+                        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+                        block: 'nearest',
+                      });
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-surface-muted text-[#1F4E5F] hover:text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
                   >
-                    {comparisonPairIds.map((pairId) => (
-                      <button
-                        key={pairId}
-                        type="button"
-                        onClick={() => onJumpToCompare(pairId)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
-                      >
-                        <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>
-                          {comparisonPairIds.length > 1
-                            ? `Compare: ${getComparisonPairLabel(pairId)}`
-                            : 'Compare Then & Now'}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
+                    <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>
+                      Then &amp; Now
+                      {comparisonPairIds.length > 1 ? ` (${comparisonPairIds.length})` : ''}
+                    </span>
+                  </button>
                 )}
               </div>
             </div>
@@ -1266,82 +1264,11 @@ function StoryReaderModalInner({
               </section>
             )}
 
-            {/* Quick Fact · Show a Kid Callout (above paragraph 1 for immediate family sharing) */}
-            {story.didYouKnow.trim().length > 0 && (
-              <section
-                ref={(el) => {
-                  segmentRefs.current[didYouKnowSegmentIndex] = el;
-                }}
-                aria-current={isDidYouKnowActive ? 'true' : undefined}
-                data-active-segment={isDidYouKnowActive ? 'true' : undefined}
-                className={`rounded-2xl bg-[#FDF3E7] border p-4 sm:p-5 space-y-1.5 transition-[border-color,box-shadow] duration-200 ${
-                  isDidYouKnowActive
-                    ? 'border-[#E7D09D] border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
-                    : 'border-[#E7D09D]'
-                }`}
-              >
-                <div className="flex items-center gap-2 text-[#7A5714]">
-                  <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <h3 className="text-micro-label font-sans">Quick Fact · Show a Kid</h3>
-                </div>
-                <p className="text-copy-secondary text-[#3A2B12]">{story.didYouKnow}</p>
-              </section>
-            )}
-
-            {/* Interactive "Look for this today" Ink-Stamp Card (above paragraph 1) */}
-            {story.spotToday.trim().length > 0 && (
-              <section
-                ref={(el) => {
-                  segmentRefs.current[spotItSegmentIndex] = el;
-                }}
-                aria-current={isSpotItActive ? 'true' : undefined}
-                data-active-segment={isSpotItActive ? 'true' : undefined}
-                aria-labelledby="spot-it-heading"
-                className={`rounded-2xl bg-[#EEF4F0] border-2 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-card transition-[border-color,box-shadow] duration-200 ${
-                  isSpotItActive
-                    ? 'border-[#3E5C45]/55 border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
-                    : 'border-[#3E5C45]/55'
-                }`}
-              >
-                <div className="flex-1 min-w-0 space-y-1.5">
-                  <div className="flex items-center gap-2 text-[#3E5C45]">
-                    <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <h3 id="spot-it-heading" className="text-micro-label font-sans">
-                      Look for this today · Spot it on your walk
-                    </h3>
-                  </div>
-                  <p className="text-copy-secondary text-[#1F3A26]">{story.spotToday}</p>
-                </div>
-
-                <button
-                  type="button"
-                  aria-pressed={spotted}
-                  onClick={() => toggleSpotted(story.id)}
-                  className={`shrink-0 self-center sm:self-auto w-24 h-24 rounded-full border-2 flex flex-col items-center justify-center text-center px-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer ${
-                    spotted
-                      ? 'bg-[#3E5C45] text-white border-[#1F3A26] shadow-floating stamp-pop'
-                      : 'bg-paper-bg text-[#3E5C45] border-dashed border-[#3E5C45] hover:bg-white'
-                  }`}
-                >
-                  {spotted ? (
-                    <>
-                      <Check className="w-6 h-6 mb-0.5" aria-hidden="true" />
-                      <span className="text-xs font-bold leading-tight">Spotted! ✓</span>
-                    </>
-                  ) : (
-                    <>
-                      <Stamp className="w-5 h-5 mb-1" aria-hidden="true" />
-                      <span className="text-xs font-bold leading-tight">
-                        Tap to Stamp: Spotted!
-                      </span>
-                    </>
-                  )}
-                </button>
-              </section>
-            )}
-
-            {/* Read-Aloud Story Paragraphs */}
-            <div className="space-y-3 text-[16.5px] sm:text-[17px] leading-[1.72] text-[#2B2723]">
+            {/* Read-Aloud Story Paragraphs (narrative-first so mobile readers see the story immediately) */}
+            <div
+              data-testid="story-reader-paragraphs"
+              className="space-y-3 text-[16.5px] sm:text-[17px] leading-[1.72] text-[#2B2723]"
+            >
               {!fullStory && manifestStatus === 'loading' ? (
                 <div
                   role="status"
@@ -1427,9 +1354,83 @@ function StoryReaderModalInner({
               )}
             </div>
 
+            {/* Quick Fact · Show a Kid Callout */}
+            {story.didYouKnow.trim().length > 0 && (
+              <section
+                ref={(el) => {
+                  segmentRefs.current[didYouKnowSegmentIndex] = el;
+                }}
+                aria-current={isDidYouKnowActive ? 'true' : undefined}
+                data-active-segment={isDidYouKnowActive ? 'true' : undefined}
+                className={`rounded-2xl bg-[#FDF3E7] border p-4 sm:p-5 space-y-1.5 transition-[border-color,box-shadow] duration-200 ${
+                  isDidYouKnowActive
+                    ? 'border-[#E7D09D] border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
+                    : 'border-[#E7D09D]'
+                }`}
+              >
+                <div className="flex items-center gap-2 text-[#7A5714]">
+                  <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <h3 className="text-micro-label font-sans">Quick Fact · Show a Kid</h3>
+                </div>
+                <p className="text-copy-secondary text-[#3A2B12]">{story.didYouKnow}</p>
+              </section>
+            )}
+
+            {/* Interactive "Look for this today" Ink-Stamp Card */}
+            {story.spotToday.trim().length > 0 && (
+              <section
+                ref={(el) => {
+                  segmentRefs.current[spotItSegmentIndex] = el;
+                }}
+                aria-current={isSpotItActive ? 'true' : undefined}
+                data-active-segment={isSpotItActive ? 'true' : undefined}
+                aria-labelledby="spot-it-heading"
+                className={`rounded-2xl bg-[#EEF4F0] border-2 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-card transition-[border-color,box-shadow] duration-200 ${
+                  isSpotItActive
+                    ? 'border-[#3E5C45]/55 border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
+                    : 'border-[#3E5C45]/55'
+                }`}
+              >
+                <div className="flex-1 min-w-0 space-y-1.5">
+                  <div className="flex items-center gap-2 text-[#3E5C45]">
+                    <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <h3 id="spot-it-heading" className="text-micro-label font-sans">
+                      Look for this today · Spot it on your walk
+                    </h3>
+                  </div>
+                  <p className="text-copy-secondary text-[#1F3A26]">{story.spotToday}</p>
+                </div>
+
+                <button
+                  type="button"
+                  aria-pressed={spotted}
+                  onClick={() => toggleSpotted(story.id)}
+                  className={`shrink-0 self-center sm:self-auto w-24 h-24 rounded-full border-2 flex flex-col items-center justify-center text-center px-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer ${
+                    spotted
+                      ? 'bg-[#3E5C45] text-white border-[#1F3A26] shadow-floating stamp-pop'
+                      : 'bg-paper-bg text-[#3E5C45] border-dashed border-[#3E5C45] hover:bg-white'
+                  }`}
+                >
+                  {spotted ? (
+                    <>
+                      <Check className="w-6 h-6 mb-0.5" aria-hidden="true" />
+                      <span className="text-xs font-bold leading-tight">Spotted! ✓</span>
+                    </>
+                  ) : (
+                    <>
+                      <Stamp className="w-5 h-5 mb-1" aria-hidden="true" />
+                      <span className="text-xs font-bold leading-tight">
+                        Tap to Stamp: Spotted!
+                      </span>
+                    </>
+                  )}
+                </button>
+              </section>
+            )}
+
             {/* Inline Finger-Swipe Then & Now Comparison */}
             {resolvedComparisonPairId && (
-              <div className="space-y-2.5">
+              <div ref={thenAndNowSectionRef} className="space-y-2.5">
                 {comparisonPairIds.length > 1 && (
                   <fieldset
                     data-testid="story-inline-comparison-switcher"
@@ -1467,6 +1468,28 @@ function StoryReaderModalInner({
                     onOpenFullCompare={onJumpToCompare}
                   />
                 </Suspense>
+                {onJumpToCompare && comparisonPairIds.length > 0 && (
+                  <div
+                    data-testid="story-reader-compare-actions"
+                    className="flex flex-wrap items-center gap-2 pt-1"
+                  >
+                    {comparisonPairIds.map((pairId) => (
+                      <button
+                        key={pairId}
+                        type="button"
+                        onClick={() => onJumpToCompare(pairId)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
+                      >
+                        <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>
+                          {comparisonPairIds.length > 1
+                            ? `Compare: ${getComparisonPairLabel(pairId)}`
+                            : 'Compare Then & Now'}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 

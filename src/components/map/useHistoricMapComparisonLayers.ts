@@ -267,6 +267,28 @@ export function useHistoricMapComparisonLayers({
     applyHistoricSplitClip,
   ]);
 
+  // Keep viewport-anchored Spyglass & Split clip-paths aligned with Leaflet's
+  // layer-pane transform during every pan, drag, zoom, viewreset, and resize.
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || (comparisonMode !== 'split' && comparisonMode !== 'spyglass')) {
+      return;
+    }
+    const handleViewportTransform = () => {
+      applyHistoricSplitClip();
+    };
+    const events = ['move', 'zoom', 'moveend', 'zoomend', 'viewreset', 'resize'] as const;
+    for (const evt of events) {
+      map.on(evt, handleViewportTransform);
+    }
+    handleViewportTransform();
+    return () => {
+      for (const evt of events) {
+        map.off(evt, handleViewportTransform);
+      }
+    };
+  }, [comparisonMode, mapInstanceRef, applyHistoricSplitClip]);
+
   const prevAutoFitLayerRef = useRef<string>('');
   useEffect(() => {
     const map = mapInstanceRef.current;

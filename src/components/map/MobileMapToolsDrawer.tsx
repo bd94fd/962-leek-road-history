@@ -424,7 +424,12 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                 type="button"
                 aria-label={item.ariaLabel}
                 aria-pressed={comparisonMode === item.id}
-                onClick={() => onSelectComparisonMode(item.id)}
+                onClick={() => {
+                  onSelectComparisonMode(item.id);
+                  if (item.id !== 'fade') {
+                    onClose();
+                  }
+                }}
                 className={`px-2 py-1.5 min-h-[40px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   comparisonMode === item.id
                     ? 'bg-potteries-brick text-white shadow-card'

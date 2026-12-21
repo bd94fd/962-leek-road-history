@@ -1430,6 +1430,11 @@ try {
     'bfa_map_sj898477_coverage.png',
     'sabre_1960_one_inch.png',
   ]);
+  for (const entry of manifestEntries) {
+    if (entry.linkageScope === 'wider_potteries_unpinned') {
+      accountedManifestFiles.add(entry.file);
+    }
+  }
   for (const [label, text] of [
     ['src/data/evidenceLinks.ts', evidenceLinksContent],
     ['src/data/localStories.ts', localStoriesContent],

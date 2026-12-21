@@ -392,4 +392,49 @@ describe('localStories verified archive dataset', () => {
       `Found raw archival reference codes in story prose (move citations to sourceIds):\n${violations.join('\n')}`
     ).toEqual([]);
   });
+
+  it('keeps story galleries free of off-topic cross-subject photo mismatches', () => {
+    const forbiddenByStory: Record<string, readonly string[]> = {
+      'coal-miners-under-bucknall': [
+        'pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg',
+        'pasttrack_1900_1901_mouldmakers_joiners_square_16266.jpg',
+      ],
+      'young-river-trent': [
+        'bfa_1933_epw041807_epw041807_england_1933.jpg',
+        'bfa_1933_epw041808_epw041808_england_1933.jpg',
+      ],
+      'corridor-post-office-savings-building-societies': [
+        'bfa_1946_eaw001876_eaw001876_england_1946.jpg',
+      ],
+      'deep-pit-sneyd-and-mossfield-disasters': [
+        'pasttrack_undated_resource_details_370.jpg',
+        'pasttrack_undated_resource_details_371.jpg',
+        'pasttrack_undated_exhibition_details_372.jpg',
+      ],
+      'finney-gardens-brass-bands': [
+        'mace_1959_midlands_news_19101959_first_aid_c.jpg',
+        'mace_1983_central_news_30031983_stanley_matt.jpg',
+      ],
+      'corridor-nonconformist-chapels': ['pasttrack_1964_bucknall_park_view.png'],
+      'potteries-unrest-1842-and-clean-air': [
+        'loc_1907_2026687394_trademark_registration.jpg',
+        'loc_1902_2024649308_trademark_registration.jpg',
+      ],
+      'glowing-steel-ivy-house-foundry': [
+        'smg_co217174.jpg',
+        'smg_co8664940.jpg',
+        'bfi_1982_mauing_the_saggar.jpg',
+      ],
+    };
+
+    const byId = new Map(LOCAL_STORIES.map((story) => [story.id, story]));
+    for (const [storyId, forbiddenFiles] of Object.entries(forbiddenByStory)) {
+      const story = byId.get(storyId);
+      expect(story, `Story ${storyId} should exist`).toBeDefined();
+      const linked = new Set([story?.heroImageFile, ...(story?.galleryImageFiles ?? [])]);
+      for (const file of forbiddenFiles) {
+        expect(linked.has(file), `${storyId} should not link off-topic image ${file}`).toBe(false);
+      }
+    }
+  });
 });

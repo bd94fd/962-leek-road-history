@@ -401,6 +401,75 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
             </button>
           </div>
         </div>
+
+        {comparisonMode !== 'fade' && (
+          <div
+            data-testid="mobile-comparison-bar"
+            className="mt-1.5 pt-1.5 border-t border-border-hairline flex items-center justify-between gap-1.5 flex-wrap"
+          >
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-potteries-brick/10 text-potteries-brick text-xs font-semibold whitespace-nowrap">
+                {comparisonMode === 'spyglass'
+                  ? 'Spyglass'
+                  : comparisonMode === 'split'
+                    ? 'Split Curtain'
+                    : 'Dual Map'}
+              </span>
+              {comparisonMode === 'spyglass' && (
+                /* biome-ignore lint/a11y/useSemanticElements: compact lens size preset toggle uses ARIA group */
+                <div
+                  role="group"
+                  aria-label="Spyglass lens size"
+                  className="inline-flex items-center gap-0.5 p-0.5 rounded-full bg-surface-muted border border-control-border"
+                >
+                  {spyglassPresets.map((preset) => {
+                    const active = Math.abs(spyglassLens.radius - preset.radius) <= 10;
+                    const shortLabel = preset.label.slice(0, 1);
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        aria-pressed={active}
+                        aria-label={`${preset.label} spyglass lens (${preset.radius}px radius)`}
+                        onClick={() => onSelectSpyglassPreset(preset.radius)}
+                        className={`min-w-[36px] min-h-[36px] px-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-potteries-brick text-white shadow-card'
+                            : 'text-ink-primary hover:bg-white/70'
+                        }`}
+                      >
+                        {shortLabel}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+            <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                aria-label="Swap comparison layers"
+                onClick={onSwapComparisonLayers}
+                className="inline-flex items-center gap-1 px-2.5 min-h-[36px] rounded-full text-xs font-semibold bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
+              >
+                <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Swap</span>
+              </button>
+              <button
+                type="button"
+                aria-label="Exit comparison mode"
+                onClick={() => {
+                  onSelectComparisonMode('fade');
+                  setLiveStatus('Returned to standard map view.');
+                }}
+                className="inline-flex items-center gap-1 px-2.5 min-h-[36px] rounded-full text-xs font-semibold bg-ink-primary text-white hover:bg-ink-primary/90 transition-colors cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Exit</span>
+              </button>
+            </div>
+          </div>
+        )}
       </section>
     );
   }
