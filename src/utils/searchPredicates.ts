@@ -24,6 +24,7 @@ import type {
   TerraceSale,
   TimelineEvent,
 } from '../data/types';
+import { canonicalizeOsgbGridRefs } from './osgb';
 
 export type StoryAdventureMetadata = Pick<WalkingAdventure, 'title' | 'subtitle' | 'description'>;
 
@@ -54,23 +55,42 @@ function isPureAscii(text: string): boolean {
   return true;
 }
 
+const UK_POSTCODE_RE = /(?<![a-z0-9])([a-z]{1,2}\d[a-z\d]?)\s*(\d[a-z]{2})(?![a-z0-9])/g;
+
+function foldNormalizedSearchPunctuationAndCodes(lower: string): string {
+  let result = lower.includes('&') ? lower.replace(/(^|\s)&(?=\s|$)/g, '$1and') : lower;
+  if (result.includes("'")) {
+    result = result.replace(/(?<=[a-z0-9])'(?=[a-z0-9])/g, '');
+  }
+  if (result.includes('.')) {
+    result = result.replace(/(?<=[a-z])\.(?=\s|$)/g, '');
+  }
+  if (result.includes('-')) {
+    result = result.replace(/(?<=[a-z])-(?=[a-z])/g, ' ');
+  }
+  if (result.includes('/')) {
+    result = result.replace(/(?<![a-z0-9])(\d+)\/([a-z])(?![a-z0-9])/g, '$1$2');
+  }
+  if (/\d/.test(result)) {
+    result = result.replace(UK_POSTCODE_RE, '$1 $2');
+    result = canonicalizeOsgbGridRefs(result);
+  }
+  return result.trim().replace(/\s+/g, ' ');
+}
+
 export function normalizeSearchText(text: string): string {
   if (!text) return '';
   if (isPureAscii(text)) {
-    const lower = text.toLowerCase();
-    const folded = lower.includes('&') ? lower.replace(/(^|\s)&(?=\s|$)/g, '$1and') : lower;
-    return folded.trim().replace(/\s+/g, ' ');
+    return foldNormalizedSearchPunctuationAndCodes(text.toLowerCase());
   }
-  return text
+  const foldedUnicode = text
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[\u2010-\u2015\u2212]/g, '-')
     .replace(/[\u2018\u2019\u02bc\u2032]/g, "'")
     .replace(/[\u201c\u201d]/g, '"')
-    .toLowerCase()
-    .replace(/(^|\s)&(?=\s|$)/g, '$1and')
-    .trim()
-    .replace(/\s+/g, ' ');
+    .toLowerCase();
+  return foldNormalizedSearchPunctuationAndCodes(foldedUnicode);
 }
 
 export function normalizeQuery(query: string): string {
@@ -332,6 +352,14 @@ export function getGlossaryTermSearchText(entry: LocalGlossaryTerm): string {
 export function getArcGisOverlaySearchText(overlay: ArcGisGeoJsonOverlay): string {
   const sublayerLabels = overlay.sublayers.map((s) => s.label).join(' ');
   return `${overlay.id} ${overlay.label} ${overlay.shortLabel} ${overlay.description} ${overlay.attribution} ${sublayerLabels} live vector arcgis geojson overlay`;
+}
+
+export function matchesArcGisOverlayQuery(
+  overlay: ArcGisGeoJsonOverlay,
+  normalizedQuery: string
+): boolean {
+  if (!normalizedQuery) return true;
+  return matchesQueryText(getArcGisOverlaySearchText(overlay), normalizedQuery);
 }
 
 export function getCorridorHighlightSearchText(outline: TerraceCorridorOutline): string {

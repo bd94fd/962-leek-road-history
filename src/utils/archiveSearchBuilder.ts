@@ -540,7 +540,8 @@ export function buildArchiveSearchArtifacts(): {
             `map-arcgis-${overlay.id}`,
             overlay.label,
             `Live Vector Layer · ${overlay.shortLabel}`,
-            getArcGisOverlaySearchText(overlay)
+            getArcGisOverlaySearchText(overlay),
+            { wl: overlay.id }
           )
         ),
         ...CORRIDOR_HIGHLIGHTS.map((outline) =>

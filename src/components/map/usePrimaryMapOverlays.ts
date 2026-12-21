@@ -119,6 +119,10 @@ interface UsePrimaryMapOverlaysOptions {
   mapZoomRef: RefObject<number>;
   activeAdventure: WalkingAdventure | undefined;
   activeTrailStories: readonly EnrichedLocalStory[];
+  trailStopsByLandmarkId?: ReadonlyMap<
+    string,
+    ReadonlyArray<{ story: EnrichedLocalStory; stopNumber: number; stopIndex: number }>
+  >;
   trailStoryByLandmarkId: ReadonlyMap<string, { story: EnrichedLocalStory; stopNumber: number }>;
   tourActive: boolean;
   activeTour: GuidedTour;
@@ -185,6 +189,7 @@ export function usePrimaryMapOverlays({
   mapZoomRef,
   activeAdventure,
   activeTrailStories,
+  trailStopsByLandmarkId,
   trailStoryByLandmarkId,
   tourActive,
   activeTour,
@@ -834,6 +839,8 @@ export function usePrimaryMapOverlays({
       const isRovingTarget = landmark.id === rovingMarkerIdRef.current;
       const trailInfo =
         selectedTrailId && !tourActive ? trailStoryByLandmarkId.get(landmark.id) : undefined;
+      const trailStops =
+        selectedTrailId && !tourActive ? trailStopsByLandmarkId?.get(landmark.id) : undefined;
       const tourStopIndices = tourActive ? tourStopsByLandmarkId.get(landmark.id) : undefined;
       const activeTourStopIdx =
         tourStopIndices && tourStopIndices.length > 0
@@ -848,7 +855,9 @@ export function usePrimaryMapOverlays({
       const extraStopNumbers =
         tourStopIndices && tourStopIndices.length > 1
           ? tourStopIndices.map((idx) => activeTourStops[idx].stepNumber)
-          : undefined;
+          : trailStops && trailStops.length > 1
+            ? trailStops.map((stop) => stop.stopNumber)
+            : undefined;
       const stopNumber = tourStopNumber ?? trailInfo?.stopNumber;
       const accentColor = tourStopNumber ? activeTour.routeColor : activeAdventure?.accentColor;
       const spotted = trailInfo ? spottedIdsRef.current.has(trailInfo.story.id) : false;
@@ -1320,6 +1329,7 @@ export function usePrimaryMapOverlays({
     filteredLandmarks,
     isPrinting,
     selectedTrailId,
+    trailStopsByLandmarkId,
     trailStoryByLandmarkId,
     activeAdventure,
     tourActive,
@@ -1355,20 +1365,34 @@ export function usePrimaryMapOverlays({
     for (const entry of markerByIdRef.current.values()) {
       const { landmark } = entry;
       const trailInfo = selectedTrailId ? trailStoryByLandmarkId.get(landmark.id) : undefined;
+      const trailStops = selectedTrailId ? trailStopsByLandmarkId?.get(landmark.id) : undefined;
       const walk = userLocation
         ? getWalkingDistanceFromOrigin(userLocation, landmark.lat, landmark.lon)
         : (LANDMARK_WALK_BY_ID.get(landmark.id) ??
           getWalkingDistanceFromHome(landmark.lat, landmark.lon));
       const walkText = userLocation ? `${walk.label} from you` : walk.shortLabel;
+      const otherStops =
+        trailInfo && trailStops && trailStops.length > 1
+          ? trailStops.map((s) => s.stopNumber).filter((n) => n !== trailInfo.stopNumber)
+          : [];
       const nextTooltipLabel = trailInfo
-        ? `Stop ${trailInfo.stopNumber}: ${landmark.shortTitle} · ${walkText}`
+        ? otherStops.length > 0
+          ? `Stop ${trailInfo.stopNumber} (also Stop ${otherStops.join(', ')}): ${landmark.shortTitle} · ${walkText}`
+          : `Stop ${trailInfo.stopNumber}: ${landmark.shortTitle} · ${walkText}`
         : `${landmark.shortTitle} (${landmark.era}) · ${walkText}`;
       if (entry.tooltipLabel !== nextTooltipLabel) {
         entry.marker.setTooltipContent?.(nextTooltipLabel);
         entry.tooltipLabel = nextTooltipLabel;
       }
     }
-  }, [userLocation, isPrinting, selectedTrailId, trailStoryByLandmarkId, markerByIdRef]);
+  }, [
+    userLocation,
+    isPrinting,
+    selectedTrailId,
+    trailStopsByLandmarkId,
+    trailStoryByLandmarkId,
+    markerByIdRef,
+  ]);
 
   // Update only previously-selected and newly-selected markers in place on selection change
   useEffect(() => {

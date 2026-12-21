@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 import { Suspense } from 'react';
-import type { GalleryItem } from '../data/types';
+import type { GalleryItem, TimelineEvent } from '../data/types';
 import type { CitationStyle } from '../utils/citationFormat';
 import type { MapUrlParams } from '../utils/hashState';
 import { createRetryableLazy } from '../utils/retryableLazy';
@@ -48,7 +48,11 @@ interface AppModalsProps {
   storyReaderState: { storyId: string; storyIds: readonly string[] } | null;
   onNavigateStoryReaderId: (storyId: string) => void;
   onCloseStoryReader: () => void;
-  onJumpToMapLandmark: (landmarkId: string, mapOverrides?: Partial<MapUrlParams>) => void;
+  onJumpToMapLandmark: (
+    landmarkId: string,
+    mapOverrides?: Partial<MapUrlParams>,
+    storyId?: string
+  ) => void;
   openLightbox: (item: GalleryItem, items?: GalleryItem[]) => void;
   collectionDrawerOpen: boolean;
   onCloseCollectionDrawer: () => void;
@@ -58,6 +62,9 @@ interface AppModalsProps {
   onJumpToSavedPlate: (item: GalleryItem, items?: GalleryItem[]) => void;
   onJumpToCompare: (pairId: string) => void;
   onJumpToGalleryQuery?: (query: string) => void;
+  onJumpToTimelineEvent?: (eventId: string) => void;
+  onJumpToTimelineEra?: (era: TimelineEvent['era']) => void;
+  onJumpToResident?: (residentRecordId: string) => void;
   onJumpToSavedSource: (sourceId: string) => void;
   onJumpToSavedStory?: (storyId: string) => void;
   onPlotPackOnMap?: (landmarkIds: readonly string[], packTitle: string) => void;
@@ -86,6 +93,9 @@ export default function AppModals({
   onJumpToSavedPlate,
   onJumpToCompare,
   onJumpToGalleryQuery,
+  onJumpToTimelineEvent,
+  onJumpToTimelineEra,
+  onJumpToResident,
   onJumpToSavedSource,
   onJumpToSavedStory,
   onPlotPackOnMap,
@@ -121,11 +131,14 @@ export default function AppModals({
               storyIds={storyReaderState.storyIds}
               onNavigateId={onNavigateStoryReaderId}
               onClose={onCloseStoryReader}
-              onShowOnMap={(landmarkId, trailId) =>
-                onJumpToMapLandmark(landmarkId, trailId ? { trail: trailId } : undefined)
+              onShowOnMap={(landmarkId, trailId, storyId) =>
+                onJumpToMapLandmark(landmarkId, trailId ? { trail: trailId } : undefined, storyId)
               }
               onJumpToCompare={onJumpToCompare}
               onJumpToGalleryQuery={onJumpToGalleryQuery}
+              onJumpToTimelineEvent={onJumpToTimelineEvent}
+              onJumpToTimelineEra={onJumpToTimelineEra}
+              onJumpToResident={onJumpToResident}
               onSelectImage={openLightbox}
               isLightboxOpen={Boolean(lightboxState)}
             />

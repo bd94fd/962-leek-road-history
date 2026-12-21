@@ -141,6 +141,18 @@ const STORY_CHAPTERS: readonly StoryChapterMeta[] = [
 ];
 
 const ALL_LOCAL_STORY_IDS: readonly string[] = LOCAL_STORY_SUMMARIES.map((story) => story.id);
+const STORIES_BY_LANDMARK_ID = (() => {
+  const map = new Map<string, (typeof LOCAL_STORY_SUMMARIES)[number][]>();
+  for (const story of LOCAL_STORY_SUMMARIES) {
+    const existing = map.get(story.landmarkId);
+    if (existing) {
+      existing.push(story);
+    } else {
+      map.set(story.landmarkId, [story]);
+    }
+  }
+  return map as ReadonlyMap<string, readonly (typeof LOCAL_STORY_SUMMARIES)[number][]>;
+})();
 const STORY_CHAPTER_BY_ERA = new Map<TimelineEraFilter, StoryChapterMeta>(
   STORY_CHAPTERS.map((chapter) => [chapter.era, chapter])
 );
@@ -156,6 +168,7 @@ interface PrecomputedTimelineEventMeta {
   landmark: LandmarkIndexEntry | null;
   walk: WalkingDistanceInfo | null;
   comparisonPairIds: readonly string[];
+  stories: readonly (typeof LOCAL_STORY_SUMMARIES)[number][];
 }
 
 function buildTimelineMetaById(
@@ -174,6 +187,7 @@ function buildTimelineMetaById(
       const landmark = ev.landmarkId ? (LANDMARKS_BY_ID.get(ev.landmarkId) ?? null) : null;
       const walk = landmark ? getWalkingDistanceFromHome(landmark.lat, landmark.lon) : null;
       const comparisonPairIds = landmark ? findComparisonIdsForLandmark(landmark.id) : [];
+      const stories = ev.landmarkId ? (STORIES_BY_LANDMARK_ID.get(ev.landmarkId) ?? []) : [];
       return [
         ev.id,
         {
@@ -185,6 +199,7 @@ function buildTimelineMetaById(
           landmark,
           walk,
           comparisonPairIds,
+          stories,
         },
       ];
     })
@@ -238,6 +253,7 @@ interface TimelineCardBodyProps {
   onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
   onShowOnMap?: (landmarkId: string, eventEra: TimelineEraFilter) => void;
   onJumpToCompare?: (pairId: string) => void;
+  onOpenStory?: (storyId: string, storyIds: readonly string[]) => void;
 }
 
 const TimelineCardBody = memo(function TimelineCardBody({
@@ -250,6 +266,7 @@ const TimelineCardBody = memo(function TimelineCardBody({
   onSelectImage,
   onShowOnMap,
   onJumpToCompare,
+  onOpenStory,
 }: TimelineCardBodyProps) {
   const {
     event: ev,
@@ -259,6 +276,7 @@ const TimelineCardBody = memo(function TimelineCardBody({
     landmark,
     walk,
     comparisonPairIds,
+    stories,
   } = meta;
 
   const showCompactToggle = (isCompactRow || isExpandedFromCompact) && !isFocused;
@@ -389,6 +407,18 @@ const TimelineCardBody = memo(function TimelineCardBody({
                   <span>Show on Map ({landmark.shortTitle})</span>
                 </button>
               )}
+              {stories.length > 0 && onOpenStory && (
+                <button
+                  type="button"
+                  data-testid={`timeline-read-story-${ev.id}`}
+                  title={`Read Story: ${stories[0].title}`}
+                  onClick={() => onOpenStory(stories[0].id, ALL_LOCAL_STORY_IDS)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick/90 text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Read Story</span>
+                </button>
+              )}
               {comparisonPairIds.length > 0 &&
                 onJumpToCompare &&
                 comparisonPairIds.map((pairId) => (
@@ -462,6 +492,7 @@ const TimelineCard = memo(function TimelineCard({
   onSelectImage,
   onShowOnMap,
   onJumpToCompare,
+  onOpenStory,
 }: TimelineCardProps) {
   const handleActivate = useCallback(() => {
     onActivateEvent(meta.event.id);
@@ -502,6 +533,7 @@ const TimelineCard = memo(function TimelineCard({
         onSelectImage={onSelectImage}
         onShowOnMap={onShowOnMap}
         onJumpToCompare={onJumpToCompare}
+        onOpenStory={onOpenStory}
       />
     </article>
   );
@@ -1094,7 +1126,7 @@ export default function TimelineTab({
   const activeChapterMeta =
     selectedEra !== 'All' ? (STORY_CHAPTER_BY_ERA.get(selectedEra) ?? null) : null;
   const matchingChapterStories = useMemo(() => {
-    if (selectedEra === 'All') return [];
+    if (selectedEra === 'All') return LOCAL_STORY_SUMMARIES;
     return LOCAL_STORY_SUMMARIES.filter((story) => story.timelineEras.includes(selectedEra));
   }, [selectedEra]);
   const stickyEraBarRef = useRef<HTMLDivElement | null>(null);
@@ -1355,7 +1387,7 @@ export default function TimelineTab({
             </HorizontalScrollStrip>
           </div>
 
-          {/* Matching Local Stories Strip for Selected Era Chapter */}
+          {/* Matching Local Stories Strip for Selected Era Chapter or All Eras */}
           {!isPrinting && matchingChapterStories.length > 0 && (
             <div
               data-testid="timeline-chapter-stories"
@@ -1363,36 +1395,77 @@ export default function TimelineTab({
             >
               <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-potteries-brick">
                 <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Local Stories from the {selectedEra} Era</span>
+                <span>
+                  {selectedEra === 'All'
+                    ? `Local Stories across All Eras (${matchingChapterStories.length})`
+                    : `Local Stories from the ${selectedEra} Era`}
+                </span>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {matchingChapterStories.map((story) =>
-                  onOpenStory ? (
-                    <button
-                      key={story.id}
-                      type="button"
-                      onClick={() => onOpenStory(story.id, ALL_LOCAL_STORY_IDS)}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white border border-control-border text-xs font-semibold text-ink-primary hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer"
-                    >
-                      <span>{story.title}</span>
-                      <span className="text-ink-secondary font-normal">
-                        · {story.walk.shortLabel}
-                      </span>
-                    </button>
-                  ) : (
-                    <a
-                      key={story.id}
-                      href={`#tab=explore&q=${encodeURIComponent(story.title)}`}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white border border-control-border text-xs font-semibold text-ink-primary hover:border-potteries-brick hover:text-potteries-brick transition-colors"
-                    >
-                      <span>{story.title}</span>
-                      <span className="text-ink-secondary font-normal">
-                        · {story.walk.shortLabel}
-                      </span>
-                    </a>
-                  )
-                )}
-              </div>
+              {selectedEra === 'All' ? (
+                <HorizontalScrollStrip
+                  alwaysScrollable
+                  surfaceColor="#F7F4EE"
+                  nudgeLabel="local stories"
+                >
+                  <div className="flex items-center gap-2 w-max">
+                    {matchingChapterStories.map((story) =>
+                      onOpenStory ? (
+                        <button
+                          key={story.id}
+                          type="button"
+                          onClick={() => onOpenStory(story.id, ALL_LOCAL_STORY_IDS)}
+                          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white border border-control-border text-xs font-semibold text-ink-primary hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer"
+                        >
+                          <span>{story.title}</span>
+                          <span className="text-ink-secondary font-normal">
+                            · {story.walk.shortLabel}
+                          </span>
+                        </button>
+                      ) : (
+                        <a
+                          key={story.id}
+                          href={`#tab=explore&q=${encodeURIComponent(story.title)}`}
+                          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white border border-control-border text-xs font-semibold text-ink-primary hover:border-potteries-brick hover:text-potteries-brick transition-colors"
+                        >
+                          <span>{story.title}</span>
+                          <span className="text-ink-secondary font-normal">
+                            · {story.walk.shortLabel}
+                          </span>
+                        </a>
+                      )
+                    )}
+                  </div>
+                </HorizontalScrollStrip>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  {matchingChapterStories.map((story) =>
+                    onOpenStory ? (
+                      <button
+                        key={story.id}
+                        type="button"
+                        onClick={() => onOpenStory(story.id, ALL_LOCAL_STORY_IDS)}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white border border-control-border text-xs font-semibold text-ink-primary hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer"
+                      >
+                        <span>{story.title}</span>
+                        <span className="text-ink-secondary font-normal">
+                          · {story.walk.shortLabel}
+                        </span>
+                      </button>
+                    ) : (
+                      <a
+                        key={story.id}
+                        href={`#tab=explore&q=${encodeURIComponent(story.title)}`}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white border border-control-border text-xs font-semibold text-ink-primary hover:border-potteries-brick hover:text-potteries-brick transition-colors"
+                      >
+                        <span>{story.title}</span>
+                        <span className="text-ink-secondary font-normal">
+                          · {story.walk.shortLabel}
+                        </span>
+                      </a>
+                    )
+                  )}
+                </div>
+              )}
             </div>
           )}
 
@@ -1454,6 +1527,7 @@ export default function TimelineTab({
                       onSelectImage={onSelectImage}
                       onShowOnMap={onJumpToMap ? handleCardShowOnMap : undefined}
                       onJumpToCompare={onJumpToCompare}
+                      onOpenStory={onOpenStory}
                     />
                   );
                 })}

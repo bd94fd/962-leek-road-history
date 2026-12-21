@@ -337,6 +337,46 @@ function osgb36EastNorthToWgs84(easting: number, northing: number): Wgs84Coords 
   };
 }
 
+function isValidOsgb100kSquare(c1Upper: string, c2Upper: string): boolean {
+  let l1 = c1Upper.charCodeAt(0) - 65;
+  let l2 = c2Upper.charCodeAt(0) - 65;
+  if (l1 > 7) l1 -= 1; // undo skip 'I'
+  if (l2 > 7) l2 -= 1; // undo skip 'I'
+
+  const e100k = ((l1 - 2) % 5) * 5 + (l2 % 5);
+  const n100k = 19 - Math.floor(l1 / 5) * 5 - Math.floor(l2 / 5);
+  return e100k >= 0 && e100k < 7 && n100k >= 0 && n100k < 13;
+}
+
+const OSGB_COMPACT_OR_SPACED_RE =
+  /(?<![a-z0-9])([a-hj-z])([a-hj-z])(?:(\d{4}|\d{6}|\d{8}|\d{10})|\s+(\d{6}|\d{8}|\d{10}))(?![a-z0-9])/g;
+const OSGB_SPLIT_RE = /(?<![a-z0-9])([a-hj-z])([a-hj-z])\s*(\d{2,5})\s+(\d{2,5})(?![a-z0-9])/g;
+
+/**
+ * Canonicalizes 4-, 6-, 8-, and 10-figure British National Grid references inside already-lowercased
+ * search text to spaced form (e.g. `sj906471` / `sj 906 471` -> `sj 906 471`), aligned with
+ * `parseOsgbGridRefToWgs84` GB 100 km square bounds.
+ */
+export function canonicalizeOsgbGridRefs(lowercasedText: string): string {
+  const afterCompact = lowercasedText.replace(
+    OSGB_COMPACT_OR_SPACED_RE,
+    (match, c1: string, c2: string, compactDigits?: string, spacedDigits?: string) => {
+      if (!isValidOsgb100kSquare(c1.toUpperCase(), c2.toUpperCase())) return match;
+      const digits = compactDigits ?? spacedDigits ?? '';
+      const half = digits.length / 2;
+      return `${c1}${c2} ${digits.slice(0, half)} ${digits.slice(half)}`;
+    }
+  );
+  return afterCompact.replace(
+    OSGB_SPLIT_RE,
+    (match, c1: string, c2: string, easting: string, northing: string) => {
+      if (easting.length !== northing.length) return match;
+      if (!isValidOsgb100kSquare(c1.toUpperCase(), c2.toUpperCase())) return match;
+      return `${c1}${c2} ${easting} ${northing}`;
+    }
+  );
+}
+
 /**
  * Parses a 4-, 6-, 8-, or 10-figure British National Grid reference (e.g. `SJ 906 471`, `SJ89824771`)
  * into WGS84 coordinates centred at the midpoint of the grid square.

@@ -101,7 +101,7 @@ describe('Wave 68 — Archive Discoverability & Notion Sync #21', () => {
   it('Item 2: folds Unicode dashes, diacritics, apostrophes, and standalone ampersands consistently while preserving numeric boundaries and resident boosts', () => {
     expect(normalizeSearchText('1883–1894')).toBe('1883-1894');
     expect(normalizeSearchText('Bibliothèque')).toBe('bibliotheque');
-    expect(normalizeSearchText('St Mary’s & Bucknall')).toBe("st mary's and bucknall");
+    expect(normalizeSearchText('St Mary’s & Bucknall')).toBe('st marys and bucknall');
 
     expect(matchesQueryText('1883–1894 Hanley Census', '1883-1894')).toBe(true);
     expect(matchesQueryText('Bibliothèque Nationale', 'Bibliotheque')).toBe(true);

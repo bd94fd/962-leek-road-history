@@ -14,6 +14,7 @@ import {
   type WalkingAdventureId,
 } from '../../data/localStories';
 import {
+  ARCGIS_GEOJSON_OVERLAYS,
   BGS_BOREHOLES,
   GEOLOGY_WMS_OVERLAYS,
   type GuidedTourStop,
@@ -28,6 +29,7 @@ import { MAP_PLATES_BY_FILE } from '../../data/mapPlatesIndex';
 import type { GalleryItem } from '../../data/types';
 import { parseCoordinateQuery } from '../../utils/osgb';
 import {
+  matchesArcGisOverlayQuery,
   matchesBoreholeQuery,
   matchesGeologyWmsQuery,
   matchesHistoricAerialViewQuery,
@@ -55,6 +57,7 @@ interface UseHistoricMapFiltersOptions {
   keyword: string;
   pinFilter: PinFilter;
   selectedTrailId: WalkingAdventureId | null;
+  trailStopIndex: number;
   tourActive: boolean;
   activeTourStops: readonly GuidedTourStop[];
   selectedId: string;
@@ -69,6 +72,7 @@ export function useHistoricMapFilters({
   keyword,
   pinFilter,
   selectedTrailId,
+  trailStopIndex,
   tourActive,
   activeTourStops,
   selectedId,
@@ -85,13 +89,27 @@ export function useHistoricMapFilters({
     () => (selectedTrailId ? getStoriesForAdventure(selectedTrailId) : []),
     [selectedTrailId]
   );
-  const trailStoryByLandmarkId = useMemo(() => {
-    const map = new Map<string, { story: EnrichedLocalStory; stopNumber: number }>();
+  const trailStopsByLandmarkId = useMemo(() => {
+    const map = new Map<
+      string,
+      Array<{ story: EnrichedLocalStory; stopNumber: number; stopIndex: number }>
+    >();
     activeTrailStories.forEach((story, idx) => {
-      map.set(story.landmarkId, { story, stopNumber: idx + 1 });
+      const list = map.get(story.landmarkId) ?? [];
+      list.push({ story, stopNumber: idx + 1, stopIndex: idx });
+      map.set(story.landmarkId, list);
     });
     return map;
   }, [activeTrailStories]);
+
+  const trailStoryByLandmarkId = useMemo(() => {
+    const map = new Map<string, { story: EnrichedLocalStory; stopNumber: number }>();
+    for (const [landmarkId, stops] of trailStopsByLandmarkId.entries()) {
+      const activeEntry = stops.find((entry) => entry.stopIndex === trailStopIndex) ?? stops[0];
+      map.set(landmarkId, { story: activeEntry.story, stopNumber: activeEntry.stopNumber });
+    }
+    return map;
+  }, [trailStopsByLandmarkId, trailStopIndex]);
 
   const q = normalizeQuery(keyword);
   const parsedCoordinateQuery = useMemo(() => parseCoordinateQuery(keyword), [keyword]);
@@ -118,13 +136,25 @@ export function useHistoricMapFilters({
     return result;
   }, [tourActive, activeTourStops]);
 
+  const activeTrailLandmarks = useMemo(() => {
+    if (!selectedTrailId) return [];
+    const seen = new Set<string>();
+    const result: MapLandmark[] = [];
+    for (const story of activeTrailStories) {
+      if (seen.has(story.landmarkId)) continue;
+      seen.add(story.landmarkId);
+      result.push(story.landmark);
+    }
+    return result;
+  }, [selectedTrailId, activeTrailStories]);
+
   const filteredLandmarks = useMemo(() => {
     const base = plottedPackLandmarkSet
       ? MAP_LANDMARKS.filter((l) => plottedPackLandmarkSet.has(l.id))
       : tourActive && activeTourLandmarks.length > 0
         ? activeTourLandmarks
         : selectedTrailId
-          ? activeTrailStories.map((story) => story.landmark)
+          ? activeTrailLandmarks
           : pinFilter === 'All'
             ? MAP_LANDMARKS
             : MAP_LANDMARKS.filter((l) => matchesPinFilter(l, pinFilter));
@@ -134,7 +164,7 @@ export function useHistoricMapFilters({
     tourActive,
     activeTourLandmarks,
     selectedTrailId,
-    activeTrailStories,
+    activeTrailLandmarks,
     pinFilter,
     q,
   ]);
@@ -159,6 +189,10 @@ export function useHistoricMapFilters({
     () => (q ? GEOLOGY_WMS_OVERLAYS.filter((layer) => matchesGeologyWmsQuery(layer, q)) : []),
     [q]
   );
+  const matchingArcGisOverlays = useMemo(
+    () => (q ? ARCGIS_GEOJSON_OVERLAYS.filter((layer) => matchesArcGisOverlayQuery(layer, q)) : []),
+    [q]
+  );
   const matchingAerialViews = useMemo(
     () =>
       q ? HISTORIC_AERIAL_VIEWS.filter((view) => matchesHistoricAerialViewQuery(view, q)) : [],
@@ -174,6 +208,7 @@ export function useHistoricMapFilters({
   const totalMatchingLayersAndPlates =
     matchingHistoricOverlays.length +
     matchingWmsOverlays.length +
+    matchingArcGisOverlays.length +
     matchingAerialViews.length +
     matchingLocalPlates.length;
 
@@ -259,15 +294,25 @@ export function useHistoricMapFilters({
     [inspectorTabs, setInspectorTab, inspectorTabRefs]
   );
 
-  const selectedLandmarkStory = useMemo(
-    () => getStoryForLandmark(selectedLandmark.id),
-    [selectedLandmark.id]
-  );
+  const activeTrailStopIndex = useMemo(() => {
+    if (!selectedTrailId || activeTrailStories.length === 0) return -1;
+    if (
+      trailStopIndex >= 0 &&
+      trailStopIndex < activeTrailStories.length &&
+      activeTrailStories[trailStopIndex].landmarkId === selectedLandmark.id
+    ) {
+      return trailStopIndex;
+    }
+    return activeTrailStories.findIndex((story) => story.landmarkId === selectedLandmark.id);
+  }, [selectedTrailId, activeTrailStories, trailStopIndex, selectedLandmark.id]);
 
-  const activeTrailStopIndex = useMemo(
-    () => activeTrailStories.findIndex((story) => story.landmarkId === selectedLandmark.id),
-    [activeTrailStories, selectedLandmark.id]
-  );
+  const selectedLandmarkStory = useMemo(() => {
+    if (selectedTrailId && activeTrailStopIndex >= 0) {
+      return activeTrailStories[activeTrailStopIndex];
+    }
+    return getStoryForLandmark(selectedLandmark.id);
+  }, [selectedTrailId, activeTrailStopIndex, activeTrailStories, selectedLandmark.id]);
+
   const prevTrailStop =
     activeTrailStopIndex > 0 ? activeTrailStories[activeTrailStopIndex - 1] : null;
   const nextTrailStop =
@@ -278,6 +323,7 @@ export function useHistoricMapFilters({
   return {
     activeAdventure,
     activeTrailStories,
+    trailStopsByLandmarkId,
     trailStoryByLandmarkId,
     q,
     parsedCoordinateQuery,
@@ -287,6 +333,7 @@ export function useHistoricMapFilters({
     filteredStatutoryHeritage,
     matchingHistoricOverlays,
     matchingWmsOverlays,
+    matchingArcGisOverlays,
     matchingAerialViews,
     matchingLocalPlates,
     totalMatchingLayersAndPlates,

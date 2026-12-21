@@ -3,6 +3,7 @@ import { type RefObject, useEffect, useRef } from 'react';
 import { ARCHIVAL_PALETTE } from '../../constants/archivalPalette';
 import { getStoriesForAdventure, type WalkingAdventureId } from '../../data/localStories';
 import {
+  ARCGIS_GEOJSON_OVERLAYS,
   BGS_BOREHOLES,
   type BgsBoreholeRecord,
   CORRIDOR_CENTER,
@@ -11,6 +12,7 @@ import {
   STATUTORY_HERITAGE_RECORDS,
   type StatutoryHeritageRecord,
 } from '../../data/mapData';
+import type { CanonicalWmsId } from '../../data/mapRegistry';
 import { ensureComparisonPanes } from '../../utils/leafletLayerHelper';
 import type { ParsedCoordinateQuery } from '../../utils/osgb';
 import type { HistoricOverlayInstance } from '../../utils/splitClip';
@@ -77,6 +79,7 @@ interface UsePrimaryMapSetupOptions {
   setLiveStatus: (status: string) => void;
   setTourActive: (active: boolean) => void;
   setShowAerialViews: (show: boolean) => void;
+  setActiveWmsIds: (updater: (prev: CanonicalWmsId[]) => CanonicalWmsId[]) => void;
   setSelectedTrailId: (
     updater: (prev: WalkingAdventureId | null) => WalkingAdventureId | null
   ) => void;
@@ -130,6 +133,7 @@ export function usePrimaryMapSetup({
   setLiveStatus,
   setTourActive,
   setShowAerialViews,
+  setActiveWmsIds,
   setSelectedTrailId,
   setPinFilter,
   setSelectedId,
@@ -335,6 +339,15 @@ export function usePrimaryMapSetup({
       }
       return;
     }
+    if (focusedItemId.startsWith('map-arcgis-')) {
+      const overlayId = focusedItemId.slice('map-arcgis-'.length);
+      const overlay = ARCGIS_GEOJSON_OVERLAYS.find((entry) => entry.id === overlayId);
+      if (!overlay) return;
+      setTourActive(false);
+      setActiveWmsIds((prev) => (prev.includes(overlay.id) ? prev : [...prev, overlay.id]));
+      setLiveStatus(`Activated live vector layer: ${overlay.label}.`);
+      return;
+    }
     if (focusedItemId.startsWith('map-aerial-')) {
       const aerial = HISTORIC_AERIAL_VIEWS.find(
         (view) => view.id === focusedItemId.slice('map-aerial-'.length)
@@ -408,6 +421,7 @@ export function usePrimaryMapSetup({
     handleFocusStatutoryHeritage,
     setTourActive,
     setShowAerialViews,
+    setActiveWmsIds,
     setLiveStatus,
     setSelectedTrailId,
     setPinFilter,

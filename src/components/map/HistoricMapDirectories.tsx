@@ -11,6 +11,7 @@ import {
 import { memo, type RefObject } from 'react';
 import type { WalkingAdventureId } from '../../data/localStories';
 import {
+  type ArcGisGeoJsonOverlay,
   BGS_BOREHOLES,
   type BgsBoreholeRecord,
   type GeologyWmsOverlay,
@@ -52,6 +53,7 @@ interface HistoricMapDirectoriesProps {
   totalMatchingLayersAndPlates: number;
   matchingHistoricOverlays: readonly HistoricOverlayLayer[];
   matchingWmsOverlays: readonly GeologyWmsOverlay[];
+  matchingArcGisOverlays: readonly ArcGisGeoJsonOverlay[];
   matchingAerialViews: readonly HistoricAerialView[];
   matchingLocalPlates: readonly LocalMapPlate[];
   historicLayerId: MapComparisonLayerId;
@@ -90,6 +92,7 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
   totalMatchingLayersAndPlates,
   matchingHistoricOverlays,
   matchingWmsOverlays,
+  matchingArcGisOverlays,
   matchingAerialViews,
   matchingLocalPlates,
   historicLayerId,
@@ -223,6 +226,24 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
                     }`}
                   >
                     <Pickaxe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{layer.label}</span>
+                  </button>
+                );
+              })}
+              {matchingArcGisOverlays.map((layer) => {
+                const active = activeWmsIds.includes(layer.id);
+                return (
+                  <button
+                    key={`arcgis-${layer.id}`}
+                    type="button"
+                    onClick={() => onActivateWmsOverlay(layer.id)}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-lg border text-xs font-medium cursor-pointer transition-colors ${
+                      active
+                        ? 'bg-blue-brick text-white border-blue-brick'
+                        : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                    }`}
+                  >
+                    <Layers className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{layer.label}</span>
                   </button>
                 );
