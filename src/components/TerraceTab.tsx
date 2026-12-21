@@ -357,7 +357,7 @@ export default function TerraceTab({
         onKeyDown={(e) => handleBayKeyDown(e, bayIndex)}
         className={`relative shrink-0 min-w-[46px] lg:min-w-0 min-h-[44px] px-1.5 lg:px-0.5 py-1.5 rounded text-xs font-mono-ref flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors ${
           isTarget
-            ? 'bg-potteries-brick text-white font-bold border-2 border-potteries-brick shadow-card'
+            ? 'bg-potteries-brick text-scrim-espresso font-bold border-2 border-potteries-brick shadow-card'
             : hasComparable
               ? 'bg-blue-brick/12 text-blue-brick font-semibold border border-dashed border-blue-brick'
               : hasEpcOnly
@@ -380,7 +380,7 @@ export default function TerraceTab({
 
   return (
     <div className="space-y-6">
-      <section className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-4">
+      <section className="bg-card-surface rounded-2xl border border-border-hairline shadow-card p-6 space-y-4">
         <div className="flex items-center gap-2">
           <Layers className="w-5 h-5 text-potteries-brick" aria-hidden="true" />
           <h2 className="text-2xl font-semibold">Terrace Block Geometry (21 + 20 Bays)</h2>
@@ -403,7 +403,7 @@ export default function TerraceTab({
           <span className="inline-flex items-center gap-2">
             <span
               aria-hidden="true"
-              className="inline-flex items-center justify-center w-6 h-6 rounded bg-potteries-brick text-white font-bold border-2 border-potteries-brick"
+              className="inline-flex items-center justify-center w-6 h-6 rounded bg-potteries-brick text-scrim-espresso font-bold border-2 border-potteries-brick"
             >
               ★
             </span>
@@ -613,7 +613,7 @@ export default function TerraceTab({
                     </h3>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-mono-ref px-2.5 py-1 rounded bg-blue-brick text-white">
+                    <span className="text-xs font-mono-ref px-2.5 py-1 rounded bg-blue-brick text-scrim-espresso">
                       Bay {selectedBay.bayIndexFromRiver} of 41 · {selectedBay.positionFromPassage}
                       {selectedBay.block === 'south' ? ' S of passage' : ' N of passage'}
                     </span>
@@ -633,7 +633,7 @@ export default function TerraceTab({
                       className={`print-hidden inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] rounded text-xs font-mono-ref border transition-colors cursor-pointer ${
                         copiedBayLink
                           ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                          : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
+                          : 'bg-card-surface text-blue-brick border-control-border hover:bg-surface-muted'
                       }`}
                     >
                       {copiedBayLink ? (
@@ -663,7 +663,7 @@ export default function TerraceTab({
                 {selectedSale ? (
                   <div className="space-y-3">
                     <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                      <div className="bg-card-surface rounded-lg p-3 border border-border-hairline">
                         <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           Floor Area
                         </dt>
@@ -671,7 +671,7 @@ export default function TerraceTab({
                           {selectedSale.area}
                         </dd>
                       </div>
-                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                      <div className="bg-card-surface rounded-lg p-3 border border-border-hairline">
                         <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           EPC Band
                         </dt>
@@ -685,7 +685,7 @@ export default function TerraceTab({
                           )}
                         </dd>
                       </div>
-                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                      <div className="bg-card-surface rounded-lg p-3 border border-border-hairline">
                         <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           Earliest Sale
                         </dt>
@@ -693,7 +693,7 @@ export default function TerraceTab({
                           {selectedSale.earliest}
                         </dd>
                       </div>
-                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                      <div className="bg-card-surface rounded-lg p-3 border border-border-hairline">
                         <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           Most Recent Sale
                         </dt>
@@ -713,7 +713,7 @@ export default function TerraceTab({
                 ) : selectedEpcOnly ? (
                   <div className="space-y-3">
                     <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                      <div className="bg-card-surface rounded-lg p-3 border border-border-hairline">
                         <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           Floor Area
                         </dt>
@@ -721,7 +721,7 @@ export default function TerraceTab({
                           {selectedEpcOnly.area}
                         </dd>
                       </div>
-                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                      <div className="bg-card-surface rounded-lg p-3 border border-border-hairline">
                         <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           EPC Band
                         </dt>
@@ -741,7 +741,7 @@ export default function TerraceTab({
                           ) : null}
                         </dd>
                       </div>
-                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                      <div className="bg-card-surface rounded-lg p-3 border border-border-hairline">
                         <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           HMLR Sales
                         </dt>
@@ -749,7 +749,7 @@ export default function TerraceTab({
                           None since 1995
                         </dd>
                       </div>
-                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                      <div className="bg-card-surface rounded-lg p-3 border border-border-hairline">
                         <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           EPC Reference
                         </dt>
@@ -758,7 +758,7 @@ export default function TerraceTab({
                         </dd>
                       </div>
                       {selectedEpcOnly.wallConstruction && (
-                        <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                        <div className="bg-card-surface rounded-lg p-3 border border-border-hairline">
                           <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                             Wall Construction
                           </dt>
@@ -797,7 +797,7 @@ export default function TerraceTab({
                   (resident) => (
                     <div
                       key={`${resident.modernHouseNo}-${resident.name}`}
-                      className="rounded-lg bg-white border border-[#1F4E5F]/30 p-3.5 space-y-1.5"
+                      className="rounded-lg bg-card-surface border border-[#1F4E5F]/30 p-3.5 space-y-1.5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-[#1F4E5F]">
@@ -858,7 +858,7 @@ export default function TerraceTab({
                             key={img.file}
                             type="button"
                             onClick={() => handleSelectPlateStub(img, selectedHouseImages)}
-                            className="group flex flex-col text-left bg-white rounded-lg border border-control-border overflow-hidden hover:border-potteries-brick transition-colors cursor-pointer"
+                            className="group flex flex-col text-left bg-card-surface rounded-lg border border-control-border overflow-hidden hover:border-potteries-brick transition-colors cursor-pointer"
                           >
                             <div
                               data-terrace-plate-mode={useMatte ? 'matte' : 'cover'}
@@ -917,14 +917,14 @@ export default function TerraceTab({
                               : { tab: 'prices' }
                         );
                       }}
-                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-blue-brick border border-control-border hover:bg-surface-muted cursor-pointer transition-colors"
+                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-card-surface text-blue-brick border border-control-border hover:bg-surface-muted cursor-pointer transition-colors"
                     >
                       View in Sold Prices
                     </button>
                     <button
                       type="button"
                       onClick={() => onNavigateTab({ tab: 'map', item: '962-leek-road' })}
-                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-blue-brick border border-control-border hover:bg-surface-muted cursor-pointer transition-colors"
+                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-card-surface text-blue-brick border border-control-border hover:bg-surface-muted cursor-pointer transition-colors"
                     >
                       View on Historic Map
                     </button>
@@ -946,7 +946,7 @@ export default function TerraceTab({
                             : { tab: 'residents' }
                         );
                       }}
-                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-blue-brick border border-control-border hover:bg-surface-muted cursor-pointer transition-colors"
+                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-card-surface text-blue-brick border border-control-border hover:bg-surface-muted cursor-pointer transition-colors"
                     >
                       {MODERN_RESIDENTS.some((r) => r.modernHouseNo === normalizedSelected)
                         ? 'View Matched Resident'
@@ -955,7 +955,7 @@ export default function TerraceTab({
                     <button
                       type="button"
                       onClick={() => onNavigateTab({ tab: 'checklist' })}
-                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-blue-brick border border-control-border hover:bg-surface-muted cursor-pointer transition-colors"
+                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-card-surface text-blue-brick border border-control-border hover:bg-surface-muted cursor-pointer transition-colors"
                     >
                       Archive Checklist
                     </button>
@@ -1049,7 +1049,7 @@ export default function TerraceTab({
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-        <div className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-3">
+        <div className="bg-card-surface rounded-2xl border border-border-hairline shadow-card p-6 space-y-3">
           <h3 className="text-xl font-medium">Edwardian Elevation &amp; Handed Pairing</h3>
           <ul className="prose-measure text-ink-secondary space-y-2 list-disc pl-5">
             <li>
@@ -1074,7 +1074,7 @@ export default function TerraceTab({
             onSelectImage={onSelectImage ? handleSelectPlateStub : undefined}
           />
         </div>
-        <div className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-3">
+        <div className="bg-card-surface rounded-2xl border border-border-hairline shadow-card p-6 space-y-3">
           <h3 className="text-xl font-medium">Comparable Interior Layouts (Nos. 956 &amp; 1018)</h3>
           <ul className="prose-measure text-ink-secondary space-y-2 list-disc pl-5">
             <li>

@@ -91,7 +91,7 @@ export default function CollectionPrintSheet({
     >
       <header className="border-b border-border-hairline pb-4 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-potteries-brick text-white">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-potteries-brick text-scrim-espresso">
             <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
             <span>962 Leek Road &amp; Bucknall Archive · Research Brief</span>
           </span>

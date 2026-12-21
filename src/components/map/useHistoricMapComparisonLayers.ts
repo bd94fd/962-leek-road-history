@@ -267,6 +267,35 @@ export function useHistoricMapComparisonLayers({
     applyHistoricSplitClip,
   ]);
 
+  // Lock Leaflet pan/zoom interactions while Spyglass lens mode is active so dragging the
+  // magnifying lens never accidentally pans or zooms the underlying map.
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+    const handlers = [
+      map.dragging,
+      map.scrollWheelZoom,
+      map.doubleClickZoom,
+      map.touchZoom,
+      map.boxZoom,
+      map.keyboard,
+    ];
+    if (comparisonMode === 'spyglass') {
+      for (const handler of handlers) {
+        handler?.disable?.();
+      }
+      return () => {
+        for (const handler of handlers) {
+          handler?.enable?.();
+        }
+      };
+    }
+    for (const handler of handlers) {
+      handler?.enable?.();
+    }
+    return undefined;
+  }, [comparisonMode, mapInstanceRef]);
+
   // Keep viewport-anchored Spyglass & Split clip-paths aligned with Leaflet's
   // layer-pane transform during every pan, drag, zoom, viewreset, and resize.
   useEffect(() => {

@@ -1040,7 +1040,7 @@ const LightboxModal = memo(function LightboxModal({
     >
       <div
         data-testid="lightbox-panel"
-        className={`lightbox-panel-reveal max-w-5xl w-full h-full sm:h-[88vh] sm:max-h-[92vh] bg-ink-primary rounded-none ${DESKTOP_MODAL_RADIUS_CLASS} overflow-hidden border-0 sm:border sm:border-white/20 shadow-modal flex flex-col`}
+        className={`lightbox-panel-reveal max-w-5xl w-full h-full sm:h-[88vh] sm:max-h-[92vh] bg-scrim-espresso rounded-none ${DESKTOP_MODAL_RADIUS_CLASS} overflow-hidden border-0 sm:border sm:border-white/20 shadow-modal flex flex-col`}
       >
         {/* Top bar: compact single-row 44px touch targets on mobile */}
         <div className="shrink-0 flex flex-nowrap items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 border-b border-white/15 text-white">
@@ -1049,7 +1049,7 @@ const LightboxModal = memo(function LightboxModal({
               {item.category}
             </span>
             {hasGalleryNav && uniqueItems && (
-              <span className="text-xs font-mono-ref px-2 py-1 rounded bg-white/10 text-paper-bg shrink-0 whitespace-nowrap">
+              <span className="text-xs font-mono-ref px-2 py-1 rounded bg-white/10 text-ink-primary shrink-0 whitespace-nowrap">
                 <span className="sr-only">Image </span>
                 <span>
                   {currentIndex + 1} of {uniqueItems.length}
@@ -1070,7 +1070,7 @@ const LightboxModal = memo(function LightboxModal({
                     onClick={() => applyScale(stepLightboxZoom(scale, 'out'))}
                     disabled={scale <= LIGHTBOX_MIN_SCALE}
                     aria-label="Zoom out"
-                    className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                    className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-ink-primary bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
                   >
                     <ZoomOut className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -1078,7 +1078,7 @@ const LightboxModal = memo(function LightboxModal({
                     type="button"
                     onClick={() => (zoomed ? resetViewport() : applyScale(2))}
                     aria-pressed={zoomed}
-                    className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 min-h-[44px] sm:min-h-[36px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 min-h-[44px] sm:min-h-[36px] rounded text-xs font-mono-ref text-ink-primary bg-white/10 hover:bg-white/20 cursor-pointer transition-colors"
                   >
                     {zoomed ? (
                       <>
@@ -1099,7 +1099,7 @@ const LightboxModal = memo(function LightboxModal({
                     onClick={() => applyScale(stepLightboxZoom(scale, 'in'))}
                     disabled={scale >= LIGHTBOX_MAX_SCALE}
                     aria-label="Zoom in"
-                    className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                    className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-ink-primary bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
                   >
                     <ZoomIn className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -1115,8 +1115,8 @@ const LightboxModal = memo(function LightboxModal({
                     title="Rotate 90° (Alt+R)"
                     className={`inline-flex items-center justify-center gap-1 px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
                       rotation !== 0
-                        ? 'bg-potteries-brick text-white'
-                        : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                        ? 'bg-potteries-brick text-scrim-espresso'
+                        : 'text-ink-primary bg-white/10 hover:bg-white/20'
                     }`}
                   >
                     <RotateCw className="w-4 h-4" aria-hidden="true" />
@@ -1131,8 +1131,8 @@ const LightboxModal = memo(function LightboxModal({
                     onClick={() => setAdjustPanelOpen((prev) => !prev)}
                     className={`inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
                       adjustPanelOpen || hasFilterAdjustments
-                        ? 'bg-potteries-brick text-white'
-                        : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                        ? 'bg-potteries-brick text-scrim-espresso'
+                        : 'text-ink-primary bg-white/10 hover:bg-white/20'
                     }`}
                   >
                     <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
@@ -1146,8 +1146,8 @@ const LightboxModal = memo(function LightboxModal({
                   onClick={() => togglePlate(item.file)}
                   className={`inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
                     isSaved
-                      ? 'bg-potteries-brick text-white'
-                      : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                      ? 'bg-potteries-brick text-scrim-espresso'
+                      : 'text-ink-primary bg-white/10 hover:bg-white/20'
                   }`}
                 >
                   <Bookmark className="w-4 h-4" aria-hidden="true" />
@@ -1158,7 +1158,7 @@ const LightboxModal = memo(function LightboxModal({
                   href={downloadUrl}
                   download={downloadFilename}
                   aria-label={`Download ${item.caption}`}
-                  className="inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-ink-primary bg-white/10 hover:bg-white/20 transition-colors"
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
                   <span className="hidden sm:inline">Download</span>
@@ -1176,7 +1176,7 @@ const LightboxModal = memo(function LightboxModal({
                   className={`inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
                     copiedLink
                       ? 'bg-[#2B593F] text-white'
-                      : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                      : 'text-ink-primary bg-white/10 hover:bg-white/20'
                   }`}
                 />
               </>
@@ -1188,8 +1188,8 @@ const LightboxModal = memo(function LightboxModal({
                   onClick={() => togglePlate(item.file)}
                   className={`inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
                     isSaved
-                      ? 'bg-potteries-brick text-white'
-                      : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                      ? 'bg-potteries-brick text-scrim-espresso'
+                      : 'text-ink-primary bg-white/10 hover:bg-white/20'
                   }`}
                 >
                   <Bookmark className="w-4 h-4" aria-hidden="true" />
@@ -1208,7 +1208,7 @@ const LightboxModal = memo(function LightboxModal({
                   className={`inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
                     copiedLink
                       ? 'bg-[#2B593F] text-white'
-                      : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                      : 'text-ink-primary bg-white/10 hover:bg-white/20'
                   }`}
                 />
 
@@ -1221,8 +1221,8 @@ const LightboxModal = memo(function LightboxModal({
                   onClick={() => setMobileToolsOpen((prev) => !prev)}
                   className={`inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
                     mobileToolsOpen || zoomed || rotation !== 0 || hasFilterAdjustments
-                      ? 'bg-potteries-brick text-white'
-                      : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                      ? 'bg-potteries-brick text-scrim-espresso'
+                      : 'text-ink-primary bg-white/10 hover:bg-white/20'
                   }`}
                 >
                   <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
@@ -1248,13 +1248,13 @@ const LightboxModal = memo(function LightboxModal({
             id="lightbox-mobile-tools-tray"
             data-testid="lightbox-mobile-tools-tray"
             ref={zoomGroupRef}
-            className={`${DISCLOSURE_REVEAL_CLASS} shrink-0 flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-2 bg-[#1A1816] border-b border-white/15 text-xs font-mono-ref text-paper-bg`}
+            className={`${DISCLOSURE_REVEAL_CLASS} shrink-0 flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-2 bg-[#1A1816] border-b border-white/15 text-xs font-mono-ref text-ink-primary`}
           >
             <a
               href={downloadUrl}
               download={downloadFilename}
               aria-label={`Download ${item.caption}`}
-              className="inline-flex items-center justify-center gap-1 px-2.5 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 transition-colors"
+              className="inline-flex items-center justify-center gap-1 px-2.5 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref text-ink-primary bg-white/10 hover:bg-white/20 transition-colors"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
               <span>Download</span>
@@ -1265,7 +1265,7 @@ const LightboxModal = memo(function LightboxModal({
                 onClick={() => applyScale(stepLightboxZoom(scale, 'out'))}
                 disabled={scale <= LIGHTBOX_MIN_SCALE}
                 aria-label="Zoom out"
-                className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref text-ink-primary bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
               >
                 <ZoomOut className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -1273,7 +1273,7 @@ const LightboxModal = memo(function LightboxModal({
                 type="button"
                 onClick={() => (zoomed ? resetViewport() : applyScale(2))}
                 aria-pressed={zoomed}
-                className="inline-flex items-center justify-center px-2.5 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 cursor-pointer transition-colors"
+                className="inline-flex items-center justify-center px-2.5 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref text-ink-primary bg-white/10 hover:bg-white/20 cursor-pointer transition-colors"
               >
                 <span>{zoomed ? `${zoomPercent}%` : '100%'}</span>
                 <span className="sr-only">
@@ -1285,7 +1285,7 @@ const LightboxModal = memo(function LightboxModal({
                 onClick={() => applyScale(stepLightboxZoom(scale, 'in'))}
                 disabled={scale >= LIGHTBOX_MAX_SCALE}
                 aria-label="Zoom in"
-                className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref text-paper-bg bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref text-ink-primary bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
               >
                 <ZoomIn className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -1302,8 +1302,8 @@ const LightboxModal = memo(function LightboxModal({
                 }
                 className={`inline-flex items-center justify-center gap-1 px-2.5 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
                   rotation !== 0
-                    ? 'bg-potteries-brick text-white'
-                    : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                    ? 'bg-potteries-brick text-scrim-espresso'
+                    : 'text-ink-primary bg-white/10 hover:bg-white/20'
                 }`}
               >
                 <RotateCw className="w-4 h-4" aria-hidden="true" />
@@ -1317,8 +1317,8 @@ const LightboxModal = memo(function LightboxModal({
                 onClick={() => setAdjustPanelOpen((prev) => !prev)}
                 className={`inline-flex items-center justify-center gap-1 px-2.5 py-2 min-w-[44px] min-h-[44px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
                   adjustPanelOpen || hasFilterAdjustments
-                    ? 'bg-potteries-brick text-white'
-                    : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                    ? 'bg-potteries-brick text-scrim-espresso'
+                    : 'text-ink-primary bg-white/10 hover:bg-white/20'
                 }`}
               >
                 <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
@@ -1333,7 +1333,7 @@ const LightboxModal = memo(function LightboxModal({
           <div
             id="lightbox-adjust-bar"
             data-testid="lightbox-adjust-bar"
-            className={`${DISCLOSURE_REVEAL_CLASS} shrink-0 flex flex-wrap items-center gap-x-4 gap-y-2 px-3 sm:px-4 py-2 bg-[#1A1816] border-b border-white/15 text-xs font-mono-ref text-paper-bg`}
+            className={`${DISCLOSURE_REVEAL_CLASS} shrink-0 flex flex-wrap items-center gap-x-4 gap-y-2 px-3 sm:px-4 py-2 bg-[#1A1816] border-b border-white/15 text-xs font-mono-ref text-ink-primary`}
           >
             <label className="inline-flex items-center gap-2 min-h-[36px]">
               <span className="text-border-hairline">Brightness</span>
@@ -1437,8 +1437,8 @@ const LightboxModal = memo(function LightboxModal({
               onClick={() => setInverted((prev) => !prev)}
               className={`inline-flex items-center px-2.5 py-1.5 min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
                 inverted
-                  ? 'bg-potteries-brick text-white'
-                  : 'bg-white/10 text-paper-bg hover:bg-white/20'
+                  ? 'bg-potteries-brick text-scrim-espresso'
+                  : 'bg-white/10 text-ink-primary hover:bg-white/20'
               }`}
             >
               Invert
@@ -1447,7 +1447,7 @@ const LightboxModal = memo(function LightboxModal({
               type="button"
               disabled={!hasAnyAdjustment}
               onClick={resetAdjustments}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded text-xs font-mono-ref bg-white/10 text-paper-bg hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded text-xs font-mono-ref bg-white/10 text-ink-primary hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Reset</span>
@@ -1462,7 +1462,7 @@ const LightboxModal = memo(function LightboxModal({
               type="button"
               onClick={goPrev}
               aria-label="Previous image"
-              className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-ink-primary/85 border border-white/60 text-white hover:bg-potteries-brick flex items-center justify-center cursor-pointer transition-colors"
+              className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-scrim-espresso/85 border border-white/60 text-ink-primary hover:bg-potteries-brick hover:text-scrim-espresso flex items-center justify-center cursor-pointer transition-colors"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -1598,7 +1598,7 @@ const LightboxModal = memo(function LightboxModal({
               {isImageFailed ? (
                 <div
                   role="alert"
-                  className="max-w-md mx-auto rounded-xl bg-[#2B2723] border border-white/20 p-6 text-center space-y-3 text-paper-bg"
+                  className="max-w-md mx-auto rounded-xl bg-[#2B2723] border border-white/20 p-6 text-center space-y-3 text-ink-primary"
                 >
                   <TriangleExclamationPoint
                     className="w-8 h-8 text-[#E07A5F] mx-auto"
@@ -1617,7 +1617,7 @@ const LightboxModal = memo(function LightboxModal({
                       setFailedFile(null);
                       setRetryCount((c) => c + 1);
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg text-sm font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg text-sm font-semibold bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" aria-hidden="true" />
                     <span>Retry image</span>
@@ -1656,7 +1656,7 @@ const LightboxModal = memo(function LightboxModal({
               type="button"
               onClick={goNext}
               aria-label="Next image"
-              className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-ink-primary/85 border border-white/60 text-white hover:bg-potteries-brick flex items-center justify-center cursor-pointer transition-colors"
+              className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-scrim-espresso/85 border border-white/60 text-ink-primary hover:bg-potteries-brick hover:text-scrim-espresso flex items-center justify-center cursor-pointer transition-colors"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -1666,7 +1666,7 @@ const LightboxModal = memo(function LightboxModal({
         {/* Caption, Provenance, Academic Citation Copy & Keyboard Hint */}
         <div
           data-testid="lightbox-details-scroll"
-          className="shrink-0 px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm text-paper-bg border-t border-white/15 space-y-2 overflow-y-auto max-h-[42vh] sm:max-h-[30vh]"
+          className="shrink-0 px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm text-ink-primary border-t border-white/15 space-y-2 overflow-y-auto max-h-[42vh] sm:max-h-[30vh]"
         >
           <div className="flex items-start justify-between gap-2">
             <p
@@ -1680,7 +1680,7 @@ const LightboxModal = memo(function LightboxModal({
               aria-expanded={mobileDetailsOpen}
               aria-controls="lightbox-details-drawer"
               onClick={() => setMobileDetailsOpen((prev) => !prev)}
-              className="sm:hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white/10 hover:bg-white/20 text-xs font-mono-ref text-paper-bg cursor-pointer transition-colors"
+              className="sm:hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white/10 hover:bg-white/20 text-xs font-mono-ref text-ink-primary cursor-pointer transition-colors"
             >
               <Info className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Details</span>
@@ -1777,7 +1777,7 @@ const LightboxModal = memo(function LightboxModal({
                         afterIndex: comparisonMatch.afterIndex,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg bg-potteries-brick hover:bg-potteries-brick-hover text-white text-xs font-semibold cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg bg-potteries-brick hover:bg-potteries-brick-hover text-scrim-espresso text-xs font-semibold cursor-pointer transition-colors"
                   >
                     <Columns2 className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Compare Then &amp; Now</span>
@@ -1813,7 +1813,7 @@ const LightboxModal = memo(function LightboxModal({
                   onClick={() => setCitePanelOpen((prev) => !prev)}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                     citePanelOpen
-                      ? 'bg-potteries-brick text-white'
+                      ? 'bg-potteries-brick text-scrim-espresso'
                       : 'bg-white/15 hover:bg-white/25 text-white'
                   }`}
                 >
@@ -1843,7 +1843,7 @@ const LightboxModal = memo(function LightboxModal({
                           onClick={() => setCitationStyle(style.id)}
                           className={`px-2 py-0.5 min-h-[24px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
                             citationStyle === style.id
-                              ? 'bg-potteries-brick text-white'
+                              ? 'bg-potteries-brick text-scrim-espresso'
                               : 'text-border-hairline hover:text-white'
                           }`}
                         >
@@ -2033,7 +2033,7 @@ const LightboxModal = memo(function LightboxModal({
         {hasGalleryNav && isMobileViewport && (
           <div
             data-testid="lightbox-mobile-nav-footer"
-            className="shrink-0 px-3.5 py-2 border-t border-white/15 bg-ink-primary flex items-center justify-between gap-2"
+            className="shrink-0 px-3.5 py-2 border-t border-white/15 bg-scrim-espresso flex items-center justify-between gap-2"
           >
             <button
               type="button"
@@ -2048,7 +2048,7 @@ const LightboxModal = memo(function LightboxModal({
               type="button"
               onClick={goNext}
               aria-label="Next image"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg bg-potteries-brick hover:bg-potteries-brick-hover text-xs font-semibold text-white cursor-pointer transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg bg-potteries-brick hover:bg-potteries-brick-hover text-xs font-semibold text-scrim-espresso cursor-pointer transition-colors"
             >
               <span>Next</span>
               <ChevronRight className="w-4 h-4" aria-hidden="true" />

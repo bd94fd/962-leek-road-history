@@ -193,7 +193,7 @@ export default function ResidentsTab({
 
   return (
     <section className="space-y-4">
-      <div className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-4">
+      <div className="bg-card-surface rounded-2xl border border-border-hairline shadow-card p-6 space-y-4">
         <div>
           <h2 className="text-2xl font-semibold mb-1">
             Verified Trent Terrace &amp; Leek Road Residents
@@ -244,7 +244,7 @@ export default function ResidentsTab({
                   onClick={() => setEraFilter(pill.id)}
                   className={`px-3.5 py-2 min-h-[40px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                     active
-                      ? 'bg-blue-brick text-white border-blue-brick'
+                      ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
                       : 'bg-surface-muted text-ink-primary border-control-border hover:bg-border-hairline'
                   }`}
                 >
@@ -291,7 +291,7 @@ export default function ResidentsTab({
                   className={`scroll-target-record rounded-2xl border p-5 space-y-2.5 shadow-card transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                     isFocused
                       ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
-                      : 'bg-white border-border-hairline'
+                      : 'bg-card-surface border-border-hairline'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -308,8 +308,8 @@ export default function ResidentsTab({
                       </button>
                     ) : (
                       <span
-                        className={`font-mono-ref text-xs font-semibold px-2.5 py-1 rounded text-white ${
-                          isPre ? 'bg-blue-brick' : 'bg-[#1F4E5F]'
+                        className={`font-mono-ref text-xs font-semibold px-2.5 py-1 rounded ${
+                          isPre ? 'bg-blue-brick text-scrim-espresso' : 'bg-[#1F4E5F] text-white'
                         }`}
                       >
                         {item.badge}

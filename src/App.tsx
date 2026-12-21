@@ -1,4 +1,4 @@
-import { BookOpen, House, Map as MapIcon, Search, X } from 'lucide-react';
+import { BookOpen, Map as MapIcon, Search, X } from 'lucide-react';
 import { Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { AccessibleTabList } from './components/AccessibleTabList';
 import { ArchiveSearch } from './components/ArchiveSearch';
@@ -80,7 +80,7 @@ const collectionPrintLazy = createRetryableLazy(loadCollectionPrintSheet);
 const historicMapPrintLazy = createRetryableLazy(loadHistoricMapPrintSummary);
 
 const PRIMARY_TABS: {
-  id: PrimaryNavId;
+  id: 'explore' | 'map';
   label: string;
   mobileLabel: string;
   fullTitle: string;
@@ -97,15 +97,8 @@ const PRIMARY_TABS: {
     id: 'map',
     label: PRIMARY_NAV_LABELS.map,
     mobileLabel: PRIMARY_NAV_LABELS.map,
-    fullTitle: 'Tap & See Historic Map',
+    fullTitle: 'Historic Story Map — Bucknall & the Caldon Canal',
     icon: MapIcon,
-  },
-  {
-    id: 'house',
-    label: PRIMARY_NAV_LABELS.house,
-    mobileLabel: PRIMARY_NAV_LABELS.house,
-    fullTitle: '962 Leek Road Dossier, Pictures, Timeline & Archive',
-    icon: House,
   },
 ];
 
@@ -188,7 +181,7 @@ function TabLoadingFallback() {
       data-testid="tab-loading-fallback"
       role="status"
       aria-live="polite"
-      className="print-hidden min-h-screen bg-white rounded-xl border border-border-hairline p-6 space-y-4 animate-pulse motion-reduce:animate-none"
+      className="print-hidden min-h-screen bg-card-surface rounded-xl border border-border-hairline p-6 space-y-4 animate-pulse motion-reduce:animate-none"
     >
       <div className="h-6 w-64 rounded bg-surface-muted" />
       <div className="h-4 w-full max-w-2xl rounded bg-surface-muted/80" />
@@ -332,9 +325,9 @@ function AppModalsLoadingFallback({ onClose }: { onClose: () => void }) {
       role="status"
       aria-live="polite"
       data-testid="app-modals-loading-fallback"
-      className="print-hidden fixed inset-0 z-50 flex items-center justify-center bg-ink-primary/60 backdrop-blur-xs p-4"
+      className="print-hidden fixed inset-0 z-50 flex items-center justify-center bg-scrim-espresso/75 backdrop-blur-xs p-4"
     >
-      <div className="bg-white rounded-2xl border border-border-hairline shadow-modal px-5 py-4 flex items-center gap-4 max-w-sm w-full">
+      <div className="bg-card-surface rounded-2xl border border-border-hairline shadow-modal px-5 py-4 flex items-center gap-4 max-w-sm w-full">
         <span
           aria-hidden="true"
           className="w-5 h-5 rounded-full border-2 border-border-hairline border-t-potteries-brick animate-spin motion-reduce:animate-none shrink-0"
@@ -367,6 +360,10 @@ export default function App() {
       };
     }
     const parsed = parseHashStateWithDiagnostics(window.location.hash);
+    const searchParams = new URLSearchParams(window.location.search);
+    if (!window.location.hash && searchParams.get('view') === 'private-962') {
+      parsed.state.tab = 'overview';
+    }
     return {
       state: normalizeUrlState(parsed.state),
       diagnostics: parsed.diagnostics,
@@ -501,6 +498,7 @@ export default function App() {
   const activePrimaryNav = getPrimaryNavId(activeTab);
   const activeHouseSubTab = getHouseSubTab(activeTab);
   const showingHouse = isHouseTab(activeTab);
+  const hasPrimaryTabControl = PRIMARY_TABS.some((t) => t.id === activePrimaryNav);
   const activePrimaryTabObj =
     PRIMARY_TABS.find((t) => t.id === activePrimaryNav) ?? PRIMARY_TABS[0];
 
@@ -544,17 +542,28 @@ export default function App() {
 
   const lastSyncedNavRef = useRef<{ hash: string; eventType: string } | null>(null);
 
+  const getCleanedSearch = useCallback((stripPrivateQuery: boolean): string => {
+    if (typeof window === 'undefined') return '';
+    if (!stripPrivateQuery || !window.location.search) return window.location.search;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('view') !== 'private-962') return window.location.search;
+    params.delete('view');
+    const serialized = params.toString();
+    return serialized ? `?${serialized}` : '';
+  }, []);
+
   const pushUrlHash = useCallback(
     (next: ArchiveUrlState, historyState: Record<string, unknown> | null = null) => {
       cancelPendingQueryHashUpdate();
       lastSyncedNavRef.current = null;
       if (typeof window === 'undefined') return;
       const nextHash = buildHashState(next);
-      if (window.location.hash === nextHash) return;
-      const targetUrl = nextHash || `${window.location.pathname}${window.location.search}`;
+      const nextSearch = getCleanedSearch(!isHouseTab(next.tab));
+      if (window.location.hash === nextHash && window.location.search === nextSearch) return;
+      const targetUrl = `${window.location.pathname}${nextSearch}${nextHash}`;
       window.history.pushState(historyState, '', targetUrl);
     },
-    [cancelPendingQueryHashUpdate]
+    [cancelPendingQueryHashUpdate, getCleanedSearch]
   );
 
   const replaceUrlHash = useCallback(
@@ -563,13 +572,36 @@ export default function App() {
       lastSyncedNavRef.current = null;
       if (typeof window === 'undefined') return;
       const nextHash = buildHashState(next);
-      if (window.location.hash === nextHash && historyState === undefined) return;
-      const targetUrl = nextHash || `${window.location.pathname}${window.location.search}`;
+      const nextSearch = getCleanedSearch(!isHouseTab(next.tab));
+      if (
+        window.location.hash === nextHash &&
+        window.location.search === nextSearch &&
+        historyState === undefined
+      ) {
+        return;
+      }
+      const targetUrl = `${window.location.pathname}${nextSearch}${nextHash}`;
       const nextState = historyState !== undefined ? historyState : window.history.state;
       window.history.replaceState(nextState, '', targetUrl);
     },
-    [cancelPendingQueryHashUpdate]
+    [cancelPendingQueryHashUpdate, getCleanedSearch]
   );
+
+  // Canonicalize legacy ?view=private-962 query param to #private/962 on mount so back/forward and Return to Stories stay clean
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('view') === 'private-962') {
+      params.delete('view');
+      const nextSearch = params.toString() ? `?${params.toString()}` : '';
+      const nextHash = window.location.hash || '#private/962';
+      window.history.replaceState(
+        window.history.state,
+        '',
+        `${window.location.pathname}${nextSearch}${nextHash}`
+      );
+    }
+  }, []);
 
   const commitUrlState = useCallback(
     (
@@ -888,6 +920,12 @@ export default function App() {
       cancelPendingQueryHashUpdate();
       setMobileSearchOpen(false);
       const result = parseHashStateWithDiagnostics(incomingHash);
+      if (
+        !incomingHash &&
+        new URLSearchParams(window.location.search).get('view') === 'private-962'
+      ) {
+        result.state.tab = 'overview';
+      }
       const parsed = normalizeUrlState(result.state);
       setCollectionDrawerOpen(Boolean(parsed.col));
       setHasNavigatedTab(true);
@@ -2349,7 +2387,7 @@ export default function App() {
             </a>
 
             {/* Sleek Editorial Masthead */}
-            <header className="relative z-40 border-b border-border-hairline bg-white/95 backdrop-blur-sm">
+            <header className="relative z-40 border-b border-border-hairline bg-scrim-espresso/95 backdrop-blur-sm">
               <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0 flex-1">
@@ -2364,59 +2402,64 @@ export default function App() {
                     </h1>
                   </div>
 
-                  {/* Compact Saved Collection Tray Trigger + Mobile Search Trigger */}
-                  <div className="flex items-center gap-1.5 shrink-0 md:order-3">
-                    <SavedCollectionTrigger
-                      collectionDrawerOpen={collectionDrawerOpen}
-                      sharedColParam={sharedColParam}
-                      onOpen={() => setCollectionDrawerOpen(true)}
-                    />
+                  {/* Private Archive Tools (only shown inside unlisted #private/962 route) */}
+                  {showingHouse && (
+                    <>
+                      <div className="flex items-center gap-1.5 shrink-0 md:order-3">
+                        <SavedCollectionTrigger
+                          collectionDrawerOpen={collectionDrawerOpen}
+                          sharedColParam={sharedColParam}
+                          onOpen={() => setCollectionDrawerOpen(true)}
+                        />
 
-                    <button
-                      ref={mobileSearchToggleRef}
-                      type="button"
-                      onClick={() => {
-                        setMobileSearchOpen((prev) => {
-                          const next = !prev;
-                          if (next) {
-                            setSearchFocusTrigger((n) => n + 1);
+                        <button
+                          ref={mobileSearchToggleRef}
+                          type="button"
+                          onClick={() => {
+                            setMobileSearchOpen((prev) => {
+                              const next = !prev;
+                              if (next) {
+                                setSearchFocusTrigger((n) => n + 1);
+                              }
+                              return next;
+                            });
+                          }}
+                          aria-expanded={mobileSearchOpen}
+                          aria-controls="mobile-archive-search-panel"
+                          aria-label={
+                            mobileSearchOpen ? 'Hide archive search' : 'Open archive search'
                           }
-                          return next;
-                        });
-                      }}
-                      aria-expanded={mobileSearchOpen}
-                      aria-controls="mobile-archive-search-panel"
-                      aria-label={mobileSearchOpen ? 'Hide archive search' : 'Open archive search'}
-                      className="md:hidden print-hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
-                    >
-                      {mobileSearchOpen ? (
-                        <X className="w-4 h-4" aria-hidden="true" />
-                      ) : (
-                        <Search className="w-4 h-4" aria-hidden="true" />
-                      )}
-                    </button>
-                  </div>
+                          className="md:hidden print-hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
+                        >
+                          {mobileSearchOpen ? (
+                            <X className="w-4 h-4" aria-hidden="true" />
+                          ) : (
+                            <Search className="w-4 h-4" aria-hidden="true" />
+                          )}
+                        </button>
+                      </div>
 
-                  {/* Single-instance Archive Search: inline on desktop, collapsible full-width row on mobile */}
-                  <div
-                    id="mobile-archive-search-panel"
-                    className={
-                      mobileSearchOpen
-                        ? `${DISCLOSURE_REVEAL_CLASS} print-hidden w-full pt-1 md:pt-0 md:w-auto md:order-2`
-                        : 'print-hidden hidden md:block md:order-2'
-                    }
-                  >
-                    <TabErrorBoundary variant="compact" resetKey="archive-search">
-                      <ArchiveSearch
-                        onSelectHit={handleSelectSearchHit}
-                        onViewAllInSection={handleViewAllInSection}
-                        onSelectGalleryItem={openSearchGalleryItem}
-                        isMobileOpen={mobileSearchOpen}
-                        focusTrigger={searchFocusTrigger}
-                        onRequestCloseMobile={handleCloseMobileSearch}
-                      />
-                    </TabErrorBoundary>
-                  </div>
+                      <div
+                        id="mobile-archive-search-panel"
+                        className={
+                          mobileSearchOpen
+                            ? `${DISCLOSURE_REVEAL_CLASS} print-hidden w-full pt-1 md:pt-0 md:w-auto md:order-2`
+                            : 'print-hidden hidden md:block md:order-2'
+                        }
+                      >
+                        <TabErrorBoundary variant="compact" resetKey="archive-search">
+                          <ArchiveSearch
+                            onSelectHit={handleSelectSearchHit}
+                            onViewAllInSection={handleViewAllInSection}
+                            onSelectGalleryItem={openSearchGalleryItem}
+                            isMobileOpen={mobileSearchOpen}
+                            focusTrigger={searchFocusTrigger}
+                            onRequestCloseMobile={handleCloseMobileSearch}
+                          />
+                        </TabErrorBoundary>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             </header>
@@ -2424,7 +2467,7 @@ export default function App() {
             {/* Streamlined Sticky Top Navigation Bar (Desktop & Tablet >= md) */}
             <div
               ref={stickyNavRef}
-              className="print-hidden hidden md:block sticky top-0 z-30 border-b border-border-hairline bg-white/95 backdrop-blur-md"
+              className="print-hidden hidden md:block sticky top-0 z-30 border-b border-border-hairline bg-scrim-espresso/95 backdrop-blur-md"
             >
               <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative">
                 <nav
@@ -2442,10 +2485,10 @@ export default function App() {
                     tabRefs={primaryTabRefs}
                     className="flex items-center gap-2 w-max md:w-full"
                     getTabClassName={(active) =>
-                      `inline-flex items-center gap-2 shrink-0 min-h-[44px] px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                      `inline-flex items-center gap-2 shrink-0 min-h-[44px] px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                         active
-                          ? 'bg-potteries-brick text-white shadow-card'
-                          : 'bg-paper-bg/85 text-ink-secondary border border-control-border hover:bg-surface-muted hover:text-ink-primary'
+                          ? 'bg-potteries-brick text-scrim-espresso shadow-card'
+                          : 'bg-card-surface text-ink-secondary border border-control-border hover:bg-surface-muted hover:text-ink-primary'
                       }`
                     }
                     renderTabContent={(item) => {
@@ -2481,21 +2524,21 @@ export default function App() {
                 <div
                   role="alert"
                   data-testid="print-error-banner"
-                  className="print-hidden bg-paper-bg border border-[#E6B8AF] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
+                  className="print-hidden bg-card-surface border border-potteries-brick/45 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
                 >
-                  <p className="font-medium text-potteries-brick-hover">{printError.message}</p>
+                  <p className="font-medium text-potteries-brick">{printError.message}</p>
                   <div className="flex items-center gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={printError.retry}
-                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover cursor-pointer"
+                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover cursor-pointer"
                     >
                       Retry print
                     </button>
                     <button
                       type="button"
                       onClick={() => setPrintError(null)}
-                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-control-border hover:bg-paper-bg cursor-pointer"
+                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-surface-muted text-ink-primary border border-control-border hover:bg-paper-bg cursor-pointer"
                     >
                       Dismiss
                     </button>
@@ -2508,7 +2551,7 @@ export default function App() {
                   role="status"
                   aria-live="polite"
                   data-testid="route-notice-banner"
-                  className="print-hidden bg-paper-bg border border-border-hairline rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
+                  className="print-hidden bg-card-surface border border-border-hairline rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
                 >
                   <p className="text-blue-brick">{routeNotice.message}</p>
                   <div className="flex items-center gap-2 shrink-0">
@@ -2519,7 +2562,7 @@ export default function App() {
                           const target = routeNotice.actionTab;
                           if (target) handleSelectTab(target);
                         }}
-                        className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-blue-brick text-white hover:bg-blue-brick-hover cursor-pointer"
+                        className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-blue-brick text-scrim-espresso hover:bg-blue-brick-hover cursor-pointer"
                       >
                         {routeNotice.actionLabel}
                       </button>
@@ -2527,7 +2570,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setRouteNotice(null)}
-                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-control-border hover:bg-paper-bg cursor-pointer"
+                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-surface-muted text-ink-primary border border-control-border hover:bg-paper-bg cursor-pointer"
                     >
                       Dismiss
                     </button>
@@ -2537,12 +2580,12 @@ export default function App() {
 
               {isPrinting ? (
                 <>
-                  <div className="print-hidden mb-4 flex items-center justify-between gap-3 rounded-xl border border-border-hairline bg-paper-bg px-4 py-2.5 text-sm text-ink-secondary">
+                  <div className="print-hidden mb-4 flex items-center justify-between gap-3 rounded-xl border border-border-hairline bg-card-surface px-4 py-2.5 text-sm text-ink-secondary">
                     <span>Print preview active.</span>
                     <button
                       type="button"
                       onClick={handleExitPrintView}
-                      className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg cursor-pointer transition-colors"
+                      className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-surface-muted text-ink-primary border border-control-border hover:bg-paper-bg cursor-pointer transition-colors"
                     >
                       Exit print view
                     </button>
@@ -2611,8 +2654,18 @@ export default function App() {
                 <div
                   role="tabpanel"
                   id={`panel-${activePrimaryNav}`}
-                  aria-labelledby={isDesktopViewport ? `tab-${activePrimaryNav}` : undefined}
-                  aria-label={isDesktopViewport ? undefined : activePrimaryTabObj.label}
+                  aria-labelledby={
+                    isDesktopViewport && hasPrimaryTabControl
+                      ? `tab-${activePrimaryNav}`
+                      : undefined
+                  }
+                  aria-label={
+                    isDesktopViewport && hasPrimaryTabControl
+                      ? undefined
+                      : showingHouse
+                        ? PRIMARY_NAV_LABELS.house
+                        : activePrimaryTabObj.label
+                  }
                   className="space-y-5"
                 >
                   {activeTab === 'explore' && (
@@ -2650,45 +2703,68 @@ export default function App() {
                   )}
 
                   {activeTab !== 'explore' && activeTab !== 'map' && (
-                    <TabErrorBoundary
-                      resetKey={`secondary-tabs-${activeTab}`}
-                      onRetry={() => handleRetryLazy(secondaryTabPanelsLazy)}
-                    >
-                      <Suspense
-                        key={`secondary-tabs-${lazyRetryTick}`}
-                        fallback={<TabLoadingFallback />}
+                    <>
+                      <div
+                        data-testid="private-archive-banner"
+                        className="print-hidden rounded-2xl bg-surface-muted border border-border-hairline px-4 py-3 flex flex-wrap items-center justify-between gap-3"
                       >
-                        <SecondaryTabPanels
-                          urlState={urlState}
-                          urlStateRef={urlStateRef}
-                          lightboxFileRef={lightboxFileRef}
-                          commitUrlState={commitUrlState}
-                          showingHouse={showingHouse}
-                          activeHouseSubTab={activeHouseSubTab}
-                          hasNavigatedTab={hasNavigatedTab}
-                          lazyRetryTick={lazyRetryTick}
+                        <div className="space-y-0.5">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-potteries-brick">
+                            Unlisted Private House Archive
+                          </p>
+                          <p className="text-sm text-ink-primary font-medium">
+                            962 Leek Road &amp; Trent Terrace research dossier (not linked from
+                            public Stories navigation).
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectTab('explore')}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full bg-card-surface text-ink-primary border border-control-border hover:bg-paper-bg text-xs font-semibold cursor-pointer transition-colors shrink-0"
+                        >
+                          <span>Return to Stories</span>
+                        </button>
+                      </div>
+                      <TabErrorBoundary
+                        resetKey={`secondary-tabs-${activeTab}`}
+                        onRetry={() => handleRetryLazy(secondaryTabPanelsLazy)}
+                      >
+                        <Suspense
+                          key={`secondary-tabs-${lazyRetryTick}`}
                           fallback={<TabLoadingFallback />}
-                          onRetryLazy={handleRetryLazy}
-                          houseSubTabRefs={houseSubTabRefs}
-                          isPreparingPrint={isPreparingPrint}
-                          onPrintDossier={handlePrintDossier}
-                          onSelectTab={handleSelectTab}
-                          openLightbox={openLightbox}
-                          focusRequestNonce={focusRequestNonce}
-                          onSectionQueryChange={handleSectionQueryChange}
-                          onClearFocus={handleClearFocus}
-                          onReturnToSearch={handleReturnToSearch}
-                          onSelectTerraceBay={handleSelectTerraceBay}
-                          onNavigateFromTerrace={handleNavigateFromTerrace}
-                          onInspectHouseFromPrices={handleInspectHouseFromPrices}
-                          onNavigateFromSources={handleNavigateFromSources}
-                          onJumpToMapLandmark={handleJumpToMapLandmark}
-                          onJumpToCompare={handleJumpToCompare}
-                          onJumpToTimelineEvent={handleJumpToTimelineEvent}
-                          onOpenStory={openStoryReader}
-                        />
-                      </Suspense>
-                    </TabErrorBoundary>
+                        >
+                          <SecondaryTabPanels
+                            urlState={urlState}
+                            urlStateRef={urlStateRef}
+                            lightboxFileRef={lightboxFileRef}
+                            commitUrlState={commitUrlState}
+                            showingHouse={showingHouse}
+                            activeHouseSubTab={activeHouseSubTab}
+                            hasNavigatedTab={hasNavigatedTab}
+                            lazyRetryTick={lazyRetryTick}
+                            fallback={<TabLoadingFallback />}
+                            onRetryLazy={handleRetryLazy}
+                            houseSubTabRefs={houseSubTabRefs}
+                            isPreparingPrint={isPreparingPrint}
+                            onPrintDossier={handlePrintDossier}
+                            onSelectTab={handleSelectTab}
+                            openLightbox={openLightbox}
+                            focusRequestNonce={focusRequestNonce}
+                            onSectionQueryChange={handleSectionQueryChange}
+                            onClearFocus={handleClearFocus}
+                            onReturnToSearch={handleReturnToSearch}
+                            onSelectTerraceBay={handleSelectTerraceBay}
+                            onNavigateFromTerrace={handleNavigateFromTerrace}
+                            onInspectHouseFromPrices={handleInspectHouseFromPrices}
+                            onNavigateFromSources={handleNavigateFromSources}
+                            onJumpToMapLandmark={handleJumpToMapLandmark}
+                            onJumpToCompare={handleJumpToCompare}
+                            onJumpToTimelineEvent={handleJumpToTimelineEvent}
+                            onOpenStory={openStoryReader}
+                          />
+                        </Suspense>
+                      </TabErrorBoundary>
+                    </>
                   )}
 
                   {hasVisitedMap && (
@@ -2710,9 +2786,11 @@ export default function App() {
                           <HistoricMapTab
                             isActive={activeTab === 'map'}
                             onSelectImage={openLightbox}
-                            onJumpToGallery={handleJumpToGallery}
-                            onJumpToCompare={handleJumpToCompare}
-                            onJumpToTimelineEvent={handleJumpToTimelineEvent}
+                            onJumpToGallery={showingHouse ? handleJumpToGallery : undefined}
+                            onJumpToCompare={showingHouse ? handleJumpToCompare : undefined}
+                            onJumpToTimelineEvent={
+                              showingHouse ? handleJumpToTimelineEvent : undefined
+                            }
                             onOpenStory={openStoryReader}
                             onPrintTrail={handlePrintTrail}
                             onPrintMap={handlePrintMap}
@@ -2745,7 +2823,7 @@ export default function App() {
             </main>
 
             {/* Editorial Footer Landmark */}
-            <footer className="border-t border-border-hairline bg-white mt-4 pb-[calc(5rem+var(--audio-miniplayer-clearance,0px))] md:pb-[var(--audio-miniplayer-clearance,0px)]">
+            <footer className="border-t border-border-hairline bg-scrim-espresso mt-4 pb-[calc(5rem+var(--audio-miniplayer-clearance,0px))] md:pb-[var(--audio-miniplayer-clearance,0px)]">
               <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-ink-secondary">
                 <p>
                   Verified local history from Stoke-on-Trent City Archives, Staffordshire Past
@@ -2755,20 +2833,20 @@ export default function App() {
                 <a
                   href="#top"
                   onClick={handleBackToTop}
-                  className="print-hidden inline-flex items-center min-h-[24px] py-0.5 font-semibold text-blue-brick hover:text-potteries-brick underline shrink-0"
+                  className="print-hidden inline-flex items-center min-h-[24px] py-0.5 font-semibold text-potteries-brick hover:text-potteries-brick-hover underline shrink-0"
                 >
                   Back to top ↑
                 </a>
               </div>
             </footer>
 
-            {/* Thumb-Friendly Mobile Bottom Navigation Bar (< md) */}
+            {/* Thumb-Friendly Mobile Bottom Navigation Bar (< md) — 2 Public Tabs: Stories & Map */}
             <nav
               ref={mobileBottomNavRef}
               aria-label="Mobile navigation"
-              className="print-hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-border-hairline shadow-bottom-nav pb-[env(safe-area-inset-bottom)]"
+              className="print-hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-scrim-espresso/95 backdrop-blur-md border-t border-border-hairline shadow-bottom-nav pb-[env(safe-area-inset-bottom)]"
             >
-              <div className="grid grid-cols-3 max-w-lg mx-auto">
+              <div className="grid grid-cols-2 max-w-lg mx-auto">
                 {PRIMARY_TABS.map(({ id, mobileLabel, fullTitle, icon: Icon }) => {
                   const active = activePrimaryNav === id;
                   return (
@@ -2869,6 +2947,7 @@ export default function App() {
                       <AppModals
                         lazyRetryTick={lazyRetryTick}
                         onRetryLazy={handleRetryLazy}
+                        isPrivateArchiveView={showingHouse}
                         storyReaderState={storyReaderState}
                         onNavigateStoryReaderId={navigateStoryReaderId}
                         onCloseStoryReader={closeStoryReader}

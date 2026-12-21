@@ -1,11 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ExploreTab from '../components/ExploreTab';
 import GalleryView from '../components/GalleryView';
-import HistoricMapTab from '../components/HistoricMapTab';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
 import OverviewTab from '../components/OverviewTab';
 import StoryReaderModal from '../components/StoryReaderModal';
@@ -24,16 +23,16 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
   it('registers the 10-token archival palette and 3-tier elevation scale in src/index.css @theme', () => {
     const css = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf-8');
     for (const token of [
-      '--color-paper-bg: #f7f4ee;',
-      '--color-card-surface: #ffffff;',
-      '--color-surface-muted: #efeae0;',
-      '--color-ink-primary: #1e1c1a;',
-      '--color-ink-secondary: #57524c;',
-      '--color-potteries-brick: #9b3d26;',
-      '--color-blue-brick: #2b3a4a;',
-      '--color-brass-gold: #b08434;',
-      '--color-border-hairline: #dfd8cc;',
-      '--color-control-border: #8c8377;',
+      '--color-paper-bg: #171614;',
+      '--color-card-surface: #22201d;',
+      '--color-surface-muted: #262420;',
+      '--color-ink-primary: #f5f0e6;',
+      '--color-ink-secondary: #b8b0a2;',
+      '--color-potteries-brick: #e09f3e;',
+      '--color-blue-brick: #8ba4b8;',
+      '--color-brass-gold: #e09f3e;',
+      '--color-border-hairline: #35312b;',
+      '--color-control-border: #7a7266;',
       '--shadow-card:',
       '--shadow-floating:',
       '--shadow-modal:',
@@ -90,36 +89,6 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
     // Key Era Plates rendered inside a horizontal scroll strip
     const platesStrip = screen.getByTestId('timeline-era-plates-strip');
     expect(platesStrip).toBeTruthy();
-  });
-
-  it('consolidates Guided Era Tour sidebar into one top utility row, removes duplicate sidebar exit button, and anchors stepper footer', async () => {
-    const user = userEvent.setup();
-    render(<HistoricMapTab onSelectImage={vi.fn()} />);
-
-    await user.click(screen.getByRole('button', { name: /More map tools/i }));
-    await user.click(screen.getByRole('button', { name: 'Guided Era Tour' }));
-
-    const tourAside = screen.getByRole('complementary', { name: 'Guided Era Tour' });
-    const header = screen.getByTestId('guided-tour-header');
-    const footer = screen.getByTestId('guided-tour-footer');
-
-    // Top utility row inside tourAside holds Era Tour / Landmark Details toggle + tour <select>
-    expect(within(tourAside).getByRole('button', { name: 'Era Tour' })).toBeTruthy();
-    expect(within(tourAside).getByRole('button', { name: 'Landmark Details' })).toBeTruthy();
-    expect(within(tourAside).getByLabelText('Select guided tour')).toBeTruthy();
-
-    // Compact header holds Stop counter, era, and walking distance
-    expect(header.textContent).toContain('Stop 1 of');
-
-    // No duplicate X exit button inside the tour sidebar (toolbar owns Exit Era Tour)
-    expect(within(tourAside).queryByRole('button', { name: 'Exit Guided Era Tour' })).toBeNull();
-    expect(screen.getByRole('button', { name: 'Exit Era Tour' })).toBeTruthy();
-
-    // Bottom stepper footer holds Previous, 1-6 stop pills, and Next in one row
-    expect(within(footer).getByRole('button', { name: 'Previous' })).toBeTruthy();
-    expect(within(footer).getByRole('button', { name: 'Next' })).toBeTruthy();
-    expect(within(footer).getByRole('button', { name: /1\./i })).toBeTruthy();
-    expect(within(footer).getByRole('button', { name: /6\./i })).toBeTruthy();
   });
 
   it('computes adaptive 4:3–16:9 comparison stage aspect, <=18% Fill vs >18% Fit defaults, and exterior Then/Now bar', async () => {
@@ -193,9 +162,9 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
     expect(labelBar.textContent).toContain('Now');
     expect(labelBar.innerHTML).not.toContain('max-w-[46%]');
 
-    // Stage uses dark ink-primary archival matte
+    // Stage uses dark scrim-espresso archival matte
     const stage = screen.getByTestId('comparison-wipe-stage');
-    expect(stage.className).toContain('bg-ink-primary');
+    expect(stage.className).toContain('bg-scrim-espresso');
   });
 
   it('deduplicates repeated date prefixes in Story Reader extra photo strip and avoids block + line-clamp-2 conflict', async () => {

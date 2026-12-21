@@ -1,13 +1,4 @@
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  renderHook,
-  screen,
-  waitFor,
-  within,
-} from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -28,7 +19,6 @@ import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
 import { getStoriesForAdventure } from '../data/localStories';
 import { SOURCES } from '../data/sources';
 import { searchArchive } from '../utils/archiveSearch';
-import { readSpottedStoryIds, useWalkPassport } from '../utils/walkPassport';
 
 async function expectNoAxeViolations(container: HTMLElement, rules: string[]) {
   const results = await axe.run(container, {
@@ -226,34 +216,6 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
     ).toBeTruthy();
 
     unmount();
-
-    // ExploreTab Walk Stamp Book two-step reset + Undo
-    const { result: passportHook, unmount: unmountPassport } = renderHook(() => useWalkPassport());
-    act(() => {
-      passportHook.current.toggleSpotted('steam-trains-down-the-road');
-    });
-    unmountPassport();
-    expect(readSpottedStoryIds()).toContain('steam-trains-down-the-road');
-
-    render(
-      <ExploreTab
-        onSelectTab={vi.fn()}
-        onStartGuidedWalk={vi.fn()}
-        onJumpToMapLandmark={vi.fn()}
-        onJumpToCompare={vi.fn()}
-        onOpenStory={vi.fn()}
-      />
-    );
-
-    await user.click(await screen.findByTestId('trails-passport-toggle'));
-    await user.click(screen.getByRole('button', { name: /^Reset$/i }));
-    expect(screen.getByRole('button', { name: /Confirm reset/i })).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: /Confirm reset/i }));
-    expect(readSpottedStoryIds()).toHaveLength(0);
-
-    // Undo restores cleared stamps
-    await user.click(screen.getByRole('button', { name: /Undo reset/i }));
-    expect(readSpottedStoryIds()).toContain('steam-trains-down-the-road');
   });
 
   it('Workstream 5: ArchiveSearch enforces valid ARIA listbox ownership, indexes Then & Now comparisons, and matches resident addressAsRecorded/parish', async () => {
@@ -402,9 +364,6 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
     );
     const mapHeroBtn = screen.getByRole('button', { name: /Open Time Travel Map/i });
     expect(mapHeroBtn.getAttribute('class')).toContain('border-control-border');
-    const stampBookHeading = document.getElementById('family-stamp-book-heading');
-    expect(stampBookHeading?.getAttribute('class') ?? '').not.toContain('focus:outline-none');
-    expect(stampBookHeading?.getAttribute('class') ?? '').toContain('focus:outline-hidden');
     unmountExplore();
 
     // LightboxModal Prev/Next buttons use border-white/60 on dark backdrop

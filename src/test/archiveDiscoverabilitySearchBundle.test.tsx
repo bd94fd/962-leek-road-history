@@ -21,6 +21,7 @@ import { buildHashState, parseHashStateWithDiagnostics } from '../utils/hashStat
 import { canonicalizeOsgbGridRefs } from '../utils/osgb';
 import { getResidentRecordId } from '../utils/recordIds';
 import { matchesQueryText, normalizeSearchText } from '../utils/searchPredicates';
+import { selectHistoricLayerForStory } from '../utils/storyMapLayer';
 
 afterEach(() => {
   cleanup();
@@ -50,11 +51,12 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
         />
       );
 
-      await user.click(screen.getByRole('button', { name: 'Show on Map' }));
+      await user.click(screen.getByTestId('story-explore-year-map-btn'));
       expect(onShowOnMap).toHaveBeenCalledWith(
         finalStopStory.landmarkId,
         finalStopStory.adventureId,
-        finalStopStory.id
+        finalStopStory.id,
+        selectHistoricLayerForStory(finalStopStory).layerId
       );
     });
   });
@@ -113,35 +115,6 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
       expect(onClearFocus).toHaveBeenCalledTimes(1);
     });
 
-    it('replaces dead-end empty Stories state with trail/passport jump notice when query matches trails or passport', async () => {
-      render(
-        <ExploreBelowFold
-          selectedAdventure={null}
-          setSelectedAdventure={vi.fn()}
-          proximityFilter="all"
-          setProximityFilter={vi.fn()}
-          initialQuery="passport"
-          focusRequestNonce={0}
-          initialAdventureId={null}
-          isOnline={true}
-          offlineTrailStatus={{
-            savedTrailCount: 0,
-            savingTrailId: null,
-            offlineError: null,
-            saveTrail: vi.fn(),
-            isTrailSaved: () => false,
-          }}
-          onSelectTab={vi.fn()}
-          isPreparingPrint={false}
-          onOpenStory={vi.fn()}
-        />
-      );
-
-      await waitFor(() => {
-        expect(screen.getByTestId('explore-trails-passport-match-notice')).toBeTruthy();
-      });
-    });
-
     it('resets ChecklistTab sub-tab to Homeowner on explicit homeowner View all handoff (focusRequestNonce increment)', async () => {
       const { rerender } = render(
         <ChecklistTab queueTypeFilter="homonyms" initialQuery="Bucknall" focusRequestNonce={1} />
@@ -162,28 +135,20 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
 
   describe('Fix 3: Modal browser Back & mobile search dismissal', () => {
     it('calls window.history.back() when closing a session-pushed StoryReaderModal and closes mobile search on tab switch', async () => {
-      window.history.replaceState(null, '', '/#tab=explore');
+      window.history.replaceState(null, '', '/#private/962');
       const user = userEvent.setup();
       const backSpy = vi.spyOn(window.history, 'back').mockImplementation(() => {});
 
       render(<App />);
 
-      // Open mobile search panel, then switch tabs -> panel must dismiss
+      // Open mobile search panel, then switch to Stories -> panel must dismiss
       const mobileSearchBtn = screen.getByRole('button', { name: /Open archive search/i });
       await user.click(mobileSearchBtn);
       expect(mobileSearchBtn.getAttribute('aria-expanded')).toBe('true');
 
-      const mapTab = screen.getByRole('tab', { name: /Map/i });
-      await user.click(mapTab);
-      await waitFor(() => {
-        expect(
-          screen.getByRole('button', { name: /Open archive search/i }).getAttribute('aria-expanded')
-        ).toBe('false');
-      });
-
-      // Switch back to Explore and open a story in-session -> closing should call history.back()
       const exploreTab = screen.getByRole('tab', { name: /Stories|Explore/i });
       await user.click(exploreTab);
+      expect(screen.queryByRole('button', { name: /Open archive search/i })).toBeNull();
 
       const readButtons = await screen.findAllByRole('button', { name: /Read story/i });
       await user.click(readButtons[0]);
@@ -321,7 +286,7 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
       const onQueryChange = vi.fn();
       render(
         <SourcesTab
-          initialQuery="archive-slot:rec-sro-d3098-14-46"
+          initialQuery="archive-slot:cat-sro-d3098-14-46"
           onQueryChange={onQueryChange}
           focusedItemId="source-sro_d3098_14_46"
           focusRequestNonce={1}

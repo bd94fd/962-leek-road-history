@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -45,7 +45,7 @@ describe('Mobile & Story-First + Product Excellence 11-Item Bundle', () => {
       expect(html).toContain('property="og:description"');
       expect(html).toContain('property="og:image"');
       expect(html).toContain('name="twitter:card"');
-      expect(html).toContain('commons_2018_ivy_house_lift_bridge_no11_5748194');
+      expect(html).toContain('commons_2011_goodwin_filling_the_ladle');
       expect(html).toContain('imagesizes="(min-width: 1024px) 560px, 100vw"');
     });
 
@@ -206,11 +206,11 @@ describe('Mobile & Story-First + Product Excellence 11-Item Bundle', () => {
       expect(onExitTour).toHaveBeenCalledTimes(1);
     });
 
-    it('renders compact Tools label on narrow mobile toolbar while keeping aria-label="More map tools"', () => {
+    it('renders Era & Fade disclosure button on desktop toolbar', () => {
       render(<HistoricMapTab onSelectImage={vi.fn()} onOpenStory={vi.fn()} />);
 
-      const toolsBtn = screen.getByRole('button', { name: 'More map tools' });
-      expect(toolsBtn.textContent).toContain('Tools');
+      const toolsBtn = screen.getByRole('button', { name: 'Era & Fade' });
+      expect(toolsBtn.textContent).toContain('Era & Fade');
     });
   });
 
@@ -276,55 +276,6 @@ describe('Mobile & Story-First + Product Excellence 11-Item Bundle', () => {
       expect(sw).toContain('CLEAR_SAVED_TRAIL_CACHE');
       expect(viteConfig).toContain('audioManifest.json');
       expect(checkAssets).toContain('audioManifest.json');
-    });
-
-    it('surfaces dismissible offline recovery notice with one-click Re-download in ExploreBelowFold', async () => {
-      const user = userEvent.setup();
-      const redownloadInvalidatedTrails = vi.fn().mockResolvedValue(undefined);
-      const dismissInvalidatedNotice = vi.fn();
-
-      render(
-        <ExploreBelowFold
-          selectedAdventure={null}
-          setSelectedAdventure={vi.fn()}
-          proximityFilter="all"
-          setProximityFilter={vi.fn()}
-          initialQuery=""
-          focusRequestNonce={0}
-          initialAdventureId={null}
-          isOnline={true}
-          offlineTrailStatus={{
-            savedTrailCount: 0,
-            savingTrailId: null,
-            offlineError: null,
-            invalidatedTrailIds: ['trains-canal'],
-            dismissInvalidatedNotice,
-            redownloadInvalidatedTrails,
-            saveTrail: vi.fn(),
-            isTrailSaved: () => false,
-          }}
-          onSelectTab={vi.fn()}
-          isPreparingPrint={false}
-          onOpenStory={vi.fn()}
-        />
-      );
-
-      // Expand Trails & Passport to see the offline recovery notice
-      const toggle = screen.getByTestId('trails-passport-toggle');
-      fireEvent.click(toggle);
-
-      const notice = await screen.findByTestId('offline-trails-invalidated-notice');
-      expect(notice.textContent).toContain(
-        'Saved offline trails need re-downloading after a site update.'
-      );
-
-      const redownloadBtn = within(notice).getByRole('button', { name: /Re-download/i });
-      await user.click(redownloadBtn);
-      expect(redownloadInvalidatedTrails).toHaveBeenCalledTimes(1);
-
-      const dismissBtn = within(notice).getByRole('button', { name: /Dismiss/i });
-      await user.click(dismissBtn);
-      expect(dismissInvalidatedNotice).toHaveBeenCalledTimes(1);
     });
   });
 

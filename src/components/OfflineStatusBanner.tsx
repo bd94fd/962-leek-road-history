@@ -30,7 +30,7 @@ export function OfflineStatusBanner({
         <button
           type="button"
           onClick={onAction}
-          className="inline-flex items-center justify-center min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg bg-potteries-brick text-white text-xs font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg bg-potteries-brick text-scrim-espresso text-xs font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
         >
           {actionLabel}
         </button>

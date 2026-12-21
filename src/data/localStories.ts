@@ -354,7 +354,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     timelineEras: ['Edwardian & WWI'],
     galleryImageFiles: [
       'pasttrack_1964_abbey_hulton_bucknall_signpost_38853.jpg',
-      'commons_2015_abbey_hulton_low_bridge_4630742.jpg',
+      'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
       'potteries_1940_os_abbey_hulton.png',
       'potteries_1900_os_abbey_hulton.jpg',
     ],
@@ -1652,7 +1652,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     themeIds: ['industry', 'village'],
     timelineEras: ['Victorian', 'Edwardian & WWI'],
     galleryImageFiles: [
-      'flickr_1975_40340023341_end_of_the_line.jpg',
+      'commons_2024_aerial_northwood_park.jpg',
       'flickr_1976_16254018078_ford_green.jpg',
       'commons_undated_hanley_high_school.jpg',
       'commons_1999_ford_green_smallthorne_station_site_geogra.jpg',
@@ -2362,7 +2362,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     timelineEras: ['Edwardian & WWI', 'Interwar & WWII'],
     galleryImageFiles: [
       'wellcome_1941_cassel_hospital_ash_hall.jpg',
-      'commons_2007_ash_hall_bucknall_335671.jpg',
+      'wellcome_1943_cassel_hospital_ash_hall.jpg',
       'pasttrack_1964_bucknall_hospital_wards_38832.jpg',
     ],
     paragraphs: [

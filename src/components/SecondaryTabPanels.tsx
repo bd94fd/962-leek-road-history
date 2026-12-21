@@ -484,7 +484,7 @@ export default function SecondaryTabPanels({
             fallback={
               <div
                 aria-hidden="true"
-                className="print-hidden h-[106px] sm:h-[98px] bg-white rounded-2xl border border-border-hairline"
+                className="print-hidden h-[106px] sm:h-[98px] bg-card-surface rounded-2xl border border-border-hairline"
               />
             }
           >

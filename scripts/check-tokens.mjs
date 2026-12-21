@@ -21,6 +21,8 @@ const INDEX_HTML = path.join(ROOT, 'index.html');
  * hex colours that are outside the 10-token archival UI palette in DESIGN.md.
  */
 const ALLOWED_DOMAIN_HEX = new Set([
+  // Pure white text, strokes, and badge interiors on dark or terracotta accents
+  '#FFFFFF',
   // Canal, map & wayfinding teal accents
   '#1F4E5F',
   '#163B49',

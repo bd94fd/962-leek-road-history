@@ -49,71 +49,6 @@ export function ComparisonLayerOptions() {
   );
 }
 
-export function SpatialExportButtons({
-  onExportGpx,
-  onExportGeoJson,
-  onExportKml,
-  className,
-  iconClassName,
-  gpxLabel = 'GPX',
-  geojsonLabel = 'GeoJSON',
-  kmlLabel = 'KML',
-  role,
-  disabled,
-}: {
-  onExportGpx: () => void;
-  onExportGeoJson: () => void;
-  onExportKml?: () => void;
-  className: string;
-  iconClassName: string;
-  gpxLabel?: string;
-  geojsonLabel?: string;
-  kmlLabel?: string;
-  role?: 'menuitem';
-  disabled?: boolean;
-}) {
-  const itemTabIndex = role === 'menuitem' ? -1 : undefined;
-  return (
-    <>
-      <button
-        type="button"
-        role={role}
-        tabIndex={itemTabIndex}
-        disabled={disabled}
-        onClick={onExportGpx}
-        className={className}
-      >
-        <Download className={iconClassName} aria-hidden="true" />
-        <span>{gpxLabel}</span>
-      </button>
-      <button
-        type="button"
-        role={role}
-        tabIndex={itemTabIndex}
-        disabled={disabled}
-        onClick={onExportGeoJson}
-        className={className}
-      >
-        <Download className={iconClassName} aria-hidden="true" />
-        <span>{geojsonLabel}</span>
-      </button>
-      {onExportKml && (
-        <button
-          type="button"
-          role={role}
-          tabIndex={itemTabIndex}
-          disabled={disabled}
-          onClick={onExportKml}
-          className={className}
-        >
-          <Download className={iconClassName} aria-hidden="true" />
-          <span>{kmlLabel}</span>
-        </button>
-      )}
-    </>
-  );
-}
-
 export function MeasureExportMenu({
   onExportGpx,
   onExportGeoJson,
@@ -144,7 +79,7 @@ export function MeasureExportMenu({
         aria-controls="measure-export-menu"
         onClick={toggleMenu}
         onKeyDown={handleTriggerKeyDown}
-        className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-blue-brick hover:bg-surface-muted font-semibold cursor-pointer"
+        className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-card-surface border border-control-border text-blue-brick hover:bg-surface-muted font-semibold cursor-pointer"
       >
         <Download className="w-3 h-3" aria-hidden="true" />
         <span>Export</span>
@@ -239,8 +174,8 @@ export function GuidedTourStopAudioButton({
       }}
       className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
         isThisStopActive
-          ? 'bg-ink-primary text-white hover:bg-potteries-brick'
-          : 'bg-potteries-brick text-white hover:bg-potteries-brick-hover'
+          ? 'bg-ink-primary text-scrim-espresso hover:bg-potteries-brick'
+          : 'bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover'
       }`}
     >
       {isThisStopPlaying ? (
@@ -313,7 +248,7 @@ export const LiveOsgbReadout = memo(function LiveOsgbReadout({
   };
 
   return (
-    <div className="inline-flex flex-wrap items-center gap-1.5 font-mono-ref text-xs bg-white px-2 py-0.5 rounded border border-border-hairline text-blue-brick">
+    <div className="inline-flex flex-wrap items-center gap-1.5 font-mono-ref text-xs bg-card-surface px-2 py-0.5 rounded border border-border-hairline text-blue-brick">
       <span data-testid="live-osgb-readout">
         OS Grid: <strong>{gridRef}</strong>
       </span>
@@ -391,7 +326,7 @@ export const LiveOsgbReadout = memo(function LiveOsgbReadout({
           />
           <button
             type="submit"
-            className="px-2.5 py-1 min-h-[34px] rounded bg-potteries-brick text-white text-xs font-semibold hover:bg-potteries-brick-hover cursor-pointer"
+            className="px-2.5 py-1 min-h-[34px] rounded bg-potteries-brick text-scrim-espresso text-xs font-semibold hover:bg-potteries-brick-hover cursor-pointer"
           >
             Jump
           </button>

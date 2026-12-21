@@ -11,7 +11,6 @@ vi.mock('leaflet', async () => {
 
 import App from '../App';
 import { ArchiveSearch } from '../components/ArchiveSearch';
-import ExploreTab from '../components/ExploreTab';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
 import OverviewTab from '../components/OverviewTab';
 import { RootErrorBoundary } from '../components/RootErrorBoundary';
@@ -58,29 +57,6 @@ describe('Wave 23 — UX Resilience, Responsive Layout & 100% Photo Coverage', (
     await user.click(within(alert).getByRole('button', { name: 'Try again' }));
     expect(screen.getByText('Archive recovered')).toBeTruthy();
     consoleSpy.mockRestore();
-  });
-
-  it('Item 1: ExploreTab reflects isPreparingPrint on Print Trail button with aria-busy and disabled state', async () => {
-    const user = userEvent.setup();
-    render(
-      <ExploreTab
-        onSelectTab={vi.fn()}
-        onStartGuidedWalk={vi.fn()}
-        onJumpToMapLandmark={vi.fn()}
-        onPrintTrail={vi.fn()}
-        onOpenStory={vi.fn()}
-        selectedAdventureId="trains-canal"
-        isPreparingPrint={true}
-      />
-    );
-
-    await user.click(
-      await screen.findByRole('button', { name: 'More actions for Trains & Canal Walk' })
-    );
-    const printBtn = screen.getByRole('menuitem', { name: 'Preparing… — Trains & Canal Walk' });
-    expect(printBtn.textContent).toContain('Preparing…');
-    expect(printBtn.hasAttribute('disabled')).toBe(true);
-    expect(printBtn.getAttribute('aria-busy')).toBe('true');
   });
 
   it('Item 2: parseHashStateWithDiagnostics flags invalid routes/params while keeping valid legacy aliases silent', () => {

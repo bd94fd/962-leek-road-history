@@ -599,37 +599,6 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     expect(epcLink.querySelector('.truncate')).toBeNull();
   });
 
-  it('establishes relative containing blocks on Walking Adventures carousel, cards, and footer sr-only controls', async () => {
-    render(
-      <ExploreTab
-        onSelectTab={vi.fn()}
-        onStartGuidedWalk={vi.fn()}
-        onJumpToMapLandmark={vi.fn()}
-        onPrintTrail={vi.fn()}
-        onOpenStory={vi.fn()}
-      />
-    );
-
-    fireEvent.click(await screen.findByTestId('trails-passport-toggle'));
-    const adventuresHeading = screen.getByRole('heading', { name: /Walking Adventures/i });
-    const adventuresSection = adventuresHeading.closest('section') as HTMLElement;
-    const carousel = adventuresSection.querySelector('.overflow-x-auto') as HTMLElement;
-    expect(carousel).toBeTruthy();
-    expect(carousel.className).toContain('relative');
-
-    const adventureCards = Array.from(carousel.querySelectorAll('article'));
-    expect(adventureCards.length).toBe(3);
-    for (const card of adventureCards) {
-      expect(card.className).toContain('relative');
-      const srOnlySpans = Array.from(card.querySelectorAll('button .sr-only, a .sr-only'));
-      expect(srOnlySpans.length).toBeGreaterThanOrEqual(2);
-      for (const span of srOnlySpans) {
-        const control = span.closest('button, a');
-        expect(control?.className).toContain('relative');
-      }
-    }
-  });
-
   it('omits flanking chevron buttons on HorizontalScrollStrip when mobileControls="fade-only"', () => {
     render(
       <HorizontalScrollStrip mobileControls="fade-only" nudgeLabel="eras">
@@ -920,16 +889,12 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       await waitFor(() => {
         expect(desktopExplore.container.querySelectorAll('article').length).toBe(39);
       });
-      const desktopNorthwood = desktopExplore.container
-        .querySelector('[data-explore-media-mode] img[src*="commons_2024_aerial_northwood_park"]')
-        ?.closest('[data-explore-media-mode]');
       const desktopHazelhurst = desktopExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_hazelhurst_aqueduct"]')
         ?.closest('[data-explore-media-mode]');
       const desktopWarMemorial = desktopExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2006_bucknall_war_memorial"]')
         ?.closest('[data-explore-media-mode]');
-      expect(desktopNorthwood?.getAttribute('data-explore-media-mode')).toBe('matte');
       expect(desktopHazelhurst?.getAttribute('data-explore-media-mode')).toBe('matte');
       expect(desktopWarMemorial?.getAttribute('data-explore-media-mode')).toBe('cover');
       desktopExplore.unmount();
@@ -948,13 +913,13 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       await waitFor(() => {
         expect(mobileExplore.container.querySelectorAll('article').length).toBe(39);
       });
-      const mobileNorthwood = mobileExplore.container
-        .querySelector('[data-explore-media-mode] img[src*="commons_2024_aerial_northwood_park"]')
+      const mobileHazelhurst = mobileExplore.container
+        .querySelector('[data-explore-media-mode] img[src*="commons_2024_hazelhurst_aqueduct"]')
         ?.closest('[data-explore-media-mode]');
       const mobileWarMemorial = mobileExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2006_bucknall_war_memorial"]')
         ?.closest('[data-explore-media-mode]');
-      expect(mobileNorthwood?.getAttribute('data-explore-media-mode')).toBe('cover');
+      expect(mobileHazelhurst?.getAttribute('data-explore-media-mode')).toBe('cover');
       expect(mobileWarMemorial?.getAttribute('data-explore-media-mode')).toBe('matte');
       mobileExplore.unmount();
 

@@ -4,6 +4,7 @@ import { PRIMARY_NAV_LABELS } from '../constants/navigationLabels';
 import { FEATURED_STORY, STORIES_COUNT } from '../data/landingData';
 import landingHeroMediaJson from '../data/landingHeroMedia.json';
 import type { WalkingAdventureId } from '../data/localStoriesIndex';
+import type { HistoricOverlayId } from '../data/mapRegistry';
 import type { ExploreMediaEntry } from '../utils/exploreMedia';
 import type { HashStoryTheme, HashWalkProximity, TabId } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
@@ -22,7 +23,11 @@ type ProximityFilter = 'all' | WalkingProximityBand;
 interface ExploreTabProps {
   onSelectTab: (tab: TabId) => void;
   onStartGuidedWalk: (tourId?: string) => void;
-  onJumpToMapLandmark: (landmarkId: string) => void;
+  onJumpToMapLandmark: (
+    landmarkId: string,
+    mapOverrides?: { historic?: HistoricOverlayId; opacity?: number; comparisonMode?: 'fade' },
+    storyId?: string
+  ) => void;
   onJumpToCompare?: (pairId: string) => void;
   onJumpToGalleryQuery?: (query: string) => void;
   onWalkTrailOnMap?: (trailId: WalkingAdventureId) => void;
@@ -192,11 +197,13 @@ const ExploreTab = memo(function ExploreTab({
   const heroUseMatte = shouldUseArchivalMatte(heroPhoto?.variant, 3 / 2);
 
   const handleStartFeaturedStory = useCallback(() => {
-    void import('../data/localStoriesIndex')
-      .then(({ LOCAL_STORY_SUMMARIES }) => {
+    void Promise.all([import('../data/localStoriesIndex'), import('../utils/storyFeedOrder')])
+      .then(([{ LOCAL_STORY_SUMMARIES }, { orderStoriesForEditorialFeed }]) => {
+        const ordered = orderStoriesForEditorialFeed(LOCAL_STORY_SUMMARIES);
+        const leadStoryId = ordered[0]?.id ?? FEATURED_STORY.id;
         onOpenStory(
-          FEATURED_STORY.id,
-          LOCAL_STORY_SUMMARIES.map((story) => story.id)
+          leadStoryId,
+          ordered.map((story) => story.id)
         );
       })
       .catch(() => {
@@ -247,19 +254,19 @@ const ExploreTab = memo(function ExploreTab({
                   <Footprints className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
                   <span>{STORIES_COUNT} real stories on foot</span>
                 </span>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-potteries-brick text-white text-xs font-semibold shadow-card">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
                   {FEATURED_STORY.walkShortLabel}
                 </span>
               </div>
 
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-semibold text-ink-primary leading-[1.15] tracking-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.35rem] font-semibold text-ink-primary leading-[1.15] tracking-tight">
                 Walks Through Time in Bucknall &amp; Hanley
               </h2>
 
-              <p className="hidden sm:block text-base text-ink-secondary leading-relaxed max-w-prose">
-                Steam trains behind the gardens, a canal bridge that lifts into the air, medieval
-                monks, glowing steel furnaces, and wartime secrets—all real stories within walking
-                distance.
+              <p className="hidden sm:block text-base text-ink-secondary leading-[1.7] max-w-prose">
+                Medieval monks at Hulton Abbey, a 1942 wartime bomb crater, a secret WWI poison-gas
+                depot, vanished railways reclaimed by woodland, deep coal pits, and glowing steel
+                furnaces—all real stories within walking distance.
               </p>
             </div>
 
@@ -267,7 +274,7 @@ const ExploreTab = memo(function ExploreTab({
               <button
                 type="button"
                 onClick={handleStartFeaturedStory}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2.5 sm:py-3 min-h-[44px] sm:min-h-[48px] rounded-xl sm:rounded-2xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-card"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2.5 sm:py-3 min-h-[44px] sm:min-h-[48px] rounded-xl sm:rounded-2xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-card"
               >
                 <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Start a Story Walk</span>
@@ -276,17 +283,17 @@ const ExploreTab = memo(function ExploreTab({
                 type="button"
                 aria-expanded={lookAroundOpen}
                 onClick={() => setLookAroundOpen((prev) => !prev)}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2.5 sm:py-3 min-h-[44px] sm:min-h-[48px] rounded-xl sm:rounded-2xl bg-[#1F5E5B] text-white hover:bg-[#174846] text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-card"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2.5 sm:py-3 min-h-[44px] sm:min-h-[48px] rounded-xl sm:rounded-2xl bg-surface-muted text-ink-primary border border-control-border hover:bg-paper-bg hover:border-potteries-brick text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-card"
               >
-                <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <Compass className="w-4 h-4 shrink-0 text-potteries-brick" aria-hidden="true" />
                 <span>Look Around You</span>
               </button>
               <button
                 type="button"
                 onClick={() => onSelectTab('map')}
-                className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-2xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+                className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-2xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted hover:border-potteries-brick text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick"
               >
-                <MapIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <MapIcon className="w-4 h-4 shrink-0 text-potteries-brick" aria-hidden="true" />
                 <span>Open Time Travel Map</span>
               </button>
             </div>
@@ -367,6 +374,7 @@ const ExploreTab = memo(function ExploreTab({
                   onPrintTrail={onPrintTrail}
                   isPreparingPrint={isPreparingPrint}
                   onOpenStory={onOpenStory}
+                  onJumpToMapLandmark={onJumpToMapLandmark}
                   onJumpToCompare={onJumpToCompare}
                   onJumpToGalleryQuery={onJumpToGalleryQuery}
                   trailsPassportOpen={trailsPassportOpen}

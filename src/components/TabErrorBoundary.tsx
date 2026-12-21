@@ -59,7 +59,7 @@ export class TabErrorBoundary extends Component<TabErrorBoundaryProps, TabErrorB
         return (
           <div
             role="alert"
-            className="print-hidden inline-flex flex-wrap items-center gap-2 rounded-xl bg-white border border-border-hairline shadow-card px-3 py-2 text-xs text-ink-primary"
+            className="print-hidden inline-flex flex-wrap items-center gap-2 rounded-xl bg-card-surface border border-border-hairline shadow-card px-3 py-2 text-xs text-ink-primary"
           >
             <span className="font-semibold">{title}</span>
             {this.props.description && (
@@ -68,7 +68,7 @@ export class TabErrorBoundary extends Component<TabErrorBoundaryProps, TabErrorB
             <button
               type="button"
               onClick={this.handleRetry}
-              className="inline-flex items-center px-2.5 py-1 min-h-[32px] rounded-lg font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer"
+              className="inline-flex items-center px-2.5 py-1 min-h-[32px] rounded-lg font-semibold bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover transition-colors cursor-pointer"
             >
               {retryLabel}
             </button>
@@ -88,7 +88,7 @@ export class TabErrorBoundary extends Component<TabErrorBoundaryProps, TabErrorB
       const content = (
         <section
           role="alert"
-          className={`print-hidden bg-white rounded-2xl border border-border-hairline shadow-card p-6 text-center space-y-3 ${
+          className={`print-hidden bg-card-surface rounded-2xl border border-border-hairline shadow-card p-6 text-center space-y-3 ${
             variant === 'modal' ? 'w-full max-w-md shadow-modal' : ''
           }`}
         >
@@ -98,7 +98,7 @@ export class TabErrorBoundary extends Component<TabErrorBoundaryProps, TabErrorB
             <button
               type="button"
               onClick={this.handleRetry}
-              className="inline-flex items-center px-4 py-2 min-h-[40px] rounded-lg text-sm font-medium bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer"
+              className="inline-flex items-center px-4 py-2 min-h-[40px] rounded-lg text-sm font-medium bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover transition-colors cursor-pointer"
             >
               {retryLabel}
             </button>
@@ -113,7 +113,7 @@ export class TabErrorBoundary extends Component<TabErrorBoundaryProps, TabErrorB
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center px-4 py-2 min-h-[40px] rounded-lg text-sm font-medium bg-white text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
+                className="inline-flex items-center px-4 py-2 min-h-[40px] rounded-lg text-sm font-medium bg-card-surface text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
               >
                 {closeLabel}
               </button>
@@ -124,7 +124,7 @@ export class TabErrorBoundary extends Component<TabErrorBoundaryProps, TabErrorB
 
       if (variant === 'modal') {
         return (
-          <div className="print-hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-primary/65 backdrop-blur-xs">
+          <div className="print-hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim-espresso/75 backdrop-blur-xs">
             {content}
           </div>
         );

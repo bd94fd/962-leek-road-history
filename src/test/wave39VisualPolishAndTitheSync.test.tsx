@@ -6,7 +6,6 @@ import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { CitationList } from '../components/CitationList';
 import GalleryView from '../components/GalleryView';
-import HistoricMapTab from '../components/HistoricMapTab';
 import { HorizontalScrollStrip } from '../components/HorizontalScrollStrip';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
 import OverviewTab from '../components/OverviewTab';
@@ -221,16 +220,6 @@ describe('Wave 39 — Visual Polish & Sync #11 1845 Tithe-Index Integration', ()
         expect(source, `${fullPath} must not match ${pattern}`).not.toMatch(pattern);
       }
     }
-
-    const user = userEvent.setup();
-    render(<HistoricMapTab onSelectImage={vi.fn()} />);
-    await user.click(screen.getByRole('button', { name: /More map tools/i }));
-    const searchInput = document.getElementById('map-search') as HTMLInputElement;
-    expect(searchInput).toBeTruthy();
-    await user.type(searchInput, '1900');
-    const matchingLayers = await screen.findByTestId('map-matching-layers');
-    expect(matchingLayers.innerHTML).not.toContain('text-[10px]');
-    expect(matchingLayers.innerHTML).not.toContain('text-[11px]');
   });
 
   it('supports fade-only mobile scroll strip and readable TimelineTab map typography', () => {

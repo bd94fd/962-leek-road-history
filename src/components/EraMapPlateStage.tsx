@@ -275,8 +275,8 @@ export function EraMapPlateStage({
                     data-compact-pin="true"
                     className={`inline-flex items-center justify-center min-w-[22px] h-[22px] px-1 rounded-full border-2 border-white shadow-floating text-xs font-mono-ref font-semibold leading-none transition-transform motion-reduce:transition-none group-hover:scale-110 group-focus-visible:ring-2 group-focus-visible:ring-paper-bg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink-primary ${
                       isActivePin || pin.landmarkId === activeCompactLabelId
-                        ? 'bg-potteries-brick text-white scale-110'
-                        : 'bg-[#1F4E5F] text-white group-hover:bg-potteries-brick'
+                        ? 'bg-potteries-brick text-scrim-espresso scale-110'
+                        : 'bg-[#1F4E5F] text-scrim-espresso group-hover:bg-potteries-brick'
                     }`}
                   >
                     {idx + 1}
@@ -297,8 +297,8 @@ export function EraMapPlateStage({
                     data-placement={clampedPos.placement}
                     className={`pointer-events-none absolute ${clampedPos.classes} max-w-[200px] truncate px-1.5 py-0.5 rounded text-xs font-mono-ref font-semibold shadow-floating whitespace-nowrap transition-transform motion-reduce:transition-none group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-paper-bg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink-primary ${
                       isActivePin || pin.landmarkId === activeCompactLabelId
-                        ? 'bg-potteries-brick text-white ring-2 ring-white'
-                        : 'bg-ink-primary/85 text-white group-hover:bg-potteries-brick'
+                        ? 'bg-potteries-brick text-scrim-espresso ring-2 ring-white'
+                        : 'bg-scrim-espresso/85 text-ink-primary group-hover:bg-potteries-brick'
                     }`}
                   >
                     {pin.label}
@@ -320,7 +320,9 @@ export function EraMapPlateStage({
               className={`${
                 isDrawer ? '' : 'lg:hidden '
               }pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 min-w-[22px] h-[22px] px-1 rounded-full border-2 border-white shadow-floating flex items-center justify-center text-xs font-mono-ref font-semibold leading-none ${
-                isActivePin ? 'bg-potteries-brick text-white scale-110' : 'bg-[#1F4E5F] text-white'
+                isActivePin
+                  ? 'bg-potteries-brick text-scrim-espresso scale-110'
+                  : 'bg-[#1F4E5F] text-white'
               }`}
             >
               {idx + 1}
@@ -356,7 +358,7 @@ export function EraMapPlateNotices({
       {isAlternatePlateWithoutPins && (
         <div
           data-testid={`${testIdPrefix}-alternate-plate-note`}
-          className="text-xs text-ink-secondary bg-white/80 border border-border-hairline rounded-lg px-2.5 py-2 leading-snug space-y-1.5"
+          className="text-xs text-ink-secondary bg-card-surface/90 border border-border-hairline rounded-lg px-2.5 py-2 leading-snug space-y-1.5"
         >
           <p>
             {alternatePlateCoverageNotice ?? (
@@ -384,7 +386,7 @@ export function EraMapPlateNotices({
         <p
           role="status"
           data-testid={`${testIdPrefix}-unpinned-landmark-note`}
-          className="text-xs text-ink-secondary bg-white/85 border border-border-hairline rounded-lg px-2.5 py-1.5 leading-snug"
+          className="text-xs text-ink-secondary bg-card-surface/90 border border-border-hairline rounded-lg px-2.5 py-1.5 leading-snug"
         >
           Showing overview plate —{' '}
           <strong className="text-ink-primary">{highlightedLandmark.shortTitle}</strong> is not

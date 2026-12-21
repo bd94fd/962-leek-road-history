@@ -1,13 +1,11 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import ExploreTab from '../components/ExploreTab';
 import GalleryView from '../components/GalleryView';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
 import LightboxModal from '../components/LightboxModal';
 import { COMPARISON_PAIRS, findComparisonForFile } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
-import * as walkPassportModule from '../utils/walkPassport';
 
 describe('Wave 47 — Before/After Comparison Viewer Parity & Wave 36–38 Coverage', () => {
   it('preserves zoom, pan, wipe, fade, and toggle state when controlled plate indices change on the same pair, and resets only on pair switch', async () => {
@@ -255,74 +253,6 @@ describe('Wave 47 — Before/After Comparison Viewer Parity & Wave 36–38 Cover
     expect(siteSelect?.className).toContain('min-h-[44px]');
     for (const btn of modeButtons) {
       expect(btn.className).toContain('min-h-[44px]');
-    }
-  });
-
-  it('renders tour.shortTitle dynamically in ExploreTab Walk Passport including for a 3rd guided tour', async () => {
-    const spy = vi.spyOn(walkPassportModule, 'useWalkPassport').mockReturnValue({
-      spottedIds: new Set(['962-leek-road']),
-      isSpotted: () => false,
-      toggleSpotted: vi.fn(),
-      spottedCount: 1,
-      totalCount: 15,
-      allCompleted: false,
-      allWalkthroughSpottedCount: 1,
-      totalWalkthroughStampCount: 18,
-      trailProgress: [],
-      walkthroughProgress: [
-        {
-          walkthroughId: 'chronological-era',
-          kind: 'guided-tour',
-          title: 'Guided Era Tour — Chronological Corridor Walkthrough',
-          shortTitle: 'Chronological Era',
-          accentColor: '#9A3412',
-          spotted: 1,
-          total: 6,
-          completed: false,
-        },
-        {
-          walkthroughId: 'industrial-mining-railway',
-          kind: 'guided-tour',
-          title: 'Industrial Mining & Railway Tour',
-          shortTitle: 'Mining & Rail',
-          accentColor: '#3B6E8C',
-          spotted: 0,
-          total: 6,
-          completed: false,
-        },
-        {
-          walkthroughId: 'canal-heritage-extra',
-          kind: 'guided-tour',
-          title: 'Caldon Canal Heritage Walk',
-          shortTitle: 'Canal Heritage',
-          accentColor: '#2F6F5E',
-          spotted: 2,
-          total: 5,
-          completed: false,
-        },
-      ],
-      getTrailCount: () => ({ spotted: 0, total: 5, completed: false }),
-      getWalkthroughCount: () => ({ spotted: 0, total: 6, completed: false }),
-      resetPassport: vi.fn(),
-      restorePassport: vi.fn(),
-    });
-
-    try {
-      render(
-        <ExploreTab
-          onSelectTab={vi.fn()}
-          onStartGuidedWalk={vi.fn()}
-          onJumpToMapLandmark={vi.fn()}
-          onJumpToCompare={vi.fn()}
-          onOpenStory={vi.fn()}
-        />
-      );
-      fireEvent.click(await screen.findByTestId('trails-passport-toggle'));
-      expect(screen.getByText('Chronological Era')).toBeTruthy();
-      expect(screen.getByText('Mining & Rail')).toBeTruthy();
-      expect(screen.getByText('Canal Heritage')).toBeTruthy();
-    } finally {
-      spy.mockRestore();
     }
   });
 });

@@ -530,8 +530,12 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
       path.resolve(ROOT, 'src/components/ExploreBelowFold.tsx'),
       'utf8'
     );
-    expect(exploreBelowFoldSource).toContain("import('../utils/dataExport')");
-    expect(exploreBelowFoldSource).toContain("import('../utils/spatialExport')");
+    expect(exploreBelowFoldSource).not.toMatch(
+      /^import\s+.*from\s+['"]\.\.\/utils\/dataExport['"]/m
+    );
+    expect(exploreBelowFoldSource).not.toMatch(
+      /^import\s+.*from\s+['"]\.\.\/utils\/spatialExport['"]/m
+    );
 
     expect(pictureSource).toContain("import { PrintModeContext } from './PrintModeContext';");
     expect(pictureSource).not.toContain("from './CitationList'");

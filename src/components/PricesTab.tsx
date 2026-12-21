@@ -213,9 +213,9 @@ function ChartReferenceLine({
             width={labelWidth}
             height={17}
             rx={3}
-            fill="#F7F4EE"
+            fill="var(--color-paper-bg)"
             fillOpacity="0.95"
-            stroke="#DFD8CC"
+            stroke="var(--color-border-hairline)"
             strokeWidth="0.75"
           />
           <text
@@ -284,7 +284,7 @@ function ChartPointMarker({
         cx={cx}
         cy={cy}
         r={isSelected ? (point.isTarget ? 7.5 : 6) : point.isTarget ? 5.5 : 4}
-        fill={point.isTarget ? 'var(--color-potteries-brick)' : '#2B3A4A'}
+        fill={point.isTarget ? 'var(--color-potteries-brick)' : 'var(--color-blue-brick)'}
         fillOpacity={point.isTarget ? undefined : isSelected ? 1 : 0.7}
         stroke="#FFFFFF"
         strokeWidth={point.isTarget ? '1.5' : '1.25'}
@@ -376,7 +376,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
     .join(' ');
 
   return (
-    <section className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-3">
+    <section className="bg-card-surface rounded-2xl border border-border-hairline shadow-card p-6 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <TrendingUp className="w-5 h-5 text-potteries-brick" aria-hidden="true" />
@@ -437,7 +437,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
                     x2={SVG_W - PAD_R}
                     y1={y}
                     y2={y}
-                    stroke="#DFD8CC"
+                    stroke="var(--color-border-hairline)"
                     strokeWidth="1"
                   />
                   <text
@@ -445,7 +445,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
                     y={y + 4}
                     textAnchor="end"
                     fontSize="12"
-                    fill="#57524C"
+                    fill="var(--color-ink-secondary)"
                     fontFamily="ui-monospace, SFMono-Regular, monospace"
                   >
                     {val === 0 ? '£0' : `£${val / 1000}k`}
@@ -464,7 +464,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
                     x2={x}
                     y1={PAD_T + plotH}
                     y2={PAD_T + plotH + 4}
-                    stroke="#8C8377"
+                    stroke="var(--color-control-border)"
                     strokeWidth="1"
                   />
                   <text
@@ -472,7 +472,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
                     y={SVG_H - 10}
                     textAnchor="middle"
                     fontSize="12"
-                    fill="#57524C"
+                    fill="var(--color-ink-secondary)"
                     fontFamily="ui-monospace, SFMono-Regular, monospace"
                   >
                     {yr}
@@ -501,7 +501,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
               y={yForPrice(AVG_3YR_TERRACED)}
               x1={PAD_L}
               x2={SVG_W - PAD_R}
-              stroke="#2B3A4A"
+              stroke="var(--color-blue-brick)"
               strokeWidth="1"
               strokeDasharray="2 3"
               opacity="0.7"
@@ -797,7 +797,7 @@ export default function PricesTab({
 
   return (
     <div ref={containerRef} className="space-y-6">
-      <section className="bg-white rounded-2xl border border-border-hairline shadow-card p-6">
+      <section className="bg-card-surface rounded-2xl border border-border-hairline shadow-card p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
           <div className="flex flex-wrap items-baseline gap-2">
             <h2 className="text-2xl font-semibold">962 Leek Road — Complete 4-Sale Record</h2>
@@ -880,7 +880,7 @@ export default function PricesTab({
 
       <section
         ref={benchmarkRef}
-        className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-4"
+        className="bg-card-surface rounded-2xl border border-border-hairline shadow-card p-6 space-y-4"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -1234,13 +1234,13 @@ export default function PricesTab({
                         <>No. {row.houseNo} Leek Road</>
                       )}
                       {row.isTarget && (
-                        <span className="ml-2 text-xs px-2 py-0.5 rounded bg-potteries-brick text-white">
+                        <span className="ml-2 text-xs px-2 py-0.5 rounded bg-potteries-brick text-scrim-espresso">
                           Target
                         </span>
                       )}
                     </h3>
                     <span className="inline-flex flex-wrap items-center justify-end gap-1">
-                      <span className="text-xs font-mono-ref text-blue-brick bg-white px-2 py-0.5 rounded border border-border-hairline">
+                      <span className="text-xs font-mono-ref text-blue-brick bg-card-surface px-2 py-0.5 rounded border border-border-hairline">
                         EPC {row.epc}
                       </span>
                       {row.epcStatus === 'expired' && (
@@ -1259,13 +1259,13 @@ export default function PricesTab({
                     </span>
                   </p>
                   <dl className="grid grid-cols-2 gap-2 pt-1">
-                    <div className="bg-white rounded-lg p-2.5 border border-border-hairline">
+                    <div className="bg-card-surface rounded-lg p-2.5 border border-border-hairline">
                       <dt className="text-xs text-ink-secondary">Earliest Sale</dt>
                       <dd className="font-mono-ref text-copy-value font-semibold text-ink-primary tabular-nums mt-0.5">
                         {row.earliest}
                       </dd>
                     </div>
-                    <div className="bg-white rounded-lg p-2.5 border border-border-hairline">
+                    <div className="bg-card-surface rounded-lg p-2.5 border border-border-hairline">
                       <dt className="text-xs text-ink-secondary">Most Recent</dt>
                       <dd className="font-mono-ref text-copy-value font-semibold text-potteries-brick tabular-nums mt-0.5">
                         {row.latest}

@@ -113,7 +113,9 @@ describe('EmptyFilterState', () => {
     );
 
     expect(insetContainer.firstElementChild?.className).toContain('bg-paper-bg');
-    expect(cardContainer.firstElementChild?.className).toContain('bg-white rounded-xl');
-    expect(editorialContainer.firstElementChild?.className).toContain('bg-white rounded-2xl');
+    expect(cardContainer.firstElementChild?.className).toContain('bg-card-surface rounded-xl');
+    expect(editorialContainer.firstElementChild?.className).toContain(
+      'bg-card-surface rounded-2xl'
+    );
   });
 });

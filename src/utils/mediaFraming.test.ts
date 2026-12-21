@@ -108,9 +108,9 @@ describe('mediaFraming — aspect-aware archival matte framing', () => {
     expect(shouldUseExploreCardMatte({ width: 0, height: 400, profile: 'photo' })).toBe(false);
   });
 
-  it('keeps all 32 exploreMedia story covers within 1.25x crop mismatch on both desktop 4:3 and mobile 16:9 frames', () => {
+  it('keeps all 39 exploreMedia story covers within 1.25x crop mismatch on both desktop 4:3 and mobile 16:9 frames', () => {
     const entries = Object.values(exploreMedia);
-    expect(entries).toHaveLength(38);
+    expect(entries).toHaveLength(39);
 
     for (const entry of entries) {
       const { width, height, profile } = entry.variant;

@@ -202,6 +202,7 @@ describe('Wave 42 — Discoverability, Deep-Link History & Accessibility', () =>
 
     // Global Search View all for 'false positive' routes to Checklist queue=homonyms
     const user = userEvent.setup();
+    window.history.replaceState(null, '', '/#private/962');
     render(<App />);
     const searchInput = screen.getByRole('combobox', { name: /Search entire archive/i });
     await user.type(searchInput, 'false positive');

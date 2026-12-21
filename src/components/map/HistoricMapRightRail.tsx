@@ -279,7 +279,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
       aria-label={
         tourActive && railMode === 'tour' ? 'Guided Era Tour' : 'Selected map landmark details'
       }
-      className="scroll-target-record lg:col-span-4 bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(480px,calc(100dvh-18rem),646px)] lg:max-h-[clamp(480px,calc(100dvh-18rem),646px)] print:h-auto print:max-h-none print:overflow-visible focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+      className="scroll-target-record lg:col-span-4 bg-card-surface rounded-2xl border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(480px,calc(100dvh-18rem),646px)] lg:max-h-[clamp(480px,calc(100dvh-18rem),646px)] print:h-auto print:max-h-none print:overflow-visible focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
     >
       {/* Consolidated Top Utility Row when Guided Era Tour is Active */}
       {tourActive && (
@@ -296,8 +296,8 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
               onClick={() => setRailMode('tour')}
               className={`px-2.5 py-1.5 min-h-[36px] text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                 railMode === 'tour'
-                  ? 'bg-potteries-brick text-white shadow-card'
-                  : 'text-ink-primary hover:bg-white/70'
+                  ? 'bg-potteries-brick text-scrim-espresso shadow-card'
+                  : 'text-ink-primary hover:bg-card-surface/70'
               }`}
             >
               Era Tour
@@ -308,8 +308,8 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
               onClick={() => setRailMode('landmark')}
               className={`px-2.5 py-1.5 min-h-[36px] text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                 railMode === 'landmark'
-                  ? 'bg-blue-brick text-white shadow-card'
-                  : 'text-ink-primary hover:bg-white/70'
+                  ? 'bg-blue-brick text-scrim-espresso shadow-card'
+                  : 'text-ink-primary hover:bg-card-surface/70'
               }`}
             >
               Landmark Details
@@ -321,7 +321,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
               aria-label="Select guided tour"
               value={activeTour.id}
               onChange={(event) => applyTourStop(0, event.target.value as typeof activeTour.id)}
-              className="w-full min-w-[200px] flex-1 pl-2.5 pr-8 py-1.5 min-h-[36px] rounded-lg bg-white text-ink-primary border border-control-border text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+              className="w-full min-w-[200px] flex-1 pl-2.5 pr-8 py-1.5 min-h-[36px] rounded-lg bg-card-surface text-ink-primary border border-control-border text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
             >
               {GUIDED_TOURS.map((tour) => (
                 <option key={tour.id} value={tour.id}>
@@ -344,10 +344,10 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
           {/* Compact Pinned Stop Context Header */}
           <div
             data-testid="guided-tour-header"
-            className="shrink-0 px-4 py-3 border-b border-border-hairline space-y-1.5 bg-white"
+            className="shrink-0 px-4 py-3 border-b border-border-hairline space-y-1.5 bg-card-surface"
           >
             <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono-ref">
-              <span className="px-2 py-0.5 rounded-md bg-potteries-brick text-white font-semibold whitespace-nowrap">
+              <span className="px-2 py-0.5 rounded-md bg-potteries-brick text-scrim-espresso font-semibold whitespace-nowrap">
                 Stop {activeTourStop.stepNumber} of {activeTourStops.length}
               </span>
               <span className="px-2 py-0.5 rounded-md bg-surface-muted text-blue-brick font-semibold">
@@ -372,7 +372,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                     data-testid="guided-tour-print-btn"
                     disabled={isPreparingPrint}
                     onClick={() => onPrintTrail(activeTour.id as WalkthroughId)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold border border-control-border bg-white text-ink-primary hover:bg-paper-bg transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold border border-control-border bg-paper-bg text-ink-primary hover:bg-surface-muted transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>Print Tour</span>
@@ -393,10 +393,10 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                       onClick={() => void saveTrail(tourOfflineId)}
                       className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                         needsUpdate
-                          ? 'bg-[#FDF3E7] text-potteries-brick border-potteries-brick/45 hover:bg-white'
+                          ? 'bg-potteries-brick/15 text-potteries-brick border-potteries-brick/45 hover:bg-surface-muted'
                           : saved
-                            ? 'bg-[#EEF4F0] text-[#2B593F] border-[#3E5C45]/40 hover:bg-white'
-                            : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                            ? 'bg-[#2B593F]/20 text-ink-primary border-[#3E5C45]/50 hover:bg-surface-muted'
+                            : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                       }`}
                     >
                       {needsUpdate ? (
@@ -444,7 +444,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                   <button
                     type="button"
                     onClick={() => onOpenStory(activeTourStopStory, ENRICHED_LOCAL_STORIES)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-potteries-brick border border-potteries-brick/40 hover:bg-white text-xs font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-potteries-brick border border-potteries-brick/45 hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer"
                   >
                     <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>Read Story</span>
@@ -457,7 +457,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                     isSpotted(activeTourStop.id)
                       ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
-                      : 'bg-paper-bg text-[#3E5C45] border-[#3E5C45] hover:bg-white'
+                      : 'bg-paper-bg text-ink-primary border-[#3E5C45] hover:bg-surface-muted'
                   }`}
                 >
                   {isSpotted(activeTourStop.id) ? (
@@ -488,7 +488,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                           href={buildWalkingDirectionsUrl(stopLm.lat, stopLm.lon, userLocation)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-[#1F5E5B] border border-control-border hover:bg-white text-xs font-semibold"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-semibold"
                         >
                           <span>Directions</span>
                           <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -500,7 +500,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                           href={fullRouteUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-[#1F5E5B] border border-control-border hover:bg-white text-xs font-semibold"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-semibold"
                         >
                           <span>Full Route</span>
                           <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -527,7 +527,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                         key={item.file}
                         onClick={() => onSelectImage(item, activeTourGalleryItems)}
                         srOnlyText={`, ${item.caption}`}
-                        className="group text-left bg-white rounded-lg border border-control-border overflow-hidden hover:border-potteries-brick transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+                        className="group text-left bg-card-surface rounded-lg border border-control-border overflow-hidden hover:border-potteries-brick transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
                       >
                         <span className="h-36 bg-surface-muted p-1.5 flex items-center justify-center overflow-hidden">
                           <ResponsivePicture
@@ -586,8 +586,8 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                         title={`${stop.stepNumber}. ${stop.era} · ${stop.shortTitle}`}
                         className={`w-7 h-7 min-h-[36px] rounded-md text-xs font-semibold font-mono-ref border transition-colors cursor-pointer flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                           isCurrent
-                            ? 'bg-potteries-brick text-white border-potteries-brick'
-                            : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                            ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                            : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                         }`}
                       >
                         <span aria-hidden="true">{stop.stepNumber}</span>
@@ -650,7 +650,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                     className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                       isSpotted(selectedLandmarkStory.id)
                         ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
-                        : 'bg-paper-bg text-[#3E5C45] border-[#3E5C45] hover:bg-white'
+                        : 'bg-paper-bg text-ink-primary border-[#3E5C45] hover:bg-surface-muted'
                     }`}
                   >
                     {isSpotted(selectedLandmarkStory.id) ? (
@@ -668,7 +668,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                 <h3
                   ref={inspectorHeadingRef}
                   tabIndex={-1}
-                  className="text-lg font-bold text-ink-primary leading-snug rounded focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+                  className="font-serif text-lg font-bold text-ink-primary leading-snug rounded focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
                 >
                   {selectedLandmark.title}
                 </h3>
@@ -685,8 +685,8 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                     }
                     className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-md border text-xs font-semibold cursor-pointer transition-colors ${
                       isLandmarkSaved
-                        ? 'bg-potteries-brick text-white border-potteries-brick'
-                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-white'
+                        ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     <Bookmark
@@ -705,8 +705,8 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                     title={`Cite ${selectedLandmark.title}`}
                     className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-md border text-xs font-semibold cursor-pointer transition-colors ${
                       citeLandmarkOpen
-                        ? 'bg-potteries-brick text-white border-potteries-brick'
-                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-white'
+                        ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     <Copy className="w-3 h-3" aria-hidden="true" />
@@ -721,8 +721,8 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                       copiedInspectorLink
                         ? 'bg-[#2B593F] text-white border-[#2B593F]'
                         : copyInspectorLinkFailed
-                          ? 'bg-potteries-brick text-white border-potteries-brick'
-                          : 'bg-paper-bg text-blue-brick border-control-border hover:bg-white'
+                          ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                          : 'bg-paper-bg text-blue-brick border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     {copiedInspectorLink ? (
@@ -768,8 +768,8 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                         onClick={() => setCitationStyle(style.id)}
                         className={`px-2 py-0.5 min-h-[28px] rounded text-xs font-mono-ref font-semibold cursor-pointer transition-colors ${
                           citationStyle === style.id
-                            ? 'bg-potteries-brick text-white'
-                            : 'bg-white text-ink-secondary border border-control-border hover:text-ink-primary'
+                            ? 'bg-potteries-brick text-scrim-espresso'
+                            : 'bg-card-surface text-ink-secondary border border-control-border hover:text-ink-primary'
                         }`}
                       >
                         {style.label}
@@ -783,7 +783,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-md text-xs font-semibold cursor-pointer transition-colors ${
                       copiedLandmarkCitation
                         ? 'bg-[#2B593F] text-white'
-                        : 'bg-ink-primary text-white hover:bg-blue-brick'
+                        : 'bg-ink-primary text-scrim-espresso hover:bg-potteries-brick'
                     }`}
                   >
                     {copiedLandmarkCitation ? (
@@ -826,8 +826,8 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                     onKeyDown={(e) => handleInspectorTabKeyDown(e, idx)}
                     className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                       active
-                        ? 'bg-blue-brick text-white shadow-card'
-                        : 'text-ink-secondary hover:text-ink-primary hover:bg-white/70'
+                        ? 'bg-potteries-brick text-scrim-espresso shadow-card'
+                        : 'text-ink-secondary hover:text-ink-primary hover:bg-card-surface/70'
                     }`}
                   >
                     {tab.label}
@@ -861,7 +861,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                       pictureClassName="flex items-center justify-center w-full"
                       className="max-w-full max-h-72 w-auto h-auto object-contain group-hover:opacity-95 transition-opacity"
                     />
-                    <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ink-primary/85 text-paper-bg text-xs font-medium">
+                    <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-scrim-espresso/90 text-ink-primary border border-border-hairline text-xs font-medium">
                       <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Inspect Photo</span>
                     </span>
@@ -886,7 +886,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                               : ENRICHED_LOCAL_STORIES
                           )
                         }
-                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[48px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer shadow-card"
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[48px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer shadow-card"
                       >
                         <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>Read the story</span>
@@ -911,8 +911,8 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                         onClick={() => onSelectImage(selectedGalleryItem, MAP_PLATE_ITEMS)}
                         className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl text-xs font-semibold cursor-pointer ${
                           selectedLandmarkStory && onOpenStory
-                            ? 'bg-paper-bg text-ink-primary border border-control-border hover:bg-white'
-                            : 'bg-potteries-brick text-white hover:bg-potteries-brick-hover'
+                            ? 'bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted'
+                            : 'bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover'
                         }`}
                       >
                         <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -943,7 +943,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                       <button
                         type="button"
                         onClick={onJumpToGallery}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-paper-bg text-blue-brick border border-control-border hover:bg-white text-xs font-semibold cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-semibold cursor-pointer"
                       >
                         <span>Browse All Pictures</span>
                       </button>
@@ -956,7 +956,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-[#1F5E5B]/10 text-[#1F5E5B] border border-[#1F5E5B]/35 hover:bg-[#1F5E5B]/15 text-xs font-semibold"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-semibold"
                     >
                       <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>Walking directions</span>
@@ -986,7 +986,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                                 key={rec.id}
                                 type="button"
                                 onClick={() => onFocusStatutoryHeritage(rec)}
-                                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-paper-bg border border-control-border hover:border-blue-brick hover:bg-white text-xs font-medium text-ink-primary cursor-pointer transition-colors"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-paper-bg border border-control-border hover:border-blue-brick hover:bg-surface-muted text-xs font-medium text-ink-primary cursor-pointer transition-colors"
                               >
                                 <Landmark
                                   className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
@@ -1012,7 +1012,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                                 key={bh.id}
                                 type="button"
                                 onClick={() => onFocusBorehole(bh)}
-                                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-paper-bg border border-control-border hover:border-[#2B593F] hover:bg-white text-xs font-mono-ref font-medium text-ink-primary cursor-pointer transition-colors"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-paper-bg border border-control-border hover:border-[#2B593F] hover:bg-surface-muted text-xs font-mono-ref font-medium text-ink-primary cursor-pointer transition-colors"
                               >
                                 <Pickaxe
                                   className="w-3.5 h-3.5 shrink-0 text-[#2B593F]"
@@ -1044,7 +1044,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                                   key={ev.id}
                                   type="button"
                                   onClick={() => onJumpToTimelineEvent(ev.id)}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-paper-bg border border-control-border hover:border-potteries-brick hover:bg-white text-xs font-medium text-ink-primary cursor-pointer transition-colors text-left"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-paper-bg border border-control-border hover:border-potteries-brick hover:bg-surface-muted text-xs font-medium text-ink-primary cursor-pointer transition-colors text-left"
                                 >
                                   <Clock
                                     className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
@@ -1187,7 +1187,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                     <button
                       type="button"
                       onClick={() => setSecondaryPlatesRetryNonce((n) => n + 1)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-potteries-brick text-white text-xs font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer"
                     >
                       Retry
                     </button>

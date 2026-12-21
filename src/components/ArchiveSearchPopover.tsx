@@ -137,8 +137,8 @@ const SearchSectionPillBar = memo(function SearchSectionPillBar({
           onClick={() => onSelectSection('all')}
           className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums border transition-colors cursor-pointer ${
             selectedSection === 'all'
-              ? 'bg-blue-brick text-white border-blue-brick'
-              : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
+              ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+              : 'bg-card-surface text-ink-secondary border-control-border hover:bg-surface-muted'
           }`}
         >
           All ({totalHits})
@@ -154,8 +154,8 @@ const SearchSectionPillBar = memo(function SearchSectionPillBar({
               onClick={() => onSelectSection(group.providerId)}
               className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums border transition-colors cursor-pointer ${
                 active
-                  ? 'bg-potteries-brick text-white border-potteries-brick'
-                  : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
+                  ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                  : 'bg-card-surface text-ink-secondary border-control-border hover:bg-surface-muted'
               }`}
             >
               {group.section} ({group.totalHitCount ?? group.hits.length})
@@ -174,7 +174,7 @@ const SearchSectionPillBar = memo(function SearchSectionPillBar({
             aria-label="Scroll section filters left"
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => scrollChipsBy(-180)}
-            className="absolute inset-y-0 left-1 my-auto h-7 w-7 inline-flex items-center justify-center rounded-full bg-white border border-control-border text-ink-primary hover:bg-surface-muted shadow-card cursor-pointer"
+            className="absolute inset-y-0 left-1 my-auto h-7 w-7 inline-flex items-center justify-center rounded-full bg-card-surface border border-control-border text-ink-primary hover:bg-surface-muted shadow-card cursor-pointer"
           >
             <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
@@ -191,7 +191,7 @@ const SearchSectionPillBar = memo(function SearchSectionPillBar({
             aria-label="Scroll section filters right"
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => scrollChipsBy(180)}
-            className="absolute inset-y-0 right-1 my-auto h-7 w-7 inline-flex items-center justify-center rounded-full bg-white border border-control-border text-ink-primary hover:bg-surface-muted shadow-card cursor-pointer"
+            className="absolute inset-y-0 right-1 my-auto h-7 w-7 inline-flex items-center justify-center rounded-full bg-card-surface border border-control-border text-ink-primary hover:bg-surface-muted shadow-card cursor-pointer"
           >
             <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
@@ -352,7 +352,7 @@ const ArchiveSearchPopover = memo(function ArchiveSearchPopover({
             type="button"
             onMouseDown={(e) => e.preventDefault()}
             onClick={onRetrySearch}
-            className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer"
+            className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover transition-colors cursor-pointer"
           >
             Retry search
           </button>
@@ -376,8 +376,8 @@ const ArchiveSearchPopover = memo(function ArchiveSearchPopover({
                   onClick={onToggleResearchNotes}
                   className={`inline-flex items-center gap-1 px-2 py-0.5 min-h-[28px] rounded-full text-xs font-sans font-semibold border transition-colors cursor-pointer ${
                     includeResearchNotes
-                      ? 'bg-blue-brick text-white border-blue-brick'
-                      : 'bg-white text-ink-secondary border-control-border hover:bg-paper-bg hover:text-ink-primary'
+                      ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                      : 'bg-card-surface text-ink-secondary border-control-border hover:bg-paper-bg hover:text-ink-primary'
                   }`}
                 >
                   <span>Include research notes</span>
@@ -420,7 +420,7 @@ const ArchiveSearchPopover = memo(function ArchiveSearchPopover({
                     type="button"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={onToggleResearchNotes}
-                    className="inline-flex items-center px-3 py-1.5 min-h-[32px] rounded-full bg-blue-brick text-white hover:bg-blue-brick-hover font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center px-3 py-1.5 min-h-[32px] rounded-full bg-blue-brick text-scrim-espresso hover:bg-blue-brick-hover font-semibold transition-colors cursor-pointer"
                   >
                     Show research notes
                   </button>

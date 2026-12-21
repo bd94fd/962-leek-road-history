@@ -1,13 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { act, fireEvent, render, renderHook, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import ExploreBelowFold from '../components/ExploreBelowFold';
 import HistoricMapPrintSummary from '../components/HistoricMapPrintSummary';
 import LightboxModal from '../components/LightboxModal';
 import LookAroundYouPanel from '../components/LookAroundYouPanel';
-import { HistoricMapToolbar } from '../components/map/HistoricMapToolbar';
 import { PrintableCorridorMap } from '../components/PrintableCorridorMap';
 import StoryReaderModal from '../components/StoryReaderModal';
 import TimelineTab from '../components/TimelineTab';
@@ -373,102 +371,7 @@ describe('Wave 79 — Competitor Parity Bundle (all 8 workstreams)', () => {
     });
   });
 
-  describe('Workstream 6: Direct Map Print button, full GIS print state & adaptive offline corridor bounds', () => {
-    it('exposes direct Print Map button in HistoricMapToolbar More menu', async () => {
-      const user = userEvent.setup();
-      const onPrintMap = vi.fn();
-      const dummyRef = { current: null };
-
-      render(
-        <HistoricMapToolbar
-          comparisonMode="fade"
-          onSelectComparisonMode={vi.fn()}
-          historicOpacity={0.75}
-          activeBaseBadgeLabel="OSM"
-          activeHistoricBadgeLabel="OS 25-inch"
-          activeHistoricOverlayLabel="OS 25-inch (1898)"
-          activeHistoricOverlayShortLabel="OS 25-inch"
-          activeHistoricOverlayEra="1898"
-          onPreviewOpacity={vi.fn()}
-          onCommitOpacity={vi.fn()}
-          spyglassPresets={[{ id: 'md', label: 'Medium', radius: 120 }]}
-          spyglassLens={{ x: 0.5, y: 0.5, radius: 120 }}
-          onSelectSpyglassPreset={vi.fn()}
-          isStackedSideBySide={false}
-          splitPercent={50}
-          tourActive={false}
-          activeTour={GUIDED_TOURS[0]}
-          tourToggleBtnRef={dummyRef}
-          onToggleTour={vi.fn()}
-          layersPopoverOpen={false}
-          setLayersPopoverOpen={vi.fn()}
-          layersBtnRef={dummyRef}
-          layersPopoverRef={dummyRef}
-          comparisonBarRef={dummyRef}
-          activeLayerFilterCount={0}
-          onRecenter={vi.fn()}
-          moreMenuOpen={true}
-          moreToolsOpen={true}
-          onToggleMoreTools={vi.fn()}
-          toggleMoreMenu={vi.fn()}
-          closeMoreMenu={vi.fn()}
-          moreContainerRef={dummyRef}
-          moreMenuRef={dummyRef}
-          moreBtnRef={dummyRef}
-          handleMoreTriggerKeyDown={vi.fn()}
-          handleMoreMenuKeyDown={vi.fn()}
-          copiedMapLink={false}
-          copyMapLinkFailed={false}
-          onCopyMapLink={vi.fn().mockResolvedValue(undefined)}
-          onPrintMap={onPrintMap}
-          isPreparingPrint={false}
-          showBoreholes={false}
-          setShowBoreholes={vi.fn()}
-          showStatutoryHeritage={false}
-          setShowStatutoryHeritage={vi.fn()}
-          showAerialViews={false}
-          setShowAerialViews={vi.fn()}
-          filteredLandmarks={MAP_LANDMARKS}
-          filteredBoreholes={[]}
-          filteredStatutoryHeritage={[]}
-          selectedTrailId={null}
-          onSelectTrailFilter={vi.fn()}
-          liveCenter={null}
-          historicLayerId="nls-25inch"
-          setHistoricLayerId={vi.fn()}
-          baseLayerId="osm"
-          setBaseLayerId={vi.fn()}
-          onSwapComparisonLayers={vi.fn()}
-          activeExclusivePlate={null}
-          activePlateSheetIndex={0}
-          onSelectPlateSheetIndex={vi.fn()}
-          onResetAllLayersAndFilters={vi.fn()}
-          pinFilter="All"
-          onSelectThemeFilter={vi.fn()}
-          setLiveStatus={vi.fn()}
-          setHistoricOpacity={vi.fn()}
-          researchToolsOpen={false}
-          setResearchToolsOpen={vi.fn()}
-          tileMode="live"
-          setTileMode={vi.fn()}
-          measureMode="off"
-          setMeasureMode={vi.fn()}
-          setMeasurePoints={vi.fn()}
-          activeWmsIds={[]}
-          onToggleWms={vi.fn()}
-          showTerraceOutline={false}
-          setShowTerraceOutline={vi.fn()}
-          openPlateByFilename={vi.fn()}
-          lookAroundOpen={false}
-          onToggleLookAround={vi.fn()}
-        />
-      );
-
-      const printBtn = screen.getByTestId('historic-map-print-btn');
-      await user.click(printBtn);
-      expect(onPrintMap).toHaveBeenCalledTimes(1);
-    });
-
+  describe('Workstream 6: Full GIS print state & adaptive offline corridor bounds', () => {
     it('renders full GIS state in HistoricMapPrintSummary and zero clamped pins across all 26 landmarks and all guided tours', () => {
       render(
         <HistoricMapPrintSummary
@@ -577,42 +480,6 @@ describe('Wave 79 — Competitor Parity Bundle (all 8 workstreams)', () => {
           value: origAudio,
         });
       }
-    });
-
-    it('renders trails-quick-action-bar in ExploreBelowFold with Offline Trails update indicator', () => {
-      render(
-        <AudioTourProvider>
-          <ExploreBelowFold
-            selectedAdventure={null}
-            setSelectedAdventure={vi.fn()}
-            proximityFilter="all"
-            setProximityFilter={vi.fn()}
-            initialQuery={null}
-            focusRequestNonce={0}
-            initialAdventureId={null}
-            isOnline={true}
-            offlineTrailStatus={{
-              savedTrailCount: 1,
-              updateAvailableCount: 1,
-              savingTrailId: null,
-              offlineError: null,
-              saveTrail: vi.fn(),
-              isTrailSaved: () => true,
-              getTrailState: () => 'update-available',
-              hasTrailUpdate: () => true,
-            }}
-            getTrailCount={() => ({ spotted: 0, total: 5, completed: false })}
-            isSpotted={() => false}
-            onSelectTab={vi.fn()}
-            isPreparingPrint={false}
-            onOpenStory={vi.fn()}
-          />
-        </AudioTourProvider>
-      );
-
-      const quickBar = screen.getByTestId('trails-quick-action-bar');
-      expect(within(quickBar).getByTestId('quick-offline-trails-btn')).toBeTruthy();
-      expect(quickBar.textContent).toContain('1 trail update');
     });
   });
 

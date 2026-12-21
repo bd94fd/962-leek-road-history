@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -17,107 +17,27 @@ describe('Wave 75–89 — End-to-end <App /> smoke flows', () => {
     localStorage.clear();
   });
 
-  it('supports Tap & See map controls, Print Map -> HistoricMapPrintSummary, and afterprint cleanup', async () => {
-    const originalPrint = window.print;
-    const printSpy = vi.fn();
-    Object.defineProperty(window, 'print', {
-      configurable: true,
-      writable: true,
-      value: printSpy,
-    });
-    window.history.replaceState(null, '', '/#tab=map');
-
-    try {
-      const user = userEvent.setup();
-      render(<App />);
-
-      const map1900Btn = await screen.findByRole('button', { name: '1900 Map' }, { timeout: 5000 });
-      const todayBtn = screen.getByRole('button', { name: 'Today' });
-      const moreToolsBtn = screen.getByRole('button', { name: /More map tools/i });
-
-      expect(map1900Btn.getAttribute('aria-pressed')).toBe('true');
-      expect(moreToolsBtn.getAttribute('aria-expanded')).toBe('false');
-
-      // Tap & See toggle: switch to Today
-      await user.click(todayBtn);
-      expect(todayBtn.getAttribute('aria-pressed')).toBe('true');
-      expect(map1900Btn.getAttribute('aria-pressed')).toBe('false');
-
-      // Expand More map tools, open the compact More menu, and trigger Print Map
-      await user.click(moreToolsBtn);
-      expect(moreToolsBtn.getAttribute('aria-expanded')).toBe('true');
-
-      const moreMenuBtn = await screen.findByRole('button', { name: /^More$/i }, { timeout: 5000 });
-      await user.click(moreMenuBtn);
-
-      const printMapBtn = await screen.findByTestId(
-        'historic-map-print-btn',
-        {},
-        { timeout: 5000 }
-      );
-      await user.click(printMapBtn);
-
-      await waitFor(
-        () => {
-          expect(screen.getByTestId('historic-map-print-summary')).toBeTruthy();
-        },
-        { timeout: 5000 }
-      );
-      await waitFor(
-        () => {
-          expect(printSpy).toHaveBeenCalledTimes(1);
-        },
-        { timeout: 5000 }
-      );
-
-      // afterprint tears down the print summary and restores interactive map
-      act(() => {
-        window.dispatchEvent(new Event('afterprint'));
-      });
-      await waitFor(() => {
-        expect(screen.queryByTestId('historic-map-print-summary')).toBeNull();
-      });
-    } finally {
-      Object.defineProperty(window, 'print', {
-        configurable: true,
-        writable: true,
-        value: originalPrint,
-      });
-    }
-  });
-
-  it('opens Look Around You from Map, switches local anchor, and hands off to StoryReader', async () => {
+  it('supports Tap & See map controls and Era & Fade disclosure in Story-Year Map', async () => {
     window.history.replaceState(null, '', '/#tab=map');
     const user = userEvent.setup();
     render(<App />);
 
-    const lookAroundBtn = await screen.findByRole(
-      'button',
-      { name: 'Look Around You' },
-      { timeout: 5000 }
-    );
-    await user.click(lookAroundBtn);
+    const map1900Btn = await screen.findByRole('button', { name: '1900 Map' }, { timeout: 5000 });
+    const todayBtn = screen.getByRole('button', { name: 'Today' });
+    const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
 
-    const panel = await screen.findByTestId('look-around-you-panel', {}, { timeout: 5000 });
-    expect(panel.textContent).toContain('962 / Trent Terrace');
+    expect(map1900Btn.getAttribute('aria-pressed')).toBe('true');
+    expect(eraFadeBtn.getAttribute('aria-expanded')).toBe('false');
 
-    // Switch local anchor to Caldon Canal / Ivy House
-    const caldonAnchorBtn = within(panel).getByRole('button', {
-      name: 'Caldon Canal / Ivy House',
-    });
-    await user.click(caldonAnchorBtn);
-    expect(caldonAnchorBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(panel.textContent).toContain('3 closest true stories from Caldon Canal / Ivy House:');
+    // Tap & See toggle: switch to Today
+    await user.click(todayBtn);
+    expect(todayBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(map1900Btn.getAttribute('aria-pressed')).toBe('false');
 
-    // Handoff from closest story card into StoryReader modal
-    const readStoryBtns = within(panel).getAllByRole('button', { name: /Read the story/i });
-    await user.click(readStoryBtns[0]);
-
-    const dialog = await screen.findByRole('dialog', {}, { timeout: 5000 });
-    expect(dialog).toBeTruthy();
-    await waitFor(() => {
-      expect(window.location.hash).toContain('story=');
-    });
+    // Expand Era & Fade controls
+    await user.click(eraFadeBtn);
+    expect(eraFadeBtn.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByTestId('map-dual-layer-bar')).toBeTruthy();
   });
 
   it('switches Midlands neural narrator voices (Female <-> Male) and scrubs AudioTourMiniPlayer timeline', async () => {
@@ -205,9 +125,8 @@ describe('Wave 75–89 — End-to-end <App /> smoke flows', () => {
     });
   });
 
-  it('renders InlineThenNowCompare inside StoryReaderModal and hands off to Full Compare', async () => {
+  it('renders InlineThenNowCompare inside StoryReaderModal with interactive wipe slider', async () => {
     window.history.replaceState(null, '', '/#story=steam-trains-down-the-road');
-    const user = userEvent.setup();
     render(<App />);
 
     const dialog = await screen.findByRole('dialog', {}, { timeout: 5000 });
@@ -222,20 +141,10 @@ describe('Wave 75–89 — End-to-end <App /> smoke flows', () => {
     const rangeInput = within(inlineCompare).getByRole('slider') as HTMLInputElement;
     fireEvent.change(rangeInput, { target: { value: '70' } });
     expect(rangeInput.value).toBe('70');
-
-    const fullCompareBtn = within(inlineCompare).getByRole('button', { name: /Full Compare/i });
-    await user.click(fullCompareBtn);
-
-    await waitFor(
-      () => {
-        expect(window.location.hash).toContain('tab=gallery');
-        expect(window.location.hash).toContain('compare=bucknall-northwood-station');
-      },
-      { timeout: 5000 }
-    );
   });
 
   it('creates and switches multiple Research Packs inside SavedCollectionDrawer', async () => {
+    window.history.replaceState(null, '', '/#private/962');
     const user = userEvent.setup();
     render(<App />);
 

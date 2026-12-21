@@ -37,8 +37,8 @@ export function GalleryViewModeSwitcher({
             : 'px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px]'
         } ${
           !isCompareMode && !isMapView
-            ? 'bg-ink-primary text-white'
-            : 'text-ink-primary hover:bg-white/70'
+            ? 'bg-ink-primary text-scrim-espresso'
+            : 'text-ink-primary hover:bg-card-surface/70'
         }`}
       >
         All {ARCHIVE_MEDIA_LABELS.pluralTitle} ({GALLERY_COUNT})
@@ -51,7 +51,7 @@ export function GalleryViewModeSwitcher({
           isCompareMode
             ? 'px-1.5 sm:px-2 py-1 min-h-[44px] sm:min-h-[34px]'
             : 'sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px]'
-        } ${isMapView ? 'bg-[#1F4E5F] text-white' : 'text-ink-primary hover:bg-white/70'}`}
+        } ${isMapView ? 'bg-[#1F4E5F] text-white' : 'text-ink-primary hover:bg-card-surface/70'}`}
       >
         <MapIcon
           className={
@@ -71,7 +71,7 @@ export function GalleryViewModeSwitcher({
           isCompareMode
             ? 'px-1.5 sm:px-2 py-1 min-h-[44px] sm:min-h-[34px]'
             : 'sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px]'
-        } ${isCompareMode ? 'bg-potteries-brick text-white' : 'text-ink-primary hover:bg-white/70'}`}
+        } ${isCompareMode ? 'bg-potteries-brick text-scrim-espresso' : 'text-ink-primary hover:bg-card-surface/70'}`}
       >
         <SquareAxisVertical
           className={

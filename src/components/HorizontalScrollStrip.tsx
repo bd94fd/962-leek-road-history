@@ -130,7 +130,7 @@ export function HorizontalScrollStrip({
             disabled={!canScrollLeft}
             onClick={() => handleNudge(-1)}
             aria-label={`Scroll ${nudgeLabel} left`}
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white text-ink-primary border border-control-border shadow-card hover:bg-surface-muted transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-card-surface text-ink-primary border border-control-border shadow-card hover:bg-surface-muted transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-card-surface"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -177,7 +177,7 @@ export function HorizontalScrollStrip({
             disabled={!canScrollRight}
             onClick={() => handleNudge(1)}
             aria-label={`Scroll ${nudgeLabel} right`}
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white text-ink-primary border border-control-border shadow-card hover:bg-surface-muted transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-card-surface text-ink-primary border border-control-border shadow-card hover:bg-surface-muted transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-card-surface"
           >
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
           </button>

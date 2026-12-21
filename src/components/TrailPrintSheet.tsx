@@ -295,7 +295,7 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
                 shapeRendering="crispEdges"
               >
                 <rect width={trailQr.size} height={trailQr.size} fill="#FFFFFF" />
-                <path d={trailQr.pathD} fill="#1E1C1A" />
+                <path d={trailQr.pathD} fill="var(--color-scrim-espresso)" />
               </svg>
               <span className="text-xs font-mono-ref text-ink-secondary">Scan live guide</span>
             </div>

@@ -84,28 +84,6 @@ describe('Wave 13 App-level shell smoke tests', () => {
     ).toBe('true');
   });
 
-  it('hands off Explore "Walk on Map" to the Map tab with the trail active and syncs #tab=map&trail= hash', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.click(await screen.findByTestId('trails-passport-toggle'));
-    const walkButtons = await screen.findAllByRole('button', { name: /Walk on Map/i });
-    expect(walkButtons.length).toBeGreaterThan(0);
-    await user.click(walkButtons[0]);
-
-    expect(
-      await screen.findByRole('heading', {
-        level: 2,
-        name: /Time Travel Map — Bucknall & Hanley/i,
-      })
-    ).toBeTruthy();
-
-    await waitFor(() => {
-      expect(window.location.hash).toContain('tab=map');
-      expect(window.location.hash).toContain('trail=');
-    });
-  });
-
   it('syncs #tab=gallery&decade= hash parameter on mount and when changing decade filter', async () => {
     window.history.replaceState(null, '', '/#tab=gallery&decade=1960s');
     const user = userEvent.setup();
@@ -127,82 +105,6 @@ describe('Wave 13 App-level shell smoke tests', () => {
       expect(window.location.hash).toContain('tab=gallery');
       expect(window.location.hash).toContain('decade=1930s');
     });
-  });
-
-  it('triggers Print Trail (handlePrintTrail), mounts TrailPrintSheet, and cleans up on afterprint', async () => {
-    const user = userEvent.setup();
-    const originalPrint = window.print;
-    const originalCompleteDesc = Object.getOwnPropertyDescriptor(
-      HTMLImageElement.prototype,
-      'complete'
-    );
-    const originalDecodeDesc = Object.getOwnPropertyDescriptor(
-      HTMLImageElement.prototype,
-      'decode'
-    );
-    let trailSheetMountedAtPrint = false;
-    const printSpy = vi.fn(() => {
-      trailSheetMountedAtPrint = Boolean(
-        document.querySelector('[data-testid="trail-print-sheet"]')
-      );
-    });
-
-    Object.defineProperty(window, 'print', {
-      configurable: true,
-      writable: true,
-      value: printSpy,
-    });
-    Object.defineProperty(HTMLImageElement.prototype, 'complete', {
-      configurable: true,
-      get: () => true,
-    });
-    Object.defineProperty(HTMLImageElement.prototype, 'decode', {
-      configurable: true,
-      writable: true,
-      value: () => Promise.resolve(),
-    });
-
-    try {
-      render(<App />);
-      await user.click(await screen.findByTestId('trails-passport-toggle'));
-      const moreBtns = await screen.findAllByRole('button', {
-        name: /More actions for/i,
-      });
-      expect(moreBtns.length).toBeGreaterThan(0);
-      await user.click(moreBtns[0]);
-      const printTrailBtn = screen.getByRole('menuitem', {
-        name: /Print Trail —/i,
-      });
-      await user.click(printTrailBtn);
-
-      await waitFor(() => {
-        expect(printSpy).toHaveBeenCalledTimes(1);
-      });
-      expect(trailSheetMountedAtPrint).toBe(true);
-
-      act(() => {
-        window.dispatchEvent(new Event('afterprint'));
-      });
-      await waitFor(() => {
-        expect(document.querySelector('[data-testid="trail-print-sheet"]')).toBeNull();
-      });
-    } finally {
-      Object.defineProperty(window, 'print', {
-        configurable: true,
-        writable: true,
-        value: originalPrint,
-      });
-      if (originalCompleteDesc) {
-        Object.defineProperty(HTMLImageElement.prototype, 'complete', originalCompleteDesc);
-      } else {
-        delete (HTMLImageElement.prototype as { complete?: unknown }).complete;
-      }
-      if (originalDecodeDesc) {
-        Object.defineProperty(HTMLImageElement.prototype, 'decode', originalDecodeDesc);
-      } else {
-        delete (HTMLImageElement.prototype as { decode?: unknown }).decode;
-      }
-    }
   });
 
   it('starts live GPS watchPosition in the Map tab and calls clearWatch on unmount', async () => {
@@ -242,7 +144,7 @@ describe('Wave 13 App-level shell smoke tests', () => {
       expect(
         await screen.findByRole('heading', {
           level: 2,
-          name: /Time Travel Map — Bucknall & Hanley/i,
+          name: /Story-Year Map — Bucknall & Hanley/i,
         })
       ).toBeTruthy();
 
@@ -273,7 +175,7 @@ describe('Wave 13 App-level shell smoke tests', () => {
     expect(
       await screen.findByRole('heading', {
         level: 2,
-        name: /Time Travel Map — Bucknall & Hanley/i,
+        name: /Story-Year Map — Bucknall & Hanley/i,
       })
     ).toBeTruthy();
 

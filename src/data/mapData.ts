@@ -1155,7 +1155,7 @@ export const CORRIDOR_HIGHLIGHTS: readonly TerraceCorridorOutline[] = [
     label: 'Trent Terrace — Northern Block (Nos. 980–1018, 20 bays)',
     description:
       'OSM Way 556817735. North of the central pedestrian passage, terminating at splayed end-terrace No. 1018.',
-    color: '#2B3A4A',
+    color: '#8BA4B8',
     coordinates: [
       [53.027, -2.15236],
       [53.0277, -2.15172],

@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Profiler } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { HISTORIC_AERIAL_VIEWS, type HISTORIC_OVERLAYS, LOCAL_MAP_PLATES } from '../data/mapData';
+import { type HISTORIC_OVERLAYS, LOCAL_MAP_PLATES } from '../data/mapData';
 import { buildHashState, parseHashState } from '../utils/hashState';
 
 const leafletState = vi.hoisted(() => ({
@@ -90,6 +90,10 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
       />
     );
 
+    const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
+    if (eraFadeBtn.getAttribute('aria-expanded') === 'false') {
+      fireEvent.click(eraFadeBtn);
+    }
     const opacitySlider = screen.getByRole('slider') as HTMLInputElement;
     expect(opacitySlider.value).toBe('35');
     expect(onMapStateChange).not.toHaveBeenCalled();
@@ -150,43 +154,23 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     expect(onMapStateChange).not.toHaveBeenCalled();
   });
 
-  it('closes floating Layers & Filters popover on Escape returning focus to trigger, exposes More menu, mounts 4-sheet OS 6-inch local plates, local-only 1902 Hospital plan, and 1931–1937 aerial camera pins', async () => {
+  it('mounts stitched OS 6-inch local plates in Offline mode and local-only 1902 Hospital plan with Split Curtain labels', async () => {
     const user = userEvent.setup();
     const onSelectImage = vi.fn();
     render(<HistoricMapTab onSelectImage={onSelectImage} />);
-    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
-    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
+    const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
+    if (eraFadeBtn.getAttribute('aria-expanded') === 'false') await user.click(eraFadeBtn);
 
-    // 1. Layers & Filters popover opens and closes on Escape returning focus to trigger
-    const layersBtn = screen.getByRole('button', { name: /Layers & Filters/i });
-    await user.click(layersBtn);
-    expect(screen.getByRole('complementary', { name: 'Layers and Filters' })).toBeTruthy();
-    await user.keyboard('{Escape}');
-    expect(screen.queryByRole('complementary', { name: 'Layers and Filters' })).toBeNull();
-    expect(document.activeElement).toBe(layersBtn);
-
-    // 2. More menu exposes Copy Link and NLS Side-by-Side
-    const moreBtn = screen.getByRole('button', { name: /^More$/i });
-    await user.click(moreBtn);
-    expect(screen.getByRole('menuitem', { name: /Copy Link to current map view/i })).toBeTruthy();
-    expect(
-      screen.getByRole('menuitem', { name: /Historic Maps Side-by-Side/i }).getAttribute('href')
-    ).toContain('maps.nls.uk');
-    await user.keyboard('{Escape}');
-    expect(document.activeElement).toBe(moreBtn);
-
-    // 3. Switching to Local Plates mounts the stitched OS 6-inch corridor plate
-    await user.click(layersBtn);
-    await user.click(screen.getByRole('button', { name: /Research & Map Layers/i }));
+    // 1. Switching to Offline mounts the stitched OS 6-inch corridor plate
     imageOverlayInstances.length = 0;
-    await user.click(screen.getByRole('button', { name: 'Offline Map Scans' }));
+    await user.click(screen.getByRole('button', { name: 'Offline' }));
     const osPlates = imageOverlayInstances.filter((img) =>
       img.url.includes('nls_1888_1913_os_six_inch_2nd_ed_corridor')
     );
     expect(osPlates).toHaveLength(1);
 
-    // 4. Selecting local-only 1902 Bucknall Hospital plan mounts its local plate and updates Split Curtain labels
-    const historicSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
+    // 2. Selecting local-only 1902 Bucknall Hospital plan mounts its local plate and updates Split Curtain labels
+    const historicSelect = screen.getByLabelText(/Historic Era:/i) as HTMLSelectElement;
     await user.selectOptions(historicSelect, 'bucknall-hospital-1902');
     expect(
       imageOverlayInstances.some((img) =>
@@ -197,34 +181,14 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     await user.click(screen.getByRole('button', { name: 'Split Curtain' }));
     const curtainOverlay = screen.getByTestId('split-curtain-overlay');
     expect(within(curtainOverlay).getByText('1902 Hospital Plan')).toBeTruthy();
-
-    // 5. Enabling 1931–1937 Aerials mounts 6 camera markers and clicking one opens its lightbox plate
-    if (!screen.queryByRole('button', { name: /1931–1937 Aerials/i })) {
-      await user.click(layersBtn);
-    }
-    const markerCountBeforeAerials = markerInstances.length;
-    await user.click(screen.getByRole('button', { name: /1931–1937 Aerials \(6\)/i }));
-    expect(markerInstances.length).toBe(markerCountBeforeAerials + HISTORIC_AERIAL_VIEWS.length);
-
-    const firstAerialMarker = markerInstances[markerCountBeforeAerials];
-    act(() => {
-      firstAerialMarker.handlers.click?.forEach((cb) => {
-        cb();
-      });
-    });
-    expect(onSelectImage).toHaveBeenCalledTimes(1);
-    expect(onSelectImage.mock.calls[0][0].file).toBe(HISTORIC_AERIAL_VIEWS[0].imageFile);
   });
 
   it('mounts all 10 NLS S3 overlays with verified maxNativeZoom, propagates tms: true only for nls-25k, provides local fallbacks, and round-trips URL hashes', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
-    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
-    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
-
-    const layersBtn = screen.getByRole('button', { name: /Layers & Filters/i });
-    await user.click(layersBtn);
-    const historicSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
+    const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
+    if (eraFadeBtn.getAttribute('aria-expanded') === 'false') await user.click(eraFadeBtn);
+    const historicSelect = screen.getByLabelText(/Historic Era:/i) as HTMLSelectElement;
 
     const expectedOverlays: Array<{
       id: (typeof HISTORIC_OVERLAYS)[number]['id'];
@@ -342,13 +306,11 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
   it('supports comparing any two historic or modern layers directly in header with Swap, TMS/mosaic/local-only base slot mounting, and SplitCurtainSlider label sync', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab isActive onSelectImage={vi.fn()} />);
-    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
-    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
+    const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
+    if (eraFadeBtn.getAttribute('aria-expanded') === 'false') await user.click(eraFadeBtn);
 
-    const leftSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
-    const rightSelect = screen.getByLabelText(
-      /Right comparison layer|Base map layer/i
-    ) as HTMLSelectElement;
+    const leftSelect = screen.getByLabelText(/Historic Era:/i) as HTMLSelectElement;
+    const rightSelect = screen.getByLabelText(/Base Map:/i) as HTMLSelectElement;
     const swapBtn = screen.getByRole('button', { name: /Swap/i });
 
     // Select two historic maps: 1950s OS 1:10,560 on Left vs 1877–1889 OS 6-inch 1st Ed. on Right
@@ -394,55 +356,16 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     ).toBe(true);
   });
 
-  it('anchors Layers & Filters popover with top-full mt-2 inside header, wraps mobile Fade slider, and supports WAI-ARIA More menu keyboard navigation', async () => {
-    const user = userEvent.setup();
+  it('wraps mobile Fade slider cleanly inside Era & Fade controls', () => {
     render(<HistoricMapTab isActive onSelectImage={vi.fn()} />);
-    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
-    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
+    const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
+    if (eraFadeBtn.getAttribute('aria-expanded') === 'false') fireEvent.click(eraFadeBtn);
 
     // Fade slider wraps cleanly on mobile (basis-full sm:basis-auto sm:flex-1)
     const slider = screen.getByLabelText(/Time-Travel Opacity/i);
     expect(slider.parentElement?.className).toContain('basis-full');
     expect(slider.parentElement?.className).toContain('sm:basis-auto');
     expect(slider.parentElement?.className).toContain('sm:flex-1');
-
-    // Layers & Filters popover is anchored inside the header section with top-full mt-2
-    const controlsSection = screen.getByRole('region', { name: 'Time Travel Map Controls' });
-    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-    const popover = document.getElementById('historic-map-layers-popover');
-    if (!popover) throw new Error('Expected #historic-map-layers-popover to be rendered');
-    expect(controlsSection.contains(popover)).toBe(true);
-    expect(popover.className).toContain('top-full');
-    expect(popover.className).toContain('mt-2');
-    expect(popover.className).not.toContain('top-[104px]');
-    expect(popover.className).not.toContain('sm:top-[64px]');
-
-    // Close Layers popover and open More menu
-    await user.keyboard('{Escape}');
-    const moreBtn = screen.getByRole('button', { name: /^More$/i });
-    await user.click(moreBtn);
-
-    const moreMenu = document.getElementById('historic-map-more-menu');
-    if (!moreMenu) throw new Error('Expected #historic-map-more-menu to be rendered');
-    expect(moreMenu.className).toContain('left-0');
-    expect(moreMenu.className).toContain('sm:left-auto');
-    expect(moreMenu.className).toContain('sm:right-0');
-    expect(moreMenu.className).toContain('max-w-[calc(100vw-2rem)]');
-
-    const menuItems = within(moreMenu).getAllByRole('menuitem');
-    expect(menuItems.length).toBeGreaterThanOrEqual(2);
-    expect(document.activeElement).toBe(menuItems[0]);
-
-    // ArrowDown -> next item, End -> last item, Home -> first item, Escape -> closes & returns focus
-    await user.keyboard('{ArrowDown}');
-    expect(document.activeElement).toBe(menuItems[1]);
-    await user.keyboard('{End}');
-    expect(document.activeElement).toBe(menuItems[menuItems.length - 1]);
-    await user.keyboard('{Home}');
-    expect(document.activeElement).toBe(menuItems[0]);
-    await user.keyboard('{Escape}');
-    expect(document.getElementById('historic-map-more-menu')).toBeNull();
-    expect(document.activeElement).toBe(moreBtn);
   });
 
   it('gives 1931–1937 aerial camera pins 44x44px touch targets and full keyboard accessibility, and persists Wave 2 params in URL hash', async () => {
@@ -451,16 +374,19 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     const onSelectImage = vi.fn();
 
     const { rerender } = render(
-      <HistoricMapTab isActive onMapStateChange={onMapStateChange} onSelectImage={onSelectImage} />
+      <HistoricMapTab
+        isActive
+        onMapStateChange={onMapStateChange}
+        onSelectImage={onSelectImage}
+        initialMapParams={{ showAerialViews: true }}
+      />
     );
 
-    // Enable Split mode, Aerials, and Local Plates and verify Wave 2 params emitted
-    await user.click(screen.getByRole('button', { name: /More map tools/i }));
+    // Enable Split mode and Offline tiles and verify Wave 2 params emitted
+    const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
+    if (eraFadeBtn.getAttribute('aria-expanded') === 'false') await user.click(eraFadeBtn);
     await user.click(screen.getByRole('button', { name: 'Split Curtain' }));
-    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-    await user.click(screen.getByRole('button', { name: /1931–1937 Aerials/i }));
-    await user.click(screen.getByRole('button', { name: /Research & Map Layers/i }));
-    await user.click(screen.getByRole('button', { name: 'Offline Map Scans' }));
+    await user.click(screen.getByRole('button', { name: 'Offline' }));
 
     const lastEmit = onMapStateChange.mock.calls[onMapStateChange.mock.calls.length - 1]?.[0];
     expect(lastEmit).toMatchObject({
@@ -568,7 +494,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
       expect(renderCount - rendersAfterMount).toBeLessThanOrEqual(1);
 
       // 2. Rapid opacity slider drags apply Leaflet opacity immediately without firing onMapStateChange per tick
-      fireEvent.click(screen.getByRole('button', { name: /More map tools/i }));
+      fireEvent.click(screen.getByRole('button', { name: /Era & Fade/i }));
       const opacitySlider = document.getElementById('time-travel-slider') as HTMLInputElement;
       expect(opacitySlider).toBeTruthy();
       fireEvent.change(opacitySlider, { target: { value: '50' } });
@@ -589,11 +515,11 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     }
   });
 
-  it('stacks mobile map layer selectors in a two-row grid, caps mobile canvas height, and uses editorial typography tokens on heritage and borehole cards', async () => {
+  it('stacks mobile map layer selectors in a two-row grid and caps mobile canvas height', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
-    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
-    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
+    const eraFadeBtn = screen.queryByRole('button', { name: /Era & Fade/i });
+    if (eraFadeBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(eraFadeBtn);
 
     const dualBar = screen.getByTestId('map-dual-layer-bar');
     expect(dualBar.className).toContain('grid');
@@ -617,43 +543,10 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     expect(mapWrapper?.className).toContain('min-h-[340px]');
     expect(mapWrapper?.className).toContain('sm:h-[520px]');
     expect(mapWrapper?.className).not.toContain('h-[460px]');
-
-    const refSection = screen.getByRole('region', {
-      name: 'Geological Boreholes and Listed Heritage Records',
-    });
-    await user.click(
-      within(refSection).getByRole('button', {
-        name: /Geological Boreholes & Listed Heritage Records \(135\)/i,
-      })
-    );
-    const heritageCards = refSection.querySelectorAll(
-      'article[data-record-id^="statutory-heritage-"]'
-    );
-    expect(heritageCards.length).toBeGreaterThan(0);
-    for (const card of heritageCards) {
-      const paragraphs = card.querySelectorAll('p');
-      expect(paragraphs[0]?.className).toContain('text-copy-value');
-      expect(paragraphs[0]?.className).not.toContain('text-sm');
-      expect(paragraphs[1]?.className).toContain('text-copy-secondary');
-      expect(paragraphs[1]?.className).not.toContain('text-sm');
-    }
-
-    const boreholeCards = refSection.querySelectorAll('article[data-record-id^="bgs-borehole-"]');
-    expect(boreholeCards.length).toBeGreaterThan(0);
-    for (const card of boreholeCards) {
-      const paragraphs = card.querySelectorAll('p');
-      expect(paragraphs[0]?.className).toContain('text-copy-value');
-      expect(paragraphs[0]?.className).not.toContain('text-sm');
-      expect(paragraphs[1]?.className).toContain('text-copy-secondary');
-      expect(paragraphs[1]?.className).not.toContain('text-sm');
-    }
   });
 
-  it('Wave 55: switches baseLayerId & reveals under fade on osm/esri-aerial plate chips, handles borehole/heritage focus handoff at zoom 17 with 44x44px ARIA markers, and computes dynamic BGS counts', async () => {
-    const user = userEvent.setup();
+  it('Wave 55: handles borehole and statutory heritage focus handoff at zoom 17 with 44x44px ARIA markers', async () => {
     const { BGS_BOREHOLES, STATUTORY_HERITAGE_RECORDS } = await import('../data/mapData');
-    const expectedScans = BGS_BOREHOLES.filter((bh) => Boolean(bh.scanUrl)).length;
-    const expectedGeoRecords = BGS_BOREHOLES.length - expectedScans;
 
     const firstBh = BGS_BOREHOLES[0];
     const firstHeritage = STATUTORY_HERITAGE_RECORDS[0];
@@ -665,16 +558,6 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
         focusRequestNonce={1}
       />
     );
-
-    // Dynamic BGS PDF scan / GeoRecords counts match BGS_BOREHOLES
-    expect(
-      screen.getByText(
-        new RegExp(
-          `${expectedScans} open PDF scan logs across SJ84NE & SJ94NW \\+ ${expectedGeoRecords} GeoRecords entries`,
-          'i'
-        )
-      )
-    ).toBeTruthy();
 
     // Borehole focus handoff activates borehole layer and pans to zoom 17
     expect(leafletState.setViewMock).toHaveBeenCalledWith(
@@ -719,20 +602,5 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
       (heritageMarkers[0].options?.icon as { iconSize?: [number, number] } | undefined)?.iconSize
     ).toEqual([44, 44]);
     expect(heritageMarkers[0].element.getAttribute('role')).toBe('button');
-
-    // Clicking esri-aerial local plate search chip sets baseLayerId and reveals under fade (opacity 0)
-    const esriPlate = LOCAL_MAP_PLATES['esri-aerial'];
-    fireEvent.click(screen.getByRole('button', { name: /More map tools/i }));
-    const searchInput = document.getElementById('map-search') as HTMLInputElement;
-    expect(searchInput).toBeTruthy();
-    await user.type(searchInput, 'esri-aerial');
-    const aerialPlateChip = await screen.findByRole('button', {
-      name: esriPlate.label,
-    });
-    await user.click(aerialPlateChip);
-    const baseSelect = document.getElementById('historic-base-select') as HTMLSelectElement;
-    const opacitySlider = screen.getByLabelText(/Time-Travel Opacity/i) as HTMLInputElement;
-    expect(baseSelect.value).toBe('esri-aerial');
-    expect(opacitySlider.value).toBe('0');
   });
 });

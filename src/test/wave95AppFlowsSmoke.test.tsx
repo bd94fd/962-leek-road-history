@@ -72,24 +72,8 @@ describe('Wave 95 — PR #155–#164 end-to-end <App /> smoke flows', () => {
     expect(archivedLinks[0].getAttribute('rel')).toContain('noopener');
   });
 
-  it('supports mobile <768px MobileMapPinCard and MobileMapToolsDrawer with KML export', async () => {
+  it('supports mobile <768px MobileMapPinCard and MobileMapToolsDrawer', async () => {
     const restoreMatchMedia = mockMatchMediaForViewport(true);
-    const originalCreateObjectURL = URL.createObjectURL;
-    const createObjectUrlSpy = vi.fn(() => 'blob:mock-kml');
-    const revokeObjectUrlSpy = vi.fn();
-    Object.defineProperty(URL, 'createObjectURL', {
-      configurable: true,
-      writable: true,
-      value: createObjectUrlSpy,
-    });
-    Object.defineProperty(URL, 'revokeObjectURL', {
-      configurable: true,
-      writable: true,
-      value: revokeObjectUrlSpy,
-    });
-    const anchorClickSpy = vi
-      .spyOn(HTMLAnchorElement.prototype, 'click')
-      .mockImplementation(() => {});
 
     window.history.replaceState(null, '', '/#tab=map');
     try {
@@ -98,7 +82,7 @@ describe('Wave 95 — PR #155–#164 end-to-end <App /> smoke flows', () => {
 
       const moreToolsBtn = await screen.findByRole(
         'button',
-        { name: /More map tools/i },
+        { name: /Eras and fade controls/i },
         { timeout: 5000 }
       );
 
@@ -119,28 +103,12 @@ describe('Wave 95 — PR #155–#164 end-to-end <App /> smoke flows', () => {
       const pinCard = await screen.findByTestId('mobile-map-pin-card', {}, { timeout: 5000 });
       expect(pinCard.textContent).toContain('962 Leek Road');
 
-      // Open MobileMapToolsDrawer -> expand Coal Seams, Boreholes & Heritage Layers -> click KML export
+      // Open MobileMapToolsDrawer -> verify historic comparison modes and fade slider
       await user.click(moreToolsBtn);
       const drawer = await screen.findByTestId('mobile-map-tools-drawer', {}, { timeout: 5000 });
-      const researchToggle = within(drawer).getByRole('button', {
-        name: /Coal Seams, Boreholes & Heritage Layers/i,
-      });
-      await user.click(researchToggle);
-
-      const kmlBtn = await within(drawer).findByRole(
-        'button',
-        { name: /^KML$/i },
-        { timeout: 5000 }
-      );
-      await user.click(kmlBtn);
-      expect(createObjectUrlSpy).toHaveBeenCalled();
+      expect(within(drawer).getByText('Compare historic maps')).toBeTruthy();
+      expect(within(drawer).getByLabelText(/Time-Travel Opacity/i)).toBeTruthy();
     } finally {
-      anchorClickSpy.mockRestore();
-      Object.defineProperty(URL, 'createObjectURL', {
-        configurable: true,
-        writable: true,
-        value: originalCreateObjectURL,
-      });
       restoreMatchMedia();
     }
   });
@@ -218,18 +186,8 @@ describe('Wave 95 — PR #155–#164 end-to-end <App /> smoke flows', () => {
     }
   });
 
-  it('exposes OSGB E/N readout, Measure mode, Locate Me GPS button, and KML export on desktop HistoricMapTab', async () => {
+  it('exposes OSGB E/N readout, Locate Me GPS button, and Era & Fade controls on desktop HistoricMapTab', async () => {
     const restoreMatchMedia = mockMatchMediaForViewport(false);
-    const originalCreateObjectURL = URL.createObjectURL;
-    const createObjectUrlSpy = vi.fn(() => 'blob:mock-desktop-kml');
-    Object.defineProperty(URL, 'createObjectURL', {
-      configurable: true,
-      writable: true,
-      value: createObjectUrlSpy,
-    });
-    const anchorClickSpy = vi
-      .spyOn(HTMLAnchorElement.prototype, 'click')
-      .mockImplementation(() => {});
 
     window.history.replaceState(null, '', '/#tab=map');
     try {
@@ -245,49 +203,12 @@ describe('Wave 95 — PR #155–#164 end-to-end <App /> smoke flows', () => {
       const locateBtn = screen.getByRole('button', { name: 'Locate me on the map' });
       expect(locateBtn).toBeTruthy();
 
-      // Open More map tools -> Layers & Filters -> Research & Map Layers -> Distance measure mode
-      const moreToolsBtn = screen.getByRole('button', { name: /More map tools/i });
-      await user.click(moreToolsBtn);
-
-      const layersBtn = await screen.findByRole(
-        'button',
-        { name: /Layers & Filters/i },
-        { timeout: 5000 }
-      );
-      await user.click(layersBtn);
-
-      const researchLayersBtn = await screen.findByRole(
-        'button',
-        { name: /Research & Map Layers/i },
-        { timeout: 5000 }
-      );
-      await user.click(researchLayersBtn);
-
-      const measureGroup = await screen.findByRole(
-        'group',
-        { name: 'Map measurement tool' },
-        { timeout: 5000 }
-      );
-      const distanceBtn = within(measureGroup).getByRole('button', { name: /Distance/i });
-      await user.click(distanceBtn);
-      await waitFor(() => {
-        expect(screen.getByText(/Distance Measure:/i)).toBeTruthy();
-      });
-
-      // Open More menu -> KML export
-      const moreMenuBtn = screen.getByRole('button', { name: /^More$/i });
-      await user.click(moreMenuBtn);
-
-      const kmlBtn = await screen.findByRole('menuitem', { name: /KML/i }, { timeout: 5000 });
-      await user.click(kmlBtn);
-      expect(createObjectUrlSpy).toHaveBeenCalled();
+      // Open Era & Fade controls -> verify dual-layer bar and comparison modes
+      const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
+      await user.click(eraFadeBtn);
+      expect(screen.getByTestId('map-dual-layer-bar')).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Split Curtain' })).toBeTruthy();
     } finally {
-      anchorClickSpy.mockRestore();
-      Object.defineProperty(URL, 'createObjectURL', {
-        configurable: true,
-        writable: true,
-        value: originalCreateObjectURL,
-      });
       restoreMatchMedia();
     }
   });

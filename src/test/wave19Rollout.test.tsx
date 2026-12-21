@@ -2,7 +2,6 @@ import { cleanup, render, screen, waitFor, within } from '@testing-library/react
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
-import ExploreTab from '../components/ExploreTab';
 import GalleryView from '../components/GalleryView';
 import OverviewTab from '../components/OverviewTab';
 import PricesTab from '../components/PricesTab';
@@ -287,7 +286,7 @@ describe('Wave 19 Rollout — Search, Routing, Map Layers & Filter Polish', () =
     expect(allLayerFiles).toContain('commons_1920_north_staffordshire_railway_map.jpg');
   });
 
-  it('Workstream 7: SourcesTab displays top page indicator and scrolls on page change; ExploreTab Stamp Book badges expose aria-pressed and scroll', async () => {
+  it('Workstream 7: SourcesTab displays top page indicator and scrolls on page change', async () => {
     const user = userEvent.setup();
     const scrollIntoViewMock = vi.fn();
     Element.prototype.scrollIntoView = scrollIntoViewMock;
@@ -296,32 +295,6 @@ describe('Wave 19 Rollout — Search, Routing, Map Layers & Filter Polish', () =
     expect(screen.getAllByText(/^Page 1 of \d+$/i).length).toBeGreaterThanOrEqual(2);
     await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(screen.getAllByText(/^Page 2 of \d+$/i).length).toBeGreaterThanOrEqual(2);
-    expect(scrollIntoViewMock).toHaveBeenCalled();
-
-    cleanup();
-    scrollIntoViewMock.mockClear();
-
-    const onSelectAdventure = vi.fn();
-    render(
-      <ExploreTab
-        onSelectTab={vi.fn()}
-        onStartGuidedWalk={vi.fn()}
-        onJumpToMapLandmark={vi.fn()}
-        onJumpToCompare={vi.fn()}
-        onWalkTrailOnMap={vi.fn()}
-        onPrintTrail={vi.fn()}
-        onOpenStory={vi.fn()}
-        selectedAdventureId={null}
-        onSelectAdventure={onSelectAdventure}
-      />
-    );
-
-    await screen.findByRole('heading', { name: /Stories Around Every Corner/i });
-    await user.click(screen.getByTestId('trails-passport-toggle'));
-    const canalBadge = screen.getByRole('button', { name: /Filter by Trains & Canal/i });
-    expect(canalBadge.getAttribute('aria-pressed')).toBe('false');
-    await user.click(canalBadge);
-    expect(onSelectAdventure).toHaveBeenCalledWith('trains-canal');
     expect(scrollIntoViewMock).toHaveBeenCalled();
   });
 });

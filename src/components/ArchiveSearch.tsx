@@ -539,7 +539,7 @@ export function ArchiveSearch({
       </div>
 
       {showResults && (
-        <div className="popover-reveal absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-[min(26rem,calc(100vw-2rem))] sm:w-[26rem] max-h-[min(68vh,26rem)] sm:max-h-[min(70vh,38rem)] flex flex-col overflow-hidden rounded-xl bg-white border border-control-border shadow-floating z-40 divide-y divide-border-hairline">
+        <div className="popover-reveal absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-[min(26rem,calc(100vw-2rem))] sm:w-[26rem] max-h-[min(68vh,26rem)] sm:max-h-[min(70vh,38rem)] flex flex-col overflow-hidden rounded-xl bg-card-surface border border-control-border shadow-floating z-40 divide-y divide-border-hairline">
           <TabErrorBoundary
             resetKey={`${query}-${popoverRetryTick}`}
             title="Unable to load search results"

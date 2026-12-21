@@ -339,7 +339,7 @@ const TimelineCardBody = memo(function TimelineCardBody({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <span
-              className={`text-xs font-bold tabular-nums ${isCompactRow ? 'px-2' : 'px-2.5'} py-0.5 rounded-full bg-ink-primary text-white`}
+              className={`text-xs font-bold tabular-nums ${isCompactRow ? 'px-2' : 'px-2.5'} py-0.5 rounded-full bg-ink-primary text-scrim-espresso`}
             >
               {ev.year}
             </span>
@@ -350,7 +350,7 @@ const TimelineCardBody = memo(function TimelineCardBody({
             </span>
             {walk && (
               <span
-                className={`inline-flex items-center gap-1 text-xs font-semibold ${isCompactRow ? 'px-2' : 'px-2.5'} py-0.5 rounded-full bg-white border border-border-hairline text-[#1F4E5F]`}
+                className={`inline-flex items-center gap-1 text-xs font-semibold ${isCompactRow ? 'px-2' : 'px-2.5'} py-0.5 rounded-full bg-card-surface border border-border-hairline text-[#1F4E5F]`}
               >
                 <Footprints className="w-3 h-3 text-potteries-brick shrink-0" aria-hidden="true" />
                 <span>{walk.shortLabel}</span>
@@ -362,7 +362,7 @@ const TimelineCardBody = memo(function TimelineCardBody({
               type="button"
               aria-expanded={!isCompactRow}
               onClick={() => onToggleCompactExpand(ev.id)}
-              className="print-hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-blue-brick hover:bg-surface-muted transition-colors cursor-pointer"
+              className="print-hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg bg-card-surface border border-control-border text-xs font-semibold text-blue-brick hover:bg-surface-muted transition-colors cursor-pointer"
             >
               <span>{isCompactRow ? 'Expand' : 'Collapse'}</span>
               <ChevronDown
@@ -413,7 +413,7 @@ const TimelineCardBody = memo(function TimelineCardBody({
                   data-testid={`timeline-read-story-${ev.id}`}
                   title={`Read Story: ${stories[0].title}`}
                   onClick={() => onOpenStory(stories[0].id, ALL_LOCAL_STORY_IDS)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick/90 text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick/90 text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Read Story</span>
@@ -1138,7 +1138,7 @@ export default function TimelineTab({
   });
 
   return (
-    <section className="bg-white rounded-2xl border border-border-hairline shadow-card p-4 sm:p-6 space-y-5">
+    <section className="bg-card-surface rounded-2xl border border-border-hairline shadow-card p-4 sm:p-6 space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <h2 className="text-2xl font-semibold mb-1">
@@ -1258,10 +1258,10 @@ export default function TimelineTab({
                             : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
                         }
                       />
-                      <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-ink-primary/85 text-white text-xs font-mono-ref font-semibold">
+                      <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-scrim-espresso/85 text-ink-primary text-xs font-mono-ref font-semibold">
                         {chapter.dateSpan}
                       </span>
-                      <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/95 text-ink-primary text-xs font-semibold tabular-nums shadow-card">
+                      <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-scrim-espresso/85 text-ink-primary text-xs font-semibold tabular-nums shadow-card">
                         {count} {count === 1 ? 'entry' : 'entries'}
                       </span>
                     </div>
@@ -1302,7 +1302,7 @@ export default function TimelineTab({
           <div
             ref={stickyEraBarRef}
             data-testid="timeline-sticky-era-bar"
-            className="print-hidden sticky top-0 md:top-[var(--sticky-nav-height,57px)] z-20 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2.5 bg-white/95 backdrop-blur-sm border-y border-border-hairline space-y-2"
+            className="print-hidden sticky top-0 md:top-[var(--sticky-nav-height,57px)] z-20 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2.5 bg-paper-bg/95 backdrop-blur-sm border-y border-border-hairline space-y-2"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span
@@ -1324,7 +1324,7 @@ export default function TimelineTab({
                   onClick={() => setScanDensity('detailed')}
                   className={`px-3 py-1 min-h-[44px] sm:min-h-[36px] rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                     scanDensity === 'detailed'
-                      ? 'bg-blue-brick text-white shadow-card'
+                      ? 'bg-blue-brick text-scrim-espresso shadow-card'
                       : 'text-ink-secondary hover:text-ink-primary'
                   }`}
                 >
@@ -1336,7 +1336,7 @@ export default function TimelineTab({
                   onClick={() => setScanDensity('compact')}
                   className={`px-3 py-1 min-h-[44px] sm:min-h-[36px] rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                     scanDensity === 'compact'
-                      ? 'bg-blue-brick text-white shadow-card'
+                      ? 'bg-blue-brick text-scrim-espresso shadow-card'
                       : 'text-ink-secondary hover:text-ink-primary'
                   }`}
                 >
@@ -1375,7 +1375,7 @@ export default function TimelineTab({
                       }}
                       className={`shrink-0 whitespace-nowrap px-3.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                         active
-                          ? 'bg-blue-brick text-white border-blue-brick'
+                          ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
                           : 'bg-surface-muted text-ink-primary border-control-border hover:bg-border-hairline'
                       }`}
                     >
@@ -1404,7 +1404,7 @@ export default function TimelineTab({
               {selectedEra === 'All' ? (
                 <HorizontalScrollStrip
                   alwaysScrollable
-                  surfaceColor="#F7F4EE"
+                  surfaceColor="#171614"
                   nudgeLabel="local stories"
                 >
                   <div className="flex items-center gap-2 w-max">
@@ -1414,7 +1414,7 @@ export default function TimelineTab({
                           key={story.id}
                           type="button"
                           onClick={() => onOpenStory(story.id, ALL_LOCAL_STORY_IDS)}
-                          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white border border-control-border text-xs font-semibold text-ink-primary hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer"
+                          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-card-surface border border-control-border text-xs font-semibold text-ink-primary hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer"
                         >
                           <span>{story.title}</span>
                           <span className="text-ink-secondary font-normal">
@@ -1425,7 +1425,7 @@ export default function TimelineTab({
                         <a
                           key={story.id}
                           href={`#tab=explore&q=${encodeURIComponent(story.title)}`}
-                          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white border border-control-border text-xs font-semibold text-ink-primary hover:border-potteries-brick hover:text-potteries-brick transition-colors"
+                          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-card-surface border border-control-border text-xs font-semibold text-ink-primary hover:border-potteries-brick hover:text-potteries-brick transition-colors"
                         >
                           <span>{story.title}</span>
                           <span className="text-ink-secondary font-normal">
@@ -1444,7 +1444,7 @@ export default function TimelineTab({
                         key={story.id}
                         type="button"
                         onClick={() => onOpenStory(story.id, ALL_LOCAL_STORY_IDS)}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white border border-control-border text-xs font-semibold text-ink-primary hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-card-surface border border-control-border text-xs font-semibold text-ink-primary hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer"
                       >
                         <span>{story.title}</span>
                         <span className="text-ink-secondary font-normal">
@@ -1455,7 +1455,7 @@ export default function TimelineTab({
                       <a
                         key={story.id}
                         href={`#tab=explore&q=${encodeURIComponent(story.title)}`}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white border border-control-border text-xs font-semibold text-ink-primary hover:border-potteries-brick hover:text-potteries-brick transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-card-surface border border-control-border text-xs font-semibold text-ink-primary hover:border-potteries-brick hover:text-potteries-brick transition-colors"
                       >
                         <span>{story.title}</span>
                         <span className="text-ink-secondary font-normal">
@@ -1556,7 +1556,7 @@ export default function TimelineTab({
                       aria-expanded={mobileEraMapOpen}
                       aria-controls="timeline-era-map-body"
                       onClick={() => setMobileEraMapOpen((prev) => !prev)}
-                      className="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-lg bg-white border border-control-border text-ink-primary text-xs font-semibold hover:bg-surface-muted transition-colors cursor-pointer"
+                      className="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-lg bg-card-surface border border-control-border text-ink-primary text-xs font-semibold hover:bg-surface-muted transition-colors cursor-pointer"
                     >
                       <span>{mobileEraMapOpen ? 'Hide map' : 'Show map'}</span>
                       <ChevronDown
@@ -1617,7 +1617,7 @@ export default function TimelineTab({
                               onClick={() =>
                                 onSelectImage?.(activeMapItem, mapInspectLightboxItems)
                               }
-                              className="w-full lg:w-auto lg:absolute lg:bottom-2 lg:right-2 px-2.5 py-1.5 min-h-[44px] lg:min-h-[32px] rounded bg-ink-primary/85 text-white text-xs font-mono-ref hover:bg-potteries-brick cursor-pointer"
+                              className="w-full lg:w-auto lg:absolute lg:bottom-2 lg:right-2 px-2.5 py-1.5 min-h-[44px] lg:min-h-[32px] rounded bg-scrim-espresso/85 text-ink-primary text-xs font-mono-ref hover:bg-potteries-brick cursor-pointer"
                             >
                               Inspect map plate
                             </button>
@@ -1646,15 +1646,15 @@ export default function TimelineTab({
                                     aria-label={`${idx + 1}. ${pin.label}`}
                                     className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[44px] lg:min-h-[32px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
                                       isActivePin
-                                        ? 'bg-potteries-brick text-white border-potteries-brick'
-                                        : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                                        ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                                        : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                                     }`}
                                   >
                                     <span
                                       aria-hidden="true"
                                       className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full text-xs font-mono-ref font-semibold leading-none ${
                                         isActivePin
-                                          ? 'bg-white text-potteries-brick'
+                                          ? 'bg-card-surface text-potteries-brick'
                                           : 'bg-[#1F4E5F] text-white'
                                       }`}
                                     >
@@ -1729,8 +1729,8 @@ export default function TimelineTab({
                                     }
                                     className={`max-w-full px-2.5 py-1.5 min-h-[44px] lg:min-h-[32px] rounded text-xs font-mono-ref leading-snug whitespace-normal border cursor-pointer transition-colors text-left ${
                                       active
-                                        ? 'bg-blue-brick text-white border-blue-brick'
-                                        : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
+                                        ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                                        : 'bg-card-surface text-blue-brick border-control-border hover:bg-surface-muted'
                                     }`}
                                   >
                                     <span className="line-clamp-2">{buttonLabel}</span>
@@ -1755,7 +1755,7 @@ export default function TimelineTab({
                           <HorizontalScrollStrip
                             key={effectiveSpatialEra}
                             alwaysScrollable
-                            surfaceColor="#F7F4EE"
+                            surfaceColor="#171614"
                             nudgeLabel="key era plates"
                           >
                             <div
@@ -1818,7 +1818,7 @@ export default function TimelineTab({
                       <button
                         type="button"
                         onClick={handleScrollRailDown}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full bg-white border border-control-border text-xs font-medium text-ink-secondary hover:text-ink-primary hover:bg-surface-muted shadow-card transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full bg-card-surface border border-control-border text-xs font-medium text-ink-secondary hover:text-ink-primary hover:bg-surface-muted shadow-card transition-colors cursor-pointer"
                       >
                         <span>More layers &amp; plates</span>
                         <ChevronDown
@@ -1852,9 +1852,9 @@ export default function TimelineTab({
               aria-haspopup="dialog"
               aria-expanded={mobileDrawerOpen}
               onClick={() => setMobileDrawerOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-ink-primary text-white border border-white/20 shadow-floating hover:bg-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-ink-primary text-scrim-espresso border border-white/20 shadow-floating hover:bg-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
             >
-              <Layers className="w-4 h-4 text-paper-bg shrink-0" aria-hidden="true" />
+              <Layers className="w-4 h-4 text-scrim-espresso shrink-0" aria-hidden="true" />
               <span className="truncate max-w-[240px]">
                 Era Map · {spatialLayer.era}
                 {highlightedLandmark ? ` · ${highlightedLandmark.shortTitle}` : ''}
@@ -1870,7 +1870,7 @@ export default function TimelineTab({
           aria-modal="true"
           aria-label={`Era Map Drawer — ${spatialLayer.era}`}
           data-testid="timeline-mobile-map-drawer"
-          className="print-hidden backdrop-reveal lg:hidden fixed inset-0 z-50 flex items-end justify-center bg-ink-primary/60 backdrop-blur-xs"
+          className="print-hidden backdrop-reveal lg:hidden fixed inset-0 z-50 flex items-end justify-center bg-scrim-espresso/75 backdrop-blur-xs"
         >
           <button
             type="button"
@@ -1898,7 +1898,7 @@ export default function TimelineTab({
                 type="button"
                 aria-label="Close era map drawer"
                 onClick={closeMobileDrawer}
-                className="shrink-0 inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-white border border-control-border text-ink-primary hover:bg-surface-muted cursor-pointer"
+                className="shrink-0 inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-card-surface border border-control-border text-ink-primary hover:bg-surface-muted cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -1939,7 +1939,7 @@ export default function TimelineTab({
                       closeMobileDrawer();
                       onSelectImage(activeMapItem, mapInspectLightboxItems);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white border border-control-border text-ink-primary text-xs font-semibold hover:bg-surface-muted cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-card-surface border border-control-border text-ink-primary text-xs font-semibold hover:bg-surface-muted cursor-pointer"
                   >
                     <span>Inspect map plate</span>
                   </button>
@@ -1978,15 +1978,15 @@ export default function TimelineTab({
                         aria-label={`${idx + 1} ${pin.label}, open on Full Map`}
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[40px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
                           isActivePin
-                            ? 'bg-potteries-brick text-white border-potteries-brick'
-                            : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                            ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                            : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                         }`}
                       >
                         <span
                           aria-hidden="true"
                           className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full text-xs font-mono-ref font-semibold leading-none ${
                             isActivePin
-                              ? 'bg-white text-potteries-brick'
+                              ? 'bg-card-surface text-potteries-brick'
                               : 'bg-[#1F4E5F] text-white'
                           }`}
                         >
@@ -2023,8 +2023,8 @@ export default function TimelineTab({
                         }
                         className={`px-2.5 py-1.5 min-h-[44px] rounded text-xs font-mono-ref border cursor-pointer transition-colors text-left ${
                           active
-                            ? 'bg-blue-brick text-white border-blue-brick'
-                            : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
+                            ? 'bg-blue-brick text-scrim-espresso border-blue-brick'
+                            : 'bg-card-surface text-blue-brick border-control-border hover:bg-surface-muted'
                         }`}
                       >
                         {formatEraMapLayerLabel(file, item)}
@@ -2049,7 +2049,7 @@ export default function TimelineTab({
                   <HorizontalScrollStrip
                     key={`drawer-${effectiveSpatialEra}`}
                     alwaysScrollable
-                    surfaceColor="#F7F4EE"
+                    surfaceColor="#171614"
                     nudgeLabel="key era plates"
                   >
                     <div

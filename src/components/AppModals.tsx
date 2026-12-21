@@ -21,9 +21,9 @@ function ModalLoadingFallback({ label, onClose }: { label: string; onClose: () =
       role="status"
       aria-live="polite"
       data-testid="modal-loading-fallback"
-      className="print-hidden fixed inset-0 z-50 flex items-center justify-center bg-ink-primary/60 backdrop-blur-xs p-4"
+      className="print-hidden fixed inset-0 z-50 flex items-center justify-center bg-scrim-espresso/75 backdrop-blur-xs p-4"
     >
-      <div className="bg-white rounded-2xl border border-border-hairline shadow-modal px-5 py-4 flex items-center gap-4 max-w-sm w-full">
+      <div className="bg-card-surface rounded-2xl border border-border-hairline shadow-modal px-5 py-4 flex items-center gap-4 max-w-sm w-full">
         <span
           aria-hidden="true"
           className="w-5 h-5 rounded-full border-2 border-border-hairline border-t-potteries-brick animate-spin motion-reduce:animate-none shrink-0"
@@ -45,6 +45,7 @@ function ModalLoadingFallback({ label, onClose }: { label: string; onClose: () =
 interface AppModalsProps {
   lazyRetryTick: number;
   onRetryLazy: (handle: RetryHandle) => void;
+  isPrivateArchiveView?: boolean;
   storyReaderState: { storyId: string; storyIds: readonly string[] } | null;
   onNavigateStoryReaderId: (storyId: string) => void;
   onCloseStoryReader: () => void;
@@ -80,6 +81,7 @@ interface AppModalsProps {
 export default function AppModals({
   lazyRetryTick,
   onRetryLazy,
+  isPrivateArchiveView = false,
   storyReaderState,
   onNavigateStoryReaderId,
   onCloseStoryReader,
@@ -131,14 +133,20 @@ export default function AppModals({
               storyIds={storyReaderState.storyIds}
               onNavigateId={onNavigateStoryReaderId}
               onClose={onCloseStoryReader}
-              onShowOnMap={(landmarkId, trailId, storyId) =>
-                onJumpToMapLandmark(landmarkId, trailId ? { trail: trailId } : undefined, storyId)
+              onShowOnMap={(landmarkId, _trailId, storyId, historicLayerId) =>
+                onJumpToMapLandmark(
+                  landmarkId,
+                  historicLayerId
+                    ? { historic: historicLayerId, opacity: 85, comparisonMode: 'fade' }
+                    : undefined,
+                  storyId
+                )
               }
-              onJumpToCompare={onJumpToCompare}
-              onJumpToGalleryQuery={onJumpToGalleryQuery}
-              onJumpToTimelineEvent={onJumpToTimelineEvent}
-              onJumpToTimelineEra={onJumpToTimelineEra}
-              onJumpToResident={onJumpToResident}
+              onJumpToCompare={isPrivateArchiveView ? onJumpToCompare : undefined}
+              onJumpToGalleryQuery={isPrivateArchiveView ? onJumpToGalleryQuery : undefined}
+              onJumpToTimelineEvent={isPrivateArchiveView ? onJumpToTimelineEvent : undefined}
+              onJumpToTimelineEra={isPrivateArchiveView ? onJumpToTimelineEra : undefined}
+              onJumpToResident={isPrivateArchiveView ? onJumpToResident : undefined}
               onSelectImage={openLightbox}
               isLightboxOpen={Boolean(lightboxState)}
             />

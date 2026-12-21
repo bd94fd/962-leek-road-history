@@ -48,6 +48,7 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
     vi.stubGlobal('IntersectionObserver', undefined);
     try {
       const user = userEvent.setup();
+      window.history.replaceState(null, '', '/#private/962');
       render(<App />);
 
       const totalGallery = GALLERY_ITEMS.length;
@@ -61,7 +62,6 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
         expect(item.alt.trim().toLowerCase()).not.toBe(item.caption.trim().toLowerCase());
       }
 
-      await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
       await user.click(await screen.findByRole('tab', { name: `Pictures (${totalGallery})` }));
       await screen.findByRole('button', { name: `All (${totalGallery})` });
 
@@ -113,6 +113,7 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
 
   it('renders Archive Gallery cards in a paginated row-major CSS Grid with lazy image attributes, aspect-aware framing, and category filtering', async () => {
     const user = userEvent.setup();
+    window.history.replaceState(null, '', '/#private/962');
     const { container } = render(<App />);
 
     const totalGallery = GALLERY_ITEMS.length;
@@ -129,7 +130,6 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
     expect(matteStems.size).toBeGreaterThan(0);
     expect(matteStems.size).toBeLessThan(totalGallery);
 
-    await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
     await user.click(await screen.findByRole('tab', { name: `Pictures (${totalGallery})` }));
     await screen.findByRole('button', { name: `All (${totalGallery})` });
 
@@ -523,9 +523,9 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
 
   it('renders valid Gallery <figure>/<figcaption> markup with aria-labelledby and curated alt text', async () => {
     const user = userEvent.setup();
+    window.history.replaceState(null, '', '/#private/962');
     render(<App />);
 
-    await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
     await user.click(
       await screen.findByRole('tab', { name: `Pictures (${GALLERY_ITEMS.length})` })
     );

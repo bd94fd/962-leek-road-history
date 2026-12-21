@@ -24,7 +24,7 @@ export function StepperControls({
   nextLabel = 'Next',
   ariaContext,
   size = 'sm',
-  nextAccentClassName = 'bg-potteries-brick text-white hover:bg-potteries-brick-hover',
+  nextAccentClassName = 'bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover',
   centerContent,
   className = 'flex flex-wrap items-center justify-between gap-1.5',
 }: StepperControlsProps) {
@@ -46,7 +46,7 @@ export function StepperControls({
         }}
         aria-disabled={!canPrev || undefined}
         aria-label={prevAriaLabel}
-        className={`inline-flex items-center justify-center gap-0.5 ${buttonSizing} bg-white text-ink-primary border border-control-border font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+        className={`inline-flex items-center justify-center gap-0.5 ${buttonSizing} bg-card-surface text-ink-primary border border-control-border font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
           canPrev ? 'hover:bg-surface-muted cursor-pointer' : 'opacity-45 cursor-not-allowed'
         }`}
       >

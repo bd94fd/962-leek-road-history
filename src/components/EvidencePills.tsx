@@ -44,7 +44,7 @@ export function EvidencePills<T extends EvidencePillItem>({
           type="button"
           onClick={() => onSelectImage(item, itemList)}
           title={`Inspect plate: ${item.caption}`}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium bg-paper-bg text-blue-brick border border-control-border hover:bg-potteries-brick hover:text-white hover:border-potteries-brick transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium bg-paper-bg text-blue-brick border border-control-border hover:bg-potteries-brick hover:text-scrim-espresso hover:border-potteries-brick transition-colors cursor-pointer"
         >
           <ImageIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>{shortPlateLabel(item)}</span>

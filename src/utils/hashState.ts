@@ -812,7 +812,12 @@ export function parseHashStateWithDiagnostics(
   } else {
     const [pathPart, queryPart] = cleaned.split('?');
     const normalizedPath = pathPart.replace(/^\/+/, '').toLowerCase();
-    rawTab = normalizedPath || null;
+    if (normalizedPath === 'private/962' || normalizedPath.startsWith('private/962/')) {
+      const subSegment = normalizedPath.slice('private/962'.length).replace(/^\/+/, '');
+      rawTab = subSegment || 'overview';
+    } else {
+      rawTab = normalizedPath || null;
+    }
     if (queryPart) {
       params = new URLSearchParams(queryPart);
     }

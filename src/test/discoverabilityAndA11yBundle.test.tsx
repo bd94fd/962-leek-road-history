@@ -204,7 +204,7 @@ describe('Discoverability & Search + WCAG 2.2 A/AA Bundle', () => {
 
   describe('Fix 6: Centralized overlay cleanup & replaceState on modal close', () => {
     it('closes SavedCollectionDrawer when popstate navigates away from col=', async () => {
-      window.history.replaceState(null, '', '/#tab=explore');
+      window.history.replaceState(null, '', '/#private/962');
       const user = userEvent.setup();
       render(<App />);
 

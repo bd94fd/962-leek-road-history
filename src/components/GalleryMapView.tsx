@@ -103,7 +103,7 @@ export default function GalleryMapView({
     <section
       data-testid="gallery-map-view"
       aria-label="Open Pictures on the Time Travel Map"
-      className="rounded-2xl bg-white border border-border-hairline p-5 sm:p-6 shadow-card space-y-4"
+      className="rounded-2xl bg-card-surface border border-border-hairline p-5 sm:p-6 shadow-card space-y-4"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5 min-w-0">
@@ -139,7 +139,7 @@ export default function GalleryMapView({
               type="button"
               data-testid="gallery-open-time-travel-map"
               onClick={() => handleOpenMap()}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold transition-colors cursor-pointer shadow-card"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold transition-colors cursor-pointer shadow-card"
             >
               <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Open Time Travel Map</span>
@@ -149,7 +149,7 @@ export default function GalleryMapView({
             <a
               href="#tab=map"
               data-testid="gallery-open-time-travel-map"
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold transition-colors shadow-card"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold transition-colors shadow-card"
             >
               <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Open Time Travel Map</span>
