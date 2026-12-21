@@ -450,7 +450,7 @@ function SearchablePlatePicker({
         }}
         placeholder={`Filter all ${totalPlateCount} plates by date, place, or caption…`}
         aria-label={`Search ${label}`}
-        className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-white border border-control-border text-xs text-ink-primary placeholder:text-ink-secondary/70 focus:outline-hidden focus:border-blue-brick"
+        className="archive-input-light w-full min-h-[36px] px-2.5 py-1.5 rounded-lg text-xs"
       />
       <select
         id={id}

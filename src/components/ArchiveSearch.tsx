@@ -24,6 +24,7 @@ import { TabErrorBoundary } from './TabErrorBoundary';
 const archiveSearchPopoverLazy = createRetryableLazy(() => import('./ArchiveSearchPopover'));
 
 type SearchArchiveFn = (rawQuery: string, options?: ArchiveSearchOptions) => ArchiveSearchGroup[];
+type CountHiddenResearchHitsFn = (rawQuery: string) => number;
 
 interface ArchiveSearchProps {
   onSelectHit: (hit: ArchiveSearchHit) => void;
@@ -49,6 +50,8 @@ export function ArchiveSearch({
   const [includeResearchNotes, setIncludeResearchNotes] = useState(false);
   const [expandedProviders, setExpandedProviders] = useState<ReadonlySet<string>>(() => new Set());
   const [searchFn, setSearchFn] = useState<SearchArchiveFn | null>(null);
+  const [countHiddenResearchFn, setCountHiddenResearchFn] =
+    useState<CountHiddenResearchHitsFn | null>(null);
   const [isLoadingSearch, setIsLoadingSearch] = useState(false);
   const [searchError, setSearchError] = useState(false);
   const [popoverRetryTick, setPopoverRetryTick] = useState(0);
@@ -85,6 +88,7 @@ export function ArchiveSearch({
       loadPromiseRef.current = import('../utils/archiveSearch')
         .then((mod) => {
           setSearchFn(() => mod.searchArchive);
+          setCountHiddenResearchFn(() => mod.countHiddenResearchHits);
           setIsLoadingSearch(false);
           setSearchError(false);
           if (typeof mod.warmSearchIndex === 'function' && typeof window !== 'undefined') {
@@ -158,6 +162,13 @@ export function ArchiveSearch({
   const totalHits = useMemo(
     () => groups.reduce((sum, group) => sum + group.hits.length, 0),
     [groups]
+  );
+  const hiddenResearchHitCount = useMemo(
+    () =>
+      !includeResearchNotes && totalHits === 0 && countHiddenResearchFn
+        ? countHiddenResearchFn(deferredQuery)
+        : 0,
+    [includeResearchNotes, totalHits, countHiddenResearchFn, deferredQuery]
   );
 
   const effectiveSection = useMemo(() => {
@@ -534,6 +545,7 @@ export function ArchiveSearch({
                 selectedSection={effectiveSection}
                 onSelectSection={handleSelectSection}
                 includeResearchNotes={includeResearchNotes}
+                hiddenResearchHitCount={hiddenResearchHitCount}
                 onToggleResearchNotes={() => {
                   setIncludeResearchNotes((prev) => !prev);
                   setSelectedSection('all');

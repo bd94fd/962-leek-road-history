@@ -5,7 +5,7 @@ import { FEATURED_STORY, STORIES_COUNT } from '../data/landingData';
 import landingHeroMediaJson from '../data/landingHeroMedia.json';
 import type { WalkingAdventureId } from '../data/localStoriesIndex';
 import type { ExploreMediaEntry } from '../utils/exploreMedia';
-import type { HashWalkProximity, TabId } from '../utils/hashState';
+import type { HashStoryTheme, HashWalkProximity, TabId } from '../utils/hashState';
 import { type OfflineTrailStatus, useOfflineTrailStatus } from '../utils/offlineTrailStatus';
 import { useOnlineStatus } from '../utils/onlineStatus';
 import { createRetryableLazy } from '../utils/retryableLazy';
@@ -37,6 +37,8 @@ interface ExploreTabProps {
   onSelectAdventure?: (adventureId: WalkingAdventureId | null) => void;
   proximityFilter?: HashWalkProximity;
   onProximityFilterChange?: (band: HashWalkProximity) => void;
+  themeFilter?: HashStoryTheme;
+  onThemeFilterChange?: (theme: HashStoryTheme) => void;
   offlineTrailStatus?: OfflineTrailStatus;
 }
 
@@ -84,14 +86,18 @@ export default function ExploreTab({
   onSelectAdventure,
   proximityFilter: controlledProximityFilter,
   onProximityFilterChange,
+  themeFilter: controlledThemeFilter,
+  onThemeFilterChange,
   offlineTrailStatus: externalOfflineTrailStatus,
 }: ExploreTabProps) {
   const [internalSelectedAdventure, setInternalSelectedAdventure] =
     useState<WalkingAdventureId | null>(initialAdventureId);
   const [internalProximityFilter, setInternalProximityFilter] = useState<ProximityFilter>('all');
+  const [internalThemeFilter, setInternalThemeFilter] = useState<HashStoryTheme>('all');
   const selectedAdventure =
     controlledAdventureId !== undefined ? controlledAdventureId : internalSelectedAdventure;
   const proximityFilter: ProximityFilter = controlledProximityFilter ?? internalProximityFilter;
+  const themeFilter: HashStoryTheme = controlledThemeFilter ?? internalThemeFilter;
 
   const setSelectedAdventure = (
     next:
@@ -112,6 +118,14 @@ export default function ExploreTab({
       onProximityFilterChange(next);
     } else {
       setInternalProximityFilter(next);
+    }
+  };
+
+  const setThemeFilter = (next: HashStoryTheme) => {
+    if (onThemeFilterChange) {
+      onThemeFilterChange(next);
+    } else {
+      setInternalThemeFilter(next);
     }
   };
 
@@ -145,7 +159,11 @@ export default function ExploreTab({
 
   const isOnline = useOnlineStatus();
   const hasInitialBelowFoldFilter = Boolean(
-    initialAdventureId || controlledAdventureId || initialQuery || proximityFilter !== 'all'
+    initialAdventureId ||
+      controlledAdventureId ||
+      initialQuery ||
+      proximityFilter !== 'all' ||
+      themeFilter !== 'all'
   );
   const [showBelowFold, setShowBelowFold] = useState<boolean>(hasInitialBelowFoldFilter);
 
@@ -310,6 +328,8 @@ export default function ExploreTab({
                   setSelectedAdventure={setSelectedAdventure}
                   proximityFilter={proximityFilter}
                   setProximityFilter={setProximityFilter}
+                  themeFilter={themeFilter}
+                  setThemeFilter={setThemeFilter}
                   initialQuery={initialQuery}
                   onQueryChange={onQueryChange}
                   focusedItemId={focusedItemId}

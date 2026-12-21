@@ -1880,10 +1880,8 @@ const LightboxModal = memo(function LightboxModal({
                               onNavigate?.(sibling);
                             }
                           }}
-                          className={`flex items-center gap-2 p-1.5 min-h-[44px] w-48 rounded-lg border text-left transition-colors cursor-pointer ${
-                            isCurrent
-                              ? 'bg-potteries-brick/25 border-potteries-brick text-white'
-                              : 'bg-white/5 border-white/15 text-paper-bg hover:bg-white/15 hover:border-white/35'
+                          className={`flex items-center gap-2 p-1.5 min-h-[44px] w-48 rounded-lg text-left transition-colors cursor-pointer ${
+                            isCurrent ? 'archive-thumb-dark-active' : 'archive-thumb-dark'
                           }`}
                         >
                           <ArchivalThumbnail
@@ -1930,7 +1928,7 @@ const LightboxModal = memo(function LightboxModal({
                       <button
                         type="button"
                         onClick={() => onNavigate?.(nearby)}
-                        className="flex items-center gap-2 p-1.5 min-h-[44px] w-52 rounded-lg border bg-white/5 border-white/15 text-paper-bg hover:bg-white/15 hover:border-white/35 text-left transition-colors cursor-pointer"
+                        className="archive-thumb-dark flex items-center gap-2 p-1.5 min-h-[44px] w-52 rounded-lg text-left transition-colors cursor-pointer"
                       >
                         <ArchivalThumbnail
                           file={nearby.file}

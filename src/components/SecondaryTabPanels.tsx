@@ -4,6 +4,7 @@ import type { GalleryCategory, GalleryItem } from '../data/types';
 import {
   DEFAULT_CUSTOM_AFTER_FILE,
   DEFAULT_CUSTOM_BEFORE_FILE,
+  DEFAULT_GALLERY_FILTER_RESET,
   type HashChecklistCategory,
   type HashChecklistLocality,
   type HashChecklistQueue,
@@ -436,15 +437,8 @@ export default function SecondaryTabPanels({
   const handleResetGalleryFilters = useCallback(() => {
     commitWithLightbox(
       {
-        cat: 'All',
-        era: 'All',
+        ...DEFAULT_GALLERY_FILTER_RESET,
         q: null,
-        lic: 'All',
-        geo: false,
-        decade: null,
-        source: null,
-        gallerySaved: false,
-        sort: 'archive',
       },
       'replace'
     );

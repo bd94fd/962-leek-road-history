@@ -282,12 +282,15 @@ export function syncLocalStoriesIndexContent(currentSource, localStories, landma
       );
     }
     const nextPlateCount = 1 + (story.galleryImageFiles?.length ?? 0);
+    const themeIds = Array.isArray(story.themeIds) ? story.themeIds : [];
+    const themeIdsLiteral = `[${themeIds.map((id) => quoteStr(id)).join(', ')}]`;
     return [
       '  {',
       `    id: ${quoteStr(story.id)},`,
       formatStringProperty('    ', 'title', story.title),
       formatStringProperty('    ', 'hook', story.hook),
       `    adventureId: ${quoteStr(story.adventureId)},`,
+      `    themeIds: ${themeIdsLiteral},`,
       `    era: ${quoteStr(story.era)},`,
       `    landmarkId: ${quoteStr(story.landmarkId)},`,
       `    heroImageFile: ${quoteStr(story.heroImageFile)},`,
@@ -404,45 +407,208 @@ function collectComparisonPlateFiles(comparisonMod) {
   return [...files].sort((a, b) => a.localeCompare(b));
 }
 
-const STORY_RESIDENT_KEYWORDS = {
-  'coal-miners-under-bucknall': ['miner', 'collier', 'coal', 'pit'],
-  'deep-pit-sneyd-and-mossfield-disasters': ['miner', 'collier', 'coal', 'pit'],
-  'steam-trains-down-the-road': ['rail', 'engine', 'guard', 'driver', 'clerk', 'carter'],
-  'northwood-park-schools-and-loop-line': ['rail', 'clerk', 'potter', 'teacher', 'northwood'],
-  'glowing-steel-ivy-house-foundry': ['iron', 'moulder', 'foundry', 'smith', 'engineer', 'fitter'],
-  'waterwheel-flint-mill': ['potter', 'miller', 'flint', 'crusher', 'clay', 'kiln'],
-  'narrowboats-caldon-canal': ['boat', 'canal', 'wharf', 'carter', 'labourer'],
-  'milton-canal-wharves-and-station': ['boat', 'canal', 'wharf', 'rail', 'carter', 'labourer'],
-  'turnpike-road-and-buses': ['driver', 'carrier', 'grocer', 'shop', 'keeper', 'post'],
-  'corridor-inns-and-pubs': ['inn', 'publican', 'licensed', 'grocer', 'keeper', 'shop'],
-  'potteries-unrest-1842-and-clean-air': ['timmis', 'alderman', 'mayor', 'smoke', 'potter'],
-  'hanley-park-and-joiners-square': ['potter', 'hanley', 'clerk', 'painter', 'glazer'],
-  'carmountside-and-bucknall-war-memorials': ['soldier', 'war', 'army', 'alderman', 'bucknall'],
-};
+/**
+ * Deterministic domain signals grounded strictly in the verified biographies
+ * in src/data/residentsData.ts (trade, place, civic role, and era).
+ */
+function buildResidentProfileSignals(resident) {
+  const bioText =
+    `${resident.name} ${resident.oldNo} ${resident.dates} ${resident.tradeOrRole} ${resident.biography}`.toLowerCase();
+  const weightedTerms = [];
+
+  if (bioText.includes('ceramic society')) {
+    weightedTerms.push(
+      ['pottery', 6],
+      ['potbank', 6],
+      ['ceramic', 6],
+      ['earthenware', 5],
+      ['kiln', 5],
+      ['flint mill', 5],
+      ['mill', 4],
+      ['clay', 4],
+      ['bottle oven', 5],
+      ['foundry', 4],
+      ['iron', 3],
+      ['hanley', 2],
+      ['eastwood', 4],
+      ['botteslow', 4]
+    );
+  }
+  if (bioText.includes("potter's manager") || bioText.includes('grocer')) {
+    weightedTerms.push(
+      ['pottery', 5],
+      ['potbank', 5],
+      ['grocer', 6],
+      ['pub', 5],
+      ['inn', 5],
+      ['public house', 5],
+      ['shop', 4],
+      ['abbey hulton', 5],
+      ['leek road', 4],
+      ['eastwood', 4],
+      ['botteslow', 4],
+      ['milton', 3],
+      ['wharf', 3],
+      ['bridgewater', 4]
+    );
+  }
+  if (bioText.includes('wwi fallen') || bioText.includes('regiment') || bioText.includes('cwgc')) {
+    weightedTerms.push(
+      ['war', 7],
+      ['wwi', 7],
+      ['wartime', 7],
+      ['bomb', 7],
+      ['memorial', 7],
+      ['gas depot', 6],
+      ['carmountside', 5],
+      ['1914', 5],
+      ['1918', 5],
+      ['1942', 4],
+      ['abbey road', 4],
+      ['bucknall', 2],
+      ['disaster', 4],
+      ['colliery', 3]
+    );
+  }
+  if (
+    bioText.includes('lord mayor') ||
+    bioText.includes('smoke abatement') ||
+    bioText.includes('trade union')
+  ) {
+    weightedTerms.push(
+      ['clean-air', 7],
+      ['clean air', 7],
+      ['smoke', 7],
+      ['sanitary', 7],
+      ['unrest', 6],
+      ['hospital', 6],
+      ['infirmary', 6],
+      ['ash hall', 5],
+      ['health', 6],
+      ['school', 5],
+      ['methodist', 5],
+      ['church', 5],
+      ['chapel', 5],
+      ['park', 4],
+      ['miner', 5],
+      ['colliery', 4],
+      ['deep pit', 4],
+      ['sneyd', 4],
+      ['mossfield', 4],
+      ['bucknall', 3],
+      ['bagnall', 3],
+      ['civic', 5],
+      ['brass band', 4],
+      ['finney', 4]
+    );
+  }
+  if (bioText.includes('abbey rd') || bioText.includes('abbey road')) {
+    if (!bioText.includes('wwi fallen')) {
+      weightedTerms.push(
+        ['abbey road', 6],
+        ['turnpike', 6],
+        ['leek road', 5],
+        ['bus', 5],
+        ['railway', 5],
+        ['steam train', 5],
+        ['station', 5],
+        ['loop line', 5],
+        ['northwood', 4],
+        ['canal', 4],
+        ['narrowboat', 4],
+        ['aqueduct', 4],
+        ['abbey', 4],
+        ['river trent', 4],
+        ['joiners square', 4],
+        ['heritage', 3]
+      );
+    }
+  }
+  if (bioText.includes('bullets competition') || bioText.includes('john bull')) {
+    if (!bioText.includes('abbey rd')) {
+      weightedTerms.push(
+        ['finney', 6],
+        ['brass band', 6],
+        ['gardens', 5],
+        ['park', 5],
+        ['hanley park', 5],
+        ['canal', 4],
+        ['winding hole', 4],
+        ['milemarker', 4],
+        ['river trent', 4],
+        ['manor', 4],
+        ['medieval', 4],
+        ['trent terrace', 4],
+        ['hanley', 3],
+        ['1913', 5],
+        ['village', 3]
+      );
+    }
+  }
+
+  const themeBonuses = new Map();
+  if (bioText.includes('ceramic society')) {
+    themeBonuses.set('pottery', 5);
+    themeBonuses.set('industry', 2);
+  }
+  if (bioText.includes("potter's manager") || bioText.includes('grocer')) {
+    themeBonuses.set('pottery', 4);
+    themeBonuses.set('corridor', 2);
+  }
+  if (bioText.includes('wwi fallen')) {
+    themeBonuses.set('corridor', 3);
+  }
+  if (bioText.includes('lord mayor')) {
+    themeBonuses.set('village', 3);
+    themeBonuses.set('industry', 2);
+  }
+  if (bioText.includes('abbey rd') && !bioText.includes('wwi fallen')) {
+    themeBonuses.set('corridor', 3);
+    themeBonuses.set('canal', 3);
+  }
+  if (bioText.includes('bullets competition')) {
+    themeBonuses.set('canal', 2);
+    themeBonuses.set('village', 2);
+  }
+
+  return { weightedTerms, themeBonuses };
+}
+
+function scoreResidentForStory(story, resident, residentIndex) {
+  const titleHook = `${story.title} ${story.hook} ${story.era} ${story.galleryQuery}`.toLowerCase();
+  const bodyText = Array.isArray(story.paragraphs) ? story.paragraphs.join(' ').toLowerCase() : '';
+  const { weightedTerms, themeBonuses } = buildResidentProfileSignals(resident);
+
+  let score = 0;
+  for (const [term, weight] of weightedTerms) {
+    if (titleHook.includes(term)) {
+      score += weight * 2;
+    } else if (bodyText.includes(term)) {
+      score += weight;
+    }
+  }
+
+  for (const themeId of story.themeIds ?? []) {
+    score += themeBonuses.get(themeId) ?? 0;
+  }
+
+  // Deterministic tie-breaker so ties vary across stories instead of always picking residents[0, 1]
+  const idHash = [...story.id].reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const tieBreaker = ((idHash + residentIndex * 7) % 11) * 0.01;
+  return score + tieBreaker;
+}
 
 function buildStoryResidentsMap(localStories, residents) {
   const mapObj = {};
   for (const story of localStories) {
-    const keywords = STORY_RESIDENT_KEYWORDS[story.id] ?? [];
-    const matched = [];
-    if (keywords.length > 0) {
-      for (const resident of residents) {
-        const haystack = `${resident.tradeOrRole} ${resident.biography}`.toLowerCase();
-        if (keywords.some((kw) => haystack.includes(kw))) {
-          matched.push(resident);
-        }
-        if (matched.length >= 2) break;
-      }
-    }
-    if (matched.length < 2) {
-      for (const resident of residents) {
-        if (!matched.includes(resident)) {
-          matched.push(resident);
-        }
-        if (matched.length >= 2) break;
-      }
-    }
-    mapObj[story.id] = matched;
+    const ranked = residents
+      .map((resident, idx) => ({
+        resident,
+        score: scoreResidentForStory(story, resident, idx),
+        idx,
+      }))
+      .sort((a, b) => b.score - a.score || a.idx - b.idx);
+    mapObj[story.id] = ranked.slice(0, 2).map((entry) => entry.resident);
   }
   return mapObj;
 }

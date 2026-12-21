@@ -618,8 +618,8 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
       name: '962 Leek Road — Complete 4-Sale Record',
     });
 
-    // Shared HMLR citation is hoisted once per section (2 total: 962 section + benchmark section), not repeated 27+ times
-    const hmlrLinks = screen.getAllByRole('link', { name: /HM Land Registry Price Paid Data/i });
+    // Shared HMLR citation is hoisted once per section (2 primary links total: 962 section + benchmark section), not repeated 27+ times
+    const hmlrLinks = screen.getAllByRole('link', { name: /^HM Land Registry Price Paid Data/i });
     expect(hmlrLinks).toHaveLength(2);
 
     // Table switches at lg breakpoint while mobile/tablet cards hide at lg

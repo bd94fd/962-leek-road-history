@@ -249,7 +249,7 @@ export const CitationList = memo(function CitationList({
                         href={archivedUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Archived copy${archive.status === 'captured' ? ` captured ${archive.capturedAt}` : ''} (opens in new tab)`}
+                        aria-label={`Archived copy of ${src.label}${archive.status === 'captured' ? ` captured ${archive.capturedAt}` : ''} (opens in new tab)`}
                         title={`Archived copy${archive.status === 'captured' ? ` · ${archive.capturedAt}` : ''}`}
                         className="shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2 py-1 sm:px-1.5 sm:py-0.5 rounded border text-xs font-normal bg-white text-blue-brick border-control-border hover:bg-surface-muted transition-colors whitespace-normal"
                       >

@@ -12,10 +12,23 @@ import {
   WMS_LAYER_IDS,
 } from '../data/mapRegistry';
 import type { CorridorLocality, SecondarySourceCategory } from '../data/secondaryLeadsData';
+import { type StoryThemeFilterId, VALID_STORY_THEME_IDS } from '../data/storyThemes';
 import { type GalleryCategory, TIMELINE_ERAS, type TimelineEvent } from '../data/types';
 
 export const DEFAULT_CUSTOM_BEFORE_FILE = 'epc_962_leek_road.png';
 export const DEFAULT_CUSTOM_AFTER_FILE = 'pasttrack_1964_trent_terrace_front.png';
+
+export const DEFAULT_GALLERY_FILTER_RESET = {
+  gview: 'grid' as const,
+  cat: 'All' as const,
+  era: 'All' as const,
+  lic: 'All' as const,
+  geo: false,
+  decade: null,
+  source: null,
+  gallerySaved: false,
+  sort: 'archive' as const,
+};
 
 export function resolveDistinctCustomFallback(
   otherFile: string,
@@ -58,6 +71,7 @@ type HashTileMode = 'live' | 'local';
 export type HashWmsId = CanonicalWmsId;
 type HashPinFilter = CanonicalPinFilterId;
 type HashWalkingTrailId = CanonicalWalkingAdventureId;
+export type HashStoryTheme = StoryThemeFilterId;
 export type HashWalkProximity = 'all' | 'doorstep' | 'short' | 'adventure';
 export type HashGallerySort = 'archive' | 'date-asc' | 'date-desc' | 'caption-asc';
 export type HashGalleryViewMode = 'grid' | 'map';
@@ -307,6 +321,7 @@ type HashDiagnosticKind =
   | 'invalid_compare'
   | 'invalid_compare_param'
   | 'invalid_map_param'
+  | 'invalid_explore_trail'
   | 'invalid_img'
   | 'invalid_item';
 
@@ -364,6 +379,7 @@ export interface ArchiveUrlState {
   priceSort?: HashPriceSort;
   priceDir?: HashSortDir;
   trail?: HashWalkingTrailId | null;
+  theme?: HashStoryTheme;
   walk?: HashWalkProximity;
   map?: MapUrlParams;
 }
@@ -745,6 +761,7 @@ export function parseHashStateWithDiagnostics(
   const rawDecade = params.get('decade');
   const rawSource = params.get('source');
   const rawTrail = params.get('trail')?.trim() ?? null;
+  const rawTheme = params.get('theme')?.trim() ?? null;
   const rawWalk = params.get('walk')?.trim() ?? null;
   const rawSaved = params.get('saved')?.trim() ?? null;
   const rawTier = params.get('tier')?.trim() ?? null;
@@ -1007,8 +1024,23 @@ export function parseHashStateWithDiagnostics(
     }
   }
   if (tab === 'explore') {
-    if (rawTrail && (VALID_WALKING_TRAIL_IDS as readonly string[]).includes(rawTrail)) {
-      state.trail = rawTrail as HashWalkingTrailId;
+    if (rawTrail) {
+      if ((VALID_WALKING_TRAIL_IDS as readonly string[]).includes(rawTrail)) {
+        state.trail = rawTrail as HashWalkingTrailId;
+      } else {
+        diagnostics.push({
+          kind: 'invalid_explore_trail',
+          param: 'trail',
+          rawValue: rawTrail,
+        });
+      }
+    }
+    if (
+      rawTheme &&
+      (VALID_STORY_THEME_IDS as readonly string[]).includes(rawTheme) &&
+      rawTheme !== 'all'
+    ) {
+      state.theme = rawTheme as HashStoryTheme;
     }
     if (
       rawWalk &&
@@ -1071,6 +1103,13 @@ export function buildHashState(state: ArchiveUrlState): string {
     state.trail &&
     (VALID_WALKING_TRAIL_IDS as readonly string[]).includes(state.trail)
       ? state.trail
+      : null;
+  const exploreTheme =
+    state.tab === 'explore' &&
+    state.theme &&
+    state.theme !== 'all' &&
+    (VALID_STORY_THEME_IDS as readonly string[]).includes(state.theme)
+      ? state.theme
       : null;
   const exploreWalk =
     state.tab === 'explore' &&
@@ -1291,6 +1330,7 @@ export function buildHashState(state: ArchiveUrlState): string {
     decade ||
     source ||
     exploreTrail ||
+    exploreTheme ||
     exploreWalk ||
     hasMapOverrides
   ) {
@@ -1298,6 +1338,9 @@ export function buildHashState(state: ArchiveUrlState): string {
   }
   if (exploreTrail) {
     params.set('trail', exploreTrail);
+  }
+  if (exploreTheme) {
+    params.set('theme', exploreTheme);
   }
   if (exploreWalk) {
     params.set('walk', exploreWalk);
