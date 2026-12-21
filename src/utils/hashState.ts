@@ -323,7 +323,8 @@ type HashDiagnosticKind =
   | 'invalid_map_param'
   | 'invalid_explore_trail'
   | 'invalid_img'
-  | 'invalid_item';
+  | 'invalid_item'
+  | 'invalid_source';
 
 export interface HashDiagnostic {
   kind: HashDiagnosticKind;
@@ -957,7 +958,16 @@ export function parseHashStateWithDiagnostics(
     state.decade = rawDecade.trim();
   }
   if (rawSource && rawSource.trim().length > 0) {
-    state.source = rawSource.trim();
+    const trimmedSource = rawSource.trim();
+    if (tab === 'gallery') {
+      state.source = trimmedSource;
+    } else {
+      diagnostics.push({
+        kind: 'invalid_source',
+        param: 'source',
+        rawValue: trimmedSource,
+      });
+    }
   }
   if (tab === 'gallery' && (rawSaved === '1' || rawSaved === 'true')) {
     state.gallerySaved = true;

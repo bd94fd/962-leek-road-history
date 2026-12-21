@@ -1,15 +1,21 @@
 {
-  "file": "commons_1962_bucknall_northwood_station.jpg",
-  "alt": "Black-and-white railway photograph taken on 3 August 1962 showing the recently closed platforms, single track and signal infrastructure at Bucknall and Northwood station",
+  "file": "commons_2018_ivy_house_lift_bridge_no11_5748194.jpg",
+  "alt": "Colour photograph of Ivy House Lift Bridge No. 11 crossing the Caldon Canal in Hanley with road barriers, steel deck and canal towpath",
   "variant": {
-    "width": 640,
-    "height": 337,
+    "width": 2400,
+    "height": 1602,
     "profile": "photo",
-    "full": "/images/optimized/commons_1962_bucknall_northwood_station.full.dfd215f5.webp",
-    "w480": "/images/optimized/commons_1962_bucknall_northwood_station.480w.54140503.webp",
+    "full": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.full.ad525ef8.webp",
+    "w480": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.480w.1a9655da.webp",
+    "w800": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.800w.f731dd4b.webp",
+    "w1200": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1200w.6b07601b.webp",
+    "w1600": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1600w.cdc42df2.webp",
     "avif": {
-      "full": "/images/optimized/commons_1962_bucknall_northwood_station.full.f19ea1f7.avif",
-      "w480": "/images/optimized/commons_1962_bucknall_northwood_station.480w.b36991b4.avif"
+      "full": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.full.3ee8ec6a.avif",
+      "w480": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.480w.eddfba1e.avif",
+      "w800": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.800w.675805ce.avif",
+      "w1200": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1200w.1073a42d.avif",
+      "w1600": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1600w.656aae19.avif"
     }
   }
 }

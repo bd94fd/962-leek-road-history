@@ -160,6 +160,8 @@ function describeHashDiagnostics(diagnostics: HashDiagnostic[]): string {
       return `That linked record (“${first.rawValue}”) could not be found in the archive.`;
     case 'invalid_explore_trail':
       return `That walking trail (“${first.rawValue}”) was not recognised. Showing all local stories instead.`;
+    case 'invalid_source':
+      return `That source link parameter (“${first.rawValue}”) was not recognised on this tab.`;
   }
 }
 
@@ -376,8 +378,6 @@ export default function App() {
   useEffect(() => {
     if (sharedColParam) {
       setCollectionDrawerOpen(true);
-    } else {
-      setCollectionDrawerOpen(false);
     }
   }, [sharedColParam]);
   const activeMapTrailId: WalkingAdventureId | null = mapParams.trail ?? null;
@@ -754,12 +754,32 @@ export default function App() {
     resolveDeepLinkItem,
   ]);
 
-  // Sync document title with active tab
+  // Sync document title with active story (when open) or active tab
   useEffect(() => {
     const subtitle = TAB_TITLES[activeTab] ?? TAB_TITLES.explore;
     const prefix = isHouseTab(activeTab) ? '962 Leek Road' : 'Bucknall & the Caldon Canal';
-    document.title = `${prefix} — ${subtitle}`;
-  }, [activeTab]);
+    const fallbackTitle = `${prefix} — ${subtitle}`;
+    const openStoryId = storyReaderState?.storyId;
+    if (!openStoryId) {
+      document.title = fallbackTitle;
+      return undefined;
+    }
+    let active = true;
+    void import('./data/localStoriesIndex')
+      .then(({ getStorySummaryById }) => {
+        if (!active) return;
+        const summary = getStorySummaryById(openStoryId);
+        document.title = summary ? `${summary.title} — ${prefix}` : fallbackTitle;
+      })
+      .catch(() => {
+        if (active) {
+          document.title = fallbackTitle;
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [activeTab, storyReaderState?.storyId]);
 
   // Listen to browser hashchange & popstate for back/forward and deep links
   useEffect(() => {
@@ -1840,31 +1860,39 @@ export default function App() {
       }
       if (target.storyId) {
         const requestedStoryId = target.storyId;
-        void resolveStoryIdsForHashAsync(requestedStoryId).then((resolved) => {
-          if (!resolved?.storyId) {
+        void resolveStoryIdsForHashAsync(requestedStoryId)
+          .then((resolved) => {
+            if (!resolved?.storyId) {
+              setRouteNotice({
+                message: `That story could not be found in the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
+                actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
+                actionTab: 'explore',
+              });
+              return;
+            }
+            resetOverlays({ keepStory: true });
+            storyReaderIdRef.current = resolved.storyId;
+            setRouteNotice(null);
+            setStoryReaderState(resolved);
+            commitUrlState(
+              {
+                tab: 'explore',
+                story: resolved.storyId,
+                img: null,
+                item: null,
+                q: null,
+                col: null,
+              },
+              'push'
+            );
+          })
+          .catch(() => {
             setRouteNotice({
-              message: `That story could not be found in the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
+              message: `That story could not be loaded from the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
               actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
               actionTab: 'explore',
             });
-            return;
-          }
-          resetOverlays({ keepStory: true });
-          storyReaderIdRef.current = resolved.storyId;
-          setRouteNotice(null);
-          setStoryReaderState(resolved);
-          commitUrlState(
-            {
-              tab: 'explore',
-              story: resolved.storyId,
-              img: null,
-              item: null,
-              q: null,
-              col: null,
-            },
-            'push'
-          );
-        });
+          });
         return;
       }
       if (target.img) {
@@ -2066,30 +2094,38 @@ export default function App() {
   const handleJumpToSavedStory = useCallback(
     (storyId: string) => {
       resetOverlays({ keepStory: true });
-      void resolveStoryIdsForHashAsync(storyId).then((resolved) => {
-        if (resolved && !resolved.storyId) {
+      void resolveStoryIdsForHashAsync(storyId)
+        .then((resolved) => {
+          if (resolved && !resolved.storyId) {
+            setRouteNotice({
+              message: `That story could not be found in the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
+              actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
+              actionTab: 'explore',
+            });
+            return;
+          }
+          storyReaderIdRef.current = storyId;
+          setRouteNotice(null);
+          setStoryReaderState({
+            storyId,
+            storyIds: resolved && resolved.storyIds.length > 0 ? resolved.storyIds : [storyId],
+          });
+          commitUrlState(
+            {
+              img: null,
+              story: storyId,
+              col: null,
+            },
+            'push'
+          );
+        })
+        .catch(() => {
           setRouteNotice({
-            message: `That story could not be found in the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
+            message: `That story could not be loaded from the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
             actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
             actionTab: 'explore',
           });
-          return;
-        }
-        storyReaderIdRef.current = storyId;
-        setRouteNotice(null);
-        setStoryReaderState({
-          storyId,
-          storyIds: resolved && resolved.storyIds.length > 0 ? resolved.storyIds : [storyId],
         });
-        commitUrlState(
-          {
-            img: null,
-            story: storyId,
-            col: null,
-          },
-          'push'
-        );
-      });
     },
     [commitUrlState, resetOverlays]
   );

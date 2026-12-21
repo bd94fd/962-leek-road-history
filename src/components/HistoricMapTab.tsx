@@ -76,6 +76,7 @@ import { HistoricMapToolbar } from './map/HistoricMapToolbar';
 import type { LiveOsgbReadoutHandle } from './map/HistoricMapWidgets';
 import { MobileMapPinCard } from './map/MobileMapPinCard';
 import { MobileMapToolsDrawer } from './map/MobileMapToolsDrawer';
+import { MobileMapTourCard } from './map/MobileMapTourCard';
 import {
   buildCoordinatePinFromLatLon,
   getBoreholeRecordId,
@@ -1785,12 +1786,27 @@ function HistoricMapTab({
           landmark={filters.selectedLandmark}
           walk={selectedLandmarkWalk}
           hasUserLocation={Boolean(gps.userLocation)}
+          userLocation={gps.userLocation}
           story={filters.selectedLandmarkStory}
           activeTrailStories={filters.activeTrailStories}
           galleryItem={filters.selectedGalleryItem}
+          secondaryGalleryItems={filters.secondaryGalleryItems}
           onClose={handleCloseMobilePinCard}
           onOpenStory={onOpenStory}
+          onJumpToCompare={onJumpToCompare}
           onSelectImage={onSelectImage}
+        />
+      )}
+
+      {isMobileViewport && tourActive && !moreToolsOpen && (
+        <MobileMapTourCard
+          activeTourId={activeTour.id}
+          activeTourTitle={activeTour.title}
+          activeTourStop={activeTourStop}
+          tourStepIndex={tourStepIndex}
+          activeTourStopsLength={activeTourStops.length}
+          onApplyTourStop={applyTourStop}
+          onExitTour={handleToggleTour}
         />
       )}
 

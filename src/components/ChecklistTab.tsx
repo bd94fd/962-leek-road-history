@@ -1361,7 +1361,7 @@ export default function ChecklistTab({
     filteredHomonyms.length +
     filteredSecondaryLeads.length;
 
-  // Auto-switch between Homeowner Checklist and Archive Research Queue when controlled URL params target a queue filter
+  // Auto-switch to Archive Research Queue when controlled URL params target a queue filter
   useEffect(() => {
     if (
       (controlledQueueTypeFilter !== undefined && controlledQueueTypeFilter !== 'all') ||
@@ -1371,14 +1371,6 @@ export default function ChecklistTab({
       controlledSecondaryCategoryFilter
     ) {
       setActiveSubTab('research');
-    } else if (
-      controlledQueueTypeFilter === 'all' &&
-      !controlledParishFilter &&
-      !controlledRepoFilter &&
-      !controlledSecondaryLocalityFilter &&
-      !controlledSecondaryCategoryFilter
-    ) {
-      setActiveSubTab('homeowner');
     }
   }, [
     controlledQueueTypeFilter,

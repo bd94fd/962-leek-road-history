@@ -14,6 +14,7 @@ import {
   Play,
   Printer,
   RotateCw,
+  Share2,
   SlidersHorizontal,
   Volume2,
   WifiOff,
@@ -45,6 +46,7 @@ import { shouldUseExploreCardMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import type { OfflineTrailStatus } from '../utils/offlineTrailStatus';
 import { getRotatingChevronClass } from '../utils/overlayPrimitives';
+import { shareStoryLink } from '../utils/shareStory';
 import {
   buildMultiStopWalkingDirectionsUrl,
   buildWalkingDirectionsUrl,
@@ -355,9 +357,26 @@ interface ExploreBelowFoldProps {
   isOnline: boolean;
   offlineTrailStatus: Omit<
     OfflineTrailStatus,
-    'updateAvailableCount' | 'getTrailState' | 'hasTrailUpdate'
+    | 'updateAvailableCount'
+    | 'getTrailState'
+    | 'hasTrailUpdate'
+    | 'invalidatedTrailIds'
+    | 'isRedownloadingInvalidated'
+    | 'dismissInvalidatedNotice'
+    | 'redownloadInvalidatedTrails'
   > &
-    Partial<Pick<OfflineTrailStatus, 'updateAvailableCount' | 'getTrailState' | 'hasTrailUpdate'>>;
+    Partial<
+      Pick<
+        OfflineTrailStatus,
+        | 'updateAvailableCount'
+        | 'getTrailState'
+        | 'hasTrailUpdate'
+        | 'invalidatedTrailIds'
+        | 'isRedownloadingInvalidated'
+        | 'dismissInvalidatedNotice'
+        | 'redownloadInvalidatedTrails'
+      >
+    >;
   getTrailCount?: (adventureId: WalkingAdventureId) => {
     spotted: number;
     total: number;
@@ -445,6 +464,10 @@ export default function ExploreBelowFold({
   const [isLoadingAllFilms, setIsLoadingAllFilms] = useState(false);
   const [filmsLoadError, setFilmsLoadError] = useState(false);
   const [openTrailMenuId, setOpenTrailMenuId] = useState<WalkingAdventureId | null>(null);
+  const [sharedStoryFeedback, setSharedStoryFeedback] = useState<{
+    id: string;
+    message: string;
+  } | null>(null);
   const isMountedRef = useRef(true);
   const storiesSectionRef = useRef<HTMLElement | null>(null);
   const trailsDrawerRef = useRef<HTMLElement | null>(null);
@@ -456,6 +479,10 @@ export default function ExploreBelowFold({
     updateAvailableCount = 0,
     savingTrailId,
     offlineError,
+    invalidatedTrailIds = [],
+    isRedownloadingInvalidated = false,
+    dismissInvalidatedNotice,
+    redownloadInvalidatedTrails,
     saveTrail,
     isTrailSaved,
     hasTrailUpdate = () => false,
@@ -467,6 +494,28 @@ export default function ExploreBelowFold({
       isMountedRef.current = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!sharedStoryFeedback) return undefined;
+    const timer = window.setTimeout(() => setSharedStoryFeedback(null), 2400);
+    return () => window.clearTimeout(timer);
+  }, [sharedStoryFeedback]);
+
+  const handleShareStoryCard = async (story: LocalStorySummary) => {
+    const outcome = await shareStoryLink({
+      storyId: story.id,
+      title: story.title,
+      hook: story.hook,
+    });
+    if (!isMountedRef.current) return;
+    if (outcome === 'shared') {
+      setSharedStoryFeedback({ id: story.id, message: 'Story shared' });
+    } else if (outcome === 'copied') {
+      setSharedStoryFeedback({ id: story.id, message: 'Link copied' });
+    } else if (outcome === 'failed') {
+      setSharedStoryFeedback({ id: story.id, message: 'Copy link from address bar' });
+    }
+  };
 
   // Sync external search query (e.g. "View all in Explore" or URL #q=)
   useEffect(() => {
@@ -958,6 +1007,35 @@ export default function ExploreBelowFold({
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                       </span>
                       <div className="relative z-10 flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          data-testid={`story-card-share-${story.id}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void handleShareStoryCard(story);
+                          }}
+                          aria-label={
+                            sharedStoryFeedback?.id === story.id
+                              ? `${sharedStoryFeedback.message}: ${story.title}`
+                              : `Share story: ${story.title}`
+                          }
+                          className="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-h-[40px] px-3 py-1.5 rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted hover:border-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
+                        >
+                          {sharedStoryFeedback?.id === story.id ? (
+                            <>
+                              <Check
+                                className="w-3.5 h-3.5 shrink-0 text-[#3E5C45]"
+                                aria-hidden="true"
+                              />
+                              <span>{sharedStoryFeedback.message}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              <span>Share</span>
+                            </>
+                          )}
+                        </button>
                         {onJumpToGalleryQuery && (
                           <button
                             type="button"
@@ -1132,6 +1210,59 @@ export default function ExploreBelowFold({
             </button>
           </div>
         </div>
+
+        {invalidatedTrailIds.length > 0 && (
+          <div
+            role="status"
+            aria-live="polite"
+            data-testid="offline-trails-invalidated-notice"
+            className="print-hidden px-4 sm:px-5 py-3 bg-[#FDF3E7] border-t border-[#E7D09D] flex flex-wrap items-center justify-between gap-3"
+          >
+            <div className="min-w-0 flex-1 space-y-0.5">
+              <p className="text-xs sm:text-sm font-semibold text-ink-primary">
+                Saved offline trails need re-downloading after a site update.
+              </p>
+              {!isOnline && (
+                <p className="text-xs text-ink-secondary">
+                  Connect to Wi-Fi or mobile data to re-download your saved trails.
+                </p>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {isOnline && redownloadInvalidatedTrails && (
+                <button
+                  type="button"
+                  data-testid="redownload-invalidated-trails-btn"
+                  disabled={isRedownloadingInvalidated || savingTrailId !== null}
+                  onClick={() => void redownloadInvalidatedTrails()}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-full bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  <RotateCw
+                    className={`w-3.5 h-3.5 shrink-0 ${
+                      isRedownloadingInvalidated ? 'animate-spin motion-reduce:animate-none' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {isRedownloadingInvalidated ? 'Re-downloading…' : 'Re-download saved trails'}
+                  </span>
+                </button>
+              )}
+              {dismissInvalidatedNotice && (
+                <button
+                  type="button"
+                  data-testid="dismiss-invalidated-trails-btn"
+                  onClick={dismissInvalidatedNotice}
+                  aria-label="Dismiss offline trail update notice"
+                  className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-full bg-white text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Dismiss</span>
+                </button>
+              )}
+            </div>
+          </div>
+        )}
 
         {trailsPassportOpen && (
           <div

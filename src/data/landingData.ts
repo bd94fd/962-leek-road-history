@@ -12,7 +12,7 @@ export const SOURCES_COUNT = 3047;
 
 export const VIDEOS_COUNT = 20;
 
-export const STORIES_COUNT = 28;
+export const STORIES_COUNT = 32;
 
 export const FEATURED_STORY = {
   id: 'steam-trains-down-the-road',

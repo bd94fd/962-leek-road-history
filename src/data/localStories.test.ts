@@ -37,11 +37,15 @@ describe('localStories verified archive dataset', () => {
 
       expect(adventureIds.has(story.adventureId)).toBe(true);
       expect(landmarkById.has(story.landmarkId)).toBe(true);
-      // Exclude house-specific/terrace-bay pins from default local history story feed
+      // Exclude house-specific/terrace-bay pins except the dedicated 962 Leek Road & Trent Terrace anchor story
       const landmark = landmarkById.get(story.landmarkId);
       expect(landmark).toBeDefined();
-      expect(landmark?.isTarget).not.toBe(true);
-      expect(landmark?.category).not.toBe('Terrace & Architecture');
+      if (story.id === '962-leek-road-trent-terrace') {
+        expect(landmark?.isTarget).toBe(true);
+      } else {
+        expect(landmark?.isTarget).not.toBe(true);
+        expect(landmark?.category).not.toBe('Terrace & Architecture');
+      }
 
       expect(galleryFiles.has(story.heroImageFile)).toBe(true);
       for (const extra of story.galleryImageFiles ?? []) {
@@ -67,7 +71,11 @@ describe('localStories verified archive dataset', () => {
     expect(ENRICHED_LOCAL_STORIES).toHaveLength(LOCAL_STORIES.length);
     for (const story of ENRICHED_LOCAL_STORIES) {
       expect(story.walk.shortLabel).toMatch(/min walk|Right outside/i);
-      expect(story.walk.meters).toBeGreaterThan(0);
+      if (story.id === '962-leek-road-trent-terrace') {
+        expect(story.walk.meters).toBeGreaterThanOrEqual(0);
+      } else {
+        expect(story.walk.meters).toBeGreaterThan(0);
+      }
     }
 
     const stationStory = getStoryForLandmark('bucknall-northwood-station');
@@ -104,7 +112,7 @@ describe('localStories verified archive dataset', () => {
     }
 
     // Fix 1: Every story in LOCAL_STORY_SUMMARIES carries valid timelineEras so 100% of stories appear in Story Chapters
-    expect(LOCAL_STORY_SUMMARIES).toHaveLength(28);
+    expect(LOCAL_STORY_SUMMARIES).toHaveLength(32);
     for (const story of LOCAL_STORY_SUMMARIES) {
       expect(story.timelineEras.length, `${story.id} missing timelineEras`).toBeGreaterThan(0);
       expect(['core', 'extension']).toContain(story.routeTier);
@@ -333,5 +341,55 @@ describe('localStories verified archive dataset', () => {
         `${story.id} must link at least 1 2000+ photograph (excluding maps/plans/diagrams)`
       ).toBeGreaterThanOrEqual(1);
     }
+  });
+
+  it('keeps story prose, hooks, quick facts, and walking clues free of raw archival reference codes', () => {
+    const rawArchivalCodePatterns: readonly { label: string; pattern: RegExp }[] = [
+      { label: 'TNA prefix', pattern: /\bTNA\b/ },
+      { label: 'SRO / Staffs RO prefix', pattern: /\b(?:Staffs\s+RO|SRO)\b/ },
+      { label: 'NHLE code', pattern: /\bNHLE\b/ },
+      { label: 'WMO code', pattern: /\bWMO\s*\d+/ },
+      { label: 'WSAS citation', pattern: /\bWSAS\b/ },
+      { label: 'Past Track Ref. number', pattern: /\b(?:Ref\.?\s*\d+|Past\s+Track\s+\d+)\b/i },
+      { label: 'Geograph numeric ID', pattern: /\bGeograph\s+\d+\b/i },
+      { label: 'Aerofilms flight code', pattern: /\b(?:EPW|EAW)\d{5,}\b/ },
+      { label: 'British Library shelfmark', pattern: /\bBL\s+Cotton\b/ },
+      { label: 'Command Paper code', pattern: /\bCmd\.?\s*\d+\b/ },
+      { label: 'Statutory Instrument code', pattern: /\bSI\s+\d{4}\/\d+\b/ },
+      { label: 'Regnal statute citation', pattern: /\b\d+\s+(?:Vict|Geo|Edw|Will|Eliz)\./i },
+      {
+        label: 'London Gazette issue or supplement number',
+        pattern: /\b(?:London\s+)?Gazette\s+(?:Issue|Supplement|No\.?)\s*\d+/i,
+      },
+      { label: 'Gazette issue number', pattern: /\bIssues?\s+\d{4,6}\b/i },
+      { label: 'Archive class/piece shelfmark', pattern: /\b[A-Z]{1,4}\s*\d+\/\d+/ },
+      { label: 'County record shelfmark', pattern: /\b(?:D\d+|D\([A-Z]\)|SD\d+)\/\d+/ },
+      { label: 'Quarter Sessions or OS trig code', pattern: /\b(?:Q\/[A-Z]+\/\d+|SJ\/\d+\/)/ },
+      { label: 'Diocesan or Lambeth shelfmark', pattern: /\b(?:B\/[A-Z]\/\d+\/\d+|ECE\/\d+\/)/ },
+      { label: 'Bare 6-8 digit catalogue number', pattern: /\b\d{6,8}\b/ },
+    ];
+
+    const violations: string[] = [];
+    for (const story of LOCAL_STORIES) {
+      const fields: readonly [string, string][] = [
+        ['hook', story.hook],
+        ...story.paragraphs.map((text, idx): [string, string] => [`paragraphs[${idx}]`, text]),
+        ['didYouKnow', story.didYouKnow],
+        ['spotToday', story.spotToday],
+      ];
+      for (const [field, text] of fields) {
+        for (const { label, pattern } of rawArchivalCodePatterns) {
+          const match = text.match(pattern);
+          if (match) {
+            violations.push(`${story.id}.${field} matched ${label}: "${match[0]}"`);
+          }
+        }
+      }
+    }
+
+    expect(
+      violations,
+      `Found raw archival reference codes in story prose (move citations to sourceIds):\n${violations.join('\n')}`
+    ).toEqual([]);
   });
 });

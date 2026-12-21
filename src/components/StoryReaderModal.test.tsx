@@ -93,7 +93,7 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     );
 
     // Top trail progress header (stacked on mobile, inline on sm+)
-    expect(screen.getByText('Stop 1 of 8')).toBeTruthy();
+    expect(screen.getByText('Stop 1 of 10')).toBeTruthy();
     expect(screen.getByText('Trains & Canal Walk')).toBeTruthy();
 
     // Play read-aloud (spoken-first documentary script)

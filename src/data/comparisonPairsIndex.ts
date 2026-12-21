@@ -269,6 +269,22 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'bethesda-methodist-chapel-hanley',
     'bethesda-chapel-albion-street-1964',
   ],
+  '962-leek-road-trent-terrace': [
+    'trent-terrace-facade',
+    'leek-road-cartography',
+    'trent-terrace-rightmove-frontages',
+    'trent-terrace-rightmove-interiors-gardens',
+  ],
+  'hardmans-tar-works-milton-works': ['british-aluminium-factory-bridge-milton'],
+  'bentilee-ubberley-postwar-renewal': [
+    'dividy-road-bucknall-bentilee',
+    'dividy-road-bucknall-1985-2014',
+  ],
+  'hanley-etruria-gasworks-and-junction': [
+    'etruria-staircase-lock-caldon-junction',
+    'etruria-industrial-museum-bone-mill',
+    'etruria-junction-caldon-milepost',
+  ],
 };
 
 /**

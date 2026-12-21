@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Check,
   Compass,
   ExternalLink,
   Eye,
@@ -9,10 +10,11 @@ import {
   Navigation,
   Pause,
   Play,
+  Share2,
   Volume2,
   X,
 } from 'lucide-react';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   useAudioTourActionsOptional,
   useAudioTourPlaybackOptional,
@@ -20,6 +22,7 @@ import {
 import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
 import { getExploreMediaEntry } from '../utils/exploreMedia';
+import { shareStoryLink } from '../utils/shareStory';
 import {
   buildWalkingDirectionsUrl,
   computeBearingDegrees,
@@ -90,6 +93,27 @@ const LOCAL_ANCHORS: readonly LocalAnchor[] = [
     lat: 53.039,
     lon: -2.1427,
   },
+  {
+    id: 'hanley-park-joiners-square',
+    label: 'Hanley Park / Joiners Square',
+    shortLabel: 'Hanley Park',
+    lat: 53.0146,
+    lon: -2.1759,
+  },
+  {
+    id: 'northwood',
+    label: 'Northwood',
+    shortLabel: 'Northwood',
+    lat: 53.02815,
+    lon: -2.16589,
+  },
+  {
+    id: 'birches-head',
+    label: 'Birches Head',
+    shortLabel: 'Birches Head',
+    lat: 53.030985,
+    lon: -2.151903,
+  },
 ];
 
 interface LookAroundYouPanelProps {
@@ -116,8 +140,33 @@ export default function LookAroundYouPanel({
   const [gpsMessage, setGpsMessage] = useState<string | null>(() =>
     externalUserLocation ? 'Showing the 3 closest verified stories to your current spot.' : null
   );
+  const [shareFeedback, setShareFeedback] = useState<{ id: string; message: string } | null>(null);
   const audioPlayback = useAudioTourPlaybackOptional();
   const audioActions = useAudioTourActionsOptional();
+
+  useEffect(() => {
+    if (!shareFeedback) return;
+    const timer = window.setTimeout(() => setShareFeedback(null), 2600);
+    return () => window.clearTimeout(timer);
+  }, [shareFeedback]);
+
+  const handleShareNearbyStory = useCallback(
+    async (story: { id: string; title: string; hook: string }) => {
+      const outcome = await shareStoryLink({
+        storyId: story.id,
+        title: story.title,
+        hook: story.hook,
+      });
+      if (outcome === 'shared') {
+        setShareFeedback({ id: story.id, message: 'Story shared' });
+      } else if (outcome === 'copied') {
+        setShareFeedback({ id: story.id, message: 'Link copied' });
+      } else if (outcome === 'failed') {
+        setShareFeedback({ id: story.id, message: 'Copy link' });
+      }
+    },
+    []
+  );
 
   const activeAnchor = useMemo(
     () => LOCAL_ANCHORS.find((anchor) => anchor.id === selectedAnchorId) ?? LOCAL_ANCHORS[0],
@@ -427,11 +476,40 @@ export default function LookAroundYouPanel({
                         <span>Map</span>
                       </button>
                     )}
+                    <button
+                      type="button"
+                      data-testid={`look-around-share-${story.id}`}
+                      onClick={() => void handleShareNearbyStory(story)}
+                      aria-label={
+                        shareFeedback?.id === story.id
+                          ? `${shareFeedback.message}: ${story.title}`
+                          : `Share story: ${story.title}`
+                      }
+                      className="inline-flex items-center justify-center gap-1 min-w-[44px] min-h-[44px] px-3 py-2 rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      {shareFeedback?.id === story.id ? (
+                        <>
+                          <Check
+                            className="w-3.5 h-3.5 shrink-0 text-[#3E5C45]"
+                            aria-hidden="true"
+                          />
+                          <span>{shareFeedback.message}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>Share</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 </div>
               </article>
             );
           })}
+        </div>
+        <div role="status" aria-live="polite" className="sr-only">
+          {shareFeedback ? `${shareFeedback.message}` : ''}
         </div>
       </div>
     </section>

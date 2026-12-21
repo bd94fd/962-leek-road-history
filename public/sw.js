@@ -1,6 +1,6 @@
 const APP_CACHE = 'bucknall-archive-app-__BUILD_CACHE_VERSION__';
 const IMAGE_CACHE = 'bucknall-archive-images-v1';
-const AUDIO_CACHE = 'bucknall-archive-audio-v4';
+const AUDIO_CACHE = 'bucknall-archive-audio-v5';
 const SAVED_TRAIL_CACHE = 'bucknall-archive-saved-trails-v1';
 const MAX_IMAGE_CACHE_ENTRIES = 150;
 const MAX_AUDIO_CACHE_ENTRIES = 120;
@@ -116,6 +116,27 @@ self.addEventListener('message', (event) => {
     })();
     if (typeof event.waitUntil === 'function') {
       event.waitUntil(verifyWork);
+    }
+    return;
+  }
+
+  if (payload?.type === 'CLEAR_SAVED_TRAIL_CACHE') {
+    const clearWork = (async () => {
+      try {
+        await caches.delete(SAVED_TRAIL_CACHE);
+        replyTarget?.postMessage?.({
+          type: 'CLEAR_SAVED_TRAIL_CACHE_RESULT',
+          ok: true,
+        });
+      } catch {
+        replyTarget?.postMessage?.({
+          type: 'CLEAR_SAVED_TRAIL_CACHE_RESULT',
+          ok: false,
+        });
+      }
+    })();
+    if (typeof event.waitUntil === 'function') {
+      event.waitUntil(clearWork);
     }
     return;
   }

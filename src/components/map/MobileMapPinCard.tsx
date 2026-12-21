@@ -1,26 +1,49 @@
-import { BookOpen, Footprints, Image as ImageIcon, Pause, Play, Volume2, X } from 'lucide-react';
-import { memo, useMemo } from 'react';
+import {
+  BookOpen,
+  Check,
+  ChevronDown,
+  Columns2,
+  ExternalLink,
+  Footprints,
+  Image as ImageIcon,
+  Navigation,
+  Pause,
+  Play,
+  Share2,
+  Volume2,
+  X,
+} from 'lucide-react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import { AUDIO_NARRATION_ENABLED } from '../../constants/featureFlags';
 import {
   useAudioTourActionsOptional,
   useAudioTourPlaybackOptional,
 } from '../../contexts/audioTourTypes';
+import {
+  findComparisonIdsForLandmark,
+  getComparisonPairLabel,
+} from '../../data/comparisonPairsIndex';
 import { ENRICHED_LOCAL_STORIES, type EnrichedLocalStory } from '../../data/localStories';
 import { GUIDED_TOURS, type MapLandmark } from '../../data/mapData';
 import { MAP_PLATE_ITEMS } from '../../data/mapPlatesIndex';
 import type { GalleryItem } from '../../data/types';
-import type { WalkingDistanceInfo } from '../../utils/walkingDistance';
+import { getRotatingChevronClass } from '../../utils/overlayPrimitives';
+import { shareStoryLink } from '../../utils/shareStory';
+import { buildWalkingDirectionsUrl, type WalkingDistanceInfo } from '../../utils/walkingDistance';
 import { ResponsivePicture } from '../ResponsivePicture';
 
 interface MobileMapPinCardProps {
   landmark: MapLandmark;
   walk: WalkingDistanceInfo;
   hasUserLocation: boolean;
+  userLocation?: { lat: number; lon: number } | null;
   story: EnrichedLocalStory | undefined;
   activeTrailStories: readonly EnrichedLocalStory[];
   galleryItem: GalleryItem | null;
+  secondaryGalleryItems?: GalleryItem[];
   onClose: () => void;
   onOpenStory?: (story: EnrichedLocalStory, stories: readonly EnrichedLocalStory[]) => void;
+  onJumpToCompare?: (pairId: string) => void;
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
 }
 
@@ -89,20 +112,45 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
   landmark,
   walk,
   hasUserLocation,
+  userLocation = null,
   story,
   activeTrailStories,
   galleryItem,
+  secondaryGalleryItems = [],
   onClose,
   onOpenStory,
+  onJumpToCompare,
   onSelectImage,
 }: MobileMapPinCardProps) {
   const audioActions = useAudioTourActionsOptional();
   const audioPlayback = useAudioTourPlaybackOptional();
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [shareFeedback, setShareFeedback] = useState<string | null>(null);
+
+  useEffect(() => {
+    void landmark.id;
+    setDetailsOpen(false);
+    setShareFeedback(null);
+  }, [landmark.id]);
+
+  useEffect(() => {
+    if (!shareFeedback) return undefined;
+    const timer = window.setTimeout(() => setShareFeedback(null), 2400);
+    return () => window.clearTimeout(timer);
+  }, [shareFeedback]);
 
   const plainSentence = useMemo(
     () => extractFirstPlainSentence(story ? story.hook : landmark.summary),
     [story, landmark.summary]
   );
+
+  const comparisonPairIds = useMemo(() => findComparisonIdsForLandmark(landmark.id), [landmark.id]);
+
+  const hasExpandedDetails = useMemo(() => {
+    if (story) return false;
+    const fullSummary = landmark.summary.replace(/\s+/g, ' ').trim();
+    return fullSummary.length > plainSentence.length || secondaryGalleryItems.length > 0;
+  }, [story, landmark.summary, plainSentence, secondaryGalleryItems.length]);
 
   const guidedStopAudio = useMemo(
     () => (story ? null : findGuidedAudioStopForLandmark(landmark.id)),
@@ -144,17 +192,49 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
     }
   };
 
+  const handleShareStoryClick = async () => {
+    if (!story) return;
+    const outcome = await shareStoryLink({
+      storyId: story.id,
+      title: story.title,
+      hook: story.hook,
+    });
+    if (outcome === 'shared') {
+      setShareFeedback('Story shared');
+    } else if (outcome === 'copied') {
+      setShareFeedback('Link copied');
+    } else if (outcome === 'failed') {
+      setShareFeedback('Copy link from address bar');
+    }
+  };
+
+  const directionsUrl = useMemo(
+    () => buildWalkingDirectionsUrl(landmark.lat, landmark.lon, userLocation),
+    [landmark.lat, landmark.lon, userLocation]
+  );
+
+  const allLandmarkPhotos = useMemo(() => {
+    const items: GalleryItem[] = [];
+    if (galleryItem) items.push(galleryItem);
+    for (const item of secondaryGalleryItems) {
+      if (!items.some((existing) => existing.file === item.file)) {
+        items.push(item);
+      }
+    }
+    return items.length > 0 ? items : MAP_PLATE_ITEMS;
+  }, [galleryItem, secondaryGalleryItems]);
+
   return (
     <aside
       data-testid="mobile-map-pin-card"
       aria-label={`Selected place: ${landmark.shortTitle}`}
-      className="sheet-reveal md:hidden fixed inset-x-3 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px)+0.5rem)] z-40 rounded-2xl bg-white border border-border-hairline shadow-modal p-3.5 space-y-3"
+      className="sheet-reveal md:hidden fixed inset-x-3 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+var(--audio-miniplayer-clearance,0px)+env(safe-area-inset-bottom,0px)+0.5rem)] z-40 max-h-[calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-var(--audio-miniplayer-clearance,0px)-10rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white border border-border-hairline shadow-modal p-3.5 space-y-3"
     >
       <div className="flex items-start gap-3">
         {galleryItem && (
           <button
             type="button"
-            onClick={() => onSelectImage(galleryItem, MAP_PLATE_ITEMS)}
+            onClick={() => onSelectImage(galleryItem, allLandmarkPhotos)}
             aria-label={`View larger photo of ${landmark.shortTitle}`}
             className="shrink-0 w-20 h-20 rounded-xl bg-surface-muted border border-control-border overflow-hidden flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
           >
@@ -197,9 +277,44 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
             </button>
           </div>
 
-          <p className="text-sm text-ink-secondary leading-relaxed">{plainSentence}</p>
+          <p className="text-sm text-ink-secondary leading-relaxed">
+            {detailsOpen ? landmark.summary : plainSentence}
+          </p>
         </div>
       </div>
+
+      {detailsOpen && secondaryGalleryItems.length > 0 && (
+        <div
+          data-testid="mobile-pin-secondary-photos"
+          className="view-reveal pt-2 border-t border-border-hairline space-y-2"
+        >
+          <p className="text-xs font-semibold text-ink-primary m-0">
+            More archive photos ({secondaryGalleryItems.length})
+          </p>
+          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+            {secondaryGalleryItems.slice(0, 6).map((item) => (
+              <button
+                key={item.file}
+                type="button"
+                onClick={() => onSelectImage(item, allLandmarkPhotos)}
+                aria-label={`View photo: ${item.caption}`}
+                className="shrink-0 w-16 h-16 rounded-xl bg-surface-muted border border-control-border overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+              >
+                <ResponsivePicture
+                  file={item.file}
+                  alt=""
+                  variant={item.variant}
+                  mode="thumbnail"
+                  sizes="64px"
+                  loading="lazy"
+                  pictureClassName="w-full h-full flex items-center justify-center"
+                  className="w-full h-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="flex items-center gap-2">
         {story && onOpenStory ? (
@@ -214,7 +329,7 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
         ) : galleryItem ? (
           <button
             type="button"
-            onClick={() => onSelectImage(galleryItem, MAP_PLATE_ITEMS)}
+            onClick={() => onSelectImage(galleryItem, allLandmarkPhotos)}
             className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
           >
             <ImageIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -251,6 +366,81 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
             <span>{isThisPlaying ? 'Pause' : isThisActive ? 'Resume' : 'Listen'}</span>
           </button>
         )}
+
+        {story && (
+          <button
+            type="button"
+            data-testid="mobile-pin-share-btn"
+            onClick={() => void handleShareStoryClick()}
+            aria-label={
+              shareFeedback ? `${shareFeedback}: ${story.title}` : `Share story: ${story.title}`
+            }
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-3 py-2 rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer shrink-0"
+          >
+            {shareFeedback ? (
+              <Check className="w-4 h-4 text-[#3E5C45] shrink-0" aria-hidden="true" />
+            ) : (
+              <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+            )}
+          </button>
+        )}
+      </div>
+
+      {/* Compact Secondary Actions Row (Compare Then & Now, Directions, More details) */}
+      {(comparisonPairIds.length > 0 && onJumpToCompare) || !story ? (
+        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-border-hairline/80">
+          {comparisonPairIds.length > 0 && onJumpToCompare && (
+            <button
+              type="button"
+              data-testid="mobile-pin-compare-btn"
+              onClick={() => onJumpToCompare(comparisonPairIds[0])}
+              aria-label={
+                comparisonPairIds.length > 1
+                  ? `Compare Then & Now: ${getComparisonPairLabel(comparisonPairIds[0])}`
+                  : `Compare Then & Now for ${landmark.shortTitle}`
+              }
+              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Compare Then &amp; Now</span>
+            </button>
+          )}
+
+          {!story && (
+            <a
+              data-testid="mobile-pin-directions-link"
+              href={directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-[#1F5E5B]/10 text-[#1F5E5B] border border-[#1F5E5B]/35 hover:bg-[#1F5E5B]/15 text-xs font-semibold"
+            >
+              <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Directions</span>
+              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+              <span className="sr-only"> (opens in new tab)</span>
+            </a>
+          )}
+
+          {hasExpandedDetails && (
+            <button
+              type="button"
+              data-testid="mobile-pin-more-details-btn"
+              aria-expanded={detailsOpen}
+              onClick={() => setDetailsOpen((prev) => !prev)}
+              className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <span>{detailsOpen ? 'Less details' : 'More details'}</span>
+              <ChevronDown
+                className={getRotatingChevronClass(detailsOpen, 'w-3.5 h-3.5')}
+                aria-hidden="true"
+              />
+            </button>
+          )}
+        </div>
+      ) : null}
+
+      <div role="status" aria-live="polite" className="sr-only">
+        {shareFeedback ?? ''}
       </div>
     </aside>
   );

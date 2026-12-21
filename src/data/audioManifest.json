@@ -19,7 +19,7 @@
         "durationSec": 76.49,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.43
           },
           {
@@ -41,7 +41,7 @@
         "durationSec": 69.64,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.28
           },
           {
@@ -65,7 +65,7 @@
         "durationSec": 101.78,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.01
           },
           {
@@ -87,7 +87,7 @@
         "durationSec": 92.75,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.77
           },
           {
@@ -111,7 +111,7 @@
         "durationSec": 82.19,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.96
           },
           {
@@ -133,7 +133,7 @@
         "durationSec": 77.88,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.75
           },
           {
@@ -157,7 +157,7 @@
         "durationSec": 71.71,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.81
           },
           {
@@ -179,7 +179,7 @@
         "durationSec": 69.51,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.58
           },
           {
@@ -203,7 +203,7 @@
         "durationSec": 90.45,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.5
           },
           {
@@ -225,7 +225,7 @@
         "durationSec": 85.6,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.28
           },
           {
@@ -249,7 +249,7 @@
         "durationSec": 60.47,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.98
           },
           {
@@ -271,7 +271,7 @@
         "durationSec": 57.01,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.17
           },
           {
@@ -295,7 +295,7 @@
         "durationSec": 80.54,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.73
           },
           {
@@ -317,7 +317,7 @@
         "durationSec": 77.58,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.5
           },
           {
@@ -341,7 +341,7 @@
         "durationSec": 52.94,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.55
           },
           {
@@ -363,7 +363,7 @@
         "durationSec": 49.33,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.68
           },
           {
@@ -387,7 +387,7 @@
         "durationSec": 72.32,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.69
           },
           {
@@ -409,7 +409,7 @@
         "durationSec": 67.45,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.38
           },
           {
@@ -433,7 +433,7 @@
         "durationSec": 99.29,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.03
           },
           {
@@ -455,7 +455,7 @@
         "durationSec": 90.92,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.64
           },
           {
@@ -479,7 +479,7 @@
         "durationSec": 87.18,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.94
           },
           {
@@ -501,7 +501,7 @@
         "durationSec": 82.77,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.28
           },
           {
@@ -525,7 +525,7 @@
         "durationSec": 90.94,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.28
           },
           {
@@ -547,7 +547,7 @@
         "durationSec": 82.81,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.56
           },
           {
@@ -571,8 +571,8 @@
         "durationSec": 62.44,
         "segments": [
           {
-            "startSec": 0.0,
-            "endSec": 2.0
+            "startSec": 0,
+            "endSec": 2
           },
           {
             "startSec": 2.6,
@@ -593,7 +593,7 @@
         "durationSec": 59.55,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.36
           },
           {
@@ -617,7 +617,7 @@
         "durationSec": 85.26,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.45
           },
           {
@@ -639,7 +639,7 @@
         "durationSec": 78.54,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.37
           },
           {
@@ -663,7 +663,7 @@
         "durationSec": 72.37,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.9
           },
           {
@@ -685,7 +685,7 @@
         "durationSec": 68.29,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.07
           },
           {
@@ -706,10 +706,10 @@
     "story:botteslow-eastwood-industrial-corridor": {
       "male": {
         "src": "/audio/male/story-botteslow-eastwood-industrial-corridor.mp3",
-        "durationSec": 76.0,
+        "durationSec": 76,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.15
           },
           {
@@ -722,7 +722,7 @@
           },
           {
             "startSec": 49.38,
-            "endSec": 76.0
+            "endSec": 76
           }
         ]
       },
@@ -731,7 +731,7 @@
         "durationSec": 71.69,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.99
           },
           {
@@ -755,7 +755,7 @@
         "durationSec": 82.52,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.81
           },
           {
@@ -777,7 +777,7 @@
         "durationSec": 78.52,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.69
           },
           {
@@ -801,7 +801,7 @@
         "durationSec": 82.38,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.86
           },
           {
@@ -823,7 +823,7 @@
         "durationSec": 74.38,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.98
           },
           {
@@ -847,7 +847,7 @@
         "durationSec": 56.63,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.51
           },
           {
@@ -869,7 +869,7 @@
         "durationSec": 52.46,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.34
           },
           {
@@ -893,7 +893,7 @@
         "durationSec": 70.26,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.81
           },
           {
@@ -915,7 +915,7 @@
         "durationSec": 64.69,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.28
           },
           {
@@ -939,7 +939,7 @@
         "durationSec": 71.73,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.68
           },
           {
@@ -961,7 +961,7 @@
         "durationSec": 63.24,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.6
           },
           {
@@ -985,7 +985,7 @@
         "durationSec": 84.3,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.9
           },
           {
@@ -1007,7 +1007,7 @@
         "durationSec": 80.82,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.73
           },
           {
@@ -1031,7 +1031,7 @@
         "durationSec": 77.12,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 5.33
           },
           {
@@ -1053,7 +1053,7 @@
         "durationSec": 71.73,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.22
           },
           {
@@ -1077,7 +1077,7 @@
         "durationSec": 90.73,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.64
           },
           {
@@ -1099,7 +1099,7 @@
         "durationSec": 86.12,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.39
           },
           {
@@ -1123,7 +1123,7 @@
         "durationSec": 93.84,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 6.24
           },
           {
@@ -1145,7 +1145,7 @@
         "durationSec": 86.05,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.84
           },
           {
@@ -1169,7 +1169,7 @@
         "durationSec": 71.29,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 1.91
           },
           {
@@ -1191,7 +1191,7 @@
         "durationSec": 69.24,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 1.94
           },
           {
@@ -1215,7 +1215,7 @@
         "durationSec": 76.98,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.62
           },
           {
@@ -1237,7 +1237,7 @@
         "durationSec": 71.62,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.23
           },
           {
@@ -1261,7 +1261,7 @@
         "durationSec": 73.1,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.88
           },
           {
@@ -1283,12 +1283,12 @@
         "durationSec": 64.24,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.03
           },
           {
             "startSec": 4.63,
-            "endSec": 29.0
+            "endSec": 29
           },
           {
             "startSec": 29.42,
@@ -1307,7 +1307,7 @@
         "durationSec": 31.06,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.32
           },
           {
@@ -1325,7 +1325,7 @@
         "durationSec": 26.49,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.98
           },
           {
@@ -1345,7 +1345,7 @@
         "durationSec": 27.43,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.3
           },
           {
@@ -1363,7 +1363,7 @@
         "durationSec": 26.19,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.13
           },
           {
@@ -1383,7 +1383,7 @@
         "durationSec": 36.54,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.22
           },
           {
@@ -1401,7 +1401,7 @@
         "durationSec": 35.54,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.64
           },
           {
@@ -1421,7 +1421,7 @@
         "durationSec": 48.62,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 5.11
           },
           {
@@ -1439,7 +1439,7 @@
         "durationSec": 42.99,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.71
           },
           {
@@ -1459,7 +1459,7 @@
         "durationSec": 46.53,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.01
           },
           {
@@ -1477,7 +1477,7 @@
         "durationSec": 44.46,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.22
           },
           {
@@ -1485,7 +1485,7 @@
             "endSec": 27.58
           },
           {
-            "startSec": 28.0,
+            "startSec": 28,
             "endSec": 44.46
           }
         ]
@@ -1497,7 +1497,7 @@
         "durationSec": 32.47,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.92
           },
           {
@@ -1515,7 +1515,7 @@
         "durationSec": 28.92,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.49
           },
           {
@@ -1535,7 +1535,7 @@
         "durationSec": 18.82,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.49
           },
           {
@@ -1553,7 +1553,7 @@
         "durationSec": 16.91,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.6
           },
           {
@@ -1573,7 +1573,7 @@
         "durationSec": 21.65,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.58
           },
           {
@@ -1591,7 +1591,7 @@
         "durationSec": 19.54,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.19
           },
           {
@@ -1599,7 +1599,7 @@
             "endSec": 12.58
           },
           {
-            "startSec": 13.0,
+            "startSec": 13,
             "endSec": 19.54
           }
         ]
@@ -1611,7 +1611,7 @@
         "durationSec": 26.13,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.79
           },
           {
@@ -1629,7 +1629,7 @@
         "durationSec": 24.15,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.53
           },
           {
@@ -1649,7 +1649,7 @@
         "durationSec": 21.63,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.43
           },
           {
@@ -1667,7 +1667,7 @@
         "durationSec": 19.3,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.11
           },
           {
@@ -1687,7 +1687,7 @@
         "durationSec": 25.15,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.9
           },
           {
@@ -1705,7 +1705,7 @@
         "durationSec": 24.06,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 2.96
           },
           {
@@ -1725,7 +1725,7 @@
         "durationSec": 33.36,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.39
           },
           {
@@ -1743,7 +1743,7 @@
         "durationSec": 30.61,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.26
           },
           {
@@ -1753,6 +1753,190 @@
           {
             "startSec": 16.92,
             "endSec": 30.61
+          }
+        ]
+      }
+    },
+    "story:962-leek-road-trent-terrace": {
+      "male": {
+        "src": "/audio/male/story-962-leek-road-trent-terrace.mp3",
+        "durationSec": 104.78,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 3.69
+          },
+          {
+            "startSec": 4.29,
+            "endSec": 31.59
+          },
+          {
+            "startSec": 32.01,
+            "endSec": 68.37
+          },
+          {
+            "startSec": 68.79,
+            "endSec": 104.78
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-962-leek-road-trent-terrace.mp3",
+        "durationSec": 115.3,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 4.01
+          },
+          {
+            "startSec": 4.61,
+            "endSec": 34.51
+          },
+          {
+            "startSec": 34.93,
+            "endSec": 75.05
+          },
+          {
+            "startSec": 75.47,
+            "endSec": 115.3
+          }
+        ]
+      }
+    },
+    "story:hardmans-tar-works-milton-works": {
+      "male": {
+        "src": "/audio/male/story-hardmans-tar-works-milton-works.mp3",
+        "durationSec": 76.13,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 3.88
+          },
+          {
+            "startSec": 4.48,
+            "endSec": 29.99
+          },
+          {
+            "startSec": 30.41,
+            "endSec": 54.23
+          },
+          {
+            "startSec": 54.65,
+            "endSec": 76.13
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-hardmans-tar-works-milton-works.mp3",
+        "durationSec": 82.98,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 4.41
+          },
+          {
+            "startSec": 5.01,
+            "endSec": 32.59
+          },
+          {
+            "startSec": 33.01,
+            "endSec": 59.14
+          },
+          {
+            "startSec": 59.56,
+            "endSec": 82.98
+          }
+        ]
+      }
+    },
+    "story:bentilee-ubberley-postwar-renewal": {
+      "male": {
+        "src": "/audio/male/story-bentilee-ubberley-postwar-renewal.mp3",
+        "durationSec": 73.29,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 3.75
+          },
+          {
+            "startSec": 4.35,
+            "endSec": 29.65
+          },
+          {
+            "startSec": 30.07,
+            "endSec": 51.03
+          },
+          {
+            "startSec": 51.45,
+            "endSec": 73.29
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-bentilee-ubberley-postwar-renewal.mp3",
+        "durationSec": 82.27,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 4.26
+          },
+          {
+            "startSec": 4.86,
+            "endSec": 33.34
+          },
+          {
+            "startSec": 33.76,
+            "endSec": 57.71
+          },
+          {
+            "startSec": 58.13,
+            "endSec": 82.27
+          }
+        ]
+      }
+    },
+    "story:hanley-etruria-gasworks-and-junction": {
+      "male": {
+        "src": "/audio/male/story-hanley-etruria-gasworks-and-junction.mp3",
+        "durationSec": 74.14,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 4.18
+          },
+          {
+            "startSec": 4.78,
+            "endSec": 26.19
+          },
+          {
+            "startSec": 26.61,
+            "endSec": 53.87
+          },
+          {
+            "startSec": 54.29,
+            "endSec": 74.14
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-hanley-etruria-gasworks-and-junction.mp3",
+        "durationSec": 81.67,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 4.97
+          },
+          {
+            "startSec": 5.57,
+            "endSec": 28.96
+          },
+          {
+            "startSec": 29.38,
+            "endSec": 59.14
+          },
+          {
+            "startSec": 59.56,
+            "endSec": 81.67
           }
         ]
       }

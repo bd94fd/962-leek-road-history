@@ -132,7 +132,7 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     const canalPill = within(themeGroup).getByRole('button', { name: 'Caldon Canal & Trent' });
     await user.click(canalPill);
     expect(canalPill.getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByText(/Showing \d+ of 28 stories/i)).toBeTruthy();
+    expect(screen.getByText(/Showing \d+ of 32 stories/i)).toBeTruthy();
   });
 
   it('Pillar 3: Map defaults to simplified Tap & See mode with 1900 vs Today toggle, colour-coded local theme pills, and collapsed More map tools', async () => {
@@ -167,7 +167,7 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     expect(screen.getByRole('button', { name: 'Guided Era Tour' })).toBeTruthy();
   });
 
-  it('Pillar 4: Look Around You shows 7 local landmark buttons, 3 closest true stories with pavement clues, and graceful GPS fallback', async () => {
+  it('Pillar 4: Look Around You shows 10 local landmark buttons, 3 closest true stories with pavement clues, and graceful GPS fallback', async () => {
     const user = userEvent.setup();
     const onOpenStory = vi.fn();
     const onShowOnMap = vi.fn();
@@ -188,7 +188,7 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
         name: 'Choose a nearby Bucknall landmark',
       });
       const landmarkButtons = within(landmarkGroup).getAllByRole('button');
-      expect(landmarkButtons).toHaveLength(7);
+      expect(landmarkButtons).toHaveLength(10);
 
       // Tap Caldon Canal / Ivy House -> immediately updates to 3 closest verified stories
       await user.click(within(landmarkGroup).getByRole('button', { name: /Caldon Canal/i }));
@@ -215,21 +215,15 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
   it('Polish items 1, 2, 4 & 5: story-first cards with plain-English photo counts, 9-chapter Timeline browser, Quick Fact & Look for this today above paragraph 1, and clean narrative prose', async () => {
     const user = userEvent.setup();
 
-    // Item 4: Narrative prose & didYouKnow of the 4 cleaned stories are free of raw archival catalogue codes while preserving sourceIds
-    const cleanedIds = [
-      'coal-miners-under-bucknall',
-      'village-school-and-st-marys',
-      'bucknall-hospital-and-ash-hall',
-      'statutory-heritage-caldon-and-abbey',
-    ];
+    // Item 4: Narrative prose, hook, didYouKnow & spotToday of ALL stories are free of raw archival catalogue codes while preserving sourceIds
     const rawCodePattern =
-      /\b(BT\s*31\/|SJ94NE\/|v0047600|1195823|1204508|1038007|1005926|MH\s*12\/)\b/i;
-    for (const id of cleanedIds) {
-      const story = ENRICHED_LOCAL_STORIES.find((s) => s.id === id);
-      expect(story).toBeDefined();
-      expect(story?.sourceIds.length).toBeGreaterThan(0);
-      expect(rawCodePattern.test(story?.didYouKnow ?? '')).toBe(false);
-      for (const p of story?.paragraphs ?? []) {
+      /\b(TNA|Staffs\s+RO|SRO|NHLE|WMO\s*\d+|WSAS|BT\s*31\/|SJ94NE\/|v0047600|MH\s*12\/|Ref\.?\s*\d+|SI\s+\d{4}\/\d+)\b/i;
+    for (const story of ENRICHED_LOCAL_STORIES) {
+      expect(story.sourceIds.length).toBeGreaterThan(0);
+      expect(rawCodePattern.test(story.hook)).toBe(false);
+      expect(rawCodePattern.test(story.didYouKnow)).toBe(false);
+      expect(rawCodePattern.test(story.spotToday)).toBe(false);
+      for (const p of story.paragraphs) {
         expect(rawCodePattern.test(p)).toBe(false);
       }
     }

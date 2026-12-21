@@ -196,7 +196,7 @@ export default function ExploreTab({
         data-testid="explore-stories-hero"
         className="-mx-3.5 sm:mx-0 sm:rounded-2xl overflow-hidden relative bg-[#141210] shadow-floating"
       >
-        <div className="relative aspect-[16/9] min-h-[240px] sm:aspect-[19/10] sm:min-h-[360px] max-h-[600px] flex flex-col justify-end">
+        <div className="relative min-h-[188px] sm:aspect-[19/10] sm:min-h-[360px] max-h-[600px] flex flex-col justify-end">
           <div className="absolute inset-0 w-full h-full overflow-hidden">
             <ResponsivePicture
               file={heroPhoto?.file ?? FEATURED_STORY.heroImageFile}
@@ -218,7 +218,7 @@ export default function ExploreTab({
             />
           </div>
 
-          <div className="relative z-10 px-4 py-3.5 sm:p-8 lg:p-10 space-y-2 sm:space-y-4">
+          <div className="relative z-10 px-4 py-3 sm:p-8 lg:p-10 space-y-1.5 sm:space-y-4">
             <div className="max-w-2xl space-y-2 sm:space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/15 text-white text-xs font-semibold backdrop-blur-sm border border-white/20">

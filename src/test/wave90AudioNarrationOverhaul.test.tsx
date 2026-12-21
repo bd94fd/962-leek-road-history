@@ -154,7 +154,7 @@ afterEach(() => {
 });
 
 describe('Wave 90 — Edge Neural British Voices, v4 SW Cache Busting & Playback Hardening', () => {
-  it('purges v1, v2, and v3 audio caches on SW activate while preserving bucknall-archive-audio-v4', async () => {
+  it('purges v1, v2, v3, and v4 audio caches on SW activate while preserving bucknall-archive-audio-v5', async () => {
     const harness = createSwHarness();
     harness.store.set(
       'bucknall-archive-audio-v1',
@@ -172,13 +172,18 @@ describe('Wave 90 — Edge Neural British Voices, v4 SW Cache Busting & Playback
       'bucknall-archive-audio-v4',
       new Map([['/audio/male/a.mp3?v=3', new Response()]])
     );
+    harness.store.set(
+      'bucknall-archive-audio-v5',
+      new Map([['/audio/male/a.mp3?v=4', new Response()]])
+    );
 
     await harness.dispatchActivate();
 
     expect(harness.store.has('bucknall-archive-audio-v1')).toBe(false);
     expect(harness.store.has('bucknall-archive-audio-v2')).toBe(false);
     expect(harness.store.has('bucknall-archive-audio-v3')).toBe(false);
-    expect(harness.store.has('bucknall-archive-audio-v4')).toBe(true);
+    expect(harness.store.has('bucknall-archive-audio-v4')).toBe(false);
+    expect(harness.store.has('bucknall-archive-audio-v5')).toBe(true);
   });
 
   it('publishes v4 audioManifest with Chatterbox-Turbo Midlands Male and Midlands Female voices', () => {

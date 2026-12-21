@@ -31,6 +31,7 @@ export type OfflineTrailState = 'unsaved' | 'current' | 'update-available';
 interface VerifiedOfflineTrailsReport {
   savedIds: OfflineWalkthroughId[];
   states: Partial<Record<OfflineWalkthroughId, OfflineTrailState>>;
+  invalidatedIds?: OfflineWalkthroughId[];
 }
 
 type StoredOfflineTrailMap = Partial<Record<OfflineWalkthroughId, StoredOfflineTrailRecord>>;
@@ -547,6 +548,46 @@ async function verifyTrailCodeChunksViaServiceWorker(): Promise<boolean | null> 
   });
 }
 
+async function clearSavedTrailCache(): Promise<void> {
+  const worker = await getActiveServiceWorker();
+  if (worker) {
+    const clearedViaSw = await new Promise<boolean>((resolve) => {
+      const timeoutId = window.setTimeout(() => resolve(false), 3000);
+      if (typeof MessageChannel !== 'undefined') {
+        const channel = new MessageChannel();
+        channel.port1.onmessage = (event) => {
+          const data = event.data;
+          if (data?.type === 'CLEAR_SAVED_TRAIL_CACHE_RESULT') {
+            window.clearTimeout(timeoutId);
+            resolve(Boolean(data.ok));
+          }
+        };
+        worker.postMessage({ type: 'CLEAR_SAVED_TRAIL_CACHE' }, [channel.port2]);
+        return;
+      }
+      const onMessage = (event: MessageEvent) => {
+        const data = event.data;
+        if (data?.type === 'CLEAR_SAVED_TRAIL_CACHE_RESULT') {
+          window.clearTimeout(timeoutId);
+          navigator.serviceWorker.removeEventListener('message', onMessage);
+          resolve(Boolean(data.ok));
+        }
+      };
+      navigator.serviceWorker.addEventListener('message', onMessage);
+      worker.postMessage({ type: 'CLEAR_SAVED_TRAIL_CACHE' });
+    });
+    if (clearedViaSw) return;
+  }
+
+  if (typeof caches !== 'undefined' && typeof caches.delete === 'function') {
+    try {
+      await caches.delete(SAVED_TRAIL_CACHE_NAME);
+    } catch {
+      // Ignore Cache API cleanup errors in restricted browser modes
+    }
+  }
+}
+
 async function areAllUrlsCached(cache: Cache, urls: readonly string[]): Promise<boolean> {
   for (const url of urls) {
     const hit = await cache.match(url);
@@ -579,8 +620,10 @@ async function computeVerifiedOfflineTrailsReport(): Promise<VerifiedOfflineTrai
   try {
     const codeChunksOk = await verifyTrailCodeChunksViaServiceWorker();
     if (codeChunksOk === false) {
+      const invalidatedIds = entries.map(([id]) => id);
       writeStoredOfflineTrails({});
-      return { savedIds: [], states: {} };
+      await clearSavedTrailCache();
+      return { savedIds: [], states: {}, invalidatedIds };
     }
 
     const cache = await caches.open(SAVED_TRAIL_CACHE_NAME);

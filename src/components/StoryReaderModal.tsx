@@ -50,12 +50,12 @@ import type { MapLandmark } from '../data/mapData';
 import type { GalleryItem } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
-import { useMediaQuery } from '../hooks/useMediaQuery';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import { DESKTOP_MODAL_RADIUS_CLASS } from '../utils/overlayPrimitives';
 import { createRetryableLazy } from '../utils/retryableLazy';
 import { toggleSavedStory, useIsSavedItem } from '../utils/savedCollection';
+import { shareStoryLink } from '../utils/shareStory';
 import {
   getCachedStoryManifest,
   loadStoryManifest,
@@ -280,29 +280,55 @@ function StoryReaderModalInner({
     return stories[0]?.id ?? LOCAL_STORY_SUMMARIES[0].id;
   }, [storyProp, storyId, stories]);
 
+  const hasInlineFullStory = useMemo(() => {
+    if (storyProp) return true;
+    const matchedPropEntry = stories.find((entry) => entry.id === activeStoryId);
+    return Boolean(matchedPropEntry && isFullStory(matchedPropEntry));
+  }, [storyProp, stories, activeStoryId]);
+
   const [manifest, setManifest] = useState<StoryManifestPayload | null>(() =>
     getCachedStoryManifest(activeStoryId)
   );
-  const isSmUp = useMediaQuery('(min-width: 640px)', { defaultValue: true });
+  const [manifestStatus, setManifestStatus] = useState<'loading' | 'ready' | 'error'>(() =>
+    hasInlineFullStory || getCachedStoryManifest(activeStoryId) ? 'ready' : 'loading'
+  );
+  const [manifestRetryCount, setManifestRetryCount] = useState(0);
 
   useEffect(() => {
+    void manifestRetryCount;
     let active = true;
     const cached = getCachedStoryManifest(activeStoryId);
     if (cached) {
       setManifest(cached);
+      setManifestStatus('ready');
       return () => {
         active = false;
       };
     }
-    void loadStoryManifest(activeStoryId).then((loaded) => {
-      if (active && loaded) {
-        setManifest(loaded);
-      }
-    });
+    if (!hasInlineFullStory) {
+      setManifestStatus('loading');
+    } else {
+      setManifestStatus('ready');
+    }
+    void loadStoryManifest(activeStoryId)
+      .then((loaded) => {
+        if (!active) return;
+        if (loaded) {
+          setManifest(loaded);
+          setManifestStatus('ready');
+        } else if (!hasInlineFullStory) {
+          setManifestStatus('error');
+        }
+      })
+      .catch(() => {
+        if (active && !hasInlineFullStory) {
+          setManifestStatus('error');
+        }
+      });
     return () => {
       active = false;
     };
-  }, [activeStoryId]);
+  }, [activeStoryId, hasInlineFullStory, manifestRetryCount]);
 
   const activeManifest = manifest?.story.id === activeStoryId ? manifest : null;
 
@@ -424,9 +450,13 @@ function StoryReaderModalInner({
         if (isFullStory(target)) {
           onNavigateRef.current(target);
         } else {
-          void loadStoryManifest(target.id).then((loaded) => {
-            if (loaded) onNavigateRef.current?.(loaded.story);
-          });
+          void loadStoryManifest(target.id)
+            .then((loaded) => {
+              if (loaded) onNavigateRef.current?.(loaded.story);
+            })
+            .catch(() => {
+              // Handled by the activeStoryId manifest effect error state
+            });
         }
       }
     },
@@ -439,9 +469,13 @@ function StoryReaderModalInner({
     registerStoryAdvanceListener((nextStoryId) => {
       onNavigateIdRef.current?.(nextStoryId);
       if (onNavigateRef.current) {
-        void loadStoryManifest(nextStoryId).then((loaded) => {
-          if (loaded) onNavigateRef.current?.(loaded.story);
-        });
+        void loadStoryManifest(nextStoryId)
+          .then((loaded) => {
+            if (loaded) onNavigateRef.current?.(loaded.story);
+          })
+          .catch(() => {
+            // Handled by the activeStoryId manifest effect error state
+          });
       }
     });
     return () => {
@@ -452,7 +486,6 @@ function StoryReaderModalInner({
   const [sourcesExpanded, setSourcesExpanded] = useState(false);
   const {
     notice: shareStatus,
-    copy: copyShareUrl,
     showNotice: showShareNotice,
     reset: resetShareStatus,
   } = useCopyFeedback({
@@ -500,30 +533,19 @@ function StoryReaderModalInner({
   }, [story.id, comparisonPairIds, resetShareStatus]);
 
   const handleShareStory = useCallback(async () => {
-    const shareUrl =
-      typeof window !== 'undefined'
-        ? `${window.location.origin}${window.location.pathname}#tab=explore&story=${encodeURIComponent(story.id)}`
-        : `#tab=explore&story=${encodeURIComponent(story.id)}`;
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-      try {
-        await navigator.share({
-          title: `${story.title} — 962 Leek Road & Bucknall History`,
-          text: story.hook,
-          url: shareUrl,
-        });
-        showShareNotice('Story shared');
-        return;
-      } catch (err) {
-        if (err instanceof DOMException && err.name === 'AbortError') {
-          return;
-        }
-      }
-    }
-    await copyShareUrl(shareUrl, {
-      successNotice: 'Story link copied',
-      failureNotice: 'Copy link from address bar',
+    const outcome = await shareStoryLink({
+      storyId: story.id,
+      title: story.title,
+      hook: story.hook,
     });
-  }, [story.hook, story.id, story.title, showShareNotice, copyShareUrl]);
+    if (outcome === 'shared') {
+      showShareNotice('Story shared');
+    } else if (outcome === 'copied') {
+      showShareNotice('Story link copied');
+    } else if (outcome === 'failed') {
+      showShareNotice('Copy link from address bar');
+    }
+  }, [story.hook, story.id, story.title, showShareNotice]);
 
   const handleJumpToSources = useCallback(() => {
     setSourcesExpanded(true);
@@ -666,14 +688,14 @@ function StoryReaderModalInner({
                 style={{ backgroundColor: trailAccent }}
                 aria-hidden="true"
               />
-              <p className="text-copy-meta font-semibold text-ink-primary min-w-0 tabular-nums">
+              <p className="text-copy-meta font-semibold text-ink-primary min-w-0 tabular-nums leading-snug">
                 <span className="block sm:inline">
                   Stop {safeIndex + 1} of {stories.length}
                 </span>
                 {adventure && (
                   <>
                     <span className="hidden sm:inline"> · </span>
-                    <span className="block sm:inline truncate text-ink-secondary sm:text-ink-primary font-medium sm:font-semibold">
+                    <span className="block sm:inline text-ink-secondary sm:text-ink-primary font-medium sm:font-semibold">
                       {adventure.title}
                     </span>
                   </>
@@ -692,14 +714,14 @@ function StoryReaderModalInner({
                     ? `Saved in research pack, remove: ${story.title}`
                     : `Save story to research pack: ${story.title}`
                 }
-                className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[40px] px-2.5 sm:px-3 py-2 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
                   isStorySaved
                     ? 'bg-potteries-brick text-white border-potteries-brick hover:bg-potteries-brick-hover'
                     : 'bg-surface-muted text-ink-primary hover:bg-white border-control-border'
                 }`}
               >
                 <Bookmark
-                  className={`w-3.5 h-3.5 shrink-0 ${isStorySaved ? 'fill-current' : ''}`}
+                  className={`w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 ${isStorySaved ? 'fill-current' : ''}`}
                   aria-hidden="true"
                 />
                 <span className="hidden sm:inline">{isStorySaved ? 'Saved' : 'Save'}</span>
@@ -710,13 +732,18 @@ function StoryReaderModalInner({
                 idleLabel="Share"
                 idleContext={`story: ${story.title}`}
                 copiedContext={`story link: ${story.title}`}
-                idleIcon={<Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
+                idleIcon={
+                  <Share2 className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
+                }
                 copiedIcon={
-                  <Check className="w-3.5 h-3.5 shrink-0 text-[#3E5C45]" aria-hidden="true" />
+                  <Check
+                    className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 text-[#3E5C45]"
+                    aria-hidden="true"
+                  />
                 }
                 labelClassName="hidden sm:inline"
                 onClick={() => void handleShareStory()}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full bg-surface-muted text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[40px] px-2.5 sm:px-3 py-2 rounded-full bg-surface-muted text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
               />
 
               <button
@@ -768,21 +795,21 @@ function StoryReaderModalInner({
         <div ref={scrollBodyRef} className="flex-1 min-h-0 overflow-y-auto">
           <div
             key={story.id}
-            className="view-reveal px-4 sm:px-8 pt-5 pb-7 space-y-6 max-w-2xl mx-auto"
+            className="view-reveal px-4 sm:px-8 pt-3 sm:pt-5 pb-7 space-y-4 sm:space-y-6 max-w-2xl mx-auto"
           >
             {/* Refined Arched Archival Photo Hero */}
             {heroGalleryItem &&
               (() => {
-                const heroFrameAspect = isSmUp ? 16 / 10 : 4 / 3;
+                const heroFrameAspect = 16 / 10;
                 const useHeroMatte = shouldUseArchivalMatte(
                   heroGalleryItem.variant,
                   heroFrameAspect
                 );
                 return (
-                  <figure className="bg-surface-muted rounded-3xl border border-border-hairline p-3 sm:p-4 space-y-2.5 shadow-card">
+                  <figure className="bg-surface-muted rounded-2xl sm:rounded-3xl border border-border-hairline p-1.5 sm:p-4 space-y-2 shadow-card">
                     <div
                       data-story-hero-media-mode={useHeroMatte ? 'matte' : 'cover'}
-                      className={`relative group rounded-t-[2.25rem] rounded-b-2xl overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#1F5E5B] ${
+                      className={`relative group rounded-t-2xl sm:rounded-t-[2.25rem] rounded-b-xl sm:rounded-b-2xl overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#1F5E5B] ${
                         useHeroMatte ? 'bg-surface-muted/70' : 'bg-[#1A1816]'
                       }`}
                     >
@@ -798,8 +825,8 @@ function StoryReaderModalInner({
                         decoding="async"
                         pictureClassName={
                           useHeroMatte
-                            ? 'flex items-center justify-center w-full aspect-[4/3] sm:aspect-[16/10] max-h-[360px] p-2'
-                            : 'block w-full aspect-[4/3] sm:aspect-[16/10] max-h-[360px]'
+                            ? 'flex items-center justify-center w-full aspect-[16/10] max-h-[220px] sm:max-h-[360px] p-1.5 sm:p-2'
+                            : 'block w-full aspect-[16/10] max-h-[220px] sm:max-h-[360px]'
                         }
                         className={
                           useHeroMatte
@@ -1038,112 +1065,164 @@ function StoryReaderModalInner({
             )}
 
             {/* Quick Fact · Show a Kid Callout (above paragraph 1 for immediate family sharing) */}
-            <section
-              ref={(el) => {
-                segmentRefs.current[didYouKnowSegmentIndex] = el;
-              }}
-              aria-current={isDidYouKnowActive ? 'true' : undefined}
-              data-active-segment={isDidYouKnowActive ? 'true' : undefined}
-              className={`rounded-2xl bg-[#FDF3E7] border p-4 sm:p-5 space-y-1.5 transition-[border-color,box-shadow] duration-200 ${
-                isDidYouKnowActive
-                  ? 'border-[#E7D09D] border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
-                  : 'border-[#E7D09D]'
-              }`}
-            >
-              <div className="flex items-center gap-2 text-[#7A5714]">
-                <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <h3 className="text-micro-label font-sans">Quick Fact · Show a Kid</h3>
-              </div>
-              <p className="text-copy-secondary text-[#3A2B12]">{story.didYouKnow}</p>
-            </section>
-
-            {/* Interactive "Look for this today" Ink-Stamp Card (above paragraph 1) */}
-            <section
-              ref={(el) => {
-                segmentRefs.current[spotItSegmentIndex] = el;
-              }}
-              aria-current={isSpotItActive ? 'true' : undefined}
-              data-active-segment={isSpotItActive ? 'true' : undefined}
-              aria-labelledby="spot-it-heading"
-              className={`rounded-2xl bg-[#EEF4F0] border-2 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-card transition-[border-color,box-shadow] duration-200 ${
-                isSpotItActive
-                  ? 'border-[#3E5C45]/55 border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
-                  : 'border-[#3E5C45]/55'
-              }`}
-            >
-              <div className="flex-1 min-w-0 space-y-1.5">
-                <div className="flex items-center gap-2 text-[#3E5C45]">
-                  <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <h3 id="spot-it-heading" className="text-micro-label font-sans">
-                    Look for this today · Spot it on your walk
-                  </h3>
-                </div>
-                <p className="text-copy-secondary text-[#1F3A26]">{story.spotToday}</p>
-              </div>
-
-              <button
-                type="button"
-                aria-pressed={spotted}
-                onClick={() => toggleSpotted(story.id)}
-                className={`shrink-0 self-center sm:self-auto w-24 h-24 rounded-full border-2 flex flex-col items-center justify-center text-center px-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer ${
-                  spotted
-                    ? 'bg-[#3E5C45] text-white border-[#1F3A26] shadow-floating stamp-pop'
-                    : 'bg-paper-bg text-[#3E5C45] border-dashed border-[#3E5C45] hover:bg-white'
+            {story.didYouKnow.trim().length > 0 && (
+              <section
+                ref={(el) => {
+                  segmentRefs.current[didYouKnowSegmentIndex] = el;
+                }}
+                aria-current={isDidYouKnowActive ? 'true' : undefined}
+                data-active-segment={isDidYouKnowActive ? 'true' : undefined}
+                className={`rounded-2xl bg-[#FDF3E7] border p-4 sm:p-5 space-y-1.5 transition-[border-color,box-shadow] duration-200 ${
+                  isDidYouKnowActive
+                    ? 'border-[#E7D09D] border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
+                    : 'border-[#E7D09D]'
                 }`}
               >
-                {spotted ? (
-                  <>
-                    <Check className="w-6 h-6 mb-0.5" aria-hidden="true" />
-                    <span className="text-xs font-bold leading-tight">Spotted! ✓</span>
-                  </>
-                ) : (
-                  <>
-                    <Stamp className="w-5 h-5 mb-1" aria-hidden="true" />
-                    <span className="text-xs font-bold leading-tight">Tap to Stamp: Spotted!</span>
-                  </>
-                )}
-              </button>
-            </section>
+                <div className="flex items-center gap-2 text-[#7A5714]">
+                  <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <h3 className="text-micro-label font-sans">Quick Fact · Show a Kid</h3>
+                </div>
+                <p className="text-copy-secondary text-[#3A2B12]">{story.didYouKnow}</p>
+              </section>
+            )}
+
+            {/* Interactive "Look for this today" Ink-Stamp Card (above paragraph 1) */}
+            {story.spotToday.trim().length > 0 && (
+              <section
+                ref={(el) => {
+                  segmentRefs.current[spotItSegmentIndex] = el;
+                }}
+                aria-current={isSpotItActive ? 'true' : undefined}
+                data-active-segment={isSpotItActive ? 'true' : undefined}
+                aria-labelledby="spot-it-heading"
+                className={`rounded-2xl bg-[#EEF4F0] border-2 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-card transition-[border-color,box-shadow] duration-200 ${
+                  isSpotItActive
+                    ? 'border-[#3E5C45]/55 border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
+                    : 'border-[#3E5C45]/55'
+                }`}
+              >
+                <div className="flex-1 min-w-0 space-y-1.5">
+                  <div className="flex items-center gap-2 text-[#3E5C45]">
+                    <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <h3 id="spot-it-heading" className="text-micro-label font-sans">
+                      Look for this today · Spot it on your walk
+                    </h3>
+                  </div>
+                  <p className="text-copy-secondary text-[#1F3A26]">{story.spotToday}</p>
+                </div>
+
+                <button
+                  type="button"
+                  aria-pressed={spotted}
+                  onClick={() => toggleSpotted(story.id)}
+                  className={`shrink-0 self-center sm:self-auto w-24 h-24 rounded-full border-2 flex flex-col items-center justify-center text-center px-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer ${
+                    spotted
+                      ? 'bg-[#3E5C45] text-white border-[#1F3A26] shadow-floating stamp-pop'
+                      : 'bg-paper-bg text-[#3E5C45] border-dashed border-[#3E5C45] hover:bg-white'
+                  }`}
+                >
+                  {spotted ? (
+                    <>
+                      <Check className="w-6 h-6 mb-0.5" aria-hidden="true" />
+                      <span className="text-xs font-bold leading-tight">Spotted! ✓</span>
+                    </>
+                  ) : (
+                    <>
+                      <Stamp className="w-5 h-5 mb-1" aria-hidden="true" />
+                      <span className="text-xs font-bold leading-tight">
+                        Tap to Stamp: Spotted!
+                      </span>
+                    </>
+                  )}
+                </button>
+              </section>
+            )}
 
             {/* Read-Aloud Story Paragraphs */}
             <div className="space-y-3 text-[16.5px] sm:text-[17px] leading-[1.72] text-[#2B2723]">
-              {story.paragraphs.map((paragraph, idx) => {
-                const segIdx = Math.min(Math.max(1, speechSegments.length - 1), idx + 1);
-                const isActiveSegment =
-                  (isPlaying || Boolean(speechError)) && currentSegmentIndex === segIdx;
-                return (
-                  <div
-                    key={paragraph}
-                    ref={(el) => {
-                      segmentRefs.current[segIdx] = el;
-                    }}
-                    aria-current={isActiveSegment ? 'true' : undefined}
-                    data-active-segment={isActiveSegment ? 'true' : undefined}
-                    className={`flex items-start gap-2.5 rounded-r-xl border-l-4 transition-[background-color,border-color] duration-200 ${
-                      isActiveSegment
-                        ? 'border-[#1F5E5B] bg-[#1F5E5B]/8 pl-3.5 pr-2.5 py-2 text-ink-primary'
-                        : 'border-transparent pl-0 py-0.5'
-                    }`}
-                  >
-                    <p className="flex-1 min-w-0 m-0">{paragraph}</p>
-                    {speechAvailable && (
-                      <button
-                        type="button"
-                        onClick={() => audioActions.playStory(story, queueIds, segIdx)}
-                        aria-label={`Read aloud from paragraph ${idx + 1}`}
-                        title={`Listen from paragraph ${idx + 1}`}
-                        className={`shrink-0 mt-0.5 inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border transition-colors cursor-pointer ${
-                          isActiveSegment
-                            ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
-                            : 'bg-surface-muted text-[#1F5E5B] border-control-border hover:bg-[#1F5E5B] hover:text-white'
-                        }`}
-                      >
-                        <Volume2 className="w-4 h-4" aria-hidden="true" />
-                      </button>
-                    )}
+              {!fullStory && manifestStatus === 'loading' ? (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  data-testid="story-reader-loading-skeleton"
+                  className="space-y-4 py-2 animate-pulse motion-reduce:animate-none"
+                >
+                  <span className="sr-only">Loading story details…</span>
+                  <div className="space-y-2">
+                    <div className="h-4 w-full rounded bg-surface-muted" />
+                    <div className="h-4 w-11/12 rounded bg-surface-muted" />
+                    <div className="h-4 w-4/5 rounded bg-surface-muted" />
                   </div>
-                );
-              })}
+                  <div className="space-y-2">
+                    <div className="h-4 w-full rounded bg-surface-muted" />
+                    <div className="h-4 w-10/12 rounded bg-surface-muted" />
+                    <div className="h-4 w-3/4 rounded bg-surface-muted" />
+                  </div>
+                </div>
+              ) : !fullStory && manifestStatus === 'error' ? (
+                <div
+                  role="alert"
+                  data-testid="story-reader-load-error"
+                  className="rounded-2xl bg-surface-muted border border-border-hairline p-4 sm:p-5 space-y-3"
+                >
+                  <p className="text-sm font-semibold text-ink-primary m-0">
+                    Could not load the full story right now.
+                  </p>
+                  <p className="text-copy-secondary text-ink-secondary m-0">
+                    Check your connection and try again to read the full paragraphs, Quick Fact, and
+                    walking clue.
+                  </p>
+                  <button
+                    type="button"
+                    data-testid="story-reader-retry-btn"
+                    onClick={() => {
+                      setManifestStatus('loading');
+                      setManifestRetryCount((prev) => prev + 1);
+                    }}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
+                  >
+                    <span>Retry</span>
+                  </button>
+                </div>
+              ) : (
+                story.paragraphs.map((paragraph, idx) => {
+                  const segIdx = Math.min(Math.max(1, speechSegments.length - 1), idx + 1);
+                  const isActiveSegment =
+                    (isPlaying || Boolean(speechError)) && currentSegmentIndex === segIdx;
+                  return (
+                    <div
+                      key={paragraph}
+                      ref={(el) => {
+                        segmentRefs.current[segIdx] = el;
+                      }}
+                      aria-current={isActiveSegment ? 'true' : undefined}
+                      data-active-segment={isActiveSegment ? 'true' : undefined}
+                      className={`flex items-start gap-2.5 rounded-r-xl border-l-4 transition-[background-color,border-color] duration-200 ${
+                        isActiveSegment
+                          ? 'border-[#1F5E5B] bg-[#1F5E5B]/8 pl-3.5 pr-2.5 py-2 text-ink-primary'
+                          : 'border-transparent pl-0 py-0.5'
+                      }`}
+                    >
+                      <p className="flex-1 min-w-0 m-0">{paragraph}</p>
+                      {speechAvailable && (
+                        <button
+                          type="button"
+                          onClick={() => audioActions.playStory(story, queueIds, segIdx)}
+                          aria-label={`Read aloud from paragraph ${idx + 1}`}
+                          title={`Listen from paragraph ${idx + 1}`}
+                          className={`shrink-0 mt-0.5 inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border transition-colors cursor-pointer ${
+                            isActiveSegment
+                              ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
+                              : 'bg-surface-muted text-[#1F5E5B] border-control-border hover:bg-[#1F5E5B] hover:text-white'
+                          }`}
+                        >
+                          <Volume2 className="w-4 h-4" aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })
+              )}
             </div>
 
             {/* Inline Finger-Swipe Then & Now Comparison */}

@@ -72,7 +72,7 @@ describe('Discoverability & Search + WCAG 2.2 A/AA Bundle', () => {
       expect(countHiddenResearchHits('Ball Lane')).toBeGreaterThan(0);
     });
 
-    it('returns all 28 audio-narrated stories in ExploreBelowFold when searching "audio"', async () => {
+    it('returns all 32 audio-narrated stories in ExploreBelowFold when searching "audio"', async () => {
       render(
         <ExploreBelowFold
           selectedAdventure={null}
@@ -97,11 +97,11 @@ describe('Discoverability & Search + WCAG 2.2 A/AA Bundle', () => {
       );
 
       await waitFor(() => {
-        expect(screen.getByText(/28 of 28 stories/i)).toBeTruthy();
+        expect(screen.getByText(/32 of 32 stories/i)).toBeTruthy();
       });
     });
 
-    it('resets ChecklistTab to homeowner sub-tab when controlled queue resets to all', async () => {
+    it('keeps Archive Research Queue active in ChecklistTab when controlled queue resets to all', async () => {
       const { rerender } = render(
         <ChecklistTab queueTypeFilter="homonyms" initialQuery="Bucknall" />
       );
@@ -112,7 +112,7 @@ describe('Discoverability & Search + WCAG 2.2 A/AA Bundle', () => {
       rerender(<ChecklistTab queueTypeFilter="all" initialQuery="1910" />);
       await waitFor(() => {
         expect(
-          screen.getByRole('tab', { name: /Homeowner Checklist/i }).getAttribute('aria-selected')
+          screen.getByRole('tab', { name: /Archive Research Queue/i }).getAttribute('aria-selected')
         ).toBe('true');
       });
     });
@@ -142,7 +142,7 @@ describe('Discoverability & Search + WCAG 2.2 A/AA Bundle', () => {
   });
 
   describe('Fix 4: Story themes, URL hash sync, and scored resident coverage', () => {
-    it('covers all 28 stories across STORY_THEMES and all 6 historical residents in STORY_RESIDENTS_BY_STORY_ID', () => {
+    it('covers all 32 stories across STORY_THEMES and all 6 historical residents in STORY_RESIDENTS_BY_STORY_ID', () => {
       expect(STORY_THEMES.map((t) => t.id)).toContain('pottery');
       for (const story of LOCAL_STORY_SUMMARIES) {
         expect(story.themeIds.length, `Missing themeIds on ${story.id}`).toBeGreaterThan(0);

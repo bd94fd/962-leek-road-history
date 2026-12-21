@@ -2076,7 +2076,7 @@ export default function ImageComparisonViewer({
             (onJumpToMap ||
               (linkedTimelineEventId && onJumpToTimelineEvent) ||
               (linkedStoryId && onOpenStory)) && (
-              <div className="print-hidden flex flex-wrap items-center gap-1.5 shrink-0">
+              <div className="print-hidden flex flex-wrap items-center gap-1.5 min-w-0 max-w-full">
                 {onJumpToMap && (
                   <button
                     type="button"

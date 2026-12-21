@@ -15,7 +15,7 @@ import {
   TriangleExclamationPoint,
   X,
 } from 'lucide-react';
-import { memo, type ReactNode, useState } from 'react';
+import { memo, type ReactNode, useRef, useState } from 'react';
 import { WALKING_ADVENTURES, type WalkingAdventureId } from '../../data/localStories';
 import {
   ARCGIS_GEOJSON_OVERLAYS,
@@ -35,6 +35,8 @@ import {
 } from '../../data/mapData';
 import type { CanonicalWmsId } from '../../data/mapRegistry';
 import { WALKTHROUGH_SUMMARIES } from '../../data/walkthroughsIndex';
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { downloadTextFile } from '../../utils/dataExport';
 import {
   DISCLOSURE_REVEAL_CLASS,
@@ -195,6 +197,10 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
   directoryContent,
 }: MobileMapToolsDrawerProps) {
   const [directoryOpen, setDirectoryOpen] = useState(false);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
+
+  useBodyScrollLock(open);
+  useFocusTrap({ active: open, containerRef: drawerRef });
 
   if (!open) return null;
 
@@ -232,15 +238,20 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
         onClick={onClose}
         className={`${MOBILE_SHEET_SCRIM_CLASS} md:hidden`}
       />
-      <aside
+      <div
+        ref={drawerRef}
         id="historic-map-mobile-tools-drawer"
         data-testid="mobile-map-tools-drawer"
-        aria-label="More map tools"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mobile-map-tools-drawer-title"
         className={`${MOBILE_DOCKED_SHEET_CLASS} md:hidden max-h-[min(78dvh,calc(100dvh-6.5rem))] overflow-y-auto overscroll-contain bg-white border border-control-border px-4 pb-5 pt-0 space-y-4`}
       >
         {/* Sticky Drawer Header */}
         <div className="sticky top-0 z-10 -mx-4 px-4 pt-3 pb-2.5 bg-white border-b border-border-hairline flex items-center justify-between gap-2">
-          <span className="text-sm font-bold text-ink-primary">More map tools</span>
+          <h2 id="mobile-map-tools-drawer-title" className="text-sm font-bold text-ink-primary m-0">
+            More map tools
+          </h2>
           <div className="flex items-center gap-1.5">
             {activeLayerFilterCount > 0 && (
               <button
@@ -942,7 +953,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
             </div>
           )}
         </div>
-      </aside>
+      </div>
     </>
   );
 });

@@ -35,6 +35,8 @@ export function useOfflineTrailStatus() {
   });
   const [savingTrailId, setSavingTrailId] = useState<OfflineWalkthroughId | null>(null);
   const [offlineError, setOfflineError] = useState<string | null>(null);
+  const [invalidatedTrailIds, setInvalidatedTrailIds] = useState<OfflineWalkthroughId[]>([]);
+  const [isRedownloadingInvalidated, setIsRedownloadingInvalidated] = useState(false);
 
   useEffect(() => {
     const storedIds = readStoredOfflineTrailIds();
@@ -46,6 +48,9 @@ export function useOfflineTrailStatus() {
           if (active) {
             setSavedTrailIds(report.savedIds);
             setTrailStates(report.states);
+            if (report.invalidatedIds && report.invalidatedIds.length > 0) {
+              setInvalidatedTrailIds(report.invalidatedIds);
+            }
           }
         })
       )
@@ -71,6 +76,7 @@ export function useOfflineTrailStatus() {
           ...prev,
           [walkthroughId]: result.partial ? 'update-available' : 'current',
         }));
+        setInvalidatedTrailIds((prev) => prev.filter((id) => id !== walkthroughId));
       } else {
         setOfflineError(
           'Could not cache every offline trail file right now. Try again when on Wi-Fi.'
@@ -84,6 +90,31 @@ export function useOfflineTrailStatus() {
       setSavingTrailId(null);
     }
   }, []);
+
+  const dismissInvalidatedNotice = useCallback(() => {
+    setInvalidatedTrailIds([]);
+  }, []);
+
+  const redownloadInvalidatedTrails = useCallback(async () => {
+    if (invalidatedTrailIds.length === 0 || isRedownloadingInvalidated) return;
+    setIsRedownloadingInvalidated(true);
+    setOfflineError(null);
+    const toRedownload = [...invalidatedTrailIds];
+    try {
+      let allSucceeded = true;
+      for (const trailId of toRedownload) {
+        const result = await saveTrail(trailId);
+        if (!result.ok) {
+          allSucceeded = false;
+        }
+      }
+      if (allSucceeded) {
+        setInvalidatedTrailIds([]);
+      }
+    } finally {
+      setIsRedownloadingInvalidated(false);
+    }
+  }, [invalidatedTrailIds, isRedownloadingInvalidated, saveTrail]);
 
   const isTrailSaved = useCallback(
     (walkthroughId: OfflineWalkthroughId) => savedTrailIds.includes(walkthroughId),
@@ -113,6 +144,10 @@ export function useOfflineTrailStatus() {
     updateAvailableCount,
     savingTrailId,
     offlineError,
+    invalidatedTrailIds,
+    isRedownloadingInvalidated,
+    dismissInvalidatedNotice,
+    redownloadInvalidatedTrails,
     saveTrail,
     isTrailSaved,
     getTrailState,
