@@ -727,21 +727,21 @@ function StoryReaderModalInner({
       <div className="lightbox-panel-reveal flex flex-col h-full w-full overflow-hidden">
         {/* Top Trail Progress Bar */}
         <header className="shrink-0 bg-paper-bg border-b border-border-hairline">
-          <div className="px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-            <div className="min-w-0 flex items-center gap-2">
+          <div className="px-4 sm:px-6 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2">
+            <div className="w-full sm:w-auto min-w-0 flex items-center gap-2">
               <span
                 className="w-2.5 h-2.5 rounded-full shrink-0"
                 style={{ backgroundColor: trailAccent }}
                 aria-hidden="true"
               />
-              <p className="text-copy-meta font-semibold text-ink-primary min-w-0 tabular-nums leading-snug">
-                <span className="block sm:inline">
+              <p className="text-copy-meta font-semibold text-ink-primary min-w-0 truncate tabular-nums leading-snug">
+                <span>
                   Stop {safeIndex + 1} of {stories.length}
                 </span>
                 {adventure && (
                   <>
-                    <span className="hidden sm:inline"> · </span>
-                    <span className="block sm:inline text-ink-secondary sm:text-ink-primary font-medium sm:font-semibold">
+                    <span aria-hidden="true"> · </span>
+                    <span className="text-ink-secondary sm:text-ink-primary font-medium sm:font-semibold">
                       {adventure.title}
                     </span>
                   </>
@@ -749,7 +749,7 @@ function StoryReaderModalInner({
               </p>
             </div>
 
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="w-full sm:w-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
                 data-testid="story-save-toggle"
@@ -832,7 +832,7 @@ function StoryReaderModalInner({
                 type="button"
                 onClick={handleClose}
                 aria-label="Close story"
-                className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-muted text-ink-primary hover:bg-border-hairline border border-control-border transition-colors cursor-pointer"
+                className="ml-auto sm:ml-0 inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-surface-muted text-ink-primary hover:bg-border-hairline border border-control-border transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>

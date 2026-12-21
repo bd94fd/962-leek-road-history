@@ -59,9 +59,10 @@ describe('mediaFraming — aspect-aware archival matte framing', () => {
     );
   });
 
-  it('handles missing or invalid dimensions safely and enforces the 1.25x mismatch threshold', () => {
-    // Exact 1.25x mismatch stays full-bleed; slightly above 1.25x uses archival matte
-    expect(shouldUseArchivalMatte({ width: 1250, height: 1000, profile: 'photo' }, 1)).toBe(false);
+  it('handles missing or invalid dimensions safely and enforces the inclusive 1.25x mismatch threshold', () => {
+    // Slightly below 1.25x stays full-bleed; exact 1.25x and above use archival matte
+    expect(shouldUseArchivalMatte({ width: 1240, height: 1000, profile: 'photo' }, 1)).toBe(false);
+    expect(shouldUseArchivalMatte({ width: 1250, height: 1000, profile: 'photo' }, 1)).toBe(true);
     expect(shouldUseArchivalMatte({ width: 1260, height: 1000, profile: 'photo' }, 1)).toBe(true);
     expect(getVariantAspectRatio(undefined)).toBeNull();
     expect(getVariantAspectRatio({ width: 0, height: 400, profile: 'photo' })).toBeNull();
@@ -120,7 +121,7 @@ describe('mediaFraming — aspect-aware archival matte framing', () => {
         const mismatch = Math.max(aspect / frameAspect, frameAspect / aspect);
         const matte = shouldUseExploreCardMatte(variant, frameAspect);
         if (!matte) {
-          expect(mismatch).toBeLessThanOrEqual(1.25);
+          expect(mismatch).toBeLessThan(1.25);
         }
       }
     }

@@ -389,7 +389,7 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
     expect(galleryContainer.innerHTML).not.toContain('border-[#1F4E5F]/30');
     unmountGallery();
 
-    // ExploreTab hero CTA uses border-white/60 on dark surface
+    // ExploreTab hero CTA uses border-control-border on light editorial card surface
     const { unmount: unmountExplore } = render(
       <ExploreTab
         onSelectTab={vi.fn()}
@@ -401,7 +401,7 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
       />
     );
     const mapHeroBtn = screen.getByRole('button', { name: /Open Time Travel Map/i });
-    expect(mapHeroBtn.getAttribute('class')).toContain('border-white/60');
+    expect(mapHeroBtn.getAttribute('class')).toContain('border-control-border');
     const stampBookHeading = document.getElementById('family-stamp-book-heading');
     expect(stampBookHeading?.getAttribute('class') ?? '').not.toContain('focus:outline-none');
     expect(stampBookHeading?.getAttribute('class') ?? '').toContain('focus:outline-hidden');

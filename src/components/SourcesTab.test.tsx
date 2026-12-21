@@ -73,4 +73,33 @@ describe('SourcesTab — citation toolbar layout and accessible labels (WCAG 2.2
       expect(spans[1].className).not.toContain('sm:max-w-[380px]');
     }
   });
+
+  it('uses single-line 44px mobile action buttons without flex-1 and constrains accessNote with max-w-prose', () => {
+    const { container } = render(<SourcesTab />);
+
+    const saveButtons = screen.getAllByRole('button', { name: /^Save /i });
+    const openLinks = screen.getAllByRole('link', { name: /^Open record/i });
+    const copyButtons = screen.getAllByRole('button', { name: /^Copy /i });
+
+    expect(saveButtons.length).toBeGreaterThan(0);
+    expect(openLinks.length).toBeGreaterThan(0);
+    expect(copyButtons.length).toBeGreaterThan(0);
+
+    for (const control of [
+      ...saveButtons.slice(0, 5),
+      ...openLinks.slice(0, 5),
+      ...copyButtons.slice(0, 5),
+    ]) {
+      expect(control.className).toContain('whitespace-nowrap');
+      expect(control.className).toContain('min-h-[44px]');
+      expect(control.className).toContain('sm:min-h-[40px]');
+      expect(control.className).not.toContain('flex-1');
+    }
+
+    const accessNotes = container.querySelectorAll('p.text-\\[15px\\].leading-relaxed');
+    expect(accessNotes.length).toBeGreaterThan(0);
+    for (const note of Array.from(accessNotes).slice(0, 5)) {
+      expect(note.className).toContain('max-w-prose');
+    }
+  });
 });

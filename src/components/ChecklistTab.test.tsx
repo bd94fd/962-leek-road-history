@@ -44,4 +44,23 @@ describe('ChecklistTab — high-contrast sub-tabs (WCAG 2.2 SC 1.4.11)', () => {
     expect(homeownerTab.className).toContain('text-ink-secondary');
     expect(homeownerTab.className).toContain('border-control-border');
   });
+
+  it('constrains archiveReference paragraphs in Archive Research Queue cards with max-w-prose and break-words', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<ChecklistTab />);
+
+    const researchTab = screen.getByRole('tab', { name: /Archive Research Queue/i });
+    await user.click(researchTab);
+
+    const refParagraphs = Array.from(container.querySelectorAll('p.font-mono-ref')).filter((el) =>
+      el.className.includes('text-[#7A5714]')
+    );
+    expect(refParagraphs.length).toBeGreaterThan(0);
+
+    for (const ref of refParagraphs) {
+      expect(ref.className).toContain('max-w-prose');
+      expect(ref.className).toContain('break-words');
+      expect(ref.className).not.toContain('prose-measure');
+    }
+  });
 });
