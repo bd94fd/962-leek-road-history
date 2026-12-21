@@ -947,4 +947,25 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       vi.unstubAllGlobals();
     }
   });
+
+  it('reserves viewport height in TabLoadingFallback with min-h-screen so footer stays below the fold during lazy tab loads', () => {
+    window.history.replaceState(null, '', '/#tab=house');
+    render(<App />);
+    const fallback = screen.queryByTestId('tab-loading-fallback');
+    if (fallback) {
+      expect(fallback.className).toContain('min-h-screen');
+      expect(fallback.className).toContain('print-hidden');
+      expect(fallback.getAttribute('role')).toBe('status');
+      expect(fallback.getAttribute('aria-live')).toBe('polite');
+    } else {
+      // If module cache resolved synchronously in this worker, verify source declaration directly
+      const appSrc = readFileSync(resolve(import.meta.dirname, 'App.tsx'), 'utf8');
+      const fallbackMatch = appSrc.match(/function TabLoadingFallback\(\)[\s\S]*?^}/m);
+      expect(fallbackMatch?.[0]).toContain('data-testid="tab-loading-fallback"');
+      expect(fallbackMatch?.[0]).toContain('min-h-screen');
+      expect(fallbackMatch?.[0]).toContain('print-hidden');
+      expect(fallbackMatch?.[0]).toContain('role="status"');
+      expect(fallbackMatch?.[0]).toContain('aria-live="polite"');
+    }
+  });
 });

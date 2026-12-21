@@ -30,7 +30,7 @@ import {
   useState,
 } from 'react';
 import { AERIAL_INDEX, AERIAL_INDEX_BY_FILE } from '../data/aerialIndex';
-import { findComparisonMetaForFile } from '../data/comparisonPairsIndex';
+import { findComparisonMetaForFile } from '../data/comparisonFileMatchIndex';
 import { LANDMARK_INDEX, LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
 import { getCachedMapPlate, loadMapPlatesByFiles } from '../data/mapPlatesShards';
 import type { GalleryItem } from '../data/types';

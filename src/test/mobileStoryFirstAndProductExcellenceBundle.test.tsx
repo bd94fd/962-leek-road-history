@@ -46,6 +46,7 @@ describe('Mobile & Story-First + Product Excellence 11-Item Bundle', () => {
       expect(html).toContain('property="og:image"');
       expect(html).toContain('name="twitter:card"');
       expect(html).toContain('commons_2018_ivy_house_lift_bridge_no11_5748194');
+      expect(html).toContain('imagesizes="(min-width: 1024px) 560px, 100vw"');
     });
 
     it('renders 10 local landmark anchors including Hanley Park, Northwood, and Birches Head with 44x44px Share buttons', async () => {
@@ -271,7 +272,7 @@ describe('Mobile & Story-First + Product Excellence 11-Item Bundle', () => {
       const viteConfig = readFileSync(resolve(REPO_ROOT, 'vite.config.ts'), 'utf8');
       const checkAssets = readFileSync(resolve(REPO_ROOT, 'scripts/check-assets.mjs'), 'utf8');
 
-      expect(sw).toContain("const AUDIO_CACHE = 'bucknall-archive-audio-v5'");
+      expect(sw).toContain("const AUDIO_CACHE = 'bucknall-archive-audio-v6'");
       expect(sw).toContain('CLEAR_SAVED_TRAIL_CACHE');
       expect(viteConfig).toContain('audioManifest.json');
       expect(checkAssets).toContain('audioManifest.json');

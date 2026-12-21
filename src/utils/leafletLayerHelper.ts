@@ -11,7 +11,7 @@ import {
   type MapComparisonLayerId,
 } from '../data/mapData';
 import { MAP_PLATES_BY_FILE } from '../data/mapPlatesIndex';
-import { getCachedAvifSupport } from './avifSupport';
+import { detectAvifSupport, getCachedAvifSupport } from './avifSupport';
 import type { GalleryEraFacet } from './galleryFilters';
 import { resolveLocalPlateVariantUrl } from './localPlateUrl';
 
@@ -307,7 +307,7 @@ interface ManagedLayerMountOptions {
   pane?: string;
   opacity?: number;
   forceLocal?: boolean;
-  preferAvif?: boolean;
+  preferAvif?: boolean | (() => boolean | null);
   /** Active sheet index when a local plate uses `sheetMode: 'exclusive'` (e.g. Hanley Park 1897 vs 1900). */
   sheetIndex?: number;
   /** Number of tile errors required before falling back to local plate (defaults to 1). */
@@ -448,12 +448,27 @@ export function mountManagedMapLayer(
     onMounted?.(layer);
   };
 
-  const mountLocal = () => {
+  const resolvePreferAvifSync = (): boolean | null => {
+    if (typeof preferAvif === 'function') {
+      const value = preferAvif();
+      return value === null ? getCachedAvifSupport() : value;
+    }
+    if (typeof preferAvif === 'boolean') {
+      return preferAvif;
+    }
+    return getCachedAvifSupport();
+  };
+
+  const mountLocal = (resolvedPreferAvif?: boolean) => {
+    const useAvif =
+      typeof resolvedPreferAvif === 'boolean'
+        ? resolvedPreferAvif
+        : resolvePreferAvifSync() === true;
     const localLayer = createLocalPlateLayer(layerId, {
       pane,
       opacity: currentOpacity,
       attribution: def.attribution,
-      preferAvif,
+      preferAvif: useAvif,
       sheetIndex,
     });
     if (!localLayer) return null;
@@ -488,11 +503,23 @@ export function mountManagedMapLayer(
       if (!LOCAL_MAP_PLATES[layerId]) return;
       fellBack = true;
       map.removeLayer(tileLayer);
-      const localLayer = mountLocal();
-      if (localLayer) {
-        activeLayer = localLayer;
-        onFallbackToLocal?.(layerId);
+      const finishFallback = (useAvif: boolean) => {
+        if (removed) return;
+        const localLayer = mountLocal(useAvif);
+        if (localLayer) {
+          activeLayer = localLayer;
+          onFallbackToLocal?.(layerId);
+        }
+      };
+      const resolvedSupport = resolvePreferAvifSync();
+      if (resolvedSupport !== null) {
+        finishFallback(resolvedSupport);
+        return;
       }
+      void detectAvifSupport().then(
+        (supported) => finishFallback(supported),
+        () => finishFallback(false)
+      );
     });
 
     tileLayer.addTo(map);

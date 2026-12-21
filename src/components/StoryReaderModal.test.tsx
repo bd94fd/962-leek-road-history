@@ -1,4 +1,4 @@
-import { act, render, renderHook, screen } from '@testing-library/react';
+import { act, render, renderHook, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildStorySpeechSegments } from '../contexts/AudioTourContext';
@@ -101,7 +101,9 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     const playBtn = screen.getByRole('button', { name: 'Play read-aloud' });
     await user.click(playBtn);
 
-    expect(speakMock).toHaveBeenCalledTimes(1);
+    await waitFor(() => {
+      expect(speakMock).toHaveBeenCalledTimes(1);
+    });
     expect(spokenUtterances[0].text).toBe(expectedSegments[0]);
     expect(spokenUtterances[0].voice?.lang).toBe('en-GB');
     expect(spokenUtterances[0].rate).toBe(1);

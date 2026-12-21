@@ -197,6 +197,9 @@ describe('Wave 68 — Archive Discoverability & Notion Sync #21', () => {
         focusRequestNonce={1}
       />
     );
+    await waitFor(() => {
+      expect(document.querySelector(`[data-record-id="source-${firstTourSourceId}"]`)).toBeTruthy();
+    });
     const sourceArticle = document.querySelector(`[data-record-id="source-${firstTourSourceId}"]`);
     expect(sourceArticle).toBeTruthy();
     const tourLinkBtn = await within(sourceArticle as HTMLElement).findByRole('button', {

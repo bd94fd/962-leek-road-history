@@ -29,7 +29,7 @@ const IGNORED_SRC_FILES = new Set(['src/main.tsx', 'src/vite-env.d.ts']);
  */
 const ALLOWED_UNUSED_EXPORTS = new Set([
   // Referenced by scripts/validate-archive.mjs parity checks
-  'src/data/comparisonPairsIndex.ts:COMPARISON_FILE_MATCH_BY_FILE',
+  'src/data/comparisonFileMatchIndex.ts:COMPARISON_FILE_MATCH_BY_FILE',
   'src/data/comparisonPairsIndex.ts:COMPARISON_PAIR_ID_BY_LANDMARK',
   'src/data/comparisonPairsIndex.ts:COMPARISON_PAIR_IDS_BY_LANDMARK',
   'src/data/comparisonPairsIndex.ts:COMPARISON_PAIR_SHORT_LABELS',
@@ -56,7 +56,10 @@ const ALLOWED_UNUSED_EXPORTS = new Set([
   // Diagnostic/test helpers for batched esbuild TS module loader
   'scripts/lib/ts-module-loader.mjs:getTsModuleLoaderTempDir',
   'scripts/lib/ts-module-loader.mjs:resetTsModuleLoaderCache',
-  // Public combined audio hook retained for backwards compatibility after Wave 87 split context migration
+  // Public audio provider/helpers retained for backwards compatibility with existing test suites
+  // after migrating production callers (including StoryReaderModal) to AudioTourShellProvider
+  'src/contexts/AudioTourContext.tsx:AudioTourProvider',
+  'src/contexts/AudioTourContext.tsx:buildStorySpeechSegments',
   'src/contexts/AudioTourContext.tsx:useAudioTour',
   // Retained gallery resolver utility covered by evidenceLinks.test.ts and wave27Performance.test.tsx
   'src/data/evidenceLinks.ts:resolveEvidenceItems',

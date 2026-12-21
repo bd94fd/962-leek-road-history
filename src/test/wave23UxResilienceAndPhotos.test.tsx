@@ -140,8 +140,8 @@ describe('Wave 23 — UX Resilience, Responsive Layout & 100% Photo Coverage', (
     await user.click(screen.getByRole('tab', { name: /^Pictures/i }));
     await waitFor(() => {
       expect(window.location.hash).not.toContain('compare=');
+      expect(screen.queryByLabelText('Jump to Bucknall comparison site')).toBeNull();
     });
-    expect(screen.queryByLabelText('Jump to Bucknall comparison site')).toBeNull();
   });
 
   it('Item 3: ArchiveSearch renders single-row scrollable section chips, dismisses on hashchange, and omits Ctrl+K on mobile', async () => {

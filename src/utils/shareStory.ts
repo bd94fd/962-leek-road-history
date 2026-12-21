@@ -1,5 +1,3 @@
-import { copyTextToClipboard } from './citationFormat';
-
 export type ShareStoryOutcome = 'shared' | 'copied' | 'cancelled' | 'failed';
 
 function buildStoryShareUrl(storyId: string): string {
@@ -35,6 +33,11 @@ export async function shareStoryLink({
     }
   }
 
-  const copied = await copyTextToClipboard(shareUrl);
-  return copied ? 'copied' : 'failed';
+  try {
+    const { copyTextToClipboard } = await import('./citationFormat');
+    const copied = await copyTextToClipboard(shareUrl);
+    return copied ? 'copied' : 'failed';
+  } catch {
+    return 'failed';
+  }
 }

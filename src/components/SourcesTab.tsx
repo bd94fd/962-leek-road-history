@@ -10,7 +10,8 @@ import {
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { buildWaybackUrl, getSourceArchiveById } from '../data/sourceArchives';
 import { loadBacklinksForSourceIds } from '../data/sourceBacklinks';
-import { SOURCES, type SourceRecord, type SourceTier } from '../data/sources';
+import type { SourceRecord, SourceTier } from '../data/sources';
+import sourcesSummaryIndexData from '../data/sourcesSummaryIndex.json';
 import { useKeyedCopyFeedback } from '../hooks/useCopyFeedback';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
@@ -27,6 +28,7 @@ import {
   type ExportFormat,
 } from '../utils/dataExport';
 import type { HashSourceTier, TabId } from '../utils/hashState';
+import { loadAllSources } from '../utils/lazySources';
 import { prefersReducedMotion } from '../utils/motion';
 import { DISCLOSURE_REVEAL_CLASS, getRotatingChevronClass } from '../utils/overlayPrimitives';
 import { getSourceRecordId } from '../utils/recordIds';
@@ -34,6 +36,7 @@ import {
   buildRepositoryFamilyCatalog,
   normalizeRepositoryFamily,
   OTHER_REPOSITORIES_LABEL,
+  type RepositoryFamilyCatalog,
   resolveCanonicalRepositoryFilter,
 } from '../utils/repositoryFamilies';
 import {
@@ -56,7 +59,24 @@ import { SearchInput } from './SearchInput';
 import { SearchMatchBanner } from './SearchMatchBanner';
 import type { TabFocusQueryProps } from './tabFocusQueryProps';
 
-const ALL_SOURCES: readonly SourceRecord[] = Object.values(SOURCES);
+interface SourcesSummaryIndexPayload {
+  totalCount: number;
+  tierCounts: { all: number; primary: number; official: number; secondary: number };
+  repositoryCatalog: {
+    options: [string, number][];
+    singletonFamilies: string[];
+    directFamilies: string[];
+  };
+  firstPage: SourceRecord[];
+}
+
+const SOURCES_SUMMARY_INDEX = sourcesSummaryIndexData as unknown as SourcesSummaryIndexPayload;
+const SUMMARY_REPOSITORY_CATALOG: RepositoryFamilyCatalog = {
+  options: SOURCES_SUMMARY_INDEX.repositoryCatalog.options,
+  singletonFamilies: new Set(SOURCES_SUMMARY_INDEX.repositoryCatalog.singletonFamilies),
+  directFamilies: new Set(SOURCES_SUMMARY_INDEX.repositoryCatalog.directFamilies),
+};
+let cachedAllSources: readonly SourceRecord[] | null = null;
 const SOURCES_PER_PAGE = 25;
 const ARCHIVE_SLOT_QUERY_PREFIX = 'archive-slot:';
 
@@ -231,8 +251,17 @@ export default function SourcesTab({
   const lastHandledFocusKeyRef = useRef<string | null>(null);
   const lastSyncedPageFocusKeyRef = useRef<string | null>(null);
 
-  const repositoryCatalog = useMemo(() => buildRepositoryFamilyCatalog(ALL_SOURCES), []);
+  const [allSources, setAllSources] = useState<readonly SourceRecord[] | null>(
+    () => cachedAllSources
+  );
+  const [isLoadingAllSources, setIsLoadingAllSources] = useState(false);
+
+  const repositoryCatalog = useMemo(
+    () => (allSources ? buildRepositoryFamilyCatalog(allSources) : SUMMARY_REPOSITORY_CATALOG),
+    [allSources]
+  );
   const repositories = repositoryCatalog.options;
+  const totalCatalogCount = allSources ? allSources.length : SOURCES_SUMMARY_INDEX.totalCount;
 
   const tierFilter = controlledTierFilter ?? internalTierFilter;
   const rawRepositoryFilter =
@@ -339,30 +368,55 @@ export default function SourcesTab({
   };
 
   const tierCounts = useMemo(() => {
+    if (!allSources) return SOURCES_SUMMARY_INDEX.tierCounts;
     let primary = 0;
     let official = 0;
     let secondary = 0;
-    for (const src of ALL_SOURCES) {
+    for (const src of allSources) {
       if (src.sourceTier === 'primary') primary += 1;
       else if (src.sourceTier === 'official') official += 1;
       else secondary += 1;
     }
-    return { all: ALL_SOURCES.length, primary, official, secondary };
-  }, []);
+    return { all: allSources.length, primary, official, secondary };
+  }, [allSources]);
 
-  const focusedSource = useMemo(
-    () =>
-      focusedItemId
-        ? (ALL_SOURCES.find((src) => getSourceRecordId(src.id) === focusedItemId) ?? null)
-        : null,
-    [focusedItemId]
-  );
+  const focusedSource = useMemo(() => {
+    if (!focusedItemId) return null;
+    const pool = allSources ?? SOURCES_SUMMARY_INDEX.firstPage;
+    return pool.find((src) => getSourceRecordId(src.id) === focusedItemId) ?? null;
+  }, [focusedItemId, allSources]);
 
   const [archiveSlotSourceIds, setArchiveSlotSourceIds] = useState<ArchiveSlotSourceMap | null>(
     () => cachedArchiveSlotSourceIds
   );
   const normalizedKeyword = normalizeQuery(keyword);
   const isArchiveSlotQueryActive = normalizedKeyword.startsWith(ARCHIVE_SLOT_QUERY_PREFIX);
+
+  const hasActiveQueryOrFilters =
+    tierFilter !== 'all' || repositoryFilter !== 'all' || savedOnly || normalizedKeyword.length > 0;
+  const needsFullSources = Boolean(
+    isPrinting || currentPage > 1 || hasActiveQueryOrFilters || focusedItemId
+  );
+
+  useEffect(() => {
+    if (!needsFullSources || allSources) return;
+    let cancelled = false;
+    setIsLoadingAllSources(true);
+    void loadAllSources()
+      .then((sourceMap) => {
+        if (cancelled) return;
+        const list = Object.values(sourceMap).filter((rec): rec is SourceRecord => Boolean(rec));
+        cachedAllSources = list;
+        setAllSources(list);
+        setIsLoadingAllSources(false);
+      })
+      .catch(() => {
+        if (!cancelled) setIsLoadingAllSources(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [needsFullSources, allSources]);
 
   useEffect(() => {
     if (!isArchiveSlotQueryActive || archiveSlotSourceIds) return;
@@ -375,53 +429,69 @@ export default function SourcesTab({
     };
   }, [isArchiveSlotQueryActive, archiveSlotSourceIds]);
 
-  const filteredSources = useMemo(() => {
-    if (isPrinting) return ALL_SOURCES;
-    const q = normalizedKeyword;
-    const isArchiveSlotQuery = q.startsWith(ARCHIVE_SLOT_QUERY_PREFIX);
-    const archiveSlotIds = isArchiveSlotQuery
-      ? archiveSlotSourceIds?.get(q.slice(ARCHIVE_SLOT_QUERY_PREFIX.length).trim())
-      : null;
-    const tokens = !isArchiveSlotQuery && q ? tokenizeQuery(q) : [];
-    const haystackById = tokens.length > 0 ? getSourceHaystackMap(ALL_SOURCES) : null;
-    return ALL_SOURCES.filter((src) => {
-      if (tierFilter !== 'all' && src.sourceTier !== tierFilter) return false;
-      if (repositoryFilter !== 'all') {
-        const srcFamily = normalizeRepositoryFamily(src.repository);
-        if (repositoryFilter === OTHER_REPOSITORIES_LABEL) {
-          if (!repositoryCatalog.singletonFamilies.has(srcFamily)) return false;
-        } else if (srcFamily !== repositoryFilter) {
-          return false;
+  const filterSourcesList = useCallback(
+    (sourceList: readonly SourceRecord[]): readonly SourceRecord[] => {
+      if (isPrinting) return sourceList;
+      const q = normalizedKeyword;
+      const isArchiveSlotQuery = q.startsWith(ARCHIVE_SLOT_QUERY_PREFIX);
+      const archiveSlotIds = isArchiveSlotQuery
+        ? archiveSlotSourceIds?.get(q.slice(ARCHIVE_SLOT_QUERY_PREFIX.length).trim())
+        : null;
+      const tokens = !isArchiveSlotQuery && q ? tokenizeQuery(q) : [];
+      const haystackById = tokens.length > 0 ? getSourceHaystackMap(sourceList) : null;
+      return sourceList.filter((src) => {
+        if (tierFilter !== 'all' && src.sourceTier !== tierFilter) return false;
+        if (repositoryFilter !== 'all') {
+          const srcFamily = normalizeRepositoryFamily(src.repository);
+          if (repositoryFilter === OTHER_REPOSITORIES_LABEL) {
+            if (!repositoryCatalog.singletonFamilies.has(srcFamily)) return false;
+          } else if (srcFamily !== repositoryFilter) {
+            return false;
+          }
         }
-      }
-      if (savedOnly && !sourceSet.has(src.id)) return false;
-      if (!q) return true;
-      if (isArchiveSlotQuery) {
-        return archiveSlotIds?.has(src.id) ?? false;
-      }
-      return haystackById
-        ? matchesPreNormalizedTokens(haystackById.get(src.id) ?? '', tokens)
-        : true;
-    });
-  }, [
-    isPrinting,
-    normalizedKeyword,
-    archiveSlotSourceIds,
-    tierFilter,
-    repositoryFilter,
-    repositoryCatalog,
-    savedOnly,
-    sourceSet,
-  ]);
+        if (savedOnly && !sourceSet.has(src.id)) return false;
+        if (!q) return true;
+        if (isArchiveSlotQuery) {
+          return archiveSlotIds?.has(src.id) ?? false;
+        }
+        return haystackById
+          ? matchesPreNormalizedTokens(haystackById.get(src.id) ?? '', tokens)
+          : true;
+      });
+    },
+    [
+      isPrinting,
+      normalizedKeyword,
+      archiveSlotSourceIds,
+      tierFilter,
+      repositoryFilter,
+      repositoryCatalog,
+      savedOnly,
+      sourceSet,
+    ]
+  );
 
-  const totalPages = Math.max(1, Math.ceil(filteredSources.length / SOURCES_PER_PAGE));
+  const filteredSources = useMemo(() => {
+    const pool = allSources ?? SOURCES_SUMMARY_INDEX.firstPage;
+    return filterSourcesList(pool);
+  }, [allSources, filterSourcesList]);
+
+  const isUnfilteredSummaryMode = !allSources && !hasActiveQueryOrFilters && !isPrinting;
+  const filteredCount = isUnfilteredSummaryMode
+    ? SOURCES_SUMMARY_INDEX.totalCount
+    : filteredSources.length;
+
+  const totalPages = Math.max(1, Math.ceil(filteredCount / SOURCES_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
 
   const visibleSources = useMemo(() => {
     if (isPrinting) return filteredSources;
+    if (isUnfilteredSummaryMode && safePage === 1) {
+      return SOURCES_SUMMARY_INDEX.firstPage;
+    }
     const startIndex = (safePage - 1) * SOURCES_PER_PAGE;
     return filteredSources.slice(startIndex, startIndex + SOURCES_PER_PAGE);
-  }, [isPrinting, filteredSources, safePage]);
+  }, [isPrinting, isUnfilteredSummaryMode, filteredSources, safePage]);
 
   const visibleSourceIdsKey = useMemo(
     () => visibleSources.map((src) => src.id).join(','),
@@ -452,8 +522,8 @@ export default function SourcesTab({
     };
   }, [isPrinting, visibleSourceIdsKey]);
 
-  const rangeStart = filteredSources.length === 0 ? 0 : (safePage - 1) * SOURCES_PER_PAGE + 1;
-  const rangeEnd = Math.min(safePage * SOURCES_PER_PAGE, filteredSources.length);
+  const rangeStart = filteredCount === 0 ? 0 : (safePage - 1) * SOURCES_PER_PAGE + 1;
+  const rangeEnd = Math.min(safePage * SOURCES_PER_PAGE, filteredCount);
 
   const isFocusedVisible = useMemo(
     () =>
@@ -488,7 +558,9 @@ export default function SourcesTab({
         return archiveSlotSourceIds?.get(slotId)?.has(focusedSource.id) ? prev : '';
       }
       const tokens = tokenizeQuery(q);
-      const haystack = getSourceHaystackMap(ALL_SOURCES).get(focusedSource.id) ?? '';
+      const haystack =
+        getSourceHaystackMap(allSources ?? SOURCES_SUMMARY_INDEX.firstPage).get(focusedSource.id) ??
+        '';
       return matchesPreNormalizedTokens(haystack, tokens) ? prev : '';
     });
   }, [
@@ -504,6 +576,7 @@ export default function SourcesTab({
     setRepositoryFilter,
     setSavedOnly,
     archiveSlotSourceIds,
+    allSources,
   ]);
 
   // Sync current page to the page containing focusedSource once query & filter resets have settled
@@ -569,11 +642,21 @@ export default function SourcesTab({
   const activeFilterCount =
     (repositoryFilter !== 'all' ? 1 : 0) + (tierFilter !== 'all' ? 1 : 0) + (savedOnly ? 1 : 0);
 
-  const handleBuildSourcesExport = (format: ExportFormat) => {
-    if (format === 'bib') return buildSourcesBibtex(filteredSources);
-    if (format === 'ris') return buildSourcesRis(filteredSources);
-    if (format === 'csv') return buildSourcesCsv(filteredSources);
-    return buildSourcesJson(filteredSources);
+  const handleBuildSourcesExport = async (format: ExportFormat) => {
+    let records = filteredSources;
+    if (!allSources) {
+      const loadedMap = await loadAllSources();
+      const loadedList = Object.values(loadedMap).filter((rec): rec is SourceRecord =>
+        Boolean(rec)
+      );
+      cachedAllSources = loadedList;
+      setAllSources(loadedList);
+      records = filterSourcesList(loadedList);
+    }
+    if (format === 'bib') return buildSourcesBibtex(records);
+    if (format === 'ris') return buildSourcesRis(records);
+    if (format === 'csv') return buildSourcesCsv(records);
+    return buildSourcesJson(records);
   };
 
   return (
@@ -589,7 +672,7 @@ export default function SourcesTab({
             <span>Archive Bibliography</span>
           </div>
           <h2 id="sources-bibliography-heading" className="text-2xl font-semibold text-ink-primary">
-            Sources &amp; Repositories ({ALL_SOURCES.length})
+            Sources &amp; Repositories ({totalCatalogCount})
           </h2>
           <p className="prose-measure text-ink-secondary">
             Every verified primary record, official register, and secondary reference cited across
@@ -608,9 +691,9 @@ export default function SourcesTab({
             role="status"
             className="font-mono-ref text-xs px-3 py-1 rounded-full bg-surface-muted text-blue-brick border border-control-border min-w-0 max-w-full whitespace-normal"
           >
-            {isPrinting || filteredSources.length === 0
-              ? `Showing ${filteredSources.length} of ${ALL_SOURCES.length} sources`
-              : `Showing ${rangeStart}–${rangeEnd} of ${filteredSources.length} sources`}
+            {isPrinting || filteredCount === 0
+              ? `Showing ${filteredCount} of ${totalCatalogCount} sources`
+              : `Showing ${rangeStart}–${rangeEnd} of ${filteredCount} sources`}
           </span>
         </div>
       </div>
@@ -783,7 +866,7 @@ export default function SourcesTab({
 
               <ExportMenu
                 label="Export"
-                itemCount={filteredSources.length}
+                itemCount={filteredCount}
                 filenamePrefix="962-leek-road-sources"
                 buildContent={handleBuildSourcesExport}
               />
@@ -812,7 +895,15 @@ export default function SourcesTab({
         {liveNotice}
       </div>
 
-      {filteredSources.length === 0 ? (
+      {isLoadingAllSources && !allSources ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="rounded-xl border border-border-hairline bg-paper-bg p-6 text-center text-sm text-ink-secondary"
+        >
+          Loading archive sources…
+        </div>
+      ) : filteredCount === 0 ? (
         <EmptyFilterState
           message="No sources match the active tier, repository, or keyword filter."
           resetLabel={hasFilters ? 'Reset source filters' : undefined}

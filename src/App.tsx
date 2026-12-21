@@ -172,7 +172,7 @@ function TabLoadingFallback() {
       data-testid="tab-loading-fallback"
       role="status"
       aria-live="polite"
-      className="print-hidden bg-white rounded-xl border border-border-hairline p-6 space-y-4 animate-pulse motion-reduce:animate-none"
+      className="print-hidden min-h-screen bg-white rounded-xl border border-border-hairline p-6 space-y-4 animate-pulse motion-reduce:animate-none"
     >
       <div className="h-6 w-64 rounded bg-surface-muted" />
       <div className="h-4 w-full max-w-2xl rounded bg-surface-muted/80" />

@@ -1,6 +1,14 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import GalleryView from '../components/GalleryView';
@@ -213,7 +221,9 @@ describe('Wave 13 cohesive rollout — all 8 workstreams', () => {
       );
 
       await user.click(screen.getByRole('button', { name: 'Play read-aloud' }));
-      expect(spoken[0]?.rate).toBe(1);
+      await waitFor(() => {
+        expect(spoken[0]?.rate).toBe(1);
+      });
 
       // Cycle speeds: 1.0 -> 0.85 -> 1.25 -> 1.5
       const speedBtn = screen.getByRole('button', { name: /Read-aloud speed/i });

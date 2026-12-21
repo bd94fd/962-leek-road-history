@@ -1772,10 +1772,6 @@ function HistoricMapTab({
         isSpotted={isSpotted}
         toggleSpotted={toggleSpotted}
         onDismissArrivalBanner={gps.dismissArrivalBanner}
-        tileErrorLabels={tileErrorLabels}
-        tileMode={tileMode}
-        setTileMode={setTileMode}
-        onClearTileErrors={handleClearTileErrors}
         locationStatus={gps.locationStatus}
         setLocationStatus={gps.setLocationStatus}
         locateMeBtnRef={locateMeBtnRef}
@@ -1824,6 +1820,10 @@ function HistoricMapTab({
           setMobileTourNarrativeOpen={setMobileTourNarrativeOpen}
           applyTourStop={applyTourStop}
           onJumpToCoordinate={handleJumpToCoordinate}
+          tileErrorLabels={tileErrorLabels}
+          tileMode={tileMode}
+          setTileMode={setTileMode}
+          onClearTileErrors={handleClearTileErrors}
         />
 
         {!isMobileViewport && (

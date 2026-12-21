@@ -307,10 +307,8 @@ const ENTRY_LUCIDE_ICON_NAMES = new Set([
 const SHARED_UI_TINY_MODULES = [
   '/src/components/CopyActionButton.tsx',
   '/src/components/PlateTriggerButton.tsx',
-  '/src/hooks/useRecordFocusHandoff.ts',
   '/src/hooks/useTabSearchQuerySync.ts',
   '/src/utils/localPlateUrl.ts',
-  '/src/utils/mediaFraming.ts',
   '/src/data/storyManifestVersion.ts',
 ];
 

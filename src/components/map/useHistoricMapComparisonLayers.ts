@@ -179,7 +179,7 @@ export function useHistoricMapComparisonLayers({
         pane: paneName,
         opacity: effectiveOpacity,
         forceLocal: tileMode === 'local',
-        preferAvif: avifSupportRef.current === true,
+        preferAvif: () => avifSupportRef.current,
         sheetIndex: activePlateSheetIndex,
         tileErrorThreshold: 3,
         sendToBack: slot === 'base',

@@ -163,7 +163,7 @@ function makeMockAudioContext(narratorVoice: 'male' | 'female'): AudioTourContex
 describe('Wave 85 — Kokoro-82M Audio Upgrade & Service Worker Cache Busting', () => {
   it('bumps AUDIO_CACHE to bucknall-archive-audio-v5 and purges stale v1/v3/v4 audio caches on SW activate', async () => {
     const swSource = fs.readFileSync(path.resolve(process.cwd(), 'public', 'sw.js'), 'utf8');
-    expect(swSource).toContain("const AUDIO_CACHE = 'bucknall-archive-audio-v5';");
+    expect(swSource).toContain("const AUDIO_CACHE = 'bucknall-archive-audio-v6';");
 
     const harness = createSwHarness();
     harness.store.set(
@@ -180,7 +180,11 @@ describe('Wave 85 — Kokoro-82M Audio Upgrade & Service Worker Cache Busting', 
     );
     harness.store.set(
       'bucknall-archive-audio-v5',
-      new Map([['/audio/male/story-trent-terrace.mp3?v=4', new Response('fresh')]])
+      new Map([['/audio/male/story-trent-terrace.mp3?v=4', new Response('stale-v5')]])
+    );
+    harness.store.set(
+      'bucknall-archive-audio-v6',
+      new Map([['/audio/male/story-trent-terrace.mp3?v=5&r=2', new Response('fresh')]])
     );
 
     await harness.dispatchActivate();
@@ -188,7 +192,8 @@ describe('Wave 85 — Kokoro-82M Audio Upgrade & Service Worker Cache Busting', 
     expect(harness.store.has('bucknall-archive-audio-v1')).toBe(false);
     expect(harness.store.has('bucknall-archive-audio-v3')).toBe(false);
     expect(harness.store.has('bucknall-archive-audio-v4')).toBe(false);
-    expect(harness.store.has('bucknall-archive-audio-v5')).toBe(true);
+    expect(harness.store.has('bucknall-archive-audio-v5')).toBe(false);
+    expect(harness.store.has('bucknall-archive-audio-v6')).toBe(true);
   });
 
   it('caches and slices Range requests for versioned ?v=3 audio URLs without hitting stale unversioned SAVED_TRAIL_CACHE entries', async () => {
@@ -225,8 +230,8 @@ describe('Wave 85 — Kokoro-82M Audio Upgrade & Service Worker Cache Busting', 
     expect(res?.status).toBe(206);
     expect(Array.from(new Uint8Array(await (res as Response).arrayBuffer()))).toEqual([9, 8]);
 
-    const v5Bucket = harness.store.get('bucknall-archive-audio-v5');
-    expect(v5Bucket?.has('/audio/female/story-trent-terrace.mp3?v=3')).toBe(true);
+    const v6Bucket = harness.store.get('bucknall-archive-audio-v6');
+    expect(v6Bucket?.has('/audio/female/story-trent-terrace.mp3?v=3')).toBe(true);
   });
 
   it('publishes Chatterbox-Turbo v4 audioManifest metadata covering all stories and guided stops with monotonic timings', () => {

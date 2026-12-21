@@ -25,7 +25,6 @@ import {
   useAudioTourActionsOptional,
   useAudioTourPlaybackOptional,
 } from '../contexts/audioTourTypes';
-import audioManifest from '../data/audioManifest.json';
 import { findComparisonIdsForStory, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { FEATURED_VIDEOS, VIDEOS_COUNT } from '../data/landingData';
 import {
@@ -61,10 +60,10 @@ import { SearchInput } from './SearchInput';
 
 type ProximityFilter = 'all' | WalkingProximityBand;
 
-const AUDIO_VOICE_LABELS = Object.values(audioManifest.voices)
-  .map((voice) => voice.label)
-  .join(' ');
-const AUDIO_NARRATION_KEYWORDS = `audio narration audio tour spoken British ${AUDIO_VOICE_LABELS}`;
+interface AudioManifestSearchPayload {
+  voices: Record<string, { label: string }>;
+  tracks: Record<string, { male?: { durationSec?: number }; female?: { durationSec?: number } }>;
+}
 
 function formatAudioDurationLabel(durationSec?: number): string {
   if (!durationSec || !Number.isFinite(durationSec) || durationSec <= 0) return '';
@@ -74,21 +73,24 @@ function formatAudioDurationLabel(durationSec?: number): string {
   return mins > 0 ? `${mins}m ${String(secs).padStart(2, '0')}s` : `${secs}s`;
 }
 
-const AUDIO_SEARCH_EXTRA_BY_STORY_ID = new Map<string, string>(
-  Object.entries(
-    audioManifest.tracks as Record<
-      string,
-      { male?: { durationSec?: number }; female?: { durationSec?: number } }
-    >
-  )
-    .filter(([key]) => key.startsWith('story:'))
-    .map(([key, track]) => {
-      const durationLabel = formatAudioDurationLabel(
-        track.male?.durationSec ?? track.female?.durationSec
-      );
-      return [key.slice('story:'.length), `${AUDIO_NARRATION_KEYWORDS} ${durationLabel}`.trim()];
-    })
-);
+function buildAudioSearchExtraByStoryId(
+  manifest: AudioManifestSearchPayload
+): ReadonlyMap<string, string> {
+  const voiceLabels = Object.values(manifest.voices)
+    .map((voice) => voice.label)
+    .join(' ');
+  const narrationKeywords = `audio narration audio tour spoken British ${voiceLabels}`;
+  return new Map<string, string>(
+    Object.entries(manifest.tracks)
+      .filter(([key]) => key.startsWith('story:'))
+      .map(([key, track]) => {
+        const durationLabel = formatAudioDurationLabel(
+          track.male?.durationSec ?? track.female?.durationSec
+        );
+        return [key.slice('story:'.length), `${narrationKeywords} ${durationLabel}`.trim()];
+      })
+  );
+}
 
 function StoryCompareMenu({
   storyId,
@@ -192,9 +194,8 @@ function matchesSummaryText(text: string, normalizedQuery: string): boolean {
 function matchesSummaryQuery(story: LocalStorySummary, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
   const adventure = ADVENTURE_BY_ID.get(story.adventureId);
-  const audioExtra = AUDIO_SEARCH_EXTRA_BY_STORY_ID.get(story.id) ?? '';
   return matchesSummaryText(
-    `${story.title} ${story.era} ${story.hook} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''} ${audioExtra}`,
+    `${story.title} ${story.era} ${story.hook} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''}`,
     normalizedQuery
   );
 }
@@ -909,13 +910,20 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
     }
   }, [normalizedQuery, setTrailsPassportOpen]);
 
-  // Lazily load full localStories and searchPredicates only when the user searches
+  // Lazily load full localStories, searchPredicates, and audioManifest only when the user searches
   useEffect(() => {
     if (!normalizedQuery || fullMatcher) return;
     let cancelled = false;
-    Promise.all([import('../data/localStories'), import('../utils/searchPredicates')])
-      .then(([{ ENRICHED_LOCAL_STORIES }, { matchesStoryQuery }]) => {
+    Promise.all([
+      import('../data/localStories'),
+      import('../utils/searchPredicates'),
+      import('../data/audioManifest.json').catch(() => null),
+    ])
+      .then(([{ ENRICHED_LOCAL_STORIES }, { matchesStoryQuery }, audioManifestMod]) => {
         if (cancelled) return;
+        const audioExtraByStoryId = audioManifestMod
+          ? buildAudioSearchExtraByStoryId(audioManifestMod.default as AudioManifestSearchPayload)
+          : new Map<string, string>();
         const matcher: FullStoryMatcher = (q: string) =>
           new Set(
             ENRICHED_LOCAL_STORIES.filter((story) =>
@@ -923,7 +931,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
                 story,
                 q,
                 ADVENTURE_BY_ID.get(story.adventureId),
-                AUDIO_SEARCH_EXTRA_BY_STORY_ID.get(story.id)
+                audioExtraByStoryId.get(story.id)
               )
             ).map((story) => story.id)
           );

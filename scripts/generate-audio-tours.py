@@ -54,9 +54,9 @@ MANIFEST_PATH = ROOT / "src" / "data" / "audioManifest.json"
 SCRIPTS_PATH = ROOT / "src" / "data" / "audioNarrationScripts.json"
 DEFAULT_REF_DIR = Path("/tmp/midlands_refs")
 
-MANIFEST_VERSION = 4
-OUTPUT_SAMPLE_RATE = 44100
-TARGET_BITRATE = "160k"
+MANIFEST_VERSION = 5
+OUTPUT_SAMPLE_RATE = 24000
+TARGET_BITRATE = "64k"
 TARGET_LUFS = -16.0
 TRUE_PEAK_LINEAR = 0.89125  # -1.0 dBFS
 

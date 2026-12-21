@@ -24,13 +24,10 @@ import {
 } from 'lucide-react';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AUDIO_NARRATION_ENABLED } from '../constants/featureFlags';
-import {
-  AudioTourProvider,
-  buildStorySpeechSegments,
-  getSpeechRateMeta,
-} from '../contexts/AudioTourContext';
+import { AudioTourShellProvider } from '../contexts/AudioTourShellProvider';
 import {
   formatAudioTime,
+  getSpeechRateMeta,
   useAudioTourActions,
   useAudioTourActionsOptional,
   useAudioTourPlayback,
@@ -248,9 +245,9 @@ export default function StoryReaderModal(props: StoryReaderModalProps) {
     return <StoryReaderModalInner {...props} hasExternalAudioProvider />;
   }
   return (
-    <AudioTourProvider>
+    <AudioTourShellProvider>
       <StoryReaderModalInner {...props} hasExternalAudioProvider={false} />
-    </AudioTourProvider>
+    </AudioTourShellProvider>
   );
 }
 
@@ -414,7 +411,10 @@ function StoryReaderModalInner({
   const trailProgressPercent =
     stories.length > 0 ? Math.round(((safeIndex + 1) / stories.length) * 100) : 100;
 
-  const speechSegments = useMemo(() => buildStorySpeechSegments(story), [story]);
+  const speechSegments = useMemo(
+    () => [story.title, ...story.paragraphs].filter((seg) => seg.trim().length > 0),
+    [story.title, story.paragraphs]
+  );
 
   const estimatedMinutes = useMemo(() => {
     const words = speechSegments.join(' ').trim().split(/\s+/).filter(Boolean).length;

@@ -7,7 +7,7 @@ interface ExportMenuProps {
   label?: string;
   itemCount: number;
   filenamePrefix: string;
-  buildContent: (format: ExportFormat) => string;
+  buildContent: (format: ExportFormat) => string | Promise<string>;
   formats?: readonly ExportFormat[];
   align?: 'left' | 'right';
 }
@@ -127,9 +127,21 @@ export function ExportMenu({
     };
   }, [open, updatePopoverPlacement]);
 
-  const handleSelectFormat = (opt: (typeof FORMAT_OPTIONS)[number]) => {
+  const handleSelectFormat = async (opt: (typeof FORMAT_OPTIONS)[number]) => {
     if (itemCount <= 0) return;
-    const content = buildContent(opt.format);
+    let content: string;
+    try {
+      content = await buildContent(opt.format);
+    } catch {
+      setExportedFormat(null);
+      setExportError('Export could not load full archive records.');
+      setStatusMessage(`Export failed for ${opt.label}`);
+      closeMenu(true);
+      window.setTimeout(() => {
+        setExportError(null);
+      }, 4000);
+      return;
+    }
     if (!content) return;
     const dateStamp = new Date().toISOString().slice(0, 10);
     const filename = `${filenamePrefix}-${dateStamp}.${opt.ext}`;

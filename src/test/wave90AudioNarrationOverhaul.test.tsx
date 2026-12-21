@@ -176,6 +176,10 @@ describe('Wave 90 — Edge Neural British Voices, v4 SW Cache Busting & Playback
       'bucknall-archive-audio-v5',
       new Map([['/audio/male/a.mp3?v=4', new Response()]])
     );
+    harness.store.set(
+      'bucknall-archive-audio-v6',
+      new Map([['/audio/male/a.mp3?v=5&r=2', new Response()]])
+    );
 
     await harness.dispatchActivate();
 
@@ -183,11 +187,12 @@ describe('Wave 90 — Edge Neural British Voices, v4 SW Cache Busting & Playback
     expect(harness.store.has('bucknall-archive-audio-v2')).toBe(false);
     expect(harness.store.has('bucknall-archive-audio-v3')).toBe(false);
     expect(harness.store.has('bucknall-archive-audio-v4')).toBe(false);
-    expect(harness.store.has('bucknall-archive-audio-v5')).toBe(true);
+    expect(harness.store.has('bucknall-archive-audio-v5')).toBe(false);
+    expect(harness.store.has('bucknall-archive-audio-v6')).toBe(true);
   });
 
   it('publishes v4 audioManifest with Chatterbox-Turbo Midlands Male and Midlands Female voices', () => {
-    expect(audioManifest.version).toBe(4);
+    expect(audioManifest.version).toBe(5);
     expect(audioManifest.voices.male).toEqual({
       id: 'male',
       label: 'Midlands Male',
@@ -233,7 +238,7 @@ describe('Wave 90 — Edge Neural British Voices, v4 SW Cache Busting & Playback
 
     const player = instances.find((inst) => inst.src.length > 0);
     expect(player).toBeDefined();
-    expect(player?.src).toMatch(/\?v=4$/);
+    expect(player?.src).toMatch(/\?v=5&r=2$/);
     // Must NOT have written currentTime synchronously before loadedmetadata
     expect(player?.currentTimeWrites).toEqual([]);
 
