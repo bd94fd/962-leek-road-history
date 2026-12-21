@@ -360,6 +360,7 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'etruria-gasworks-bridge-116',
   ],
   'corridor-poor-law-unions-and-workhouses': ['st-mary-church-bucknall'],
+  'corridor-post-office-savings-building-societies': ['hanley-railway-station-site'],
 };
 
 /**

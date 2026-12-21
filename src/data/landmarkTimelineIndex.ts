@@ -246,6 +246,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Stoke-on-Trent Corporation Omnibus Route No. 3 via Leek Road Junction"
     },
     {
+      "id": "1935-hanley-slum-clearance-ncb-housing",
+      "year": "1935–1972",
+      "title": "Hanley Slum Clearance, NHS Clinics & NCB Mineworker Housing"
+    },
+    {
       "id": "1959-leek-road-widening-safety-debate",
       "year": "1959 (1938–1959 plan)",
       "title": "Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate"
@@ -296,6 +301,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Stoke-on-Trent Corporation Act 1923, Omnibus Regulation & 1937 Transport Bill"
     },
     {
+      "id": "1939-strongford-meaford-power-stations",
+      "year": "1939–1952",
+      "title": "Strongford Power Station Refusal & Meaford A/B Generating Stations"
+    },
+    {
       "id": "1972-river-trent-realignment-traffic-order",
       "year": "1972–1974",
       "title": "River Trent Realignment (1972), EA Station 4040 & Traffic Order (1974)"
@@ -304,8 +314,8 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
   "bucknall-methodist-pentecostal-chapels": [
     {
       "id": "1813-corridor-nonconformist-chapels",
-      "year": "1813–1851",
-      "title": "Corridor Nonconformist Meeting Houses & 1851 Religious Census Returns"
+      "year": "1813–1872",
+      "title": "Corridor Nonconformist Registers, Trust Deeds & 1851 Religious Census"
     }
   ],
   "lillydale-colliery": [
@@ -397,6 +407,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Renumbering into Leek Road (938–1018) & 1930s–1950s Archival Routes"
     },
     {
+      "id": "1955-building-society-trustee-transfers",
+      "year": "1955–1980",
+      "title": "Post-War Building Society Trustee Status, Transfers & Central Post Office"
+    },
+    {
       "id": "1967-1968-heath-house-lane-right-turn-order",
       "year": "1967–1968",
       "title": "Leek Road / Heath House Lane Right-Turn Prohibition Order"
@@ -405,6 +420,28 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1998-land-registry-terrace-activity",
       "year": "1995–2026",
       "title": "31-Year Land Registry Record & Recent Terrace Activity"
+    }
+  ],
+  "northwood-park-hanley": [
+    {
+      "id": "1841-corridor-building-societies-gpo-guides",
+      "year": "1841–1911",
+      "title": "Victorian Corridor Building Societies & GPO Post Office Expansion"
+    },
+    {
+      "id": "1851-hanley-charter-incorporation",
+      "year": "1851–1859",
+      "title": "Hanley 1857 Charter of Incorporation & Local Government Act Adoption"
+    },
+    {
+      "id": "1903-northwood-park-jubilee-opening",
+      "year": "1903–1953",
+      "title": "Northwood Park (1907 Jubilee Opening) & Surrounding Housing"
+    },
+    {
+      "id": "1904-hanley-post-office-telephone-exchange",
+      "year": "1904–1928",
+      "title": "Hanley Post Office Construction, GPO Telephone Takeover & Automatic Exchange"
     }
   ],
   "cauldon-canal": [
@@ -453,18 +490,6 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1846-staffordshire-potteries-waterworks",
       "year": "1846–1928",
       "title": "Staffordshire Potteries Waterworks & Water Board Statutory Arc"
-    }
-  ],
-  "northwood-park-hanley": [
-    {
-      "id": "1851-hanley-charter-incorporation",
-      "year": "1851–1859",
-      "title": "Hanley 1857 Charter of Incorporation & Local Government Act Adoption"
-    },
-    {
-      "id": "1903-northwood-park-jubilee-opening",
-      "year": "1903–1953",
-      "title": "Northwood Park (1907 Jubilee Opening) & Surrounding Housing"
     }
   ],
   "hanley-municipal-cemetery": [
@@ -533,8 +558,8 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
     },
     {
       "id": "1897-bucknall-hospital-moh-reports",
-      "year": "1897–1913",
-      "title": "Bucknall Hospital & Abbey Road Public Health (MOH Reports, 1897–1913)"
+      "year": "1897–1919",
+      "title": "Bucknall Isolation Hospital, MOH Mortality Series & Hanley Sewage Plant"
     },
     {
       "id": "1926-bucknall-moh-sanitation-sandholes",
@@ -575,6 +600,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Birches Head RC School & Hamilton Road / Birches Head Lane Deeds"
     },
     {
+      "id": "1929-methodist-union-corridor-chapel-closures",
+      "year": "1929–1971",
+      "title": "Methodist Church Union & Post-War Corridor Chapel Cancellations"
+    },
+    {
       "id": "1932-birches-head-st-matthew-parish",
       "year": "1932–1968",
       "title": "St Matthew, Birches Head Conventional District, Parish & 1959 Church"
@@ -587,14 +617,31 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Corridor War Memorials & Northwood Royal Marines Labour Corps Attestations"
     },
     {
+      "id": "1916-wwi-home-front-liquor-food-control",
+      "year": "1914–1922",
+      "title": "WWI Home Front: Liquor Control, Ubberley Food Control & Demobilisation"
+    },
+    {
       "id": "1939-stoke-wwii-shelters-arp-gallantry",
-      "year": "1939–1941",
-      "title": "WWII Stoke-on-Trent Public Tunnel Shelters & Civil Defence Gallantry"
+      "year": "1939–1953",
+      "title": "WWII Stoke-on-Trent Shelters, OKW Target Maps, Evacuation & Civil Defence Honours"
     },
     {
       "id": "1947-stoke-postwar-fire-service",
       "year": "1947–1949",
       "title": "Post-War Stoke-on-Trent Fire Service Establishment & Reinforcement Schemes"
+    }
+  ],
+  "leek-road-a5009-abbey-hulton": [
+    {
+      "id": "1921-stoke-gas-consolidation-abbey-hulton",
+      "year": "1921–1948",
+      "title": "Hanley Gasworks Consolidation & Abbey Hulton Clause 9 Repeal"
+    },
+    {
+      "id": "1933-sutton-dwellings-abbey-hulton",
+      "year": "1933–1981",
+      "title": "Abbey Hulton Housing & Sutton Dwellings Trust Estate"
     }
   ],
   "carmountside-crematorium-cemetery": [
@@ -614,13 +661,6 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1932-potteries-silicosis-welfare-regulations",
       "year": "1932–1950",
       "title": "Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)"
-    }
-  ],
-  "leek-road-a5009-abbey-hulton": [
-    {
-      "id": "1933-sutton-dwellings-abbey-hulton",
-      "year": "1933–1981",
-      "title": "Abbey Hulton Housing & Sutton Dwellings Trust Estate"
     }
   ],
   "hanley-deep-pit-central-forest-park": [

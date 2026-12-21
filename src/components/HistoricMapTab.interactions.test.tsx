@@ -114,7 +114,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-    const trailBtn = screen.getByRole('button', { name: /Trains & Canal Walk \(10\)/i });
+    const trailBtn = screen.getByRole('button', { name: /Trains & Canal Walk \(11\)/i });
     await user.click(trailBtn);
     expect(trailBtn.getAttribute('aria-pressed')).toBe('true');
 
@@ -122,12 +122,12 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     const trailLine = polylineInstances.find((p) => p.options.dashArray === '8 8');
     expect(trailLine).toBeDefined();
     expect(trailLine?.options.color).toBe('#1F5E5B');
-    expect(trailLine?.coords).toHaveLength(10);
+    expect(trailLine?.coords).toHaveLength(11);
     expect(fitBoundsMock).toHaveBeenCalled();
 
-    // Stop card shows STOP 9 OF 10 (962 Leek Road is selected by default and is now stop 9 of Trains & Canal Walk), Mark Spotted toggle, Read & Listen, and Next Stop
+    // Stop card shows STOP 9 OF 11 (962 Leek Road is selected by default and is now stop 9 of Trains & Canal Walk), Mark Spotted toggle, Read & Listen, and Next Stop
     const inspector = screen.getByRole('complementary', { name: 'Selected map landmark details' });
-    expect(within(inspector).getByText(/STOP 9 OF 10/i)).toBeTruthy();
+    expect(within(inspector).getByText(/STOP 9 OF 11/i)).toBeTruthy();
 
     const stampBtn = within(inspector).getByRole('button', { name: /Mark Spotted/i });
     await user.click(stampBtn);
@@ -137,7 +137,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     expect(onOpenStory).toHaveBeenCalledTimes(1);
 
     await user.click(within(inspector).getByRole('button', { name: /Next Stop/i }));
-    expect(within(inspector).getByText(/STOP 10 OF 10/i)).toBeTruthy();
+    expect(within(inspector).getByText(/STOP 10 OF 11/i)).toBeTruthy();
   });
 
   it('handles Locate Me geolocation success and friendly denial/unsupported fallback', async () => {
@@ -356,7 +356,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
 
       // Select a Walking Adventure trail, then toggle Spotted and confirm zero marker rebuilds
       await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-      const trailBtn = screen.getByRole('button', { name: /Trains & Canal Walk \(10\)/i });
+      const trailBtn = screen.getByRole('button', { name: /Trains & Canal Walk \(11\)/i });
       await user.click(trailBtn);
       expect(trailBtn.getAttribute('aria-pressed')).toBe('true');
 
@@ -381,7 +381,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
       await user.click(coreBtn);
       expect(
         screen
-          .getByRole('button', { name: /Trains & Canal Walk \(10\)/i })
+          .getByRole('button', { name: /Trains & Canal Walk \(11\)/i })
           .getAttribute('aria-pressed')
       ).toBe('false');
       expect(coreBtn.getAttribute('aria-pressed')).toBe('true');

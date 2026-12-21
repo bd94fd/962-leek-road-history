@@ -1311,6 +1311,25 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'sabre_1951_os25k_leek_road.png',
     'potteries_1950s_aerial_limekiln_leek_road.png',
   ],
+  '1841-corridor-building-societies-gpo-guides': [
+    'va_o596446_general_view_of_hanley_and.jpg',
+    'potteries_2009_view_telephone_buildings_corner_ma_pot021.jpg',
+  ],
+  '1904-hanley-post-office-telephone-exchange': [
+    'potteries_2009_view_telephone_buildings_corner_ma_pot021.jpg',
+    'potteries_2009_front_telephone_buildings_corner_m_pot022.jpg',
+  ],
+  '1916-wwi-home-front-liquor-food-control': ['commons_2006_bucknall_war_memorial_120594.jpg'],
+  '1921-stoke-gas-consolidation-abbey-hulton': ['bfa_1930_epw034085_epw034085_england_1930.jpg'],
+  '1929-methodist-union-corridor-chapel-closures': [
+    'va_o17245_bethesda_methodist_chapel.jpg',
+    'commons_2009_bucknall_methodist_church_2449041.jpg',
+  ],
+  '1935-hanley-slum-clearance-ncb-housing': ['pasttrack_1964_bucknall_hospital_wards_38832.jpg'],
+  '1939-strongford-meaford-power-stations': ['bfa_1946_eaw001876_eaw001876_england_1946.jpg'],
+  '1955-building-society-trustee-transfers': [
+    'potteries_2009_telephone_buildings_telephone_buil_pot024.jpg',
+  ],
 };
 
 /**

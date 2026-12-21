@@ -8187,4 +8187,49 @@ export const CORE_SOURCES = {
     archiveRef: 'NHLE 1399864 (Grade II)',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1399864',
   },
+  wellcome_y2fw37n3_hanley_moh_1893: {
+    id: 'wellcome_y2fw37n3_hanley_moh_1893',
+    label:
+      'Wellcome Collection (y2fw37n3) — Hanley County Borough Medical Officer of Health Annual Report (1893: 122 scarlet fever removals to Bucknall Isolation Hospital)',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome Collection Work y2fw37n3 (Hanley MOH Report 1893)',
+    url: 'https://wellcomecollection.org/works/y2fw37n3',
+  },
+  wellcome_unzmf9fq_hanley_moh_1894: {
+    id: 'wellcome_unzmf9fq_hanley_moh_1894',
+    label:
+      'Wellcome Collection (unzmf9fq) — Hanley County Borough Medical Officer of Health Annual Report (1894: 121 Bucknall Hospital removals; 1.6% hospital vs 7.3% home scarlet fever mortality)',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome Collection Work unzmf9fq (Hanley MOH Report 1894)',
+    url: 'https://wellcomecollection.org/works/unzmf9fq',
+  },
+  wellcome_mjcnvnuj_hanley_moh_1898: {
+    id: 'wellcome_mjcnvnuj_hanley_moh_1898',
+    label:
+      'Wellcome Collection (mjcnvnuj) — Hanley County Borough Medical Officer of Health Annual Report (1898: 279 scarlet fever removals to Bucknall Isolation Hospital)',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome Collection Work mjcnvnuj (Hanley MOH Report 1898)',
+    url: 'https://wellcomecollection.org/works/mjcnvnuj',
+  },
+  wellcome_nhusfgvk_hanley_moh_1904: {
+    id: 'wellcome_nhusfgvk_hanley_moh_1904',
+    label:
+      'Wellcome Collection (nhusfgvk) — Hanley County Borough Medical Officer of Health Annual Report (1904: Joint Hospital Board typhoid bed plans & Bucknall New Road sanitary returns)',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome Collection Work nhusfgvk (Hanley MOH Report 1904)',
+    url: 'https://wellcomecollection.org/works/nhusfgvk',
+  },
+  wellcome_ad4kapfc_hanley_sewage_1904: {
+    id: 'wellcome_ad4kapfc_hanley_sewage_1904',
+    label:
+      'Wellcome Collection (ad4kapfc) — Sewage Disposal at Hanley: Report by County Medical Officer of Health on Experimental Disposal Plant (1904)',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome Collection Work ad4kapfc (Hanley Sewage Report 1904)',
+    url: 'https://wellcomecollection.org/works/ad4kapfc',
+  },
 } as const satisfies Record<string, SourceRecord>;
