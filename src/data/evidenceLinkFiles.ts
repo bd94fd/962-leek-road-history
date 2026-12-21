@@ -1330,6 +1330,45 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
   '1955-building-society-trustee-transfers': [
     'potteries_2009_telephone_buildings_telephone_buil_pot024.jpg',
   ],
+  '1838-potteries-stipendiary-coroner-polling': [
+    'va_o1767373_seal_of_the_corporation_of.jpg',
+    'va_o596446_general_view_of_hanley_and.jpg',
+  ],
+  '1850-corridor-friendly-societies-cooperatives': [
+    'va_o1767373_seal_of_the_corporation_of.jpg',
+    'commons_2011_bucknall_new_road_hanley_2455197.jpg',
+  ],
+  '1862-eastwood-hanley-pottery-brick-designs': [
+    'commons_1999_bridgewater_pottery_works_eastwood_344857.jpg',
+    'bfa_1951_eaw036103_hanley_pottery_environs.jpg',
+  ],
+  '1871-hanley-stoke-school-board-byelaws': [
+    'potteries_1957_northwood_junior_school.jpg',
+    'pasttrack_1964_bucknall_secondary_school_malthouse_38890.jpg',
+  ],
+  '1875-shelton-bar-ironworks-electrification': [
+    'bfa_epw028009.jpg',
+    'nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg',
+  ],
+  '1878-hanley-quarter-sessions-mps-police': [
+    'pasttrack_1963_old_fire_station_hanley_38507.jpg',
+    'va_o596446_general_view_of_hanley_and.jpg',
+  ],
+  '1900-potteries-strike-coal-disputes-whitley': [
+    'va_o1767373_seal_of_the_corporation_of.jpg',
+    'bfa_1951_eaw036103_hanley_pottery_environs.jpg',
+  ],
+  '1902-hanley-secondary-technical-art-schools': [
+    'commons_undated_hanley_high_school.jpg',
+    'pasttrack_1964_hanley_high_school_corneville_road_38836.jpg',
+  ],
+  '1948-stoke-electoral-boundaries-stipendiary': [
+    'pasttrack_1963_old_fire_station_hanley_38507.jpg',
+  ],
+  '1951-shelton-nationalisation-clean-air-beswick': [
+    'nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg',
+    'bfa_epw028009.jpg',
+  ],
 };
 
 /**

@@ -8,11 +8,11 @@ import type { VideoLink } from './types';
  */
 export const GALLERY_COUNT = 1777;
 
-export const SOURCES_COUNT = 3297;
+export const SOURCES_COUNT = 3437;
 
 export const VIDEOS_COUNT = 20;
 
-export const STORIES_COUNT = 36;
+export const STORIES_COUNT = 39;
 
 export const FEATURED_STORY = {
   id: 'steam-trains-down-the-road',

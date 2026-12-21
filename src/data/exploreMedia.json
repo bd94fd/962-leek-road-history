@@ -14,6 +14,21 @@
       }
     }
   },
+  "bfa_epw028009.jpg": {
+    "file": "bfa_epw028009.jpg",
+    "alt": "Oblique monochrome Aerofilms aerial photograph EPW028009 taken in 1929 showing The Shelton Iron and Steel Works and environs, Hanley, 1929 on the western corridor edge of Stoke-on-Trent",
+    "variant": {
+      "width": 580,
+      "height": 526,
+      "profile": "photo",
+      "full": "/images/optimized/bfa_epw028009.full.f2cd178b.webp",
+      "w480": "/images/optimized/bfa_epw028009.480w.ee410649.webp",
+      "avif": {
+        "full": "/images/optimized/bfa_epw028009.full.8a3780ed.avif",
+        "w480": "/images/optimized/bfa_epw028009.480w.17394996.avif"
+      }
+    }
+  },
   "commons_1962_bucknall_northwood_station.jpg": {
     "file": "commons_1962_bucknall_northwood_station.jpg",
     "alt": "Black-and-white railway photograph taken on 3 August 1962 showing the recently closed platforms, single track and signal infrastructure at Bucknall and Northwood station",
@@ -497,6 +512,21 @@
       }
     }
   },
+  "pasttrack_1963_old_fire_station_hanley_38507.jpg": {
+    "file": "pasttrack_1963_old_fire_station_hanley_38507.jpg",
+    "alt": "Archival 1960s survey photograph by Bert Bentley showing Old Fire Station, Hanley (Bentilee / Hanley), captured October 1963 by Bert Bentley (distinguishing the 1963 survey date from the 1921 fire station and 1880s Webberleys building dates)",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1963_old_fire_station_hanley_38507.full.4e645ce1.webp",
+      "w480": "/images/optimized/pasttrack_1963_old_fire_station_hanley_38507.480w.2cbf3818.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1963_old_fire_station_hanley_38507.full.0a08c9ba.avif",
+        "w480": "/images/optimized/pasttrack_1963_old_fire_station_hanley_38507.480w.dc25bc54.avif"
+      }
+    }
+  },
   "pasttrack_1964_bowling_greens_terrace.png": {
     "file": "pasttrack_1964_bowling_greens_terrace.png",
     "alt": "Black-and-white photograph of Bucknall Park bowling greens and pavilion in the foreground with the continuous pitched roofline of Trent Terrace visible across the far boundary",
@@ -599,6 +629,23 @@
       "avif": {
         "full": "/images/optimized/potteries_2009_view_telephone_buildings_corner_ma_pot021.full.aea7017f.avif",
         "w480": "/images/optimized/potteries_2009_view_telephone_buildings_corner_ma_pot021.480w.7a5621bf.avif"
+      }
+    }
+  },
+  "va_o1767373_seal_of_the_corporation_of.jpg": {
+    "file": "va_o1767373_seal_of_the_corporation_of.jpg",
+    "alt": "Victoria and Albert Museum archival work (1901) by Nabney, Robert: Seal of the Corporation of Stoke upon Trent' in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "variant": {
+      "width": 960,
+      "height": 1200,
+      "profile": "photo",
+      "full": "/images/optimized/va_o1767373_seal_of_the_corporation_of.full.f1c8f5a7.webp",
+      "w480": "/images/optimized/va_o1767373_seal_of_the_corporation_of.480w.a47dc71b.webp",
+      "w800": "/images/optimized/va_o1767373_seal_of_the_corporation_of.800w.6696d945.webp",
+      "avif": {
+        "full": "/images/optimized/va_o1767373_seal_of_the_corporation_of.full.5d970ba0.avif",
+        "w480": "/images/optimized/va_o1767373_seal_of_the_corporation_of.480w.326fba2c.avif",
+        "w800": "/images/optimized/va_o1767373_seal_of_the_corporation_of.800w.6d0dd4a2.avif"
       }
     }
   }

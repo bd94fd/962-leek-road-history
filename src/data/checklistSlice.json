@@ -318,9 +318,10 @@
       "sourceCitation": "Transactions of the Ceramic Society Vols. 25+ (continuation of Vols. 21–24 membership lists on Internet Archive / library holdings).",
       "sourceUrl": "https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22",
       "sourceIds": [
-        "ia_ceramic_soc_v24"
+        "ia_ceramic_soc_v24",
+        "ia_ceramic_soc_v18_1918_1919"
       ],
-      "notes": "Check Vol. 25 (1925–26) and later annual membership lists to establish the final attested year of H. F. Cooper at 38 Trent Terrace, Hanley."
+      "notes": "Vol. 18 (1918–19, IA transactionsofce18stok) full-text audit completed: zero hits for H. F. Cooper or 38 Trent Terrace; records the 12 October 1918 Collective Member proposal for Messrs. The Shelton Iron & Steel Co. Open-access Internet Archive coverage stops at Vol. 24 (1925, transactionsofce24stok), while Vol. 38 (ceramicsociety0038unse) is borrow-restricted. Remaining Vol. 25+ membership checks for H. F. Cooper at 38 Trent Terrace are therefore scoped strictly to offline library holdings (British Library / Stoke-on-Trent City Archives)."
     },
     {
       "id": "followup-bucknall-saw-mills-location-conflict",
@@ -825,6 +826,24 @@
       "location": "Burton-upon-Trent, Shardlow & Litchurch (Derby), Aberystwyth, Sheffield, Crowle, Conisbrough",
       "postcode": "N/A",
       "reason": "Out-of-area Trent Terrace street and River Trent Terrace gravel notices (including London Gazette issues 51824 p. 8816, 50667 p. 12513, 34782 p. 629, 35263 p. 5114, 23367 p. 2083, 32890 p. 8933, 53982 p. 4029, 54819 p. 7518; Edinburgh Gazette issue 7839 p. 408) migrated from quarantined lead_gazette_trent_terrace_homonyms_out_of_area; strictly excluded from Trent Terrace, Bucknall / 962 Leek Road."
+    },
+    {
+      "name": "Bucknall, Lincolnshire education & friendly-society homonyms (ED 21/34084, ED 21/56461, IR 30/20/61, FS 15/408, Gazette 29224/6738)",
+      "location": "Bucknall, Lincolnshire",
+      "postcode": "N/A",
+      "reason": "Confirmed Lincolnshire parish records during Bundle 3 school, industrial, and friendly-society audits (including Bucknall Pig Club TNA FS 15/408 & London Gazette Issue 29224 p. 6738, Committee of Council on Education 1891–92 p. 730, ED 21/34084, ED 21/56461, and IR 30/20/61); strictly excluded from Bucknall, Staffordshire."
+    },
+    {
+      "name": "Eastwood, Essex & Eastwood, Nottinghamshire school and brickworks homonyms (ED 161/5505, RAIL 783/462, RAIL 783/533, BT 31/15725/51093, BT 34/2774/51093)",
+      "location": "Eastwood, Essex & Eastwood, Nottinghamshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county school and brickworks records for Eastwood in Essex and Nottinghamshire confirmed during Bundle 3 education and industrial audits; strictly excluded from Eastwood Vale, Hanley, Staffordshire."
+    },
+    {
+      "name": "Hanley Castle, Hanley Child & Hanley Swan (Worcestershire) and Tamworth / unrelated surname homonyms (Gazette 26049/2688, 39979/5307, HLG 111/296, 5249/1/15-30, HO 45/14236, CUST 119/250)",
+      "location": "Worcestershire & Tamworth",
+      "postcode": "N/A",
+      "reason": "Out-of-county Worcestershire parishes (Hanley Castle, Hanley Child, Hanley Swan), Tamworth fire committee files, and unrelated personal surname files confirmed during Bundle 3 school and policing audits; strictly excluded from Hanley, Staffordshire."
     }
   ]
 }

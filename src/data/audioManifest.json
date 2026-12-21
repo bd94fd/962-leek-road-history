@@ -2214,6 +2214,144 @@
           }
         ]
       }
+    },
+    "story:shelton-bar-ironworks-and-corridor-industry": {
+      "male": {
+        "src": "/audio/male/story-shelton-bar-ironworks-and-corridor-industry.mp3",
+        "durationSec": 129.6,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 5.42
+          },
+          {
+            "startSec": 5.42,
+            "endSec": 45.62
+          },
+          {
+            "startSec": 45.62,
+            "endSec": 90.3
+          },
+          {
+            "startSec": 90.3,
+            "endSec": 129.6
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-shelton-bar-ironworks-and-corridor-industry.mp3",
+        "durationSec": 142.6,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 5.93
+          },
+          {
+            "startSec": 5.93,
+            "endSec": 50.44
+          },
+          {
+            "startSec": 50.44,
+            "endSec": 99.61
+          },
+          {
+            "startSec": 99.61,
+            "endSec": 142.6
+          }
+        ]
+      }
+    },
+    "story:corridor-policing-courts-and-elections": {
+      "male": {
+        "src": "/audio/male/story-corridor-policing-courts-and-elections.mp3",
+        "durationSec": 131.0,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 5.64
+          },
+          {
+            "startSec": 5.64,
+            "endSec": 52.19
+          },
+          {
+            "startSec": 52.19,
+            "endSec": 96.97
+          },
+          {
+            "startSec": 96.97,
+            "endSec": 131.0
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-policing-courts-and-elections.mp3",
+        "durationSec": 144.2,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 6.36
+          },
+          {
+            "startSec": 6.36,
+            "endSec": 57.64
+          },
+          {
+            "startSec": 57.64,
+            "endSec": 106.62
+          },
+          {
+            "startSec": 106.62,
+            "endSec": 144.2
+          }
+        ]
+      }
+    },
+    "story:corridor-friendly-societies-unions-whitley-council": {
+      "male": {
+        "src": "/audio/male/story-corridor-friendly-societies-unions-whitley-council.mp3",
+        "durationSec": 141.7,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 6.05
+          },
+          {
+            "startSec": 6.05,
+            "endSec": 59.13
+          },
+          {
+            "startSec": 59.13,
+            "endSec": 103.81
+          },
+          {
+            "startSec": 103.81,
+            "endSec": 141.7
+          }
+        ]
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-friendly-societies-unions-whitley-council.mp3",
+        "durationSec": 156.2,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 6.81
+          },
+          {
+            "startSec": 6.81,
+            "endSec": 65.61
+          },
+          {
+            "startSec": 65.61,
+            "endSec": 114.47
+          },
+          {
+            "startSec": 114.47,
+            "endSec": 156.2
+          }
+        ]
+      }
     }
   }
 }

@@ -8232,4 +8232,88 @@ export const CORE_SOURCES = {
     archiveRef: 'Wellcome Collection Work ad4kapfc (Hanley Sewage Report 1904)',
     url: 'https://wellcomecollection.org/works/ad4kapfc',
   },
+  sca_sd1532_eastwood_vale_infants_punishment_book: {
+    id: 'sca_sd1532_eastwood_vale_infants_punishment_book',
+    label:
+      'Stoke-on-Trent City Archives SD 1532 (N13593336) — Eastwood Vale Infants School, Hanley: Punishment Book (1888–1911)',
+    repository: 'Stoke-on-Trent City Archives',
+    sourceTier: 'primary',
+    archiveRef: 'SCA SD 1532 (TNA Discovery N13593336)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13593336',
+  },
+  ia_cce_1868_69_report_106851: {
+    id: 'ia_cce_1868_69_report_106851',
+    label:
+      'Report of the Committee of Council on Education with Appendix (1868–69) — Parliamentary School Grant Returns for Bucknall & Hanley',
+    repository: 'Internet Archive (UK Parliamentary Papers)',
+    sourceTier: 'official',
+    archiveRef:
+      'Committee of Council on Education Report 1868–69 (IA india.history.resource.106851)',
+    url: 'https://archive.org/details/india.history.resource.106851',
+  },
+  ia_cce_1869_70_report_112436: {
+    id: 'ia_cce_1869_70_report_112436',
+    label:
+      'Report of the Committee of Council on Education with Appendix (1869–70) — Bucknall National School Baseline Attendance Return (45 Pupils)',
+    repository: 'Internet Archive (UK Parliamentary Papers)',
+    sourceTier: 'official',
+    archiveRef:
+      'Committee of Council on Education Report 1869–70 (IA india.history.resource.112436)',
+    url: 'https://archive.org/details/india.history.resource.112436',
+  },
+  ia_cce_1891_92_report_grea: {
+    id: 'ia_cce_1891_92_report_grea',
+    label:
+      'Report of the Committee of Council on Education (England and Wales), 1891–92 (pp. 765–769) — Bucknall School Growth to 428 Places & 302 Average Attendance',
+    repository: 'Internet Archive (UK Parliamentary Papers)',
+    sourceTier: 'official',
+    archiveRef:
+      'Committee of Council on Education Report 1891–92 pp. 765–769 (IA reportofcommitte1891grea)',
+    url: 'https://archive.org/details/reportofcommitte1891grea/page/765/mode/1up',
+  },
+  ia_board_of_ed_schools_parliamentary_grants: {
+    id: 'ia_board_of_ed_schools_parliamentary_grants',
+    label:
+      'Board of Education — Schools in Receipt of Parliamentary Grants & Grants Paid to School Boards (Hanley, Stoke-upon-Trent & Bucknall Returns)',
+    repository: 'Internet Archive (UK Parliamentary Papers)',
+    sourceTier: 'official',
+    archiveRef: 'Board of Education Parliamentary Grants Return (IA schoolsinreceip00unkngoog)',
+    url: 'https://archive.org/details/schoolsinreceip00unkngoog',
+  },
+  sro_q_rua_7_stipendiary_justice_accounts_1863: {
+    id: 'sro_q_rua_7_stipendiary_justice_accounts_1863',
+    label:
+      'Staffordshire Record Office Q/RUa/7 — Staffordshire Potteries Stipendiary Justice Act: Abstracts of Accounts (1863)',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO Q/RUa/7 (TNA Discovery a94ddf7a-d22a-47c5-a2db-a011531ccde6)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/a94ddf7a-d22a-47c5-a2db-a011531ccde6',
+  },
+  sro_d3612_8_2_2_hanley_licensing_minutes_1882_1898: {
+    id: 'sro_d3612_8_2_2_hanley_licensing_minutes_1882_1898',
+    label:
+      'Staffordshire Record Office D3612/8/2/2 — Hanley Borough Licensing Justices Minute Book (1882–1898)',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3612/8/2/2 (TNA Discovery 8eb1d90c-3c6a-4903-ada1-abf3e2c1f583)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/8eb1d90c-3c6a-4903-ada1-abf3e2c1f583',
+  },
+  sro_d4347_b_3_46_lucy_wedgwood_police_court_diary_1920_1924: {
+    id: 'sro_d4347_b_3_46_lucy_wedgwood_police_court_diary_1920_1924',
+    label:
+      'Staffordshire Record Office D4347/B/3/46 — "Police Court Diary" of Lucy Wedgwood, Sworn as a JP at Hanley on 27 September 1920 (1920–1924)',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D4347/B/3/46 (TNA Discovery 16aaabf4-31b7-4e45-b8b0-8e1db55dd54f)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/16aaabf4-31b7-4e45-b8b0-8e1db55dd54f',
+  },
+  sca_c_pc_14_stoke_borough_police_1885_1968: {
+    id: 'sca_c_pc_14_stoke_borough_police_1885_1968',
+    label:
+      'Stoke-on-Trent City Archives C/PC/14 (N14671746) — Hanley & Stoke-on-Trent Borough Police Additional Records (1885–1968)',
+    repository: 'Stoke-on-Trent City Archives',
+    sourceTier: 'primary',
+    archiveRef: 'SCA C/PC/14 (TNA Discovery N14671746)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N14671746',
+  },
 } as const satisfies Record<string, SourceRecord>;

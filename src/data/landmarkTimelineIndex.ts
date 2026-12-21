@@ -24,6 +24,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Blakelow, Greasley Side & Abbey Hulton Collieries"
     },
     {
+      "id": "1875-shelton-bar-ironworks-electrification",
+      "year": "1875–1918",
+      "title": "Shelton Bar Ironworks Corporate Growth, Electrification & Ceramic Society Link"
+    },
+    {
       "id": "1938-hanley-mining-subsidence-debates",
       "year": "1938–1939",
       "title": "Commons Debates on Hanley & Stoke-on-Trent Mining Subsidence"
@@ -32,6 +37,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1949-colliery-liquidations-railway-closures",
       "year": "1949–1968",
       "title": "Mossfield & Adderley Green Colliery Liquidations & Mineral Line Closures"
+    },
+    {
+      "id": "1951-shelton-nationalisation-clean-air-beswick",
+      "year": "1951–1975",
+      "title": "Shelton Steel Nationalisation (1951), Clean Air Kilns (1958) & Beswick Closure Review (1975)"
     }
   ],
   "river-trent-bucknall-park": [
@@ -116,6 +126,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1851-bucknall-religious-census-schools",
       "year": "1851–1976",
       "title": "1851 Religious Census Returns, Nonconformist Chapels & Corridor Schools"
+    },
+    {
+      "id": "1871-hanley-stoke-school-board-byelaws",
+      "year": "1871–1898",
+      "title": "Hanley & Stoke School Board Bye-Laws & Bucknall Attendance Surge"
     },
     {
       "id": "1922-bucknall-incorporation-lockett",
@@ -429,9 +444,24 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Victorian Corridor Building Societies & GPO Post Office Expansion"
     },
     {
+      "id": "1850-corridor-friendly-societies-cooperatives",
+      "year": "1850–1899",
+      "title": "Corridor Friendly Societies, Co-operatives & Oddfellows at 16 Bucknall Road"
+    },
+    {
       "id": "1851-hanley-charter-incorporation",
       "year": "1851–1859",
       "title": "Hanley 1857 Charter of Incorporation & Local Government Act Adoption"
+    },
+    {
+      "id": "1900-potteries-strike-coal-disputes-whitley",
+      "year": "1900–1926",
+      "title": "1900 Potteries Strike, Britain’s First Whitley Council (1918) & 1926 Coal Lockout"
+    },
+    {
+      "id": "1902-hanley-secondary-technical-art-schools",
+      "year": "1902–1955",
+      "title": "Hanley High, Art & Technical Schools & Mining Subsidence Relocation"
     },
     {
       "id": "1903-northwood-park-jubilee-opening",
@@ -483,6 +513,28 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1845-northwood-peel-district-holy-trinity",
       "year": "1845–1849",
       "title": "Northwood Peel District Order in Council & Holy Trinity Church"
+    }
+  ],
+  "hanley-pottery-bucknall-new-road": [
+    {
+      "id": "1838-potteries-stipendiary-coroner-polling",
+      "year": "1845 (1837–1851)",
+      "title": "Potteries Stipendiary Justice Act (1839) & No. 1 Hanley Coroner District (1845)"
+    },
+    {
+      "id": "1862-eastwood-hanley-pottery-brick-designs",
+      "year": "1862–1901",
+      "title": "Eastwood Vale Brickworks & Hanley Pottery Registered Designs"
+    },
+    {
+      "id": "1878-hanley-quarter-sessions-mps-police",
+      "year": "1878–1924",
+      "title": "Hanley Quarter Sessions, First MPs, 1910 Borough Police & Lucy Wedgwood JP"
+    },
+    {
+      "id": "1893-potteries-lead-poisoning-inquiry",
+      "year": "1893–1899",
+      "title": "Potteries Lead Poisoning Inquiry (C.7240), Arlidge & Trade Glaze Assays"
     }
   ],
   "abbey-lane-colliery-ground-1964": [
@@ -570,13 +622,6 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1959-water-board-tenders-bucknall-chest-ward",
       "year": "1959–1963",
       "title": "Water Board Pipe Tenders & Bucknall Hospital Pneumoconiosis Chest Ward"
-    }
-  ],
-  "hanley-pottery-bucknall-new-road": [
-    {
-      "id": "1893-potteries-lead-poisoning-inquiry",
-      "year": "1893–1899",
-      "title": "Potteries Lead Poisoning Inquiry (C.7240), Arlidge & Trade Glaze Assays"
     }
   ],
   "hanley-park-registered-garden": [
@@ -689,6 +734,13 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1942-wwii-bomb-damage",
       "year": "23 Aug 1942",
       "title": "WWII Bomb Damage Behind Heath House Lane"
+    }
+  ],
+  "potteries-loop-line": [
+    {
+      "id": "1948-stoke-electoral-boundaries-stipendiary",
+      "year": "1948–1968",
+      "title": "Post-War Stipendiary Courts, 1948 Constituencies & City Police"
     }
   ],
   "bentilee-ubberley-postwar-estate": [

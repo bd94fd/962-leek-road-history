@@ -46,8 +46,8 @@ npm run verify
 - **Archive scale & UI invariants:**
   - **1777 verified images** and **8840 optimized WebP and AVIF derivatives** (4428 WebP + 4412 AVIF), plus offline-capable PWA shell (`public/manifest.webmanifest` & `public/sw.js`)
   - **41-bay terrace geometry** (21 southern bays 938/938a–978 with **962 at bay 13 from the River Trent bridge**, central passage, 20 northern bays 980–1018)
-  - **36 verified local stories**, **5 curated walkthroughs** (2 Historic Map Guided Tours + 3 Explore Walking Adventures), **127 map landmarks** (6 core + 121 geo-tagged), **69 BGS onshore boreholes**, and **66 statutory heritage records** (3 Conservation Areas + 1 Grade II* Registered Park and Garden + 6 Grade II* Listed Buildings + 52 Grade II Listed Buildings + 4 Scheduled Monuments)
-  - **127 timeline entries** (`Deep Time–2026`)
+  - **39 verified local stories**, **5 curated walkthroughs** (2 Historic Map Guided Tours + 3 Explore Walking Adventures), **127 map landmarks** (6 core + 121 geo-tagged), **69 BGS onshore boreholes**, and **66 statutory heritage records** (3 Conservation Areas + 1 Grade II* Registered Park and Garden + 6 Grade II* Listed Buildings + 52 Grade II Listed Buildings + 4 Scheduled Monuments)
+  - **137 timeline entries** (`Deep Time–2026`)
   - **3-door mobile-first UI** (`Stories` with Look Around You, Family Walk Stamp Book & Listen Together story reader, `Map` with 1900 Map / Today toggle & collapsed More map tools, and `962 & Archive` housing Overview, Terrace, Residents, Pictures Gallery, Timeline, Sold Prices, Checklist & Sources; all legacy `#tab=` deep-links preserved)
   - **Cross-file documentation parity:** Every script in `package.json` must be documented in `README.md`; `DESIGN.md` must match active tabs and `GalleryCategory` labels in `src/data/types.ts`.
 
@@ -58,4 +58,4 @@ npm run verify
 - `npm run sync:crt` — Fetch verified Caldon Canal photographs and engineering plans from `src/data/canalRiverTrustSources.json` (rate-limited, strict HTTPS CRT host allowlist, multi-plate selection, `--only-missing` supported).
 - `npm run research:geograph`, `npm run research:ia`, `npm run research:uk-gov`, `npm run research:ocr`, `npm run research:firecrawl`, `npm run research:secondary` — On-demand archival research CLI helpers under `scripts/research/`.
 - `npm run archive:citations` — On-demand Wayback Machine snapshot backfill for every source URL (`--save` requests new captures, `--max-saves`, `--limit`, `--raise-budget`; never run in CI).
-- `npm run generate:audio` — On-demand Chatterbox-Turbo neural TTS audio generator (`scripts/generate-audio-tours.py`) producing 48 British Midlands Male & Female MP3 tracks (96 MP3s, 64 kbps 24 kHz) under `public/audio/` and `src/data/audioManifest.json` (`version: 5`, preserving per-track `revision` metadata with optional `--bump-revision`).
+- `npm run generate:audio` — On-demand Chatterbox-Turbo neural TTS audio generator (`scripts/generate-audio-tours.py`) producing 51 British Midlands Male & Female MP3 tracks (102 MP3s, 64 kbps 24 kHz) under `public/audio/` and `src/data/audioManifest.json` (`version: 5`, preserving per-track `revision` metadata with optional `--bump-revision`).
