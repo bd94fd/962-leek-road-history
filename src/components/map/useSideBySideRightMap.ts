@@ -94,6 +94,8 @@ interface UseSideBySideRightMapOptions {
   tourActive: boolean;
   activeTour: GuidedTour;
   activeTourStops: readonly GuidedTourStop[];
+  tourStepIndex: number;
+  onSelectTourStop?: (stopIndex: number) => void;
   selectedTrailId: WalkingAdventureId | null;
   activeAdventure?: WalkingAdventure;
   trailStoryByLandmarkId?: ReadonlyMap<string, { story: EnrichedLocalStory; stopNumber: number }>;
@@ -144,6 +146,8 @@ export function useSideBySideRightMap({
   tourActive,
   activeTour,
   activeTourStops,
+  tourStepIndex,
+  onSelectTourStop,
   selectedTrailId,
   activeAdventure,
   trailStoryByLandmarkId,
@@ -166,6 +170,16 @@ export function useSideBySideRightMap({
 
   const rightSelectedIdRef = useRef<string>(selectedLandmarkId);
   rightSelectedIdRef.current = selectedLandmarkId;
+  const measureModeRef = useRef<MeasureMode>(measureMode);
+  measureModeRef.current = measureMode;
+  const tourActiveRef = useRef<boolean>(tourActive);
+  tourActiveRef.current = tourActive;
+  const activeTourStopsRef = useRef<readonly GuidedTourStop[]>(activeTourStops);
+  activeTourStopsRef.current = activeTourStops;
+  const tourStepIndexRef = useRef<number>(tourStepIndex);
+  tourStepIndexRef.current = tourStepIndex;
+  const onSelectTourStopRef = useRef(onSelectTourStop);
+  onSelectTourStopRef.current = onSelectTourStop;
   const rightPrevSelectedIdRef = useRef<string | null>(null);
   const rightMarkerByIdRef = useRef<
     Map<
@@ -430,32 +444,72 @@ export function useSideBySideRightMap({
     rightClusterByLandmarkIdRef.current.clear();
     const activeSelectedId = rightSelectedIdRef.current;
 
-    if (selectedTrailId) {
+    const handleRightMarkerClick = (lm: MapLandmark) => {
+      if (measureModeRef.current !== 'off') return;
+      if (tourActiveRef.current && onSelectTourStopRef.current) {
+        const matchingIndices: number[] = [];
+        activeTourStopsRef.current.forEach((s, idx) => {
+          if (s.landmarkId === lm.id) matchingIndices.push(idx);
+        });
+        if (matchingIndices.length > 0) {
+          const targetIdx = matchingIndices.includes(tourStepIndexRef.current)
+            ? tourStepIndexRef.current
+            : matchingIndices[0];
+          onSelectTourStopRef.current(targetIdx);
+          return;
+        }
+      }
+      onSelectLandmark(lm, { scrollAndFocus: false });
+    };
+
+    if (selectedTrailId || tourActive) {
       markersGroup.clearLayers();
       spiderfyGroup.clearLayers();
-      const trailAccentColor =
-        activeAdventure?.accentColor ?? getAdventureById(selectedTrailId)?.accentColor;
+      const trailAccentColor = selectedTrailId
+        ? (activeAdventure?.accentColor ?? getAdventureById(selectedTrailId)?.accentColor)
+        : undefined;
+      const tourStopsByLandmarkId = new Map<string, number[]>();
+      if (tourActive) {
+        activeTourStops.forEach((stop, idx) => {
+          const list = tourStopsByLandmarkId.get(stop.landmarkId) ?? [];
+          list.push(idx);
+          tourStopsByLandmarkId.set(stop.landmarkId, list);
+        });
+      }
       for (const lm of filteredLandmarks) {
         const isSelected = activeSelectedId === lm.id;
-        const trailInfo = trailStoryByLandmarkId?.get(lm.id);
+        const trailInfo =
+          selectedTrailId && !tourActive ? trailStoryByLandmarkId?.get(lm.id) : undefined;
+        const tourStopIndices = tourActive ? tourStopsByLandmarkId.get(lm.id) : undefined;
+        const activeTourStopIdx =
+          tourStopIndices && tourStopIndices.length > 0
+            ? tourStopIndices.includes(tourStepIndex)
+              ? tourStepIndex
+              : tourStopIndices[0]
+            : undefined;
+        const stopNumber =
+          activeTourStopIdx !== undefined
+            ? activeTourStops[activeTourStopIdx]?.stepNumber
+            : trailInfo?.stopNumber;
+        const accentColor = tourActive ? activeTour.routeColor : trailAccentColor;
         const spotted = trailInfo ? Boolean(spottedIds?.has(trailInfo.story.id)) : false;
         const icon =
-          trailInfo && trailAccentColor
-            ? createNumberedStopIcon(trailInfo.stopNumber, trailAccentColor, isSelected, spotted)
+          stopNumber && accentColor
+            ? createNumberedStopIcon(stopNumber, accentColor, isSelected, spotted)
             : createPinIcon(lm, isSelected);
         const marker = L.marker([lm.lat, lm.lon], {
           icon,
-          title: lm.shortTitle,
+          title: stopNumber ? `Stop ${stopNumber}: ${lm.shortTitle}` : lm.shortTitle,
           alt: lm.shortTitle,
           zIndexOffset: isSelected ? 500 : lm.isTarget ? 450 : 200,
         });
-        marker.on('click', () => onSelectLandmark(lm, { scrollAndFocus: false }));
+        marker.on('click', () => handleRightMarkerClick(lm));
         marker.addTo(markersGroup);
         rightMarkerByIdRef.current.set(lm.id, {
           marker,
           landmark: lm,
-          trailStopNumber: trailInfo?.stopNumber,
-          trailAccentColor,
+          trailStopNumber: stopNumber,
+          trailAccentColor: accentColor,
           spotted,
           isSelected,
         });
@@ -476,7 +530,7 @@ export function useSideBySideRightMap({
             alt: lm.shortTitle,
             zIndexOffset: isSelected ? 500 : lm.isTarget ? 450 : 200,
           });
-          marker.on('click', () => onSelectLandmark(lm, { scrollAndFocus: false }));
+          marker.on('click', () => handleRightMarkerClick(lm));
           rightMarkerByIdRef.current.set(lm.id, {
             marker,
             landmark: lm,
@@ -530,6 +584,10 @@ export function useSideBySideRightMap({
     selectedTrailId,
     activeAdventure,
     trailStoryByLandmarkId,
+    tourActive,
+    activeTour,
+    activeTourStops,
+    tourStepIndex,
     spottedIds,
     rightMapInstanceRef,
   ]);

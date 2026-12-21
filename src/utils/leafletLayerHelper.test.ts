@@ -147,6 +147,77 @@ describe('leafletLayerHelper', () => {
     expect(mockFetch).toHaveBeenCalledTimes(1);
   });
 
+  it('escapes HTML markup in ArcGIS GeoJSON tooltip labels across Name and fallback fields', async () => {
+    const injectedMarker = '<b data-test="injected">Marker &amp; Test</b>';
+    const fallbackFields = [
+      { Name: injectedMarker },
+      { NAME: '<img data-test="injected" src="x" />' },
+      { FEATURE_TYPE: '<span data-test="injected">Fault</span>' },
+      { DESCRIPTIO: '<i data-test="injected">Seam</i>' },
+      { DEV_RISK: '<u data-test="injected">High & <Risk></u>' },
+    ];
+
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const map = L.map(container, { center: [53.02656, -2.15276], zoom: 15 });
+
+    try {
+      const mockFetch = vi.fn(
+        async () =>
+          ({
+            ok: true,
+            json: async () => ({
+              type: 'FeatureCollection',
+              features: fallbackFields.map((properties, idx) => ({
+                type: 'Feature',
+                geometry: { type: 'Point', coordinates: [-2.15276 + idx * 0.0001, 53.02656] },
+                properties,
+              })),
+            }),
+          }) as unknown as Response
+      );
+
+      const cache = new Map<string, GeoJSON.GeoJsonObject>();
+      const mountedRef = { current: new Map<string, MountedGeoJsonOverlayEntry>() };
+      const onLoad = vi.fn();
+
+      syncGeoJsonOverlays(map, ['coal-authority-dev-high-risk'], mountedRef, {
+        cache,
+        fetchImpl: mockFetch,
+        onLayerLoad: onLoad,
+      });
+
+      await vi.waitFor(() => {
+        expect(onLoad).toHaveBeenCalledWith('coal-authority-dev-high-risk');
+      });
+
+      const entry = mountedRef.current.get('coal-authority-dev-high-risk');
+      expect(entry).toBeDefined();
+
+      const featureLayers: L.Layer[] = [];
+      entry?.group.eachLayer((geoJsonLayer) => {
+        if ('eachLayer' in geoJsonLayer && typeof geoJsonLayer.eachLayer === 'function') {
+          (geoJsonLayer as L.LayerGroup).eachLayer((fl) => featureLayers.push(fl));
+        }
+      });
+
+      expect(featureLayers).toHaveLength(fallbackFields.length);
+
+      for (const [idx, fl] of featureLayers.entries()) {
+        fl.openTooltip();
+        const tooltipEl = fl.getTooltip()?.getElement();
+        expect(tooltipEl).toBeTruthy();
+        expect(tooltipEl?.querySelector('[data-test="injected"]')).toBeNull();
+        const expectedRaw = Object.values(fallbackFields[idx])[0];
+        expect(tooltipEl?.textContent).toContain(expectedRaw);
+        fl.closeTooltip();
+      }
+    } finally {
+      map.remove();
+      container.remove();
+    }
+  });
+
   it('keeps all calibrated LOCAL_MAP_PLATES within 1.05x Mercator aspect-ratio tolerance', async () => {
     const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
     const mercRatio = ([[s, w], [n, e]]: readonly [

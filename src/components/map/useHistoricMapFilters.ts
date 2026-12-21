@@ -16,10 +16,12 @@ import {
 import {
   BGS_BOREHOLES,
   GEOLOGY_WMS_OVERLAYS,
+  type GuidedTourStop,
   HISTORIC_AERIAL_VIEWS,
   HISTORIC_OVERLAYS,
   LOCAL_MAP_PLATES,
   MAP_LANDMARKS,
+  type MapLandmark,
   STATUTORY_HERITAGE_RECORDS,
 } from '../../data/mapData';
 import { MAP_PLATES_BY_FILE } from '../../data/mapPlatesIndex';
@@ -53,6 +55,8 @@ interface UseHistoricMapFiltersOptions {
   keyword: string;
   pinFilter: PinFilter;
   selectedTrailId: WalkingAdventureId | null;
+  tourActive: boolean;
+  activeTourStops: readonly GuidedTourStop[];
   selectedId: string;
   plottedPackLandmarkIds: readonly string[] | null;
   inspectorTab: 'overview' | 'plates' | 'sources';
@@ -65,6 +69,8 @@ export function useHistoricMapFilters({
   keyword,
   pinFilter,
   selectedTrailId,
+  tourActive,
+  activeTourStops,
   selectedId,
   plottedPackLandmarkIds,
   inspectorTab,
@@ -97,16 +103,41 @@ export function useHistoricMapFilters({
     [plottedPackLandmarkIds]
   );
 
+  const activeTourLandmarks = useMemo(() => {
+    if (!tourActive) return [];
+    const seen = new Set<string>();
+    const result: MapLandmark[] = [];
+    for (const stop of activeTourStops) {
+      if (seen.has(stop.landmarkId)) continue;
+      const lm = LANDMARK_BY_ID.get(stop.landmarkId);
+      if (lm) {
+        seen.add(stop.landmarkId);
+        result.push(lm);
+      }
+    }
+    return result;
+  }, [tourActive, activeTourStops]);
+
   const filteredLandmarks = useMemo(() => {
     const base = plottedPackLandmarkSet
       ? MAP_LANDMARKS.filter((l) => plottedPackLandmarkSet.has(l.id))
-      : selectedTrailId
-        ? activeTrailStories.map((story) => story.landmark)
-        : pinFilter === 'All'
-          ? MAP_LANDMARKS
-          : MAP_LANDMARKS.filter((l) => matchesPinFilter(l, pinFilter));
+      : tourActive && activeTourLandmarks.length > 0
+        ? activeTourLandmarks
+        : selectedTrailId
+          ? activeTrailStories.map((story) => story.landmark)
+          : pinFilter === 'All'
+            ? MAP_LANDMARKS
+            : MAP_LANDMARKS.filter((l) => matchesPinFilter(l, pinFilter));
     return q ? base.filter((l) => matchesLandmarkQuery(l, q)) : base;
-  }, [plottedPackLandmarkSet, selectedTrailId, activeTrailStories, pinFilter, q]);
+  }, [
+    plottedPackLandmarkSet,
+    tourActive,
+    activeTourLandmarks,
+    selectedTrailId,
+    activeTrailStories,
+    pinFilter,
+    q,
+  ]);
 
   const filteredBoreholes = useMemo(
     () =>

@@ -1230,9 +1230,9 @@ export default function ImageComparisonViewer({
     : activePair.id;
   const isSaved = isComparisonSaved(savedComparisonId);
   const linkedTimelineEventId = resolveLinkedTimelineEventId(activePair, beforeItem?.date);
-  const linkedStoryId = activePair.landmarkId
-    ? STORY_ID_BY_LANDMARK_ID.get(activePair.landmarkId)
-    : undefined;
+  const linkedStoryId =
+    activePair.storyId ??
+    (activePair.landmarkId ? STORY_ID_BY_LANDMARK_ID.get(activePair.landmarkId) : undefined);
 
   const getStageDimensions = useCallback(() => {
     const el = mode === 'wipe' ? wipeStageRef.current : activeStageRef.current;

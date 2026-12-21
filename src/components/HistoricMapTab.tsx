@@ -52,6 +52,12 @@ import { useOnlineStatus } from '../utils/onlineStatus';
 import type { ParsedCoordinateQuery } from '../utils/osgb';
 import { createRetryableLazy } from '../utils/retryableLazy';
 import {
+  matchesBoreholeQuery,
+  matchesLandmarkQuery,
+  matchesStatutoryHeritageQuery,
+  normalizeQuery,
+} from '../utils/searchPredicates';
+import {
   type ComparisonMode,
   type HistoricOverlayInstance,
   type SpyglassLensCoords,
@@ -77,6 +83,8 @@ import {
   LANDMARK_BY_ID,
   LANDMARK_WALK_BY_ID,
   type MeasureMode,
+  matchesPinFilter,
+  PIN_FILTER_COUNTS,
   type PinFilter,
   setMapView,
   syncMarkerA11y,
@@ -458,11 +466,18 @@ function HistoricMapTab({
     [onQueryChange]
   );
 
+  const currentGuidedTour = useMemo(
+    () => GUIDED_TOURS.find((t) => t.id === activeTourId) ?? GUIDED_TOURS[0],
+    [activeTourId]
+  );
+
   const filters = useHistoricMapFilters({
     isPrinting,
     keyword,
     pinFilter,
     selectedTrailId,
+    tourActive,
+    activeTourStops: currentGuidedTour.stops,
     selectedId,
     plottedPackLandmarkIds,
     inspectorTab,
@@ -470,6 +485,65 @@ function HistoricMapTab({
     inspectorTabRefs,
   });
   selectedIdRef.current = filters.selectedLandmark.id;
+
+  const selectThemeFilter = useCallback(
+    (filter: PinFilter, label?: string) => {
+      const cleared: string[] = [];
+      if (selectedTrailId) {
+        setSelectedTrailId(null);
+        onSelectTrail?.(null);
+        cleared.push('walking trail');
+      }
+      if (tourActive) {
+        setTourActive(false);
+        setRailMode('landmark');
+        cleared.push('guided tour');
+      }
+      if (plottedPackLandmarkIds && plottedPackLandmarkIds.length > 0) {
+        onClearPlottedPack?.();
+        cleared.push('research pack');
+      }
+      setPinFilter(filter);
+      const count = PIN_FILTER_COUNTS[filter];
+      const baseMsg = label
+        ? `Map filter: ${label}.`
+        : `Showing ${count} ${filter === 'All' ? 'map pins' : `${filter} pins`}.`;
+      setLiveStatus(cleared.length > 0 ? `${baseMsg} Cleared ${cleared.join(' and ')}.` : baseMsg);
+    },
+    [selectedTrailId, onSelectTrail, tourActive, plottedPackLandmarkIds, onClearPlottedPack]
+  );
+
+  const prepareForGuidedTour = useCallback(() => {
+    const cleared: string[] = [];
+    if (selectedTrailId) {
+      setSelectedTrailId(null);
+      onSelectTrail?.(null);
+      cleared.push('walking trail');
+    }
+    if (pinFilter !== 'All') {
+      setPinFilter('All');
+      cleared.push('theme filter');
+    }
+    if (plottedPackLandmarkIds && plottedPackLandmarkIds.length > 0) {
+      onClearPlottedPack?.();
+      cleared.push('research pack');
+    }
+    if (keyword.trim().length > 0) {
+      handleKeywordChange('');
+      cleared.push('search filter');
+    }
+    if (cleared.length > 0) {
+      setLiveStatus(`Cleared ${cleared.join(', ')} for Guided Tour.`);
+    }
+  }, [
+    selectedTrailId,
+    onSelectTrail,
+    pinFilter,
+    plottedPackLandmarkIds,
+    onClearPlottedPack,
+    keyword,
+    handleKeywordChange,
+  ]);
 
   const {
     activeTour,
@@ -495,6 +569,7 @@ function HistoricMapTab({
     setMobileTourNarrativeOpen,
     setSelectedTrailId,
     onSelectTrail,
+    onPrepareForGuidedTour: prepareForGuidedTour,
     setMeasureMode,
     setMeasurePoints,
     setPinFilter,
@@ -775,8 +850,58 @@ function HistoricMapTab({
     }
   }, []);
 
+  const revealLandmarkOnMap = useCallback(
+    (landmark: MapLandmark, options?: { scrollAndFocus?: boolean }) => {
+      const cleared: string[] = [];
+      if (filters.plottedPackLandmarkSet && !filters.plottedPackLandmarkSet.has(landmark.id)) {
+        onClearPlottedPack?.();
+        cleared.push('research pack');
+      }
+      if (tourActive && !activeTourStops.some((stop) => stop.landmarkId === landmark.id)) {
+        setTourActive(false);
+        cleared.push('guided tour');
+      }
+      if (selectedTrailId && !filters.trailStoryByLandmarkId.has(landmark.id)) {
+        setSelectedTrailId(null);
+        onSelectTrail?.(null);
+        cleared.push('walking trail');
+      }
+      if (pinFilter !== 'All' && !matchesPinFilter(landmark, pinFilter)) {
+        setPinFilter('All');
+        cleared.push('theme filter');
+      }
+      const normalizedQ = normalizeQuery(keyword);
+      if (normalizedQ && !matchesLandmarkQuery(landmark, normalizedQ)) {
+        handleKeywordChange('');
+        cleared.push('search filter');
+      }
+      handleSelectLandmark(landmark, options);
+      if (cleared.length > 0) {
+        setLiveStatus(`Cleared ${cleared.join(', ')} to show ${landmark.title} (${landmark.era}).`);
+      }
+    },
+    [
+      filters.plottedPackLandmarkSet,
+      filters.trailStoryByLandmarkId,
+      onClearPlottedPack,
+      tourActive,
+      activeTourStops,
+      selectedTrailId,
+      onSelectTrail,
+      pinFilter,
+      keyword,
+      handleKeywordChange,
+      handleSelectLandmark,
+    ]
+  );
+
   const handleFocusBorehole = useCallback(
     (bh: BgsBoreholeRecord) => {
+      const normalizedQ = normalizeQuery(keyword);
+      const clearedSearch = Boolean(normalizedQ && !matchesBoreholeQuery(bh, normalizedQ));
+      if (clearedSearch) {
+        handleKeywordChange('');
+      }
       setShowBoreholes(true);
       if (bh.landmarkId && LANDMARK_BY_ID.has(bh.landmarkId)) {
         lastInternalLandmarkIdRef.current = bh.landmarkId;
@@ -784,7 +909,13 @@ function HistoricMapTab({
         updateRovingMarkerId(bh.landmarkId);
         setRailMode('landmark');
       }
-      focusMapRecord(bh.lat, bh.lon, `Focused BGS borehole: ${bh.id} (${bh.year}) — ${bh.series}.`);
+      focusMapRecord(
+        bh.lat,
+        bh.lon,
+        clearedSearch
+          ? `Cleared search filter to focus BGS borehole: ${bh.id} (${bh.year}) — ${bh.series}.`
+          : `Focused BGS borehole: ${bh.id} (${bh.year}) — ${bh.series}.`
+      );
       const existing = boreholeMarkersByIdRef.current.get(bh.id);
       if (existing) {
         pendingOverlayPopupIdRef.current = null;
@@ -793,11 +924,18 @@ function HistoricMapTab({
         pendingOverlayPopupIdRef.current = getBoreholeRecordId(bh.id);
       }
     },
-    [focusMapRecord, updateRovingMarkerId]
+    [keyword, handleKeywordChange, focusMapRecord, updateRovingMarkerId]
   );
 
   const handleFocusStatutoryHeritage = useCallback(
     (rec: StatutoryHeritageRecord) => {
+      const normalizedQ = normalizeQuery(keyword);
+      const clearedSearch = Boolean(
+        normalizedQ && !matchesStatutoryHeritageQuery(rec, normalizedQ)
+      );
+      if (clearedSearch) {
+        handleKeywordChange('');
+      }
       setShowStatutoryHeritage(true);
       if (rec.landmarkId && LANDMARK_BY_ID.has(rec.landmarkId)) {
         lastInternalLandmarkIdRef.current = rec.landmarkId;
@@ -808,7 +946,9 @@ function HistoricMapTab({
       focusMapRecord(
         rec.lat,
         rec.lon,
-        `Focused statutory heritage: ${rec.name} (${rec.designation}).`
+        clearedSearch
+          ? `Cleared search filter to focus statutory heritage: ${rec.name} (${rec.designation}).`
+          : `Focused statutory heritage: ${rec.name} (${rec.designation}).`
       );
       const existing = statutoryHeritageMarkersByIdRef.current.get(rec.id);
       if (existing) {
@@ -818,7 +958,7 @@ function HistoricMapTab({
         pendingOverlayPopupIdRef.current = getStatutoryHeritageRecordId(rec.id);
       }
     },
-    [focusMapRecord, updateRovingMarkerId]
+    [keyword, handleKeywordChange, focusMapRecord, updateRovingMarkerId]
   );
 
   useEffect(() => {
@@ -922,13 +1062,18 @@ function HistoricMapTab({
     handleFocusStatutoryHeritage,
   });
 
+  const prevActiveTrailIdRef = useRef<WalkingAdventureId | null | undefined>(activeTrailId);
   useEffect(() => {
+    const prev = prevActiveTrailIdRef.current;
+    prevActiveTrailIdRef.current = activeTrailId;
     if (activeTrailId) {
       setSelectedTrailId(activeTrailId);
       setTourActive(false);
       setRailMode('landmark');
       const stops = getStoriesForAdventure(activeTrailId);
       if (stops.length > 0) setSelectedId(stops[0].landmarkId);
+    } else if (prev && !activeTrailId) {
+      setSelectedTrailId(null);
     }
   }, [activeTrailId]);
 
@@ -1089,6 +1234,8 @@ function HistoricMapTab({
     tourActive,
     activeTour,
     activeTourStops,
+    tourStepIndex,
+    onSelectTourStop: applyTourStop,
     selectedTrailId,
     activeAdventure: filters.activeAdventure,
     trailStoryByLandmarkId: filters.trailStoryByLandmarkId,
@@ -1132,6 +1279,8 @@ function HistoricMapTab({
     tourActive,
     activeTour,
     activeTourStops,
+    tourStepIndex,
+    onSelectTourStop: applyTourStop,
     showBoreholes,
     filteredBoreholes: filters.filteredBoreholes,
     showStatutoryHeritage,
@@ -1408,7 +1557,7 @@ function HistoricMapTab({
         onSelectPlateSheetIndex={handleSelectPlateSheetIndex}
         onResetAllLayersAndFilters={handleResetAllLayersAndFilters}
         pinFilter={pinFilter}
-        setPinFilter={setPinFilter}
+        onSelectThemeFilter={selectThemeFilter}
         setLiveStatus={setLiveStatus}
         setHistoricOpacity={setHistoricOpacity}
         researchToolsOpen={researchToolsOpen}
@@ -1468,7 +1617,7 @@ function HistoricMapTab({
                   onShowOnMap={(landmarkId) => {
                     const lm = LANDMARK_BY_ID.get(landmarkId);
                     if (lm) {
-                      handleSelectLandmark(lm);
+                      revealLandmarkOnMap(lm);
                     }
                     setLookAroundOpen(false);
                   }}

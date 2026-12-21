@@ -58,6 +58,7 @@ import {
 } from './HistoricMapWidgets';
 import {
   ADVENTURE_STOP_COUNTS,
+  MAP_PIN_CATEGORY_COLORS,
   type MeasureMode,
   PIN_FILTER_COUNTS,
   PIN_FILTERS,
@@ -128,7 +129,7 @@ interface HistoricMapToolbarProps {
   onSelectPlateSheetIndex: (index: number) => void;
   onResetAllLayersAndFilters: () => void;
   pinFilter: PinFilter;
-  setPinFilter: (filter: PinFilter) => void;
+  onSelectThemeFilter: (filter: PinFilter, label?: string) => void;
   setLiveStatus: (status: string) => void;
   setHistoricOpacity: (opacity: number) => void;
   researchToolsOpen: boolean;
@@ -155,13 +156,37 @@ export const SIMPLE_MAP_THEMES: readonly {
   label: string;
   dotColor: string;
 }[] = [
-  { id: 'All', label: 'All places', dotColor: '#141210' },
-  { id: '962 & Terrace', label: '962 & Terrace', dotColor: '#9B3D26' },
-  { id: 'Waterway & Canal', label: 'Caldon Canal', dotColor: '#1F5E5B' },
-  { id: 'Railway & Transport', label: 'Rail & Roads', dotColor: '#1F4E5F' },
-  { id: 'Civic & Heritage', label: 'Bucknall Village', dotColor: '#3E5C45' },
-  { id: 'Historic Photo', label: 'Historic Photos', dotColor: '#4A6378' },
-  { id: 'Geology & Mining', label: 'Coal & Geology', dotColor: '#7A5714' },
+  { id: 'All', label: 'All places', dotColor: MAP_PIN_CATEGORY_COLORS.All },
+  {
+    id: '962 & Terrace',
+    label: '962 & Terrace',
+    dotColor: MAP_PIN_CATEGORY_COLORS['962 & Terrace'],
+  },
+  {
+    id: 'Waterway & Canal',
+    label: 'Caldon Canal',
+    dotColor: MAP_PIN_CATEGORY_COLORS['Waterway & Canal'],
+  },
+  {
+    id: 'Railway & Transport',
+    label: 'Rail & Roads',
+    dotColor: MAP_PIN_CATEGORY_COLORS['Railway & Transport'],
+  },
+  {
+    id: 'Civic & Heritage',
+    label: 'Bucknall Village',
+    dotColor: MAP_PIN_CATEGORY_COLORS['Civic & Heritage'],
+  },
+  {
+    id: 'Historic Photo',
+    label: 'Historic Photos',
+    dotColor: MAP_PIN_CATEGORY_COLORS['Historic Photo'],
+  },
+  {
+    id: 'Geology & Mining',
+    label: 'Coal & Geology',
+    dotColor: MAP_PIN_CATEGORY_COLORS['Geology & Mining'],
+  },
 ];
 
 export const HistoricMapToolbar = memo(function HistoricMapToolbar({
@@ -215,7 +240,6 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
   filteredStatutoryHeritage,
   selectedTrailId,
   onSelectTrailFilter,
-  onSelectTrail,
   liveCenter,
   liveZoom,
   historicLayerId,
@@ -228,7 +252,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
   onSelectPlateSheetIndex,
   onResetAllLayersAndFilters,
   pinFilter,
-  setPinFilter,
+  onSelectThemeFilter,
   setLiveStatus,
   setHistoricOpacity,
   researchToolsOpen,
@@ -518,11 +542,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                 type="button"
                 aria-pressed={active}
                 onClick={() => {
-                  if (selectedTrailId) {
-                    onSelectTrail?.(null);
-                  }
-                  setPinFilter(theme.id);
-                  setLiveStatus(`Map filter: ${theme.label}.`);
+                  onSelectThemeFilter(theme.id, theme.label);
                 }}
                 className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                   active
@@ -1167,14 +1187,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                           type="button"
                           aria-pressed={active}
                           onClick={() => {
-                            if (selectedTrailId) {
-                              onSelectTrailFilter(null);
-                              onSelectTrail?.(null);
-                            }
-                            setPinFilter(filter);
-                            setLiveStatus(
-                              `Showing ${count} ${filter === 'All' ? 'map pins' : `${filter} pins`}.`
-                            );
+                            onSelectThemeFilter(filter);
                           }}
                           className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                             active

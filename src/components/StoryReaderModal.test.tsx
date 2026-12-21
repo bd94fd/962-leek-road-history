@@ -247,14 +247,14 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     const onJumpToCompare = vi.fn();
     const onShowOnMap = vi.fn();
 
-    // Pick a story whose landmarkId has a matching comparison pair (e.g. bucknall-railway-station / ivy-house-bridge)
+    // Pick a story with a matching comparison pair and one with none
     const { ENRICHED_LOCAL_STORIES } = await import('../data/localStories');
-    const { COMPARISON_PAIR_ID_BY_LANDMARK } = await import('../data/comparisonPairsIndex');
-    const storyWithPair = ENRICHED_LOCAL_STORIES.find((s) =>
-      Boolean(COMPARISON_PAIR_ID_BY_LANDMARK[s.landmarkId])
+    const { findComparisonIdsForStory } = await import('../data/comparisonPairsIndex');
+    const storyWithPair = ENRICHED_LOCAL_STORIES.find(
+      (s) => findComparisonIdsForStory(s.id, s.landmarkId).length > 0
     );
     const storyWithoutPair = ENRICHED_LOCAL_STORIES.find(
-      (s) => !COMPARISON_PAIR_ID_BY_LANDMARK[s.landmarkId]
+      (s) => findComparisonIdsForStory(s.id, s.landmarkId).length === 0
     );
     expect(storyWithPair).toBeDefined();
     expect(storyWithoutPair).toBeDefined();
@@ -281,7 +281,7 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     }
     await user.click(compareButtons[0]);
     expect(onJumpToCompare).toHaveBeenCalledWith(
-      COMPARISON_PAIR_ID_BY_LANDMARK[storyWithPair.landmarkId]
+      findComparisonIdsForStory(storyWithPair.id, storyWithPair.landmarkId)[0]
     );
 
     // Show on Map forwards story.adventureId
@@ -301,5 +301,55 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
       />
     );
     expect(screen.queryByTestId('story-reader-compare-actions')).toBeNull();
+  });
+
+  it('renders an inline Then & Now pair switcher for multi-pair stories and resets selection on story change', async () => {
+    const user = userEvent.setup();
+    const { ENRICHED_LOCAL_STORIES } = await import('../data/localStories');
+    const turnpikeStory = ENRICHED_LOCAL_STORIES.find((s) => s.id === 'turnpike-road-and-buses');
+    const steamStory = ENRICHED_LOCAL_STORIES.find((s) => s.id === 'steam-trains-down-the-road');
+    expect(turnpikeStory).toBeDefined();
+    expect(steamStory).toBeDefined();
+    if (!turnpikeStory || !steamStory) return;
+
+    const { rerender } = render(
+      <StoryReaderModal
+        story={turnpikeStory}
+        stories={[turnpikeStory, steamStory]}
+        onNavigate={vi.fn()}
+        onClose={vi.fn()}
+        onShowOnMap={vi.fn()}
+        onSelectImage={vi.fn()}
+        onJumpToCompare={vi.fn()}
+      />
+    );
+
+    const switcher = screen.getByTestId('story-inline-comparison-switcher');
+    const buttons = Array.from(switcher.querySelectorAll('button'));
+    expect(buttons.length).toBeGreaterThanOrEqual(4);
+    expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
+    expect(buttons[1].getAttribute('aria-pressed')).toBe('false');
+
+    await user.click(buttons[1]);
+    expect(buttons[0].getAttribute('aria-pressed')).toBe('false');
+    expect(buttons[1].getAttribute('aria-pressed')).toBe('true');
+
+    // Switching to another story resets the active inline pair to the new story's first pair
+    rerender(
+      <StoryReaderModal
+        story={steamStory}
+        stories={[turnpikeStory, steamStory]}
+        onNavigate={vi.fn()}
+        onClose={vi.fn()}
+        onShowOnMap={vi.fn()}
+        onSelectImage={vi.fn()}
+        onJumpToCompare={vi.fn()}
+      />
+    );
+    const nextSwitcher = screen.getByTestId('story-inline-comparison-switcher');
+    const nextButtons = Array.from(nextSwitcher.querySelectorAll('button'));
+    expect(nextButtons.length).toBeGreaterThanOrEqual(2);
+    expect(nextButtons[0].getAttribute('aria-pressed')).toBe('true');
+    expect(nextButtons[1].getAttribute('aria-pressed')).toBe('false');
   });
 });

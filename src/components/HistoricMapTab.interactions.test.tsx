@@ -539,4 +539,76 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     expect(screen.getAllByText(/NHLE 1119707/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/NHLE 1297963/i).length).toBeGreaterThan(0);
   });
+
+  it('clears active walking trail and research pack when clicking a top-level theme pill', async () => {
+    const user = userEvent.setup();
+    const onSelectTrail = vi.fn();
+    const onClearPlottedPack = vi.fn();
+    render(
+      <HistoricMapTab
+        onSelectImage={vi.fn()}
+        activeTrailId="trains-canal"
+        onSelectTrail={onSelectTrail}
+        plottedPackLandmarkIds={['962-leek-road']}
+        plottedPackTitle="Test Pack"
+        onClearPlottedPack={onClearPlottedPack}
+      />
+    );
+
+    const canalThemeBtn = screen.getByRole('button', { name: 'Caldon Canal' });
+    await user.click(canalThemeBtn);
+
+    expect(onSelectTrail).toHaveBeenCalledWith(null);
+    expect(onClearPlottedPack).toHaveBeenCalledTimes(1);
+    expect(canalThemeBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getAllByRole('status')[0].textContent).toContain(
+      'Cleared walking trail and research pack'
+    );
+  });
+
+  it('clears active research pack and keyword filter when starting a Guided Tour', async () => {
+    const user = userEvent.setup();
+    const onClearPlottedPack = vi.fn();
+    const onQueryChange = vi.fn();
+    render(
+      <HistoricMapTab
+        onSelectImage={vi.fn()}
+        initialQuery="nonexistent-xyz"
+        onQueryChange={onQueryChange}
+        plottedPackLandmarkIds={['962-leek-road']}
+        plottedPackTitle="Test Pack"
+        onClearPlottedPack={onClearPlottedPack}
+      />
+    );
+
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
+
+    await user.click(screen.getByRole('button', { name: 'Guided Era Tour' }));
+
+    expect(onClearPlottedPack).toHaveBeenCalledTimes(1);
+    expect(onQueryChange).toHaveBeenCalledWith('');
+    expect(screen.getByRole('complementary', { name: 'Guided Era Tour' })).toBeTruthy();
+  });
+
+  it('clears non-matching keyword when focusing a linked statutory heritage or borehole record', async () => {
+    const user = userEvent.setup();
+    const onQueryChange = vi.fn();
+    render(
+      <HistoricMapTab
+        onSelectImage={vi.fn()}
+        initialQuery="unlikely-non-matching-query"
+        onQueryChange={onQueryChange}
+      />
+    );
+
+    const inspector = screen.getByRole('complementary', {
+      name: 'Selected map landmark details',
+    });
+    const boreholeBtn = within(inspector).getAllByRole('button', { name: /SJ84NE/i })[0];
+    await user.click(boreholeBtn);
+
+    expect(onQueryChange).toHaveBeenCalledWith('');
+    expect(screen.getAllByRole('status')[0].textContent).toContain('Cleared search filter');
+  });
 });

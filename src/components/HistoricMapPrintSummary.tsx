@@ -10,6 +10,7 @@ import {
   BGS_BOREHOLES,
   type BgsBoreholeRecord,
   CORRIDOR_CENTER,
+  CORRIDOR_HIGHLIGHTS,
   GEOLOGY_WMS_OVERLAYS,
   GUIDED_TOURS,
   HISTORIC_AERIAL_VIEWS,
@@ -369,6 +370,7 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
             title={`Historic Layer — ${getLayerLabel(historicLayerId)}`}
             pins={plottedPins}
             extraPins={extraPins}
+            corridorOutlines={showTerraceOutline ? CORRIDOR_HIGHLIGHTS : undefined}
             measurePoints={normalizedMeasureCoords}
             measureMode={measureMode}
             coordinatePin={coordinatePin}
@@ -381,6 +383,7 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
             title={`Base Layer — ${getLayerLabel(baseLayerId)}`}
             pins={plottedPins}
             extraPins={extraPins}
+            corridorOutlines={showTerraceOutline ? CORRIDOR_HIGHLIGHTS : undefined}
             measurePoints={normalizedMeasureCoords}
             measureMode={measureMode}
             coordinatePin={coordinatePin}
@@ -405,6 +408,7 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
             }
             pins={plottedPins}
             extraPins={extraPins}
+            corridorOutlines={showTerraceOutline ? CORRIDOR_HIGHLIGHTS : undefined}
             measurePoints={normalizedMeasureCoords}
             measureMode={measureMode}
             coordinatePin={coordinatePin}

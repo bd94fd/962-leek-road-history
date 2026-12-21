@@ -25,7 +25,7 @@ import {
   useAudioTourPlaybackOptional,
 } from '../contexts/audioTourTypes';
 import audioManifest from '../data/audioManifest.json';
-import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
+import { findComparisonIdsForStory, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { FEATURED_VIDEOS, VIDEOS_COUNT } from '../data/landingData';
 import {
   getStorySummariesForAdventure,
@@ -45,7 +45,10 @@ import { shouldUseExploreCardMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import type { OfflineTrailStatus } from '../utils/offlineTrailStatus';
 import { getRotatingChevronClass } from '../utils/overlayPrimitives';
-import { buildMultiStopWalkingDirectionsUrl } from '../utils/walkingDirectionsUrl';
+import {
+  buildMultiStopWalkingDirectionsUrl,
+  buildWalkingDirectionsUrl,
+} from '../utils/walkingDirectionsUrl';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
 import { EmptyFilterState } from './EmptyFilterState';
@@ -594,14 +597,6 @@ export default function ExploreBelowFold({
     []
   );
 
-  const adventureCounts = useMemo(() => {
-    const counts = new Map<WalkingAdventureId, number>();
-    for (const story of LOCAL_STORY_SUMMARIES) {
-      counts.set(story.adventureId, (counts.get(story.adventureId) ?? 0) + 1);
-    }
-    return counts;
-  }, []);
-
   const matchedStoryIds = useMemo(() => {
     if (!normalizedQuery || !fullMatcher) return null;
     return fullMatcher(normalizedQuery);
@@ -820,7 +815,7 @@ export default function ExploreBelowFold({
             {filteredStories.map((story, idx) => {
               const photo = getExploreMediaEntry(story.heroImageFile);
               const spotted = isSpotted(story.id);
-              const comparisonPairIds = findComparisonIdsForLandmark(story.landmarkId);
+              const comparisonPairIds = findComparisonIdsForStory(story.id, story.landmarkId);
               const hasMultipleComparisonPairs = comparisonPairIds.length > 1;
               const isLeadCard =
                 idx === 0 && filteredStories.length >= 4 && filteredStories.length % 3 === 1;
@@ -1193,7 +1188,6 @@ export default function ExploreBelowFold({
                 {WALKING_ADVENTURES_INDEX.map((adventure) => {
                   const active = selectedAdventure === adventure.id;
                   const photo = getExploreMediaEntry(adventure.heroImageFile);
-                  const count = adventureCounts.get(adventure.id) ?? 0;
                   const trailStats = getTrailCount(adventure.id);
 
                   return (
@@ -1273,7 +1267,18 @@ export default function ExploreBelowFold({
                                       : 'bg-black/55 text-white backdrop-blur-xs'
                                   }`}
                                 >
-                                  {count} stops
+                                  {adventure.coreStopCount} core stops
+                                  {adventure.extensionStopCount > 0 && (
+                                    <span
+                                      data-testid={`adventure-extension-badge-${adventure.id}`}
+                                      className="font-normal opacity-95"
+                                    >
+                                      · +{adventure.extensionStopCount} corridor{' '}
+                                      {adventure.extensionStopCount === 1
+                                        ? 'extension'
+                                        : 'extensions'}
+                                    </span>
+                                  )}
                                   {trailStats.spotted > 0 && (
                                     <span
                                       className={
@@ -1425,65 +1430,120 @@ export default function ExploreBelowFold({
                         {/* Offline Saving & Secondary Trail Actions (More menu) */}
                         {(() => {
                           const wt = walkthroughByAdventureId.get(adventure.id);
-                          const multiStopUrl = wt
-                            ? buildMultiStopWalkingDirectionsUrl(wt.stops)
-                            : null;
+                          const coreStops = wt
+                            ? wt.stops.filter((stop) => stop.routeTier !== 'extension')
+                            : [];
+                          const extensionStops = wt
+                            ? wt.stops.filter((stop) => stop.routeTier === 'extension')
+                            : [];
+                          const multiStopUrl =
+                            coreStops.length > 0
+                              ? buildMultiStopWalkingDirectionsUrl(coreStops)
+                              : null;
                           const saved = isTrailSaved(adventure.id);
                           const needsUpdate = saved && hasTrailUpdate(adventure.id);
                           const isSaving = savingTrailId === adventure.id;
                           const hasMoreActions = Boolean(onPrintTrail || wt || multiStopUrl);
                           const isMenuOpen = openTrailMenuId === adventure.id;
                           return (
-                            <div className="print-hidden flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-border-hairline/70">
-                              <button
-                                type="button"
-                                disabled={isSaving || !isOnline}
-                                aria-busy={isSaving || undefined}
-                                onClick={() => void saveTrail(adventure.id)}
-                                className={`relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
-                                  needsUpdate
-                                    ? 'bg-[#FDF3E7] text-potteries-brick border-potteries-brick/45 hover:bg-white'
-                                    : saved
-                                      ? 'bg-[#EEF4F0] text-[#2B593F] border-[#3E5C45]/40 hover:bg-white'
-                                      : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
-                                }`}
-                              >
-                                {needsUpdate ? (
-                                  <RotateCw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                                ) : saved ? (
-                                  <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                                ) : (
-                                  <WifiOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                                )}
-                                <span>
-                                  {isSaving
-                                    ? needsUpdate
-                                      ? 'Updating…'
-                                      : 'Saving…'
-                                    : needsUpdate
-                                      ? 'Update offline'
+                            <>
+                              <div className="print-hidden flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-border-hairline/70">
+                                <button
+                                  type="button"
+                                  disabled={isSaving || !isOnline}
+                                  aria-busy={isSaving || undefined}
+                                  onClick={() => void saveTrail(adventure.id)}
+                                  className={`relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                                    needsUpdate
+                                      ? 'bg-[#FDF3E7] text-potteries-brick border-potteries-brick/45 hover:bg-white'
                                       : saved
-                                        ? 'Saved offline'
-                                        : 'Save for offline'}
-                                </span>
-                                <span className="sr-only">— {adventure.title}</span>
-                              </button>
-                              {hasMoreActions && (
-                                <TrailMoreMenu
-                                  adventureId={adventure.id}
-                                  adventureTitle={adventure.title}
-                                  isOpen={isMenuOpen}
-                                  onOpenChange={(nextOpen) =>
-                                    setOpenTrailMenuId(nextOpen ? adventure.id : null)
-                                  }
-                                  onPrintTrail={onPrintTrail}
-                                  isPreparingPrint={isPreparingPrint}
-                                  multiStopUrl={multiStopUrl}
-                                  walkthrough={wt}
-                                  onDownloadWalkthrough={handleDownloadWalkthrough}
-                                />
+                                        ? 'bg-[#EEF4F0] text-[#2B593F] border-[#3E5C45]/40 hover:bg-white'
+                                        : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                                  }`}
+                                >
+                                  {needsUpdate ? (
+                                    <RotateCw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                  ) : saved ? (
+                                    <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                  ) : (
+                                    <WifiOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                  )}
+                                  <span>
+                                    {isSaving
+                                      ? needsUpdate
+                                        ? 'Updating…'
+                                        : 'Saving…'
+                                      : needsUpdate
+                                        ? 'Update offline'
+                                        : saved
+                                          ? 'Saved offline'
+                                          : 'Save for offline'}
+                                  </span>
+                                  <span className="sr-only">— {adventure.title}</span>
+                                </button>
+                                {hasMoreActions && (
+                                  <TrailMoreMenu
+                                    adventureId={adventure.id}
+                                    adventureTitle={adventure.title}
+                                    isOpen={isMenuOpen}
+                                    onOpenChange={(nextOpen) =>
+                                      setOpenTrailMenuId(nextOpen ? adventure.id : null)
+                                    }
+                                    onPrintTrail={onPrintTrail}
+                                    isPreparingPrint={isPreparingPrint}
+                                    multiStopUrl={multiStopUrl}
+                                    walkthrough={wt}
+                                    onDownloadWalkthrough={handleDownloadWalkthrough}
+                                  />
+                                )}
+                              </div>
+                              {extensionStops.length > 0 && (
+                                <details
+                                  data-testid={`adventure-extensions-${adventure.id}`}
+                                  className="print-hidden pt-1.5 border-t border-border-hairline/60 text-xs"
+                                >
+                                  <summary className="cursor-pointer font-semibold text-ink-secondary hover:text-ink-primary select-none py-1">
+                                    Optional Corridor Extensions ({extensionStops.length})
+                                  </summary>
+                                  <ul className="mt-1.5 space-y-1.5">
+                                    {extensionStops.map((ext) => (
+                                      <li
+                                        key={ext.id}
+                                        className="flex items-center justify-between gap-2 rounded-lg bg-white border border-border-hairline px-2.5 py-1.5"
+                                      >
+                                        <button
+                                          type="button"
+                                          onClick={() => {
+                                            if (ext.storyId) {
+                                              onOpenStory(ext.storyId, filteredStoryIds);
+                                            }
+                                          }}
+                                          className="text-left font-medium text-ink-primary hover:text-potteries-brick cursor-pointer min-w-0 truncate"
+                                        >
+                                          {ext.shortTitle}
+                                        </button>
+                                        <a
+                                          href={buildWalkingDirectionsUrl(ext.lat, ext.lon)}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="relative inline-flex items-center gap-1 shrink-0 font-semibold text-[#1F5E5B] hover:underline"
+                                        >
+                                          <span>Directions</span>
+                                          <ExternalLink
+                                            className="w-3 h-3 shrink-0"
+                                            aria-hidden="true"
+                                          />
+                                          <span className="sr-only">
+                                            {' '}
+                                            to {ext.shortTitle} (opens in new tab)
+                                          </span>
+                                        </a>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </details>
                               )}
-                            </div>
+                            </>
                           );
                         })()}
                       </div>

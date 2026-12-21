@@ -1,6 +1,7 @@
 import { getWalkingDistanceFromHome, type WalkingDistanceInfo } from '../utils/walkingDistance';
 import {
   STORY_SUMMARY_BASES,
+  type StoryRouteTier,
   WALKING_ADVENTURES_INDEX,
   type WalkingAdventure,
   type WalkingAdventureId,
@@ -8,6 +9,7 @@ import {
 import { MAP_LANDMARKS, type MapLandmark } from './mapData';
 import type { SourceId } from './sources';
 import type { StoryThemeId } from './storyThemes';
+import type { TimelineEra } from './types';
 
 export type { WalkingAdventure, WalkingAdventureId };
 export const WALKING_ADVENTURES: readonly WalkingAdventure[] = WALKING_ADVENTURES_INDEX;
@@ -17,7 +19,9 @@ export interface LocalStory {
   title: string;
   hook: string;
   adventureId: WalkingAdventureId;
+  routeTier: StoryRouteTier;
   themeIds: readonly StoryThemeId[];
+  timelineEras: readonly TimelineEra[];
   era: string;
   landmarkId: string;
   heroImageFile: string;
@@ -35,7 +39,9 @@ export interface EnrichedLocalStory extends LocalStory {
 }
 
 interface LocalStoryBody {
+  routeTier: StoryRouteTier;
   themeIds: readonly StoryThemeId[];
+  timelineEras: readonly TimelineEra[];
   galleryImageFiles?: string[];
   paragraphs: string[];
   spotToday: string;
@@ -45,7 +51,9 @@ interface LocalStoryBody {
 
 const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
   'steam-trains-down-the-road': {
+    routeTier: 'core',
     themeIds: ['industry', 'corridor'],
+    timelineEras: ['Victorian', 'Post-War'],
     galleryImageFiles: [
       'smg_aa110002836.jpg',
       'smg_aa110067564.jpg',
@@ -140,7 +148,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'narrowboats-caldon-canal': {
+    routeTier: 'core',
     themeIds: ['canal'],
+    timelineEras: ['Georgian'],
     galleryImageFiles: [
       'flickr_1993_32721842531_narrow_carrying_the_end.jpg',
       'flickr_1993_32722514371_backloading.jpg',
@@ -337,7 +347,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'secret-wwi-gas-depot': {
+    routeTier: 'core',
     themeIds: ['industry', 'corridor'],
+    timelineEras: ['Edwardian & WWI'],
     galleryImageFiles: [
       'pasttrack_1964_abbey_hulton_bucknall_signpost_38853.jpg',
       'commons_2015_abbey_hulton_low_bridge_4630742.jpg',
@@ -380,7 +392,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'coal-miners-under-bucknall': {
+    routeTier: 'core',
     themeIds: ['industry'],
+    timelineEras: ['Deep Time & Early', 'Victorian'],
     galleryImageFiles: [
       'pasttrack_1964_view_east_abbey_lane_38825.jpg',
       'pasttrack_1964_abbey_lane_38824.png',
@@ -452,7 +466,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'glowing-steel-ivy-house-foundry': {
+    routeTier: 'core',
     themeIds: ['industry'],
+    timelineEras: ['Edwardian & WWI', 'Post-War'],
     galleryImageFiles: [
       'potteries_goodwin_foundry_casting.jpg',
       'pasttrack_1963_goodwin_foundry_ivy_house_38578.jpg',
@@ -509,7 +525,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'waterwheel-flint-mill': {
+    routeTier: 'core',
     themeIds: ['industry', 'pottery'],
+    timelineEras: ['Georgian'],
     galleryImageFiles: [
       'pasttrack_1964_bucknall_flint_mill_38988.png',
       'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
@@ -554,7 +572,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'when-bombs-fell-1942': {
+    routeTier: 'core',
     themeIds: ['corridor'],
+    timelineEras: ['Interwar & WWII'],
     galleryImageFiles: [
       'commons_2018_mill_farm_railway_bridge_14a_5748234.jpg',
       'commons_2011_course_disused_railway_bucknall_2483684.jpg',
@@ -573,7 +593,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     sourceIds: ['pasttrack_21244'],
   },
   'monks-of-hulton-abbey': {
+    routeTier: 'core',
     themeIds: ['village'],
+    timelineEras: ['Medieval', 'Tudor & Stuart'],
     galleryImageFiles: [
       'pasttrack_1964_hulton_abbey_33113.jpg',
       'pasttrack_1910_charles_lynam_10809.jpg',
@@ -620,7 +642,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'finney-gardens-brass-bands': {
+    routeTier: 'core',
     themeIds: ['village'],
+    timelineEras: ['Victorian'],
     galleryImageFiles: [
       'flickr_1956_35887536884_rally_in_bucknall_park_whole_pho.jpg',
       'flickr_1956_35913183623_rally_in_the_bucknall_park_1956.jpg',
@@ -654,7 +678,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'village-school-and-st-marys': {
+    routeTier: 'core',
     themeIds: ['village'],
+    timelineEras: ['Tudor & Stuart', 'Victorian'],
     galleryImageFiles: [
       'pasttrack_1955_1956_st_marys_church_bucknall_49558.jpg',
       'pasttrack_1955_1956_rev_pearce_bucknall_49561.jpg',
@@ -715,7 +741,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'young-river-trent': {
+    routeTier: 'core',
     themeIds: ['canal'],
+    timelineEras: ['Deep Time & Early', 'Modern'],
     galleryImageFiles: [
       'bfa_1933_epw041807_epw041807_england_1933.jpg',
       'bfa_1933_epw041808_epw041808_england_1933.jpg',
@@ -751,7 +779,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'turnpike-road-and-buses': {
+    routeTier: 'core',
     themeIds: ['corridor'],
+    timelineEras: ['Georgian', 'Edwardian & WWI'],
     galleryImageFiles: [
       'flickr_1963_35912081763_dividy.jpg',
       'flickr_1970_46124188345_potteries_908_908uvt.jpg',
@@ -851,7 +881,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'canal-milemarker-winding-hole': {
+    routeTier: 'core',
     themeIds: ['canal'],
+    timelineEras: ['Georgian'],
     galleryImageFiles: [
       'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
       'commons_1993_ivy_house_lift_bridge_604014.jpg',
@@ -883,7 +915,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'bucknall-hospital-and-ash-hall': {
+    routeTier: 'core',
     themeIds: ['village', 'corridor'],
+    timelineEras: ['Victorian', 'Interwar & WWII'],
     galleryImageFiles: [
       'flickr_2014_16095139381_bucknall_hospital.jpg',
       'pasttrack_1964_bucknall_hospital_wards_38832.jpg',
@@ -944,7 +978,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'statutory-heritage-caldon-and-abbey': {
+    routeTier: 'core',
     themeIds: ['canal', 'village'],
+    timelineEras: ['Medieval', 'Modern'],
     galleryImageFiles: [
       'commons_2011_caldon_canal_near_northwood_2483474.jpg',
       'commons_2019_caldon_canal_east_northwood_6342032.jpg',
@@ -980,7 +1016,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'milton-canal-wharves-and-station': {
+    routeTier: 'extension',
     themeIds: ['canal', 'industry'],
+    timelineEras: ['Georgian', 'Victorian'],
     galleryImageFiles: [
       'commons_2017_st_philip_and_st_james_church_at_milton_cr.jpg',
       'commons_2017_st_philip_and_st_james_milton.jpg',
@@ -1056,7 +1094,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'hanley-park-and-joiners-square': {
+    routeTier: 'extension',
     themeIds: ['canal', 'corridor'],
+    timelineEras: ['Victorian', 'Modern'],
     galleryImageFiles: [
       'commons_2019_st_george_and_st_martin_birches_head_stoke.jpg',
       'pasttrack_1982_resource_details_10922.jpg',
@@ -1192,7 +1232,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'corridor-inns-and-pubs': {
+    routeTier: 'core',
     themeIds: ['village', 'corridor'],
+    timelineEras: ['Tudor & Stuart', 'Georgian'],
     galleryImageFiles: [
       'commons_2017_red_lion_bucknall_5441392.jpg',
       'commons_2014_trent_tavern_bucknall_4068633.jpg',
@@ -1250,7 +1292,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'deep-pit-sneyd-and-mossfield-disasters': {
+    routeTier: 'extension',
     themeIds: ['industry'],
+    timelineEras: ['Interwar & WWII', 'Post-War'],
     galleryImageFiles: [
       'pasttrack_undated_resource_details_7036.jpg',
       'pasttrack_undated_resource_details_21234.jpg',
@@ -1368,7 +1412,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'carmountside-and-bucknall-war-memorials': {
+    routeTier: 'core',
     themeIds: ['village', 'corridor'],
+    timelineEras: ['Edwardian & WWI', 'Interwar & WWII'],
     galleryImageFiles: [
       'flickr_2016_26612270361_filcher_bertie_filcher_bucknall.jpg',
       'flickr_2016_26445263250_waine_albert_waine_bucknall_st_m.jpg',
@@ -1427,7 +1473,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'potteries-unrest-1842-and-clean-air': {
+    routeTier: 'core',
     themeIds: ['industry', 'pottery', 'corridor'],
+    timelineEras: ['Victorian', 'Post-War'],
     galleryImageFiles: [
       'va_o1767373_seal_of_the_corporation_of.jpg',
       'loc_1876_00651782_brown_westhead_moore_c.jpg',
@@ -1525,7 +1573,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'medieval-buckenhale-manor-and-subsidies': {
+    routeTier: 'extension',
     themeIds: ['village'],
+    timelineEras: ['Medieval'],
     galleryImageFiles: [
       'commons_2014_brookhouse_lane_bucknall_4189097.jpg',
       'commons_2015_farmland_near_simfields_bucknall_4533105.jpg',
@@ -1581,7 +1631,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'northwood-park-schools-and-loop-line': {
+    routeTier: 'core',
     themeIds: ['industry', 'village'],
+    timelineEras: ['Victorian', 'Edwardian & WWI'],
     galleryImageFiles: [
       'flickr_1975_40340023341_end_of_the_line.jpg',
       'flickr_1976_16254018078_ford_green.jpg',
@@ -1665,7 +1717,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'botteslow-eastwood-industrial-corridor': {
+    routeTier: 'extension',
     themeIds: ['pottery', 'industry', 'canal'],
+    timelineEras: ['Victorian', 'Post-War'],
     galleryImageFiles: [
       'pasttrack_1972_windsor_street_botteslow_street_17687.jpg',
       'potteries_1950s_aerial_goodwin.png',
@@ -1706,7 +1760,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'eastwood-emma-bridgewater-pottery': {
+    routeTier: 'extension',
     themeIds: ['pottery', 'canal'],
+    timelineEras: ['Victorian', 'Post-War', 'Modern'],
     galleryImageFiles: [
       'commons_2024_eastwood_pottery_hanley_7769316.jpg',
       'commons_2004_demolishing_johnson_brothers_pottery.jpg',
@@ -1749,7 +1805,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'hanley-pottery-bucknall-new-road': {
+    routeTier: 'extension',
     themeIds: ['pottery', 'corridor'],
+    timelineEras: ['Interwar & WWII', 'Post-War'],
     galleryImageFiles: [
       'bfa_1951_eaw036103_hanley_pottery_environs.jpg',
       'pasttrack_elijah_cotton_s_nelson_pottery_hanle_38294.jpg',
@@ -1814,7 +1872,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'bagnall-and-corridor-churches': {
+    routeTier: 'extension',
     themeIds: ['village'],
+    timelineEras: ['Tudor & Stuart', 'Georgian', 'Victorian', 'Post-War'],
     galleryImageFiles: [
       'pasttrack_1955_1956_st_marys_church_bucknall_49558.jpg',
       'commons_2011_st_chads_parish_church_bagnall_geograph_2557482.jpg',
@@ -1868,7 +1928,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
   },
   'hazelhurst-aqueduct-and-upper-caldon': {
+    routeTier: 'extension',
     themeIds: ['canal', 'pottery'],
+    timelineEras: ['Georgian', 'Victorian', 'Modern'],
     galleryImageFiles: [
       'pasttrack_1964_caldon_canal_milton_bridge_33171.jpg',
       'geograph_2020_hazelhurst_aqueduct_6414693.jpg',
