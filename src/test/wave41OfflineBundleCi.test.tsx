@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import vm from 'node:vm';
-import { act, render } from '@testing-library/react';
+import { act, render, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { collectAppShellPrecacheAssets, collectTrailCodePrecacheChunks } from '../../vite.config';
 import { AudioTourProvider, useAudioTour } from '../contexts/AudioTourContext';
@@ -127,10 +127,25 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     }
   });
 
-  it('Part 1.2: keeps AudioTourContext playback disabled and never invokes speechSynthesis while AUDIO_NARRATION_ENABLED is false', () => {
+  it('Part 1.2: populates MediaMetadata.artwork for every story in AudioTourContext', async () => {
     const originalSpeech = window.speechSynthesis;
     const originalUtterance = globalThis.SpeechSynthesisUtterance;
-    const speakMock = vi.fn();
+    const originalMediaSession = navigator.mediaSession;
+    const originalMediaMetadata = globalThis.MediaMetadata;
+
+    const assignedMetadata: Array<{ title?: string; artwork?: Array<{ src: string }> }> = [];
+    const mediaSessionMock = {
+      playbackState: 'none',
+      _metadata: null as unknown,
+      set metadata(val: { title?: string; artwork?: Array<{ src: string }> }) {
+        this._metadata = val;
+        assignedMetadata.push(val);
+      },
+      get metadata() {
+        return this._metadata as { title?: string; artwork?: Array<{ src: string }> };
+      },
+      setActionHandler: vi.fn(),
+    };
 
     class MockUtterance {
       text: string;
@@ -144,10 +159,28 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
       }
     }
 
+    class MockMediaMetadata {
+      title: string;
+      artist: string;
+      album: string;
+      artwork: Array<{ src: string; sizes?: string; type?: string }>;
+      constructor(init: {
+        title: string;
+        artist: string;
+        album: string;
+        artwork: Array<{ src: string; sizes?: string; type?: string }>;
+      }) {
+        this.title = init.title;
+        this.artist = init.artist;
+        this.album = init.album;
+        this.artwork = init.artwork;
+      }
+    }
+
     Object.defineProperty(window, 'speechSynthesis', {
       configurable: true,
       value: {
-        speak: speakMock,
+        speak: vi.fn(),
         cancel: vi.fn(),
         getVoices: vi.fn(() => []),
         addEventListener: vi.fn(),
@@ -158,26 +191,39 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
       configurable: true,
       value: MockUtterance,
     });
+    Object.defineProperty(navigator, 'mediaSession', {
+      configurable: true,
+      value: mediaSessionMock,
+    });
+    Object.defineProperty(globalThis, 'MediaMetadata', {
+      configurable: true,
+      value: MockMediaMetadata,
+    });
 
     try {
-      const latestCtx: { current: ReturnType<typeof useAudioTour> | null } = { current: null };
+      let latestCtx: ReturnType<typeof useAudioTour> | null = null;
 
       render(
         <AudioTourProvider>
           <AudioHarness
             onContext={(ctx) => {
-              latestCtx.current = ctx;
+              latestCtx = ctx;
             }}
           />
         </AudioTourProvider>
       );
 
-      expect(latestCtx.current?.speechAvailable).toBe(false);
-      act(() => {
-        latestCtx.current?.playStory(ENRICHED_LOCAL_STORIES[0]);
-      });
-      expect(latestCtx.current?.isPlaying).toBe(false);
-      expect(speakMock).not.toHaveBeenCalled();
+      for (const story of ENRICHED_LOCAL_STORIES) {
+        act(() => {
+          latestCtx?.playStory(story);
+        });
+        await waitFor(() => {
+          const last = assignedMetadata[assignedMetadata.length - 1];
+          expect(last?.title).toBe(story.title);
+          expect(last?.artwork?.length).toBeGreaterThan(0);
+          expect(last?.artwork?.[0]?.src).toMatch(/^\/images\/optimized\/.+\.webp$/);
+        });
+      }
     } finally {
       Object.defineProperty(window, 'speechSynthesis', {
         configurable: true,
@@ -186,6 +232,14 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
       Object.defineProperty(globalThis, 'SpeechSynthesisUtterance', {
         configurable: true,
         value: originalUtterance,
+      });
+      Object.defineProperty(navigator, 'mediaSession', {
+        configurable: true,
+        value: originalMediaSession,
+      });
+      Object.defineProperty(globalThis, 'MediaMetadata', {
+        configurable: true,
+        value: originalMediaMetadata,
       });
     }
   });

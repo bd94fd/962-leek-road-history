@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { AUDIO_NARRATION_ENABLED } from '../constants/featureFlags';
 import audioManifestData from '../data/audioManifest.json';
+import audioNarrationScriptsData from '../data/audioNarrationScripts.json';
 import type { EnrichedLocalStory } from '../data/localStories';
 import { getStorySummariesForAdventure, WALKING_ADVENTURES_INDEX } from '../data/localStoriesIndex';
 import { getExploreMediaVariant } from '../utils/exploreMedia';
@@ -67,24 +68,34 @@ interface AudioManifest {
   tracks: Record<string, Partial<Record<NarratorVoice, ManifestTrackEntry>>>;
 }
 
+interface AudioNarrationScripts {
+  version: number;
+  tracks: Record<string, { slug: string; segments: string[] }>;
+}
+
 const AUDIO_MANIFEST = audioManifestData as AudioManifest;
+const AUDIO_NARRATION_SCRIPTS = audioNarrationScriptsData as AudioNarrationScripts;
 
 // Minimal valid 1-sample silent WAV data URI for priming mobile HTML5 audio on user gesture
 const SILENT_WAV_DATA_URI =
   'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
 export function buildStorySpeechSegments(story: EnrichedLocalStory): string[] {
-  return [
-    story.title,
-    `Quick fact: ${story.didYouKnow}`,
-    `Look for this today: ${story.spotToday}`,
-    ...story.paragraphs,
-  ];
+  const scripted = AUDIO_NARRATION_SCRIPTS.tracks?.[`story:${story.id}`]?.segments;
+  if (scripted && scripted.length > 0) {
+    return scripted;
+  }
+  return [story.title, ...story.paragraphs].filter((seg) => seg.trim().length > 0);
 }
 
 function buildGuidedStopSpeechSegments(
-  stop: Pick<ActiveGuidedStop, 'stopTitle' | 'layerNote' | 'narrative'>
+  stop: Pick<ActiveGuidedStop, 'tourId' | 'stopId' | 'stopTitle' | 'layerNote' | 'narrative'>
 ): string[] {
+  const scripted =
+    AUDIO_NARRATION_SCRIPTS.tracks?.[`guided:${stop.tourId}:${stop.stopId}`]?.segments;
+  if (scripted && scripted.length > 0) {
+    return scripted;
+  }
   return [stop.stopTitle, stop.layerNote, stop.narrative].filter((seg) => seg.trim().length > 0);
 }
 

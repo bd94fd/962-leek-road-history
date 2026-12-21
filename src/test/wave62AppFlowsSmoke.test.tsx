@@ -117,7 +117,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
     });
   });
 
-  it('keeps legacy story audio controls and AudioTourMiniPlayer hidden across tab switches while AUDIO_NARRATION_ENABLED is false', async () => {
+  it('preserves AudioTourMiniPlayer playback state across tab switches', async () => {
     const canPlayTypeSpy = vi
       .spyOn(HTMLMediaElement.prototype, 'canPlayType')
       .mockImplementation(() => 'probably');
@@ -132,19 +132,23 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
       const user = userEvent.setup();
       render(<App />);
 
-      // Open first story in StoryReaderModal and confirm audio player is hidden
+      // Open first story in StoryReaderModal and start audio playback
       const readBtns = await screen.findAllByRole('button', { name: /Read story/i });
       await user.click(readBtns[0]);
       const dialog = await screen.findByRole('dialog');
 
-      expect(within(dialog).queryByRole('button', { name: /Play read-aloud/i })).toBeNull();
-      expect(audioPlaySpy).not.toHaveBeenCalled();
+      const listenBtn = within(dialog).getByRole('button', { name: /Play read-aloud/i });
+      await user.click(listenBtn);
+      await waitFor(() => {
+        expect(audioPlaySpy).toHaveBeenCalled();
+      });
 
-      // Close modal -> AudioTourMiniPlayer does not appear
+      // Close modal -> persistent AudioTourMiniPlayer stays visible
       await user.click(within(dialog).getByRole('button', { name: 'Close story' }));
-      expect(screen.queryByTestId('audio-tour-mini-player')).toBeNull();
+      const miniPlayer = await screen.findByTestId('audio-tour-mini-player');
+      expect(miniPlayer).toBeTruthy();
 
-      // Switch to 962 & Archive -> Timeline sub-tab -> works cleanly with no mini-player
+      // Switch to 962 & Archive -> Timeline sub-tab -> mini-player persists without resetting playback
       await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
       const houseTablist = await screen.findByRole('tablist', { name: '962 & Archive sections' });
       await user.click(within(houseTablist).getByRole('tab', { name: 'Timeline' }));
@@ -154,7 +158,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
           name: 'Story Chapters by Era',
         })
       ).toBeTruthy();
-      expect(screen.queryByTestId('audio-tour-mini-player')).toBeNull();
+      expect(screen.getByTestId('audio-tour-mini-player')).toBeTruthy();
     } finally {
       canPlayTypeSpy.mockRestore();
       audioPlaySpy.mockRestore();
@@ -333,7 +337,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
     });
   });
 
-  it('hides guided tour Listen button and AudioTourMiniPlayer on Historic Map tour deep links while AUDIO_NARRATION_ENABLED is false', async () => {
+  it('navigates from AudioTourMiniPlayer Open Stop to the Historic Map with clean tour and step parameters', async () => {
     const canPlayTypeSpy = vi
       .spyOn(HTMLMediaElement.prototype, 'canPlayType')
       .mockImplementation(() => 'probably');
@@ -363,15 +367,38 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
         '',
         `/#tab=map&tour=${encodeURIComponent(targetTourId)}&tourStep=${targetStepNumber}`
       );
+      const user = userEvent.setup();
       render(<App />);
 
-      // Wait for HistoricMapTab guided tour card to render
+      const listenBtn = await screen.findByTestId('guided-tour-listen-btn', {}, { timeout: 5000 });
+      await user.click(listenBtn);
+
+      const miniPlayer = await screen.findByTestId('audio-tour-mini-player', {}, { timeout: 5000 });
+      expect(miniPlayer).toBeTruthy();
+
+      // Switch away to 962 & Archive -> Timeline, then jump back via Open Stop
+      await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
+      const houseTablist = await screen.findByRole('tablist', { name: '962 & Archive sections' });
+      await user.click(within(houseTablist).getByRole('tab', { name: 'Timeline' }));
       expect(
-        await screen.findByRole('button', { name: /Mark Spotted/i }, { timeout: 5000 })
+        await screen.findByRole('heading', {
+          level: 2,
+          name: 'Story Chapters by Era',
+        })
       ).toBeTruthy();
-      expect(screen.queryByTestId('guided-tour-listen-btn')).toBeNull();
-      expect(screen.queryByTestId('audio-tour-mini-player')).toBeNull();
-      expect(audioPlaySpy).not.toHaveBeenCalled();
+
+      const openStopBtn = await within(screen.getByTestId('audio-tour-mini-player')).findByRole(
+        'button',
+        { name: /Open Stop on Historic Map/i },
+        { timeout: 5000 }
+      );
+      await user.click(openStopBtn);
+
+      await waitFor(() => {
+        expect(window.location.hash).toContain('tab=map');
+        expect(window.location.hash).toContain(`tour=${encodeURIComponent(targetTourId)}`);
+        expect(window.location.hash).toContain(`tourStep=${targetStepNumber}`);
+      });
     } finally {
       canPlayTypeSpy.mockRestore();
       audioPlaySpy.mockRestore();

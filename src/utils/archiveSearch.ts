@@ -156,7 +156,7 @@ const AUDIO_VOICE_LABELS = Object.values(audioManifest.voices)
   .map((voice) => voice.label)
   .join(' ');
 
-const AUDIO_NARRATION_KEYWORDS = `audio narration audio tour spoken ${AUDIO_VOICE_LABELS}`;
+const AUDIO_NARRATION_KEYWORDS = `audio narration audio tour spoken British ${AUDIO_VOICE_LABELS}`;
 
 function formatAudioDurationLabel(durationSec?: number): string {
   if (!durationSec || !Number.isFinite(durationSec) || durationSec <= 0) return '';

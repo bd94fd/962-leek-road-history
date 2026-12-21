@@ -139,7 +139,8 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
     expect(resetBtn).toBeDefined();
   });
 
-  it('Workstream 3: StoryReaderModal keeps legacy read-aloud controls hidden and never invokes speechSynthesis while disabled', () => {
+  it('Workstream 3: StoryReaderModal does not resume speech when toggling playback speed while paused', async () => {
+    const user = userEvent.setup();
     const speakMock = vi.fn();
     const cancelMock = vi.fn();
     const pauseMock = vi.fn();
@@ -180,9 +181,15 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
       />
     );
 
-    expect(screen.queryByRole('button', { name: /Play read-aloud/i })).toBeNull();
-    expect(screen.queryByRole('button', { name: /Read-aloud speed/i })).toBeNull();
-    expect(speakMock).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: /Play read-aloud/i }));
+    expect(speakMock).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByRole('button', { name: /Pause read-aloud/i }));
+    expect(cancelMock).toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: /Read-aloud speed/i }));
+    // Should update speed state without calling speak() while paused
+    expect(speakMock).toHaveBeenCalledTimes(1);
   });
 
   it('Workstream 5: resolves data-driven timeline map handoffs and deduplicates LightboxModal items', async () => {

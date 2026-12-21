@@ -406,8 +406,8 @@ describe('Wave 61 — Competitor Parity & Natural British Audio Tours', () => {
   // -------------------------------------------------------------------------
   describe('Item 7: Natural British Male/Female neural voices, persistence & Live Transcript', () => {
     it('has a complete audioManifest covering all 23 stories and 12 guided tour stops in both British Male and Female voices', () => {
-      expect(audioManifest.voices.male.engine).toBe('edge-tts:en-GB-RyanNeural');
-      expect(audioManifest.voices.female.engine).toBe('edge-tts:en-GB-SoniaNeural');
+      expect(audioManifest.voices.male.engine).toBe('chatterbox-turbo:midlands-male');
+      expect(audioManifest.voices.female.engine).toBe('chatterbox-turbo:midlands-female');
 
       const tracks = audioManifest.tracks as Record<
         string,
@@ -540,9 +540,9 @@ describe('Wave 61 — Competitor Parity & Natural British Audio Tours', () => {
         </AudioTourContext>
       );
 
-      expect(screen.getByText(/British Female/i)).toBeTruthy();
+      expect(screen.getByText(/Midlands Female/i)).toBeTruthy();
 
-      fireEvent.click(screen.getByRole('button', { name: 'British Male narrator' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Midlands Male narrator' }));
       expect(setNarratorVoice).toHaveBeenCalledWith('male');
 
       fireEvent.click(screen.getByRole('button', { name: 'Next segment' }));

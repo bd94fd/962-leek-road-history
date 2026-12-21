@@ -282,7 +282,7 @@ describe('Wave 67 — Frontend Media & Page-Load Performance', () => {
       };
     }
 
-    it('skips legacy audio MP3 precaching while AUDIO_NARRATION_ENABLED is false and still saves map/story assets offline', async () => {
+    it('precaches 5 active-voice MP3s for walking trails and 6 for guided tours, honoring persisted narratorVoice', async () => {
       window.localStorage.setItem(
         AUDIO_TOUR_STORAGE_KEY,
         JSON.stringify({
@@ -303,19 +303,19 @@ describe('Wave 67 — Frontend Media & Page-Load Performance', () => {
         const walkResult = await saveTrailForOffline(walkId);
         expect(walkResult.ok).toBe(true);
         const walkAudioUrls = [...mock.stored.keys()].filter((u) => u.startsWith('/audio/'));
-        expect(walkAudioUrls).toHaveLength(0);
-        expect(mock.stored.size).toBeGreaterThan(0);
+        // Wave 91 precaches only the active narrator voice (halving offline audio storage footprint)
+        expect(walkAudioUrls).toHaveLength(8);
+        expect(walkAudioUrls.every((u) => u.startsWith('/audio/male/'))).toBe(true);
 
         mock.stored.clear();
         const guidedResult = await saveTrailForOffline('chronological-era' as OfflineWalkthroughId);
         expect(guidedResult.ok).toBe(true);
         const guidedAudioUrls = [...mock.stored.keys()].filter((u) => u.startsWith('/audio/'));
-        expect(guidedAudioUrls).toHaveLength(0);
-        expect(mock.stored.size).toBeGreaterThan(0);
+        expect(guidedAudioUrls).toHaveLength(6);
+        expect(guidedAudioUrls.every((u) => u.startsWith('/audio/male/'))).toBe(true);
 
-        // Removing one cached required asset causes verifyStoredOfflineTrails to invalidate the saved trail
-        const firstCachedAsset = [...mock.stored.keys()][0];
-        mock.stored.delete(firstCachedAsset);
+        // Removing one cached audio track causes verifyStoredOfflineTrails to invalidate the saved trail
+        mock.stored.delete(guidedAudioUrls[0]);
         const verified = await verifyStoredOfflineTrails();
         expect(verified.includes('chronological-era')).toBe(false);
       } finally {

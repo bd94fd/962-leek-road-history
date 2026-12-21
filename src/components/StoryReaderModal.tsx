@@ -619,10 +619,10 @@ function StoryReaderModalInner({
     });
   }, [isPlaying, currentSegmentIndex]);
 
-  const didYouKnowSegmentIndex = 1;
-  const spotItSegmentIndex = 2;
-  const isSpotItActive = isPlaying && currentSegmentIndex === spotItSegmentIndex;
-  const isDidYouKnowActive = isPlaying && currentSegmentIndex === didYouKnowSegmentIndex;
+  const didYouKnowSegmentIndex = -1;
+  const spotItSegmentIndex = -1;
+  const isSpotItActive = false;
+  const isDidYouKnowActive = false;
 
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: native <dialog> handles Escape via onCancel and window keydown; onClick closes on backdrop click
@@ -1095,7 +1095,7 @@ function StoryReaderModalInner({
             {/* Read-Aloud Story Paragraphs */}
             <div className="space-y-3 text-[16.5px] sm:text-[17px] leading-[1.72] text-[#2B2723]">
               {story.paragraphs.map((paragraph, idx) => {
-                const segIdx = idx + 3;
+                const segIdx = Math.min(Math.max(1, speechSegments.length - 1), idx + 1);
                 const isActiveSegment =
                   (isPlaying || Boolean(speechError)) && currentSegmentIndex === segIdx;
                 return (
