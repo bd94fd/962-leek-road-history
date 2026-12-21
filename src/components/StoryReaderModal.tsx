@@ -376,6 +376,10 @@ function StoryReaderModalInner({
   const isCurrentStoryAudio = audioPlayback.activeStory?.id === story.id;
   const isPlaying = isCurrentStoryAudio && audioPlayback.isPlaying;
   const isPaused = isCurrentStoryAudio && audioPlayback.isPaused;
+  const otherPlayingTitle =
+    !isCurrentStoryAudio && audioPlayback.isPlaying
+      ? (audioPlayback.activeStory?.title ?? audioPlayback.activeGuidedStop?.stopTitle ?? null)
+      : null;
   const speechRate = audioPlayback.speechRate;
   const currentSegmentIndex = isCurrentStoryAudio ? audioProgress.currentSegmentIndex : 0;
   const playbackBackend = audioPlayback.playbackBackend ?? 'neural';
@@ -1079,7 +1083,13 @@ function StoryReaderModalInner({
                       <button
                         type="button"
                         onClick={handleTogglePlayPause}
-                        aria-label={isPlaying && !isPaused ? 'Pause read-aloud' : 'Play read-aloud'}
+                        aria-label={
+                          isPlaying && !isPaused
+                            ? 'Pause read-aloud'
+                            : otherPlayingTitle
+                              ? 'Play this story instead'
+                              : 'Play read-aloud'
+                        }
                         className="col-start-1 row-start-1 sm:row-span-2 inline-flex items-center justify-center w-12 h-12 rounded-full bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0 shadow-card"
                       >
                         {isPlaying && !isPaused ? (
@@ -1140,6 +1150,36 @@ function StoryReaderModalInner({
                           Retry
                         </button>
                       </div>
+                    ) : otherPlayingTitle ? (
+                      <div
+                        role="status"
+                        aria-live="polite"
+                        data-testid="story-other-audio-notice"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper-bg border border-control-border px-3 py-2 text-xs text-ink-primary"
+                      >
+                        <span className="min-w-0 flex-1">
+                          {audioPlayback.isPaused
+                            ? 'Paused on another story: '
+                            : 'Currently playing: '}
+                          <strong className="font-semibold">{otherPlayingTitle}</strong>
+                        </span>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={handleTogglePlayPause}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer"
+                          >
+                            Switch to this story
+                          </button>
+                          <button
+                            type="button"
+                            onClick={audioActions.stopSpeech}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full bg-surface-muted text-ink-primary border border-control-border hover:bg-white font-semibold transition-colors cursor-pointer"
+                          >
+                            Stop
+                          </button>
+                        </div>
+                      </div>
                     ) : (
                       <div className="flex flex-wrap items-center justify-between gap-2 sm:pl-15">
                         <p
@@ -1151,7 +1191,7 @@ function StoryReaderModalInner({
                             ? isPaused
                               ? 'Paused — tap play to continue reading aloud.'
                               : `Reading aloud (${currentSegmentIndex + 1} of ${speechSegments.length})…`
-                            : 'Reads the story, spot-it clue, and fact aloud together.'}
+                            : 'Listen to the narrated story aloud with Midlands voices.'}
                         </p>
                         <button
                           type="button"

@@ -97,15 +97,20 @@ function writeStoredOfflineTrails(records: StoredOfflineTrailMap): void {
 
 interface AudioManifestLike {
   version?: number;
-  tracks?: Record<string, Partial<Record<NarratorVoice, { src?: string }>>>;
+  tracks?: Record<string, Partial<Record<NarratorVoice, { src?: string; revision?: number }>>>;
 }
 
-function withAudioCacheVersion(src: string, version?: number): string {
+function withAudioCacheVersion(src: string, version?: number, revision?: number): string {
+  let result = src;
   if (typeof version === 'number' && Number.isFinite(version) && version > 1) {
-    const sep = src.includes('?') ? '&' : '?';
-    return `${src}${sep}v=${version}`;
+    const sep = result.includes('?') ? '&' : '?';
+    result = `${result}${sep}v=${version}`;
   }
-  return src;
+  if (typeof revision === 'number' && Number.isFinite(revision) && revision > 1) {
+    const sep = result.includes('?') ? '&' : '?';
+    result = `${result}${sep}r=${revision}`;
+  }
+  return result;
 }
 
 interface TieredOfflineAssetUrls {
@@ -244,9 +249,12 @@ async function collectTieredTrailOfflineAssetUrls(
               ? `story:${stop.story.id}`
               : null;
         if (trackKey && audioManifest?.tracks) {
-          const activeTrackSrc = audioManifest.tracks[trackKey]?.[activeVoice]?.src;
+          const activeTrack = audioManifest.tracks[trackKey]?.[activeVoice];
+          const activeTrackSrc = activeTrack?.src;
           if (typeof activeTrackSrc === 'string' && activeTrackSrc.startsWith('/audio/')) {
-            audioSet.add(withAudioCacheVersion(activeTrackSrc, audioManifest.version));
+            audioSet.add(
+              withAudioCacheVersion(activeTrackSrc, audioManifest.version, activeTrack?.revision)
+            );
           }
         }
       }

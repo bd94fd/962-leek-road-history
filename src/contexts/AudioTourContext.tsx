@@ -61,6 +61,7 @@ interface ManifestTrackEntry {
   src: string;
   durationSec: number;
   segments: ManifestSegmentTiming[];
+  revision?: number;
 }
 
 interface AudioManifest {
@@ -133,13 +134,18 @@ function selectPreferredVoice(preferredURI?: string | null): SpeechSynthesisVoic
   );
 }
 
-function withAudioCacheVersion(src: string): string {
+function withAudioCacheVersion(src: string, revision?: number): string {
   const version = AUDIO_MANIFEST.version;
+  let result = src;
   if (typeof version === 'number' && Number.isFinite(version) && version > 1) {
-    const sep = src.includes('?') ? '&' : '?';
-    return `${src}${sep}v=${version}`;
+    const sep = result.includes('?') ? '&' : '?';
+    result = `${result}${sep}v=${version}`;
   }
-  return src;
+  if (typeof revision === 'number' && Number.isFinite(revision) && revision > 1) {
+    const sep = result.includes('?') ? '&' : '?';
+    result = `${result}${sep}r=${revision}`;
+  }
+  return result;
 }
 
 function isMatchingAudioSrc(audio: HTMLAudioElement, expectedSrc: string): boolean {
@@ -819,10 +825,12 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
                 : startTimeSecOverride
             )
           : (track.segments[clampedStart]?.startSec ?? 0);
+      const expectedSrc = withAudioCacheVersion(track.src, track.revision);
       const isSameLoadedTrack =
         hadLoadedAudio &&
         activeNeuralTrackKeyRef.current === trackKey &&
-        activeNeuralVoiceRef.current === voice;
+        activeNeuralVoiceRef.current === voice &&
+        isMatchingAudioSrc(audio, expectedSrc);
 
       activeNeuralTrackKeyRef.current = trackKey;
       activeNeuralVoiceRef.current = voice;
@@ -874,7 +882,6 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
           persistState();
         }
       };
-      const expectedSrc = withAudioCacheVersion(track.src);
       const applyPendingSeek = () => {
         const pending = pendingSeekSecRef.current;
         if (pending === null) return;
@@ -920,6 +927,11 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
       audio.oncanplay = handleMediaReady;
 
       if (!isSameLoadedTrack) {
+        try {
+          audio.pause();
+        } catch {
+          // Ignore pause errors before switching tracks
+        }
         // Queue seek until loadedmetadata/canplay — never set currentTime before metadata on Safari/iOS
         pendingSeekSecRef.current = startSec > 0 ? startSec : null;
         audio.src = expectedSrc;
@@ -1076,7 +1088,9 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
   const playStoryById = useCallback(
     async (storyId: string, queueIds?: readonly string[]): Promise<boolean> => {
       if (!isAudioTourPlaybackSupported()) return false;
+      const requestSessionId = ++speechSessionRef.current;
       const story = await resolveStoryById(storyId);
+      if (speechSessionRef.current !== requestSessionId) return false;
       if (!story) {
         failedRequestRef.current = { kind: 'story', storyId, queueIds };
         setIsPlaying(false);
@@ -1167,8 +1181,10 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
   const playGuidedStop = useCallback(
     async (tourId: string, stopId: string): Promise<boolean> => {
       if (!isAudioTourPlaybackSupported()) return false;
+      const requestSessionId = ++speechSessionRef.current;
       try {
         const { GUIDED_TOURS, MAP_LANDMARKS } = await import('../data/mapData');
+        if (speechSessionRef.current !== requestSessionId) return false;
         const tour = GUIDED_TOURS.find((entry) => entry.id === tourId);
         if (!tour) {
           failedRequestRef.current = { kind: 'guidedStop', tourId, stopId };
@@ -1286,12 +1302,21 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
         ? `guided:${guided.tourId}:${guided.stopId}`
         : null;
 
+    const expectedTrack = expectedKey
+      ? lookupNeuralTrack(expectedKey, narratorVoiceRef.current)
+      : null;
+    const expectedSrc = expectedTrack
+      ? withAudioCacheVersion(expectedTrack.src, expectedTrack.revision)
+      : null;
+
     if (
       expectedKey &&
+      expectedSrc &&
       playbackBackendRef.current === 'neural' &&
       audioElRef.current &&
       activeNeuralTrackKeyRef.current === expectedKey &&
-      activeNeuralVoiceRef.current === narratorVoiceRef.current
+      activeNeuralVoiceRef.current === narratorVoiceRef.current &&
+      isMatchingAudioSrc(audioElRef.current, expectedSrc)
     ) {
       const audio = audioElRef.current;
       const resumeSessionId = speechSessionRef.current;
