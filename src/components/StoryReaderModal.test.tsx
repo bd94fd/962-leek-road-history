@@ -103,9 +103,9 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
       />
     );
 
-    // Top trail progress header (stacked on mobile, inline on sm+)
-    expect(screen.getByText('Stop 1 of 12')).toBeTruthy();
-    expect(screen.getByText('Trains & Canal Walk')).toBeTruthy();
+    // Top story progress header (stacked on mobile, inline on sm+)
+    expect(screen.getByText('Story 1 of 12')).toBeTruthy();
+    expect(screen.getByText('Trains & Canal')).toBeTruthy();
 
     // Play read-aloud (spoken-first documentary script via HTML5 <audio>)
     const expectedSegments = buildStorySpeechSegments(trailStories[0]);
@@ -135,10 +135,10 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     expect(speedBtn.textContent).toContain('Slow 0.85x');
     expect(activeAudio?.playbackRate).toBe(0.85);
 
-    // Navigating to Next Stop pauses audio and calls onNavigate
+    // Navigating to Next Story pauses audio and calls onNavigate
     pauseMock.mockClear();
     const nextBtn = screen.getByRole('button', {
-      name: new RegExp(`Next Stop: ${trailStories[1].title}`, 'i'),
+      name: new RegExp(`Next Story: ${trailStories[1].title}`, 'i'),
     });
     await user.click(nextBtn);
     expect(pauseMock).toHaveBeenCalled();
@@ -180,8 +180,8 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     // Graceful unavailable notice
     expect(screen.getByText(/Read-aloud audio is unavailable in this browser/i)).toBeTruthy();
 
-    // Previous Stop navigation
-    await user.click(screen.getByRole('button', { name: /Previous Stop/i }));
+    // Previous Story navigation
+    await user.click(screen.getByRole('button', { name: /Previous Story/i }));
     expect(onNavigate).toHaveBeenCalledWith(trailStories[0]);
   });
 
@@ -197,8 +197,8 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
       />
     );
 
-    // First story has aria-disabled="true" on Previous Stop (focusable, not native disabled)
-    const prevBtn = screen.getByRole('button', { name: /Previous Stop/i });
+    // First story has aria-disabled="true" on Previous Story (focusable, not native disabled)
+    const prevBtn = screen.getByRole('button', { name: /Previous Story/i });
     expect(prevBtn.getAttribute('aria-disabled')).toBe('true');
     expect(prevBtn.hasAttribute('disabled')).toBe(false);
 
@@ -306,7 +306,7 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
 
     const switcher = screen.getByTestId('story-inline-comparison-switcher');
     const buttons = Array.from(switcher.querySelectorAll('button'));
-    expect(buttons.length).toBeGreaterThanOrEqual(4);
+    expect(buttons.length).toBeGreaterThanOrEqual(2);
     expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
     expect(buttons[1].getAttribute('aria-pressed')).toBe('false');
 
@@ -405,9 +405,9 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
 
     const eyebrowParagraph = header?.querySelector('p');
     expect(eyebrowParagraph?.className).toContain('truncate');
-    expect(eyebrowParagraph?.textContent).toContain('Stop 1 of 12');
+    expect(eyebrowParagraph?.textContent).toContain('Story 1 of 12');
     expect(eyebrowParagraph?.textContent).toContain(' · ');
-    expect(eyebrowParagraph?.textContent).toContain('Trains & Canal Walk');
+    expect(eyebrowParagraph?.textContent).toContain('Trains & Canal');
 
     const saveBtn = screen.getByRole('button', { name: /Save story to research pack/i });
     const citeBtn = screen.getByRole('button', { name: /Cite story/i });
@@ -432,7 +432,7 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     expect(closeBtn.parentElement?.className).toContain('sm:w-auto');
   });
 
-  it('places story narrative paragraphs before Quick Fact, Look for this today, and multi-button Compare actions for mobile readability', async () => {
+  it('places story narrative paragraphs before Quick Fact, What’s still there today, and multi-button Compare actions for mobile readability', async () => {
     const { ENRICHED_LOCAL_STORIES } = await import('../data/localStories');
     const steamStory = ENRICHED_LOCAL_STORIES.find((s) => s.id === 'steam-trains-down-the-road');
     expect(steamStory).toBeDefined();
@@ -452,7 +452,7 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
 
     const paragraphsEl = screen.getByTestId('story-reader-paragraphs');
     const quickFactEl = screen.getByText(/Quick Fact · Show a Kid/i);
-    const spotItEl = screen.getByText(/Look for this today/i);
+    const spotItEl = screen.getByText(/What's still there today/i);
     const compareActionsEl = screen.getByTestId('story-reader-compare-actions');
     const headerJumpPill = screen.getByTestId('story-reader-then-now-jump');
 

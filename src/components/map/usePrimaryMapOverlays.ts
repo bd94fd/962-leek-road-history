@@ -158,6 +158,7 @@ interface UsePrimaryMapOverlaysOptions {
   setRailMode: (mode: 'tour' | 'landmark') => void;
   setLiveStatus: (status: string) => void;
   onPinSelect?: (landmark: MapLandmark) => void;
+  spotlightLandmarkId?: string | null;
 }
 
 export function usePrimaryMapOverlays({
@@ -225,6 +226,7 @@ export function usePrimaryMapOverlays({
   setRailMode,
   setLiveStatus,
   onPinSelect,
+  spotlightLandmarkId = null,
 }: UsePrimaryMapOverlaysOptions): void {
   const userLocationRef = useRef<GeoPoint | null>(userLocation);
   userLocationRef.current = userLocation;
@@ -674,6 +676,7 @@ export function usePrimaryMapOverlays({
   ]);
 
   const geoJsonLayersRef = useRef<Map<string, MountedGeoJsonOverlayEntry>>(new Map());
+  const spotlightLayerRef = useRef<L.LayerGroup | null>(null);
 
   // Sync BGS Geology, EA LiDAR/Flood WMS & ArcGIS GeoJSON overlays via shared helpers
   useEffect(() => {
@@ -1589,4 +1592,49 @@ export function usePrimaryMapOverlays({
     mapInstanceRef,
     setLiveStatus,
   ]);
+
+  // Story-to-Map hollow outer amber spotlight ring (unobstructed center, no overlapping pill)
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || isPrinting) return;
+
+    if (!spotlightLayerRef.current && typeof L.layerGroup === 'function') {
+      spotlightLayerRef.current = L.layerGroup().addTo(map);
+    }
+    const group = spotlightLayerRef.current;
+    if (!group) return;
+    group.clearLayers();
+
+    // Restore opacity on all landmark markers, then hide only the spotlighted pin visually
+    // so the historic building / map lettering inside the hollow ring stays 100% unobstructed
+    // (the marker remains interactive for tap/click).
+    for (const [id, entry] of markerByIdRef.current.entries()) {
+      entry.marker.setOpacity?.(spotlightLandmarkId && id === spotlightLandmarkId ? 0 : 1);
+    }
+
+    if (!spotlightLandmarkId) return;
+    const landmark = LANDMARK_BY_ID.get(spotlightLandmarkId);
+    if (!landmark || typeof L.marker !== 'function' || typeof L.divIcon !== 'function') return;
+
+    const spotlightIcon = L.divIcon({
+      className: 'leek962-map-spotlight-host',
+      html: '<div class="leek962-map-spotlight-wrap" data-testid="map-spotlight-ring" aria-hidden="true"><span class="leek962-map-spotlight-pulse"></span><span class="leek962-map-spotlight-ring"></span></div>',
+      iconSize: [96, 96],
+      iconAnchor: [48, 48],
+    });
+
+    L.marker([landmark.lat, landmark.lon], {
+      icon: spotlightIcon,
+      interactive: false,
+      keyboard: false,
+      zIndexOffset: 900,
+    }).addTo(group);
+
+    return () => {
+      group.clearLayers();
+      for (const entry of markerByIdRef.current.values()) {
+        entry.marker.setOpacity?.(1);
+      }
+    };
+  }, [spotlightLandmarkId, isPrinting, mapInstanceRef, markerByIdRef]);
 }

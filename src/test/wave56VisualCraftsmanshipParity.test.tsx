@@ -154,7 +154,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
       </AudioTourContext>
     );
 
-    expect(await screen.findByPlaceholderText('Search stories, places, or clues…')).toBeTruthy();
+    expect(await screen.findByPlaceholderText('Search stories, places, or eras…')).toBeTruthy();
   });
 
   it('#2 ARCHIVAL_PALETTE stays synced 1:1 with src/index.css @theme and EmptyFilterState uses hairline + shadow-card', () => {

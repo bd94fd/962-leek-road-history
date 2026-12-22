@@ -2,7 +2,7 @@ import type { EnrichedLocalStory, LocalStory } from '../data/localStories';
 import { getStorySummaryById } from '../data/localStoriesIndex';
 import type { MapLandmark } from '../data/mapData';
 import { buildStoryManifestUrl } from '../data/storyManifestVersion';
-import type { ComparisonPair, GalleryItem, ResidentRecord } from '../data/types';
+import type { ComparisonPair, GalleryItem } from '../data/types';
 import { hydrateImageVariant, type RawImageVariantEntry } from './imageVariantHydration';
 import { getWalkingDistanceFromHome } from './walkingDistance';
 
@@ -11,14 +11,12 @@ type CompactPlateRecord = Omit<GalleryItem, 'variant'> & { v?: RawImageVariantEn
 interface RawStoryManifestJson {
   story: LocalStory;
   plates: readonly CompactPlateRecord[];
-  residents: readonly ResidentRecord[];
   comparisonPairs: readonly ComparisonPair[];
 }
 
 export interface StoryManifestPayload {
   story: EnrichedLocalStory;
   platesByFile: ReadonlyMap<string, GalleryItem>;
-  residents: readonly ResidentRecord[];
   comparisonPairs: readonly ComparisonPair[];
 }
 
@@ -63,26 +61,23 @@ function hydrateManifestJson(raw: RawStoryManifestJson): StoryManifestPayload {
   return {
     story: enrichedStory,
     platesByFile: hydratePlatesMap(raw.plates ?? []),
-    residents: raw.residents ?? [],
     comparisonPairs: raw.comparisonPairs ?? [],
   };
 }
 
 async function loadStoryManifestFallback(storyId: string): Promise<StoryManifestPayload | null> {
-  const [storiesMod, storyPlatesMod, residentsMod, comparisonMod, comparisonPlatesMod] =
-    await Promise.all([
-      import('../data/localStories'),
-      import('../data/storyPlatesIndex'),
-      import('../data/storyResidentsIndex'),
-      import('../data/comparisonPairs'),
-      import('../data/comparisonPlatesIndex'),
-    ]);
+  const [storiesMod, storyPlatesMod, comparisonMod, comparisonPlatesMod] = await Promise.all([
+    import('../data/localStories'),
+    import('../data/storyPlatesIndex'),
+    import('../data/comparisonPairs'),
+    import('../data/comparisonPlatesIndex'),
+  ]);
 
   const story = storiesMod.ENRICHED_LOCAL_STORIES.find((entry) => entry.id === storyId);
   if (!story) return null;
 
   const comparisonPairs = comparisonMod.COMPARISON_PAIRS.filter(
-    (pair) => pair.landmarkId === story.landmarkId
+    (pair) => pair.storyId === story.id || pair.landmarkId === story.landmarkId
   );
   const platesByFile = new Map<string, GalleryItem>();
   const heroPlate = storyPlatesMod.STORY_PLATES_BY_FILE.get(story.heroImageFile);
@@ -101,7 +96,6 @@ async function loadStoryManifestFallback(storyId: string): Promise<StoryManifest
   return {
     story,
     platesByFile,
-    residents: residentsMod.STORY_RESIDENTS_BY_STORY_ID[storyId] ?? [],
     comparisonPairs,
   };
 }

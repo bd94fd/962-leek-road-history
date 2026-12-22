@@ -153,12 +153,8 @@ describe('Wave 66 — Research Visual Presentation', () => {
   it('renders responsive masthead eyebrow copy and concise mobile-friendly search placeholders while preserving screen-reader labels', () => {
     render(<App />);
     const header = screen.getByRole('banner');
-    expect(within(header).getByText('Local History · Stoke-on-Trent').className).toContain(
-      'sm:hidden'
-    );
-    expect(within(header).getByText('Local History on Foot · Stoke-on-Trent').className).toContain(
-      'hidden sm:inline'
-    );
+    expect(within(header).getByText('Local History Stories · Stoke-on-Trent')).toBeTruthy();
+    expect(within(header).queryByText(/on Foot/i)).toBeNull();
 
     const checklist = render(<ChecklistTab />);
     const checklistInput = within(checklist.container).getByLabelText(

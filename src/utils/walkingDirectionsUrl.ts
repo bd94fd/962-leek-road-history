@@ -6,6 +6,25 @@ export interface GeoPoint {
 const MAX_GOOGLE_MAPS_WAYPOINTS = 9;
 
 /**
+ * Builds a general Google Maps directions URL to a destination coordinate,
+ * optionally including the user's live origin coordinate (without forcing a travel mode).
+ */
+export function buildGoogleMapsDirectionsUrl(
+  destLat: number,
+  destLon: number,
+  origin?: GeoPoint | null
+): string {
+  const params = new URLSearchParams({
+    api: '1',
+    destination: `${destLat.toFixed(6)},${destLon.toFixed(6)}`,
+  });
+  if (origin && Number.isFinite(origin.lat) && Number.isFinite(origin.lon)) {
+    params.set('origin', `${origin.lat.toFixed(6)},${origin.lon.toFixed(6)}`);
+  }
+  return `https://www.google.com/maps/dir/?${params.toString()}`;
+}
+
+/**
  * Builds an external walking directions URL (Google Maps walking mode) to a stop,
  * optionally including the walker's live origin coordinate.
  */

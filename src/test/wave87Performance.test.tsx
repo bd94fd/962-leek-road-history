@@ -27,7 +27,6 @@ import { MEDIA_SOURCES } from '../data/sourcesMedia';
 import { NATIONAL_SOURCES } from '../data/sourcesNational';
 import { getSourceTierById } from '../data/sourceTierIndex';
 import { STORY_PLATES_BY_FILE } from '../data/storyPlatesIndex';
-import { STORY_RESIDENTS_BY_STORY_ID } from '../data/storyResidentsIndex';
 import { searchArchive, warmSearchIndex } from '../utils/archiveSearch';
 import { normalizeSearchText } from '../utils/searchPredicates';
 
@@ -110,7 +109,6 @@ describe('Wave 87: Speed & Performance Optimization regressions', () => {
     it('populates scoped indexes with verified entries', () => {
       expect(STORY_PLATES_BY_FILE.size).toBeGreaterThan(20);
       expect(COMPARISON_PLATES_BY_FILE.size).toBeGreaterThan(20);
-      expect(Object.keys(STORY_RESIDENTS_BY_STORY_ID).length).toBeGreaterThan(0);
       expect(Object.keys(TIMELINE_EVENTS_BY_LANDMARK_ID).length).toBeGreaterThan(0);
     });
   });

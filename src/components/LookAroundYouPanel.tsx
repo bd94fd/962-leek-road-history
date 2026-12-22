@@ -4,7 +4,6 @@ import {
   Compass,
   ExternalLink,
   Eye,
-  Footprints,
   LoaderCircle,
   MapPin,
   Navigation,
@@ -27,9 +26,10 @@ import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
 import { shareStoryLink } from '../utils/shareStory';
 import {
-  buildWalkingDirectionsUrl,
+  buildGoogleMapsDirectionsUrl,
   computeBearingDegrees,
   formatCardinalDirection,
+  formatPlainDistance,
   getWalkingDistanceFromOrigin,
 } from '../utils/walkingDistance';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -388,11 +388,12 @@ export default function LookAroundYouPanel({
             const isThisStoryActive =
               audioPlayback?.activeStory?.id === story.id && Boolean(audioPlayback.isPlaying);
             const isThisStoryPlaying = isThisStoryActive && !audioPlayback?.isPaused;
-            const directionsHref = buildWalkingDirectionsUrl(
+            const directionsHref = buildGoogleMapsDirectionsUrl(
               story.landmark.lat,
               story.landmark.lon,
               origin
             );
+            const distanceLabel = formatPlainDistance(walk.meters);
             return (
               <article
                 key={story.id}
@@ -434,8 +435,8 @@ export default function LookAroundYouPanel({
                         />
                         <div className="absolute bottom-2 left-2 flex flex-wrap items-center gap-1">
                           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-scrim-espresso/75 text-white text-xs font-semibold tabular-nums backdrop-blur-xs">
-                            <Footprints className="w-3 h-3 text-[#F4D39E]" aria-hidden="true" />
-                            <span>{walk.shortLabel}</span>
+                            <MapPin className="w-3 h-3 text-[#F4D39E]" aria-hidden="true" />
+                            <span>{distanceLabel}</span>
                           </span>
                           {showCompass && (
                             <span
@@ -473,8 +474,8 @@ export default function LookAroundYouPanel({
                     >
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-paper-bg text-ink-primary border border-border-hairline text-xs font-semibold tabular-nums">
-                          <Footprints className="w-3 h-3 text-potteries-brick" aria-hidden="true" />
-                          <span>{walk.shortLabel}</span>
+                          <MapPin className="w-3 h-3 text-potteries-brick" aria-hidden="true" />
+                          <span>{distanceLabel}</span>
                         </span>
                         {showCompass && (
                           <span
@@ -559,10 +560,10 @@ export default function LookAroundYouPanel({
                       target="_blank"
                       rel="noopener noreferrer"
                       data-testid={`look-around-directions-${story.id}`}
-                      aria-label={`Walking directions to ${story.title} (opens in new tab)`}
+                      aria-label={`Get directions to ${story.title} (opens in new tab)`}
                       className="inline-flex items-center justify-center gap-1 px-3 py-2 min-h-[44px] rounded-xl bg-paper-bg text-[#1F5E5B] border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors"
                     >
-                      <span>Directions</span>
+                      <span>Get directions</span>
                       <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     </a>
                     {onShowOnMap && (

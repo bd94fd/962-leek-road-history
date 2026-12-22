@@ -3,14 +3,12 @@ import {
   Check,
   ExternalLink,
   Film,
-  Footprints,
   Images,
   MapPin,
   Pause,
   Play,
   Share2,
   SlidersHorizontal,
-  X,
 } from 'lucide-react';
 import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -19,7 +17,6 @@ import {
   useAudioTourPlaybackOptional,
 } from '../contexts/audioTourTypes';
 import { FEATURED_VIDEOS, VIDEOS_COUNT } from '../data/landingData';
-import { LOCAL_GLOSSARY_TERMS } from '../data/localGlossary';
 import {
   LOCAL_STORY_SUMMARIES,
   type LocalStorySummary,
@@ -45,7 +42,7 @@ import {
 import { shareStoryLink } from '../utils/shareStory';
 import { orderStoriesForEditorialFeed } from '../utils/storyFeedOrder';
 import { selectHistoricLayerForStory } from '../utils/storyMapLayer';
-import type { WalkingProximityBand } from '../utils/walkingDistance';
+import { formatPlainDistance, type WalkingProximityBand } from '../utils/walkingDistance';
 import { EmptyFilterState } from './EmptyFilterState';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -98,10 +95,10 @@ function buildAudioDurationMap(manifest: AudioManifestSearchPayload): ReadonlyMa
 }
 
 const PROXIMITY_FILTERS: { id: ProximityFilter; label: string }[] = [
-  { id: 'all', label: 'All walks' },
-  { id: 'doorstep', label: 'Under 5 min' },
-  { id: 'short', label: '5–10 min' },
-  { id: 'adventure', label: '10+ min' },
+  { id: 'all', label: 'All distances' },
+  { id: 'doorstep', label: 'Under 0.3 mi' },
+  { id: 'short', label: '0.3–0.5 mi' },
+  { id: 'adventure', label: '0.5+ mi' },
 ];
 
 const ADVENTURE_BY_ID = new Map(
@@ -293,8 +290,8 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
                 </span>
               </span>
               <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums bg-scrim-espresso/70 text-white backdrop-blur-xs">
-                <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
-                <span>{story.walk.shortLabel}</span>
+                <MapPin className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
+                <span>{formatPlainDistance(story.walk.meters)}</span>
               </span>
               <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums bg-scrim-espresso/85 text-ink-primary border border-white/15 backdrop-blur-xs">
                 {story.era}
@@ -314,8 +311,8 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
           >
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold tabular-nums bg-paper-bg text-ink-primary border border-border-hairline">
-                <Footprints className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
-                <span>{story.walk.shortLabel}</span>
+                <MapPin className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
+                <span>{formatPlainDistance(story.walk.meters)}</span>
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold tabular-nums bg-paper-bg text-ink-primary border border-border-hairline">
                 <Images className="w-3 h-3 text-potteries-brick" aria-hidden="true" />
@@ -450,9 +447,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
   setThemeFilter: setControlledThemeFilter,
   initialQuery,
   onQueryChange,
-  focusedItemId = null,
   focusRequestNonce,
-  onClearFocus,
   initialAdventureId,
   controlledAdventureId,
   onOpenStory,
@@ -481,10 +476,8 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
     id: string;
     message: string;
   } | null>(null);
-  const [dismissedGlossaryKey, setDismissedGlossaryKey] = useState<string | null>(null);
   const isMountedRef = useRef(true);
   const storiesSectionRef = useRef<HTMLElement | null>(null);
-  const glossaryCardRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -544,22 +537,6 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
       });
     }
   }, [focusRequestNonce, initialQuery, initialAdventureId, controlledAdventureId]);
-
-  const glossaryFocusKey = focusedItemId ? `${focusedItemId}:${focusRequestNonce}` : null;
-  const focusedGlossaryTerm = useMemo(() => {
-    if (!focusedItemId?.startsWith('glossary-')) return null;
-    if (glossaryFocusKey && dismissedGlossaryKey === glossaryFocusKey) return null;
-    const termId = focusedItemId.slice('glossary-'.length);
-    return LOCAL_GLOSSARY_TERMS.find((entry) => entry.id === termId) ?? null;
-  }, [focusedItemId, glossaryFocusKey, dismissedGlossaryKey]);
-
-  useEffect(() => {
-    if (!focusedGlossaryTerm || !glossaryFocusKey) return;
-    glossaryCardRef.current?.scrollIntoView?.({
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-      block: 'nearest',
-    });
-  }, [focusedGlossaryTerm, glossaryFocusKey]);
 
   const normalizedQuery = normalizeQuery(query);
 
@@ -719,55 +696,19 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
 
   return (
     <>
-      {focusedGlossaryTerm && (
-        <aside
-          ref={glossaryCardRef}
-          data-testid="explore-focused-glossary-note"
-          data-record-id={`glossary-${focusedGlossaryTerm.id}`}
-          aria-labelledby="focused-glossary-term-heading"
-          className="rounded-2xl bg-card-surface border border-potteries-brick/45 shadow-card p-4 sm:p-5 flex items-start justify-between gap-3"
-        >
-          <div className="space-y-1 min-w-0">
-            <p className="text-micro-label font-mono-ref text-potteries-brick">
-              Local Glossary · Plain-English Note
-            </p>
-            <h2
-              id="focused-glossary-term-heading"
-              className="text-lg font-semibold text-ink-primary leading-snug"
-            >
-              {focusedGlossaryTerm.term}
-            </h2>
-            <p className="text-sm text-ink-secondary leading-relaxed">
-              {focusedGlossaryTerm.plainEnglish}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              if (glossaryFocusKey) setDismissedGlossaryKey(glossaryFocusKey);
-              onClearFocus?.();
-            }}
-            aria-label={`Dismiss glossary note for ${focusedGlossaryTerm.term}`}
-            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-muted text-ink-secondary hover:text-ink-primary hover:bg-border-hairline border border-control-border transition-colors cursor-pointer shrink-0"
-          >
-            <X className="w-4 h-4" aria-hidden="true" />
-          </button>
-        </aside>
-      )}
-
       {/* Photo-Forward Local Stories Feed (First below compact Hero) */}
       <section
         ref={storiesSectionRef}
         aria-labelledby="local-stories-heading"
         className="explore-below-fold-section explore-stories-section scroll-mt-20 space-y-2.5 sm:space-y-4"
       >
-        <div className="flex flex-nowrap sm:flex-wrap items-center sm:items-end justify-between gap-2 sm:gap-3">
+        <div className="flex flex-wrap items-center sm:items-end justify-between gap-2 sm:gap-3">
           <div className="min-w-0">
             <h2
               id="local-stories-heading"
-              className="text-lg sm:text-[1.7rem] font-bold text-ink-primary leading-tight truncate sm:whitespace-normal"
+              className="text-lg sm:text-[1.7rem] font-bold text-ink-primary leading-tight"
             >
-              {activeAdventureObj ? activeAdventureObj.title : 'Stories Around Every Corner'}
+              {activeAdventureObj ? activeAdventureObj.shortTitle : 'Local History Stories'}
             </h2>
             <p className="hidden sm:block text-copy-secondary text-ink-secondary mt-0.5">
               {activeAdventureObj
@@ -828,7 +769,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
           </div>
         </HorizontalScrollStrip>
 
-        {/* Walking Time & Search Bar (always visible on sm+, expandable via Filter button on mobile) */}
+        {/* Distance & Search Bar (always visible on sm+, expandable via Filter button on mobile) */}
         <div
           id="explore-mobile-filters"
           className={`${showMobileSearchAndProximity ? `${DISCLOSURE_REVEAL_CLASS} flex` : 'hidden sm:flex'} flex-col gap-2.5`}
@@ -837,13 +778,13 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
             activeKey={proximityFilter}
             surfaceColor="#171614"
             mobileControls="fade-only"
-            nudgeLabel="walking time filters"
+            nudgeLabel="distance filters"
           >
             {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
             <div
               className="flex flex-nowrap sm:flex-wrap gap-1.5 pb-0.5 shrink-0 w-max sm:w-auto"
               role="group"
-              aria-label="Filter stories by walking time"
+              aria-label="Filter stories by distance"
             >
               {PROXIMITY_FILTERS.map((filter) => {
                 const active = proximityFilter === filter.id;
@@ -871,8 +812,8 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
               id="explore-story-search"
               value={query}
               onChange={handleQueryChange}
-              label="Search local stories and trails"
-              placeholder="Search stories, places, or clues…"
+              label="Search local stories"
+              placeholder="Search stories, places, or eras…"
               clearLabel="Clear local stories search"
               widthClass="sm:max-w-md"
               variant="editorial"
@@ -893,7 +834,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
             message={
               normalizedQuery
                 ? `No local stories match “${query.trim()}” with the current filters.`
-                : 'No stories match that combination of theme and walking time.'
+                : 'No stories match that combination of theme and distance.'
             }
             resetLabel={`Show all ${LOCAL_STORY_SUMMARIES.length} stories`}
             onReset={handleResetFilters}
@@ -944,7 +885,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
                 Watch Local &amp; Archive Films
               </h2>
               <p className="text-copy-secondary text-ink-secondary">
-                Vintage Potteries newsreels and local walking tours ({VIDEOS_COUNT} films)
+                Vintage Potteries newsreels and local history films ({VIDEOS_COUNT} films)
               </p>
             </div>
           </div>

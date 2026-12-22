@@ -76,8 +76,7 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
       expect(overlayHit?.wmsLayerId).toBe(overlay.id);
     });
 
-    it('resolves glossary-* deep links and renders dismissible focused glossary note in ExploreBelowFold', async () => {
-      const user = userEvent.setup();
+    it('resolves glossary-* deep links and omits public glossary note in ExploreBelowFold', async () => {
       const marlHole = LOCAL_GLOSSARY_TERMS.find((t) => t.id === 'marl-hole');
       expect(marlHole).toBeDefined();
       expect(await hasDeepLinkItem('explore', 'glossary-marl-hole')).toBe(true);
@@ -109,10 +108,9 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
         />
       );
 
-      const note = screen.getByTestId('explore-focused-glossary-note');
-      expect(note.textContent).toMatch(/Marl hole/i);
-      await user.click(screen.getByRole('button', { name: /Dismiss glossary note/i }));
-      expect(onClearFocus).toHaveBeenCalledTimes(1);
+      // Public glossary note is intentionally removed from public Stories UI
+      expect(screen.queryByTestId('explore-focused-glossary-note')).toBeNull();
+      expect(onClearFocus).not.toHaveBeenCalled();
     });
 
     it('resets ChecklistTab sub-tab to Homeowner on explicit homeowner View all handoff (focusRequestNonce increment)', async () => {
@@ -317,10 +315,9 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
       expect(onOpenStory).toHaveBeenCalledTimes(1);
     });
 
-    it('wires View on Timeline and clickable Resident directory links with dynamic date span in StoryReaderModal', async () => {
+    it('wires View on Timeline and omits removed Neighbours section in StoryReaderModal', async () => {
       const user = userEvent.setup();
       const onJumpToTimelineEvent = vi.fn();
-      const onJumpToResident = vi.fn();
       const story = ENRICHED_LOCAL_STORIES.find((s) => s.id === 'steam-trains-down-the-road');
       expect(story).toBeDefined();
       if (!story) return;
@@ -333,7 +330,6 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
           onClose={vi.fn()}
           onShowOnMap={vi.fn()}
           onJumpToTimelineEvent={onJumpToTimelineEvent}
-          onJumpToResident={onJumpToResident}
           onSelectImage={vi.fn()}
         />
       );
@@ -342,15 +338,11 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
       await user.click(timelineBtn);
       expect(onJumpToTimelineEvent).toHaveBeenCalledTimes(1);
 
-      const residentButtons = await screen.findAllByRole('button', {
-        name: /View in Residents directory/i,
-      });
-      expect(residentButtons.length).toBeGreaterThan(0);
-      await user.click(residentButtons[0]);
-      expect(onJumpToResident).toHaveBeenCalledTimes(1);
-      expect(onJumpToResident.mock.calls[0][0]).toMatch(/^resident-/);
+      // Neighbours ("Who Lived Nearby?") section is intentionally removed from Stories
+      expect(screen.queryByText(/Who Lived Nearby\?/i)).toBeNull();
+      expect(screen.queryByRole('button', { name: /View in Residents directory/i })).toBeNull();
 
-      // Sanity check getResidentRecordId format
+      // Sanity check getResidentRecordId format (still used by #private/962 ResidentsTab)
       expect(getResidentRecordId('No. 1', 'Thomas Smith')).toMatch(/^resident-/);
     });
   });

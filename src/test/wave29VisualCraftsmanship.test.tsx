@@ -167,7 +167,7 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
     expect(stage.className).toContain('bg-scrim-espresso');
   });
 
-  it('deduplicates repeated date prefixes in Story Reader extra photo strip and avoids block + line-clamp-2 conflict', async () => {
+  it('weaves curated photos inline beside narrative paragraphs with What it shows & Why it matters instead of a disconnected bottom photo strip', async () => {
     const storyWithExtras = ENRICHED_LOCAL_STORIES.find(
       (s) => (s.galleryImageFiles?.length ?? 0) > 0
     );
@@ -185,24 +185,13 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
       />
     );
 
-    const extraHeading = await screen.findByRole('heading', {
-      name: /More photos from this place/i,
-    });
-    const extraSection = extraHeading.closest('section') as HTMLElement;
-    expect(extraSection).toBeTruthy();
-
-    const clampedSpans = extraSection.querySelectorAll('.line-clamp-2');
-    expect(clampedSpans.length).toBeGreaterThan(0);
-    for (const span of clampedSpans) {
-      expect(span.className).not.toContain('block');
-      expect(span.parentElement?.className).toContain('p-2.5');
-      // Verify no caption duplicates its leading date prefix (e.g. "1964 · 1964")
-      const text = span.textContent?.trim() ?? '';
-      const dotParts = text.split(' · ');
-      if (dotParts.length >= 2) {
-        expect(dotParts[1].toLowerCase().startsWith(dotParts[0].toLowerCase())).toBe(false);
-      }
+    const inlineFigures = await screen.findAllByTestId('story-inline-photo');
+    expect(inlineFigures.length).toBeGreaterThan(0);
+    for (const fig of inlineFigures) {
+      expect(fig.textContent).toMatch(/What it shows:/i);
+      expect(fig.textContent).toMatch(/Why it matters:/i);
     }
+    expect(screen.queryByRole('heading', { name: /More photos from this place/i })).toBeNull();
   });
 
   it('pins a uniform Gallery card footer strip and frames matted plates in recessed archival bevel mounts', () => {
