@@ -527,8 +527,8 @@ describe('Wave 8 UI components', () => {
     await user.click(expandBentleyBtn);
     expect(screen.getByRole('button', { name: /Show fewer plates/i })).toBeTruthy();
 
-    // Caldon Canal 54-plate event also collapses to 6 pills with +48 hidden
-    const expandCaldonBtn = screen.getByRole('button', { name: /Show all 179 plates \(\+173\)/i });
+    // Caldon Canal multi-plate event also collapses to 6 pills with remaining hidden
+    const expandCaldonBtn = screen.getByRole('button', { name: /Show all 262 plates \(\+256\)/i });
     expect(expandCaldonBtn.getAttribute('aria-expanded')).toBe('false');
   });
 

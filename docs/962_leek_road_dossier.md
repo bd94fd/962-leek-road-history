@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**1781 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **459 entries** in `src/data/commonsSources.json`, **395 entries** in `src/data/pastTrackSources.json`, **161 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2070 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **471 entries** in `src/data/commonsSources.json`, **395 entries** in `src/data/pastTrackSources.json`, **244 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -2407,6 +2407,876 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 
 ![Caldon Canal channel and wooded towpath near Abbey Hulton, Stoke-on-Trent (Geograph 6371204, 12 September 2019)](../public/images/commons_2019_canal_near_abbey_hulton_6371204.jpg)
 
+
+### Phase 6A-1 Heritage Visuals Wave (Canal, Museum, Europeana, Aerial & Film)
+
+![Trademark registration by Doulton & Co. for Doulton Burslem brand Earthenware and China (1887) — Library of Congress Prints & Photographs Division (2020708333)](../public/images/loc_1887_2020708333_doulton_burslem.jpg)
+*Trademark registration by Doulton & Co. for Doulton Burslem brand Earthenware and China (1887) — Library of Congress Prints & Photographs Division (2020708333)*
+
+![Mass of cast iron resembling speigeleisen, unintentionally produced (Undated) — Science Museum Group (1889-164/3249, co23419)](../public/images/smg_co23419_mass_of_cast_iron_resembli.jpg)
+*Mass of cast iron resembling speigeleisen, unintentionally produced (Undated) — Science Museum Group (1889-164/3249, co23419)*
+
+![Wedgwood pyrometer, 1786 (Undated) — Science Museum Group (1927-1812, co1684)](../public/images/smg_co1684_wedgwood_pyrometer_1786.jpg)
+*Wedgwood pyrometer, 1786 (Undated) — Science Museum Group (1927-1812, co1684)*
+
+![Lithograph: Printed by C. Hullmandel after T. Brookes. A West View of the House and Manufacturies of Enoch Wood & Sons (Undated) — Science Museum Group (1980-1915, co66595)](../public/images/smg_co66595_lithograph_printed_by_c_hu.jpg)
+*Lithograph: Printed by C. Hullmandel after T. Brookes. A West View of the House and Manufacturies of Enoch Wood & Sons (Undated) — Science Museum Group (1980-1915, co66595)*
+
+![Blue Bell Bank, Sutherland Road, Longton by Puller (1943) — Victoria and Albert Museum (O596453)](../public/images/va_o596453_blue_bell_bank_sutherland_ro.jpg)
+*Blue Bell Bank, Sutherland Road, Longton by Puller (1943) — Victoria and Albert Museum (O596453)*
+
+![The Potteries, Tunstall by Ronald (1937) — Victoria and Albert Museum (O596444)](../public/images/va_o596444_the_potteries_tunstall.jpg)
+*The Potteries, Tunstall by Ronald (1937) — Victoria and Albert Museum (O596444)*
+
+![Samples of Wedgewood pyrometer, made by the original inventor, Josiah Wedgwood (Undated) — Science Museum Group (1889-164/3692, co23866)](../public/images/smg_co23866_samples_of_wedgewood_pyrom.jpg)
+*Samples of Wedgewood pyrometer, made by the original inventor, Josiah Wedgwood (Undated) — Science Museum Group (1889-164/3692, co23866)*
+
+![H B Oliver Collection (Undated) — Science Museum Group (1999-7443, co498511)](../public/images/smg_co498511_h_b_oliver_collection.jpg)
+*H B Oliver Collection (Undated) — Science Museum Group (1999-7443, co498511)*
+
+![Craft of the Potter - Stoke-on-trent (1949) — TopFoto via Europeana (2024904/www_topfoto_co_uk_Europeana_WEAVE_1482066_jpg)](../public/images/europeana_2024904_www_topfoto_co_uk_eu_craft_of_the_potter_st_3.jpg)
+*Craft of the Potter - Stoke-on-trent (1949) — TopFoto via Europeana (2024904/www_topfoto_co_uk_Europeana_WEAVE_1482066_jpg)*
+
+![Craft of the potter - Stoke-on-Trent (1949) — TopFoto via Europeana (2024904/www_topfoto_co_uk_Europeana_WEAVE_1482062_jpg)](../public/images/europeana_2024904_www_topfoto_co_uk_eu_craft_of_the_potter_st.jpg)
+*Craft of the potter - Stoke-on-Trent (1949) — TopFoto via Europeana (2024904/www_topfoto_co_uk_Europeana_WEAVE_1482062_jpg)*
+
+![Craft of the Potter - Stoke-on-trent (1949) — TopFoto via Europeana (2024904/www_topfoto_co_uk_Europeana_WEAVE_1482065_jpg)](../public/images/europeana_2024904_www_topfoto_co_uk_eu_craft_of_the_potter_st_2.jpg)
+*Craft of the Potter - Stoke-on-trent (1949) — TopFoto via Europeana (2024904/www_topfoto_co_uk_Europeana_WEAVE_1482065_jpg)*
+
+![Ånglok North Staffordshire Railway, NSR K 55. (Undated) — Swedish Railway Museum via Europeana (154/S_JVM_photo_JvmKCAB00392)](../public/images/europeana_154_s_jvm_photo_jvmkcab00392_nglok_north_staffordsh.jpg)
+*Ånglok North Staffordshire Railway, NSR K 55. (Undated) — Swedish Railway Museum via Europeana (154/S_JVM_photo_JvmKCAB00392)*
+
+![Craft of the potter - Stoke-on-Trent (1949) — TopFoto via Europeana (2024904/www_topfoto_co_uk_Europeana_WEAVE_1482060_jpg)](../public/images/europeana_2024904_www_topfoto_co_uk_eu_craft_of_the_potter_st_6.jpg)
+*Craft of the potter - Stoke-on-Trent (1949) — TopFoto via Europeana (2024904/www_topfoto_co_uk_Europeana_WEAVE_1482060_jpg)*
+
+![Craft of the potter - Stoke-on-Trent (1949) — TopFoto via Europeana (2024904/www_topfoto_co_uk_Europeana_WEAVE_1482059_jpg)](../public/images/europeana_2024904_www_topfoto_co_uk_eu_craft_of_the_potter_st_5.jpg)
+*Craft of the potter - Stoke-on-Trent (1949) — TopFoto via Europeana (2024904/www_topfoto_co_uk_Europeana_WEAVE_1482059_jpg)*
+
+![Craft of the potter - Stoke-on-Trent (1949) — TopFoto via Europeana (2024904/www_topfoto_co_uk_Europeana_WEAVE_1482058_jpg)](../public/images/europeana_2024904_www_topfoto_co_uk_eu_craft_of_the_potter_st_4.jpg)
+*Craft of the potter - Stoke-on-Trent (1949) — TopFoto via Europeana (2024904/www_topfoto_co_uk_Europeana_WEAVE_1482058_jpg)*
+
+![Craft of the potter - Stoke-on-Trent (1949) — TopFoto via Europeana (2024904/www_topfoto_co_uk_Europeana_WEAVE_1482061_jpg)](../public/images/europeana_2024904_www_topfoto_co_uk_eu_craft_of_the_potter_st_7.jpg)
+*Craft of the potter - Stoke-on-Trent (1949) — TopFoto via Europeana (2024904/www_topfoto_co_uk_Europeana_WEAVE_1482061_jpg)*
+
+![Bin label, CYPRUS. Earthenware, Stoke-on-Trent, Wedgwood, 1800-1850 (1800–1850) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O381972)](../public/images/europeana_2059516_data_foodanddrink_o3_bin_label_cyprus_earth.jpg)
+*Bin label, CYPRUS. Earthenware, Stoke-on-Trent, Wedgwood, 1800-1850 (1800–1850) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O381972)*
+
+![Bin label, MOSELLE. Earthenware, Stoke-on-Trent, Wedgwood, 1800-1850 (1800–1850) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O381968)](../public/images/europeana_2059516_data_foodanddrink_o3_bin_label_moselle_eart.jpg)
+*Bin label, MOSELLE. Earthenware, Stoke-on-Trent, Wedgwood, 1800-1850 (1800–1850) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O381968)*
+
+![Coffee cup of porcelain painted in black, Minton & Co., Stoke-on-Trent, ca. 1800 (1800) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O334712)](../public/images/europeana_2059516_data_foodanddrink_o3_coffee_cup_of_porcelai.jpg)
+*Coffee cup of porcelain painted in black, Minton & Co., Stoke-on-Trent, ca. 1800 (1800) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O334712)*
+
+![Game dish and cover ''Majolica ware'' made by Minton, Stoke-on-Trent, Staffordshire, 1866. (1866) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O77994)](../public/images/europeana_2059516_data_foodanddrink_o7_game_dish_and_cover_ma.jpg)
+*Game dish and cover ''Majolica ware'' made by Minton, Stoke-on-Trent, Staffordshire, 1866. (1866) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O77994)*
+
+![Coffee cup of porcelain painted in colours, Minton & Co., Stoke-on-Trent, ca. 1815 (1815) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O334711)](../public/images/europeana_2059516_data_foodanddrink_o3_coffee_cup_of_porcelai_2.jpg)
+*Coffee cup of porcelain painted in colours, Minton & Co., Stoke-on-Trent, ca. 1815 (1815) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O334711)*
+
+![Coffee cup of bone china painted in colours, Copeland & Co., Stoke-on-Trent, ca. 1850 (1850) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O334571)](../public/images/europeana_2059516_data_foodanddrink_o3_coffee_cup_of_bone_chi.jpg)
+*Coffee cup of bone china painted in colours, Copeland & Co., Stoke-on-Trent, ca. 1850 (1850) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O334571)*
+
+![Dish of 'new stone' earthenware, imari pattern, Spode Ceramic Works, Stoke-on-Trent, ca. 1820 (1820) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O342574)](../public/images/europeana_2059516_data_foodanddrink_o3_dish_of_new_stone_eart.jpg)
+*Dish of 'new stone' earthenware, imari pattern, Spode Ceramic Works, Stoke-on-Trent, ca. 1820 (1820) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O342574)*
+
+![Stoke-on-Trent, Entwurf für eine Pottery School: Aufriß der Vorderfront, Variante (Undated) — Europeana Partner Archive via Europeana (188/item_2M5LOUIY4SEBQI5XFD2TMFPKJUACKN6W)](../public/images/europeana_188_item_2m5louiy4sebqi5xfd2_stoke_on_trent_entwurf.jpg)
+*Stoke-on-Trent, Entwurf für eine Pottery School: Aufriß der Vorderfront, Variante (Undated) — Europeana Partner Archive via Europeana (188/item_2M5LOUIY4SEBQI5XFD2TMFPKJUACKN6W)*
+
+![Coffee cup of porcelain painted in grisaille and gold, Minton & Co., Stoke-on-Trent, late 18th century (Undated) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O334672)](../public/images/europeana_2059516_data_foodanddrink_o3_coffee_cup_of_porcelai_3.jpg)
+*Coffee cup of porcelain painted in grisaille and gold, Minton & Co., Stoke-on-Trent, late 18th century (Undated) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O334672)*
+
+![Plate, bone china with gilded and silver decoration, manufactured by Minton & Co., Stoke-on-Trent, Staffordshire, 1885 (1885) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O281669)](../public/images/europeana_2059516_data_foodanddrink_o2_plate_bone_china_with.jpg)
+*Plate, bone china with gilded and silver decoration, manufactured by Minton & Co., Stoke-on-Trent, Staffordshire, 1885 (1885) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O281669)*
+
+![Cup and saucer, porcelain with gilt decoration of butterflies, Minton & Co., Stoke-on-Trent, England, 1875. (1875) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O334661)](../public/images/europeana_2059516_data_foodanddrink_o3_cup_and_saucer_porcela.jpg)
+*Cup and saucer, porcelain with gilt decoration of butterflies, Minton & Co., Stoke-on-Trent, England, 1875. (1875) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O334661)*
+
+![Plate, bone china painted in enamels and gilded, Spode Ceramic Works, Stoke-on-Trent, England, ca. 1820 (1820) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O279853)](../public/images/europeana_2059516_data_foodanddrink_o2_plate_bone_china_paint.jpg)
+*Plate, bone china painted in enamels and gilded, Spode Ceramic Works, Stoke-on-Trent, England, ca. 1820 (1820) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O279853)*
+
+![Plate, bone china painted in enamels and gilded, Spode Ceramic Works, Stoke-on-Trent, England, ca. 1820 (1820) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O279675)](../public/images/europeana_2059516_data_foodanddrink_o2_plate_bone_china_paint_2.jpg)
+*Plate, bone china painted in enamels and gilded, Spode Ceramic Works, Stoke-on-Trent, England, ca. 1820 (1820) — Europeana Partner Archive via Europeana (2059516/data_foodanddrink_O279675)*
+
+![Stoke-upon-Trent, Entwurf für eine Pottery School (Töpferschule): Querschnitt (Undated) — Europeana Partner Archive via Europeana (440/item_XAHGM5AON4UPZMX6T5LI75LXTZYBAWQ4)](../public/images/europeana_440_item_xahgm5aon4upzmx6t5l_stoke_upon_trent_entwu.jpg)
+*Stoke-upon-Trent, Entwurf für eine Pottery School (Töpferschule): Querschnitt (Undated) — Europeana Partner Archive via Europeana (440/item_XAHGM5AON4UPZMX6T5LI75LXTZYBAWQ4)*
+
+![map from "The Borough of Stoke-upon-Trent ... comprising its history, statistics, civil polity, and traffic, with biographical and genealogical notices of eminent individuals; ... also, the Manorial History of Newcastle-under-Lyme, and incidental notices of other neighbouring places and objects ... By J. W. \[and S. Shaw\]". (1843) — Europeana Partner Archive via Europeana (2059209/7359_11020988623_d9ff05042b_o_jpg)](../public/images/europeana_2059209_7359_11020988623_d9f_map_from_the_borough_o.jpg)
+*map from "The Borough of Stoke-upon-Trent ... comprising its history, statistics, civil polity, and traffic, with biographical and genealogical notices of eminent individuals; ... also, the Manorial History of Newcastle-under-Lyme, and incidental notices of other neighbouring places and objects ... By J. W. [and S. Shaw]". (1843) — Europeana Partner Archive via Europeana (2059209/7359_11020988623_d9ff05042b_o_jpg)*
+
+![Stoke-upon-Trent: Entwurf für die Pottery School (Töpferschule): Grundriß Erdgeschoß (Undated) — Europeana Partner Archive via Europeana (437/item_KIAQSM6GO3X2M56OJGO7K6OSCGH7EDDO)](../public/images/europeana_437_item_kiaqsm6go3x2m56ojgo_stoke_upon_trent_entwu.jpg)
+*Stoke-upon-Trent: Entwurf für die Pottery School (Töpferschule): Grundriß Erdgeschoß (Undated) — Europeana Partner Archive via Europeana (437/item_KIAQSM6GO3X2M56OJGO7K6OSCGH7EDDO)*
+
+![Stoke-upon-Trent: Entwurf für die Pottery School (Töpferschule): Grundriß 1. Stock (Undated) — Europeana Partner Archive via Europeana (440/item_PTWR64FTHOSVDTCZFX22UWUNV7GSLEX2)](../public/images/europeana_440_item_ptwr64fthosvdtczfx2_stoke_upon_trent_entwu.jpg)
+*Stoke-upon-Trent: Entwurf für die Pottery School (Töpferschule): Grundriß 1. Stock (Undated) — Europeana Partner Archive via Europeana (440/item_PTWR64FTHOSVDTCZFX22UWUNV7GSLEX2)*
+
+![Stoke-upon-Trent: Entwurf für die Pottery School (Töpferschule): Grundriß mit Situationsplan (Undated) — Europeana Partner Archive via Europeana (440/item_REOPSBK74NUZG3MY7WN4OMNSMSGLUETT)](../public/images/europeana_440_item_reopsbk74nuzg3my7wn_stoke_upon_trent_entwu.jpg)
+*Stoke-upon-Trent: Entwurf für die Pottery School (Töpferschule): Grundriß mit Situationsplan (Undated) — Europeana Partner Archive via Europeana (440/item_REOPSBK74NUZG3MY7WN4OMNSMSGLUETT)*
+
+![Stoke-upon-Trent, Entwurf für eine Pottery School (Töpferschule): Aufriß der Hauptfront (Undated) — Europeana Partner Archive via Europeana (463/item_LD42BYOA44R3VKEPIEAV4HX7T2LIYAO3)](../public/images/europeana_463_item_ld42byoa44r3vkepiea_stoke_upon_trent_entwu.jpg)
+*Stoke-upon-Trent, Entwurf für eine Pottery School (Töpferschule): Aufriß der Hauptfront (Undated) — Europeana Partner Archive via Europeana (463/item_LD42BYOA44R3VKEPIEAV4HX7T2LIYAO3)*
+
+![Elijah Fenton birthplace from "The Borough of Stoke-upon-Trent ... comprising its history, statistics, civil polity, and traffic, with biographical and genealogical notices of eminent individuals; ... also, the Manorial History of Newcastle-under-Lyme, and incidental notices of other neighbouring places and objects ... By J. W. \[and S. Shaw\]". (1843) — Europeana Partner Archive via Europeana (2059209/7301_11021059924_ff7d5977c1_o_jpg)](../public/images/europeana_2059209_7301_11021059924_ff7_elijah_fenton_birthpla.jpg)
+*Elijah Fenton birthplace from "The Borough of Stoke-upon-Trent ... comprising its history, statistics, civil polity, and traffic, with biographical and genealogical notices of eminent individuals; ... also, the Manorial History of Newcastle-under-Lyme, and incidental notices of other neighbouring places and objects ... By J. W. [and S. Shaw]". (1843) — Europeana Partner Archive via Europeana (2059209/7301_11021059924_ff7d5977c1_o_jpg)*
+
+![map from "The Borough of Stoke-upon-Trent ... comprising its history, statistics, civil polity, and traffic, with biographical and genealogical notices of eminent individuals; ... also, the Manorial History of Newcastle-under-Lyme, and incidental notices of other neighbouring places and objects ... By J. W. \[and S. Shaw\]". (1843) — Europeana Partner Archive via Europeana (2059209/3723_11020830056_381199ca25_o_jpg)](../public/images/europeana_2059209_3723_11020830056_381_map_from_the_borough_o.jpg)
+*map from "The Borough of Stoke-upon-Trent ... comprising its history, statistics, civil polity, and traffic, with biographical and genealogical notices of eminent individuals; ... also, the Manorial History of Newcastle-under-Lyme, and incidental notices of other neighbouring places and objects ... By J. W. [and S. Shaw]". (1843) — Europeana Partner Archive via Europeana (2059209/3723_11020830056_381199ca25_o_jpg)*
+
+![cover from "The Official Illustrated Holiday Guide to the North Staffordshire Railway. \[With illustrations.\]". (1890) — Europeana Partner Archive via Europeana (2059209/7443_11206946596_5d534c4ca2_o_jpg)](../public/images/europeana_2059209_7443_11206946596_5d5_cover_from_the_officia.jpg)
+*cover from "The Official Illustrated Holiday Guide to the North Staffordshire Railway. [With illustrations.]". (1890) — Europeana Partner Archive via Europeana (2059209/7443_11206946596_5d534c4ca2_o_jpg)*
+
+![Black and white photograph showing a Davis Brothers horse boat at Consall turnover bridge in the Chu (1918) — Canal & River Trust Collections (BW192/3/1/23/1/3)](../public/images/crt_1918_bw192_3_1_23_1_3_black_and_white_photog.jpg)
+*Black and white photograph showing a Davis Brothers horse boat at Consall turnover bridge in the Chu (1918) — Canal & River Trust Collections (BW192/3/1/23/1/3)*
+
+![Clayton Hall from "The Borough of Stoke-upon-Trent ... comprising its history, statistics, civil polity, and traffic, with biographical and genealogical notices of eminent individuals; ... also, the Manorial History of Newcastle-under-Lyme, and incidental notices of other neighbouring places and objects ... By J. W. \[and S. Shaw\]". (1843) — Europeana Partner Archive via Europeana (2059209/2829_11021300996_b176956557_o_jpg)](../public/images/europeana_2059209_2829_11021300996_b17_clayton_hall_from_the.jpg)
+*Clayton Hall from "The Borough of Stoke-upon-Trent ... comprising its history, statistics, civil polity, and traffic, with biographical and genealogical notices of eminent individuals; ... also, the Manorial History of Newcastle-under-Lyme, and incidental notices of other neighbouring places and objects ... By J. W. [and S. Shaw]". (1843) — Europeana Partner Archive via Europeana (2059209/2829_11021300996_b176956557_o_jpg)*
+
+![Middleport Pottery, Burslem (photographed 2009–2014; pottery works built 1888) (2009–2014) — Europeana Partner Archive via Europeana (945/EUROPEANHERITAGEAWARDSXARCHIVEXEUX104)](../public/images/europeana_945_europeanheritageawardsxa_middleport_pottery_bur.jpg)
+*Middleport Pottery, Burslem (photographed 2009–2014; pottery works built 1888) (2009–2014) — Europeana Partner Archive via Europeana (945/EUROPEANHERITAGEAWARDSXARCHIVEXEUX104)*
+
+![Black and white photograph showing a steam passenger train travelling on the railway track by the si (c.1900) — Canal & River Trust Collections (BW192/3/1/23/1/8)](../public/images/crt_1900_bw192_3_1_23_1_8_black_and_white_photog.jpg)
+*Black and white photograph showing a steam passenger train travelling on the railway track by the si (c.1900) — Canal & River Trust Collections (BW192/3/1/23/1/8)*
+
+![Black and white photograph taken by Cyril Arapoff showing a stretch of canal on the Burslem Arm of t (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/17)](../public/images/crt_1930_bw192_3_1_2_13_17_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing a stretch of canal on the Burslem Arm of t (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/17)*
+
+![Black and white photograph showing the completed railway viaduct \[same viaduct as in BW192/3/1/23/5/ (1917) — Canal & River Trust Collections (BW192/3/1/23/5/15)](../public/images/crt_1917_bw192_3_1_23_5_15_black_and_white_photog.jpg)
+*Black and white photograph showing the completed railway viaduct [same viaduct as in BW192/3/1/23/5/ (1917) — Canal & River Trust Collections (BW192/3/1/23/5/15)*
+
+![Black and white photograph taken by Cyril Arapoff showing bottle-kilns and warehouses of the Trent N (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/22)](../public/images/crt_1930_bw192_3_1_2_13_22_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing bottle-kilns and warehouses of the Trent N (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/22)*
+
+![List of signatures of owners and occupiers certifying they have seen plan of proposed canal from Cal (26 September 1796) — Canal & River Trust Collections (BW110/1/16)](../public/images/crt_1796_bw110_1_16_list_of_signatures_of.jpg)
+*List of signatures of owners and occupiers certifying they have seen plan of proposed canal from Cal (26 September 1796) — Canal & River Trust Collections (BW110/1/16)*
+
+![Black and white photograph taken by Cyril Arapoff showing bottle-kilns and warehouses of the Trent N (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/21)](../public/images/crt_1930_bw192_3_1_2_13_21_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing bottle-kilns and warehouses of the Trent N (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/21)*
+
+![Black and white photograph showing the bottom of the Anderton Lift on the Trent and Mersey Canal, th (c.1908) — Canal & River Trust Collections (BW192/3/2/1/30/3)](../public/images/crt_1908_bw192_3_2_1_30_3_black_and_white_photog.jpg)
+*Black and white photograph showing the bottom of the Anderton Lift on the Trent and Mersey Canal, th (c.1908) — Canal & River Trust Collections (BW192/3/2/1/30/3)*
+
+![Black and white photograph taken from beside the canal at one end of the parallel locks. (1951) — Canal & River Trust Collections (BW192/3/2/1/30/2)](../public/images/crt_1951_bw192_3_2_1_30_2_black_and_white_photog.jpg)
+*Black and white photograph taken from beside the canal at one end of the parallel locks. (1951) — Canal & River Trust Collections (BW192/3/2/1/30/2)*
+
+![Black and white photograph showing the building of a new aqueduct at Croxton in Middlewich on the Tr (Undated) — Canal & River Trust Collections (BW192/3/2/1/30/4)](../public/images/crt_undated_bw192_3_2_1_30_4_black_and_white_photog.jpg)
+*Black and white photograph showing the building of a new aqueduct at Croxton in Middlewich on the Tr (Undated) — Canal & River Trust Collections (BW192/3/2/1/30/4)*
+
+![Views of a wooden lift bridge \[possibly bridge 30\] and of swans on the canal (1958) — Canal & River Trust Collections (BW200/1/18/4)](../public/images/crt_1958_bw200_1_18_4_views_of_a_wooden_lift.jpg)
+*Views of a wooden lift bridge [possibly bridge 30] and of swans on the canal (1958) — Canal & River Trust Collections (BW200/1/18/4)*
+
+![Black and white photograph looking across the canal towards the brick arch roving bridge. (1950) — Canal & River Trust Collections (BW192/3/2/1/30/1)](../public/images/crt_1950_bw192_3_2_1_30_1_black_and_white_photog.jpg)
+*Black and white photograph looking across the canal towards the brick arch roving bridge. (1950) — Canal & River Trust Collections (BW192/3/2/1/30/1)*
+
+![Black and white photograph taken by Cyril Arapoff at the Burslem Arm of the Trent and Mersey Canal. (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/20)](../public/images/crt_1930_bw192_3_1_2_13_20_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff at the Burslem Arm of the Trent and Mersey Canal. (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/20)*
+
+![Black and white photograph taken from beside the canal, the stern and cabin of the boat are in the f (c.1950) — Canal & River Trust Collections (BW192/3/2/1/30/12)](../public/images/crt_1950_bw192_3_2_1_30_12_black_and_white_photog.jpg)
+*Black and white photograph taken from beside the canal, the stern and cabin of the boat are in the f (c.1950) — Canal & River Trust Collections (BW192/3/2/1/30/12)*
+
+![Black and white photograph taken from above the canal, shows the stern of the Fellows, Morton & Clay (c.1920) — Canal & River Trust Collections (BW192/3/2/1/30/10)](../public/images/crt_1920_bw192_3_2_1_30_10_black_and_white_photog.jpg)
+*Black and white photograph taken from above the canal, shows the stern of the Fellows, Morton & Clay (c.1920) — Canal & River Trust Collections (BW192/3/2/1/30/10)*
+
+![Black and white photograph taken from beside the Trent and Mersey Canal, there are 2 engineers depar (Undated) — Canal & River Trust Collections (BW192/3/2/1/30/6)](../public/images/crt_undated_bw192_3_2_1_30_6_black_and_white_photog.jpg)
+*Black and white photograph taken from beside the Trent and Mersey Canal, there are 2 engineers depar (Undated) — Canal & River Trust Collections (BW192/3/2/1/30/6)*
+
+![Black and white photograph showing the site of a burst at Marbury on the Trent and Mersey Canal, the (21 July 1907) — Canal & River Trust Collections (BW192/3/2/1/30/5)](../public/images/crt_1907_bw192_3_2_1_30_5_black_and_white_photog.jpg)
+*Black and white photograph showing the site of a burst at Marbury on the Trent and Mersey Canal, the (21 July 1907) — Canal & River Trust Collections (BW192/3/2/1/30/5)*
+
+![Black and white photograph showing a group of men stood posing for the photograph, some of the men are holding what appear to be bags for catching animals. (Undated) — Canal & River Trust Collections (BW192/3/2/1/30/7)](../public/images/crt_undated_bw192_3_2_1_30_7_black_and_white_photog.jpg)
+*Black and white photograph showing a group of men stood posing for the photograph, some of the men are holding what appear to be bags for catching animals. (Undated) — Canal & River Trust Collections (BW192/3/2/1/30/7)*
+
+![Black and white photograph taken from beside the canal at one end of the lock, shows the Fellows, Mo (1958) — Canal & River Trust Collections (BW192/3/2/1/30/8)](../public/images/crt_1958_bw192_3_2_1_30_8_black_and_white_photog.jpg)
+*Black and white photograph taken from beside the canal at one end of the lock, shows the Fellows, Mo (1958) — Canal & River Trust Collections (BW192/3/2/1/30/8)*
+
+![Black and white photograph taken from above the canal, shows the stern of the Fellows, Morton & Clay (c.1920) — Canal & River Trust Collections (BW192/3/2/1/30/9)](../public/images/crt_1920_bw192_3_2_1_30_9_black_and_white_photog.jpg)
+*Black and white photograph taken from above the canal, shows the stern of the Fellows, Morton & Clay (c.1920) — Canal & River Trust Collections (BW192/3/2/1/30/9)*
+
+![Black and white photograph showing the lift and aqueduct in the middle distance, there are boats and industrial buildings in the background. (1960) — Canal & River Trust Collections (BW192/3/2/1/30/13)](../public/images/crt_1960_bw192_3_2_1_30_13_black_and_white_photog.jpg)
+*Black and white photograph showing the lift and aqueduct in the middle distance, there are boats and industrial buildings in the background. (1960) — Canal & River Trust Collections (BW192/3/2/1/30/13)*
+
+![Black and white photograph looking down on the tug which is travelling along the caisson. (1960) — Canal & River Trust Collections (BW192/3/2/1/30/15)](../public/images/crt_1960_bw192_3_2_1_30_15_black_and_white_photog.jpg)
+*Black and white photograph looking down on the tug which is travelling along the caisson. (1960) — Canal & River Trust Collections (BW192/3/2/1/30/15)*
+
+![Black and white photograph taken at the bottom of the lift soon after the change over to electric po (c.1910) — Canal & River Trust Collections (BW192/3/2/1/30/17)](../public/images/crt_1910_bw192_3_2_1_30_17_black_and_white_photog.jpg)
+*Black and white photograph taken at the bottom of the lift soon after the change over to electric po (c.1910) — Canal & River Trust Collections (BW192/3/2/1/30/17)*
+
+![Black and white photograph, there are a pair of narrowboats at the entrance to the lift including th (1960) — Canal & River Trust Collections (BW192/3/2/1/30/14)](../public/images/crt_1960_bw192_3_2_1_30_14_black_and_white_photog.jpg)
+*Black and white photograph, there are a pair of narrowboats at the entrance to the lift including th (1960) — Canal & River Trust Collections (BW192/3/2/1/30/14)*
+
+![Black and white photograph showing huge gear wheels at the top of the Anderton Lift, there are 3 wor (c.1910) — Canal & River Trust Collections (BW192/3/2/1/30/16)](../public/images/crt_1910_bw192_3_2_1_30_16_black_and_white_photog.jpg)
+*Black and white photograph showing huge gear wheels at the top of the Anderton Lift, there are 3 wor (c.1910) — Canal & River Trust Collections (BW192/3/2/1/30/16)*
+
+![Black and white photograph showing a damaged North Stafforshire Railway boat in the subsidence at Ma (21 July 1907) — Canal & River Trust Collections (BW192/3/2/1/30/21)](../public/images/crt_1907_bw192_3_2_1_30_21_black_and_white_photog.jpg)
+*Black and white photograph showing a damaged North Stafforshire Railway boat in the subsidence at Ma (21 July 1907) — Canal & River Trust Collections (BW192/3/2/1/30/21)*
+
+![Black and white photograph showing workmen and a North Stafforshire Railway boat damaged on the cana (21 July 1907) — Canal & River Trust Collections (BW192/3/2/1/30/19)](../public/images/crt_1907_bw192_3_2_1_30_19_black_and_white_photog.jpg)
+*Black and white photograph showing workmen and a North Stafforshire Railway boat damaged on the cana (21 July 1907) — Canal & River Trust Collections (BW192/3/2/1/30/19)*
+
+![Black and white photograph showing damaged North Stafforshire Railway boats in the subsidence at Mar (21 July 1907) — Canal & River Trust Collections (BW192/3/2/1/30/23)](../public/images/crt_1907_bw192_3_2_1_30_23_black_and_white_photog.jpg)
+*Black and white photograph showing damaged North Stafforshire Railway boats in the subsidence at Mar (21 July 1907) — Canal & River Trust Collections (BW192/3/2/1/30/23)*
+
+![Black and white photograph showing the British Waterways Board maintenance butty entering the lock w (1950–1960) — Canal & River Trust Collections (BW192/3/2/1/30/18)](../public/images/crt_1950_bw192_3_2_1_30_18_black_and_white_photog.jpg)
+*Black and white photograph showing the British Waterways Board maintenance butty entering the lock w (1950–1960) — Canal & River Trust Collections (BW192/3/2/1/30/18)*
+
+![Black and white photograph showing damaged North Stafforshire Railway boats in the subsidence at Mar (21 July 1907) — Canal & River Trust Collections (BW192/3/2/1/30/24)](../public/images/crt_1907_bw192_3_2_1_30_24_black_and_white_photog.jpg)
+*Black and white photograph showing damaged North Stafforshire Railway boats in the subsidence at Mar (21 July 1907) — Canal & River Trust Collections (BW192/3/2/1/30/24)*
+
+![Black and white photograph showing workmen and a North Staffordshire Railway maintenance boat on the (21 July 1907) — Canal & River Trust Collections (BW192/3/2/1/30/20)](../public/images/crt_1907_bw192_3_2_1_30_20_black_and_white_photog.jpg)
+*Black and white photograph showing workmen and a North Staffordshire Railway maintenance boat on the (21 July 1907) — Canal & River Trust Collections (BW192/3/2/1/30/20)*
+
+![Black and white photograph showing a pair of narrowboats travelling along the Trent and Mersey Canal (c.1960) — Canal & River Trust Collections (BW192/3/2/1/30/29)](../public/images/crt_1960_bw192_3_2_1_30_29_black_and_white_photog.jpg)
+*Black and white photograph showing a pair of narrowboats travelling along the Trent and Mersey Canal (c.1960) — Canal & River Trust Collections (BW192/3/2/1/30/29)*
+
+![Black and white photograph of the Anderton Lift before alterations took place, there are men visible (c.1900) — Canal & River Trust Collections (BW192/3/2/1/30/26)](../public/images/crt_1900_bw192_3_2_1_30_26_black_and_white_photog.jpg)
+*Black and white photograph of the Anderton Lift before alterations took place, there are men visible (c.1900) — Canal & River Trust Collections (BW192/3/2/1/30/26)*
+
+![Black and white photograph taken from below the lift beside the River Weaver, shows the hydraulic li (c.1900) — Canal & River Trust Collections (BW192/3/2/1/30/28)](../public/images/crt_1900_bw192_3_2_1_30_28_black_and_white_photog.jpg)
+*Black and white photograph taken from below the lift beside the River Weaver, shows the hydraulic li (c.1900) — Canal & River Trust Collections (BW192/3/2/1/30/28)*
+
+![Black and white photograph of the Anderton Lift where alterations to the electric drive have taken p (1908) — Canal & River Trust Collections (BW192/3/2/1/30/27)](../public/images/crt_1908_bw192_3_2_1_30_27_black_and_white_photog.jpg)
+*Black and white photograph of the Anderton Lift where alterations to the electric drive have taken p (1908) — Canal & River Trust Collections (BW192/3/2/1/30/27)*
+
+![Black and white photograph showing barges on the River Weaver below the Anderton Lift before alterat (c.1900) — Canal & River Trust Collections (BW192/3/2/1/30/25)](../public/images/crt_1900_bw192_3_2_1_30_25_black_and_white_photog.jpg)
+*Black and white photograph showing barges on the River Weaver below the Anderton Lift before alterat (c.1900) — Canal & River Trust Collections (BW192/3/2/1/30/25)*
+
+![Black and white photograph showing damaged North Stafforshire Railway boats in the subsidence at Mar (21 July 1907) — Canal & River Trust Collections (BW192/3/2/1/30/22)](../public/images/crt_1907_bw192_3_2_1_30_22_black_and_white_photog.jpg)
+*Black and white photograph showing damaged North Stafforshire Railway boats in the subsidence at Mar (21 July 1907) — Canal & River Trust Collections (BW192/3/2/1/30/22)*
+
+![Black and white photograph taken from above the canal showing the boat being towed in the Churnet Va (c.1900) — Canal & River Trust Collections (BW192/3/1/23/1/2)](../public/images/crt_1900_bw192_3_1_23_1_2_black_and_white_photog.jpg)
+*Black and white photograph taken from above the canal showing the boat being towed in the Churnet Va (c.1900) — Canal & River Trust Collections (BW192/3/1/23/1/2)*
+
+![Black and white photograph taken from the towpath, shows the steam tug having just exited the tunnel (1920) — Canal & River Trust Collections (BW192/3/2/1/30/32)](../public/images/crt_1920_bw192_3_2_1_30_32_black_and_white_photog.jpg)
+*Black and white photograph taken from the towpath, shows the steam tug having just exited the tunnel (1920) — Canal & River Trust Collections (BW192/3/2/1/30/32)*
+
+![Black and white photograph showing the entrance to the tunnel at Dutton on the Trent and Mersey Cana (c.1910s) — Canal & River Trust Collections (BW192/3/2/1/30/34)](../public/images/crt_1910_bw192_3_2_1_30_34_black_and_white_photog.jpg)
+*Black and white photograph showing the entrance to the tunnel at Dutton on the Trent and Mersey Cana (c.1910s) — Canal & River Trust Collections (BW192/3/2/1/30/34)*
+
+![Black and white photograph showing people bathing from a boat and a landing stage in the Rudyard Res (c.1920) — Canal & River Trust Collections (BW192/3/1/23/1/4)](../public/images/crt_1920_bw192_3_1_23_1_4_black_and_white_photog.jpg)
+*Black and white photograph showing people bathing from a boat and a landing stage in the Rudyard Res (c.1920) — Canal & River Trust Collections (BW192/3/1/23/1/4)*
+
+![Black and white photograph showing the entrance to the tunnel at Dutton on the Trent and Mersey Cana (1905) — Canal & River Trust Collections (BW192/3/2/1/30/33)](../public/images/crt_1905_bw192_3_2_1_30_33_black_and_white_photog.jpg)
+*Black and white photograph showing the entrance to the tunnel at Dutton on the Trent and Mersey Cana (1905) — Canal & River Trust Collections (BW192/3/2/1/30/33)*
+
+![Black and white photograph showing a pair of Grand Union Canal Carrying Company narrowboats reversin (Undated) — Canal & River Trust Collections (BW192/3/2/1/30/30)](../public/images/crt_undated_bw192_3_2_1_30_30_black_and_white_photog.jpg)
+*Black and white photograph showing a pair of Grand Union Canal Carrying Company narrowboats reversin (Undated) — Canal & River Trust Collections (BW192/3/2/1/30/30)*
+
+![Black and white photograph taken from the side of the reservoir, the rowing boat is in the foregroun (c.1920s) — Canal & River Trust Collections (BW192/3/1/23/1/7)](../public/images/crt_1920_bw192_3_1_23_1_7_black_and_white_photog.jpg)
+*Black and white photograph taken from the side of the reservoir, the rowing boat is in the foregroun (c.1920s) — Canal & River Trust Collections (BW192/3/1/23/1/7)*
+
+![Black and white photograph showing the sailing flat "Thompson" in a basin at the bottom of the lift, there are salt shutes visible. (c.1890) — Canal & River Trust Collections (BW192/3/2/1/30/35)](../public/images/crt_1890_bw192_3_2_1_30_35_black_and_white_photog.jpg)
+*Black and white photograph showing the sailing flat "Thompson" in a basin at the bottom of the lift, there are salt shutes visible. (c.1890) — Canal & River Trust Collections (BW192/3/2/1/30/35)*
+
+![Black and white photograph taken in winter showing crowds of people walking on Rudyard Reservoir which is covered in ice. (c.1920) — Canal & River Trust Collections (BW192/3/1/23/1/5)](../public/images/crt_1920_bw192_3_1_23_1_5_black_and_white_photog.jpg)
+*Black and white photograph taken in winter showing crowds of people walking on Rudyard Reservoir which is covered in ice. (c.1920) — Canal & River Trust Collections (BW192/3/1/23/1/5)*
+
+![Black and white photograph showing Victorian crowds walking and sitting alongside Rudyard Lake. (c.1900) — Canal & River Trust Collections (BW192/3/1/23/1/9)](../public/images/crt_1900_bw192_3_1_23_1_9_black_and_white_photog.jpg)
+*Black and white photograph showing Victorian crowds walking and sitting alongside Rudyard Lake. (c.1900) — Canal & River Trust Collections (BW192/3/1/23/1/9)*
+
+![Black and white photograph showing Soote Hill Bridge number 200 on the Trent and Mersey Canal at Bar (1920) — Canal & River Trust Collections (BW192/3/1/23/5/4)](../public/images/crt_1920_bw192_3_1_23_5_4_black_and_white_photog.jpg)
+*Black and white photograph showing Soote Hill Bridge number 200 on the Trent and Mersey Canal at Bar (1920) — Canal & River Trust Collections (BW192/3/1/23/5/4)*
+
+![Black and white photograph showing Rudyard Reservoir and the surrounding area by the Caldon Canal. T (c.1900) — Canal & River Trust Collections (BW192/3/1/23/1/6)](../public/images/crt_1900_bw192_3_1_23_1_6_black_and_white_photog.jpg)
+*Black and white photograph showing Rudyard Reservoir and the surrounding area by the Caldon Canal. T (c.1900) — Canal & River Trust Collections (BW192/3/1/23/1/6)*
+
+![Black and white photograph showing a scene at Preston Brook Bridge on the Trent and Mersey Canal. Ta (c.1900) — Canal & River Trust Collections (BW192/3/1/23/5/3)](../public/images/crt_1900_bw192_3_1_23_5_3_black_and_white_photog.jpg)
+*Black and white photograph showing a scene at Preston Brook Bridge on the Trent and Mersey Canal. Ta (c.1900) — Canal & River Trust Collections (BW192/3/1/23/5/3)*
+
+![Black and white photograph showing the front of the Anderton Boat Lift. Taken looking across the can (1910) — Canal & River Trust Collections (BW192/3/1/23/5/7)](../public/images/crt_1910_bw192_3_1_23_5_7_black_and_white_photog.jpg)
+*Black and white photograph showing the front of the Anderton Boat Lift. Taken looking across the can (1910) — Canal & River Trust Collections (BW192/3/1/23/5/7)*
+
+![Black and white photograph showing the Northwich horse boat "Golden Lily" (name is just visible on t (1900) — Canal & River Trust Collections (BW192/3/1/23/5/8)](../public/images/crt_1900_bw192_3_1_23_5_8_black_and_white_photog.jpg)
+*Black and white photograph showing the Northwich horse boat "Golden Lily" (name is just visible on t (1900) — Canal & River Trust Collections (BW192/3/1/23/5/8)*
+
+![Black and white photograph taken from the side of the canal showing the front end of the flat which (c.1890) — Canal & River Trust Collections (BW192/3/1/23/5/1)](../public/images/crt_1890_bw192_3_1_23_5_1_black_and_white_photog.jpg)
+*Black and white photograph taken from the side of the canal showing the front end of the flat which (c.1890) — Canal & River Trust Collections (BW192/3/1/23/5/1)*
+
+![Black and white photograph taken at the end of the tunnel at Barnton on the Trent and Mersey Canal. (1900) — Canal & River Trust Collections (BW192/3/1/23/5/6)](../public/images/crt_1900_bw192_3_1_23_5_6_black_and_white_photog.jpg)
+*Black and white photograph taken at the end of the tunnel at Barnton on the Trent and Mersey Canal. (1900) — Canal & River Trust Collections (BW192/3/1/23/5/6)*
+
+![Black and white photograph showing the Anderton Company horse boat 'Marjery' on the Trent and Mersey (c.1920) — Canal & River Trust Collections (BW192/3/1/23/5/5)](../public/images/crt_1920_bw192_3_1_23_5_5_black_and_white_photog.jpg)
+*Black and white photograph showing the Anderton Company horse boat 'Marjery' on the Trent and Mersey (c.1920) — Canal & River Trust Collections (BW192/3/1/23/5/5)*
+
+![Black and white photograph showing the horse boat 'Gertrude' being towed by a horse on the Trent and (c.1930) — Canal & River Trust Collections (BW192/3/1/23/5/9)](../public/images/crt_1930_bw192_3_1_23_5_9_black_and_white_photog.jpg)
+*Black and white photograph showing the horse boat 'Gertrude' being towed by a horse on the Trent and (c.1930) — Canal & River Trust Collections (BW192/3/1/23/5/9)*
+
+![Black and white photograph showing the wide horse boat 'Agnes' being towed along the Trent and Merse (c.1910) — Canal & River Trust Collections (BW192/3/1/23/5/17)](../public/images/crt_1910_bw192_3_1_23_5_17_black_and_white_photog.jpg)
+*Black and white photograph showing the wide horse boat 'Agnes' being towed along the Trent and Merse (c.1910) — Canal & River Trust Collections (BW192/3/1/23/5/17)*
+
+![Black and white photograph of Middlewich taken from the towpath by the side of the Trent and Mersey (c.1900) — Canal & River Trust Collections (BW192/3/1/23/5/10)](../public/images/crt_1900_bw192_3_1_23_5_10_black_and_white_photog.jpg)
+*Black and white photograph of Middlewich taken from the towpath by the side of the Trent and Mersey (c.1900) — Canal & River Trust Collections (BW192/3/1/23/5/10)*
+
+![Black and white photograph showing the North Staffordshire Railway maintenance boat "Lawton" on the (c.1920) — Canal & River Trust Collections (BW192/3/1/23/5/11)](../public/images/crt_1920_bw192_3_1_23_5_11_black_and_white_photog.jpg)
+*Black and white photograph showing the North Staffordshire Railway maintenance boat "Lawton" on the (c.1920) — Canal & River Trust Collections (BW192/3/1/23/5/11)*
+
+![Black and white photograph taken from the towpath showing the Milking Bank Bridge over the Trent and (c.1910) — Canal & River Trust Collections (BW192/3/1/23/5/18)](../public/images/crt_1910_bw192_3_1_23_5_18_black_and_white_photog.jpg)
+*Black and white photograph taken from the towpath showing the Milking Bank Bridge over the Trent and (c.1910) — Canal & River Trust Collections (BW192/3/1/23/5/18)*
+
+![Black and white photograph showing boys fishing in a tree lined cutting at Meaford on the Trent and (1910) — Canal & River Trust Collections (BW192/3/1/23/5/13)](../public/images/crt_1910_bw192_3_1_23_5_13_black_and_white_photog.jpg)
+*Black and white photograph showing boys fishing in a tree lined cutting at Meaford on the Trent and (1910) — Canal & River Trust Collections (BW192/3/1/23/5/13)*
+
+![Black and white photograph taken looking across the canal towards the railway viaduct, there is scaf (1917) — Canal & River Trust Collections (BW192/3/1/23/5/14)](../public/images/crt_1917_bw192_3_1_23_5_14_black_and_white_photog.jpg)
+*Black and white photograph taken looking across the canal towards the railway viaduct, there is scaf (1917) — Canal & River Trust Collections (BW192/3/1/23/5/14)*
+
+![Black and white photograph showing Roving Bridge in the foreground and Bridge number 74 over the can (c.1950s) — Canal & River Trust Collections (BW192/3/1/23/5/19)](../public/images/crt_1950_bw192_3_1_23_5_19_black_and_white_photog.jpg)
+*Black and white photograph showing Roving Bridge in the foreground and Bridge number 74 over the can (c.1950s) — Canal & River Trust Collections (BW192/3/1/23/5/19)*
+
+![Black and white photograph showing the canal wharf at Stone on Trent. Taken from the towpath looking (c.1920) — Canal & River Trust Collections (BW192/3/1/23/5/16)](../public/images/crt_1920_bw192_3_1_23_5_16_black_and_white_photog.jpg)
+*Black and white photograph showing the canal wharf at Stone on Trent. Taken from the towpath looking (c.1920) — Canal & River Trust Collections (BW192/3/1/23/5/16)*
+
+![Black and white photograph showing a steam passenger launch and rowing boats on the Trent and Mersey (c.1900) — Canal & River Trust Collections (BW192/3/1/23/5/20)](../public/images/crt_1900_bw192_3_1_23_5_20_black_and_white_photog.jpg)
+*Black and white photograph showing a steam passenger launch and rowing boats on the Trent and Mersey (c.1900) — Canal & River Trust Collections (BW192/3/1/23/5/20)*
+
+![Black and white photograph taken by Cyril Arapoff of the top of the Anderton Boat Lift. Taken opposi (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/2)](../public/images/crt_1930_bw192_3_1_2_13_2_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff of the top of the Anderton Boat Lift. Taken opposi (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/2)*
+
+![Black and white photograph taken by Cyril Arapoff showing an unidentified narrowboat in the top of t (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/1)](../public/images/crt_1930_bw192_3_1_2_13_1_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing an unidentified narrowboat in the top of t (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/1)*
+
+![Black and white photograph taken by Cyril Arapoff showing the narrowboat "Severn" moored at the bott (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/6)](../public/images/crt_1930_bw192_3_1_2_13_6_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing the narrowboat "Severn" moored at the bott (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/6)*
+
+![Black and white photograph taken by Cyril Arapoff of the top basin at the Anderton Lift. Taken from (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/10)](../public/images/crt_1930_bw192_3_1_2_13_10_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff of the top basin at the Anderton Lift. Taken from (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/10)*
+
+![Black and white photograph taken by Cyril Arapoff showing the narrowboat "Severn" moored at the bott (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/5)](../public/images/crt_1930_bw192_3_1_2_13_5_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing the narrowboat "Severn" moored at the bott (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/5)*
+
+![Black and white photograph taken by Cyril Arapoff showing an unidentified narrowboat in the top of t (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/3)](../public/images/crt_1930_bw192_3_1_2_13_3_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing an unidentified narrowboat in the top of t (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/3)*
+
+![Black and white photograph taken by Cyril Arapoff showing one side of the lift, the bow of a steamer (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/4)](../public/images/crt_1930_bw192_3_1_2_13_4_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing one side of the lift, the bow of a steamer (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/4)*
+
+![Black and white photograph taken by Cyril Arapoff showing 4 unidentified working narrowboats at the (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/7)](../public/images/crt_1930_bw192_3_1_2_13_7_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing 4 unidentified working narrowboats at the (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/7)*
+
+![Black and white photograph taken by Cyril Arapoff of the top basin at the Anderton Lift. Taken from (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/9)](../public/images/crt_1930_bw192_3_1_2_13_9_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff of the top basin at the Anderton Lift. Taken from (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/9)*
+
+![Black and white photograph taken by Cyril Arapoff showing two entrances to the Harecastle Tunnel on (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/16)](../public/images/crt_1930_bw192_3_1_2_13_16_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing two entrances to the Harecastle Tunnel on (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/16)*
+
+![Black and white photograph taken by Cyril Arapoff showing a scene on the Trent and Mersey Canal. Tak (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/19)](../public/images/crt_1930_bw192_3_1_2_13_19_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing a scene on the Trent and Mersey Canal. Tak (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/19)*
+
+![Black and white photograph taken by Cyril Arapoff showing 3 working narrowboats at the top of the An (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/11)](../public/images/crt_1930_bw192_3_1_2_13_11_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing 3 working narrowboats at the top of the An (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/11)*
+
+![Black and white photograph taken by Cyril Arapoff showing 3 working narrowboats at the top of the An (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/14)](../public/images/crt_1930_bw192_3_1_2_13_14_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing 3 working narrowboats at the top of the An (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/14)*
+
+![Black and white photograph taken by Cyril Arapoff showing 4 unidentified working narrowboats at the (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/8)](../public/images/crt_1930_bw192_3_1_2_13_8_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing 4 unidentified working narrowboats at the (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/8)*
+
+![Midlands News: 21.05.1958: Duke of Edinburgh visits Wedgwood Memorial College (1958) — archival moving-image film still from MACE Archive](../public/images/mace_1958_midlands_news_21051958_duke_edinburgh.jpg)
+*Midlands News: 21.05.1958: Duke of Edinburgh visits Wedgwood Memorial College (1958) — archival moving-image film still from MACE Archive*
+
+![ATV Today: 15.03.1971: Report from Stoke on preservation of kilns (1971) — archival moving-image film still from MACE Archive](../public/images/mace_1971_atv_today_15031971_report_stoke_preser.jpg)
+*ATV Today: 15.03.1971: Report from Stoke on preservation of kilns (1971) — archival moving-image film still from MACE Archive*
+
+![Black and white photograph taken by Cyril Arapoff showing the Anderton Canal Carrying Company's Whar (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/24)](../public/images/crt_1930_bw192_3_1_2_13_24_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing the Anderton Canal Carrying Company's Whar (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/24)*
+
+![Black and white photograph taken by Cyril Arapoff showing the Anderton Canal Carrying Company's Whar (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/25)](../public/images/crt_1930_bw192_3_1_2_13_25_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing the Anderton Canal Carrying Company's Whar (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/25)*
+
+![Black and white photograph taken by Cyril Arapoff showing the Anderton Canal Carrying Company's Whar (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/23)](../public/images/crt_1930_bw192_3_1_2_13_23_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing the Anderton Canal Carrying Company's Whar (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/23)*
+
+![Black and white photograph taken by Cyril Arapoff showing spoil heaps and swans by the Trent and Mersey Canal. (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/18)](../public/images/crt_1930_bw192_3_1_2_13_18_black_and_white_photog.jpg)
+*Black and white photograph taken by Cyril Arapoff showing spoil heaps and swans by the Trent and Mersey Canal. (c.1930s) — Canal & River Trust Collections (BW192/3/1/2/13/18)*
+
+![The Royal Tour Through the Potteries (1913) — archival moving-image film still from MACE Archive](../public/images/mace_1913_royal_tour_through_potteries.jpg)
+*The Royal Tour Through the Potteries (1913) — archival moving-image film still from MACE Archive*
+
+![Midlands News: 10.03.1966: Lord Mayor of Stoke on Trent (1966) — archival moving-image film still from MACE Archive](../public/images/mace_1966_midlands_news_10031966_lord_mayor_stok.jpg)
+*Midlands News: 10.03.1966: Lord Mayor of Stoke on Trent (1966) — archival moving-image film still from MACE Archive*
+
+![ATV Today: 21.05.1974: Shortage of statues in Stoke on Trent (1974) — archival moving-image film still from MACE Archive](../public/images/mace_1974_atv_today_21051974_shortage_statues_st.jpg)
+*ATV Today: 21.05.1974: Shortage of statues in Stoke on Trent (1974) — archival moving-image film still from MACE Archive*
+
+![Midlands News: 30.06.1965: Princess Margaret at Stoke (1965) — archival moving-image film still from MACE Archive](../public/images/mace_1965_midlands_news_30061965_princess_margar.jpg)
+*Midlands News: 30.06.1965: Princess Margaret at Stoke (1965) — archival moving-image film still from MACE Archive*
+
+![Midland Montage: 30.07.1964: Wakes Fortnight (1964) — archival moving-image film still from MACE Archive](../public/images/mace_1964_midland_montage_30071964_wakes_fortnig.jpg)
+*Midland Montage: 30.07.1964: Wakes Fortnight (1964) — archival moving-image film still from MACE Archive*
+
+![ATV Today: 31.01.1973: Student protest march Stoke-on-Trent (1973) — archival moving-image film still from MACE Archive](../public/images/mace_1973_atv_today_31011973_student_protest_mar.jpg)
+*ATV Today: 31.01.1973: Student protest march Stoke-on-Trent (1973) — archival moving-image film still from MACE Archive*
+
+![Midlands News: 04.04.1960: Stoke-on-Trent woman leaving for South Africa (1960) — archival moving-image film still from MACE Archive](../public/images/mace_1960_midlands_news_04041960_stoke_trent_wom.jpg)
+*Midlands News: 04.04.1960: Stoke-on-Trent woman leaving for South Africa (1960) — archival moving-image film still from MACE Archive*
+
+![ATV Today: 24.08.1971: Potteries Road Construction (1971) — archival moving-image film still from MACE Archive](../public/images/mace_1971_atv_today_24081971_potteries_road_cons.jpg)
+*ATV Today: 24.08.1971: Potteries Road Construction (1971) — archival moving-image film still from MACE Archive*
+
+![Central News East: 01.05.1985: Pottery (1985) — archival moving-image film still from MACE Archive](../public/images/mace_1985_central_news_east_01051985_pottery.jpg)
+*Central News East: 01.05.1985: Pottery (1985) — archival moving-image film still from MACE Archive*
+
+![ATV Today: 02.12.1971: Slums and Derelict Buildings in Stoke-on-Trent (1971) — archival moving-image film still from MACE Archive](../public/images/mace_1971_atv_today_02121971_slums_and_derelict.jpg)
+*ATV Today: 02.12.1971: Slums and Derelict Buildings in Stoke-on-Trent (1971) — archival moving-image film still from MACE Archive*
+
+![Back to Back (2025) — archival moving-image film still from MACE Archive](../public/images/mace_2025_back_back.jpg)
+*Back to Back (2025) — archival moving-image film still from MACE Archive*
+
+![Central News: 15.12.1982: Potteries Recession (1982) — archival moving-image film still from MACE Archive](../public/images/mace_1982_central_news_15121982_potteries_recess.jpg)
+*Central News: 15.12.1982: Potteries Recession (1982) — archival moving-image film still from MACE Archive*
+
+![ATV Today: 24.04.1975: Pottery Museum at Longton, Stoke on Trent Opened (1975) — archival moving-image film still from MACE Archive](../public/images/mace_1975_atv_today_24041975_pottery_museum_long.jpg)
+*ATV Today: 24.04.1975: Pottery Museum at Longton, Stoke on Trent Opened (1975) — archival moving-image film still from MACE Archive*
+
+![ATV Today: 22.10.1975: Lord Snowdon visiting the Royal Doulton pottery works (1975) — archival moving-image film still from MACE Archive](../public/images/mace_1975_atv_today_22101975_lord_snowdon_visiti.jpg)
+*ATV Today: 22.10.1975: Lord Snowdon visiting the Royal Doulton pottery works (1975) — archival moving-image film still from MACE Archive*
+
+![Midlands News: 03.11.1967: Ray Gunter Visits Royal Doulton (1967) — archival moving-image film still from MACE Archive](../public/images/mace_1967_midlands_news_03111967_ray_gunter_visi.jpg)
+*Midlands News: 03.11.1967: Ray Gunter Visits Royal Doulton (1967) — archival moving-image film still from MACE Archive*
+
+![Something to Treasure \[Bottle Kilns and Ironstone\] (2025) — archival moving-image film still from MACE Archive](../public/images/mace_2025_something_treasure_bottle_kilns_and_ir.jpg)
+*Something to Treasure [Bottle Kilns and Ironstone] (2025) — archival moving-image film still from MACE Archive*
+
+![ATV Today: 26.11.1969: Longton Spiritualists Church (1969) — archival moving-image film still from MACE Archive](../public/images/mace_1969_atv_today_26111969_longton_spiritualis.jpg)
+*ATV Today: 26.11.1969: Longton Spiritualists Church (1969) — archival moving-image film still from MACE Archive*
+
+![ATV Today: 24.01.1972: Miners Strike (1972) — archival moving-image film still from MACE Archive](../public/images/mace_1972_atv_today_24011972_miners_strike.jpg)
+*ATV Today: 24.01.1972: Miners Strike (1972) — archival moving-image film still from MACE Archive*
+
+![Mau'ing the Saggar (2025) — archival moving-image film still from MACE Archive](../public/images/mace_2025_mauing_saggar.jpg)
+*Mau'ing the Saggar (2025) — archival moving-image film still from MACE Archive*
+
+![Victoria Methodist Sunday School Queen, Sharon Bunn, 1985 (1985) — archival moving-image film still from MACE Archive](../public/images/mace_1985_victoria_methodist_sunday_school_queen.jpg)
+*Victoria Methodist Sunday School Queen, Sharon Bunn, 1985 (1985) — archival moving-image film still from MACE Archive*
+
+![Victoria Methodist Sunday School Queen, Sharon Rowley, 1978 (1978) — archival moving-image film still from MACE Archive](../public/images/mace_1978_victoria_methodist_sunday_school_queen.jpg)
+*Victoria Methodist Sunday School Queen, Sharon Rowley, 1978 (1978) — archival moving-image film still from MACE Archive*
+
+![Central News: 22.01.1982: Jollees Nightclub (1982) — archival moving-image film still from MACE Archive](../public/images/mace_1982_central_news_22011982_jollees_nightclu.jpg)
+*Central News: 22.01.1982: Jollees Nightclub (1982) — archival moving-image film still from MACE Archive*
+
+![Meet The Mayor: 10.11.1968: Stoke on Trent (1968) — archival moving-image film still from MACE Archive](../public/images/mace_1968_meet_mayor_10111968_stoke_trent.jpg)
+*Meet The Mayor: 10.11.1968: Stoke on Trent (1968) — archival moving-image film still from MACE Archive*
+
+![ATV Today: 03.06.1981: Prince Charles in Staffordshire (1981) — archival moving-image film still from MACE Archive](../public/images/mace_1981_atv_today_03061981_prince_charles_staf.jpg)
+*ATV Today: 03.06.1981: Prince Charles in Staffordshire (1981) — archival moving-image film still from MACE Archive*
+
+![Stanley: Victoria Methodist Sunday School Queen, Karen Prunell, 1983 (1983) — archival moving-image film still from MACE Archive](../public/images/mace_1983_stanley_victoria_methodist_sunday_scho.jpg)
+*Stanley: Victoria Methodist Sunday School Queen, Karen Prunell, 1983 (1983) — archival moving-image film still from MACE Archive*
+
+![Victoria Methodist Sunday School Queen, 1981 (1981) — archival moving-image film still from MACE Archive](../public/images/mace_1981_victoria_methodist_sunday_school_queen.jpg)
+*Victoria Methodist Sunday School Queen, 1981 (1981) — archival moving-image film still from MACE Archive*
+
+![Victoria Methodist Sunday School Queen, Susan Smith, 1972 (1972) — archival moving-image film still from MACE Archive](../public/images/mace_1972_victoria_methodist_sunday_school_queen.jpg)
+*Victoria Methodist Sunday School Queen, Susan Smith, 1972 (1972) — archival moving-image film still from MACE Archive*
+
+![Victoria Methodist Sunday School Queen, Claire Bowyer, 1977 (1977) — archival moving-image film still from MACE Archive](../public/images/mace_1977_victoria_methodist_sunday_school_queen.jpg)
+*Victoria Methodist Sunday School Queen, Claire Bowyer, 1977 (1977) — archival moving-image film still from MACE Archive*
+
+![Victoria Methodist Sunday School Queen, Debra Gibson, 1980 (1980) — archival moving-image film still from MACE Archive](../public/images/mace_1980_victoria_methodist_sunday_school_queen.jpg)
+*Victoria Methodist Sunday School Queen, Debra Gibson, 1980 (1980) — archival moving-image film still from MACE Archive*
+
+![Victoria Methodist Sunday School Queen, c1982 (1980) — archival moving-image film still from MACE Archive](../public/images/mace_1980_victoria_methodist_sunday_school_queen_2.jpg)
+*Victoria Methodist Sunday School Queen, c1982 (1980) — archival moving-image film still from MACE Archive*
+
+![ATV Today: 26.09.1972: Strike at the Michelin Tyre Factory (1972) — archival moving-image film still from MACE Archive](../public/images/mace_1972_atv_today_26091972_strike_michelin_tyr.jpg)
+*ATV Today: 26.09.1972: Strike at the Michelin Tyre Factory (1972) — archival moving-image film still from MACE Archive*
+
+![ATV Today: 07.01.1974: Esperanto Pub (1974) — archival moving-image film still from MACE Archive](../public/images/mace_1974_atv_today_07011974_esperanto_pub.jpg)
+*ATV Today: 07.01.1974: Esperanto Pub (1974) — archival moving-image film still from MACE Archive*
+
+![Victoria Methodist Sunday School Queen, Melanie Rowley, 1979 (1979) — archival moving-image film still from MACE Archive](../public/images/mace_1979_victoria_methodist_sunday_school_queen.jpg)
+*Victoria Methodist Sunday School Queen, Melanie Rowley, 1979 (1979) — archival moving-image film still from MACE Archive*
+
+![Victoria Methodist Sunday School Queen, Jane Barker, 1975 (1975) — archival moving-image film still from MACE Archive](../public/images/mace_1975_victoria_methodist_sunday_school_queen.jpg)
+*Victoria Methodist Sunday School Queen, Jane Barker, 1975 (1975) — archival moving-image film still from MACE Archive*
+
+![Victoria Methodist Queen 1971 (1971) — archival moving-image film still from MACE Archive](../public/images/mace_1971_victoria_methodist_queen_1971.jpg)
+*Victoria Methodist Queen 1971 (1971) — archival moving-image film still from MACE Archive*
+
+![Britain from Above 1927 EPW019988: The Michelin Tyre Company, Trent Vale, 1927](../public/images/bfa_1927_epw019988_the_michelin_tyre_comp.jpg)
+*Britain from Above 1927 EPW019988: The Michelin Tyre Company, Trent Vale, 1927*
+
+![Britain from Above 1927 EPW019992: The Michelin Tyre Company, Trent Vale, 1927](../public/images/bfa_1927_epw019992_the_michelin_tyre_comp.jpg)
+*Britain from Above 1927 EPW019992: The Michelin Tyre Company, Trent Vale, 1927*
+
+![Britain from Above 1927 EPW019993: The Michelin Tyre Company, Trent Vale, 1927](../public/images/bfa_1927_epw019993_the_michelin_tyre_comp.jpg)
+*Britain from Above 1927 EPW019993: The Michelin Tyre Company, Trent Vale, 1927*
+
+![Britain from Above 1927 EPW019989: The Michelin Tyre Company, Trent Vale, 1927](../public/images/bfa_1927_epw019989_the_michelin_tyre_comp.jpg)
+*Britain from Above 1927 EPW019989: The Michelin Tyre Company, Trent Vale, 1927*
+
+![Britain from Above 1927 EPW019990: The Michelin Tyre Company, Trent Vale, 1927](../public/images/bfa_1927_epw019990_the_michelin_tyre_comp.jpg)
+*Britain from Above 1927 EPW019990: The Michelin Tyre Company, Trent Vale, 1927*
+
+![Britain from Above 1927 EPW019994: The Michelin Tyre Company, Trent Vale, 1927](../public/images/bfa_1927_epw019994_the_michelin_tyre_comp.jpg)
+*Britain from Above 1927 EPW019994: The Michelin Tyre Company, Trent Vale, 1927*
+
+![Britain from Above 1927 EPW019991: The Michelin Tyre Company, Trent Vale, 1927](../public/images/bfa_1927_epw019991_the_michelin_tyre_comp.jpg)
+*Britain from Above 1927 EPW019991: The Michelin Tyre Company, Trent Vale, 1927*
+
+![Britain from Above 1929 EPW026992: The Michelin Tyre Manufactory, Boothen, 1929](../public/images/bfa_1929_epw026992_the_michelin_tyre_manu.jpg)
+*Britain from Above 1929 EPW026992: The Michelin Tyre Manufactory, Boothen, 1929*
+
+![Britain from Above 1927 EPW019996: The Michelin Tyre Company, Trent Vale, 1927](../public/images/bfa_1927_epw019996_the_michelin_tyre_comp.jpg)
+*Britain from Above 1927 EPW019996: The Michelin Tyre Company, Trent Vale, 1927*
+
+![Britain from Above 1929 EPW026994: The Michelin Tyre Manufactory, Boothen, 1929](../public/images/bfa_1929_epw026994_the_michelin_tyre_manu.jpg)
+*Britain from Above 1929 EPW026994: The Michelin Tyre Manufactory, Boothen, 1929*
+
+![Britain from Above 1929 EPW026991: The Michelin Tyre Manufactory, Boothen, 1929](../public/images/bfa_1929_epw026991_the_michelin_tyre_manu.jpg)
+*Britain from Above 1929 EPW026991: The Michelin Tyre Manufactory, Boothen, 1929*
+
+![Britain from Above 1927 EPW019995: The Michelin Tyre Company, Trent Vale, 1927](../public/images/bfa_1927_epw019995_the_michelin_tyre_comp.jpg)
+*Britain from Above 1927 EPW019995: The Michelin Tyre Company, Trent Vale, 1927*
+
+![Britain from Above 1929 EPW026995: The Michelin Tyre Manufactory, Boothen, 1929](../public/images/bfa_1929_epw026995_the_michelin_tyre_manu.jpg)
+*Britain from Above 1929 EPW026995: The Michelin Tyre Manufactory, Boothen, 1929*
+
+![Britain from Above 1927 EPW019997: The Michelin Tyre Company, Trent Vale, 1927](../public/images/bfa_1927_epw019997_the_michelin_tyre_comp.jpg)
+*Britain from Above 1927 EPW019997: The Michelin Tyre Company, Trent Vale, 1927*
+
+![Britain from Above 1929 EPW026993: The Michelin Tyre Manufactory, Boothen, 1929](../public/images/bfa_1929_epw026993_the_michelin_tyre_manu.jpg)
+*Britain from Above 1929 EPW026993: The Michelin Tyre Manufactory, Boothen, 1929*
+
+![Britain from Above 1951 EAW035044: The Michelin Tyre Factory, Stoke-on-Trent, 1951](../public/images/bfa_1951_eaw035044_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW035044: The Michelin Tyre Factory, Stoke-on-Trent, 1951*
+
+![Britain from Above 1927 EPW019998: The Michelin Tyre Company, Trent Vale, 1927](../public/images/bfa_1927_epw019998_the_michelin_tyre_comp.jpg)
+*Britain from Above 1927 EPW019998: The Michelin Tyre Company, Trent Vale, 1927*
+
+![Britain from Above 1951 EAW035041: The Michelin Tyre Factory, Stoke-on-Trent, 1951](../public/images/bfa_1951_eaw035041_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW035041: The Michelin Tyre Factory, Stoke-on-Trent, 1951*
+
+![Britain from Above 1951 EAW035045: The Michelin Tyre Factory, Stoke-on-Trent, 1951](../public/images/bfa_1951_eaw035045_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW035045: The Michelin Tyre Factory, Stoke-on-Trent, 1951*
+
+![Britain from Above 1951 EAW036105: The Michelin Tyre Factory, Trent Vale, from the north-east, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw036105_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW036105: The Michelin Tyre Factory, Trent Vale, from the north-east, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1951 EAW035043: The Michelin Tyre Factory, Stoke-on-Trent, 1951](../public/images/bfa_1951_eaw035043_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW035043: The Michelin Tyre Factory, Stoke-on-Trent, 1951*
+
+![Britain from Above 1929 EPW026999: The Michelin Tyre Manufactory and environs, Boothen, 1929](../public/images/bfa_1929_epw026999_the_michelin_tyre_manu.jpg)
+*Britain from Above 1929 EPW026999: The Michelin Tyre Manufactory and environs, Boothen, 1929*
+
+![Britain from Above 1929 EPW026998: The Michelin Tyre Manufactory and environs, Boothen, 1929](../public/images/bfa_1929_epw026998_the_michelin_tyre_manu.jpg)
+*Britain from Above 1929 EPW026998: The Michelin Tyre Manufactory and environs, Boothen, 1929*
+
+![Britain from Above 1929 EPW026996: The Michelin Tyre Manufactory, Boothen, 1929](../public/images/bfa_1929_epw026996_the_michelin_tyre_manu.jpg)
+*Britain from Above 1929 EPW026996: The Michelin Tyre Manufactory, Boothen, 1929*
+
+![Britain from Above 1951 EAW035042: The Michelin Tyre Factory, Stoke-on-Trent, 1951](../public/images/bfa_1951_eaw035042_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW035042: The Michelin Tyre Factory, Stoke-on-Trent, 1951*
+
+![Britain from Above 1951 EAW035049: The Michelin Tyre Factory, Stoke-on-Trent, 1951](../public/images/bfa_1951_eaw035049_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW035049: The Michelin Tyre Factory, Stoke-on-Trent, 1951*
+
+![Britain from Above 1951 EAW036107: The Michelin Tyre Factory, Trent Vale, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw036107_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW036107: The Michelin Tyre Factory, Trent Vale, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1951 EAW035050: The Michelin Tyre Factory, Stoke-on-Trent, 1951](../public/images/bfa_1951_eaw035050_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW035050: The Michelin Tyre Factory, Stoke-on-Trent, 1951*
+
+![Britain from Above 1951 EAW035047: The Michelin Tyre Factory, Stoke-on-Trent, 1951](../public/images/bfa_1951_eaw035047_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW035047: The Michelin Tyre Factory, Stoke-on-Trent, 1951*
+
+![Britain from Above 1951 EAW035046: The Michelin Tyre Factory, Stoke-on-Trent, 1951](../public/images/bfa_1951_eaw035046_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW035046: The Michelin Tyre Factory, Stoke-on-Trent, 1951*
+
+![Britain from Above 1951 EAW036106: The Michelin Tyre Factory, Trent Vale, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw036106_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW036106: The Michelin Tyre Factory, Trent Vale, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1951 EAW036112: The Michelin Tyre Factory, Trent Vale, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw036112_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW036112: The Michelin Tyre Factory, Trent Vale, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1951 EAW036113: The Michelin Tyre Factory and environs, Trent Vale, from the north-east, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw036113_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW036113: The Michelin Tyre Factory and environs, Trent Vale, from the north-east, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1951 EAW036111: The Michelin Tyre Factory, Trent Vale, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw036111_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW036111: The Michelin Tyre Factory, Trent Vale, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1952 EAW045902: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1952_eaw045902_the_w_t_copeland_sons.jpg)
+*Britain from Above 1952 EAW045902: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1952 EAW045903: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1952_eaw045903_the_w_t_copeland_sons.jpg)
+*Britain from Above 1952 EAW045903: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1951 EAW035048: The Michelin Tyre Factory, Stoke-on-Trent, 1951](../public/images/bfa_1951_eaw035048_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW035048: The Michelin Tyre Factory, Stoke-on-Trent, 1951*
+
+![Britain from Above 1951 EAW036109: The Michelin Tyre Factory, Trent Vale, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw036109_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW036109: The Michelin Tyre Factory, Trent Vale, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1952 EAW045907: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1952_eaw045907_the_w_t_copeland_sons.jpg)
+*Britain from Above 1952 EAW045907: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1951 EAW036108: The Michelin Tyre Factory, Trent Vale, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw036108_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW036108: The Michelin Tyre Factory, Trent Vale, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1951 EAW036110: The Michelin Tyre Factory, Trent Vale, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw036110_the_michelin_tyre_fact.jpg)
+*Britain from Above 1951 EAW036110: The Michelin Tyre Factory, Trent Vale, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1952 EAW045910: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1952_eaw045910_the_w_t_copeland_sons.jpg)
+*Britain from Above 1952 EAW045910: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1952 EAW045905: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1952_eaw045905_the_w_t_copeland_sons.jpg)
+*Britain from Above 1952 EAW045905: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1935 EPW047618: Flint Mill and Refuse Destructor off Federation Road, Burslem, 1935](../public/images/bfa_1935_epw047618_flint_mill_and_refuse.jpg)
+*Britain from Above 1935 EPW047618: Flint Mill and Refuse Destructor off Federation Road, Burslem, 1935*
+
+![Britain from Above 1952 EAW045908: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1952_eaw045908_the_w_t_copeland_sons.jpg)
+*Britain from Above 1952 EAW045908: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1952 EAW045904: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1952_eaw045904_the_w_t_copeland_sons.jpg)
+*Britain from Above 1952 EAW045904: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1952 EAW045911: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1952_eaw045911_the_w_t_copeland_sons.jpg)
+*Britain from Above 1952 EAW045911: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1952 EAW045909: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1952_eaw045909_the_w_t_copeland_sons.jpg)
+*Britain from Above 1952 EAW045909: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1952 EAW045906: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1952_eaw045906_the_w_t_copeland_sons.jpg)
+*Britain from Above 1952 EAW045906: The W.T. Copeland & Sons Ltd Spode Works and environs, Stoke-on-Trent, 1952. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1935 EPW047619: Flint Mill and Refuse Destructor off Federation Road, Burslem, 1935](../public/images/bfa_1935_epw047619_flint_mill_and_refuse.jpg)
+*Britain from Above 1935 EPW047619: Flint Mill and Refuse Destructor off Federation Road, Burslem, 1935*
+
+![Britain from Above 1935 EPW047621: Flint Mill and Refuse Destructor off Federation Road, Burslem, 1935](../public/images/bfa_1935_epw047621_flint_mill_and_refuse.jpg)
+*Britain from Above 1935 EPW047621: Flint Mill and Refuse Destructor off Federation Road, Burslem, 1935*
+
+![Britain from Above 1929 EPW028016: Newcastle Street and the town centre, Burslem, 1929](../public/images/bfa_1929_epw028016_newcastle_street_and_t.jpg)
+*Britain from Above 1929 EPW028016: Newcastle Street and the town centre, Burslem, 1929*
+
+![Britain from Above 1935 EPW047620: Flint Mill and Refuse Destructor off Federation Road, Burslem, 1935](../public/images/bfa_1935_epw047620_flint_mill_and_refuse.jpg)
+*Britain from Above 1935 EPW047620: Flint Mill and Refuse Destructor off Federation Road, Burslem, 1935*
+
+![Britain from Above 1935 EPW047617: Flint Mill and Refuse Destructor off Federation Road, Burslem, 1935](../public/images/bfa_1935_epw047617_flint_mill_and_refuse.jpg)
+*Britain from Above 1935 EPW047617: Flint Mill and Refuse Destructor off Federation Road, Burslem, 1935*
+
+![Britain from Above 1935 EPW047616: Flint Mill and Refuse Destructor off Federation Road, Burslem, 1935](../public/images/bfa_1935_epw047616_flint_mill_and_refuse.jpg)
+*Britain from Above 1935 EPW047616: Flint Mill and Refuse Destructor off Federation Road, Burslem, 1935*
+
+![Britain from Above 1934 EPW045344: The T and R Boote Ltd Potteries and Manufactory, Burslem, 1934](../public/images/bfa_1934_epw045344_the_t_and_r_boote_ltd.jpg)
+*Britain from Above 1934 EPW045344: The T and R Boote Ltd Potteries and Manufactory, Burslem, 1934*
+
+![Britain from Above 1929 EPW028017: The Royal Pottery (Earthenware) and the town centre, Burslem, 1929](../public/images/bfa_1929_epw028017_the_royal_pottery_eart.jpg)
+*Britain from Above 1929 EPW028017: The Royal Pottery (Earthenware) and the town centre, Burslem, 1929*
+
+![Britain from Above 1950 EAW027934: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1950_eaw027934_the_richards_tiles_ltd.jpg)
+*Britain from Above 1950 EAW027934: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1934 EPW045342: The T and R Boote Ltd Potteries and Manufactory, Burslem, 1934](../public/images/bfa_1934_epw045342_the_t_and_r_boote_ltd.jpg)
+*Britain from Above 1934 EPW045342: The T and R Boote Ltd Potteries and Manufactory, Burslem, 1934*
+
+![Britain from Above 1934 EPW045345: The T and R Boote Ltd Potteries and Manufactory, Burslem, 1934](../public/images/bfa_1934_epw045345_the_t_and_r_boote_ltd.jpg)
+*Britain from Above 1934 EPW045345: The T and R Boote Ltd Potteries and Manufactory, Burslem, 1934*
+
+![Britain from Above 1950 EAW027933: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1950_eaw027933_the_richards_tiles_ltd.jpg)
+*Britain from Above 1950 EAW027933: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1934 EPW045343: The T and R Boote Ltd Potteries and Manufactory, Burslem, 1934](../public/images/bfa_1934_epw045343_the_t_and_r_boote_ltd.jpg)
+*Britain from Above 1934 EPW045343: The T and R Boote Ltd Potteries and Manufactory, Burslem, 1934*
+
+![Britain from Above 1950 EAW027932: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1950_eaw027932_the_richards_tiles_ltd.jpg)
+*Britain from Above 1950 EAW027932: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1950 EAW027935: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1950_eaw027935_the_richards_tiles_ltd.jpg)
+*Britain from Above 1950 EAW027935: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1951 EAW038485: The Albany and Harvey Potteries, Burslem, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw038485_the_albany_and_harvey.jpg)
+*Britain from Above 1951 EAW038485: The Albany and Harvey Potteries, Burslem, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1950 EAW027938: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image has been produced from a damaged negative.](../public/images/bfa_1950_eaw027938_the_richards_tiles_ltd.jpg)
+*Britain from Above 1950 EAW027938: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image has been produced from a damaged negative.*
+
+![Britain from Above 1934 EPW045341: The T and R Boote Ltd Potteries and Manufactory, Burslem, 1934](../public/images/bfa_1934_epw045341_the_t_and_r_boote_ltd.jpg)
+*Britain from Above 1934 EPW045341: The T and R Boote Ltd Potteries and Manufactory, Burslem, 1934*
+
+![Britain from Above 1950 EAW027937: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1950_eaw027937_the_richards_tiles_ltd.jpg)
+*Britain from Above 1950 EAW027937: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1951 EAW039842: The Victoria Estate, Kirkhams and environs, Whitefield, 1951](../public/images/bfa_1951_eaw039842_the_victoria_estate_ki.jpg)
+*Britain from Above 1951 EAW039842: The Victoria Estate, Kirkhams and environs, Whitefield, 1951*
+
+![Britain from Above 1950 EAW027936: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1950_eaw027936_the_richards_tiles_ltd.jpg)
+*Britain from Above 1950 EAW027936: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1951 EAW038487: The Albany and Harvey Potteries off Moorland Road, Burslem, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw038487_the_albany_and_harvey.jpg)
+*Britain from Above 1951 EAW038487: The Albany and Harvey Potteries off Moorland Road, Burslem, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1950 EAW027939: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image has been produced from a damaged negative.](../public/images/bfa_1950_eaw027939_the_richards_tiles_ltd.jpg)
+*Britain from Above 1950 EAW027939: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image has been produced from a damaged negative.*
+
+![Britain from Above 1951 EAW038488: The Albany and Harvey Potteries and environs, Burslem, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw038488_the_albany_and_harvey.jpg)
+*Britain from Above 1951 EAW038488: The Albany and Harvey Potteries and environs, Burslem, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1951 EAW038491: The Albany and Harvey Potteries and environs, Burslem, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw038491_the_albany_and_harvey.jpg)
+*Britain from Above 1951 EAW038491: The Albany and Harvey Potteries and environs, Burslem, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1951 EAW038495: The Kirkhams Ltd Earthenware Factory and environs, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw038495_the_kirkhams_ltd_earth.jpg)
+*Britain from Above 1951 EAW038495: The Kirkhams Ltd Earthenware Factory and environs, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1931 EPW036113: The town, Burslem, 1931. This image has been produced from a copy-negative.](../public/images/bfa_1931_epw036113_the_town_burslem_1931.jpg)
+*Britain from Above 1931 EPW036113: The town, Burslem, 1931. This image has been produced from a copy-negative.*
+
+![Britain from Above 1951 EAW039838: Kirkhams, Heaton Park Reservoir and environs, Whitefield, 1951](../public/images/bfa_1951_eaw039838_kirkhams_heaton_park_r.jpg)
+*Britain from Above 1951 EAW039838: Kirkhams, Heaton Park Reservoir and environs, Whitefield, 1951*
+
+![Britain from Above 1951 EAW038493: The Kirkhams Ltd Earthenware Factory and environs, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw038493_the_kirkhams_ltd_earth.jpg)
+*Britain from Above 1951 EAW038493: The Kirkhams Ltd Earthenware Factory and environs, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1951 EAW039837: Kirkhams and environs, Whitefield, 1951](../public/images/bfa_1951_eaw039837_kirkhams_and_environs.jpg)
+*Britain from Above 1951 EAW039837: Kirkhams and environs, Whitefield, 1951*
+
+![Britain from Above 1927 EPW020009: The North Staffordshire Royal Infirmary, Hartshill, from the south-west, 1927](../public/images/bfa_1927_epw020009_the_north_staffordshir.jpg)
+*Britain from Above 1927 EPW020009: The North Staffordshire Royal Infirmary, Hartshill, from the south-west, 1927*
+
+![Britain from Above 1927 EPW020067: Public Assistance Institution (City General Hospital), Hartshill, 1927](../public/images/bfa_1927_epw020067_public_assistance_inst.jpg)
+*Britain from Above 1927 EPW020067: Public Assistance Institution (City General Hospital), Hartshill, 1927*
+
+![Britain from Above 1951 EAW038496: The Kirkhams Ltd Earthenware Factory, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw038496_the_kirkhams_ltd_earth.jpg)
+*Britain from Above 1951 EAW038496: The Kirkhams Ltd Earthenware Factory, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1927 EPW020014: The North Staffordshire Royal Infirmary, Hartshill, 1927](../public/images/bfa_1927_epw020014_the_north_staffordshir.jpg)
+*Britain from Above 1927 EPW020014: The North Staffordshire Royal Infirmary, Hartshill, 1927*
+
+![Britain from Above 1927 EPW020011: Greatbach Avenue and the North Staffordshire Blind and Deaf School, Hartshill, 1927](../public/images/bfa_1927_epw020011_greatbach_avenue_and_t.jpg)
+*Britain from Above 1927 EPW020011: Greatbach Avenue and the North Staffordshire Blind and Deaf School, Hartshill, 1927*
+
+![Britain from Above 1951 EAW038494: The Kirkhams Ltd Earthenware Factory, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw038494_the_kirkhams_ltd_earth.jpg)
+*Britain from Above 1951 EAW038494: The Kirkhams Ltd Earthenware Factory, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1933 EPW042882: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933](../public/images/bfa_1933_epw042882_jees_granite_and_brick.jpg)
+*Britain from Above 1933 EPW042882: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933*
+
+![Britain from Above 1927 EPW020063: Hartshill Road and surroundings, Hartshill, 1927](../public/images/bfa_1927_epw020063_hartshill_road_and_sur.jpg)
+*Britain from Above 1927 EPW020063: Hartshill Road and surroundings, Hartshill, 1927*
+
+![Britain from Above 1933 EPW042883: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933](../public/images/bfa_1933_epw042883_jees_granite_and_brick.jpg)
+*Britain from Above 1933 EPW042883: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933*
+
+![Britain from Above 1951 EAW038497: The Kirkhams Ltd Earthenware Factory, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw038497_the_kirkhams_ltd_earth.jpg)
+*Britain from Above 1951 EAW038497: The Kirkhams Ltd Earthenware Factory, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1933 EPW042885: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933](../public/images/bfa_1933_epw042885_jees_granite_and_brick.jpg)
+*Britain from Above 1933 EPW042885: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933*
+
+![Britain from Above 1951 EAW038499: The Kirkhams Ltd Earthenware Factory, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw038499_the_kirkhams_ltd_earth.jpg)
+*Britain from Above 1951 EAW038499: The Kirkhams Ltd Earthenware Factory, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
+
+![Britain from Above 1933 EPW042884: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933](../public/images/bfa_1933_epw042884_jees_granite_and_brick.jpg)
+*Britain from Above 1933 EPW042884: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933*
+
+![Britain from Above 1933 EPW043451: The Hartshill Quarries, Hartshill, 1933](../public/images/bfa_1933_epw043451_the_hartshill_quarries.jpg)
+*Britain from Above 1933 EPW043451: The Hartshill Quarries, Hartshill, 1933*
+
+![Britain from Above 1933 EPW043450: The Hartshill Quarries, Hartshill, 1933](../public/images/bfa_1933_epw043450_the_hartshill_quarries.jpg)
+*Britain from Above 1933 EPW043450: The Hartshill Quarries, Hartshill, 1933*
+
+![Britain from Above 1933 EPW043449: The Hartshill Quarries, Hartshill, 1933](../public/images/bfa_1933_epw043449_the_hartshill_quarries.jpg)
+*Britain from Above 1933 EPW043449: The Hartshill Quarries, Hartshill, 1933*
+
+![Britain from Above 1937 EPW054093: The Dominican Convent, Hartshill Road and environs, Hartshill, 1937](../public/images/bfa_1937_epw054093_the_dominican_convent.jpg)
+*Britain from Above 1937 EPW054093: The Dominican Convent, Hartshill Road and environs, Hartshill, 1937*
+
+![Britain from Above 1933 EPW042886: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933](../public/images/bfa_1933_epw042886_jees_granite_and_brick.jpg)
+*Britain from Above 1933 EPW042886: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933*
+
+![Britain from Above 1921 EPW006126: Peter Mathieson and Sons Ltd Perambulator Works, New Basford, 1921](../public/images/bfa_1921_epw006126_peter_mathieson_and_so.jpg)
+*Britain from Above 1921 EPW006126: Peter Mathieson and Sons Ltd Perambulator Works, New Basford, 1921*
+
+![Britain from Above 1921 EPW006125: Shipstone's Mineral Waters, New Basford, 1921](../public/images/bfa_1921_epw006125_shipstone_s_mineral_wa.jpg)
+*Britain from Above 1921 EPW006125: Shipstone's Mineral Waters, New Basford, 1921*
+
+![Britain from Above 1933 EPW043455: The Hartshill Quarries, Hartshill, 1933](../public/images/bfa_1933_epw043455_the_hartshill_quarries.jpg)
+*Britain from Above 1933 EPW043455: The Hartshill Quarries, Hartshill, 1933*
+
+![Britain from Above 1933 EPW043452: The Hartshill Quarries, Hartshill, 1933](../public/images/bfa_1933_epw043452_the_hartshill_quarries.jpg)
+*Britain from Above 1933 EPW043452: The Hartshill Quarries, Hartshill, 1933*
+
+![Britain from Above 1933 EPW043456: The Hartshill Quarries, Hartshill, from the south-west, 1933](../public/images/bfa_1933_epw043456_the_hartshill_quarries.jpg)
+*Britain from Above 1933 EPW043456: The Hartshill Quarries, Hartshill, from the south-west, 1933*
+
+![Britain from Above 1933 EPW043453: The Hartshill Quarries, Hartshill, 1933](../public/images/bfa_1933_epw043453_the_hartshill_quarries.jpg)
+*Britain from Above 1933 EPW043453: The Hartshill Quarries, Hartshill, 1933*
+
+![Britain from Above 1928 EPW020929: The Star Brewey and environs, New Basford, 1928](../public/images/bfa_1928_epw020929_the_star_brewey_and_en.jpg)
+*Britain from Above 1928 EPW020929: The Star Brewey and environs, New Basford, 1928*
+
+![Britain from Above 1933 EPW043454: The Hartshill Quarries, Hartshill, 1933](../public/images/bfa_1933_epw043454_the_hartshill_quarries.jpg)
+*Britain from Above 1933 EPW043454: The Hartshill Quarries, Hartshill, 1933*
+
+![Britain from Above 1928 EPW020942: The Vedonis Knitwear Works, Old Basford, 1928](../public/images/bfa_1928_epw020942_the_vedonis_knitwear_w.jpg)
+*Britain from Above 1928 EPW020942: The Vedonis Knitwear Works, Old Basford, 1928*
+
+![Britain from Above 1925 EPW013019: Stevens and Pedley Hosiery Works, New Basford, 1925](../public/images/bfa_1925_epw013019_stevens_and_pedley_hos.jpg)
+*Britain from Above 1925 EPW013019: Stevens and Pedley Hosiery Works, New Basford, 1925*
+
+![Britain from Above 1928 EPW020928: The Star Brewey and environs, New Basford, 1928](../public/images/bfa_1928_epw020928_the_star_brewey_and_en.jpg)
+*Britain from Above 1928 EPW020928: The Star Brewey and environs, New Basford, 1928*
+
+![Britain from Above 1925 EPW013011: The Star Brewery, New Basford, 1925](../public/images/bfa_1925_epw013011_the_star_brewery_new_b.jpg)
+*Britain from Above 1925 EPW013011: The Star Brewery, New Basford, 1925*
+
+![Britain from Above 1928 EPW020944: Unidentified factory near the Perambulator Works, Old Basford, 1928](../public/images/bfa_1928_epw020944_unidentified_factory_n.jpg)
+*Britain from Above 1928 EPW020944: Unidentified factory near the Perambulator Works, Old Basford, 1928*
+
+![Britain from Above 1928 EPW020945: Unidentified factory near the Perambulator Works, Old Basford, 1928](../public/images/bfa_1928_epw020945_unidentified_factory_n.jpg)
+*Britain from Above 1928 EPW020945: Unidentified factory near the Perambulator Works, Old Basford, 1928*
+
+![Britain from Above 1928 EPW020941: Perambulator Works and the Vedonis Knitwear Works, Old Basford, 1928](../public/images/bfa_1928_epw020941_perambulator_works_and.jpg)
+*Britain from Above 1928 EPW020941: Perambulator Works and the Vedonis Knitwear Works, Old Basford, 1928*
+
+![Britain from Above 1928 EPW020943: The Vedonis Knitwear Works, Old Basford, 1928](../public/images/bfa_1928_epw020943_the_vedonis_knitwear_w.jpg)
+*Britain from Above 1928 EPW020943: The Vedonis Knitwear Works, Old Basford, 1928*
+
+![Britain from Above 1932 EPW038486: The Basford Tileries, Stoke-on-Trent, 1932](../public/images/bfa_1932_epw038486_the_basford_tileries_s.jpg)
+*Britain from Above 1932 EPW038486: The Basford Tileries, Stoke-on-Trent, 1932*
+
+![Britain from Above 1932 EPW038487: The Basford Tileries, Stoke-on-Trent, 1932](../public/images/bfa_1932_epw038487_the_basford_tileries_s.jpg)
+*Britain from Above 1932 EPW038487: The Basford Tileries, Stoke-on-Trent, 1932*
+
+![Cobridge Greyhound Stadium c.1950 (c.1950) — RJRoweCollection (Wikimedia Commons)](../public/images/commons_1950_cobridge_greyhound_stadium_c_1950.jpg)
+*Cobridge Greyhound Stadium c.1950 (c.1950) — RJRoweCollection (Wikimedia Commons)*
+
+![Britain from Above 1928 EPW021112: Vedonis Knitwear Works and Allotment Gardens, Old Basford, from the east, 1928](../public/images/bfa_1928_epw021112_vedonis_knitwear_works.jpg)
+*Britain from Above 1928 EPW021112: Vedonis Knitwear Works and Allotment Gardens, Old Basford, from the east, 1928*
+
+![Britain from Above 1928 EPW021110: Unidentified factory near Perambulator Works, Old Basford, 1928](../public/images/bfa_1928_epw021110_unidentified_factory_n.jpg)
+*Britain from Above 1928 EPW021110: Unidentified factory near Perambulator Works, Old Basford, 1928*
+
+![Aerial view of Chatterley Whitfield Colliery (29 October 2026) — Gkbediako (Wikimedia Commons)](../public/images/commons_2026_aerial_view_of_chatterley_whitfiel.jpg)
+*Aerial view of Chatterley Whitfield Colliery (29 October 2026) — Gkbediako (Wikimedia Commons)*
+
+![Aerial view of Amphitheatre at Berryhill Fields (25 May 2026) — Gkbediako (Wikimedia Commons)](../public/images/commons_2026_aerial_view_of_amphitheatre_at_ber.jpg)
+*Aerial view of Amphitheatre at Berryhill Fields (25 May 2026) — Gkbediako (Wikimedia Commons)*
+
+![Aerial view of Gladstone Pottery Museum (6 December 2026) — Gkbediako (Wikimedia Commons)](../public/images/commons_2026_aerial_view_of_gladstone_pottery_m.jpg)
+*Aerial view of Gladstone Pottery Museum (6 December 2026) — Gkbediako (Wikimedia Commons)*
+
+![Royal Stoke University Hospital from above (21 January 2025) — Gkbediako (Wikimedia Commons)](../public/images/commons_2025_royal_stoke_university_hospital_fr.jpg)
+*Royal Stoke University Hospital from above (21 January 2025) — Gkbediako (Wikimedia Commons)*
+
+![Aerial view of Bet 365 Stadium (8 August 2025) — Gkbediako (Wikimedia Commons)](../public/images/commons_2025_aerial_view_of_bet_365_stadium.jpg)
+*Aerial view of Bet 365 Stadium (8 August 2025) — Gkbediako (Wikimedia Commons)*
+
+![Aerial view of Stone Circle at Berryhill Fields (1 May 2026) — Gkbediako (Wikimedia Commons)](../public/images/commons_2026_aerial_view_of_stone_circel_at_ber.jpg)
+*Aerial view of Stone Circle at Berryhill Fields (1 May 2026) — Gkbediako (Wikimedia Commons)*
+
+![Aerial view of Former St Edwards Hospital (10 May 2025) — Gkbediako (Wikimedia Commons)](../public/images/commons_2025_aerial_veiw_of_former_st_edwards_h.jpg)
+*Aerial view of Former St Edwards Hospital (10 May 2025) — Gkbediako (Wikimedia Commons)*
+
+![Aerial view of Royal Stoke University Hospital (4 January 2025) — Gkbediako (Wikimedia Commons)](../public/images/commons_2025_aerial_view_of_royal_stoke_univers.jpg)
+*Aerial view of Royal Stoke University Hospital (4 January 2025) — Gkbediako (Wikimedia Commons)*
+
+![Aerial view of Hanley Town Hall (27 September 2024) — Gkbediako (Wikimedia Commons)](../public/images/commons_2024_aerial_view_of_hanley_town_hall.jpg)
+*Aerial view of Hanley Town Hall (27 September 2024) — Gkbediako (Wikimedia Commons)*
+
+![Aerial view of Fenton Industrial complex as September 2024 (9 September 2024) — Gkbediako (Wikimedia Commons)](../public/images/commons_2024_aerial_view_of_fenton_industrial_c.jpg)
+*Aerial view of Fenton Industrial complex as September 2024 (9 September 2024) — Gkbediako (Wikimedia Commons)*
+
+![Aerial view of Longton Park pond (3 September 2024) — Gkbediako (Wikimedia Commons)](../public/images/commons_2024_aerial_view_of_longton_park_pond.jpg)
+*Aerial view of Longton Park pond (3 September 2024) — Gkbediako (Wikimedia Commons)*
+
 ## 5. Videos & Archival Films
 
 ### A. Archival Newsreels & Documentaries (MACE / BFI)
@@ -2766,7 +3636,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Statutory Heritage & Planning Designations (66 statutory heritage records across the corridor):** **3 Conservation Areas** — Caldon Canal Conservation Area Ref 21 (Stoke-on-Trent City Council, `planning.data.gov.uk/entity/44014432`), Hanley Park Conservation Area Ref 22 (Stoke-on-Trent City Council, `entity/44014438`), and Caldon Canal Conservation Area Ref 469 (Staffordshire Moorlands, `entity/44006018`); **1 Grade II* Registered Park and Garden** — Hanley Park (`1001328`, designed by Thomas H. Mawson, opened 1897); **6 Grade II* Listed Buildings** (Cheddleton Flint Mill & upper Caldon Canal industrial structures, `1038018`, `1038019`, `1038020`, `1189162`, `1189186`, `1374591`); **52 Grade II Listed Buildings** spanning Hanley, Shelton, Northwood, Bucknall, Bagnall, Abbey Hulton, and the upper Caldon Canal corridor; and **4 Scheduled Monuments** — Hulton Abbey (`1021284`), Simfields Moated Site (`1009965`), Lawn Farm Moated Site (`1011060`), and Consall Lime Kilns (`1021002`). The A5009 corridor sits within Stoke-on-Trent AQMA (`entity/35060`) and EA Flood Alert `033WAF309` (gauging station `4040`, Bucknall).
 - **Mining Remediation Authority (formerly Coal Authority) 2026 layers:** **no recorded mine entry at the property**, but dense shafts lie to the west and east (Hanley & Bucknall Colliery). 962 sits **in a gap between two bands of probable shallow workings**. The Development High Risk Area layer requires a conveyancer login; order a CON29M mining search before purchase or remortgage.
 
-- **Phase 5B + Notion Sync #48 & #49 — Bucknall Rural Farms, Hanley Fire Brigade & Berry Hill Mines Rescue, Corridor Sporting Grounds, Hanley Civic Halls, St Mary’s 1718 Rebuilding & White’s 1834 Bucknall Directory (+112 net-new primary & official sources, +13 chronological timeline milestones, +4 Local Stories; 3,621 total verified sources across `src/data/sources.ts`):** Integrates verified Staffordshire primary records spanning Bucknall farms, allotments, and endowed charities (1634–1967), Hanley Fire Brigade and Berry Hill Mines Rescue Station (1808–1996), Port Vale FC, Sun Street Greyhound Stadium, Meakin cricket, and Milton bowling clubs (1885–1999), Hanley Market Hall, Town Hall, Victoria Hall, Museum, and Theatre Royal (1813–2000), Notion Sync #48 refining `village-school-and-st-marys` with Ward (1843, pp. 295 & 527), SPRS 1920, and J. Buckler’s 1848 sepia drawing, and Notion Sync #49 archiving White’s 1834 Directory of Staffordshire p. 579 (Bucknall & Bagnall: John Brownsword beerhouse & blacksmith, Red Lion / Bowling Green / Dog & Partridge inns, George & Jane Bentley joint school, and named Bucknall trades) while keeping 1835 Pigot and 1896 Ubberley Colliery secondary leads strictly quarantined.
+- **Phase 5B + Notion Sync #48 & #49 — Bucknall Rural Farms, Hanley Fire Brigade & Berry Hill Mines Rescue, Corridor Sporting Grounds, Hanley Civic Halls, St Mary’s 1718 Rebuilding & White’s 1834 Bucknall Directory (+112 net-new primary & official sources, +13 chronological timeline milestones, +4 Local Stories; 3,914 total verified sources across `src/data/sources.ts`):** Integrates verified Staffordshire primary records spanning Bucknall farms, allotments, and endowed charities (1634–1967), Hanley Fire Brigade and Berry Hill Mines Rescue Station (1808–1996), Port Vale FC, Sun Street Greyhound Stadium, Meakin cricket, and Milton bowling clubs (1885–1999), Hanley Market Hall, Town Hall, Victoria Hall, Museum, and Theatre Royal (1813–2000), Notion Sync #48 refining `village-school-and-st-marys` with Ward (1843, pp. 295 & 527), SPRS 1920, and J. Buckler’s 1848 sepia drawing, and Notion Sync #49 archiving White’s 1834 Directory of Staffordshire p. 579 (Bucknall & Bagnall: John Brownsword beerhouse & blacksmith, Red Lion / Bowling Green / Dog & Partridge inns, George & Jane Bentley joint school, and named Bucknall trades) while keeping 1835 Pigot and 1896 Ubberley Colliery secondary leads strictly quarantined.
 
 ````carousel
 ![BGS 1:50,000 bedrock and superficial geology at ST1 6AT](../public/images/bgs_geology_st1_6at.png)

@@ -8,9 +8,9 @@ import { SOURCES } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 
 describe('Phase 5B + Notion Sync #48 & #49 research bundles & companion Local Stories', () => {
-  it('maintains live count parity for SOURCES_COUNT (3621), STORIES_COUNT (43), and TIMELINE (151)', () => {
+  it('maintains live count parity for SOURCES_COUNT (3914), STORIES_COUNT (43), and TIMELINE (151)', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
-    expect(SOURCES_COUNT).toBe(3621);
+    expect(SOURCES_COUNT).toBe(3914);
     expect(LOCAL_STORIES.length).toBe(STORIES_COUNT);
     expect(LOCAL_STORY_SUMMARIES.length).toBe(STORIES_COUNT);
     expect(ENRICHED_LOCAL_STORIES.length).toBe(43);

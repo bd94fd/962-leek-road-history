@@ -8673,6 +8673,397 @@ export const CORE_SOURCES = {
     archiveRef: 'Ward (1843), pp. 295 & 527 (IA boroughstokeupo01wardgoog)',
     url: 'https://archive.org/details/boroughstokeupo01wardgoog/page/295/mode/2up',
   },
+  loc_2020708333: {
+    id: 'loc_2020708333',
+    label:
+      'Library of Congress 2020708333: Trademark registration by Doulton & Co. for Doulton Burslem brand Earthenware and China (1887)',
+    repository: 'Library of Congress Prints & Photographs Division',
+    sourceTier: 'primary',
+    archiveRef: 'LoC 2020708333',
+    url: 'https://www.loc.gov/item/2020708333/',
+  },
+  smg_co23419: {
+    id: 'smg_co23419',
+    label:
+      'Science Museum Group co23419: Mass of cast iron resembling speigeleisen, unintentionally produced (Undated)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG 1889-164/3249 (co23419)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co23419',
+  },
+  smg_co1684: {
+    id: 'smg_co1684',
+    label: 'Science Museum Group co1684: Wedgwood pyrometer, 1786 (Undated)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG 1927-1812 (co1684)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co1684',
+  },
+  smg_co66595: {
+    id: 'smg_co66595',
+    label:
+      'Science Museum Group co66595: Lithograph: Printed by C. Hullmandel after T. Brookes. A West View of the House and Manufacturies of Enoch Wood & Sons (Undated)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG 1980-1915 (co66595)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co66595',
+  },
+  va_o596453: {
+    id: 'va_o596453',
+    label: 'Victoria and Albert Museum O596453: Blue Bell Bank, Sutherland Road, Longton (1943)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O596453',
+    url: 'https://collections.vam.ac.uk/item/O596453/',
+  },
+  va_o596444: {
+    id: 'va_o596444',
+    label: 'Victoria and Albert Museum O596444: The Potteries, Tunstall (1937)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O596444',
+    url: 'https://collections.vam.ac.uk/item/O596444/',
+  },
+  smg_co23866: {
+    id: 'smg_co23866',
+    label:
+      'Science Museum Group co23866: Samples of Wedgewood pyrometer, made by the original inventor, Josiah Wedgwood (Undated)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG 1889-164/3692 (co23866)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co23866',
+  },
+  smg_co498511: {
+    id: 'smg_co498511',
+    label: 'Science Museum Group co498511: H B Oliver Collection (Undated)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG 1999-7443 (co498511)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co498511',
+  },
+  europeana_2024904_www_topfoto_co_uk_europe_3: {
+    id: 'europeana_2024904_www_topfoto_co_uk_europe_3',
+    label: 'Europeana (TopFoto): Craft of the Potter - Stoke-on-trent (1949)',
+    repository: 'Europeana / TopFoto',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2024904/www_topfoto_co_uk_Europeana_WEAVE_1482066_jpg',
+    url: 'https://www.europeana.eu/item/2024904/www_topfoto_co_uk_Europeana_WEAVE_1482066_jpg',
+  },
+  europeana_2024904_www_topfoto_co_uk_europe: {
+    id: 'europeana_2024904_www_topfoto_co_uk_europe',
+    label: 'Europeana (TopFoto): Craft of the potter - Stoke-on-Trent (1949)',
+    repository: 'Europeana / TopFoto',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2024904/www_topfoto_co_uk_Europeana_WEAVE_1482062_jpg',
+    url: 'https://www.europeana.eu/item/2024904/www_topfoto_co_uk_Europeana_WEAVE_1482062_jpg',
+  },
+  europeana_2024904_www_topfoto_co_uk_europe_2: {
+    id: 'europeana_2024904_www_topfoto_co_uk_europe_2',
+    label: 'Europeana (TopFoto): Craft of the Potter - Stoke-on-trent (1949)',
+    repository: 'Europeana / TopFoto',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2024904/www_topfoto_co_uk_Europeana_WEAVE_1482065_jpg',
+    url: 'https://www.europeana.eu/item/2024904/www_topfoto_co_uk_Europeana_WEAVE_1482065_jpg',
+  },
+  europeana_154_s_jvm_photo_jvmkcab00392: {
+    id: 'europeana_154_s_jvm_photo_jvmkcab00392',
+    label:
+      'Europeana (Swedish Railway Museum): Ånglok North Staffordshire Railway, NSR K 55. (Undated)',
+    repository: 'Europeana / Swedish Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 154/S_JVM_photo_JvmKCAB00392',
+    url: 'https://www.europeana.eu/item/154/S_JVM_photo_JvmKCAB00392',
+  },
+  europeana_2024904_www_topfoto_co_uk_europe_6: {
+    id: 'europeana_2024904_www_topfoto_co_uk_europe_6',
+    label: 'Europeana (TopFoto): Craft of the potter - Stoke-on-Trent (1949)',
+    repository: 'Europeana / TopFoto',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2024904/www_topfoto_co_uk_Europeana_WEAVE_1482060_jpg',
+    url: 'https://www.europeana.eu/item/2024904/www_topfoto_co_uk_Europeana_WEAVE_1482060_jpg',
+  },
+  europeana_2024904_www_topfoto_co_uk_europe_5: {
+    id: 'europeana_2024904_www_topfoto_co_uk_europe_5',
+    label: 'Europeana (TopFoto): Craft of the potter - Stoke-on-Trent (1949)',
+    repository: 'Europeana / TopFoto',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2024904/www_topfoto_co_uk_Europeana_WEAVE_1482059_jpg',
+    url: 'https://www.europeana.eu/item/2024904/www_topfoto_co_uk_Europeana_WEAVE_1482059_jpg',
+  },
+  europeana_2024904_www_topfoto_co_uk_europe_4: {
+    id: 'europeana_2024904_www_topfoto_co_uk_europe_4',
+    label: 'Europeana (TopFoto): Craft of the potter - Stoke-on-Trent (1949)',
+    repository: 'Europeana / TopFoto',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2024904/www_topfoto_co_uk_Europeana_WEAVE_1482058_jpg',
+    url: 'https://www.europeana.eu/item/2024904/www_topfoto_co_uk_Europeana_WEAVE_1482058_jpg',
+  },
+  europeana_2024904_www_topfoto_co_uk_europe_7: {
+    id: 'europeana_2024904_www_topfoto_co_uk_europe_7',
+    label: 'Europeana (TopFoto): Craft of the potter - Stoke-on-Trent (1949)',
+    repository: 'Europeana / TopFoto',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2024904/www_topfoto_co_uk_Europeana_WEAVE_1482061_jpg',
+    url: 'https://www.europeana.eu/item/2024904/www_topfoto_co_uk_Europeana_WEAVE_1482061_jpg',
+  },
+  europeana_2059516_data_foodanddrink_o38197: {
+    id: 'europeana_2059516_data_foodanddrink_o38197',
+    label:
+      'Europeana (Europeana Partner Archive): Bin label, CYPRUS. Earthenware, Stoke-on-Trent, Wedgwood, 1800-1850 (1800–1850)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059516/data_foodanddrink_O381972',
+    url: 'https://www.europeana.eu/item/2059516/data_foodanddrink_O381972',
+  },
+  europeana_2059516_data_foodanddrink_o38196: {
+    id: 'europeana_2059516_data_foodanddrink_o38196',
+    label:
+      'Europeana (Europeana Partner Archive): Bin label, MOSELLE. Earthenware, Stoke-on-Trent, Wedgwood, 1800-1850 (1800–1850)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059516/data_foodanddrink_O381968',
+    url: 'https://www.europeana.eu/item/2059516/data_foodanddrink_O381968',
+  },
+  europeana_2059516_data_foodanddrink_o33471: {
+    id: 'europeana_2059516_data_foodanddrink_o33471',
+    label:
+      'Europeana (Europeana Partner Archive): Coffee cup of porcelain painted in black, Minton & Co., Stoke-on-Trent, ca. 1800 (1800)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059516/data_foodanddrink_O334712',
+    url: 'https://www.europeana.eu/item/2059516/data_foodanddrink_O334712',
+  },
+  europeana_2059516_data_foodanddrink_o77994: {
+    id: 'europeana_2059516_data_foodanddrink_o77994',
+    label:
+      "Europeana (Europeana Partner Archive): Game dish and cover ''Majolica ware'' made by Minton, Stoke-on-Trent, Staffordshire, 1866. (1866)",
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059516/data_foodanddrink_O77994',
+    url: 'https://www.europeana.eu/item/2059516/data_foodanddrink_O77994',
+  },
+  europeana_2059516_data_foodanddrink_o33471_2: {
+    id: 'europeana_2059516_data_foodanddrink_o33471_2',
+    label:
+      'Europeana (Europeana Partner Archive): Coffee cup of porcelain painted in colours, Minton & Co., Stoke-on-Trent, ca. 1815 (1815)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059516/data_foodanddrink_O334711',
+    url: 'https://www.europeana.eu/item/2059516/data_foodanddrink_O334711',
+  },
+  europeana_2059516_data_foodanddrink_o33457: {
+    id: 'europeana_2059516_data_foodanddrink_o33457',
+    label:
+      'Europeana (Europeana Partner Archive): Coffee cup of bone china painted in colours, Copeland & Co., Stoke-on-Trent, ca. 1850 (1850)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059516/data_foodanddrink_O334571',
+    url: 'https://www.europeana.eu/item/2059516/data_foodanddrink_O334571',
+  },
+  europeana_2059516_data_foodanddrink_o34257: {
+    id: 'europeana_2059516_data_foodanddrink_o34257',
+    label:
+      "Europeana (Europeana Partner Archive): Dish of 'new stone' earthenware, imari pattern, Spode Ceramic Works, Stoke-on-Trent, ca. 1820 (1820)",
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059516/data_foodanddrink_O342574',
+    url: 'https://www.europeana.eu/item/2059516/data_foodanddrink_O342574',
+  },
+  europeana_188_item_2m5louiy4sebqi5xfd2tmfp: {
+    id: 'europeana_188_item_2m5louiy4sebqi5xfd2tmfp',
+    label:
+      'Europeana (Europeana Partner Archive): Stoke-on-Trent, Entwurf für eine Pottery School: Aufriß der Vorderfront, Variante (Undated)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 188/item_2M5LOUIY4SEBQI5XFD2TMFPKJUACKN6W',
+    url: 'https://www.europeana.eu/item/188/item_2M5LOUIY4SEBQI5XFD2TMFPKJUACKN6W',
+  },
+  europeana_2059516_data_foodanddrink_o33467: {
+    id: 'europeana_2059516_data_foodanddrink_o33467',
+    label:
+      'Europeana (Europeana Partner Archive): Coffee cup of porcelain painted in grisaille and gold, Minton & Co., Stoke-on-Trent, late 18th century (Undated)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059516/data_foodanddrink_O334672',
+    url: 'https://www.europeana.eu/item/2059516/data_foodanddrink_O334672',
+  },
+  europeana_2059516_data_foodanddrink_o28166: {
+    id: 'europeana_2059516_data_foodanddrink_o28166',
+    label:
+      'Europeana (Europeana Partner Archive): Plate, bone china with gilded and silver decoration, manufactured by Minton & Co., Stoke-on-Trent, Staffordshire, 1885 (1885)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059516/data_foodanddrink_O281669',
+    url: 'https://www.europeana.eu/item/2059516/data_foodanddrink_O281669',
+  },
+  europeana_2059516_data_foodanddrink_o33466: {
+    id: 'europeana_2059516_data_foodanddrink_o33466',
+    label:
+      'Europeana (Europeana Partner Archive): Cup and saucer, porcelain with gilt decoration of butterflies, Minton & Co., Stoke-on-Trent, England, 1875. (1875)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059516/data_foodanddrink_O334661',
+    url: 'https://www.europeana.eu/item/2059516/data_foodanddrink_O334661',
+  },
+  europeana_2059516_data_foodanddrink_o27985: {
+    id: 'europeana_2059516_data_foodanddrink_o27985',
+    label:
+      'Europeana (Europeana Partner Archive): Plate, bone china painted in enamels and gilded, Spode Ceramic Works, Stoke-on-Trent, England, ca. 1820 (1820)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059516/data_foodanddrink_O279853',
+    url: 'https://www.europeana.eu/item/2059516/data_foodanddrink_O279853',
+  },
+  europeana_2059516_data_foodanddrink_o27967: {
+    id: 'europeana_2059516_data_foodanddrink_o27967',
+    label:
+      'Europeana (Europeana Partner Archive): Plate, bone china painted in enamels and gilded, Spode Ceramic Works, Stoke-on-Trent, England, ca. 1820 (1820)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059516/data_foodanddrink_O279675',
+    url: 'https://www.europeana.eu/item/2059516/data_foodanddrink_O279675',
+  },
+  europeana_440_item_xahgm5aon4upzmx6t5li75l: {
+    id: 'europeana_440_item_xahgm5aon4upzmx6t5li75l',
+    label:
+      'Europeana (Europeana Partner Archive): Stoke-upon-Trent, Entwurf für eine Pottery School (Töpferschule): Querschnitt (Undated)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 440/item_XAHGM5AON4UPZMX6T5LI75LXTZYBAWQ4',
+    url: 'https://www.europeana.eu/item/440/item_XAHGM5AON4UPZMX6T5LI75LXTZYBAWQ4',
+  },
+  europeana_2059209_7359_11020988623_d9ff050: {
+    id: 'europeana_2059209_7359_11020988623_d9ff050',
+    label:
+      'Europeana (Europeana Partner Archive): map from "The Borough of Stoke-upon-Trent ... comprising its history, statistics, civil polity, and traffic, with biographical and genealogical notices of eminent individuals; ... also, the Manorial History of Newcastle-under-Lyme, and incidental notices of other neighbouring places and objects ... By J. W. [and S. Shaw]". (1843)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059209/7359_11020988623_d9ff05042b_o_jpg',
+    url: 'https://www.europeana.eu/item/2059209/7359_11020988623_d9ff05042b_o_jpg',
+  },
+  europeana_437_item_kiaqsm6go3x2m56ojgo7k6o: {
+    id: 'europeana_437_item_kiaqsm6go3x2m56ojgo7k6o',
+    label:
+      'Europeana (Europeana Partner Archive): Stoke-upon-Trent: Entwurf für die Pottery School (Töpferschule): Grundriß Erdgeschoß (Undated)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 437/item_KIAQSM6GO3X2M56OJGO7K6OSCGH7EDDO',
+    url: 'https://www.europeana.eu/item/437/item_KIAQSM6GO3X2M56OJGO7K6OSCGH7EDDO',
+  },
+  europeana_440_item_ptwr64fthosvdtczfx22uwu: {
+    id: 'europeana_440_item_ptwr64fthosvdtczfx22uwu',
+    label:
+      'Europeana (Europeana Partner Archive): Stoke-upon-Trent: Entwurf für die Pottery School (Töpferschule): Grundriß 1. Stock (Undated)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 440/item_PTWR64FTHOSVDTCZFX22UWUNV7GSLEX2',
+    url: 'https://www.europeana.eu/item/440/item_PTWR64FTHOSVDTCZFX22UWUNV7GSLEX2',
+  },
+  europeana_440_item_reopsbk74nuzg3my7wn4omn: {
+    id: 'europeana_440_item_reopsbk74nuzg3my7wn4omn',
+    label:
+      'Europeana (Europeana Partner Archive): Stoke-upon-Trent: Entwurf für die Pottery School (Töpferschule): Grundriß mit Situationsplan (Undated)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 440/item_REOPSBK74NUZG3MY7WN4OMNSMSGLUETT',
+    url: 'https://www.europeana.eu/item/440/item_REOPSBK74NUZG3MY7WN4OMNSMSGLUETT',
+  },
+  europeana_463_item_ld42byoa44r3vkepieav4hx: {
+    id: 'europeana_463_item_ld42byoa44r3vkepieav4hx',
+    label:
+      'Europeana (Europeana Partner Archive): Stoke-upon-Trent, Entwurf für eine Pottery School (Töpferschule): Aufriß der Hauptfront (Undated)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 463/item_LD42BYOA44R3VKEPIEAV4HX7T2LIYAO3',
+    url: 'https://www.europeana.eu/item/463/item_LD42BYOA44R3VKEPIEAV4HX7T2LIYAO3',
+  },
+  europeana_2059209_7301_11021059924_ff7d597: {
+    id: 'europeana_2059209_7301_11021059924_ff7d597',
+    label:
+      'Europeana (Europeana Partner Archive): Elijah Fenton birthplace from "The Borough of Stoke-upon-Trent ... comprising its history, statistics, civil polity, and traffic, with biographical and genealogical notices of eminent individuals; ... also, the Manorial History of Newcastle-under-Lyme, and incidental notices of other neighbouring places and objects ... By J. W. [and S. Shaw]". (1843)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059209/7301_11021059924_ff7d5977c1_o_jpg',
+    url: 'https://www.europeana.eu/item/2059209/7301_11021059924_ff7d5977c1_o_jpg',
+  },
+  europeana_2059209_3723_11020830056_381199c: {
+    id: 'europeana_2059209_3723_11020830056_381199c',
+    label:
+      'Europeana (Europeana Partner Archive): map from "The Borough of Stoke-upon-Trent ... comprising its history, statistics, civil polity, and traffic, with biographical and genealogical notices of eminent individuals; ... also, the Manorial History of Newcastle-under-Lyme, and incidental notices of other neighbouring places and objects ... By J. W. [and S. Shaw]". (1843)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059209/3723_11020830056_381199ca25_o_jpg',
+    url: 'https://www.europeana.eu/item/2059209/3723_11020830056_381199ca25_o_jpg',
+  },
+  europeana_2059209_7443_11206946596_5d534c4: {
+    id: 'europeana_2059209_7443_11206946596_5d534c4',
+    label:
+      'Europeana (Europeana Partner Archive): cover from "The Official Illustrated Holiday Guide to the North Staffordshire Railway. [With illustrations.]". (1890)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059209/7443_11206946596_5d534c4ca2_o_jpg',
+    url: 'https://www.europeana.eu/item/2059209/7443_11206946596_5d534c4ca2_o_jpg',
+  },
+  europeana_2059209_2829_11021300996_b176956: {
+    id: 'europeana_2059209_2829_11021300996_b176956',
+    label:
+      'Europeana (Europeana Partner Archive): Clayton Hall from "The Borough of Stoke-upon-Trent ... comprising its history, statistics, civil polity, and traffic, with biographical and genealogical notices of eminent individuals; ... also, the Manorial History of Newcastle-under-Lyme, and incidental notices of other neighbouring places and objects ... By J. W. [and S. Shaw]". (1843)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059209/2829_11021300996_b176956557_o_jpg',
+    url: 'https://www.europeana.eu/item/2059209/2829_11021300996_b176956557_o_jpg',
+  },
+  europeana_945_europeanheritageawardsxarchi: {
+    id: 'europeana_945_europeanheritageawardsxarchi',
+    label: 'Europeana (Europeana Partner Archive): Middleport Pottery, Burslem (2009–2014)',
+    repository: 'Europeana / Europeana Partner Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 945/EUROPEANHERITAGEAWARDSXARCHIVEXEUX104',
+    url: 'https://www.europeana.eu/item/945/EUROPEANHERITAGEAWARDSXARCHIVEXEUX104',
+  },
+  smg_co414553: {
+    id: 'smg_co414553',
+    label:
+      'Science Museum Group co414553: North Staffordshire Railway. On the Manifold Valley Light Railway, Derbyshire, near Beeston Tor (Undated)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG 1996-7599 (co414553)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co414553',
+    accessNote:
+      'Catalogued museum record (no online digital image available at Science Museum Group).',
+  },
+  smg_co8028835: {
+    id: 'smg_co8028835',
+    label: 'Science Museum Group co8028835: National Garden Festival Stoke-on-Trent (Undated)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG 2003-8014 (co8028835)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8028835',
+    accessNote:
+      'Catalogued museum record (no online digital image available at Science Museum Group).',
+  },
+  smg_co8192760: {
+    id: 'smg_co8192760',
+    label:
+      "Science Museum Group co8192760: 'Longton Sand Quarry, Walter & Cecil Underhill, Stoke on Trent, 1986' (Undated)",
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG 2010-5012/25 (co8192760)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8192760',
+    accessNote:
+      'Catalogued museum record (no online digital image available at Science Museum Group).',
+  },
+  smg_co8828941: {
+    id: 'smg_co8828941',
+    label:
+      'Science Museum Group co8828941: A photographic print of Industry, Metal - Iron & Steel, Works - At Shelton, Stoke-on-Trent (Undated)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG 1983-5236/56032 (co8828941)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8828941',
+    accessNote:
+      'Catalogued museum record (no online digital image available at Science Museum Group).',
+  },
   ia_whites_1834_staffs_bucknall_p579: {
     id: 'ia_whites_1834_staffs_bucknall_p579',
     label:
