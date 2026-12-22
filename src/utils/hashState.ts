@@ -1478,31 +1478,32 @@ export function buildHashState(state: ArchiveUrlState): string {
   );
 
   const effectiveTab: TabId = state.tab === 'house' ? 'overview' : state.tab;
+  const isPrivateHouseTab = isHouseTab(effectiveTab);
   if (
-    effectiveTab !== 'explore' ||
-    (state.tab === 'gallery' && state.cat !== 'All') ||
-    state.img ||
-    story ||
-    item ||
-    q ||
-    bay ||
-    era ||
-    compare ||
-    cmode ||
-    cb ||
-    ca ||
-    cpos ||
-    gview ||
-    col ||
-    sort ||
-    lic ||
-    geo ||
-    decade ||
-    source ||
-    exploreTrail ||
-    exploreTheme ||
-    exploreWalk ||
-    hasMapOverrides
+    !isPrivateHouseTab &&
+    (effectiveTab !== 'explore' ||
+      state.img ||
+      story ||
+      item ||
+      q ||
+      bay ||
+      era ||
+      compare ||
+      cmode ||
+      cb ||
+      ca ||
+      cpos ||
+      gview ||
+      col ||
+      sort ||
+      lic ||
+      geo ||
+      decade ||
+      source ||
+      exploreTrail ||
+      exploreTheme ||
+      exploreWalk ||
+      hasMapOverrides)
   ) {
     params.set('tab', effectiveTab);
   }
@@ -1698,5 +1699,10 @@ export function buildHashState(state: ArchiveUrlState): string {
     params.set('bay', bay);
   }
   const serialized = params.toString();
+  if (isPrivateHouseTab) {
+    const privatePrefix =
+      effectiveTab === 'overview' ? '#private/962' : `#private/962/${effectiveTab}`;
+    return serialized ? `${privatePrefix}?${serialized}` : privatePrefix;
+  }
   return serialized ? `#${serialized}` : '';
 }

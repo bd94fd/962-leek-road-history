@@ -198,9 +198,12 @@ export const CitationList = memo(function CitationList({
     isExpandedList ? resolvedRecords.map((rec) => rec.sourceTier) : collapsedTiers
   );
 
+  const hasInlineDetails = (src: SourceRecord) =>
+    Boolean(src.accessNote || (!onInspectSource && (src.archiveRef || src.repository)));
+
   const visibleNotes = isExpandedList
-    ? displayedRecords.filter((src): src is SourceRecord & { accessNote: string } =>
-        Boolean(src.accessNote && (isPrinting || expandedIds[src.id]))
+    ? displayedRecords.filter((src) =>
+        Boolean((isPrinting && src.accessNote) || (expandedIds[src.id] && hasInlineDetails(src)))
       )
     : [];
 
@@ -366,7 +369,7 @@ export const CitationList = memo(function CitationList({
                       )}
                     </button>
 
-                    {src.accessNote && (
+                    {hasInlineDetails(src) && (
                       <button
                         type="button"
                         aria-expanded={isExpanded}
@@ -427,8 +430,18 @@ export const CitationList = memo(function CitationList({
               <strong className="font-mono-ref font-semibold text-xs text-blue-brick">
                 {src.repository}
               </strong>
-              {' — '}
-              <span>{src.accessNote}</span>
+              {src.archiveRef && (
+                <span className="font-mono-ref text-xs text-ink-secondary">
+                  {' · '}
+                  {src.archiveRef}
+                </span>
+              )}
+              {src.accessNote && (
+                <>
+                  {' — '}
+                  <span>{src.accessNote}</span>
+                </>
+              )}
             </span>
           ))}
         </span>

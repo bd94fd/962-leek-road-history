@@ -2355,7 +2355,7 @@ export default function App() {
 
   return (
     <AudioTourShellProvider>
-      <SourceNavigationContext value={handleJumpToSavedSource}>
+      <SourceNavigationContext value={showingHouse ? handleJumpToSavedSource : null}>
         <PrintModeContext value={isPrinting}>
           <div
             id="top"

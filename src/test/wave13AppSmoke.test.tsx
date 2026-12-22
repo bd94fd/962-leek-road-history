@@ -102,7 +102,7 @@ describe('Wave 13 App-level shell smoke tests', () => {
 
     await user.selectOptions(decadeSelect, '1930s');
     await waitFor(() => {
-      expect(window.location.hash).toContain('tab=gallery');
+      expect(window.location.hash).toContain('#private/962/gallery');
       expect(window.location.hash).toContain('decade=1930s');
     });
   });

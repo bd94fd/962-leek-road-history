@@ -72,7 +72,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
     await user.click(mapViewBtn);
 
     await waitFor(() => {
-      expect(window.location.hash).toContain('tab=gallery');
+      expect(window.location.hash).toContain('#private/962/gallery');
       expect(window.location.hash).toContain('gview=map');
     });
     expect(mapViewBtn.getAttribute('aria-pressed')).toBe('true');
@@ -102,7 +102,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
     expect(
       await screen.findByRole('heading', { level: 2, name: /Sources & Repositories/i })
     ).toBeTruthy();
-    expect(window.location.hash).toContain('tab=sources');
+    expect(window.location.hash).toContain('#private/962/sources');
 
     const citedByLabels = await screen.findAllByText(/Cited by \(\d+\):/i, {}, { timeout: 5000 });
     const citedByContainer = must(citedByLabels[0].closest('div'), 'citedByContainer');
@@ -111,7 +111,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
     await user.click(backlinkBtn);
 
     await waitFor(() => {
-      expect(window.location.hash).not.toContain('tab=sources');
+      expect(window.location.hash).not.toContain('#private/962/sources');
     });
   });
 
@@ -183,7 +183,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
 
     await user.selectOptions(pairSelect, secondPair.id);
     await waitFor(() => {
-      expect(window.location.hash).toContain('tab=gallery');
+      expect(window.location.hash).toContain('#private/962/gallery');
       expect(window.location.hash).toContain(`compare=${encodeURIComponent(secondPair.id)}`);
     });
   });
@@ -326,7 +326,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
 
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).toBeNull();
-      expect(window.location.hash).toContain('tab=gallery');
+      expect(window.location.hash).toContain('#private/962/gallery');
       expect(window.location.hash).toContain('compare=custom');
       expect(window.location.hash).toContain(`cb=${encodeURIComponent(standalonePlate.file)}`);
       expect(window.location.hash).not.toContain('cmode=side');

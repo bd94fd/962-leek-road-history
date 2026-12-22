@@ -64,7 +64,7 @@ describe('Wave 79 — Competitor Parity Bundle (all 8 workstreams)', () => {
         const srcCite = formatSourceCitation(sourceNoUrl, style.id);
         expect(srcCite.length).toBeGreaterThan(20);
         // Archive permalink fallback is included when sourceUrl is absent
-        expect(srcCite).toContain('#tab=sources');
+        expect(srcCite).toContain('#private/962/sources');
 
         const plateCite = formatGalleryCitation(plate, style.id);
         expect(plateCite.length).toBeGreaterThan(20);
@@ -105,7 +105,7 @@ describe('Wave 79 — Competitor Parity Bundle (all 8 workstreams)', () => {
 
       fireEvent.click(copyButtons[0]);
       expect(writeText).toHaveBeenCalledTimes(1);
-      expect(writeText.mock.calls[0][0]).toContain('#tab=timeline&item=');
+      expect(writeText.mock.calls[0][0]).toContain('#private/962/timeline?item=');
     });
   });
 

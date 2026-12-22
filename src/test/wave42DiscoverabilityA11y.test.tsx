@@ -57,10 +57,10 @@ describe('Wave 42 — Discoverability, Deep-Link History & Accessibility', () =>
     expect(window.location.hash).toContain('page=2');
   });
 
-  it('closes StoryReaderModal when clicking Inspect in Sources on a citation', async () => {
+  it('closes StoryReaderModal when clicking Inspect in Sources on a citation inside #private/962', async () => {
     const user = userEvent.setup();
     const storyId = LOCAL_STORY_SUMMARIES[0].id;
-    window.history.replaceState(null, '', `#tab=explore&story=${storyId}`);
+    window.history.replaceState(null, '', `#private/962?story=${storyId}`);
     render(<App />);
 
     const dialog = await screen.findByRole('dialog');
@@ -82,7 +82,7 @@ describe('Wave 42 — Discoverability, Deep-Link History & Accessibility', () =>
     await waitFor(() => {
       expect(document.querySelectorAll('[aria-modal="true"]').length).toBe(0);
     });
-    expect(window.location.hash).toContain('tab=sources');
+    expect(window.location.hash).toContain('#private/962/sources');
     expect(window.location.hash).toContain('item=source-');
   });
 
@@ -216,7 +216,7 @@ describe('Wave 42 — Discoverability, Deep-Link History & Accessibility', () =>
     await user.click(viewAllBtn);
 
     await waitFor(() => {
-      expect(window.location.hash).toContain('tab=checklist');
+      expect(window.location.hash).toContain('#private/962/checklist');
       expect(window.location.hash).toContain('queue=homonyms');
       expect(window.location.hash).toContain('q=false+positive');
     });

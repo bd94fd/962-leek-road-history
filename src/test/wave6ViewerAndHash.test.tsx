@@ -252,7 +252,7 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
       cb: 0,
       ca: 0,
     });
-    expect(defaultGalleryHash).toBe(`#tab=gallery&compare=${COMPARISON_PAIRS[0].id}`);
+    expect(defaultGalleryHash).toBe(`#private/962/gallery?compare=${COMPARISON_PAIRS[0].id}`);
 
     const richCompareHash = buildHashState({
       tab: 'gallery',
@@ -281,7 +281,7 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
       img: null,
       gview: 'map',
     });
-    expect(mapViewHash).toBe('#tab=gallery&gview=map');
+    expect(mapViewHash).toBe('#private/962/gallery?gview=map');
     expect(parseHashState(mapViewHash).gview).toBe('map');
 
     const invalidParsed = parseHashState(

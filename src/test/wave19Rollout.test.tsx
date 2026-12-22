@@ -92,7 +92,7 @@ describe('Wave 19 Rollout — Search, Routing, Map Layers & Filter Polish', () =
       img: null,
       era: 'pre-1900',
     });
-    expect(galleryHash).toContain('tab=gallery');
+    expect(galleryHash).toContain('#private/962/gallery');
     expect(galleryHash).toContain('era=pre-1900');
     expect(parseHashState(galleryHash).era).toBe('pre-1900');
 
@@ -181,7 +181,7 @@ describe('Wave 19 Rollout — Search, Routing, Map Layers & Filter Polish', () =
     await user.click(compareBtn);
 
     expect(screen.queryByRole('dialog')).toBeNull();
-    expect(window.location.hash).toContain('tab=gallery');
+    expect(window.location.hash).toContain('#private/962/gallery');
     expect(window.location.hash).toContain('compare=');
     expect(window.location.hash).not.toContain('story=');
   });
