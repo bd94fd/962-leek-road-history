@@ -223,7 +223,7 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
   const audioPlayback = useAudioTourPlaybackOptional();
   const audioActions = useAudioTourActionsOptional();
   const photo = getExploreMediaEntry(story.heroImageFile);
-  const cardFrameAspect = !isSmUp ? 16 / 9 : isLeadCard && isLgUp ? 16 / 9 : 4 / 3;
+  const cardFrameAspect = !isSmUp ? 4 / 3 : isLeadCard && isLgUp ? 16 / 9 : 4 / 3;
   const useMatte = photo ? shouldUseExploreCardMatte(photo.variant, cardFrameAspect) : false;
   const storyMapLayer = useMemo(() => selectHistoricLayerForStory(story), [story]);
 
@@ -248,9 +248,7 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
           className={`relative w-full overflow-hidden shrink-0 ${
             useMatte ? 'bg-surface-muted/80' : 'bg-scrim-espresso'
           } ${
-            isLeadCard
-              ? 'aspect-[16/9] sm:aspect-[4/3] lg:w-1/2 lg:aspect-auto lg:min-h-[320px]'
-              : 'aspect-[16/9] sm:aspect-[4/3]'
+            isLeadCard ? 'aspect-[4/3] lg:w-1/2 lg:aspect-auto lg:min-h-[320px]' : 'aspect-[4/3]'
           }`}
         >
           <ResponsivePicture
@@ -354,8 +352,10 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
                 aria-pressed={isThisStoryPlaying}
                 aria-label={
                   isThisStoryPlaying
-                    ? `Pause audio: ${story.title}`
-                    : `Listen to ${story.title} (${durationLabel})`
+                    ? `Pause ${durationLabel}: ${story.title}`
+                    : isThisStoryActive
+                      ? `Resume ${durationLabel}: ${story.title}`
+                      : `Listen ${durationLabel}: ${story.title}`
                 }
                 onClick={(e) => {
                   e.stopPropagation();
@@ -363,7 +363,7 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
                 }}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold transition-colors cursor-pointer shadow-card ${
                   isThisStoryPlaying
-                    ? 'bg-ink-primary text-scrim-espresso hover:bg-potteries-brick'
+                    ? 'bg-potteries-brick text-scrim-espresso ring-2 ring-potteries-brick/45 hover:bg-potteries-brick-hover'
                     : 'bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover'
                 }`}
               >
@@ -374,10 +374,10 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
                 )}
                 <span>
                   {isThisStoryPlaying ? 'Pause' : isThisStoryActive ? 'Resume' : 'Listen'}
-                </span>
+                </span>{' '}
                 <span
                   data-testid={`story-card-duration-${story.id}`}
-                  className="font-mono-ref tabular-nums text-scrim-espresso/85"
+                  className="font-mono-ref tabular-nums text-scrim-espresso"
                 >
                   {durationLabel}
                 </span>
@@ -811,7 +811,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
                     onClick={() => setProximityFilter(filter.id)}
                     className={`shrink-0 px-3.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                       active
-                        ? 'bg-ink-primary text-scrim-espresso border-ink-primary'
+                        ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                         : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
                     }`}
                   >

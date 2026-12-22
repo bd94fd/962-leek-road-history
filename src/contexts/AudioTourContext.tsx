@@ -1877,15 +1877,15 @@ export function AudioTourEngine({
   const bundle = useAudioTourEngineValue(timeStore);
   const valueRef = useRef(bundle.combined);
   valueRef.current = bundle.combined;
-  const flushedRef = useRef(false);
 
   useEffect(() => {
     onControllerChange(bundle);
   }, [onControllerChange, bundle]);
 
   useEffect(() => {
-    if (flushedRef.current) return;
-    flushedRef.current = true;
+    let cancelled = false;
+    const inFlightAsyncActions = new Set<PendingAudioAction>();
+
     const ctrl = valueRef.current;
     if (initialAdvanceListenerRef.current) {
       ctrl.registerStoryAdvanceListener(initialAdvanceListenerRef.current);
@@ -1894,47 +1894,77 @@ export function AudioTourEngine({
     if (initialGuidedListener) {
       ctrl.registerGuidedStopAdvanceListener?.(initialGuidedListener);
     }
-    const pending = pendingActionsRef.current.splice(0);
-    for (const action of pending) {
-      switch (action.type) {
-        case 'playStory':
-          ctrl.playStory(action.story, action.queueIds, action.startIndex);
-          break;
-        case 'playStoryById':
-          void ctrl.playStoryById(action.storyId, action.queueIds).then(action.resolve);
-          break;
-        case 'playGuidedStop':
-          void ctrl.playGuidedStop(action.tourId, action.stopId).then(action.resolve);
-          break;
-        case 'togglePlayPause':
-          ctrl.togglePlayPause(action.story, action.queueIds);
-          break;
-        case 'cycleSpeechRate':
-          ctrl.cycleSpeechRate();
-          break;
-        case 'toggleAutoAdvance':
-          ctrl.toggleAutoAdvance();
-          break;
-        case 'setAutoAdvance':
-          ctrl.setAutoAdvance(action.enabled);
-          break;
-        case 'setNarratorVoice':
-          ctrl.setNarratorVoice?.(action.voice);
-          break;
-        case 'seekToSegment':
-          ctrl.seekToSegment?.(action.index);
-          break;
-        case 'seekToTime':
-          ctrl.seekToTime?.(action.seconds);
-          break;
-        case 'seekBySeconds':
-          ctrl.seekBySeconds?.(action.deltaSeconds);
-          break;
-        case 'primeAudioForHandsFree':
-          ctrl.primeAudioForHandsFree?.();
-          break;
+
+    const flushPendingActions = () => {
+      if (cancelled) return;
+      const pending = pendingActionsRef.current.splice(0);
+      if (pending.length === 0) return;
+      const activeCtrl = valueRef.current;
+      for (const action of pending) {
+        switch (action.type) {
+          case 'playStory':
+            activeCtrl.playStory(action.story, action.queueIds, action.startIndex);
+            break;
+          case 'playStoryById':
+            inFlightAsyncActions.add(action);
+            void activeCtrl.playStoryById(action.storyId, action.queueIds).then((started) => {
+              inFlightAsyncActions.delete(action);
+              if (!cancelled) {
+                action.resolve(started);
+              }
+            });
+            break;
+          case 'playGuidedStop':
+            inFlightAsyncActions.add(action);
+            void activeCtrl.playGuidedStop(action.tourId, action.stopId).then((started) => {
+              inFlightAsyncActions.delete(action);
+              if (!cancelled) {
+                action.resolve(started);
+              }
+            });
+            break;
+          case 'togglePlayPause':
+            activeCtrl.togglePlayPause(action.story, action.queueIds);
+            break;
+          case 'cycleSpeechRate':
+            activeCtrl.cycleSpeechRate();
+            break;
+          case 'toggleAutoAdvance':
+            activeCtrl.toggleAutoAdvance();
+            break;
+          case 'setAutoAdvance':
+            activeCtrl.setAutoAdvance(action.enabled);
+            break;
+          case 'setNarratorVoice':
+            activeCtrl.setNarratorVoice?.(action.voice);
+            break;
+          case 'seekToSegment':
+            activeCtrl.seekToSegment?.(action.index);
+            break;
+          case 'seekToTime':
+            activeCtrl.seekToTime?.(action.seconds);
+            break;
+          case 'seekBySeconds':
+            activeCtrl.seekBySeconds?.(action.deltaSeconds);
+            break;
+          case 'primeAudioForHandsFree':
+            activeCtrl.primeAudioForHandsFree?.();
+            break;
+        }
       }
-    }
+    };
+
+    // Defer flush by one microtask so React StrictMode's synchronous mount -> cleanup -> remount
+    // cycle does not drain pendingActionsRef or invalidate speechSessionRef before the live mount.
+    queueMicrotask(flushPendingActions);
+
+    return () => {
+      cancelled = true;
+      if (inFlightAsyncActions.size > 0) {
+        pendingActionsRef.current.unshift(...Array.from(inFlightAsyncActions));
+        inFlightAsyncActions.clear();
+      }
+    };
   }, [initialAdvanceListenerRef, initialGuidedAdvanceListenerRef, pendingActionsRef]);
 
   return null;

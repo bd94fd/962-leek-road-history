@@ -121,7 +121,15 @@ describe('Wave 13 cohesive rollout — all 8 workstreams', () => {
     expect(parsed.map?.lat).toBeCloseTo(53.02712, 4);
     expect(parsed.map?.lon).toBeCloseTo(-2.15314, 4);
     expect(parsed.map?.zoom).toBe(17);
-    expect(parsed.map?.comparisonMode).toBe('split');
+    expect(parsed.map?.comparisonMode).toBe('fade');
+
+    const spyglassHash = buildHashState({
+      tab: 'map',
+      cat: 'All',
+      img: null,
+      map: { comparisonMode: 'spyglass' },
+    });
+    expect(parseHashState(spyglassHash).map?.comparisonMode).toBe('spyglass');
 
     const galleryHash = buildHashState({
       tab: 'gallery',

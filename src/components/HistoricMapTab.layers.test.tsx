@@ -169,7 +169,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     );
     expect(osPlates).toHaveLength(1);
 
-    // 2. Selecting local-only 1902 Bucknall Hospital plan mounts its local plate and updates Split Curtain labels
+    // 2. Selecting local-only 1902 Bucknall Hospital plan mounts its local plate and updates Spyglass mode cleanly
     const historicSelect = screen.getByLabelText(/Historic Era:/i) as HTMLSelectElement;
     await user.selectOptions(historicSelect, 'bucknall-hospital-1902');
     expect(
@@ -178,9 +178,10 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
       )
     ).toBe(true);
 
-    await user.click(screen.getByRole('button', { name: 'Split Curtain' }));
-    const curtainOverlay = screen.getByTestId('split-curtain-overlay');
-    expect(within(curtainOverlay).getByText('1902 Hospital Plan')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Spyglass Lens' }));
+    expect(screen.getByRole('button', { name: 'Spyglass Lens' }).getAttribute('aria-pressed')).toBe(
+      'true'
+    );
   });
 
   it('mounts all 10 NLS S3 overlays with verified maxNativeZoom, propagates tms: true only for nls-25k, provides local fallbacks, and round-trips URL hashes', async () => {
@@ -328,13 +329,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
       )
     ).toBe(true);
 
-    // Switch to Split Curtain and verify both labels match the two historic layers
-    await user.click(screen.getByRole('button', { name: 'Split Curtain' }));
-    const curtainSlider = screen.getByRole('slider', { name: /Compare|Split/i });
-    expect(curtainSlider.getAttribute('aria-valuetext')).toContain('1949');
-    expect(curtainSlider.getAttribute('aria-valuetext')).toContain('1874');
-
-    // Swap layers and verify selectors and curtain labels swap
+    // Swap layers and verify selectors swap cleanly
     await user.click(swapBtn);
     expect(leftSelect.value).toBe('nls-6inch-1st');
     expect(rightSelect.value).toBe('nls-natgrid-10k');
@@ -382,15 +377,15 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
       />
     );
 
-    // Enable Split mode and Offline tiles and verify Wave 2 params emitted
+    // Enable Spyglass mode and Offline tiles and verify Wave 2 params emitted
     const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
     if (eraFadeBtn.getAttribute('aria-expanded') === 'false') await user.click(eraFadeBtn);
-    await user.click(screen.getByRole('button', { name: 'Split Curtain' }));
+    await user.click(screen.getByRole('button', { name: 'Spyglass Lens' }));
     await user.click(screen.getByRole('button', { name: 'Offline' }));
 
     const lastEmit = onMapStateChange.mock.calls[onMapStateChange.mock.calls.length - 1]?.[0];
     expect(lastEmit).toMatchObject({
-      comparisonMode: 'split',
+      comparisonMode: 'spyglass',
       showAerialViews: true,
       tileMode: 'local',
     });

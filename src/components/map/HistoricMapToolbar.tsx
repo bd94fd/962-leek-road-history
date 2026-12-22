@@ -236,38 +236,25 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
         className="bg-card-surface rounded-2xl border border-border-hairline px-2 py-1.5 shadow-card relative z-30"
       >
         <div className="flex items-center justify-between gap-1.5">
-          {/* Era Map vs Today Toggle */}
-          {/* biome-ignore lint/a11y/useSemanticElements: segmented toggle uses ARIA group instead of fieldset */}
-          <div
-            role="group"
-            aria-label="Historic era vs Today map view"
-            className="inline-flex p-0.5 rounded-full bg-surface-muted border border-control-border shrink-0"
+          {/* Single Era Map / Today Toggle Pill */}
+          <button
+            type="button"
+            aria-pressed={!isShowingTodayOnly}
+            aria-label={isShowingTodayOnly ? `Switch to ${eraButtonLabel}` : 'Switch to Today map'}
+            onClick={() => {
+              if (isShowingTodayOnly) {
+                handleSelectEraMap();
+              } else {
+                handleSelectTodayMap();
+              }
+            }}
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-full text-xs font-semibold whitespace-nowrap bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover shadow-card transition-colors cursor-pointer shrink-0"
           >
-            <button
-              type="button"
-              aria-pressed={!isShowingTodayOnly}
-              onClick={handleSelectEraMap}
-              className={`px-2.5 py-1.5 min-h-[44px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                !isShowingTodayOnly
-                  ? 'bg-potteries-brick text-scrim-espresso shadow-card'
-                  : 'text-ink-primary hover:bg-card-surface/70'
-              }`}
-            >
-              {eraButtonLabel}
-            </button>
-            <button
-              type="button"
-              aria-pressed={isShowingTodayOnly}
-              onClick={handleSelectTodayMap}
-              className={`px-2.5 py-1.5 min-h-[44px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                isShowingTodayOnly
-                  ? 'bg-ink-primary text-scrim-espresso shadow-card'
-                  : 'text-ink-primary hover:bg-card-surface/70'
-              }`}
-            >
-              Today
-            </button>
-          </div>
+            <span>{isShowingTodayOnly ? 'Today' : eraButtonLabel}</span>
+            <span className="text-xs opacity-90" aria-hidden="true">
+              ⇄ {isShowingTodayOnly ? eraButtonLabel : 'Today'}
+            </span>
+          </button>
 
           <div className="flex items-center gap-1.5 shrink-0">
             <button
@@ -297,7 +284,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
               onClick={onToggleMoreTools}
               className={`inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-full text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
                 moreToolsOpen
-                  ? 'bg-ink-primary text-scrim-espresso border-ink-primary'
+                  ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                   : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
               }`}
             >
@@ -378,7 +365,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   onSelectComparisonMode('fade');
                   setLiveStatus('Returned to standard map view.');
                 }}
-                className="inline-flex items-center gap-1 px-2.5 min-h-[36px] rounded-full text-xs font-semibold bg-ink-primary text-scrim-espresso hover:bg-ink-primary/90 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 min-h-[36px] rounded-full text-xs font-semibold bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Exit</span>
@@ -428,7 +415,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                 onClick={handleSelectTodayMap}
                 className={`px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   isShowingTodayOnly
-                    ? 'bg-ink-primary text-scrim-espresso shadow-card'
+                    ? 'bg-potteries-brick text-scrim-espresso shadow-card'
                     : 'text-ink-primary hover:bg-card-surface/70'
                 }`}
               >
@@ -465,7 +452,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
               onClick={onToggleMoreTools}
               className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
                 moreToolsOpen
-                  ? 'bg-ink-primary text-scrim-espresso border-ink-primary'
+                  ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                   : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
               }`}
             >
@@ -512,7 +499,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                 }}
                 className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                   active
-                    ? 'bg-ink-primary text-scrim-espresso border-ink-primary shadow-card'
+                    ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick shadow-card'
                     : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                 }`}
               >
@@ -568,32 +555,6 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   }`}
                 >
                   Spyglass
-                </button>
-                <button
-                  type="button"
-                  aria-label="Split Curtain"
-                  aria-pressed={comparisonMode === 'split'}
-                  onClick={() => onSelectComparisonMode('split')}
-                  className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                    comparisonMode === 'split'
-                      ? 'bg-potteries-brick text-scrim-espresso shadow-card'
-                      : 'text-ink-primary hover:bg-card-surface/70'
-                  }`}
-                >
-                  Split
-                </button>
-                <button
-                  type="button"
-                  aria-label="Side-by-Side Dual Panes"
-                  aria-pressed={comparisonMode === 'side-by-side'}
-                  onClick={() => onSelectComparisonMode('side-by-side')}
-                  className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                    comparisonMode === 'side-by-side'
-                      ? 'bg-potteries-brick text-scrim-espresso shadow-card'
-                      : 'text-ink-primary hover:bg-card-surface/70'
-                  }`}
-                >
-                  Dual
                 </button>
               </div>
 
@@ -692,7 +653,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   onClick={() => setTileMode('live')}
                   className={`px-2 py-1 min-h-[32px] rounded-md text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     tileMode === 'live'
-                      ? 'bg-ink-primary text-scrim-espresso'
+                      ? 'bg-potteries-brick text-scrim-espresso'
                       : 'text-ink-secondary hover:text-ink-primary'
                   }`}
                 >

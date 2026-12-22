@@ -7,6 +7,7 @@ import {
   type WalkingAdventureId,
 } from './localStoriesIndex';
 import { MAP_LANDMARKS, type MapLandmark } from './mapData';
+import type { HistoricOverlayId } from './mapRegistry';
 import type { SourceId } from './sources';
 import type { StoryThemeId } from './storyThemes';
 import type { TimelineEra } from './types';
@@ -25,6 +26,8 @@ export interface LocalStory {
   era: string;
   landmarkId: string;
   heroImageFile: string;
+  preferredHistoricLayerId?: HistoricOverlayId;
+  focalMapYear?: number;
   galleryQuery: string;
   galleryImageFiles?: string[];
   paragraphs: string[];
@@ -398,7 +401,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     themeIds: ['industry'],
     timelineEras: ['Deep Time & Early', 'Victorian'],
     galleryImageFiles: [
-      'pasttrack_1964_view_east_abbey_lane_38825.jpg',
+      'potteries_1925_adderley_green_colliery.jpg',
       'pasttrack_1964_abbey_lane_38824.png',
       'commons_2006_berry_hill_stoke_120585.jpg',
       'potteries_1880_os_hanley_bucknall_colliery.png',
@@ -1874,7 +1877,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'smg_co2751.jpg',
       'smg_co8058313.jpg',
       'pasttrack_1900_1901_mouldmakers_joiners_square_16266.jpg',
-      'pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg',
+      'bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg',
       'bfa_1951_eaw036103_hanley_pottery_environs.jpg',
       'pasttrack_elijah_cotton_s_nelson_pottery_hanle_38294.jpg',
       'pasttrack_grinding_and_cementing_taylor_tunnic_43854.jpg',
@@ -2305,7 +2308,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_1964_congregational_chapel_millrise_milton_33157.jpg',
       'pasttrack_1964_resource_details_32863.jpg',
       'pasttrack_1964_exhibition_details_38286.jpg',
-      'va_o17245_bethesda_methodist_chapel.jpg',
+      'commons_2017_bethesda_chapel_albion_street_geograph_5614250.jpg',
       'commons_2009_bucknall_methodist_church_2449041.jpg',
       'commons_2007_bucknall_pentecostal_church_339402.jpg',
       'commons_2012_bethesda_methodist_church_hanley.jpg',
@@ -2477,7 +2480,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     themeIds: ['industry', 'pottery'],
     timelineEras: ['Victorian', 'Edwardian & WWI', 'Post-War'],
     galleryImageFiles: [
-      'nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg',
+      'bfa_epw028009.jpg',
       'nrm_1950s_1983_5236_56033_daily_herald_shelton_works.jpg',
       'mace_1975_atv_today_16091975_shelton_steelwo.jpg',
       'commons_1999_bridgewater_pottery_works_eastwood_344857.jpg',
@@ -2590,7 +2593,6 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     themeIds: ['industry', 'corridor'],
     timelineEras: ['Victorian', 'Edwardian & WWI', 'Interwar & WWII'],
     galleryImageFiles: [
-      'pasttrack_1910_1912_ancient_shepherds_milton_48508.jpg',
       'commons_2011_bucknall_new_road_hanley_2455197.jpg',
       'bfa_1951_eaw036103_hanley_pottery_environs.jpg',
     ],

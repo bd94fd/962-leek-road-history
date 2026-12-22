@@ -154,12 +154,14 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     // Advanced tools are collapsed by default behind "Era & Fade"
     const moreToolsBtn = screen.getByRole('button', { name: /Era & Fade/i });
     expect(moreToolsBtn.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByRole('button', { name: 'Fade Slider' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Split Curtain' })).toBeNull();
 
-    // Expanding "Era & Fade" reveals advanced comparison controls
+    // Expanding "Era & Fade" reveals Fade Slider and Spyglass controls (legacy Split Curtain removed)
     await user.click(moreToolsBtn);
     expect(moreToolsBtn.getAttribute('aria-expanded')).toBe('true');
-    expect(screen.getByRole('button', { name: 'Split Curtain' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Fade Slider' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Split Curtain' })).toBeNull();
   });
 
   it('Pillar 4: Look Around You shows 10 local landmark buttons, 3 closest true stories with pavement clues, and graceful GPS fallback', async () => {

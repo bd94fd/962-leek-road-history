@@ -2690,7 +2690,7 @@ export default function App() {
                     <>
                       <div
                         data-testid="private-archive-banner"
-                        className="print-hidden rounded-2xl bg-surface-muted border border-border-hairline px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+                        className="print-hidden rounded-2xl bg-paper-bg border border-border-hairline px-4 py-3 flex flex-wrap items-center justify-between gap-3"
                       >
                         <div className="space-y-0.5">
                           <p className="text-xs font-semibold uppercase tracking-wider text-potteries-brick">

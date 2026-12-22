@@ -477,13 +477,11 @@ function parseMapParamsWithDiagnostics(
 
   const rawMode = params.get('mapMode') ?? params.get('mode');
   if (rawMode !== null) {
-    if (
-      rawMode === 'split' ||
-      rawMode === 'fade' ||
-      rawMode === 'spyglass' ||
-      rawMode === 'side-by-side'
-    ) {
+    if (rawMode === 'fade' || rawMode === 'spyglass') {
       result.comparisonMode = rawMode;
+      hasAny = true;
+    } else if (rawMode === 'split' || rawMode === 'side-by-side') {
+      result.comparisonMode = 'fade';
       hasAny = true;
     } else if (rawMode.trim() !== '') {
       diagnostics.push({

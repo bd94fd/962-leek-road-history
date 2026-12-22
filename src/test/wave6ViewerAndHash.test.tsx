@@ -226,7 +226,7 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
     const parsed = parseHashState(richHash);
     expect(parsed.map?.base).toBe('nls-6inch-1st');
     expect(parsed.map?.historic).toBe('nls-natgrid-10k');
-    expect(parsed.map?.comparisonMode).toBe('split');
+    expect(parsed.map?.comparisonMode).toBe('fade');
     expect(parsed.map?.splitPercent).toBe(60);
     expect(parsed.map?.showAerialViews).toBe(true);
     expect(parsed.map?.tileMode).toBe('local');

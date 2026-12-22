@@ -131,14 +131,12 @@ describe('Simplified Mobile Map experience (< 768px)', () => {
     render(<HistoricMapTab onSelectImage={vi.fn()} onOpenStory={vi.fn()} />);
 
     const toolbar = screen.getByTestId('mobile-map-toolbar');
-    const eraToggle = within(toolbar).getByRole('group', {
-      name: 'Historic era vs Today map view',
-    });
-    const map1900Btn = within(eraToggle).getByRole('button', { name: '1900 Map' });
-    const todayBtn = within(eraToggle).getByRole('button', { name: 'Today' });
+    const toolbarButtons = within(toolbar).getAllByRole('button');
+    expect(toolbarButtons).toHaveLength(3);
 
-    expect(map1900Btn.getAttribute('aria-pressed')).toBe('true');
-    expect(todayBtn.getAttribute('aria-pressed')).toBe('false');
+    const eraToggleBtn = within(toolbar).getByRole('button', { name: /Switch to Today map/i });
+    expect(eraToggleBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(eraToggleBtn.textContent).toContain('1900 Map');
     expect(within(toolbar).getByRole('button', { name: 'Spyglass lens' })).toBeTruthy();
     expect(within(toolbar).getByRole('button', { name: 'Eras and fade controls' })).toBeTruthy();
 
@@ -150,13 +148,14 @@ describe('Simplified Mobile Map experience (< 768px)', () => {
     expect(screen.queryByTestId('mobile-map-pin-card')).toBeNull();
     expect(screen.queryByTestId('mobile-map-tools-drawer')).toBeNull();
 
-    // Switching cleanly between 1900 Map and Today
-    await user.click(todayBtn);
-    expect(todayBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(map1900Btn.getAttribute('aria-pressed')).toBe('false');
+    // Switching cleanly between 1900 Map and Today via the consolidated era toggle pill
+    await user.click(eraToggleBtn);
+    expect(eraToggleBtn.getAttribute('aria-pressed')).toBe('false');
+    expect(eraToggleBtn.textContent).toContain('Today');
 
-    await user.click(map1900Btn);
-    expect(map1900Btn.getAttribute('aria-pressed')).toBe('true');
+    await user.click(eraToggleBtn);
+    expect(eraToggleBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(eraToggleBtn.textContent).toContain('1900 Map');
   });
 
   it('opens a calm pin bottom card on mobile pin tap with photo, single sentence, Read the story, and Listen', async () => {
@@ -229,13 +228,14 @@ describe('Simplified Mobile Map experience (< 768px)', () => {
     const drawer = screen.getByTestId('mobile-map-tools-drawer');
     expect(toolsBtn.getAttribute('aria-expanded')).toBe('true');
 
-    // Theme filters & comparison modes are tucked cleanly inside the drawer
+    // Theme filters & comparison modes (Fade + Spyglass only; legacy Split/Dual removed)
     expect(
       within(drawer).getByRole('group', { name: 'Filter map pins by local theme' })
     ).toBeTruthy();
-    expect(within(drawer).getByRole('button', { name: 'Split Curtain' })).toBeTruthy();
+    expect(within(drawer).getByRole('button', { name: 'Fade Slider' })).toBeTruthy();
     expect(within(drawer).getByRole('button', { name: 'Spyglass Lens' })).toBeTruthy();
-    expect(within(drawer).getByRole('button', { name: 'Side-by-Side Dual Panes' })).toBeTruthy();
+    expect(within(drawer).queryByRole('button', { name: 'Split Curtain' })).toBeNull();
+    expect(within(drawer).queryByRole('button', { name: 'Side-by-Side Dual Panes' })).toBeNull();
 
     // Directory list is tucked behind a collapsible disclosure inside the drawer
     const browseBtn = within(drawer).getByRole('button', {

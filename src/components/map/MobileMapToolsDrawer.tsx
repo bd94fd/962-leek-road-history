@@ -201,14 +201,12 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
           <div
             role="group"
             aria-label="Time-travel comparison mode"
-            className="grid grid-cols-4 p-0.5 rounded-full bg-surface-muted border border-control-border"
+            className="grid grid-cols-2 p-0.5 rounded-full bg-surface-muted border border-control-border"
           >
             {(
               [
                 { id: 'fade', label: 'Fade', ariaLabel: 'Fade Slider' },
                 { id: 'spyglass', label: 'Spyglass', ariaLabel: 'Spyglass Lens' },
-                { id: 'split', label: 'Split', ariaLabel: 'Split Curtain' },
-                { id: 'side-by-side', label: 'Dual', ariaLabel: 'Side-by-Side Dual Panes' },
               ] as const
             ).map((item) => (
               <button
@@ -365,7 +363,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                   }}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                     active
-                      ? 'bg-ink-primary text-scrim-espresso border-ink-primary shadow-card'
+                      ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick shadow-card'
                       : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                   }`}
                 >
@@ -390,7 +388,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
               onClick={() => setTileMode('live')}
               className={`px-2.5 py-1.5 min-h-[40px] rounded-lg text-xs font-semibold border cursor-pointer ${
                 tileMode === 'live'
-                  ? 'bg-ink-primary text-scrim-espresso border-ink-primary'
+                  ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                   : 'bg-paper-bg text-ink-secondary border-control-border'
               }`}
             >

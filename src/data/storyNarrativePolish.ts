@@ -536,10 +536,10 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
         'Pinpoints where Victorian coal workings sat on the hillside right above Bucknall and Trent Terrace.',
     },
     {
-      file: 'pasttrack_1964_view_east_abbey_lane_38825.jpg',
+      file: 'pasttrack_1964_victoria_colliery_site_bucknall_38888.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'Bert Bentley’s October 1964 view across the cleared Hanley & Bucknall Colliery ground from Abbey Lane.',
+        'Bert Bentley’s September 1964 view from Hyndley Close across the cleared Victoria Colliery site in Bucknall.',
       whyItMatters:
         'Shows how completely the surface pithead buildings disappeared even while recorded shafts remain mapped underground.',
     },
@@ -979,7 +979,7 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
   ],
   'shelton-bar-ironworks-and-corridor-industry': [
     {
-      file: 'nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg',
+      file: 'nrm_1950s_1983_5236_56033_daily_herald_shelton_works.jpg',
       paragraphIndex: 0,
       whatItShows: 'A 1950s Daily Herald press photograph of Shelton Iron and Steel Works.',
       whyItMatters:
@@ -1014,12 +1014,12 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
   ],
   'corridor-friendly-societies-unions-whitley-council': [
     {
-      file: 'pasttrack_1910_1912_ancient_shepherds_milton_48508.jpg',
+      file: 'commons_2011_bucknall_new_road_hanley_2455197.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'Members of the Loyal Order of Ancient Shepherds (John Milton Lodge No. 1932) in 1910–1912.',
+        'Bucknall New Road descending toward Hanley along the corridor linking Trent Terrace to Northwood and 16 Bucknall Road.',
       whyItMatters:
-        'Shows a real local friendly-society lodge whose mutual-aid subscriptions protected corridor families from sickness and hardship.',
+        'Traces the exact corridor where the 1899 Oddfellows Juvenile Friendly Society and local mutual-aid lodges met.',
     },
     {
       file: 'bfa_1951_eaw036103_hanley_pottery_environs.jpg',

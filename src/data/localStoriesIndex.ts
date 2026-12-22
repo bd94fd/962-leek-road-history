@@ -3,7 +3,7 @@ import {
   getWalkingDistanceFromHome,
   type WalkingDistanceInfo,
 } from '../utils/walkingDistance';
-import type { CanonicalWalkingAdventureId } from './mapRegistry';
+import type { CanonicalWalkingAdventureId, HistoricOverlayId } from './mapRegistry';
 import type { StoryThemeId } from './storyThemes';
 import type { TimelineEra } from './types';
 
@@ -34,6 +34,8 @@ export interface LocalStorySummaryBase {
   era: string;
   landmarkId: string;
   heroImageFile: string;
+  preferredHistoricLayerId?: HistoricOverlayId;
+  focalMapYear?: number;
   galleryQuery: string;
   plateCount: number;
   lat: number;
@@ -177,7 +179,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
   {
     id: 'secret-wwi-gas-depot',
     title: 'Bucknall Saw Mills: Ground Landlord Charles James Homer & the WWI Gas Depot',
-    hook: 'From an 1875 Bucknall conveyance to ironmaster Charles James Homer through a secret First World War cylinder depot and 1963–1970 sell-offs, surviving deed catalogues trace a century of landholding along Abbey Road.',
+    hook: 'During the First World War, a secret nationalised depot on Abbey Road employed an all-female workforce who processed over 650,000 poison-gas cylinders—amid 459 recorded gas-escape incidents.',
     adventureId: 'coal-mills-secrets',
     routeTier: 'core',
     themeIds: ['industry', 'corridor'],
@@ -185,6 +187,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1871–1970',
     landmarkId: 'bucknall-saw-mills-gas-depot',
     heroImageFile: 'commons_2015_abbey_hulton_low_bridge_4630742.jpg',
+    focalMapYear: 1918,
     galleryQuery: 'Abbey Hulton',
     plateCount: 5,
     lat: 53.0291,
@@ -200,7 +203,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     timelineEras: ['Deep Time & Early', 'Victorian'],
     era: '1831–1932',
     landmarkId: 'hanley-bucknall-colliery',
-    heroImageFile: 'potteries_1925_adderley_green_colliery.jpg',
+    heroImageFile: 'pasttrack_1964_view_east_abbey_lane_38825.jpg',
     galleryQuery: 'colliery',
     plateCount: 26,
     lat: 53.0298,
@@ -264,7 +267,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     timelineEras: ['Interwar & WWII', 'Post-War'],
     era: '1930–2024',
     landmarkId: 'hanley-pottery-bucknall-new-road',
-    heroImageFile: 'bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg',
+    heroImageFile: 'pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg',
     galleryQuery: 'Pottery',
     plateCount: 22,
     lat: 53.0228,
@@ -313,6 +316,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1863–Today',
     landmarkId: 'hanley-park-registered-garden',
     heroImageFile: 'commons_2021_hanley_park_bandstand_and_pavilion_6758938.jpg',
+    preferredHistoricLayerId: 'hanley-park-plans-1897',
+    focalMapYear: 1897,
     galleryQuery: 'Hanley Park',
     plateCount: 52,
     lat: 53.0146,
@@ -505,6 +510,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: 'c.1900–2026',
     landmarkId: '962-leek-road',
     heroImageFile: 'facade_966_964_962_leek_road.png',
+    preferredHistoricLayerId: 'nls-natgrid-1250',
+    focalMapYear: 1955,
     galleryQuery: 'Trent Terrace',
     plateCount: 10,
     lat: 53.02656,
@@ -537,6 +544,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1950–2019',
     landmarkId: 'dividy-road-bucknall',
     heroImageFile: 'commons_2014_dividy_road_a5272_geograph_4068653.jpg',
+    preferredHistoricLayerId: 'nls-natgrid-10k',
+    focalMapYear: 1959,
     galleryQuery: 'Bentilee',
     plateCount: 10,
     lat: 53.0202,
@@ -584,7 +593,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     timelineEras: ['Georgian', 'Victorian', 'Interwar & WWII'],
     era: '1786–1971',
     landmarkId: 'bucknall-methodist-pentecostal-chapels',
-    heroImageFile: 'commons_2017_bethesda_chapel_albion_street_geograph_5614250.jpg',
+    heroImageFile: 'va_o17245_bethesda_methodist_chapel.jpg',
     galleryQuery: 'Chapel',
     plateCount: 10,
     lat: 53.02836,
@@ -632,7 +641,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     timelineEras: ['Victorian', 'Edwardian & WWI', 'Post-War'],
     era: '1862–1975',
     landmarkId: 'hanley-deep-pit-central-forest-park',
-    heroImageFile: 'bfa_epw028009.jpg',
+    heroImageFile: 'nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg',
     galleryQuery: 'Shelton',
     plateCount: 6,
     lat: 53.0305,
@@ -664,9 +673,9 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     timelineEras: ['Victorian', 'Edwardian & WWI', 'Interwar & WWII'],
     era: '1843–1934',
     landmarkId: 'northwood-park-hanley',
-    heroImageFile: 'va_o1767373_seal_of_the_corporation_of.jpg',
+    heroImageFile: 'pasttrack_1910_1912_ancient_shepherds_milton_48508.jpg',
     galleryQuery: 'Hanley',
-    plateCount: 4,
+    plateCount: 3,
     lat: 53.02815,
     lon: -2.16589,
   },

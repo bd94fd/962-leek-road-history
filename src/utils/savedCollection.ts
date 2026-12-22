@@ -600,11 +600,11 @@ export function toggleSavedSource(sourceId: string): boolean {
   return toggleSavedItem('source', sourceId);
 }
 
-export function toggleSavedStory(storyId: string): boolean {
+function toggleSavedStory(storyId: string): boolean {
   return toggleSavedItem('story', storyId);
 }
 
-export function toggleSavedLandmark(landmarkId: string): boolean {
+function toggleSavedLandmark(landmarkId: string): boolean {
   return toggleSavedItem('landmark', landmarkId);
 }
 

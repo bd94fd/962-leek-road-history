@@ -2058,6 +2058,7 @@ function HistoricMapTab({
             onPrintTrail={onPrintTrail}
             isPreparingPrint={isPreparingPrint}
             focusedItemId={focusedItemId}
+            focusedStoryId={focusedStoryId}
             onReturnToSearch={onReturnToSearch}
             onClearFocus={onClearFocus}
             selectedLandmark={filters.selectedLandmark}

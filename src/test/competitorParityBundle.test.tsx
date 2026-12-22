@@ -420,13 +420,7 @@ describe('Competitor Parity Bundle — All 8 Improvements', () => {
       expect(ris).toContain(`#tab=explore&story=${LOCAL_STORIES[0].id}`);
     });
 
-    it('renders StoryReaderModal Cite toggle and 7-style citation panel', async () => {
-      const writeText = vi.fn().mockResolvedValue(undefined);
-      Object.defineProperty(navigator, 'clipboard', {
-        configurable: true,
-        value: { writeText },
-      });
-
+    it('keeps public StoryReaderModal free of legacy Cite chrome while preserving citation formatters', async () => {
       const enriched = ENRICHED_LOCAL_STORIES[0];
       expect(enriched).toBeTruthy();
 
@@ -441,20 +435,9 @@ describe('Competitor Parity Bundle — All 8 Improvements', () => {
         />
       );
 
-      const citeToggle = screen.getByTestId('story-cite-toggle');
+      expect(screen.queryByTestId('story-cite-toggle')).toBeNull();
       expect(screen.queryByTestId('story-citation-panel')).toBeNull();
-      fireEvent.click(citeToggle);
-
-      const panel = screen.getByTestId('story-citation-panel');
-      expect(panel.textContent).toContain('BibTeX');
-      expect(panel.textContent).toContain('RIS');
-      const copyBtn = screen.getByRole('button', { name: /Copy citation/i });
-      fireEvent.click(copyBtn);
-      await vi.waitFor(() => {
-        expect(writeText).toHaveBeenCalledWith(
-          expect.stringContaining(`#tab=explore&story=${enriched.id}`)
-        );
-      });
+      expect(screen.queryByTestId('story-save-toggle')).toBeNull();
     });
   });
 

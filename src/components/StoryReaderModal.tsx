@@ -1,5 +1,4 @@
 import {
-  Bookmark,
   BookOpen,
   Check,
   ChevronDown,
@@ -8,7 +7,6 @@ import {
   Clock,
   Columns2,
   Compass,
-  Copy,
   Expand,
   ExternalLink,
   FileText,
@@ -57,16 +55,10 @@ import {
 import type { GalleryItem, TimelineEvent } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
-import { CITATION_STYLES, formatStoryCitation, useCitationStyle } from '../utils/citationFormat';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
-import {
-  DESKTOP_MODAL_RADIUS_CLASS,
-  DISCLOSURE_REVEAL_CLASS,
-  getRotatingChevronClass,
-} from '../utils/overlayPrimitives';
+import { DESKTOP_MODAL_RADIUS_CLASS, DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
 import { createRetryableLazy } from '../utils/retryableLazy';
-import { toggleSavedStory, useIsSavedItem } from '../utils/savedCollection';
 import { shareStoryLink } from '../utils/shareStory';
 import {
   getCachedStoryManifest,
@@ -401,8 +393,23 @@ function StoryReaderModalInner({
   onNavigateRef.current = onNavigate;
   onNavigateIdRef.current = onNavigateId;
 
-  const isStorySaved = useIsSavedItem('story', story.id);
-  const storyMapLayer = useMemo(() => selectHistoricLayerForStory(story), [story]);
+  const storyMapLayer = useMemo(
+    () =>
+      selectHistoricLayerForStory({
+        era: story.era,
+        lat: story.landmark?.lat,
+        lon: story.landmark?.lon,
+        preferredHistoricLayerId: story.preferredHistoricLayerId,
+        focalMapYear: story.focalMapYear,
+      }),
+    [
+      story.era,
+      story.landmark?.lat,
+      story.landmark?.lon,
+      story.preferredHistoricLayerId,
+      story.focalMapYear,
+    ]
+  );
   const [transcriptOpen, setTranscriptOpen] = useState(false);
   const [manifestDurationSec, setManifestDurationSec] = useState<number | undefined>(undefined);
   const [spokenScriptState, setSpokenScriptState] = useState<{
@@ -599,13 +606,6 @@ function StoryReaderModalInner({
     successDurationMs: 2600,
     failureDurationMs: 2600,
   });
-  const [citePanelOpen, setCitePanelOpen] = useState(false);
-  const [citationStyle, setCitationStyle] = useCitationStyle();
-  const {
-    copied: copiedStoryCitation,
-    copy: copyStoryCitation,
-    reset: resetCitationStatus,
-  } = useCopyFeedback();
   const sourcesDetailsRef = useRef<HTMLDetailsElement | null>(null);
   const thenAndNowSectionRef = useRef<HTMLDivElement | null>(null);
 
@@ -650,34 +650,8 @@ function StoryReaderModalInner({
   useEffect(() => {
     if (!story.id) return;
     setActiveComparisonPairId(comparisonPairIds[0] ?? null);
-    setCitePanelOpen(false);
     resetShareStatus();
-    resetCitationStatus();
-  }, [story.id, comparisonPairIds, resetShareStatus, resetCitationStatus]);
-
-  const handleCopyStoryCitation = useCallback(async () => {
-    const formatted = formatStoryCitation(
-      {
-        id: story.id,
-        title: story.title,
-        era: story.era,
-        hook: story.hook,
-        landmarkId: story.landmarkId,
-        landmarkTitle: story.landmark?.title,
-      },
-      citationStyle
-    );
-    await copyStoryCitation(formatted);
-  }, [
-    citationStyle,
-    copyStoryCitation,
-    story.era,
-    story.hook,
-    story.id,
-    story.landmark?.title,
-    story.landmarkId,
-    story.title,
-  ]);
+  }, [story.id, comparisonPairIds, resetShareStatus]);
 
   const handleShareStory = useCallback(async () => {
     const outcome = await shareStoryLink({
@@ -839,8 +813,8 @@ function StoryReaderModalInner({
       <div className="lightbox-panel-reveal flex flex-col h-full w-full overflow-hidden">
         {/* Top Trail Progress Bar */}
         <header className="shrink-0 bg-paper-bg border-b border-border-hairline">
-          <div className="px-4 sm:px-6 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2">
-            <div className="w-full sm:w-auto min-w-0 flex items-center gap-2">
+          <div className="px-3 sm:px-6 py-1.5 sm:py-2.5 flex items-center justify-between gap-1.5 sm:gap-2">
+            <div className="min-w-0 flex items-center gap-1.5 sm:gap-2">
               <span
                 className="w-2.5 h-2.5 rounded-full shrink-0"
                 style={{ backgroundColor: trailAccent }}
@@ -851,61 +825,15 @@ function StoryReaderModalInner({
                   Story {safeIndex + 1} of {stories.length}
                 </span>
                 {adventure && (
-                  <>
+                  <span className="hidden sm:inline">
                     <span aria-hidden="true"> · </span>
-                    <span className="text-ink-secondary sm:text-ink-primary font-medium sm:font-semibold">
-                      {adventure.shortTitle}
-                    </span>
-                  </>
+                    <span className="text-ink-primary font-semibold">{adventure.shortTitle}</span>
+                  </span>
                 )}
               </p>
             </div>
 
-            <div className="w-full sm:w-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
-              <button
-                type="button"
-                data-testid="story-save-toggle"
-                aria-pressed={isStorySaved}
-                onClick={() => toggleSavedStory(story.id)}
-                aria-label={
-                  isStorySaved
-                    ? `Saved in research pack, remove: ${story.title}`
-                    : `Save story to research pack: ${story.title}`
-                }
-                className={`inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[40px] px-2.5 sm:px-3 py-2 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
-                  isStorySaved
-                    ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick hover:bg-potteries-brick-hover'
-                    : 'bg-surface-muted text-ink-primary hover:bg-card-surface border-control-border'
-                }`}
-              >
-                <Bookmark
-                  className={`w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 ${isStorySaved ? 'fill-current' : ''}`}
-                  aria-hidden="true"
-                />
-                <span className="hidden sm:inline">{isStorySaved ? 'Saved' : 'Save'}</span>
-              </button>
-
-              <button
-                type="button"
-                data-testid="story-cite-toggle"
-                aria-expanded={citePanelOpen}
-                aria-controls="story-citation-panel"
-                onClick={() => setCitePanelOpen((prev) => !prev)}
-                aria-label={`Cite story: ${story.title}`}
-                className={`inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[40px] px-2.5 sm:px-3 py-2 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
-                  citePanelOpen
-                    ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
-                    : 'bg-surface-muted text-ink-primary hover:bg-card-surface border-control-border'
-                }`}
-              >
-                <Copy className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
-                <span className="hidden sm:inline">Cite</span>
-                <ChevronDown
-                  className={`hidden sm:inline ${getRotatingChevronClass(citePanelOpen)}`}
-                  aria-hidden="true"
-                />
-              </button>
-
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <CopyActionButton
                 copied={Boolean(shareStatus)}
                 idleLabel="Share"
@@ -932,7 +860,7 @@ function StoryReaderModalInner({
                   onShowOnMap(story.landmarkId, story.adventureId, story.id, storyMapLayer.layerId);
                 }}
                 aria-label={`Explore on the ${storyMapLayer.yearLabel} Map`}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold transition-colors cursor-pointer shadow-card"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold transition-colors cursor-pointer shadow-card whitespace-nowrap"
               >
                 <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>
@@ -946,66 +874,12 @@ function StoryReaderModalInner({
                 type="button"
                 onClick={handleClose}
                 aria-label="Close story"
-                className="ml-auto sm:ml-0 inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-surface-muted text-ink-primary hover:bg-border-hairline border border-control-border transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-surface-muted text-ink-primary hover:bg-border-hairline border border-control-border transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
           </div>
-
-          {/* Collapsible 7-style Story Citation Panel */}
-          {citePanelOpen && (
-            <div
-              id="story-citation-panel"
-              data-testid="story-citation-panel"
-              className={`${DISCLOSURE_REVEAL_CLASS} px-4 sm:px-6 py-2 bg-surface-muted/80 border-t border-border-hairline flex flex-wrap items-center justify-between gap-2`}
-            >
-              {/* biome-ignore lint/a11y/useSemanticElements: compact segmented citation format control uses ARIA group */}
-              <div
-                role="group"
-                aria-label="Story citation format"
-                className="inline-flex flex-wrap items-center gap-1"
-              >
-                {CITATION_STYLES.map((style) => (
-                  <button
-                    key={style.id}
-                    type="button"
-                    aria-pressed={citationStyle === style.id}
-                    onClick={() => setCitationStyle(style.id)}
-                    className={`px-2 py-1 min-h-[32px] rounded-md text-xs font-mono-ref font-semibold cursor-pointer transition-colors ${
-                      citationStyle === style.id
-                        ? 'bg-potteries-brick text-scrim-espresso'
-                        : 'bg-card-surface text-ink-secondary border border-control-border hover:text-ink-primary'
-                    }`}
-                  >
-                    {style.label}
-                  </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                data-testid="story-copy-citation-btn"
-                onClick={() => void handleCopyStoryCitation()}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
-                  copiedStoryCitation
-                    ? 'bg-[#2B593F] text-white'
-                    : 'bg-ink-primary text-scrim-espresso hover:bg-potteries-brick'
-                }`}
-              >
-                {copiedStoryCitation ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Copy citation</span>
-                  </>
-                )}
-              </button>
-            </div>
-          )}
 
           {/* Thin Trail-Coloured Progress Bar */}
           <div className="h-1 w-full bg-border-hairline overflow-hidden" aria-hidden="true">
@@ -1030,11 +904,10 @@ function StoryReaderModalInner({
         <div ref={scrollBodyRef} className="flex-1 min-h-0 overflow-y-auto">
           <div
             key={story.id}
-            className="view-reveal px-4 sm:px-8 pt-3 sm:pt-5 pb-7 space-y-4 sm:space-y-6 max-w-2xl mx-auto"
+            className="view-reveal px-4 sm:px-8 pt-2.5 sm:pt-5 pb-7 space-y-3 sm:space-y-6 max-w-2xl mx-auto"
           >
-            {/* Refined Arched Archival Photo Hero */}
             {/* Story Title & Hook (narrative-first above the fold on mobile) */}
-            <div className="space-y-2.5 pb-4 border-b border-border-hairline">
+            <div className="space-y-2 sm:space-y-2.5 pb-3 sm:pb-4 border-b border-border-hairline">
               <h2
                 id="story-reader-title"
                 className="text-2xl sm:text-3xl font-semibold text-ink-primary leading-tight"
@@ -1121,7 +994,7 @@ function StoryReaderModalInner({
               <section
                 data-testid="story-waveform-audio-deck"
                 aria-label="Listen Together read-aloud player"
-                className="rounded-2xl bg-card-surface border border-border-hairline p-4 sm:p-5 space-y-3 shadow-card"
+                className="rounded-2xl bg-card-surface border border-border-hairline p-3 sm:p-5 space-y-2 sm:space-y-3 shadow-card"
               >
                 {speechAvailable ? (
                   <>
@@ -1362,290 +1235,295 @@ function StoryReaderModalInner({
               </section>
             )}
 
-            {heroGalleryItem &&
-              (() => {
-                const heroFrameAspect = 16 / 10;
-                const useHeroMatte = shouldUseArchivalMatte(
-                  heroGalleryItem.variant,
-                  heroFrameAspect
-                );
-                return (
-                  <figure className="bg-surface-muted rounded-2xl sm:rounded-3xl border border-border-hairline p-1.5 sm:p-4 space-y-2 shadow-card">
-                    <div
-                      data-story-hero-media-mode={useHeroMatte ? 'matte' : 'cover'}
-                      className={`relative group rounded-t-2xl sm:rounded-t-[2.25rem] rounded-b-xl sm:rounded-b-2xl overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#1F5E5B] ${
-                        useHeroMatte ? 'bg-surface-muted/70' : 'bg-[#1A1816]'
-                      }`}
-                    >
-                      <ResponsivePicture
-                        file={heroGalleryItem.file}
-                        alt={heroGalleryItem.alt}
-                        variant={heroGalleryItem.variant}
-                        mode="display"
-                        sizes="(min-width: 768px) 672px, 100vw"
-                        width={heroGalleryItem.variant?.width ?? 1200}
-                        height={heroGalleryItem.variant?.height ?? 800}
-                        loading="eager"
-                        decoding="async"
-                        pictureClassName={
-                          useHeroMatte
-                            ? 'flex items-center justify-center w-full aspect-[16/10] max-h-[220px] sm:max-h-[360px] p-1.5 sm:p-2'
-                            : 'block w-full aspect-[16/10] max-h-[220px] sm:max-h-[360px]'
-                        }
-                        className={
-                          useHeroMatte
-                            ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
-                            : 'w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
-                        }
-                      />
-                      {!useHeroMatte && (
-                        <>
-                          <div
-                            data-testid="story-hero-scrim"
-                            aria-hidden="true"
-                            className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-scrim-espresso/75 to-transparent"
-                          />
-                          <div className="absolute bottom-3 left-3 right-3 sm:right-32 flex flex-wrap items-center gap-1.5 pointer-events-none">
+            <div className="flex flex-col gap-4 sm:gap-6">
+              {heroGalleryItem &&
+                (() => {
+                  const heroFrameAspect = 16 / 10;
+                  const useHeroMatte = shouldUseArchivalMatte(
+                    heroGalleryItem.variant,
+                    heroFrameAspect
+                  );
+                  return (
+                    <figure className="order-2 sm:order-1 bg-surface-muted rounded-2xl sm:rounded-3xl border border-border-hairline p-1.5 sm:p-4 space-y-2 shadow-card">
+                      <div
+                        data-story-hero-media-mode={useHeroMatte ? 'matte' : 'cover'}
+                        className={`relative group rounded-t-2xl sm:rounded-t-[2.25rem] rounded-b-xl sm:rounded-b-2xl overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#1F5E5B] ${
+                          useHeroMatte ? 'bg-surface-muted/70' : 'bg-[#1A1816]'
+                        }`}
+                      >
+                        <ResponsivePicture
+                          file={heroGalleryItem.file}
+                          alt={heroGalleryItem.alt}
+                          variant={heroGalleryItem.variant}
+                          mode="display"
+                          sizes="(min-width: 768px) 672px, 100vw"
+                          width={heroGalleryItem.variant?.width ?? 1200}
+                          height={heroGalleryItem.variant?.height ?? 800}
+                          loading="eager"
+                          decoding="async"
+                          pictureClassName={
+                            useHeroMatte
+                              ? 'flex items-center justify-center w-full aspect-[16/10] max-h-[220px] sm:max-h-[360px] p-1.5 sm:p-2'
+                              : 'block w-full aspect-[16/10] max-h-[220px] sm:max-h-[360px]'
+                          }
+                          className={
+                            useHeroMatte
+                              ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
+                              : 'w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none'
+                          }
+                        />
+                        {!useHeroMatte && (
+                          <>
+                            <div
+                              data-testid="story-hero-scrim"
+                              aria-hidden="true"
+                              className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-scrim-espresso/75 to-transparent"
+                            />
+                            <div className="absolute bottom-3 left-3 right-3 sm:right-32 flex flex-wrap items-center gap-1.5 pointer-events-none">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
+                                <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                                <span>{storyDistanceLabel}</span>
+                              </span>
+                              <span className="px-2.5 py-1 rounded-full bg-scrim-espresso/85 text-ink-primary border border-white/15 backdrop-blur-xs text-xs font-semibold tabular-nums shadow-card">
+                                {story.era}
+                              </span>
+                            </div>
+                          </>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
+                          aria-label={
+                            useHeroMatte ? `Zoom photograph: ${heroGalleryItem.caption}` : undefined
+                          }
+                          className="absolute inset-0 z-10 flex items-start sm:items-end justify-end p-3 cursor-pointer focus:outline-hidden"
+                        >
+                          {!useHeroMatte && (
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-scrim-espresso/75 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
+                              <Expand className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>Tap to zoom</span>
+                              <span className="sr-only">
+                                {' '}
+                                photograph: {heroGalleryItem.caption}
+                              </span>
+                            </span>
+                          )}
+                        </button>
+                      </div>
+                      {useHeroMatte && (
+                        <div
+                          data-testid="story-hero-matte-meta"
+                          className="flex flex-wrap items-center justify-between gap-2 px-1"
+                        >
+                          <div className="flex flex-wrap items-center gap-1.5">
                             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
                               <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                               <span>{storyDistanceLabel}</span>
                             </span>
-                            <span className="px-2.5 py-1 rounded-full bg-scrim-espresso/85 text-ink-primary border border-white/15 backdrop-blur-xs text-xs font-semibold tabular-nums shadow-card">
+                            <span className="px-2.5 py-1 rounded-full bg-card-surface text-ink-primary border border-border-hairline text-xs font-semibold tabular-nums shadow-card">
                               {story.era}
                             </span>
                           </div>
-                        </>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
-                        aria-label={
-                          useHeroMatte ? `Zoom photograph: ${heroGalleryItem.caption}` : undefined
-                        }
-                        className="absolute inset-0 z-10 flex items-start sm:items-end justify-end p-3 cursor-pointer focus:outline-hidden"
-                      >
-                        {!useHeroMatte && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-scrim-espresso/75 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
+                          <button
+                            type="button"
+                            onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-card-surface text-ink-primary border border-control-border hover:bg-potteries-brick hover:text-scrim-espresso text-xs font-medium transition-colors cursor-pointer"
+                          >
                             <Expand className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Tap to zoom</span>
                             <span className="sr-only"> photograph: {heroGalleryItem.caption}</span>
-                          </span>
-                        )}
-                      </button>
-                    </div>
-                    {useHeroMatte && (
-                      <div
-                        data-testid="story-hero-matte-meta"
-                        className="flex flex-wrap items-center justify-between gap-2 px-1"
-                      >
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
-                            <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>{storyDistanceLabel}</span>
-                          </span>
-                          <span className="px-2.5 py-1 rounded-full bg-card-surface text-ink-primary border border-border-hairline text-xs font-semibold tabular-nums shadow-card">
-                            {story.era}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-card-surface text-ink-primary border border-control-border hover:bg-potteries-brick hover:text-scrim-espresso text-xs font-medium transition-colors cursor-pointer"
-                        >
-                          <Expand className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Tap to zoom</span>
-                          <span className="sr-only"> photograph: {heroGalleryItem.caption}</span>
-                        </button>
-                      </div>
-                    )}
-                    <figcaption className="px-1 text-copy-secondary text-ink-secondary">
-                      <strong className="text-ink-primary">{heroGalleryItem.date}</strong> ·{' '}
-                      {heroGalleryItem.caption}
-                    </figcaption>
-                  </figure>
-                );
-              })()}
-
-            {/* Read-Aloud Story Paragraphs (airy Option A editorial typography) */}
-            <div
-              data-testid="story-reader-paragraphs"
-              className="space-y-4 sm:space-y-5 text-[17px] sm:text-[18px] leading-[1.8] text-ink-primary"
-            >
-              {!fullStory && manifestStatus === 'loading' ? (
-                <div
-                  role="status"
-                  aria-live="polite"
-                  data-testid="story-reader-loading-skeleton"
-                  className="space-y-4 py-2 animate-pulse motion-reduce:animate-none"
-                >
-                  <span className="sr-only">Loading story details…</span>
-                  <div className="space-y-2">
-                    <div className="h-4 w-full rounded bg-surface-muted" />
-                    <div className="h-4 w-11/12 rounded bg-surface-muted" />
-                    <div className="h-4 w-4/5 rounded bg-surface-muted" />
-                  </div>
-                  <div className="space-y-2">
-                    <div className="h-4 w-full rounded bg-surface-muted" />
-                    <div className="h-4 w-10/12 rounded bg-surface-muted" />
-                    <div className="h-4 w-3/4 rounded bg-surface-muted" />
-                  </div>
-                </div>
-              ) : !fullStory && manifestStatus === 'error' ? (
-                <div
-                  role="alert"
-                  data-testid="story-reader-load-error"
-                  className="rounded-2xl bg-surface-muted border border-border-hairline p-4 sm:p-5 space-y-3"
-                >
-                  <p className="text-sm font-semibold text-ink-primary m-0">
-                    Could not load the full story right now.
-                  </p>
-                  <p className="text-copy-secondary text-ink-secondary m-0">
-                    Check your connection and try again to read the full paragraphs, Quick Fact, and
-                    map clue.
-                  </p>
-                  <button
-                    type="button"
-                    data-testid="story-reader-retry-btn"
-                    onClick={() => {
-                      setManifestStatus('loading');
-                      setManifestRetryCount((prev) => prev + 1);
-                    }}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
-                  >
-                    <span>Retry</span>
-                  </button>
-                </div>
-              ) : (
-                story.paragraphs.map((paragraph, idx) => {
-                  const segIdx = Math.min(Math.max(1, speechSegments.length - 1), idx + 1);
-                  const isActiveSegment =
-                    (isPlaying || Boolean(speechError)) && currentSegmentIndex === segIdx;
-                  const inlinePhotos = inlinePhotosByParagraph.get(idx) ?? [];
-                  return (
-                    <div key={paragraph} className="space-y-3.5">
-                      <div
-                        ref={(el) => {
-                          segmentRefs.current[segIdx] = el;
-                        }}
-                        aria-current={isActiveSegment ? 'true' : undefined}
-                        data-active-segment={isActiveSegment ? 'true' : undefined}
-                        className={`flex items-start gap-2.5 rounded-r-xl border-l-4 transition-[background-color,border-color] duration-200 ${
-                          isActiveSegment
-                            ? 'border-potteries-brick bg-potteries-brick/10 pl-3.5 pr-2.5 py-2 text-ink-primary'
-                            : 'border-transparent pl-0 py-0.5'
-                        }`}
-                      >
-                        <p className="flex-1 min-w-0 m-0">{paragraph}</p>
-                        {speechAvailable && (
-                          <button
-                            type="button"
-                            onClick={() => audioActions.playStory(story, queueIds, segIdx)}
-                            aria-label={`Read aloud from paragraph ${idx + 1}`}
-                            title={`Listen from paragraph ${idx + 1}`}
-                            className={`shrink-0 mt-0.5 inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border transition-colors cursor-pointer ${
-                              isActiveSegment
-                                ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
-                                : 'bg-surface-muted text-potteries-brick border-control-border hover:bg-potteries-brick hover:text-scrim-espresso'
-                            }`}
-                          >
-                            <Volume2 className="w-4 h-4" aria-hidden="true" />
                           </button>
-                        )}
-                      </div>
+                        </div>
+                      )}
+                      <figcaption className="px-1 text-copy-secondary text-ink-secondary">
+                        <strong className="text-ink-primary">{heroGalleryItem.date}</strong> ·{' '}
+                        {heroGalleryItem.caption}
+                      </figcaption>
+                    </figure>
+                  );
+                })()}
 
-                      {inlinePhotos.map(({ cue, plate }) => {
-                        const useInlineMatte = shouldUseArchivalMatte(plate.variant, 16 / 10);
-                        return (
-                          <figure
-                            key={cue.file}
-                            data-testid="story-inline-photo"
-                            data-paragraph-index={idx}
-                            data-audio-synced={isActiveSegment ? 'true' : undefined}
-                            className={`rounded-2xl border p-3 sm:p-3.5 space-y-2.5 shadow-card transition-[border-color,box-shadow,background-color] duration-200 ${
-                              isActiveSegment
-                                ? 'bg-card-surface border-potteries-brick ring-2 ring-potteries-brick/25'
-                                : 'bg-surface-muted border-border-hairline'
-                            }`}
-                          >
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="text-xs font-semibold text-ink-secondary tabular-nums">
-                                {plate.date}
-                              </span>
-                              {isActiveSegment && (
-                                <span
-                                  data-testid="story-inline-photo-active-badge"
-                                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold"
-                                >
-                                  <Volume2 className="w-3 h-3 shrink-0" aria-hidden="true" />
-                                  <span>Now narrating</span>
-                                </span>
-                              )}
-                            </div>
-
+              {/* Read-Aloud Story Paragraphs (narrative-first above hero photo on mobile) */}
+              <div
+                data-testid="story-reader-paragraphs"
+                className="order-1 sm:order-2 space-y-4 sm:space-y-5 text-[17px] sm:text-[18px] leading-[1.8] text-ink-primary"
+              >
+                {!fullStory && manifestStatus === 'loading' ? (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    data-testid="story-reader-loading-skeleton"
+                    className="space-y-4 py-2 animate-pulse motion-reduce:animate-none"
+                  >
+                    <span className="sr-only">Loading story details…</span>
+                    <div className="space-y-2">
+                      <div className="h-4 w-full rounded bg-surface-muted" />
+                      <div className="h-4 w-11/12 rounded bg-surface-muted" />
+                      <div className="h-4 w-4/5 rounded bg-surface-muted" />
+                    </div>
+                    <div className="space-y-2">
+                      <div className="h-4 w-full rounded bg-surface-muted" />
+                      <div className="h-4 w-10/12 rounded bg-surface-muted" />
+                      <div className="h-4 w-3/4 rounded bg-surface-muted" />
+                    </div>
+                  </div>
+                ) : !fullStory && manifestStatus === 'error' ? (
+                  <div
+                    role="alert"
+                    data-testid="story-reader-load-error"
+                    className="rounded-2xl bg-surface-muted border border-border-hairline p-4 sm:p-5 space-y-3"
+                  >
+                    <p className="text-sm font-semibold text-ink-primary m-0">
+                      Could not load the full story right now.
+                    </p>
+                    <p className="text-copy-secondary text-ink-secondary m-0">
+                      Check your connection and try again to read the full paragraphs, Quick Fact,
+                      and map clue.
+                    </p>
+                    <button
+                      type="button"
+                      data-testid="story-reader-retry-btn"
+                      onClick={() => {
+                        setManifestStatus('loading');
+                        setManifestRetryCount((prev) => prev + 1);
+                      }}
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
+                    >
+                      <span>Retry</span>
+                    </button>
+                  </div>
+                ) : (
+                  story.paragraphs.map((paragraph, idx) => {
+                    const segIdx = Math.min(Math.max(1, speechSegments.length - 1), idx + 1);
+                    const isActiveSegment =
+                      (isPlaying || Boolean(speechError)) && currentSegmentIndex === segIdx;
+                    const inlinePhotos = inlinePhotosByParagraph.get(idx) ?? [];
+                    return (
+                      <div key={paragraph} className="space-y-3.5">
+                        <div
+                          ref={(el) => {
+                            segmentRefs.current[segIdx] = el;
+                          }}
+                          aria-current={isActiveSegment ? 'true' : undefined}
+                          data-active-segment={isActiveSegment ? 'true' : undefined}
+                          className={`flex items-start gap-2.5 rounded-r-xl border-l-4 transition-[background-color,border-color] duration-200 ${
+                            isActiveSegment
+                              ? 'border-potteries-brick bg-potteries-brick/10 pl-3.5 pr-2.5 py-2 text-ink-primary'
+                              : 'border-transparent pl-0 py-0.5'
+                          }`}
+                        >
+                          <p className="flex-1 min-w-0 m-0">{paragraph}</p>
+                          {speechAvailable && (
                             <button
                               type="button"
-                              onClick={() => onSelectImage(plate, storyPhotos)}
-                              aria-label={`Zoom photograph: ${plate.caption}`}
-                              className={`group relative block w-full rounded-xl overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${
-                                useInlineMatte ? 'bg-paper-bg/80' : 'bg-scrim-espresso'
+                              onClick={() => audioActions.playStory(story, queueIds, segIdx)}
+                              aria-label={`Read aloud from paragraph ${idx + 1}`}
+                              title={`Listen from paragraph ${idx + 1}`}
+                              className={`shrink-0 mt-0.5 inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border transition-colors cursor-pointer ${
+                                isActiveSegment
+                                  ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                                  : 'bg-surface-muted text-potteries-brick border-control-border hover:bg-potteries-brick hover:text-scrim-espresso'
                               }`}
                             >
-                              <span
-                                className={
-                                  useInlineMatte
-                                    ? 'flex items-center justify-center w-full aspect-[16/10] max-h-[260px] p-1.5'
-                                    : 'block w-full aspect-[16/10] max-h-[260px]'
-                                }
+                              <Volume2 className="w-4 h-4" aria-hidden="true" />
+                            </button>
+                          )}
+                        </div>
+
+                        {inlinePhotos.map(({ cue, plate }) => {
+                          const useInlineMatte = shouldUseArchivalMatte(plate.variant, 16 / 10);
+                          return (
+                            <figure
+                              key={cue.file}
+                              data-testid="story-inline-photo"
+                              data-paragraph-index={idx}
+                              data-audio-synced={isActiveSegment ? 'true' : undefined}
+                              className={`rounded-2xl border p-3 sm:p-3.5 space-y-2.5 shadow-card transition-[border-color,box-shadow,background-color] duration-200 ${
+                                isActiveSegment
+                                  ? 'bg-card-surface border-potteries-brick ring-2 ring-potteries-brick/25'
+                                  : 'bg-surface-muted border-border-hairline'
+                              }`}
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="text-xs font-semibold text-ink-secondary tabular-nums">
+                                  {plate.date}
+                                </span>
+                                {isActiveSegment && (
+                                  <span
+                                    data-testid="story-inline-photo-active-badge"
+                                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold"
+                                  >
+                                    <Volume2 className="w-3 h-3 shrink-0" aria-hidden="true" />
+                                    <span>Now narrating</span>
+                                  </span>
+                                )}
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() => onSelectImage(plate, storyPhotos)}
+                                aria-label={`Zoom photograph: ${plate.caption}`}
+                                className={`group relative block w-full rounded-xl overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${
+                                  useInlineMatte ? 'bg-paper-bg/80' : 'bg-scrim-espresso'
+                                }`}
                               >
-                                <ResponsivePicture
-                                  file={plate.file}
-                                  alt={plate.alt}
-                                  variant={plate.variant}
-                                  mode="display"
-                                  sizes="(min-width: 768px) 620px, 95vw"
-                                  width={plate.variant?.width ?? 1200}
-                                  height={plate.variant?.height ?? 800}
-                                  loading="lazy"
-                                  decoding="async"
-                                  pictureClassName={
-                                    useInlineMatte
-                                      ? 'flex items-center justify-center w-full h-full'
-                                      : 'block w-full h-full'
-                                  }
+                                <span
                                   className={
                                     useInlineMatte
-                                      ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
-                                      : 'w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
+                                      ? 'flex items-center justify-center w-full aspect-[16/10] max-h-[260px] p-1.5'
+                                      : 'block w-full aspect-[16/10] max-h-[260px]'
                                   }
-                                />
-                              </span>
-                              <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-scrim-espresso/80 text-ink-primary border border-white/15 text-xs font-medium backdrop-blur-xs">
-                                <Expand className="w-3 h-3 shrink-0" aria-hidden="true" />
-                                <span>Zoom</span>
-                              </span>
-                            </button>
+                                >
+                                  <ResponsivePicture
+                                    file={plate.file}
+                                    alt={plate.alt}
+                                    variant={plate.variant}
+                                    mode="display"
+                                    sizes="(min-width: 768px) 620px, 95vw"
+                                    width={plate.variant?.width ?? 1200}
+                                    height={plate.variant?.height ?? 800}
+                                    loading="lazy"
+                                    decoding="async"
+                                    pictureClassName={
+                                      useInlineMatte
+                                        ? 'flex items-center justify-center w-full h-full'
+                                        : 'block w-full h-full'
+                                    }
+                                    className={
+                                      useInlineMatte
+                                        ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
+                                        : 'w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
+                                    }
+                                  />
+                                </span>
+                                <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-scrim-espresso/80 text-ink-primary border border-white/15 text-xs font-medium backdrop-blur-xs">
+                                  <Expand className="w-3 h-3 shrink-0" aria-hidden="true" />
+                                  <span>Zoom</span>
+                                </span>
+                              </button>
 
-                            <figcaption className="space-y-1 text-copy-secondary leading-relaxed">
-                              <p className="m-0 text-ink-primary">
-                                <strong className="text-potteries-brick font-semibold">
-                                  What it shows:{' '}
-                                </strong>
-                                {cue.whatItShows}
-                              </p>
-                              <p className="m-0 text-ink-secondary">
-                                <strong className="text-ink-primary font-semibold">
-                                  Why it matters:{' '}
-                                </strong>
-                                {cue.whyItMatters}
-                              </p>
-                            </figcaption>
-                          </figure>
-                        );
-                      })}
-                    </div>
-                  );
-                })
-              )}
+                              <figcaption className="space-y-1 text-copy-secondary leading-relaxed">
+                                <p className="m-0 text-ink-primary">
+                                  <strong className="text-potteries-brick font-semibold">
+                                    What it shows:{' '}
+                                  </strong>
+                                  {cue.whatItShows}
+                                </p>
+                                <p className="m-0 text-ink-secondary">
+                                  <strong className="text-ink-primary font-semibold">
+                                    Why it matters:{' '}
+                                  </strong>
+                                  {cue.whyItMatters}
+                                </p>
+                              </figcaption>
+                            </figure>
+                          );
+                        })}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
             </div>
 
             {/* Quick Fact · Show a Kid Callout */}
@@ -1899,7 +1777,7 @@ function StoryReaderModalInner({
             }`}
           >
             <span className="flex flex-col items-start text-left min-w-0 sm:hidden">
-              <span className="text-xs uppercase tracking-wider text-scrim-espresso/75 font-semibold leading-tight">
+              <span className="text-xs uppercase tracking-wider text-scrim-espresso font-semibold leading-tight">
                 {nextStory ? 'Next Story' : 'All Stories Read'}
               </span>
               <span className="text-xs font-semibold leading-snug">

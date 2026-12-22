@@ -81,13 +81,21 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
   });
 
   it('#1 StoryReaderModal renders matte metadata strip below matte frame and above caption', async () => {
-    const matteStory =
-      ENRICHED_LOCAL_STORIES.find((s) => {
-        const g = GALLERY_BY_FILE.get(s.heroImageFile);
-        const w = g?.variant?.width ?? 0;
-        const h = g?.variant?.height ?? 0;
-        return w > 0 && h > 0 && w / h < 1.15;
-      }) ?? ENRICHED_LOCAL_STORIES[0];
+    const { shouldUseArchivalMatte } = await import('../utils/mediaFraming');
+    const baseStory = ENRICHED_LOCAL_STORIES.find((s) =>
+      s.galleryImageFiles?.some((f) =>
+        shouldUseArchivalMatte(GALLERY_BY_FILE.get(f)?.variant, 16 / 10)
+      )
+    );
+    expect(baseStory).toBeDefined();
+    const portraitFile = baseStory?.galleryImageFiles?.find((f) =>
+      shouldUseArchivalMatte(GALLERY_BY_FILE.get(f)?.variant, 16 / 10)
+    );
+    expect(portraitFile).toBeDefined();
+    const matteStory = {
+      ...(baseStory ?? ENRICHED_LOCAL_STORIES[0]),
+      heroImageFile: portraitFile ?? ENRICHED_LOCAL_STORIES[0].heroImageFile,
+    };
 
     render(
       <StoryReaderModal
@@ -417,7 +425,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
 
     const parsed = parseHashState(hash);
     expect(parsed.tab).toBe('map');
-    expect(parsed.map?.comparisonMode).toBe('side-by-side');
+    expect(parsed.map?.comparisonMode).toBe('fade');
 
     const nlsUrl = buildNlsSideBySideUrl(53.02656, -2.15276, {
       zoom: 17,

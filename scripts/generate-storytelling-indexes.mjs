@@ -469,6 +469,12 @@ export function syncLocalStoriesIndexContent(currentSource, localStories, landma
       `    era: ${quoteStr(story.era)},`,
       `    landmarkId: ${quoteStr(story.landmarkId)},`,
       `    heroImageFile: ${quoteStr(story.heroImageFile)},`,
+      ...(story.preferredHistoricLayerId
+        ? [`    preferredHistoricLayerId: ${quoteStr(story.preferredHistoricLayerId)},`]
+        : []),
+      ...(typeof story.focalMapYear === 'number'
+        ? [`    focalMapYear: ${story.focalMapYear},`]
+        : []),
       `    galleryQuery: ${quoteStr(story.galleryQuery)},`,
       `    plateCount: ${nextPlateCount},`,
       `    lat: ${landmark.lat},`,
