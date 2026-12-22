@@ -81,10 +81,10 @@
     {
       "id": "lead_finney_gardens_cricket_1874_health",
       "sourceCategory": "regional_article",
-      "sourceTitle": "The Development of Sport in the Potteries during the Nineteenth Century (International Journal of the History of Sport, 2021)",
+      "sourceTitle": "The Development of Sport in the Potteries during the Nineteenth Century (Midland History, 2021)",
       "sourceUrl": "https://www.tandfonline.com/doi/full/10.1080/0047729X.2021.1921427",
       "retrievedDate": "2026-04-15",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "In 1874, a Hanley Cricket Club vs Clowns match at Finney Gardens attracted up to 5,000 spectators; the study also discusses 19th-century Potteries public health and lead-poisoning statistics."
@@ -105,12 +105,13 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "Taylor & Francis / International Journal of the History of Sport",
+          "repository": "Taylor & Francis / Midland History",
           "reference": "DOI: 10.1080/0047729X.2021.1921427 (2021)",
           "notes": "Quarantined secondary academic article (formerly rec-finney-gardens-cricket-1874-health); corroborate the 1874 match against contemporary 1874 local newspapers before promotion."
         }
       ],
-      "notes": "Quarantined secondary scholarly lead; removed unrelated primary sourceId musical_times_1877_finney."
+      "notes": "Quarantined secondary scholarly lead; removed unrelated primary sourceId musical_times_1877_finney. Phase 5A: OpenAlex DOI 10.1080/0047729X.2021.1921427 verified Martyn Dean Cooke (2021) in Midland History Vol. 46 Issue 2, pp. 178–191 (correcting earlier wrong journal title).",
+      "promotedRecordId": "rec-phase5a-ind-coope-sport-conservation-statutory"
     },
     {
       "id": "lead_ivy_house_paper_mill_1827_2012",
@@ -310,7 +311,9 @@
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Lists W. Callear of the United Ovenmen's Society as an operatives' representative on the National Council of the Pottery Industry (Whitley Council) in 1918–1919; street address is omitted so identity with the Callear household at Trent Terrace remains unconfirmed."
+        "Printed scan of the National Council of the Pottery Industry (Whitley Council) report (printed by Webberley Ltd.) lists W. Callear on p. 7 (1918, among 6 representatives) and p. 8 (1919, among 4 representatives), corroborated by Bloomfield (1919).",
+        "OCR caution: automated text misreads \"Overmen's\" / union headings in places; verify against printed page images.",
+        "Strictly quarantined: no street address appears in either 1918 or 1919 list, so no identity or residential link to No. 16 Trent Terrace / 962 Leek Road is established."
       ],
       "dates": [
         "1918",
@@ -334,7 +337,8 @@
           "notes": "Quarantined because neither publication prints a street address linking W. Callear to Trent Terrace."
         }
       ],
-      "notes": "Quarantined occupational lead from the Timmis & Trent Terrace resident audit; do not promote to archivalRecords.json without independent address corroboration."
+      "notes": "Enriched (Notion Sync #39): verified 1918 (p. 7, 6 reps) & 1919 (p. 8, 4 reps) printed-scan details, Webberley Ltd. imprint, OCR \"Overmen's\" caution, and Bloomfield 1919 corroboration. Keep strictly quarantined — no street address linking W. Callear to No. 16 Trent Terrace.",
+      "promotedRecordId": null
     },
     {
       "id": "lead_vch_staffs_vol3_hulton_abbey",
@@ -616,7 +620,7 @@
           "reference": "pp. 307–328 footnotes (TNA ED series, school log books)"
         }
       ],
-      "notes": "Promoted to rec-bucknall-abbey-hulton-schools-charities-1727-1976; enriched with verified live VCH Staffs Vol. 8 pp. 307–328 dates (Notion Sync #33–#38)."
+      "notes": "Promoted via VCH Staffs Vol. 8 & TNA C 54/16824/2 (clarified Notion Sync #39): Henry Ward’s 1868 school was a new replacement built 150 yards away on land donated by John Tomlinson, with Shallcross’s £5 yearly condition and the 1825 Blakeloe/Blakelow Farm charge; unverified c. 1790 Kelly’s Directory claim is kept out of verified narrative."
     },
     {
       "id": "lead_vch_staffs_vol8_county_borough_1922",
@@ -1410,9 +1414,9 @@
       "sourceTitle": "Our Bucknall — Bucknall Village History (Domesday, 1666 Hearth Tax, Collieries & St Mary Church)",
       "sourceUrl": "https://www.bucknallonline.co.uk/history",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-medieval-hulton-abbey-1306-1547",
       "claims": [
         "Summarises Bucknall in Domesday Book, 1666 Hearth Tax returns, medieval coal workings, Hanley and Bucknall Colliery, St Mary the Virgin church, and local schools."
       ],
@@ -1439,7 +1443,7 @@
           "reference": "Domesday Book (1086); Staffordshire Hearth Tax (1666)"
         }
       ],
-      "notes": "Quarantined community blog lead."
+      "notes": "Quarantined community blog lead. Promoted in Phase 5A via verified primary/academic medieval corridor bundle (1086–1674)."
     },
     {
       "id": "lead_potteries_walk_abbey_rushton",
@@ -1613,7 +1617,6 @@
         "Milton"
       ],
       "localityTags": [
-        "Bucknall",
         "Abbey Hulton",
         "Birches Head",
         "Carmountside",
@@ -1625,7 +1628,7 @@
           "reference": "Stoke-on-Trent Registration District"
         }
       ],
-      "notes": "Quarantined UKBMD civil registration finding aid."
+      "notes": "Scope narrowed (Notion Sync #39): page does not mention Bucknall or a Bucknall sub-district; records 1935–present Stoke-on-Trent Registration District (RD 360 / 453 / 737) with 5 sub-districts only. Keep quarantined as district-level civil registration context."
     },
     {
       "id": "lead_ukbmd_leek_rd",
@@ -1721,7 +1724,6 @@
       ],
       "localityTags": [
         "Trent Terrace",
-        "Bucknall",
         "Abbey Hulton",
         "Milton"
       ],
@@ -1731,7 +1733,7 @@
           "reference": "Stoke and Wolstanton Registration District"
         }
       ],
-      "notes": "Quarantined UKBMD registration district guide."
+      "notes": "Scope narrowed (Notion Sync #39): page does not mention Bucknall or a Bucknall sub-district; records 1922–1935 Stoke and Wolstanton Registration District (RD 360) with 7 sub-districts only. Keep quarantined as district-level civil registration context."
     },
     {
       "id": "lead_cuct_caldon_canal",
@@ -1969,7 +1971,7 @@
           "reference": "Caldon Canal Conservation Area appraisal"
         }
       ],
-      "notes": "Quarantined conservation society summary."
+      "notes": "Quarantined conservation society summary. Phase 5A: Net-new statutory Caldon Canal & Hanley Park notices promoted via London Gazette 54183 (1995) & Notice 4245098 (2022) in rec-phase5a-ind-coope-sport-conservation-statutory; secondary PHS summary stays quarantined."
     },
     {
       "id": "lead_phs_how_created_caldon_canal",
@@ -2073,7 +2075,6 @@
         "Foxley"
       ],
       "localityTags": [
-        "Bucknall",
         "Abbey Hulton",
         "Foxley"
       ],
@@ -2083,7 +2084,7 @@
           "reference": "Staffordshire Mines Map"
         }
       ],
-      "notes": "Quarantined mining society index."
+      "notes": "Scope narrowed (Notion Sync #45): page contains an interactive map and one table headed \"Collieries after Nationalisation in 1947\" (26 rows only); no Bucknall, Ubberley, Townsend, Ivy House, Northwood, or Hanley & Bucknall row appears because those pits closed before 1947. Do not cite as a Bucknall colliery list; substantive 1900–1911 casualty rows promoted in rec-nmrs-coal-mining-accidents-1900-1911."
     },
     {
       "id": "lead_greatorme_knottystudy",
@@ -2210,7 +2211,9 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Lists early-1950s Milton street renamings along Leek Road and Foxley Lane (including Station Road, Canal Street, Market Street, and Sneyd Street) for pre-1950s address verification."
+        "thepotteries.org Milton streets table leaves the renaming columns blank for both Leek Road and Foxley Lane.",
+        "The page records 12 street renamings in Milton, of which 4 carry the note \"Some houses were renumbered\".",
+        "Includes \"Leek New Road\" (A53) — an out-of-corridor homonym distinct from Leek Road (A52) / Trent Terrace."
       ],
       "dates": [
         "1950s"
@@ -2232,7 +2235,7 @@
           "reference": "1950s Milton street renaming schedule"
         }
       ],
-      "notes": "Quarantined Milton street index."
+      "notes": "Corrected (Notion Sync #39): Leek Road and Foxley Lane renaming columns are blank; 12 renamings listed (4 with \"Some houses were renumbered\"); flags Leek New Road (A53) homonym. Keep quarantined."
     },
     {
       "id": "lead_potteries_streets_birches_head",
@@ -2895,9 +2898,9 @@
       "sourceTitle": "Open Domesday — Norton-in-the-Moors, Staffordshire (OS Grid SJ8951, 1086)",
       "sourceUrl": "https://opendomesday.org/place/SJ8951/norton-in-the-moors/",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-medieval-domesday-de-verdun-audley-1086-1255",
       "claims": [
         "Summarises the 1086 Domesday Book entry for Norton-in-the-Moors (historic parish of Milton and Foxley), Staffordshire."
       ],
@@ -2920,7 +2923,7 @@
           "reference": "E 31/2/1 (Domesday Book, Staffordshire)"
         }
       ],
-      "notes": "Quarantined Open Domesday secondary summary."
+      "notes": "Quarantined Open Domesday secondary summary. Promoted in Phase 5A via verified primary/academic medieval corridor bundle (1086–1674)."
     },
     {
       "id": "lead_geograph_sj9048",
@@ -3376,7 +3379,7 @@
           "notes": "Retrospective secondary compilation only, not an original conveyance or licensing register; corroborate freehold acquisition dates against original conveyances, HM Land Registry deeds, and licensing registers, and do not assume continuity between the 1851 Red Lion (William Austin, White's 1851 Directory) and the 266 Ruxley Road (formerly High Street) premises."
         }
       ],
-      "notes": "Quarantined secondary brewery-history compilation (Wave 56 / Sync #18): strictly excluded from primary archival registries and Hugging Face open dataset exports. Retrospective secondary compilation (not an original conveyance or licensing register); continuity between the 1851 Red Lion (William Austin, White's 1851 Directory) and the 266 Ruxley Road (formerly High Street) premises has not yet been proved."
+      "notes": "Quarantined secondary brewery-history compilation (Wave 56 / Sync #18): strictly excluded from primary archival registries and Hugging Face open dataset exports. Retrospective secondary compilation (not an original conveyance or licensing register); continuity between the 1851 Red Lion (William Austin, White's 1851 Directory) and the 266 Ruxley Road (formerly High Street) premises has not yet been proved. Phase 5A: Ind Coope (South Midlands) Ltd verified via TNA BT 31/41280–41281/24057 & London Gazette 43896/44078 (rec-phase5a-ind-coope-sport-conservation-statutory); Showell’s Stockport Brewery BT 31/7130/50289 excluded; unverified 1911 & 1955 freehold conveyance dates remain strictly quarantined."
     },
     {
       "id": "lead_camra_pot_1027_red_lion_bucknall",
@@ -3413,7 +3416,7 @@
           "notes": "Secondary pub-campaign database record; corroborate closure/demolition dates against Stoke-on-Trent City Council planning/demolition notices and HMLR deeds."
         }
       ],
-      "notes": "Quarantined secondary pub-database lead (Wave 58 / Sync #19): strictly excluded from primary archival registries and Hugging Face open dataset exports."
+      "notes": "Quarantined secondary pub-database lead (Wave 58 / Sync #19): strictly excluded from primary archival registries and Hugging Face open dataset exports. Phase 5A: Planning Data API returned 0 listed buildings at 53.02282, -2.14203; unverified Red Lion folklore and closure dates remain strictly quarantined."
     },
     {
       "id": "lead_geograph_5607390_5618068_red_lion_bucknall",
@@ -3421,9 +3424,9 @@
       "sourceTitle": "Geograph 5607390 & 5618068 (Samuel Bateman) — Derelict Red Lion, 266 Ruxley Road, Bucknall",
       "sourceUrl": "https://www.geograph.org.uk/photo/5607390",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-phase5a-ind-coope-sport-conservation-statutory",
       "claims": [
         "Verified photographic and location record (Geograph 5607390 on 6 Nov 2017 and Geograph 5618068 on 1 Dec 2017, Samuel Bateman, CC BY-SA 2.0, SJ 9057 4729 / 53.02282, -2.14203) showing the derelict Red Lion on Ruxley Road, Bucknall.",
         "Unattributed caption claims of a 17th-century opening, a Dick Turpin stay, former courthouse/prison use, and a January 2017 closure (conflicting with CAMRA POT/1027's 1 November 2016 date) are quarantined as unestablished local tradition; ODNB (doi:10.1093/ref:odnb/27892) places Dick Turpin in Essex, London, and Yorkshire with no verified Bucknall link."
@@ -3452,7 +3455,7 @@
           "notes": "Photographic/coordinate evidence is verified; unattributed folkloric caption claims (17th-century opening, Dick Turpin stay, courthouse/prison) and conflicting Jan 2017 closure date are strictly quarantined (cf. ODNB doi:10.1093/ref:odnb/27892)."
         }
       ],
-      "notes": "Quarantined secondary caption claims alongside verified Geograph photo coordinates (Wave 58 / Sync #19): strictly excluded from primary archival registries and Hugging Face open dataset exports."
+      "notes": "Phase 5A: Both CC BY-SA 2.0 Red Lion 2017 plates (5607390 & 5618068 by Samuel Bateman) downloaded and registered in imageManifest.json and corridor-inns-and-pubs with explicit unlisted-building caveat (Planning Data API at 53.02282, -2.14203 returned zero listed buildings). Unverified Dick Turpin, 17th-century, courthouse, and Jan 2017 closure claims remain quarantined."
     },
     {
       "id": "lead_acny_abbey_hulton_st_john",
@@ -3919,9 +3922,8 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Transcribes memorial inscriptions from SS Philip & James churchyard in Milton and Carmountside Cemetery, contributed by Alf Beard (July 2005, updated January 2007).",
-        "Records local corridor residents including Enoch Beard J.P. of Carmount Side, Milton (d. 14 August 1928, aged 80) and wife Mary (d. 7 February 1924, aged 72), Thomas Parr of Milton (d. 21 March 1895, aged 66), and John & Susannah Dawson of Milton (1895-1900).",
-        "Documents WWII casualty Joseph Frederick Nutt, R.A.F.V.R., killed in action 3 July 1943 aged 22, and Driver Thomas Nutt, R.A.S.C., d. 16 May 1931 aged 23."
+        "Contributor attribution corrected (Notion Sync #40): Alf Beard transcribed SS Philip & James, Milton MIs; Melanie Whitehead transcribed Carmountside Crematorium; Helen Amison transcribed Carmountside Cemetery and 2007 additions.",
+        "Secondary monumental inscription transcript; verify individual Bucknall/Trent Terrace burials against parish registers or GRO certificates before promotion."
       ],
       "dates": [
         "1895-03-21",
@@ -3973,7 +3975,7 @@
           "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
         }
       ],
-      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification."
+      "notes": "Contributor attribution fixed (Notion Sync #40): Alf Beard (SS Philip & James), Melanie Whitehead (Carmountside Crematorium), Helen Amison (Carmountside Cemetery & 2007 additions). Keep quarantined."
     },
     {
       "id": "lead_wishful_thinking_norton_mis",
@@ -4033,9 +4035,8 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Transcribes St Chad's Churchyard memorial inscriptions in Bagnall (contributed by Alf Beard, 2005-2009), directly naming 19th-century residents of Bucknall, Abbey Mills, and Northwood.",
-        "Records John Brown Deaville of Eaves Lane, Bucknall (d. 11 June 1860, aged 54) and wife Ellen (d. 15 December 1882, aged 84).",
-        "Records Elizabeth, wife of Joseph Brown, late of Abbey Mills (d. 25 July 1843, aged 29) and Thomas Bagnall of 22 Victoria Street, Northwood, Hanley (d. 14 January 1892, aged 89)."
+        "Includes Tomkin Chapel MIs (B1–B3), Lillydale 1881 explosion victim William Eaton (A25), and Bucknall-linked entries A17, A35, A53, A97, and A104.",
+        "Negative check confirms no entry references 962 Leek Road or Trent Terrace."
       ],
       "dates": [
         "1834-08-22",
@@ -4085,7 +4086,7 @@
           "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
         }
       ],
-      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification."
+      "notes": "Enriched (Notion Sync #40): Tomkin Chapel B1–B3, Lillydale 1881 A25 (William Eaton), Bucknall entries A17, A35, A53, A97, A104; negative 962 Leek Road / Trent Terrace check. Keep quarantined."
     },
     {
       "id": "lead_cuct_leek_canal_corridor_study",
@@ -4402,7 +4403,7 @@
           "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
         }
       ],
-      "notes": "Wave 5 corridor lead (monitored via RSS feed https://nmrs.org.uk/feed/); quarantined pending primary archive verification."
+      "notes": "Scope narrowed (Notion Sync #45): two-paragraph coalfield overview, bibliography, and interactive map only; the words Bucknall, Northwood, and Ubberley do not appear. Do not cite as a Bucknall colliery list."
     },
     {
       "id": "lead_workhouses_stoke_upon_trent",
@@ -4808,7 +4809,7 @@
           "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
         }
       ],
-      "notes": "Wave 5 corridor lead (monitored via RSS feed https://www.potteries.org.uk/rss.xml); quarantined pending primary archive verification."
+      "notes": "Scope narrowed (Notion Sync #40): negative check confirms no Trent Terrace frontage / 938–1018 Leek Road listing, no ST1 6 entries on the page, and no Bucknall section. Keep strictly quarantined."
     },
     {
       "id": "lead_phs_historic_buildings_benefits",
@@ -5447,9 +5448,9 @@
       "sourceTitle": "Mark Hagger (1998), The de Verdun Family in England, Ireland and Wales, 1066–1316: A Study (University of St Andrews PhD thesis)",
       "sourceUrl": "https://research-repository.st-andrews.ac.uk/handle/10023/2731",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-medieval-domesday-de-verdun-audley-1086-1255",
       "claims": [
         "Discusses a 1204 dower-dispute tenement in Bucknall (citing WSAS Vol. 3, Pt. 1, pp. 170–171) and summarises the 1316–1332 Alveton (Alton, Staffordshire) estate partition in Table 2.1 (p. 122).",
         "Includes Table 5.4 (p. 238) on the Bucknall/Darlaston cadet branch with an explicit caveat that the cadet-branch reconstruction is conjectural."
@@ -5480,7 +5481,7 @@
           "notes": "Secondary academic thesis; PDF unreachable from automated sandbox verifier. Verify underlying WSAS Vol. 3, Pt. 1, pp. 170–171 directly and treat Table 5.4 (p. 238) as conjectural."
         }
       ],
-      "notes": "Wave 71 (Notion Sync #22) quarantined secondary scholarly lead; PDF unreachable from automated sandbox verifier and Table 5.4 (p. 238) for the Bucknall/Darlaston cadet branch is explicitly conjectural."
+      "notes": "Wave 71 (Notion Sync #22) quarantined secondary scholarly lead; PDF unreachable from automated sandbox verifier and Table 5.4 (p. 238) for the Bucknall/Darlaston cadet branch is explicitly conjectural. Promoted in Phase 5A via verified primary/academic medieval corridor bundle (1086–1674)."
     },
     {
       "id": "lead_blog_nbharnser_birches_head_2024",
@@ -6380,7 +6381,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Wave 6 net-new heritage_site lead verified HTTP 200; indexes the Fellbrook colliery directly adjoining Bucknall and Abbey Hulton."
+      "notes": "Wave 6 net-new heritage_site lead verified HTTP 200; indexes the Fellbrook colliery directly adjoining Bucknall and Abbey Hulton. Phase 5A: Primary 1879 Hunt Mineral Statistics & TNA BT 31 files promoted in rec-phase5a-corridor-collieries-marl-1879-1959; unverified 1896 mine headcounts remain strictly quarantined."
     },
     {
       "id": "lead_wave6_thepotteries_ubberley_colliery_1896",
@@ -6419,7 +6420,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Wave 6 net-new heritage_site lead verified HTTP 200; major Bucknall employer adjacent to Trent Terrace."
+      "notes": "Wave 6 net-new heritage_site lead verified HTTP 200; major Bucknall employer adjacent to Trent Terrace. Phase 5A: Primary 1879 Hunt Mineral Statistics & TNA BT 31 files promoted in rec-phase5a-corridor-collieries-marl-1879-1959; unverified 1896 mine headcounts remain strictly quarantined."
     },
     {
       "id": "lead_wave6_thepotteries_sneyd_green_mine_1896",
@@ -6456,7 +6457,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Wave 6 net-new heritage_site lead verified HTTP 200; documents local fireclay/marl extraction in Sneyd Green."
+      "notes": "Wave 6 net-new heritage_site lead verified HTTP 200; documents local fireclay/marl extraction in Sneyd Green. Phase 5A: Primary 1879 Hunt Mineral Statistics & TNA BT 31 files promoted in rec-phase5a-corridor-collieries-marl-1879-1959; unverified 1896 mine headcounts remain strictly quarantined."
     },
     {
       "id": "lead_wave6_thepotteries_hulton_abbey_site_guide",
@@ -6526,7 +6527,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Wave 6 net-new heritage_site lead verified HTTP 200; background transport context for the Leek Road turnpike corridor."
+      "notes": "Scope narrowed (Notion Sync #47): short April 2008 Steve Birks note on Burslem/Longport/Hanley packhorse roads quoting Warrillow; does not mention Bucknall, Leek Road, Abbey Road, or any turnpike trust/Act. Removed unsupported Bucknall tag and Leek Road turnpike note; keep quarantined."
     },
     {
       "id": "lead_wave6_blb_ford_hayes_farmhouse_bucknall",
@@ -6683,8 +6684,7 @@
       "localityTags": [
         "Abbey Hulton",
         "Bucknall",
-        "Carmountside",
-        "962 Leek Road"
+        "Carmountside"
       ],
       "citedPrimaryReferences": [
         {
@@ -6694,7 +6694,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Wave 6 net-new heritage_site lead verified HTTP 200; directly documents The Carmount at 1579 Leek Road in the corridor."
+      "notes": "Scope narrowed (Notion Sync #39): removed unsupported \"962 Leek Road\" localityTag; negative check confirms no pub or premises listed in the 938–1018 Leek Road (Trent Terrace) range. Keep quarantined."
     },
     {
       "id": "lead_wave6_wishful_bucknall_lewis_1831",
@@ -6971,8 +6971,8 @@
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Compiles the operational North Staffordshire Railway signal cabins from the 1–7 March 1919 NSR Special Arrangements Notice, documenting the exact eastern-corridor Biddulph Line sequence: Biddulph, Heath's Junction, Black Bull, Whitfield Sidings, Ford Green, Milton Junction (for Leek line), Bucknall, Botteslow Junction (for Longton, Adderley Green & Bucknall Railway), Berryhill, and Pratt's Sidings.",
-        "Also lists the Loop Line cabins at Deep Pit, Waterloo Road, and Hanley Junction, and Leek Line cabins at Wall Grange and Endon."
+        "NSR 1–7 March 1919 notice lists the signal cabin as \"Bucknall\" alone, situated between Milton Junction and Botteslow Junction on the Biddulph Valley line.",
+        "Cross-referenced with primary TNA RAIL 532/43 (C1843440, 1914 NSR signalling diagrams) alongside MT 6/629/4 (rec-tna-rail532-43-nsr-signalling-1914)."
       ],
       "dates": [
         "1919-03-01",
@@ -6996,8 +6996,7 @@
       "localityTags": [
         "Bucknall",
         "Milton",
-        "Caldon Canal",
-        "962 Leek Road"
+        "Caldon Canal"
       ],
       "citedPrimaryReferences": [
         {
@@ -7007,7 +7006,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Wave 6 net-new society_page lead verified HTTP 200; exceptionally specific 1919 railway infrastructure record for the Bucknall–Milton–Botteslow corridor."
+      "notes": "Refined (Notion Sync #40): removed unsupported \"962 Leek Road\" localityTag; cabin named \"Bucknall\" alone between Milton Junction & Botteslow Junction in 1–7 March 1919 notice; primary signalling diagrams registered at TNA RAIL 532/43 (C1843440) alongside MT 6/629/4. Keep secondary society page quarantined."
     },
     {
       "id": "lead_wave6_nsrsg_brief_history",
@@ -7103,7 +7102,7 @@
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Staffordshire Name Indexes lists 'Part of Sandy Finney' and 'Part of Big Finney' (owner Richard Mountford Baddeley; occupiers John Leese, Moses Hawkins, and others) under the Hanley & Shelton township index, whereas the Bucknall & Bagnall tithe award is Staffs RO B/A/15/420 (paired with the 1845 township tithe map B/A/15/62, Past Track 42601).",
+        "Staffordshire Name Indexes lists 'Part of Sandy Finney' and 'Part of Big Finney' (owner Richard Mountford Baddeley; occupiers John Leese, Sampson Hawkins, and others) under the Hanley & Shelton township index, whereas the Bucknall & Bagnall tithe award is Staffs RO B/A/15/420 (paired with the 1845 township tithe map B/A/15/62, Past Track 42601).",
         "Exact plot and township attribution around Finney Gardens and Bucknall Park remains pending plot-level comparison of the original Hanley & Shelton and Bucknall & Bagnall tithe awards and maps."
       ],
       "dates": [
@@ -7113,7 +7112,7 @@
       "personalNames": [
         "Richard Mountford Baddeley",
         "John Leese",
-        "Moses Hawkins"
+        "Sampson Hawkins"
       ],
       "placeNames": [
         "Sandy Finney",
@@ -7134,7 +7133,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Sync #27 quarantined township-boundary lead: keeps the Hanley & Shelton vs Bucknall & Bagnall plot attribution question explicit until plot-level award comparison is completed."
+      "notes": "Sync #27 quarantined township-boundary lead: keeps the Hanley & Shelton vs Bucknall & Bagnall plot attribution question explicit until plot-level award comparison is completed. Phase 5A correction: Plot 246 (Part of Big Finney) names Sampson Hawkins (not Moses Hawkins); township-boundary attribution stays strictly quarantined pending physical tithe-award inspection."
     },
     {
       "id": "lead_epns_d593_b_1_20_1_4_hylton_1255",
@@ -7142,7 +7141,7 @@
       "sourceTitle": "Place-Names of England: Staffordshire (EPNS) — Hylton (23 February 1255, citing Staffs RO D593/B/1/20/1/4)",
       "sourceUrl": "https://staffordshireplacenames.esdm.co.uk/placenames/place-name/074b20c9-6828-43d8-a950-982ae58e2f05",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "EPNS database entry citing Staffs RO D593/B/1/20/1/4 (Title deeds for Stone parish, dated 23 February 1255) for 'Hylton' (mapped in database to Hulton Abbey, SJ 90529 49175): quitclaim of land within bounds.",
@@ -7171,8 +7170,8 @@
           "notes": "Original deed uninspected; free Staffs RO enquiry sent 20 Dec 2026. Strictly quarantined until original deed is verified."
         }
       ],
-      "promotedRecordId": null,
-      "notes": "Sync #27 quarantined EPNS database lead citing Staffs RO D593/B/1/20/1/4; excluded from primary registries and HF dataset export pending inspection of the original deed."
+      "promotedRecordId": "rec-medieval-domesday-de-verdun-audley-1086-1255",
+      "notes": "Sync #27 quarantined EPNS database lead citing Staffs RO D593/B/1/20/1/4; excluded from primary registries and HF dataset export pending inspection of the original deed. Promoted in Phase 5A via verified primary/academic medieval corridor bundle (1086–1674)."
     },
     {
       "id": "lead_epns_d593_b_1_20_1_5_fenton_normacot_1255",
@@ -7180,7 +7179,7 @@
       "sourceTitle": "Place-Names of England: Staffordshire (EPNS) — Fenton / Normacot Bounds Agreement (10 January 1255, citing Staffs RO D593/B/1/20/1/5)",
       "sourceUrl": "https://staffordshireplacenames.esdm.co.uk/placenames/place-name/96fc359b-4c71-4355-a104-c169ee0f294a",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "EPNS database entry citing Staffs RO D593/B/1/20/1/5 (Title deeds for Stone parish, dated 10 January 1255) for 'Fenton' / Normacot bounds agreement involving William de Fenton, fencing of arable and pasture, and Trentham Priory / Hulton Abbey."
@@ -7208,8 +7207,8 @@
           "notes": "Original deed uninspected; free Staffs RO enquiry sent 20 Dec 2026. Strictly quarantined until original deed is verified."
         }
       ],
-      "promotedRecordId": null,
-      "notes": "Sync #27 quarantined EPNS database lead citing Staffs RO D593/B/1/20/1/5; excluded from primary registries and HF dataset export pending inspection of the original deed."
+      "promotedRecordId": "rec-medieval-domesday-de-verdun-audley-1086-1255",
+      "notes": "Sync #27 quarantined EPNS database lead citing Staffs RO D593/B/1/20/1/5; excluded from primary registries and HF dataset export pending inspection of the original deed. Promoted in Phase 5A via verified primary/academic medieval corridor bundle (1086–1674)."
     },
     {
       "id": "lead_epns_d593_b_1_20_normanecothe_mill_13c",
@@ -7217,7 +7216,7 @@
       "sourceTitle": "Place-Names of England: Staffordshire (EPNS) — Normanecothe Mill Rent Quitclaim (Undated 13th Century, citing Staffs RO D593/B/1/20)",
       "sourceUrl": "https://staffordshireplacenames.esdm.co.uk/placenames/place-name/fe8234ba-bd20-46eb-8343-fae70a2105df",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "EPNS database entry citing Staffs RO D593/B/1/20 (Title deeds for Stone parish, undated 13th century) for 'Normanecothe' (Normacot, SJ 92420 42692): quitclaim of one-third of 6d rent from a mill in Normacot.",
@@ -7242,8 +7241,8 @@
           "notes": "Original deed uninspected; free Staffs RO enquiry sent 20 Dec 2026. Geographically and archivally distinct from the Bucknall Mill charter (D3272/5/11/1)."
         }
       ],
-      "promotedRecordId": null,
-      "notes": "Sync #27 quarantined EPNS database lead citing Staffs RO D593/B/1/20 (Normacot mill rent quitclaim); explicitly kept distinct from the Bucknall Mill charter (D3272/5/11/1) and excluded from primary registries and HF dataset export."
+      "promotedRecordId": "rec-medieval-domesday-de-verdun-audley-1086-1255",
+      "notes": "Sync #27 quarantined EPNS database lead citing Staffs RO D593/B/1/20 (Normacot mill rent quitclaim); explicitly kept distinct from the Bucknall Mill charter (D3272/5/11/1) and excluded from primary registries and HF dataset export. Promoted in Phase 5A via verified primary/academic medieval corridor bundle (1086–1674)."
     },
     {
       "id": "lead_epns_d593_b_1_20_bokenhale_13c",
@@ -7285,7 +7284,7 @@
       "sourceTitle": "TNA Discovery / Staffordshire Record Office (D615/PX/9/3) — Staffordshire Home Guard Orders & Registers Lead",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/results/r?_q=D615%2FPX%2F9%2F3",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "rejected",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "TNA Discovery catalogue lead pointing to Staffordshire Record Office ref D615/PX/9/3 within county-level Staffordshire Home Guard orders and registers.",
@@ -7310,7 +7309,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (D615/PX/9/3); excluded from primary registries and HF dataset export until inspected."
+      "notes": "Rejected in Phase 5A: TNA Discovery parent chain confirms SRO D615/PX/9/3 belongs to Newcastle-under-Lyme Rural District / out-of-locality rather than Bucknall or Stoke-on-Trent; logged in archivalRecords.json excludedHomonyms."
     },
     {
       "id": "lead_sync28_sro_5249_1_31_home_guard",
@@ -7318,7 +7317,7 @@
       "sourceTitle": "TNA Discovery / Staffordshire Record Office (5249/1/31) — Staffordshire Home Guard Orders & Registers Lead",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/results/r?_q=5249%2F1%2F31",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "rejected",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "TNA Discovery catalogue lead pointing to Staffordshire Record Office ref 5249/1/31 within county-level Staffordshire Home Guard orders and registers.",
@@ -7343,7 +7342,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (5249/1/31); excluded from primary registries and HF dataset export until inspected."
+      "notes": "Rejected in Phase 5A: TNA Discovery parent chain confirms SRO 5249/1/31 belongs to Tamworth rather than Bucknall or Stoke-on-Trent; logged in archivalRecords.json excludedHomonyms."
     },
     {
       "id": "lead_sync28_sro_6753_home_guard",
@@ -7351,7 +7350,7 @@
       "sourceTitle": "TNA Discovery / Staffordshire Record Office (6753) — Staffordshire Home Guard Orders & Registers Lead",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/results/r?_q=6753",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "rejected",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "TNA Discovery catalogue lead pointing to Staffordshire Record Office ref 6753 within county-level Staffordshire Home Guard orders and registers.",
@@ -7376,7 +7375,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (6753); excluded from primary registries and HF dataset export until inspected."
+      "notes": "Rejected in Phase 5A: TNA Discovery parent chain confirms SRO 6753 belongs to Tamworth / out-of-locality rather than Bucknall or Stoke-on-Trent; logged in archivalRecords.json excludedHomonyms."
     },
     {
       "id": "lead_sync28_sro_d4574_home_guard",
@@ -7384,7 +7383,7 @@
       "sourceTitle": "TNA Discovery / Staffordshire Record Office (D4574) — Staffordshire Home Guard Orders & Registers Lead",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/results/r?_q=D4574",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "rejected",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "TNA Discovery catalogue lead pointing to Staffordshire Record Office ref D4574 within county-level Staffordshire Home Guard orders and registers.",
@@ -7409,7 +7408,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (D4574); excluded from primary registries and HF dataset export until inspected."
+      "notes": "Rejected in Phase 5A: TNA Discovery parent chain confirms SRO D4574 belongs to Stafford / out-of-locality rather than Bucknall or Stoke-on-Trent; logged in archivalRecords.json excludedHomonyms."
     },
     {
       "id": "lead_sync28_sro_d3189_6_home_guard",
@@ -7417,7 +7416,7 @@
       "sourceTitle": "TNA Discovery / Staffordshire Record Office (D3189/6) — Staffordshire Home Guard Orders & Registers Lead",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/results/r?_q=D3189%2F6",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "rejected",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "TNA Discovery catalogue lead pointing to Staffordshire Record Office ref D3189/6 within county-level Staffordshire Home Guard orders and registers.",
@@ -7442,7 +7441,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (D3189/6); excluded from primary registries and HF dataset export until inspected."
+      "notes": "Rejected in Phase 5A: TNA Discovery parent chain confirms SRO D3189/6 belongs to Stafford / out-of-locality rather than Bucknall or Stoke-on-Trent; logged in archivalRecords.json excludedHomonyms."
     },
     {
       "id": "lead_sync28_sro_4888_7214_home_guard",
@@ -7450,7 +7449,7 @@
       "sourceTitle": "TNA Discovery / Staffordshire Record Office (4888/7214) — Staffordshire Home Guard Orders & Registers Lead",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/results/r?_q=4888%2F7214",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "rejected",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "TNA Discovery catalogue lead pointing to Staffordshire Record Office ref 4888/7214 within county-level Staffordshire Home Guard orders and registers.",
@@ -7475,7 +7474,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (4888/7214); excluded from primary registries and HF dataset export until inspected."
+      "notes": "Rejected in Phase 5A: TNA Discovery parent chain confirms SRO 4888/7214 belongs to Stafford / out-of-locality rather than Bucknall or Stoke-on-Trent; logged in archivalRecords.json excludedHomonyms."
     },
     {
       "id": "lead_sync28_sro_d421_2_6_wvs_civil_defence",
@@ -7483,7 +7482,7 @@
       "sourceTitle": "TNA Discovery / Staffordshire Record Office (D421/2/6) — Staffordshire WVS Civil Defence Evacuation & Rest-Centre Reports Lead",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/results/r?_q=D421%2F2%2F6",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "TNA Discovery catalogue lead pointing to Staffordshire Record Office ref D421/2/6 within Staffordshire WVS Civil Defence evacuation and rest-centre reports.",
@@ -7507,8 +7506,8 @@
           "notes": "County-level home-front catalogue lead from Sync #28; original record uninspected and quarantined pending confirmation of Bucknall or Stoke-on-Trent relevance."
         }
       ],
-      "promotedRecordId": null,
-      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (D421/2/6); excluded from primary registries and HF dataset export until inspected."
+      "promotedRecordId": "rec-phase5a-wartime-home-guard-wvs-wla-tribunals",
+      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (D421/2/6); excluded from primary registries and HF dataset export until inspected. Promoted in Phase 5A via TNA Discovery parent-chain confirmation as county-level Staffordshire WVS / WLA primary record."
     },
     {
       "id": "lead_sync28_sro_d421_2_7_wvs_civil_defence",
@@ -7516,7 +7515,7 @@
       "sourceTitle": "TNA Discovery / Staffordshire Record Office (D421/2/7) — Staffordshire WVS Civil Defence Evacuation & Rest-Centre Reports Lead",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/results/r?_q=D421%2F2%2F7",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "TNA Discovery catalogue lead pointing to Staffordshire Record Office ref D421/2/7 within Staffordshire WVS Civil Defence evacuation and rest-centre reports.",
@@ -7540,8 +7539,8 @@
           "notes": "County-level home-front catalogue lead from Sync #28; original record uninspected and quarantined pending confirmation of Bucknall or Stoke-on-Trent relevance."
         }
       ],
-      "promotedRecordId": null,
-      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (D421/2/7); excluded from primary registries and HF dataset export until inspected."
+      "promotedRecordId": "rec-phase5a-wartime-home-guard-wvs-wla-tribunals",
+      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (D421/2/7); excluded from primary registries and HF dataset export until inspected. Promoted in Phase 5A via TNA Discovery parent-chain confirmation as county-level Staffordshire WVS / WLA primary record."
     },
     {
       "id": "lead_sync28_sro_d421_2_9_wvs_civil_defence",
@@ -7549,7 +7548,7 @@
       "sourceTitle": "TNA Discovery / Staffordshire Record Office (D421/2/9) — Staffordshire WVS Civil Defence Evacuation & Rest-Centre Reports Lead",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/results/r?_q=D421%2F2%2F9",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "TNA Discovery catalogue lead pointing to Staffordshire Record Office ref D421/2/9 within Staffordshire WVS Civil Defence evacuation and rest-centre reports.",
@@ -7573,8 +7572,8 @@
           "notes": "County-level home-front catalogue lead from Sync #28; original record uninspected and quarantined pending confirmation of Bucknall or Stoke-on-Trent relevance."
         }
       ],
-      "promotedRecordId": null,
-      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (D421/2/9); excluded from primary registries and HF dataset export until inspected."
+      "promotedRecordId": "rec-phase5a-wartime-home-guard-wvs-wla-tribunals",
+      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (D421/2/9); excluded from primary registries and HF dataset export until inspected. Promoted in Phase 5A via TNA Discovery parent-chain confirmation as county-level Staffordshire WVS / WLA primary record."
     },
     {
       "id": "lead_sync28_sro_d421_2_12_wvs_civil_defence",
@@ -7582,7 +7581,7 @@
       "sourceTitle": "TNA Discovery / Staffordshire Record Office (D421/2/12) — Staffordshire WVS Civil Defence Evacuation & Rest-Centre Reports Lead",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/results/r?_q=D421%2F2%2F12",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "TNA Discovery catalogue lead pointing to Staffordshire Record Office ref D421/2/12 within Staffordshire WVS Civil Defence evacuation and rest-centre reports.",
@@ -7606,8 +7605,8 @@
           "notes": "County-level home-front catalogue lead from Sync #28; original record uninspected and quarantined pending confirmation of Bucknall or Stoke-on-Trent relevance."
         }
       ],
-      "promotedRecordId": null,
-      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (D421/2/12); excluded from primary registries and HF dataset export until inspected."
+      "promotedRecordId": "rec-phase5a-wartime-home-guard-wvs-wla-tribunals",
+      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (D421/2/12); excluded from primary registries and HF dataset export until inspected. Promoted in Phase 5A via TNA Discovery parent-chain confirmation as county-level Staffordshire WVS / WLA primary record."
     },
     {
       "id": "lead_sync28_sro_d1002_womens_war_work",
@@ -7615,7 +7614,7 @@
       "sourceTitle": "TNA Discovery / Staffordshire Record Office (D1002) — Staffordshire Women's War Work Catalogue Lead",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/results/r?_q=D1002",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "TNA Discovery catalogue lead pointing to Staffordshire Record Office ref D1002 relating to county-level women's war work.",
@@ -7639,8 +7638,8 @@
           "notes": "County-level home-front catalogue lead from Sync #28; original record uninspected and quarantined pending confirmation of Bucknall or Stoke-on-Trent relevance."
         }
       ],
-      "promotedRecordId": null,
-      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (D1002); excluded from primary registries and HF dataset export until inspected."
+      "promotedRecordId": "rec-phase5a-wartime-home-guard-wvs-wla-tribunals",
+      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (D1002); excluded from primary registries and HF dataset export until inspected. Promoted in Phase 5A via TNA Discovery parent-chain confirmation as county-level Staffordshire WVS / WLA primary record."
     },
     {
       "id": "lead_sync28_sro_d4721_k_1_6_8_womens_war_work",
@@ -7648,7 +7647,7 @@
       "sourceTitle": "TNA Discovery / Staffordshire Record Office (D4721/K/1/6/8) — Staffordshire Women's War Work Catalogue Lead",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/results/r?_q=D4721%2FK%2F1%2F6%2F8",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "rejected",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "TNA Discovery catalogue lead pointing to Staffordshire Record Office ref D4721/K/1/6/8 relating to county-level women's war work.",
@@ -7673,7 +7672,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Sync #28 quarantined Staffordshire Record Office TNA Discovery home-front lead (D4721/K/1/6/8); excluded from primary registries and HF dataset export until inspected."
+      "notes": "Rejected in Phase 5A: TNA Discovery parent chain confirms SRO D4721/K/1/6/8 belongs to West Bromwich / out-of-locality rather than Bucknall or Stoke-on-Trent; logged in archivalRecords.json excludedHomonyms."
     },
     {
       "id": "lead_sync28_stoke_city_archives_sd_wwi_tribunal_belgian_refugees",
@@ -7706,7 +7705,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Sync #28 quarantined unresolved Stoke-on-Trent City Archives (SD series) WWI tribunal and Belgian refugee lead; excluded from primary registries and HF dataset export."
+      "notes": "Quarantined (Phase 5A): TNA Discovery returned no SCA SD WWI tribunal files; Stoke-on-Trent WWI Military Service Tribunal proceedings are independently verified via UK Parliament Hansard HC Deb 25 July 1916 (William Halliwell) & 2 August 1916 (W. H. Thompson) in rec-phase5a-wartime-home-guard-wvs-wla-tribunals."
     },
     {
       "id": "lead_gazette_1999_heath_house_lane_stopping_up",
@@ -7869,7 +7868,7 @@
       "id": "lead_bucknall_home_guard_band_holman_1941",
       "sourceCategory": "heritage_site",
       "sourceTitle": "Gavin Holman, 'Fighting at home — the brass bands that became part of the civil defence war effort on the home front during WW2' (11 June 2020, DOI 10.17613/N5N2-V292, p. 7) & Staffs Home Guard Memories",
-      "sourceUrl": "https://ibew.org.uk/GH082-homeguard.pdf",
+      "sourceUrl": "https://web.archive.org/web/20260307120644/http://www.ibew.org.uk/GH082-homeguard.pdf",
       "retrievedDate": "2026-12-20",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
@@ -7898,25 +7897,25 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "Staffordshire Record Office / Contemporary Local Press",
-          "reference": "SRO D615, 6753, D4574, 5249; Evening Sentinel / Staffordshire Advertiser (1941)",
-          "notes": "Secondary compilation (Holman 2020) and web reminiscence (Staffs Home Guard Memories); requires primary corroboration of band minutes, battalion affiliation, and 2nd-vs-4th Battalion discrepancy before promotion."
+          "repository": "Contemporary Local Press / Band Minutes",
+          "reference": "Evening Sentinel / Staffordshire Advertiser (1941); contemporary band minutes",
+          "notes": "Secondary compilation (Holman 2020, GH082-homeguard.pdf); four previously cited out-of-locality SRO refs (D615, 6753, D4574, 5249) removed after Phase 5A Discovery parent-chain rejection."
         }
       ],
-      "notes": "Quarantined secondary lead (Notion Sync #31, 84dc3a67-510d-4798-a53d-796eba147dd0). Explicitly records the unresolved 2nd-vs-4th Battalion discrepancy and confirms this does not establish operational boundaries or coverage of Trent Terrace / 962 Leek Road. Live TLS audit recorded ERR_TLS_CERT_ALTNAME_INVALID on ibew.org.uk (certificate hostname mismatch); retain quarantined until a verified HTTP 200 mirror or primary corroboration is obtained.",
+      "notes": "Quarantined secondary lead (Phase 5A): updated to working Wayback HTTPS mirror of www.ibew.org.uk/GH082-homeguard.pdf (plain HTTP origin works where HTTPS had ERR_TLS_CERT_ALTNAME_INVALID); removed 4 rejected out-of-locality SRO refs (D615, 6753, D4574, 5249); records internal 2nd-Battalion overlap in GH082 alongside Burslem 2nd vs Hanley 4th Staffs HG discrepancy. Does not establish Home Guard coverage of Trent Terrace / 962 Leek Road.",
       "promotedRecordId": null
     },
     {
       "id": "lead_bucknall_brass_band_florence_holman",
       "sourceCategory": "heritage_site",
       "sourceTitle": "Gavin Holman, 'Brass Bands of the British Isles 1800–2018: a historical directory' (Bucknall Brass Band & Bucknall Ex-Servicemen's Band / Florence Brass)",
-      "sourceUrl": "https://ibew.org.uk/GH019-brassbandsofbritisles.pdf",
+      "sourceUrl": "https://web.archive.org/web/20260926212052/http://www.ibew.org.uk/GH019-brassbandsofbritisles.pdf",
       "retrievedDate": "2026-12-20",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Gavin Holman's historical directory (also hosted at https://www.academia.edu/36055201/Brass_Bands_of_the_British_Isles_1800_2018_a_historical_directory) lists Bucknall Brass Band (1890s) and Bucknall Ex-Servicemen's Band (1928, conductor Mr Henshall) as former names of Florence Brass.",
-        "This lineage claim is uncorroborated by Staffordshire Past Track or florencebrass.com and requires primary corroboration via contemporary press, band minutes, or Staffordshire Record Office holdings (D615, 6753, D4574, 5249)."
+        "Gavin Holman’s directory (GH019-brassbandsofbritisles.pdf) distinguishes the 1890s Bucknall Brass Band from the 1920 Bucknall Ex-Servicemen’s Band (1928, conductor Mr Henshall) / Florence Brass lineage — these two entities must be kept separate rather than conflated.",
+        "Lineage claims remain uncorroborated by Staffordshire Past Track or florencebrass.com and require primary corroboration via contemporary press or band minutes."
       ],
       "dates": [
         "1890s",
@@ -7935,12 +7934,12 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "Staffordshire Record Office / Contemporary Local Press",
-          "reference": "SRO D615, 6753, D4574, 5249; contemporary band minutes and Staffordshire newspapers",
-          "notes": "Uncorroborated directory lineage entry; keep strictly quarantined until verified against primary records."
+          "repository": "Contemporary Local Press / Band Minutes",
+          "reference": "Contemporary band minutes and Staffordshire newspapers (1890s–1928)",
+          "notes": "Uncorroborated directory entry; four previously cited out-of-locality SRO refs (D615, 6753, D4574, 5249) removed after Phase 5A Discovery parent-chain rejection."
         }
       ],
-      "notes": "Quarantined secondary lead (Notion Sync #31, 84dc3a67-510d-4798-a53d-796eba147dd0). Do not promote into primary records without independent primary corroboration. Live TLS audit recorded ERR_TLS_CERT_ALTNAME_INVALID on ibew.org.uk (certificate hostname mismatch); retain quarantined until a verified HTTP 200 mirror or primary corroboration is obtained.",
+      "notes": "Quarantined secondary lead (Phase 5A): updated to working Wayback HTTPS mirror of www.ibew.org.uk/GH019-brassbandsofbritisles.pdf (plain HTTP origin works where HTTPS had ERR_TLS_CERT_ALTNAME_INVALID); removed 4 rejected out-of-locality SRO refs (D615, 6753, D4574, 5249); explicitly separates 1890s Bucknall Brass Band from 1920 Bucknall Ex-Servicemen’s Band / Florence Brass.",
       "promotedRecordId": null
     },
     {
@@ -7985,7 +7984,7 @@
       "sourceTitle": "Manchester Archives M136/2/3/1414 (5 Oct 1850) — Dr E. Y. Haslam, Grammar School, Ivy House, near Hanley",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/8c8ff06d-265d-41d8-a85b-96b629b9192f",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "Manchester Archives catalogue entry M136/2/3/1414 (5 October 1850) names Dr E. Y. Haslam, Grammar School, Ivy House, near Hanley.",
@@ -8011,8 +8010,8 @@
           "notes": "Catalogue level only; unproven as the same Ivy House."
         }
       ],
-      "notes": "Quarantined uninspected catalogue lead (Notion Sync #30, a04c03fa-272d-4ed7-a939-03d3b816f089).",
-      "promotedRecordId": null
+      "notes": "Promoted in Phase 5A via TNA Discovery 8c8ff06d-265d-41d8-a85b-96b629b9192f (Manchester Archives M136/2/3/1414, 5 Oct 1850) with strict four-strand Ivy House disambiguation.",
+      "promotedRecordId": "rec-manchester-m136-haslam-ivy-house-1850"
     },
     {
       "id": "lead_gazette_ocr_only_shaw_mccluskie_cowlishaw",
@@ -8062,7 +8061,7 @@
       "sourceTitle": "The London Gazette Issue 22683, p. 5661 (21 Nov 1862) — Proposed NSR Burslem-to-Cheddleton Railway Bill",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/22683/page/5661",
       "retrievedDate": "2026-12-21",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "London Gazette Issue 22683 (21 Nov 1862, p. 5661) describes a proposed NSR Railway No. 2 from Burslem to Cheddleton passing through Abbey Hulton, Bucknall, Norton-in-the-Moors, Bagnall, and Bemersley.",
@@ -8089,8 +8088,8 @@
           "notes": "OCR text only; unbuilt proposal lead."
         }
       ],
-      "promotedRecordId": null,
-      "notes": "Strictly quarantined unbuilt proposal lead (Notion Sync #33–#38)."
+      "promotedRecordId": "rec-gazette-1862-1863-nsr-burslem-cheddleton-act",
+      "notes": "Promoted in Phase 5A: visually verified London Gazette Issue 22683 p. 5661 (21 Nov 1862) and Issue 22753 pp. 3510–3511 (14 Jul 1863) prove Royal Assent as 26 & 27 Vict. c. clviii, refuting the earlier unresolved/unbuilt note."
     },
     {
       "id": "lead_cmhrc_1880_ivy_house_colliery",
@@ -8173,7 +8172,7 @@
     {
       "id": "lead_wave7_nsrsg_accidents",
       "sourceCategory": "society_page",
-      "sourceTitle": "North Staffordshire Railway Study Group — Accidents involving NSR trains (1854–1923)",
+      "sourceTitle": "North Staffordshire Railway Study Group — Accidents involving NSR trains (1854–1921)",
       "sourceUrl": "https://www.nsrsg.org.uk/accidents.php",
       "retrievedDate": "2026-12-21",
       "verificationStatus": "unverified",
@@ -8183,7 +8182,8 @@
         "Chronological society register of railway accidents involving North Staffordshire Railway trains across the NSR network from 1854 onward, providing secondary leads for Board of Trade Railway Inspectorate accident reports on the Biddulph Valley and Caldon branches."
       ],
       "dates": [
-        "1854"
+        "1854",
+        "1921-08-20"
       ],
       "personalNames": [],
       "placeNames": [
@@ -8193,9 +8193,7 @@
         "North Staffordshire"
       ],
       "localityTags": [
-        "Bucknall",
-        "Milton",
-        "Caldon Canal"
+        "Bucknall"
       ],
       "citedPrimaryReferences": [
         {
@@ -8204,7 +8202,7 @@
           "notes": "Secondary society index; requires primary corroboration via TNA MT 6 or RAIL 532 before promotion."
         }
       ],
-      "notes": "Wave 7 quarantined lead added directly to secondaryLeads.json rather than active harvester seeds because nsrsg.org.uk returns HTTP 429 under the harvester User-Agent."
+      "notes": "Scope narrowed (Notion Sync #47): full table contains 43 entries running 1854 to 20 August 1921 (footer 02/11/15; earlier \"1854–1923\" range was incorrect). \"Bucknall\" does not appear anywhere on the page, and no entry lies at Bucknall, Northwood, Ford Green, Milton, Endon, or the Caldon branch; unsupported Bucknall/Milton/Caldon Canal tags removed. Keep quarantined."
     },
     {
       "id": "lead_wave7_nsrsg_nsrail",
@@ -8266,7 +8264,7 @@
           "notes": "Finding aid to primary TNA RAIL 532 series; verify individual piece references directly in TNA Discovery before promotion."
         }
       ],
-      "notes": "Wave 7 quarantined lead added directly to secondaryLeads.json rather than active harvester seeds because nsrsg.org.uk returns HTTP 429 under the harvester User-Agent."
+      "notes": "Wave 7 quarantined lead added directly to secondaryLeads.json rather than active harvester seeds because nsrsg.org.uk returns HTTP 429 under the harvester User-Agent. Phase 5A: 10 verified NSR files (RAIL 532/1–2, 6 Hanley MT 6 files, RAIL 1053/91/446 & 97/672) promoted in rec-phase5a-nsr-rail532-mt6-rail1053-corridor; Longport MT 6/1820/5 excluded; secondary society index stays quarantined."
     },
     {
       "id": "lead_wave7_nsrsg_remembrance",
@@ -8278,7 +8276,10 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Society remembrance page recording that 146 employees of the North Staffordshire Railway who died in the First World War are commemorated, providing a secondary lead for cross-checking CWGC and NSR staff records for Bucknall and Trent Terrace railmen."
+        "Nominal roll contains exactly 146 NSR employees who died in the Great War, commemorated on two plaques on the Memorial Arch at Stoke station unveiled 15 August 1922 by Lord Anslow, plus a 6-man Railway Heritage Trust plaque unveiled 26 September 2017 by Margaret Dale (G.P. Bevans, W. Booth, T.H. Brindley, C.H. Clay, C. Knapper, S. Maurice).",
+        "F. Proctor (Dorsetshire Regiment) matches the single Dorsetshire entry on IWM WMR 13561 — a transcription of the same Stoke Arch memorial, not independent proof of No. 77 Trent Terrace address.",
+        "Unconfirmed lead: S. Brereton (Royal Engineers) is a candidate for Sam Brereton of No. 41 Trent Terrace (attested 7 Nov 1914), but gives initial only, no address/service number, and 0 TNA WO 372 RE medal cards confirm identity.",
+        "Negative control: J. Leese (South Wales Borderers) does not match Private Francis James Leese of No. 24 Trent Terrace (2nd/5th Bn North Staffordshire Regiment, died 1918); no Timmis, Cooper, Callear, or Matthews entries and no addresses appear."
       ],
       "dates": [
         "1914",
@@ -8301,7 +8302,7 @@
           "notes": "Secondary society memorial page; cross-check individual employee names and addresses against primary CWGC and census records before promotion."
         }
       ],
-      "notes": "Wave 7 quarantined lead added directly to secondaryLeads.json rather than active harvester seeds because nsrsg.org.uk returns HTTP 429 under the harvester User-Agent."
+      "notes": "Enriched (Notion Sync #40): 146-name roll, 15 Aug 1922 Lord Anslow unveiling, 26 Sep 2017 6-man RHT plaque, F. Proctor (same Stoke Arch memorial as IWM WMR 13561), unconfirmed S. Brereton (initial only, 0 TNA WO 372 RE cards), and negative control J. Leese. Keep quarantined."
     }
   ]
 }

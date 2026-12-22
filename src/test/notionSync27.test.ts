@@ -56,14 +56,21 @@ describe('Notion Research Archive Sync #27 (20 December 2026)', () => {
     expect(boundaryLead?.sourceUrl).toContain('Town=shelton');
   });
 
-  it('quarantines all four EPNS D593/B/1/20 leads and notes AALT CP 25/1/209/7–9 range on 1293 Final Concord', () => {
-    const epnsIds = [
+  it('reconciles all four EPNS D593/B/1/20 leads (three promoted in Phase 5A; bokenhale_13c remaining strictly quarantined) and notes AALT CP 25/1/209/7–9 range on 1293 Final Concord', () => {
+    const promotedEpnsIds = [
       'lead_epns_d593_b_1_20_1_4_hylton_1255',
       'lead_epns_d593_b_1_20_1_5_fenton_normacot_1255',
       'lead_epns_d593_b_1_20_normanecothe_mill_13c',
-      'lead_epns_d593_b_1_20_bokenhale_13c',
     ];
-    for (const id of epnsIds) {
+    for (const id of promotedEpnsIds) {
+      const lead = secondaryLeads.leads.find((l) => l.id === id);
+      expect(lead).toBeDefined();
+      expect(lead?.verificationStatus).toBe('promoted');
+      expect(lead?.promotedRecordId).toBeTruthy();
+    }
+
+    const quarantinedEpnsIds = ['lead_epns_d593_b_1_20_bokenhale_13c'];
+    for (const id of quarantinedEpnsIds) {
       const lead = secondaryLeads.leads.find((l) => l.id === id);
       expect(lead).toBeDefined();
       expect(lead?.verificationStatus).toBe('unverified');

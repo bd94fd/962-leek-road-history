@@ -415,7 +415,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     landmarkId: 'travellers-rest-inn-bucknall',
     heroImageFile: 'commons_2015_the_travellers_rest_4535448.jpg',
     galleryQuery: 'public house',
-    plateCount: 24,
+    plateCount: 26,
     lat: 53.0258,
     lon: -2.1355,
   },

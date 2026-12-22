@@ -118,7 +118,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     paragraphs: [
       'Imagine standing near the bottom of Bucknall and hearing a sharp whistle echo across the valley. In August 1859, the North Staffordshire Railway opened the Biddulph Valley line right behind the houses, first hauling heavy wagons of coal and ironstone, and from 1 June 1864 welcoming families onto the platforms of Bucknall & Northwood Station.',
       'For generations, this little station connected the neighbourhood to Hanley, Leek, and the moorlands beyond. Commuters climbed aboard morning steam trains in clouds of white smoke, while day-trippers poured out for summer outings at nearby Finney Gardens.',
-      'Regular passenger trains ended on 7 May 1956 and the station closed completely on 4 June 1962—just weeks before railway photographer Ben Brooksbank captured the quiet platform and signal box you see here. Goods and mineral trains continued using the line after passenger closure before nature reclaimed the trackbed into a leafy greenway. Two 1865 London Gazette notices independently confirm both the Biddulph Valley line and Bucknall station in operation by that year: a September 1865 Order in Council ran the new Milton chapelry boundary along the middle of the railway, and a November 1865 Parliamentary Bill notice for the Longton, Adderley Green and Bucknall Railway described running powers directly into Bucknall station.',
+      'Regular passenger trains ended on 7 May 1956 and the station closed completely on 4 June 1962—just weeks before railway photographer Ben Brooksbank captured the quiet platform and signal box you see here. Goods and mineral trains continued using the line after passenger closure before nature reclaimed the trackbed into a leafy greenway. Official London Gazette notices also verify the 1862–1863 Burslem-to-Cheddleton railway Act (which received Royal Assent on 14 July 1863) alongside two 1865 notices confirming Bucknall station in operation, complemented by North Staffordshire Railway proprietors’ minutes, 1914 signalling diagrams, and Hanley Board of Trade railway inspection files.',
     ],
     spotToday:
       'Walk along the tree-lined footpath behind Leek Road and Bucknall Park—that flat, straight trail is the exact old railway trackbed, and you can still spot the stone bridge abutments where trains crossed the River Trent and the Caldon Canal.',
@@ -144,7 +144,19 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_35675',
       'pasttrack_38374',
       'ukla_1894_railway_transfer',
-
+      'london_gazette_22683_nsr_burslem_cheddleton_1862',
+      'london_gazette_22753_nsr_royal_assent_1863',
+      'tna_rail532_1_nsr_proprietors_1846_1902',
+      'tna_rail532_2_nsr_proprietors_1903_1923',
+      'tna_rail532_43_nsr_signalling_diagrams_1914',
+      'tna_mt6_31_17_hanley_1864',
+      'tna_mt6_99_10_hanley_1873',
+      'tna_mt6_945_8_hanley_1900',
+      'tna_mt6_975_2_hanley_1900',
+      'tna_mt6_975_3_hanley_1900',
+      'tna_mt6_1844_7_hanley_1909',
+      'tna_rail1053_91_446_hanley_accident_1902',
+      'tna_rail1053_97_672_hanley_accident_1908',
       'london_gazette_1865_longton_bucknall_railway_23038',
       'london_gazette_1865_milton_chapelry_23014',
       'commons_geograph_2484137',
@@ -429,7 +441,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     paragraphs: [
       'More than 300 million years ago, Bucknall was a steamy prehistoric swamp whose fallen giant ferns became the Pennine Middle Coal Measures. By 1831, coal-masters notices already list William and John Forrister working Bucknall coal, and during the July 1842 Potteries colliery stoppages T. S. Duncombe read a 20 July letter from "Apsdall Hall" to the House of Commons on 21 July 1842 reporting that striking colliers had stopped every colliery within ten miles of Hanley—a radius encompassing Bucknall, though the parliamentary transcript does not name any individual Bucknall pit. Official 1856 and 1884 Mineral Statistics later list collieries at Brownfield, Townsend, Ubberley Hall, Standing’s Bucknall, Hanley & Bucknall, and Lillydale.',
       'Mining here carried grave danger. On 3 May 1881, an inrush and explosion struck Lillydale Colliery—with the inquest held nearby at the Red Lion Inn on Ruxley Road. Specialist mining casualty lists record nine named fatalities, whereas an 1883 published abstract of Inspector Thomas Wynne’s 1881 report prints eight deaths and notes manager Enoch Perrins was acquitted at trial—a slight discrepancy between the surviving reports. Mining archive records detail the local roles of brothers Joseph Biddulph (butty of Abbey Terrace, Leek Road) and William Biddulph (butty), whose 17-year-old son Samuel Biddulph (recorded as both "horseman" and "hooker on" in mining lists) was among those killed—followed by a second fatal shaft accident on 31 December 1883 claiming 15-year-old W. Moore (also spelled "Moor" in North Staffordshire casualty lists).',
-      'The colliery buildings are long gone, and Bert Bentley photographed the quiet open ground along Abbey Lane in 1964. Yet official 2026 Mining Remediation Authority maps and abandoned-mine plan records from 1890 to 1922 still trace the buried shafts and shallow workings sleeping quietly beneath the valley. Further north across the coalfield, national company files, Staffordshire Record Office holdings, Keele University Archives, and London Gazette winding-up and reconstruction notices of 1878 and 1891 document the Chatterley Iron Company and its successor Chatterley-Whitfield Collieries—and confirm that Bucknall Saw Mills landlord Charles James Homer was not named as a director or liquidator in those 1878 or 1891 orders.',
+      'The colliery buildings are long gone, and Bert Bentley photographed the quiet open ground along Abbey Lane in 1964. Yet official 2026 Mining Remediation Authority maps and abandoned-mine plan records from 1890 to 1922 still trace the buried shafts and shallow workings sleeping quietly beneath the valley. Hunt’s 1879 Mineral Statistics list Ubberley Hall, Hanley & Bucknall, Bucknall & Townsend, and non-working North Wood, while the Northern Mine Research Society 1900–1911 casualty register records 3 named workers at Ubberley Colliery (1900–1904) and 10 at Northwood Colliery, Hanley (1900–1911, with no residential addresses linking them to Trent Terrace). Further north across the coalfield, national company files for Chatterley-Whitfield Collieries and Scotia & Sneyd Green Brick and Marl, Staffordshire Record Office holdings, Keele University Archives, and London Gazette notices of 1878 and 1891 document the wider coal belt.',
     ],
     spotToday:
       'Look east up the slope from Abbey Lane and Bucknall Park—then switch to the Time Travel Map and toggle the underground "Coal Seams & Faults" layer to see where the coal beds run beneath your feet.',
@@ -439,7 +451,14 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_16477_1831_coal_masters',
       'hansard_1842_07_21_vol65_c433_hanley_collieries',
       'mineral_statistics_1856_bucknall',
+      'ia_hunt_mineral_statistics_1879',
       'mining_mineral_statistics_1884_c4430',
+      'nmrs_coal_mining_accidents_bucknall_ubberley_1900_1904',
+      'nmrs_coal_mining_accidents_northwood_hanley_1900_1911',
+      'tna_bt31_37657_33178_chatterley_whitfield',
+      'tna_bt31_37658_33178_chatterley_whitfield',
+      'tna_bt31_15802_53098_scotia_sneyd_green_marl',
+      'london_gazette_24640_ivy_house_colliery_1878',
       'hansard_1881_lilly_dale',
       'mines_inspector_1881_c3241',
       'neimme_1883_vol32_wynne',
@@ -647,12 +666,12 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     paragraphs: [
       'Cistercian monks arrived beside the River Trent at Hulton Abbey in 1219 under the local baron Henry de Audley. Although a famous 1223 foundation charter transcript was long quoted, historians (including Tomkinson 1994 and The Place-Names of Staffordshire) now treat that 1223 text as a likely later forgery, separating the 1219 arrival from later grants such as the separate 1232 Mixon and Bradnop charter preserved in the British Library.',
       'Archaeology reveals far more than legends: excavations published by Klemperer & Boothroyd in 2004 uncovered 91 medieval burials, a wax chalice, wooden burial wands, pollen from flax, hemp, and hops, and even prehistoric flint tools beneath the abbey grounds—alongside evidence of medieval fishponds and valley farming.',
-      'Hulton Abbey stood for more than 300 years until the abbot and eight monks signed the surrender deed in September 1538. Today its excavated stone foundations sit in open parkland—a protected Scheduled Monument where you can still trace the abbey church and cloister on foot.',
+      'Hulton Abbey stood for more than 300 years until the abbot and eight monks signed the surrender deed in September 1538, documented across 1306–1547 deeds, Tudor Star Chamber suits, and Court of Augmentations Dissolution accounts. Today its excavated stone foundations sit in open parkland—a protected Scheduled Monument where you can still trace the abbey church and cloister on foot.',
     ],
     spotToday:
       'Walk around the low stone walls of the abbey ruins in Abbey Hulton and look for the street name "Fishpond Way" nearby—it remembers the medieval monks’ fishponds!',
     didYouKnow:
-      'Archaeologists excavating Hulton Abbey (Klemperer & Boothroyd 2004) found 91 individuals, a rare wax chalice, wooden wands, and pollen from flax, hemp, and hops—plus prehistoric flint tools predating the monks by millennia!',
+      'Archaeologists excavating Hulton Abbey (Klemperer & Boothroyd 2004) found 91 individuals, a rare wax chalice, wooden wands, and pollen from flax, hemp, and hops—plus prehistoric flint tools predating the monks by millennia! Primary records also span Henry III’s 1226–27 royal charter, 1306–1547 abbey deeds and Dissolution accounts, and the 1666–1670 Abbey Hulton Hearth Tax returns (24 chargeable households, 48 hearths, and 6 exempt).',
     sourceIds: [
       'historic_england_hulton_abbey',
       'academic_klemperer_boothroyd_2004',
@@ -665,6 +684,18 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'sro_d1798_hm_aston_6_4_abbey_hulton_1543',
       'sro_d1798_hm_aston_6_5_hulton_manor_1611',
       'sro_d997_maps_1_1_sneyd_abbey_hulton_1795',
+      'tna_e31_2_2_2067_domesday_hulton',
+      'tna_e326_12466_audley_charter_1226_27',
+      'wsas_1921_bradnop_deed_64_1306',
+      'tna_c143_216_19_hulton_croxden_1331_32',
+      'sro_d3272_5_13_6_hulton_abbey_bradnop_1343',
+      'tna_e135_1_6_hulton_abbey_1400',
+      'tna_c146_3967_hulton_abbey_1438_48',
+      'tna_stac2_21_230_abbot_hulton_v_egge',
+      'tna_e315_398_hulton_abbey_valor',
+      'tna_e315_293_1_hulton_dissolution_1538_40',
+      'tna_e315_293_2_hulton_dissolution_1540_41',
+      'tna_e179_344_441_hulton_hearth_tax_1670',
     ],
   },
   'finney-gardens-brass-bands': {
@@ -684,7 +715,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
     paragraphs: [
       'In 1845, the green fields just across the railway line were farmland bearing evocative tithe-award field names—"Sandy Finney" and "Big Finney"—along the historic Bucknall–Hanley/Shelton township boundary (documented across the 1845 Bucknall & Bagnall township tithe map on Staffordshire Past Track and the adjacent Hanley & Shelton index, with exact plot-level township attribution pending comparison of the original awards). Soon after, a nurseryman named Theophilus Cartlidge transformed 16 acres into Finney Gardens—a bustling Victorian pleasure ground.',
-      'On sunny summer weekends, trains pulled into Bucknall & Northwood Station packed with visitors. Families strolled past prize-winning rose beds, cheered on runners and cricketers, and listened to gleaming brass bands competing for prizes—one big contest in August 1877 was even reported in The Musical Times.',
+      'On sunny summer weekends, trains pulled into Bucknall & Northwood Station packed with visitors. Families strolled past prize-winning rose beds, cheered on runners and cricketers—context surveyed by Martyn Dean Cooke in Midland History (2021)—and listened to gleaming brass bands competing for prizes, with one big contest in August 1877 even reported in The Musical Times.',
       'In 1956, the 17-acre Bucknall Park opened right alongside, complete with immaculate bowling greens, sports pitches, and a wildlife pond that families still enjoy every day.',
     ],
     spotToday:
@@ -699,6 +730,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'musical_times_1877_finney',
       'the_builder_1899_finney',
       'stoke_annual_report_1935',
+      'academic_cooke_2021_midland_history_potteries_sport',
     ],
   },
   'village-school-and-st-marys': {
@@ -731,7 +763,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
     paragraphs: [
       'Bucknall is much older than the streets of Stoke-on-Trent around it. Back in 1086, William the Conqueror’s inspectors wrote it into the Domesday Book as "Buchenole"—and by 1718 villagers built St Mary the Virgin parish church (later rebuilt in 1856 by Hanley architects Ward & Son), where Hugh Bourne (1772–1852), co-founder of Primitive Methodism born at Ford Hayes, was baptised.',
-      'In 1719, a local benefactor named William Shallcross (spelled Shallcrosse/Shawcross in early deeds; will proved 25 May 1721) left money—paid from the Blakelow Farm rent-charge—so 12 poor Bucknall children could learn to read and write for free. Victoria County History records trace the first schoolhouse from around 1721 through Henry Ward’s 1868 rebuild, an 1871 girls’ and infants’ addition, 1932 reorganisation, and Controlled status in June 1953, while Samuel Lewis’s 1831 Topographical Dictionary places Bucknall 1½ miles east of Hanley. Parliamentary Committee of Council on Education grant returns track Bucknall’s school expanding from 45 pupils in 1869–70 to 428 school places and 302 average attendance by 1891–92, reinforced by London Gazette Orders in Council enacting compulsory attendance bye-laws for Hanley and Stoke-upon-Trent School Boards (1871–1898) and Stoke-upon-Trent local education authority supply files in The National Archives.',
+      'In 1719, a local benefactor named William Shallcross (spelled Shallcrosse/Shawcross in early deeds; will proved 25 May 1721) left money—subject to a £5 yearly condition secured by the 1825 Blakeloe/Blakelow Farm rent-charge—so 12 poor Bucknall children could learn to read and write for free. Victoria County History records and the 1868 Chancery trust deed trace the school from around 1721 through Henry Ward’s 1868 new replacement school built 150 yards away on land donated by John Tomlinson, an 1871 girls’ and infants’ addition, 1932 reorganisation, and Controlled status in June 1953, while Samuel Lewis’s 1831 Topographical Dictionary places Bucknall 1½ miles east of Hanley. Parliamentary Committee of Council on Education grant returns track Bucknall’s school expanding from 45 pupils in 1869–70 to 428 school places and 302 average attendance by 1891–92, reinforced by London Gazette Orders in Council enacting compulsory attendance bye-laws for Hanley and Stoke-upon-Trent School Boards (1871–1898) and Stoke-upon-Trent local education authority supply files in The National Archives.',
       'Three kilometres southeast of Trent Terrace at Hayes Lane stands Grade II listed Ford Hayes Farmhouse, birthplace of Primitive Methodist co-founder Hugh Bourne—recorded as 7 April 1772 in John Petty’s 1860 history alongside the 3 April 1772 date cited by later biographies, with Victorian Stationers’ Hall copyright portraits of Bourne and Primitive Methodist ministers preserved in The National Archives. For centuries, St Mary’s at Bucknall was paired administratively with the hilltop chapelry of St Chad’s at Bagnall as the united parish of Bucknall-cum-Bagnall—attested in 1670–1674 Hearth Tax rolls, the combined tithe file, the 1894 Rural Deanery schedule, and the 1938 Ecclesiastical Commissioners grant serving the growing Abbey Hulton estate.',
     ],
     spotToday:
@@ -1051,7 +1083,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.png',
     ],
     paragraphs: [
-      'Across the wider Bucknall, Northwood, and Trent Valley corridor around Trent Terrace, 66 official statutory heritage designations protect the physical evidence of the corridor’s past (3 Conservation Areas, 1 Grade II* Registered Park and Garden, 6 Grade II* listed buildings at Cheddleton Flint Mill, 52 Grade II listed buildings spanning Bucknall, Hanley, Bagnall, and the Upper Caldon Canal, and 4 Scheduled Monuments). Closest of all is the Caldon Canal Conservation Area, designated by Stoke-on-Trent City Council to safeguard the historic bridges, locks, and brick towpath boundaries less than 500 metres west of Leek Road.',
+      'Across the wider Bucknall, Northwood, and Trent Valley corridor around Trent Terrace, 66 official statutory heritage designations protect the physical evidence of the corridor’s past (3 Conservation Areas, 1 Grade II* Registered Park and Garden, 6 Grade II* listed buildings at Cheddleton Flint Mill, 52 Grade II listed buildings spanning Bucknall, Hanley, Bagnall, and the Upper Caldon Canal, and 4 Scheduled Monuments). Closest of all is the Caldon Canal Conservation Area, designated by Stoke-on-Trent City Council—with a 1995 Article 4 direction and December 2022 Section 69 re-designation in the London Gazette—to safeguard the historic bridges, locks, and brick towpath boundaries less than 500 metres west of Leek Road.',
       'Within the surrounding corridor, Historic England’s National Heritage List protects 52 Grade II listed buildings and 6 Grade II* buildings at Cheddleton Flint Mill—including the Pair of Bottle Ovens at Johnson’s Pottery, the Pot Bank in Occupation of Allied Insulators Limited, Hanley St Luke’s C of E Primary School Infant Building, Church of All Saints, Church of the Holy Trinity, Eaves Farmhouse, Brookhouse Lane Farmhouse, and Abbey Farmhouse.',
       'Further north along the Trent Valley stands Hulton Abbey, one of four nationally protected Scheduled Monuments alongside Simfields Moated Site, Lawn Farm Moated Site, and Consall Lime Kilns, preserving the Cistercian monastery where monks arrived in 1219 under Henry de Audley. Beyond the immediate canal bank, Grade II listed Ford Hayes Farmhouse on Hayes Lane preserves the birthplace of Primitive Methodist co-founder Hugh Bourne, while Grade II Abbey Farmhouse on Birches Head Road is largely early 19th-century in its present form while incorporating an 18th-century phase and earlier coursed rubble walling linked by tradition to Hulton Abbey.',
     ],
@@ -1071,6 +1103,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
 
       'he_listed_1195801',
       'he_listed_1195823',
+      'london_gazette_54183_caldon_canal_article4_1995',
+      'london_gazette_4245098_caldon_hanley_park_2022',
     ],
   },
   'milton-canal-wharves-and-station': {
@@ -1202,7 +1236,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
     paragraphs: [
       'Heading south-west along Leek Road and the Caldon Canal brings you into the wider southern corridor gateway around Joiners Square and Hanley Park—distinct from Bucknall village and Trent Terrace itself, yet directly linked to them by the same turnpike road, canal towpath, and commuter bus routes. Archival deeds and London Gazette notices document Joiners Square from an 1863 ceramic patent and an 1867 Honey Field conveyance through Bullers Ltd.’s Joiners Square Works and the Grade II listed Church of All Saints.',
-      'Just beyond Joiners Square lies Hanley Park, designed by the celebrated landscape architect Thomas H. Mawson and opened in 1897 as one of the finest Victorian municipal parks in England. Protected today as a Grade II* Registered Park and Garden and Conservation Area 22, its 60-plus acres weave a boating lake, main pavilion, bandstand, boathouse, and ornamental bridges directly across the Caldon Canal.',
+      'Just beyond Joiners Square lies Hanley Park, designed by the celebrated landscape architect Thomas H. Mawson and opened in 1897 as one of the finest Victorian municipal parks in England. Protected today as a Grade II* Registered Park and Garden and Conservation Area 22 (re-designated under Section 69 in December 2022), its 60-plus acres weave a boating lake, main pavilion, bandstand, boathouse, and ornamental bridges directly across the Caldon Canal.',
       'From Britain from Above’s 1931 aerial views and Bert Bentley’s 1963–64 photographs of the canal and bottle-oven potteries around Cauldon Place to modern colour views of the restored pavilion and bandstand, this southern corridor reveals how Victorian civic pride transformed an industrial canal valley into lasting public green space. Off Hampton Street and Lichfield Road at Joiners Square, the Grade II listed bottle oven of the former Buller’s Works and Allied Insulators facility still stands, backed by Supreme Court Companies Court files, Stoke-on-Trent City Archives records, and Staffordshire Record Office works plans.',
     ],
     spotToday:
@@ -1265,6 +1299,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_geograph_1992601',
       'commons_geograph_5182764',
       'commons_geograph_4520527',
+      'london_gazette_4245098_caldon_hanley_park_2022',
     ],
   },
   'corridor-inns-and-pubs': {
@@ -1289,6 +1324,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2017_birches_head_pub.jpg',
       'pasttrack_the_thurston_inn_bentilee_stoke_on_t_39177.jpg',
       'commons_2017_red_lion_bucknall_5441386.jpg',
+      'commons_2017_red_lion_bucknall_5607390.jpg',
+      'commons_2017_red_lion_bucknall_5618068.jpg',
       'potteries_inns_hanley_botteslow_arms.jpg',
       'potteries_inns_hanley_hollybush2.jpg',
       'potteries_inns_hanley_cat_inn2.jpg',
@@ -1298,13 +1335,13 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     ],
     paragraphs: [
       'Long before community centres or civic halls existed, local alehouses and roadside inns were the everyday meeting places of the Bucknall and Leek Road corridor. Staffordshire Quarter Sessions alehouse recognisances already record licensed alehouses across Pirehill North in 1618, while local deeds from 1788 to 1856 trace the Bowling Green Inn in Bucknall alongside the 1878 sale of the Far Green Plough Inn.',
-      'In the nineteenth and early twentieth centuries, corridor pubs doubled as benefit-club headquarters, auction rooms, and coroner’s courts. London Gazette notices record friendly societies meeting at the Travellers Rest in Bucknall and the Trent Tavern, while the Red Lion Inn on Ruxley Road hosted the harrowing May 1881 coroner’s inquest after the Lillydale Colliery disaster just 200 metres away.',
-      'Along Leek Road and across Birches Head, Milton, and Joiners Square, local licensing registers, Parker’s Burslem Brewery records, and photographs from the 1960s to the 2010s preserve pubs ranging from the Travellers Rest and Red Lion to the Village Tavern, Trent Tavern, and New Finney Gardens. Further south-west along Leek Road toward Hanley, a 7 December 1875 London Gazette notice provides primary statutory proof of the Botteslow Arms Inn on Leek-road, Hanley, naming beerseller James Dabbs. Together with the Ash Inn, Travellers Rest, and Bucknall inns, these roadside houses anchored everyday social life for pottery workers and miners walking the Leek Road corridor.',
+      'In the nineteenth and early twentieth centuries, corridor pubs doubled as benefit-club headquarters, auction rooms, and coroner’s courts. London Gazette notices record friendly societies meeting at the Travellers Rest in Bucknall and the Trent Tavern, while the unlisted Red Lion Inn on Ruxley Road hosted the harrowing May 1881 coroner’s inquest after the Lillydale Colliery disaster just 200 metres away—photographed boarded-up and fire-damaged in November and December 2017.',
+      'Along Leek Road and across Birches Head, Milton, and Joiners Square, local licensing registers, Parker’s Burslem Brewery and Ind Coope (South Midlands) Ltd company records, and photographs from the 1960s to the 2010s preserve pubs ranging from the Travellers Rest and Red Lion to the Village Tavern, Trent Tavern, and New Finney Gardens. Further south-west along Leek Road toward Hanley, a 7 December 1875 London Gazette notice provides primary statutory proof of the Botteslow Arms Inn on Leek-road, Hanley, naming beerseller James Dabbs. Together with the Ash Inn, Travellers Rest, and Bucknall inns, these roadside houses anchored everyday social life for pottery workers and miners walking the Leek Road corridor.',
     ],
     spotToday:
       'Walk from Bucknall Road past the New Finney Gardens and Trent Tavern up to the Red Lion on Ruxley Road and the Travellers Rest on Werrington Road—many of these corner plots have hosted travellers and neighbours for well over a century.',
     didYouKnow:
-      'In May 1881, the official coroner’s inquest into the Lillydale Colliery disaster was held in the clubroom of the Red Lion Inn on Ruxley Road—just 200 metres from the pithead!',
+      'In May 1881, the official coroner’s inquest into the Lillydale Colliery disaster was held in the clubroom of the Red Lion Inn on Ruxley Road—just 200 metres from the pithead! Official Planning Data confirms the Red Lion at 266 Ruxley Road is an unlisted building.',
     sourceIds: [
       'sro_qsr146_pirehill_alehouses_1618',
       'sro_d3272_5_20_2_bowling_green_inn',
@@ -1316,9 +1353,15 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'london_gazette_24495_trent_tavern_1877',
       'sca_sd1273_parkers_burslem_brewery',
       'london_gazette_34702_parkers_brewery_1939',
+      'tna_bt31_41280_24057_ind_coope',
+      'tna_bt31_41281_24057_ind_coope',
+      'london_gazette_43896_ind_coope_1966',
+      'london_gazette_44078_ind_coope_1966',
       'commons_2015_the_travellers_rest_4535448',
       'lg_w86_24273_6337_botteslow_arms_1875',
       'commons_w86_geograph_4068563',
+      'commons_geograph_5607390',
+      'commons_geograph_5618068',
     ],
   },
   'deep-pit-sneyd-and-mossfield-disasters': {
@@ -1597,15 +1640,22 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_1974_brook_house_bucknall_13145.jpg',
     ],
     paragraphs: [
-      'Long before brick terraces lined Leek Road, medieval Bucknall—spelled Buckenhale or Bokenhale in Crown rolls—was a documented farming manor held under the barony of Alveton (Alton). A Staffordshire Final Concord dated 25 February 1293 and a 1330–1331 De Banco estate recovery trace local landholdings, while the 1316 Inquisition Post Mortem of Theobald de Verdon and 1327–1334 partitions divide the de Verdun estates across Buckenhale. At the 26 November 1302 Stafford assizes, a Robert de Buckenhale appears as chief bailiff of Tatemanneslowe (Totmonslow Hundred) and seneschal of Theobald de Verdun—where recognitors challenged the assize and the sheriff was ordered to summon another assize by another bailiff—though historians keep this 1302 Totmonslow official distinct from the 1293 Bucknall Robert unless proven, as Totmonslow Hundred was separate from Pirehill Hundred (which contained Bucknall).',
-      'Two surviving medieval tax rolls let us glimpse the actual villagers who farmed these hillsides: the 1327 Lay Subsidy and the 1332–33 Lay Subsidy list taxpayers assessed on their movable goods across Buckenhale and Fenton. Soon after, on 28 October 1355, the King’s Escheator John de Swynnerton held an Inquisition Post Mortem right in Bucknall itself for Bartholomew de Burghersh the elder.',
-      'From medieval Bucknall court rolls and rentals (1378–1628) to 1544–1551 Chancery papers and Staffordshire Record Office deeds for Eaves Farmhouse and nearby Scheduled Moated Sites at Simfields and Lawn Farm, these records show how centuries of ridge-top farms shaped the lanes and field boundaries still visible above Bucknall today.',
+      'Long before brick terraces lined Leek Road, medieval Bucknall—spelled Buckenhale or Bokenhale in Crown rolls—was a documented farming manor held under the barony of Alveton (Alton), attested as early as the 20 August 1204 Worcester dower fine for Henry de Verdon (89 years before the 25 February 1293 Buckenhale fine) and the 1292–93 Stafford Quo Warranto free warren roll. A 1330–1331 De Banco estate recovery traces local landholdings, while the 1316 Inquisition Post Mortem of Theobald de Verdon and 1327–1334 partitions divide the de Verdun estates across Buckenhale. At the 26 November 1302 Stafford assizes, a Robert de Buckenhale appears as chief bailiff of Tatemanneslowe (Totmonslow Hundred) and seneschal of Theobald de Verdun—where recognitors challenged the assize and the sheriff was ordered to summon another assize by another bailiff—though historians keep this 1302 Totmonslow official distinct from the 1293 Bucknall Robert unless proven, as Totmonslow Hundred was separate from Pirehill Hundred (which contained Bucknall).',
+      'Two surviving medieval tax rolls let us glimpse the actual villagers who farmed these hillsides: the 1327 Lay Subsidy and the 1332–33 Lay Subsidy list taxpayers assessed on their movable goods across Buckenhale and Fenton. Soon after, on 28 October 1355, the King’s Escheator John de Swynnerton held an Inquisition Post Mortem right in Bucknall itself for Bartholomew de Burghersh the elder, followed in 1365 by the Final Concord conveying Bucknall manor to John de Delves with 30 named tenants including William de Blakelowe.',
+      'From medieval Bucknall court rolls and rentals (1378–1628) to 1544–1551 Chancery papers, 1666–1674 Hearth Tax rolls across Bucknall, Hulton, and Norton-in-the-Moors, and Staffordshire Record Office deeds for Eaves Farmhouse and nearby Scheduled Moated Sites at Simfields and Lawn Farm, these records show how centuries of ridge-top farms shaped the lanes and field boundaries still visible above Bucknall today.',
     ],
     spotToday:
       'Walk up Eaves Lane and Brookhouse Lane toward Eaves Farmhouse and the footpaths near Simfields—the rolling pastures and narrow winding lanes above the valley still follow medieval farm tracks.',
     didYouKnow:
-      'On 28 October 1355, the royal Escheator John de Swynnerton sat right in Bucknall to hold an official Inquisition Post Mortem into the Staffordshire estates of Baron Bartholomew de Burghersh the elder!',
+      'Bucknall’s post-Domesday record begins on 20 August 1204 with Henry de Verdon’s 40s. Buckenhale fine, followed by the 1226–27 Audley royal charter, the 1292–93 Quo Warranto roll, the 1355 Burghersh Inquisition held in Bucknall, the 1365 Delves manor concord naming 30 tenants, and the 1666 Hearth Tax totals across Bucknall/Fenton Culvert (41 chargeable, 114 hearths), Hulton (24 chargeable), and Norton-in-the-Moors (58 chargeable)!',
     sourceIds: [
+      'tna_e31_2_2_1840_domesday_bucknall',
+      'tna_e31_2_2_2088_domesday_norton',
+      'open_domesday_norton_sj8951',
+      'wsas_vol3_pt1_p170_de_verdun_fine_1204',
+      'academic_hagger_1998_de_verdun_thesis',
+      'tna_e326_12466_audley_charter_1226_27',
+      'wsas_vol6_pt1_p277_quo_warranto_1292_93',
       'wsas_1911_p48_final_concord_1293_buckenhale',
       'wsas_vol7_p103_edw1_assize_bukenhale',
       'wsas_vol11_p26_de_banco_1330_bokenhale',
@@ -1615,6 +1665,10 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'tna_e179_177_2_lay_subsidy_1332',
       'wsas_vol10_p94_lay_subsidy_1332',
       'ia_wsas_1913_p367_bucknall_ipm_1355',
+      'wsas_vol11_p175_delves_burgherssh_concord_1365',
+      'wsas_1921_hearth_tax_1666_norton_moors',
+      'tna_e179_344_516_norton_hearth_tax_1670',
+      'tna_e179_344_521_norton_hearth_tax_1674',
       'tna_c1_1159_60_62_eaves_1544',
       'sro_dmw_6_46_eaves_farm',
       'sro_mdr_1_72_00_bucknall_estreats_1378_79',
@@ -2351,8 +2405,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_1964_bucknall_hospital_wards_38832.jpg',
     ],
     paragraphs: [
-      'Across both World Wars, everyday life along the Leek Road corridor was reshaped by national emergency orders and local civil defence. During the First World War, Stoke-on-Trent Medical Officer of Health reports for 1914 and 1917 sit alongside the 18 April 1916 Staffordshire Defence of the Realm Liquor Control Order, the 12 March 1918 Commons question over the Hanley food-control prosecution of Eliza Bancaster of Brassington Farm, Ubberley, the July 1918 Fuel and Lighting Order debate, and Ministry of Labour interrupted-apprenticeship records for Hanley.',
-      'In the Second World War, Home Office, Ministry of Works, Board of Education, and War Office files document an intricate local defence network: public tunnel shelters at Campbell Place and the Clough Street covered footpath, Staffordshire air-raid wardens posts, Stoke-on-Trent Local Education Authority evacuation and nursery files, the 13th Battalion North Staffordshire Home Guard, the 1941–1943 National Farm Survey, and the December 1943 Royal Ordnance Factory Swynnerton burning-ground explosion report.',
+      'Across both World Wars, everyday life along the Leek Road corridor was reshaped by national emergency orders and local civil defence. During the First World War, Stoke-on-Trent Medical Officer of Health reports for 1914 and 1917 sit alongside the 18 April 1916 Staffordshire Defence of the Realm Liquor Control Order, July–August 1916 Commons questions on Stoke-on-Trent’s Military Service Tribunal, the 12 March 1918 Commons question over the Hanley food-control prosecution of Eliza Bancaster of Brassington Farm, Ubberley, the July 1918 Fuel and Lighting Order debate, and Ministry of Labour interrupted-apprenticeship records for Hanley.',
+      'In the Second World War, Home Office, Ministry of Works, Board of Education, and War Office files document an intricate local defence network: public tunnel shelters at Campbell Place and the Clough Street covered footpath, Staffordshire air-raid wardens posts, Stoke-on-Trent Local Education Authority evacuation and nursery files, the 13th Battalion North Staffordshire Home Guard and Hanley Boards 1–2 Home Guard medical registers, Staffordshire Women’s Voluntary Service civil defence reports and Women’s Land Army records, the 1941–1943 National Farm Survey, and the December 1943 Royal Ordnance Factory Swynnerton burning-ground explosion report.',
       'Stoke-on-Trent Medical Officer of Health reports record 2,323 Air Raid Precautions public shelter inspections in 1940, 146 in 1941, and 20 shelters plus 246 static water supplies in 1942, while the 1940 Cassel Hospital and Haywood Hospital reports document the Ash Hall evacuation and Hanley Air Raid Warden’s Service as German military target maps of 1941–1942 mapped Industriestadt Hanley. Wartime London Gazette honours recognised Deputy Air Raid Precautions Controller Captain Thomas Lockett, Inspector William Edward Singleton, and Emergency Road Transport Manager William Arthur Calderbank.',
     ],
     spotToday:
@@ -2394,6 +2448,14 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'ia_wellcome_b31684993_haywood_hospital_1940',
       'ia_okw_1941_industriestadt_hanley_bb16',
       'ia_okw_1942_stadtplan_stoke_on_trent',
+      'tna_mh114_4882_hanley_home_guard_1942_1944',
+      'sro_d421_2_6_staffs_wvs_mar_1940',
+      'sro_d421_2_7_staffs_wvs_nov_1940',
+      'sro_d421_2_9_staffs_wvs_1940',
+      'sro_d421_2_12_staffs_wvs_jul_1941',
+      'sro_d1002_staffs_wla_1939_1943',
+      'hansard_1916_07_25_stoke_tribunal_halliwell',
+      'hansard_1916_08_02_stoke_tribunal_thompson',
     ],
   },
   'corridor-post-office-savings-building-societies': {

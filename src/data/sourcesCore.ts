@@ -8316,4 +8316,206 @@ export const CORE_SOURCES = {
     archiveRef: 'SCA C/PC/14 (TNA Discovery N14671746)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/N14671746',
   },
+  sro_d876_add_sneyd_1896_1949: {
+    id: 'sro_d876_add_sneyd_1896_1949',
+    label:
+      'Staffordshire Record Office D 876 Add (N13581713) — Sneyd Collieries Ltd. business and colliery records (1896–1949)',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D 876 Add (TNA Discovery N13581713, 1896–1949)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13581713',
+  },
+  wsas_vol11_p175_delves_burgherssh_concord_1365: {
+    id: 'wsas_vol11_p175_delves_burgherssh_concord_1365',
+    label:
+      'William Salt Archaeological Society Vol. 11 (1890), p. 175 No. 2 — Final Concord (1 July & 13 October 1365, 39 Edw. III): John de Delves, Kt. & Bartholomew de Burgherssh, Kt., manor of Buckenale (Bucknall) with 30 named tenants including William de Blakelowe & Katherine de Buckenhale (200 marks)',
+    repository: 'William Salt Archaeological Society / Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'WSAS Vol. 11 (1890), p. 175 No. 2 (IA collectionsforhi11staf, leaf n183)',
+    url: 'https://archive.org/details/collectionsforhi11staf/page/n183/mode/1up',
+  },
+  wsas_vol6_pt1_p277_quo_warranto_1292_93: {
+    id: 'wsas_vol6_pt1_p277_quo_warranto_1292_93',
+    label:
+      'William Salt Archaeological Society Vol. 6 Pt. 1 (1885), p. 277 — Stafford Assize Roll Quo Warranto (21 Edw. I, 1292–93): competing free warren claims in Bokenhale/Bockenhale/Bukenhale (Bucknall) by Theobald de Verdun/Verdon (under Henry III charter to John de Verdon) and Robert de Staundon (under Edward I charter)',
+    repository: 'William Salt Archaeological Society / Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'WSAS Vol. 6 Pt. 1 (1885), p. 277 (IA collectionsforhi61staf, leaf n295)',
+    url: 'https://archive.org/details/collectionsforhi61staf/page/n295/mode/1up',
+  },
+  nmrs_coal_mining_accidents_bucknall_ubberley_1900_1904: {
+    id: 'nmrs_coal_mining_accidents_bucknall_ubberley_1900_1904',
+    label:
+      'Northern Mine Research Society — UK Coal Mining Accidents and Deaths 1900–1991 (Location = Bucknall): 3 Ubberley Colliery rows (1900–1904: Peter Leadbetter, Arthur Prince, Edward Phelps; unmarked convention not asserted as deaths without inspector reports)',
+    repository: 'Northern Mine Research Society (NMRS)',
+    sourceTier: 'secondary',
+    archiveRef:
+      'NMRS Coal Mining Accidents 1900–1991 (Location=Bucknall: records 46617, 63191, 61013)',
+    url: 'https://www.nmrs.org.uk/coal-mining-accidents-deaths/?search_field=location&operator=%3D&value=Bucknall&submit_button=Search',
+  },
+  nmrs_coal_mining_accidents_northwood_hanley_1900_1911: {
+    id: 'nmrs_coal_mining_accidents_northwood_hanley_1900_1911',
+    label:
+      'Northern Mine Research Society — UK Coal Mining Accidents and Deaths 1900–1991 (Mine/Quarry Name = Northwood): 10 Northwood Colliery, Hanley rows (1900–1911: Arthur Dyde, Edward Clewes, I.W. Shipley, Thomas Bagnall, Edward Alcock, Thomas Perry, Eli Malbon, John Jones, Thomas Jackson, Edward Trevor Williams)',
+    repository: 'Northern Mine Research Society (NMRS)',
+    sourceTier: 'secondary',
+    archiveRef: 'NMRS Coal Mining Accidents 1900–1991 (Mine=Northwood: 10 Hanley rows, 1900–1911)',
+    url: 'https://www.nmrs.org.uk/coal-mining-accidents-deaths/?search_field=mine_quarry_name&operator=%3D&value=Northwood&submit_button=Search',
+  },
+  open_domesday_norton_sj8951: {
+    id: 'open_domesday_norton_sj8951',
+    label:
+      'Open Domesday — Norton-in-the-Moors (SJ8951, Phillimore 11,19; Pirehill Hundred, Staffordshire, 1086)',
+    repository: 'Open Domesday',
+    sourceTier: 'secondary',
+    archiveRef: 'Open Domesday SJ8951 (Phillimore 11,19, Norton-in-the-Moors)',
+    url: 'https://opendomesday.org/place/SJ8951/norton-in-the-moors/',
+  },
+  wsas_vol3_pt1_p170_de_verdun_fine_1204: {
+    id: 'wsas_vol3_pt1_p170_de_verdun_fine_1204',
+    label:
+      'William Salt Archaeological Society Vol. 3 Pt. 1 (1882), pp. 170–171 — Worcester Final Concord (20 August 1204, 6 John): dower fine granting 40s. rent from Henry de Verdon for his tenement in Buckenhale (Bucknall, co. Stafford)',
+    repository: 'William Salt Archaeological Society / Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'WSAS Vol. 3 Pt. 1 (1882), pp. 170–171 (IA collectionsforhi03staf)',
+    url: 'https://archive.org/details/collectionsforhi03staf/page/170/mode/1up',
+  },
+  academic_hagger_1998_de_verdun_thesis: {
+    id: 'academic_hagger_1998_de_verdun_thesis',
+    label:
+      'Mark S. Hagger (1998), The De Verdun Family in England, Ireland and Wales, 1066–1316 (PhD Thesis, University of St Andrews, handle/10023/2731; Table 5.4 flagged conjectural)',
+    repository: 'University of St Andrews Research Repository',
+    sourceTier: 'secondary',
+    archiveRef: 'St Andrews PhD Thesis (1998), handle/10023/2731',
+    url: 'https://research-repository.st-andrews.ac.uk/handle/10023/2731',
+  },
+  sro_d593_b_1_20_sutherland_deeds_n13838792: {
+    id: 'sro_d593_b_1_20_sutherland_deeds_n13838792',
+    label:
+      'Staffordshire Record Office D593/B/1/20 (TNA Discovery N13838792) — Sutherland / Trentham medieval title deeds series parent confirmation',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D593/B/1/20 (TNA Discovery N13838792)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13838792',
+  },
+  epns_staffs_hylton_1255: {
+    id: 'epns_staffs_hylton_1255',
+    label:
+      'English Place-Name Society (EPNS) Staffordshire — Hylton (1255, citing SRO D593/B/1/20/1/4)',
+    repository: 'English Place-Name Society (EPNS Staffordshire)',
+    sourceTier: 'secondary',
+    archiveRef: 'EPNS Staffordshire: Hylton (1255, SRO D593/B/1/20/1/4)',
+    url: 'https://staffordshireplacenames.esdm.co.uk/placenames/place-name/074b20c9-6828-43d8-a950-982ae58e2f05',
+  },
+  epns_staffs_fenton_1255: {
+    id: 'epns_staffs_fenton_1255',
+    label:
+      'English Place-Name Society (EPNS) Staffordshire — Fenton (1255, citing SRO D593/B/1/20/1/5)',
+    repository: 'English Place-Name Society (EPNS Staffordshire)',
+    sourceTier: 'secondary',
+    archiveRef: 'EPNS Staffordshire: Fenton (1255, SRO D593/B/1/20/1/5)',
+    url: 'https://staffordshireplacenames.esdm.co.uk/placenames/place-name/96fc359b-4c71-4355-a104-c169ee0f294a',
+  },
+  epns_staffs_normanecothe_13c: {
+    id: 'epns_staffs_normanecothe_13c',
+    label:
+      'English Place-Name Society (EPNS) Staffordshire — Normanecothe mill (13th century, citing SRO D593/B/1/20; distinct from Bucknall Mill D3272/5/11/1)',
+    repository: 'English Place-Name Society (EPNS Staffordshire)',
+    sourceTier: 'secondary',
+    archiveRef: 'EPNS Staffordshire: Normanecothe (13th c., SRO D593/B/1/20)',
+    url: 'https://staffordshireplacenames.esdm.co.uk/placenames/place-name/fe8234ba-bd20-46eb-8343-fae70a2105df',
+  },
+  wsas_1921_bradnop_deed_64_1306: {
+    id: 'wsas_1921_bradnop_deed_64_1306',
+    label:
+      'William Salt Archaeological Society 1921 (Ser. 3 Vol. 45), Staffordshire Deeds No. 64 (1306) — Hulton Abbey Bradnop deed',
+    repository: 'William Salt Archaeological Society / Internet Archive',
+    sourceTier: 'primary',
+    archiveRef:
+      'WSAS 1921 (Ser. 3 Vol. 45), Staffordshire Deeds No. 64 (1306, IA collectionsforhi345staf)',
+    url: 'https://archive.org/details/collectionsforhi345staf/page/n25/mode/1up',
+  },
+  sro_d3272_5_13_6_hulton_abbey_bradnop_1343: {
+    id: 'sro_d3272_5_13_6_hulton_abbey_bradnop_1343',
+    label:
+      'Staffordshire Record Office D3272/5/13/6 (1343) — Deed concerning all land held by the Abbot of Hulton in Olvehawe in Bradnop',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3272/5/13/6 (TNA Discovery 726e9bc8-4ad9-43bb-a801-0c256f0ea35f, 1343)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/726e9bc8-4ad9-43bb-a801-0c256f0ea35f',
+  },
+  wsas_1921_hearth_tax_1666_norton_moors: {
+    id: 'wsas_1921_hearth_tax_1666_norton_moors',
+    label:
+      'William Salt Archaeological Society 1921 (Ser. 3 Vol. 45), pp. 169–170 — 1666 Staffordshire Hearth Tax: Norton-in-the-Moors constablewick (58 chargeable, 94 hearths, 26 exempt)',
+    repository: 'William Salt Archaeological Society / Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'WSAS 1921 (Ser. 3 Vol. 45), pp. 169–170 (IA collectionsforhi345staf)',
+    url: 'https://archive.org/details/collectionsforhi345staf/page/169/mode/1up',
+  },
+  ia_hunt_mineral_statistics_1879: {
+    id: 'ia_hunt_mineral_statistics_1879',
+    label:
+      'Robert Hunt (1880), Mineral Statistics of the United Kingdom for the Year 1879 (pp. 211–212) — Ubberley Hall (John Harp & Son), Hanley and Bucknall (New Hanley and Bucknall Co.), Bucknall and Townsend (Elijah Lingard), and North Wood (Ivy House & Northwood Colliery Co. Ltd, marked "* Not working")',
+    repository: 'Internet Archive (HM Mining Record Office)',
+    sourceTier: 'official',
+    archiveRef:
+      'Hunt, Mineral Statistics for 1879 (1880), pp. 211–212 (IA mineralstatisti07huntgoog)',
+    url: 'https://archive.org/details/mineralstatisti07huntgoog/page/211/mode/1up',
+  },
+  academic_cooke_2021_midland_history_potteries_sport: {
+    id: 'academic_cooke_2021_midland_history_potteries_sport',
+    label:
+      'Martyn Dean Cooke (2021), "The Development of Sport in the Potteries during the Nineteenth Century: An Initial Survey", Midland History, Vol. 46, Issue 2, pp. 178–191',
+    repository: 'Midland History (Taylor & Francis)',
+    sourceTier: 'secondary',
+    archiveRef:
+      'Midland History Vol. 46 Issue 2 (2021), pp. 178–191, DOI 10.1080/0047729X.2021.1921427',
+    url: 'https://doi.org/10.1080/0047729X.2021.1921427',
+  },
+  sro_d421_2_6_staffs_wvs_mar_1940: {
+    id: 'sro_d421_2_6_staffs_wvs_mar_1940',
+    label:
+      'Staffordshire Record Office D421/2/6 (March 1940) — Women’s Voluntary Services (WVS) for Civil Defence: Centre Leader’s Conference papers (county-level)',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D421/2/6 (TNA Discovery a643e541-60b6-4371-9430-9a9b0132bf9b)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/a643e541-60b6-4371-9430-9a9b0132bf9b',
+  },
+  sro_d421_2_7_staffs_wvs_nov_1940: {
+    id: 'sro_d421_2_7_staffs_wvs_nov_1940',
+    label:
+      'Staffordshire Record Office D421/2/7 (November 1940) — Women’s Voluntary Services (WVS) for Civil Defence: evacuation and refuges papers (county-level)',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D421/2/7 (TNA Discovery 61251ed7-956b-4cd0-98f7-d9bda31370ac)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/61251ed7-956b-4cd0-98f7-d9bda31370ac',
+  },
+  sro_d421_2_9_staffs_wvs_1940: {
+    id: 'sro_d421_2_9_staffs_wvs_1940',
+    label:
+      'Staffordshire Record Office D421/2/9 (1940) — Women’s Voluntary Services (WVS) for Civil Defence: Region 9 evacuees and ARP canteens papers (county-level)',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D421/2/9 (TNA Discovery 5fff7d97-b573-4457-8d50-b52893207676)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/5fff7d97-b573-4457-8d50-b52893207676',
+  },
+  sro_d421_2_12_staffs_wvs_jul_1941: {
+    id: 'sro_d421_2_12_staffs_wvs_jul_1941',
+    label:
+      'Staffordshire Record Office D421/2/12 (July 1941) — Women’s Voluntary Services (WVS) for Civil Defence: monthly report including rest centres (county-level)',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D421/2/12 (TNA Discovery 59154f11-2d53-4e2a-8927-2e9be59f92e6)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/59154f11-2d53-4e2a-8927-2e9be59f92e6',
+  },
+  sro_d1002_staffs_wla_1939_1943: {
+    id: 'sro_d1002_staffs_wla_1939_1943',
+    label:
+      'Staffordshire Record Office D1002 (1939–1943) — Staffordshire Women’s Land Army (WLA) records (1940 member lists D1002/2/5, 1st Inter County Conference D1002/1/5, enrolment/billeting D1002/3, 1942 uniform rationing D1002/4/4)',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D1002 (TNA Discovery d1f6db5f-0149-4382-bed4-46ca356f8bb8)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/d1f6db5f-0149-4382-bed4-46ca356f8bb8',
+  },
 } as const satisfies Record<string, SourceRecord>;

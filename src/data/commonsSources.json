@@ -7709,5 +7709,37 @@
     "geoLat": 53.0432,
     "geoLon": -2.1489,
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  {
+    "file": "commons_2017_red_lion_bucknall_5607390.jpg",
+    "commonsTitle": "File:Red Lion, Bucknall - geograph.org.uk - 5607390.jpg",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 5607390 (53.0253, -2.1422)",
+    "dateFallback": "6 November 2017",
+    "creatorFallback": "Samuel Bateman",
+    "licenseFallback": "CC BY-SA 2.0",
+    "caption": "6 November 2017 view of the boarded-up and fire-damaged Red Lion public house, 266 Ruxley Road, Bucknall (Geograph 5607390; unlisted building per Planning Data API)",
+    "alt": "Colour street photograph taken on 6 November 2017 by Samuel Bateman showing the boarded-up frontage and fire-damaged roof timbers of the unlisted Red Lion public house in Bucknall, Stoke-on-Trent",
+    "sourceId": "commons_geograph_5607390",
+    "geoLat": 53.0253,
+    "geoLon": -2.1422,
+    "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  {
+    "file": "commons_2017_red_lion_bucknall_5618068.jpg",
+    "commonsTitle": "File:Red Lion, Bucknall - geograph.org.uk - 5618068.jpg",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 5618068 (53.0253, -2.1422)",
+    "dateFallback": "1 December 2017",
+    "creatorFallback": "Samuel Bateman",
+    "licenseFallback": "CC BY-SA 2.0",
+    "caption": "1 December 2017 oblique view of the boarded-up Red Lion public house sign and facade, 266 Ruxley Road, Bucknall (Geograph 5618068; unlisted building per Planning Data API)",
+    "alt": "Colour oblique street photograph taken on 1 December 2017 by Samuel Bateman showing the hanging pub sign and boarded-up windows of the unlisted Red Lion public house in Bucknall, Stoke-on-Trent",
+    "sourceId": "commons_geograph_5618068",
+    "geoLat": 53.0253,
+    "geoLon": -2.1422,
+    "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/"
   }
 ]

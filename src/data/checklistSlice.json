@@ -844,6 +844,36 @@
       "location": "Worcestershire & Tamworth",
       "postcode": "N/A",
       "reason": "Out-of-county Worcestershire parishes (Hanley Castle, Hanley Child, Hanley Swan), Tamworth fire committee files, and unrelated personal surname files confirmed during Bundle 3 school and policing audits; strictly excluded from Hanley, Staffordshire."
+    },
+    {
+      "name": "SRO D4452/2/3/1/8 (47b981e0-c2a8-45ed-a0a6-8c4d82c95236, 29 Sep 1924) — Leek New Road, Hanley (A53) & Sheffield SY/385/K63/3 Trent-terrace",
+      "location": "Leek New Road (A53), Hanley & Sheffield",
+      "postcode": "N/A",
+      "reason": "Notion Sync #41 homonym exclusions: D4452/2/3/1/8 is a conveyance of freehold land in Leek New Road (A53), not Leek Road (A52) / Trent Terrace; Sheffield City Archives SY/385/K63/3 (\"Trent-terrace, March Street to Wood View\", 1910–1913) is an out-of-area South Yorkshire homonym."
+    },
+    {
+      "name": "Lincolnshire Domesday Buchehale homonyms (TNA D7334132, D7334144, D7334187) & 1291–1327 Shropshire/Flintshire comparative references",
+      "location": "Bucknall, Lincolnshire & Shropshire/Flintshire",
+      "postcode": "N/A",
+      "reason": "Phase 5A medieval audit: Great Domesday entries D7334132, D7334144, and D7334187 refer to Bucknall (Buchehale), Gartree wapentake, Lincolnshire, not Bucknall, Staffordshire (E 31/2/2/1840, D7308826); 1291–1327 Shropshire and Flintshire comparative references are likewise kept excluded from Staffordshire Bucknall."
+    },
+    {
+      "name": "Showell's Stockport Brewery Ltd (TNA BT 31/7130/50289) & Longport railway file (TNA MT 6/1820/5)",
+      "location": "Stockport & Longport",
+      "postcode": "N/A",
+      "reason": "Phase 5A corridor leads audit: BT 31/7130/50289 is Showell’s Stockport Brewery Ltd (out-of-area Cheshire/Stockport homonym, distinct from Ind Coope South Midlands Ltd BT 31/41280–41281/24057), and MT 6/1820/5 relates to Longport rather than the Hanley–Bucknall corridor."
+    },
+    {
+      "name": "Seven out-of-locality Staffordshire RO wartime files (5249/1/31, D4721/K/1/6/8, 4888/7214, D3189/6, D615/PX/9/3, D4574, 6753)",
+      "location": "Tamworth, West Bromwich, Stafford & Newcastle Rural",
+      "postcode": "N/A",
+      "reason": "Phase 5A wartime audit: TNA Discovery parent-chain checks confirmed these 7 SRO files belong to Tamworth, West Bromwich, Stafford, or Newcastle-under-Lyme Rural District rather than Bucknall or Stoke-on-Trent; rejected in secondaryLeads.json and logged here instead of adding broad town names to homonymExclusions.json."
+    },
+    {
+      "name": "Five visually rejected London Gazette WWII PDFs (Issues 35708 p. 4055, 36840 p. 5752, 36035 p. 2497, 37617 p. 3147, 37412 p. 305)",
+      "location": "Out-of-corridor / unrelated Gazette notices",
+      "postcode": "N/A",
+      "reason": "Phase 5A wartime audit: visual inspection of all 5 London Gazette PDFs confirmed they do not document Bucknall or Trent Terrace Home Guard/WVS/civil defence activity; excluded from primary archive records."
     }
   ]
 }

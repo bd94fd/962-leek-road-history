@@ -663,6 +663,8 @@ describe('Secondary seed harvester, OCR draft schema alignment & secondaryLeads.
       lead_bbc_stoke_caldon_bridge_2011: 'w63_caldon_canal_act_bridges_stanley',
       lead_potteries_walk_abbey_rushton: 'w63_hulton_abbey_rushton_grange_primary',
       lead_workhouses_stoke_upon_trent: 'w69_track_c_poor_law_board_of_health_1834_1912',
+      lead_hagger_1998_de_verdun_thesis_bucknall:
+        'rec-medieval-domesday-de-verdun-audley-1086-1255',
     };
     for (const [id, recordId] of Object.entries(expectedPromotions)) {
       const lead = byId.get(id);
@@ -676,7 +678,6 @@ describe('Secondary seed harvester, OCR draft schema alignment & secondaryLeads.
       'lead_fred_hughes_rushton_monks_route',
       'lead_fred_hughes_ash_jack_hayes_milton',
       'lead_bham_cadbury_xms489_7a_1293_buckenhale',
-      'lead_hagger_1998_de_verdun_thesis_bucknall',
     ]) {
       const lead = byId.get(quarantinedId);
       expect(lead?.verificationStatus).toBe('unverified');

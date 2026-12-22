@@ -460,6 +460,36 @@
       "location": "Worcestershire & Tamworth",
       "postcode": "N/A",
       "reason": "Out-of-county Worcestershire parishes (Hanley Castle, Hanley Child, Hanley Swan), Tamworth fire committee files, and unrelated personal surname files confirmed during Bundle 3 school and policing audits; strictly excluded from Hanley, Staffordshire."
+    },
+    {
+      "name": "SRO D4452/2/3/1/8 (47b981e0-c2a8-45ed-a0a6-8c4d82c95236, 29 Sep 1924) — Leek New Road, Hanley (A53) & Sheffield SY/385/K63/3 Trent-terrace",
+      "location": "Leek New Road (A53), Hanley & Sheffield",
+      "postcode": "N/A",
+      "reason": "Notion Sync #41 homonym exclusions: D4452/2/3/1/8 is a conveyance of freehold land in Leek New Road (A53), not Leek Road (A52) / Trent Terrace; Sheffield City Archives SY/385/K63/3 (\"Trent-terrace, March Street to Wood View\", 1910–1913) is an out-of-area South Yorkshire homonym."
+    },
+    {
+      "name": "Lincolnshire Domesday Buchehale homonyms (TNA D7334132, D7334144, D7334187) & 1291–1327 Shropshire/Flintshire comparative references",
+      "location": "Bucknall, Lincolnshire & Shropshire/Flintshire",
+      "postcode": "N/A",
+      "reason": "Phase 5A medieval audit: Great Domesday entries D7334132, D7334144, and D7334187 refer to Bucknall (Buchehale), Gartree wapentake, Lincolnshire, not Bucknall, Staffordshire (E 31/2/2/1840, D7308826); 1291–1327 Shropshire and Flintshire comparative references are likewise kept excluded from Staffordshire Bucknall."
+    },
+    {
+      "name": "Showell's Stockport Brewery Ltd (TNA BT 31/7130/50289) & Longport railway file (TNA MT 6/1820/5)",
+      "location": "Stockport & Longport",
+      "postcode": "N/A",
+      "reason": "Phase 5A corridor leads audit: BT 31/7130/50289 is Showell’s Stockport Brewery Ltd (out-of-area Cheshire/Stockport homonym, distinct from Ind Coope South Midlands Ltd BT 31/41280–41281/24057), and MT 6/1820/5 relates to Longport rather than the Hanley–Bucknall corridor."
+    },
+    {
+      "name": "Seven out-of-locality Staffordshire RO wartime files (5249/1/31, D4721/K/1/6/8, 4888/7214, D3189/6, D615/PX/9/3, D4574, 6753)",
+      "location": "Tamworth, West Bromwich, Stafford & Newcastle Rural",
+      "postcode": "N/A",
+      "reason": "Phase 5A wartime audit: TNA Discovery parent-chain checks confirmed these 7 SRO files belong to Tamworth, West Bromwich, Stafford, or Newcastle-under-Lyme Rural District rather than Bucknall or Stoke-on-Trent; rejected in secondaryLeads.json and logged here instead of adding broad town names to homonymExclusions.json."
+    },
+    {
+      "name": "Five visually rejected London Gazette WWII PDFs (Issues 35708 p. 4055, 36840 p. 5752, 36035 p. 2497, 37617 p. 3147, 37412 p. 305)",
+      "location": "Out-of-corridor / unrelated Gazette notices",
+      "postcode": "N/A",
+      "reason": "Phase 5A wartime audit: visual inspection of all 5 London Gazette PDFs confirmed they do not document Bucknall or Trent Terrace Home Guard/WVS/civil defence activity; excluded from primary archive records."
     }
   ],
   "archives": [
@@ -2995,8 +3025,8 @@
       "sourceIds": [
         "tna_c54_16824_2"
       ],
-      "transcriptionText": "Chancery Close Roll enrolment (1868) of the charitable trust deed conveying land at Bucknall for the National School rebuilt by Henry Ward.",
-      "notes": "Primary Chancery enrolment corroborating the 1868 Bucknall National School rebuilding."
+      "transcriptionText": "Chancery Close Roll enrolment (1868) of the charitable trust deed conveying land at Bucknall donated by John Tomlinson for Henry Ward’s new replacement National School built 150 yards away from the old schoolroom, subject to Shallcross’s £5 yearly condition and the 1825 Blakeloe/Blakelow Farm charge.",
+      "notes": "Primary Chancery enrolment corroborating Henry Ward’s 1868 replacement Bucknall National School built 150 yards away on land donated by John Tomlinson (with Shallcross’s £5 yearly condition and 1825 Blakeloe/Blakelow Farm charge; unverified c. 1790 Kelly’s claim kept out of verified narrative)."
     },
     {
       "id": "cat-tna-c54-16760-10",
@@ -4037,10 +4067,10 @@
       "id": "rec-sneyd-colliery-1942-explosion-inquiry",
       "recordType": "archive_slot",
       "repositoryCode": "TNA",
-      "archiveReference": "TNA POWE 8/1087–1093, AST 7/586, BT 31/2902/16126 & SRO D4713",
+      "archiveReference": "TNA POWE 8/1087–1093, AST 7/586, BT 31/37489/68090; SRO D 876 Add & SRO D4713",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "The National Archives (Mines Department Inquiry POWE 8/1087–1093, AST 7/586, BT 31/2902/16126), Staffordshire Record Office (D4713), London Gazette Supplement 37412 p. 323 (28 Dec 1945), UK Parliament Hansard (1925–2025), and NMRS Cmd. 6412 digest.",
+      "sourceCitation": "The National Archives (Mines Department Inquiry POWE 8/1087–1093, AST 7/586, BT 31/37489/68090 (C5029697, 1900–1958) & SRO D 876 Add (N13581713, 1896–1949)), Staffordshire Record Office (D4713), London Gazette Supplement 37412 p. 323 (28 Dec 1945), UK Parliament Hansard (1925–2025), and NMRS Cmd. 6412 digest.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C6036294",
       "sourceIds": [
         "tna_powe8_1087_sneyd_1942",
@@ -4051,7 +4081,6 @@
         "tna_powe8_1092_sneyd_1942",
         "tna_powe8_1093_sneyd_1942",
         "tna_ast7_586_sneyd_1942",
-        "tna_bt31_2902_16126_sneyd",
         "sro_d4713_sneyd_colliery",
         "london_gazette_37412_sneyd_bem_1945",
         "hansard_1942_01_08_sneyd_explosion",
@@ -4060,10 +4089,12 @@
         "hansard_1942_10_15_sneyd_accidents",
         "hansard_1925_03_31_sneyd_rates",
         "hansard_2025_07_17_sneyd_memorial",
-        "nmrs_sneyd_1942_cmd6412"
+        "nmrs_sneyd_1942_cmd6412",
+        "tna_bt31_37489_68090_sneyd_1900_1958",
+        "sro_d876_add_sneyd_1896_1949"
       ],
-      "transcriptionText": "Seven-volume Mines Department inquiry series (TNA POWE 8/1087–1093) and relief file (AST 7/586) documenting the 1 January 1942 Sneyd Colliery explosion in Burslem which claimed 57 miners from North Staffordshire communities including the Leek Road corridor, corroborated by Command Paper Cmd. 6412, six House of Commons Hansard proceedings (1925–2025), company archives (BT 31/2902/16126, SRO D4713), and the 1945 British Empire Medal awarded to Sneyd Collieries repairer John Edmunds.",
-      "notes": "Provides full primary archival provenance for the 1 January 1942 Sneyd Colliery disaster."
+      "transcriptionText": "Seven-volume Mines Department inquiry series (TNA POWE 8/1087–1093) and relief file (AST 7/586) documenting the 1 January 1942 Sneyd Colliery explosion in Burslem which claimed 57 miners from North Staffordshire communities including the Leek Road corridor, corroborated by Command Paper Cmd. 6412, six House of Commons Hansard proceedings (1925–2025), company archives (BT 31/37489/68090 (1900–1958, actual 1942 operator), SRO D 876 Add (1896–1949), SRO D4713), and the 1945 British Empire Medal awarded to Sneyd Collieries repairer John Edmunds.",
+      "notes": "Provides full primary archival provenance for the 1 January 1942 Sneyd Colliery disaster, citing the actual 1942 operating company file BT 31/37489/68090 (C5029697, 1900–1958) and SRO D 876 Add (N13581713, 1896–1949) rather than the 1881 predecessor BT 31/2902/16126."
     },
     {
       "id": "rec-corridor-flint-and-corn-mills",
@@ -4471,9 +4502,11 @@
         "hansard_1938_02_08_coal_bill_mining_subsidence",
         "hansard_1939_02_17_mining_subsidence_hanley_high_school",
         "hansard_1940_03_21_mossfield_colliery_explosion",
-        "hansard_1940_04_16_mossfield_inquiry_hanley_town_hall"
+        "hansard_1940_04_16_mossfield_inquiry_hanley_town_hall",
+        "london_gazette_24640_ivy_house_colliery_1878",
+        "tna_bt31_2902_16126_sneyd"
       ],
-      "transcriptionText": "Primary corporate, mineral-lease, inspectorate, Gazette, and parliamentary dossier for the Bucknall–Hanley–Mossfield coal belt (1862–1954): dissolved company and Chancery files for Ivy House and Northwood Colliery Co. Ltd (BT 31/1787/6777, C 16/1018/I/J100), Hanley and Bucknall Coal Co. Ltd (BT 31/2554/13299, noting the TNA catalogue typo \"Henley\" corroborated by LG 25092/1547), Hanley Colliery Co. Ltd liquidator accounts (BT 34/251/14734), 1890 brickworks machinery (DDX 1219/1/33), and 1870 Banbury/Cockshead/Little Coal/Five Foot Coal lease at Bucknall (D3272/5/20/2/51); Hunt’s 1868 and 1874 Mineral Statistics and the 1889 Home Office List of Abandoned Mines; 10 London Gazette partnership and winding-up notices (1862–1904); 2 May 1899 Ubberley Colliery miners Eight Hours petition; 1938–1939 Commons mining subsidence debates (including £60,000 Hanley High School replacement and Fenton sewage works damage); and the complete 21 March 1940 Mossfield Colliery explosion inquiry dossier (POWE 8/1053–1055, 1058, 1060, Parliamentary Archives YHL/PO/JO/10/10/1236/1068, Commons statements 21 March & 16 April 1940) plus 1954 NCB scraper-bucket bulletin COAL 74/8190.",
+      "transcriptionText": "Primary corporate, mineral-lease, inspectorate, Gazette, and parliamentary dossier for the Bucknall–Hanley–Mossfield coal belt (1862–1954): dissolved company and Chancery files for Ivy House and Northwood Colliery Co. Ltd (BT 31/1787/6777, C 16/1018/I/J100), Hanley and Bucknall Coal Co. Ltd (BT 31/2554/13299, noting the TNA catalogue typo \"Henley\" corroborated by LG 25092/1547), Hanley Colliery Co. Ltd liquidator accounts (BT 34/251/14734), 1890 brickworks machinery (DDX 1219/1/33), and 1870 Banbury/Cockshead/Little Coal/Five Foot Coal lease at Bucknall (D3272/5/20/2/51); Hunt’s 1868 and 1874 Mineral Statistics and the 1889 Home Office List of Abandoned Mines; 10 London Gazette partnership and winding-up notices (1862–1904); 2 May 1899 Ubberley Colliery miners Eight Hours petition; 1938–1939 Commons mining subsidence debates (including £60,000 Hanley High School replacement and Fenton sewage works damage); and the complete 21 March 1940 Mossfield Colliery explosion inquiry dossier (POWE 8/1053–1055, 1058, 1060, Parliamentary Archives YHL/PO/JO/10/10/1236/1068, Commons statements 21 March & 16 April 1940) plus 1954 NCB scraper-bucket bulletin COAL 74/8190. Supplemented by London Gazette Issue 24640 pp. 5954–5955 (8 November 1878, Chancery Division creditors notice for Ivy House and Northwood Colliery Company Limited) and 1881 predecessor company file BT 31/2902/16126 (Sneyd Colliery & Brickworks Co. Ltd., distinct from the 1900–1958 Sneyd Collieries Ltd. operator in BT 31/37489/68090).",
       "notes": "London Gazette Issue 25452, p. 1217 (17 March 1885, Ubberley Hall Colliery) was already present on main as london_gazette_25452_corridor_1885."
     },
     {
@@ -6470,7 +6503,7 @@
         "london_gazette_1865_milton_chapelry_23014"
       ],
       "transcriptionText": "Visually verified 1865 official Gazette attestations of the NSR Biddulph Valley branch and Bucknall station: (1) Issue 23038 pp. 5437–5438 (17 Nov 1865) Parliamentary Bill notice for the Longton, Adderley Green and Bucknall Railway describing Railway No. 1 terminating in Bucknall township (field 771A occupied by Walter Deaville) and running powers over the Biddulph branch between the junction of intended Railway No. 1 and \"the Bucknall station of the North Staffordshire Railway, together with that station\" — official 1865 proof that Bucknall station existed (consistent with, though not proving, the claimed 1864 opening); (2) Issue 23014 p. 4463 (15 Sep 1865, Order in Council 9 Sep 1865) using the middle of the Biddulph Valley Railway as the parish boundary between Christ Church Cobridge and Norton-in-the-Moors.",
-      "notes": "Notion Sync #33–#38 verified railway attestations. Distinct from unbuilt 1862 NSR Bill (Issue 22683 p. 5661, quarantined lead) and excluded 1853 Congleton/Biddulph railway bill (Issue 21496, recorded in excludedHomonyms)."
+      "notes": "Notion Sync #33–#38 verified railway attestations. Distinct from the enacted 1862–1863 NSR Burslem-to-Cheddleton Act (London Gazette Issue 22683 p. 5661 & Issue 22753 pp. 3510–3511, Royal Assent 14 July 1863 as 26 & 27 Vict. c. clviii; now promoted in rec-gazette-1862-1863-nsr-burslem-cheddleton-act) and excluded 1853 Congleton/Biddulph railway bill (Issue 21496, recorded in excludedHomonyms)."
     },
     {
       "id": "bundle2-tna-rg4-nonparochial-chapel-registers",
@@ -7115,6 +7148,256 @@
         "ia_mines_eight_hours_bill_1893_labour_digest"
       ],
       "transcriptionText": "Primary mutual-aid, co-operative, trade-union, and industrial-dispute dossier spanning 1843 to 1963: Northwood and District Loan Society (1864–65), Oddfellows Juvenile Friendly Society at 16 Bucknall-road, Hanley (1899), Potteries craft and mining unions, the 26 March–28 May 1900 Potteries Earthenware Strike (20,000 workers and 640,000 lost days), 1912 and 1926 coal disputes, and Parliamentary confirmation on 23 April 1918 that pottery formed Britain's first National Joint Industrial (Whitley) Council."
+    },
+    {
+      "id": "rec-wsas-1365-delves-concord-1292-quo-warranto",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "WSAS Vol. 11 (1890) p. 175 No. 2 (1365); WSAS Vol. 6 Pt. 1 (1885) p. 277 (1292–93)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Collections for a History of Staffordshire, Vol. 11 (1890), p. 175 No. 2 (1 July & 13 October 1365 Final Concord of Bucknall manor) and Vol. 6 Pt. 1 (1885), p. 277 (21 Edw. I, 1292–93 Stafford Assize Roll Quo Warranto).",
+      "sourceUrl": "https://archive.org/details/collectionsforhi11staf/page/n183/mode/1up",
+      "sourceIds": [
+        "wsas_vol11_p175_delves_burgherssh_concord_1365",
+        "wsas_vol6_pt1_p277_quo_warranto_1292_93"
+      ],
+      "transcriptionText": "Two verified medieval Bucknall court records from William Salt Archaeological Society volumes: (1) 1 July / 13 October 1365 Final Concord (39 Edw. III, WSAS Vol. 11 p. 175 No. 2) whereby Bartholomew de Burgherssh, Kt., conveyed the manor of Buckenale (Bucknall) to John de Delves, Kt., for 200 marks of silver with 40s. rent and the homages and services of 30 named tenants including John de Verdon of Derlaston, William de Blakelowe (earliest archive occurrence of the Blakelowe name element; no estate descent claimed), and Katherine de Buckenhale (toponymic surname only); (2) 1292–93 Stafford Assize Roll Quo Warranto (21 Edw. I, WSAS Vol. 6 Pt. 1 p. 277) recording competing free warren claims in Bucknall by Theobald de Verdun/Verdon (citing a Henry III charter to John de Verdon) and Robert de Staundon (citing an Edward I charter).",
+      "notes": "Notion Sync #42–43 verified printed transcript records (original CP 25/1 fine and JUST 1 roll not inspected; OCR preserves both Verdon and Verdun spellings)."
+    },
+    {
+      "id": "rec-tna-rail532-43-nsr-signalling-1914",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA RAIL 532/43 (1914, C1843440) alongside MT 6/629/4",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew, RAIL 532/43 (C1843440): North Staffordshire Railway signalling diagrams (1914), paired with Board of Trade inspection file MT 6/629/4.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1843440",
+      "sourceIds": [
+        "tna_rail532_43_nsr_signalling_diagrams_1914"
+      ],
+      "transcriptionText": "Primary 1914 North Staffordshire Railway signalling diagrams series (RAIL 532/43, C1843440), providing primary archival context alongside MT 6/629/4 for the Bucknall signal box situated between Milton Junction and Botteslow Junction on the Biddulph Valley line (named \"Bucknall\" alone in the 1–7 March 1919 NSR notice).",
+      "notes": "Notion Sync #40 verified TNA Discovery reference paired with quarantined lead_wave6_nsrsg_signal_cabins_1919."
+    },
+    {
+      "id": "rec-sro-d4452-1-negative-terrace-check",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "SRO D4452/1 & D4452/2/3/1 (TNA Discovery API negative terrace check, 22 Dec 2026)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "TNA Discovery Search API negative catalogue check across Knight and Sons client deeds (SRO D4452/1 and D4452/2/3/1, b12c9d23-3a8e-40f7-92de-e58cf893727e) for Trent Terrace, Abbey Terrace, 938–1018 Leek Road, and Abbey Road, Bucknall.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/748f03e5-e524-4a66-9037-3b3bef109c40",
+      "sourceIds": [
+        "sro_d4452_1_19_2_1",
+        "sro_d4452_1_19_1_7"
+      ],
+      "transcriptionText": "Closed negative catalogue check (22 Dec 2026): TNA Discovery Search API returned 0 records for \"Trent Terrace\" Bucknall, \"Abbey Terrace\" Bucknall, \"962 Leek Road\", and \"938 Leek Road\". All 9 \"Leek Road\" Bucknall hits and 6 \"Abbey Road\" Bucknall hits belong to the already-cited D4452/2/3/1 (Homer/Cadman Bucknall Saw Mills) series. No D4452/1 bundle exists on Discovery for Leek Road, Abbey Road, Trent Terrace, or any 938–1018 terrace house; the D4452/1 catalogue search route is closed unless a physical handlist at Stafford reveals unlisted items.",
+      "notes": "Notion Sync #41 negative/limits log. Out-of-corridor D4452/2/3/1/8 (29 Sep 1924, Leek New Road A53 homonym) and out-of-area Trent-terrace homonym SY/385/K63/3 logged in excludedHomonyms."
+    },
+    {
+      "id": "rec-nmrs-coal-mining-accidents-1900-1911",
+      "recordType": "archive_slot",
+      "repositoryCode": "ACADEMIC",
+      "archiveReference": "NMRS UK Coal Mining Accidents and Deaths 1900–1991 (13 rows: Bucknall/Ubberley 1900–1904 & Northwood/Hanley 1900–1911)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Northern Mine Research Society (NMRS), UK Coal Mining Accidents and Deaths 1900–1991 (compiled by Ian Winstanley with Ray Lawrence and NMRS Records): Location=Bucknall (3 Ubberley Colliery rows) and Mine/Quarry Name=Northwood (10 Hanley rows).",
+      "sourceIds": [
+        "mines_inspector_1883_c4078",
+        "nmrs_coal_mining_accidents_bucknall_ubberley_1900_1904",
+        "nmrs_coal_mining_accidents_northwood_hanley_1900_1911"
+      ],
+      "transcriptionText": "Thirteen verified casualty-register rows from the NMRS 1900–1991 database: (1) Ubberley Colliery, Bucknall (3 rows, 1900–1904): Peter Leadbetter (1900, aged 56, Fireman, record 46617), Arthur Prince (1901, aged 22, Haulage Clipper, 63191), and Edward Phelps (1904, aged 47, Undermanager, 61013); (2) Northwood Colliery, Hanley (10 rows, 1900–1911): Arthur Dyde (1900, 19, Loader, 20062), Edward Clewes (1900, 31, Dataler, 11737), I.W. Shipley (1904, 29, Loader, 70626), Thomas Bagnall (1906, 28, Driver, 2269), Edward Alcock (1906, 17, Airway Boy, 409), Thomas Perry (1907, 40, Loader, 60891), Eli Malbon (1909, 51, Engineman, 50019), John Jones (1909, 57, Collier, 42033), Thomas Jackson (1910, 50, Dataler, 38326), and Edward Trevor Williams (1911, 19, Engineman, 82907). Negative controls returned 0 rows for Townsend, Ivy House, Lillydale, Botteslow, Hanley & Bucknall, and Abbey Hulton.",
+      "notes": "Notion Sync #44 verified register rows. Caution: unmarked rows are NOT labelled fatalities without underlying HM Inspector of Mines reports, and rows give mine/location/year/age/occupation only with no residential addresses linking any individual to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-medieval-domesday-de-verdun-audley-1086-1255",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA E 31/2/2/1840, 2067, 2088; Open Domesday SJ8951; WSAS Vol. 3 Pt. 1 pp. 170–171; St Andrews handle/10023/2731; TNA E 326/12466; SRO D593/B/1/20 (N13838792) & EPNS Staffordshire",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives (Great Domesday E 31/2/2/1840, 2067, 2088; Henry III charter E 326/12466), Open Domesday SJ8951 (Phillimore 11,19), WSAS Vol. 3 Pt. 1 (1882) pp. 170–171, Mark Hagger (1998) St Andrews PhD Thesis, and SRO D593/B/1/20 (N13838792) with EPNS Staffordshire entries.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C4538319",
+      "sourceIds": [
+        "tna_e31_2_2_1840_domesday_bucknall",
+        "tna_e31_2_2_2067_domesday_hulton",
+        "tna_e31_2_2_2088_domesday_norton",
+        "open_domesday_norton_sj8951",
+        "wsas_vol3_pt1_p170_de_verdun_fine_1204",
+        "academic_hagger_1998_de_verdun_thesis",
+        "tna_e326_12466_audley_charter_1226_27",
+        "sro_d593_b_1_20_sutherland_deeds_n13838792",
+        "epns_staffs_hylton_1255",
+        "epns_staffs_fenton_1255",
+        "epns_staffs_normanecothe_13c"
+      ],
+      "transcriptionText": "Verified 1086–1255 corridor records: Great Domesday piece references for Bucknall (E 31/2/2/1840, fol. 246v), Abbey Hulton (E 31/2/2/2067, fol. 249r), and Norton-in-the-Moors (E 31/2/2/2088, fol. 249r; Open Domesday SJ8951, Phillimore 11,19); the 20 August 1204 Worcester final concord (WSAS Vol. 3 Pt. 1 pp. 170–171) granting 40s. rent from Henry de Verdon for his tenement in Buckenhale (89 years before the 1293 Buckenhale fine); Mark Hagger’s 1998 St Andrews PhD thesis on the De Verdun family (with Table 5.4 explicitly flagged conjectural); Henry III’s 1226–1227 charter (E 326/12466, C4538319) to Henry Audley; and TNA Discovery parent confirmation N13838792 for SRO D593/B/1/20 alongside three verified EPNS Staffordshire entries for Hylton (1255), Fenton (1255), and Normanecothe mill (13th century, kept distinct from Bucknall Mill D3272/5/11/1).",
+      "notes": "Phase 5A medieval bundle (1086–1255). Tentative EPNS Bokenhale (\"Bucknall?\") and Birmingham Cadbury XMS489/7a remain strictly quarantined in secondaryLeads.json."
+    },
+    {
+      "id": "rec-medieval-hulton-abbey-1306-1547",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "WSAS 1921 Bradnop Deed No. 64 (1306); TNA C 143/216/19; SRO D3272/5/13/6; TNA E 135/1/6; C 146/3967; STAC 2/21/230; E 315/398; E 315/293/1–2 (1306–1547)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Nine verified Hulton Abbey primary records (1306–1547) across WSAS 1921 Staffordshire Deeds No. 64, Staffordshire Record Office (D3272/5/13/6), and The National Archives (Chancery, Exchequer, Star Chamber, and Court of Augmentations Dissolution accounts).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C6989040",
+      "sourceIds": [
+        "wsas_1921_bradnop_deed_64_1306",
+        "tna_c143_216_19_hulton_croxden_1331_32",
+        "sro_d3272_5_13_6_hulton_abbey_bradnop_1343",
+        "tna_e135_1_6_hulton_abbey_1400",
+        "tna_c146_3967_hulton_abbey_1438_48",
+        "tna_stac2_21_230_abbot_hulton_v_egge",
+        "tna_e315_398_hulton_abbey_valor",
+        "tna_e315_293_1_hulton_dissolution_1538_40",
+        "tna_e315_293_2_hulton_dissolution_1540_41"
+      ],
+      "transcriptionText": "Nine net-new primary records tracing Hulton Abbey’s estates, governance, and Dissolution from 1306 to 1547: the 1306 Bradnop deed (WSAS 1921 No. 64), 1331–32 inquisition ad quod damnum for Croxden Abbey’s Bradnop land acquired from Hulton (C 143/216/19), 1343 Abbot of Hulton land in Olvehawe, Bradnop (SRO D3272/5/13/6), 1400 Cistercian ecclesiastical miscellanea (E 135/1/6), 1438–48 acquittance by the Abbot of Hulton to chaplain Sir Edward Wade (C 146/3967), Tudor Star Chamber litigation John, Abbot of Hulton v. Egge (STAC 2/21/230), Court of Augmentations particulars and valors (E 315/398), and the 1538–1541 Particular Receiver Dissolution accounts (E 315/293/1 and E 315/293/2).",
+      "notes": "Phase 5A medieval Hulton Abbey bundle. Already-archived C 1/344/67 (C7467107) and REQ 2/6/139 (C9248828) were skipped to avoid duplicates."
+    },
+    {
+      "id": "rec-hearth-tax-1666-1674-hulton-norton",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "WSAS 1921 pp. 166–170 (1666); TNA E 179/344/441 (1670) & E 179/344/516–521 (1670–1674)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "WSAS 1921 (Ser. 3 Vol. 45), pp. 166–170 (1666 Hearth Tax totals for Bucknall/Fenton Culvert, Hulton, and Norton-in-the-Moors) and The National Archives Exchequer Hearth Tax exemption certificates E 179/344/441 (1670 Abbey Hulton) and E 179/344/516–521 (1670–1674 Norton-in-the-Moors).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C14912794",
+      "sourceIds": [
+        "wsas_1921_hearth_tax_1666_bucknall_hulton_botteslow",
+        "wsas_1921_hearth_tax_1666_norton_moors",
+        "tna_e179_344_441_hulton_hearth_tax_1670",
+        "tna_e179_344_516_norton_hearth_tax_1670",
+        "tna_e179_344_517_norton_hearth_tax_1670",
+        "tna_e179_344_518_norton_hearth_tax_1671",
+        "tna_e179_344_519_norton_hearth_tax_1672",
+        "tna_e179_344_520_norton_hearth_tax_1673",
+        "tna_e179_344_521_norton_hearth_tax_1674"
+      ],
+      "transcriptionText": "Verified 1666–1674 Hearth Tax totals across the corridor constablewicks: Bucknall and Fenton Culvert (41 chargeable, 29 exempt, 114 hearths), Hulton (24 chargeable, 48 hearths, 6 exempt), and Norton-in-the-Moors (58 chargeable, 94 hearths, 26 exempt) in WSAS 1921 pp. 166–170, corroborated by Exchequer exemption certificates for Abbey Hulton in 1670 (E 179/344/441) and six consecutive Norton-in-the-Moors certificates from 1670 to 1674 (E 179/344/516–521, recording 54–69 exempt names per return).",
+      "notes": "Phase 5A Hearth Tax bundle complementing existing Bucknall certificates E 179/344/556 (1670) and E 179/344/562 (1674)."
+    },
+    {
+      "id": "rec-gazette-1862-1863-nsr-burslem-cheddleton-act",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issue 22683 p. 5661 (21 Nov 1862) & Issue 22753 pp. 3510–3511 (14 Jul 1863, 26 & 27 Vict. c. clviii)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Issue 22683 p. 5661 (21 November 1862, NSR Railway No. 2 Parliamentary Bill) and Issue 22753 pp. 3510–3511 (14 July 1863, Royal Assent by Commission to 26 & 27 Vict. c. clviii).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/22753/page/3511",
+      "sourceIds": [
+        "london_gazette_22683_nsr_burslem_cheddleton_1862",
+        "london_gazette_22753_nsr_royal_assent_1863"
+      ],
+      "transcriptionText": "Visually verified statutory enactment of the North Staffordshire Railway Burslem-to-Cheddleton line: London Gazette Issue 22683 p. 5661 (21 November 1862) defines Railway No. 2 running from Burslem to Cheddleton through Abbey Hulton, Bucknall, Norton-in-the-Moors, Bagnall, and Bemersley; Issue 22753 pp. 3510–3511 (14 July 1863) records Royal Assent by Commission to 26 & 27 Vict. c. clviii, refuting the earlier erroneous note that the 1862 Bill remained unbuilt/unresolved.",
+      "notes": "Promotes lead_gazette_1862_nsr_burslem_cheddleton_22683 and corrects the inaccurate unbuilt note previously in rec-gazette-1865-longton-bucknall-railway-23038."
+    },
+    {
+      "id": "rec-manchester-m136-haslam-ivy-house-1850",
+      "recordType": "archive_slot",
+      "repositoryCode": "MRA",
+      "archiveReference": "Manchester Archives M136/2/3/1414 (5 Oct 1850, TNA Discovery 8c8ff06d-265d-41d8-a85b-96b629b9192f)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Manchester Archives+ M136/2/3/1414 (via TNA Discovery 8c8ff06d-265d-41d8-a85b-96b629b9192f): National Public School Association letter from Dr. E. Y. Haslam, Grammar School, Ivy House, near Hanley (5 October 1850).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/8c8ff06d-265d-41d8-a85b-96b629b9192f",
+      "sourceIds": [
+        "manchester_m136_2_3_1414_haslam_ivy_house_1850"
+      ],
+      "transcriptionText": "Primary National Public School Association correspondence dated 5 October 1850 from Dr. E. Y. Haslam of Grammar School, Ivy House, near Hanley (Manchester Archives M136/2/3/1414). Strictly governed by four-strand Ivy House disambiguation: Dr. Haslam’s 1850 Grammar School at Ivy House near Hanley is kept explicitly separate from (1) Ivy House Paper Mill, (2) Ivy House and Northwood Colliery, (3) Charles James Homer’s later Ivy House residence, and (4) 962 Leek Road / Trent Terrace.",
+      "notes": "Promotes lead_manchester_m136_haslam_ivy_house_1850 with strict four-strand Ivy House disambiguation."
+    },
+    {
+      "id": "rec-phase5a-corridor-collieries-marl-1879-1959",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "Hunt 1879 Mineral Statistics (pp. 211–212); TNA BT 31/37657/33178, BT 31/37658/33178, BT 31/15802/53098",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Robert Hunt (1880), Mineral Statistics for 1879 (pp. 211–212, IA mineralstatisti07huntgoog), and TNA Board of Trade company files for Chatterley-Whitfield Collieries Ltd (BT 31/37657–37658/33178) and Scotia & Sneyd Green Brick and Marl Co. Ltd (BT 31/15802/53098).",
+      "sourceUrl": "https://archive.org/details/mineralstatisti07huntgoog/page/211/mode/1up",
+      "sourceIds": [
+        "ia_hunt_mineral_statistics_1879",
+        "tna_bt31_37657_33178_chatterley_whitfield",
+        "tna_bt31_37658_33178_chatterley_whitfield",
+        "tna_bt31_15802_53098_scotia_sneyd_green_marl"
+      ],
+      "transcriptionText": "Primary 1879–1959 colliery and marl documentation: Robert Hunt’s 1879 Mineral Statistics (pp. 211–212) returns Ubberley Hall (Bucknall) under John Harp & Son, Hanley and Bucknall under New Hanley & Bucknall Co., Bucknall and Townsend (Bucknall) under Elijah Lingard, and North Wood under Ivy House and Northwood Colliery Co. Ltd. marked \"* Not working\"; TNA Board of Trade files confirm Chatterley-Whitfield Collieries Ltd. (BT 31/37657–37658/33178, 1891–1959) and Scotia and Sneyd Green Brick and Marl Co. Ltd. (BT 31/15802/53098, 1897–1932).",
+      "notes": "Phase 5A corridor colliery promotion. Unverified 1896 mine headcounts in thepotteries.org leads remain quarantined in secondaryLeads.json."
+    },
+    {
+      "id": "rec-phase5a-nsr-rail532-mt6-rail1053-corridor",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA RAIL 532/1–2; MT 6/31/17, 99/10, 945/8, 975/2–3, 1844/7; RAIL 1053/91/446 & 97/672 (1846–1923)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Ten verified North Staffordshire Railway files at The National Archives: Proprietors’ Meetings (RAIL 532/1–2, 1846–1923), six Hanley corridor Board of Trade Railway Department files (MT 6/31/17, 99/10, 945/8, 975/2–3, 1844/7), and two Hanley accident returns (RAIL 1053/91/446, 1902; RAIL 1053/97/672, 1908).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1843398",
+      "sourceIds": [
+        "tna_rail532_1_nsr_proprietors_1846_1902",
+        "tna_rail532_2_nsr_proprietors_1903_1923",
+        "tna_mt6_31_17_hanley_1864",
+        "tna_mt6_99_10_hanley_1873",
+        "tna_mt6_945_8_hanley_1900",
+        "tna_mt6_975_2_hanley_1900",
+        "tna_mt6_975_3_hanley_1900",
+        "tna_mt6_1844_7_hanley_1909",
+        "tna_rail1053_91_446_hanley_accident_1902",
+        "tna_rail1053_97_672_hanley_accident_1908"
+      ],
+      "transcriptionText": "Ten net-new verified North Staffordshire Railway primary records (1846–1923): company proprietors’ meetings spanning the full life of the NSR (RAIL 532/1, 1846–1902; RAIL 532/2, 1903–1923), six Board of Trade Railway Department files covering Hanley corridor works and inspections (MT 6/31/17 [1864], MT 6/99/10 [1873], MT 6/945/8 [1900], MT 6/975/2 [1900], MT 6/975/3 [1900], MT 6/1844/7 [1909]), and two Board of Trade accident returns at Hanley (RAIL 1053/91/446, 8 July 1902, Charles Elks; RAIL 1053/97/672, 5 September 1908, Harold Salter).",
+      "notes": "Out-of-corridor Longport file MT 6/1820/5 excluded in excludedHomonyms."
+    },
+    {
+      "id": "rec-phase5a-ind-coope-sport-conservation-statutory",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA BT 31/41280–41281/24057; London Gazette 43896, 44078, 54183, Notice 4245098; Midland History 46(2) (2021)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Ind Coope (South Midlands) Ltd company and winding-up records (BT 31/41280–41281/24057, Gazette 43896 & 44078), Martyn Dean Cooke (2021) in Midland History Vol. 46 Issue 2 pp. 178–191, and Caldon Canal / Hanley Park Conservation Area notices (Gazette 54183 [1995] & Notice 4245098 [2022]).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5035429",
+      "sourceIds": [
+        "tna_bt31_41280_24057_ind_coope",
+        "tna_bt31_41281_24057_ind_coope",
+        "london_gazette_43896_ind_coope_1966",
+        "london_gazette_44078_ind_coope_1966",
+        "academic_cooke_2021_midland_history_potteries_sport",
+        "london_gazette_54183_caldon_canal_article4_1995",
+        "london_gazette_4245098_caldon_hanley_park_2022"
+      ],
+      "transcriptionText": "Verified primary and peer-reviewed corridor records: (1) Ind Coope (South Midlands) Ltd. (Company No. 24057, 1887–1966) documented via BT 31/41280–41281/24057 and London Gazette winding-up/final meeting notices 43896 (11 Feb 1966, pp. 1590, 1595) and 44078 (9 Aug 1966, p. 8870), keeping unverified 1911/1955 freehold conveyance dates and Red Lion folklore quarantined; (2) Martyn Dean Cooke (2021) in Midland History Vol. 46 Issue 2 pp. 178–191 (DOI 10.1080/0047729X.2021.1921427) surveying nineteenth-century Potteries sport; (3) Stoke-on-Trent City Council statutory conservation notices for the Caldon Canal Conservation Area Article 4 direction (Gazette 54183 p. 13871, 13 Oct 1995) and Section 69 re-designation of Caldon Canal and Hanley Park Conservation Areas on 15 Dec 2022 (Notice 4245098, Issue 63913 p. 24715, 22 Dec 2022).",
+      "notes": "Showell’s Stockport Brewery Ltd (BT 31/7130/50289) excluded in excludedHomonyms. Planning Data API at 53.02282, -2.14203 returned zero listed buildings for the Red Lion, 266 Ruxley Road."
+    },
+    {
+      "id": "rec-phase5a-wartime-home-guard-wvs-wla-tribunals",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA MH 114/4882 (C4003814); SRO D421/2/6, 7, 9, 12 & D1002; Hansard HC Deb 25 Jul & 2 Aug 1916",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives MH 114/4882 (Hanley Boards 1 & 2 Home Guard medical examination registers, 1942–1944), Staffordshire Record Office county-level WVS (D421/2/6, 7, 9, 12) and Women’s Land Army (D1002) files, and UK Parliament Hansard HC Deb 25 July 1916 & 2 August 1916 (Stoke-on-Trent WWI Military Service Tribunal).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C4003814",
+      "sourceIds": [
+        "tna_mh114_4882_hanley_home_guard_1942_1944",
+        "sro_d421_2_6_staffs_wvs_mar_1940",
+        "sro_d421_2_7_staffs_wvs_nov_1940",
+        "sro_d421_2_9_staffs_wvs_1940",
+        "sro_d421_2_12_staffs_wvs_jul_1941",
+        "sro_d1002_staffs_wla_1939_1943",
+        "hansard_1916_07_25_stoke_tribunal_halliwell",
+        "hansard_1916_08_02_stoke_tribunal_thompson"
+      ],
+      "transcriptionText": "Eight verified WWI and WWII home-front primary records: (1) UK Parliament Hansard HC Deb 25 July 1916 (Hanley MP R. L. Outhwaite questioning the Stoke-on-Trent Military Service Tribunal’s 12 July 1916 refusal to adjourn William Halliwell’s hearing after a collarbone injury) and HC Deb 2 August 1916 (Longton solicitor W. H. Thompson’s exemption case before the Stoke-on-Trent Local Tribunal chaired by the Mayor and the North Staffordshire Appeal Tribunal); (2) TNA MH 114/4882 (C4003814) recording Hanley Boards 1 and 2 Home Guard medical examination registers (volumes 1–2, October 1942–May 1944); (3) county-level Staffordshire Women’s Voluntary Services for Civil Defence files SRO D421/2/6 (Mar 1940 Centre Leader’s Conference), D421/2/7 (Nov 1940 evacuation/refuges), D421/2/9 (1940 Region 9 evacuees and ARP canteens), and D421/2/12 (Jul 1941 monthly report including rest centres); and (4) Staffordshire Women’s Land Army records SRO D1002 (1939–1943).",
+      "notes": "Promotes 5 county-level SRO wartime leads and registers 3 net-new TNA/Hansard records; 7 out-of-locality SRO files and 5 visually rejected London Gazette PDFs are logged in excludedHomonyms."
     }
   ],
   "followUpTasks": [

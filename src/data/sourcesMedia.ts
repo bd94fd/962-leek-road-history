@@ -9254,4 +9254,22 @@ export const MEDIA_SOURCES = {
     archiveRef: 'Geograph 6371204',
     url: 'https://commons.wikimedia.org/wiki/File:Canal_near_Abbey_Hulton,_Stoke-on-Trent_-_geograph.org.uk_-_6371204.jpg',
   },
+  commons_geograph_5607390: {
+    id: 'commons_geograph_5607390',
+    label:
+      'Red Lion, Bucknall (2017) (Geograph 5607390) (6 November 2017, Samuel Bateman; unlisted building per Planning Data API at 53.02282, -2.14203)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5607390',
+    url: 'https://commons.wikimedia.org/wiki/File:Red_Lion,_Bucknall_(2017)_-_geograph.org.uk_-_5607390.jpg',
+  },
+  commons_geograph_5618068: {
+    id: 'commons_geograph_5618068',
+    label:
+      'Red Lion, Bucknall (2017) (Geograph 5618068) (1 December 2017, Samuel Bateman; unlisted building per Planning Data API at 53.02291, -2.14203)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5618068',
+    url: 'https://commons.wikimedia.org/wiki/File:Red_Lion,_Bucknall_(2017)_-_geograph.org.uk_-_5618068.jpg',
+  },
 } as const satisfies Record<string, SourceRecord>;

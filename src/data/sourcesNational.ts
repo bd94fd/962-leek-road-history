@@ -12807,4 +12807,420 @@ export const NATIONAL_SOURCES = {
     archiveRef: 'Mines Eight Hours Bill Digest 1893 (IA mineseighthoursb00greaiala)',
     url: 'https://archive.org/details/mineseighthoursb00greaiala',
   },
+  tna_bt31_37489_68090_sneyd_1900_1958: {
+    id: 'tna_bt31_37489_68090_sneyd_1900_1958',
+    label:
+      'The National Archives, Kew — BT 31/37489/68090 (C5029697): Sneyd Collieries Ltd. — Board of Trade dissolved company file (1900–1958; actual 1942 explosion operator, succeeding 1881 predecessor BT 31/2902/16126)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/37489/68090 (TNA Discovery C5029697, 1900–1958)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5029697',
+  },
+  tna_rail532_43_nsr_signalling_diagrams_1914: {
+    id: 'tna_rail532_43_nsr_signalling_diagrams_1914',
+    label:
+      'The National Archives, Kew — RAIL 532/43 (C1843440): North Staffordshire Railway signalling diagrams (1914)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RAIL 532/43 (TNA Discovery C1843440, 1914)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1843440',
+  },
+  tna_e31_2_2_1840_domesday_bucknall: {
+    id: 'tna_e31_2_2_1840_domesday_bucknall',
+    label:
+      'The National Archives, Kew — E 31/2/2/1840 (D7308826): Great Domesday Book, Folio 246v — Bucknall, Staffordshire (1086)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 31/2/2/1840 (TNA Discovery D7308826, Folio 246v)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/D7308826',
+  },
+  tna_e31_2_2_2067_domesday_hulton: {
+    id: 'tna_e31_2_2_2067_domesday_hulton',
+    label:
+      'The National Archives, Kew — E 31/2/2/2067 (D7309053): Great Domesday Book, Folio 249r — Abbey Hulton, Staffordshire (1086)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 31/2/2/2067 (TNA Discovery D7309053, Folio 249r)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/D7309053',
+  },
+  tna_e31_2_2_2088_domesday_norton: {
+    id: 'tna_e31_2_2_2088_domesday_norton',
+    label:
+      'The National Archives, Kew — E 31/2/2/2088 (D7309074): Great Domesday Book, Folio 249r — Norton-in-the-Moors, Staffordshire (1086)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 31/2/2/2088 (TNA Discovery D7309074, Folio 249r)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/D7309074',
+  },
+  tna_e326_12466_audley_charter_1226_27: {
+    id: 'tna_e326_12466_audley_charter_1226_27',
+    label:
+      'The National Archives, Kew — E 326/12466 (C4538319): Henry III royal charter (1226–1227) to Henry Audley covering Newall, Audley, and North Staffordshire estates',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 326/12466 (TNA Discovery C4538319, 1226–1227)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4538319',
+  },
+  tna_c143_216_19_hulton_croxden_1331_32: {
+    id: 'tna_c143_216_19_hulton_croxden_1331_32',
+    label:
+      'The National Archives, Kew — C 143/216/19 (C7573073): Inquisition ad quod damnum (1331–1332) for the Abbot and Convent of Croxden to retain land in Bradnop acquired of the Abbot of Hulton',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'C 143/216/19 (TNA Discovery C7573073, 1331–1332)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7573073',
+  },
+  tna_e135_1_6_hulton_abbey_1400: {
+    id: 'tna_e135_1_6_hulton_abbey_1400',
+    label:
+      'The National Archives, Kew — E 135/1/6 (C3408170): Ecclesiastical miscellanea (1400) involving Cistercian abbots and Hulton Abbey',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 135/1/6 (TNA Discovery C3408170, 1400)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3408170',
+  },
+  tna_c146_3967_hulton_abbey_1438_48: {
+    id: 'tna_c146_3967_hulton_abbey_1438_48',
+    label:
+      'The National Archives, Kew — C 146/3967 (C5888426): Ancient Deed (1438–1448) — Acquittance made by the Abbot of Hulton, co. Stafford, to Sir Edward Wade, chaplain',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'C 146/3967 (TNA Discovery C5888426, 1438–1448)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5888426',
+  },
+  tna_stac2_21_230_abbot_hulton_v_egge: {
+    id: 'tna_stac2_21_230_abbot_hulton_v_egge',
+    label:
+      'The National Archives, Kew — STAC 2/21/230 (C3975800): Court of Star Chamber proceedings (1509–1547) — John, Abbot of Hulton v. Egge',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'STAC 2/21/230 (TNA Discovery C3975800, 1509–1547)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3975800',
+  },
+  tna_e315_398_hulton_abbey_valor: {
+    id: 'tna_e315_398_hulton_abbey_valor',
+    label:
+      'The National Archives, Kew — E 315/398 (C3755915): Court of Augmentations composite volume of Particulars and Valors including Hulton Abbey (1509–1547)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 315/398 (TNA Discovery C3755915, 1509–1547)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3755915',
+  },
+  tna_e315_293_1_hulton_dissolution_1538_40: {
+    id: 'tna_e315_293_1_hulton_dissolution_1538_40',
+    label:
+      'The National Archives, Kew — E 315/293/1 (C6989040): Accounts of the Particular Receiver of Herefordshire, Shropshire, Staffordshire and Worcestershire including Hulton Abbey Dissolution accounts (1538–1540)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 315/293/1 (TNA Discovery C6989040, 1538–1540)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6989040',
+  },
+  tna_e315_293_2_hulton_dissolution_1540_41: {
+    id: 'tna_e315_293_2_hulton_dissolution_1540_41',
+    label:
+      'The National Archives, Kew — E 315/293/2 (C6989041): Accounts of the Particular Receiver of Herefordshire, Shropshire, Staffordshire and Worcestershire including Hulton Abbey Dissolution accounts (1540–1541)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 315/293/2 (TNA Discovery C6989041, 1540–1541)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6989041',
+  },
+  tna_e179_344_441_hulton_hearth_tax_1670: {
+    id: 'tna_e179_344_441_hulton_hearth_tax_1670',
+    label:
+      'The National Archives, Kew — E 179/344/441 (C14912794): Exchequer Hearth Tax exemption certificate (1670) covering Abbey Hulton / Burslem & Wolstanton',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 179/344/441 (TNA Discovery C14912794, 1670)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14912794',
+  },
+  tna_e179_344_516_norton_hearth_tax_1670: {
+    id: 'tna_e179_344_516_norton_hearth_tax_1670',
+    label:
+      'The National Archives, Kew — E 179/344/516 (C14913710): Exchequer Hearth Tax exemption certificate for Norton-in-the-Moors (1670, 66 names)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 179/344/516 (TNA Discovery C14913710, 1670)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14913710',
+  },
+  tna_e179_344_517_norton_hearth_tax_1670: {
+    id: 'tna_e179_344_517_norton_hearth_tax_1670',
+    label:
+      'The National Archives, Kew — E 179/344/517 (C14913711): Exchequer Hearth Tax exemption certificate for Norton-in-the-Moors (1670, 66 names)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 179/344/517 (TNA Discovery C14913711, 1670)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14913711',
+  },
+  tna_e179_344_518_norton_hearth_tax_1671: {
+    id: 'tna_e179_344_518_norton_hearth_tax_1671',
+    label:
+      'The National Archives, Kew — E 179/344/518 (C14913712): Exchequer Hearth Tax exemption certificate for Norton-in-the-Moors (1671, 64 names)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 179/344/518 (TNA Discovery C14913712, 1671)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14913712',
+  },
+  tna_e179_344_519_norton_hearth_tax_1672: {
+    id: 'tna_e179_344_519_norton_hearth_tax_1672',
+    label:
+      'The National Archives, Kew — E 179/344/519 (C14913713): Exchequer Hearth Tax exemption certificate for Norton-in-the-Moors (1672, 54 names, 59 hearths)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 179/344/519 (TNA Discovery C14913713, 1672)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14913713',
+  },
+  tna_e179_344_520_norton_hearth_tax_1673: {
+    id: 'tna_e179_344_520_norton_hearth_tax_1673',
+    label:
+      'The National Archives, Kew — E 179/344/520 (C14913714): Exchequer Hearth Tax exemption certificate for Norton-in-the-Moors (1673, 69 names, 71 hearths)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 179/344/520 (TNA Discovery C14913714, 1673)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14913714',
+  },
+  tna_e179_344_521_norton_hearth_tax_1674: {
+    id: 'tna_e179_344_521_norton_hearth_tax_1674',
+    label:
+      'The National Archives, Kew — E 179/344/521 (C14913715): Exchequer Hearth Tax exemption certificate for Norton-in-the-Moors (1674, 67 names, 67 hearths)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 179/344/521 (TNA Discovery C14913715, 1674)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14913715',
+  },
+  london_gazette_22683_nsr_burslem_cheddleton_1862: {
+    id: 'london_gazette_22683_nsr_burslem_cheddleton_1862',
+    label:
+      'The London Gazette, Issue 22683, p. 5661 (21 November 1862) — North Staffordshire Railway Parliamentary Bill notice: Railway No. 2 from Burslem to Cheddleton via Abbey Hulton, Bucknall, Norton-in-the-Moors, Bagnall, and Bemersley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 22683, p. 5661 (21 November 1862)',
+    url: 'https://www.thegazette.co.uk/London/issue/22683/page/5661',
+  },
+  london_gazette_22753_nsr_royal_assent_1863: {
+    id: 'london_gazette_22753_nsr_royal_assent_1863',
+    label:
+      'The London Gazette, Issue 22753, pp. 3510–3511 (14 July 1863) — Royal Assent by Commission to 26 & 27 Vict. c. clviii (North Staffordshire Railway Burslem-to-Cheddleton Act)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 22753, pp. 3510–3511 (14 July 1863, 26 & 27 Vict. c. clviii)',
+    url: 'https://www.thegazette.co.uk/London/issue/22753/page/3511',
+  },
+  london_gazette_24640_ivy_house_colliery_1878: {
+    id: 'london_gazette_24640_ivy_house_colliery_1878',
+    label:
+      'The London Gazette, Issue 24640, pp. 5954–5955 (8 November 1878) — Chancery Division creditors notice for Ivy House and Northwood Colliery Company Limited',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24640, pp. 5954–5955 (8 November 1878)',
+    url: 'https://www.thegazette.co.uk/London/issue/24640/page/5954',
+  },
+  manchester_m136_2_3_1414_haslam_ivy_house_1850: {
+    id: 'manchester_m136_2_3_1414_haslam_ivy_house_1850',
+    label:
+      'Manchester Archives M136/2/3/1414 (5 October 1850, TNA Discovery 8c8ff06d-265d-41d8-a85b-96b629b9192f) — National Public School Association letter from Dr. E. Y. Haslam, Grammar School, Ivy House, near Hanley (four-strand Ivy House disambiguation enforced)',
+    repository: 'Manchester Archives+ (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'Manchester Archives M136/2/3/1414 (TNA Discovery 8c8ff06d-265d-41d8-a85b-96b629b9192f)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/8c8ff06d-265d-41d8-a85b-96b629b9192f',
+  },
+  tna_bt31_37657_33178_chatterley_whitfield: {
+    id: 'tna_bt31_37657_33178_chatterley_whitfield',
+    label:
+      'The National Archives, Kew — BT 31/37657/33178 (C5030507): Chatterley-Whitfield Collieries Limited — Board of Trade company file (1891–1959)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/37657/33178 (TNA Discovery C5030507, 1891–1959)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5030507',
+  },
+  tna_bt31_37658_33178_chatterley_whitfield: {
+    id: 'tna_bt31_37658_33178_chatterley_whitfield',
+    label:
+      'The National Archives, Kew — BT 31/37658/33178 (C5030508): Chatterley-Whitfield Collieries Limited — Board of Trade company file part 2 (1891–1959)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/37658/33178 (TNA Discovery C5030508, 1891–1959)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5030508',
+  },
+  tna_bt31_15802_53098_scotia_sneyd_green_marl: {
+    id: 'tna_bt31_15802_53098_scotia_sneyd_green_marl',
+    label:
+      'The National Archives, Kew — BT 31/15802/53098 (C4898713): Scotia and Sneyd Green Brick and Marl Company Limited — Board of Trade company file (1897–1932)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/15802/53098 (TNA Discovery C4898713, 1897–1932)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4898713',
+  },
+  tna_rail532_1_nsr_proprietors_1846_1902: {
+    id: 'tna_rail532_1_nsr_proprietors_1846_1902',
+    label:
+      'The National Archives, Kew — RAIL 532/1 (C1843398): North Staffordshire Railway Company — Proprietors’ Meetings minutes (1846–1902)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RAIL 532/1 (TNA Discovery C1843398, 1846–1902)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1843398',
+  },
+  tna_rail532_2_nsr_proprietors_1903_1923: {
+    id: 'tna_rail532_2_nsr_proprietors_1903_1923',
+    label:
+      'The National Archives, Kew — RAIL 532/2 (C1843399): North Staffordshire Railway Company — Proprietors’ Meetings minutes (1903–1923)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RAIL 532/2 (TNA Discovery C1843399, 1903–1923)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1843399',
+  },
+  tna_mt6_31_17_hanley_1864: {
+    id: 'tna_mt6_31_17_hanley_1864',
+    label:
+      'The National Archives, Kew — MT 6/31/17 (C1029656): Board of Trade Railway Department file — North Staffordshire Railway, Hanley branch/corridor (1864)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 6/31/17 (TNA Discovery C1029656, 1864)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1029656',
+  },
+  tna_mt6_99_10_hanley_1873: {
+    id: 'tna_mt6_99_10_hanley_1873',
+    label:
+      'The National Archives, Kew — MT 6/99/10 (C1030493): Board of Trade Railway Department file — North Staffordshire Railway, Hanley corridor (1873)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 6/99/10 (TNA Discovery C1030493, 1873)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1030493',
+  },
+  tna_mt6_945_8_hanley_1900: {
+    id: 'tna_mt6_945_8_hanley_1900',
+    label:
+      'The National Archives, Kew — MT 6/945/8 (C1041163): Board of Trade Railway Department file — North Staffordshire Railway, Hanley corridor (1900)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 6/945/8 (TNA Discovery C1041163, 1900)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1041163',
+  },
+  tna_mt6_975_2_hanley_1900: {
+    id: 'tna_mt6_975_2_hanley_1900',
+    label:
+      'The National Archives, Kew — MT 6/975/2 (C1041437): Board of Trade Railway Department file — North Staffordshire Railway, Hanley corridor (1900)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 6/975/2 (TNA Discovery C1041437, 1900)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1041437',
+  },
+  tna_mt6_975_3_hanley_1900: {
+    id: 'tna_mt6_975_3_hanley_1900',
+    label:
+      'The National Archives, Kew — MT 6/975/3 (C1041438): Board of Trade Railway Department file — North Staffordshire Railway, Hanley corridor (1900)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 6/975/3 (TNA Discovery C1041438, 1900)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1041438',
+  },
+  tna_mt6_1844_7_hanley_1909: {
+    id: 'tna_mt6_1844_7_hanley_1909',
+    label:
+      'The National Archives, Kew — MT 6/1844/7 (C1047281): Board of Trade Railway Department file — North Staffordshire Railway, Hanley corridor (1909)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MT 6/1844/7 (TNA Discovery C1047281, 1909)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1047281',
+  },
+  tna_rail1053_91_446_hanley_accident_1902: {
+    id: 'tna_rail1053_91_446_hanley_accident_1902',
+    label:
+      'The National Archives, Kew — RAIL 1053/91/446 (C14739243): Board of Trade Railway Accident Return — Hanley, 8 July 1902 (Charles Elks)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RAIL 1053/91/446 (TNA Discovery C14739243, 8 July 1902)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14739243',
+  },
+  tna_rail1053_97_672_hanley_accident_1908: {
+    id: 'tna_rail1053_97_672_hanley_accident_1908',
+    label:
+      'The National Archives, Kew — RAIL 1053/97/672 (C14911381): Board of Trade Railway Accident Return — Hanley, 5 September 1908 (Harold Salter)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RAIL 1053/97/672 (TNA Discovery C14911381, 5 September 1908)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14911381',
+  },
+  tna_bt31_41280_24057_ind_coope: {
+    id: 'tna_bt31_41280_24057_ind_coope',
+    label:
+      'The National Archives, Kew — BT 31/41280/24057 (C5035429): Ind Coope (South Midlands) Limited — Board of Trade company file (Company No. 24057, 1887–1966)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/41280/24057 (TNA Discovery C5035429, 1887–1966)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5035429',
+  },
+  tna_bt31_41281_24057_ind_coope: {
+    id: 'tna_bt31_41281_24057_ind_coope',
+    label:
+      'The National Archives, Kew — BT 31/41281/24057 (C5035430): Ind Coope (South Midlands) Limited — Board of Trade company file part 2 (Company No. 24057, 1887–1966)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/41281/24057 (TNA Discovery C5035430, 1887–1966)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5035430',
+  },
+  london_gazette_43896_ind_coope_1966: {
+    id: 'london_gazette_43896_ind_coope_1966',
+    label:
+      'The London Gazette, Issue 43896, pp. 1590 & 1595 (11 February 1966) — Ind Coope (South Midlands) Limited members’ voluntary winding-up notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 43896, pp. 1590 & 1595 (11 February 1966)',
+    url: 'https://www.thegazette.co.uk/London/issue/43896/page/1595',
+  },
+  london_gazette_44078_ind_coope_1966: {
+    id: 'london_gazette_44078_ind_coope_1966',
+    label:
+      'The London Gazette, Issue 44078, p. 8870 (9 August 1966) — Ind Coope (South Midlands) Limited final meeting notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 44078, p. 8870 (9 August 1966)',
+    url: 'https://www.thegazette.co.uk/London/issue/44078/page/8870',
+  },
+  london_gazette_54183_caldon_canal_article4_1995: {
+    id: 'london_gazette_54183_caldon_canal_article4_1995',
+    label:
+      'The London Gazette, Issue 54183, p. 13871 (13 October 1995) — Stoke-on-Trent City Council Article 4 direction for the Caldon Canal Conservation Area',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 54183, p. 13871 (13 October 1995)',
+    url: 'https://www.thegazette.co.uk/London/issue/54183/page/13871',
+  },
+  london_gazette_4245098_caldon_hanley_park_2022: {
+    id: 'london_gazette_4245098_caldon_hanley_park_2022',
+    label:
+      'The London Gazette, Notice 4245098 (Issue 63913, p. 24715, 22 December 2022) — Stoke-on-Trent City Council Section 69 Conservation Area review re-designating Caldon Canal & Hanley Park Conservation Areas (15 December 2022)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Notice 4245098 (Issue 63913, p. 24715, 22 December 2022)',
+    url: 'https://www.thegazette.co.uk/notice/4245098',
+  },
+  tna_mh114_4882_hanley_home_guard_1942_1944: {
+    id: 'tna_mh114_4882_hanley_home_guard_1942_1944',
+    label:
+      'The National Archives, Kew — MH 114/4882 (C4003814): National Service Medical Board Examination Records — Hanley Boards 1 and 2: Home Guard registers, volumes 1–2 (October 1942–May 1944)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MH 114/4882 (TNA Discovery C4003814, Oct 1942–May 1944)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4003814',
+  },
+  hansard_1916_07_25_stoke_tribunal_halliwell: {
+    id: 'hansard_1916_07_25_stoke_tribunal_halliwell',
+    label:
+      'UK Parliament Hansard (HC Deb 25 July 1916) — Conscientious Objectors: Hanley MP R. L. Outhwaite questioning the Stoke-on-Trent Military Service Tribunal hearing of William Halliwell (12 July 1916)',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 25 July 1916 (Stoke-on-Trent Local Tribunal — William Halliwell)',
+    url: 'https://hansard.parliament.uk/commons/1916-07-25/debates/d843ea6e-bcdf-4762-94af-fd005a021aa9/ConscientiousObjectors',
+  },
+  hansard_1916_08_02_stoke_tribunal_thompson: {
+    id: 'hansard_1916_08_02_stoke_tribunal_thompson',
+    label:
+      'UK Parliament Hansard (HC Deb 2 August 1916) — Conscientious Objectors: Stoke-on-Trent Local Tribunal (chaired by the Mayor) and North Staffordshire Appeal Tribunal exemption case of Longton solicitor W. H. Thompson',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef:
+      'HC Deb 2 August 1916 (Stoke-on-Trent & North Staffordshire Appeal Tribunal — W. H. Thompson)',
+    url: 'https://hansard.parliament.uk/commons/1916-08-02/debates/37048d28-b7d0-489e-b339-8f53a125aa6f/ConscientiousObjectoes',
+  },
 } as const satisfies Record<string, SourceRecord>;
