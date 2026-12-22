@@ -49,7 +49,7 @@ describe('Mobile & Story-First + Product Excellence 11-Item Bundle', () => {
       expect(html).toContain('imagesizes="(min-width: 1024px) 560px, 100vw"');
     });
 
-    it('renders 10 local landmark anchors including Hanley Park, Northwood, and Birches Head with 44x44px Share buttons', async () => {
+    it('renders 9 public local landmark anchors including Hanley Park, Northwood, and Birches Head with 44x44px Share buttons', async () => {
       const user = userEvent.setup();
       const writeTextMock = vi.fn().mockResolvedValue(undefined);
       Object.defineProperty(navigator, 'clipboard', {
@@ -61,7 +61,7 @@ describe('Mobile & Story-First + Product Excellence 11-Item Bundle', () => {
 
       const group = screen.getByRole('group', { name: 'Choose a nearby Bucknall landmark' });
       const buttons = within(group).getAllByRole('button');
-      expect(buttons).toHaveLength(10);
+      expect(buttons).toHaveLength(9);
       expect(within(group).getByRole('button', { name: /Hanley Park/i })).toBeTruthy();
       expect(within(group).getByRole('button', { name: /Northwood/i })).toBeTruthy();
       expect(within(group).getByRole('button', { name: /Birches Head/i })).toBeTruthy();
@@ -104,7 +104,7 @@ describe('Mobile & Story-First + Product Excellence 11-Item Bundle', () => {
       );
 
       const shareButtons = await screen.findAllByRole('button', { name: /^Share story:/i });
-      expect(shareButtons.length).toBe(39);
+      expect(shareButtons.length).toBe(38);
       expect(shareButtons[0].className).toContain('min-h-[44px]');
       expect(shareButtons[0].className).toContain('min-w-[44px]');
     });

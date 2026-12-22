@@ -603,4 +603,49 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     ).toEqual([44, 44]);
     expect(heritageMarkers[0].element.getAttribute('role')).toBe('button');
   });
+
+  it('preserves leaflet-container on map canvas while toggling historic-map-sepia on parent wrapper across Today, 1900 Map, Spyglass, and Fade 0%', async () => {
+    const user = userEvent.setup();
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    const mapCanvas = screen.getByTestId('historic-map-canvas');
+    const sepiaWrapper = mapCanvas.parentElement;
+    expect(sepiaWrapper).toBeTruthy();
+
+    // Initial mount: Leaflet container classes live on mapCanvas; sepia lives on parent wrapper
+    expect(mapCanvas.classList.contains('leaflet-container')).toBe(true);
+    expect(mapCanvas.classList.contains('historic-map-sepia')).toBe(false);
+    expect(sepiaWrapper?.classList.contains('historic-map-sepia')).toBe(true);
+
+    // 1. Toggle Today (sets opacity to 0 -> isHistoricSepiaActive becomes false)
+    await user.click(screen.getByRole('button', { name: /^Today$/i }));
+    expect(mapCanvas.classList.contains('leaflet-container')).toBe(true);
+    expect(mapCanvas.classList.contains('historic-map-sepia')).toBe(false);
+    expect(sepiaWrapper?.classList.contains('historic-map-sepia')).toBe(false);
+
+    // 2. Toggle back to 1900 Map (isHistoricSepiaActive becomes true)
+    await user.click(screen.getByRole('button', { name: /1900 Map/i }));
+    expect(mapCanvas.classList.contains('leaflet-container')).toBe(true);
+    expect(sepiaWrapper?.classList.contains('historic-map-sepia')).toBe(true);
+
+    // 3. Switch to Spyglass mode
+    await user.click(screen.getByRole('button', { name: /Spyglass/i }));
+    expect(mapCanvas.classList.contains('leaflet-container')).toBe(true);
+    expect(sepiaWrapper?.classList.contains('historic-map-sepia')).toBe(true);
+
+    // 4. Switch back to Fade and drag opacity slider to 0%
+    await user.click(screen.getByRole('button', { name: /1900 Map/i }));
+    const eraFadeBtn = screen.queryByRole('button', { name: /Era & Fade/i });
+    if (eraFadeBtn?.getAttribute('aria-expanded') === 'false') {
+      await user.click(eraFadeBtn);
+    }
+    const opacitySlider = document.getElementById('time-travel-slider') as HTMLInputElement;
+    expect(opacitySlider).toBeTruthy();
+    fireEvent.change(opacitySlider, { target: { value: '0' } });
+    fireEvent.pointerUp(opacitySlider);
+
+    expect(mapCanvas.classList.contains('leaflet-container')).toBe(true);
+    expect(mapCanvas.classList.contains('historic-map-sepia')).toBe(false);
+    expect(sepiaWrapper?.classList.contains('historic-map-sepia')).toBe(false);
+  });
 });

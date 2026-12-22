@@ -230,6 +230,8 @@ export const MAP_LEGEND_ITEMS: readonly {
   },
 ];
 
+export const PUBLIC_MAP_LEGEND_ITEMS = MAP_LEGEND_ITEMS.filter((item) => item.id !== 'target');
+
 function getPinColor(landmark: MapLandmark): string {
   if (landmark.isTarget) return MAP_PIN_CATEGORY_COLORS['962 & Terrace'];
   if (landmark.category === 'Geology & Mining') return MAP_PIN_CATEGORY_COLORS['Geology & Mining'];

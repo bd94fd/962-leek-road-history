@@ -457,6 +457,7 @@ export default function App() {
       : null
   );
   const [lazyRetryTick, setLazyRetryTick] = useState(0);
+  const [privateMapSession, setPrivateMapSession] = useState(false);
 
   const handleRetryLazy = useCallback((handle: { retry: () => void }) => {
     handle.retry();
@@ -1225,6 +1226,9 @@ export default function App() {
   const handleSelectTab = useCallback(
     (tab: TabId) => {
       const resolvedTab: TabId = tab === 'house' ? lastHouseSubTabRef.current : tab;
+      if (!isHouseTab(resolvedTab)) {
+        setPrivateMapSession(false);
+      }
       setHasNavigatedTab(true);
       setAutoStartMapTour(false);
       setMapFocusStoryId(null);
@@ -1284,6 +1288,9 @@ export default function App() {
       const nextItem = target.item ?? null;
       const nextQ = target.q?.trim() || null;
       setHasNavigatedTab(true);
+      if (target.tab === 'map') {
+        setPrivateMapSession(true);
+      }
       setFocusRequestNonce((n) => n + 1);
       setAutoStartMapTour(false);
       commitUrlState(
@@ -1403,6 +1410,7 @@ export default function App() {
   const handleJumpToMapLandmark = useCallback(
     (landmarkId: string, mapOverrides?: Partial<MapUrlParams>, storyId?: string) => {
       setHasNavigatedTab(true);
+      setPrivateMapSession(isHouseTab(urlStateRef.current.tab));
       resetOverlays();
       setMapFocusStoryId(storyId ?? null);
       setFocusRequestNonce((n) => n + 1);
@@ -2789,6 +2797,7 @@ export default function App() {
                             plottedPackLandmarkIds={plottedPack?.landmarkIds ?? null}
                             plottedPackTitle={plottedPack?.title ?? null}
                             onClearPlottedPack={() => setPlottedPack(null)}
+                            includePrivate962={privateMapSession}
                           />
                         </Suspense>
                       </TabErrorBoundary>

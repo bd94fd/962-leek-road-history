@@ -91,7 +91,7 @@ describe('Wave 95 — PR #155–#164 end-to-end <App /> smoke flows', () => {
         expect((leafletStateRef.current?.markerInstances.length ?? 0) > 0).toBe(true);
       });
       const targetMarker = leafletStateRef.current?.markerInstances.find((m) =>
-        String(m.options?.title ?? '').includes('962 Leek Road')
+        String(m.options?.title ?? '').includes('Bucknall & Northwood')
       );
       expect(targetMarker).toBeDefined();
       act(() => {
@@ -101,7 +101,7 @@ describe('Wave 95 — PR #155–#164 end-to-end <App /> smoke flows', () => {
       });
 
       const pinCard = await screen.findByTestId('mobile-map-pin-card', {}, { timeout: 5000 });
-      expect(pinCard.textContent).toContain('962 Leek Road');
+      expect(pinCard.textContent).toContain('Bucknall & Northwood');
 
       // Open MobileMapToolsDrawer -> verify historic comparison modes and fade slider
       await user.click(moreToolsBtn);

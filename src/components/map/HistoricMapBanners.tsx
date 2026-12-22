@@ -43,6 +43,7 @@ import {
   type ParsedCoordinateQuery,
   wgs84ToOsgb36GridRef,
 } from '../../utils/osgb';
+import { filterPublicLandmarks } from '../../utils/publicVisibility';
 import {
   sanitizeExportFilename,
   serializeMeasureToGeoJson,
@@ -141,6 +142,7 @@ interface HistoricMapBannersProps {
   setGeofenceRadius: (radius: GeofenceRadiusMeters) => void;
   setLiveStatus: (status: string) => void;
   onRecenterOnUser: () => void;
+  includePrivate962?: boolean;
 }
 
 export const HistoricMapBanners = memo(function HistoricMapBanners({
@@ -192,6 +194,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
   setGeofenceRadius,
   setLiveStatus,
   onRecenterOnUser,
+  includePrivate962 = false,
 }: HistoricMapBannersProps) {
   const {
     isCopied: isCoordCopied,
@@ -529,7 +532,9 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
               className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover font-semibold cursor-pointer"
             >
               <RotateCcw className="w-3 h-3 shrink-0" aria-hidden="true" />
-              <span>Return to 962 Leek Road</span>
+              <span>
+                {includePrivate962 ? 'Return to 962 Leek Road' : 'Return to corridor centre'}
+              </span>
             </button>
           </div>
         </div>
@@ -544,12 +549,13 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
           const eastNorth = formatOsgbEastNorth(coordinatePin.lat, coordinatePin.lon);
           const latLonText = `${coordinatePin.lat.toFixed(5)}, ${coordinatePin.lon.toFixed(5)}`;
           const walkFromHome = getWalkingDistanceFromHome(coordinatePin.lat, coordinatePin.lon);
-          const nearestLandmarks = MAP_LANDMARKS.map((lm) => ({
-            lm,
-            meters: Math.round(
-              computeDistanceMeters(coordinatePin.lat, coordinatePin.lon, lm.lat, lm.lon)
-            ),
-          }))
+          const nearestLandmarks = filterPublicLandmarks(MAP_LANDMARKS, includePrivate962)
+            .map((lm) => ({
+              lm,
+              meters: Math.round(
+                computeDistanceMeters(coordinatePin.lat, coordinatePin.lon, lm.lat, lm.lon)
+              ),
+            }))
             .sort((a, b) => a.meters - b.meters)
             .slice(0, 3);
           const nearestBoreholes = BGS_BOREHOLES.map((bh) => ({
@@ -611,7 +617,8 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                       className="w-3 h-3 text-potteries-brick shrink-0"
                       aria-hidden="true"
                     />
-                    {walkFromHome.label} from 962 Leek Rd
+                    {walkFromHome.label}{' '}
+                    {includePrivate962 ? 'from 962 Leek Rd' : 'from Leek Rd corridor'}
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5 shrink-0">

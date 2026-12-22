@@ -191,7 +191,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
   });
 
   it('supports keyboard activation (Enter/Space) and roving tabindex (ArrowRight/Home/End) on map markers without rebuilding markers', () => {
-    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    render(<HistoricMapTab onSelectImage={vi.fn()} includePrivate962 />);
     const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
     if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
@@ -358,7 +358,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     render(
       <HistoricMapTab
         onSelectImage={vi.fn()}
-        focusedItemId={MAP_LANDMARKS[0].id}
+        focusedItemId="bucknall-northwood-station"
         focusRequestNonce={1}
         onReturnToSearch={vi.fn()}
         onClearFocus={vi.fn()}
@@ -473,6 +473,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
         onSelectImage={vi.fn()}
         initialQuery="unlikely-non-matching-query"
         onQueryChange={onQueryChange}
+        includePrivate962
       />
     );
 

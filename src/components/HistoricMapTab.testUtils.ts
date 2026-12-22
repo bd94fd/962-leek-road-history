@@ -314,7 +314,17 @@ export function createLeafletModuleMock(state: LeafletMockState) {
 
   return {
     default: {
-      map: vi.fn(() => mapMock),
+      map: vi.fn((container?: unknown) => {
+        if (container instanceof HTMLElement) {
+          container.classList.add(
+            'leaflet-container',
+            'leaflet-touch',
+            'leaflet-fade-anim',
+            'leaflet-grab'
+          );
+        }
+        return mapMock;
+      }),
       layerGroup: vi.fn(createLayerGroup),
       tileLayer,
       imageOverlay,

@@ -63,9 +63,10 @@ interface UseHistoricMapUrlSyncOptions {
   setMeasureMode: (mode: 'off' | 'distance' | 'area') => void;
   measurePoints: [number, number][];
   setMeasurePoints: (points: [number, number][]) => void;
+  defaultShowTerraceOutline?: boolean;
 }
 
-function serializeMapParamsKey(params?: MapUrlParams): string {
+function serializeMapParamsKey(params?: MapUrlParams, defaultOutline = false): string {
   const base = params?.base ?? 'osm';
   const historic = params?.historic ?? 'nls-6inch';
   const opacity = params?.opacity ?? DEFAULT_HISTORIC_OPACITY;
@@ -76,7 +77,7 @@ function serializeMapParamsKey(params?: MapUrlParams): string {
   const heritage = params?.showStatutoryHeritage ?? false;
   const tiles = params?.tileMode ?? 'live';
   const wms = [...(params?.wms ?? [])].sort().join(',');
-  const outline = params?.outline ?? true;
+  const outline = params?.outline ?? defaultOutline;
   const pinFilterVal = params?.pinFilter ?? 'All';
   const trail = params?.trail ?? '';
   const tour = params?.tour ?? '';
@@ -151,6 +152,7 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
     setMeasureMode,
     measurePoints,
     setMeasurePoints,
+    defaultShowTerraceOutline = false,
   } = opts;
 
   const buildCurrentMapUrlParams = useCallback(
@@ -215,13 +217,17 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
   );
 
   const mapParamsSyncMountedRef = useRef(false);
-  const lastEmittedMapKeyRef = useRef<string>(serializeMapParamsKey(initialMapParams));
+  const lastEmittedMapKeyRef = useRef<string>(
+    serializeMapParamsKey(initialMapParams, defaultShowTerraceOutline)
+  );
   const lastEmittedDiscreteMapKeyRef = useRef<string>(
     serializeDiscreteMapParamsKey(initialMapParams)
   );
   const suppressOutboundSyncRef = useRef(false);
   const inboundSyncMountedRef = useRef(false);
-  const lastInboundMapKeyRef = useRef<string>(serializeMapParamsKey(initialMapParams));
+  const lastInboundMapKeyRef = useRef<string>(
+    serializeMapParamsKey(initialMapParams, defaultShowTerraceOutline)
+  );
   const hadExplicitCoordsRef = useRef<boolean>(
     initialMapParams?.lat != null && initialMapParams?.lon != null
   );
@@ -231,7 +237,7 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
       inboundSyncMountedRef.current = true;
       return;
     }
-    const incomingKey = serializeMapParamsKey(initialMapParams);
+    const incomingKey = serializeMapParamsKey(initialMapParams, defaultShowTerraceOutline);
     if (incomingKey === lastInboundMapKeyRef.current) return;
     lastInboundMapKeyRef.current = incomingKey;
     if (incomingKey === lastEmittedMapKeyRef.current) return;
@@ -286,7 +292,7 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
       setShowStatutoryHeritage(initialMapParams?.showStatutoryHeritage ?? false);
       setTileMode(initialMapParams?.tileMode ?? 'live');
       setActiveWmsIds(initialMapParams?.wms ? [...initialMapParams.wms] : []);
-      setShowTerraceOutline(initialMapParams?.outline ?? true);
+      setShowTerraceOutline(initialMapParams?.outline ?? defaultShowTerraceOutline);
       setPinFilter(initialMapParams?.pinFilter ?? 'All');
       setSelectedTrailId(initialMapParams?.trail ?? null);
     }
@@ -359,12 +365,13 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
     setSpyglassLens,
     setTileMode,
     setTourActive,
+    defaultShowTerraceOutline,
   ]);
 
   useEffect(() => {
     if (!onMapStateChange || !isActive) return;
     const currentParams = buildCurrentMapUrlParams();
-    const currentKey = serializeMapParamsKey(currentParams);
+    const currentKey = serializeMapParamsKey(currentParams, defaultShowTerraceOutline);
     const currentDiscreteKey = serializeDiscreteMapParamsKey(currentParams);
     if (!mapParamsSyncMountedRef.current) {
       mapParamsSyncMountedRef.current = true;
@@ -383,7 +390,7 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
     lastEmittedMapKeyRef.current = currentKey;
     lastEmittedDiscreteMapKeyRef.current = currentDiscreteKey;
     onMapStateChange(currentParams, !isDiscreteChange);
-  }, [buildCurrentMapUrlParams, onMapStateChange, isActive]);
+  }, [buildCurrentMapUrlParams, onMapStateChange, isActive, defaultShowTerraceOutline]);
 
   return { buildCurrentMapUrlParams };
 }
