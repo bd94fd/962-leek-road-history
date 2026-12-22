@@ -1080,12 +1080,12 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
   ],
   'corridor-poor-law-unions-and-workhouses': [
     {
-      file: 'pasttrack_1964_abbey_hulton_bucknall_signpost_38853.jpg',
+      file: 'pasttrack_1964_bucknall_road_bridge_trent_38829.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'The historic stone signpost marking the Abbey Hulton and Bucknall parish boundary (October 1964).',
+        'Bert Bentley’s October 1964 view east from the old Bucknall Road stone bridge across the River Trent between Hanley and Bucknall.',
       whyItMatters:
-        'Marks the administrative divide where neighbouring streets fell under different Victorian Poor Law Unions.',
+        'Anchors the historic township crossing where neighbouring Leek Road corridor parishes fell under three separate Victorian Poor Law Unions.',
     },
     {
       file: 'commons_2017_turnhurst_road_chell_5326111.jpg',
@@ -1131,11 +1131,12 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
         'Primary wartime print proof of how Bucknall’s hilltop mansion was requisitioned for specialist medical care.',
     },
     {
-      file: 'pasttrack_1964_bucknall_hospital_wards_38832.jpg',
+      file: 'pasttrack_1960_1970_ash_hall_werrington_13137.jpg',
       paragraphIndex: 2,
-      whatItShows: 'Bucknall Isolation Hospital’s detached ward blocks off Eaves Lane.',
+      whatItShows:
+        'A 1960–1970 archival photograph of Ash Hall on the ridge above Bucknall, which sheltered the evacuated Cassel Hospital during the Second World War.',
       whyItMatters:
-        'Anchors the local public-health network that ran alongside wartime Air Raid Precautions and shelter inspections.',
+        'Grounds the wartime Ash Hall hospital evacuation alongside Stoke-on-Trent’s Air Raid Precautions and public-health network.',
     },
   ],
   'corridor-post-office-savings-building-societies': [
@@ -1172,12 +1173,12 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
         'Illustrates the surviving Eastwood ceramic and brickmaking corridor right beside the waterway.',
     },
     {
-      file: 'commons_2024_eastwood_pottery_hanley_7769316.jpg',
+      file: 'pasttrack_2001_shelton_bar_steelworks_stoke_on_tren_49619.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'The surviving Victorian brick pottery ranges at Eastwood beside the Caldon Canal in May 2024.',
+        'Shelton Bar Steelworks in 2001, photographed shortly after steelmaking ended at the works.',
       whyItMatters:
-        'Shows how canal-side ceramic production endured long after Shelton’s steel furnaces closed.',
+        'Records the last standing steelworks buildings after rolling finally ceased in 2000, closing over 160 years of iron and steel on the Etruria valley floor.',
     },
   ],
   'corridor-policing-courts-and-elections': [
