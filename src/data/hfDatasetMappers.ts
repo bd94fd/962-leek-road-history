@@ -517,7 +517,10 @@ export function mapLocalStoryRows(stories: readonly LocalStory[]) {
     paragraphs: story.paragraphs,
     spot_today: story.spotToday,
     did_you_know: story.didYouKnow,
-    open_questions: story.openQuestions ?? [],
+    open_questions: (story.openQuestions ?? []).map(({ question, clue }) => ({
+      question,
+      ...(clue ? { clue } : {}),
+    })),
     matched_films: story.matchedFilms ?? [],
     source_ids: story.sourceIds,
   }));

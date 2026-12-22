@@ -95,3 +95,71 @@ Captured **before** any Chunk 1 Story or schema edits using `python3 scripts/bui
   - `npm run sync:storytelling-indexes && npm run sync:storytelling-indexes -- --backlinks` — PASS.
   - `npm run export:hf-dataset && npm run verify:hf-dataset` — PASS (31 splits, 0 of 210 `secondaryLeads.json` IDs leaked, 33 allowlisted files verified).
   - `npm run verify` (full 12-step gate including `validate:records`, `typecheck`, `check`, `check:assets`, `check:links`, `check:citations`, `check:archive`, `check:tokens`, `check:exports`, `test` [149 files / 1,048 tests including `storyAudioAlignment.test.tsx`], `build:bundle`, and `check:dist` [110.64 kB initial JS gzipped <= 115 kB, 0 leaked raw images]) — **PASS**.
+
+---
+
+## Chunk 2A — Local Story-Craft QA Tooling & First 22 Stories Rebuild
+
+**Branch:** `stitch/story-rebuild-chunk-2a-jm1-41292bb6-7644-4738-9708-7264c6494fa4`
+
+### 1. Free Local Story Prose, Photo & Film QA Script (`scripts/audit-story-craft.py`)
+- **Action:** Added `scripts/audit-story-craft.py` (wired as `"audit:story-craft": "python3 scripts/audit-story-craft.py"` in `package.json` and documented in `README.md`; kept strictly outside `npm run verify` so CI stays offline and deterministic).
+- **Capabilities & zero-budget fallbacks:**
+  - **Readability & spoken rhythm:** Uses `textstat` when installed, with a pure-Python Flesch-Kincaid grade, Flesch reading ease, average sentence length, and raw catalogue-clutter checker fallback (plus optional `--vale` prose linter hook).
+  - **Audio alignment guard:** Checks `src/data/audioNarrationScripts.json` segment counts, title overlap (`>= 0.60`), full-story overlap (`>= 0.70`), and per-paragraph overlap (`>= 0.25`) so prose edits never break pre-recorded narration sync.
+  - **Perceptual image dedup & subject audit:** Uses `imagehash` when installed, with a pure-PIL 64-bit `dHash + aHash` fallback (threshold `<= 6`) across all Story covers (`heroImageFile`) and inline cues (`storyNarrativePolish.ts`), plus optional `--clip-score` (`open_clip` / SigLIP 2) and strict `wider_potteries_unpinned` leak detection.
+  - **Curated archival film verification (`--films`):** Verifies all `matchedFilms` against `overviewData.ts` `VIDEOS`, enforces that no unverified `startSeconds` are invented (only `iAAhVvActs4` has pre-verified chapter `8:40` → `startSeconds: 520`), and supports optional `--fetch-timestamps` via `yt-dlp`.
+- **HF Dataset quarantine fix (`src/data/hfDatasetMappers.ts`):** Stripped optional `leadIds` from `open_questions` during Hugging Face dataset export so quarantined `secondaryLeads.json` IDs can never leak into `dist/hf-dataset/*.jsonl`.
+
+### 2. Clean-Slate Organic Rebuild of the First 22 Stories (All 19 `core` + First 3 `extension`)
+Rebuilt with sensory archival grounding, spoken-ready rhythm, all 7 emotional tones (`uplifting: 5, dramatic: 4, everyday: 4, investigative: 3, tragic: 2, eerie: 2, uncanny: 2`), **39** *Still Unresolved / Open Trail* questions, **35** curated archival film links, and **+45** verified primary `sourceIds` (`820 → 865`), without touching any MP3s or `audioNarrationScripts.json`:
+
+| # | Story ID | Tier | Tone | Sources (Before → After) | `openQuestions` | `matchedFilms` | Photo Audit / Replacement |
+| ---: | --- | --- | --- | ---: | ---: | ---: | --- |
+| 1 | `steam-trains-down-the-road` | `core` | `everyday` | 55 → 58 (+3) | 2 | 4 | Cover & inline verified (incl. `iAAhVvActs4` `startSeconds: 520`) |
+| 2 | `narrowboats-caldon-canal` | `core` | `uplifting` | 95 → 97 (+2) | 2 | 2 | Replaced shared `inline[2]` (`commons_2011_cromer_road_bridge_northwood_2483507.jpg` → `commons_2004_caldon_canal_ivy_house_345112.jpg`) |
+| 3 | `secret-wwi-gas-depot` | `core` | `uncanny` | 23 → 24 (+1) | 2 | 1 | Cover & inline verified |
+| 4 | `coal-miners-under-bucknall` | `core` | `tragic` | 69 → 69 (+0) | 2 | 2 | Cover & inline verified |
+| 5 | `glowing-steel-ivy-house-foundry` | `core` | `dramatic` | 14 → 17 (+3) | 1 | 1 | Cover & inline verified |
+| 6 | `waterwheel-flint-mill` | `core` | `dramatic` | 20 → 21 (+1) | 1 | 1 | Replaced shared `inline[2]` (`commons_2009_river_trent_bucknall_park_1501636.jpg` → `commons_2009_river_trent_leaving_bucknall_park_1501676.jpg`) |
+| 7 | `when-bombs-fell-1942` | `core` | `eerie` | 7 → 7 (+0) | 2 | 1 | Cover & inline verified |
+| 8 | `monks-of-hulton-abbey` | `core` | `uncanny` | 23 → 23 (+0) | 2 | 2 | Cover & inline verified |
+| 9 | `finney-gardens-brass-bands` | `core` | `uplifting` | 10 → 12 (+2) | 2 | 2 | Cover & inline verified |
+| 10 | `village-school-and-st-marys` | `core` | `everyday` | 49 → 51 (+2) | 2 | 1 | Cover & inline verified |
+| 11 | `young-river-trent` | `core` | `uplifting` | 12 → 14 (+2) | 1 | 1 | Cover & inline verified |
+| 12 | `turnpike-road-and-buses` | `core` | `investigative` | 53 → 57 (+4) | 2 | 3 | Cover & inline verified |
+| 13 | `canal-milemarker-winding-hole` | `core` | `everyday` | 5 → 8 (+3) | 1 | 2 | Cover & inline verified |
+| 14 | `bucknall-hospital-and-ash-hall` | `core` | `eerie` | 38 → 38 (+0) | 2 | 1 | Cover & inline verified |
+| 15 | `statutory-heritage-caldon-and-abbey` | `core` | `investigative` | 12 → 15 (+3) | 2 | 2 | Replaced shared `inline[2]` (`commons_2017_hulton_abbey_5487625.jpg` → `commons_2015_hulton_abbey_ruins_4393300.jpg`) |
+| 16 | `milton-canal-wharves-and-station` | `extension` | `investigative` | 27 → 32 (+5) | 2 | 3 | Cover & inline verified |
+| 17 | `corridor-inns-and-pubs` | `core` | `everyday` | 31 → 33 (+2) | 2 | 1 | Cover & inline verified |
+| 18 | `carmountside-and-bucknall-war-memorials` | `core` | `tragic` | 23 → 24 (+1) | 1 | 1 | Cover & inline verified |
+| 19 | `potteries-unrest-1842-and-clean-air` | `core` | `dramatic` | 42 → 46 (+4) | 2 | 1 | Cover & inline verified |
+| 20 | `northwood-park-schools-and-loop-line` | `core` | `uplifting` | 65 → 66 (+1) | 2 | 1 | Cover & inline verified |
+| 21 | `eastwood-emma-bridgewater-pottery` | `extension` | `uplifting` | 20 → 22 (+2) | 2 | 1 | Cover & inline verified |
+| 22 | `hanley-pottery-bucknall-new-road` | `extension` | `dramatic` | 127 → 131 (+4) | 2 | 1 | Cover & inline verified (`pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg` preserved) |
+| **Total** | **22 Stories** | **19 core + 3 ext** | **7/7 tones** | **820 → 865 (+45)** | **39** | **35** | **3 cross-story shared inline plates deduplicated** |
+
+### 3. Exact `scripts/audit-story-craft.py --films` Output (Post-Chunk 2A)
+```text
+=== 962 Leek Road — Story Craft, Photo & Film QA Audit ===
+Backends: readability=python-fk-fallback | dedup=PIL-fallback (64-bit dHash+aHash) | vale=no | clip=no | yt-dlp=no
+Stories: 43 audited | tone=22/43 | openQuestions=22/43 (39 total) | matchedFilms=22/43 (35 links)
+Tones: {'dramatic': 4, 'eerie': 2, 'everyday': 4, 'investigative': 3, 'tragic': 2, 'uncanny': 2, 'unset': 21, 'uplifting': 5}
+Readability: avg FK Grade=14.5 | avg Flesch Ease=43.2 | avg sentence=29.2 words | clutter hits=0 | audio alignment failures=0
+Perceptual Photo Dedup (threshold<=6): 145 unique plates | duplicate covers=0 | shared across stories=3 | near-duplicates=0
+  [shared-plate] pasttrack_1964_abbey_hulton_bucknall_signpost_38853.jpg: secret-wwi-gas-depot:inline[2], corridor-poor-law-unions-and-workhouses:inline[0]
+  [shared-plate] commons_2024_eastwood_pottery_hanley_7769316.jpg: eastwood-emma-bridgewater-pottery:inline[2], shelton-bar-ironworks-and-corridor-industry:inline[2]
+  [shared-plate] pasttrack_1964_bucknall_hospital_wards_38832.jpg: bucknall-hospital-and-ash-hall:inline[1], corridor-home-front-civil-defence:inline[2]
+
+Films catalog: 20 (5 MACE/BFI + 15 YouTube) | used: 5 archive, 13 YouTube
+Pre-verified timestamps from overviewData.ts: {'iAAhVvActs4': 520}
+```
+- **Readability delta (all 43 Stories):** avg FK Grade `15.4 → 14.5`, avg Flesch Ease `39.8 → 43.2`, avg sentence length `31.1 → 29.2 words`, `0` clutter hits, `0` audio alignment failures.
+- **Photo dedup delta:** `142 → 145` unique plates, `0` duplicate covers, `0` perceptual near-duplicates, `0` `wider_potteries_unpinned` leaks. The 3 remaining shared plates each pair one Chunk 2A Story with a not-yet-rebuilt Chunk 2B/2C Story (`corridor-poor-law-unions-and-workhouses`, `shelton-bar-ironworks-and-corridor-industry`, `corridor-home-front-civil-defence`) and will be deduplicated when those Stories are rebuilt in Chunk 2B.
+
+### 4. Deviations & Unavailable Optional Packages (Chunk 2A)
+- Optional local Python/CLI QA packages (`textstat`, `imagehash`, `open_clip`, `transformers`, `yt-dlp`, `vale`) are not pre-installed in the ephemeral sandbox container; `scripts/audit-story-craft.py` therefore ran cleanly on its zero-dependency pure-Python Flesch-Kincaid and PIL 64-bit `dHash + aHash` fallbacks while retaining full support for those optional packages when installed locally.
+- YouTube `startSeconds` was populated **only** where pre-verified in `overviewData.ts` (`iAAhVvActs4` chapter 8:40 → `startSeconds: 520` on `steam-trains-down-the-road`) and omitted everywhere else so no timestamp is ever invented.
+- All 110 MP3 audio files and `src/data/audioNarrationScripts.json` remain untouched in Chunk 2A; `src/test/storyAudioAlignment.test.tsx` passes 5/5.
+
