@@ -7587,6 +7587,22 @@
       ],
       "transcriptionText": "Clarifies Bucknall St Mary’s early architectural and endowment chronology: pre-1718 chapel evidence exists in the 1536 Thomas Adams will and the 1563 ecclesiastical return, while John Ward’s The Borough of Stoke-upon-Trent (1843, pp. 295 & 527) records the 1718 stone rebuilding tradition via the chancel beam inscription \"Ligna lapis fiunt, Samuel Lea, curate.—W. Adams, warden.—1718.\" Keeps the 1714 Shallcross & Wood chapelry augmentation strictly distinct from the 1719 William Shallcross school endowment and 1732 Pare bequest, pairs the 1848 J. Buckler sepia drawing (pasttrack_bucknall_church_sepia_drawing_7497.jpg) with village-school-and-st-marys, and excludes unverified Kelly’s 1896/1912 and \"1760 register start\" claims.",
       "notes": "Notion Sync #48 verification gate: SPRS 1920 Bucknall-cum-Bagnall register covers 1762–1812; unverified \"1760 register start\" and Kelly’s 1896/1912 claims remain excluded."
+    },
+    {
+      "id": "rec-notion-sync-49-whites-1834-bucknall-p579",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "William White, History, Gazetteer, and Directory of Staffordshire (1834), p. 579 (IA bub_gb_mw9Mgl6AHr8C, leaf n583) — Bucknall & Bagnall",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Notion Sync #49: Visually verified primary printed directory entries for Bucknall & Bagnall in White's History, Gazetteer, and Directory of Staffordshire (1834), p. 579.",
+      "sourceUrl": "https://archive.org/details/bub_gb_mw9Mgl6AHr8C/page/n583/mode/1up",
+      "sourceIds": [
+        "ia_whites_1834_staffs_bucknall_p579",
+        "ia_whites_1834_staffs"
+      ],
+      "transcriptionText": "Visually verified Bucknall & Bagnall entries in White's History, Gazetteer, and Directory of Staffordshire (1834), p. 579 (leaf n583): 'Brownsword John, beerhouse, & blacksmith' (earliest printed directory attestation naming a Bucknall beerhouse keeper, proving blacksmith and beerhouse were one man in 1834; no family or business succession claimed to 1851 Sar. or Geo. Brownsword); three Bucknall inns — 'Red Lion, Wm. Ford' (a generation earlier than William Austin in 1851, without claiming premises continuity), 'Bowling Green, Ralph Scragg', and 'Dog and Partridge, Jph. Scragg, (and butcher)'; 'Bentley George and Jane, school' (1834 joint husband-and-wife school showing 1834–1851 continuity with White's 1851 'Geo. Bentley, National schoolmaster'); and named 1834 Bucknall trades and householders including 'Twigg Mr. George' (kept strictly separate from the 1850 George Twigg who died aged 31, born c. 1819), 'Forester Thomas, coal master', 'Ridgway Wm. and John, coal masters', 'Trubshaw John, agt. (Canal Co.)', 'Walker Major, flint grinder', 'Houldcroft James, shoemaker', 'Wooliscroft George, butcher', 'Price Edward, landscape painter', 'Beardmore Jeremiah, maltster', and 'Walker John, bone miller' at Botteslow.",
+      "notes": "Notion Sync #49 verification gate: Visually verified against Internet Archive page scan leaf n583 (p. 579). Do not claim family/business succession between 1834 John Brownsword and 1851 Sar./Geo. Brownsword, do not claim premises continuity between 1834 Red Lion (Wm. Ford) and 1851 Red Lion (William Austin), and keep 1834 'Twigg Mr. George' strictly separate from the 1850 George Twigg (d. aged 31, b. c. 1819)."
     }
   ],
   "followUpTasks": [
