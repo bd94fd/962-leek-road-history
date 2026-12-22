@@ -59,13 +59,14 @@ OUTPUT_SAMPLE_RATE = 24000
 TARGET_BITRATE = "64k"
 TARGET_LUFS = -16.0
 TRUE_PEAK_LINEAR = 0.89125  # -1.0 dBFS
+PROVENANCE_TAG_PREFIX = "chatterbox-turbo:v5:"
 
 # Natural documentary breathing pauses (in seconds)
 TITLE_PAUSE_SEC = 0.60
 PARAGRAPH_PAUSE_SEC = 0.42
 SUBSENTENCE_PAUSE_SEC = 0.20
 EDGE_FADE_SEC = 0.010  # 10ms cosine edge fades
-MAX_WORDS_PER_CALL = 55
+MAX_WORDS_PER_CALL = 35
 
 VOICES = {
     "male": {
@@ -82,6 +83,13 @@ VOICES = {
     },
 }
 
+
+def provenance_tag_for_voice(voice_key: str) -> str:
+    """Return deterministic Chatterbox-Turbo v5 ID3v2 provenance tag for a voice."""
+    voice_id = VOICES[voice_key]["ref_name"].replace("_", "-")
+    return f"{PROVENANCE_TAG_PREFIX}{voice_id}"
+
+
 MONTH_NAMES = (
     "January|February|March|April|May|June|July|August|"
     "September|October|November|December"
@@ -91,13 +99,62 @@ FULL_DATE_RE = re.compile(rf"\b(\d{{1,2}})\s+({MONTH_NAMES})\s+(\d{{4}})\b")
 DAY_MONTH_RE = re.compile(rf"\b(\d{{1,2}})\s+({MONTH_NAMES})\b")
 MONTH_RANGE_RE = re.compile(rf"\b({MONTH_NAMES})[–-]({MONTH_NAMES})\b")
 
+NON_SPLITTING_ABBREVIATIONS = (
+    "St",
+    "Mr",
+    "Mrs",
+    "Ms",
+    "Dr",
+    "Rev",
+    "Prof",
+    "Capt",
+    "Sgt",
+    "Lt",
+    "Gen",
+    "No",
+    "Nos",
+    "Ltd",
+    "Co",
+    "Vol",
+    "Vols",
+    "Messrs",
+    "c",
+    "p",
+    "pp",
+    "vs",
+)
+
+# Protected spans that must never be split across synthesis chunk boundaries
+PROTECTED_SPAN_RE = re.compile(
+    rf"(?:"
+    rf"\b\d{{1,2}}(?:st|nd|rd|th)\s+of\s+(?:{MONTH_NAMES}),\s+\d{{4}}\b"
+    rf"|\b\d{{1,2}}\s+(?:{MONTH_NAMES})\s+\d{{4}}\b"
+    rf"|\b(?:1[5-9]\d{{2}}|20\d{{2}})\s+(?:and|to)\s+(?:1[5-9]\d{{2}}|20\d{{2}})\b"
+    rf"|\b\d+(?:\.\d+)?\s+(?:to|and)\s+\d+(?:\.\d+)?(?:\s+[A-Za-z]+)?\b"
+    rf")"
+)
+
 # North Staffordshire & Potteries phonetic pronunciation map (TTS input ONLY;
 # never shown on screen). Verified via Midlands Male & Female audition clips.
 PRONUNCIATION_RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"(\S)—(\S)"), r"\1, \2"),
-    # North Staffordshire & Potteries place names
+    # Numeric possessives (prevent Chatterbox reading "962's" as "nine hundred and sixty to's")
+    (re.compile(r"\b962['’]s\b"), "nine sixty-two's"),
+    # North Staffordshire & Potteries place and proper names
     (re.compile(r"\bStoke-on-Trent\b", re.IGNORECASE), "Stoke on Trent"),
-    (re.compile(r"\bBucknall-cum-Bagnall\b", re.IGNORECASE), "Bucknall cum Bagnall"),
+    (re.compile(r"\bBucknall-cum-Bagnall\b", re.IGNORECASE), "Bucknall with Bagnall"),
+    (re.compile(r"\bBucknall\b", re.IGNORECASE), "Bucknel"),
+    (re.compile(r"\bUbberley\b", re.IGNORECASE), "Ubberly"),
+    (re.compile(r"\bBirches\s+Head\b", re.IGNORECASE), "Birchiz Head"),
+    (re.compile(r"\bCarmountside\b", re.IGNORECASE), "Car Mountside"),
+    (re.compile(r"\bBentilee\b", re.IGNORECASE), "Benti lee"),
+    (re.compile(r"\bEtruria\b", re.IGNORECASE), "Etrooria"),
+    (re.compile(r"\bBiddulph\b", re.IGNORECASE), "Biddulf"),
+    (re.compile(r"\bBotteslow\b", re.IGNORECASE), "Bottislow"),
+    (re.compile(r"\bWerrington\b", re.IGNORECASE), "Werring-ton"),
+    (re.compile(r"\bBethesda\b", re.IGNORECASE), "Bethezda"),
+    (re.compile(r"\bBeswick\b", re.IGNORECASE), "Bezzick"),
+    (re.compile(r"\bWoolliscroft\b", re.IGNORECASE), "Wooliscroft"),
     (re.compile(r"\bSneyd\b", re.IGNORECASE), "Sneed"),
     (re.compile(r"\bCaldon\b", re.IGNORECASE), "Cawldon"),
     (re.compile(r"\bCauldon\b", re.IGNORECASE), "Cawldon"),
@@ -162,26 +219,102 @@ def apply_pronunciation_lexicon(text: str) -> str:
     return re.sub(r"\s+", " ", result).strip()
 
 
+def _split_sentences_safe(text: str) -> list[str]:
+    """Split text into sentences without breaking on middle initials or honorifics."""
+    abbrev_set = {a.lower() for a in NON_SPLITTING_ABBREVIATIONS}
+    sentences: list[str] = []
+    start = 0
+    for match in re.finditer(r"([.!?])\s+", text):
+        punct = match.group(1)
+        punct_idx = match.start(1)
+        if punct == ".":
+            prefix = text[start:punct_idx]
+            token_match = re.search(r"([A-Za-z]+)$", prefix)
+            if token_match:
+                token = token_match.group(1)
+                # Never split on single-letter initials (e.g., "John H. Davis", "G. Meakin")
+                if len(token) == 1 and token.isupper():
+                    continue
+                # Never split on honorifics/abbreviations (e.g., "St.", "Mr.", "Dr.", "No.", "Nos.")
+                if token.lower() in abbrev_set:
+                    continue
+        segment = text[start : punct_idx + 1].strip()
+        if segment:
+            sentences.append(segment)
+        start = match.end()
+    tail = text[start:].strip()
+    if tail:
+        sentences.append(tail)
+    return sentences
+
+
+def _split_long_sentence_safe(sentence: str, max_words: int) -> list[str]:
+    """Split an overlong sentence at clause punctuation while keeping dates/ranges intact."""
+    if len(sentence.split()) <= max_words:
+        return [sentence]
+
+    protected_ranges = [(m.start(), m.end()) for m in PROTECTED_SPAN_RE.finditer(sentence)]
+
+    def _is_protected(idx: int) -> bool:
+        return any(s <= idx < e for s, e in protected_ranges)
+
+    clauses: list[str] = []
+    start = 0
+    for match in re.finditer(r"([,;:])\s+", sentence):
+        punct_idx = match.start(1)
+        if _is_protected(punct_idx):
+            continue
+        clause = sentence[start : punct_idx + 1].strip()
+        if clause:
+            clauses.append(clause)
+        start = match.end()
+    tail = sentence[start:].strip()
+    if tail:
+        clauses.append(tail)
+
+    if len(clauses) <= 1:
+        return [sentence]
+
+    packed: list[str] = []
+    current: list[str] = []
+    current_words = 0
+    for clause in clauses:
+        cw = len(clause.split())
+        if current and current_words + cw > max_words:
+            packed.append(" ".join(current))
+            current = [clause]
+            current_words = cw
+        else:
+            current.append(clause)
+            current_words += cw
+    if current:
+        packed.append(" ".join(current))
+    return packed
+
+
 def split_into_synth_chunks(text: str, max_words: int = MAX_WORDS_PER_CALL) -> list[str]:
-    """Keep each Chatterbox-Turbo call concise (<= ~55 words) to prevent attention drift."""
+    """Keep each Chatterbox-Turbo call concise (<= ~55 words) without mid-name/date splits."""
     words = text.split()
     if len(words) <= max_words:
         return [text]
-    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
-    if len(sentences) <= 1:
+    raw_sentences = _split_sentences_safe(text)
+    units: list[str] = []
+    for sent in raw_sentences:
+        units.extend(_split_long_sentence_safe(sent, max_words))
+    if len(units) <= 1:
         return [text]
     chunks: list[str] = []
     current: list[str] = []
     current_words = 0
-    for sent in sentences:
-        sw = len(sent.split())
-        if current and current_words + sw > max_words:
+    for unit in units:
+        uw = len(unit.split())
+        if current and current_words + uw > max_words:
             chunks.append(" ".join(current))
-            current = [sent]
-            current_words = sw
+            current = [unit]
+            current_words = uw
         else:
-            current.append(sent)
-            current_words += sw
+            current.append(unit)
+            current_words += uw
     if current:
         chunks.append(" ".join(current))
     return chunks
@@ -434,6 +567,12 @@ def generate_track(
                 "libmp3lame",
                 "-b:a",
                 TARGET_BITRATE,
+                "-id3v2_version",
+                "3",
+                "-metadata",
+                f"comment={provenance_tag_for_voice(voice_key)}",
+                "-metadata",
+                f"artist={VOICES[voice_key]['label']}",
                 "-write_xing",
                 "1",
                 str(tmp_mp3),
@@ -468,13 +607,13 @@ def generate_track(
 
 def resolve_track_revision(
     existing_entry: dict | None, bump_revision: bool = False
-) -> int | None:
-    """Preserve an existing positive integer revision, or bump it when requested."""
+) -> int:
+    """Always return a positive integer revision (defaulting to 2 when absent, +1 on bump)."""
     existing_rev = existing_entry.get("revision") if isinstance(existing_entry, dict) else None
     has_valid_rev = isinstance(existing_rev, int) and not isinstance(existing_rev, bool) and existing_rev >= 1
     if bump_revision:
         return (existing_rev + 1) if has_valid_rev else 2
-    return existing_rev if has_valid_rev else None
+    return existing_rev if has_valid_rev else 2
 
 
 def write_manifest(scripts_tracks: dict[str, dict], manifest_tracks: dict[str, dict]) -> None:

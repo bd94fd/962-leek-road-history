@@ -259,14 +259,153 @@ export function validateGalleryMetadataHygiene(entry, addError) {
   }
 }
 
-export function estimateMp3DurationSec(buf) {
+export const AUDIO_CANONICAL_SAMPLE_RATE = 24000;
+export const AUDIO_CANONICAL_BITRATE = 64000;
+export const AUDIO_MIN_SEGMENT_PAUSE_SEC = 0.25;
+export const FOREIGN_AUDIO_ENCODER_RE = /\b(Lavf63\.1\.102|LAME3\.101|LAME4\.1)\b/;
+export const CHATTERBOX_PROVENANCE_TAGS = {
+  male: 'chatterbox-turbo:v5:midlands-male',
+  female: 'chatterbox-turbo:v5:midlands-female',
+};
+
+// Fixed baseline of 28 untouched PR #156 genuine Midlands stories + 12 legacy guided:* tracks
+// whose MP3 binaries predate ID3v2 provenance tagging and must remain byte-identical.
+export const GRANDFATHERED_PROVENANCE_TRACKS = new Set([
+  'story:steam-trains-down-the-road',
+  'story:turnpike-road-and-buses',
+  'story:narrowboats-caldon-canal',
+  'story:northwood-park-schools-and-loop-line',
+  'story:statutory-heritage-caldon-and-abbey',
+  'story:canal-milemarker-winding-hole',
+  'story:milton-canal-wharves-and-station',
+  'story:when-bombs-fell-1942',
+  'story:secret-wwi-gas-depot',
+  'story:coal-miners-under-bucknall',
+  'story:waterwheel-flint-mill',
+  'story:potteries-unrest-1842-and-clean-air',
+  'story:glowing-steel-ivy-house-foundry',
+  'story:hanley-pottery-bucknall-new-road',
+  'story:eastwood-emma-bridgewater-pottery',
+  'story:botteslow-eastwood-industrial-corridor',
+  'story:hanley-park-and-joiners-square',
+  'story:deep-pit-sneyd-and-mossfield-disasters',
+  'story:young-river-trent',
+  'story:finney-gardens-brass-bands',
+  'story:carmountside-and-bucknall-war-memorials',
+  'story:village-school-and-st-marys',
+  'story:corridor-inns-and-pubs',
+  'story:bucknall-hospital-and-ash-hall',
+  'story:medieval-buckenhale-manor-and-subsidies',
+  'story:monks-of-hulton-abbey',
+  'story:bagnall-and-corridor-churches',
+  'story:hazelhurst-aqueduct-and-upper-caldon',
+  'guided:chronological-era:tour-1840-turnpike-tithe',
+  'guided:chronological-era:tour-1859-railway-colliery',
+  'guided:chronological-era:tour-1900-trent-terrace',
+  'guided:chronological-era:tour-1917-wwi-wwii',
+  'guided:chronological-era:tour-1950s-renumbering-bentley',
+  'guided:chronological-era:tour-2009-2026-modern-corridor',
+  'guided:industrial-mining-railway:ind-hanley-bucknall-colliery',
+  'guided:industrial-mining-railway:ind-berry-hill-colliery',
+  'guided:industrial-mining-railway:ind-bucknall-northwood-station',
+  'guided:industrial-mining-railway:ind-potteries-loop-line',
+  'guided:industrial-mining-railway:ind-caldon-canal-corridor',
+  'guided:industrial-mining-railway:ind-trent-terrace-miners-railmen',
+]);
+
+// Narrow baseline allowlist for pre-existing untouched PR #156 scripts so their genuine
+// Midlands MP3 recordings remain byte-identical; all 11 re-voiced and any new stories
+// are strictly enforced with zero allowlist.
+export const GRANDFATHERED_SPEECH_HYGIENE_TRACKS = new Set([
+  'story:statutory-heritage-caldon-and-abbey',
+  'story:secret-wwi-gas-depot',
+  'story:coal-miners-under-bucknall',
+  'story:waterwheel-flint-mill',
+  'story:glowing-steel-ivy-house-foundry',
+  'story:hanley-pottery-bucknall-new-road',
+  'story:eastwood-emma-bridgewater-pottery',
+  'story:hanley-park-and-joiners-square',
+  'story:carmountside-and-bucknall-war-memorials',
+  'story:village-school-and-st-marys',
+  'story:bucknall-hospital-and-ash-hall',
+  'story:bagnall-and-corridor-churches',
+  'story:hazelhurst-aqueduct-and-upper-caldon',
+]);
+
+export const SPEECH_HYGIENE_DISCLAIMER_RE =
+  /\b(remains unproven pending|remains unproven until|Verified city archives|The National Archives preserves|pending offline Valuation Office|archival verification|catalogue reference|London Gazette notices|Hansard debates)\b/i;
+export const SPEECH_HYGIENE_INITIAL_RE = /\b[A-Z]\.\s+[A-Z][a-z]+/;
+export const SPEECH_HYGIENE_NUM_POSS_RE = /\b\d+['’]s\b/;
+export const SPEECH_HYGIENE_LATIN_CUM_RE = /-cum-/i;
+export const SPEECH_HYGIENE_MAX_SENTENCE_WORDS = 45;
+
+export function validateAudioNarrationScriptHygiene({
+  trackId,
+  segments,
+  addError,
+  allowlist = GRANDFATHERED_SPEECH_HYGIENE_TRACKS,
+  maxSentenceWords = SPEECH_HYGIENE_MAX_SENTENCE_WORDS,
+}) {
+  if (!trackId.startsWith('story:') || !Array.isArray(segments)) return;
+  if (allowlist instanceof Set && allowlist.has(trackId)) return;
+
+  segments.forEach((seg, segIdx) => {
+    if (typeof seg !== 'string') return;
+    const disclaimerMatch = seg.match(SPEECH_HYGIENE_DISCLAIMER_RE);
+    if (disclaimerMatch) {
+      addError(
+        `src/data/audioNarrationScripts.json (${trackId}.segments[${segIdx}]): raw archival disclaimer or catalogue meta-talk "${disclaimerMatch[0]}"`
+      );
+    }
+    if (SPEECH_HYGIENE_LATIN_CUM_RE.test(seg)) {
+      addError(
+        `src/data/audioNarrationScripts.json (${trackId}.segments[${segIdx}]): raw Latin "-cum-" phrasing must be normalized for spoken narration`
+      );
+    }
+    const possMatch = seg.match(SPEECH_HYGIENE_NUM_POSS_RE);
+    if (possMatch) {
+      addError(
+        `src/data/audioNarrationScripts.json (${trackId}.segments[${segIdx}]): numeric possessive "${possMatch[0]}" risks TTS misread`
+      );
+    }
+    const initialMatch = seg.match(SPEECH_HYGIENE_INITIAL_RE);
+    if (initialMatch) {
+      addError(
+        `src/data/audioNarrationScripts.json (${trackId}.segments[${segIdx}]): middle-initial period "${initialMatch[0]}" risks mid-name TTS pause`
+      );
+    }
+    const sentences = seg
+      .split(/(?<=[.!?])\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    for (const sentence of sentences) {
+      const wordCount = sentence.split(/\s+/).length;
+      if (wordCount > maxSentenceWords) {
+        addError(
+          `src/data/audioNarrationScripts.json (${trackId}.segments[${segIdx}]): overlong spoken sentence (${wordCount} words > ${maxSentenceWords} limit)`
+        );
+      }
+    }
+  });
+}
+
+export function inspectMp3Buffer(buf) {
   if (!Buffer.isBuffer(buf) || buf.length < 4) return null;
   let offset = 0;
+  let id3End = 0;
   if (buf.length >= 10 && buf[0] === 0x49 && buf[1] === 0x44 && buf[2] === 0x33) {
     const size =
       ((buf[6] & 0x7f) << 21) | ((buf[7] & 0x7f) << 14) | ((buf[8] & 0x7f) << 7) | (buf[9] & 0x7f);
     offset = 10 + size;
+    id3End = Math.min(buf.length, offset);
   }
+
+  // Scan ID3v2 tag + initial MP3 header/Xing bytes (strip NUL bytes for UTF-16 ID3v2 COMM frames)
+  const headerSliceEnd = Math.min(buf.length, Math.max(id3End + 2048, 4096));
+  const headerText = buf.subarray(0, headerSliceEnd).toString('latin1').replaceAll('\u0000', '');
+  const foreignEncoderMatch = headerText.match(FOREIGN_AUDIO_ENCODER_RE);
+  const provenanceMatch = headerText.match(/chatterbox-turbo:v5:midlands-(?:male|female)/);
+
   const bitratesV1L3 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0];
   const bitratesV2L3 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0];
   const ratesV1 = [44100, 48000, 32000, 0];
@@ -275,6 +414,10 @@ export function estimateMp3DurationSec(buf) {
 
   let totalSec = 0;
   let frames = 0;
+  let sampleRate = null;
+  let bitrate = null;
+  let isMono = null;
+
   while (offset + 4 <= buf.length) {
     if (buf[offset] !== 0xff || (buf[offset + 1] & 0xe0) !== 0xe0) {
       offset += 1;
@@ -289,25 +432,46 @@ export function estimateMp3DurationSec(buf) {
     const bitrateIdx = (buf[offset + 2] >> 4) & 0x0f;
     const rateIdx = (buf[offset + 2] >> 2) & 0x03;
     const padding = (buf[offset + 2] >> 1) & 0x01;
+    const channelMode = (buf[offset + 3] >> 6) & 0x03;
     const isV1 = versionBits === 3;
-    const bitrate = (isV1 ? bitratesV1L3[bitrateIdx] : bitratesV2L3[bitrateIdx]) * 1000;
-    const sampleRate = isV1
+    const frameBitrate = (isV1 ? bitratesV1L3[bitrateIdx] : bitratesV2L3[bitrateIdx]) * 1000;
+    const frameSampleRate = isV1
       ? ratesV1[rateIdx]
       : versionBits === 2
         ? ratesV2[rateIdx]
         : ratesV25[rateIdx];
-    if (!bitrate || !sampleRate) {
+    if (!frameBitrate || !frameSampleRate) {
       offset += 1;
       continue;
     }
     const samplesPerFrame = isV1 ? 1152 : 576;
-    const frameLen = Math.floor(((samplesPerFrame / 8) * bitrate) / sampleRate) + padding;
+    const frameLen = Math.floor(((samplesPerFrame / 8) * frameBitrate) / frameSampleRate) + padding;
     if (frameLen < 4 || offset + frameLen > buf.length) break;
-    totalSec += samplesPerFrame / sampleRate;
+    if (frames === 0) {
+      sampleRate = frameSampleRate;
+      bitrate = frameBitrate;
+      isMono = channelMode === 3;
+    }
+    totalSec += samplesPerFrame / frameSampleRate;
     frames += 1;
     offset += frameLen;
   }
-  return frames > 0 ? totalSec : null;
+
+  return frames > 0
+    ? {
+        durationSec: totalSec,
+        sampleRate,
+        bitrate,
+        isMono,
+        foreignEncoder: foreignEncoderMatch ? foreignEncoderMatch[1] : null,
+        provenanceTag: provenanceMatch ? provenanceMatch[0] : null,
+      }
+    : null;
+}
+
+export function estimateMp3DurationSec(buf) {
+  const info = inspectMp3Buffer(buf);
+  return info ? info.durationSec : null;
 }
 
 export function validateImageVariantDerivatives({
@@ -592,24 +756,35 @@ export function validateAudioManifest({
   for (const [trackId, voices] of Object.entries(tracks)) {
     const maleRev = voices?.male?.revision;
     const femaleRev = voices?.female?.revision;
-    if (maleRev !== undefined || femaleRev !== undefined) {
-      if (maleRev !== undefined && (!Number.isInteger(maleRev) || maleRev < 1)) {
-        addError(
-          `src/data/audioManifest.json (${trackId}.male): revision must be a positive integer (got ${maleRev})`
-        );
-      }
-      if (femaleRev !== undefined && (!Number.isInteger(femaleRev) || femaleRev < 1)) {
-        addError(
-          `src/data/audioManifest.json (${trackId}.female): revision must be a positive integer (got ${femaleRev})`
-        );
-      }
-      if (maleRev !== femaleRev) {
-        addError(
-          `src/data/audioManifest.json (${trackId}): male revision (${maleRev}) does not match female revision (${femaleRev})`
-        );
-      }
+    if (!Number.isInteger(maleRev) || maleRev < 1) {
+      addError(
+        `src/data/audioManifest.json (${trackId}.male): revision must be a positive integer (got ${maleRev})`
+      );
+    }
+    if (!Number.isInteger(femaleRev) || femaleRev < 1) {
+      addError(
+        `src/data/audioManifest.json (${trackId}.female): revision must be a positive integer (got ${femaleRev})`
+      );
+    }
+    if (
+      Number.isInteger(maleRev) &&
+      maleRev >= 1 &&
+      Number.isInteger(femaleRev) &&
+      femaleRev >= 1 &&
+      maleRev !== femaleRev
+    ) {
+      addError(
+        `src/data/audioManifest.json (${trackId}): male revision (${maleRev}) does not match female revision (${femaleRev})`
+      );
     }
     const expectedScriptSegments = narrationScriptsTracks?.[trackId]?.segments;
+    if (Array.isArray(expectedScriptSegments)) {
+      validateAudioNarrationScriptHygiene({
+        trackId,
+        segments: expectedScriptSegments,
+        addError,
+      });
+    }
     for (const voiceKey of ['male', 'female']) {
       const track = voices?.[voiceKey];
       if (!track || typeof track.src !== 'string' || !track.src.trim()) {
@@ -639,15 +814,44 @@ export function validateAudioManifest({
         addError(
           `src/data/audioManifest.json (${trackId}.${voiceKey}): empty (0-byte) MP3 file on disk at public/audio/${relAudio}`
         );
-      } else if (typeof track.durationSec === 'number' && Number.isFinite(track.durationSec)) {
-        const estimatedDur = estimateMp3DurationSec(fs.readFileSync(diskAudioPath));
-        if (
-          estimatedDur !== null &&
-          Math.abs(estimatedDur - track.durationSec) > durationToleranceSec
-        ) {
+      } else {
+        const mp3Info = inspectMp3Buffer(fs.readFileSync(diskAudioPath));
+        if (!mp3Info) {
           addError(
-            `src/data/audioManifest.json (${trackId}.${voiceKey}): durationSec ${track.durationSec}s drifts from disk MP3 ${estimatedDur.toFixed(2)}s (tolerance ${durationToleranceSec}s)`
+            `src/data/audioManifest.json (${trackId}.${voiceKey}): invalid or unreadable MP3 frames in public/audio/${relAudio}`
           );
+        } else {
+          if (
+            typeof track.durationSec === 'number' &&
+            Number.isFinite(track.durationSec) &&
+            Math.abs(mp3Info.durationSec - track.durationSec) > durationToleranceSec
+          ) {
+            addError(
+              `src/data/audioManifest.json (${trackId}.${voiceKey}): durationSec ${track.durationSec}s drifts from disk MP3 ${mp3Info.durationSec.toFixed(2)}s (tolerance ${durationToleranceSec}s)`
+            );
+          }
+          if (
+            mp3Info.sampleRate !== AUDIO_CANONICAL_SAMPLE_RATE ||
+            mp3Info.bitrate !== AUDIO_CANONICAL_BITRATE ||
+            !mp3Info.isMono
+          ) {
+            addError(
+              `src/data/audioManifest.json (${trackId}.${voiceKey}): non-canonical MP3 format (got ${mp3Info.sampleRate} Hz, ${Math.round((mp3Info.bitrate ?? 0) / 1000)} kbps, ${mp3Info.isMono ? 'mono' : 'stereo'}; expected 24000 Hz, 64 kbps, mono)`
+            );
+          }
+          if (mp3Info.foreignEncoder) {
+            addError(
+              `src/data/audioManifest.json (${trackId}.${voiceKey}): rejected foreign non-Chatterbox encoder fingerprint "${mp3Info.foreignEncoder}" in public/audio/${relAudio}`
+            );
+          }
+          if (!GRANDFATHERED_PROVENANCE_TRACKS.has(trackId)) {
+            const expectedTag = CHATTERBOX_PROVENANCE_TAGS[voiceKey];
+            if (mp3Info.provenanceTag !== expectedTag) {
+              addError(
+                `src/data/audioManifest.json (${trackId}.${voiceKey}): missing Chatterbox-Turbo v5 provenance tag "${expectedTag}" in public/audio/${relAudio} (got ${mp3Info.provenanceTag ?? 'none'})`
+              );
+            }
+          }
         }
       }
       if (
@@ -690,6 +894,10 @@ export function validateAudioManifest({
           ) {
             addError(
               `src/data/audioManifest.json (${trackId}.${voiceKey}.segments[${sIdx}]): non-monotonic or out-of-range timestamps (${startSec}..${endSec} vs duration ${track.durationSec})`
+            );
+          } else if (sIdx > 0 && startSec - prevEnd < AUDIO_MIN_SEGMENT_PAUSE_SEC) {
+            addError(
+              `src/data/audioManifest.json (${trackId}.${voiceKey}.segments[${sIdx}]): missing documentary inter-segment pause (${(startSec - prevEnd).toFixed(2)}s < ${AUDIO_MIN_SEGMENT_PAUSE_SEC}s)`
             );
           }
           if (typeof endSec === 'number' && Number.isFinite(endSec)) {
