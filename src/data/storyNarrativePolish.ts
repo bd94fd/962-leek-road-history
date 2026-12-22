@@ -434,6 +434,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
   ],
   'turnpike-road-and-buses': [
     {
+      file: 'flickr_1958_54370096710_stonier_s_in_the_late_50s.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A late-1950s Stonier’s single-deck bus photographed on local service in the Potteries (c.1958).',
+      whyItMatters:
+        'Captures the Bucknall-to-Hanley bus operator right as passenger steam trains ended along the Leek Road corridor.',
+    },
+    {
       file: 'pasttrack_1982_roebuck_hotel_leek_road_435.jpg',
       paragraphIndex: 1,
       whatItShows:
@@ -468,6 +476,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
     },
   ],
   'northwood-park-schools-and-loop-line': [
+    {
+      file: 'potteries_1910_parks_northwood_index_1910.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Northwood Park and Park Terrace photographed in 1910, shortly after the municipal park opened.',
+      whyItMatters:
+        'Shows the Edwardian public park laid out for terraced families along the Bucknall and Hanley hillside.',
+    },
     {
       file: 'bfa_1937_epw053359_broom_street_northwood.jpg',
       paragraphIndex: 1,
@@ -522,6 +538,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
     },
   ],
   'milton-canal-wharves-and-station': [
+    {
+      file: 'flickr_1986_51404818747_lms_milton_junction_signal_box_nsr.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'The 1880 North Staffordshire Railway / LMS Milton Junction Signal Box photographed on 17 August 1986.',
+      whyItMatters:
+        'Preserves the Victorian signalling landmark that controlled freight and mineral traffic where the Leek and Biddulph lines met at Milton.',
+    },
     {
       file: 'pasttrack_1964_milton_aluminium_works_redhills_33196.jpg',
       paragraphIndex: 1,
@@ -717,6 +741,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
   ],
   'hanley-park-and-joiners-square': [
     {
+      file: 'potteries_1930_parks_hanley_12_post_chartist.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A 1930 postcard view of Hanley Park commemorating the Potteries Chartist heritage along the Cauldon Grounds.',
+      whyItMatters:
+        'Connects Hanley’s Victorian civic park with the nineteenth-century working-class reform movement across the Six Towns.',
+    },
+    {
       file: 'commons_2005_hanley_hanley_park.jpg',
       paragraphIndex: 1,
       whatItShows:
@@ -747,6 +779,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
       whatItShows: 'Mossfield Colliery photographed around 1964 prior to closure.',
       whyItMatters:
         'Anchors the site of the devastating March 1940 wartime mining explosion that shook the district.',
+    },
+    {
+      file: 'flickr_1959_52035605112_grey_day_modernism_sneyd_colliery.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Ewart Morris’s 1959 photograph of the towering Sneyd Colliery pit mound at Burslem.',
+      whyItMatters:
+        'Shows the post-war working colliery landscape still dominated by the pit where 57 miners lost their lives in January 1942.',
     },
   ],
   'young-river-trent': [
@@ -792,6 +832,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
         'A 1915–1920 military funeral procession moving along Leek Road at Milton Crossroads.',
       whyItMatters:
         'Shows the immediate, solemn wartime grief that led local parishes to raise permanent war memorials.',
+    },
+    {
+      file: 'flickr_2018_39205759582_carmountside_ww2_fallen_panel_1.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Panel 1 of the Second World War Fallen Memorial screen wall at Carmountside Crematorium.',
+      whyItMatters:
+        'Records the engraved names of Potteries service personnel commemorated along Leek Road north of Bucknall.',
     },
     {
       file: 'commons_2019_carmountside_crematorium_6040360.jpg',
@@ -896,6 +944,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
     },
   ],
   'bagnall-and-corridor-churches': [
+    {
+      file: 'pasttrack_1834_bagnall_church_water_colour_painting_7172.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'An 1834 watercolour of St Chad’s Church at Bagnall on the upland ridge north-east of Bucknall.',
+      whyItMatters:
+        'Preserves the Georgian village church in the very year it was rebuilt as a chapelry linked to Bucknall parish.',
+    },
     {
       file: 'commons_2008_bagnall_parish_church_geograph_1046413.jpg',
       paragraphIndex: 1,
@@ -1012,6 +1068,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
       whyItMatters:
         'Gives a rare glimpse inside the municipal utility plant that lit and heated Hanley and Bucknall.',
     },
+    {
+      file: 'flickr_1968_5352359518_etruria_c_1968.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Ken Davis’s c.1968 view of the Etruria Gasworks skyline and gasholders beside the valley corridor.',
+      whyItMatters:
+        'Captures the monumental gasworks complex long before its demolition and regeneration.',
+    },
   ],
   'corridor-poor-law-unions-and-workhouses': [
     {
@@ -1032,6 +1096,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
     },
   ],
   'corridor-nonconformist-chapels': [
+    {
+      file: 'pasttrack_1949_bethesda_chapel_hanley_6601.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Bethesda Methodist New Connexion Chapel on Albion Street, Hanley, photographed in April 1949.',
+      whyItMatters:
+        'Captures the Cathedral of the Potteries in full mid-century use, anchor of the corridor’s chapel congregations.',
+    },
     {
       file: 'pasttrack_1964_leigh_memorial_chapel_milton_33177.jpg',
       paragraphIndex: 1,
@@ -1185,6 +1257,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
     },
   ],
   'corridor-sporting-grounds-and-clubs': [
+    {
+      file: 'commons_1989_eastwood_hanley_vs_accrington_stanley.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Eastwood Hanley F.C. playing Accrington Stanley at the Trentmill Road ground in May 1989.',
+      whyItMatters:
+        'Captures live matchday action at the historic corridor ground just off Leek Road before the club folded.',
+    },
     {
       file: 'bfa_1935_epw047683_greyhound_racing_track_hanley.jpg',
       paragraphIndex: 1,

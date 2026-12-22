@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2070 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **471 entries** in `src/data/commonsSources.json`, **395 entries** in `src/data/pastTrackSources.json`, **244 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2434 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **503 entries** in `src/data/commonsSources.json`, **596 entries** in `src/data/pastTrackSources.json`, **244 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -3277,6 +3277,1098 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Aerial view of Longton Park pond (3 September 2024) — Gkbediako (Wikimedia Commons)](../public/images/commons_2024_aerial_view_of_longton_park_pond.jpg)
 *Aerial view of Longton Park pond (3 September 2024) — Gkbediako (Wikimedia Commons)*
 
+![PMT Weymann Fanfare coach at Hanley Bus Station (c.1955) (Martyn Hearson) — Flickr archival photograph (Flickr 55176585871)](../public/images/flickr_1955_55176585871_fanfare.jpg)
+*PMT Weymann Fanfare coach at Hanley Bus Station (c.1955) (Martyn Hearson) — Flickr archival photograph (Flickr 55176585871)*
+
+![Stonier's bus in the late 1950s along the Bucknall–Hanley corridor (Martyn Hearson) — Flickr archival photograph (Flickr 54370096710)](../public/images/flickr_1958_54370096710_stonier_s_in_the_late_50s.jpg)
+*Stonier's bus in the late 1950s along the Bucknall–Hanley corridor (Martyn Hearson) — Flickr archival photograph (Flickr 54370096710)*
+
+![Sneyd Colliery pit mound, Burslem (1959, photo Ewart Morris) (Nigel Dale) — Flickr archival photograph (Flickr 52035605112)](../public/images/flickr_1959_52035605112_grey_day_modernism_sneyd_colliery.jpg)
+*Sneyd Colliery pit mound, Burslem (1959, photo Ewart Morris) (Nigel Dale) — Flickr archival photograph (Flickr 52035605112)*
+
+![Shelton Bar Steelworks beside the Trent & Mersey Canal (1968) (Ken Davis) — Flickr archival photograph (Flickr 5354234752)](../public/images/flickr_1968_5354234752_shelton_bar_1968.jpg)
+*Shelton Bar Steelworks beside the Trent & Mersey Canal (1968) (Ken Davis) — Flickr archival photograph (Flickr 5354234752)*
+
+![Etruria Gasworks skyline and gasholders (c.1968) (Ken Davis) — Flickr archival photograph (Flickr 5352359518)](../public/images/flickr_1968_5352359518_etruria_c_1968.jpg)
+*Etruria Gasworks skyline and gasholders (c.1968) (Ken Davis) — Flickr archival photograph (Flickr 5352359518)*
+
+![Shelton Bar Steelworks, Stoke-on-Trent (1973) (loose_grip_99) — Flickr archival photograph (Flickr 165621325)](../public/images/flickr_1973_165621325_shelton_bar_steelworks_stoke_1973.jpg)
+*Shelton Bar Steelworks, Stoke-on-Trent (1973) (loose_grip_99) — Flickr archival photograph (Flickr 165621325)*
+
+![Shelton Bar Steelworks industrial view, Stoke-on-Trent (1973) (loose_grip_99) — Flickr archival photograph (Flickr 51365177217)](../public/images/flickr_1973_51365177217_shelton_bar_steelworks_stoke_staff.jpg)
+*Shelton Bar Steelworks industrial view, Stoke-on-Trent (1973) (loose_grip_99) — Flickr archival photograph (Flickr 51365177217)*
+
+![Shelton Bar Steelworks, Stoke-on-Trent (November 1973) (loose_grip_99) — Flickr archival photograph (Flickr 53781924667)](../public/images/flickr_1973_53781924667_shelton_bar_steelworks_stoke_on_tr.jpg)
+*Shelton Bar Steelworks, Stoke-on-Trent (November 1973) (loose_grip_99) — Flickr archival photograph (Flickr 53781924667)*
+
+![Shelton Bar Steelworks blast furnaces and plant (1975) (Nick) — Flickr archival photograph (Flickr 2653689860)](../public/images/flickr_1975_2653689860_shelton_bar_steelworks_1975.jpg)
+*Shelton Bar Steelworks blast furnaces and plant (1975) (Nick) — Flickr archival photograph (Flickr 2653689860)*
+
+![Hanley, Stoke-on-Trent streetscape in summer 1975 (loose_grip_99) — Flickr archival photograph (Flickr 52976988873)](../public/images/flickr_1975_52976988873_hanley_stoke_on_trent_summer_1975.jpg)
+*Hanley, Stoke-on-Trent streetscape in summer 1975 (loose_grip_99) — Flickr archival photograph (Flickr 52976988873)*
+
+![Hanley railway and urban corridor view (27 April 1975) (David Blower) — Flickr archival photograph (Flickr 24654240278)](../public/images/flickr_1975_24654240278_hanley.jpg)
+*Hanley railway and urban corridor view (27 April 1975) (David Blower) — Flickr archival photograph (Flickr 24654240278)*
+
+![Hanley Loop Line and townscape view (27 April 1975) (David Blower) — Flickr archival photograph (Flickr 26748919679)](../public/images/flickr_1975_26748919679_hanley.jpg)
+*Hanley Loop Line and townscape view (27 April 1975) (David Blower) — Flickr archival photograph (Flickr 26748919679)*
+
+![Hanley industrial townscape (27 April 1975) (David Blower) — Flickr archival photograph (Flickr 24654706808)](../public/images/flickr_1975_24654706808_hanley.jpg)
+*Hanley industrial townscape (27 April 1975) (David Blower) — Flickr archival photograph (Flickr 24654706808)*
+
+![British Rail Class 24 locomotive 24054 at Milton Junction, Stoke-on-Trent (David Hancox) — Flickr archival photograph (Flickr 26592027585)](../public/images/flickr_1975_26592027585_british_rail_24054_milton_junction.jpg)
+*British Rail Class 24 locomotive 24054 at Milton Junction, Stoke-on-Trent (David Hancox) — Flickr archival photograph (Flickr 26592027585)*
+
+![PMT bus pulling up the gradient on the Stoke-on-Trent corridor (June 1978) (Martyn Hearson) — Flickr archival photograph (Flickr 2579014356)](../public/images/flickr_1978_2579014356_pulling_hard.jpg)
+*PMT bus pulling up the gradient on the Stoke-on-Trent corridor (June 1978) (Martyn Hearson) — Flickr archival photograph (Flickr 2579014356)*
+
+![Potteries bus scene in the mid-1980s (Martyn Hearson) — Flickr archival photograph (Flickr 19703474084)](../public/images/flickr_1984_19703474084_one_day_in_the_mid_1980s.jpg)
+*Potteries bus scene in the mid-1980s (Martyn Hearson) — Flickr archival photograph (Flickr 19703474084)*
+
+![Part of Etruria Gasworks, Stoke-on-Trent (1985) (Deltabus) — Flickr archival photograph (Flickr 3347361034)](../public/images/flickr_1985_3347361034_part_of_etruria_gas_works_1985.jpg)
+*Part of Etruria Gasworks, Stoke-on-Trent (1985) (Deltabus) — Flickr archival photograph (Flickr 3347361034)*
+
+![1880 NSR / LMS Milton Junction Signal Box photographed on 17 August 1986 (Robin Stewart-Smith) — Flickr archival photograph (Flickr 51404818747)](../public/images/flickr_1986_51404818747_lms_milton_junction_signal_box_nsr.jpg)
+*1880 NSR / LMS Milton Junction Signal Box photographed on 17 August 1986 (Robin Stewart-Smith) — Flickr archival photograph (Flickr 51404818747)*
+
+![NWF (ex-Flare) Townsend Garage, Eaves Lane, Bucknall (1991) (Chris Barker) — Flickr archival photograph (Flickr 49642518563)](../public/images/flickr_1991_49642518563_nwf_ex_flare_townsend_garage_eaves.jpg)
+*NWF (ex-Flare) Townsend Garage, Eaves Lane, Bucknall (1991) (Chris Barker) — Flickr archival photograph (Flickr 49642518563)*
+
+![Texaco filling station, Bucknall New Road, Hanley (1991) (Chris Barker) — Flickr archival photograph (Flickr 49595498977)](../public/images/flickr_1991_49595498977_texaco_bucknall_new_rd_hanley_stok.jpg)
+*Texaco filling station, Bucknall New Road, Hanley (1991) (Chris Barker) — Flickr archival photograph (Flickr 49595498977)*
+
+![Burmah filling station, Bucknall Road, Stoke-on-Trent ST1 6AJ (1991) (Chris Barker) — Flickr archival photograph (Flickr 49704026397)](../public/images/flickr_1991_49704026397_burmah_bucknall_road_stoke_on_tren.jpg)
+*Burmah filling station, Bucknall Road, Stoke-on-Trent ST1 6AJ (1991) (Chris Barker) — Flickr archival photograph (Flickr 49704026397)*
+
+![BSC Shelton Bar Steelworks — Bagnall 'Hawarden' shunting billets in Bloom Bay (19 March 1995) (Robin Stewart-Smith) — Flickr archival photograph (Flickr 47013657004)](../public/images/flickr_1995_47013657004_bsc_shelton_bar_steelworks_hawarde.jpg)
+*BSC Shelton Bar Steelworks — Bagnall 'Hawarden' shunting billets in Bloom Bay (19 March 1995) (Robin Stewart-Smith) — Flickr archival photograph (Flickr 47013657004)*
+
+![BSC Shelton Bar Steelworks — Bagnall 'Hawarden' in Bloom Bay (19 March 1999) (Robin Stewart-Smith) — Flickr archival photograph (Flickr 25512279387)](../public/images/flickr_1999_25512279387_bsc_shelton_bar_steelworks_bagnall.jpg)
+*BSC Shelton Bar Steelworks — Bagnall 'Hawarden' in Bloom Bay (19 March 1999) (Robin Stewart-Smith) — Flickr archival photograph (Flickr 25512279387)*
+
+![Shelton Bar Steel & Steam Finale (8 April 2000) (Gordon Edgar) — Flickr archival photograph (Flickr 50116307602)](../public/images/flickr_2000_50116307602_shelton_bar_steel_steam_finale.jpg)
+*Shelton Bar Steel & Steam Finale (8 April 2000) (Gordon Edgar) — Flickr archival photograph (Flickr 50116307602)*
+
+![Howson Street, Eastwood / Hanley (since demolished, 2001) (JOHN ROBERTSON) — Flickr archival photograph (Flickr 8565874965)](../public/images/flickr_2001_8565874965_howson_street_now_demolished.jpg)
+*Howson Street, Eastwood / Hanley (since demolished, 2001) (JOHN ROBERTSON) — Flickr archival photograph (Flickr 8565874965)*
+
+![Joiners Square, Hanley streetscape (2 May 2005) (Stephen Dainty) — Flickr archival photograph (Flickr 6766137551)](../public/images/flickr_2005_6766137551_joiners_square_hanley.jpg)
+*Joiners Square, Hanley streetscape (2 May 2005) (Stephen Dainty) — Flickr archival photograph (Flickr 6766137551)*
+
+![Scragg's of Bucknall coach 6727 VT (13 March 2009) (Nick Mannion) — Flickr archival photograph (Flickr 14766694526)](../public/images/flickr_2009_14766694526_6727_vt_scragg_bucknall_st.jpg)
+*Scragg's of Bucknall coach 6727 VT (13 March 2009) (Nick Mannion) — Flickr archival photograph (Flickr 14766694526)*
+
+![Scragg's Blue Bus of Bucknall NUI 6172 (13 March 2009) (Nick Mannion) — Flickr archival photograph (Flickr 8607970356)](../public/images/flickr_2009_8607970356_nui_6172_scragg_blue_bus_bucknall.jpg)
+*Scragg's Blue Bus of Bucknall NUI 6172 (13 March 2009) (Nick Mannion) — Flickr archival photograph (Flickr 8607970356)*
+
+![Scragg's of Bucknall, Stoke-on-Trent 5437 VT (17 May 2010) (EYBusman) — Flickr archival photograph (Flickr 4681761919)](../public/images/flickr_2010_4681761919_scraggs_stoke_on_trent_5437vt.jpg)
+*Scragg's of Bucknall, Stoke-on-Trent 5437 VT (17 May 2010) (EYBusman) — Flickr archival photograph (Flickr 4681761919)*
+
+![Potteries Loop Line Hanley Junction site (27 July 2011) (fugly ucker) — Flickr archival photograph (Flickr 5980921831)](../public/images/flickr_2011_5980921831_potteries_loop_line_hanley_junctio.jpg)
+*Potteries Loop Line Hanley Junction site (27 July 2011) (fugly ucker) — Flickr archival photograph (Flickr 5980921831)*
+
+![Ivy House Road motorised lift bridge on the Caldon Canal (16 October 2011) (Gary Sheldon) — Flickr archival photograph (Flickr 6258055891)](../public/images/flickr_2011_6258055891_ivy_house_road_motorised_lift_brid.jpg)
+*Ivy House Road motorised lift bridge on the Caldon Canal (16 October 2011) (Gary Sheldon) — Flickr archival photograph (Flickr 6258055891)*
+
+![R. Goodwin & Sons (Ivy House Foundry), Hanley (3 March 2013) (tarboat) — Flickr archival photograph (Flickr 20269155626)](../public/images/flickr_2013_20269155626_r_goodwin_sons_hanley.jpg)
+*R. Goodwin & Sons (Ivy House Foundry), Hanley (3 March 2013) (tarboat) — Flickr archival photograph (Flickr 20269155626)*
+
+![Former Bucknall Hospital pavilion ward building, Stoke-on-Trent (22 September 2016) (Jenna Goodwin) — Flickr archival photograph (Flickr 29313190924)](../public/images/flickr_2016_29313190924_bucknall_hospital_stoke_on_trent_s.jpg)
+*Former Bucknall Hospital pavilion ward building, Stoke-on-Trent (22 September 2016) (Jenna Goodwin) — Flickr archival photograph (Flickr 29313190924)*
+
+![Bucknall Hospital grounds and brickwork, Stoke-on-Trent (22 September 2016) (Jenna Goodwin) — Flickr archival photograph (Flickr 29906268496)](../public/images/flickr_2016_29906268496_bucknall_hospital_stoke_on_trent_s.jpg)
+*Bucknall Hospital grounds and brickwork, Stoke-on-Trent (22 September 2016) (Jenna Goodwin) — Flickr archival photograph (Flickr 29906268496)*
+
+![North Staffordshire Railway trackbed and remains at Bucknall (3 June 2017) (Jason Hood) — Flickr archival photograph (Flickr 35049478986)](../public/images/flickr_2017_35049478986_north_staffordshire_railway_buckna.jpg)
+*North Staffordshire Railway trackbed and remains at Bucknall (3 June 2017) (Jason Hood) — Flickr archival photograph (Flickr 35049478986)*
+
+![All Saints' Church, Joiners Square, Hanley (29 October 2023) (John Lord) — Flickr archival photograph (Flickr 53295100171)](../public/images/flickr_2023_53295100171_all_saints_church_joiners_square_h.jpg)
+*All Saints' Church, Joiners Square, Hanley (29 October 2023) (John Lord) — Flickr archival photograph (Flickr 53295100171)*
+
+![Carmountside Crematorium WW2 Fallen Memorial Panel 1 (The fallen and other military) — Flickr archival photograph (Flickr 39205759582)](../public/images/flickr_2018_39205759582_carmountside_ww2_fallen_panel_1.jpg)
+*Carmountside Crematorium WW2 Fallen Memorial Panel 1 (The fallen and other military) — Flickr archival photograph (Flickr 39205759582)*
+
+![Carmountside Crematorium WW2 Fallen Memorial Panel 2 (The fallen and other military) — Flickr archival photograph (Flickr 39205759052)](../public/images/flickr_2018_39205759052_carmountside_ww2_fallen_panel_2.jpg)
+*Carmountside Crematorium WW2 Fallen Memorial Panel 2 (The fallen and other military) — Flickr archival photograph (Flickr 39205759052)*
+
+![Villiers Street and Bridle Path, Dresden, Stoke-on-Trent (1967) (ken_davis) — Flickr archival photograph (Flickr 54776156464)](../public/images/flickr_1967_54776156464_praktica_iv_meritar_stoke_on_trent.jpg)
+*Villiers Street and Bridle Path, Dresden, Stoke-on-Trent (1967) (ken_davis) — Flickr archival photograph (Flickr 54776156464)*
+
+![Stoke (Cockshute TMD) locomotives D5089 and D232 stabled (1972) (ACTON WELLS JUNCTION) — Flickr archival photograph (Flickr 6598151037)](../public/images/flickr_1972_6598151037_stoke_cockshute_tmd_d5089_and_d232.jpg)
+*Stoke (Cockshute TMD) locomotives D5089 and D232 stabled (1972) (ACTON WELLS JUNCTION) — Flickr archival photograph (Flickr 6598151037)*
+
+![Class 47 locomotive 47600 at Stoke-on-Trent Station (30 March 1990) (Dave Sallery) — Flickr archival photograph (Flickr 45883151465)](../public/images/flickr_1990_45883151465_47600_stoke_30_03_1990.jpg)
+*Class 47 locomotive 47600 at Stoke-on-Trent Station (30 March 1990) (Dave Sallery) — Flickr archival photograph (Flickr 45883151465)*
+
+![Beyer Peacock No. 1827 and Bagnall 'Hawarden' on Foxfield Colliery hoppers (18 July 2004) (Robin Stewart-Smith) — Flickr archival photograph (Flickr 55196246745)](../public/images/flickr_2004_55196246745_beyer_peacock_no_1827_bagnall_hawa.jpg)
+*Beyer Peacock No. 1827 and Bagnall 'Hawarden' on Foxfield Colliery hoppers (18 July 2004) (Robin Stewart-Smith) — Flickr archival photograph (Flickr 55196246745)*
+
+![Old Potteries Loop Line greenway at Kidsgrove (6 November 2020) (Phil Eptlett) — Flickr archival photograph (Flickr 50572354093)](../public/images/flickr_2020_50572354093_old_potteries_loop_line_kidsgrove.jpg)
+*Old Potteries Loop Line greenway at Kidsgrove (6 November 2020) (Phil Eptlett) — Flickr archival photograph (Flickr 50572354093)*
+
+![Etruria Ironworks blast furnaces engraving by Samuel Griffiths (1873) (1873) — Samuel Griffiths (Wikimedia Commons)](../public/images/commons_1873_etruria1.jpg)
+*Etruria Ironworks blast furnaces engraving by Samuel Griffiths (1873) (1873) — Samuel Griffiths (Wikimedia Commons)*
+
+![Etruria Mills and ironworks engraving by Samuel Griffiths (1873) (1873) — Samuel Griffiths (Wikimedia Commons)](../public/images/commons_1873_etruria2.jpg)
+*Etruria Mills and ironworks engraving by Samuel Griffiths (1873) (1873) — Samuel Griffiths (Wikimedia Commons)*
+
+![Waterloo Road railway station on the North Staffordshire Railway Potteries Loop Line (pre-1964) (c.1960) — Maccer at English Wikipedia (Wikimedia Commons)](../public/images/commons_1960_waterloo_road_nsr.jpg)
+*Waterloo Road railway station on the North Staffordshire Railway Potteries Loop Line (pre-1964) (c.1960) — Maccer at English Wikipedia (Wikimedia Commons)*
+
+![Shelton Steelworks beside the Trent & Mersey Canal, view (a) (10 April 1961) (10 April 1961) — Robin Webster (Wikimedia Commons)](../public/images/commons_1961_shelton_steelworks_by_canal_1961_a_geo.jpg)
+*Shelton Steelworks beside the Trent & Mersey Canal, view (a) (10 April 1961) (10 April 1961) — Robin Webster (Wikimedia Commons)*
+
+![Shelton Steelworks beside the Trent & Mersey Canal, view (b) (10 April 1961) (10 April 1961) — Robin Webster (Wikimedia Commons)](../public/images/commons_1961_shelton_steelworks_by_canal_1961_b_geo.jpg)
+*Shelton Steelworks beside the Trent & Mersey Canal, view (b) (10 April 1961) (10 April 1961) — Robin Webster (Wikimedia Commons)*
+
+![Eastwood Hanley F.C. vs Accrington Stanley at Trentmill Road (May 1989) (May 1989) — Peter Moore (Wikimedia Commons)](../public/images/commons_1989_eastwood_hanley_vs_accrington_stanley.jpg)
+*Eastwood Hanley F.C. vs Accrington Stanley at Trentmill Road (May 1989) (May 1989) — Peter Moore (Wikimedia Commons)*
+
+![Bottle kiln at Dudson Pottery, Hanley (October 1999) (October 1999) — Steven Birks (Wikimedia Commons)](../public/images/commons_1999_bottle_kiln_at_dudson_pottery_hanley_g.jpg)
+*Bottle kiln at Dudson Pottery, Hanley (October 1999) (October 1999) — Steven Birks (Wikimedia Commons)*
+
+![Enclosed bottle kiln at Smithfield Pottery, Hanley (2 September 2007) — Brian Deegan (Wikimedia Commons)](../public/images/commons_2007_enclosed_bottle_kiln_smithfield_potter.jpg)
+*Enclosed bottle kiln at Smithfield Pottery, Hanley (2 September 2007) — Brian Deegan (Wikimedia Commons)*
+
+![Caldon Canal near Milton, Stoke-on-Trent (4 September 2009) — Roger Kidd (Wikimedia Commons)](../public/images/commons_2009_caldon_canal_near_milton_stoke_on_tren.jpg)
+*Caldon Canal near Milton, Stoke-on-Trent (4 September 2009) — Roger Kidd (Wikimedia Commons)*
+
+![Caldon Canal passing through Hanley (26 January 2010) — Stephen McKay (Wikimedia Commons)](../public/images/commons_2010_caldon_canal_hanley_geograph_org_uk_16.jpg)
+*Caldon Canal passing through Hanley (26 January 2010) — Stephen McKay (Wikimedia Commons)*
+
+![Sign for the New Finney Gardens, Bucknall (2010) (4 April 2010) — Maigheach-gheal (Wikimedia Commons)](../public/images/commons_2010_sign_for_the_new_finney_gardens_geogra.jpg)
+*Sign for the New Finney Gardens, Bucknall (2010) (4 April 2010) — Maigheach-gheal (Wikimedia Commons)*
+
+![Preserved bottle ovens, Hanley (1 August 2010) — Chris Allen (Wikimedia Commons)](../public/images/commons_2010_preserved_bottle_ovens_hanley_geograph.jpg)
+*Preserved bottle ovens, Hanley (1 August 2010) — Chris Allen (Wikimedia Commons)*
+
+![Bottle ovens (kilns), Hanley (1 August 2010) — Chris Allen (Wikimedia Commons)](../public/images/commons_2010_bottle_ovens_kilns_hanley_geograph_org.jpg)
+*Bottle ovens (kilns), Hanley (1 August 2010) — Chris Allen (Wikimedia Commons)*
+
+![Caldon Canal east of Hanley, Stoke-on-Trent (27 May 2011) — Roger Kidd (Wikimedia Commons)](../public/images/commons_2011_caldon_canal_east_of_hanley_stoke_on_t.jpg)
+*Caldon Canal east of Hanley, Stoke-on-Trent (27 May 2011) — Roger Kidd (Wikimedia Commons)*
+
+![Caldon Canal flowing through Hanley Park (21 July 2013) — Glyn Baker (Wikimedia Commons)](../public/images/commons_2013_caldon_canal_hanley_park_geograph_org.jpg)
+*Caldon Canal flowing through Hanley Park (21 July 2013) — Glyn Baker (Wikimedia Commons)*
+
+![Sign for the New Finney Gardens, Bucknall (2015) (20 June 2015) — JThomas (Wikimedia Commons)](../public/images/commons_2015_sign_for_the_new_finney_gardens_geogra.jpg)
+*Sign for the New Finney Gardens, Bucknall (2015) (20 June 2015) — JThomas (Wikimedia Commons)*
+
+![Caldon Canal south of Hanley, Stoke-on-Trent (31 July 2015) — Roger Kidd (Wikimedia Commons)](../public/images/commons_2015_caldon_canal_south_of_hanley_stoke_on.jpg)
+*Caldon Canal south of Hanley, Stoke-on-Trent (31 July 2015) — Roger Kidd (Wikimedia Commons)*
+
+![Caldon Canal east of Hanley towards Bucknall (31 July 2015) — Roger Kidd (Wikimedia Commons)](../public/images/commons_2015_caldon_canal_east_of_hanley_stoke_on_t.jpg)
+*Caldon Canal east of Hanley towards Bucknall (31 July 2015) — Roger Kidd (Wikimedia Commons)*
+
+![Bottle kilns south-east of Hanley, Stoke-on-Trent (31 July 2015) — Roger Kidd (Wikimedia Commons)](../public/images/commons_2015_bottle_kilns_south_east_of_hanley_in_s.jpg)
+*Bottle kilns south-east of Hanley, Stoke-on-Trent (31 July 2015) — Roger Kidd (Wikimedia Commons)*
+
+![Caldon Canal near Hanley, Stoke-on-Trent (2 August 2015) — Roger D Kidd (Wikimedia Commons)](../public/images/commons_2015_caldon_canal_near_hanley_stoke_on_tren.jpg)
+*Caldon Canal near Hanley, Stoke-on-Trent (2 August 2015) — Roger D Kidd (Wikimedia Commons)*
+
+![Bottle kilns in the Eastwood area of Hanley (11 October 2015) — Stu JP (Wikimedia Commons)](../public/images/commons_2015_bottle_kilns_eastwood_area_of_hanley_g.jpg)
+*Bottle kilns in the Eastwood area of Hanley (11 October 2015) — Stu JP (Wikimedia Commons)*
+
+![Hanley Park beside the Caldon Canal (view 1) (5 November 2016) — Jonathan Hutchins (Wikimedia Commons)](../public/images/commons_2016_hanley_park_caldon_canal_geograph_org.jpg)
+*Hanley Park beside the Caldon Canal (view 1) (5 November 2016) — Jonathan Hutchins (Wikimedia Commons)*
+
+![Bottle kilns in Hanley, Stoke-on-Trent (2 October 2017) — Chris Andrews (Wikimedia Commons)](../public/images/commons_2017_bottle_kilns_hanley_geograph_org_uk_55.jpg)
+*Bottle kilns in Hanley, Stoke-on-Trent (2 October 2017) — Chris Andrews (Wikimedia Commons)*
+
+![Shelton Bar Trigpoint overlooking the former steelworks valley (24 April 2019) — Brian Deegan (Wikimedia Commons)](../public/images/commons_2019_shelton_bar_trigpoint_geograph_org_uk.jpg)
+*Shelton Bar Trigpoint overlooking the former steelworks valley (24 April 2019) — Brian Deegan (Wikimedia Commons)*
+
+![Caldon Canal in Hanley Park, Stoke-on-Trent (12 September 2019) — Roger D Kidd (Wikimedia Commons)](../public/images/commons_2019_caldon_canal_in_hanley_park_stoke_on_t.jpg)
+*Caldon Canal in Hanley Park, Stoke-on-Trent (12 September 2019) — Roger D Kidd (Wikimedia Commons)*
+
+![Preserved bottle kilns south-east of Hanley, Stoke-on-Trent (12 September 2019) — Roger D Kidd (Wikimedia Commons)](../public/images/commons_2019_preserved_bottle_kilns_south_east_of_h.jpg)
+*Preserved bottle kilns south-east of Hanley, Stoke-on-Trent (12 September 2019) — Roger D Kidd (Wikimedia Commons)*
+
+![Caldon Canal approaching Milton, Stoke-on-Trent (12 September 2019) — Roger D Kidd (Wikimedia Commons)](../public/images/commons_2019_caldon_canal_approaching_milton_stoke.jpg)
+*Caldon Canal approaching Milton, Stoke-on-Trent (12 September 2019) — Roger D Kidd (Wikimedia Commons)*
+
+![Caldon Canal at Milton, Stoke-on-Trent (12 September 2019) — Roger D Kidd (Wikimedia Commons)](../public/images/commons_2019_caldon_canal_at_milton_stoke_on_trent.jpg)
+*Caldon Canal at Milton, Stoke-on-Trent (12 September 2019) — Roger D Kidd (Wikimedia Commons)*
+
+![Caldon Canal near Milton in Stoke-on-Trent (12 September 2019) — Roger D Kidd (Wikimedia Commons)](../public/images/commons_2019_caldon_canal_near_milton_in_stoke_on_t.jpg)
+*Caldon Canal near Milton in Stoke-on-Trent (12 September 2019) — Roger D Kidd (Wikimedia Commons)*
+
+![Caldon Canal towpath near Milton, Stoke-on-Trent (15 September 2019) — Roger D Kidd (Wikimedia Commons)](../public/images/commons_2019_caldon_canal_near_milton_stoke_on_tren.jpg)
+*Caldon Canal towpath near Milton, Stoke-on-Trent (15 September 2019) — Roger D Kidd (Wikimedia Commons)*
+
+![The 1942 Sneyd Colliery Disaster Memorial plaque, Burslem (24 May 2026) — BiscuitsBeforeBias (Wikimedia Commons)](../public/images/commons_2026_the_1942_sneyd_colliery_disaster_memor.jpg)
+*The 1942 Sneyd Colliery Disaster Memorial plaque, Burslem (24 May 2026) — BiscuitsBeforeBias (Wikimedia Commons)*
+
+![The 1942 Sneyd Colliery Disaster Memorial in Burslem (24 May 2026) — BiscuitsBeforeBias (Wikimedia Commons)](../public/images/commons_2026_1942_sneyd_colliery_disaster_memoriall.jpg)
+*The 1942 Sneyd Colliery Disaster Memorial in Burslem (24 May 2026) — BiscuitsBeforeBias (Wikimedia Commons)*
+
+![Disused railway bridge on the Bucknall–Hanley corridor (Geograph 1501953) (20 September 2009, John M) — Geograph Britain and Ireland](../public/images/geograph_2009_disused_railway_bridge_1501953.jpg)
+*Disused railway bridge on the Bucknall–Hanley corridor (Geograph 1501953) (20 September 2009, John M) — Geograph Britain and Ireland*
+
+![Ivy House Lift Bridge on the Caldon Canal (Geograph 3022063) (27 June 2012, Stephen McKay) — Geograph Britain and Ireland](../public/images/geograph_2012_ivy_house_lift_bridge_caldon_c_3022063.jpg)
+*Ivy House Lift Bridge on the Caldon Canal (Geograph 3022063) (27 June 2012, Stephen McKay) — Geograph Britain and Ireland*
+
+![Leek Road (A52) looking north-east towards Bucknall (Geograph 4068576) (12 July 2014, JThomas) — Geograph Britain and Ireland](../public/images/geograph_2014_leek_road_a52_4068576.jpg)
+*Leek Road (A52) looking north-east towards Bucknall (Geograph 4068576) (12 July 2014, JThomas) — Geograph Britain and Ireland*
+
+![Industry and Caldon Canal near Joiners Square, Stoke-on-Trent (Geograph 6088530) (1 September 2009, Roger D Kidd) — Geograph Britain and Ireland](../public/images/geograph_2009_industry_and_canal_near_joiner_6088530.jpg)
+*Industry and Caldon Canal near Joiners Square, Stoke-on-Trent (Geograph 6088530) (1 September 2009, Roger D Kidd) — Geograph Britain and Ireland*
+
+![Zion Methodist Church near Joiners Square / Hanley (Geograph 2449065) (15 November 2009, Carl Farnell) — Geograph Britain and Ireland](../public/images/geograph_2009_zion_methodist_church_2449065.jpg)
+*Zion Methodist Church near Joiners Square / Hanley (Geograph 2449065) (15 November 2009, Carl Farnell) — Geograph Britain and Ireland*
+
+![Sign for the Travellers Rest public house, Bucknall (Geograph 4535450) (20 June 2015, JThomas) — Geograph Britain and Ireland](../public/images/geograph_2015_sign_for_the_travellers_rest_4535450.jpg)
+*Sign for the Travellers Rest public house, Bucknall (Geograph 4535450) (20 June 2015, JThomas) — Geograph Britain and Ireland*
+
+![Ivy House Lift Bridge on the Caldon Canal near Hanley (Geograph 6868821) (2 August 2015, Roger D Kidd) — Geograph Britain and Ireland](../public/images/geograph_2015_ivy_house_lift_bridge_near_han_6868821.jpg)
+*Ivy House Lift Bridge on the Caldon Canal near Hanley (Geograph 6868821) (2 August 2015, Roger D Kidd) — Geograph Britain and Ireland*
+
+![Derelict factory buildings beside the Caldon Canal near Hanley (Geograph 6369634) (12 September 2019, Roger D Kidd) — Geograph Britain and Ireland](../public/images/geograph_2019_derelict_factory_buildings_by_6369634.jpg)
+*Derelict factory buildings beside the Caldon Canal near Hanley (Geograph 6369634) (12 September 2019, Roger D Kidd) — Geograph Britain and Ireland*
+
+![Caldon Canal east of Birches Head, Stoke-on-Trent (Geograph 6371190) (12 September 2019, Roger D Kidd) — Geograph Britain and Ireland](../public/images/geograph_2019_caldon_canal_east_of_birches_h_6371190.jpg)
+*Caldon Canal east of Birches Head, Stoke-on-Trent (Geograph 6371190) (12 September 2019, Roger D Kidd) — Geograph Britain and Ireland*
+
+![Dividy Road (A5272) at Bentilee / Berryhill (Geograph 4068646) (12 July 2014, JThomas) — Geograph Britain and Ireland](../public/images/geograph_2014_a_bend_in_dividy_road_a5272_4068646.jpg)
+*Dividy Road (A5272) at Bentilee / Berryhill (Geograph 4068646) (12 July 2014, JThomas) — Geograph Britain and Ireland*
+
+![Footpath across Berryhill Fields, Stoke-on-Trent (Geograph 345823) (21 January 2006, Steven Birks) — Geograph Britain and Ireland](../public/images/geograph_2006_footpath_berryhill_fields_345823.jpg)
+*Footpath across Berryhill Fields, Stoke-on-Trent (Geograph 345823) (21 January 2006, Steven Birks) — Geograph Britain and Ireland*
+
+![Foot and road bridge under the disused Biddulph Valley Line (Geograph 6483740) (20 May 2020, Brian Deegan) — Geograph Britain and Ireland](../public/images/geograph_2020_foot_road_bridge_under_the_bid_6483740.jpg)
+*Foot and road bridge under the disused Biddulph Valley Line (Geograph 6483740) (20 May 2020, Brian Deegan) — Geograph Britain and Ireland*
+
+![Path along the side of the young River Trent at Bucknall / Botteslow (Geograph 3236236) (24 November 2012, Moston-Harratt) — Geograph Britain and Ireland](../public/images/geograph_2012_path_along_the_side_of_the_riv_3236236.jpg)
+*Path along the side of the young River Trent at Bucknall / Botteslow (Geograph 3236236) (24 November 2012, Moston-Harratt) — Geograph Britain and Ireland*
+
+![Weir on the young River Trent near Botteslow (Geograph 3236157) (24 November 2012, Moston-Harratt) — Geograph Britain and Ireland](../public/images/geograph_2012_weir_on_the_river_trent_3236157.jpg)
+*Weir on the young River Trent near Botteslow (Geograph 3236157) (24 November 2012, Moston-Harratt) — Geograph Britain and Ireland*
+
+![Eastwood Hanley football ground site off Trentmill Road (Geograph 3236172) (24 November 2012, Moston-Harratt) — Geograph Britain and Ireland](../public/images/geograph_2012_eastwood_football_ground_3236172.jpg)
+*Eastwood Hanley football ground site off Trentmill Road (Geograph 3236172) (24 November 2012, Moston-Harratt) — Geograph Britain and Ireland*
+
+![Cast-iron Mile Marker on the Caldon Canal in Hanley Park (Geograph 7522324) (25 June 2023, Billy Hufton) — Geograph Britain and Ireland](../public/images/geograph_2023_mile_marker_caldon_canal_hanle_7522324.jpg)
+*Cast-iron Mile Marker on the Caldon Canal in Hanley Park (Geograph 7522324) (25 June 2023, Billy Hufton) — Geograph Britain and Ireland*
+
+![Moorcroft, Sandbach Road, Cobridge (c.1982 architectural survey) — Staffordshire Past Track (315)](../public/images/pasttrack_1982_moorcroft_sandbach_road_cobridge_315.jpg)
+*Moorcroft, Sandbach Road, Cobridge (c.1982 architectural survey) — Staffordshire Past Track (315)*
+
+![Token Pottery, Mars Street, Smallthorne (c.1982 architectural survey) — Staffordshire Past Track (323)](../public/images/pasttrack_1982_token_pottery_mars_street_smallthorn_323.jpg)
+*Token Pottery, Mars Street, Smallthorne (c.1982 architectural survey) — Staffordshire Past Track (323)*
+
+![The Albion, 24 Croft Court, Smallthorne (c.1982 architectural survey) — Staffordshire Past Track (261)](../public/images/pasttrack_1982_the_albion_24_croft_court_smallthorn_261.jpg)
+*The Albion, 24 Croft Court, Smallthorne (c.1982 architectural survey) — Staffordshire Past Track (261)*
+
+![Bennetts, 122 North Road, Cobridge, Burslem (c.1982 architectural survey) — Staffordshire Past Track (365)](../public/images/pasttrack_1982_bennetts_122_north_road_cobridge_bur_365.jpg)
+*Bennetts, 122 North Road, Cobridge, Burslem (c.1982 architectural survey) — Staffordshire Past Track (365)*
+
+![St. Mary's Roman Catholic Church, Brierly Street, Smallthorne (c.1982 architectural survey) — Staffordshire Past Track (260)](../public/images/pasttrack_1982_st_mary_s_roman_catholic_church_brie_260.jpg)
+*St. Mary's Roman Catholic Church, Brierly Street, Smallthorne (c.1982 architectural survey) — Staffordshire Past Track (260)*
+
+![Britannia Pottery, North Road, Cobridge (c.1982 architectural survey) — Staffordshire Past Track (364)](../public/images/pasttrack_1982_britannia_pottery_north_road_cobridg_364.jpg)
+*Britannia Pottery, North Road, Cobridge (c.1982 architectural survey) — Staffordshire Past Track (364)*
+
+![Cobridge Hall, Waterloo Road, Burslem (c.1982 architectural survey) — Staffordshire Past Track (382)](../public/images/pasttrack_1982_cobridge_hall_waterloo_road_burslem_382.jpg)
+*Cobridge Hall, Waterloo Road, Burslem (c.1982 architectural survey) — Staffordshire Past Track (382)*
+
+![Primitive Street Methodist Chapel, Smallthorne (c.1982 architectural survey) — Staffordshire Past Track (349)](../public/images/pasttrack_1982_primitive_street_methodist_chapel_sm_349.jpg)
+*Primitive Street Methodist Chapel, Smallthorne (c.1982 architectural survey) — Staffordshire Past Track (349)*
+
+![Sunday School, Regina Street, Smallthorne (c.1982 architectural survey) — Staffordshire Past Track (355)](../public/images/pasttrack_1982_sunday_school_regina_street_smalltho_355.jpg)
+*Sunday School, Regina Street, Smallthorne (c.1982 architectural survey) — Staffordshire Past Track (355)*
+
+![Bagnall Road, Baddeley Edge, Stoke-on-Trent (1935) — Staffordshire Past Track (42438)](../public/images/pasttrack_1935_bagnall_road_baddeley_edge_stoke_on_42438.jpg)
+*Bagnall Road, Baddeley Edge, Stoke-on-Trent (1935) — Staffordshire Past Track (42438)*
+
+![Dale Mills, Adkins Street, Cobridge (c.1982 architectural survey) — Staffordshire Past Track (257)](../public/images/pasttrack_1982_dale_mills_adkins_street_cobridge_257.jpg)
+*Dale Mills, Adkins Street, Cobridge (c.1982 architectural survey) — Staffordshire Past Track (257)*
+
+![Spout Lane, Baddeley Edge, Stoke-on-Trent () — Staffordshire Past Track (42436)](../public/images/pasttrack_1930_spout_lane_baddeley_edge_stoke_on_tr_42436.jpg)
+*Spout Lane, Baddeley Edge, Stoke-on-Trent () — Staffordshire Past Track (42436)*
+
+![Bethesda Chapel, Hanley (April 1949) — Staffordshire Past Track (6601)](../public/images/pasttrack_1949_bethesda_chapel_hanley_6601.jpg)
+*Bethesda Chapel, Hanley (April 1949) — Staffordshire Past Track (6601)*
+
+![Queen's Hotel, Etruria Road, Stoke (c.1982 architectural survey) — Staffordshire Past Track (418)](../public/images/pasttrack_1982_queen_s_hotel_etruria_road_stoke_418.jpg)
+*Queen's Hotel, Etruria Road, Stoke (c.1982 architectural survey) — Staffordshire Past Track (418)*
+
+![Smallthorne Infant School, Sparrow Street (c.1982 architectural survey) — Staffordshire Past Track (396)](../public/images/pasttrack_1982_smallthorne_infant_school_sparrow_st_396.jpg)
+*Smallthorne Infant School, Sparrow Street (c.1982 architectural survey) — Staffordshire Past Track (396)*
+
+![Smallthorne Middle School, Sparrow Street (c.1982 architectural survey) — Staffordshire Past Track (394)](../public/images/pasttrack_1982_smallthorne_middle_school_sparrow_st_394.jpg)
+*Smallthorne Middle School, Sparrow Street (c.1982 architectural survey) — Staffordshire Past Track (394)*
+
+![Bull's Head, 283 Sneyd Street, Cobridge (c.1982 architectural survey) — Staffordshire Past Track (3759)](../public/images/pasttrack_1982_bull_s_head_283_sneyd_street_cobridg_3759.jpg)
+*Bull's Head, 283 Sneyd Street, Cobridge (c.1982 architectural survey) — Staffordshire Past Track (3759)*
+
+![Blast furnace demolition at Shelton Bar steelworks (c.1970s) — Staffordshire Past Track (553)](../public/images/pasttrack_1970_blast_furnace_demolition_at_shelton_553.jpg)
+*Blast furnace demolition at Shelton Bar steelworks (c.1970s) — Staffordshire Past Track (553)*
+
+![Etruria Canal and Steel Works. Photographed by William Blake. () — Staffordshire Past Track (11668)](../public/images/pasttrack_1900_etruria_canal_and_steel_works_photog_11668.jpg)
+*Etruria Canal and Steel Works. Photographed by William Blake. () — Staffordshire Past Track (11668)*
+
+![American Red Cross, Hanley (1945) — Staffordshire Past Track (39710)](../public/images/pasttrack_1945_american_red_cross_hanley_39710.jpg)
+*American Red Cross, Hanley (1945) — Staffordshire Past Track (39710)*
+
+![Cobridge Church: pen and wash drawing (1841) — Staffordshire Past Track (7755)](../public/images/pasttrack_1841_cobridge_church_pen_and_wash_drawing_7755.jpg)
+*Cobridge Church: pen and wash drawing (1841) — Staffordshire Past Track (7755)*
+
+![Bagnall Church: water colour painting (1834) — Staffordshire Past Track (7172)](../public/images/pasttrack_1834_bagnall_church_water_colour_painting_7172.jpg)
+*Bagnall Church: water colour painting (1834) — Staffordshire Past Track (7172)*
+
+![Anchor Road, Adderley Green. Photographed by William Blake. () — Staffordshire Past Track (12246)](../public/images/pasttrack_1900_anchor_road_adderley_green_photograp_12246.jpg)
+*Anchor Road, Adderley Green. Photographed by William Blake. () — Staffordshire Past Track (12246)*
+
+![Bagnall Road, Baddeley Edge, Stoke-on-Trent (June 1965) — Staffordshire Past Track (33202)](../public/images/pasttrack_1965_bagnall_road_baddeley_edge_stoke_on_33202.jpg)
+*Bagnall Road, Baddeley Edge, Stoke-on-Trent (June 1965) — Staffordshire Past Track (33202)*
+
+![Christ Church, Cobridge (1860) — Staffordshire Past Track (30217)](../public/images/pasttrack_1860_christ_church_cobridge_30217.jpg)
+*Christ Church, Cobridge (1860) — Staffordshire Past Track (30217)*
+
+![Horse drawn narrowboat, Caldon Canal () — Staffordshire Past Track (30463)](../public/images/pasttrack_1900_horse_drawn_narrowboat_caldon_canal_30463.jpg)
+*Horse drawn narrowboat, Caldon Canal () — Staffordshire Past Track (30463)*
+
+![Cobridge Church: engraving () — Staffordshire Past Track (7754)](../public/images/pasttrack_1841_cobridge_church_engraving_7754.jpg)
+*Cobridge Church: engraving () — Staffordshire Past Track (7754)*
+
+![Fowler's Lane in Baddeley Edge, Stoke-on-Trent (August 1965) — Staffordshire Past Track (33198)](../public/images/pasttrack_1965_fowler_s_lane_in_baddeley_edge_stoke_33198.jpg)
+*Fowler's Lane in Baddeley Edge, Stoke-on-Trent (August 1965) — Staffordshire Past Track (33198)*
+
+![Elysium Cottage, Baddeley Edge, Stoke-on-Trent (August 1965) — Staffordshire Past Track (33234)](../public/images/pasttrack_1965_elysium_cottage_baddeley_edge_stoke_33234.jpg)
+*Elysium Cottage, Baddeley Edge, Stoke-on-Trent (August 1965) — Staffordshire Past Track (33234)*
+
+![Old quarry, Forresters Bank, Baddeley Edge, Stoke-on-Trent (August 1965) — Staffordshire Past Track (33213)](../public/images/pasttrack_1965_old_quarry_forresters_bank_baddeley_33213.jpg)
+*Old quarry, Forresters Bank, Baddeley Edge, Stoke-on-Trent (August 1965) — Staffordshire Past Track (33213)*
+
+![Fowlers Lane, Baddeley Edge, Stoke-on-Trent (August 1965) — Staffordshire Past Track (33215)](../public/images/pasttrack_1965_fowlers_lane_baddeley_edge_stoke_on_33215.jpg)
+*Fowlers Lane, Baddeley Edge, Stoke-on-Trent (August 1965) — Staffordshire Past Track (33215)*
+
+![The Spout Well, Spout Lane. Baddeley Edge, Stoke-on-Trent (August 1965) — Staffordshire Past Track (33233)](../public/images/pasttrack_1965_the_spout_well_spout_lane_baddeley_e_33233.jpg)
+*The Spout Well, Spout Lane. Baddeley Edge, Stoke-on-Trent (August 1965) — Staffordshire Past Track (33233)*
+
+![List of the Poor relieved by the Parish of Burslem - from the Enoch Wood Scrapbook (1812) — Staffordshire Past Track (16182)](../public/images/pasttrack_1812_list_of_the_poor_relieved_by_the_par_16182.jpg)
+*List of the Poor relieved by the Parish of Burslem - from the Enoch Wood Scrapbook (1812) — Staffordshire Past Track (16182)*
+
+![1813 Report of the State of the Poor in the Parish of Burslem - Enoch Wood Scrapbook (c.1813) — Staffordshire Past Track (16180)](../public/images/pasttrack_1813_1813_report_of_the_state_of_the_poor_16180.jpg)
+*1813 Report of the State of the Poor in the Parish of Burslem - Enoch Wood Scrapbook (c.1813) — Staffordshire Past Track (16180)*
+
+![Brittain's Paper Mills, Caldon Canal, Cheddleton () — Staffordshire Past Track (30470)](../public/images/pasttrack_1930_brittain_s_paper_mills_caldon_canal_30470.jpg)
+*Brittain's Paper Mills, Caldon Canal, Cheddleton () — Staffordshire Past Track (30470)*
+
+![1812 List of the Poor Relieved by the Parish of Burslem - Document from the Enoch Wood scrapbook (c.1812) — Staffordshire Past Track (16515)](../public/images/pasttrack_1812_1812_list_of_the_poor_relieved_by_th_16515.jpg)
+*1812 List of the Poor Relieved by the Parish of Burslem - Document from the Enoch Wood scrapbook (c.1812) — Staffordshire Past Track (16515)*
+
+![Bridge on the Caldon Canal, Hazelhurst (1980) — Staffordshire Past Track (27853)](../public/images/pasttrack_1980_bridge_on_the_caldon_canal_hazelhurs_27853.jpg)
+*Bridge on the Caldon Canal, Hazelhurst (1980) — Staffordshire Past Track (27853)*
+
+![Caldon Canal at Wall Grange () — Staffordshire Past Track (30528)](../public/images/pasttrack_1950_caldon_canal_at_wall_grange_30528.jpg)
+*Caldon Canal at Wall Grange () — Staffordshire Past Track (30528)*
+
+![Caldon Canal at Consall () — Staffordshire Past Track (49966)](../public/images/pasttrack_1895_caldon_canal_at_consall_49966.jpg)
+*Caldon Canal at Consall () — Staffordshire Past Track (49966)*
+
+![Caldon Canal, Consall () — Staffordshire Past Track (30506)](../public/images/pasttrack_1907_caldon_canal_consall_30506.jpg)
+*Caldon Canal, Consall () — Staffordshire Past Track (30506)*
+
+![Caldon Canal, Froghall () — Staffordshire Past Track (31967)](../public/images/pasttrack_1920_caldon_canal_froghall_31967.jpg)
+*Caldon Canal, Froghall () — Staffordshire Past Track (31967)*
+
+![Caldon Canal, Consall (1920) — Staffordshire Past Track (31972)](../public/images/pasttrack_1920_caldon_canal_consall_31972.jpg)
+*Caldon Canal, Consall (1920) — Staffordshire Past Track (31972)*
+
+![Cherry Eye Bridge, Caldon Canal () — Staffordshire Past Track (30292)](../public/images/pasttrack_1920_cherry_eye_bridge_caldon_canal_30292.jpg)
+*Cherry Eye Bridge, Caldon Canal () — Staffordshire Past Track (30292)*
+
+![Caldon Canal, Froghall () — Staffordshire Past Track (30534)](../public/images/pasttrack_1905_caldon_canal_froghall_30534.jpg)
+*Caldon Canal, Froghall () — Staffordshire Past Track (30534)*
+
+![Caldon Canal, Horse Bridge, Longsdon () — Staffordshire Past Track (47309)](../public/images/pasttrack_1989_caldon_canal_horse_bridge_longsdon_47309.jpg)
+*Caldon Canal, Horse Bridge, Longsdon () — Staffordshire Past Track (47309)*
+
+![Froghall Tunnel, Caldon Canal () — Staffordshire Past Track (31633)](../public/images/pasttrack_1900_froghall_tunnel_caldon_canal_31633.jpg)
+*Froghall Tunnel, Caldon Canal () — Staffordshire Past Track (31633)*
+
+![Hauling a boat out of Froghall Tunnel, Caldon Canal (1910) — Staffordshire Past Track (31639)](../public/images/pasttrack_1910_hauling_a_boat_out_of_froghall_tunne_31639.jpg)
+*Hauling a boat out of Froghall Tunnel, Caldon Canal (1910) — Staffordshire Past Track (31639)*
+
+![Consall Mill Bridge over the Caldon Canal, Consall () — Staffordshire Past Track (30462)](../public/images/pasttrack_1890_consall_mill_bridge_over_the_caldon_30462.jpg)
+*Consall Mill Bridge over the Caldon Canal, Consall () — Staffordshire Past Track (30462)*
+
+![Caldon Canal, near Consall () — Staffordshire Past Track (13376)](../public/images/pasttrack_1960_caldon_canal_near_consall_13376.jpg)
+*Caldon Canal, near Consall () — Staffordshire Past Track (13376)*
+
+![Cherry Eye Wharf, Caldon Canal () — Staffordshire Past Track (31642)](../public/images/pasttrack_1905_cherry_eye_wharf_caldon_canal_31642.jpg)
+*Cherry Eye Wharf, Caldon Canal () — Staffordshire Past Track (31642)*
+
+![Men towing a Narrow Boat, Caldon Canal () — Staffordshire Past Track (31772)](../public/images/pasttrack_1910_men_towing_a_narrow_boat_caldon_cana_31772.jpg)
+*Men towing a Narrow Boat, Caldon Canal () — Staffordshire Past Track (31772)*
+
+![Punting on the Caldon Canal () — Staffordshire Past Track (30452)](../public/images/pasttrack_1925_punting_on_the_caldon_canal_30452.jpg)
+*Punting on the Caldon Canal () — Staffordshire Past Track (30452)*
+
+![Outing on the Caldon Canal, Kingsley Banks () — Staffordshire Past Track (30435)](../public/images/pasttrack_1900_outing_on_the_caldon_canal_kingsley_30435.jpg)
+*Outing on the Caldon Canal, Kingsley Banks () — Staffordshire Past Track (30435)*
+
+![The Caldon Canal and Bolton's Copper Works (1920) — Staffordshire Past Track (30459)](../public/images/pasttrack_1920_the_caldon_canal_and_bolton_s_copper_30459.jpg)
+*The Caldon Canal and Bolton's Copper Works (1920) — Staffordshire Past Track (30459)*
+
+![Narrow Boats on the Caldon Canal, Denford () — Staffordshire Past Track (31658)](../public/images/pasttrack_1920_narrow_boats_on_the_caldon_canal_den_31658.jpg)
+*Narrow Boats on the Caldon Canal, Denford () — Staffordshire Past Track (31658)*
+
+![Oakmeadow Bridge, No. 48, Caldon Canal, near Consall (c.2014) — Staffordshire Past Track (52379)](../public/images/pasttrack_2014_oakmeadow_bridge_no_48_caldon_canal_52379.jpg)
+*Oakmeadow Bridge, No. 48, Caldon Canal, near Consall (c.2014) — Staffordshire Past Track (52379)*
+
+![Willow Cottage Bridge on the Caldon Canal () — Staffordshire Past Track (31640)](../public/images/pasttrack_1905_willow_cottage_bridge_on_the_caldon_31640.jpg)
+*Willow Cottage Bridge on the Caldon Canal () — Staffordshire Past Track (31640)*
+
+![Workmen's Narrowboat, Caldon Canal () — Staffordshire Past Track (30464)](../public/images/pasttrack_1920_workmen_s_narrowboat_caldon_canal_30464.jpg)
+*Workmen's Narrowboat, Caldon Canal () — Staffordshire Past Track (30464)*
+
+![Bucknall () — Staffordshire Past Track (21120)](../public/images/pasttrack_1086_bucknall_21120.jpg)
+*Bucknall () — Staffordshire Past Track (21120)*
+
+![Burslem area Ordnance Survey Maps - Bleak Hill (1851) — Staffordshire Past Track (17371)](../public/images/pasttrack_1851_burslem_area_ordnance_survey_maps_bl_17371.jpg)
+*Burslem area Ordnance Survey Maps - Bleak Hill (1851) — Staffordshire Past Track (17371)*
+
+![Burslem area Ordnance Survey Maps - Brownhills (1851) — Staffordshire Past Track (17385)](../public/images/pasttrack_1851_burslem_area_ordnance_survey_maps_br_17385.jpg)
+*Burslem area Ordnance Survey Maps - Brownhills (1851) — Staffordshire Past Track (17385)*
+
+![Abbey Hulton () — Staffordshire Past Track (12855)](../public/images/pasttrack_1086_abbey_hulton_12855.jpg)
+*Abbey Hulton () — Staffordshire Past Track (12855)*
+
+![Burslem area Ordnance Survey Maps - Burslem (1851) — Staffordshire Past Track (17387)](../public/images/pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17387.jpg)
+*Burslem area Ordnance Survey Maps - Burslem (1851) — Staffordshire Past Track (17387)*
+
+![Burslem area Ordnance Survey Maps - Burslem (1851) — Staffordshire Past Track (17370)](../public/images/pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17370.jpg)
+*Burslem area Ordnance Survey Maps - Burslem (1851) — Staffordshire Past Track (17370)*
+
+![Burslem area Ordnance Survey Maps - Burslem and Kilncroft (1851) — Staffordshire Past Track (17366)](../public/images/pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17366.jpg)
+*Burslem area Ordnance Survey Maps - Burslem and Kilncroft (1851) — Staffordshire Past Track (17366)*
+
+![Burslem area Ordnance Survey Maps - Brownhills (1851) — Staffordshire Past Track (17382)](../public/images/pasttrack_1851_burslem_area_ordnance_survey_maps_br_17382.jpg)
+*Burslem area Ordnance Survey Maps - Brownhills (1851) — Staffordshire Past Track (17382)*
+
+![Bagnall Church: sepia drawing (1848) — Staffordshire Past Track (7175)](../public/images/pasttrack_1848_bagnall_church_sepia_drawing_7175.jpg)
+*Bagnall Church: sepia drawing (1848) — Staffordshire Past Track (7175)*
+
+![Bagnall Lock Bridge, Alrewas () — Staffordshire Past Track (37194)](../public/images/pasttrack_1975_bagnall_lock_bridge_alrewas_37194.jpg)
+*Bagnall Lock Bridge, Alrewas () — Staffordshire Past Track (37194)*
+
+![Extract from the Census Return for Bagnall 1871 (1871) — Staffordshire Past Track (16658)](../public/images/pasttrack_1871_extract_from_the_census_return_for_b_16658.jpg)
+*Extract from the Census Return for Bagnall 1871 (1871) — Staffordshire Past Track (16658)*
+
+![Bagnall () — Staffordshire Past Track (16655)](../public/images/pasttrack_1086_bagnall_16655.jpg)
+*Bagnall () — Staffordshire Past Track (16655)*
+
+![Font in Bagnall Church: sepia drawing (1848) — Staffordshire Past Track (7176)](../public/images/pasttrack_1848_font_in_bagnall_church_sepia_drawing_7176.jpg)
+*Font in Bagnall Church: sepia drawing (1848) — Staffordshire Past Track (7176)*
+
+![St. Chad's Church, Bagnall (June 2025) — Staffordshire Past Track (51986)](../public/images/pasttrack_2025_st_chad_s_church_bagnall_51986.jpg)
+*St. Chad's Church, Bagnall (June 2025) — Staffordshire Past Track (51986)*
+
+![Mr Bagnall and Pony, Coton, Milwich, () — Staffordshire Past Track (2967)](../public/images/pasttrack_1900_mr_bagnall_and_pony_coton_milwich_2967.jpg)
+*Mr Bagnall and Pony, Coton, Milwich, () — Staffordshire Past Track (2967)*
+
+![View from Carmount Head, near Bagnall, Stoke-on-Trent (June 1965) — Staffordshire Past Track (33074)](../public/images/pasttrack_1965_view_from_carmount_head_near_bagnall_33074.jpg)
+*View from Carmount Head, near Bagnall, Stoke-on-Trent (June 1965) — Staffordshire Past Track (33074)*
+
+![St. Chad's Church, Bagnall (1857) — Staffordshire Past Track (28136)](../public/images/pasttrack_1857_st_chad_s_church_bagnall_28136.jpg)
+*St. Chad's Church, Bagnall (1857) — Staffordshire Past Track (28136)*
+
+![View from Norton Lane towards Bagnall, Stoke-on-Trent (June 1964) — Staffordshire Past Track (33183)](../public/images/pasttrack_1964_view_from_norton_lane_towards_bagnal_33183.jpg)
+*View from Norton Lane towards Bagnall, Stoke-on-Trent (June 1964) — Staffordshire Past Track (33183)*
+
+![Bagnall's Locomotive type E2278 () — Staffordshire Past Track (855)](../public/images/pasttrack_1930_bagnall_s_locomotive_type_e2278_855.jpg)
+*Bagnall's Locomotive type E2278 () — Staffordshire Past Track (855)*
+
+![Bagnall's Locomotive type E2328 () — Staffordshire Past Track (778)](../public/images/pasttrack_1930_bagnall_s_locomotive_type_e2328_778.jpg)
+*Bagnall's Locomotive type E2328 () — Staffordshire Past Track (778)*
+
+![Bagnall's Locomotive type E2150 () — Staffordshire Past Track (779)](../public/images/pasttrack_1930_bagnall_s_locomotive_type_e2150_779.jpg)
+*Bagnall's Locomotive type E2150 () — Staffordshire Past Track (779)*
+
+![Hanley United Methodist Conference (1928) — Staffordshire Past Track (6600)](../public/images/pasttrack_1928_hanley_united_methodist_conference_6600.jpg)
+*Hanley United Methodist Conference (1928) — Staffordshire Past Track (6600)*
+
+![Bethesda New Connexion Methodist Chapel, Albion Street, Hanley (October 1963) — Staffordshire Past Track (38280)](../public/images/pasttrack_1963_bethesda_new_connexion_methodist_cha_38280.jpg)
+*Bethesda New Connexion Methodist Chapel, Albion Street, Hanley (October 1963) — Staffordshire Past Track (38280)*
+
+![Bethesda Schoolrooms, Hanley (August 1963) — Staffordshire Past Track (38287)](../public/images/pasttrack_1963_bethesda_schoolrooms_hanley_38287.jpg)
+*Bethesda Schoolrooms, Hanley (August 1963) — Staffordshire Past Track (38287)*
+
+![City Museum & Art Gallery, Bethesda Street, Hanley (1957) — Staffordshire Past Track (6651)](../public/images/pasttrack_1957_city_museum_art_gallery_bethesda_str_6651.jpg)
+*City Museum & Art Gallery, Bethesda Street, Hanley (1957) — Staffordshire Past Track (6651)*
+
+![Bethesda Sunday School, Hednesford () — Staffordshire Past Track (4013)](../public/images/pasttrack_1934_bethesda_sunday_school_hednesford_4013.jpg)
+*Bethesda Sunday School, Hednesford () — Staffordshire Past Track (4013)*
+
+![Bethesda Chapel, Hanley () — Staffordshire Past Track (33636)](../public/images/pasttrack_1985_bethesda_chapel_hanley_33636.jpg)
+*Bethesda Chapel, Hanley () — Staffordshire Past Track (33636)*
+
+![Staffordshire Water Board Offices, Albion Street, Hanley (October 1963) — Staffordshire Past Track (38272)](../public/images/pasttrack_1963_staffordshire_water_board_offices_al_38272.jpg)
+*Staffordshire Water Board Offices, Albion Street, Hanley (October 1963) — Staffordshire Past Track (38272)*
+
+![The Potteries Museum from Crown Street, Hanley () — Staffordshire Past Track (38336)](../public/images/pasttrack_1966_the_potteries_museum_from_crown_stre_38336.jpg)
+*The Potteries Museum from Crown Street, Hanley () — Staffordshire Past Track (38336)*
+
+![Shelton Bar from Etruria Park (c.1960s) — Staffordshire Past Track (17679)](../public/images/pasttrack_1960_shelton_bar_from_etruria_park_17679.jpg)
+*Shelton Bar from Etruria Park (c.1960s) — Staffordshire Past Track (17679)*
+
+![Shelton Bar (1968) — Staffordshire Past Track (17678)](../public/images/pasttrack_1968_shelton_bar_17678.jpg)
+*Shelton Bar (1968) — Staffordshire Past Track (17678)*
+
+![Shelton Bar Steel Works, Etruria () — Staffordshire Past Track (21982)](../public/images/pasttrack_1960_shelton_bar_steel_works_etruria_21982.jpg)
+*Shelton Bar Steel Works, Etruria () — Staffordshire Past Track (21982)*
+
+![Hednesford () — Staffordshire Past Track (12896)](../public/images/pasttrack_1086_hednesford_12896.jpg)
+*Hednesford () — Staffordshire Past Track (12896)*
+
+![Shelton Bar Steel Works, Stoke-on-Trent () — Staffordshire Past Track (41138)](../public/images/pasttrack_1920_shelton_bar_steel_works_stoke_on_tre_41138.jpg)
+*Shelton Bar Steel Works, Stoke-on-Trent () — Staffordshire Past Track (41138)*
+
+![Shelton Bar from the Canal, Etruria, Stoke-on-Trent (1973) — Staffordshire Past Track (35075)](../public/images/pasttrack_1973_shelton_bar_from_the_canal_etruria_s_35075.jpg)
+*Shelton Bar from the Canal, Etruria, Stoke-on-Trent (1973) — Staffordshire Past Track (35075)*
+
+![Shelton Bar Steelworks, Stoke-on-Trent (2001) — Staffordshire Past Track (49619)](../public/images/pasttrack_2001_shelton_bar_steelworks_stoke_on_tren_49619.jpg)
+*Shelton Bar Steelworks, Stoke-on-Trent (2001) — Staffordshire Past Track (49619)*
+
+![Shelton Bar and Messrs Josiah Wedgwood and Sons Ltd. (1949) — Staffordshire Past Track (15515)](../public/images/pasttrack_1949_shelton_bar_and_messrs_josiah_wedgwo_15515.jpg)
+*Shelton Bar and Messrs Josiah Wedgwood and Sons Ltd. (1949) — Staffordshire Past Track (15515)*
+
+![Shelton Bar Steelworks, Stoke-on-Trent (2001) — Staffordshire Past Track (49617)](../public/images/pasttrack_2001_shelton_bar_steelworks_stoke_on_tren_49617.jpg)
+*Shelton Bar Steelworks, Stoke-on-Trent (2001) — Staffordshire Past Track (49617)*
+
+![Safety training at Shelton Bar Steelworks, Stoke-on-Trent (c.1962) — Staffordshire Past Track (552)](../public/images/pasttrack_1962_safety_training_at_shelton_bar_steel_552.jpg)
+*Safety training at Shelton Bar Steelworks, Stoke-on-Trent (c.1962) — Staffordshire Past Track (552)*
+
+![Shelton Iron and Steel Works () — Staffordshire Past Track (30409)](../public/images/pasttrack_1955_shelton_iron_and_steel_works_30409.jpg)
+*Shelton Iron and Steel Works () — Staffordshire Past Track (30409)*
+
+![Shelton Iron and Steel Works (1961) — Staffordshire Past Track (30410)](../public/images/pasttrack_1961_shelton_iron_and_steel_works_30410.jpg)
+*Shelton Iron and Steel Works (1961) — Staffordshire Past Track (30410)*
+
+![Shelton Bar Steel Works, Stoke-on-Trent () — Staffordshire Past Track (33557)](../public/images/pasttrack_1978_shelton_bar_steel_works_stoke_on_tre_33557.jpg)
+*Shelton Bar Steel Works, Stoke-on-Trent () — Staffordshire Past Track (33557)*
+
+![Shelton Steel Works, Stoke-on-Trent (1964) — Staffordshire Past Track (7068)](../public/images/pasttrack_1964_shelton_steel_works_stoke_on_trent_7068.jpg)
+*Shelton Steel Works, Stoke-on-Trent (1964) — Staffordshire Past Track (7068)*
+
+![Broomfield House, Etruria Vale, Stoke-on-Trent (1910) — Staffordshire Past Track (11627)](../public/images/pasttrack_1910_broomfield_house_etruria_vale_stoke_11627.jpg)
+*Broomfield House, Etruria Vale, Stoke-on-Trent (1910) — Staffordshire Past Track (11627)*
+
+![Etruria Hall (June 1963) — Staffordshire Past Track (35948)](../public/images/pasttrack_1963_etruria_hall_35948.jpg)
+*Etruria Hall (June 1963) — Staffordshire Past Track (35948)*
+
+![Etruria (1970) — Staffordshire Past Track (17669)](../public/images/pasttrack_1970_etruria_17669.jpg)
+*Etruria (1970) — Staffordshire Past Track (17669)*
+
+![Etruria Canal and Industrial Site. Photographed by William Blake. () — Staffordshire Past Track (12519)](../public/images/pasttrack_1900_etruria_canal_and_industrial_site_ph_12519.jpg)
+*Etruria Canal and Industrial Site. Photographed by William Blake. () — Staffordshire Past Track (12519)*
+
+![BMX Cycle Track, Etruria Vale road, Stoke-on-Trent (1985) — Staffordshire Past Track (33633)](../public/images/pasttrack_1985_bmx_cycle_track_etruria_vale_road_st_33633.jpg)
+*BMX Cycle Track, Etruria Vale road, Stoke-on-Trent (1985) — Staffordshire Past Track (33633)*
+
+![Henrietta Bullock, Stoke Old Road, Stoke-on-Trent () — Staffordshire Past Track (41122)](../public/images/pasttrack_1906_henrietta_bullock_stoke_old_road_sto_41122.jpg)
+*Henrietta Bullock, Stoke Old Road, Stoke-on-Trent () — Staffordshire Past Track (41122)*
+
+![Etruria Forges. Photographed by William Blake. () — Staffordshire Past Track (12188)](../public/images/pasttrack_1900_etruria_forges_photographed_by_willi_12188.jpg)
+*Etruria Forges. Photographed by William Blake. () — Staffordshire Past Track (12188)*
+
+![Etruria from the Canal, Stoke-on-Trent (1979) — Staffordshire Past Track (33558)](../public/images/pasttrack_1979_etruria_from_the_canal_stoke_on_tren_33558.jpg)
+*Etruria from the Canal, Stoke-on-Trent (1979) — Staffordshire Past Track (33558)*
+
+![Etruria (c.1960s) — Staffordshire Past Track (17650)](../public/images/pasttrack_1960_etruria_17650.jpg)
+*Etruria (c.1960s) — Staffordshire Past Track (17650)*
+
+![Etruria Gas Works, Stoke on Trent () — Staffordshire Past Track (31978)](../public/images/pasttrack_1930_etruria_gas_works_stoke_on_trent_31978.jpg)
+*Etruria Gas Works, Stoke on Trent () — Staffordshire Past Track (31978)*
+
+![Etruria Canal and Industrial Site. Photographed by William Blake. () — Staffordshire Past Track (11667)](../public/images/pasttrack_1900_etruria_canal_and_industrial_site_ph_11667.jpg)
+*Etruria Canal and Industrial Site. Photographed by William Blake. () — Staffordshire Past Track (11667)*
+
+![Etruria () — Staffordshire Past Track (17642)](../public/images/pasttrack_1969_etruria_17642.jpg)
+*Etruria () — Staffordshire Past Track (17642)*
+
+![Etruria Gasworks () — Staffordshire Past Track (17655)](../public/images/pasttrack_1969_etruria_gasworks_17655.jpg)
+*Etruria Gasworks () — Staffordshire Past Track (17655)*
+
+![Etruria Hall (1850) — Staffordshire Past Track (39965)](../public/images/pasttrack_1850_etruria_hall_39965.jpg)
+*Etruria Hall (1850) — Staffordshire Past Track (39965)*
+
+![Etruria Road, Shelton, Stoke-on-Trent (1979) — Staffordshire Past Track (33630)](../public/images/pasttrack_1979_etruria_road_shelton_stoke_on_trent_33630.jpg)
+*Etruria Road, Shelton, Stoke-on-Trent (1979) — Staffordshire Past Track (33630)*
+
+![Etruria Steel Works. Photographed by William Blake. () — Staffordshire Past Track (12189)](../public/images/pasttrack_1900_etruria_steel_works_photographed_by_12189.jpg)
+*Etruria Steel Works. Photographed by William Blake. () — Staffordshire Past Track (12189)*
+
+![Etruria Hall: engraving () — Staffordshire Past Track (8075)](../public/images/pasttrack_1800_etruria_hall_engraving_8075.jpg)
+*Etruria Hall: engraving () — Staffordshire Past Track (8075)*
+
+![Etruria Road, Shelton, Stoke-on-Trent (1979) — Staffordshire Past Track (33556)](../public/images/pasttrack_1979_etruria_road_shelton_stoke_on_trent_33556.jpg)
+*Etruria Road, Shelton, Stoke-on-Trent (1979) — Staffordshire Past Track (33556)*
+
+![Etruria Steel Works. Photographed by William Blake. () — Staffordshire Past Track (10608)](../public/images/pasttrack_1900_etruria_steel_works_photographed_by_10608.jpg)
+*Etruria Steel Works. Photographed by William Blake. () — Staffordshire Past Track (10608)*
+
+![Etruria Hall: engraving (1830) — Staffordshire Past Track (8074)](../public/images/pasttrack_1830_etruria_hall_engraving_8074.jpg)
+*Etruria Hall: engraving (1830) — Staffordshire Past Track (8074)*
+
+![Etruria works: water colour painting (1794) — Staffordshire Past Track (8073)](../public/images/pasttrack_1794_etruria_works_water_colour_painting_8073.jpg)
+*Etruria works: water colour painting (1794) — Staffordshire Past Track (8073)*
+
+![Etruria Road, Stoke-on-Trent (May 1963) — Staffordshire Past Track (36141)](../public/images/pasttrack_1963_etruria_road_stoke_on_trent_36141.jpg)
+*Etruria Road, Stoke-on-Trent (May 1963) — Staffordshire Past Track (36141)*
+
+![Etruria Steel Works. Photographed by William Blake. () — Staffordshire Past Track (7129)](../public/images/pasttrack_1900_etruria_steel_works_photographed_by_7129.jpg)
+*Etruria Steel Works. Photographed by William Blake. () — Staffordshire Past Track (7129)*
+
+![Etruria, Stoke on Trent () — Staffordshire Past Track (21951)](../public/images/pasttrack_1960_etruria_stoke_on_trent_21951.jpg)
+*Etruria, Stoke on Trent () — Staffordshire Past Track (21951)*
+
+![Etruria, Stoke on Trent () — Staffordshire Past Track (21950)](../public/images/pasttrack_1960_etruria_stoke_on_trent_21950.jpg)
+*Etruria, Stoke on Trent () — Staffordshire Past Track (21950)*
+
+![2 Sneyd Street, Cobridge, Stoke-on-Trent (c.1960s) — Staffordshire Past Track (10450)](../public/images/pasttrack_1960_2_sneyd_street_cobridge_stoke_on_tre_10450.jpg)
+*2 Sneyd Street, Cobridge, Stoke-on-Trent (c.1960s) — Staffordshire Past Track (10450)*
+
+![8 - 10 Sneyd Street, Cobridge, Stoke-on-Trent (c.1960s) — Staffordshire Past Track (10444)](../public/images/pasttrack_1960_8_10_sneyd_street_cobridge_stoke_on_10444.jpg)
+*8 - 10 Sneyd Street, Cobridge, Stoke-on-Trent (c.1960s) — Staffordshire Past Track (10444)*
+
+![Josiah Wedgwood II addresses workers at his Etruria factory - 1831 election poster from the Enoch Wood scrapbook (c.1831) — Staffordshire Past Track (16606)](../public/images/pasttrack_1831_josiah_wedgwood_ii_addresses_workers_16606.jpg)
+*Josiah Wedgwood II addresses workers at his Etruria factory - 1831 election poster from the Enoch Wood scrapbook (c.1831) — Staffordshire Past Track (16606)*
+
+![Arnold Bennett's House and Museum, Cobridge, Stoke-upon-Trent (November 1963) — Staffordshire Past Track (35542)](../public/images/pasttrack_1963_arnold_bennett_s_house_and_museum_co_35542.jpg)
+*Arnold Bennett's House and Museum, Cobridge, Stoke-upon-Trent (November 1963) — Staffordshire Past Track (35542)*
+
+![Bell's old fireclay pit, Cobridge (October 1963) — Staffordshire Past Track (35785)](../public/images/pasttrack_1963_bell_s_old_fireclay_pit_cobridge_35785.jpg)
+*Bell's old fireclay pit, Cobridge (October 1963) — Staffordshire Past Track (35785)*
+
+![Bleak Hill Works, Cobridge (November 1963) — Staffordshire Past Track (35467)](../public/images/pasttrack_1963_bleak_hill_works_cobridge_35467.jpg)
+*Bleak Hill Works, Cobridge (November 1963) — Staffordshire Past Track (35467)*
+
+![Bleak Hill Works, Cobridge, Stoke-on-Trent (November 1963) — Staffordshire Past Track (35539)](../public/images/pasttrack_1963_bleak_hill_works_cobridge_stoke_on_t_35539.jpg)
+*Bleak Hill Works, Cobridge, Stoke-on-Trent (November 1963) — Staffordshire Past Track (35539)*
+
+![Burslem area Ordnance Survey Maps - Cobridge (1851) — Staffordshire Past Track (17372)](../public/images/pasttrack_1851_burslem_area_ordnance_survey_maps_co_17372.jpg)
+*Burslem area Ordnance Survey Maps - Cobridge (1851) — Staffordshire Past Track (17372)*
+
+![North Staffordshire Infirmary, Etruria: line engraving (1819) — Staffordshire Past Track (8076)](../public/images/pasttrack_1819_north_staffordshire_infirmary_etruri_8076.jpg)
+*North Staffordshire Infirmary, Etruria: line engraving (1819) — Staffordshire Past Track (8076)*
+
+![Burslem area Ordnance Survey Maps - Cobridge (1851) — Staffordshire Past Track (17378)](../public/images/pasttrack_1851_burslem_area_ordnance_survey_maps_co_17378.jpg)
+*Burslem area Ordnance Survey Maps - Cobridge (1851) — Staffordshire Past Track (17378)*
+
+![Burslem area Ordnance Survey Maps - Cobridge (1851) — Staffordshire Past Track (17377)](../public/images/pasttrack_1851_burslem_area_ordnance_survey_maps_co_17377.jpg)
+*Burslem area Ordnance Survey Maps - Cobridge (1851) — Staffordshire Past Track (17377)*
+
+![Burslem area Ordnance Survey Maps - Cobridge (1851) — Staffordshire Past Track (17373)](../public/images/pasttrack_1851_burslem_area_ordnance_survey_maps_co_17373.jpg)
+*Burslem area Ordnance Survey Maps - Cobridge (1851) — Staffordshire Past Track (17373)*
+
+![Burslem, Longport, Cobridge and Brownhills Union Association for the prosecution of Felons - from the Enoch Wood scrapbook (c.1823) — Staffordshire Past Track (17223)](../public/images/pasttrack_1823_burslem_longport_cobridge_and_brownh_17223.jpg)
+*Burslem, Longport, Cobridge and Brownhills Union Association for the prosecution of Felons - from the Enoch Wood scrapbook (c.1823) — Staffordshire Past Track (17223)*
+
+![Cobridge Brick & Tile Company fireclay pit, Stoke-on-Trent (January 1967) — Staffordshire Past Track (35747)](../public/images/pasttrack_1967_cobridge_brick_tile_company_fireclay_35747.jpg)
+*Cobridge Brick & Tile Company fireclay pit, Stoke-on-Trent (January 1967) — Staffordshire Past Track (35747)*
+
+![Cobridge Providence Chapel, Stoke-on-Trent (November 1963) — Staffordshire Past Track (35740)](../public/images/pasttrack_1963_cobridge_providence_chapel_stoke_on_35740.jpg)
+*Cobridge Providence Chapel, Stoke-on-Trent (November 1963) — Staffordshire Past Track (35740)*
+
+![Cobridge Refractories works, Cobridge (October 1963) — Staffordshire Past Track (35784)](../public/images/pasttrack_1963_cobridge_refractories_works_cobridge_35784.jpg)
+*Cobridge Refractories works, Cobridge (October 1963) — Staffordshire Past Track (35784)*
+
+![Cobridge Roman Catholic First and Middle School, Waterloo Road, Burslem (c.1982 architectural survey) — Staffordshire Past Track (380)](../public/images/pasttrack_1982_cobridge_roman_catholic_first_and_mi_380.jpg)
+*Cobridge Roman Catholic First and Middle School, Waterloo Road, Burslem (c.1982 architectural survey) — Staffordshire Past Track (380)*
+
+![Burslem area Ordnance Survey Maps - Cobridge and Hot Lane (1851) — Staffordshire Past Track (17379)](../public/images/pasttrack_1851_burslem_area_ordnance_survey_maps_co_17379.jpg)
+*Burslem area Ordnance Survey Maps - Cobridge and Hot Lane (1851) — Staffordshire Past Track (17379)*
+
+![Dalehall Mill's Calcining Kilns, Cobridge, Stoke-on-Trent () — Staffordshire Past Track (16231)](../public/images/pasttrack_1975_dalehall_mill_s_calcining_kilns_cobr_16231.jpg)
+*Dalehall Mill's Calcining Kilns, Cobridge, Stoke-on-Trent () — Staffordshire Past Track (16231)*
+
+![Gnosall Village (1911) — Staffordshire Past Track (39822)](../public/images/pasttrack_1911_gnosall_village_39822.jpg)
+*Gnosall Village (1911) — Staffordshire Past Track (39822)*
+
+![Burslem Park (1911) — Staffordshire Past Track (40677)](../public/images/pasttrack_1911_burslem_park_40677.jpg)
+*Burslem Park (1911) — Staffordshire Past Track (40677)*
+
+![Clementson's Potters and Millers, Hanley () — Staffordshire Past Track (38337)](../public/images/pasttrack_1967_clementson_s_potters_and_millers_han_38337.jpg)
+*Clementson's Potters and Millers, Hanley () — Staffordshire Past Track (38337)*
+
+![Birthday Greetings Card () — Staffordshire Past Track (7140)](../public/images/pasttrack_1905_birthday_greetings_card_7140.jpg)
+*Birthday Greetings Card () — Staffordshire Past Track (7140)*
+
+![Colliers, Cobridge, Stoke-on-Trent (1930) — Staffordshire Past Track (7027)](../public/images/pasttrack_1930_colliers_cobridge_stoke_on_trent_7027.jpg)
+*Colliers, Cobridge, Stoke-on-Trent (1930) — Staffordshire Past Track (7027)*
+
+![Cobridge Brick & Marl Company, Sneyd, Burslem (November 1963) — Staffordshire Past Track (35529)](../public/images/pasttrack_1963_cobridge_brick_marl_company_sneyd_bu_35529.jpg)
+*Cobridge Brick & Marl Company, Sneyd, Burslem (November 1963) — Staffordshire Past Track (35529)*
+
+![Brewery Street, Hanley (October 1963) — Staffordshire Past Track (38350)](../public/images/pasttrack_1963_brewery_street_hanley_38350.jpg)
+*Brewery Street, Hanley (October 1963) — Staffordshire Past Track (38350)*
+
+![Birthday Greetings Card () — Staffordshire Past Track (7131)](../public/images/pasttrack_1905_birthday_greetings_card_7131.jpg)
+*Birthday Greetings Card () — Staffordshire Past Track (7131)*
+
+![Clough Street, Hanley (October 1963) — Staffordshire Past Track (38451)](../public/images/pasttrack_1963_clough_street_hanley_38451.jpg)
+*Clough Street, Hanley (October 1963) — Staffordshire Past Track (38451)*
+
+![Excavations for Hanley Shopping Centre (October 1963) — Staffordshire Past Track (38611)](../public/images/pasttrack_1963_excavations_for_hanley_shopping_cent_38611.jpg)
+*Excavations for Hanley Shopping Centre (October 1963) — Staffordshire Past Track (38611)*
+
+![Cannon Street, Hanley (August 1963) — Staffordshire Past Track (38380)](../public/images/pasttrack_1963_cannon_street_hanley_38380.jpg)
+*Cannon Street, Hanley (August 1963) — Staffordshire Past Track (38380)*
+
+![Capitol Cinema, Goodson Street, Hanley. (October 1963) — Staffordshire Past Track (38471)](../public/images/pasttrack_1963_capitol_cinema_goodson_street_hanley_38471.jpg)
+*Capitol Cinema, Goodson Street, Hanley. (October 1963) — Staffordshire Past Track (38471)*
+
+![Excavations for Hanley Shopping Centre (September 1963) — Staffordshire Past Track (38610)](../public/images/pasttrack_1963_excavations_for_hanley_shopping_cent_38610.jpg)
+*Excavations for Hanley Shopping Centre (September 1963) — Staffordshire Past Track (38610)*
+
+![Gilman Street, Hanley (February 1964) — Staffordshire Past Track (38470)](../public/images/pasttrack_1964_gilman_street_hanley_38470.jpg)
+*Gilman Street, Hanley (February 1964) — Staffordshire Past Track (38470)*
+
+![Casserole dish (1973) — Staffordshire Past Track (20202)](../public/images/pasttrack_1973_casserole_dish_20202.jpg)
+*Casserole dish (1973) — Staffordshire Past Track (20202)*
+
+![Coffee pot (c.1960s) — Staffordshire Past Track (20210)](../public/images/pasttrack_1960_coffee_pot_20210.jpg)
+*Coffee pot (c.1960s) — Staffordshire Past Track (20210)*
+
+![Jolley Shop, Taylor Tunnicliff and Co Ltd, Stone (1930) — Staffordshire Past Track (43862)](../public/images/pasttrack_1930_jolley_shop_taylor_tunnicliff_and_co_43862.jpg)
+*Jolley Shop, Taylor Tunnicliff and Co Ltd, Stone (1930) — Staffordshire Past Track (43862)*
+
+![Robbery and Murder - notice from the Enoch Wood scrapbook (c.1813) — Staffordshire Past Track (17107)](../public/images/pasttrack_1813_robbery_and_murder_notice_from_the_e_17107.jpg)
+*Robbery and Murder - notice from the Enoch Wood scrapbook (c.1813) — Staffordshire Past Track (17107)*
+
+![Taylor Tunnicliff stand, Festival of Britain, Stone (c.1951) — Staffordshire Past Track (43137)](../public/images/pasttrack_1951_taylor_tunnicliff_stand_festival_of_43137.jpg)
+*Taylor Tunnicliff stand, Festival of Britain, Stone (c.1951) — Staffordshire Past Track (43137)*
+
+![Turning shop, Taylor Tunnicliff and Co. Ltd., Stone (1930) — Staffordshire Past Track (43860)](../public/images/pasttrack_1930_turning_shop_taylor_tunnicliff_and_c_43860.jpg)
+*Turning shop, Taylor Tunnicliff and Co. Ltd., Stone (1930) — Staffordshire Past Track (43860)*
+
+![Leek Road, Smallthorne () — Staffordshire Past Track (11342)](../public/images/pasttrack_1908_leek_road_smallthorne_11342.jpg)
+*Leek Road, Smallthorne () — Staffordshire Past Track (11342)*
+
+![Sacred Heart Church, Jasper Street, Hanley (October 1963) — Staffordshire Past Track (38331)](../public/images/pasttrack_1963_sacred_heart_church_jasper_street_ha_38331.jpg)
+*Sacred Heart Church, Jasper Street, Hanley (October 1963) — Staffordshire Past Track (38331)*
+
+![Ford Green Hall, Smallthorne, Stoke-on-Trent () — Staffordshire Past Track (46012)](../public/images/pasttrack_1970_ford_green_hall_smallthorne_stoke_on_46012.jpg)
+*Ford Green Hall, Smallthorne, Stoke-on-Trent () — Staffordshire Past Track (46012)*
+
+![Taylor, Tunnicliff and Co Ltd Factory, Stone (1930) — Staffordshire Past Track (43863)](../public/images/pasttrack_1930_taylor_tunnicliff_and_co_ltd_factory_43863.jpg)
+*Taylor, Tunnicliff and Co Ltd Factory, Stone (1930) — Staffordshire Past Track (43863)*
+
+![Railway and coal wharf, Smallthorne. () — Staffordshire Past Track (10674)](../public/images/pasttrack_1910_railway_and_coal_wharf_smallthorne_10674.jpg)
+*Railway and coal wharf, Smallthorne. () — Staffordshire Past Track (10674)*
+
+![Grinding shop, Taylor Tunnicliff and Co Ltd, Stone (1930) — Staffordshire Past Track (43853)](../public/images/pasttrack_1930_grinding_shop_taylor_tunnicliff_and_43853.jpg)
+*Grinding shop, Taylor Tunnicliff and Co Ltd, Stone (1930) — Staffordshire Past Track (43853)*
+
+![Smallthorne Post Office, 111 Ford Green Road (c.1982 architectural survey) — Staffordshire Past Track (281)](../public/images/pasttrack_1982_smallthorne_post_office_111_ford_gre_281.jpg)
+*Smallthorne Post Office, 111 Ford Green Road (c.1982 architectural survey) — Staffordshire Past Track (281)*
+
+![Smallthorne Library Centre, Ford Green Road (c.1982 architectural survey) — Staffordshire Past Track (283)](../public/images/pasttrack_1982_smallthorne_library_centre_ford_gree_283.jpg)
+*Smallthorne Library Centre, Ford Green Road (c.1982 architectural survey) — Staffordshire Past Track (283)*
+
+![Queen's Cinema Palace, Jupiter Street. Smallthorne, Stoke-on-Trent (May 1964) — Staffordshire Past Track (35409)](../public/images/pasttrack_1964_queen_s_cinema_palace_jupiter_street_35409.jpg)
+*Queen's Cinema Palace, Jupiter Street. Smallthorne, Stoke-on-Trent (May 1964) — Staffordshire Past Track (35409)*
+
+![Smallthorne Pioneer Club and Institute, Stoke-on-Trent (May 1964) — Staffordshire Past Track (35332)](../public/images/pasttrack_1964_smallthorne_pioneer_club_and_institu_35332.jpg)
+*Smallthorne Pioneer Club and Institute, Stoke-on-Trent (May 1964) — Staffordshire Past Track (35332)*
+
+![Kirk Street, Smallthorne, Stoke-on-Trent (May 1964) — Staffordshire Past Track (35441)](../public/images/pasttrack_1964_kirk_street_smallthorne_stoke_on_tre_35441.jpg)
+*Kirk Street, Smallthorne, Stoke-on-Trent (May 1964) — Staffordshire Past Track (35441)*
+
+![Burslem Co-operative Society, Smallthorne, Stoke-on-Trent () — Staffordshire Past Track (6653)](../public/images/pasttrack_1919_burslem_co_operative_society_smallth_6653.jpg)
+*Burslem Co-operative Society, Smallthorne, Stoke-on-Trent () — Staffordshire Past Track (6653)*
+
+![St. Saviour's Church, Smallthorne (1857) — Staffordshire Past Track (28168)](../public/images/pasttrack_1857_st_saviour_s_church_smallthorne_28168.jpg)
+*St. Saviour's Church, Smallthorne (1857) — Staffordshire Past Track (28168)*
+
+![Ash Bank Road, Werrington () — Staffordshire Past Track (13142)](../public/images/pasttrack_1960_ash_bank_road_werrington_13142.jpg)
+*Ash Bank Road, Werrington () — Staffordshire Past Track (13142)*
+
+![The Olde Wind Mill, Werrington () — Staffordshire Past Track (48471)](../public/images/pasttrack_1910_the_olde_wind_mill_werrington_48471.jpg)
+*The Olde Wind Mill, Werrington () — Staffordshire Past Track (48471)*
+
+![Ash Bank Road, Werrington Stoke On Trent () — Staffordshire Past Track (5350)](../public/images/pasttrack_1950_ash_bank_road_werrington_stoke_on_tr_5350.jpg)
+*Ash Bank Road, Werrington Stoke On Trent () — Staffordshire Past Track (5350)*
+
+![The Windmill Inn, Ash Bank Road, Werrington () — Staffordshire Past Track (5351)](../public/images/pasttrack_1950_the_windmill_inn_ash_bank_road_werri_5351.jpg)
+*The Windmill Inn, Ash Bank Road, Werrington () — Staffordshire Past Track (5351)*
+
+![The Industrial School for Boys, Werrington () — Staffordshire Past Track (48491)](../public/images/pasttrack_1905_the_industrial_school_for_boys_werri_48491.jpg)
+*The Industrial School for Boys, Werrington () — Staffordshire Past Track (48491)*
+
+![St. Philip's Church, corner of Salter's Close and Bank Road, Werrington () — Staffordshire Past Track (5349)](../public/images/pasttrack_1950_st_philip_s_church_corner_of_salter_5349.jpg)
+*St. Philip's Church, corner of Salter's Close and Bank Road, Werrington () — Staffordshire Past Track (5349)*
+
+![Toll Bar Cottage, Withystakes in Werrington () — Staffordshire Past Track (13153)](../public/images/pasttrack_1960_toll_bar_cottage_withystakes_in_werr_13153.jpg)
+*Toll Bar Cottage, Withystakes in Werrington () — Staffordshire Past Track (13153)*
+
+![View from the Post Office, Werrington () — Staffordshire Past Track (48819)](../public/images/pasttrack_1960_view_from_the_post_office_werrington_48819.jpg)
+*View from the Post Office, Werrington () — Staffordshire Past Track (48819)*
+
+![The Post Office, Ash Bank Road, Werrington () — Staffordshire Past Track (5347)](../public/images/pasttrack_1963_the_post_office_ash_bank_road_werrin_5347.jpg)
+*The Post Office, Ash Bank Road, Werrington () — Staffordshire Past Track (5347)*
+
+![Werrington Windmill () — Staffordshire Past Track (13140)](../public/images/pasttrack_1960_werrington_windmill_13140.jpg)
+*Werrington Windmill () — Staffordshire Past Track (13140)*
+
+![Adderley Green Schools. Photographed by William Blake. () — Staffordshire Past Track (12247)](../public/images/pasttrack_1905_adderley_green_schools_photographed_12247.jpg)
+*Adderley Green Schools. Photographed by William Blake. () — Staffordshire Past Track (12247)*
+
+![William Cooke, Richards Tiles, Adderley Green, Stoke on Trent () — Staffordshire Past Track (24903)](../public/images/pasttrack_1940_william_cooke_richards_tiles_adderle_24903.jpg)
+*William Cooke, Richards Tiles, Adderley Green, Stoke on Trent () — Staffordshire Past Track (24903)*
+
+![Chatterley Whitfield spoil tip, Stoke-on-Trent (May 1964) — Staffordshire Past Track (33353)](../public/images/pasttrack_1964_chatterley_whitfield_spoil_tip_stoke_33353.jpg)
+*Chatterley Whitfield spoil tip, Stoke-on-Trent (May 1964) — Staffordshire Past Track (33353)*
+
+![Stone Senior School Sports Day (1944) — Staffordshire Past Track (24731)](../public/images/pasttrack_1944_stone_senior_school_sports_day_24731.jpg)
+*Stone Senior School Sports Day (1944) — Staffordshire Past Track (24731)*
+
+![Norton Lane and Leek New Road crossroads, Stoke-on-Trent (June 1964) — Staffordshire Past Track (33184)](../public/images/pasttrack_1964_norton_lane_and_leek_new_road_crossr_33184.jpg)
+*Norton Lane and Leek New Road crossroads, Stoke-on-Trent (June 1964) — Staffordshire Past Track (33184)*
+
+![Plate from the Milton Service () — Staffordshire Past Track (17907)](../public/images/pasttrack_1867_plate_from_the_milton_service_17907.jpg)
+*Plate from the Milton Service () — Staffordshire Past Track (17907)*
+
+![Signal box. Ford Green, Stoke-on-Trent (1983) — Staffordshire Past Track (7079)](../public/images/pasttrack_1983_signal_box_ford_green_stoke_on_trent_7079.jpg)
+*Signal box. Ford Green, Stoke-on-Trent (1983) — Staffordshire Past Track (7079)*
+
+![Sneyd Colliery ropeway from Adkins Street, Stoke-on-Trent (November 1963) — Staffordshire Past Track (33445)](../public/images/pasttrack_1963_sneyd_colliery_ropeway_from_adkins_s_33445.jpg)
+*Sneyd Colliery ropeway from Adkins Street, Stoke-on-Trent (November 1963) — Staffordshire Past Track (33445)*
+
+![Victoria Mill, Stanley Moss Lane, Stanley (August 1965) — Staffordshire Past Track (33331)](../public/images/pasttrack_1965_victoria_mill_stanley_moss_lane_stan_33331.jpg)
+*Victoria Mill, Stanley Moss Lane, Stanley (August 1965) — Staffordshire Past Track (33331)*
+
+![Johnson Matthey & Co colour works, William Clowes Street, Burslem (November 1963) — Staffordshire Past Track (35625)](../public/images/pasttrack_1963_johnson_matthey_co_colour_works_will_35625.jpg)
+*Johnson Matthey & Co colour works, William Clowes Street, Burslem (November 1963) — Staffordshire Past Track (35625)*
+
+![Arnold Bennett's grave in Burslem Cemetery (May 1964) — Staffordshire Past Track (35339)](../public/images/pasttrack_1964_arnold_bennett_s_grave_in_burslem_ce_35339.jpg)
+*Arnold Bennett's grave in Burslem Cemetery (May 1964) — Staffordshire Past Track (35339)*
+
+![The Mill family, Adderley Green (1888) — Staffordshire Past Track (30312)](../public/images/pasttrack_1888_the_mill_family_adderley_green_30312.jpg)
+*The Mill family, Adderley Green (1888) — Staffordshire Past Track (30312)*
+
+![Hanley Park, Postcard of "Portland Vases" — Postcard illustrating the enactment of chartist speeches (1930) — ThePotteries.org](../public/images/potteries_1930_parks_hanley_12_post_chartist.jpg)
+*Hanley Park, Postcard of "Portland Vases" — Postcard illustrating the enactment of chartist speeches (1930) — ThePotteries.org*
+
+![Bethesda Town Mission - Hanley — Presented to Mrs Thomas Worthington....... (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_beth_mission_trowel.jpg)
+*Bethesda Town Mission - Hanley — Presented to Mrs Thomas Worthington....... (c.2000s) — ThePotteries.org*
+
+![St. John the Evangelist, Hanley — St. John the Evangelist (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_st_john_st_john_1900.jpg)
+*St. John the Evangelist, Hanley — St. John the Evangelist (c.2000s) — ThePotteries.org*
+
+![Bethesda Town Mission - Hanley — The church hall further down Jasper Street towards Lower Bethesda Street. (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_beth_mission_sacred_hall.jpg)
+*Bethesda Town Mission - Hanley — The church hall further down Jasper Street towards Lower Bethesda Street. (c.2000s) — ThePotteries.org*
+
+![St. Luke's - Wellington, Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_st_lukes_church.jpg)
+*St. Luke's - Wellington, Hanley (c.2000s) — ThePotteries.org*
+
+![St. John the Evangelist, Hanley — St. John (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_st_john_065.jpg)
+*St. John the Evangelist, Hanley — St. John (c.2000s) — ThePotteries.org*
+
+![St. Mark's - Shelton, Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_st_mark_st_mark_tower.jpg)
+*St. Mark's - Shelton, Hanley (c.2000s) — ThePotteries.org*
+
+![St. Mark's - Shelton, Hanley — St. Mark (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_st_mark_st_mark.jpg)
+*St. Mark's - Shelton, Hanley — St. Mark (c.2000s) — ThePotteries.org*
+
+![All Saints Church, Leek Road, Joiners Square, Hanley — All Saints Church, Leek Road, Joiners Square, Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_all_saints_all_saints.jpg)
+*All Saints Church, Leek Road, Joiners Square, Hanley — All Saints Church, Leek Road, Joiners Square, Hanley (c.2000s) — ThePotteries.org*
+
+![Northwood Park — To the right the "Carriage Drive" which bisects the park (c.2000s) — ThePotteries.org](../public/images/potteries_2000_parks_northwood_index_path1.jpg)
+*Northwood Park — To the right the "Carriage Drive" which bisects the park (c.2000s) — ThePotteries.org*
+
+![Bedford Methodist Chapel, Shelton — Bedford Methodist Chapel, Bedford Road,Shelton (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_bedford_bedford.jpg)
+*Bedford Methodist Chapel, Shelton — Bedford Methodist Chapel, Bedford Road,Shelton (c.2000s) — ThePotteries.org*
+
+![Bedford Methodist Chapel, Shelton — Islamic Centre, Bedford Road (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_bedford_bedford_door.jpg)
+*Bedford Methodist Chapel, Shelton — Islamic Centre, Bedford Road (c.2000s) — ThePotteries.org*
+
+![St. Michael's Anglican Mission Church — St. Michael and Alll Angels Anglican Church, Bucknall Old Road, Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_michaels_2000.jpg)
+*St. Michael's Anglican Mission Church — St. Michael and Alll Angels Anglican Church, Bucknall Old Road, Hanley (c.2000s) — ThePotteries.org*
+
+![St. Michael's Anglican Mission Church — St. Michael (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_michaels_old_view.jpg)
+*St. Michael's Anglican Mission Church — St. Michael (c.2000s) — ThePotteries.org*
+
+![High Street Methodist Church, Hanley — National Spiritualist Church, 1926 (1926) — ThePotteries.org](../public/images/potteries_1926_church_hanley_high_st_meth_1926.jpg)
+*High Street Methodist Church, Hanley — National Spiritualist Church, 1926 (1926) — ThePotteries.org*
+
+![High Street Methodist Church, Hanley — High Street Methodist Church, Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_high_st_meth_high_st_meth.jpg)
+*High Street Methodist Church, Hanley — High Street Methodist Church, Hanley (c.2000s) — ThePotteries.org*
+
+![Sacred Heart - Hanley — Sacred Heart Roman Catholic Church, Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_sacred_heart_sacred_heart.jpg)
+*Sacred Heart - Hanley — Sacred Heart Roman Catholic Church, Hanley (c.2000s) — ThePotteries.org*
+
+![Providence Methodist Church, Hanley — Providence Methodist Church (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_providence_methodist.jpg)
+*Providence Methodist Church, Hanley — Providence Methodist Church (c.2000s) — ThePotteries.org*
+
+![Bethesda Methodist Church - Hanley — Bethesda Methodist Church, Albion Street, Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_bethesda_bethesda_front.jpg)
+*Bethesda Methodist Church - Hanley — Bethesda Methodist Church, Albion Street, Hanley (c.2000s) — ThePotteries.org*
+
+![Sacred Heart - Hanley — The Sacred Heart Church dominates the skyline (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_sacred_heart_sacred_heart_from_ca.jpg)
+*Sacred Heart - Hanley — The Sacred Heart Church dominates the skyline (c.2000s) — ThePotteries.org*
+
+![Elim Church, Northwood - Hanley — Elim Church, Northwood - Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_elim_elim.jpg)
+*Elim Church, Northwood - Hanley — Elim Church, Northwood - Hanley (c.2000s) — ThePotteries.org*
+
+![Bethesda Methodist Church - Hanley — the railings and gates were restored as part of the phase 2 restorations (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_bethesda_bethesda_gates.jpg)
+*Bethesda Methodist Church - Hanley — the railings and gates were restored as part of the phase 2 restorations (c.2000s) — ThePotteries.org*
+
+![Elim Church, Northwood - Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_elim_elim2.jpg)
+*Elim Church, Northwood - Hanley (c.2000s) — ThePotteries.org*
+
+![Bethel Evangelical Free Church, Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_bethel_photo_2010.jpg)
+*Bethel Evangelical Free Church, Hanley (c.2000s) — ThePotteries.org*
+
+![Trinity Methodist, Northwood - Hanley — Wesleyan Chapel - sign on the pediment fronting Keelings Road (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_trinity_meth_wesleyan.jpg)
+*Trinity Methodist, Northwood - Hanley — Wesleyan Chapel - sign on the pediment fronting Keelings Road (c.2000s) — ThePotteries.org*
+
+![Bethel Evangelical Free Church, Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_bethel_interior.jpg)
+*Bethel Evangelical Free Church, Hanley (c.2000s) — ThePotteries.org*
+
+![Northwood Park — plan of the proposed Northwood Park (c.2000s) — ThePotteries.org](../public/images/potteries_2000_parks_northwood_1_plan.jpg)
+*Northwood Park — plan of the proposed Northwood Park (c.2000s) — ThePotteries.org*
+
+![Northwood Park — 1898 OS map showing the area where the park was to be laid out (1898) — ThePotteries.org](../public/images/potteries_1898_parks_northwood_1_1898.jpg)
+*Northwood Park — 1898 OS map showing the area where the park was to be laid out (1898) — ThePotteries.org*
+
+![Tabernacle Church, Hanley — Congregational Independent Tabernacle Church, Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_tabernacle_tabernacle.jpg)
+*Tabernacle Church, Hanley — Congregational Independent Tabernacle Church, Hanley (c.2000s) — ThePotteries.org*
+
+![Tabernacle Church, Hanley — The Tabernacle (Congregational) (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_tabernacle_congregational.jpg)
+*Tabernacle Church, Hanley — The Tabernacle (Congregational) (c.2000s) — ThePotteries.org*
+
+![Albion Street, Hanley, Stoke-on-Trent — At the top of Albion Street stands Hanley Town Hall (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_albion_st_index_hanley_th.jpg)
+*Albion Street, Hanley, Stoke-on-Trent — At the top of Albion Street stands Hanley Town Hall (c.2000s) — ThePotteries.org*
+
+![Balfour Street, Hanley, Stoke-on-Trent — Balfour Street - looking upwards towards Waterloo Street. (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_balfour_st_index_street.jpg)
+*Balfour Street, Hanley, Stoke-on-Trent — Balfour Street - looking upwards towards Waterloo Street. (c.2000s) — ThePotteries.org*
+
+![Albion Street, Hanley, Stoke-on-Trent — In front of the Town Hall stands the War Memorial (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_albion_st_index_war_memorial.jpg)
+*Albion Street, Hanley, Stoke-on-Trent — In front of the Town Hall stands the War Memorial (c.2000s) — ThePotteries.org*
+
+![Bethesda Road, Hanley, Stoke-on-Trent — The view from Bethesda Road (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_bethesda_rd_index_view.jpg)
+*Bethesda Road, Hanley, Stoke-on-Trent — The view from Bethesda Road (c.2000s) — ThePotteries.org*
+
+![Berkeley Street, Hanley, Stoke-on-Trent — Terraced houses in Berkeley Street (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_berkeley_st_index_house2.jpg)
+*Berkeley Street, Hanley, Stoke-on-Trent — Terraced houses in Berkeley Street (c.2000s) — ThePotteries.org*
+
+![Balfour Street, Hanley, Stoke-on-Trent (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_balfour_st_index_left.jpg)
+*Balfour Street, Hanley, Stoke-on-Trent (c.2000s) — ThePotteries.org*
+
+![Berkeley Street, Hanley, Stoke-on-Trent — Terraced houses in Berkeley Street (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_berkeley_st_index_house.jpg)
+*Berkeley Street, Hanley, Stoke-on-Trent — Terraced houses in Berkeley Street (c.2000s) — ThePotteries.org*
+
+![Botteslow Street, Hanley, Stoke-on-Trent — Nelson Pottery (picture around 1893) (1893) — ThePotteries.org](../public/images/potteries_1893_streets_hanley_botteslow_st_inde_nelson_pottery.jpg)
+*Botteslow Street, Hanley, Stoke-on-Trent — Nelson Pottery (picture around 1893) (1893) — ThePotteries.org*
+
+![Bernard Street, Hanley, Stoke-on-Trent — Bernard Street, looking towards Lichfield Street (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_bernard_st_index_view.jpg)
+*Bernard Street, Hanley, Stoke-on-Trent — Bernard Street, looking towards Lichfield Street (c.2000s) — ThePotteries.org*
+
+![Bernard Street, Hanley, Stoke-on-Trent — Bernard Street, looking towards Lichfield Street (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_bernard_st_index_view2.jpg)
+*Bernard Street, Hanley, Stoke-on-Trent — Bernard Street, looking towards Lichfield Street (c.2000s) — ThePotteries.org*
+
+![Brewery Street, Hanley, Stoke-on-Trent — Looking down Brewery Street towards Hope Street (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_brewery_st_index_view.jpg)
+*Brewery Street, Hanley, Stoke-on-Trent — Looking down Brewery Street towards Hope Street (c.2000s) — ThePotteries.org*
+
+![Broad Street, Hanley, Stoke-on-Trent — Coles house & shop in Broad Street, Hanley; on the corner of Marsh Street (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_broad_st_index_coles_house.jpg)
+*Broad Street, Hanley, Stoke-on-Trent — Coles house & shop in Broad Street, Hanley; on the corner of Marsh Street (c.2000s) — ThePotteries.org*
+
+![Brewery Street, Hanley, Stoke-on-Trent — Older photo (1970 (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_brewery_st_index_view_old.jpg)
+*Brewery Street, Hanley, Stoke-on-Trent — Older photo (1970 (c.2000s) — ThePotteries.org*
+
+![Broad Street, Hanley, Stoke-on-Trent — 95 Broad Street - CLICK FOR BIGGER PICTURE (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_broad_st_index_95_sm.jpg)
+*Broad Street, Hanley, Stoke-on-Trent — 95 Broad Street - CLICK FOR BIGGER PICTURE (c.2000s) — ThePotteries.org*
+
+![Bucknall New Road, Hanley, Stoke-on-Trent — The Three Tuns public house (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_bucknall_new_rd_i_three_tuns.jpg)
+*Bucknall New Road, Hanley, Stoke-on-Trent — The Three Tuns public house (c.2000s) — ThePotteries.org*
+
+![Bucknall New Road, Hanley, Stoke-on-Trent — Bucknall New Road taken from Meigh Street multi-story car park. (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_bucknall_new_rd_i_bucknall_new.jpg)
+*Bucknall New Road, Hanley, Stoke-on-Trent — Bucknall New Road taken from Meigh Street multi-story car park. (c.2000s) — ThePotteries.org*
+
+![Century Street, Hanley, Stoke-on-Trent — Brook Street (now Century Street) around 1890 (1890) — ThePotteries.org](../public/images/potteries_1890_streets_hanley_century_st_index_1890.jpg)
+*Century Street, Hanley, Stoke-on-Trent — Brook Street (now Century Street) around 1890 (1890) — ThePotteries.org*
+
+![Bryan Street, Hanley, Stoke-on-Trent — Looking towards Bryan Street from Quadrant Road (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_bryan_st_index_bryan_st.jpg)
+*Bryan Street, Hanley, Stoke-on-Trent — Looking towards Bryan Street from Quadrant Road (c.2000s) — ThePotteries.org*
+
+![Bryan Street, Hanley, Stoke-on-Trent — The Golden Ball Tobacco (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_bryan_st_index_smith_keen.jpg)
+*Bryan Street, Hanley, Stoke-on-Trent — The Golden Ball Tobacco (c.2000s) — ThePotteries.org*
+
+![Brunswick Place, Hanley, Stoke-on-Trent — Terraced houses in Brunswick Place (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_brunswick_pl_inde_houses.jpg)
+*Brunswick Place, Hanley, Stoke-on-Trent — Terraced houses in Brunswick Place (c.2000s) — ThePotteries.org*
+
+![Bucknall Old Road, Hanley, Stoke-on-Trent — Observatory Public House (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_bucknall_old_inde_observatory.jpg)
+*Bucknall Old Road, Hanley, Stoke-on-Trent — Observatory Public House (c.2000s) — ThePotteries.org*
+
+![Derby Street, Hanley, Stoke-on-Trent — Left Side of Derby Street - looking from Botteslow Street (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_derby_st_index_street.jpg)
+*Derby Street, Hanley, Stoke-on-Trent — Left Side of Derby Street - looking from Botteslow Street (c.2000s) — ThePotteries.org*
+
+![Derby Street, Hanley, Stoke-on-Trent — Right Side of Derby Street - looking from Botteslow Street (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_derby_st_index_street1.jpg)
+*Derby Street, Hanley, Stoke-on-Trent — Right Side of Derby Street - looking from Botteslow Street (c.2000s) — ThePotteries.org*
+
+![Downey Street, Hanley, Stoke-on-Trent — Terraced houses in Downey Street (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_downy_st_index_houses.jpg)
+*Downey Street, Hanley, Stoke-on-Trent — Terraced houses in Downey Street (c.2000s) — ThePotteries.org*
+
+![Eagle Street, Hanley, Stoke-on-Trent — Eagle Street - looking upwards towards Waterloo Street. (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_eagle_index_street.jpg)
+*Eagle Street, Hanley, Stoke-on-Trent — Eagle Street - looking upwards towards Waterloo Street. (c.2000s) — ThePotteries.org*
+
+![Eagle Street, Hanley, Stoke-on-Trent (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_eagle_index_eagle.jpg)
+*Eagle Street, Hanley, Stoke-on-Trent (c.2000s) — ThePotteries.org*
+
+![Commercial Road, Hanley, Stoke-on-Trent — Looking down Commercial Road from Botteslow Street (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_commercial_rd_ind_street.jpg)
+*Commercial Road, Hanley, Stoke-on-Trent — Looking down Commercial Road from Botteslow Street (c.2000s) — ThePotteries.org*
+
+![Dresden Street, Hanley, Stoke-on-Trent — Dresden Street - looking upwards towards Waterloo Street. (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_dresden_index_street.jpg)
+*Dresden Street, Hanley, Stoke-on-Trent — Dresden Street - looking upwards towards Waterloo Street. (c.2000s) — ThePotteries.org*
+
+![Ringland Street (was East View), Hanley, Stoke-on-Trent (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_ringland_street_ringland_close.jpg)
+*Ringland Street (was East View), Hanley, Stoke-on-Trent (c.2000s) — ThePotteries.org*
+
+![Garth Street, (formerly Bath Street), Hanley, Stoke-on-Trent — St. Georges potworks (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_garth_st_index_st_george2.jpg)
+*Garth Street, (formerly Bath Street), Hanley, Stoke-on-Trent — St. Georges potworks (c.2000s) — ThePotteries.org*
+
+![Garth Street, (formerly Bath Street), Hanley, Stoke-on-Trent — Building opposite St. Georges potworks (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_garth_st_index_building.jpg)
+*Garth Street, (formerly Bath Street), Hanley, Stoke-on-Trent — Building opposite St. Georges potworks (c.2000s) — ThePotteries.org*
+
+![Eastwood Place, Hanley, Stoke-on-Trent — Terraced houses in Eastwood Place (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_eastwood_place_in_houses.jpg)
+*Eastwood Place, Hanley, Stoke-on-Trent — Terraced houses in Eastwood Place (c.2000s) — ThePotteries.org*
+
+![Eastwood Place, Hanley, Stoke-on-Trent — The manse belonging to the Sacred Heart RC church. (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_eastwood_place_in_manse.jpg)
+*Eastwood Place, Hanley, Stoke-on-Trent — The manse belonging to the Sacred Heart RC church. (c.2000s) — ThePotteries.org*
+
+![Etruria Road, Hanley, Stoke-on-Trent — Etruria Road (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_etruria_rd_index_etruria_rd.jpg)
+*Etruria Road, Hanley, Stoke-on-Trent — Etruria Road (c.2000s) — ThePotteries.org*
+
+![Etruria Road, Hanley, Stoke-on-Trent — In the centre skyline is the telephone exchange, to the right is Unity House, which was the old civic centre. (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_etruria_rd_index_etruria_rd2.jpg)
+*Etruria Road, Hanley, Stoke-on-Trent — In the centre skyline is the telephone exchange, to the right is Unity House, which was the old civic centre. (c.2000s) — ThePotteries.org*
+
+![Eastwood Road, Hanley, Stoke-on-Trent — Looking down the cobbled part of Eastwood Road. (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_eastwood_rd_index_eastwood_rd.jpg)
+*Eastwood Road, Hanley, Stoke-on-Trent — Looking down the cobbled part of Eastwood Road. (c.2000s) — ThePotteries.org*
+
+![Gillman Street, Hanley, Stoke-on-Trent — View looking up Gilman Street from Waterloo Road (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_gilman_st_index_street.jpg)
+*Gillman Street, Hanley, Stoke-on-Trent — View looking up Gilman Street from Waterloo Road (c.2000s) — ThePotteries.org*
+
+![Gillman Street, Hanley, Stoke-on-Trent — Typical terraced houses in Gilman Street (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_gilman_st_index_houses.jpg)
+*Gillman Street, Hanley, Stoke-on-Trent — Typical terraced houses in Gilman Street (c.2000s) — ThePotteries.org*
+
+![Goodson Street, Hanley, Stoke-on-Trent — The Woodman pub (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_goodson_st_index_woodman.jpg)
+*Goodson Street, Hanley, Stoke-on-Trent — The Woodman pub (c.2000s) — ThePotteries.org*
+
+![Goodson Street, Hanley, Stoke-on-Trent — Messrs. Stewarts, Wholesale Ironmongers, etc., New Street, Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_streets_hanley_goodson_st_index_stewarts.jpg)
+*Goodson Street, Hanley, Stoke-on-Trent — Messrs. Stewarts, Wholesale Ironmongers, etc., New Street, Hanley (c.2000s) — ThePotteries.org*
+
+![Old quarry, Greenway Hall Road, Baddeley Edge, Stoke-on-Trent (1965) — Staffordshire Past Track (33219)](../public/images/pasttrack_1965_old_quarry_greenway_hall_road_baddeley_33219.jpg)
+*Old quarry, Greenway Hall Road, Baddeley Edge, Stoke-on-Trent (1965) — Staffordshire Past Track (33219)*
+
+![Northwood Park and Park Terrace, Hanley (1910) — ThePotteries.org](../public/images/potteries_1910_parks_northwood_index_1910.jpg)
+*Northwood Park and Park Terrace, Hanley (1910) — ThePotteries.org*
+
+![Park Terrace overlooking Northwood Park, Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_parks_northwood_index_park_terrace.jpg)
+*Park Terrace overlooking Northwood Park, Hanley (c.2000s) — ThePotteries.org*
+
 ## 5. Videos & Archival Films
 
 ### A. Archival Newsreels & Documentaries (MACE / BFI)
@@ -3397,7 +4489,7 @@ Street-level imagery: Mapillary has **no coverage** of this stretch of Leek Road
 
 ## 9. Timeline of the Site, Deep Time (~315–310 Ma)–2026
 
-Complete chronological ledger of all **151 verified timeline entries** from Deep Time (`~315–310 Ma`) to `2026` (synchronised with `src/data/timelineData.ts`):
+Complete chronological ledger of all **163 verified timeline entries** from Deep Time (`~315–310 Ma`) to `2026` (synchronised with `src/data/timelineData.ts`):
 
 | Date | Event | Primary / Official Source |
 | :--- | :--- | :--- |
@@ -3456,8 +4548,10 @@ Complete chronological ledger of all **151 verified timeline entries** from Deep
 | **1846–1928** | **Staffordshire Potteries Waterworks & Water Board Statutory Arc**:  Beginning with the November 1846 Bill notice and 1847 deposited plans piping Wall Grange springs via Abbey Hulton, The Birches, and Northwood into Hanley, eight Local Acts (1847–1928), 1850 and 1890 Wall Grange spring and borehole deeds, and the 1860 Birches Head Reservoir extension established modern piped water across the Leek Road corridor. | [The London Gazette, Issue 20661, p. 4023 (11 November 1846) — Staffordshire Potteries Waterworks Bill notice (Wall Grange via Abbey Hulton, The Birches, Northwood & Hanley)](https://www.thegazette.co.uk/London/issue/20661/page/4023); [UK Local Act 10 & 11 Vict. c. cciv (1847) — Staffordshire Potteries Waterworks Act 1847](https://www.legislation.gov.uk/ukla/Vict/10-11/204/contents/enacted); [Parliamentary Archives — YHL/PO/PB/3/plan1847/S297: Staffordshire Potteries Waterworks Plans, Sections & Book of Reference (Simpson & Elliot, 1847)](https://discovery.nationalarchives.gov.uk/details/r/3aa325cf-d951-4b83-90c9-2aac3561f51b); [Stoke-on-Trent City Archives — SD1256/EMT6/848: Staffordshire Potteries Waterworks certificate of full subscription (5 July 1848)](https://discovery.nationalarchives.gov.uk/details/r/470eb591-66f6-4165-9e3a-78a035afe8f8) (+13 more) |
 | **1850–1899** | **Corridor Friendly Societies, Co-operatives & Oddfellows at 16 Bucknall Road**:  Working-class families along the Bucknall–Northwood–Hanley corridor built mutual-aid safety nets recorded in Registry of Friendly Societies files: Staffordshire Potteries Industrial Provident Co-operative Society (1850–63), Staffordshire Potteries Loan Society in Shelton (1852–54), Staffordshire Economic Loan Society (1854–59), Northwood and District Loan Society (1864–65, TNA FS 9/15/2278 paired with SRO Q/RSl/26), early Potteries craft unions (flat pressers, mould makers, western miners), and the Oddfellows Juvenile Friendly Society (Reg. No. 2353) at 16 Bucknall-road, Hanley (London Gazette Issue 27055 p. 1119, 21 February 1899). | [Staffordshire Record Office — Q/RSl/26: Staffordshire Quarter Sessions — Northwood Loan Society rules (1864)](https://discovery.nationalarchives.gov.uk/details/r/43c33596-cb4f-4aae-b0e6-d468528a9af2); [TNA FS 8/11/332 (C6633552) — Registry of Friendly Societies: Staffordshire Potteries Industrial Provident Co-operative Society Ltd. (1850–1863)](https://discovery.nationalarchives.gov.uk/details/r/C6633552); [TNA FS 9/6/530 (C6626521) — Registry of Friendly Societies: Staffordshire Potteries Loan Society, 7 Piccadilly, Shelton Rules (1852–1854)](https://discovery.nationalarchives.gov.uk/details/r/C6626521); [TNA FS 9/7/683 (C6626519) — Registry of Friendly Societies: Staffordshire Economic Loan Society, Hanley Rules (1854–1859)](https://discovery.nationalarchives.gov.uk/details/r/C6626519) (+6 more) |
 | **1851–1976** | **1851 Religious Census Returns, Nonconformist Chapels & Corridor Schools**:  All four 1851 Religious Census returns for Bucknall-cum-Bagnall (TNA HO 129/371/11–13 & 41), the 1891 Mossfield Methodist trust deed (C 54/19531/21), Abbey Hulton St John registers (D6640), and 1963–64 chapel Gazette notices (42925 & 43397) pair with Charles Palmer’s 1866–71 Bucknall National School architectural plans (D812/1/122–127) and nine TNA ED 21, ED 161, and ED 69 school files across Bucknall and Abbey Hulton. | [The National Archives, Kew — HO 129/371/11: 1851 Religious Census Return — Bucknall Parish Church (St Mary the Virgin, Staffordshire)](https://discovery.nationalarchives.gov.uk/details/r/C17370007); [The National Archives, Kew — HO 129/371/12: 1851 Religious Census Return — Bagnall Chapelry (Bucknall-cum-Bagnall Parish)](https://discovery.nationalarchives.gov.uk/details/r/C17370008); [The National Archives, Kew — HO 129/371/13: 1851 Religious Census — Bucknall Wesleyan Methodist Chapel (1851)](https://discovery.nationalarchives.gov.uk/details/r/C17370009); [The National Archives, Kew — HO 129/371/41: 1851 Religious Census — Bucknall Chapel (Methodist New Connexion, erected 1821) (1851)](https://discovery.nationalarchives.gov.uk/details/r/C17370037) (+16 more) |
-| **1851–1859** | **Hanley 1857 Charter of Incorporation & Local Government Act Adoption**:  Following April 1851 incorporation correspondence (TNA HO 45/3628), Hanley received its Royal Charter of Incorporation in 1857, amended by Public General Act 20 & 21 Vict. c. 10 (Parliamentary Archives YHL/PO/PU/1/1857/20and21V1n42; Royal Assent gazetted 17 July 1857, London Gazette Issue 22022, p. 2476). Subsequent notices record the December 1857 Order in Council on Borough of Hanley burial grounds (Issue 22069, pp. 4278–4279) and the Borough’s 1 February 1859 adoption of the Local Government Act 1858 (Issue 22225, p. 415), establishing the civic framework later celebrated by Northwood Park’s 1907 jubilee opening. | [TNA HO 45/3628 (24–29 Apr 1851 — Home Office Hanley Incorporation Correspondence)](https://discovery.nationalarchives.gov.uk/details/r/C5096738); [Parliamentary Archives YHL/PO/PU/1/1857/20and21V1n42 (1857 — Public General Act 20 & 21 Vict. c. 10 Amending Hanley Charter)](https://discovery.nationalarchives.gov.uk/details/r/c422544f-2d81-466f-806e-c57197a6f590); [London Gazette Issue 22022, p. 2476 (17 Jul 1857 — Royal Assent to 20 & 21 Vict. c. 10 Amending Hanley Charter)](https://www.thegazette.co.uk/London/issue/22022/page/2476); [London Gazette Issue 22069, pp. 4278–4279 (4 Dec 1857 — Order in Council for Borough of Hanley Burial Grounds)](https://www.thegazette.co.uk/London/issue/22069/page/4278) (+8 more) |
+| **1851–1859** | **Hanley 1857 Charter of Incorporation & Local Government Act Adoption**:  Following April 1851 incorporation correspondence (TNA HO 45/3628), Hanley received its Royal Charter of Incorporation in 1857, amended by Public General Act 20 & 21 Vict. c. 10 (Parliamentary Archives YHL/PO/PU/1/1857/20and21V1n42; Royal Assent gazetted 17 July 1857, London Gazette Issue 22022, p. 2476). Subsequent notices record the December 1857 Order in Council on Borough of Hanley burial grounds (Issue 22069, pp. 4244–4279) and the Borough’s 1 February 1859 adoption of the Local Government Act 1858 (Issue 22225, p. 415), establishing the civic framework later celebrated by Northwood Park’s 1907 jubilee opening. | [TNA HO 45/3628 (24–29 Apr 1851 — Home Office Hanley Incorporation Correspondence)](https://discovery.nationalarchives.gov.uk/details/r/C5096738); [Parliamentary Archives YHL/PO/PU/1/1857/20and21V1n42 (1857 — Public General Act 20 & 21 Vict. c. 10 Amending Hanley Charter)](https://discovery.nationalarchives.gov.uk/details/r/c422544f-2d81-466f-806e-c57197a6f590); [London Gazette Issue 22022, p. 2476 (17 Jul 1857 — Royal Assent to 20 & 21 Vict. c. 10 Amending Hanley Charter)](https://www.thegazette.co.uk/London/issue/22022/page/2476); [London Gazette Issue 22069, pp. 4244–4279 (4 Dec 1857 — Order in Council for Borough of Hanley Burial Grounds)](https://www.thegazette.co.uk/London/issue/22069/page/4244) (+8 more) |
+| **1852–2015** | **Corridor Co-operatives, Workingmen’s Clubs & Retail (Burslem Co-op, Bucknall, Abbey Hulton & Birches Head)**:  Primary records span from Burslem Industrial Co-operative Society (FS 8/12/378b, 1852; SRO D3319/A) and Hanley Equitable Pioneers (FS 8/8/252, 1859) through Glass Street and Eastwood Vale Workingmen’s Clubs (BT 31/9266/68856; LG 33610), McIlroys Stores Hanley (BT 31/33001/234078), Abbey Hulton WMC (LG 43616, 1965), Burslem Co-op 3751 R mergers into United Co-operatives Ltd (LG 48887–49477, 1982–1983), Bucknall WMC at Grove House (Notice L-56345-1005, 2001), and Birches Head Gardeners Club (Issue 61387, 2015). | [TNA FS 8/12/378b (C6632380) — Burslem Industrial Co-operative Society Registration File (1852–1863)](https://discovery.nationalarchives.gov.uk/details/r/C6632380); [Staffs RO D3319/A (N13774381) — Burslem & District Industrial Co-operative Society Ltd Minutes & Financial Records (1904–1971)](https://discovery.nationalarchives.gov.uk/details/r/N13774381); [The London Gazette, Issue 43616, p. 3352 (2 April 1965) — Abbey Hulton Working Men's Club & Institute (Reg. No. 1236W, 16 Blakelow Road)](https://www.thegazette.co.uk/London/issue/43616/page/3352); [The London Gazette, Issue 48971, p. 5982 (4 May 1982) — North Staffs Co-operative Dairy (Leek New Road, Sneyd Green) Merger & Transfer Notice](https://www.thegazette.co.uk/London/issue/48971/page/5982) (+3 more) |
 | **1853–1934** | **Milton Benefit Building Society, Chapelry & Schools**:  Primary civic, ecclesiastical, and educational records chart Milton’s Victorian and interwar growth: Smallthorn, Norton-in-the-Moors and Milton Benefit Building Society (1853–1872, TNA FS 6/198/96STAFF), the 15 September 1865 Order in Council creating the Consolidated Chapelry of St Philip & St James (London Gazette Issue 23014, p. 4463; benefice grants Issues 32965 & 33547), Milton Council School files (TNA ED 21/15898, ED 21/15899, ED 21/39737), and the 1898 OS Boundary Record Map (TNA OS 31/2684). | [TNA FS 6/198/96STAFF (1853–1872 — Smallthorn Norton-in-the-Moors and Milton Benefit Building Society)](https://discovery.nationalarchives.gov.uk/details/r/C6630936); [The London Gazette, Issue 23014, p. 4463 (15 Sep 1865 — Order in Council creating the Consolidated Chapelry of St Philip and St James, Milton)](https://www.thegazette.co.uk/London/issue/23014/page/4463); [TNA ED 21/15898 (1876–1914 — Milton Council School, former Norton-in-the-Moors Boys' National School)](https://discovery.nationalarchives.gov.uk/details/r/C5088398); [TNA ED 21/15899 (1883–1913 — Milton Girls' and Infants' Council School)](https://discovery.nationalarchives.gov.uk/details/r/C5088399) (+4 more) |
+| **1853–1985** | **Caldon Canal Sanitary-Ware & China Works (Cauldon Place, Eastwood, Trent Sanitary & Twyfords)**:  Primary records trace 130 years of corridor sanitary-ware production: John Ridgway’s 1853 Board of Health correspondence at Cauldon Place (TNA MH 13/84/37) and 1873 Vienna Exhibition water-closets (LG 23941), George Howson’s 1893–1894 Eastwood Sanitary Works designs (BT 51/75/225140; LG 26369), T. W. Twyford’s 1894 Cliffe Vale catalogue and 1970 18-acre freehold (LG 45188), Johnson Brothers’ 1918–1925 Trent Sanitary Works plant drawings (DDX 1219/1/109) and 1976 20M-gallon Caldon Canal water abstraction licence (LG 46847), and the 1985 Commons debate recording 1,100 Twyfords workers in Stoke-on-Trent. | [TNA MH 13/84/37 (C16291957) — General Board of Health Letter to John Ridgway, Cauldon Place, Staffordshire Potteries (7 January 1853)](https://discovery.nationalarchives.gov.uk/details/r/C16291957); [The London Gazette, Issue 23941, p. 342 (24 January 1873) — Vienna Universal Exhibition Exhibitor No. 696: T. C. Brown-Westhead, Moore & Co., Cauldon Place, Hanley (Water-Closets & Basins)](https://www.thegazette.co.uk/London/issue/23941/page/342); [TNA BT 51/75/225140 (C10195978) — Registered Design No. 225140 (Class 4 Sanitary Earthenware), George Howson, Eastwood Sanitary Works, Hanley (8 January 1894)](https://discovery.nationalarchives.gov.uk/details/r/C10195978); [T. W. Twyford (1894), Catalogue of Sanitary Specialities, Cliffe Vale Potteries, Hanley (IA twyfordscatalogu00twtw)](https://archive.org/details/twyfordscatalogu00twtw) (+4 more) |
 | **1857–1971** | **Northwood Schools — National, Church of England, Council & Nursery Schools**:  Sixteen primary archival records document Northwood’s schools from Ward & Son’s 1857–1865 architectural plans for Northwood National School (Staffs RO D812/4/68-80) and enrolled Chancery trust deeds (TNA C 54/15235/1, 1858; C 54/16905/20, 1868; C 54/18043/31 & C 54/18010/11, 1877) through Board of Education building grants (ED 103/66/47, School No. 6061) and 1881–1971 elementary, junior council, Cromer Road, senior girls’, voluntary primary, and nursery school files (ED 21/16152–16153, ED 21/39747–39750, ED 21/61064–61065, ED 161/13194, and ED 69/623), corroborated by VCH Staffordshire Vol. 8 pp. 307–328 and the preserved c.1957 Northwood Junior School photograph. | [Staffs RO D812/4/68-80 (1857–1865 — Northwood National School Architectural Plans by Ward & Son)](https://discovery.nationalarchives.gov.uk/details/r/e021a305-8877-4b99-961b-0716094cc1b7); [TNA C 54/15235/1 (1858 — Enrolled Charitable Trust Deed for School in Northwood)](https://discovery.nationalarchives.gov.uk/details/r/C19124473); [TNA C 54/16905/20 (1868 — Trust Deed for Addition to Northwood National Schools)](https://discovery.nationalarchives.gov.uk/details/r/C19279498); [TNA C 54/18043/31 (1877 — Trust Deed to Enlarge Northwood Church of England School)](https://discovery.nationalarchives.gov.uk/details/r/C19302079) (+14 more) |
 | **1858–1927** | **Hanley Municipal Cemetery (1860), Bucknall Gas Supply & Municipal Utilities**:  Order in Council 22126 (10 April 1858) vested Burial Board powers in Hanley Borough Council, leading to Hanley Municipal Cemetery opening in 1860 (Grade II Chapels NHLE 1220184; Lodges NHLE 1195844, 1290460) and churchyard closures from 1866 (Gazette 22928). Companion records document 1864 Bucknall gas supply (Gazette 22913; SCA SD 2005), 1890–1891 Cemetery Road electric lighting (Gazette 26109; POWE 12/135), 1906 Leek Road sewage works land conveyance (SCA SD4842/35/2), and the 1926–1927 Stoke-on-Trent Corporation Acts. | [The London Gazette, Supplement 22126, p. 1843 (10 April 1858) — Order in Council vesting Burial Board powers in Hanley Borough Council](https://www.thegazette.co.uk/London/issue/22126/page/1843); [The London Gazette, Issue 22928, p. 127 (10 January 1865) — Order in Council closing overcrowded Hanley and Shelton churchyards from 31 December 1866](https://www.thegazette.co.uk/London/issue/22928/page/127); [The London Gazette, Issue 22913, p. 5506 (18 November 1864) — Hanley Gas Consumers Company Bill covering Hanley, Norton-in-the-Moors and Bucknall township](https://www.thegazette.co.uk/London/issue/22913/page/5506); [The London Gazette, Issue 26109, p. 6485 (25 November 1890) — Hanley Electric Lighting Provisional Order naming Cemetery Road](https://www.thegazette.co.uk/London/issue/26109/page/6485) (+6 more) |
 | **1859 / 1860 / 1864** | **Biddulph Valley Railway & Bucknall & Northwood Station**:  Authorised by the North Staffordshire Railway Branches Act 1854 (17 & 18 Vict. c. cxciv; 1853 Gazette Issue 21496; Parliamentary Archives plans YHL/PO/PB/3/plan1854/P10 & C12 and committee evidence YHC/CL/PB/2/22/43), the Biddulph Valley mineral line behind the future terrace had a partial ceremonial opening on 3 August 1859, opened fully to mineral traffic in 1860, and opened to passenger services on 1 June 1864 following Board of Trade inspections (TNA MT 6/28/30, MT 6/28/41, MT 6/31/2, and MT 6/49/1). Companion mineral branches were authorised by the Longton, Adderley Green and Bucknall Railway Acts of 1866 (29 & 30 Vict. c. clxxiv), 1872 (35 & 36 Vict. c. xlviii), and 1894 Transfer Act (57 & 58 Vict. c. xciii), backed by TNA BT 41, MT 6, RAIL 532/46–47, RAIL 1053/62/94 (1873 fatal derailment report), RAIL 1057/3039, and London Gazette Issue 27619 (1903). | [North Staffordshire Railway Branches Act 1854 (17 & 18 Vict. c. cxciv)](https://www.legislation.gov.uk/ukla/Vict/17-18/194/contents/enacted); [Longton, Adderley Green and Bucknall Railway Act 1866 (29 & 30 Vict. c. clxxiv)](https://www.legislation.gov.uk/ukla/Vict/29-30/174/contents/enacted); [Longton, Adderley Green and Bucknall Railway Act 1872 (35 & 36 Vict. c. xlviii)](https://www.legislation.gov.uk/ukla/Vict/35-36/48/contents/enacted); [Longton, Adderley Green and Bucknall Railway (Transfer) Act 1894 (57 & 58 Vict. c. xciii)](https://www.legislation.gov.uk/ukla/Vict/57-58/93/contents/enacted) (+28 more) |
@@ -3478,8 +4572,10 @@ Complete chronological ledger of all **151 verified timeline entries** from Deep
 | **2 Sep 1884** | **Earliest Verified Abbey Road Tradesman — Elijah Brookes (29 Abbey Road)**:  Elijah Brookes, Machinist, of 29 Abbey Road, Hanley registered Design No. 12184 (Class 1 metal goods: toasting forks) on 2 September 1884 (TNA BT 51/7/12184 / C10158607) — the earliest verified National Archives primary tradesman/resident record along the Abbey Road corridor. | [TNA BT 51/7/12184 (2 Sep 1884 — Elijah Brookes, Machinist, 29 Abbey Road, Hanley)](https://discovery.nationalarchives.gov.uk/details/r/C10158607) |
 | **1885–1924** | **Hanley Bowling Club (1885), Port Vale FC Companies & Meakin Cricket**:  Board of Trade company files record Hanley Bowling and Recreation Club Co Ltd (1885, BT 31/3557/21754) and Port Vale’s early companies (BT 31/14825/22615, BT 31/7232/51133, 1906 team photo COPY 1/502/36, 1907 Cobridge EGM), alongside Meakin cricket archives (D4245/5/1, D4998/C/5) and North Staffordshire Railway bowls medallions (RAIL 532/73). | [The National Archives BT 31/3557/21754 (1885–c. 1916) — Company No. 21754: Hanley Bowling and Recreation Club Company Ltd](https://discovery.nationalarchives.gov.uk/details/r/C4816309); [The National Archives BT 31/14825/22615 (1886–c. 1932) — Company No. 22615: Burslem Portvale Football and Athletic Company Ltd](https://discovery.nationalarchives.gov.uk/details/r/C4892768); [The National Archives BT 31/7232/51133 (1897–c. 1916) — Company No. 51133: Port Vale Association Football Club Ltd](https://discovery.nationalarchives.gov.uk/details/r/C4838747); [The National Archives COPY 1/502/36 (2 October 1906) — Stationers’ Hall copyright registration: group photograph of Burslem Port Vale Football Club](https://discovery.nationalarchives.gov.uk/details/r/C9663423) (+3 more) |
 | **1889–1899** | **Home Office Abandoned Mine Plans & Ubberley Miners’ Eight Hours Petition**:  The 1889 Home Office List of Abandoned Mines logged deposited abandonment plans for Holly Greave & Ubberley Hall, Ubberley Hall Nos. 4 & 5 Pits, Ivy House, and Moss Fields; a decade later, on 2 May 1899, Ubberley Colliery miners petitioned the House of Commons in support of the Mines (Eight Hours) Bill. | [Home Office (1889), List of the Plans of Abandoned Mines Deposited in the Home Office — Holly Greave & Ubberley Hall, Ubberley Hall Nos. 4 & 5 Pits, Ivy House & Moss Fields](https://archive.org/details/listplansabando00offigoog); [UK Parliament Hansard (HC Deb 2 May 1899) — Mines (Eight Hours) Bill: Petition from Ubberley Colliery miners](https://hansard.parliament.uk/commons/1899-05-02/debates/eeb71f70-ce5a-4955-a894-992a7e66a034/) |
+| **1892–1894** | **Hanley School Board Organised Science School (1892) & Municipal Secondary School (1894)**:  Hansard (5 March 1901) documents Hanley School Board’s 1892 application for a Standard VII organised science school with a chemical laboratory and art room, founding Staffordshire School No. 4730 — Hanley Municipal Secondary School (later Hanley High School) in 1894 (Board of Education 1904 register). | [UK Parliament Hansard HC Deb 5 March 1901 — Hanley School Board 1892 Standard VII Organised Science School Loan](https://hansard.parliament.uk/Commons/1901-03-05/debates/6b0b0f2c-7ca8-4bf5-95aa-181f8f17856b/CivilServicesAndRevenueDepartmentsEstiments1901%E2%80%932(VoteOnAccount)); [Board of Education List of Secondary Schools (1904, IA 1904schools) — Staffordshire School No. 4730, Hanley Municipal Secondary School (founded 1894)](https://archive.org/details/1904schools); [TNA ED 70/3783 (C3420555) — Hanley Municipal Secondary School, Staffordshire (1906–1917)](https://discovery.nationalarchives.gov.uk/details/r/C3420555) |
 | **1893–1969** | **Milton Corridor Industry: Hardman’s Tar Works, British Aluminium & Bullers**:  Primary industrial and railway records anchor Milton’s manufacturing corridor: Josiah Hardman’s tar distilling and chemical works (1873 partnership Issue 24036, 1878 anthracene patent Issue 24652, 1897 estate notice Issue 26845, and 1922 Chancery capital reduction TNA J 13/9617 & Issue 32738); Board of Trade NSR file for Milton Junction to Cheddleton Junction (1893, TNA MT 6/629/4) and 7 January 1918 accident register entry for J. Mould (TNA RAIL 491/1062/1954); British Aluminium Company Ltd (1894 incorporation TNA BT 31/5856/41104, 1897–1913 Milton wages/purchase books SD 2018, 1904 Chancery reduction J 13/3628, 1936 LMS vibration measurements RAIL 792/4); and Bullers Ltd (1890 incorporation BT 31/4891/32518 & BT 34/726/32518, 1900 winding-up Issue 27186, 1909 conveyor plan DDX 1219/1/57, 1919 NSR siding RAIL 532/185, 1951–1966 site plans 4531/2/1–11, and 1969 Leek New Road Traffic Order Issue 44772). | [The London Gazette, Issue 24036 p. 5083 (18 Nov 1873 — Josiah Hardman & Co., Tar Distillers, Milton Partnership Notice)](https://www.thegazette.co.uk/London/issue/24036/page/5083); [The London Gazette, Issue 24652 p. 6939 (3 Dec 1878 — Josiah Hardman, Milton Anthracene Patent Petition)](https://www.thegazette.co.uk/London/issue/24652/page/6939); [The London Gazette, Issue 26845 p. 2270 (23 Apr 1897 — Josiah Hardman Estate Notice, d. 2 Oct 1896)](https://www.thegazette.co.uk/London/issue/26845/page/2270); [The London Gazette, Issue 32738 p. 6036 (1922 — Josiah Hardman Ltd & Reduced Capital Reduction Notice)](https://www.thegazette.co.uk/London/issue/32738/page/6036) (+17 more) |
 | **1893–1899** | **Potteries Lead Poisoning Inquiry (C.7240), Arlidge & Trade Glaze Assays**:  Building on J. T. Arlidge’s 1892 Hygiene, Diseases and Mortality of Occupations (Wellcome yb4b65uj), the 1893 Potteries Committee of Inquiry (C.7240, Wellcome px3u7h7w) documented 42% bronchitis mortality in Stoke and Hanley and 150–200°F oven-drawing heat, followed by William Burton’s 1899 Hanley potbanks dry-glaze PbO% assays (Wellcome tfgdgda4) and Home Office files on Potteries lead poisoning, the 1898 Lady Inspector appointment, 1899 inquests, and 1900–1906 works returns (TNA HO 45/9851–9853/B12393E, HO 45/9933/B26610, HO 45/9988/X74420, HO 45/10420/R69). Wider Potteries occupational context. | [Wellcome yb4b65uj / b20420171 (1892 — J. T. Arlidge, The hygiene, diseases and mortality of occupations: dippers & glost-placers p. 310; potters' asthma p. 338)](https://wellcomecollection.org/works/yb4b65uj); [Wellcome px3u7h7w / C.7240 (1893 — Potteries Committee of Inquiry: 42% bronchitis mortality in Stoke & Hanley; Thomas Edwards on 150–200°F oven-drawing heat)](https://wellcomecollection.org/works/px3u7h7w); [Wellcome tfgdgda4 / b28128205 (1899 — William Burton, The use of lead compounds in pottery: Hanley potbanks dry-glaze PbO% assays & Dr Folker p. 55)](https://wellcomecollection.org/works/tfgdgda4); [TNA HO 45/9851/B12393E (1892–1900 — FACTORIES: Potteries. Lead Poisoning, Vol. 1)](https://discovery.nationalarchives.gov.uk/details/r/C4739974) (+5 more) |
+| **26 Jul 1894** | **Formal Opening of Hanley Municipal Electricity Works**:  The Telegraphic Journal and Electrical Review (27 July 1894) confirms that the Mayor formally started Hanley Municipal Electricity Works on 26 July 1894, corroborated by the 1897 and 1907 Municipal Year Books (£46,110 initial capital growing to £93,774 and 923 consumers by 1905). | [The Telegraphic Journal and Electrical Review, Vol. 35, No. 870 (27 July 1894) — Formal Opening of Hanley Municipal Electricity Works on 26 July 1894](https://archive.org/details/sim_electrical-review_1894-07-27_35_870); [The Municipal Year Book of the United Kingdom (1897) — Hanley Municipal Electricity Works Capital (£46,110) & Lighting Undertaking](https://archive.org/details/municipalyearbo1897unse_0); [The Municipal Year Book of the United Kingdom (1907) — Hanley Municipal Electricity Works (£93,774 Capital & 923 Consumers by 1905)](https://archive.org/details/municipalyearboo1907unse) |
 | **1895** | **Creation of Wellington Ward, County Borough of Hanley**:  An 1895 Order in Council gazetted in The London Gazette divided Hanley into municipal wards, placing the Abbey Road / Northwood corridor within Wellington Ward. | [The London Gazette, Issue 26671 p. 5638 (15 Oct 1895 — Hanley Ward No. 5 Wellington Ward)](https://www.thegazette.co.uk/London/issue/26671/page/5638); [The National Archives, Kew — HO 45/9899/B18902: Home Office — Wards, Hanley, Staffordshire (1895)](https://discovery.nationalarchives.gov.uk/details/r/C4742907); [The London Gazette, Issue 26624, p. 2772 (14 May 1895) — Privy Council Order: Hanley County Borough Ward Boundaries](https://www.thegazette.co.uk/London/issue/26624/page/2772) |
 | **1895–1907** | **Potteries Tramway No. 15, Northwood Ward & Birches Head Annexation**:  Statutory notices document late-Victorian and Edwardian boundary and transport shifts: Potteries Tramway No. 15 along Bucknall-road, Bucknall New-road, and Ivy House-road (29 Nov 1895, London Gazette Issue 26684, p. 6923), Ecclesiastical Commissioners schemes for Bucknall-cum-Bagnall and Caverswall / Ash Hall plot 474 (Issues 26625 & 27504), Northwood ward creation (1895, VCH Vol. 8 pp. 157–173), Birches Head annexation to Hanley (1905), and Northwood Park opening (1907). | [The London Gazette, Issue 26684, p. 6923 (29 Nov 1895 — Potteries Tramway No. 15 along Bucknall-road, Bucknall New-road, and Ivy House-road)](https://www.thegazette.co.uk/London/issue/26684/page/6923); [The London Gazette, Issue 26625, p. 2861 (17 May 1895 — Ecclesiastical Commissioners scheme for Bucknall-cum-Bagnall)](https://www.thegazette.co.uk/London/issue/26625/page/2861); [The London Gazette, Issue 27504, pp. 8667–8669 (16 Dec 1902 — Order in Council altering boundaries between Bucknall-cum-Bagnall and Caverswall, Ash Hall plot 474)](https://www.thegazette.co.uk/London/issue/27504/page/8667); [VCH Staffordshire Vol. 8 pp. 157–173 (Hanley 1857 Charter of Incorporation & Local Government)](https://www.british-history.ac.uk/vch/staffs/vol8/pp157-173) (+7 more) |
 | **1897–1919** | **Bucknall Isolation Hospital, MOH Mortality Series & Hanley Sewage Plant**:  Digitized Hanley and Stoke-on-Trent Medical Officer of Health reports document Bucknall Isolation Hospital across Victorian and Edwardian epidemics: 122 scarlet fever removals in 1893 (Wellcome y2fw37n3), 121 removals in 1894 with 1.6% hospital mortality versus 7.3% home mortality (unzmf9fq), 159 removals and the 1897 LGB smallpox ban, 279 removals in 1898 (mjcnvnuj), 1900–1902 Rural District returns (4,808 population), 1904 Joint Hospital Board typhoid bed plans, Bucknall New Road returns, and the Hanley experimental sewage plant report (nhusfgvk, ad4kapfc), 1909–1913 pavilion surveys (161 beds; 776 patients), and Stanfield TB Hospital accommodation (TNA MH 48/310, 1912–1919). | [Wellcome Collection (y2fw37n3) — Hanley County Borough Medical Officer of Health Annual Report (1893: 122 scarlet fever removals to Bucknall Isolation Hospital)](https://wellcomecollection.org/works/y2fw37n3); [Wellcome Collection (unzmf9fq) — Hanley County Borough Medical Officer of Health Annual Report (1894: 121 Bucknall Hospital removals; 1.6% hospital vs 7.3% home scarlet fever mortality)](https://wellcomecollection.org/works/unzmf9fq); [Wellcome Collection / Internet Archive — Hanley County Borough MOH Annual Report (1897, pp. 7–8): LGB smallpox ban at Bucknall Hospital & 159/216 scarlet fever removals](https://archive.org/details/b29410009/page/7/mode/1up); [Wellcome Collection (mjcnvnuj) — Hanley County Borough Medical Officer of Health Annual Report (1898: 279 scarlet fever removals to Bucknall Isolation Hospital)](https://wellcomecollection.org/works/mjcnvnuj) (+8 more) |
@@ -3488,12 +4584,14 @@ Complete chronological ledger of all **151 verified timeline entries** from Deep
 | **c.1900–1910** | **Trent Terrace Construction (41 Bays)**:  41 terraced bays built between Leek Road and the Biddulph Valley line in Flemish bond with Staffordshire blue-brick plinths, chequer string courses, dentil eaves and keystone-and-bracket hood lintels. Measured EPC floor areas average ~77 m² across 28 certificates across 27 bays (26 houses, flat 938a, and shop 938). | [ST1 6AT EPC Terrace Census (28 certificates)](https://find-energy-certificate.service.gov.uk/find-a-certificate/search-by-postcode?postcode=ST1+6AT); [964 Leek Road Listing & Facade](https://www.onthemarket.com/details/12615548/) |
 | **1900–1926** | **1900 Potteries Strike, Britain’s First Whitley Council (1918) & 1926 Coal Lockout**:  As Trent Terrace opened in 1900, the Board of Trade Strikes Report (cu31924091712293, pp. 74, 190) recorded the 26 March–28 May 1900 Potteries Earthenware Strike involving 20,000 workers and 640,000 lost working days. Following the 1912 national coal dispute (HC Deb 26 March 1912) and wartime pottery arbitrations (TNA LAB 2/139/IC2887/1916), Parliamentary Secretary Mr. Bridgeman confirmed in the Commons on 23 April 1918 that pottery formed Britain’s first National Joint Industrial (Whitley) Council—tracked in Ministry of Labour files (LAB 2/452/IR277/1921, LAB 83/1692)—before the 1926 coal lockout hit North Staffordshire collieries (HL Deb 5 July 1926). | [Board of Trade Dept. of Labour Statistics (1914), Report on Strikes and Lock-Outs in 1913 (pp. 74, 190) — 1900 Potteries Earthenware Strike (20,000 Workers & 640,000 Lost Days)](https://archive.org/details/cu31924091712293/page/74/mode/1up); [TNA FS 7/26/1253 (C7185036) — Registry of Friendly Societies: Staffordshire Potteries Operative Cratemakers Society (1900–1902)](https://discovery.nationalarchives.gov.uk/details/r/C7185036); [TNA FS 12/214 (C3008642) — Trade Union Annual Returns: National Society of Pottery Workers (1914–1919)](https://discovery.nationalarchives.gov.uk/details/r/C3008642); [TNA FS 12/196 (C3008598) — Trade Union Annual Returns: National Association of Colliery Overmen, Deputies & Shotfirers (North Staffordshire Area, 1912–1950)](https://discovery.nationalarchives.gov.uk/details/r/C3008598) (+7 more) |
 | **1902–1955** | **Hanley High, Art & Technical Schools & Mining Subsidence Relocation**:  Post-elementary pathways for corridor youths stretched from Hanley School of Design (TNA ED 29/132, 1866–1902), Hanley Higher Grade School (ED 21/510, 1892–1905), and Potteries Pupil Teachers’ Centre (ED 57/21, 1899–1902) to Hanley Secondary/High School (ED 35/2275; HM Inspectorate reports ED 109/5309, 5313, 9084/10) and Hanley Technical Evening School (ED 41/645, 1921–26). Underground coal extraction forced major engineering intervention: Commons debates of 14 December 1937 and 24 April 1945 record £22,000 reinforced-concrete underpinning across six Stoke-on-Trent schools and mining subsidence displacing Hanley High School boys toward Bucknall. | [TNA ED 29/132 (C1785164) — Hanley School of Design, Staffordshire: Science and Art Department Endowment & Building File (1866–1902)](https://discovery.nationalarchives.gov.uk/details/r/C1785164); [TNA ED 21/510 (C5072024) — Hanley Higher Grade School, Staffordshire: Public Elementary School File (1892–1905)](https://discovery.nationalarchives.gov.uk/details/r/C5072024); [TNA ED 57/21 (C1792444) — Hanley, Staffordshire: Potteries Pupil Teachers Centre Training File (1899–1902)](https://discovery.nationalarchives.gov.uk/details/r/C1792444); [TNA ED 35/2275 (C3592984) — Stoke-on-Trent, Hanley Secondary School (S.7445): Board of Education Secondary Institution General File (1902–1921)](https://discovery.nationalarchives.gov.uk/details/r/C3592984) (+6 more) |
+| **1 May 1903** | **Education Act 1902 Appointed Day for Hanley & Stoke-on-Trent**:  London Gazette Issue 27537 (24 March 1903, Orders of Appointment Nos. 8 & 17, pp. 1976 and 1980) appointed 1 May 1903 as the transfer date vesting school board powers in Hanley County Borough and Stoke-on-Trent Borough. | [The London Gazette, Issue 27537, p. 1976 (24 March 1903) — Order of Appointment No. 8: Education Act 1902 Appointed Day (1 May 1903) for Hanley County Borough](https://www.thegazette.co.uk/London/issue/27537/page/1976); [The London Gazette, Issue 27537, p. 1980 (24 March 1903) — Order of Appointment No. 17: Education Act 1902 Appointed Day (1 May 1903) for Stoke-on-Trent Borough](https://www.thegazette.co.uk/London/issue/27537/page/1980); [TNA ED 53/469 (C4246072) — Stoke-on-Trent Secondary Education Major File (1905–1906)](https://discovery.nationalarchives.gov.uk/details/r/C4246072) |
 | **1903–1953** | **Northwood Park (1907 Jubilee Opening) & Surrounding Housing**:  Northwood Park opened in 1907 to mark the 50th anniversary of Hanley’s 1857 Charter of Incorporation (VCH Staffordshire Vol. 8 pp. 142–154). Surrounding residential development along Baskerville Road and Eaton Street is documented in Staffordshire Record Office deeds and mortgages (D4452/1/1/1, 1903–1953; D3272/1/17/4/47, 1909) and Ministry of Health housing site records (TNA HLG 49/414, 1922–1940), paired with the preserved c.1910 Park Terrace postcard. | [Staffs RO D4452/1/1/1 (1903–1953 — Eaton Street & Baskerville Road House Mortgages)](https://discovery.nationalarchives.gov.uk/details/r/c7a6a680-fd79-414a-bd88-1dd17fc1eebe); [Staffs RO D3272/1/17/4/47 (1909 — Baskerville Road, Northwood Conveyance)](https://discovery.nationalarchives.gov.uk/details/r/f85267c1-0962-47d4-a816-cfb86aa5bd65); [TNA HLG 49/414 (1922–1940 — Eaton Street & Northwood Park Sites, Stoke-on-Trent)](https://discovery.nationalarchives.gov.uk/details/r/C3239543); [VCH Staffordshire Vol. 8 pp. 142–154 (Turnpike Act 3 & 4 Vict. c. 116, Northwood Park 1907 & William Ridgway’s Hamlet)](https://www.british-history.ac.uk/vch/staffs/vol8/pp142-154) (+1 more) |
 | **1904–1928** | **Hanley Post Office Construction, GPO Telephone Takeover & Automatic Exchange**:  Following parliamentary questions on Hanley Post Office accommodation (27 Jul 1899) and telegraph staffing (5 Apr 1905), the Office of Works contracted Messrs. Meiklejohn on 23 September 1904 to erect the new Hanley Post Office (TNA WORK 13/181), whose 24 October 1906 opening photograph was registered at Stationers’ Hall (COPY 1/502/443). Hansard debates of 1909–1914, TNA T 1/11452/16048 (1912 Hanley Telephone Exchange chief clerk), SRO 3399/Parcel 27, NDO 20/46 (1917–1918 savings bank amalgamation), and the 20 March 1928 Commons question on Hanley telephone operators trace the GPO telephone takeover through automatic exchange conversion. | [UK Parliament Hansard (HC Deb 27 July 1899) — Hanley Post Office Accommodation Question](https://hansard.parliament.uk/commons/1899-07-27/debates/1ac63e5e-2aaf-46e3-8d92-c7b2e518bab6/debate); [TNA WORK 13/181 (C2134509) — Hanley Post Office Erection Contract with Messrs. Meiklejohn (23 September 1904)](https://discovery.nationalarchives.gov.uk/details/r/C2134509); [UK Parliament Hansard (HC Deb 5 April 1905) — Hanley Telegraph Staff and Duties at Stoke](https://hansard.parliament.uk/commons/1905-04-05/debates/cc36482b-42f2-4a06-8c26-3d9014c23281/debate); [TNA COPY 1/502/443 (C9663827) — Copyright Registration: Photograph of Opening the New Post Office, Hanley, Staffs (24 October 1906)](https://discovery.nationalarchives.gov.uk/details/r/C9663827) (+9 more) |
 | **1910–1915** | **Lloyd George "Domesday" Valuation Survey**:  Every hereditament on Trent Terrace recorded with owner, occupier, rent and plot number in TNA field books IR 58/79861–80011 and record plan IR 132/6/128 (Staffordshire XII.14 SE, Bucknall). | 1910 Valuation Survey Field Books (IR 58); [1910 Valuation Record Plan (Staffs XII.14 SE)](https://discovery.nationalarchives.gov.uk/details/r/C1657094); [The National Archives, Kew — IR 132/6/126: 1910 Valuation Office record map, Staffordshire XII.14 NW (Hanley)](https://discovery.nationalarchives.gov.uk/details/r/C1657092); [The National Archives, Kew — IR 132/6/127: 1910 Valuation Office record map, Staffordshire XII.14 SW (Hanley)](https://discovery.nationalarchives.gov.uk/details/r/C1657093) (+2 more) |
 | **1913** | **All Saints, Hanley Consolidated Chapelry Assigned**:  An Order in Council published in The London Gazette (1913) assigned the consolidated chapelry of All Saints, Hanley, reorganising the ecclesiastical boundaries immediately south-west of the Trent Terrace corridor. | [The London Gazette, Issue 28710 p. 2714 (15 Apr 1913 — Consolidated Chapelry of All Saints, Hanley & Berry Hill Colliery Pumping Station along Leek Road)](https://www.thegazette.co.uk/London/issue/28710/page/2714) |
 | **1913–1918** | **Earliest Hanley Attestation & WWI Fallen (Confirmed & Unconfirmed Lead)**:  W. Callear (16, Trent-terr., Hanley) appears in John Bull on 19 Jul 1913 — the earliest exact-date Hanley postal attestation, lowering the attested floor to No. 16 — followed by Sam Brereton (No. 41, 7 Nov 1914). Pte Francis James Leese (No. 24) is confirmed killed in action 21 Mar 1918 (Arras Memorial, CWGC 782781); a secondary Fallen Railwaymen lead also links Pte Frank Proctor (No. 77, NSR apprentice fitter, d. 15 Aug 1918 aged 18, Londonderry City Cemetery), retained as unconfirmed pending primary address verification. | [John Bull, #372 Vol. 15 (19 Jul 1913, p. 107)](https://archive.org/details/john-bull/1910-1919/1913/John%20Bull%20%230372v015%20%281913-07-19%29%20%28BNA%29/page/n35/mode/1up?q=%22Trent-terr%22); [John Bull, #440 Vol. 17 (7 Nov 1914)](https://archive.org/details/john-bull/1910-1919/1914/John%20Bull%20%230440v017%20%281914-11-07%29%20%28BNA%29/page/n30/mode/1up?q=%22Trent+Terrace%22); [CWGC Casualty 782781 (Pte F. J. Leese)](https://www.cwgc.org/find-records/find-war-dead/casualty-details/782781/francis-james-leese/); [Fallen Railwaymen 47800 (Pte F. Proctor)](https://fallenrailwaymen.omeka.net/items/show/47800) |
 | **1913–1974** | **Birches Head RC School & Hamilton Road / Birches Head Lane Deeds**:  Primary school and property deeds trace Birches Head’s residential growth: Hamilton Road copyhold land deeds (1820–1906, Staffs RO D4452/1/29/1/1), the 17 October 1910 Norwich Union fire insurance certificate for No. 38 Hamilton Road (D4452/1/29/1/2), Birches Head Roman Catholic School files (1913–1974, TNA ED 21/16123, ED 21/39678, ED 161/13210), and Birches Head Lane deeds including the 1930 Col. Ralph Sneyd conveyance (D4452/4/12/5). | [TNA ED 21/16123 (1913–1917 — Hanley Birches Head Roman Catholic School, School No. 115/33A)](https://discovery.nationalarchives.gov.uk/details/r/C5088623); [TNA ED 21/39678 (1922–1935 — Birches Head Roman Catholic School interwar file)](https://discovery.nationalarchives.gov.uk/details/r/C5258996); [TNA ED 161/13210 (1916–1974 — Birches Head RC Junior and Infants primary school file)](https://discovery.nationalarchives.gov.uk/details/r/C3699218); [Staffordshire RO D4452/1/29/1/1 (1820–1906 — Hamilton Road, Birches Head copyhold land deeds)](https://discovery.nationalarchives.gov.uk/details/r/bdbaaeb3-f409-42a1-bf76-1ddfe8f3cbb6) (+2 more) |
+| **1913** | **Stoke-on-Trent Electricity Accounts Amalgamated Around Hanley Central Station**:  The Electrical Review (10 October 1913, p. 574) reports Stoke-on-Trent Town Council seeking Local Government Board sanction to unify its federated electricity accounts because the central generating station in Hanley supplied the other district works. | [The Electrical Review, Vol. 73, No. 1872 (10 October 1913, p. 574) — Stoke-on-Trent Electricity Account Amalgamation Around Hanley Central Generating Station](https://archive.org/details/sim_electrical-review_1913-10-10_73_1872); [The London Gazette, Issue 32824, p. 3541 (18 May 1923) — Stoke-on-Trent Corporation Electricity Supply Order Notice](https://www.thegazette.co.uk/London/issue/32824/page/3541); [The London Gazette, Issue 34512, p. 3261 (20 May 1938) — North West Midlands Joint Electricity Authority Provisional Order Notice](https://www.thegazette.co.uk/London/issue/34512/page/3261) |
 | **1914–1919** | **Corridor War Memorials & Northwood Royal Marines Labour Corps Attestations**:  WWI Royal Marines Labour Corps attestations document Northwood, Hanley-born men John Challinor (TNA ADM 157/3497/6) and Joseph Bailey (ADM 157/3511/37). Local remembrance across the corridor is anchored by five verified Staffordshire war memorials: Bucknall War Memorial obelisk (WMO 110138 / IWM 13666), CWGC Stoke-on-Trent Crematorium Screen Wall at Carmountside (WMO 255614 / IWM 38416), Men of Birches Head WWI Window at St Matthew’s Church (WMO 279947 / IWM 83860), and Holy Trinity Church Northwood WWI & WWII tablets (WMO 283884 / IWM 83839 & WMO 283885 / IWM 83841). | [TNA ADM 157/3497/6 (1914–1919) — Royal Marines Labour Corps Attestation: John Challinor (born Northwood, Hanley)](https://discovery.nationalarchives.gov.uk/details/r/C16310250); [TNA ADM 157/3511/37 (1914–1919) — Royal Marines Labour Corps Attestation: Joseph Bailey (born Northwood, Hanley)](https://discovery.nationalarchives.gov.uk/details/r/C16385257); [War Memorials Online 110138 / IWM WMR 13666 — Bucknall War Memorial (A52 Werrington Road)](https://www.warmemorialsonline.org.uk/memorial/110138/); [War Memorials Online 255614 / IWM WMR 38416 — CWGC Stoke-on-Trent Crematorium Screen Wall, Carmountside](https://www.warmemorialsonline.org.uk/memorial/255614/) (+4 more) |
 | **1914–1922** | **WWI Home Front: Liquor Control, Ubberley Food Control & Demobilisation**:  Stoke-on-Trent Medical Officer of Health reports for 1914 and 1917 (Wellcome UKMHL b30139326, b30139351), the 18 April 1916 Staffordshire Defence of the Realm Liquor Control Order (London Gazette Issue 29552, p. 4019), 1918 Commons debates including the 12 March 1918 prosecution of Eliza Bancaster of Brassington Farm, Ubberley at Hanley under wartime maximum-price food control and the 31 July 1918 Fuel and Lighting Order debate, plus Ministry of Labour interrupted-apprenticeship records for Hanley (TNA LAB 2/477/T10590/1919) document WWI Home Front regulation and post-war readjustment. | [Wellcome UKMHL / Internet Archive (b30139326) — Stoke-on-Trent Medical Officer of Health Annual Report (1914: Outbreak of WWI)](https://archive.org/details/b30139326); [The London Gazette, Issue 29552, p. 4019 (18 April 1916) — Defence of the Realm (Liquor Control) Order for Staffordshire](https://www.thegazette.co.uk/London/issue/29552/page/4019); [Wellcome UKMHL / Internet Archive (b30139351) — Stoke-on-Trent Medical Officer of Health Annual Report (1917: WWI Home Front)](https://archive.org/details/b30139351); [UK Parliament Hansard (HC Deb 19 February 1918) — Temporary Male Civilian Clerks (War Bonus) & WWI Home Front Administration](https://hansard.parliament.uk/commons/1918-02-19/debates/84405091-3dc5-40ab-9675-58631da037a6/debate) (+3 more) |
 | **1916–1920** | **WWI National Poison Gas Cylinder Depot & Matron Ellen Payne M.B.E. (H.M. Cylinder Depot)**:  Beginning with a 1916 Bucknall Saw Mills contract and nationalised in July 1917 (Cadman lease, Staffs RO D4452/2/3/1/1), the Ministry of Munitions operated H.M. Cylinder Depot on the Abbey Road / Leek Road corridor. Pringle et al. (Nov 2026, BJMH 12(3):153–171) document over 650,000 cylinders processed by an all-female processing workforce and cite TNA WO 142/253 and MUN 5/383/1600/14 (treating the 1918 accident table sum 2,273 vs stated 2,255 and Sowry’s 69-of-70 outcomes cautiously). Dr Frank Shufflebotham’s 1920 paper (Proc. R. Soc. Med. 13:84; misspelled "Shufflebottom" in BJMH footnote 49) confirms the October 1918 North Staffordshire Infirmary oxygen wards. HMSO History of the Ministry of Munitions (Vol. 11) records 459 gas-escape incidents, The Builder (9 Jan 1920, p. 32) advertises surplus cylinders at "Cylinder Depot, Abbey-road, Hanley, Staffs.", and the 1920 Honours lists award the M.B.E. to Matron Ellen Payne of the Bucknall Ambulance Station. | [Pringle et al. (Nov 2026), H.M. Cylinder Depot, Bucknall — British Journal for Military History 12(3):153–171](https://www.bjmh.org.uk/index.php/bjmh/article/download/1999/2101/2527); [Dr Frank Shufflebotham (1920), Medical Aspects of Chemical Warfare — Proc. R. Soc. Med. 13:84 (Oct 1918 North Staffs Infirmary Oxygen Wards)](https://journals.sagepub.com/doi/pdf/10.1177/003591572001302229); TNA WO 142/253 — Chemical Warfare / H.M. Cylinder Depot Bucknall Lead; TNA MUN 5/383/1600/14 — Ministry of Munitions Bucknall Cylinder Depot Lead (+16 more) |
@@ -3504,6 +4602,7 @@ Complete chronological ledger of all **151 verified timeline entries** from Deep
 | **1922–1923** | **George Henry Dutton at 81 Trent Terrace (Deed of Assignment)**:  The London Gazette (10 April 1923, Issue 32813, p. 2696) records a Deed of Assignment dated 30 November 1922 for George Henry Dutton, "of 215, Leek-road, Abbey Hulton, Stoke-on-Trent, Potter’s Manager, formerly carrying on business as a Grocer at 81, Trent-terrace, Hanley" — establishing No. 81 as the highest attested pre-1950s house number on the terrace. | [The London Gazette, Issue 32813 p. 2696 (1923)](https://www.thegazette.co.uk/London/issue/32813/page/2696); [The London Gazette, Issue 33100, p. 7320 (6 Nov 1925 — Simeon Gould, Retired Cratemaker, 82 Abbey-road, Hanley, d. 9 Sep 1925)](https://www.thegazette.co.uk/London/issue/33100/page/7320) |
 | **1923–1937** | **Stoke-on-Trent Corporation Act 1923, Omnibus Regulation & 1937 Transport Bill**:  Following Bucknall’s 1922 incorporation into Stoke-on-Trent, the Stoke-on-Trent Corporation Act 1923 (13 & 14 Geo. 5 c. cvii), the 31 July 1923 Commons debate on Clause 107 omnibus regulation, and the 3 March 1937 North Staffordshire Road Transport Board Bill governed municipal bus and road transport along the Leek Road corridor, alongside the 1932 Gazette notice for George Washington of 79 Werrington Road, Bucknall. | [UK Local Act 13 & 14 Geo. 5 c. cvii (1923) — Stoke-on-Trent Corporation Act 1923](https://www.legislation.gov.uk/ukla/Geo5/13-14/107/contents/enacted); [UK Parliament Historic Hansard — HC Deb 31 July 1923: Stoke-on-Trent Corporation Bill Clause 107 (Omnibus Regulation)](https://hansard.parliament.uk/commons/1923-07-31/debates/1b1ee4b5-4a73-4814-9441-7d18cfa53b71/); [The London Gazette — Issue 33850, Supplement p. 4980 (29 July 1932): George Washington, 79 Werrington Road, Bucknall Notice](https://www.thegazette.co.uk/London/issue/33850/supplement/4980); [UK Parliament Historic Hansard — HC Deb 3 March 1937: North Staffordshire Road Transport Board Bill](https://hansard.parliament.uk/commons/1937-03-03/debates/63c5fa96-bf44-416f-8fae-f3c64ca9802a/) (+2 more) |
 | **1925–1937** | **Abbey Hulton 39.376-Acre Housing Acquisition (1925) & Urban Allotments**:  UK Parliament Hansard (29 June 1925) records Stoke-on-Trent Corporation’s proposal to acquire 39.376 acres of farmland for the Abbey Hulton Housing Scheme, followed by 1937 parliamentary debates on urban allotment tenure citing Stoke-on-Trent MP Ellis Smith. | [UK Parliament Hansard (HC Deb 29 June 1925) — Abbey Hulton Housing Scheme: Stoke-on-Trent Corporation proposal to acquire 39.376 acres of farmland for municipal housing](https://hansard.parliament.uk/commons/1925-06-29/debates/f9368761-fbc0-4717-9550-133ebc4e2694/AbbeyHulton(HousingScheme)); [UK Parliament Hansard (HC Deb 18 March 1937) — Allotments: parliamentary debate on urban allotment tenure citing Stoke-on-Trent MP Ellis Smith](https://hansard.parliament.uk/Commons/1937-03-18/debates/1a866f3a-729a-4189-953d-bf0848790cfd/debate); [Staffordshire Record Office D5569/1/81 (31 December 1920) — Draft conveyance of allotment gardens in Normacot, Longton, Stoke-on-Trent Borough](https://discovery.nationalarchives.gov.uk/details/r/985c1dad-c9bf-4345-8680-b7eff06bc44e); [The London Gazette, Issue 28803, p. 1393 (20 February 1914) — Statutory notice for Hanford Allotments, Trentham, Staffordshire](https://www.thegazette.co.uk/London/issue/28803/page/1393) |
+| **1925–1935** | **North West Midlands Joint Electricity Authority & Hanley Power Station Wayleaves**:  Ministry of Labour industrial relations records (TNA LAB 2/797, 1925–1929), NWMJEA wayleave orders (POWE 12/411; SRO D5457/B/2/9), and Gazette notices (LG 33922, 1933) document regional electricity integration across the Hanley and Caldon Canal power corridor. | [TNA LAB 2/797 (C5988546) — Ministry of Labour Industrial Relations File: North West Midlands Electricity Undertaking (1925–1929)](https://discovery.nationalarchives.gov.uk/details/r/C5988546); [TNA POWE 12/411 (C3324917) — Overhead Lines, Wayleaves & Special Orders: North West Midlands Joint Electricity Authority (1935)](https://discovery.nationalarchives.gov.uk/details/r/C3324917); [Staffs RO D5457/B/2/9 — Wayleave Agreement: Earl of Shrewsbury and North West Midlands Joint Electricity Authority (1935)](https://discovery.nationalarchives.gov.uk/details/r/9df1d57c-3175-4849-b049-5bd2dde14c01); [The London Gazette, Issue 33922, p. 1865 (17 March 1933) — North West Midlands Joint Electricity Authority Statutory Notice](https://www.thegazette.co.uk/London/issue/33922/page/1865) |
 | **1926** | **Bucknall Sandholes Refuse Tip, Sanitation & Infant Welfare Centre (1926 MOH)**:  Stoke-on-Trent’s 1926 Medical Officer of Health report documents 616 refuse loads tipped at Bucknall Sandholes, rural cesspit-emptying intervals, attendances at the Bucknall Infant Welfare Centre, and a local scarlet fever attack rate of 2.26 per 1,000. | [Wellcome Collection / Internet Archive — Stoke-on-Trent MOH Annual Report (1926, pp. 30–31, 33, 61): 616 refuse loads at Bucknall Sandholes tip, cesspit emptying intervals, Bucknall Infant Welfare Centre & scarlet fever rate (2.26/1,000)](https://archive.org/details/b30139429/page/30/mode/1up) |
 | **1927–1965** | **Sun Street Greyhound Stadium (1927–1965) & Port Vale’s 1950 Move**:  Northern Greyhound Racers (Hanley) Ltd (TNA BT 31/41131–41132/225196) operated Sun Street Greyhound Stadium from 1927 until voluntary liquidation in 1964–1965 (Gazette 43327 & 43610), while 1950–1977 Hansard debates document Port Vale’s move from Hanley’s Old Recreation Ground, school playing fields, and Stoke-on-Trent’s 1977 urban leisure pilot. | [The National Archives BT 31/41131/225196 (1927–1965) — Company No. 225196: Northern Greyhound Racers (Hanley) Ltd (F Vol.), proprietors of Sun Street Greyhound Stadium](https://discovery.nationalarchives.gov.uk/details/r/C5035280); [The National Archives BT 31/41132/225196 (1927–1965) — Company No. 225196: Northern Greyhound Racers (Hanley) Ltd (A Vol.), Sun Street Greyhound Stadium corporate file](https://discovery.nationalarchives.gov.uk/details/r/C5035281); [The London Gazette, Issue 43327, p. 4431 (19 May 1964) — Northern Greyhound Racers (Hanley) Ltd voluntary winding-up notice naming Sports Stadium Proprietors](https://www.thegazette.co.uk/London/issue/43327/page/4431); [The London Gazette, Supplement 43610, p. 3129 (26 March 1965) — Northern Greyhound Racers (Hanley) Ltd final winding-up meeting notice](https://www.thegazette.co.uk/London/issue/43610/supplement/3129) (+3 more) |
 | **1929–1971** | **Methodist Church Union & Post-War Corridor Chapel Cancellations**:  Following the Methodist Church Union Act 1929 (19 & 20 Geo. 5 c. lix), London Gazette Issue 33791 (19 January 1932, p. 439) registered Abbey Hulton Primitive Methodist Church and Clifford Street Baptist Church, Hanley for marriages. Post-war consolidation later brought Registrar General marriage cancellations for Ebenezer Methodist Chapel (1965, Issue 43699) and Townsend Methodist Chapel (1968, Issue 44645) on Ruxley Road, Bucknall, and Cauldon Road Methodist Chapel, Hanley (1971, Issue 45377). | [Methodist Church Union Act 1929 (19 & 20 Geo. 5 c. lix) — Statutory Union of Wesleyan, Primitive, and United Methodist Churches (1932)](https://www.legislation.gov.uk/ukla/Geo5/19-20/59); [The London Gazette, Issue 33791, p. 439 (1932 — PDF-verified marriage registration of Abbey Hulton Primitive Methodist Church)](https://www.thegazette.co.uk/London/issue/33791/page/439); [The London Gazette, Issue 33791, p. 439, Notice 031 (19 January 1932) — Marriage Registration of Baptist Church, Clifford Street, Hanley](https://www.thegazette.co.uk/London/issue/33791/page/439#notice-031); [The London Gazette, Issue 43699, p. 6235 (1965) — Marriage Registration Cancellation of Ebenezer Methodist Chapel, Ruxley Road, Bucknall](https://www.thegazette.co.uk/London/issue/43699/page/6235) (+2 more) |
@@ -3513,6 +4612,7 @@ Complete chronological ledger of all **151 verified timeline entries** from Deep
 | **1932–1968** | **St Matthew, Birches Head Conventional District, Parish & 1959 Church**:  London Gazette ecclesiastical orders (Issues 33877, 34448, 35241, 39678, 40176, Supplement 40438) trace St Matthew, Birches Head from Curate in Charge grants (1932–1941) to the 24 October 1952 Order in Council constituting the new parish, corroborated by Lambeth Palace district map (ECE/11/7/88/5) and church architectural plans by Hennings, Homer & Lynch (CC/ARCH/4/20/6, built by Tom Foster & Sons Ltd, completed 1959) and Staffs RO records (D6671, B/C/12/8/5). | [The London Gazette, Issue 33877, p. 6803 (28 Oct 1932 — Grant for Curate in Charge of St Matthew, Birches Head Conventional District)](https://www.thegazette.co.uk/London/issue/33877/page/6803); [The London Gazette, Issue 34448, p. 6729 (29 Oct 1937 — Further grant for Curate in Charge of St Matthew, Birches Head)](https://www.thegazette.co.uk/London/issue/34448/page/6729); [The London Gazette, Issue 35241, p. 4601 (8 Aug 1941 — Ecclesiastical Commissioners table linking Northwood vicarage with St Matthew, Birches Head)](https://www.thegazette.co.uk/London/issue/35241/page/4601); [The London Gazette, Issue 39678, pp. 5589–5590 (24 Oct 1952 — Order in Council constituting the new parish of St Matthew, Birches Head)](https://www.thegazette.co.uk/London/issue/39678/page/5589) (+6 more) |
 | **1932–1950** | **Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)**:  Statutory dust and lead controls culminated in the Pottery (Silicosis) Regulations 1932 (London Gazette 33829 p. 3414), 1947 Health Regulations (38097 p. 4807), 1949 draft inquiry (38518 p. 388; TNA LAB 14/1014), and the Pottery (Health and Welfare) Special Regulations 1950 (38822 p. 417; S.I. 1950/65), backed by TNA PIN 12, LAB 2, LAB 62, and LAB 14 files, Stoke City Archives silicosis registers (SD4842/1/61), and Commons debates (1913 lead statistics; 11 May 1948 recording 73 Stoke-on-Trent Silicosis Medical Board certifications in 1947; 1 Feb 1949 North Staffs miners’ pneumoconiosis; 13 Jul 1950 disabled workers). Wider Potteries occupational context. | [London Gazette Issue 33829 p. 3414 (27 May 1932 — Notice of Pottery Silicosis Regulations, 1932; in force 1 July 1932)](https://www.thegazette.co.uk/London/issue/33829/page/3414); [London Gazette Issue 38097 p. 4807 (14 Oct 1947 — Notice of Pottery Health Special Regulations, 1947)](https://www.thegazette.co.uk/London/issue/38097/page/4807); [London Gazette Issue 38518 p. 388 (21 Jan 1949 — Notice of Draft Pottery Health and Welfare Special Regulations)](https://www.thegazette.co.uk/London/issue/38518/page/388); [London Gazette Issue 38822 p. 417 (24 Jan 1950 — Notice of Pottery Health and Welfare Special Regulations, 1950; S.I. 1950 No. 65)](https://www.thegazette.co.uk/London/issue/38822/page/417) (+17 more) |
 | **1933–1981** | **Abbey Hulton Housing & Sutton Dwellings Trust Estate**:  Abbey Hulton’s interwar and post-war housing expansion is anchored in House of Commons Hansard debates — the 29 June 1925 Abbey Hulton housing scheme (39.376 acres), the 7 February 1933 Sutton Dwellings Trust Stoke-on-Trent scheme, and the 25 May 1943 Abbey Hulton corporation estate — alongside Ministry of Health and Housing files (TNA HLG 49/422, 1927–1930; HLG 23/1508, 1934; HLG 23/24585, 1945; HLG 23/25616, 1947; HLG 112/29, 1957–1958). The William Richard Sutton Dwellings Trust’s Abbey Hulton archive is preserved at The London Archives (ACC/2983, ACC/2983/221, ACC/2983/219 indexed tenants register, ACC/2983/255/1-46 provincial photographs, and ACC/2983/298). | [House of Commons Hansard (29 June 1925, Vol. 185) — Abbey Hulton Housing Scheme (39.376 acres)](https://hansard.parliament.uk/Commons/1925-06-29/debates/f9368761-fbc0-4717-9550-133ebc4e2694/); [TNA HLG 49/422 (1927–1930 — Stoke-on-Trent Abbey Hulton Housing Site File)](https://discovery.nationalarchives.gov.uk/details/r/C3239551); [House of Commons Hansard (7 February 1933, Vol. 274) — Sutton Dwellings Trust Stoke-on-Trent Scheme](https://hansard.parliament.uk/Commons/1933-02-07/debates/15f24f58-22db-4e6d-90c7-fefb057c4661/); [TNA HLG 23/1508 (1934 — Ministry of Health Abbey Hulton Housing Order)](https://discovery.nationalarchives.gov.uk/details/r/C4035319) (+10 more) |
+| **1933–1938** | **Interwar Corridor School Expansion (Carmountside, Broom Street & Grove)**:  Board of Education files trace the opening and expansion of Carmountside Junior and proposed Senior Council Schools (ED 21/39688–39689, 61014), Broom Street Council School (ED 21/39683, 61006), Grove Council School (ED 21/39715, 61038), and Hanley High School (ED 35/5916–5917). | [TNA ED 21/39688 (C5259006) — Carmountside Junior Council School, Stoke-on-Trent (1933–1935)](https://discovery.nationalarchives.gov.uk/details/r/C5259006); [TNA ED 21/39689 (C5259007) — Carmountside Proposed Senior Council School, Stoke-on-Trent (1934–1935)](https://discovery.nationalarchives.gov.uk/details/r/C5259007); [TNA ED 21/61014 (C5311028) — Carmountside Junior Council School, Stoke-on-Trent (1936–1938)](https://discovery.nationalarchives.gov.uk/details/r/C5311028); [TNA ED 21/61006 (C5311020) — Broom Street Council School, Hanley, Stoke-on-Trent (1937)](https://discovery.nationalarchives.gov.uk/details/r/C5311020) (+1 more) |
 | **1935–1939** | **Interwar Leek Road Housing & Abbey Road Electricity Mains Diversion**:  The Electrical Review records 86 houses approved on Leek Road, Bucknall for J. Withington (8 Mar 1935, p. 35) and a £2,300 diversion of electricity mains in Abbey Road, Hanley (3 Mar 1939, p. 27), alongside interwar municipal estates along the corridor (Leek Road, Hanley: 172 houses; Newhouse Farm, Bucknall: 508; Townsend, Bucknall: 262), Trent (formerly Leek Road) Council Infants’ School (opened 1913), branch libraries at Abbey Hulton (1938) and Bucknall (1955), and Lawn Cemetery on Leek Road (1940). | [The Electrical Review (8 Mar 1935, p. 35 — 86 Houses, Leek Road, Bucknall)](https://archive.org/details/sim_electrical-review_1935-03-08_116_2989/page/35/mode/1up); [The Electrical Review (3 Mar 1939, p. 27 — Abbey Road Mains Diversion)](https://archive.org/details/sim_electrical-review_1939-03-03_124_3197/page/27/mode/1up); [VCH Staffordshire Vol. 8 pp. 259–271 (County Borough since 1910 — Housing Estates & Libraries)](https://www.british-history.ac.uk/vch/staffs/vol8/pp259-271); [VCH Staffordshire Vol. 8 pp. 307–328 (Stoke-on-Trent Schools — Trent Infants, Bucknall & Northwood Schools)](https://www.british-history.ac.uk/vch/staffs/vol8/pp307-328) (+1 more) |
 | **1935–1939** | **Hanley Deep Pit Edward Medal (1935) & Parker’s Burslem Brewery Transfer (1939)**:  London Gazette Issue 34192 (23 August 1935, p. 5409) recorded an Edward Medal gallantry award following a roof fall at Hanley Deep Colliery (TNA COAL 74/1309, COAL 80/1551), while Gazette Issue 34702 (6 October 1939, p. 6737) and SCA SD1273 document Parker’s Burslem Brewery’s corporate asset transfer across North Staffordshire tied houses. | [The London Gazette, Issue 34192, p. 5409 (23 August 1935) — Hanley Deep Colliery Edward Medal Citation](https://www.thegazette.co.uk/London/issue/34192/page/5409); [The National Archives, Kew — COAL 74/1309: Hanley Deep Colliery — National Coal Board records (1970)](https://discovery.nationalarchives.gov.uk/details/r/C5822668); [The National Archives, Kew — COAL 80/1551: Hanley Deep Colliery — NCB photographic / technical record (1951)](https://discovery.nationalarchives.gov.uk/details/r/C4721820); [The London Gazette, Issue 34702, p. 6737 (6 October 1939) — Parker's Burslem Brewery asset transfer notice](https://www.thegazette.co.uk/London/issue/34702/page/6737) (+1 more) |
 | **1935–1972** | **Hanley Slum Clearance, NHS Clinics & NCB Mineworker Housing**:  Ministry of Health and Housing files trace Stoke-on-Trent public health surveys (TNA MH 66/906, 910, 912; MH 52/730 Shelton dispensary, MH 52/731 infectious diseases, MH 52/733 Charles Street Hanley clinic, DT 33/1540 NSRI), Planning Scheme 506 (HLG 4/2152, 1925–1938), Hanley Housing Confirmation Order No. 6 (HLG 23/5733, 1935), Hanley Clearance Area No. 17 (HLG 47/870, 1936–1937), Nelson Place Hanley CPO (HLG 23/28853, 1950), the 1962–1963 National Coal Board mineworker housing agreement with Stoke-on-Trent City Council (POWE 52/5), and R. B. Cant MP’s 27 November 1972 Commons speech on Stoke-on-Trent Central urban renewal. | [TNA HLG 4/2152 (C3582282) — Stoke-on-Trent County Borough (Authority No. 1680): Planning Scheme File 506 (1925–1938)](https://discovery.nationalarchives.gov.uk/details/r/C3582282); [TNA MH 66/906 (C3214019) — Ministry of Health Public Health Survey Report for Stoke-on-Trent County Borough (1931)](https://discovery.nationalarchives.gov.uk/details/r/C3214019); [TNA MH 52/730 (C1883675) — Stoke-on-Trent County Borough: New Dispensary at Shelton (1934–1936)](https://discovery.nationalarchives.gov.uk/details/r/C1883675); [TNA HLG 23/5733 (C4039544) — Stoke-on-Trent County Borough: Hanley No. 6 Housing Confirmation Order (1935)](https://discovery.nationalarchives.gov.uk/details/r/C4039544) (+9 more) |
@@ -3520,6 +4620,7 @@ Complete chronological ledger of all **151 verified timeline entries** from Deep
 | **1937–1939** | **Resident G. J. Timmis Serves as Lord Mayor & Deputy Lord Mayor**:  Alderman George James Timmis, J.P. (61 Trent Terrace) served as Lord Mayor of Stoke-on-Trent for 1937–38 alongside Lady Mayoress Gladys Timmis, attending the Michelin Athletic Club Sports Day in June 1938; the 28 July 1938 Abbey Road land dedication deed (D4452/2/3/1/9) was executed during his mayoral term. The 1938 North Staffordshire Royal Infirmary Annual Report (Wellcome b31702104) records Lady Mayoress Gladys Timmis selecting the 1938 Pottery Queen on 16 June 1938 and the Lord Mayor and Lady Mayoress presenting a £237 16s. 6d. Mayoral Ball donation; the May 1938 Incorporated Accountants’ Journal records his civic apology; and the 1938 Longton Hospital Annual Report (Wellcome b31695358, 27 January 1939) attests him serving as Deputy Lord Mayor. | [Michelin Athletic Club Index (June 1938)](https://www.staffsnameindexes.org.uk/default.aspx?Index=Q&LastName=Timmis&Part=0&YearFrom=1938&YearTo=1938); [Who's Who in Staffordshire (1934) — G. J. Timmis](https://www.thepotteries.org/people/timmis_geo.htm); [Staffordshire RO D4452/2/3/1/9 (28 Jul 1938 Abbey Road Deed of Dedication, £21)](https://discovery.nationalarchives.gov.uk/details/r/19a61226-8a23-44ce-a625-71ba79115355); [Longton Hospital Annual Report 1938 (27 Jan 1939 — Alderman G. J. Timmis, Deputy Lord Mayor)](https://archive.org/details/b31695358) (+3 more) |
 | **1937–1945** | **Holditch Colliery Rescue (1937) & Wartime Fire Force Area No. 25**:  Mines Department files (POWE 8/966, POWE 10/155) and London Gazette Issue 34539 record the 1937 Holditch Colliery rescue operations and Edward Medals, while TNA HO 187/534 and HO 192/944 document Stoke-on-Trent’s wartime Fire Force Area No. 25. | [The National Archives POWE 8/966 (1937) — Mines Department accident and rescue report for the 1937 Holditch Colliery disaster in North Staffordshire](https://discovery.nationalarchives.gov.uk/details/r/C6036173); [The National Archives POWE 10/155 (1937–1938) — Mines Inspectorate file on the Grand Prix International du Courage et du Devouement following North Staffordshire mine rescue operations](https://discovery.nationalarchives.gov.uk/details/r/C3324227); [The London Gazette, Issue 34539, p. 5047 (5 August 1938) — Edward Medal and gallantry awards for North Staffordshire colliery rescue teams at Holditch Colliery](https://www.thegazette.co.uk/London/issue/34539/page/5047); [The National Archives, Kew — HO 187/534: National Fire Service Area 25 wartime operational layout (Stoke-on-Trent)](https://discovery.nationalarchives.gov.uk/details/r/C3367601) (+1 more) |
 | **1938–1939** | **Commons Debates on Hanley & Stoke-on-Trent Mining Subsidence**:  Parliamentary debates on the Coal Bill (8 February 1938) and Mining Subsidence Bill (17 February 1939) highlighted acute coal-mining subsidence across Hanley and Stoke-on-Trent, citing the £60,000 replacement cost of Hanley High School and damage to Fenton sewage works. | [UK Parliament Hansard (HC Deb 8 February 1938) — Coal Bill: New Clause on Mining Subsidences (Hanley & Stoke-on-Trent)](https://hansard.parliament.uk/commons/1938-02-08/debates/8645db4f-51dc-46db-86dd-daa37466b43f/); [UK Parliament Hansard (HC Deb 17 February 1939) — Mining Subsidence Bill: Hanley High School (£60,000 replacement) & Fenton sewage works damage](https://hansard.parliament.uk/commons/1939-02-17/debates/843019a0-923a-460f-89c5-000b49999056/) |
+| **1938–1947** | **North West Midlands JEA Confirmation Acts (1938–1946) & 1947 Nationalisation Vesting**:  Three Local Acts (1 & 2 Geo. 6 c. xiii, 7 & 8 Geo. 6 c. ix, 9 & 10 Geo. 6 c. xix), Ministry of Fuel & Power station enquiry files (POWE 12/638–710), Treasury borrowing files (T 163/134/2), and Hansard (25 June 1947) trace NWMJEA governance through electricity nationalisation. | [North West Midlands Joint Electricity Authority Order Confirmation Act 1938 (1 & 2 Geo. 6 c. xiii)](https://www.legislation.gov.uk/ukla/Geo6/1-2/13); [North West Midlands Joint Electricity Authority Order Confirmation Act 1944 (7 & 8 Geo. 6 c. ix)](https://www.legislation.gov.uk/ukla/Geo6/7-8/9); [North West Midlands Joint Electricity Authority Order Confirmation Act 1946 (9 & 10 Geo. 6 c. xix)](https://www.legislation.gov.uk/ukla/Geo6/9-10/19); [TNA T 163/134/2 (C1703858) — Treasury File: North West Midlands Joint Electricity Authority Increase of Borrowing Powers (1939–1945)](https://discovery.nationalarchives.gov.uk/details/r/C1703858) (+1 more) |
 | **1939–1952** | **Strongford Power Station Refusal & Meaford A/B Generating Stations**:  Ministry of Power files and London Gazette notices trace regional electricity generation serving Stoke-on-Trent: the 1939 public inquiry, objections, and refusal of consent for the proposed Strongford/Barlaston power station (TNA POWE 12/637; Gazette Supplement 34614, p. 2348), wartime establishment of Meaford generating station (POWE 12/703; Gazette Issue 35292, p. 5676), and post-war siting of Meaford "B" generating station (POWE 14/172, 1947–1952). | [TNA POWE 12/637 (C3325485) — Proposed Strongford/Barlaston Power Station: Public Enquiry, Objections, and Refusal of Consent (1939)](https://discovery.nationalarchives.gov.uk/details/r/C3325485); [The London Gazette, Supplement 34614, p. 2348 (1939) — North West Midlands Joint Electricity Authority Strongford Power Station Notice](https://www.thegazette.co.uk/London/issue/34614/supplement/2348); [TNA POWE 12/703 (C3325490) — Establishment of Meaford Generating Station, North Staffordshire (1940–1949)](https://discovery.nationalarchives.gov.uk/details/r/C3325490); [The London Gazette, Issue 35292, p. 5676 (1941) — North West Midlands Joint Electricity Authority Meaford Generating Station Notice](https://www.thegazette.co.uk/London/issue/35292/page/5676) (+1 more) |
 | **1939–1953** | **WWII Stoke-on-Trent Shelters, OKW Target Maps, Evacuation & Civil Defence Honours**:  Home Office and Ministry of Works files document public air-raid shelter conversion of Campbell Place tunnel (TNA HO 207/1071; WORK 28/178), Slippery Pit tunnel (HO 207/1144), Clough Street covered footpath (WORK 28/179), and disposal of Staffordshire wardens posts (HO 207/1142), alongside Board of Education evacuation files (ED 134/186, ED 66/137), 13th Bn North Staffordshire Home Guard (WO 199/3365), ROF Swynnerton accident report (SUPP 5/1212), National Farm Survey (MAF 32/606/117), and wartime planning (HLG 82/21). Stoke-on-Trent MOH reports (1940–1942) log 2,323 A.R.P. shelter inspections in 1940, 146 in 1941, and 20 shelters plus 246 static water supplies in 1942, while the 1940 Cassel Hospital (b3029907x) and Haywood Hospital (b31684993) reports record the Ash Hall evacuation and Hanley Air Raid Warden’s Service as German OKW target maps (1941–1942) plotted Industriestadt Hanley. Gazette honours (35095, 35111, 35184, 35460, 35843, 36312) recognise Deputy A.R.P. Controller Capt. Thomas Lockett, Insp. William Edward Singleton, W. A. Calderbank, and Etruria/Stoke gallantry awardees. | [TNA HO 207/1071 (1939–1940) — Stoke-on-Trent: Use of Campbell Place Tunnel as Public Air-Raid Shelter](https://discovery.nationalarchives.gov.uk/details/r/C3457196); [TNA HO 207/1144 (1939–1940) — Stoke-on-Trent: Use of Slippery Pit Tunnel as Public Air-Raid Shelter](https://discovery.nationalarchives.gov.uk/details/r/C3457197); [TNA HO 207/1142 (C3457205) — Region No. 9 (Midland), Staffordshire: Disposal of Air Raid Wardens Posts (1944–1950)](https://discovery.nationalarchives.gov.uk/details/r/C3457205); [TNA WORK 28/178 (C11444920) — Underground Civil Defence Accommodation: Former Canal Tunnel, Campbell Place, Stoke-on-Trent (1952)](https://discovery.nationalarchives.gov.uk/details/r/C11444920) (+39 more) |
 | **1940** | **Mossfield Colliery Explosion Inquiry & June 1940 Hanley Air Raid**:  Following the 21 March 1940 Mossfield Colliery explosion, HM Chief Inspector of Mines F. H. Wynne conducted a formal public inquiry at Hanley Town Hall (TNA POWE 8/1053–1060, POWE 26/892, Parliamentary Archives Command Paper & Commons statements); three months later, TNA HO 199/155 logged the 25/26 June 1940 wartime air raid on Hanley and Stoke-on-Trent. | [UK Parliament Hansard (HC Deb 21 March 1940) — Colliery Explosion, Mossfield, Staffordshire: Secretary for Mines morning statement](https://hansard.parliament.uk/commons/1940-03-21/debates/88fbef16-853f-4f7e-aba9-318eb814b185/); [UK Parliament Hansard (HC Deb 16 April 1940) — Mossfield Colliery Accident (Inquiry): F. H. Wynne formal inquiry at Hanley Town Hall](https://hansard.parliament.uk/commons/1940-04-16/debates/634091c5-d19d-4428-9794-b9eca994eae4/); [The National Archives, Kew — POWE 26/892: Mines Department formal investigation into the Mossfield Colliery explosion (April 1940)](https://discovery.nationalarchives.gov.uk/details/r/C2314097); [The National Archives, Kew — POWE 8/1053: Mossfield Colliery Explosion (21 March 1940) — Interim report and parliamentary questions](https://discovery.nationalarchives.gov.uk/details/r/C6036260) (+6 more) |
@@ -3528,6 +4629,7 @@ Complete chronological ledger of all **151 verified timeline entries** from Deep
 | **1 Jan 1942** | **Sneyd Colliery Explosion (57 Fatalities) & Mines Department Inquiry**:  On 1 January 1942 an explosion at Sneyd Colliery in Burslem claimed 57 North Staffordshire miners. Primary evidence is preserved across the seven-volume Mines Department inquiry (TNA POWE 8/1087–1093), disaster relief file (AST 7/586), Command Paper Cmd. 6412 (NMRS digest), six House of Commons Hansard proceedings (1925–2025), and the 1945 BEM awarded to Sneyd Collieries repairer John Edmunds (Gazette 37412). | [The National Archives, Kew — POWE 8/1087: Sneyd Colliery explosion (1 Jan 1942) — preliminary accident report & condolence letters (1942 Jan 01-1942 Dec 31)](https://discovery.nationalarchives.gov.uk/details/r/C6036294); [The National Archives, Kew — POWE 8/1088: Sneyd Colliery explosion (1 Jan 1942) — Mines Department inquiry file (1942 Jan 01-1942 Dec 31)](https://discovery.nationalarchives.gov.uk/details/r/C6036295); [The National Archives, Kew — AST 7/586: Sneyd Colliery disaster relief & assistance file (1942) (1942)](https://discovery.nationalarchives.gov.uk/details/r/C1834345); [The London Gazette, Supplement 37412, p. 323 (28 December 1945) — British Empire Medal for Sneyd Collieries Repairer John Edmunds](https://www.thegazette.co.uk/London/issue/37412/supplement/323) (+5 more) |
 | **23 Aug 1942** | **WWII Bomb Damage Behind Heath House Lane**:  A German bomb fell in a field to the rear of Heath House Lane immediately north of Trent Terrace on 23 August 1942, as recorded in Staffordshire Past Track 21244 alongside David Salt’s attributed recollection of sheltering in an Anderson shelter and local belief that the aircraft was aiming for the British Aluminium Works at Milton. | [Staffordshire Past Track 21244 (1942 Bomb Damage)](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21244); [The National Archives, Kew — HO 192/944: Ministry of Home Security air raid damage report, Stoke-on-Trent (23/24 August 1942)](https://discovery.nationalarchives.gov.uk/details/r/C643240) |
 | **18 Jun 1946** | **Alderman George James Timmis Appointed O.B.E.**:  Alderman George James Timmis, J.P. (61 Trent Terrace; Lord Mayor 1937–38; trade union District Secretary) was appointed Officer of the Order of the British Empire (O.B.E.) in the Birthday Honours, gazetted on 18 June 1946 (London Gazette Supplement 37617, p. 3124; formally gazetted 24 June 1946). | [The London Gazette, Issue 37617 pp. 3119 & 3124 (18 June 1946)](https://www.thegazette.co.uk/London/issue/37617/supplement/3124) |
+| **1946–1966** | **Post-War 1944 Act Development Plans, Broom Nursery & Corridor Secondary Schools**:  Stoke-on-Trent Education Act 1944 Development Plans (ED 152/394–395, 535), Broom Nursery School (ED 69/618), Grove and Wellington County Secondary Schools (ED 109/9084/9, ED 162/2592–2593), and SS George & Martin RC parish papers at Birches Head (BAA P261) document post-war corridor schooling. | [TNA ED 152/395 (C2171858) — Stoke-on-Trent Education Act 1944 Development Plan (1946–1956)](https://discovery.nationalarchives.gov.uk/details/r/C2171858); [TNA ED 152/535 (C2171998) — Stoke-on-Trent Education Act 1944 Development Plan Revisions (1965–1966)](https://discovery.nationalarchives.gov.uk/details/r/C2171998); [TNA ED 69/618 (C1792265) — Broom Nursery School, Hanley, Stoke-on-Trent (1957–1963)](https://discovery.nationalarchives.gov.uk/details/r/C1792265); [TNA ED 162/2592 (C281701) — Grove County Secondary School, Stoke-on-Trent (1945–1969)](https://discovery.nationalarchives.gov.uk/details/r/C281701) (+1 more) |
 | **1947–1949** | **Post-War Stoke-on-Trent Fire Service Establishment & Reinforcement Schemes**:  Following the Fire Services Act 1947 transfer from the wartime National Fire Service back to local authorities, Home Office file TNA HO 187/1671 (1947–1949) documents the post-war establishment, management, and mutual reinforcement schemes of the Stoke-on-Trent County Borough Fire Brigade. | [TNA HO 187/1671 (1947–1949) — Stoke-on-Trent County Borough Fire Brigades Establishment, Management & Reinforcement Schemes](https://discovery.nationalarchives.gov.uk/details/r/C3367862); [The National Archives, Kew — HO 207/1146: Civil Defence Region 9 — Release of requisitioned premises, Stoke-on-Trent (1945–1952)](https://discovery.nationalarchives.gov.uk/details/r/C3457195); [The National Archives, Kew — COAL 35/165: National Coal Board small-mine licence application, Botteslow, Bucknall (1947)](https://discovery.nationalarchives.gov.uk/details/r/C14506532) |
 | **1947–1961** | **Alderman Timmis NSAS Clean-Air Leadership, River Trent Debates & 1961 Health Committee Exit**:  Alderman George James Timmis (61 Trent Terrace) served as Vice-President of the National Smoke Abatement Society (1947–1957, Wellcome b20277362 & b20278524), Stoke-on-Trent delegate at the 1949 Harrogate Conference (b20277647), West Midlands Chairman (1952), and co-organiser of the 1952–53 Penkhull AGM before exiting Stoke-on-Trent’s Health Committee prior to December 1961 (Wellcome b30139727 p. 8). Parallel 1948 and 1957 Commons debates documented severe River Trent gas-liquor pollution and Hanley Sewage Works capacity limits. | [National Smoke Abatement Society Annual Reports (1947–1948, leaves 472 & 500) — Alderman G. J. Timmis Listed as Vice-President](https://archive.org/details/b20277362/page/n471/mode/1up); [National Smoke Abatement Society Harrogate Conference Delegate List (1949, leaf 332) — Ald. G. J. Timmis, O.B.E., J.P. (Stoke-on-Trent Delegate)](https://archive.org/details/b20277647/page/n331/mode/1up); [National Smoke Abatement Society Handbooks & Yearbooks (1947–1957) — Alderman G. J. Timmis Vice-President (1947–57), West Midlands Chairman (1952), Penkhull AGM (1952–53) & 1954 Pioneer Tribute](https://archive.org/details/b20278524/page/n257/mode/1up); [City of Stoke-on-Trent Annual Report on the Health of the City for 1961 (p. 8) — Health Committee Membership Confirming Alderman G. J. Timmis Exit](https://archive.org/details/b30139727/page/8/mode/1up) (+5 more) |
 | **1948–1956** | **A.52 Bucknall Bridge Strengthening & Saw Mills Private Sidings**:  Engineering (Vol. 166, p. 59, 1948; reporting Fletcher’s structural paper) documents post-war strengthening works on the A.52 Bucknall bridge, the 1948 Marketing Survey of the United Kingdom profiles the Stoke-on-Trent commercial district, and the 1956 British Railways Official Handbook of Stations confirms private rail sidings serving Bucknall Saw Mills on the Biddulph Valley line. | [Engineering, Vol. 166 p. 59 (1948 — A.52 Bucknall Bridge Strengthening, Fletcher)](https://archive.org/details/sim_engineering_july-2-december-31-1948_166/page/59/mode/1up); [Marketing Survey of the United Kingdom (1948 — Bucknall Saw Mills Private Sidings)](https://archive.org/details/marketingsurveyo0000unse); [Official Hand-Book of Stations (1956 — Bucknall & Northwood / Bucknall Saw Mills Sidings)](https://archive.org/details/officialhandbook0000brit) |
@@ -3544,7 +4646,9 @@ Complete chronological ledger of all **151 verified timeline entries** from Deep
 | **1959–1963** | **Water Board Pipe Tenders & Bucknall Hospital Pneumoconiosis Chest Ward**:  Commons questions in April 1959 and June 1960 scrutinised Staffordshire Potteries Water Board cast-iron pipe tenders, while Stoke-on-Trent’s 1963 MOH report recorded Bucknall Hospital’s post-war transition with a 32-bed adult Chest Ward treating pneumoconiosis complications. | [UK Parliament Hansard (HC Deb 14 April 1959) — Staffordshire Potteries Water Board (Cast Iron Pipes)](https://hansard.parliament.uk/commons/1959-04-14/debates/3f6ac318-2943-49c8-89b3-7f196e0b07c2/); [UK Parliament Hansard (HC Deb 19 June 1960) — Staffordshire Potteries Water Board (Tenders)](https://hansard.parliament.uk/commons/1960-06-19/debates/a56f183a-e65b-4ae2-b686-c819965adec3/); [Wellcome Collection / Internet Archive — Stoke-on-Trent MOH Annual Report (1963, p. 48): 32-bed adult Chest Ward for pneumoconiosis complications at Bucknall Hospital](https://archive.org/details/b30139740/page/48/mode/1up) |
 | **1959 (1938–1959 plan)** | **Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate**:  In the House of Commons on 22 July 1959 (HC Deb vol. 609), Dr. Barnett Stross and Parliamentary Secretary Richard Nugent debated the Leek Road widening scheme between Stoke and Milton—planned since 1938 with £40,000 plus £10,000 in grants—with Nugent’s Commons reply citing 432 casualties (15 fatal, 74 serious, 343 slight since 1938) along the corridor (parliamentary figures rather than independently audited police returns). Paired with Hansard debates on the Remploy Factory on Leek Road, Hanley (22 Mar 1949, vol. 463), the 2020 Clean Air & Stoke–Leek railway debate (20 Oct 2020, vol. 682), 1956 Bucknall Church Hall plans (CC/ARCH/4/20/11), and corridor military/directory records (1805–1945). | [HC Deb 22 Jul 1959, vol. 609 — Leek Road widening plan since 1938 (£40k + £10k grants) & 432 recorded casualties between Stoke and Milton](https://hansard.parliament.uk/commons/1959-07-22/debates/58be8279-5909-4c53-8b77-43b0191edc9e/Stoke-MiltonRoad); [HC Deb 22 Mar 1949, vol. 463 — Dr. Barnett Stross on disabled workers at the Remploy Factory, Leek Road, Hanley](https://hansard.parliament.uk/commons/1949-03-22/debates/0625c6e1-3ed9-4345-b29b-8b9c6df83a3f/RemployFactoriesStaffordshire); [HC Deb 20 Oct 2020, vol. 682 — Westminster Hall debate on Local Clean Air Targets citing Bucknall/Bentilee and reopening the Stoke-to-Leek railway line](https://hansard.parliament.uk/commons/2020-10-20/debates/D0CABBF3-A0DC-415E-A3C7-9A8E937F9A14/LocalCleanAirTargets); [Lambeth Palace Library CC/ARCH/4/20/11 (1953–1956 — Church Commissioners plans for Bucknall Church Hall, completed 1956; Rev. E. K. Victor Pearce & R. Scrivener & Sons)](https://discovery.nationalarchives.gov.uk/details/r/90bd5485-4505-49a1-87ec-2c9b526310cf) (+15 more) |
 | **1961–1980** | **Caldon Canal Preservation, Transport Act 1968 & 1974 Restoration**:  Following Ministry of Transport deliberations on the future of the Caldon Branch (1961–1964, TNA MT 124/646) and Remainder Waterway status under the Transport Act 1968 (1968 c. 73 s. 104 & Sch. 12), Department of the Environment case papers (1971–1977, TNA MT 88/310) and the 1974 British Waterways Board souvenir brochure (TNA ZLIB 3/125) document full restoration. Concurrent parish maps and orders cover Bucknall-cum-Bagnall (London Gazette Issue 43370; Staffs RO B/C/12/13/13 for St Chad, Bagnall; Lambeth Palace ECE/11/7/118/43) and St Philip & St James, Milton (ECE/11/7/102/32). | [TNA MT 124/646 (1961–1964 — Ministry of Transport file on future of Caldon Branch)](https://discovery.nationalarchives.gov.uk/details/r/C4335934); [Transport Act 1968 (1968 c. 73, Section 104 & Schedule 12 — establishing Remainder Waterway status for the Caldon Canal)](https://www.legislation.gov.uk/ukpga/1968/73/section/104/enacted); [TNA MT 88/310 (6 Sep 1971 – 31 Mar 1977 — Department of the Environment correspondence and case papers on Caldon Branch restoration)](https://discovery.nationalarchives.gov.uk/details/r/C11086789); [TNA ZLIB 3/125 (1974 — British Waterways Board souvenir brochure for Caldon Canal 1779–1974)](https://discovery.nationalarchives.gov.uk/details/r/C1866579) (+11 more) |
+| **24 Jun 1966** | **George Goodwin & Son Ltd, Potters Millers, Westwood Mills, Lichfield Street**:  London Gazette Issue 44033, p. 7296 (24 June 1966) confirms George Goodwin & Son Limited, Potters Millers, operating at Westwood Mills, Lichfield Street, Hanley alongside the Caldon Canal. | [The London Gazette, Issue 44033, p. 7296 (24 June 1966) — George Goodwin & Son Limited, Potters Millers, Westwood Mills, Lichfield Street, Hanley](https://www.thegazette.co.uk/London/issue/44033/page/7296) |
 | **1967–1968** | **Leek Road / Heath House Lane Right-Turn Prohibition Order**:  Stoke-on-Trent City Council proposed (London Gazette Issue 44479, p. 14070, 21 Dec 1967) and made (Issue 44516, p. 1396, 2 Feb 1968, signed L. K. Robinson) a traffic regulation order prohibiting right-hand turns from Leek Road, Bucknall into Heath House Lane at the northern end of Trent Terrace, operational from 5 February 1968. | [The London Gazette, Issue 44479, p. 14070 (21 Dec 1967 — Proposed Stoke-on-Trent traffic regulation order prohibiting right-hand turn from Leek Road, Bucknall into Heath House Lane)](https://www.thegazette.co.uk/London/issue/44479/page/14070); [The London Gazette, Issue 44516, p. 1396 (2 Feb 1968 — Made Stoke-on-Trent traffic regulation order prohibiting right-hand turn from Leek Road, Bucknall into Heath House Lane, operational 5 Feb 1968, signed L. K. Robinson)](https://www.thegazette.co.uk/London/issue/44516/page/1396); [The London Gazette, Notice L-55625-877 (1 Oct 1999 — Heath House Lane s. 247 highway stopping-up order SOT/35048 for 20 flats, Ref 5074/35/1/109)](https://www.thegazette.co.uk/notice/L-55625-877) |
+| **25 Mar 1969** | **Mellor Mineral Mills Ltd Canal Water Abstraction Licence at Etruria Vale**:  London Gazette Supplement 44815, p. 3189 (25 March 1969) records British Waterways Board Licence No. 3/28/1/27/C/R for Mellor Mineral Mills Ltd at Etruria Vale (OS Ref SJ 873468), continuing the 1884–1903 Etruria Vale flint-grinding tradition (LG 25404; SRO D5566/42). | [The London Gazette, Supplement 44815, p. 3189 (25 March 1969) — Mellor Mineral Mills Ltd Water Abstraction Licence 3/28/1/27/C/R at Etruria Vale (SJ 873468)](https://www.thegazette.co.uk/London/issue/44815/supplement/3189); [The London Gazette, Issue 25404, p. 4470 (14 October 1884) — Hanley / Etruria Vale Flint-Grinding Mill Statutory Notice](https://www.thegazette.co.uk/London/issue/25404/page/4470); [Staffs RO D5566/42 — Mortgage Deeds: Earthenware Manufactory, Mill & Premises Called Etruria Vale Works, Hanley (1901–1903)](https://discovery.nationalarchives.gov.uk/details/r/908c580e-4c00-45f7-9b71-341236c775bb) |
 | **1972–1974** | **River Trent Realignment (1972), EA Station 4040 & Traffic Order (1974)**:  The London Gazette (1972) records statutory works realigning the River Trent channel at Bucknall — now monitored by Environment Agency gauging station 4040 (Bucknall) within Flood Alert Area 033WAF309 — followed in 1974 by a Leek Road traffic regulation order governing the A5009 corridor. | [The London Gazette, Issue 45767 p. 10466 (1 Sep 1972 — River Trent Realignment, Bucknall to Joiner’s Square)](https://www.thegazette.co.uk/London/issue/45767/page/10466); [Environment Agency Flood-Monitoring Station 4040 (Bucknall, RLOIid 2116)](https://environment.data.gov.uk/flood-monitoring/id/stations/4040); [Environment Agency Flood Alert Area 033WAF309 (River Trent in Stoke-on-Trent)](https://check-for-flooding.service.gov.uk/target-area/033WAF309); [The London Gazette, Issue 46302 p. 6427 (30 May 1974 — Leek Road / Bucknall Road No Waiting Order)](https://www.thegazette.co.uk/London/issue/46302/page/6427) (+3 more) |
 | **1980–2013** | **All Saints / Bucknall Pastoral Measure (1980) & Corridor Chapel Registrations**:  London Gazette Issue 48195 (27 May 1980, p. 7642) formalised the Pastoral Measure 1968 Order altering the benefices of All Saints Hanley and Bucknall-cum-Bagnall, while Marriage Act 1949 s.41 notices (L-57934-250, L-58175-292, L-60658-1921733, and L-60664-1925018 on 22 October 2013) trace modern Nonconformist worship continuity including Milton Baptist Church (2–16 Meadow Street) succeeding the disused Mill Rise Road chapel. | [The London Gazette, Issue 48195, p. 7642 (27 May 1980) — Pastoral Measure 1968 Order altering All Saints Hanley and Bucknall-cum-Bagnall](https://www.thegazette.co.uk/London/issue/48195/page/7642); [The London Gazette, Notice L-57934-250 (2006) — Marriage Act 1949 s.41 corridor chapel registration](https://www.thegazette.co.uk/notice/L-57934-250); [The London Gazette, Notice L-60664-1925018 (22 October 2013) — Milton Baptist Church (2–16 Meadow Street) registered in lieu of disused Mill Rise Road chapel](https://www.thegazette.co.uk/notice/L-60664-1925018) |
 | **1991** | **River Trent Valley Footpath Diversion Order**:  The London Gazette (1991) published the statutory public footpath diversion order along the River Trent valley corridor at Bucknall. | [The London Gazette, Issue 52673 p. 14872 (1 Oct 1991 — Trentmill Road / River Trent Footpath Diversion)](https://www.thegazette.co.uk/London/issue/52673/page/14872); [The London Gazette — Issue 52622, p. 11919 (5 August 1991): Birches Head Canal Bridge 7.5-Tonne Metric Weight Restriction Order](https://www.thegazette.co.uk/London/issue/52622/page/11919) |
@@ -3636,7 +4740,8 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Statutory Heritage & Planning Designations (66 statutory heritage records across the corridor):** **3 Conservation Areas** — Caldon Canal Conservation Area Ref 21 (Stoke-on-Trent City Council, `planning.data.gov.uk/entity/44014432`), Hanley Park Conservation Area Ref 22 (Stoke-on-Trent City Council, `entity/44014438`), and Caldon Canal Conservation Area Ref 469 (Staffordshire Moorlands, `entity/44006018`); **1 Grade II* Registered Park and Garden** — Hanley Park (`1001328`, designed by Thomas H. Mawson, opened 1897); **6 Grade II* Listed Buildings** (Cheddleton Flint Mill & upper Caldon Canal industrial structures, `1038018`, `1038019`, `1038020`, `1189162`, `1189186`, `1374591`); **52 Grade II Listed Buildings** spanning Hanley, Shelton, Northwood, Bucknall, Bagnall, Abbey Hulton, and the upper Caldon Canal corridor; and **4 Scheduled Monuments** — Hulton Abbey (`1021284`), Simfields Moated Site (`1009965`), Lawn Farm Moated Site (`1011060`), and Consall Lime Kilns (`1021002`). The A5009 corridor sits within Stoke-on-Trent AQMA (`entity/35060`) and EA Flood Alert `033WAF309` (gauging station `4040`, Bucknall).
 - **Mining Remediation Authority (formerly Coal Authority) 2026 layers:** **no recorded mine entry at the property**, but dense shafts lie to the west and east (Hanley & Bucknall Colliery). 962 sits **in a gap between two bands of probable shallow workings**. The Development High Risk Area layer requires a conveyancer login; order a CON29M mining search before purchase or remortgage.
 
-- **Phase 5B + Notion Sync #48 & #49 — Bucknall Rural Farms, Hanley Fire Brigade & Berry Hill Mines Rescue, Corridor Sporting Grounds, Hanley Civic Halls, St Mary’s 1718 Rebuilding & White’s 1834 Bucknall Directory (+112 net-new primary & official sources, +13 chronological timeline milestones, +4 Local Stories; 3,914 total verified sources across `src/data/sources.ts`):** Integrates verified Staffordshire primary records spanning Bucknall farms, allotments, and endowed charities (1634–1967), Hanley Fire Brigade and Berry Hill Mines Rescue Station (1808–1996), Port Vale FC, Sun Street Greyhound Stadium, Meakin cricket, and Milton bowling clubs (1885–1999), Hanley Market Hall, Town Hall, Victoria Hall, Museum, and Theatre Royal (1813–2000), Notion Sync #48 refining `village-school-and-st-marys` with Ward (1843, pp. 295 & 527), SPRS 1920, and J. Buckler’s 1848 sepia drawing, and Notion Sync #49 archiving White’s 1834 Directory of Staffordshire p. 579 (Bucknall & Bagnall: John Brownsword beerhouse & blacksmith, Red Lion / Bowling Green / Dog & Partridge inns, George & Jane Bentley joint school, and named Bucknall trades) while keeping 1835 Pigot and 1896 Ubberley Colliery secondary leads strictly quarantined.
+- **Phase 5B + Notion Sync #48 & #49 — Bucknall Rural Farms, Hanley Fire Brigade & Berry Hill Mines Rescue, Corridor Sporting Grounds, Hanley Civic Halls, St Mary’s 1718 Rebuilding & White’s 1834 Bucknall Directory (+112 net-new primary & official sources, +13 chronological timeline milestones, +4 Local Stories; 4,244 total verified sources across `src/data/sources.ts`):** Integrates verified Staffordshire primary records spanning Bucknall farms, allotments, and endowed charities (1634–1967), Hanley Fire Brigade and Berry Hill Mines Rescue Station (1808–1996), Port Vale FC, Sun Street Greyhound Stadium, Meakin cricket, and Milton bowling clubs (1885–1999), Hanley Market Hall, Town Hall, Victoria Hall, Museum, and Theatre Royal (1813–2000), Notion Sync #48 refining `village-school-and-st-marys` with Ward (1843, pp. 295 & 527), SPRS 1920, and J. Buckler’s 1848 sepia drawing, and Notion Sync #49 archiving White’s 1834 Directory of Staffordshire p. 579 (Bucknall & Bagnall: John Brownsword beerhouse & blacksmith, Red Lion / Bowling Green / Dog & Partridge inns, George & Jane Bentley joint school, and named Bucknall trades) while keeping 1835 Pigot and 1896 Ubberley Colliery secondary leads strictly quarantined.
+- **Phase 6B + Notion Sync #50 — Corridor Schools, Sanitary-Ware Works, Hanley Power Station & Flint Mills, Co-ops/Clubs/Retail, Hanley Cemetery & Victorian Anglican Parishes (+158 net-new verified primary & official sources, +12 chronological timeline milestones, 6 promoted secondary leads; 4,402 total verified sources across `src/data/sources.ts`):** Integrates verified UK primary records across corridor secondary, nursery, and Catholic schools (1890–1973), Caldon Canal sanitary-ware and china works (1840–1985), Hanley Power Station and flint mills (1884–1969), corridor co-operatives, workingmen’s clubs, and retail stores (1852–2015), and Hanley Cemetery & Victorian Anglican corridor parishes (1833–1912), promotes 6 corroborated leads in `src/data/secondaryLeads.json`, adds Shelton (Shrewsbury), Milton (Gnosall), and LG 22731 homonym exclusions, and applies Notion Sync #50 refinements (Ward 1843 p. 527 interior inscription wording, FreeREG St Mary’s Bucknall register chronology split, and strict quarantine caveats on the Red Lion / Ind Coope 1961 and CAMRA POT/1027 leads).
 
 ````carousel
 ![BGS 1:50,000 bedrock and superficial geology at ST1 6AT](../public/images/bgs_geology_st1_6at.png)

@@ -35,11 +35,14 @@
     "\\bEastwood(?:,\\s*|\\s+(?:in\\s+)?)(?:Essex|Nottinghamshire|Notts)\\b",
     "\\bHanley\\s+(?:Castle|Swan|Child|William)\\b",
     "\\b(?:962\\s+Leek\\s+New\\s+Road|Leek\\s+New\\s+Road(?:\\s*\\(A53\\))?(?:,\\s*|\\s+(?:at|in|near|through)\\s+)(?:Cobridge|Baddeley\\s+Green|Stockton\\s+Brook|Endon|Norton\\s+Heights|Brown\\s+Edge|Burslem|Smallthorne|Chell))\\b",
-    "\\b(?:Trent[-\\s]+Terrace[^.\\n]{0,80}(?:Burton[-\\s]+upon[-\\s]+Trent|Shardlow|Litchurch|Aberystwyth|Sheffield|Crowle|Conisbrough)|(?:Burton[-\\s]+upon[-\\s]+Trent|Shardlow|Litchurch|Aberystwyth|Sheffield|Crowle|Conisbrough)[^.\\n]{0,80}Trent[-\\s]+Terrace)\\b"
+    "\\b(?:Trent[-\\s]+Terrace[^.\\n]{0,80}(?:Burton[-\\s]+upon[-\\s]+Trent|Shardlow|Litchurch|Aberystwyth|Sheffield|Crowle|Conisbrough)|(?:Burton[-\\s]+upon[-\\s]+Trent|Shardlow|Litchurch|Aberystwyth|Sheffield|Crowle|Conisbrough)[^.\\n]{0,80}Trent[-\\s]+Terrace)\\b",
+    "\\bShelton(?:,\\s*|\\s+(?:in\\s+)?)(?:Shrewsbury|Salop|Shropshire)\\b",
+    "\\bMilton(?:,\\s*|\\s+(?:in\\s+)?)Gnosall\\b"
   ],
   "excludedBankruptcyPatterns": [
     "\\blondon_gazette_1975_tanners_rd_23\\b",
     "\\b(?:issue/|Issue\\s+)46732\\b",
+    "\\b(?:issue/|Issue\\s+)22731\\b",
     "\\bReceiving\\s+Order\\b",
     "\\bDebtor['’]s\\s+Petition\\b"
   ],

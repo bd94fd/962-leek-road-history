@@ -984,9 +984,9 @@
       "sourceTitle": "thepotteries.org — Churches of Milton Index",
       "sourceUrl": "https://www.thepotteries.org/church/milton/index.htm",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-phase6b-victorian-anglican-corridor-parishes",
       "claims": [
         "Indexes Anglican and nonconformist places of worship in Milton along Leek Road."
       ],
@@ -1008,7 +1008,7 @@
           "reference": "Milton parish & chapel records"
         }
       ],
-      "notes": "Quarantined Milton church index."
+      "notes": "Quarantined Milton church index. Phase 6B promoted: corroborated by Ecclesiastical Commissioners grants LG 23493 (1869), 24574 (1878), 25349 (1884), 26843 (1897) and TNA ED 103/126/52."
     },
     {
       "id": "lead_potteries_milton_phillip_james",
@@ -3379,7 +3379,7 @@
           "notes": "Retrospective secondary compilation only, not an original conveyance or licensing register; corroborate freehold acquisition dates against original conveyances, HM Land Registry deeds, and licensing registers, and do not assume continuity between the 1851 Red Lion (William Austin, White's 1851 Directory) and the 266 Ruxley Road (formerly High Street) premises."
         }
       ],
-      "notes": "Quarantined secondary brewery-history compilation (Wave 56 / Sync #18): strictly excluded from primary archival registries and Hugging Face open dataset exports. Retrospective secondary compilation (not an original conveyance or licensing register); continuity between the 1851 Red Lion (William Austin, White's 1851 Directory) and the 266 Ruxley Road (formerly High Street) premises has not yet been proved. Phase 5A: Ind Coope (South Midlands) Ltd verified via TNA BT 31/41280–41281/24057 & London Gazette 43896/44078 (rec-phase5a-ind-coope-sport-conservation-statutory); Showell’s Stockport Brewery BT 31/7130/50289 excluded; unverified 1911 & 1955 freehold conveyance dates remain strictly quarantined."
+      "notes": "Quarantined secondary brewery-history compilation (Wave 56 / Sync #18): strictly excluded from primary archival registries and Hugging Face open dataset exports. Retrospective secondary compilation (not an original conveyance or licensing register); continuity between the 1851 Red Lion (William Austin, White's 1851 Directory) and the 266 Ruxley Road (formerly High Street) premises has not yet been proved. Phase 5A: Ind Coope (South Midlands) Ltd verified via TNA BT 31/41280–41281/24057 & London Gazette 43896/44078 (rec-phase5a-ind-coope-sport-conservation-statutory); Showell’s Stockport Brewery BT 31/7130/50289 excluded; unverified 1911 & 1955 freehold conveyance dates remain strictly quarantined. Notion Sync #50 audit: Entries 24 (Red Lion, 266 Ruxley Rd, 3 Nov 1911 with Showell’s footnote (1)) and 27 (Spring Cottage Inn, Ubberley Rd, 28 Apr 1955 without footnote (1)) both appear under \"TENURE NOT STATED BUT ASSUMED TO BE FREEHOLD\"; strictly quarantined pending original conveyance verification."
     },
     {
       "id": "lead_camra_pot_1027_red_lion_bucknall",
@@ -3416,7 +3416,7 @@
           "notes": "Secondary pub-campaign database record; corroborate closure/demolition dates against Stoke-on-Trent City Council planning/demolition notices and HMLR deeds."
         }
       ],
-      "notes": "Quarantined secondary pub-database lead (Wave 58 / Sync #19): strictly excluded from primary archival registries and Hugging Face open dataset exports. Phase 5A: Planning Data API returned 0 listed buildings at 53.02282, -2.14203; unverified Red Lion folklore and closure dates remain strictly quarantined."
+      "notes": "Quarantined secondary pub-database lead (Wave 58 / Sync #19): strictly excluded from primary archival registries and Hugging Face open dataset exports. Phase 5A: Planning Data API returned 0 listed buildings at 53.02282, -2.14203; unverified Red Lion folklore and closure dates remain strictly quarantined. Notion Sync #50 audit: CAMRA POT/1027 (Marston’s freehold, 266 Ruxley Road, ST2 9BN, closed 01/11/2016, permanently closed/demolished 18/10/2018) remains strictly quarantined as a secondary pub-campaign listing pending primary planning/demolition and HMLR deed verification."
     },
     {
       "id": "lead_geograph_5607390_5618068_red_lion_bucknall",
@@ -3502,9 +3502,9 @@
       "sourceTitle": "St Matthew, Birches Head - A Church Near You",
       "sourceUrl": "https://www.achurchnearyou.com/church/4303/",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-phase6b-victorian-anglican-corridor-parishes",
       "claims": [
         "St Matthew's is the Church of England parish church on Birches Head Road, Birches Head, Stoke-on-Trent (ST1 6LH).",
         "Linked with the Hanley Team Ministry / Christ Church Cobridge parish group, publishing the monthly parish magazine 'In Touch'."
@@ -3533,7 +3533,7 @@
           "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
         }
       ],
-      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification."
+      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification. Phase 6B promoted: corroborated alongside Hanley & Northwood ecclesiastical parish files and corridor Victorian Anglican records in rec-phase6b-victorian-anglican-corridor-parishes."
     },
     {
       "id": "lead_acny_sneyd_green_st_andrew",
@@ -3578,9 +3578,9 @@
       "sourceTitle": "Holy Trinity, Northwood - A Church Near You",
       "sourceUrl": "https://www.achurchnearyou.com/church/4304/",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-phase6b-victorian-anglican-corridor-parishes",
       "claims": [
         "Holy Trinity is the Church of England parish church on Lower Mayer Street, Northwood, Stoke-on-Trent (ST1 2EA).",
         "Shares team ministry and the monthly 'In Touch' parish magazine with St Matthew's Birches Head, St Mark's Shelton, and Christ Church Cobridge."
@@ -3608,7 +3608,7 @@
           "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
         }
       ],
-      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification."
+      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification. Phase 6B promoted: corroborated by LG 20499 (1845 Peel District), TNA HO 129/371/3 (1851 Religious Census: 136 morning, 190 afternoon, distinct from Hope HO 129/371/16), SRO D3690, and Grade II NHLE 1297963."
     },
     {
       "id": "lead_acny_bagnall_st_chad",
@@ -3744,9 +3744,9 @@
       "sourceTitle": "St Mark, Shelton - A Church Near You",
       "sourceUrl": "https://www.achurchnearyou.com/church/4305/",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-phase6b-victorian-anglican-corridor-parishes",
       "claims": [
         "St Mark's Church on Broad Street, Shelton (ST1 4LT) is part of the Parish of Hanley, The Holy Evangelists (Hanley Team Ministry).",
         "Serves the Shelton and Hanley western approach to the Leek Road corridor alongside St Matthew's Birches Head and Holy Trinity Northwood."
@@ -3774,7 +3774,7 @@
           "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
         }
       ],
-      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification."
+      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification. Phase 6B promoted: corroborated by LG 20226 (1843), TNA HO 129/371/15 (1851 Religious Census: 380 morning, 170 evening), LG 22394 (1860), and St Mark’s National School files (C 54/12007/14, ED 103/102/1, ED 103/138/66, ED 21/16157)."
     },
     {
       "id": "lead_taking_stock_abbey_hulton_st_benedict",
@@ -5838,7 +5838,7 @@
       "sourceTitle": "thepotteries.org — Fred Hughes Lost Roads 22: The History of Hanley Cemetery",
       "sourceUrl": "https://www.thepotteries.org/walks/lost_roads/22_hanley_cem.htm",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "Describes Hanley Cemetery on the slopes wedged between the Caldon (Cauldon) Canal and the Trent and Mersey Canal, opened on May Day 1860 before Hanley Park was eventually built across Stoke Road in 1897.",
@@ -5877,8 +5877,8 @@
           "notes": "Verify May Day 1860 opening details against contemporary Staffordshire Advertiser issues and Hanley Borough burial board records."
         }
       ],
-      "promotedRecordId": null,
-      "notes": "Documents the Victorian civic landscape along the Caldon Canal corridor between Hanley Park and Shelton."
+      "promotedRecordId": "rec-hanley-cemetery-and-municipal-utilities",
+      "notes": "Documents the Victorian civic landscape along the Caldon Canal corridor between Hanley Park and Shelton. Phase 6B promoted: corroborated by LG 21916 (1856), LG 21981 (1857), LG 22126 (1858), TNA MH 13/84/181 (Feb 1860), TNA HO 45/10305/119620 (1904), and Grade II NHLE 1220184, 1195844, 1290460."
     },
     {
       "id": "lead_tp_city_limits_015_berryhill",
@@ -6745,7 +6745,7 @@
       "sourceTitle": "Wishful Thinking — St Philip & St James's Church, Milton (1868 Gazetteer Extract & Photo)",
       "sourceUrl": "https://places.wishful-thinking.org.uk/STS/Milton/SSPhilipJames.html",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "Records an 1868 gazetteer description of Milton as a hamlet in the parish of Burslem, 2 miles east of Burslem, accompanying a 2005 photograph of SS Philip & James's Church, Milton."
@@ -6775,8 +6775,8 @@
           "notes": "Genealogy parish page; corroborate Milton's chapelry/parish boundary history against Ecclesiastical Commissioners Orders in Council."
         }
       ],
-      "promotedRecordId": null,
-      "notes": "Wave 6 net-new parish_page lead verified HTTP 200; complements existing Milton MIs and index leads."
+      "promotedRecordId": "rec-phase6b-victorian-anglican-corridor-parishes",
+      "notes": "Wave 6 net-new parish_page lead verified HTTP 200; complements existing Milton MIs and index leads. Phase 6B promoted: corroborated by Ecclesiastical Commissioners grants LG 23493 (1869), 24574 (1878), 25349 (1884), 26843 (1897) and TNA ED 103/126/52 (Milton National School)."
     },
     {
       "id": "lead_wave6_wishful_norton_lewis_1831",
