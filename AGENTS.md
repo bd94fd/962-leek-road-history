@@ -46,10 +46,10 @@ npm run verify
 - **Archive scale & UI invariants:**
   - **1777 verified images** and **8840 optimized WebP and AVIF derivatives** (4428 WebP + 4412 AVIF), plus offline-capable PWA shell (`public/manifest.webmanifest` & `public/sw.js`)
   - **41-bay terrace geometry** (21 southern bays 938/938a–978 with **962 at bay 13 from the River Trent bridge**, central passage, 20 northern bays 980–1018)
-  - **39 verified local stories**, **5 curated walkthroughs** (2 Historic Map Guided Tours + 3 Explore Walking Adventures), **127 map landmarks** (6 core + 121 geo-tagged), **69 BGS onshore boreholes**, and **66 statutory heritage records** (3 Conservation Areas + 1 Grade II* Registered Park and Garden + 6 Grade II* Listed Buildings + 52 Grade II Listed Buildings + 4 Scheduled Monuments)
+  - **39 verified local stories**, **127 map landmarks** (6 core + 121 geo-tagged), **69 BGS onshore boreholes**, and **66 statutory heritage records** (3 Conservation Areas + 1 Grade II* Registered Park and Garden + 6 Grade II* Listed Buildings + 52 Grade II Listed Buildings + 4 Scheduled Monuments)
   - **137 timeline entries** (`Deep Time–2026`)
-  - **3-door mobile-first UI** (`Stories` with Look Around You, Family Walk Stamp Book & Listen Together story reader, `Map` with 1900 Map / Today toggle & collapsed More map tools, and `962 & Archive` housing Overview, Terrace, Residents, Pictures Gallery, Timeline, Sold Prices, Checklist & Sources; all legacy `#tab=` deep-links preserved)
-  - **Cross-file documentation parity:** Every script in `package.json` must be documented in `README.md`; `DESIGN.md` must match active tabs and `GalleryCategory` labels in `src/data/types.ts`.
+  - **2-tab Stories-first public UI + unlisted `#private/962` dossier:** Public visitors see only **Stories** (audio-first story cards with Chatterbox-Turbo v5 Midlands read-aloud, local theme filters, and story-year map jumps) and **Map** (Story-Year Historic Map with Era Map / Today toggle, Touch Spyglass lens, Era & Fade slider, and local theme filters). The personal **962 & Archive** house dossier remains unlisted from public navigation (`#private/962`, `#private/962/<subtab>`, or `?view=private-962`), housing Overview, Terrace, Residents, Pictures Gallery, Timeline, Sold Prices, Checklist & Sources (all legacy `#tab=` deep-links preserved).
+  - **Cross-file documentation parity:** Every script in `package.json` must be documented in `README.md`; `DESIGN.md`, `README.md`, and `AGENTS.md` must match the 2-tab public navigation (`Stories`, `Map`), unlisted `#private/962` dossier, and `GalleryCategory` labels in `src/data/types.ts`.
 
 ## Network-Dependent Helpers (Never Run in Offline CI)
 - `npm run check:links:live` — Live HTTP probe of external archive links.

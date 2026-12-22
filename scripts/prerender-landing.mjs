@@ -12,6 +12,7 @@ import path from 'node:path';
 import * as esbuild from 'esbuild';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
+import { stampServiceWorkerAppCache } from './lib/sw-precache.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DEFAULT_DIST_DIR = path.join(ROOT, 'dist');
@@ -88,10 +89,12 @@ export async function prerenderLanding({ distDir = DEFAULT_DIST_DIR } = {}) {
 
   const finalHtml = templateHtml.replace(ROOT_PLACEHOLDER, `<div id="root">${renderedHtml}</div>`);
   fs.writeFileSync(indexHtmlPath, finalHtml, 'utf8');
+  const swStamp = stampServiceWorkerAppCache(distDir);
   return {
     indexHtmlPath,
     bytes: Buffer.byteLength(finalHtml, 'utf8'),
     renderedBytes: Buffer.byteLength(renderedHtml, 'utf8'),
+    appCacheHash: swStamp?.hash ?? null,
   };
 }
 

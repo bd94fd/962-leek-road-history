@@ -563,21 +563,86 @@ function isValidTerraceBayParam(raw) {
   return false;
 }
 
-export function validateSpaHashRoute(dest, loc, spaValidators, addError) {
-  const fragment = dest.slice(1);
-  if (!SPA_HASH_KNOWN_PARAM_RE.test(fragment)) {
-    return false;
+const VALID_SPA_VIEW_VALUES_SET = new Set(['private-962']);
+
+function normalizeSpaTabAlias(rawTab) {
+  if (rawTab === null || rawTab === undefined) return null;
+  const trimmed = String(rawTab).trim().toLowerCase();
+  if (!trimmed) return null;
+  if (trimmed === 'stories') return 'explore';
+  if (trimmed === 'archive' || trimmed === 'house') return 'overview';
+  if (trimmed === 'pictures' || trimmed === 'photos') return 'gallery';
+  if (trimmed === 'historic-map') return 'map';
+  return trimmed;
+}
+
+export function validateSpaQueryRoute(dest, loc, spaValidators, addError) {
+  if (!dest.startsWith('?')) return false;
+  const query = dest.slice(1);
+  if (!query) {
+    addError(`${loc}: empty query-only SPA route "${dest}"`);
+    return true;
   }
-  const params = new URLSearchParams(fragment);
-  const rawTab = params.get('tab');
-  const normalizedTab =
-    rawTab === 'stories' ? 'explore' : rawTab === 'archive' ? 'overview' : rawTab;
+  const params = new URLSearchParams(query);
+  const rawView = params.get('view');
+  if (rawView !== null && !VALID_SPA_VIEW_VALUES_SET.has(rawView.trim())) {
+    addError(`${loc}: invalid SPA query route view "${rawView}" in "${dest}"`);
+  }
+  if (rawView === null && !SPA_HASH_KNOWN_PARAM_RE.test(query)) {
+    addError(`${loc}: unrecognised query-only SPA route "${dest}"`);
+    return true;
+  }
+  if (SPA_HASH_KNOWN_PARAM_RE.test(query)) {
+    validateSpaHashRoute(`#${query}`, loc, spaValidators, addError);
+  }
+  return true;
+}
+
+export function validateSpaHashRoute(dest, loc, spaValidators, addError) {
+  const fragment = dest.slice(1).trim();
+  if (!fragment) return false;
+
+  let rawTab = null;
+  let params = new URLSearchParams();
+
+  if (fragment.includes('=') && !fragment.startsWith('/') && !fragment.includes('?')) {
+    if (!SPA_HASH_KNOWN_PARAM_RE.test(fragment)) {
+      return false;
+    }
+    params = new URLSearchParams(fragment);
+    rawTab = params.get('tab');
+  } else {
+    const [pathPart, queryPart] = fragment.split('?');
+    const normalizedPath = pathPart.replace(/^\/+/, '').toLowerCase();
+    const isPrivatePath =
+      normalizedPath === 'private/962' || normalizedPath.startsWith('private/962/');
+    const isSlashPath = pathPart.startsWith('/');
+    if (!isPrivatePath && !isSlashPath) {
+      return false;
+    }
+    if (isPrivatePath) {
+      const subSegment = normalizedPath.slice('private/962'.length).replace(/^\/+/, '');
+      rawTab = subSegment || 'overview';
+    } else {
+      rawTab = normalizedPath || null;
+    }
+    if (queryPart) {
+      params = new URLSearchParams(queryPart);
+    }
+  }
+
+  const normalizedTab = normalizeSpaTabAlias(rawTab);
   if (
     normalizedTab !== null &&
     spaValidators?.validTabs?.size > 0 &&
     !spaValidators.validTabs.has(normalizedTab)
   ) {
     addError(`${loc}: invalid SPA hash route tab "${rawTab}" in "${dest}"`);
+  }
+
+  const rawView = params.get('view');
+  if (rawView !== null && !VALID_SPA_VIEW_VALUES_SET.has(rawView.trim())) {
+    addError(`${loc}: invalid SPA hash route view "${rawView}" in "${dest}"`);
   }
 
   for (const catKey of ['cat', 'category']) {
@@ -1039,6 +1104,11 @@ export function scanMarkdownDocument({
         if (!ownHeadings.has(anchor)) {
           addError(`${loc}: broken internal heading anchor "${dest}"`);
         }
+        continue;
+      }
+
+      if (dest.startsWith('?')) {
+        validateSpaQueryRoute(dest, loc, spaValidators, addError);
         continue;
       }
 
@@ -1862,6 +1932,9 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     }
   }
 
+  // 6b. Scan public UI files under src/ for leaked #private/962 or ?view=private-962 links
+  scanPublicUiForPrivateRouteLeaks(rootDir, addError);
+
   // Enrich thegazette.co.uk entries with expectedDate and expectedKeywords for probeGazetteUrl
   for (const item of externalLinks) {
     const bareHost = String(item.hostname ?? '')
@@ -2474,8 +2547,173 @@ export async function runLiveLinkChecks({
   return { passed, skipped, failed };
 }
 
+const PUBLIC_PRIVATE_ROUTE_LEAK_RE = /(?:#private\/962\b|\?view=private-962\b)/i;
+const APP_HREF_PRIVATE_ROUTE_LEAK_RE =
+  /\bhref\s*=\s*[{"'`][^"'`}]*(?:#private\/962|\?view=private-962)/i;
+
+/**
+ * Offline guard: fails if any public UI file under src/ leaks `#private/962` or
+ * `?view=private-962` into rendered UI code (excluding hashState.ts, tests, and comments).
+ */
+export function scanPublicUiForPrivateRouteLeaks(rootDir, addError) {
+  const srcDir = path.join(rootDir, 'src');
+  if (!fs.existsSync(srcDir) || !fs.statSync(srcDir).isDirectory()) return;
+
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name === 'test' || entry.name === '__tests__') continue;
+        walk(full);
+        continue;
+      }
+      if (!/\.(?:ts|tsx|js|jsx|html)$/i.test(entry.name)) continue;
+      if (/\.test\.(?:ts|tsx|js|jsx)$/i.test(entry.name)) continue;
+
+      const rel = path.relative(rootDir, full).replace(/\\/g, '/');
+      if (rel === 'src/utils/hashState.ts') continue;
+
+      const raw = fs.readFileSync(full, 'utf8');
+      const stripped = raw
+        .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/(^|[^:\\])\/\/[^\n]*/g, '$1');
+
+      if (rel === 'src/App.tsx') {
+        if (
+          APP_HREF_PRIVATE_ROUTE_LEAK_RE.test(stripped) ||
+          /\?view=private-962\b/i.test(stripped)
+        ) {
+          addError(
+            `${rel}: public UI must not render links or literals containing "#private/962" or "?view=private-962"`
+          );
+        }
+        continue;
+      }
+
+      if (PUBLIC_PRIVATE_ROUTE_LEAK_RE.test(stripped)) {
+        addError(
+          `${rel}: public UI file leaks unlisted private route reference ("#private/962" or "?view=private-962")`
+        );
+      }
+    }
+  };
+
+  walk(srcDir);
+}
+
+const VALID_LIVE_QUEUES = new Set(['all', 'tna', 'gazette', 'standard']);
+
+export function parseLiveLinkCliArgs(argv = process.argv.slice(2)) {
+  let liveMode = false;
+  let queue = 'all';
+  let shard = null;
+
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--live') {
+      liveMode = true;
+    } else if (arg.startsWith('--queue=')) {
+      queue = arg.slice('--queue='.length).trim().toLowerCase();
+    } else if (arg === '--queue' && i + 1 < argv.length) {
+      queue = String(argv[i + 1])
+        .trim()
+        .toLowerCase();
+      i += 1;
+    } else if (arg.startsWith('--shard=')) {
+      shard = arg.slice('--shard='.length).trim();
+    } else if (arg === '--shard' && i + 1 < argv.length) {
+      shard = String(argv[i + 1]).trim();
+      i += 1;
+    }
+  }
+
+  if (!VALID_LIVE_QUEUES.has(queue)) {
+    throw new Error(
+      `Invalid --queue value "${queue}" (expected one of: tna, gazette, standard, all)`
+    );
+  }
+
+  let parsedShard = null;
+  if (shard !== null) {
+    const match = shard.match(/^(\d+)\/(\d+)$/);
+    if (!match) {
+      throw new Error(`Invalid --shard value "${shard}" (expected "<index>/<total>", e.g. "1/4")`);
+    }
+    const index = Number(match[1]);
+    const total = Number(match[2]);
+    if (
+      !Number.isInteger(index) ||
+      !Number.isInteger(total) ||
+      total < 1 ||
+      index < 1 ||
+      index > total
+    ) {
+      throw new Error(`Invalid --shard bounds "${shard}" (index must satisfy 1 <= index <= total)`);
+    }
+    parsedShard = { index, total };
+  }
+
+  return { liveMode, queue, shard: parsedShard };
+}
+
+export function selectLiveLinkQueues(
+  { tnaToCheck, gazetteToCheck, standardToCheck },
+  queue = 'all'
+) {
+  if (queue === 'all') {
+    return { tnaToCheck, gazetteToCheck, standardToCheck };
+  }
+  return {
+    tnaToCheck: queue === 'tna' ? tnaToCheck : [],
+    gazetteToCheck: queue === 'gazette' ? gazetteToCheck : [],
+    standardToCheck: queue === 'standard' ? standardToCheck : [],
+  };
+}
+
+/**
+ * Deterministic host-grouped sharding (Longest Processing Time first):
+ * assigns all URLs for the same hostname to the same shard so per-host rate limits
+ * remain intact while balancing URL counts across shards with zero overlap or drops.
+ */
+export function partitionItemsByHostShard(items, shard, getHostFn = null) {
+  if (!shard || shard.total <= 1) return items;
+  const hostGroups = new Map();
+  for (const entry of items) {
+    const item = entry?.item ?? entry;
+    const host = getHostFn
+      ? getHostFn(entry)
+      : getHostKey(item, item?.canonicalUrl ?? item?.url ?? '');
+    let list = hostGroups.get(host);
+    if (!list) {
+      list = [];
+      hostGroups.set(host, list);
+    }
+    list.push(entry);
+  }
+
+  const sortedHosts = [...hostGroups.entries()].sort((a, b) => {
+    if (b[1].length !== a[1].length) return b[1].length - a[1].length;
+    return a[0].localeCompare(b[0]);
+  });
+
+  const buckets = Array.from({ length: shard.total }, () => ({ count: 0, items: [] }));
+  for (const [, hostItems] of sortedHosts) {
+    let bestIdx = 0;
+    for (let i = 1; i < buckets.length; i += 1) {
+      if (buckets[i].count < buckets[bestIdx].count) {
+        bestIdx = i;
+      }
+    }
+    buckets[bestIdx].items.push(...hostItems);
+    buckets[bestIdx].count += hostItems.length;
+  }
+
+  return buckets[shard.index - 1]?.items ?? [];
+}
+
 async function runCli() {
-  const liveMode = process.argv.includes('--live');
+  const { liveMode, queue, shard } = parseLiveLinkCliArgs(process.argv.slice(2));
   const { errors, externalLinks, sourceArchiveRefsByUrl, counts } = collectRepoExternalLinks(ROOT);
 
   let allowlistDomains = [];
@@ -2535,23 +2773,38 @@ async function runCli() {
     }
   }
 
+  const selectedQueues = selectLiveLinkQueues(
+    { tnaToCheck, gazetteToCheck, standardToCheck },
+    queue
+  );
+  const shardedTna = partitionItemsByHostShard(selectedQueues.tnaToCheck, shard);
+  const shardedGazette = partitionItemsByHostShard(selectedQueues.gazetteToCheck, shard);
+  const shardedStandard = partitionItemsByHostShard(selectedQueues.standardToCheck, shard);
+
   const circuitBreaker = createCircuitBreaker();
   const {
     passed,
     skipped: softSkipped,
     failed,
   } = await runLiveLinkChecks({
-    standardToCheck,
-    tnaToCheck,
-    gazetteToCheck,
+    standardToCheck: shardedStandard,
+    tnaToCheck: shardedTna,
+    gazetteToCheck: shardedGazette,
     sourceArchiveRefsByUrl,
     allowlistDomains,
     circuitBreaker,
   });
   skipped.push(...softSkipped);
 
+  const scopeLabel = [
+    queue !== 'all' ? `queue=${queue}` : null,
+    shard ? `shard=${shard.index}/${shard.total}` : null,
+  ]
+    .filter(Boolean)
+    .join(', ');
+  const checkedTotal = shardedStandard.length + shardedTna.length + shardedGazette.length;
   console.log(
-    `Live link check summary: ${passed.length} passed, ${skipped.length} skipped (allowlisted), ${failed.length} failed (out of ${uniqueByUrl.size} unique URLs).`
+    `Live link check summary${scopeLabel ? ` (${scopeLabel})` : ''}: ${passed.length} passed, ${skipped.length} skipped (allowlisted), ${failed.length} failed (${checkedTotal} checked out of ${uniqueByUrl.size} unique URLs).`
   );
 
   if (failed.length > 0) {

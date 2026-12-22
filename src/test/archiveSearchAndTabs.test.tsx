@@ -104,7 +104,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     await user.keyboard('{Escape}');
 
     // Residents keyword search (under Our House)
-    await user.click(await screen.findByRole('tab', { name: 'Residents' }, { timeout: 5000 }));
+    await user.click(await screen.findByRole('tab', { name: 'Residents' }));
     await screen.findByLabelText(/Filter residents by surname/i);
     await user.type(screen.getByLabelText(/Filter residents by surname/i), 'Cooper');
     expect(screen.getByText(/Showing 1 of 9 verified households/i)).toBeTruthy();

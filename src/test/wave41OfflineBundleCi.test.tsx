@@ -705,14 +705,14 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     expect(canalStoriesWithGallery.length).toBeGreaterThan(0);
     expect(canalUrls.length).toBeGreaterThan(corePlateUrls.length + 5);
 
-    // offlineTrails and InlineThenNowCompare chunks are included in TRAIL_CODE_CHUNK_PREFIXES
+    // InlineThenNowCompare is included in TRAIL_CODE_CHUNK_PREFIXES while retired offlineTrails is excluded
     const tmpDist = fs.mkdtempSync(path.join(os.tmpdir(), 'wave55-trail-chunks-'));
     tempDirs.push(tmpDist);
     fs.mkdirSync(path.join(tmpDist, 'assets'), { recursive: true });
     fs.writeFileSync(path.join(tmpDist, 'assets', 'offlineTrails-abc123.js'), 'export {};');
     fs.writeFileSync(path.join(tmpDist, 'assets', 'InlineThenNowCompare-def456.js'), 'export {};');
     const chunks = collectTrailCodePrecacheChunks(tmpDist);
-    expect(chunks).toContain('/assets/offlineTrails-abc123.js');
+    expect(chunks).not.toContain('/assets/offlineTrails-abc123.js');
     expect(chunks).toContain('/assets/InlineThenNowCompare-def456.js');
 
     // Primary linked comparison beforeFile/afterFile plates are cached for walking adventures

@@ -14,9 +14,25 @@ concurrency:
 
 jobs:
   link-check-live:
-    name: Live Link Check
+    name: Live Link Check (${{ matrix.label }})
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: 'TNA Discovery'
+            args: '--queue=tna'
+          - label: 'London Gazette'
+            args: '--queue=gazette'
+          - label: 'Standard 1/4'
+            args: '--queue=standard --shard=1/4'
+          - label: 'Standard 2/4'
+            args: '--queue=standard --shard=2/4'
+          - label: 'Standard 3/4'
+            args: '--queue=standard --shard=3/4'
+          - label: 'Standard 4/4'
+            args: '--queue=standard --shard=4/4'
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,5 +44,5 @@ jobs:
         with:
           node-version-file: '.nvmrc'
 
-      - name: Run live link check
-        run: npm run check:links:live
+      - name: Run live link check (${{ matrix.label }})
+        run: npm run check:links:live -- ${{ matrix.args }}

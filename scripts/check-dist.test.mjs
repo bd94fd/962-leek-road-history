@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import { afterEach, describe, expect, it } from 'vitest';
 import viteConfig, { shouldCopyPublicFile } from '../vite.config.ts';
 import { verifyDistDirectory } from './check-dist.mjs';
+import { computeIndexHtmlCacheHash } from './lib/sw-precache.mjs';
 
 const tempDirs = [];
 
@@ -121,10 +122,14 @@ describe('check-dist verifyDistDirectory', () => {
     fs.mkdirSync(iconsDir, { recursive: true });
     fs.writeFileSync(path.join(iconsDir, 'icon-192.png'), Buffer.from('PNG192'));
     fs.writeFileSync(path.join(iconsDir, 'icon-512.png'), Buffer.from('PNG512'));
+    const indexHtmlContent =
+      '<!doctype html><html><head><link rel="preload" as="image" imagesrcset="/images/optimized/sample-full.avif 480w, /images/optimized/sample-full.webp 640w" /><link rel="stylesheet" href="/assets/index.css"></head><body><picture><source srcset="/images/optimized/sample-full.avif 480w" /><img src="/images/optimized/sample-full.webp" srcset="/images/optimized/sample-full.webp 640w" /></picture><script type="module" src="/assets/index.js"></script></body></html>';
+    const indexHtmlPath = path.join(distDir, 'index.html');
+    fs.writeFileSync(indexHtmlPath, indexHtmlContent);
+    const expectedHash = computeIndexHtmlCacheHash(indexHtmlPath);
     const publicSwContent =
       "const APP_CACHE = 'bucknall-archive-app-__BUILD_CACHE_VERSION__';\nconst SHELL_URLS = ['/index.html'];\nconst CORE_CHUNK_URLS = /* __PRECACHE_CORE_CHUNKS__ */ [];\nconst TRAIL_CODE_CHUNK_URLS = /* __PRECACHE_TRAIL_CHUNKS__ */ [];\n";
-    const distSwContent =
-      'const APP_CACHE = \'bucknall-archive-app-0123456789ab\';\nconst SHELL_URLS = [\'/index.html\'];\nconst CORE_CHUNK_URLS = ["/assets/index.js", "/assets/index.css"];\nconst TRAIL_CODE_CHUNK_URLS = ["/assets/index.js"];\n';
+    const distSwContent = `const APP_CACHE = 'bucknall-archive-app-${expectedHash}';\nconst SHELL_URLS = ['/index.html'];\nconst CORE_CHUNK_URLS = ["/assets/index.js", "/assets/index.css"];\nconst TRAIL_CODE_CHUNK_URLS = ["/assets/index.js"];\n`;
     const publicSwPath = path.join(root, 'public-sw.js');
     fs.writeFileSync(publicSwPath, publicSwContent);
     fs.writeFileSync(path.join(distDir, 'sw.js'), distSwContent);
@@ -137,10 +142,6 @@ describe('check-dist verifyDistDirectory', () => {
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
         ],
       })
-    );
-    fs.writeFileSync(
-      path.join(distDir, 'index.html'),
-      '<!doctype html><html><head><link rel="preload" as="image" imagesrcset="/images/optimized/sample-full.avif 480w, /images/optimized/sample-full.webp 640w" /><link rel="stylesheet" href="/assets/index.css"></head><body><picture><source srcset="/images/optimized/sample-full.avif 480w" /><img src="/images/optimized/sample-full.webp" srcset="/images/optimized/sample-full.webp 640w" /></picture><script type="module" src="/assets/index.js"></script></body></html>'
     );
 
     const result = verifyDistDirectory({
@@ -918,5 +919,43 @@ describe('vite.config.ts filtered public copy', () => {
     });
     expect(result.errors.some((e) => e.includes('"tracks" object must not be empty'))).toBe(true);
     expect(result.errors.some((e) => e.includes('Missing production audio directory'))).toBe(true);
+  });
+
+  it('rejects APP_CACHE hash mismatch against dist/index.html and malformed or mismatched dist/data/stories JSON', () => {
+    const { root, distDir, variantsPath } = createFixtureDist();
+    const iconsDir = path.join(distDir, 'icons');
+    fs.mkdirSync(iconsDir, { recursive: true });
+    fs.writeFileSync(path.join(iconsDir, 'icon-192.png'), Buffer.from('PNG192'));
+    fs.writeFileSync(
+      path.join(distDir, 'manifest.webmanifest'),
+      JSON.stringify({ name: 'Test', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] })
+    );
+    fs.writeFileSync(
+      path.join(distDir, 'sw.js'),
+      'const APP_CACHE = \'bucknall-archive-app-deadbeefcafe\';\nconst SHELL_URLS = [\'/index.html\'];\nconst CORE_CHUNK_URLS = ["/assets/index.js", "/assets/index.css"];\nconst TRAIL_CODE_CHUNK_URLS = ["/assets/index.js"];\n'
+    );
+
+    const publicStoriesDir = path.join(root, 'public', 'data', 'stories');
+    const distStoriesDir = path.join(distDir, 'data', 'stories');
+    fs.mkdirSync(publicStoriesDir, { recursive: true });
+    fs.mkdirSync(distStoriesDir, { recursive: true });
+    fs.writeFileSync(path.join(publicStoriesDir, 'story-a.json'), '{"id":"story-a"}');
+    fs.writeFileSync(path.join(publicStoriesDir, 'story-b.json'), '{"id":"story-b"}');
+    fs.writeFileSync(path.join(distStoriesDir, 'story-a.json'), '{ malformed json');
+
+    const result = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      imageVariantsPath: variantsPath,
+      requirePwaAssets: true,
+      publicStoriesDir,
+    });
+    expect(
+      result.errors.some((e) => e.includes('does not match SHA-256 of shipped dist/index.html'))
+    ).toBe(true);
+    expect(result.errors.some((e) => e.includes('Malformed JSON in dist/data/stories/'))).toBe(
+      true
+    );
+    expect(result.errors.some((e) => e.includes('Story manifest count mismatch'))).toBe(true);
   });
 });

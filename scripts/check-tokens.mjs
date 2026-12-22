@@ -42,7 +42,6 @@ const ALLOWED_DOMAIN_HEX = new Set([
   '#7A5714',
   '#9A6E1C',
   '#5C3A14',
-  '#3A2B12',
   // Archival dark photo wells, lightbox & dark hero scrims
   '#141210',
   '#2B2723',
@@ -57,7 +56,6 @@ const ALLOWED_DOMAIN_HEX = new Set([
   '#3B6E8C',
   '#6D28D9',
   '#E07A5F',
-  '#E6B8AF',
 ]);
 
 const INDEX_CSS = path.join(SRC_DIR, 'index.css');
@@ -431,6 +429,32 @@ function collectFiles(dir, out = []) {
   return out;
 }
 
+export function findCssLiteralHexViolations(content, relFile) {
+  const found = [];
+  // Strip CSS block comments and @theme { ... } declarations while preserving line numbers
+  const masked = content
+    .replace(/\/\*[\s\S]*?\*\//g, (block) => block.replace(/[^\n]/g, ' '))
+    .replace(/@theme\s*\{[\s\S]*?\}/g, (block) => block.replace(/[^\n]/g, ' '));
+  const lines = masked.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    LITERAL_HEX_RE.lastIndex = 0;
+    for (let m = LITERAL_HEX_RE.exec(line); m !== null; m = LITERAL_HEX_RE.exec(line)) {
+      const normalizedHex = `#${m[1].toUpperCase()}`;
+      if (!ALLOWED_SVG_HEX.has(normalizedHex)) {
+        found.push({
+          file: relFile,
+          line: i + 1,
+          kind: 'literal-hex',
+          token: normalizedHex,
+          detail: `Off-palette raw hex literal ${normalizedHex} in CSS — use a canonical @theme var(--color-*) token`,
+        });
+      }
+    }
+  }
+  return found;
+}
+
 export function runTokenChecks() {
   const files = [...collectFiles(SRC_DIR), INDEX_HTML];
   const violations = [];
@@ -441,6 +465,10 @@ export function runTokenChecks() {
     const rel = path.relative(ROOT, file);
     const content = fs.readFileSync(file, 'utf8');
     const lines = content.split(/\r?\n/);
+
+    if (file.endsWith('.css')) {
+      violations.push(...findCssLiteralHexViolations(content, rel));
+    }
 
     // Check raw hex colours inside TS/TSX string & template literals (excluding archivalPalette.ts)
     if (/\.(?:ts|tsx)$/.test(file) && path.resolve(file) !== path.resolve(ARCHIVAL_PALETTE_FILE)) {

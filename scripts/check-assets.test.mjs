@@ -364,7 +364,7 @@ describe('check-assets Wave 91 guardrails', () => {
         variantsMap,
         addError: (msg) => driftErrors.push(msg),
       });
-      expect(driftErrors.some((e) => e.includes('does not match STORY_SUMMARY_BASES[0]'))).toBe(
+      expect(driftErrors.some((e) => e.includes('does not match configured landing hero'))).toBe(
         true
       );
       expect(driftErrors.some((e) => e.includes('alt is out of sync'))).toBe(true);

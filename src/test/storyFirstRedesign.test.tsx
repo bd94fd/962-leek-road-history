@@ -207,7 +207,7 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     }
   });
 
-  it('Polish items 1, 2, 4 & 5: story-first cards with plain-English photo counts, 9-chapter Timeline browser, Quick Fact & Look for this today above paragraph 1, and clean narrative prose', async () => {
+  it('Polish items 1, 2, 4 & 5: story-first cards with plain-English photo counts, 9-chapter Timeline browser, narrative paragraph 1 before Quick Fact & Look for this today, and clean narrative prose', async () => {
     const user = userEvent.setup();
 
     // Item 4: Narrative prose, hook, didYouKnow & spotToday of ALL stories are free of raw archival catalogue codes while preserving sourceIds

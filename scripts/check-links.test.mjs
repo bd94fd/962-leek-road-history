@@ -10,11 +10,16 @@ import {
   extractTnaReferenceTokensFromLabel,
   findUnusedAllowlistDomains,
   loadSpaHashValidators,
+  parseLiveLinkCliArgs,
+  partitionItemsByHostShard,
   probeGazetteUrl,
   probeTnaDiscoveryUrl,
   scanMarkdownDocument,
+  scanPublicUiForPrivateRouteLeaks,
+  selectLiveLinkQueues,
   stripTrailingUrlPunctuation,
   validateSpaHashRoute,
+  validateSpaQueryRoute,
 } from './check-links.mjs';
 import { createCircuitBreaker } from './lib/firecrawl-guard.mjs';
 
@@ -614,5 +619,111 @@ describe('check-links markdown & allowlist helpers', () => {
     expect(badErrors.some((e) => e.includes('theme'))).toBe(true);
     expect(badErrors.some((e) => e.includes('measure'))).toBe(true);
     expect(badErrors.some((e) => e.includes('source') && e.includes('gallery'))).toBe(true);
+  });
+
+  it('validates #private/962, #private/962/<subtab>, #/<tab>, ?query params, and ?view=private-962 routes', () => {
+    const validators = loadSpaHashValidators(process.cwd());
+    const okErrors = [];
+    for (const route of [
+      '#private/962',
+      '#private/962/terrace',
+      '#private/962/gallery?geo=1',
+      '#/stories',
+      '#/map',
+    ]) {
+      expect(validateSpaHashRoute(route, 'DOC.md:1', validators, (m) => okErrors.push(m))).toBe(
+        true
+      );
+    }
+    expect(
+      validateSpaQueryRoute('?view=private-962', 'DOC.md:2', validators, (m) => okErrors.push(m))
+    ).toBe(true);
+    expect(okErrors).toEqual([]);
+
+    const badErrors = [];
+    validateSpaHashRoute('#private/962/gallery?cat=Invalid&geo=1', 'DOC.md:3', validators, (m) =>
+      badErrors.push(m)
+    );
+    validateSpaHashRoute('#private/962/not-a-tab', 'DOC.md:4', validators, (m) =>
+      badErrors.push(m)
+    );
+    validateSpaQueryRoute('?view=bogus', 'DOC.md:5', validators, (m) => badErrors.push(m));
+    expect(badErrors.some((e) => e.includes('Invalid'))).toBe(true);
+    expect(badErrors.some((e) => e.includes('not-a-tab'))).toBe(true);
+    expect(badErrors.some((e) => e.includes('bogus'))).toBe(true);
+  });
+
+  it('flags public UI leaks of #private/962 or ?view=private-962 while permitting App.tsx and hashState.ts', () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-links-private-leak-'));
+    try {
+      const write = (rel, content) => {
+        const full = path.join(tmpDir, rel);
+        fs.mkdirSync(path.dirname(full), { recursive: true });
+        fs.writeFileSync(full, content, 'utf8');
+      };
+      write('src/App.tsx', `const r = '#private/962';\n`);
+      write('src/utils/hashState.ts', `const q = '?view=private-962';\n`);
+      write(
+        'src/components/PublicBanner.tsx',
+        `export const x = '<a href="#private/962">House</a>';\n`
+      );
+      write('src/components/PublicBanner.test.tsx', `const t = '#private/962';\n`);
+
+      const errors = [];
+      scanPublicUiForPrivateRouteLeaks(tmpDir, (msg) => errors.push(msg));
+      expect(errors).toHaveLength(1);
+      expect(errors[0]).toContain('PublicBanner.tsx');
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('parses --queue and --shard CLI flags and partitions URLs into disjoint host-grouped shards', () => {
+    expect(parseLiveLinkCliArgs(['--live', '--queue=tna'])).toEqual({
+      liveMode: true,
+      queue: 'tna',
+      shard: null,
+    });
+    expect(parseLiveLinkCliArgs(['--live', '--queue=standard', '--shard=2/4'])).toEqual({
+      liveMode: true,
+      queue: 'standard',
+      shard: { index: 2, total: 4 },
+    });
+    expect(() => parseLiveLinkCliArgs(['--live', '--queue=bogus'])).toThrow(/Invalid --queue/);
+    expect(() => parseLiveLinkCliArgs(['--live', '--shard=5/4'])).toThrow(/Invalid --shard/);
+
+    const queues = {
+      tnaToCheck: [{ url: 'https://discovery.nationalarchives.gov.uk/details/r/C1' }],
+      gazetteToCheck: [{ url: 'https://www.thegazette.co.uk/London/issue/1/page/1' }],
+      standardToCheck: [
+        { url: 'https://a.example/1' },
+        { url: 'https://a.example/2' },
+        { url: 'https://b.example/1' },
+        { url: 'https://c.example/1' },
+        { url: 'https://d.example/1' },
+        { url: 'https://e.example/1' },
+      ],
+    };
+    const onlyStd = selectLiveLinkQueues(queues, 'standard');
+    expect(onlyStd.tnaToCheck).toEqual([]);
+    expect(onlyStd.gazetteToCheck).toEqual([]);
+    expect(onlyStd.standardToCheck).toHaveLength(6);
+
+    const seenUrls = new Set();
+    const hostToShard = new Map();
+    for (let i = 1; i <= 3; i += 1) {
+      const shardItems = partitionItemsByHostShard(queues.standardToCheck, { index: i, total: 3 });
+      for (const item of shardItems) {
+        expect(seenUrls.has(item.url)).toBe(false);
+        seenUrls.add(item.url);
+        const host = new URL(item.url).hostname;
+        if (hostToShard.has(host)) {
+          expect(hostToShard.get(host)).toBe(i);
+        } else {
+          hostToShard.set(host, i);
+        }
+      }
+    }
+    expect(seenUrls.size).toBe(queues.standardToCheck.length);
   });
 });

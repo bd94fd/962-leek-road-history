@@ -1893,8 +1893,6 @@ async function main() {
     return;
   }
 
-  const expected = await computeStorytellingIndexOutputs();
-
   if (checkOnly) {
     const drifted = await checkStorytellingIndexParity();
     if (drifted.length > 0) {
@@ -1906,6 +1904,8 @@ async function main() {
     console.log('Storytelling indexes are in sync (0 drifted files).');
     return;
   }
+
+  const expected = await computeStorytellingIndexOutputs();
 
   let updated = 0;
   const targets = [

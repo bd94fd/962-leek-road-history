@@ -154,12 +154,8 @@ describe('Wave 95 — PR #155–#164 end-to-end <App /> smoke flows', () => {
       const user = userEvent.setup();
       render(<App />);
 
-      const dialog = await screen.findByRole('dialog', {}, { timeout: 5000 });
-      const playBtn = await within(dialog).findByRole(
-        'button',
-        { name: 'Play read-aloud' },
-        { timeout: 5000 }
-      );
+      const dialog = await screen.findByRole('dialog');
+      const playBtn = await within(dialog).findByRole('button', { name: 'Play read-aloud' });
       await user.click(playBtn);
       await waitFor(() => {
         expect(playMock).toHaveBeenCalled();
@@ -169,7 +165,7 @@ describe('Wave 95 — PR #155–#164 end-to-end <App /> smoke flows', () => {
       window.history.replaceState(null, '', '/#tab=explore&story=turnpike-road-and-buses');
       fireEvent(window, new HashChangeEvent('hashchange'));
 
-      const notice = await screen.findByTestId('story-other-audio-notice', {}, { timeout: 5000 });
+      const notice = await screen.findByTestId('story-other-audio-notice');
       expect(notice.textContent).toContain('Currently playing:');
       const switchBtn = within(notice).getByRole('button', { name: /Switch to this story/i });
       const callsBeforeSwitch = playMock.mock.calls.length;

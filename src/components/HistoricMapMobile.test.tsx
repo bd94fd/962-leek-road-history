@@ -273,8 +273,25 @@ describe('Simplified Mobile Map experience (< 768px)', () => {
     // Drawer auto-closes so Spyglass is immediately visible on the map
     expect(screen.queryByTestId('mobile-map-tools-drawer')).toBeNull();
     expect(screen.getByTestId('spyglass-lens-overlay')).toBeTruthy();
-    expect(screen.getByTestId('spyglass-lens-interior')).toBeTruthy();
-    expect(screen.getByTestId('spyglass-lens-rim')).toBeTruthy();
+    const interior = screen.getByTestId('spyglass-lens-interior');
+    const rim = screen.getByTestId('spyglass-lens-rim');
+    const handle = screen.getByTestId('spyglass-lens-handle');
+    expect(interior).toBeTruthy();
+    expect(rim).toBeTruthy();
+    expect(handle).toBeTruthy();
+
+    // Drag-lock: touchstart and mousedown on interior, rim, and handle must stop propagation to Leaflet
+    for (const el of [interior, rim, handle]) {
+      for (const eventName of ['touchstart', 'mousedown'] as const) {
+        const evt = new Event(eventName, { bubbles: true, cancelable: true });
+        const stopPropSpy = vi.spyOn(evt, 'stopPropagation');
+        el.dispatchEvent(evt);
+        expect(
+          stopPropSpy,
+          `Expected ${eventName} on ${el.getAttribute('data-testid')} to call stopPropagation()`
+        ).toHaveBeenCalled();
+      }
+    }
 
     // Compact mobile comparison bar renders with S/M/L presets, Swap, and Exit
     const mobileBar = screen.getByTestId('mobile-comparison-bar');
@@ -300,6 +317,17 @@ describe('Simplified Mobile Map experience (< 768px)', () => {
     const clipAfterPan = historicTile.container.style.clipPath;
     expect(clipAfterPan).toMatch(/^circle\(/);
     expect(clipAfterPan).not.toBe(clipBeforePan);
+
+    panOffsetX = 45;
+    panOffsetY = 60;
+    act(() => {
+      for (const handler of leafletState.mapHandlers.zoomend ?? []) {
+        handler();
+      }
+    });
+    const clipAfterZoom = historicTile.container.style.clipPath;
+    expect(clipAfterZoom).toMatch(/^circle\(/);
+    expect(clipAfterZoom).not.toBe(clipAfterPan);
 
     // Exiting comparison mode returns to standard fade view and hides the mobile comparison bar
     await user.click(exitBtn);

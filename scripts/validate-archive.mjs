@@ -3,9 +3,15 @@ import path from 'node:path';
 import { wgs84ToOsgb36EastNorth } from '../src/utils/osgb.ts';
 import { checkStorytellingIndexParity, loadTsModule } from './generate-storytelling-indexes.mjs';
 import {
+  collectActiveSourceIds,
+  validateCrossStoryUniqueCovers,
   validateDossierLiveSummaryParity,
   validateDossierSection9Parity,
   validateLandingCounts,
+  validatePr176StoriesUiRegressions,
+  validateStoryNarrativePolish,
+  validateTwoTabDocsParity,
+  validateWiderPotteriesIsolation,
 } from './lib/archive-parity.mjs';
 import { validateComparisonPairsGeoProximity } from './lib/comparison-geo.mjs';
 import { hydrateImageVariantsMap } from './lib/image-variant-hydration.mjs';
@@ -1653,11 +1659,12 @@ if (!section5Match) {
   }
 }
 
-// 12. README.md, DESIGN.md, and AGENTS.md structural metadata parity (npm scripts, active tabs, GalleryCategory, manifests, walking adventures)
+// 12. README.md, DESIGN.md, and AGENTS.md structural metadata parity (npm scripts, 2-tab public UI + unlisted #private/962, GalleryCategory, manifests)
+let agentsDocContent = '';
 if (!fs.existsSync(AGENTS_PATH)) {
   addError('AGENTS.md: missing root agent verification and archive invariants guide');
 } else {
-  const agentsContent = fs.readFileSync(AGENTS_PATH, 'utf8');
+  agentsDocContent = fs.readFileSync(AGENTS_PATH, 'utf8');
   for (const requiredRef of [
     'npm run verify',
     'npm run optimize:images',
@@ -1667,7 +1674,7 @@ if (!fs.existsSync(AGENTS_PATH)) {
     'src/data/heroManifest.json',
     'src/data/exploreMedia.json',
   ]) {
-    if (!agentsContent.includes(requiredRef)) {
+    if (!agentsDocContent.includes(requiredRef)) {
       addError(`AGENTS.md: missing required reference "${requiredRef}"`);
     }
   }
@@ -1684,17 +1691,12 @@ for (const requiredReadmeRef of [
   }
 }
 
-const walkingAdventuresBlock = localStoriesIndexContent.match(
-  /export const WALKING_ADVENTURES_INDEX[\s\S]*?=\s*\[([\s\S]*?)\n\];/
-);
-if (walkingAdventuresBlock) {
-  for (const titleMatch of walkingAdventuresBlock[1].matchAll(/\btitle:\s*'([^']+)'/g)) {
-    if (!designContent.includes(titleMatch[1])) {
-      addError(
-        `DESIGN.md: missing canonical WALKING_ADVENTURES_INDEX title "${titleMatch[1]}" from src/data/localStoriesIndex.ts`
-      );
-    }
-  }
+for (const err of validateTwoTabDocsParity({
+  designContent,
+  readmeContent,
+  agentsContent: agentsDocContent,
+})) {
+  addError(err);
 }
 
 try {
@@ -1723,37 +1725,6 @@ if (!galleryCategoryBlock) {
   for (const cat of categories) {
     if (!designContent.includes(cat)) {
       addError(`DESIGN.md: missing active GalleryCategory label "${cat}" from src/data/types.ts`);
-    }
-  }
-}
-
-const navLineMatch = designContent.match(/^.*sticky top navigation bar.*$/im);
-if (!navLineMatch) {
-  addError('DESIGN.md: missing sticky top navigation bar description');
-} else {
-  const navLine = navLineMatch[0];
-  if (/(?:,\s*|\b)Videos(?:\s*,|\b)/.test(navLine)) {
-    addError(
-      'DESIGN.md: sticky navigation bar must not list a standalone "Videos" tab (Archival & Local Films renders inside Explore & Overview)'
-    );
-  }
-  for (const requiredTab of [
-    'Stories',
-    'Map',
-    '962 & Archive',
-    'Overview',
-    'Timeline',
-    'Terrace',
-    'Residents',
-    'Sold Prices',
-    'Gallery',
-    'Historic Map',
-    'Archive Checklist',
-  ]) {
-    if (!navLine.includes(requiredTab)) {
-      addError(
-        `DESIGN.md: sticky navigation bar description is missing active section "${requiredTab}"`
-      );
     }
   }
 }
@@ -2943,6 +2914,18 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
 
   // Wave 84: Declarative linkageScope replaces hardcoded UNMAPPED_HISTORIC_PHOTO_ALLOWLIST.
   const VALID_LINKAGE_SCOPES = new Set(['story_only_corridor', 'wider_potteries_unpinned']);
+  const localStoriesFileLiterals = new Set();
+  for (const src of [localStoriesContent, localStoriesIndexContent]) {
+    for (const match of src.matchAll(/['"]([a-z0-9_.-]+\.(?:jpg|png))['"]/gi)) {
+      localStoriesFileLiterals.add(match[1]);
+    }
+  }
+  for (const err of validateWiderPotteriesIsolation({
+    manifestEntries,
+    storyFiles: localStoriesFileLiterals,
+  })) {
+    addError(err);
+  }
   for (const entry of manifestEntries) {
     const scope = entry.linkageScope;
     if (scope !== undefined && !VALID_LINKAGE_SCOPES.has(scope)) {
@@ -3693,6 +3676,17 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     }
   }
 
+  const landingHeroMediaPath = path.join(ROOT, 'src', 'data', 'landingHeroMedia.json');
+  const landingHeroFile = fs.existsSync(landingHeroMediaPath)
+    ? JSON.parse(fs.readFileSync(landingHeroMediaPath, 'utf8'))?.file
+    : null;
+  for (const err of validateCrossStoryUniqueCovers({
+    stories: localStoriesMod.LOCAL_STORIES || [],
+    landingHeroFile,
+  })) {
+    addError(err);
+  }
+
   if (linkedStoryFiles.size < 450) {
     addError(
       `Story coverage guardrail: only ${linkedStoryFiles.size} unique archive images linked across stories (minimum 450)`
@@ -3734,6 +3728,10 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     overviewDataMod,
     pricesDataMod,
     comparisonPairsMod,
+    residentsDataMod,
+    checklistDataMod,
+    terraceLedgerMod,
+    storyNarrativePolishMod,
   ] = await Promise.all([
     loadTsModule(path.join(ROOT, 'src', 'data', 'sources.ts')),
     loadTsModule(path.join(ROOT, 'src', 'data', 'overviewSources.ts')),
@@ -3744,6 +3742,10 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     loadTsModule(path.join(ROOT, 'src', 'data', 'overviewData.ts')),
     loadTsModule(path.join(ROOT, 'src', 'data', 'pricesData.ts')),
     loadTsModule(path.join(ROOT, 'src', 'data', 'comparisonPairs.ts')),
+    loadTsModule(RESIDENTS_DATA_PATH),
+    loadTsModule(CHECKLIST_DATA_PATH),
+    loadTsModule(LEDGER_PATH),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'storyNarrativePolish.ts')),
   ]);
 
   const manifestEntriesW86 = JSON.parse(manifestContent);
@@ -3930,24 +3932,28 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
         if (normUrl) unverifiedLeadUrls.set(normUrl, lead.id);
       }
     }
-    const activelyCitedSourceIds = new Set();
-    const collectSourceIdsFrom = (items) => {
-      for (const item of items || []) {
-        for (const sid of item?.sourceIds || []) activelyCitedSourceIds.add(sid);
-        if (typeof item?.sourceId === 'string') activelyCitedSourceIds.add(item.sourceId);
-      }
-    };
-    collectSourceIdsFrom(timelineMod.TIMELINE);
-    collectSourceIdsFrom(localStoriesMod.ENRICHED_LOCAL_STORIES);
-    collectSourceIdsFrom(mapDataMod.MAP_LANDMARKS);
-    collectSourceIdsFrom(overviewDataMod.KEY_FACTS);
-    collectSourceIdsFrom(overviewDataMod.AUDIT_CORRECTIONS);
-    collectSourceIdsFrom(overviewDataMod.OVERVIEW_CONTEXT_ITEMS);
-    for (const sid of overviewDataMod.GEOLOGY_SOURCE_IDS || []) activelyCitedSourceIds.add(sid);
-    collectSourceIdsFrom(pricesDataMod.SOLD_PRICES_962);
-    collectSourceIdsFrom(pricesDataMod.TERRACE_SALES);
-    collectSourceIdsFrom(pricesDataMod.TERRACE_EPC_ONLY);
-    collectSourceIdsFrom(comparisonPairsMod.COMPARISON_PAIRS);
+    const activelyCitedSourceIds = collectActiveSourceIds({
+      timeline: timelineMod.TIMELINE,
+      stories: localStoriesMod.ENRICHED_LOCAL_STORIES,
+      mapLandmarks: mapDataMod.MAP_LANDMARKS,
+      historicAerialViews: mapDataMod.HISTORIC_AERIAL_VIEWS,
+      bgsBoreholes: mapDataMod.BGS_BOREHOLES,
+      statutoryHeritageRecords: mapDataMod.STATUTORY_HERITAGE_RECORDS,
+      keyFacts: overviewDataMod.KEY_FACTS,
+      auditCorrections: overviewDataMod.AUDIT_CORRECTIONS,
+      overviewContextItems: overviewDataMod.OVERVIEW_CONTEXT_ITEMS,
+      geologySourceIds: overviewDataMod.GEOLOGY_SOURCE_IDS,
+      videos: overviewDataMod.VIDEOS,
+      soldPrices962: pricesDataMod.SOLD_PRICES_962,
+      terraceSales: pricesDataMod.TERRACE_SALES,
+      terraceEpcOnly: pricesDataMod.TERRACE_EPC_ONLY,
+      comparisonPairs: comparisonPairsMod.COMPARISON_PAIRS,
+      residents: residentsDataMod.RESIDENTS,
+      modernResidents: residentsDataMod.MODERN_RESIDENTS,
+      checklist: checklistDataMod.CHECKLIST,
+      followUpTasks: checklistDataMod.FOLLOW_UP_TASKS,
+      terraceBays: terraceLedgerMod.TERRACE_BAYS,
+    });
 
     const archivalRecordsPathW86 = path.join(ROOT, 'src', 'data', 'archivalRecords.json');
     if (fs.existsSync(archivalRecordsPathW86)) {
@@ -4036,6 +4042,39 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     addError(
       `src/data/localStoriesIndex.ts (statutory-heritage-caldon-and-abbey): hook does not state current STATUTORY_HERITAGE_RECORDS total (${totalStatutory})`
     );
+  }
+
+  // 13h. PR #176 Stories-first UI regression & storyNarrativePolish guards
+  const pr176PublicStoryUiPaths = [
+    'src/components/ExploreTab.tsx',
+    'src/components/ExploreBelowFold.tsx',
+    'src/components/StoryReaderModal.tsx',
+    'src/data/landingData.ts',
+  ];
+  const pr176FilesMap = {};
+  for (const relPath of pr176PublicStoryUiPaths) {
+    const full = path.join(ROOT, relPath);
+    if (fs.existsSync(full)) {
+      pr176FilesMap[relPath] = fs.readFileSync(full, 'utf8');
+    }
+  }
+  for (const err of validatePr176StoriesUiRegressions(pr176FilesMap)) {
+    addError(err);
+  }
+  const manifestByFileW86 = new Map(manifestEntriesW86.map((entry) => [entry.file, entry]));
+  const comparisonPairIdSetW86 = new Set(
+    (comparisonPairsMod.COMPARISON_PAIRS || []).map((pair) => pair.id)
+  );
+  for (const err of validateStoryNarrativePolish({
+    stories: localStoriesMod.LOCAL_STORIES || [],
+    manifestByFile: manifestByFileW86,
+    comparisonPairIds: comparisonPairIdSetW86,
+    getInlinePhotosForStory: storyNarrativePolishMod.getInlinePhotosForStory,
+    filterSamePlaceComparisonIdsForStory:
+      storyNarrativePolishMod.filterSamePlaceComparisonIdsForStory,
+    getSamePlaceComparisonExplanation: storyNarrativePolishMod.getSamePlaceComparisonExplanation,
+  })) {
+    addError(err);
   }
 
   // 13h. Timeline title-year parity check (parenthesized and non-parenthesized ranges + end-year)

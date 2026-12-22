@@ -6,6 +6,10 @@ import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
+import {
+  TRAIL_CODE_CHUNK_PREFIXES as SHARED_TRAIL_CODE_CHUNK_PREFIXES,
+  stampServiceWorkerAppCache,
+} from './scripts/lib/sw-precache.mjs';
 
 const RAW_PUBLIC_IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg']);
 
@@ -87,20 +91,7 @@ function copyFilteredPublicDir(): Plugin {
   };
 }
 
-export const TRAIL_CODE_CHUNK_PREFIXES = [
-  'HistoricMapTab',
-  'ExploreBelowFold',
-  'LookAroundYouPanel',
-  'AppModals',
-  'LightboxModal',
-  'StoryReaderModal',
-  'InlineThenNowCompare',
-  'TrailPrintSheet',
-  'AudioTourMiniPlayer',
-  'AudioTourContext',
-  'leaflet-vendor',
-  'offlineTrails',
-] as const;
+export const TRAIL_CODE_CHUNK_PREFIXES = SHARED_TRAIL_CODE_CHUNK_PREFIXES;
 
 const STATIC_ES_FROM_REGEX =
   /(?:^|[;{}()\s])(?:import|export)\s*[\w$*,\s{}]+?from\s*["'](\.\/[^"']+\.(?:js|css))["']/g;
@@ -251,13 +242,11 @@ function stampServiceWorkerCacheVersion(): Plugin {
       const indexHtmlPath = path.join(distDir, 'index.html');
       const distSwPath = path.join(distDir, 'sw.js');
       if (!fs.existsSync(indexHtmlPath) || !fs.existsSync(distSwPath)) return;
-      const hash = crypto
-        .createHash('sha256')
-        .update(fs.readFileSync(indexHtmlPath))
-        .digest('hex')
-        .slice(0, 12);
       const coreChunks = collectAppShellPrecacheAssets(distDir);
-      const trailCodeChunks = collectTrailCodePrecacheChunks(distDir);
+      const coreChunkSet = new Set(coreChunks);
+      const trailCodeChunks = collectTrailCodePrecacheChunks(distDir).filter(
+        (url) => !coreChunkSet.has(url)
+      );
       const audioManifestPath = path.resolve(
         import.meta.dirname,
         'src',
@@ -273,7 +262,6 @@ function stampServiceWorkerCacheVersion(): Plugin {
         : '';
       const swContent = fs.readFileSync(distSwPath, 'utf8');
       let stamped = swContent
-        .replaceAll('__BUILD_CACHE_VERSION__', hash)
         .replaceAll('/* __PRECACHE_CORE_CHUNKS__ */ []', JSON.stringify(coreChunks))
         .replaceAll('/* __PRECACHE_TRAIL_CHUNKS__ */ []', JSON.stringify(trailCodeChunks));
       if (audioManifestHash) {
@@ -285,6 +273,7 @@ function stampServiceWorkerCacheVersion(): Plugin {
       if (stamped !== swContent) {
         fs.writeFileSync(distSwPath, stamped, 'utf8');
       }
+      stampServiceWorkerAppCache(distDir);
     },
   };
 }

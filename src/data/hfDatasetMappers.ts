@@ -554,6 +554,16 @@ function normalizeArchiveSourceUrl(rawUrl?: string): string | null {
   }
 }
 
+const INTERNAL_LEAD_ID_PATTERN = /\b(?:\(?lead_[a-z0-9_]+\)?)\b/gi;
+
+function scrubInternalLeadIdTokens(text: string): string {
+  return text
+    .replace(/\s*\(lead_[a-z0-9_]+\)/gi, '')
+    .replace(INTERNAL_LEAD_ID_PATTERN, '[quarantined internal lead]')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 export function mapArchivalCatalogueRows(dataset: ArchivalDataset) {
   const quarantinedUrls = new Set(
     dataset.transcriptions
@@ -580,7 +590,7 @@ export function mapArchivalCatalogueRows(dataset: ArchivalDataset) {
       source_url: rec.sourceUrl ?? null,
       source_ids: rec.sourceIds ?? [],
       transcription_text: rec.transcriptionText ?? null,
-      notes: rec.notes ?? null,
+      notes: rec.notes ? scrubInternalLeadIdTokens(rec.notes) : null,
       related_archive_id: rec.relatedArchiveId ?? null,
     }));
 }
@@ -592,7 +602,7 @@ export function mapExcludedHomonymRows(dataset: ArchivalDataset) {
     name: entry.name,
     location: entry.location,
     postcode: entry.postcode,
-    reason: entry.reason,
+    reason: scrubInternalLeadIdTokens(entry.reason),
   }));
 }
 
