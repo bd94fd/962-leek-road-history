@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { memo, type RefObject, useState } from 'react';
 import type { AudioTourActionsContextValue } from '../../contexts/audioTourTypes';
-import { getStoriesForAdventure } from '../../data/localStories';
+import { type EnrichedLocalStory, getStoriesForAdventure } from '../../data/localStories';
 import {
   BGS_BOREHOLES,
   HISTORIC_AERIAL_VIEWS,
@@ -79,7 +79,17 @@ export type NextArrivalStopInfo =
       trailTitle: string;
     };
 
+export interface StoryMapSpotlightBannerData {
+  story: EnrichedLocalStory;
+  yearLabel: string;
+  eraWhy: string;
+  whereToLook: string;
+}
+
 interface HistoricMapBannersProps {
+  storySpotlight?: StoryMapSpotlightBannerData | null;
+  onRecenterStorySpotlight?: () => void;
+  onDismissStorySpotlight?: () => void;
   measureMode: MeasureMode;
   measurePoints: readonly [number, number][];
   setMeasurePoints: (
@@ -130,6 +140,9 @@ interface HistoricMapBannersProps {
 }
 
 export const HistoricMapBanners = memo(function HistoricMapBanners({
+  storySpotlight = null,
+  onRecenterStorySpotlight,
+  onDismissStorySpotlight,
   measureMode,
   measurePoints,
   setMeasurePoints,
@@ -196,6 +209,65 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
 
   return (
     <>
+      {/* Story-to-Map Context & Visual Spotlight Banner ("Why & Where to Look") */}
+      {storySpotlight && (
+        <section
+          aria-label={`Story map spotlight: ${storySpotlight.story.title}`}
+          data-testid="story-map-spotlight-banner"
+          className="print-hidden rounded-xl bg-card-surface border border-potteries-brick/70 shadow-card px-3.5 py-3 sm:px-4 sm:py-3.5 text-xs text-ink-primary space-y-2"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="min-w-0 space-y-0.5">
+              <span className="inline-flex items-center gap-1.5 text-micro-label text-potteries-brick font-sans">
+                <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>From Story · {storySpotlight.yearLabel} Map Spotlight</span>
+              </span>
+              <h3 className="text-sm sm:text-base font-semibold text-ink-primary leading-snug m-0">
+                {storySpotlight.story.title}
+              </h3>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+              {onRecenterStorySpotlight && (
+                <button
+                  type="button"
+                  data-testid="story-map-spotlight-recenter"
+                  onClick={onRecenterStorySpotlight}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover font-semibold cursor-pointer transition-colors"
+                >
+                  <LocateFixed className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Center on spot</span>
+                </button>
+              )}
+              {onDismissStorySpotlight && (
+                <button
+                  type="button"
+                  data-testid="story-map-spotlight-dismiss"
+                  onClick={onDismissStorySpotlight}
+                  aria-label="Dismiss story map spotlight"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-surface-muted text-ink-secondary hover:text-ink-primary border border-control-border font-semibold cursor-pointer transition-colors"
+                >
+                  <X className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Dismiss</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1.5 border-t border-border-hairline text-copy-secondary leading-relaxed">
+            <p className="m-0 text-ink-primary">
+              <strong className="text-potteries-brick font-semibold">
+                Why this {storySpotlight.yearLabel} map matters:{' '}
+              </strong>
+              {storySpotlight.eraWhy}
+            </p>
+            <p className="m-0 text-ink-secondary">
+              <strong className="text-ink-primary font-semibold">Where to look: </strong>
+              {storySpotlight.whereToLook}
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* Active Measure Tool Readout Bar */}
       {measureMode !== 'off' && (
         <div

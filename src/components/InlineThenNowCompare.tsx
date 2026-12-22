@@ -8,6 +8,10 @@ interface InlineThenNowCompareProps {
   pairId: string;
   initialPair?: ComparisonPair | null;
   platesByFile?: ReadonlyMap<string, GalleryItem>;
+  explanation?: {
+    readonly whatYouAreLookingAt: string;
+    readonly whyItChanged: string;
+  } | null;
   onOpenFullCompare?: (pairId: string) => void;
 }
 
@@ -23,6 +27,7 @@ export function InlineThenNowCompare({
   pairId,
   initialPair = null,
   platesByFile,
+  explanation = null,
   onOpenFullCompare,
 }: InlineThenNowCompareProps) {
   const [pair, setPair] = useState<ComparisonPair | null>(
@@ -158,9 +163,9 @@ export function InlineThenNowCompare({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
-          <span className="inline-flex items-center gap-1.5 text-micro-label text-[#1F4E5F]">
+          <span className="inline-flex items-center gap-1.5 text-micro-label text-potteries-brick">
             <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Slide Then &amp; Now</span>
+            <span>Same-Place Then &amp; Now</span>
           </span>
           <h3 className="text-base font-semibold text-ink-primary leading-snug mt-0.5">
             {pair.title}
@@ -170,7 +175,7 @@ export function InlineThenNowCompare({
           <button
             type="button"
             onClick={() => onOpenFullCompare(pair.id)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted text-xs font-semibold cursor-pointer transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl bg-paper-bg text-potteries-brick border border-control-border hover:bg-surface-muted text-xs font-semibold cursor-pointer transition-colors shrink-0"
           >
             <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Full Compare</span>
@@ -295,6 +300,30 @@ export function InlineThenNowCompare({
         <strong className="text-ink-primary">{pair.beforeLabel}</strong> and{' '}
         <strong className="text-ink-primary">{pair.afterLabel}</strong>.
       </p>
+
+      {(explanation || pair.notes) && (
+        <div
+          data-testid="inline-then-now-explanation"
+          className="rounded-xl bg-paper-bg border border-border-hairline p-3 sm:p-3.5 space-y-2 text-copy-secondary"
+        >
+          {explanation ? (
+            <>
+              <p className="m-0 text-ink-primary leading-relaxed">
+                <strong className="text-potteries-brick font-semibold">
+                  What you&apos;re looking at:{' '}
+                </strong>
+                {explanation.whatYouAreLookingAt}
+              </p>
+              <p className="m-0 text-ink-secondary leading-relaxed">
+                <strong className="text-ink-primary font-semibold">Why it changed: </strong>
+                {explanation.whyItChanged}
+              </p>
+            </>
+          ) : (
+            <p className="m-0 text-ink-secondary leading-relaxed">{pair.notes}</p>
+          )}
+        </div>
+      )}
     </section>
   );
 }

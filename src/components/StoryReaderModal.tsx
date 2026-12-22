@@ -19,7 +19,6 @@ import {
   Play,
   Repeat,
   Share2,
-  Users,
   Volume2,
   X,
 } from 'lucide-react';
@@ -49,6 +48,12 @@ import {
 } from '../data/localStoriesIndex';
 import type { MapLandmark } from '../data/mapData';
 import type { HistoricOverlayId } from '../data/mapRegistry';
+import {
+  filterSamePlaceComparisonIdsForStory,
+  getInlinePhotosForStory,
+  getSamePlaceComparisonExplanation,
+  type StoryInlinePhotoCue,
+} from '../data/storyNarrativePolish';
 import type { GalleryItem, TimelineEvent } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
@@ -60,7 +65,6 @@ import {
   DISCLOSURE_REVEAL_CLASS,
   getRotatingChevronClass,
 } from '../utils/overlayPrimitives';
-import { getResidentRecordId } from '../utils/recordIds';
 import { createRetryableLazy } from '../utils/retryableLazy';
 import { toggleSavedStory, useIsSavedItem } from '../utils/savedCollection';
 import { shareStoryLink } from '../utils/shareStory';
@@ -73,7 +77,6 @@ import {
 import { selectHistoricLayerForStory } from '../utils/storyMapLayer';
 import { CitationList } from './CitationList';
 import { CopyActionButton } from './CopyActionButton';
-import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { ResponsivePicture } from './ResponsivePicture';
 
 const inlineThenNowCompareLazy = createRetryableLazy(() =>
@@ -85,18 +88,6 @@ type StoryNavEntry = EnrichedLocalStory | LocalStorySummary;
 
 function isFullStory(entry: StoryNavEntry): entry is EnrichedLocalStory {
   return 'paragraphs' in entry;
-}
-
-function formatExtraPhotoCaption(date: string, caption: string): string {
-  const trimmedDate = date.trim();
-  const trimmedCaption = caption.trim();
-  if (!trimmedDate) return trimmedCaption;
-  const normalize = (value: string) =>
-    value.replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
-  if (normalize(trimmedCaption).startsWith(normalize(trimmedDate))) {
-    return trimmedCaption;
-  }
-  return `${trimmedDate} · ${trimmedCaption}`;
 }
 
 function buildFallbackStoryFromSummary(summary: LocalStorySummary): EnrichedLocalStory {
@@ -155,7 +146,6 @@ interface StoryReaderModalProps {
   onJumpToGalleryQuery?: (query: string) => void;
   onJumpToTimelineEvent?: (eventId: string) => void;
   onJumpToTimelineEra?: (era: TimelineEvent['era']) => void;
-  onJumpToResident?: (residentRecordId: string) => void;
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
   isLightboxOpen?: boolean;
 }
@@ -311,7 +301,6 @@ function StoryReaderModalInner({
   onJumpToGalleryQuery,
   onJumpToTimelineEvent,
   onJumpToTimelineEra,
-  onJumpToResident,
   onSelectImage,
   isLightboxOpen = false,
   hasExternalAudioProvider,
@@ -621,7 +610,11 @@ function StoryReaderModalInner({
   const thenAndNowSectionRef = useRef<HTMLDivElement | null>(null);
 
   const comparisonPairIds = useMemo(
-    () => findComparisonIdsForStory(story.id, story.landmarkId),
+    () =>
+      filterSamePlaceComparisonIdsForStory(
+        story.id,
+        findComparisonIdsForStory(story.id, story.landmarkId)
+      ),
     [story.id, story.landmarkId]
   );
   const [activeComparisonPairId, setActiveComparisonPairId] = useState<string | null>(
@@ -631,6 +624,13 @@ function StoryReaderModalInner({
     activeComparisonPairId && comparisonPairIds.includes(activeComparisonPairId)
       ? activeComparisonPairId
       : (comparisonPairIds[0] ?? null);
+  const activeComparisonExplanation = useMemo(
+    () =>
+      resolvedComparisonPairId
+        ? getSamePlaceComparisonExplanation(story.id, resolvedComparisonPairId)
+        : null,
+    [story.id, resolvedComparisonPairId]
+  );
 
   const glossaryMatches = useMemo(() => {
     const combinedText = [
@@ -643,7 +643,6 @@ function StoryReaderModalInner({
     return findGlossaryTermsInText(combinedText);
   }, [story]);
 
-  const storyResidents = activeManifest?.residents ?? [];
   const inlineComparisonPair = useMemo(
     () =>
       activeManifest?.comparisonPairs.find((pair) => pair.id === resolvedComparisonPairId) ?? null,
@@ -723,10 +722,18 @@ function StoryReaderModalInner({
     return resolved;
   }, [activeManifest, story.heroImageFile, story.galleryImageFiles]);
 
-  const extraPhotos = useMemo(
-    () => storyPhotos.filter((entry) => entry.file !== story.heroImageFile),
-    [storyPhotos, story.heroImageFile]
-  );
+  const inlinePhotosByParagraph = useMemo(() => {
+    const map = new Map<number, { cue: StoryInlinePhotoCue; plate: GalleryItem }[]>();
+    if (!activeManifest) return map;
+    for (const cue of getInlinePhotosForStory(story.id)) {
+      const plate = activeManifest.platesByFile.get(cue.file);
+      if (!plate) continue;
+      const bucket = map.get(cue.paragraphIndex) ?? [];
+      bucket.push({ cue, plate });
+      map.set(cue.paragraphIndex, bucket);
+    }
+    return map;
+  }, [activeManifest, story.id]);
 
   useBodyScrollLock(true);
 
@@ -809,9 +816,9 @@ function StoryReaderModalInner({
   }, [isPlaying, currentSegmentIndex]);
 
   const didYouKnowSegmentIndex = -1;
-  const spotItSegmentIndex = -1;
-  const isSpotItActive = false;
   const isDidYouKnowActive = false;
+  const isWhatsStillThereAudioActive =
+    isPlaying && speechSegments.length > 1 && currentSegmentIndex === speechSegments.length - 1;
 
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: native <dialog> handles Escape via onCancel and window keydown; onClick closes on backdrop click
@@ -1516,36 +1523,128 @@ function StoryReaderModalInner({
                   const segIdx = Math.min(Math.max(1, speechSegments.length - 1), idx + 1);
                   const isActiveSegment =
                     (isPlaying || Boolean(speechError)) && currentSegmentIndex === segIdx;
+                  const inlinePhotos = inlinePhotosByParagraph.get(idx) ?? [];
                   return (
-                    <div
-                      key={paragraph}
-                      ref={(el) => {
-                        segmentRefs.current[segIdx] = el;
-                      }}
-                      aria-current={isActiveSegment ? 'true' : undefined}
-                      data-active-segment={isActiveSegment ? 'true' : undefined}
-                      className={`flex items-start gap-2.5 rounded-r-xl border-l-4 transition-[background-color,border-color] duration-200 ${
-                        isActiveSegment
-                          ? 'border-potteries-brick bg-potteries-brick/10 pl-3.5 pr-2.5 py-2 text-ink-primary'
-                          : 'border-transparent pl-0 py-0.5'
-                      }`}
-                    >
-                      <p className="flex-1 min-w-0 m-0">{paragraph}</p>
-                      {speechAvailable && (
-                        <button
-                          type="button"
-                          onClick={() => audioActions.playStory(story, queueIds, segIdx)}
-                          aria-label={`Read aloud from paragraph ${idx + 1}`}
-                          title={`Listen from paragraph ${idx + 1}`}
-                          className={`shrink-0 mt-0.5 inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border transition-colors cursor-pointer ${
-                            isActiveSegment
-                              ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
-                              : 'bg-surface-muted text-potteries-brick border-control-border hover:bg-potteries-brick hover:text-scrim-espresso'
-                          }`}
-                        >
-                          <Volume2 className="w-4 h-4" aria-hidden="true" />
-                        </button>
-                      )}
+                    <div key={paragraph} className="space-y-3.5">
+                      <div
+                        ref={(el) => {
+                          segmentRefs.current[segIdx] = el;
+                        }}
+                        aria-current={isActiveSegment ? 'true' : undefined}
+                        data-active-segment={isActiveSegment ? 'true' : undefined}
+                        className={`flex items-start gap-2.5 rounded-r-xl border-l-4 transition-[background-color,border-color] duration-200 ${
+                          isActiveSegment
+                            ? 'border-potteries-brick bg-potteries-brick/10 pl-3.5 pr-2.5 py-2 text-ink-primary'
+                            : 'border-transparent pl-0 py-0.5'
+                        }`}
+                      >
+                        <p className="flex-1 min-w-0 m-0">{paragraph}</p>
+                        {speechAvailable && (
+                          <button
+                            type="button"
+                            onClick={() => audioActions.playStory(story, queueIds, segIdx)}
+                            aria-label={`Read aloud from paragraph ${idx + 1}`}
+                            title={`Listen from paragraph ${idx + 1}`}
+                            className={`shrink-0 mt-0.5 inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border transition-colors cursor-pointer ${
+                              isActiveSegment
+                                ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                                : 'bg-surface-muted text-potteries-brick border-control-border hover:bg-potteries-brick hover:text-scrim-espresso'
+                            }`}
+                          >
+                            <Volume2 className="w-4 h-4" aria-hidden="true" />
+                          </button>
+                        )}
+                      </div>
+
+                      {inlinePhotos.map(({ cue, plate }) => {
+                        const useInlineMatte = shouldUseArchivalMatte(plate.variant, 16 / 10);
+                        return (
+                          <figure
+                            key={cue.file}
+                            data-testid="story-inline-photo"
+                            data-paragraph-index={idx}
+                            data-audio-synced={isActiveSegment ? 'true' : undefined}
+                            className={`rounded-2xl border p-3 sm:p-3.5 space-y-2.5 shadow-card transition-[border-color,box-shadow,background-color] duration-200 ${
+                              isActiveSegment
+                                ? 'bg-card-surface border-potteries-brick ring-2 ring-potteries-brick/25'
+                                : 'bg-surface-muted border-border-hairline'
+                            }`}
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="text-xs font-semibold text-ink-secondary tabular-nums">
+                                {plate.date}
+                              </span>
+                              {isActiveSegment && (
+                                <span
+                                  data-testid="story-inline-photo-active-badge"
+                                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold"
+                                >
+                                  <Volume2 className="w-3 h-3 shrink-0" aria-hidden="true" />
+                                  <span>Now narrating</span>
+                                </span>
+                              )}
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => onSelectImage(plate, storyPhotos)}
+                              aria-label={`Zoom photograph: ${plate.caption}`}
+                              className={`group relative block w-full rounded-xl overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${
+                                useInlineMatte ? 'bg-paper-bg/80' : 'bg-scrim-espresso'
+                              }`}
+                            >
+                              <span
+                                className={
+                                  useInlineMatte
+                                    ? 'flex items-center justify-center w-full aspect-[16/10] max-h-[260px] p-1.5'
+                                    : 'block w-full aspect-[16/10] max-h-[260px]'
+                                }
+                              >
+                                <ResponsivePicture
+                                  file={plate.file}
+                                  alt={plate.alt}
+                                  variant={plate.variant}
+                                  mode="display"
+                                  sizes="(min-width: 768px) 620px, 95vw"
+                                  width={plate.variant?.width ?? 1200}
+                                  height={plate.variant?.height ?? 800}
+                                  loading="lazy"
+                                  decoding="async"
+                                  pictureClassName={
+                                    useInlineMatte
+                                      ? 'flex items-center justify-center w-full h-full'
+                                      : 'block w-full h-full'
+                                  }
+                                  className={
+                                    useInlineMatte
+                                      ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
+                                      : 'w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
+                                  }
+                                />
+                              </span>
+                              <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-scrim-espresso/80 text-ink-primary border border-white/15 text-xs font-medium backdrop-blur-xs">
+                                <Expand className="w-3 h-3 shrink-0" aria-hidden="true" />
+                                <span>Zoom</span>
+                              </span>
+                            </button>
+
+                            <figcaption className="space-y-1 text-copy-secondary leading-relaxed">
+                              <p className="m-0 text-ink-primary">
+                                <strong className="text-potteries-brick font-semibold">
+                                  What it shows:{' '}
+                                </strong>
+                                {cue.whatItShows}
+                              </p>
+                              <p className="m-0 text-ink-secondary">
+                                <strong className="text-ink-primary font-semibold">
+                                  Why it matters:{' '}
+                                </strong>
+                                {cue.whyItMatters}
+                              </p>
+                            </figcaption>
+                          </figure>
+                        );
+                      })}
                     </div>
                   );
                 })
@@ -1576,48 +1675,7 @@ function StoryReaderModalInner({
               </section>
             )}
 
-            {/* "Look for this today" Location Clue + Story-Year Map CTA */}
-            {story.spotToday.trim().length > 0 && (
-              <section
-                ref={(el) => {
-                  segmentRefs.current[spotItSegmentIndex] = el;
-                }}
-                aria-current={isSpotItActive ? 'true' : undefined}
-                data-active-segment={isSpotItActive ? 'true' : undefined}
-                aria-labelledby="spot-it-heading"
-                className="rounded-2xl bg-card-surface border border-[#3E5C45]/60 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-card"
-              >
-                <div className="flex-1 min-w-0 space-y-1.5">
-                  <div className="flex items-center gap-2 text-[#C8E6C9]">
-                    <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <h3 id="spot-it-heading" className="text-micro-label font-sans">
-                      Look for this today
-                    </h3>
-                  </div>
-                  <p className="text-copy-secondary text-ink-primary leading-relaxed">
-                    {story.spotToday}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    onShowOnMap(
-                      story.landmarkId,
-                      story.adventureId,
-                      story.id,
-                      storyMapLayer.layerId
-                    )
-                  }
-                  className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
-                >
-                  <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Explore on the {storyMapLayer.yearLabel} Map</span>
-                </button>
-              </section>
-            )}
-
-            {/* Inline Finger-Swipe Then & Now Comparison */}
+            {/* Inline Finger-Swipe Same-Place Then & Now Comparison */}
             {resolvedComparisonPairId && (
               <div ref={thenAndNowSectionRef} className="space-y-2.5">
                 {comparisonPairIds.length > 1 && (
@@ -1639,8 +1697,8 @@ function StoryReaderModalInner({
                           aria-pressed={isSelected}
                           className={`min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                             isSelected
-                              ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
-                              : 'bg-surface-muted text-ink-primary border-control-border hover:border-[#1F5E5B] hover:text-[#1F5E5B]'
+                              ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
+                              : 'bg-surface-muted text-ink-primary border-control-border hover:border-potteries-brick hover:text-potteries-brick'
                           }`}
                         >
                           {getComparisonPairLabel(pairId)}
@@ -1654,6 +1712,7 @@ function StoryReaderModalInner({
                     pairId={resolvedComparisonPairId}
                     initialPair={inlineComparisonPair}
                     platesByFile={activeManifest?.platesByFile}
+                    explanation={activeComparisonExplanation}
                     onOpenFullCompare={onJumpToCompare}
                   />
                 </Suspense>
@@ -1667,7 +1726,7 @@ function StoryReaderModalInner({
                         key={pairId}
                         type="button"
                         onClick={() => onJumpToCompare(pairId)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted hover:border-blue-brick text-xs font-semibold cursor-pointer transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl bg-paper-bg text-potteries-brick border border-control-border hover:bg-surface-muted hover:border-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
                       >
                         <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>
@@ -1682,91 +1741,57 @@ function StoryReaderModalInner({
               </div>
             )}
 
-            {/* Factual Census & Directory Snapshot: Who Lived Nearby */}
-            {storyResidents.length > 0 &&
-              (() => {
-                let minYear = Number.POSITIVE_INFINITY;
-                let maxYear = Number.NEGATIVE_INFINITY;
-                for (const resident of storyResidents) {
-                  const matches = resident.dates.match(/\b(1[6-9]\d{2}|20\d{2})\b/g);
-                  if (!matches) continue;
-                  for (const match of matches) {
-                    const y = Number(match);
-                    if (y < minYear) minYear = y;
-                    if (y > maxYear) maxYear = y;
+            {/* "What's still there today" Walking Clue + Tap-to-Spotlight Map CTA */}
+            {story.spotToday.trim().length > 0 && (
+              <section
+                data-testid="story-whats-still-there-today"
+                data-audio-synced={isWhatsStillThereAudioActive ? 'true' : undefined}
+                aria-labelledby="whats-still-there-heading"
+                className={`rounded-2xl bg-card-surface border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-card transition-[border-color,box-shadow] duration-200 ${
+                  isWhatsStillThereAudioActive
+                    ? 'border-potteries-brick ring-2 ring-potteries-brick/25'
+                    : 'border-potteries-brick/45'
+                }`}
+              >
+                <div className="flex-1 min-w-0 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2 text-potteries-brick">
+                    <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <h3 id="whats-still-there-heading" className="text-micro-label font-sans">
+                      What&apos;s still there today
+                    </h3>
+                    {isWhatsStillThereAudioActive && (
+                      <span
+                        data-testid="story-map-clue-audio-badge"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold"
+                      >
+                        <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        <span>Where to look on the map</span>
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-copy-secondary text-ink-primary leading-relaxed m-0">
+                    {story.spotToday}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  data-testid="story-spot-today-map-btn"
+                  onClick={() =>
+                    onShowOnMap(
+                      story.landmarkId,
+                      story.adventureId,
+                      story.id,
+                      storyMapLayer.layerId
+                    )
                   }
-                }
-                const residentSpanLabel =
-                  Number.isFinite(minYear) && Number.isFinite(maxYear)
-                    ? minYear === maxYear
-                      ? `Verified ${minYear} Census & Directories`
-                      : `Verified ${minYear}–${maxYear} Census & Directories`
-                    : 'Verified Census & Directories';
-                return (
-                  <section
-                    aria-labelledby="who-lived-here-heading"
-                    className="rounded-2xl bg-card-surface border border-border-hairline p-4 sm:p-5 space-y-3 shadow-card"
-                  >
-                    <div className="flex items-center gap-2 text-blue-brick">
-                      <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <h3 id="who-lived-here-heading" className="text-micro-label font-sans">
-                        Who Lived Nearby? · {residentSpanLabel}
-                      </h3>
-                    </div>
-                    <p className="text-copy-secondary text-ink-secondary">
-                      Real neighbours recorded in Trent Terrace along Leek Road in verified census
-                      returns and Kelly&apos;s trade directories:
-                    </p>
-                    <ul className="space-y-2.5">
-                      {storyResidents.map((resident) => {
-                        const residentRecordId = getResidentRecordId(resident.oldNo, resident.name);
-                        const cardContent = (
-                          <>
-                            <span className="flex flex-wrap items-baseline justify-between gap-2">
-                              <span className="text-sm font-semibold text-ink-primary">
-                                {resident.name}
-                              </span>
-                              <span className="text-xs font-semibold text-potteries-brick tabular-nums">
-                                {resident.oldNo}, Trent Terrace · {resident.dates}
-                              </span>
-                            </span>
-                            <span className="block text-copy-secondary font-medium text-blue-brick">
-                              {resident.tradeOrRole}
-                            </span>
-                            <span className="block text-copy-secondary text-ink-secondary">
-                              {resident.biography}
-                            </span>
-                            {onJumpToResident && (
-                              <span className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-potteries-brick">
-                                <span>View in Residents directory</span>
-                                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-                              </span>
-                            )}
-                          </>
-                        );
-                        return (
-                          <li key={`${resident.oldNo}-${resident.name}`}>
-                            {onJumpToResident ? (
-                              <button
-                                type="button"
-                                data-testid={`story-resident-link-${residentRecordId}`}
-                                onClick={() => onJumpToResident(residentRecordId)}
-                                className="w-full text-left rounded-xl bg-paper-bg border border-control-border hover:border-potteries-brick hover:bg-surface-muted p-3 space-y-1 transition-colors cursor-pointer"
-                              >
-                                {cardContent}
-                              </button>
-                            ) : (
-                              <div className="rounded-xl bg-paper-bg border border-border-hairline p-3 space-y-1">
-                                {cardContent}
-                              </div>
-                            )}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </section>
-                );
-              })()}
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
+                >
+                  <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Spotlight on the {storyMapLayer.yearLabel} Map</span>
+                </button>
+              </section>
+            )}
 
             {/* Local Words Explained (Potteries & North Staffordshire Glossary) */}
             {glossaryMatches.length > 0 && (
@@ -1824,88 +1849,21 @@ function StoryReaderModalInner({
               </section>
             )}
 
-            {/* Extra Archival Photographs Strip */}
-            {(extraPhotos.length > 0 || onJumpToGalleryQuery) && (
-              <section aria-label="More photos from this story" className="space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-micro-label text-ink-secondary font-sans">
-                    {extraPhotos.length > 0
-                      ? `More photos from this place (${extraPhotos.length})`
-                      : 'Archive photographs nearby'}
-                  </h3>
-                  {onJumpToGalleryQuery && (
-                    <button
-                      type="button"
-                      onClick={() => onJumpToGalleryQuery(story.galleryQuery)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-card-surface text-ink-primary border border-control-border hover:bg-surface-muted hover:border-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
-                    >
-                      <Images
-                        className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
-                        aria-hidden="true"
-                      />
-                      <span>See all nearby photos</span>
-                    </button>
-                  )}
-                </div>
-                {extraPhotos.length > 0 && (
-                  <HorizontalScrollStrip
-                    key={story.id}
-                    alwaysScrollable
-                    surfaceColor="#171614"
-                    nudgeLabel="more photos from this place"
-                    scrollerClassName="pb-1"
-                  >
-                    <div className="flex gap-3 w-max">
-                      {extraPhotos.map((photo) => {
-                        const useTileMatte = shouldUseArchivalMatte(photo.variant, 4 / 3);
-                        return (
-                          <button
-                            key={photo.file}
-                            type="button"
-                            onClick={() => onSelectImage(photo, storyPhotos)}
-                            className="shrink-0 w-44 sm:w-48 text-left rounded-xl overflow-hidden bg-card-surface border border-control-border hover:border-potteries-brick transition-colors cursor-pointer group"
-                          >
-                            <span
-                              className={
-                                useTileMatte
-                                  ? 'aspect-[4/3] w-full flex items-center justify-center bg-surface-muted/70 p-1.5 overflow-hidden'
-                                  : 'aspect-[4/3] w-full block bg-surface-muted overflow-hidden'
-                              }
-                            >
-                              <ResponsivePicture
-                                file={photo.file}
-                                alt=""
-                                variant={photo.variant}
-                                mode="thumbnail"
-                                sizes="192px"
-                                width={photo.variant?.width ?? 400}
-                                height={photo.variant?.height ?? 300}
-                                loading="lazy"
-                                decoding="async"
-                                pictureClassName={
-                                  useTileMatte
-                                    ? 'flex items-center justify-center w-full h-full'
-                                    : 'block w-full h-full'
-                                }
-                                className={
-                                  useTileMatte
-                                    ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
-                                    : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
-                                }
-                              />
-                            </span>
-                            <span className="block p-2.5">
-                              <span className="text-sm text-ink-primary font-medium leading-snug line-clamp-2">
-                                {formatExtraPhotoCaption(photo.date, photo.caption)}
-                              </span>
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </HorizontalScrollStrip>
-                )}
-              </section>
+            {/* Private Archive Gallery Jump (unlisted #private/962 only) */}
+            {onJumpToGalleryQuery && (
+              <div className="flex items-center justify-end">
+                <button
+                  type="button"
+                  onClick={() => onJumpToGalleryQuery(story.galleryQuery)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-card-surface text-ink-primary border border-control-border hover:bg-surface-muted hover:border-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
+                >
+                  <Images
+                    className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
+                    aria-hidden="true"
+                  />
+                  <span>See all nearby photos</span>
+                </button>
+              </div>
             )}
 
             {/* Quiet Collapsible Archive Sources Footer */}

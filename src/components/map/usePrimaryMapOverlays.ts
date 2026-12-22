@@ -158,6 +158,8 @@ interface UsePrimaryMapOverlaysOptions {
   setRailMode: (mode: 'tour' | 'landmark') => void;
   setLiveStatus: (status: string) => void;
   onPinSelect?: (landmark: MapLandmark) => void;
+  spotlightLandmarkId?: string | null;
+  spotlightLabel?: string | null;
 }
 
 export function usePrimaryMapOverlays({
@@ -225,6 +227,8 @@ export function usePrimaryMapOverlays({
   setRailMode,
   setLiveStatus,
   onPinSelect,
+  spotlightLandmarkId = null,
+  spotlightLabel = null,
 }: UsePrimaryMapOverlaysOptions): void {
   const userLocationRef = useRef<GeoPoint | null>(userLocation);
   userLocationRef.current = userLocation;
@@ -674,6 +678,7 @@ export function usePrimaryMapOverlays({
   ]);
 
   const geoJsonLayersRef = useRef<Map<string, MountedGeoJsonOverlayEntry>>(new Map());
+  const spotlightLayerRef = useRef<L.LayerGroup | null>(null);
 
   // Sync BGS Geology, EA LiDAR/Flood WMS & ArcGIS GeoJSON overlays via shared helpers
   useEffect(() => {
@@ -1589,4 +1594,46 @@ export function usePrimaryMapOverlays({
     mapInstanceRef,
     setLiveStatus,
   ]);
+
+  // Story-to-Map glowing amber spotlight ring + "Look here" pointer pill
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || isPrinting) return;
+
+    if (!spotlightLayerRef.current && typeof L.layerGroup === 'function') {
+      spotlightLayerRef.current = L.layerGroup().addTo(map);
+    }
+    const group = spotlightLayerRef.current;
+    if (!group) return;
+    group.clearLayers();
+
+    if (!spotlightLandmarkId) return;
+    const landmark = LANDMARK_BY_ID.get(spotlightLandmarkId);
+    if (!landmark || typeof L.marker !== 'function' || typeof L.divIcon !== 'function') return;
+
+    const rawLabel = (spotlightLabel ?? landmark.shortTitle).trim();
+    const safeLabel = rawLabel
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    const spotlightIcon = L.divIcon({
+      className: 'leek962-map-spotlight-host',
+      html: `<div class="leek962-map-spotlight-wrap" data-testid="map-spotlight-ring" aria-hidden="true"><span class="leek962-map-spotlight-ring"></span><span class="leek962-map-spotlight-core"></span><span class="leek962-map-spotlight-pill"><span class="leek962-map-spotlight-pill-dot"></span><span>Look here · ${safeLabel}</span></span></div>`,
+      iconSize: [72, 72],
+      iconAnchor: [36, 36],
+    });
+
+    L.marker([landmark.lat, landmark.lon], {
+      icon: spotlightIcon,
+      interactive: false,
+      keyboard: false,
+      zIndexOffset: 900,
+    }).addTo(group);
+
+    return () => {
+      group.clearLayers();
+    };
+  }, [spotlightLandmarkId, spotlightLabel, isPrinting, mapInstanceRef]);
 }

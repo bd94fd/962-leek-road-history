@@ -306,7 +306,7 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
 
     const switcher = screen.getByTestId('story-inline-comparison-switcher');
     const buttons = Array.from(switcher.querySelectorAll('button'));
-    expect(buttons.length).toBeGreaterThanOrEqual(4);
+    expect(buttons.length).toBeGreaterThanOrEqual(2);
     expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
     expect(buttons[1].getAttribute('aria-pressed')).toBe('false');
 
@@ -432,7 +432,7 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     expect(closeBtn.parentElement?.className).toContain('sm:w-auto');
   });
 
-  it('places story narrative paragraphs before Quick Fact, Look for this today, and multi-button Compare actions for mobile readability', async () => {
+  it('places story narrative paragraphs before Quick Fact, What’s still there today, and multi-button Compare actions for mobile readability', async () => {
     const { ENRICHED_LOCAL_STORIES } = await import('../data/localStories');
     const steamStory = ENRICHED_LOCAL_STORIES.find((s) => s.id === 'steam-trains-down-the-road');
     expect(steamStory).toBeDefined();
@@ -452,7 +452,7 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
 
     const paragraphsEl = screen.getByTestId('story-reader-paragraphs');
     const quickFactEl = screen.getByText(/Quick Fact · Show a Kid/i);
-    const spotItEl = screen.getByText(/Look for this today/i);
+    const spotItEl = screen.getByText(/What's still there today/i);
     const compareActionsEl = screen.getByTestId('story-reader-compare-actions');
     const headerJumpPill = screen.getByTestId('story-reader-then-now-jump');
 

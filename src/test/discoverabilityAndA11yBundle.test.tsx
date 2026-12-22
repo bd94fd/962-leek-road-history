@@ -15,7 +15,6 @@ import { LOCAL_GLOSSARY_TERMS } from '../data/localGlossary';
 import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
 import { ARCGIS_GEOJSON_OVERLAYS, CORRIDOR_HIGHLIGHTS } from '../data/mapData';
 import { RESIDENTS } from '../data/residentsData';
-import { STORY_RESIDENTS_BY_STORY_ID } from '../data/storyResidentsIndex';
 import { STORY_THEMES } from '../data/storyThemes';
 import { countHiddenResearchHits, searchArchive } from '../utils/archiveSearch';
 import { hasDeepLinkItem } from '../utils/deepLinkResolvers';
@@ -141,24 +140,13 @@ describe('Discoverability & Search + WCAG 2.2 A/AA Bundle', () => {
     });
   });
 
-  describe('Fix 4: Story themes, URL hash sync, and scored resident coverage', () => {
-    it('covers all 32 stories across STORY_THEMES and all 6 historical residents in STORY_RESIDENTS_BY_STORY_ID', () => {
+  describe('Fix 4: Story themes, URL hash sync, and preserved #private/962 residents archive', () => {
+    it('covers all stories across STORY_THEMES and preserves historical RESIDENTS for #private/962', () => {
       expect(STORY_THEMES.map((t) => t.id)).toContain('pottery');
       for (const story of LOCAL_STORY_SUMMARIES) {
         expect(story.themeIds.length, `Missing themeIds on ${story.id}`).toBeGreaterThan(0);
       }
-
-      const linkedResidentNames = new Set(
-        Object.values(STORY_RESIDENTS_BY_STORY_ID)
-          .flat()
-          .map((r) => r.name)
-      );
-      for (const resident of RESIDENTS) {
-        expect(
-          linkedResidentNames.has(resident.name),
-          `Expected resident ${resident.name} to be linked to at least one story`
-        ).toBe(true);
-      }
+      expect(RESIDENTS.length).toBeGreaterThanOrEqual(6);
     });
 
     it('round-trips Explore theme= in hashState', () => {

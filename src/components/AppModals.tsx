@@ -65,7 +65,6 @@ interface AppModalsProps {
   onJumpToGalleryQuery?: (query: string) => void;
   onJumpToTimelineEvent?: (eventId: string) => void;
   onJumpToTimelineEra?: (era: TimelineEvent['era']) => void;
-  onJumpToResident?: (residentRecordId: string) => void;
   onJumpToSavedSource: (sourceId: string) => void;
   onJumpToSavedStory?: (storyId: string) => void;
   onPlotPackOnMap?: (landmarkIds: readonly string[], packTitle: string) => void;
@@ -97,7 +96,6 @@ export default function AppModals({
   onJumpToGalleryQuery,
   onJumpToTimelineEvent,
   onJumpToTimelineEra,
-  onJumpToResident,
   onJumpToSavedSource,
   onJumpToSavedStory,
   onPlotPackOnMap,
@@ -146,7 +144,6 @@ export default function AppModals({
               onJumpToGalleryQuery={isPrivateArchiveView ? onJumpToGalleryQuery : undefined}
               onJumpToTimelineEvent={isPrivateArchiveView ? onJumpToTimelineEvent : undefined}
               onJumpToTimelineEra={isPrivateArchiveView ? onJumpToTimelineEra : undefined}
-              onJumpToResident={isPrivateArchiveView ? onJumpToResident : undefined}
               onSelectImage={openLightbox}
               isLightboxOpen={Boolean(lightboxState)}
             />

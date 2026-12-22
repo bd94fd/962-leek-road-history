@@ -1826,27 +1826,6 @@ export default function App() {
     [commitUrlState, resetOverlays]
   );
 
-  const handleJumpToResident = useCallback(
-    (residentRecordId: string) => {
-      resetOverlays();
-      setHasNavigatedTab(true);
-      setFocusRequestNonce((n) => n + 1);
-      commitUrlState(
-        {
-          tab: 'residents',
-          residentEra: 'all',
-          item: residentRecordId,
-          q: null,
-          img: null,
-          story: null,
-          col: null,
-        },
-        'push'
-      );
-    },
-    [commitUrlState, resetOverlays]
-  );
-
   const handleJumpToGalleryQuery = useCallback(
     (query: string) => {
       resetOverlays();
@@ -2963,7 +2942,6 @@ export default function App() {
                         onJumpToGalleryQuery={handleJumpToGalleryQuery}
                         onJumpToTimelineEvent={handleJumpToTimelineEvent}
                         onJumpToTimelineEra={handleJumpToTimelineEra}
-                        onJumpToResident={handleJumpToResident}
                         onJumpToSavedSource={handleJumpToSavedSource}
                         onJumpToSavedStory={handleJumpToSavedStory}
                         onPlotPackOnMap={handlePlotPackOnMap}

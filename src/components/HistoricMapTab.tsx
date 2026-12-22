@@ -15,6 +15,7 @@ import {
   useAudioTourPlaybackOptional,
 } from '../contexts/audioTourTypes';
 import {
+  ENRICHED_LOCAL_STORIES,
   type EnrichedLocalStory,
   getAdventureById,
   getStoriesForAdventure,
@@ -33,6 +34,7 @@ import {
 } from '../data/mapData';
 import { MAP_PLATE_ITEMS, MAP_PLATES_BY_FILE } from '../data/mapPlatesIndex';
 import type { CanonicalWmsId } from '../data/mapRegistry';
+import { getStoryMapSpotlightContext } from '../data/storyNarrativePolish';
 import type { GalleryItem } from '../data/types';
 import type { WalkthroughId } from '../data/walkthroughsIndex';
 import { useActionMenu } from '../hooks/useActionMenu';
@@ -63,6 +65,7 @@ import {
   type SpyglassLensCoords,
   setHistoricLayerOpacity,
 } from '../utils/splitClip';
+import { selectHistoricLayerForStory } from '../utils/storyMapLayer';
 import {
   computeBearingDegrees,
   formatCardinalDirection,
@@ -73,7 +76,11 @@ import { useWalkPassport } from '../utils/walkPassport';
 import HistoricMapPrintSummary, {
   type HistoricMapPrintSummaryProps,
 } from './HistoricMapPrintSummary';
-import { HistoricMapBanners, type NextArrivalStopInfo } from './map/HistoricMapBanners';
+import {
+  HistoricMapBanners,
+  type NextArrivalStopInfo,
+  type StoryMapSpotlightBannerData,
+} from './map/HistoricMapBanners';
 import { HistoricMapCanvas } from './map/HistoricMapCanvas';
 import { HistoricMapDirectories } from './map/HistoricMapDirectories';
 import { HistoricMapRightRail } from './map/HistoricMapRightRail';
@@ -1357,6 +1364,55 @@ function HistoricMapTab({
     activeWmsIds,
   });
 
+  const [dismissedSpotlightKey, setDismissedSpotlightKey] = useState<string | null>(null);
+  const spotlightKey = focusedStoryId ? `${focusedStoryId}:${focusRequestNonce}` : null;
+
+  const activeStorySpotlight = useMemo<StoryMapSpotlightBannerData | null>(() => {
+    if (!focusedStoryId || !spotlightKey || dismissedSpotlightKey === spotlightKey) return null;
+    const matchedStory = ENRICHED_LOCAL_STORIES.find((s) => s.id === focusedStoryId);
+    if (!matchedStory) return null;
+    const layer = selectHistoricLayerForStory(matchedStory);
+    const context = getStoryMapSpotlightContext(matchedStory, layer);
+    return {
+      story: matchedStory,
+      yearLabel: layer.yearLabel,
+      eraWhy: context.eraWhy,
+      whereToLook: context.whereToLook,
+    };
+  }, [focusedStoryId, spotlightKey, dismissedSpotlightKey]);
+
+  const handleRecenterStorySpotlight = useCallback(() => {
+    if (!activeStorySpotlight) return;
+    const lm = activeStorySpotlight.story.landmark;
+    setSelectedId(lm.id);
+    updateRovingMarkerId(lm.id);
+    setRailMode('landmark');
+    const map = mapInstanceRef.current;
+    if (map) {
+      const targetZoom = Math.max(16, mapZoomRef.current || 16);
+      setMapView(map, lm.lat, lm.lon, targetZoom);
+    }
+    setLiveStatus(`Centered map on ${lm.shortTitle} for ${activeStorySpotlight.story.title}.`);
+  }, [activeStorySpotlight, updateRovingMarkerId]);
+
+  const handleDismissStorySpotlight = useCallback(() => {
+    if (spotlightKey) {
+      setDismissedSpotlightKey(spotlightKey);
+    }
+  }, [spotlightKey]);
+
+  useEffect(() => {
+    if (!isActive || !activeStorySpotlight) return;
+    const lm = activeStorySpotlight.story.landmark;
+    setSelectedId(lm.id);
+    updateRovingMarkerId(lm.id);
+    const map = mapInstanceRef.current;
+    if (map) {
+      const targetZoom = Math.max(16, mapZoomRef.current || 16);
+      setMapView(map, lm.lat, lm.lon, targetZoom);
+    }
+  }, [isActive, activeStorySpotlight, updateRovingMarkerId]);
+
   usePrimaryMapOverlays({
     isPrinting,
     mapInstanceRef,
@@ -1422,6 +1478,8 @@ function HistoricMapTab({
     setRailMode,
     setLiveStatus,
     onPinSelect: handlePinSelect,
+    spotlightLandmarkId: activeStorySpotlight?.story.landmarkId ?? null,
+    spotlightLabel: activeStorySpotlight?.story.landmark.shortTitle ?? null,
   });
 
   const activeLayerFilterCount =
@@ -1763,6 +1821,9 @@ function HistoricMapTab({
         })()}
 
       <HistoricMapBanners
+        storySpotlight={activeStorySpotlight}
+        onRecenterStorySpotlight={handleRecenterStorySpotlight}
+        onDismissStorySpotlight={handleDismissStorySpotlight}
         measureMode={measureMode}
         measurePoints={measurePoints}
         setMeasurePoints={setMeasurePoints}

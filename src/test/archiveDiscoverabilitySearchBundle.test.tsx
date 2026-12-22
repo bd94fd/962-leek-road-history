@@ -317,10 +317,9 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
       expect(onOpenStory).toHaveBeenCalledTimes(1);
     });
 
-    it('wires View on Timeline and clickable Resident directory links with dynamic date span in StoryReaderModal', async () => {
+    it('wires View on Timeline and omits removed Neighbours section in StoryReaderModal', async () => {
       const user = userEvent.setup();
       const onJumpToTimelineEvent = vi.fn();
-      const onJumpToResident = vi.fn();
       const story = ENRICHED_LOCAL_STORIES.find((s) => s.id === 'steam-trains-down-the-road');
       expect(story).toBeDefined();
       if (!story) return;
@@ -333,7 +332,6 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
           onClose={vi.fn()}
           onShowOnMap={vi.fn()}
           onJumpToTimelineEvent={onJumpToTimelineEvent}
-          onJumpToResident={onJumpToResident}
           onSelectImage={vi.fn()}
         />
       );
@@ -342,15 +340,11 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
       await user.click(timelineBtn);
       expect(onJumpToTimelineEvent).toHaveBeenCalledTimes(1);
 
-      const residentButtons = await screen.findAllByRole('button', {
-        name: /View in Residents directory/i,
-      });
-      expect(residentButtons.length).toBeGreaterThan(0);
-      await user.click(residentButtons[0]);
-      expect(onJumpToResident).toHaveBeenCalledTimes(1);
-      expect(onJumpToResident.mock.calls[0][0]).toMatch(/^resident-/);
+      // Neighbours ("Who Lived Nearby?") section is intentionally removed from Stories
+      expect(screen.queryByText(/Who Lived Nearby\?/i)).toBeNull();
+      expect(screen.queryByRole('button', { name: /View in Residents directory/i })).toBeNull();
 
-      // Sanity check getResidentRecordId format
+      // Sanity check getResidentRecordId format (still used by #private/962 ResidentsTab)
       expect(getResidentRecordId('No. 1', 'Thomas Smith')).toMatch(/^resident-/);
     });
   });

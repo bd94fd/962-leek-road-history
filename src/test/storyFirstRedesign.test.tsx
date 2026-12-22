@@ -53,7 +53,7 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     ).toBe('true');
   });
 
-  it('Pillar 2 & 5: StoryReaderModal includes quiet source pill, Quick Fact · Show a Kid, inline Then & Now slider, verified Who Lived Nearby census snapshot, Local Words Explained, and one-tap Share', async () => {
+  it('Pillar 2 & 5: StoryReaderModal includes quiet source pill, Quick Fact · Show a Kid, inline Then & Now slider, What’s still there today clue, Local Words Explained, and one-tap Share', async () => {
     const user = userEvent.setup();
     const writeTextMock = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', {
@@ -89,9 +89,9 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     expect(within(dialog).getByText(/Quick Fact · Show a Kid/i)).toBeTruthy();
     expect(within(dialog).getByText(canalStory.didYouKnow)).toBeTruthy();
 
-    // Factual Who Lived Nearby census & directory snapshot (loaded from per-story manifest)
-    expect(await within(dialog).findByText(/Who Lived Nearby\?/i)).toBeTruthy();
-    expect(within(dialog).getAllByText(/Trent Terrace/i).length).toBeGreaterThan(0);
+    // Neighbours ("Who Lived Nearby?") is removed; replaced by "What's still there today" clue
+    expect(within(dialog).queryByText(/Who Lived Nearby\?/i)).toBeNull();
+    expect(within(dialog).getByText(/What's still there today/i)).toBeTruthy();
 
     // Inline finger-swipe Then & Now comparison slider loads dynamically
     const slider = await within(dialog).findByRole(
@@ -235,7 +235,7 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     );
     const dialog = screen.getByRole('dialog');
     const quickFactEl = within(dialog).getByText(/Quick Fact · Show a Kid/i);
-    const spotTodayEl = within(dialog).getByText(/Look for this today/i);
+    const spotTodayEl = within(dialog).getByText(/What's still there today/i);
     const firstParaEl = within(dialog).getByText(firstStory.paragraphs[0]);
     expect(
       firstParaEl.compareDocumentPosition(quickFactEl) & Node.DOCUMENT_POSITION_FOLLOWING

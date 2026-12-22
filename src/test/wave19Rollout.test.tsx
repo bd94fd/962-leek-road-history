@@ -165,10 +165,10 @@ describe('Wave 19 Rollout — Search, Routing, Map Layers & Filter Polish', () =
     render(<App />);
 
     const storyDialog = await screen.findByRole('dialog');
-    const photoBtn = await within(storyDialog).findByRole('button', {
+    const photoBtns = await within(storyDialog).findAllByRole('button', {
       name: /Zoom photograph/i,
     });
-    await user.click(photoBtn);
+    await user.click(photoBtns[0]);
 
     await waitFor(() => {
       expect(screen.getAllByRole('dialog').length).toBeGreaterThanOrEqual(2);

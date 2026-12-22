@@ -771,7 +771,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     await user.click(readStoryButtons[0]);
 
     const dialog = await screen.findByRole('dialog');
-    expect(await within(dialog).findByText(/Look for this today/i)).toBeTruthy();
+    expect(await within(dialog).findByText(/What's still there today/i)).toBeTruthy();
     expect(within(dialog).getByText(/Quick Fact · Show a Kid/i)).toBeTruthy();
     expect(within(dialog).getByText(/Archive sources/i)).toBeTruthy();
 
