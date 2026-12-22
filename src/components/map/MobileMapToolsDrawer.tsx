@@ -29,7 +29,11 @@ import {
 } from '../../utils/overlayPrimitives';
 import type { ComparisonMode, SpyglassLensCoords } from '../../utils/splitClip';
 import { SIMPLE_MAP_THEMES } from './HistoricMapToolbar';
-import { ComparisonLayerOptions, TimeTravelFadeSlider } from './HistoricMapWidgets';
+import {
+  ComparisonLayerOptions,
+  LiveMapOverlaysDisclosure,
+  TimeTravelFadeSlider,
+} from './HistoricMapWidgets';
 import type { MeasureMode, PinFilter } from './mapLeafletIcons';
 
 interface MobileMapToolsDrawerProps {
@@ -131,6 +135,8 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
   onSelectPlateSheetIndex,
   tileMode,
   setTileMode,
+  activeWmsIds,
+  onToggleWms,
   setLiveStatus,
   copiedMapLink,
   copyMapLinkFailed,
@@ -379,7 +385,17 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
           </div>
         </div>
 
-        {/* 3. Map Utilities */}
+        {/* 3. Live Overlays (Collapsible) */}
+        <LiveMapOverlaysDisclosure
+          idPrefix="mobile"
+          activeWmsIds={activeWmsIds}
+          onToggleWms={onToggleWms}
+          setLiveStatus={setLiveStatus}
+          tileMode={tileMode}
+          variant="mobile"
+        />
+
+        {/* 4. Map Utilities */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-border-hairline">
           <div className="flex gap-1.5">
             <button

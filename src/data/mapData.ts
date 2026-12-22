@@ -294,6 +294,87 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
       [53.034607, -2.136841],
     ],
   },
+  'bgs-1906-sheet123-solid': {
+    layerId: 'bgs-1906-sheet123-solid',
+    label: 'BGS 1-inch Sheet 123 (Stoke-upon-Trent, Solid, 1906)',
+    imageFile: 'bgs_1906_sheet123_stoke_upon_trent_solid_1003264.jpg',
+    bounds: [
+      [52.8937, -2.426036],
+      [53.0697, -2.037564],
+    ],
+  },
+  'bgs-1924-sheet123-drift': {
+    layerId: 'bgs-1924-sheet123-drift',
+    label: 'BGS 1-inch Sheet 123 (Stoke-upon-Trent, Drift, 1924)',
+    imageFile: 'bgs_1924_sheet123_stoke_upon_trent_drift_1004042.jpg',
+    bounds: [
+      [52.8937, -2.433404],
+      [53.0697, -2.030196],
+    ],
+  },
+  'bgs-1961-sj84ne': {
+    layerId: 'bgs-1961-sj84ne',
+    label: 'BGS 1:10,560 Sheet SJ84NE (1961 — Solid & Drift, Solid, Drift)',
+    imageFile: 'bgs_1961_sj84ne_solid_drift_10560_13588608.jpg',
+    bounds: [
+      [53.00215, -2.229311],
+      [53.04721, -2.146129],
+    ],
+    sheetMode: 'exclusive',
+    sheets: [
+      {
+        imageFile: 'bgs_1961_sj84ne_solid_drift_10560_13588608.jpg',
+        label: '1961 SJ84NE Solid & Drift (13588608)',
+        bounds: [
+          [53.00215, -2.229311],
+          [53.04721, -2.146129],
+        ],
+      },
+      {
+        imageFile: 'bgs_1961_sj84ne_solid_10560_13460389.jpg',
+        label: '1961 SJ84NE Solid (13460389)',
+        bounds: [
+          [53.00215, -2.228742],
+          [53.04721, -2.146698],
+        ],
+      },
+      {
+        imageFile: 'bgs_1961_sj84ne_drift_10560_13461069.jpg',
+        label: '1961 SJ84NE Drift (13461069)',
+        bounds: [
+          [53.00215, -2.228574],
+          [53.04721, -2.146866],
+        ],
+      },
+    ],
+  },
+  'bgs-1975-sj84ne': {
+    layerId: 'bgs-1975-sj84ne',
+    label: 'BGS 1:10,000 Sheet SJ84NE (Solid & Drift, 1975)',
+    imageFile: 'bgs_1975_sj84ne_solid_drift_10000_13727525.jpg',
+    bounds: [
+      [53.00215, -2.228408],
+      [53.04721, -2.147032],
+    ],
+  },
+  'bgs-1979-sj94nw': {
+    layerId: 'bgs-1979-sj94nw',
+    label: 'BGS 1:10,000 Sheet SJ94NW (Solid & Drift, 1979)',
+    imageFile: 'bgs_1979_sj94nw_solid_drift_10000_13588412.jpg',
+    bounds: [
+      [53.002265, -2.171237],
+      [53.047275, -2.055103],
+    ],
+  },
+  'bgs-1991-sj84ne': {
+    layerId: 'bgs-1991-sj84ne',
+    label: 'BGS 1:10,000 Sheet SJ84NE (Solid & Drift, 1991)',
+    imageFile: 'bgs_1991_sj84ne_solid_drift_10000_13728510.jpg',
+    bounds: [
+      [53.00215, -2.258064],
+      [53.04721, -2.117376],
+    ],
+  },
   'bucknall-hospital-1902': {
     layerId: 'bucknall-hospital-1902',
     label: '1902 Bucknall Hospital Architectural Block Plan (Wellcome V0047600)',
@@ -677,6 +758,78 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     maxNativeZoom: 16,
   },
   {
+    id: 'bgs-1906-sheet123-solid',
+    label: '1906 BGS 1-inch Sheet 123 Solid Geology (Stoke-upon-Trent)',
+    shortLabel: '1906 BGS Sheet 123 (Solid)',
+    era: '1906',
+    description:
+      'British Geological Survey One-Inch Sheet 123 Solid Edition (1906, Scan 1003264) charting the North Staffordshire Coalfield strata, coal seams, and structural faults across Stoke-on-Trent.',
+    attribution:
+      'Geology Sheet: <a href="https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=1003264" target="_blank" rel="noopener noreferrer">British Geological Survey<span class="sr-only"> (opens in new tab)</span></a> (Sheet 123 Solid, 1906, OGL v3.0)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
+  },
+  {
+    id: 'bgs-1924-sheet123-drift',
+    label: '1924 BGS 1-inch Sheet 123 Drift Geology (Stoke-upon-Trent)',
+    shortLabel: '1924 BGS Sheet 123 (Drift)',
+    era: '1924',
+    description:
+      'British Geological Survey One-Inch Sheet 123 Drift Edition (1924, Scan 1004042) shading glacial sand, gravel, boulder clay, and River Trent valley alluvium across the Potteries.',
+    attribution:
+      'Geology Sheet: <a href="https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=1004042" target="_blank" rel="noopener noreferrer">British Geological Survey<span class="sr-only"> (opens in new tab)</span></a> (Sheet 123 Drift, 1924, OGL v3.0)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
+  },
+  {
+    id: 'bgs-1961-sj84ne',
+    label: '1961 BGS 1:10,560 Sheet SJ84NE (3 Editions: Solid & Drift)',
+    shortLabel: '1961 BGS SJ84NE (3 Sheets)',
+    era: '1961',
+    description:
+      'Three-edition 1961 British Geological Survey Six-Inch sheet SJ84NE (Solid & Drift, Solid, and Drift) detailing coal seam outcrops, faults, and Trent alluvium across Hanley, Northwood, and Bucknall.',
+    attribution:
+      'Geology Sheet: <a href="https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=13588608" target="_blank" rel="noopener noreferrer">British Geological Survey<span class="sr-only"> (opens in new tab)</span></a> (SJ84NE, 1961, OGL v3.0)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
+  },
+  {
+    id: 'bgs-1975-sj84ne',
+    label: '1975 BGS 1:10,000 Sheet SJ84NE (Solid & Drift)',
+    shortLabel: '1975 BGS SJ84NE',
+    era: '1975',
+    description:
+      '1975 metric British Geological Survey 1:10,000 Solid & Drift sheet SJ84NE (Scan 13727525) documenting post-clearance Hanley, Northwood, and Bucknall geology.',
+    attribution:
+      'Geology Sheet: <a href="https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=13727525" target="_blank" rel="noopener noreferrer">British Geological Survey<span class="sr-only"> (opens in new tab)</span></a> (SJ84NE, 1975, OGL v3.0)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
+  },
+  {
+    id: 'bgs-1979-sj94nw',
+    label: '1979 BGS 1:10,000 Sheet SJ94NW (Bucknall & Abbey Hulton)',
+    shortLabel: '1979 BGS SJ94NW',
+    era: '1979',
+    description:
+      '1979 British Geological Survey 1:10,000 Solid & Drift sheet SJ94NW (Scan 13588412) covering Bucknall Village, Abbey Hulton, Ash Hall, and Ubberley east of Trent Terrace.',
+    attribution:
+      'Geology Sheet: <a href="https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=13588412" target="_blank" rel="noopener noreferrer">British Geological Survey<span class="sr-only"> (opens in new tab)</span></a> (SJ94NW, 1979, OGL v3.0)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
+  },
+  {
+    id: 'bgs-1991-sj84ne',
+    label: '1991 BGS 1:10,000 Sheet SJ84NE (Coalfield Revision)',
+    shortLabel: '1991 BGS SJ84NE',
+    era: '1991',
+    description:
+      '1991 British Geological Survey 1:10,000 coalfield revision sheet SJ84NE (Scan 13728510) detailing made ground, recorded mine shafts, and coal seams across Hanley, Northwood, and Bucknall.',
+    attribution:
+      'Geology Sheet: <a href="https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=13728510" target="_blank" rel="noopener noreferrer">British Geological Survey<span class="sr-only"> (opens in new tab)</span></a> (SJ84NE, 1991, OGL v3.0)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
+  },
+  {
     id: 'bucknall-hospital-1902',
     label: '1902 Bucknall Hospital Block Plan (Wellcome V0047600)',
     shortLabel: '1902 Hospital Plan',
@@ -1048,7 +1201,7 @@ export const ARCGIS_GEOJSON_OVERLAYS: readonly ArcGisGeoJsonOverlay[] = [
           'https://services-eu1.arcgis.com/Qn4lKcPDVHNivEyr/arcgis/rest/services/DevelopmentHighRiskArea/FeatureServer/0',
         color: ARCHIVAL_PALETTE.potteriesBrick,
         fillOpacity: 0.24,
-        outFields: 'OBJECTID,FEATURE_TY,HYPERLINK',
+        outFields: 'FID,FEATURE_TY,HYPERLINK',
         simplifyGeometry: true,
       },
     ],
@@ -3180,7 +3333,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '1964 / 2011–2024 (Bert Bentley & Geograph)',
     summary:
-      'Road bridge carrying Bagnall Road over the Caldon Canal at Milton (Bridge No. 18, 53.0498, -2.1401), photographed by Bert Bentley in June 1964 and revisited 2011–2024.',
+      'Road bridge carrying Bagnall Road over the Caldon Canal at Milton (Bridge No. 18, 53.04906, -2.14719), photographed by Bert Bentley in June 1964 and revisited 2011–2024.',
     sourceIds: [
       'pasttrack_33171',
       'commons_geograph_7770328',
@@ -5319,6 +5472,12 @@ const NLS_LAYER_CODE: Record<MapComparisonLayerId, string> = {
   'nls-natgrid-10k': '193',
   'nls-natgrid-1250': '193',
   'nls-bgs-sheet123': '168',
+  'bgs-1906-sheet123-solid': '168',
+  'bgs-1924-sheet123-drift': '168',
+  'bgs-1961-sj84ne': '193',
+  'bgs-1975-sj84ne': '193',
+  'bgs-1979-sj94nw': '193',
+  'bgs-1991-sj84ne': '193',
   'bucknall-hospital-1902': '168',
   'crt-caldon-strip-1890': '168',
   'crt-fowler-caldon-1932': '170',

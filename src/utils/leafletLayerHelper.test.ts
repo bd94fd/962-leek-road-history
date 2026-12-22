@@ -327,7 +327,7 @@ describe('leafletLayerHelper', () => {
     });
 
     const coalUrl = fetchedUrls.find((u) => u.includes('DevelopmentHighRiskArea')) ?? '';
-    expect(coalUrl).toContain('outFields=OBJECTID%2CFEATURE_TY%2CHYPERLINK');
+    expect(coalUrl).toContain('outFields=FID%2CFEATURE_TY%2CHYPERLINK');
     expect(coalUrl).toContain('geometryPrecision=5&maxAllowableOffset=0.00005');
 
     const caUrl = fetchedUrls.find((u) => u.includes('Conservation_Areas')) ?? '';

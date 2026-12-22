@@ -77,7 +77,10 @@ async function loadStoryManifestFallback(storyId: string): Promise<StoryManifest
   if (!story) return null;
 
   const comparisonPairs = comparisonMod.COMPARISON_PAIRS.filter(
-    (pair) => pair.storyId === story.id || pair.landmarkId === story.landmarkId
+    (pair) =>
+      pair.storyId === story.id ||
+      Boolean(pair.storyIds?.includes(story.id)) ||
+      pair.landmarkId === story.landmarkId
   );
   const platesByFile = new Map<string, GalleryItem>();
   const heroPlate = storyPlatesMod.STORY_PLATES_BY_FILE.get(story.heroImageFile);

@@ -20,7 +20,7 @@ import {
   TriangleExclamationPoint,
   WifiOff,
 } from 'lucide-react';
-import { type KeyboardEvent, memo, type RefObject, useMemo } from 'react';
+import { type KeyboardEvent, memo, type RefObject, useEffect, useMemo, useState } from 'react';
 import {
   findComparisonIdsForLandmark,
   getComparisonPairLabel,
@@ -104,6 +104,7 @@ interface HistoricMapRightRailProps {
   selectedLandmark: MapLandmark;
   selectedLandmarkWalk: WalkingDistanceInfo;
   selectedLandmarkStory: EnrichedLocalStory | undefined;
+  selectedLandmarkStories?: readonly EnrichedLocalStory[];
   selectedGalleryItem: GalleryItem | null;
   activeAdventure: WalkingAdventure | undefined;
   activeTrailStories: readonly EnrichedLocalStory[];
@@ -172,6 +173,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
   selectedLandmark,
   selectedLandmarkWalk,
   selectedLandmarkStory,
+  selectedLandmarkStories,
   selectedGalleryItem,
   activeAdventure,
   activeTrailStories,
@@ -205,6 +207,28 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
   secondaryGalleryItems,
   includePrivate962 = false,
 }: HistoricMapRightRailProps) {
+  const [activePinStoryId, setActivePinStoryId] = useState<string | null>(
+    selectedLandmarkStory?.id ?? null
+  );
+  useEffect(() => {
+    setActivePinStoryId(selectedLandmarkStory?.id ?? null);
+  }, [selectedLandmarkStory?.id]);
+
+  const pinStories = useMemo(() => {
+    if (selectedLandmarkStories && selectedLandmarkStories.length > 0) {
+      return selectedLandmarkStories;
+    }
+    return selectedLandmarkStory ? [selectedLandmarkStory] : [];
+  }, [selectedLandmarkStories, selectedLandmarkStory]);
+
+  const activeLandmarkStory = useMemo(() => {
+    if (activePinStoryId) {
+      const matched = pinStories.find((s) => s.id === activePinStoryId);
+      if (matched) return matched;
+    }
+    return selectedLandmarkStory ?? pinStories[0];
+  }, [activePinStoryId, pinStories, selectedLandmarkStory]);
+
   const linkedBoreholes = useMemo(
     () => BGS_BOREHOLES.filter((bh) => bh.landmarkId === selectedLandmark.id),
     [selectedLandmark.id]
@@ -711,18 +735,54 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                 )}
 
                 <div className="p-4 space-y-3.5 bg-surface-muted/55">
+                  {pinStories.length > 1 && (
+                    <div
+                      data-testid="desktop-pin-story-switcher"
+                      className="space-y-1.5 pb-2.5 border-b border-border-hairline"
+                    >
+                      <p className="text-xs font-semibold text-potteries-brick">
+                        {pinStories.length} stories linked to this pin
+                      </p>
+                      {/* biome-ignore lint/a11y/useSemanticElements: compact story selector uses ARIA group */}
+                      <div
+                        role="group"
+                        aria-label={`Select a story at ${selectedLandmark.shortTitle}`}
+                        className="flex flex-wrap gap-1.5"
+                      >
+                        {pinStories.map((candidate) => {
+                          const isSelected = activeLandmarkStory?.id === candidate.id;
+                          return (
+                            <button
+                              key={candidate.id}
+                              type="button"
+                              aria-pressed={isSelected}
+                              onClick={() => setActivePinStoryId(candidate.id)}
+                              className={`px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold text-left transition-colors cursor-pointer border ${
+                                isSelected
+                                  ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick shadow-card'
+                                  : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                              }`}
+                            >
+                              {candidate.title}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
                   <p className="text-copy-secondary text-ink-secondary">
-                    {selectedLandmarkStory ? selectedLandmarkStory.hook : selectedLandmark.summary}
+                    {activeLandmarkStory ? activeLandmarkStory.hook : selectedLandmark.summary}
                   </p>
 
                   {/* Primary Story, Next Trail Stop, Lightbox & Gallery Buttons */}
                   <div className="flex flex-wrap gap-2">
-                    {selectedLandmarkStory && onOpenStory && (
+                    {activeLandmarkStory && onOpenStory && (
                       <button
                         type="button"
                         onClick={() =>
                           onOpenStory(
-                            selectedLandmarkStory,
+                            activeLandmarkStory,
                             activeTrailStories.length > 0
                               ? activeTrailStories
                               : ENRICHED_LOCAL_STORIES
@@ -752,7 +812,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                         type="button"
                         onClick={() => onSelectImage(selectedGalleryItem, MAP_PLATE_ITEMS)}
                         className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl text-xs font-semibold cursor-pointer ${
-                          selectedLandmarkStory && onOpenStory
+                          activeLandmarkStory && onOpenStory
                             ? 'bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted'
                             : 'bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover'
                         }`}

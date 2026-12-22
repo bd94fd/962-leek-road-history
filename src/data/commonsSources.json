@@ -7677,5 +7677,37 @@
     "geoLat": 53.03396,
     "geoLon": -2.146992,
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  {
+    "file": "commons_2018_moorcroft_pottery_cobridge_5867573.jpg",
+    "commonsTitle": "File:Moorcroft Pottery - geograph.org.uk - 5867573.jpg",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 5867573 (53.0384, -2.1859)",
+    "dateFallback": "1 August 2018",
+    "creatorFallback": "Philip Halling",
+    "licenseFallback": "CC BY-SA 2.0",
+    "caption": "Moorcroft Pottery bottle oven and Sandbach Road works at Cobridge (1 August 2018, Geograph 5867573)",
+    "alt": "Landscape colour photograph of Moorcroft Pottery and its Grade II listed bottle kiln on Sandbach Road, Cobridge, Stoke-on-Trent (1 August 2018)",
+    "sourceId": "commons_2018_moorcroft_pottery_cobridge_5867573",
+    "geoLat": 53.0384,
+    "geoLon": -2.1859,
+    "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  {
+    "file": "commons_2019_caldon_canal_south_of_milton_6372231.jpg",
+    "commonsTitle": "File:Canal pipe bridge south of Milton, Stoke-on-Trent - geograph.org.uk - 6372231.jpg",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 6372231 (53.0432, -2.1489)",
+    "dateFallback": "12 September 2019",
+    "creatorFallback": "Roger D Kidd",
+    "licenseFallback": "CC BY-SA 2.0",
+    "caption": "Caldon Canal and pipe bridge south of Milton near Carmountside (12 September 2019, Geograph 6372231)",
+    "alt": "Landscape colour photograph looking along the Caldon Canal towpath and canal pipe bridge south of Milton near Carmountside, Stoke-on-Trent (12 September 2019)",
+    "sourceId": "commons_2019_caldon_canal_south_of_milton_6372231",
+    "geoLat": 53.0432,
+    "geoLon": -2.1489,
+    "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/"
   }
 ]

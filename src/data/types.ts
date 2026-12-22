@@ -90,6 +90,7 @@ export interface ComparisonPair {
   landmarkId?: string;
   timelineEventId?: string;
   storyId?: string;
+  storyIds?: readonly string[];
   sourceIds: SourceId[];
   alternates?: {
     before?: readonly string[];

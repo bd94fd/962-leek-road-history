@@ -22,6 +22,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.02656,
     lon: -2.15276,
   },
+  'ash-hall-bucknall': {
+    shortTitle: 'Ash Hall, Werrington (overlooking Bucknall)',
+    lat: 53.02344,
+    lon: -2.1087,
+  },
   'bagnall-st-chads-church': {
     shortTitle: 'St Chad Church & Bagnall Village',
     lat: 53.055852,
@@ -46,6 +51,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Bucknall Methodist & Pentecostal Chapels',
     lat: 53.02836,
     lon: -2.1344,
+  },
+  'bucknall-new-road-corridor': {
+    shortTitle: 'Bucknall New Road Corridor, Hanley',
+    lat: 53.0258,
+    lon: -2.1618,
   },
   'bucknall-northwood-station': {
     shortTitle: 'Bucknall & Northwood Station',
@@ -102,6 +112,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0462,
     lon: -2.1515,
   },
+  'fenton-town-hall-court-house': {
+    shortTitle: 'Fenton Town Hall & Court House',
+    lat: 52.998067,
+    lon: -2.164452,
+  },
   'finney-gardens': {
     shortTitle: 'Finney Gardens',
     lat: 53.0249,
@@ -132,11 +147,6 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0228,
     lon: -2.1675,
   },
-  'hanley-railway-station': {
-    shortTitle: 'Hanley Railway Station (Loop Line)',
-    lat: 53.0257,
-    lon: -2.1805,
-  },
   'hazelhurst-aqueduct-and-locks': {
     shortTitle: 'Hazelhurst Aqueduct & Locks',
     lat: 53.0802,
@@ -166,6 +176,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Joiners Square & Caldon Quay Gateway',
     lat: 53.0148,
     lon: -2.1699,
+  },
+  'leek-road-a5009-abbey-hulton': {
+    shortTitle: 'Leek Road A5009 (Abbey Hulton)',
+    lat: 53.03612,
+    lon: -2.14357,
   },
   'milton-crossroads-caldon-canal': {
     shortTitle: 'Milton Crossroads & Canal',

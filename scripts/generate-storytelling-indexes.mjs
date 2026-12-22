@@ -128,7 +128,8 @@ function matchComparisonPairsForStory(story, comparisonPairs) {
     if (!pair?.id || seen.has(pair.id)) continue;
     if (
       (story.landmarkId && pair.landmarkId === story.landmarkId) ||
-      (pair.storyId && pair.storyId === story.id)
+      (pair.storyId && pair.storyId === story.id) ||
+      (Array.isArray(pair.storyIds) && pair.storyIds.includes(story.id))
     ) {
       seen.add(pair.id);
       matched.push(pair);
