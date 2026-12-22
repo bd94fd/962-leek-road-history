@@ -472,7 +472,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
 
     // Hash state round-trips item and q parameters
     const hash = buildHashState({ tab: 'prices', cat: 'All', img: null, item: 'price-956' });
-    expect(hash).toBe('#tab=prices&item=price-956');
+    expect(hash).toBe('#private/962/prices?item=price-956');
     expect(parseHashState(hash)).toMatchObject({
       tab: 'prices',
       cat: 'All',
@@ -503,9 +503,9 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
       allOptions[0].getAttribute('id')
     );
 
-    // Clicking the Sold Prices hit navigates to #tab=prices&item=price-956 and highlights row 956
+    // Clicking the Sold Prices hit navigates to #private/962/prices?item=price-956 and highlights row 956
     await user.click(priceOption);
-    expect(window.location.hash).toBe('#tab=prices&item=price-956');
+    expect(window.location.hash).toBe('#private/962/prices?item=price-956');
     const table = await screen.findByRole('table');
     const row956 = table.querySelector('tr[data-record-id="price-956"]') as HTMLElement;
     expect(row956).toBeTruthy();
@@ -554,18 +554,18 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     expect(document.activeElement).toBe(bay980);
     expect(bay980.getAttribute('tabindex')).toBe('0');
     expect(bay978.getAttribute('tabindex')).toBe('-1');
-    expect(window.location.hash).toBe('#tab=terrace&bay=980');
+    expect(window.location.hash).toBe('#private/962/terrace?bay=980');
 
     // Home jumps to 938/a, End jumps to 1018
     await user.keyboard('{Home}');
     const bay938 = screen.getByRole('button', { name: /^938\/a\b/i });
     expect(document.activeElement).toBe(bay938);
-    expect(window.location.hash).toBe('#tab=terrace&bay=938%2Fa');
+    expect(window.location.hash).toBe('#private/962/terrace?bay=938%2Fa');
 
     await user.keyboard('{End}');
     const bay1018 = screen.getByRole('button', { name: /^1018\b/i });
     expect(document.activeElement).toBe(bay1018);
-    expect(window.location.hash).toBe('#tab=terrace&bay=1018');
+    expect(window.location.hash).toBe('#private/962/terrace?bay=1018');
   });
 
   it('searches Overview (CON29M) and Terrace (1004) records with focus handoff and Return to search', async () => {
@@ -598,7 +598,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     expect(
       await screen.findByRole('heading', { level: 3, name: /^1004 Leek Road$/i })
     ).toBeTruthy();
-    expect(window.location.hash).toContain('tab=terrace');
+    expect(window.location.hash).toContain('#private/962/terrace');
     expect(window.location.hash).toContain('bay=1004');
   });
 

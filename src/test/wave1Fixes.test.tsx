@@ -211,7 +211,7 @@ describe('Wave 1 — Area 4: Guided Tour 1-indexed deep links, Georgian era & UR
       img: null,
       era: 'Georgian',
     });
-    expect(builtGeorgian).toBe('#tab=timeline&era=Georgian');
+    expect(builtGeorgian).toBe('#private/962/timeline?era=Georgian');
 
     // Default opacity 65 is omitted from hash; non-default 80 is serialized
     const builtDefaultOpacity = buildHashState({
@@ -260,7 +260,7 @@ describe('Wave 1 — Area 4: Guided Tour 1-indexed deep links, Georgian era & UR
     await user.click(firstCardBtn as HTMLButtonElement);
     await screen.findByRole('button', { name: 'Close lightbox' }, { timeout: 10000 });
 
-    expect(window.location.hash).toContain('tab=gallery');
+    expect(window.location.hash).toContain('#private/962/gallery');
     expect(window.location.hash).toContain('cat=Historic+Photographs');
     expect(window.location.hash).toContain('sort=date-asc');
     expect(window.location.hash).toContain('geo=1');
@@ -280,7 +280,7 @@ describe('Wave 1 — Area 4: Guided Tour 1-indexed deep links, Georgian era & UR
     fireEvent.change(gallerySearch, { target: { value: 'zzzz-no-match' } });
     await user.click(screen.getByRole('button', { name: /Reset gallery filters/i }));
     await waitFor(() => {
-      expect(window.location.hash).toBe('#tab=gallery');
+      expect(window.location.hash).toBe('#private/962/gallery');
     });
 
     // Story Reader -> Show on Map should commit a single history pushState entry

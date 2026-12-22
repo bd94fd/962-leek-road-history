@@ -1,4 +1,5 @@
 import { cleanup, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SourceArchive } from '../data/sourceArchives';
 import type { SourceId, SourceRecord } from '../data/sources';
@@ -19,6 +20,7 @@ const SOURCE: SourceRecord = {
   id: 'test_source',
   label: 'Bucknall Colliery Plan',
   repository: 'Staffordshire Archives',
+  archiveRef: 'D1234/5/6',
   sourceTier: 'primary',
   url: 'https://www.example.org/record/1',
 };
@@ -78,5 +80,21 @@ describe('CitationList — archived copy affordance', () => {
     archiveById.set('test_source', { status: 'pending' });
     renderCitation();
     expect(screen.queryByRole('link', { name: /Archived copy/ })).toBeNull();
+  });
+
+  it('hides Inspect in Sources when SourceNavigationContext is null and exposes repository/archiveRef via inline Note toggle', async () => {
+    const user = userEvent.setup();
+    renderCitation();
+
+    expect(screen.queryByRole('button', { name: /Inspect .* in Sources/i })).toBeNull();
+
+    const noteBtn = screen.getByRole('button', {
+      name: 'Show verification note for Bucknall Colliery Plan',
+    });
+    await user.click(noteBtn);
+
+    const note = screen.getByRole('note');
+    expect(note.textContent).toContain('Staffordshire Archives');
+    expect(note.textContent).toContain('D1234/5/6');
   });
 });

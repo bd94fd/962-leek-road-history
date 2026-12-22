@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -45,6 +45,11 @@ import ExploreBelowFold from '../components/ExploreBelowFold';
 import HistoricMapTab from '../components/HistoricMapTab';
 import LookAroundYouPanel from '../components/LookAroundYouPanel';
 import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
+import {
+  buildHashState,
+  type HouseSubTabId,
+  parseHashStateWithDiagnostics,
+} from '../utils/hashState';
 import { PUBLIC_DEFAULT_LANDMARK_ID } from '../utils/publicVisibility';
 
 const OFFLINE_TRAIL_STATUS_STUB = {
@@ -158,5 +163,160 @@ describe('962 Leek Road public privacy isolation & #private/962 access', () => {
     const banner = await screen.findByTestId('private-archive-banner');
     expect(banner.textContent).toContain('962 Leek Road');
     expect(banner.textContent).toContain('Trent Terrace');
+  });
+
+  it('renders zero Inspect in Sources buttons in public #story=monks-of-hulton-abbey Archive sources while keeping external, Wayback, copy, and inline note controls working', async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+
+    window.history.replaceState(null, '', '/#story=monks-of-hulton-abbey');
+    render(<App />);
+
+    const dialog = await screen.findByRole('dialog', {}, { timeout: 10000 });
+    expect(screen.queryByTestId('private-archive-banner')).toBeNull();
+
+    const details = dialog.querySelector('details');
+    expect(details).toBeTruthy();
+    if (details) {
+      details.open = true;
+      fireEvent(details, new Event('toggle'));
+    }
+
+    // External citation links resolve inside Archive sources
+    const externalLinks = await within(dialog).findAllByRole(
+      'link',
+      { name: /\(opens in new tab\)/i },
+      { timeout: 10000 }
+    );
+    expect(externalLinks.length).toBeGreaterThan(0);
+
+    // Zero private "Inspect ... in Sources" buttons in public story reader
+    expect(
+      within(dialog).queryAllByRole('button', { name: /Inspect .* in Sources/i })
+    ).toHaveLength(0);
+
+    // Wayback archived copy links remain available where captured
+    await waitFor(() => {
+      const archivedLinks = within(dialog).queryAllByRole('link', { name: /Archived copy of/i });
+      expect(archivedLinks.length).toBeGreaterThan(0);
+    });
+
+    // Copy citation button works in place without closing the modal or changing hash
+    const hashBefore = window.location.hash;
+    const copyBtns = within(dialog).getAllByRole('button', { name: /Copy citation for/i });
+    expect(copyBtns.length).toBeGreaterThan(0);
+    await user.click(copyBtns[0]);
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledTimes(1);
+    });
+
+    // Inline Note toggle reveals repository/reference details without closing modal or leaking #private/962
+    const noteBtns = within(dialog).getAllByRole('button', { name: /Show verification note for/i });
+    expect(noteBtns.length).toBeGreaterThan(0);
+    await user.click(noteBtns[0]);
+    expect(within(dialog).getAllByRole('note').length).toBeGreaterThan(0);
+
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    expect(window.location.hash).toBe(hashBefore);
+    expect(screen.queryByTestId('private-archive-banner')).toBeNull();
+  });
+
+  it('renders zero Inspect in Sources buttons in public Map HistoricMapRightRail citations', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, '', '/#tab=map');
+    render(<App />);
+
+    const inspector = await screen.findByRole(
+      'complementary',
+      { name: 'Selected map landmark details' },
+      { timeout: 10000 }
+    );
+    expect(screen.queryByTestId('private-archive-banner')).toBeNull();
+
+    // Open the landmark inspector Sources sub-panel
+    const sourcesTab = await within(inspector).findByRole('tab', { name: /Sources/i });
+    await user.click(sourcesTab);
+
+    // Wait for landmark citations to render in the public inspector
+    await waitFor(() => {
+      expect(
+        within(inspector).queryAllByRole('button', { name: /Copy citation for/i }).length
+      ).toBeGreaterThan(0);
+    });
+
+    expect(
+      within(inspector).queryAllByRole('button', { name: /Inspect .* in Sources/i })
+    ).toHaveLength(0);
+  });
+
+  it('retains Inspect in Sources navigation inside #private/962 and serializes #private/962/sources', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, '', '/#private/962');
+    render(<App />);
+
+    const toggles = await screen.findAllByTestId(
+      'citation-disclosure-toggle',
+      {},
+      { timeout: 10000 }
+    );
+    await user.click(toggles[0]);
+
+    const inspectBtns = await screen.findAllByRole(
+      'button',
+      { name: /Inspect .* in Sources/i },
+      { timeout: 10000 }
+    );
+    expect(inspectBtns.length).toBeGreaterThan(0);
+    await user.click(inspectBtns[0]);
+
+    expect(
+      await screen.findByRole('heading', { level: 2, name: /Sources & Repositories/i })
+    ).toBeTruthy();
+    expect(window.location.hash).toMatch(/^#private\/962\/sources\?item=source-/);
+  });
+
+  it('serializes all private house subtabs under #private/962 while keeping legacy #tab=<subtab> bookmarks backwards-compatible', () => {
+    const subtabs: HouseSubTabId[] = [
+      'overview',
+      'terrace',
+      'residents',
+      'gallery',
+      'timeline',
+      'prices',
+      'checklist',
+      'sources',
+    ];
+
+    for (const subtab of subtabs) {
+      const bareHash = buildHashState({ tab: subtab, cat: 'All', img: null });
+      const expectedBare = subtab === 'overview' ? '#private/962' : `#private/962/${subtab}`;
+      expect(bareHash).toBe(expectedBare);
+
+      const parsedBare = parseHashStateWithDiagnostics(bareHash);
+      expect(parsedBare.state.tab).toBe(subtab);
+      expect(parsedBare.diagnostics).toEqual([]);
+
+      const withItem = buildHashState({
+        tab: subtab,
+        cat: 'All',
+        img: null,
+        item: 'test-item-1',
+      });
+      expect(withItem).toBe(`${expectedBare}?item=test-item-1`);
+      const parsedWithItem = parseHashStateWithDiagnostics(withItem);
+      expect(parsedWithItem.state.tab).toBe(subtab);
+      expect(parsedWithItem.state.item).toBe('test-item-1');
+      expect(parsedWithItem.diagnostics).toEqual([]);
+
+      // Legacy #tab=<subtab> bookmarks still parse cleanly with zero diagnostics
+      const legacyParsed = parseHashStateWithDiagnostics(`#tab=${subtab}&item=test-item-1`);
+      expect(legacyParsed.state.tab).toBe(subtab);
+      expect(legacyParsed.state.item).toBe('test-item-1');
+      expect(legacyParsed.diagnostics).toEqual([]);
+    }
   });
 });

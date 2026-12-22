@@ -209,7 +209,7 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
         cat: 'Maps & Aerials',
         img: null,
       });
-      expect(nonGalleryHash).toBe('#tab=sources');
+      expect(nonGalleryHash).toBe('#private/962/sources');
       expect(nonGalleryHash).not.toContain('cat=');
 
       const galleryHash = buildHashState({

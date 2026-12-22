@@ -315,7 +315,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
 
     // Closing lightbox clears img from hash while preserving tab & cat
     await user.click(screen.getByRole('button', { name: 'Close lightbox' }));
-    expect(window.location.hash).toContain('tab=gallery');
+    expect(window.location.hash).toContain('#private/962/gallery');
     expect(window.location.hash).not.toContain('img=');
 
     // Simulating hashchange navigates to Residents tab
