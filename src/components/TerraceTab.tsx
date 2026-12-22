@@ -678,7 +678,7 @@ export default function TerraceTab({
                         <dd className="text-copy-value font-semibold font-mono-ref text-ink-primary mt-0.5 flex flex-wrap items-center gap-1.5">
                           <span>{selectedSale.epc}</span>
                           {selectedSale.epcStatus === 'expired' && (
-                            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-potteries-brick/12 text-potteries-brick border border-potteries-brick/35">
+                            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-paper-bg text-potteries-brick border border-potteries-brick/35">
                               Expired
                               {selectedSale.epcValidUntil ? ` (${selectedSale.epcValidUntil})` : ''}
                             </span>
@@ -728,7 +728,7 @@ export default function TerraceTab({
                         <dd className="text-copy-value font-semibold font-mono-ref text-ink-primary mt-0.5 flex flex-wrap items-center gap-1.5">
                           <span>{selectedEpcOnly.epc}</span>
                           {selectedEpcOnly.epcStatus === 'expired' ? (
-                            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-potteries-brick/12 text-potteries-brick border border-potteries-brick/35">
+                            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-paper-bg text-potteries-brick border border-potteries-brick/35">
                               Expired
                               {selectedEpcOnly.epcValidUntil
                                 ? ` (${selectedEpcOnly.epcValidUntil})`

@@ -277,7 +277,7 @@ export default function OverviewTab({
 
             <div className="lg:col-span-7 p-5 sm:p-6 lg:p-8 flex flex-col justify-center space-y-4">
               <div>
-                <span className="inline-block text-micro-label font-mono-ref px-2.5 py-1 rounded bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/15 mb-3">
+                <span className="inline-block text-micro-label font-mono-ref px-2.5 py-1 rounded bg-paper-bg text-potteries-brick border border-potteries-brick/30 mb-3">
                   962 Leek Road · Bay 13 of Trent Terrace
                 </span>
                 <h2 className="text-2xl sm:text-[1.65rem] font-semibold mb-2.5">Key Findings</h2>

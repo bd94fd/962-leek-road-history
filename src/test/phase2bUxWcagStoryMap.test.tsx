@@ -1,0 +1,176 @@
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import App from '../App';
+import exploreMedia from '../data/exploreMedia.json';
+import { LOCAL_STORIES } from '../data/localStories';
+import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
+import { parseHashState } from '../utils/hashState';
+import { resolveLocalPlateForPoint } from '../utils/leafletLayerHelper';
+import { selectHistoricLayerForStory } from '../utils/storyMapLayer';
+
+describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  it('selects accurate bounds-aware and explicit story-year historic map layers', () => {
+    const byId = new Map(LOCAL_STORY_SUMMARIES.map((s) => [s.id, s]));
+
+    const gasDepot = byId.get('secret-wwi-gas-depot');
+    expect(gasDepot).toBeDefined();
+    if (gasDepot) {
+      const sel = selectHistoricLayerForStory({
+        era: gasDepot.era,
+        preferredHistoricLayerId: gasDepot.preferredHistoricLayerId,
+        focalMapYear: gasDepot.focalMapYear,
+      });
+      expect(sel.layerId).toBe('nls-popular-1919');
+      expect(sel.yearLabel).toBe('1920s');
+    }
+
+    const bentilee = byId.get('bentilee-ubberley-postwar-renewal');
+    expect(bentilee).toBeDefined();
+    if (bentilee) {
+      const sel = selectHistoricLayerForStory({
+        era: bentilee.era,
+        preferredHistoricLayerId: bentilee.preferredHistoricLayerId,
+        focalMapYear: bentilee.focalMapYear,
+      });
+      expect(sel.layerId).toBe('nls-natgrid-10k');
+      expect(sel.yearLabel).toBe('1950s');
+    }
+
+    const hanleyPark = byId.get('hanley-park-and-joiners-square');
+    expect(hanleyPark).toBeDefined();
+    if (hanleyPark) {
+      const sel = selectHistoricLayerForStory({
+        era: hanleyPark.era,
+        preferredHistoricLayerId: hanleyPark.preferredHistoricLayerId,
+        focalMapYear: hanleyPark.focalMapYear,
+      });
+      expect(sel.layerId).toBe('hanley-park-plans-1897');
+      expect(sel.yearLabel).toBe('1897');
+    }
+
+    const trentTerrace = byId.get('962-leek-road-trent-terrace');
+    expect(trentTerrace).toBeDefined();
+    if (trentTerrace) {
+      const sel = selectHistoricLayerForStory({
+        era: trentTerrace.era,
+        preferredHistoricLayerId: trentTerrace.preferredHistoricLayerId,
+        focalMapYear: trentTerrace.focalMapYear,
+      });
+      expect(sel.layerId).toBe('nls-natgrid-1250');
+      expect(sel.yearLabel).toBe('1950s');
+    }
+
+    // Bounds-aware pre-1858 selection
+    expect(
+      selectHistoricLayerForStory({ era: '1840–1850', lat: 53.0265, lon: -2.153 }).layerId
+    ).toBe('ivy-house-bucknall-1848');
+    expect(selectHistoricLayerForStory({ era: '1223–1538', lat: 53.042, lon: -2.14 }).layerId).toBe(
+      'bl-osd-346-stoke-1836'
+    );
+    expect(selectHistoricLayerForStory({ era: '1223–1538', lat: 53.1, lon: -2.0 }).layerId).toBe(
+      'nls-6inch-1st'
+    );
+    // Victorian railway era (1864-1962) prefers 1880s OS over pre-railway 1848 plate
+    expect(
+      selectHistoricLayerForStory({ era: '1864–1962', lat: 53.0252, lon: -2.1422 }).layerId
+    ).toBe('nls-6inch-1st');
+  });
+
+  it('falls back to a wider bundled plate for off-corridor remote layers while preserving local-only archival plates', () => {
+    // Point outside the tight 1:1,250 Leek Road corridor crop (Hanley Park) falls back to a wider plate
+    const fallbackPlate = resolveLocalPlateForPoint('nls-natgrid-1250', {
+      lat: 53.016,
+      lon: -2.174,
+    });
+    expect(fallbackPlate).toBeTruthy();
+    expect(fallbackPlate?.bounds[0][0]).toBeLessThanOrEqual(53.016);
+    expect(fallbackPlate?.bounds[1][0]).toBeGreaterThanOrEqual(53.016);
+    expect(fallbackPlate?.bounds[0][1]).toBeLessThanOrEqual(-2.174);
+    expect(fallbackPlate?.bounds[1][1]).toBeGreaterThanOrEqual(-2.174);
+
+    // Local-only 1902 Bucknall Hospital plan stays intact even when viewport is at 962 Leek Road
+    const hospitalPlate = resolveLocalPlateForPoint('bucknall-hospital-1902', {
+      lat: 53.02656,
+      lon: -2.15276,
+    });
+    expect(hospitalPlate?.imageFile).toContain('commons_1902_bucknall_hospital_plan');
+  });
+
+  it('uses verified landscape covers for the 5 swapped stories and keeps secret-wwi-gas-depot hook factual with 3 paragraphs', () => {
+    const expectedCovers: Record<string, string> = {
+      'corridor-nonconformist-chapels': 'va_o17245_bethesda_methodist_chapel.jpg',
+      'corridor-friendly-societies-unions-whitley-council':
+        'pasttrack_1910_1912_ancient_shepherds_milton_48508.jpg',
+      'hanley-pottery-bucknall-new-road': 'pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg',
+      'coal-miners-under-bucknall': 'pasttrack_1964_view_east_abbey_lane_38825.jpg',
+      'shelton-bar-ironworks-and-corridor-industry':
+        'nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg',
+    };
+
+    const mediaMap = exploreMedia as Record<string, { variant: { width: number; height: number } }>;
+
+    for (const [storyId, expectedFile] of Object.entries(expectedCovers)) {
+      const summary = LOCAL_STORY_SUMMARIES.find((s) => s.id === storyId);
+      expect(summary?.heroImageFile).toBe(expectedFile);
+      const media = mediaMap[expectedFile];
+      expect(media).toBeDefined();
+      expect(media.variant.width).toBeGreaterThan(media.variant.height);
+    }
+
+    const gasStory = LOCAL_STORIES.find((s) => s.id === 'secret-wwi-gas-depot');
+    expect(gasStory).toBeDefined();
+    expect(gasStory?.paragraphs).toHaveLength(3);
+    expect(gasStory?.hook).toContain('650,000');
+    expect(gasStory?.hook).toContain('459');
+  });
+
+  it('satisfies WCAG 2.5.3 AA label-content-name-mismatch on all story Play buttons', async () => {
+    const originalAudio = window.Audio;
+    Object.defineProperty(window, 'Audio', {
+      configurable: true,
+      writable: true,
+      value: class MockAudio {
+        src = '';
+        playbackRate = 1;
+        currentTime = 0;
+        duration = 90;
+        canPlayType(type: string) {
+          return type === 'audio/mpeg' ? 'probably' : '';
+        }
+        play() {
+          return Promise.resolve();
+        }
+        pause() {}
+      },
+    });
+    try {
+      window.history.replaceState(null, '', '/');
+      render(<App />);
+
+      const playButtons = await screen.findAllByTestId(/^story-card-play-/, {}, { timeout: 5000 });
+      expect(playButtons.length).toBeGreaterThanOrEqual(38);
+
+      for (const btn of playButtons) {
+        const visibleText = (btn.textContent ?? '').replace(/\s+/g, ' ').trim();
+        const ariaLabel = (btn.getAttribute('aria-label') ?? '').replace(/\s+/g, ' ').trim();
+        expect(ariaLabel.toLowerCase().startsWith(visibleText.toLowerCase())).toBe(true);
+      }
+    } finally {
+      Object.defineProperty(window, 'Audio', {
+        configurable: true,
+        writable: true,
+        value: originalAudio,
+      });
+    }
+  });
+
+  it('normalizes legacy mode=split and mode=side-by-side hash URLs cleanly to fade', () => {
+    expect(parseHashState('#tab=map&mode=split').map?.comparisonMode).toBe('fade');
+    expect(parseHashState('#tab=map&mode=side-by-side').map?.comparisonMode).toBe('fade');
+    expect(parseHashState('#tab=map&mode=spyglass').map?.comparisonMode).toBe('spyglass');
+  });
+});

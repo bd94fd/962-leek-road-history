@@ -141,12 +141,16 @@ describe('Wave 53 — Visual Craftsmanship & Product Excellence', () => {
   });
 
   it('gates StoryReaderModal hero bottom scrim when the hero uses archival matte', () => {
-    const matteStory = ENRICHED_LOCAL_STORIES.find((s) => {
-      const hero = GALLERY_BY_FILE.get(s.heroImageFile);
-      return shouldUseArchivalMatte(hero?.variant, 16 / 10);
-    });
-    expect(matteStory).toBeDefined();
-    if (!matteStory) return;
+    const portraitGalleryItem = [...GALLERY_BY_FILE.values()].find((item) =>
+      shouldUseArchivalMatte(item.variant, 16 / 10)
+    );
+    expect(portraitGalleryItem).toBeDefined();
+    if (!portraitGalleryItem) return;
+
+    const matteStory = {
+      ...ENRICHED_LOCAL_STORIES[0],
+      heroImageFile: portraitGalleryItem.file,
+    };
 
     const { container } = render(
       <StoryReaderModal

@@ -7,6 +7,7 @@ import {
   HISTORIC_OVERLAYS,
   type HistoricOverlayLayer,
   LOCAL_MAP_PLATES,
+  type LocalMapPlate,
   type MapBaseLayer,
   type MapComparisonLayerId,
 } from '../data/mapData';
@@ -330,6 +331,96 @@ interface ManagedLayerMountOptions {
   onFallbackToLocal?: (layerId: string) => void;
   onTileLoad?: (layerId: string) => void;
   onMounted?: (layer: L.Layer) => void;
+  viewportCenter?: { lat: number; lon: number } | null;
+}
+
+const LOCAL_PLATE_APPROX_YEAR: Readonly<Partial<Record<MapComparisonLayerId, number>>> = {
+  'bl-osd-346-stoke-1836': 1836,
+  'ivy-house-bucknall-1848': 1848,
+  'nls-6inch-1st': 1882,
+  'crt-caldon-strip-1890': 1890,
+  'hanley-park-plans-1897': 1897,
+  'ash-hall-os-1899': 1899,
+  'nls-6inch': 1900,
+  'nls-25inch': 1900,
+  'nls-1inch': 1900,
+  'nls-1inch-revised-colour': 1903,
+  'crt-cauldon-bridge-1900': 1900,
+  'bucknall-hospital-1902': 1902,
+  'nls-popular-1919': 1922,
+  'crt-fowler-caldon-1932': 1932,
+  'nls-land-use-1930s': 1935,
+  'ash-hall-os-1937': 1937,
+  'nls-bartholomew-halfinch': 1940,
+  'nls-newpopular-1945': 1946,
+  'nls-25k': 1950,
+  'nls-natgrid-1250': 1955,
+  'nls-natgrid-10k': 1959,
+  'nls-bgs-sheet123': 1959,
+  osm: 2026,
+  'esri-aerial': 2026,
+};
+
+const WIDER_FALLBACK_PLATE_IDS: readonly MapComparisonLayerId[] = [
+  'bl-osd-346-stoke-1836',
+  'nls-popular-1919',
+  'nls-bartholomew-halfinch',
+  'crt-caldon-strip-1890',
+  'hanley-park-plans-1897',
+];
+
+function isPointWithinPlateBounds(
+  lat: number,
+  lon: number,
+  bounds: readonly [readonly [number, number], readonly [number, number]]
+): boolean {
+  const [[south, west], [north, east]] = bounds;
+  return lat >= south && lat <= north && lon >= west && lon <= east;
+}
+
+/**
+ * Resolves the local plate to render for `layerId` at an optional viewport coordinate.
+ * When `point` lies outside the requested layer's tight corridor plate bounds, automatically
+ * falls back to the closest-era wider bundled plate that covers `point`.
+ */
+export function resolveLocalPlateForPoint(
+  layerId: MapComparisonLayerId,
+  point?: { lat: number; lon: number } | null
+): LocalMapPlate | null {
+  const primaryPlate = LOCAL_MAP_PLATES[layerId] ?? null;
+  if (!primaryPlate) return null;
+  // Never replace an explicitly selected local-only archival plate (e.g. 1902 Hospital Plan)
+  // with a wider OS fallback; the off-viewport banner lets users jump straight to its bounds.
+  const historicDef = HISTORIC_OVERLAYS.find((o) => o.id === layerId);
+  if (historicDef && !historicDef.url) {
+    return primaryPlate;
+  }
+  if (!point || !Number.isFinite(point.lat) || !Number.isFinite(point.lon)) {
+    return primaryPlate;
+  }
+  if (isPointWithinPlateBounds(point.lat, point.lon, primaryPlate.bounds)) {
+    return primaryPlate;
+  }
+
+  const targetYear = LOCAL_PLATE_APPROX_YEAR[layerId] ?? 1900;
+  let bestCovering: LocalMapPlate | null = null;
+  let bestDistance = Number.POSITIVE_INFINITY;
+
+  for (const candidateId of WIDER_FALLBACK_PLATE_IDS) {
+    const candidatePlate = LOCAL_MAP_PLATES[candidateId];
+    if (!candidatePlate) continue;
+    if (!isPointWithinPlateBounds(point.lat, point.lon, candidatePlate.bounds)) {
+      continue;
+    }
+    const candidateYear = LOCAL_PLATE_APPROX_YEAR[candidateId] ?? 1900;
+    const distance = Math.abs(targetYear - candidateYear);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      bestCovering = candidatePlate;
+    }
+  }
+
+  return bestCovering ?? primaryPlate;
 }
 
 /**
@@ -344,9 +435,10 @@ function createLocalPlateLayer(
     attribution?: string;
     preferAvif?: boolean;
     sheetIndex?: number;
+    viewportCenter?: { lat: number; lon: number } | null;
   }
 ): L.Layer | null {
-  const plate = LOCAL_MAP_PLATES[layerId];
+  const plate = resolveLocalPlateForPoint(layerId, options.viewportCenter);
   if (!plate) return null;
   const opacity = options.opacity ?? 1;
 
@@ -441,6 +533,7 @@ export function mountManagedMapLayer(
     onFallbackToLocal,
     onTileLoad,
     onMounted,
+    viewportCenter,
   } = options;
   const baseDef = BASE_LAYERS.find((l) => l.id === layerId);
   const historicDef = HISTORIC_OVERLAYS.find((l) => l.id === layerId);
@@ -477,12 +570,23 @@ export function mountManagedMapLayer(
       typeof resolvedPreferAvif === 'boolean'
         ? resolvedPreferAvif
         : resolvePreferAvifSync() === true;
+    const resolvedCenter =
+      viewportCenter ??
+      (typeof map.getCenter === 'function'
+        ? (() => {
+            const c = map.getCenter();
+            return c && Number.isFinite(c.lat) && Number.isFinite(c.lng)
+              ? { lat: c.lat, lon: c.lng }
+              : null;
+          })()
+        : null);
     const localLayer = createLocalPlateLayer(layerId, {
       pane,
       opacity: currentOpacity,
       attribution: def.attribution,
       preferAvif: useAvif,
       sheetIndex,
+      viewportCenter: resolvedCenter,
     });
     if (!localLayer) return null;
     localLayer.addTo(map);

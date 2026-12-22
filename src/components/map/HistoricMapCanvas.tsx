@@ -91,7 +91,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
   return (
     <section
       aria-label="Interactive corridor map"
-      className="lg:col-span-8 -mx-3.5 sm:mx-0 bg-card-surface sm:rounded-2xl border-y sm:border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(480px,calc(100dvh-18rem),646px)]"
+      className="lg:col-span-8 -mx-3.5 sm:mx-0 bg-card-surface sm:rounded-2xl border-y sm:border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(640px,calc(100dvh-9.5rem),780px)]"
     >
       {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
       <a
@@ -304,10 +304,10 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
         </nav>
       )}
 
-      <div className="hidden md:block shrink-0 px-4 py-2.5 bg-paper-bg border-t border-border-hairline space-y-1.5 text-xs text-ink-secondary">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="hidden md:block shrink-0 px-3 py-1.5 bg-paper-bg border-t border-border-hairline space-y-1 text-xs text-ink-secondary">
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
           <div
-            className="flex flex-wrap items-center gap-x-3 gap-y-1.5"
+            className="flex flex-wrap items-center gap-x-2.5 gap-y-1"
             data-testid="historic-map-legend"
           >
             {legendItems.map((item) => (

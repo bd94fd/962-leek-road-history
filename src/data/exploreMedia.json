@@ -1,34 +1,4 @@
 {
-  "bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg": {
-    "file": "bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg",
-    "alt": "Post-war 18 May 1951 Aerofilms monochrome oblique aerial photograph over Hanley Pottery, bottle ovens, terraced housing, and Bucknall New Road leading east toward Bucknall",
-    "variant": {
-      "width": 580,
-      "height": 616,
-      "profile": "photo",
-      "full": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.full.69eee217.webp",
-      "w480": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.480w.550ad1ac.webp",
-      "avif": {
-        "full": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.full.566b33d0.avif",
-        "w480": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.480w.0dd45507.avif"
-      }
-    }
-  },
-  "bfa_epw028009.jpg": {
-    "file": "bfa_epw028009.jpg",
-    "alt": "Oblique monochrome Aerofilms aerial photograph EPW028009 taken in 1929 showing The Shelton Iron and Steel Works and environs, Hanley, 1929 on the western corridor edge of Stoke-on-Trent",
-    "variant": {
-      "width": 580,
-      "height": 526,
-      "profile": "photo",
-      "full": "/images/optimized/bfa_epw028009.full.f2cd178b.webp",
-      "w480": "/images/optimized/bfa_epw028009.480w.ee410649.webp",
-      "avif": {
-        "full": "/images/optimized/bfa_epw028009.full.8a3780ed.avif",
-        "w480": "/images/optimized/bfa_epw028009.480w.17394996.avif"
-      }
-    }
-  },
   "commons_1962_bucknall_northwood_station.jpg": {
     "file": "commons_1962_bucknall_northwood_station.jpg",
     "alt": "Black-and-white railway photograph taken on 3 August 1962 showing the recently closed platforms, single track and signal infrastructure at Bucknall and Northwood station",
@@ -246,23 +216,6 @@
       }
     }
   },
-  "commons_2017_bethesda_chapel_albion_street_geograph_5614250.jpg": {
-    "file": "commons_2017_bethesda_chapel_albion_street_geograph_5614250.jpg",
-    "alt": "28 November 2017 documentary photograph: Bethesda Methodist Chapel frontage on Albion Street, Hanley (Geograph 5614250)",
-    "variant": {
-      "width": 1200,
-      "height": 1600,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2017_bethesda_chapel_albion_street_geograph_5614250.full.60569df1.webp",
-      "w480": "/images/optimized/commons_2017_bethesda_chapel_albion_street_geograph_5614250.480w.0f72bd8a.webp",
-      "w800": "/images/optimized/commons_2017_bethesda_chapel_albion_street_geograph_5614250.800w.1dfacdf0.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2017_bethesda_chapel_albion_street_geograph_5614250.full.794a6b4c.avif",
-        "w480": "/images/optimized/commons_2017_bethesda_chapel_albion_street_geograph_5614250.480w.9cf7c8d5.avif",
-        "w800": "/images/optimized/commons_2017_bethesda_chapel_albion_street_geograph_5614250.800w.df61e5f8.avif"
-      }
-    }
-  },
   "commons_2017_hulton_abbey_5487625.jpg": {
     "file": "commons_2017_hulton_abbey_5487625.jpg",
     "alt": "Colour photograph taken in July 2017 showing the low stone foundation walls and grassy grounds of the medieval Cistercian Hulton Abbey ruins beside Leek Road in Abbey Hulton",
@@ -476,6 +429,55 @@
       }
     }
   },
+  "nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg": {
+    "file": "nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg",
+    "alt": "Black-and-white Daily Herald press photograph showing industrial iron and steel production inside Shelton Bar works in Stoke-on-Trent",
+    "variant": {
+      "width": 1468,
+      "height": 1127,
+      "profile": "photo",
+      "full": "/images/optimized/nrm_1950s_1983_5236_56031_daily_herald_shelton_works.full.fe510862.webp",
+      "w480": "/images/optimized/nrm_1950s_1983_5236_56031_daily_herald_shelton_works.480w.45f533dc.webp",
+      "w800": "/images/optimized/nrm_1950s_1983_5236_56031_daily_herald_shelton_works.800w.df87fad3.webp",
+      "w1200": "/images/optimized/nrm_1950s_1983_5236_56031_daily_herald_shelton_works.1200w.01847d20.webp",
+      "avif": {
+        "full": "/images/optimized/nrm_1950s_1983_5236_56031_daily_herald_shelton_works.full.b170ea31.avif",
+        "w480": "/images/optimized/nrm_1950s_1983_5236_56031_daily_herald_shelton_works.480w.a0e82b9f.avif",
+        "w800": "/images/optimized/nrm_1950s_1983_5236_56031_daily_herald_shelton_works.800w.578f659c.avif",
+        "w1200": "/images/optimized/nrm_1950s_1983_5236_56031_daily_herald_shelton_works.1200w.0e0fdf25.avif"
+      }
+    }
+  },
+  "pasttrack_1910_1912_ancient_shepherds_milton_48508.jpg": {
+    "file": "pasttrack_1910_1912_ancient_shepherds_milton_48508.jpg",
+    "alt": "Edwardian monochrome group photograph of members of the Loyal Order of Ancient Shepherds John Milton Lodge No. 1932 standing with their friendly society banner at Milton Council Schools",
+    "variant": {
+      "width": 720,
+      "height": 517,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1910_1912_ancient_shepherds_milton_48508.full.f3917e5e.webp",
+      "w480": "/images/optimized/pasttrack_1910_1912_ancient_shepherds_milton_48508.480w.a5bbbe7e.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1910_1912_ancient_shepherds_milton_48508.full.c20897e9.avif",
+        "w480": "/images/optimized/pasttrack_1910_1912_ancient_shepherds_milton_48508.480w.7b94948e.avif"
+      }
+    }
+  },
+  "pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg": {
+    "file": "pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg",
+    "alt": "Formal 1937 monochrome group portrait of senior staff standing outside J & G Meakin Ltd Eagle Pottery works near Ivy House in Hanley",
+    "variant": {
+      "width": 720,
+      "height": 531,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1937_meakin_eagle_pottery_hanley_33292.full.38f1b739.webp",
+      "w480": "/images/optimized/pasttrack_1937_meakin_eagle_pottery_hanley_33292.480w.d517acf4.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1937_meakin_eagle_pottery_hanley_33292.full.09bb68f9.avif",
+        "w480": "/images/optimized/pasttrack_1937_meakin_eagle_pottery_hanley_33292.480w.c81bad86.avif"
+      }
+    }
+  },
   "pasttrack_1942_bomb_damage_heath_house_lane.png": {
     "file": "pasttrack_1942_bomb_damage_heath_house_lane.png",
     "alt": "Black-and-white wartime photograph of a large bomb crater in open ground behind Heath House Lane in Bucknall following the 23 August 1942 air raid",
@@ -611,18 +613,18 @@
       }
     }
   },
-  "potteries_1925_adderley_green_colliery.jpg": {
-    "file": "potteries_1925_adderley_green_colliery.jpg",
-    "alt": "Interwar 1925 monochrome industrial photograph showing the winding headgear, brick engine houses, and coal wagons at Adderley Green Colliery near Bucknall",
+  "pasttrack_1964_view_east_abbey_lane_38825.jpg": {
+    "file": "pasttrack_1964_view_east_abbey_lane_38825.jpg",
+    "alt": "Black-and-white October 1964 Bert Bentley panoramic view looking south-east from Abbey Lane in Abbey Hulton across the former Hanley and Bucknall Colliery ground",
     "variant": {
-      "width": 502,
-      "height": 470,
+      "width": 720,
+      "height": 480,
       "profile": "photo",
-      "full": "/images/optimized/potteries_1925_adderley_green_colliery.full.48bae0a4.webp",
-      "w480": "/images/optimized/potteries_1925_adderley_green_colliery.480w.6cdd9aac.webp",
+      "full": "/images/optimized/pasttrack_1964_view_east_abbey_lane_38825.full.5336b900.webp",
+      "w480": "/images/optimized/pasttrack_1964_view_east_abbey_lane_38825.480w.78541a61.webp",
       "avif": {
-        "full": "/images/optimized/potteries_1925_adderley_green_colliery.full.2a0b64de.avif",
-        "w480": "/images/optimized/potteries_1925_adderley_green_colliery.480w.d6162db4.avif"
+        "full": "/images/optimized/pasttrack_1964_view_east_abbey_lane_38825.full.63cdd0ec.avif",
+        "w480": "/images/optimized/pasttrack_1964_view_east_abbey_lane_38825.480w.921816cc.avif"
       }
     }
   },
@@ -641,20 +643,20 @@
       }
     }
   },
-  "va_o1767373_seal_of_the_corporation_of.jpg": {
-    "file": "va_o1767373_seal_of_the_corporation_of.jpg",
-    "alt": "Victoria and Albert Museum archival work (1901) by Nabney, Robert: Seal of the Corporation of Stoke upon Trent' in Stoke-on-Trent and the Bucknall–Hanley corridor",
+  "va_o17245_bethesda_methodist_chapel.jpg": {
+    "file": "va_o17245_bethesda_methodist_chapel.jpg",
+    "alt": "Archival visual work (1943) held by the Victoria and Albert Museum (O17245): Bethesda Methodist Chapel and Churchyard, Hanley, Staffordshire (Watercolour) by Louisa Puller depicting Hanley, Stoke-on-Trent",
     "variant": {
-      "width": 960,
-      "height": 1200,
+      "width": 1200,
+      "height": 879,
       "profile": "photo",
-      "full": "/images/optimized/va_o1767373_seal_of_the_corporation_of.full.f1c8f5a7.webp",
-      "w480": "/images/optimized/va_o1767373_seal_of_the_corporation_of.480w.a47dc71b.webp",
-      "w800": "/images/optimized/va_o1767373_seal_of_the_corporation_of.800w.6696d945.webp",
+      "full": "/images/optimized/va_o17245_bethesda_methodist_chapel.full.ad40fe38.webp",
+      "w480": "/images/optimized/va_o17245_bethesda_methodist_chapel.480w.2d95714d.webp",
+      "w800": "/images/optimized/va_o17245_bethesda_methodist_chapel.800w.f23e4b00.webp",
       "avif": {
-        "full": "/images/optimized/va_o1767373_seal_of_the_corporation_of.full.5d970ba0.avif",
-        "w480": "/images/optimized/va_o1767373_seal_of_the_corporation_of.480w.326fba2c.avif",
-        "w800": "/images/optimized/va_o1767373_seal_of_the_corporation_of.800w.6d0dd4a2.avif"
+        "full": "/images/optimized/va_o17245_bethesda_methodist_chapel.full.4744274e.avif",
+        "w480": "/images/optimized/va_o17245_bethesda_methodist_chapel.480w.fd6cd3ec.avif",
+        "w800": "/images/optimized/va_o17245_bethesda_methodist_chapel.800w.c4561c3a.avif"
       }
     }
   }

@@ -6,12 +6,41 @@ export interface StoryMapLayerSelection {
   eraTitle: string;
 }
 
-const STORY_HISTORIC_LAYERS: readonly {
+type PlateBounds = readonly [readonly [number, number], readonly [number, number]];
+
+interface StoryHistoricLayerCandidate {
   layerId: HistoricOverlayId;
   focalYear: number;
   yearLabel: string;
   eraTitle: string;
-}[] = [
+  plateBounds?: PlateBounds;
+  explicitOnly?: boolean;
+  maxAutoYear?: number;
+}
+
+const STORY_HISTORIC_LAYERS: readonly StoryHistoricLayerCandidate[] = [
+  {
+    layerId: 'bl-osd-346-stoke-1836',
+    focalYear: 1836,
+    yearLabel: '1836',
+    eraTitle: '1836 OS Surveyors Drawing (Stoke)',
+    plateBounds: [
+      [53.0025, -2.182554],
+      [53.0505, -2.123046],
+    ],
+    maxAutoYear: 1858,
+  },
+  {
+    layerId: 'ivy-house-bucknall-1848',
+    focalYear: 1848,
+    yearLabel: '1848',
+    eraTitle: '1848 Bucknall & Ivy House Map',
+    plateBounds: [
+      [53.0195, -2.17055],
+      [53.0335, -2.14845],
+    ],
+    maxAutoYear: 1858,
+  },
   {
     layerId: 'nls-6inch-1st',
     focalYear: 1882,
@@ -19,10 +48,27 @@ const STORY_HISTORIC_LAYERS: readonly {
     eraTitle: '1880s OS 6-inch 1st Edition',
   },
   {
+    layerId: 'hanley-park-plans-1897',
+    focalYear: 1897,
+    yearLabel: '1897',
+    eraTitle: '1897 Hanley Park Plans',
+    plateBounds: [
+      [53.01325, -2.181793],
+      [53.02175, -2.168207],
+    ],
+  },
+  {
     layerId: 'nls-6inch',
     focalYear: 1900,
     yearLabel: '1900',
     eraTitle: 'c. 1900 OS 6-inch 2nd Edition',
+  },
+  {
+    layerId: 'nls-25inch',
+    focalYear: 1900,
+    yearLabel: '1900',
+    eraTitle: 'c. 1900 OS 25-inch Town Detail',
+    explicitOnly: true,
   },
   {
     layerId: 'nls-popular-1919',
@@ -43,6 +89,13 @@ const STORY_HISTORIC_LAYERS: readonly {
     eraTitle: '1945 OS New Popular Edition',
   },
   {
+    layerId: 'nls-natgrid-1250',
+    focalYear: 1955,
+    yearLabel: '1950s',
+    eraTitle: '1950s OS 1:1,250 Street Plan',
+    explicitOnly: true,
+  },
+  {
     layerId: 'nls-natgrid-10k',
     focalYear: 1959,
     yearLabel: '1950s',
@@ -50,9 +103,14 @@ const STORY_HISTORIC_LAYERS: readonly {
   },
 ];
 
+function isPointWithinBounds(lat: number, lon: number, bounds: PlateBounds): boolean {
+  const [[south, west], [north, east]] = bounds;
+  return lat >= south && lat <= north && lon >= west && lon <= east;
+}
+
 /**
  * Extracts a representative focal year from a story's era string
- * (e.g. "1859–1962", "1940–1945", "c. 1904", "1219–2022").
+ * (e.g. "1859–1962", "1940–1945", "c. 1904", "1219–2022", "1950–2019").
  */
 function extractStoryFocalYear(era: string): number {
   const matches = era.match(/\b(1[2-9]\d{2}|20\d{2})\b/g);
@@ -70,22 +128,66 @@ function extractStoryFocalYear(era: string): number {
   if (span <= 25) {
     return Math.round((first + last) / 2);
   }
+  // Post-war spans (e.g. 1950–2019) should map to the 1950s National Grid layer rather than 1945.
+  if (first >= 1950) {
+    return Math.max(1955, first);
+  }
   // For multi-century spans (e.g. 1219–2022 or 1771–1979), anchor to the origin era
   // so visitors see the earliest reliable historic survey map.
   return first;
 }
 
 /**
- * Selects the closest reliable full-corridor historic OS map layer for a story's era.
+ * Selects the closest geographically valid historic OS map layer for a story's era,
+ * honoring explicit metadata overrides (`preferredHistoricLayerId`, `focalMapYear`)
+ * and filtering narrow local plates against optional story coordinates (`lat`, `lon`).
  */
-export function selectHistoricLayerForStory(story: { era: string }): StoryMapLayerSelection {
-  const focalYear = extractStoryFocalYear(story.era);
-  let best = STORY_HISTORIC_LAYERS[1]; // default c. 1900
+export function selectHistoricLayerForStory(story: {
+  era: string;
+  lat?: number;
+  lon?: number;
+  preferredHistoricLayerId?: HistoricOverlayId;
+  focalMapYear?: number;
+}): StoryMapLayerSelection {
+  if (story.preferredHistoricLayerId) {
+    const preferred = STORY_HISTORIC_LAYERS.find(
+      (candidate) => candidate.layerId === story.preferredHistoricLayerId
+    );
+    if (preferred) {
+      return {
+        layerId: preferred.layerId,
+        yearLabel: preferred.yearLabel,
+        eraTitle: preferred.eraTitle,
+      };
+    }
+  }
+
+  const focalYear =
+    typeof story.focalMapYear === 'number' && Number.isFinite(story.focalMapYear)
+      ? story.focalMapYear
+      : extractStoryFocalYear(story.era);
+  const hasCoords =
+    typeof story.lat === 'number' &&
+    Number.isFinite(story.lat) &&
+    typeof story.lon === 'number' &&
+    Number.isFinite(story.lon);
+
+  let best = STORY_HISTORIC_LAYERS[4]; // default c. 1900 (nls-6inch)
   let bestDistance = Number.POSITIVE_INFINITY;
 
   for (const candidate of STORY_HISTORIC_LAYERS) {
+    if (candidate.explicitOnly) continue;
+    if (typeof candidate.maxAutoYear === 'number' && focalYear > candidate.maxAutoYear) {
+      continue;
+    }
+    if (candidate.plateBounds) {
+      if (!hasCoords) continue;
+      if (!isPointWithinBounds(story.lat as number, story.lon as number, candidate.plateBounds)) {
+        continue;
+      }
+    }
     const distance = Math.abs(focalYear - candidate.focalYear);
-    if (distance < bestDistance) {
+    if (distance <= bestDistance) {
       bestDistance = distance;
       best = candidate;
     }

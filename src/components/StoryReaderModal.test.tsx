@@ -396,11 +396,10 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     expect(header).toBeTruthy();
 
     const headerRow = header?.firstElementChild as HTMLElement | null;
-    expect(headerRow?.className).toContain('flex-col');
-    expect(headerRow?.className).toContain('sm:flex-row');
-    expect(headerRow?.className).toContain('sm:items-center');
-    expect(headerRow?.className).toContain('sm:justify-between');
-    expect(headerRow?.className).toContain('py-2');
+    expect(headerRow?.className).toContain('flex');
+    expect(headerRow?.className).toContain('items-center');
+    expect(headerRow?.className).toContain('justify-between');
+    expect(headerRow?.className).toContain('py-1.5');
     expect(headerRow?.className).toContain('sm:py-2.5');
 
     const eyebrowParagraph = header?.querySelector('p');
@@ -409,16 +408,12 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     expect(eyebrowParagraph?.textContent).toContain(' · ');
     expect(eyebrowParagraph?.textContent).toContain('Trains & Canal');
 
-    const saveBtn = screen.getByRole('button', { name: /Save story to research pack/i });
-    const citeBtn = screen.getByRole('button', { name: /Cite story/i });
+    expect(screen.queryByTestId('story-save-toggle')).toBeNull();
+    expect(screen.queryByTestId('story-cite-toggle')).toBeNull();
     const shareBtn = screen.getByRole('button', { name: /Share story/i });
     const mapBtn = screen.getByTestId('story-explore-year-map-btn');
     const closeBtn = screen.getByRole('button', { name: 'Close story' });
 
-    expect(saveBtn.className).toContain('min-w-[44px]');
-    expect(saveBtn.className).toContain('min-h-[44px]');
-    expect(citeBtn.className).toContain('min-w-[44px]');
-    expect(citeBtn.className).toContain('min-h-[44px]');
     expect(shareBtn.className).toContain('min-w-[44px]');
     expect(shareBtn.className).toContain('min-h-[44px]');
     expect(mapBtn.className).toContain('min-h-[44px]');
@@ -426,10 +421,6 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     expect(closeBtn.className).toContain('h-11');
     expect(closeBtn.className).toContain('sm:w-12');
     expect(closeBtn.className).toContain('sm:h-12');
-    expect(closeBtn.className).toContain('ml-auto');
-    expect(closeBtn.className).toContain('sm:ml-0');
-    expect(closeBtn.parentElement?.className).toContain('w-full');
-    expect(closeBtn.parentElement?.className).toContain('sm:w-auto');
   });
 
   it('places story narrative paragraphs before Quick Fact, What’s still there today, and multi-button Compare actions for mobile readability', async () => {

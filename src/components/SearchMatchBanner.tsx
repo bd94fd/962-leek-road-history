@@ -4,6 +4,7 @@ interface SearchMatchBannerProps {
   children: ReactNode;
   onReturnToSearch?: () => void;
   onClearFocus?: () => void;
+  returnLabel?: string;
   dismissLabel?: string;
   variant?: 'default' | 'compact';
   className?: string;
@@ -13,6 +14,7 @@ export function SearchMatchBanner({
   children,
   onReturnToSearch,
   onClearFocus,
+  returnLabel = 'Return to search',
   dismissLabel = 'Dismiss highlight',
   variant = 'default',
   className = '',
@@ -38,7 +40,7 @@ export function SearchMatchBanner({
         <div className={`flex items-center ${actionsGap} shrink-0`}>
           {onReturnToSearch && (
             <button type="button" onClick={onReturnToSearch} className={returnButtonClass}>
-              Return to search
+              {returnLabel}
             </button>
           )}
           {onClearFocus && (

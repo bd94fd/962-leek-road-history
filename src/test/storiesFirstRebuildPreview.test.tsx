@@ -144,7 +144,9 @@ describe('Stories-First Rebuild Preview (Option A + Option C)', () => {
 
       const mapButtons = await screen.findAllByTestId(/^story-card-map-/);
       expect(mapButtons.length).toBeGreaterThan(0);
-      expect(mapButtons[0].textContent).toMatch(/\b(1880s|1900|1920s|1930s|1945|1950s) Map\b/);
+      expect(mapButtons[0].textContent).toMatch(
+        /\b(1836|1848|1880s|1897|1900|1920s|1930s|1945|1950s) Map\b/
+      );
     });
 
     it('gives every single Story card and the Hero banner a unique, verified cover photograph', () => {

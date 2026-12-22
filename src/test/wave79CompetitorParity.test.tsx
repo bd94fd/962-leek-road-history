@@ -370,7 +370,8 @@ describe('Wave 79 — Competitor Parity Bundle (all 8 workstreams)', () => {
           />
         </AudioTourProvider>
       );
-      expect(screen.getByTestId('story-save-toggle')).toBeTruthy();
+      expect(screen.getByTestId('story-waveform-audio-deck')).toBeTruthy();
+      expect(screen.queryByTestId('story-save-toggle')).toBeNull();
     });
   });
 

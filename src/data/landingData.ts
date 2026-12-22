@@ -15,10 +15,10 @@ export const VIDEOS_COUNT = 20;
 export const STORIES_COUNT = 39;
 
 export const FEATURED_STORY = {
-  id: 'steam-trains-down-the-road',
-  title: 'When Steam Trains Stopped Down the Road',
-  heroImageFile: 'commons_1962_bucknall_northwood_station.jpg',
-  walkShortLabel: '0.3 mi away',
+  id: 'monks-of-hulton-abbey',
+  title: 'The Medieval Monks of Hulton Abbey',
+  heroImageFile: 'commons_2017_hulton_abbey_5487625.jpg',
+  walkShortLabel: '1.0 mi away',
 } as const;
 
 export const FEATURED_VIDEOS: readonly VideoLink[] = [

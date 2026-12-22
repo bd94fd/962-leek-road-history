@@ -12,6 +12,7 @@ import {
   isPlateBoundsIntersectingMap,
   type MountedManagedLayerHandle,
   mountManagedMapLayer,
+  resolveLocalPlateForPoint,
 } from '../../utils/leafletLayerHelper';
 import { prefersReducedMotion } from '../../utils/motion';
 import {
@@ -97,13 +98,24 @@ export function useHistoricMapComparisonLayers({
 }: UseHistoricMapComparisonLayersOptions) {
   const [activePlateSheetIndex, setActivePlateSheetIndex] = useState<number>(0);
   const [offViewportPlate, setOffViewportPlate] = useState<LocalMapPlate | null>(null);
+  const [fallbackLocalSlots, setFallbackLocalSlots] = useState<{
+    base: boolean;
+    historic: boolean;
+  }>({ base: false, historic: false });
   const managedHandlesRef = useRef<WeakMap<object, MountedManagedLayerHandle>>(new WeakMap());
 
   useEffect(() => {
     void historicLayerId;
     void baseLayerId;
     setActivePlateSheetIndex(0);
+    setFallbackLocalSlots({ base: false, historic: false });
   }, [historicLayerId, baseLayerId]);
+
+  useEffect(() => {
+    if (tileMode === 'live') {
+      setFallbackLocalSlots({ base: false, historic: false });
+    }
+  }, [tileMode]);
 
   const activeExclusivePlate = useMemo(
     () => getExclusivePlateForLayers(historicLayerId, baseLayerId),
@@ -183,8 +195,14 @@ export function useHistoricMapComparisonLayers({
         sheetIndex: activePlateSheetIndex,
         tileErrorThreshold: 3,
         sendToBack: slot === 'base',
-        onTileLoad: () => clearTileError(errorKey),
-        onFallbackToLocal: () => recordTileError(errorKey, layerDef.label),
+        onTileLoad: () => {
+          clearTileError(errorKey);
+          setFallbackLocalSlots((prev) => (prev[slot] ? { ...prev, [slot]: false } : prev));
+        },
+        onFallbackToLocal: () => {
+          recordTileError(errorKey, layerDef.label);
+          setFallbackLocalSlots((prev) => (prev[slot] ? prev : { ...prev, [slot]: true }));
+        },
         onMounted: (mountedLayer) => {
           layerRef.current = mountedLayer as HistoricOverlayInstance;
           if (slot === 'historic') applyHistoricSplitClip();
@@ -227,18 +245,65 @@ export function useHistoricMapComparisonLayers({
           : 'webp'
       : 'live';
 
+  const effectiveBaseLocalPlate = useMemo(
+    () =>
+      tileMode === 'local' || fallbackLocalSlots.base || !baseLayerDef.url
+        ? resolveLocalPlateForPoint(baseLayerId, {
+            lat: mapViewport.lat,
+            lon: mapViewport.lon,
+          })
+        : null,
+    [
+      tileMode,
+      fallbackLocalSlots.base,
+      baseLayerDef.url,
+      baseLayerId,
+      mapViewport.lat,
+      mapViewport.lon,
+    ]
+  );
+  const effectiveHistoricLocalPlate = useMemo(
+    () =>
+      tileMode === 'local' || fallbackLocalSlots.historic || !historicLayerDef.url
+        ? resolveLocalPlateForPoint(historicLayerId, {
+            lat: mapViewport.lat,
+            lon: mapViewport.lon,
+          })
+        : null,
+    [
+      tileMode,
+      fallbackLocalSlots.historic,
+      historicLayerDef.url,
+      historicLayerId,
+      mapViewport.lat,
+      mapViewport.lon,
+    ]
+  );
+  const effectiveBaseLocalPlateId = effectiveBaseLocalPlate?.layerId ?? baseLayerId;
+  const effectiveHistoricLocalPlateId = effectiveHistoricLocalPlate?.layerId ?? historicLayerId;
+
   useEffect(() => {
+    void effectiveBaseLocalPlateId;
     const map = mapInstanceRef.current;
     if (!map || baseAvifGate === 'pending') return;
     mountComparisonLayer('base', baseLayerId, map, baseTileRef, true);
-  }, [baseLayerId, baseAvifGate, mapInstanceRef, baseTileRef, mountComparisonLayer]);
+  }, [
+    baseLayerId,
+    effectiveBaseLocalPlateId,
+    baseAvifGate,
+    mapInstanceRef,
+    baseTileRef,
+    mountComparisonLayer,
+  ]);
 
   useEffect(() => {
+    void effectiveHistoricLocalPlateId;
     const map = mapInstanceRef.current;
     if (!map || historicAvifGate === 'pending') return;
     mountComparisonLayer('historic', historicLayerId, map, historicTileRef, isHistoricVisible);
   }, [
     historicLayerId,
+    effectiveHistoricLocalPlateId,
     isHistoricVisible,
     historicAvifGate,
     mapInstanceRef,
@@ -356,13 +421,25 @@ export function useHistoricMapComparisonLayers({
       return;
     }
     const localPlate =
-      getLocalOnlyPlateForLayer(historicLayerId) ?? getLocalOnlyPlateForLayer(baseLayerId);
+      (isHistoricVisible ? effectiveHistoricLocalPlate : null) ??
+      effectiveBaseLocalPlate ??
+      getLocalOnlyPlateForLayer(historicLayerId) ??
+      getLocalOnlyPlateForLayer(baseLayerId);
     if (localPlate && !isPlateBoundsIntersectingMap(map, localPlate.bounds)) {
       setOffViewportPlate(localPlate);
     } else {
       setOffViewportPlate(null);
     }
-  }, [historicLayerId, baseLayerId, mapViewport, isPrinting, mapInstanceRef]);
+  }, [
+    historicLayerId,
+    baseLayerId,
+    isHistoricVisible,
+    effectiveHistoricLocalPlate,
+    effectiveBaseLocalPlate,
+    mapViewport,
+    isPrinting,
+    mapInstanceRef,
+  ]);
 
   const activeBaseLayer = useMemo(
     () =>

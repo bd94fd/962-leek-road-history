@@ -290,7 +290,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     const inspector = screen.getByRole('complementary', {
       name: 'Selected map landmark details',
     });
-    expect(inspector.className).toContain('lg:max-h-[clamp(480px,calc(100dvh-18rem),646px)]');
+    expect(inspector.className).toContain('lg:max-h-[clamp(640px,calc(100dvh-9.5rem),780px)]');
 
     // Default landmark (962 Leek Road) has secondary plates and sources
     const tablist = within(inspector).getByRole('tablist', { name: 'Landmark inspector sections' });

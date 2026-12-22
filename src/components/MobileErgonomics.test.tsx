@@ -795,11 +795,13 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         import('../utils/walkingDistance'),
       ]);
 
+    const editorialLead = LOCAL_STORY_SUMMARIES.find((s) => s.id === 'monks-of-hulton-abbey');
+    expect(editorialLead).toBeDefined();
     expect(STORIES_COUNT).toBe(LOCAL_STORY_SUMMARIES.length);
-    expect(FEATURED_STORY.id).toBe(LOCAL_STORY_SUMMARIES[0].id);
-    expect(FEATURED_STORY.heroImageFile).toBe(LOCAL_STORY_SUMMARIES[0].heroImageFile);
+    expect(FEATURED_STORY.id).toBe(editorialLead?.id);
+    expect(FEATURED_STORY.heroImageFile).toBe(editorialLead?.heroImageFile);
     expect(FEATURED_STORY.walkShortLabel).toBe(
-      formatPlainDistance(LOCAL_STORY_SUMMARIES[0].walk.meters)
+      formatPlainDistance(editorialLead?.walk.meters ?? 0)
     );
 
     const { container } = render(
@@ -823,8 +825,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     const cards = storyGrid?.querySelectorAll('article') ?? [];
     expect(cards.length).toBe(STORIES_COUNT - 1);
     const firstCardMedia = cards[0].querySelector('[data-explore-media-mode]');
-    expect(firstCardMedia?.className).toContain('aspect-[16/9]');
-    expect(firstCardMedia?.className).toContain('sm:aspect-[4/3]');
+    expect(firstCardMedia?.className).toContain('aspect-[4/3]');
   });
 
   it('Wave 92: wraps citation-disclosure-toggle labels with text-left and no single-line truncation', () => {
@@ -903,7 +904,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       expect(desktopWarMemorial?.getAttribute('data-explore-media-mode')).toBe('cover');
       desktopExplore.unmount();
 
-      // Mobile (< 640px): 4:3 cards use archival matte inside mobile 16:9 frames; 16:9 cards stay cover
+      // Mobile (< 640px): mobile cards use 4:3 frames, so 4:3 covers stay full-bleed cover and 16:9 wide covers use matte
       mockViewport(false, false);
       const mobileExplore = render(
         <ExploreTab
@@ -923,8 +924,8 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       const mobileWarMemorial = mobileExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2006_bucknall_war_memorial"]')
         ?.closest('[data-explore-media-mode]');
-      expect(mobileHazelhurst?.getAttribute('data-explore-media-mode')).toBe('cover');
-      expect(mobileWarMemorial?.getAttribute('data-explore-media-mode')).toBe('matte');
+      expect(mobileHazelhurst?.getAttribute('data-explore-media-mode')).toBe('matte');
+      expect(mobileWarMemorial?.getAttribute('data-explore-media-mode')).toBe('cover');
       mobileExplore.unmount();
 
       // StoryReaderModal: wide 1.78:1 - 1.90:1 covers stay cover on mobile 16:9 and desktop 16:10 (while 4:3 covers use matte on mobile 16:9)

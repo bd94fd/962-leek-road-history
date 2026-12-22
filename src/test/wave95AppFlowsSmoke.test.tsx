@@ -203,7 +203,9 @@ describe('Wave 95 — PR #155–#164 end-to-end <App /> smoke flows', () => {
       const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
       await user.click(eraFadeBtn);
       expect(screen.getByTestId('map-dual-layer-bar')).toBeTruthy();
-      expect(screen.getByRole('button', { name: 'Split Curtain' })).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Fade Slider' })).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Spyglass Lens' })).toBeTruthy();
+      expect(screen.queryByRole('button', { name: 'Split Curtain' })).toBeNull();
     } finally {
       restoreMatchMedia();
     }

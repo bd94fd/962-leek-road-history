@@ -56,53 +56,23 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     localStorage.clear();
   });
 
-  it('switches to Split Curtain mode with dynamic overlay/base labels, clip-path, and full keyboard/ARIA slider controls', async () => {
+  it('switches cleanly between Fade Overlay and Spyglass Lens while omitting legacy Split Curtain and Dual modes', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
     const eraFadeBtn = screen.queryByRole('button', { name: /Era & Fade/i });
     if (eraFadeBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(eraFadeBtn);
 
-    const splitToggle = screen.getByRole('button', { name: 'Split Curtain' });
-    await user.click(splitToggle);
-    expect(splitToggle.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.queryByRole('button', { name: 'Split Curtain' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Side-by-Side Dual Panes' })).toBeNull();
 
-    // Floating labels & accessible slider handle reflect active historic overlay + base layer
-    const curtainOverlay = screen.getByTestId('split-curtain-overlay');
-    expect(within(curtainOverlay).getByText('OS 6-inch (1888–1913)')).toBeTruthy();
-    expect(within(curtainOverlay).getByText('Street Map')).toBeTruthy();
+    const spyglassToggle = screen.getByRole('button', { name: 'Spyglass Lens' });
+    await user.click(spyglassToggle);
+    expect(spyglassToggle.getAttribute('aria-pressed')).toBe('true');
 
-    const curtainSlider = screen.getByRole('slider', {
-      name: 'Compare OS 6-inch (1888–1913) and Street Map',
-    });
-    expect(curtainSlider.getAttribute('aria-valuemin')).toBe('0');
-    expect(curtainSlider.getAttribute('aria-valuemax')).toBe('100');
-    expect(curtainSlider.getAttribute('aria-valuenow')).toBe('50');
-
-    const historicTile = tileLayerInstances[tileLayerInstances.length - 1];
-    expect(historicTile.opacity).toBe(1);
-    expect(historicTile.container.style.clipPath).toBe('inset(0 50% 0 0)');
-
-    // Keyboard navigation updates aria-valuenow and clip-path
-    curtainSlider.focus();
-    await user.keyboard('{ArrowRight}');
-    expect(curtainSlider.getAttribute('aria-valuenow')).toBe('55');
-    expect(historicTile.container.style.clipPath).toBe('inset(0 45% 0 0)');
-
-    await user.keyboard('{ArrowLeft}');
-    expect(curtainSlider.getAttribute('aria-valuenow')).toBe('50');
-
-    await user.keyboard('{End}');
-    expect(curtainSlider.getAttribute('aria-valuenow')).toBe('100');
-    expect(historicTile.container.style.clipPath).toBe('inset(0 0% 0 0)');
-
-    await user.keyboard('{Home}');
-    expect(curtainSlider.getAttribute('aria-valuenow')).toBe('0');
-    expect(historicTile.container.style.clipPath).toBe('inset(0 100% 0 0)');
-
-    // Switching back to Fade Slider clears clip-path
-    await user.click(screen.getByRole('button', { name: 'Fade Slider' }));
-    expect(screen.queryByTestId('split-curtain-overlay')).toBeNull();
-    expect(historicTile.container.style.clipPath).toBe('');
+    const fadeToggle = screen.getByRole('button', { name: 'Fade Slider' });
+    await user.click(fadeToggle);
+    expect(fadeToggle.getAttribute('aria-pressed')).toBe('true');
+    expect(spyglassToggle.getAttribute('aria-pressed')).toBe('false');
   });
 
   it('draws a dashed trail polyline, numbered stop pins, Stop X of Y card, Spotted toggle, and Next Stop navigation when a Walking Adventure trail is active', async () => {
@@ -124,13 +94,12 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     expect(trailLine?.coords).toHaveLength(12);
     expect(fitBoundsMock).toHaveBeenCalled();
 
-    // Stop card shows STOP 1 OF 12, Mark Spotted toggle, Read & Listen, and Next Stop
+    // Stop card shows STOP 1 OF 12, Read the story, and Next Stop (legacy Mark Spotted/Save/Cite removed)
     const inspector = screen.getByRole('complementary', { name: 'Selected map landmark details' });
     expect(within(inspector).getByText(/STOP 1 OF 12/i)).toBeTruthy();
-
-    const stampBtn = within(inspector).getByRole('button', { name: /Mark Spotted/i });
-    await user.click(stampBtn);
-    expect(within(inspector).getByRole('button', { name: /Spotted ✓/i })).toBeTruthy();
+    expect(within(inspector).queryByRole('button', { name: /Mark Spotted/i })).toBeNull();
+    expect(within(inspector).queryByTestId('landmark-save-toggle')).toBeNull();
+    expect(within(inspector).queryByTestId('landmark-cite-toggle')).toBeNull();
 
     await user.click(within(inspector).getByRole('button', { name: /Read the story/i }));
     expect(onOpenStory).toHaveBeenCalledTimes(1);
@@ -317,34 +286,12 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
       await user.click(dismissBtn);
       expect(document.activeElement).toBe(locateBtn);
 
-      // Toggle Spotted on active trail and confirm zero marker rebuilds
-      const markerCountAfterTrail = markerInstances.length;
-      markersClearLayersMock.mockClear();
-
+      // Legacy Mark Spotted and Split Curtain controls are omitted from the streamlined map UI
       const inspector = screen.getByRole('complementary', {
         name: 'Selected map landmark details',
       });
-      const stampBtn = within(inspector).getByRole('button', { name: /Mark Spotted/i });
-      await user.click(stampBtn);
-      expect(within(inspector).getByRole('button', { name: /Spotted ✓/i })).toBeTruthy();
-      expect(markersClearLayersMock).not.toHaveBeenCalled();
-      expect(markerInstances.length).toBe(markerCountAfterTrail);
-
-      // SplitCurtainSlider supports PageUp/PageDown/Home/End keyboard controls
-      const splitBtn = screen.getByRole('button', { name: 'Split Curtain' });
-      await user.click(splitBtn);
-      const slider = screen.getByRole('slider', {
-        name: /Compare OS 6-inch \(1888–1913\) and Street Map/i,
-      });
-      slider.focus();
-      await user.keyboard('{PageUp}');
-      expect(slider.getAttribute('aria-valuenow')).toBe('60');
-      await user.keyboard('{PageDown}');
-      expect(slider.getAttribute('aria-valuenow')).toBe('50');
-      await user.keyboard('{Home}');
-      expect(slider.getAttribute('aria-valuenow')).toBe('0');
-      await user.keyboard('{End}');
-      expect(slider.getAttribute('aria-valuenow')).toBe('100');
+      expect(within(inspector).queryByRole('button', { name: /Mark Spotted/i })).toBeNull();
+      expect(screen.queryByRole('button', { name: 'Split Curtain' })).toBeNull();
     } finally {
       Object.defineProperty(navigator, 'geolocation', {
         configurable: true,

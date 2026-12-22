@@ -221,7 +221,7 @@ const ExploreTab = memo(function ExploreTab({
         className="rounded-2xl overflow-hidden bg-card-surface border border-border-hairline shadow-card"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-center">
-          <div className="order-1 lg:order-2 lg:col-span-6 lg:p-5">
+          <div className="hidden sm:block order-1 lg:order-2 lg:col-span-6 lg:p-5">
             <div
               data-explore-hero-media-mode={heroUseMatte ? 'matte' : 'cover'}
               className={`relative w-full aspect-[3/2] overflow-hidden border-b lg:border border-border-hairline lg:rounded-xl ${
@@ -248,20 +248,20 @@ const ExploreTab = memo(function ExploreTab({
             </div>
           </div>
 
-          <div className="order-2 lg:order-1 lg:col-span-6 px-4 py-4 sm:p-6 lg:p-8 lg:pr-4 space-y-3 sm:space-y-4">
-            <div className="space-y-2.5 sm:space-y-3.5">
-              <div className="flex flex-wrap items-center gap-2">
+          <div className="order-2 lg:order-1 lg:col-span-6 px-3.5 py-3 sm:p-6 lg:p-8 lg:pr-4 space-y-2.5 sm:space-y-4">
+            <div className="space-y-2 sm:space-y-3.5">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-surface-muted text-ink-primary border border-border-hairline text-xs font-semibold">
                   <BookOpen className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
                   <span>{STORIES_COUNT - PUBLIC_HIDDEN_STORY_COUNT} true local stories</span>
                 </span>
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
+                <span className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
                   <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
                   <span>{FEATURED_STORY.walkShortLabel}</span>
                 </span>
               </div>
 
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.35rem] font-semibold text-ink-primary leading-[1.15] tracking-tight">
+              <h2 className="font-serif text-xl sm:text-3xl lg:text-[2.35rem] font-semibold text-ink-primary leading-[1.15] tracking-tight">
                 Local History Stories in Bucknall &amp; Hanley
               </h2>
 

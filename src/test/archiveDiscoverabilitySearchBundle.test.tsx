@@ -21,7 +21,6 @@ import { buildHashState, parseHashStateWithDiagnostics } from '../utils/hashStat
 import { canonicalizeOsgbGridRefs } from '../utils/osgb';
 import { getResidentRecordId } from '../utils/recordIds';
 import { matchesQueryText, normalizeSearchText } from '../utils/searchPredicates';
-import { selectHistoricLayerForStory } from '../utils/storyMapLayer';
 
 afterEach(() => {
   cleanup();
@@ -56,7 +55,7 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
         finalStopStory.landmarkId,
         finalStopStory.adventureId,
         finalStopStory.id,
-        selectHistoricLayerForStory(finalStopStory).layerId
+        'ivy-house-bucknall-1848'
       );
     });
   });

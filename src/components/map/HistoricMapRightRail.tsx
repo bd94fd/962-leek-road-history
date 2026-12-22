@@ -1,12 +1,10 @@
 import {
-  Bookmark,
   BookOpen,
   Check,
   ChevronDown,
   Clock,
   Columns2,
   Compass,
-  Copy,
   ExternalLink,
   Eye,
   Footprints,
@@ -22,15 +20,7 @@ import {
   TriangleExclamationPoint,
   WifiOff,
 } from 'lucide-react';
-import {
-  type KeyboardEvent,
-  memo,
-  type RefObject,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
+import { type KeyboardEvent, memo, type RefObject, useMemo } from 'react';
 import {
   findComparisonIdsForLandmark,
   getComparisonPairLabel,
@@ -59,15 +49,8 @@ import {
 import { MAP_PLATE_ITEMS } from '../../data/mapPlatesIndex';
 import type { GalleryItem } from '../../data/types';
 import { WALKTHROUGH_SUMMARIES, type WalkthroughId } from '../../data/walkthroughsIndex';
-import { useCopyFeedback } from '../../hooks/useCopyFeedback';
-import {
-  CITATION_STYLES,
-  formatLandmarkCitation,
-  useCitationStyle,
-} from '../../utils/citationFormat';
 import type { OfflineWalkthroughId } from '../../utils/offlineTrails';
 import { DISCLOSURE_REVEAL_CLASS, getRotatingChevronClass } from '../../utils/overlayPrimitives';
-import { toggleSavedLandmark, useIsSavedItem } from '../../utils/savedCollection';
 import {
   buildGoogleMapsDirectionsUrl,
   buildMultiStopWalkingDirectionsUrl,
@@ -115,6 +98,7 @@ interface HistoricMapRightRailProps {
   onPrintTrail?: (trailId: WalkthroughId) => void;
   isPreparingPrint?: boolean;
   focusedItemId?: string | null;
+  focusedStoryId?: string | null;
   onReturnToSearch?: () => void;
   onClearFocus?: () => void;
   selectedLandmark: MapLandmark;
@@ -182,6 +166,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
   onPrintTrail,
   isPreparingPrint = false,
   focusedItemId,
+  focusedStoryId,
   onReturnToSearch,
   onClearFocus,
   selectedLandmark,
@@ -220,46 +205,6 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
   secondaryGalleryItems,
   includePrivate962 = false,
 }: HistoricMapRightRailProps) {
-  const isLandmarkSaved = useIsSavedItem('landmark', selectedLandmark.id);
-  const [citeLandmarkOpen, setCiteLandmarkOpen] = useState(false);
-  const [citationStyle, setCitationStyle] = useCitationStyle();
-  const {
-    copied: copiedLandmarkCitation,
-    copy: copyLandmarkCitation,
-    reset: resetLandmarkCitation,
-  } = useCopyFeedback();
-
-  useEffect(() => {
-    if (!selectedLandmark.id) return;
-    setCiteLandmarkOpen(false);
-    resetLandmarkCitation();
-  }, [selectedLandmark.id, resetLandmarkCitation]);
-
-  const handleCopyLandmarkCitation = useCallback(async () => {
-    const formatted = formatLandmarkCitation(
-      {
-        id: selectedLandmark.id,
-        title: selectedLandmark.title,
-        era: selectedLandmark.era,
-        gridRef: selectedLandmark.gridRef,
-        lat: selectedLandmark.lat,
-        lon: selectedLandmark.lon,
-        summary: selectedLandmark.summary,
-      },
-      citationStyle
-    );
-    await copyLandmarkCitation(formatted);
-  }, [
-    citationStyle,
-    copyLandmarkCitation,
-    selectedLandmark.era,
-    selectedLandmark.gridRef,
-    selectedLandmark.id,
-    selectedLandmark.lat,
-    selectedLandmark.lon,
-    selectedLandmark.summary,
-    selectedLandmark.title,
-  ]);
   const linkedBoreholes = useMemo(
     () => BGS_BOREHOLES.filter((bh) => bh.landmarkId === selectedLandmark.id),
     [selectedLandmark.id]
@@ -284,7 +229,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
       aria-label={
         tourActive && railMode === 'tour' ? 'Guided Era Tour' : 'Selected map landmark details'
       }
-      className="scroll-target-record lg:col-span-4 bg-card-surface rounded-2xl border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(480px,calc(100dvh-18rem),646px)] lg:max-h-[clamp(480px,calc(100dvh-18rem),646px)] print:h-auto print:max-h-none print:overflow-visible focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+      className="scroll-target-record lg:col-span-4 bg-card-surface rounded-2xl border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(640px,calc(100dvh-9.5rem),780px)] lg:max-h-[clamp(640px,calc(100dvh-9.5rem),780px)] print:h-auto print:max-h-none print:overflow-visible focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
     >
       {/* Consolidated Top Utility Row when Guided Era Tour is Active */}
       {tourActive && (
@@ -620,6 +565,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
             {focusedItemId && focusedItemId === selectedLandmark.id && (
               <SearchMatchBanner
                 variant="compact"
+                returnLabel={focusedStoryId ? 'Return to story' : 'Return to search'}
                 dismissLabel="Dismiss"
                 onReturnToSearch={onReturnToSearch}
                 onClearFocus={onClearFocus}
@@ -647,32 +593,10 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                         : formatPlainDistance(selectedLandmarkWalk.meters)}
                     </span>
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-potteries-brick/12 text-potteries-brick font-semibold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-paper-bg text-potteries-brick border border-potteries-brick/30 font-semibold">
                     {selectedLandmark.era}
                   </span>
                 </div>
-
-                {selectedLandmarkStory && (
-                  <button
-                    type="button"
-                    aria-pressed={isSpotted(selectedLandmarkStory.id)}
-                    onClick={() => toggleSpotted(selectedLandmarkStory.id)}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                      isSpotted(selectedLandmarkStory.id)
-                        ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
-                        : 'bg-paper-bg text-ink-primary border-[#3E5C45] hover:bg-surface-muted'
-                    }`}
-                  >
-                    {isSpotted(selectedLandmarkStory.id) ? (
-                      <span>Spotted ✓</span>
-                    ) : (
-                      <>
-                        <Stamp className="w-3 h-3" aria-hidden="true" />
-                        <span>Mark Spotted</span>
-                      </>
-                    )}
-                  </button>
-                )}
               </div>
               <div className="flex items-start justify-between gap-2">
                 <h3
@@ -683,46 +607,6 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                   {selectedLandmark.title}
                 </h3>
                 <div className="shrink-0 flex items-center gap-1">
-                  <button
-                    type="button"
-                    data-testid="landmark-save-toggle"
-                    aria-pressed={isLandmarkSaved}
-                    onClick={() => toggleSavedLandmark(selectedLandmark.id)}
-                    title={
-                      isLandmarkSaved
-                        ? `Remove ${selectedLandmark.title} from saved collection`
-                        : `Save ${selectedLandmark.title} to research pack`
-                    }
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-md border text-xs font-semibold cursor-pointer transition-colors ${
-                      isLandmarkSaved
-                        ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
-                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                    }`}
-                  >
-                    <Bookmark
-                      className={`w-3 h-3 ${isLandmarkSaved ? 'fill-current' : ''}`}
-                      aria-hidden="true"
-                    />
-                    <span>{isLandmarkSaved ? 'Saved' : 'Save'}</span>
-                    <span className="sr-only"> {selectedLandmark.title}</span>
-                  </button>
-                  <button
-                    type="button"
-                    data-testid="landmark-cite-toggle"
-                    aria-expanded={citeLandmarkOpen}
-                    aria-controls="landmark-citation-panel"
-                    onClick={() => setCiteLandmarkOpen((prev) => !prev)}
-                    title={`Cite ${selectedLandmark.title}`}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-md border text-xs font-semibold cursor-pointer transition-colors ${
-                      citeLandmarkOpen
-                        ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
-                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                    }`}
-                  >
-                    <Copy className="w-3 h-3" aria-hidden="true" />
-                    <span>Cite</span>
-                    <span className="sr-only"> {selectedLandmark.title}</span>
-                  </button>
                   <button
                     type="button"
                     onClick={() => void handleCopyMapLink(selectedLandmark.id)}
@@ -758,58 +642,6 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                   </button>
                 </div>
               </div>
-              {citeLandmarkOpen && (
-                <div
-                  id="landmark-citation-panel"
-                  data-testid="landmark-citation-panel"
-                  className="mt-2 rounded-lg bg-surface-muted border border-border-hairline p-2 space-y-2"
-                >
-                  {/* biome-ignore lint/a11y/useSemanticElements: compact segmented citation format control uses ARIA group */}
-                  <div
-                    role="group"
-                    aria-label="Landmark citation format"
-                    className="flex flex-wrap items-center gap-1"
-                  >
-                    {CITATION_STYLES.map((style) => (
-                      <button
-                        key={style.id}
-                        type="button"
-                        aria-pressed={citationStyle === style.id}
-                        onClick={() => setCitationStyle(style.id)}
-                        className={`px-2 py-0.5 min-h-[28px] rounded text-xs font-mono-ref font-semibold cursor-pointer transition-colors ${
-                          citationStyle === style.id
-                            ? 'bg-potteries-brick text-scrim-espresso'
-                            : 'bg-card-surface text-ink-secondary border border-control-border hover:text-ink-primary'
-                        }`}
-                      >
-                        {style.label}
-                      </button>
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    data-testid="landmark-copy-citation-btn"
-                    onClick={() => void handleCopyLandmarkCitation()}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-md text-xs font-semibold cursor-pointer transition-colors ${
-                      copiedLandmarkCitation
-                        ? 'bg-[#2B593F] text-white'
-                        : 'bg-ink-primary text-scrim-espresso hover:bg-potteries-brick'
-                    }`}
-                  >
-                    {copiedLandmarkCitation ? (
-                      <>
-                        <Check className="w-3 h-3" aria-hidden="true" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3 h-3" aria-hidden="true" />
-                        <span>Copy citation</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              )}
             </div>
 
             {/* WAI-ARIA 3-Tab Switcher: Overview / Plates (N) / Sources (N) */}
