@@ -1195,6 +1195,25 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1852-2015-corridor-coops-workingmens-clubs-retail',
+    year: '1852–2015',
+    era: 'Victorian',
+    title:
+      'Corridor Co-operatives, Workingmen’s Clubs & Retail (Burslem Co-op, Bucknall, Abbey Hulton & Birches Head)',
+    detail:
+      'Primary records span from Burslem Industrial Co-operative Society (FS 8/12/378b, 1852; SRO D3319/A) and Hanley Equitable Pioneers (FS 8/8/252, 1859) through Glass Street and Eastwood Vale Workingmen’s Clubs (BT 31/9266/68856; LG 33610), McIlroys Stores Hanley (BT 31/33001/234078), Abbey Hulton WMC (LG 43616, 1965), Burslem Co-op 3751 R mergers into United Co-operatives Ltd (LG 48887–49477, 1982–1983), Bucknall WMC at Grove House (Notice L-56345-1005, 2001), and Birches Head Gardeners Club (Issue 61387, 2015).',
+    landmarkId: 'st-mary-the-virgin-church-bucknall',
+    sourceIds: [
+      'tna_fs8_12_378b_burslem_coop_1852_1863',
+      'sro_d3319_a_burslem_coop_minutes_1904_1971',
+      'london_gazette_43616_abbey_hulton_wmc_1965',
+      'london_gazette_48971_north_staffs_coop_dairy_1982',
+      'london_gazette_49477_united_cooperatives_1983',
+      'london_gazette_56345_bucknall_wmc_2001',
+      'london_gazette_61387_birches_head_gardeners_club_2015',
+    ],
+  },
+  {
     id: '1853-milton-chapelry-building-society-schools',
     year: '1853–1934',
     era: 'Victorian',
@@ -1211,6 +1230,26 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_os31_2684',
       'london_gazette_1924_milton_benefice_32965',
       'london_gazette_1929_milton_benefice_33547',
+    ],
+  },
+  {
+    id: '1853-1985-corridor-sanitary-ware-works',
+    year: '1853–1985',
+    era: 'Victorian',
+    title:
+      'Caldon Canal Sanitary-Ware & China Works (Cauldon Place, Eastwood, Trent Sanitary & Twyfords)',
+    detail:
+      'Primary records trace 130 years of corridor sanitary-ware production: John Ridgway’s 1853 Board of Health correspondence at Cauldon Place (TNA MH 13/84/37) and 1873 Vienna Exhibition water-closets (LG 23941), George Howson’s 1893–1894 Eastwood Sanitary Works designs (BT 51/75/225140; LG 26369), T. W. Twyford’s 1894 Cliffe Vale catalogue and 1970 18-acre freehold (LG 45188), Johnson Brothers’ 1918–1925 Trent Sanitary Works plant drawings (DDX 1219/1/109) and 1976 20M-gallon Caldon Canal water abstraction licence (LG 46847), and the 1985 Commons debate recording 1,100 Twyfords workers in Stoke-on-Trent.',
+    landmarkId: 'trent-sanitary-works-caldon-canal',
+    sourceIds: [
+      'tna_mh13_84_37_ridgway_cauldon_place_1853',
+      'london_gazette_23941_cauldon_place_vienna_1873',
+      'tna_bt51_75_225140_george_howson_eastwood_1894',
+      'ia_twyfords_catalogue_1894_cliffe_vale',
+      'lancs_ddx1219_1_109_trent_sanitary_works_1918_1925',
+      'london_gazette_45188_twyfords_cliffe_vale_1970',
+      'london_gazette_46847_trent_sanitary_water_1976',
+      'hansard_1985_06_10_twyfords_belgian_sanitaryware',
     ],
   },
   {
@@ -1674,6 +1713,21 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1892-1894-hanley-higher-grade-secondary-school',
+    year: '1892–1894',
+    era: 'Victorian',
+    title:
+      'Hanley School Board Organised Science School (1892) & Municipal Secondary School (1894)',
+    detail:
+      'Hansard (5 March 1901) documents Hanley School Board’s 1892 application for a Standard VII organised science school with a chemical laboratory and art room, founding Staffordshire School No. 4730 — Hanley Municipal Secondary School (later Hanley High School) in 1894 (Board of Education 1904 register).',
+    landmarkId: 'northwood-parish-hall-hanley',
+    sourceIds: [
+      'hansard_1901_03_05_hanley_higher_grade_science_school',
+      'ia_board_of_education_1904_hanley_secondary_4730',
+      'tna_ed70_3783_hanley_municipal_secondary_1906_1917',
+    ],
+  },
+  {
     id: '1893-milton-junction-aluminium-bullers',
     year: '1893–1969',
     era: 'Victorian',
@@ -1723,6 +1777,20 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_ho45_9933_b26610_potteries_lady_inspector',
       'tna_ho45_9988_x74420_potteries_lead_inquests',
       'tna_ho45_10420_r69_lead_poisoning_return',
+    ],
+  },
+  {
+    id: '1894-hanley-municipal-electricity-works-opening',
+    year: '26 Jul 1894',
+    era: 'Victorian',
+    title: 'Formal Opening of Hanley Municipal Electricity Works',
+    detail:
+      'The Telegraphic Journal and Electrical Review (27 July 1894) confirms that the Mayor formally started Hanley Municipal Electricity Works on 26 July 1894, corroborated by the 1897 and 1907 Municipal Year Books (£46,110 initial capital growing to £93,774 and 923 consumers by 1905).',
+    landmarkId: 'hanley-etruria-gasworks-utilities',
+    sourceIds: [
+      'ia_electrical_review_1894_07_27_hanley_opening',
+      'ia_municipal_year_book_1897_hanley_electricity',
+      'ia_municipal_year_book_1907_hanley_electricity',
     ],
   },
   {
@@ -1884,6 +1952,20 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1903-hanley-stoke-education-act-appointed-day',
+    year: '1 May 1903',
+    era: 'Edwardian & WWI',
+    title: 'Education Act 1902 Appointed Day for Hanley & Stoke-on-Trent',
+    detail:
+      'London Gazette Issue 27537 (24 March 1903, Orders of Appointment Nos. 8 & 17, pp. 1976 and 1980) appointed 1 May 1903 as the transfer date vesting school board powers in Hanley County Borough and Stoke-on-Trent Borough.',
+    landmarkId: 'northwood-parish-hall-hanley',
+    sourceIds: [
+      'london_gazette_27537_hanley_education_act_1903',
+      'london_gazette_27537_stoke_education_act_1903',
+      'tna_ed53_469_stoke_secondary_major_1905_1906',
+    ],
+  },
+  {
     id: '1903-northwood-park-jubilee-opening',
     year: '1903–1953',
     era: 'Edwardian & WWI',
@@ -1980,6 +2062,20 @@ export const TIMELINE: TimelineEvent[] = [
       'sro_d4452_1_29_1_1',
       'sro_d4452_1_29_1_2',
       'sro_d4452_4_12_5',
+    ],
+  },
+  {
+    id: '1913-stoke-electricity-central-station-amalgamation',
+    year: '1913',
+    era: 'Edwardian & WWI',
+    title: 'Stoke-on-Trent Electricity Accounts Amalgamated Around Hanley Central Station',
+    detail:
+      'The Electrical Review (10 October 1913, p. 574) reports Stoke-on-Trent Town Council seeking Local Government Board sanction to unify its federated electricity accounts because the central generating station in Hanley supplied the other district works.',
+    landmarkId: 'hanley-etruria-gasworks-utilities',
+    sourceIds: [
+      'ia_electrical_review_1913_10_10_hanley_central_station',
+      'london_gazette_32824_stoke_electricity_1923',
+      'london_gazette_34512_nwmjea_1938',
     ],
   },
   {
@@ -2184,6 +2280,21 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1928-nwmjea-hanley-cooling-water-grid',
+    year: '1925–1935',
+    era: 'Interwar & WWII',
+    title: 'North West Midlands Joint Electricity Authority & Hanley Power Station Wayleaves',
+    detail:
+      'Ministry of Labour industrial relations records (TNA LAB 2/797, 1925–1929), NWMJEA wayleave orders (POWE 12/411; SRO D5457/B/2/9), and Gazette notices (LG 33922, 1933) document regional electricity integration across the Hanley and Caldon Canal power corridor.',
+    landmarkId: 'hanley-etruria-gasworks-utilities',
+    sourceIds: [
+      'tna_lab2_797_nwmjea_industrial_relations_1925_1929',
+      'tna_powe12_411_nwmjea_wayleaves_1935',
+      'sro_d5457_b_2_9_nwmjea_wayleave_1935',
+      'london_gazette_33922_nwmjea_1933',
+    ],
+  },
+  {
     id: '1926-bucknall-moh-sanitation-sandholes',
     year: '1926',
     era: 'Interwar & WWII',
@@ -2350,6 +2461,22 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1933-1938-carmountside-broom-grove-schools',
+    year: '1933–1938',
+    era: 'Interwar & WWII',
+    title: 'Interwar Corridor School Expansion (Carmountside, Broom Street & Grove)',
+    detail:
+      'Board of Education files trace the opening and expansion of Carmountside Junior and proposed Senior Council Schools (ED 21/39688–39689, 61014), Broom Street Council School (ED 21/39683, 61006), Grove Council School (ED 21/39715, 61038), and Hanley High School (ED 35/5916–5917).',
+    landmarkId: 'northwood-parish-hall-hanley',
+    sourceIds: [
+      'tna_ed21_39688_carmountside_junior_1933_1935',
+      'tna_ed21_39689_carmountside_senior_1934_1935',
+      'tna_ed21_61014_carmountside_junior_1936_1938',
+      'tna_ed21_61006_broom_street_council_1937',
+      'tna_ed21_61038_grove_council_school_1936_1938',
+    ],
+  },
+  {
     id: '1935-interwar-housing-mains',
     year: '1935–1939',
     era: 'Interwar & WWII',
@@ -2465,6 +2592,22 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: [
       'hansard_1938_02_08_coal_bill_mining_subsidence',
       'hansard_1939_02_17_mining_subsidence_hanley_high_school',
+    ],
+  },
+  {
+    id: '1938-1947-nwmjea-acts-and-nationalisation',
+    year: '1938–1947',
+    era: 'Interwar & WWII',
+    title: 'North West Midlands JEA Confirmation Acts (1938–1946) & 1947 Nationalisation Vesting',
+    detail:
+      'Three Local Acts (1 & 2 Geo. 6 c. xiii, 7 & 8 Geo. 6 c. ix, 9 & 10 Geo. 6 c. xix), Ministry of Fuel & Power station enquiry files (POWE 12/638–710), Treasury borrowing files (T 163/134/2), and Hansard (25 June 1947) trace NWMJEA governance through electricity nationalisation.',
+    landmarkId: 'hanley-etruria-gasworks-utilities',
+    sourceIds: [
+      'ukla_1938_nwmjea_1and2geo6_c13',
+      'ukla_1944_nwmjea_7and8geo6_c9',
+      'ukla_1946_nwmjea_9and10geo6_c19',
+      'tna_t163_134_2_nwmjea_borrowing_powers_1939_1945',
+      'hansard_1947_06_25_nwmjea_nationalisation',
     ],
   },
   {
@@ -2637,6 +2780,22 @@ export const TIMELINE: TimelineEvent[] = [
       'Alderman George James Timmis, J.P. (61 Trent Terrace; Lord Mayor 1937–38; trade union District Secretary) was appointed Officer of the Order of the British Empire (O.B.E.) in the Birthday Honours, gazetted on 18 June 1946 (London Gazette Supplement 37617, p. 3124; formally gazetted 24 June 1946).',
     landmarkId: '962-leek-road',
     sourceIds: ['london_gazette_1946_timmis_obe'],
+  },
+  {
+    id: '1946-1966-postwar-corridor-schools-and-nurseries',
+    year: '1946–1966',
+    era: 'Post-War',
+    title: 'Post-War 1944 Act Development Plans, Broom Nursery & Corridor Secondary Schools',
+    detail:
+      'Stoke-on-Trent Education Act 1944 Development Plans (ED 152/394–395, 535), Broom Nursery School (ED 69/618), Grove and Wellington County Secondary Schools (ED 109/9084/9, ED 162/2592–2593), and SS George & Martin RC parish papers at Birches Head (BAA P261) document post-war corridor schooling.',
+    landmarkId: 'northwood-parish-hall-hanley',
+    sourceIds: [
+      'tna_ed152_395_stoke_1944_dev_plan_1946_1956',
+      'tna_ed152_535_stoke_1944_dev_plan_1965_1966',
+      'tna_ed69_618_broom_nursery_school_1957_1963',
+      'tna_ed162_2592_grove_secondary_1945_1969',
+      'baa_p261_ss_george_martin_birches_head_1922_1973',
+    ],
   },
   {
     id: '1947-stoke-postwar-fire-service',
@@ -2969,6 +3128,16 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1966-goodwins-westwood-mills-lichfield-street',
+    year: '24 Jun 1966',
+    era: 'Post-War',
+    title: 'George Goodwin & Son Ltd, Potters Millers, Westwood Mills, Lichfield Street',
+    detail:
+      'London Gazette Issue 44033, p. 7296 (24 June 1966) confirms George Goodwin & Son Limited, Potters Millers, operating at Westwood Mills, Lichfield Street, Hanley alongside the Caldon Canal.',
+    landmarkId: 'lichfield-street-bridge-caldon-canal',
+    sourceIds: ['london_gazette_44033_goodwin_westwood_mills_1966'],
+  },
+  {
     id: '1967-1968-heath-house-lane-right-turn-order',
     year: '1967–1968',
     era: 'Post-War',
@@ -2980,6 +3149,20 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_1967_heath_house_turn_44479',
       'london_gazette_1968_heath_house_turn_44516',
       'london_gazette_1999_heath_house_stopping_up',
+    ],
+  },
+  {
+    id: '1969-mellor-mineral-mills-water-abstraction',
+    year: '25 Mar 1969',
+    era: 'Post-War',
+    title: 'Mellor Mineral Mills Ltd Canal Water Abstraction Licence at Etruria Vale',
+    detail:
+      'London Gazette Supplement 44815, p. 3189 (25 March 1969) records British Waterways Board Licence No. 3/28/1/27/C/R for Mellor Mineral Mills Ltd at Etruria Vale (OS Ref SJ 873468), continuing the 1884–1903 Etruria Vale flint-grinding tradition (LG 25404; SRO D5566/42).',
+    landmarkId: 'hanley-park-caldon-canal',
+    sourceIds: [
+      'london_gazette_44815_mellor_mineral_mills_1969',
+      'london_gazette_25404_flint_grinding_hanley_1884',
+      'sro_d5566_42_etruria_vale_mill_hanley_1901_1903',
     ],
   },
   {

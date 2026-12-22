@@ -14069,4 +14069,1415 @@ export const NATIONAL_SOURCES = {
     archiveRef: 'IA BP_TRHA_0011 (1880)',
     url: 'https://archive.org/details/BP_TRHA_0011',
   },
+  // Phase 6B — Verified Primary Archival Records (5 Batches: Schools, Sanitary-Ware, Power/Flint, Co-ops/Clubs/Retail, Hanley Cemetery & Victorian Parishes)
+  tna_ed35_5916_hanley_high_school_1924_1935: {
+    id: 'tna_ed35_5916_hanley_high_school_1924_1935',
+    label:
+      'TNA ED 35/5916 (C3596668) — Stoke-on-Trent: Hanley High School (formerly Hanley Secondary School) (S.7445) (1924–1935)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 35/5916 (C3596668)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3596668',
+  },
+  tna_ed35_5917_hanley_high_school_1936_1944: {
+    id: 'tna_ed35_5917_hanley_high_school_1936_1944',
+    label:
+      'TNA ED 35/5917 (C3596669) — Stoke-on-Trent: Hanley High School (formerly Hanley Secondary School) (S.7445) (1936–1944)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 35/5917 (C3596669)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3596669',
+  },
+  tna_ed109_5310_hanley_high_inspection_1911: {
+    id: 'tna_ed109_5310_hanley_high_inspection_1911',
+    label:
+      'TNA ED 109/5310 (C3176822) — Stoke-on-Trent: Hanley High School (formerly Hanley Secondary School): Full Inspection (1911)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 109/5310 (C3176822)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3176822',
+  },
+  tna_ed109_5311_hanley_high_inspection_1920: {
+    id: 'tna_ed109_5311_hanley_high_inspection_1920',
+    label:
+      'TNA ED 109/5311 (C3176823) — Stoke-on-Trent: Hanley High School (formerly Hanley Secondary School): Full Inspection (1920)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 109/5311 (C3176823)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3176823',
+  },
+  tna_ed109_5312_hanley_high_inspection_1925: {
+    id: 'tna_ed109_5312_hanley_high_inspection_1925',
+    label:
+      'TNA ED 109/5312 (C3176824) — Stoke-on-Trent: Hanley High School (formerly Hanley Secondary School): Full Inspection (1925)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 109/5312 (C3176824)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3176824',
+  },
+  tna_ed70_3783_hanley_municipal_secondary_1906_1917: {
+    id: 'tna_ed70_3783_hanley_municipal_secondary_1906_1917',
+    label:
+      'TNA ED 70/3783 (C3420555) — Hanley Municipal Secondary School, Staffordshire (1906–1917)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 70/3783 (C3420555)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3420555',
+  },
+  tna_ed21_39688_carmountside_junior_1933_1935: {
+    id: 'tna_ed21_39688_carmountside_junior_1933_1935',
+    label:
+      'TNA ED 21/39688 (C5259006) — Carmountside Junior Council School, Stoke-on-Trent (1933–1935)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/39688 (C5259006)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5259006',
+  },
+  tna_ed21_39689_carmountside_senior_1934_1935: {
+    id: 'tna_ed21_39689_carmountside_senior_1934_1935',
+    label:
+      'TNA ED 21/39689 (C5259007) — Carmountside Proposed Senior Council School, Stoke-on-Trent (1934–1935)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/39689 (C5259007)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5259007',
+  },
+  tna_ed21_61014_carmountside_junior_1936_1938: {
+    id: 'tna_ed21_61014_carmountside_junior_1936_1938',
+    label:
+      'TNA ED 21/61014 (C5311028) — Carmountside Junior Council School, Stoke-on-Trent (1936–1938)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/61014 (C5311028)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5311028',
+  },
+  tna_ed21_39683_broom_street_council_1920_1932: {
+    id: 'tna_ed21_39683_broom_street_council_1920_1932',
+    label:
+      'TNA ED 21/39683 (C5259001) — Broom Street Council School, Hanley, Stoke-on-Trent (1920–1932)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/39683 (C5259001)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5259001',
+  },
+  tna_ed21_61006_broom_street_council_1937: {
+    id: 'tna_ed21_61006_broom_street_council_1937',
+    label:
+      'TNA ED 21/61006 (C5311020) — Broom Street Council School, Hanley, Stoke-on-Trent (1937)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/61006 (C5311020)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5311020',
+  },
+  tna_ed69_618_broom_nursery_school_1957_1963: {
+    id: 'tna_ed69_618_broom_nursery_school_1957_1963',
+    label: 'TNA ED 69/618 (C1792265) — Broom Nursery School, Hanley, Stoke-on-Trent (1957–1963)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 69/618 (C1792265)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1792265',
+  },
+  tna_ed21_16130_hanley_grove_council_1890_1911: {
+    id: 'tna_ed21_16130_hanley_grove_council_1890_1911',
+    label:
+      'TNA ED 21/16130 (C5088631) — Hanley Grove Council School, Northwood, Stoke-on-Trent (1890–1911)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/16130 (C5088631)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5088631',
+  },
+  tna_ed21_39715_grove_council_school_1922_1935: {
+    id: 'tna_ed21_39715_grove_council_school_1922_1935',
+    label:
+      'TNA ED 21/39715 (C5259033) — Grove Council School, Northwood, Stoke-on-Trent (1922–1935)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/39715 (C5259033)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5259033',
+  },
+  tna_ed21_61038_grove_council_school_1936_1938: {
+    id: 'tna_ed21_61038_grove_council_school_1936_1938',
+    label:
+      'TNA ED 21/61038 (C5311053) — Grove Council School, Northwood, Stoke-on-Trent (1936–1938)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/61038 (C5311053)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5311053',
+  },
+  tna_ed109_9084_9_grove_county_secondary_1948_1955: {
+    id: 'tna_ed109_9084_9_grove_county_secondary_1948_1955',
+    label:
+      'TNA ED 109/9084/9 (C6650472) — Stoke-on-Trent: Grove County Secondary School Inspection (1948–1955)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 109/9084/9 (C6650472)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6650472',
+  },
+  tna_ed162_2592_grove_secondary_1945_1969: {
+    id: 'tna_ed162_2592_grove_secondary_1945_1969',
+    label: 'TNA ED 162/2592 (C281701) — Grove County Secondary School, Stoke-on-Trent (1945–1969)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 162/2592 (C281701)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C281701',
+  },
+  tna_ed162_2593_wellington_secondary_1945_1971: {
+    id: 'tna_ed162_2593_wellington_secondary_1945_1971',
+    label:
+      'TNA ED 162/2593 (C281702) — Wellington County Secondary School, Hanley, Stoke-on-Trent (1945–1971)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 162/2593 (C281702)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C281702',
+  },
+  tna_ed16_609_stoke_lea_supply_1922_1934: {
+    id: 'tna_ed16_609_stoke_lea_supply_1922_1934',
+    label:
+      'TNA ED 16/609 (C1816213) — Stoke-on-Trent Local Education Authority Supply File (1922–1934)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 16/609 (C1816213)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1816213',
+  },
+  tna_ed16_816_stoke_lea_supply_1936_1940: {
+    id: 'tna_ed16_816_stoke_lea_supply_1936_1940',
+    label:
+      'TNA ED 16/816 (C1816420) — Stoke-on-Trent Local Education Authority Supply File (1936–1940)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 16/816 (C1816420)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1816420',
+  },
+  tna_ed53_469_stoke_secondary_major_1905_1906: {
+    id: 'tna_ed53_469_stoke_secondary_major_1905_1906',
+    label: 'TNA ED 53/469 (C4246072) — Stoke-on-Trent Secondary Education Major File (1905–1906)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 53/469 (C4246072)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4246072',
+  },
+  tna_ed53_470_stoke_secondary_major_1910_1921: {
+    id: 'tna_ed53_470_stoke_secondary_major_1910_1921',
+    label: 'TNA ED 53/470 (C4246073) — Stoke-on-Trent Secondary Education Major File (1910–1921)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 53/470 (C4246073)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4246073',
+  },
+  tna_ed53_685_stoke_secondary_area_1922_1934: {
+    id: 'tna_ed53_685_stoke_secondary_area_1922_1934',
+    label: 'TNA ED 53/685 (C4246288) — Stoke-on-Trent Secondary Education Area File (1922–1934)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 53/685 (C4246288)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4246288',
+  },
+  tna_ed66_342_stoke_nursery_lea_1945_1949: {
+    id: 'tna_ed66_342_stoke_nursery_lea_1945_1949',
+    label: 'TNA ED 66/342 (C1812743) — Stoke-on-Trent Nursery Education LEA File (1945–1949)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 66/342 (C1812743)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1812743',
+  },
+  tna_ed66_345_stoke_nursery_lea_1951_1955: {
+    id: 'tna_ed66_345_stoke_nursery_lea_1951_1955',
+    label: 'TNA ED 66/345 (C1812746) — Stoke-on-Trent Nursery Education LEA File (1951–1955)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 66/345 (C1812746)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1812746',
+  },
+  tna_ed110_116_stoke_secondary_general_1932_1933: {
+    id: 'tna_ed110_116_stoke_secondary_general_1932_1933',
+    label: 'TNA ED 110/116 (C1972333) — Stoke-on-Trent Secondary School General File (1932–1933)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 110/116 (C1972333)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1972333',
+  },
+  tna_ed152_394_stoke_1944_dev_plan_1945: {
+    id: 'tna_ed152_394_stoke_1944_dev_plan_1945',
+    label: 'TNA ED 152/394 (C2171857) — Stoke-on-Trent Education Act 1944 Development Plan (1945)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 152/394 (C2171857)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2171857',
+  },
+  tna_ed152_395_stoke_1944_dev_plan_1946_1956: {
+    id: 'tna_ed152_395_stoke_1944_dev_plan_1946_1956',
+    label:
+      'TNA ED 152/395 (C2171858) — Stoke-on-Trent Education Act 1944 Development Plan (1946–1956)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 152/395 (C2171858)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2171858',
+  },
+  tna_ed152_535_stoke_1944_dev_plan_1965_1966: {
+    id: 'tna_ed152_535_stoke_1944_dev_plan_1965_1966',
+    label:
+      'TNA ED 152/535 (C2171998) — Stoke-on-Trent Education Act 1944 Development Plan Revisions (1965–1966)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 152/535 (C2171998)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2171998',
+  },
+  sro_d4268_11_1_8_hanley_secondary_webb_1919_1952: {
+    id: 'sro_d4268_11_1_8_hanley_secondary_webb_1919_1952',
+    label:
+      'Staffs RO D4268/11/1-8 — Personal Papers of Alfred John Webb incl. Hanley Secondary School Report (1919–1952)',
+    repository: 'Staffordshire County Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D4268/11/1-8 (TNA Discovery a5041115-ad8e-44af-b779-f5268488436a)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/a5041115-ad8e-44af-b779-f5268488436a',
+  },
+  baa_p261_ss_george_martin_birches_head_1922_1973: {
+    id: 'baa_p261_ss_george_martin_birches_head_1922_1973',
+    label:
+      'Birmingham Archdiocesan Archives P261 (N13712491) — SS George and Martin Roman Catholic Parish, Birches Head, Stoke-upon-Trent (1922–1973)',
+    repository: 'Birmingham Archdiocesan Archives',
+    sourceTier: 'primary',
+    archiveRef: 'BAA P261 (TNA Discovery N13712491)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13712491',
+  },
+  hansard_1901_03_05_hanley_higher_grade_science_school: {
+    id: 'hansard_1901_03_05_hanley_higher_grade_science_school',
+    label:
+      'UK Parliament Hansard HC Deb 5 March 1901 — Hanley School Board 1892 Standard VII Organised Science School Loan',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 5 March 1901 (6b0b0f2c-7ca8-4bf5-95aa-181f8f17856b)',
+    url: 'https://hansard.parliament.uk/Commons/1901-03-05/debates/6b0b0f2c-7ca8-4bf5-95aa-181f8f17856b/CivilServicesAndRevenueDepartmentsEstiments1901%E2%80%932(VoteOnAccount)',
+  },
+  ia_board_of_education_1904_hanley_secondary_4730: {
+    id: 'ia_board_of_education_1904_hanley_secondary_4730',
+    label:
+      'Board of Education List of Secondary Schools (1904, IA 1904schools) — Staffordshire School No. 4730, Hanley Municipal Secondary School (founded 1894)',
+    repository: 'Internet Archive (Board of Education)',
+    sourceTier: 'primary',
+    archiveRef: 'IA 1904schools (School No. 4730)',
+    url: 'https://archive.org/details/1904schools',
+  },
+  london_gazette_27537_hanley_education_act_1903: {
+    id: 'london_gazette_27537_hanley_education_act_1903',
+    label:
+      'The London Gazette, Issue 27537, p. 1976 (24 March 1903) — Order of Appointment No. 8: Education Act 1902 Appointed Day (1 May 1903) for Hanley County Borough',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27537, p. 1976',
+    url: 'https://www.thegazette.co.uk/London/issue/27537/page/1976',
+  },
+  london_gazette_27537_stoke_education_act_1903: {
+    id: 'london_gazette_27537_stoke_education_act_1903',
+    label:
+      'The London Gazette, Issue 27537, p. 1980 (24 March 1903) — Order of Appointment No. 17: Education Act 1902 Appointed Day (1 May 1903) for Stoke-on-Trent Borough',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27537, p. 1980',
+    url: 'https://www.thegazette.co.uk/London/issue/27537/page/1980',
+  },
+  lancs_ddx1219_1_109_trent_sanitary_works_1918_1925: {
+    id: 'lancs_ddx1219_1_109_trent_sanitary_works_1918_1925',
+    label:
+      'Lancashire Archives DDX 1219/1/109 — Trent Sanitary Works, Hanley: Engineering Drawings of Pneumatic Hammers, Brick Table Moulds & Grinding Mills (1918–1925)',
+    repository: 'Lancashire Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Lancashire Archives DDX 1219/1/109',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/946f0d4c-1793-4f1e-b593-460aab67e3d7',
+  },
+  nwa_bwwn22_37_johnson_bros_weston_point_1922_1926: {
+    id: 'nwa_bwwn22_37_johnson_bros_weston_point_1922_1926',
+    label:
+      'National Waterways Archive BWWN22/37 — Weston Point Docks: Johnson Bros (Hanley) Canal Freight Shortages & Charges (1922–1926)',
+    repository: 'National Waterways Archive (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'NWA BWWN22/37',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/c0274022-6c4f-4f90-8c1f-b267b9ee0a4f',
+  },
+  sro_d5196_twyfords_sanitary_ware_1830_1990: {
+    id: 'sro_d5196_twyfords_sanitary_ware_1830_1990',
+    label:
+      'Staffs RO D5196 (N13826058) — Twyfords Ltd, Manufacturers of Ceramic and Sanitary Ware, Stoke-on-Trent, Corporate Records (1830–1990)',
+    repository: 'Staffordshire County Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D5196 (TNA Discovery N13826058)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13826058',
+  },
+  sca_sd1449_twyfords_sanitary_ware_c1900: {
+    id: 'sca_sd1449_twyfords_sanitary_ware_c1900',
+    label:
+      'Stoke-on-Trent City Archives SD 1449 (N13908058) — Twyfords Ltd, Manufacturers of Ceramic and Sanitary Ware, Stoke Records (c. 1900)',
+    repository: 'Stoke-on-Trent City Archives',
+    sourceTier: 'primary',
+    archiveRef: 'SCA SD 1449 (TNA Discovery N13908058)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13908058',
+  },
+  sca_sd1702_twyfords_slides_c1960_1967: {
+    id: 'sca_sd1702_twyfords_slides_c1960_1967',
+    label:
+      'Stoke-on-Trent City Archives SD 1702 (N15660928) — Twyfords Ltd, Manufacturers of Ceramic and Sanitary Ware, Stoke Works Slides (c. 1960–1967)',
+    repository: 'Stoke-on-Trent City Archives',
+    sourceTier: 'primary',
+    archiveRef: 'SCA SD 1702 (TNA Discovery N15660928)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N15660928',
+  },
+  tna_bt51_75_225551_johnson_bros_design_1894: {
+    id: 'tna_bt51_75_225551_johnson_bros_design_1894',
+    label:
+      'TNA BT 51/75/225551 (C10196389) — Registered Design No. 225551 (Class 4 Earthenware), Johnson Brothers, Hanley (16 January 1894)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 51/75/225551 (C10196389)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10196389',
+  },
+  tna_bt50_424_374367_johnson_bros_design_1901: {
+    id: 'tna_bt50_424_374367_johnson_bros_design_1901',
+    label:
+      'TNA BT 50/424/374367 (C18483894) — Registered Design No. 374367 (Class 4), Johnson Bros (Hanley) Ltd (20 May 1901)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 50/424/374367 (C18483894)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C18483894',
+  },
+  tna_bt50_430_377074_johnson_bros_design_1901: {
+    id: 'tna_bt50_430_377074_johnson_bros_design_1901',
+    label:
+      'TNA BT 50/430/377074 (C18511693) — Registered Design No. 377074 (Class 4), Johnson Bros (Hanley) Ltd (19 July 1901)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 50/430/377074 (C18511693)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C18511693',
+  },
+  tna_bt51_75_225140_george_howson_eastwood_1894: {
+    id: 'tna_bt51_75_225140_george_howson_eastwood_1894',
+    label:
+      'TNA BT 51/75/225140 (C10195978) — Registered Design No. 225140 (Class 4 Sanitary Earthenware), George Howson, Eastwood Sanitary Works, Hanley (8 January 1894)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 51/75/225140 (C10195978)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10195978',
+  },
+  tna_bt51_75_226219_george_howson_eastwood_1894: {
+    id: 'tna_bt51_75_226219_george_howson_eastwood_1894',
+    label:
+      'TNA BT 51/75/226219 (C10197057) — Registered Design No. 226219 (Class 4 Sanitary Earthenware), George Howson, Eastwood Sanitary Works, Hanley (26 January 1894)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 51/75/226219 (C10197057)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10197057',
+  },
+  tna_bt51_78_238682_george_howson_eastwood_1894: {
+    id: 'tna_bt51_78_238682_george_howson_eastwood_1894',
+    label:
+      'TNA BT 51/78/238682 (C10206124) — Registered Design No. 238682 (Class 4 Sanitary Earthenware), George Howson, Eastwood Sanitary Works, Hanley (28 August 1894)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 51/78/238682 (C10206124)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10206124',
+  },
+  tna_bt31_32417_166637_cauldon_potteries_1920_1948: {
+    id: 'tna_bt31_32417_166637_cauldon_potteries_1920_1948',
+    label:
+      'TNA BT 31/32417/166637 (C5014157) — Company File No. 166637: Cauldon Potteries Limited, Hanley (1920–1948)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/32417/166637 (C5014157)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5014157',
+  },
+  tna_j13_12577_857_cauldon_potteries_order_1931: {
+    id: 'tna_j13_12577_857_cauldon_potteries_order_1931',
+    label:
+      'TNA J 13/12577/857 (C9977478) — High Court Companies Winding-Up Order: Cauldon Potteries Ltd, Case 857 of 1931 (1931)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA J 13/12577/857 (C9977478)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C9977478',
+  },
+  tna_mh13_84_37_ridgway_cauldon_place_1853: {
+    id: 'tna_mh13_84_37_ridgway_cauldon_place_1853',
+    label:
+      'TNA MH 13/84/37 (C16291957) — General Board of Health Letter to John Ridgway, Cauldon Place, Staffordshire Potteries (7 January 1853)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 13/84/37 (C16291957)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16291957',
+  },
+  tna_bt42_1_273_ridgway_cauldon_place_1840: {
+    id: 'tna_bt42_1_273_ridgway_cauldon_place_1840',
+    label:
+      'TNA BT 42/1/273 (C13379227) — Registered Design No. 273, John Ridgway, Cauldon Place, Hanley (5 March 1840)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 42/1/273 (C13379227)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C13379227',
+  },
+  tna_bt42_4_849_ridgway_cauldon_place_1841: {
+    id: 'tna_bt42_4_849_ridgway_cauldon_place_1841',
+    label:
+      'TNA BT 42/4/849 (C13379733) — Registered Design No. 849, John Ridgway, Cauldon Place, Hanley (27 September 1841)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 42/4/849 (C13379733)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C13379733',
+  },
+  tna_bt42_6_1210_ridgway_cauldon_place_1842: {
+    id: 'tna_bt42_6_1210_ridgway_cauldon_place_1842',
+    label:
+      'TNA BT 42/6/1210 (C13380076) — Registered Design No. 1210, John Ridgway, Cauldon Place, Hanley (27 April 1842)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 42/6/1210 (C13380076)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C13380076',
+  },
+  tna_bt43_64_31673_ridgway_cauldon_place_1845: {
+    id: 'tna_bt43_64_31673_ridgway_cauldon_place_1845',
+    label:
+      'TNA BT 43/64/31673 (C13176410) — Registered Design No. 31673, John Ridgway & Co., Cauldon Place, Hanley (4 December 1845)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 43/64/31673 (C13176410)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C13176410',
+  },
+  manchester_m136_2_3_2717_ridgway_cauldon_1850: {
+    id: 'manchester_m136_2_3_2717_ridgway_cauldon_1850',
+    label:
+      'Manchester Archives M136/2/3/2717 — Letter from John Ridgway of Cauldon Place, Staffordshire Potteries (4 October 1850)',
+    repository: 'Manchester Archives and Local Studies (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Manchester Archives M136/2/3/2717',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/0580ce2e-de11-44b8-a048-23f535ed1abd',
+  },
+  london_gazette_46847_trent_sanitary_water_1976: {
+    id: 'london_gazette_46847_trent_sanitary_water_1976',
+    label:
+      'The London Gazette, Issue 46847, p. 3698 (11 March 1976) — 20M Gallon Caldon Canal Water Abstraction Licence Variation at Johnson Brothers Trent Sanitary Works, Eastwood (SJ 8879 4706)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 46847, p. 3698',
+    url: 'https://www.thegazette.co.uk/London/issue/46847/page/3698',
+  },
+  london_gazette_45188_twyfords_cliffe_vale_1970: {
+    id: 'london_gazette_45188_twyfords_cliffe_vale_1970',
+    label:
+      'The London Gazette, Issue 45188, p. 9901 (8 September 1970) — HM Land Registry Freehold Registration: Twyfords Ltd 18-Acre Cliffe Vale & Etruria Potteries Estates',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 45188, p. 9901',
+    url: 'https://www.thegazette.co.uk/London/issue/45188/page/9901',
+  },
+  london_gazette_23941_cauldon_place_vienna_1873: {
+    id: 'london_gazette_23941_cauldon_place_vienna_1873',
+    label:
+      'The London Gazette, Issue 23941, p. 342 (24 January 1873) — Vienna Universal Exhibition Exhibitor No. 696: T. C. Brown-Westhead, Moore & Co., Cauldon Place, Hanley (Water-Closets & Basins)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23941, p. 342',
+    url: 'https://www.thegazette.co.uk/London/issue/23941/page/342',
+  },
+  london_gazette_47074_imperial_pottery_hanley_1976: {
+    id: 'london_gazette_47074_imperial_pottery_hanley_1976',
+    label:
+      'The London Gazette, Issue 47074, p. 15757 (23 November 1976) — Imperial Pottery, Hanley Statutory Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 47074, p. 15757',
+    url: 'https://www.thegazette.co.uk/London/issue/47074/page/15757',
+  },
+  london_gazette_26369_howson_eastwood_sanitary_1893: {
+    id: 'london_gazette_26369_howson_eastwood_sanitary_1893',
+    label:
+      'The London Gazette, Issue 26369, p. 631 (3 February 1893) — George Howson, Eastwood Sanitary Works, Hanley Partnership & Trading Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26369, p. 631',
+    url: 'https://www.thegazette.co.uk/London/issue/26369/page/631',
+  },
+  london_gazette_49606_howson_eastwood_sanitary_1984: {
+    id: 'london_gazette_49606_howson_eastwood_sanitary_1984',
+    label:
+      'The London Gazette, Issue 49606, p. 92 (3 January 1984) — George Howson & Sons / Eastwood Sanitary Works Corporate Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 49606, p. 92',
+    url: 'https://www.thegazette.co.uk/London/issue/49606/page/92',
+  },
+  london_gazette_42938_cauldon_potteries_1963: {
+    id: 'london_gazette_42938_cauldon_potteries_1963',
+    label:
+      'The London Gazette, Supplement 42938, p. 2156 (8 March 1963) — Cauldon Potteries, Hanley Statutory Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 42938, p. 2156',
+    url: 'https://www.thegazette.co.uk/London/issue/42938/supplement/2156',
+  },
+  london_gazette_45311_twyfords_cliffe_vale_1971: {
+    id: 'london_gazette_45311_twyfords_cliffe_vale_1971',
+    label:
+      'The London Gazette, Issue 45311, p. 1608 (23 February 1971) — Twyfords Ltd, Cliffe Vale Potteries Statutory Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 45311, p. 1608',
+    url: 'https://www.thegazette.co.uk/London/issue/45311/page/1608',
+  },
+  london_gazette_47538_twyfords_cliffe_vale_1978: {
+    id: 'london_gazette_47538_twyfords_cliffe_vale_1978',
+    label:
+      'The London Gazette, Issue 47538, p. 6205 (22 May 1978) — Twyfords Ltd, Cliffe Vale, Stoke-on-Trent Statutory Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 47538, p. 6205',
+    url: 'https://www.thegazette.co.uk/London/issue/47538/page/6205',
+  },
+  london_gazette_48952_twyfords_cliffe_vale_1982: {
+    id: 'london_gazette_48952_twyfords_cliffe_vale_1982',
+    label:
+      'The London Gazette, Issue 48952, p. 5223 (16 April 1982) — Twyfords Ltd, Cliffe Vale, Stoke-on-Trent Statutory Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 48952, p. 5223',
+    url: 'https://www.thegazette.co.uk/London/issue/48952/page/5223',
+  },
+  hansard_1938_06_15_north_staffs_pottery_output: {
+    id: 'hansard_1938_06_15_north_staffs_pottery_output',
+    label:
+      'UK Parliament Hansard HC Deb 15 June 1938 — Board of Trade Debate on North Staffordshire Pottery Output',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 15 June 1938 (dc9ee08e-bd60-4270-8b2f-c32ef8158c53)',
+    url: 'https://hansard.parliament.uk/commons/1938-06-15/debates/dc9ee08e-bd60-4270-8b2f-c32ef8158c53/BoardOfTrade',
+  },
+  hansard_1953_03_12_stoke_sanitary_ware_workers: {
+    id: 'hansard_1953_03_12_stoke_sanitary_ware_workers',
+    label: 'UK Parliament Hansard HC Deb 12 March 1953 — Sanitary Ware Workers, Stoke-on-Trent',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 12 March 1953 (e170b723-6fb0-400a-9fb6-b635d7f46bf0)',
+    url: 'https://hansard.parliament.uk/commons/1953-03-12/debates/e170b723-6fb0-400a-9fb6-b635d7f46bf0/SanitaryWareWorkersStoke-On-Trent',
+  },
+  hansard_1985_06_10_twyfords_belgian_sanitaryware: {
+    id: 'hansard_1985_06_10_twyfords_belgian_sanitaryware',
+    label:
+      'UK Parliament Hansard HC Deb 10 June 1985 — Belgian Sanitaryware Debate (1,100 Twyfords Workers in Stoke-on-Trent & 750 in Alsager)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 10 June 1985 (e90ac915-07e8-49eb-b00e-bbff7de5be99)',
+    url: 'https://hansard.parliament.uk/commons/1985-06-10/debates/e90ac915-07e8-49eb-b00e-bbff7de5be99/BelgianSanitaryware',
+  },
+  ia_twyfords_catalogue_1894_cliffe_vale: {
+    id: 'ia_twyfords_catalogue_1894_cliffe_vale',
+    label:
+      'T. W. Twyford (1894), Catalogue of Sanitary Specialities, Cliffe Vale Potteries, Hanley (IA twyfordscatalogu00twtw)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA twyfordscatalogu00twtw',
+    url: 'https://archive.org/details/twyfordscatalogu00twtw',
+  },
+  ia_twyfords_canadian_export_catalogue_p011857: {
+    id: 'ia_twyfords_canadian_export_catalogue_p011857',
+    label: 'Twyfords Ltd, Sanitary Fixtures for the Canadian Market Export Catalogue (IA P011857)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA P011857',
+    url: 'https://archive.org/details/P011857',
+  },
+  ia_twyfords_domestic_fixtures_1950_b33423568: {
+    id: 'ia_twyfords_domestic_fixtures_1950_b33423568',
+    label:
+      'Twyfords Ltd (1950), Sanitary Fixtures for Domestic Use: Bathrooms, Kitchens, Cloakrooms (IA b33423568)',
+    repository: 'Internet Archive (Wellcome Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'IA b33423568',
+    url: 'https://archive.org/details/b33423568',
+  },
+  ia_twyfords_ceramant_vitreous_china_1950_b3342357x: {
+    id: 'ia_twyfords_ceramant_vitreous_china_1950_b3342357x',
+    label:
+      'Twyfords Ltd (1950), Ceramant Vitreous China: Improved Body, Superb Finish, New Designs (IA b3342357x)',
+    repository: 'Internet Archive (Wellcome Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'IA b3342357x',
+    url: 'https://archive.org/details/b3342357x',
+  },
+  ia_arlidge_1892_pottery_sanitary_aspects_b24905768: {
+    id: 'ia_arlidge_1892_pottery_sanitary_aspects_b24905768',
+    label:
+      'J. T. Arlidge (1892), The Pottery Manufacture in Its Sanitary Aspects, Hanley / North Staffordshire (IA b24905768)',
+    repository: 'Internet Archive (Wellcome Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'IA b24905768',
+    url: 'https://archive.org/details/b24905768',
+  },
+  tna_lab2_797_nwmjea_industrial_relations_1925_1929: {
+    id: 'tna_lab2_797_nwmjea_industrial_relations_1925_1929',
+    label:
+      'TNA LAB 2/797 (C5988546) — Ministry of Labour Industrial Relations File: North West Midlands Electricity Undertaking (1925–1929)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA LAB 2/797 (C5988546)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5988546',
+  },
+  tna_powe12_411_nwmjea_wayleaves_1935: {
+    id: 'tna_powe12_411_nwmjea_wayleaves_1935',
+    label:
+      'TNA POWE 12/411 (C3324917) — Overhead Lines, Wayleaves & Special Orders: North West Midlands Joint Electricity Authority (1935)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA POWE 12/411 (C3324917)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3324917',
+  },
+  tna_powe12_638_nwmjea_station_enquiry_1939: {
+    id: 'tna_powe12_638_nwmjea_station_enquiry_1939',
+    label:
+      'TNA POWE 12/638 (C3325486) — North West Midlands JEA Proposed Generating Station: Public Enquiry & Objections (1939)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA POWE 12/638 (C3325486)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3325486',
+  },
+  tna_powe12_649_nwmjea_objections_1939_1940: {
+    id: 'tna_powe12_649_nwmjea_objections_1939_1940',
+    label:
+      'TNA POWE 12/649 (C3325488) — North West Midlands JEA Generating Station: Objections & Withdrawals Part 1 (1939–1940)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA POWE 12/649 (C3325488)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3325488',
+  },
+  tna_powe12_650_nwmjea_objections_1939_1940: {
+    id: 'tna_powe12_650_nwmjea_objections_1939_1940',
+    label:
+      'TNA POWE 12/650 (C3325489) — North West Midlands JEA Generating Station: Objections & Withdrawals Part 2 (1939–1940)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA POWE 12/650 (C3325489)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3325489',
+  },
+  tna_powe12_685_nwmjea_objections_1940: {
+    id: 'tna_powe12_685_nwmjea_objections_1940',
+    label:
+      'TNA POWE 12/685 (C3325492) — North West Midlands JEA Generating Station: Objections by Various Bodies (1940)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA POWE 12/685 (C3325492)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3325492',
+  },
+  tna_powe12_686_nwmjea_cpo_land_1940: {
+    id: 'tna_powe12_686_nwmjea_cpo_land_1940',
+    label:
+      'TNA POWE 12/686 (C3325491) — North West Midlands JEA Generating Station: Compulsory Purchase Order of Land (1940)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA POWE 12/686 (C3325491)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3325491',
+  },
+  tna_powe12_688_nwmjea_objections_1940_1941: {
+    id: 'tna_powe12_688_nwmjea_objections_1940_1941',
+    label:
+      'TNA POWE 12/688 (C3325493) — North West Midlands JEA Generating Station: Further Objections by Various Bodies (1940–1941)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA POWE 12/688 (C3325493)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3325493',
+  },
+  tna_powe12_710_nwmjea_special_order_1941_1943: {
+    id: 'tna_powe12_710_nwmjea_special_order_1941_1943',
+    label:
+      'TNA POWE 12/710 (C3325494) — North West Midlands JEA Special Order Correspondence (1941–1943)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA POWE 12/710 (C3325494)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3325494',
+  },
+  tna_t163_134_2_nwmjea_borrowing_powers_1939_1945: {
+    id: 'tna_t163_134_2_nwmjea_borrowing_powers_1939_1945',
+    label:
+      'TNA T 163/134/2 (C1703858) — Treasury File: North West Midlands Joint Electricity Authority Increase of Borrowing Powers (1939–1945)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA T 163/134/2 (C1703858)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1703858',
+  },
+  sro_d5566_42_etruria_vale_mill_hanley_1901_1903: {
+    id: 'sro_d5566_42_etruria_vale_mill_hanley_1901_1903',
+    label:
+      'Staffs RO D5566/42 — Mortgage Deeds: Earthenware Manufactory, Mill & Premises Called Etruria Vale Works, Hanley (1901–1903)',
+    repository: 'Staffordshire County Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D5566/42 (TNA Discovery 908c580e-4c00-45f7-9b71-341236c775bb)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/908c580e-4c00-45f7-9b71-341236c775bb',
+  },
+  sro_d5457_b_2_9_nwmjea_wayleave_1935: {
+    id: 'sro_d5457_b_2_9_nwmjea_wayleave_1935',
+    label:
+      'Staffs RO D5457/B/2/9 — Wayleave Agreement: Earl of Shrewsbury and North West Midlands Joint Electricity Authority (1935)',
+    repository: 'Staffordshire County Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D5457/B/2/9',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/9df1d57c-3175-4849-b049-5bd2dde14c01',
+  },
+  tna_yhl_po_pb_1938_nwmjea_c13: {
+    id: 'tna_yhl_po_pb_1938_nwmjea_c13',
+    label:
+      'Parliamentary Archives YHL/PO/PB/1/1938/1and2G6cxiii — North West Midlands Joint Electricity Authority Order Confirmation Act, c. xiii (1938)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/1/1938/1and2G6cxiii',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/3ccdead8-4a8f-4c14-bad0-04cf228702a2',
+  },
+  london_gazette_44033_goodwin_westwood_mills_1966: {
+    id: 'london_gazette_44033_goodwin_westwood_mills_1966',
+    label:
+      'The London Gazette, Issue 44033, p. 7296 (24 June 1966) — George Goodwin & Son Limited, Potters Millers, Westwood Mills, Lichfield Street, Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 44033, p. 7296',
+    url: 'https://www.thegazette.co.uk/London/issue/44033/page/7296',
+  },
+  london_gazette_44815_mellor_mineral_mills_1969: {
+    id: 'london_gazette_44815_mellor_mineral_mills_1969',
+    label:
+      'The London Gazette, Supplement 44815, p. 3189 (25 March 1969) — Mellor Mineral Mills Ltd Water Abstraction Licence 3/28/1/27/C/R at Etruria Vale (SJ 873468)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 44815, p. 3189',
+    url: 'https://www.thegazette.co.uk/London/issue/44815/supplement/3189',
+  },
+  london_gazette_25404_flint_grinding_hanley_1884: {
+    id: 'london_gazette_25404_flint_grinding_hanley_1884',
+    label:
+      'The London Gazette, Issue 25404, p. 4470 (14 October 1884) — Hanley / Etruria Vale Flint-Grinding Mill Statutory Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 25404, p. 4470',
+    url: 'https://www.thegazette.co.uk/London/issue/25404/page/4470',
+  },
+  london_gazette_34512_nwmjea_1938: {
+    id: 'london_gazette_34512_nwmjea_1938',
+    label:
+      'The London Gazette, Issue 34512, p. 3261 (20 May 1938) — North West Midlands Joint Electricity Authority Provisional Order Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34512, p. 3261',
+    url: 'https://www.thegazette.co.uk/London/issue/34512/page/3261',
+  },
+  london_gazette_26399_hanley_electricity_1893: {
+    id: 'london_gazette_26399_hanley_electricity_1893',
+    label:
+      'The London Gazette, Issue 26399, p. 2695 (9 May 1893) — Hanley Corporation Electric Lighting Order & Generating Works Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26399, p. 2695',
+    url: 'https://www.thegazette.co.uk/London/issue/26399/page/2695',
+  },
+  london_gazette_27025_hanley_electricity_1898: {
+    id: 'london_gazette_27025_hanley_electricity_1898',
+    label:
+      'The London Gazette, Issue 27025, p. 6966 (22 November 1898) — Hanley Corporation Electricity Supply Extension Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27025, p. 6966',
+    url: 'https://www.thegazette.co.uk/London/issue/27025/page/6966',
+  },
+  london_gazette_34609_nwmjea_1939: {
+    id: 'london_gazette_34609_nwmjea_1939',
+    label:
+      'The London Gazette, Issue 34609, p. 1940 (21 March 1939) — North West Midlands Joint Electricity Authority Special Order Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34609, p. 1940',
+    url: 'https://www.thegazette.co.uk/London/issue/34609/page/1940',
+  },
+  london_gazette_32824_stoke_electricity_1923: {
+    id: 'london_gazette_32824_stoke_electricity_1923',
+    label:
+      'The London Gazette, Issue 32824, p. 3541 (18 May 1923) — Stoke-on-Trent Corporation Electricity Supply Order Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 32824, p. 3541',
+    url: 'https://www.thegazette.co.uk/London/issue/32824/page/3541',
+  },
+  london_gazette_33922_nwmjea_1933: {
+    id: 'london_gazette_33922_nwmjea_1933',
+    label:
+      'The London Gazette, Issue 33922, p. 1865 (17 March 1933) — North West Midlands Joint Electricity Authority Statutory Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33922, p. 1865',
+    url: 'https://www.thegazette.co.uk/London/issue/33922/page/1865',
+  },
+  london_gazette_34415_nwmjea_1937: {
+    id: 'london_gazette_34415_nwmjea_1937',
+    label:
+      'The London Gazette, Issue 34415, p. 4351 (6 July 1937) — North West Midlands Joint Electricity Authority Borrowing & Works Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34415, p. 4351',
+    url: 'https://www.thegazette.co.uk/London/issue/34415/page/4351',
+  },
+  london_gazette_37171_nwmjea_1945: {
+    id: 'london_gazette_37171_nwmjea_1945',
+    label:
+      'The London Gazette, Issue 37171, p. 3568 (10 July 1945) — North West Midlands Joint Electricity Authority Order Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 37171, p. 3568',
+    url: 'https://www.thegazette.co.uk/London/issue/37171/page/3568',
+  },
+  ukla_1938_nwmjea_1and2geo6_c13: {
+    id: 'ukla_1938_nwmjea_1and2geo6_c13',
+    label:
+      'North West Midlands Joint Electricity Authority Order Confirmation Act 1938 (1 & 2 Geo. 6 c. xiii)',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: '1 & 2 Geo. 6 c. xiii (1938)',
+    url: 'https://www.legislation.gov.uk/ukla/Geo6/1-2/13',
+  },
+  ukla_1944_nwmjea_7and8geo6_c9: {
+    id: 'ukla_1944_nwmjea_7and8geo6_c9',
+    label:
+      'North West Midlands Joint Electricity Authority Order Confirmation Act 1944 (7 & 8 Geo. 6 c. ix)',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: '7 & 8 Geo. 6 c. ix (1944)',
+    url: 'https://www.legislation.gov.uk/ukla/Geo6/7-8/9',
+  },
+  ukla_1946_nwmjea_9and10geo6_c19: {
+    id: 'ukla_1946_nwmjea_9and10geo6_c19',
+    label:
+      'North West Midlands Joint Electricity Authority Order Confirmation Act 1946 (9 & 10 Geo. 6 c. xix)',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: '9 & 10 Geo. 6 c. xix (1946)',
+    url: 'https://www.legislation.gov.uk/ukla/Geo6/9-10/19',
+  },
+  hansard_1947_06_25_nwmjea_nationalisation: {
+    id: 'hansard_1947_06_25_nwmjea_nationalisation',
+    label:
+      'UK Parliament Hansard HC Deb 25 June 1947 vol. 439 — Electricity Bill Part I Nationalisation Vesting Schedule (North West Midlands JEA)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 25 June 1947 vol. 439 (b4de65fd-3a36-45fd-9b42-18437e2edac5)',
+    url: 'https://hansard.parliament.uk/commons/1947-06-25/debates/b4de65fd-3a36-45fd-9b42-18437e2edac5/PartI',
+  },
+  hansard_1946_05_22_nwmjea_royal_assent: {
+    id: 'hansard_1946_05_22_nwmjea_royal_assent',
+    label:
+      'UK Parliament Hansard HC Deb 22 May 1946 — Royal Assent to North West Midlands Joint Electricity Authority Provisional Order Confirmation Act 1946',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 22 May 1946 (1925dcb0-412d-4537-b617-927fc1de208c)',
+    url: 'https://hansard.parliament.uk/commons/1946-05-22/debates/1925dcb0-412d-4537-b617-927fc1de208c/RoyalAssent',
+  },
+  ia_electrical_review_1894_07_27_hanley_opening: {
+    id: 'ia_electrical_review_1894_07_27_hanley_opening',
+    label:
+      'The Telegraphic Journal and Electrical Review, Vol. 35, No. 870 (27 July 1894) — Formal Opening of Hanley Municipal Electricity Works on 26 July 1894',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA sim_electrical-review_1894-07-27_35_870',
+    url: 'https://archive.org/details/sim_electrical-review_1894-07-27_35_870',
+  },
+  ia_electrical_review_1913_10_10_hanley_central_station: {
+    id: 'ia_electrical_review_1913_10_10_hanley_central_station',
+    label:
+      'The Electrical Review, Vol. 73, No. 1872 (10 October 1913, p. 574) — Stoke-on-Trent Electricity Account Amalgamation Around Hanley Central Generating Station',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA sim_electrical-review_1913-10-10_73_1872',
+    url: 'https://archive.org/details/sim_electrical-review_1913-10-10_73_1872',
+  },
+  ia_municipal_year_book_1897_hanley_electricity: {
+    id: 'ia_municipal_year_book_1897_hanley_electricity',
+    label:
+      'The Municipal Year Book of the United Kingdom (1897) — Hanley Municipal Electricity Works Capital (£46,110) & Lighting Undertaking',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA municipalyearbo1897unse_0',
+    url: 'https://archive.org/details/municipalyearbo1897unse_0',
+  },
+  ia_municipal_year_book_1907_hanley_electricity: {
+    id: 'ia_municipal_year_book_1907_hanley_electricity',
+    label:
+      'The Municipal Year Book of the United Kingdom (1907) — Hanley Municipal Electricity Works (£93,774 Capital & 923 Consumers by 1905)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA municipalyearboo1907unse',
+    url: 'https://archive.org/details/municipalyearboo1907unse',
+  },
+  ia_electrical_review_1904_06_03_hanley_supply: {
+    id: 'ia_electrical_review_1904_06_03_hanley_supply',
+    label:
+      'The Electrical Review, Vol. 54, No. 1384 (3 June 1904) — Hanley Corporation Electricity Supply Returns',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA sim_electrical-review_1904-06-03_54_1384',
+    url: 'https://archive.org/details/sim_electrical-review_1904-06-03_54_1384',
+  },
+  tna_fs8_12_378b_burslem_coop_1852_1863: {
+    id: 'tna_fs8_12_378b_burslem_coop_1852_1863',
+    label:
+      'TNA FS 8/12/378b (C6632380) — Burslem Industrial Co-operative Society Registration File (1852–1863)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 8/12/378b (C6632380)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6632380',
+  },
+  tna_fs8_8_252_hanley_equitable_pioneers_1859_1863: {
+    id: 'tna_fs8_8_252_hanley_equitable_pioneers_1859_1863',
+    label:
+      'TNA FS 8/8/252 (C6632777) — Hanley Equitable Pioneers Industrial and Provident Society (1859–1863)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 8/8/252 (C6632777)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6632777',
+  },
+  tna_fs8_43_3271_hanley_industrial_provident_1895: {
+    id: 'tna_fs8_43_3271_hanley_industrial_provident_1895',
+    label: 'TNA FS 8/43/3271 (C6632778) — Hanley Industrial and Provident Society Ltd (1895)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 8/43/3271 (C6632778)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6632778',
+  },
+  tna_bt31_9266_68856_hanley_wmc_glass_st_1900_1916: {
+    id: 'tna_bt31_9266_68856_hanley_wmc_glass_st_1900_1916',
+    label:
+      "TNA BT 31/9266/68856 (C4864402) — Company No. 68856: Hanley and District Working-men's Club and Institute Co. Ltd, 1 Glass Street (1900–1916)",
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/9266/68856 (C4864402)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4864402',
+  },
+  tna_bt31_33001_234078_mcilroys_stores_hanley_1928_1948: {
+    id: 'tna_bt31_33001_234078_mcilroys_stores_hanley_1928_1948',
+    label:
+      'TNA BT 31/33001/234078 (C5017028) — Company No. 234078: McIlroys Stores (Hanley) Limited (1928–1948)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/33001/234078 (C5017028)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5017028',
+  },
+  tna_bt31_2224_10517_hanley_conservative_club_1876_1916: {
+    id: 'tna_bt31_2224_10517_hanley_conservative_club_1876_1916',
+    label:
+      'TNA BT 31/2224/10517 (C4806929) — Company No. 10517: Hanley Conservative Club Company Ltd (1876–1916)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/2224/10517 (C4806929)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4806929',
+  },
+  tna_bt31_31011_19926_hanley_secular_club_1884_1948: {
+    id: 'tna_bt31_31011_19926_hanley_secular_club_1884_1948',
+    label:
+      'TNA BT 31/31011/19926 (C5009964) — Company No. 19926: Hanley Secular and Progressive Club Limited (1884–1948)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/31011/19926 (C5009964)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5009964',
+  },
+  tna_bt31_18594_100101_hanley_liberal_club_1908_1932: {
+    id: 'tna_bt31_18594_100101_hanley_liberal_club_1908_1932',
+    label:
+      'TNA BT 31/18594/100101 (C4906720) — Company No. 100101: Hanley Liberal Club Company Ltd (1908–1932)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/18594/100101 (C4906720)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4906720',
+  },
+  tna_bt31_3450_20854_hanley_granville_club_1885_1916: {
+    id: 'tna_bt31_3450_20854_hanley_granville_club_1885_1916',
+    label:
+      'TNA BT 31/3450/20854 (C4815555) — Company No. 20854: Hanley Granville Club Buildings Company Ltd (1885–1916)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/3450/20854 (C4815555)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4815555',
+  },
+  tna_fs15_408_friendly_societies_staffs_1865_1915: {
+    id: 'tna_fs15_408_friendly_societies_staffs_1865_1915',
+    label:
+      'TNA FS 15/408 (C3117431) — Registry of Friendly Societies Section 8(2) Records, Staffordshire (1865–1915)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 15/408 (C3117431)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3117431',
+  },
+  tna_n13877091_north_staffs_coop_coal_1874_1876: {
+    id: 'tna_n13877091_north_staffs_coop_coal_1874_1876',
+    label:
+      'TNA Discovery N13877091 (Ref 3/5-9) — West Yorkshire & North Staffordshire Co-operative Coalmining & Building Society (1874–1876)',
+    repository: 'The National Archives Discovery (Sheffield City Archives enquiry)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA Discovery N13877091 (3/5-9)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13877091',
+  },
+  sro_d3319_a_burslem_coop_minutes_1904_1971: {
+    id: 'sro_d3319_a_burslem_coop_minutes_1904_1971',
+    label:
+      'Staffs RO D3319/A (N13774381) — Burslem & District Industrial Co-operative Society Ltd Minutes & Financial Records (1904–1971)',
+    repository: 'Staffordshire County Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3319/A (TNA Discovery N13774381)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13774381',
+  },
+  sro_d3319_g_north_staffs_coop_property_1972_1981: {
+    id: 'sro_d3319_g_north_staffs_coop_property_1972_1981',
+    label:
+      'Staffs RO D3319/G (N13611068) — Combined North Staffordshire Co-operative Societies Property Expenditure Accounts (1972–1981)',
+    repository: 'Staffordshire County Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3319/G (TNA Discovery N13611068)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13611068',
+  },
+  sro_d3319_c_longton_coop_minutes_1888_1904: {
+    id: 'sro_d3319_c_longton_coop_minutes_1888_1904',
+    label:
+      'Staffs RO D3319/C (N13758538) — Longton & District Co-operative Society Minutes (1888–1904)',
+    repository: 'Staffordshire County Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3319/C (TNA Discovery N13758538)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13758538',
+  },
+  sca_sd1426_north_staffs_coop_1970_1980: {
+    id: 'sca_sd1426_north_staffs_coop_1970_1980',
+    label:
+      'Stoke-on-Trent City Archives SD 1426 (N14008160) — North Staffordshire Co-operative Society Administrative & Financial Records (c. 1970–1980)',
+    repository: 'Stoke-on-Trent City Archives',
+    sourceTier: 'primary',
+    archiveRef: 'SCA SD 1426 (TNA Discovery N14008160)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N14008160',
+  },
+  sca_sd1706_burslem_wmc_1906_1997: {
+    id: 'sca_sd1706_burslem_wmc_1906_1997',
+    label:
+      "Stoke-on-Trent City Archives SD 1706 (N15660932) — Burslem Working Men's Club Records (1906–1997)",
+    repository: 'Stoke-on-Trent City Archives',
+    sourceTier: 'primary',
+    archiveRef: 'SCA SD 1706 (TNA Discovery N15660932)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N15660932',
+  },
+  london_gazette_56345_bucknall_wmc_2001: {
+    id: 'london_gazette_56345_bucknall_wmc_2001',
+    label:
+      "The London Gazette, Notice L-56345-1005 (28 September 2001) — Bucknall Working Men's Club & Institute Ltd (Reg. No. 7401 R, Grove House, Marychurch Road)",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Notice L-56345-1005 (Issue 56345)',
+    url: 'https://www.thegazette.co.uk/notice/L-56345-1005',
+  },
+  london_gazette_43616_abbey_hulton_wmc_1965: {
+    id: 'london_gazette_43616_abbey_hulton_wmc_1965',
+    label:
+      "The London Gazette, Issue 43616, p. 3352 (2 April 1965) — Abbey Hulton Working Men's Club & Institute (Reg. No. 1236W, 16 Blakelow Road)",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 43616, p. 3352',
+    url: 'https://www.thegazette.co.uk/London/issue/43616/page/3352',
+  },
+  london_gazette_61387_birches_head_gardeners_club_2015: {
+    id: 'london_gazette_61387_birches_head_gardeners_club_2015',
+    label:
+      'The London Gazette, Issue 61387, Notice 2419817 (20 October 2015) — Birches Head and District Gardeners Club & Institute Ltd (IP07202R, Upper Oak Street)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 61387, Notice 2419817',
+    url: 'https://www.thegazette.co.uk/notice/2419817',
+  },
+  london_gazette_48887_burslem_coop_3751r_1982: {
+    id: 'london_gazette_48887_burslem_coop_3751r_1982',
+    label:
+      'The London Gazette, Issue 48887, p. 1886 (10 February 1982) — Burslem & District Industrial Co-operative Society (Reg. No. 3751 R) Transfer Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 48887, p. 1886',
+    url: 'https://www.thegazette.co.uk/London/issue/48887/page/1886',
+  },
+  london_gazette_48971_north_staffs_coop_dairy_1982: {
+    id: 'london_gazette_48971_north_staffs_coop_dairy_1982',
+    label:
+      'The London Gazette, Issue 48971, p. 5982 (4 May 1982) — North Staffs Co-operative Dairy (Leek New Road, Sneyd Green) Merger & Transfer Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 48971, p. 5982',
+    url: 'https://www.thegazette.co.uk/London/issue/48971/page/5982',
+  },
+  london_gazette_49477_united_cooperatives_1983: {
+    id: 'london_gazette_49477_united_cooperatives_1983',
+    label:
+      'The London Gazette, Issue 49477, p. 12066 (14 September 1983) — Burslem & North Staffs Co-op Transfer to United Co-operatives Ltd',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 49477, p. 12066',
+    url: 'https://www.thegazette.co.uk/London/issue/49477/page/12066',
+  },
+  london_gazette_27525_hanley_industrial_provident_1903: {
+    id: 'london_gazette_27525_hanley_industrial_provident_1903',
+    label:
+      'The London Gazette, Issue 27525, p. 1072 (17 February 1903) — Hanley Industrial and Provident Society Ltd Statutory Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27525, p. 1072',
+    url: 'https://www.thegazette.co.uk/London/issue/27525/page/1072',
+  },
+  london_gazette_27713_hanley_wmc_glass_st_1904: {
+    id: 'london_gazette_27713_hanley_wmc_glass_st_1904',
+    label:
+      "The London Gazette, Issue 27713, p. 5965 (13 September 1904) — Hanley and District Working-men's Club, 1 Glass Street Notice",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27713, p. 5965',
+    url: 'https://www.thegazette.co.uk/London/issue/27713/page/5965',
+  },
+  london_gazette_28349_hanley_wmc_glass_st_1910: {
+    id: 'london_gazette_28349_hanley_wmc_glass_st_1910',
+    label:
+      "The London Gazette, Issue 28349, p. 1975 (18 March 1910) — Hanley and District Working-men's Club, 1 Glass Street Winding-Up Notice",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 28349, p. 1975',
+    url: 'https://www.thegazette.co.uk/London/issue/28349/page/1975',
+  },
+  london_gazette_33610_eastwood_vale_wmc_1930: {
+    id: 'london_gazette_33610_eastwood_vale_wmc_1930',
+    label:
+      "The London Gazette, Issue 33610, p. 3429 (30 May 1930) — Eastwood Vale Working Men's Club, Palmerston Street, Hanley Notice",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33610, p. 3429',
+    url: 'https://www.thegazette.co.uk/London/issue/33610/page/3429',
+  },
+  london_gazette_34239_mcilroys_stores_hanley_1936: {
+    id: 'london_gazette_34239_mcilroys_stores_hanley_1936',
+    label:
+      'The London Gazette, Issue 34239, p. 77 (3 January 1936) — McIlroys Stores (Hanley) Limited Notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34239, p. 77',
+    url: 'https://www.thegazette.co.uk/London/issue/34239/page/77',
+  },
+  london_gazette_33221_eastwood_vale_wmc_1926: {
+    id: 'london_gazette_33221_eastwood_vale_wmc_1926',
+    label:
+      "The London Gazette, Issue 33221, p. 7428 (16 November 1926) — Eastwood Vale Working Men's Club, Hanley Statutory Notice",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33221, p. 7428',
+    url: 'https://www.thegazette.co.uk/London/issue/33221/page/7428',
+  },
+  london_gazette_27539_hanley_wmc_1903: {
+    id: 'london_gazette_27539_hanley_wmc_1903',
+    label:
+      "The London Gazette, Issue 27539, p. 2168 (31 March 1903) — Hanley Working-men's Club Statutory Notice",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27539, p. 2168',
+    url: 'https://www.thegazette.co.uk/London/issue/27539/page/2168',
+  },
+  london_gazette_27752_hanley_wmc_1905: {
+    id: 'london_gazette_27752_hanley_wmc_1905',
+    label:
+      "The London Gazette, Issue 27752, p. 269 (10 January 1905) — Hanley Working-men's Club Statutory Notice",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27752, p. 269',
+    url: 'https://www.thegazette.co.uk/London/issue/27752/page/269',
+  },
+  hansard_1959_06_15_harriet_slater_coop_penny_banks: {
+    id: 'hansard_1959_06_15_harriet_slater_coop_penny_banks',
+    label:
+      'UK Parliament Hansard HC Deb 15 June 1959 — Harriet Slater MP (Stoke-on-Trent North) on Co-operative Society Penny Banks & Finance Act Relief',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 15 June 1959 (dce1d2dd-db22-412e-80d6-bb833f3a8e4c)',
+    url: 'https://hansard.parliament.uk/commons/1959-06-15/debates/dce1d2dd-db22-412e-80d6-bb833f3a8e4c/NewClause%E2%80%94(ExtensionOfReliefUnderS9OfFinanceAct1956)',
+  },
+  hansard_1960_05_31_ellis_smith_coop_profits_tax: {
+    id: 'hansard_1960_05_31_ellis_smith_coop_profits_tax',
+    label:
+      'UK Parliament Hansard HC Deb 31 May 1960 — Ellis Smith MP (Stoke-on-Trent South) on Co-operative Societies & Profits Tax',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 31 May 1960 (1981ffba-e370-4509-9983-36b7e379b780)',
+    url: 'https://hansard.parliament.uk/commons/1960-05-31/debates/1981ffba-e370-4509-9983-36b7e379b780/Clause61%E2%80%94(IncreaseOfRateOfProfitsTax)',
+  },
+  hansard_1961_06_19_ellis_smith_wmc_licensing: {
+    id: 'hansard_1961_06_19_ellis_smith_wmc_licensing',
+    label:
+      "UK Parliament Hansard HC Deb 19 June 1961 — Ellis Smith MP (Stoke-on-Trent South) on Working-Men's Club Registration & Licensing",
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 19 June 1961 (7a40471d-333f-4667-9503-6feb702ff1db)',
+    url: 'https://hansard.parliament.uk/commons/1961-06-19/debates/7a40471d-333f-4667-9503-6feb702ff1db/Clause25%E2%80%94(InspectionOfPremisesBeforeFirstRegistration)',
+  },
+  ia_british_cooperation_today_1934_sir_fred_hayward: {
+    id: 'ia_british_cooperation_today_1934_sir_fred_hayward',
+    label:
+      'British Co-operative Union (1934), British Co-operation To-day — Profiling Burslem Co-op Leader Sir Fred Hayward (IA b1847150)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA b1847150 (1934)',
+    url: 'https://archive.org/details/b1847150',
+  },
+  ia_hall_1912_our_fifty_years_ciu_hanley: {
+    id: 'ia_hall_1912_our_fifty_years_ciu_hanley',
+    label:
+      "B. T. Hall (1912), Our Fifty Years: The Story of the Working Men's Club and Institute Union — Recording Hanley & Staffordshire CIU Activity (IA cu31924002150211)",
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA cu31924002150211 (1912)',
+    url: 'https://archive.org/details/cu31924002150211',
+  },
+  london_gazette_21916_st_johns_hanley_burials_1856: {
+    id: 'london_gazette_21916_st_johns_hanley_burials_1856',
+    label:
+      "The London Gazette, Issue 21916, p. 2904 (26 August 1856) — Order in Council Restricting Burials at St John's Churchyard, Hanley",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 21916, p. 2904',
+    url: 'https://www.thegazette.co.uk/London/issue/21916/page/2904',
+  },
+  london_gazette_21981_st_marks_shelton_burials_1857: {
+    id: 'london_gazette_21981_st_marks_shelton_burials_1857',
+    label:
+      "The London Gazette, Issue 21981, p. 1102 (24 March 1857) — Order in Council Restricting Burials in St Mark's Churchyard, Shelton",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 21981, p. 1102',
+    url: 'https://www.thegazette.co.uk/London/issue/21981/page/1102',
+  },
+  tna_mh13_84_181_stamer_shelton_1860: {
+    id: 'tna_mh13_84_181_stamer_shelton_1860',
+    label:
+      'TNA MH 13/84/181 (C16292101) — General Board of Health Petition from Rev. Lovelace T. Stamer & Shelton Residents to Home Secretary on Hanley Cemetery (February 1860)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 13/84/181 (C16292101, folios 413–416)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16292101',
+  },
+  tna_ho45_10305_119620_hanley_burials_1904: {
+    id: 'tna_ho45_10305_119620_hanley_burials_1904',
+    label:
+      'TNA HO 45/10305/119620 (C4744164) — Home Office Registered Papers: Burials — Hanley Borough Council Improper Removal (1904)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 45/10305/119620 (C4744164)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4744164',
+  },
+  london_gazette_20226_st_marks_shelton_district_1843: {
+    id: 'london_gazette_20226_st_marks_shelton_district_1843',
+    label:
+      "The London Gazette, Issue 20226, p. 1661 (19 May 1843) — Order in Council Assigning Ecclesiastical District to St Mark's Church, Shelton",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 20226, p. 1661',
+    url: 'https://www.thegazette.co.uk/London/issue/20226/page/1661',
+  },
+  tna_ho129_371_15_st_marks_shelton_1851: {
+    id: 'tna_ho129_371_15_st_marks_shelton_1851',
+    label:
+      "TNA HO 129/371/15 (C17370011) — 1851 Religious Census Return: St Mark's Church, Shelton (380 Morning, 170 Evening; Rev. Francis Bazett Grant)",
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 129/371/15 (C17370011)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17370011',
+  },
+  london_gazette_22394_st_marks_shelton_rector_1860: {
+    id: 'london_gazette_22394_st_marks_shelton_rector_1860',
+    label:
+      "The London Gazette, Issue 22394, p. 2205 (12 June 1860) — Ecclesiastical Commissioners Scheme: St Mark's Shelton Rector Compensation",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 22394, p. 2205',
+    url: 'https://www.thegazette.co.uk/London/issue/22394/page/2205',
+  },
+  tna_c54_12007_14_st_marks_shelton_school_deed_1838: {
+    id: 'tna_c54_12007_14_st_marks_shelton_school_deed_1838',
+    label:
+      "TNA C 54/12007/14 (C19022841) — Chancery Enrolled Charitable Trust Deed: Conveyance of Land in Shelton for St Mark's National School (1838)",
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 54/12007/14 (C19022841)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19022841',
+  },
+  tna_ed103_102_1_st_marks_shelton_school_app_1: {
+    id: 'tna_ed103_102_1_st_marks_shelton_school_app_1',
+    label:
+      "TNA ED 103/102/1 (C10308459) — School Building Application: Shelton, St Mark's National School (School No. 2529, p. 1; 1833–1881)",
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 103/102/1 (C10308459)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10308459',
+  },
+  tna_ed103_138_66_st_marks_shelton_school_app_2: {
+    id: 'tna_ed103_138_66_st_marks_shelton_school_app_2',
+    label:
+      "TNA ED 103/138/66 (C10310846) — School Building Application: Shelton, St Mark's National School (School No. 2529, p. 379; 1833–1881)",
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 103/138/66 (C10310846)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10310846',
+  },
+  tna_ed21_16157_st_marks_shelton_school_1873_1912: {
+    id: 'tna_ed21_16157_st_marks_shelton_school_1873_1912',
+    label:
+      "TNA ED 21/16157 (C5088658) — Board of Education Public Elementary School File: Shelton School (formerly St Mark's National School) (1873–1912)",
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/16157 (C5088658)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5088658',
+  },
+  tna_ho129_371_3_holy_trinity_northwood_1851: {
+    id: 'tna_ho129_371_3_holy_trinity_northwood_1851',
+    label:
+      'TNA HO 129/371/3 (C17369999) — 1851 Religious Census Return: Trinity Church, Hanley (Holy Trinity, Northwood; 136 Morning, 190 Afternoon; Charles Bird Jackson)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 129/371/3 (C17369999)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17369999',
+  },
+  tna_ed103_126_52_milton_national_school_app: {
+    id: 'tna_ed103_126_52_milton_national_school_app',
+    label:
+      'TNA ED 103/126/52 (C10309780) — School Building Application: Milton [Burslem] National School, Staffordshire (p. 921; 1833–1881)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 103/126/52 (C10309780)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10309780',
+  },
+  london_gazette_23493_milton_parish_grant_1869: {
+    id: 'london_gazette_23493_milton_parish_grant_1869',
+    label:
+      'The London Gazette, Issue 23493, p. 2558 (30 April 1869) — Ecclesiastical Commissioners Grant to Ss Philip & James, Milton',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23493, p. 2558',
+    url: 'https://www.thegazette.co.uk/London/issue/23493/page/2558',
+  },
+  london_gazette_24574_milton_parish_grant_1878: {
+    id: 'london_gazette_24574_milton_parish_grant_1878',
+    label:
+      'The London Gazette, Issue 24574, p. 2643 (19 April 1878) — Ecclesiastical Commissioners Benefaction Grant to Ss Philip & James, Milton',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24574, p. 2643',
+    url: 'https://www.thegazette.co.uk/London/issue/24574/page/2643',
+  },
+  london_gazette_25349_milton_parish_grant_1884: {
+    id: 'london_gazette_25349_milton_parish_grant_1884',
+    label:
+      'The London Gazette, Issue 25349, p. 1988 (2 May 1884) — Ecclesiastical Commissioners Endowment Grant to Ss Philip & James, Milton',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 25349, p. 1988',
+    url: 'https://www.thegazette.co.uk/London/issue/25349/page/1988',
+  },
+  london_gazette_26843_milton_parish_grant_1897: {
+    id: 'london_gazette_26843_milton_parish_grant_1897',
+    label:
+      'The London Gazette, Issue 26843, p. 2157 (16 April 1897) — Ecclesiastical Commissioners Grant to Ss Philip & James, Milton',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26843, p. 2157',
+    url: 'https://www.thegazette.co.uk/London/issue/26843/page/2157',
+  },
 } as const satisfies Record<string, SourceRecord>;

@@ -8,13 +8,13 @@ import { SOURCES } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 
 describe('Phase 5B + Notion Sync #48 & #49 research bundles & companion Local Stories', () => {
-  it('maintains live count parity for SOURCES_COUNT (4244), STORIES_COUNT (43), and TIMELINE (151)', () => {
+  it('maintains live count parity for SOURCES_COUNT (4402), STORIES_COUNT (43), and TIMELINE (163)', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
-    expect(SOURCES_COUNT).toBe(4244);
+    expect(SOURCES_COUNT).toBe(4402);
     expect(LOCAL_STORIES.length).toBe(STORIES_COUNT);
     expect(LOCAL_STORY_SUMMARIES.length).toBe(STORIES_COUNT);
     expect(ENRICHED_LOCAL_STORIES.length).toBe(43);
-    expect(TIMELINE.length).toBe(151);
+    expect(TIMELINE.length).toBe(163);
   });
 
   it('publishes all 4 new Phase 5B Local Stories with unique covers and subject-matched gallery plates', () => {
