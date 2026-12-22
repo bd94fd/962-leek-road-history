@@ -8518,4 +8518,157 @@ export const CORE_SOURCES = {
     archiveRef: 'SRO D1002 (TNA Discovery d1f6db5f-0149-4382-bed4-46ca356f8bb8)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/d1f6db5f-0149-4382-bed4-46ca356f8bb8',
   },
+  dro_d231m_e5086_lees_bucknall_eaves_1710: {
+    id: 'dro_d231m_e5086_lees_bucknall_eaves_1710',
+    label:
+      'Derbyshire Record Office D231M/E5086 (c. 1710) — Lees of Bucknall: case paper (Jeremy Adey formerly of Stoke v Matthew Burton) concerning estate in Bucknall Eaves',
+    repository: 'Derbyshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'DRO D231M/E5086 (TNA Discovery a3ff2369-fbd6-43ef-9ad9-8280e1c3a998)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/a3ff2369-fbd6-43ef-9ad9-8280e1c3a998',
+  },
+  sro_d3272_5_10_2_5_bucknall_hanley_farms_1783: {
+    id: 'sro_d3272_5_10_2_5_bucknall_hanley_farms_1783',
+    label:
+      'Staffordshire Record Office D3272/5/10/2-5 (1783–1788) — Deeds for messuages and farms in Hanley, Bucknall, and Chapel Chorlton',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3272/5/10/2-5 (TNA Discovery 7d898336-48b8-4e41-b72f-f99ad8bb875e)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/7d898336-48b8-4e41-b72f-f99ad8bb875e',
+  },
+  sro_d3272_5_20_2_50_bucknall_near_yeld_1859: {
+    id: 'sro_d3272_5_20_2_50_bucknall_near_yeld_1859',
+    label:
+      'Staffordshire Record Office D3272/5/20/2/50 (1859) — Messuage divided into two dwelling houses in Bucknall with lands called Near Yeld Meadow',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3272/5/20/2/50 (TNA Discovery 71baec15-7580-4d75-8f7c-86ce2e3b2086)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/71baec15-7580-4d75-8f7c-86ce2e3b2086',
+  },
+  sca_sd1256_fpp7_834_bucknall_mill_auction_1834: {
+    id: 'sca_sd1256_fpp7_834_bucknall_mill_auction_1834',
+    label:
+      'Stoke-on-Trent City Archives SD1256/FPP7/834 (12 November 1834) — Frederick Wright Tomlinson, solicitor: auction sale poster for water, flint, and colour mill and lands',
+    repository: 'Stoke-on-Trent City Archives',
+    sourceTier: 'primary',
+    archiveRef: 'SCA SD1256/FPP7/834 (TNA Discovery ac8cf468-be9c-48d0-aa3f-dbf6435212cf)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/ac8cf468-be9c-48d0-aa3f-dbf6435212cf',
+  },
+  sca_sd1256_fl2_829_brownfields_bentilee_1829: {
+    id: 'sca_sd1256_fl2_829_brownfields_bentilee_1829',
+    label:
+      'Stoke-on-Trent City Archives SD1256/FL2/829 (1829) — Adams & Tomlinson v Buckland: action for ejectment from messuage at Brownfields and Bentilee',
+    repository: 'Stoke-on-Trent City Archives',
+    sourceTier: 'primary',
+    archiveRef: 'SCA SD1256/FL2/829 (TNA Discovery 17e0251c-0e31-44de-9e01-58cee9519a23)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/17e0251c-0e31-44de-9e01-58cee9519a23',
+  },
+  sro_d5226_43_holly_greave_farm_bentilee_1873: {
+    id: 'sro_d5226_43_holly_greave_farm_bentilee_1873',
+    label:
+      'Staffordshire Record Office D5226/43 (29 May 1873) — Sale particulars with plan for Holly Greave Farm, Bentilee',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D5226/43 (TNA Discovery 865db54b-2e70-4da0-b313-8a619d98f270)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/865db54b-2e70-4da0-b313-8a619d98f270',
+  },
+  sro_d5569_1_81_normacot_allotments_1920: {
+    id: 'sro_d5569_1_81_normacot_allotments_1920',
+    label:
+      'Staffordshire Record Office D5569/1/81 (31 December 1920) — Draft conveyance of allotment gardens in Normacot, Longton, Stoke-on-Trent Borough',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D5569/1/81 (TNA Discovery 985c1dad-c9bf-4345-8680-b7eff06bc44e)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/985c1dad-c9bf-4345-8680-b7eff06bc44e',
+  },
+  sro_d4452_4_12_21_water_st_allotments_1940: {
+    id: 'sro_d4452_4_12_21_water_st_allotments_1940',
+    label:
+      'Staffordshire Record Office D4452/4/12/21 (10 December 1940) — Wartime Dig-for-Victory lease of land at Water Street, Stoke-on-Trent, for allotments by Thomas Shortland of Grove Farm, Fenton',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D4452/4/12/21 (TNA Discovery 169bd8c4-b5b6-4c8f-9671-ba0d5d0e698e)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/169bd8c4-b5b6-4c8f-9671-ba0d5d0e698e',
+  },
+  sro_q_sb_eph_1808_simpson_hanley_fire: {
+    id: 'sro_q_sb_eph_1808_simpson_hanley_fire',
+    label:
+      'Staffordshire Record Office Q/SB/Eph. 1808 (1808) — Estimate of fire damage at the Hanley earthenware factory of Miss Margaret Simpson, occupied by John Yates',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO Q/SB/Eph. 1808 (TNA Discovery fa109178-5211-4ef5-bb80-0f09e910efd0)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/fa109178-5211-4ef5-bb80-0f09e910efd0',
+  },
+  sro_dw1733_c_3_102_berry_hill_valuation_1806: {
+    id: 'sro_dw1733_c_3_102_berry_hill_valuation_1806',
+    label:
+      'Staffordshire Record Office D(W)1733/C/3/102 (22 May 1806) — Wright’s valuation of coal mines at Berry Hill, Stoke-on-Trent',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D(W)1733/C/3/102 (TNA Discovery 444e7085-c29c-44c5-bcdd-37df6f5c111e)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/444e7085-c29c-44c5-bcdd-37df6f5c111e',
+  },
+  sro_d4245_5_1_meakin_cricket_scrapbook_1907: {
+    id: 'sro_d4245_5_1_meakin_cricket_scrapbook_1907',
+    label:
+      'Staffordshire Record Office D4245/5/1 (1907–1955) — Bernard Meakin’s cricketing scrapbook containing cuttings and photographs (c. 1907–1949)',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D4245/5/1 (TNA Discovery c44c4e4c-93f4-4171-b522-acd6db37182c)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/c44c4e4c-93f4-4171-b522-acd6db37182c',
+  },
+  sro_d4998_c_5_meakin_cricket_scorebook: {
+    id: 'sro_d4998_c_5_meakin_cricket_scorebook',
+    label:
+      'Staffordshire Record Office D4998/C/5 — Cricket score book of J. F. Meakin’s private matches in North Staffordshire',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D4998/C/5 (TNA Discovery 23764b97-2512-48f2-84f8-c2c93e5a7342)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/23764b97-2512-48f2-84f8-c2c93e5a7342',
+  },
+  sca_sd1326_theatre_royal_hanley_1950_2000: {
+    id: 'sca_sd1326_theatre_royal_hanley_1950_2000',
+    label:
+      'Stoke-on-Trent City Archives SD 1326 (1950–2000) — Theatre Royal, Hanley, archival records',
+    repository: 'Stoke-on-Trent City Archives',
+    sourceTier: 'primary',
+    archiveRef: 'SCA SD 1326 (TNA Discovery N13652297)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13652297',
+  },
+  sro_d5226_121_victoria_hall_hanley_1893: {
+    id: 'sro_d5226_121_victoria_hall_hanley_1893',
+    label:
+      'Staffordshire Record Office D5226/121 (19 June 1893) — Programme for Unionist Demonstration at Victoria Hall, Hanley',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D5226/121 (TNA Discovery a0f33bfa-7f95-404e-9f7b-5c16bea70c72)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/a0f33bfa-7f95-404e-9f7b-5c16bea70c72',
+  },
+  sro_d1798_hm48_4_1_2_lower_market_hanley_1821: {
+    id: 'sro_d1798_hm48_4_1_2_lower_market_hanley_1821',
+    label:
+      'Staffordshire Record Office D1798/HM48/4/1/2 (1821–1828) — Deeds to Lower Market Place, Hanley',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D1798/HM48/4/1/2 (TNA Discovery 2769689b-d095-4340-9219-ac9ef5397dce)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/2769689b-d095-4340-9219-ac9ef5397dce',
+  },
+  sro_d1502_21_22_market_street_hanley_1900: {
+    id: 'sro_d1502_21_22_market_street_hanley_1900',
+    label:
+      'Staffordshire Record Office D1502/21/22 (1900) — Plans of proposed additions to premises at Market Street, Hanley',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D1502/21/22 (TNA Discovery 125654d8-9b70-4168-93b5-2a2089c5aa3e)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/125654d8-9b70-4168-93b5-2a2089c5aa3e',
+  },
+  ward_1843_bucknall_st_marys_rebuilding: {
+    id: 'ward_1843_bucknall_st_marys_rebuilding',
+    label:
+      'John Ward, The Borough of Stoke-upon-Trent (1843), pp. 295 & 527 — Bucknall St Mary’s 1718 stone rebuilding inscription ("Ligna lapis fiunt, Samuel Lea, curate.—W. Adams, warden.—1718.") and 1714 Shallcross & Wood chapelry augmentation',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Ward (1843), pp. 295 & 527 (IA boroughstokeupo01wardgoog)',
+    url: 'https://archive.org/details/boroughstokeupo01wardgoog/page/295/mode/2up',
+  },
 } as const satisfies Record<string, SourceRecord>;

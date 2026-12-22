@@ -747,6 +747,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'top',
       },
       {
+        landmarkId: 'bethesda-methodist-chapel-hanley',
+        label: 'Hanley Centre',
+        xPercent: 18,
+        yPercent: 58,
+        labelPlacement: 'left',
+      },
+      {
         landmarkId: 'caldon-canal-cromer-road-bridge',
         label: 'Caldon Canal',
         xPercent: 32,
@@ -772,6 +779,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         label: 'Bucknall Village',
         xPercent: 64,
         yPercent: 60,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'brookhouse-lane-farmhouse-bucknall',
+        label: 'Brookhouse Farm',
+        xPercent: 72,
+        yPercent: 52,
         labelPlacement: 'right',
       },
       {
@@ -1124,6 +1138,20 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         xPercent: 26,
         yPercent: 30,
         labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'bethesda-methodist-chapel-hanley',
+        label: 'Hanley Centre',
+        xPercent: 18,
+        yPercent: 56,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'hanley-park-caldon-canal',
+        label: 'Hanley Park Canal',
+        xPercent: 20,
+        yPercent: 72,
+        labelPlacement: 'left',
       },
       {
         landmarkId: 'northwood-parish-hall-hanley',
@@ -2012,6 +2040,27 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'top',
       },
       {
+        landmarkId: 'hanley-park-caldon-canal',
+        label: 'Hanley Park Canal',
+        xPercent: 18,
+        yPercent: 70,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'berry-hill-colliery',
+        label: 'Berry Hill',
+        xPercent: 34,
+        yPercent: 74,
+        labelPlacement: 'bottom',
+      },
+      {
+        landmarkId: 'eaves-farmhouse-bucknall',
+        label: 'Eaves Farm',
+        xPercent: 80,
+        yPercent: 28,
+        labelPlacement: 'left',
+      },
+      {
         landmarkId: 'river-trent-bridge-railway',
         label: 'Trent Bridge',
         xPercent: 42,
@@ -2661,6 +2710,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         label: '962 Leek Rd',
         xPercent: 44,
         yPercent: 48,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'bethesda-methodist-chapel-hanley',
+        label: 'Albion St CA',
+        xPercent: 18,
+        yPercent: 56,
         labelPlacement: 'left',
       },
       {

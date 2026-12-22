@@ -13223,4 +13223,850 @@ export const NATIONAL_SOURCES = {
       'HC Deb 2 August 1916 (Stoke-on-Trent & North Staffordshire Appeal Tribunal — W. H. Thompson)',
     url: 'https://hansard.parliament.uk/commons/1916-08-02/debates/37048d28-b7d0-489e-b339-8f53a125aa6f/ConscientiousObjectoes',
   },
+  tna_e134_10chas1_east35_eeves_bucknall_1634: {
+    id: 'tna_e134_10chas1_east35_eeves_bucknall_1634',
+    label:
+      'The National Archives E 134/10Chas1/East35 (23 Apr–19 May 1634) — Exchequer Depositions: Attorney General v Watson concerning the farm called "The Eeves" in Bucknall, Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA E 134/10Chas1/East35 (C3705992)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3705992',
+  },
+  tna_e134_11chas1_hil5_brookhouse_eaves_1636: {
+    id: 'tna_e134_11chas1_hil5_brookhouse_eaves_1636',
+    label:
+      'The National Archives E 134/11Chas1/Hil5 (23 Jan–12 Feb 1636) — Exchequer Depositions: Lawton v Wilson concerning Brookhouse and Eaves Farms in Bucknall, Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA E 134/11Chas1/Hil5 (C3706240)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3706240',
+  },
+  tna_ir23_79_42_hulton_abbey_land_tax_1798: {
+    id: 'tna_ir23_79_42_hulton_abbey_land_tax_1798',
+    label:
+      'The National Archives IR 23/79/42 (1798) — Land Tax Assessment, folio 113: Hulton Abbey, Pirehill North, Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA IR 23/79/42 (C11824202)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11824202',
+  },
+  tna_ir29_32_57_caverswall_tithe_apportionment_1840: {
+    id: 'tna_ir29_32_57_caverswall_tithe_apportionment_1840',
+    label:
+      'The National Archives IR 29/32/57 (30 October 1840) — Tithe apportionment of Caverswall parish, Staffordshire (bordering Bucknall and Ash Hall)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA IR 29/32/57 (C2294597)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2294597',
+  },
+  tna_ir30_32_57_caverswall_tithe_map_1841: {
+    id: 'tna_ir30_32_57_caverswall_tithe_map_1841',
+    label:
+      'The National Archives IR 30/32/57 (1841) — Tithe map of Caverswall parish, Staffordshire, showing mills, woods, and adjacent rural holdings',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA IR 30/32/57 (C2306456)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2306456',
+  },
+  tna_ir18_9504_stoke_upon_trent_tithe_file: {
+    id: 'tna_ir18_9504_stoke_upon_trent_tithe_file',
+    label:
+      'The National Archives IR 18/9504 (1836–c. 1870) — Tithe commutation file for Stoke-upon-Trent parish, Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA IR 18/9504 (C3256858)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3256858',
+  },
+  tna_maf14_28_826_bagnall_glebe_exchange_1859: {
+    id: 'tna_maf14_28_826_bagnall_glebe_exchange_1859',
+    label:
+      'The National Archives MAF 14/28/826 (13 January 1859) — Bagnall, Staffordshire glebe and enclosure land exchange (Rev. C. H. Heath and Devisees of John Tomlinson)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MAF 14/28/826 (C6548258)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6548258',
+  },
+  tna_maf11_156_6160_stoke_land_exchange_1889: {
+    id: 'tna_maf11_156_6160_stoke_land_exchange_1889',
+    label:
+      'The National Archives MAF 11/156/6160 (19 December 1889) — Order of exchange of lands in Stoke-upon-Trent, Staffordshire (Rev. M. MacHutchin)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MAF 11/156/6160 (C7057214)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7057214',
+  },
+  tna_maf32_584_102_bagnall_farm_survey_1941: {
+    id: 'tna_maf32_584_102_bagnall_farm_survey_1941',
+    label:
+      'The National Archives MAF 32/584/102 (1941–1943) — National Farm Survey of England and Wales: Parish No. 102, Bagnall, Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MAF 32/584/102 (C7285249)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7285249',
+  },
+  tna_maf32_588_21_caverswall_farm_survey_1941: {
+    id: 'tna_maf32_588_21_caverswall_farm_survey_1941',
+    label:
+      'The National Archives MAF 32/588/21 (1941–1943) — National Farm Survey of England and Wales: Parish No. 21, Caverswall, Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MAF 32/588/21 (C7285273)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7285273',
+  },
+  tna_maf32_602_114_norton_farm_survey_1941: {
+    id: 'tna_maf32_602_114_norton_farm_survey_1941',
+    label:
+      'The National Archives MAF 32/602/114 (1941–1943) — National Farm Survey of England and Wales: Parish No. 114, Norton-in-the-Moors, Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MAF 32/602/114 (C7285372)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7285372',
+  },
+  tna_maf35_1000_fenton_manor_farm_fluorosis_1952: {
+    id: 'tna_maf35_1000_fenton_manor_farm_fluorosis_1952',
+    label:
+      'The National Archives MAF 35/1000 (1952–1964) — Ministry of Agriculture fluorosis experimental work at Fenton Manor Farm, Stoke-on-Trent',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MAF 35/1000 (C4338621)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4338621',
+  },
+  ia_pitt_1794_general_view_agriculture_staffs: {
+    id: 'ia_pitt_1794_general_view_agriculture_staffs',
+    label:
+      'William Pitt, General View of the Agriculture of the County of Stafford (Board of Agriculture, 1794) — surveying Staffordshire soils, enclosures, and Bucknall rural holdings',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA generalviewofagr00pitt (1794)',
+    url: 'https://archive.org/details/generalviewofagr00pitt',
+  },
+  ia_meigh_1919_ash_hall_correspondence: {
+    id: 'ia_meigh_1919_ash_hall_correspondence',
+    label:
+      'Alfred Meigh (1919) — Ash Hall, Bucknall, Stoke-on-Trent correspondence (digitised primary archival monograph)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA meighalfred1919m00amer (1919)',
+    url: 'https://archive.org/details/meighalfred1919m00amer',
+  },
+  hansard_1925_06_29_abbey_hulton_housing_39_acres: {
+    id: 'hansard_1925_06_29_abbey_hulton_housing_39_acres',
+    label:
+      'UK Parliament Hansard (HC Deb 29 June 1925) — Abbey Hulton Housing Scheme: Stoke-on-Trent Corporation proposal to acquire 39.376 acres of farmland for municipal housing',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 29 June 1925 (Abbey Hulton Housing Scheme)',
+    url: 'https://hansard.parliament.uk/commons/1925-06-29/debates/f9368761-fbc0-4717-9550-133ebc4e2694/AbbeyHulton(HousingScheme)',
+  },
+  hansard_1937_03_18_allotments_ellis_smith: {
+    id: 'hansard_1937_03_18_allotments_ellis_smith',
+    label:
+      'UK Parliament Hansard (HC Deb 18 March 1937) — Allotments: parliamentary debate on urban allotment tenure citing Stoke-on-Trent MP Ellis Smith',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 18 March 1937 (Allotments — Ellis Smith)',
+    url: 'https://hansard.parliament.uk/Commons/1937-03-18/debates/1a866f3a-729a-4189-953d-bf0848790cfd/debate',
+  },
+  tna_maf239_101_stoke_smallholdings_1950: {
+    id: 'tna_maf239_101_stoke_smallholdings_1950',
+    label:
+      'The National Archives MAF 239/101 (1950–1952) — Smallholding Committee Review Report for Stoke-on-Trent County Borough',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MAF 239/101 (C1452909)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1452909',
+  },
+  tna_maf48_849_druberry_lane_allotments_cpo_1964: {
+    id: 'tna_maf48_849_druberry_lane_allotments_cpo_1964',
+    label:
+      'The National Archives MAF 48/849 (1964–1967) — City of Stoke-on-Trent (Druberry Lane, Longton Allotments) Compulsory Purchase Order 1964',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MAF 48/849 (C3057753)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3057753',
+  },
+  tna_hlg111_3404_wood_farm_meir_cpo_1954: {
+    id: 'tna_hlg111_3404_wood_farm_meir_cpo_1954',
+    label:
+      'The National Archives HLG 111/3404 (16 March 1954) — Stoke-on-Trent County Borough (Wood Farm, Meir) Housing Compulsory Purchase Order 1953',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 111/3404 (C3971611)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3971611',
+  },
+  london_gazette_28803_hanford_allotments_1914: {
+    id: 'london_gazette_28803_hanford_allotments_1914',
+    label:
+      'The London Gazette, Issue 28803, p. 1393 (20 February 1914) — Statutory notice for Hanford Allotments, Trentham, Staffordshire',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 28803, p. 1393 (20 Feb 1914)',
+    url: 'https://www.thegazette.co.uk/London/issue/28803/page/1393',
+  },
+  tna_c6_411_25_finney_v_stevenson_1695: {
+    id: 'tna_c6_411_25_finney_v_stevenson_1695',
+    label:
+      'The National Archives C 6/411/25 (1695–1696) — Chancery pleading: Finney v Stevenson naming William Shalcross gent in a Bucknall inheritance suit under the will of Richard Machin, yeoman of Bucknall',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 6/411/25 (C5281615)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5281615',
+  },
+  pa_yhl_1807_47g3s2n243_bucknall_bagnall_act: {
+    id: 'pa_yhl_1807_47g3s2n243_bucknall_bagnall_act',
+    label:
+      'Parliamentary Archives YHL/PO/PB/1/1807/47G3s2n243 (1807) — Original Local and Personal Act 47 Geo. III sess. 2 c. cxiv separating the chapelries of Bucknall and Bagnall from Stoke-upon-Trent Rectory',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/1/1807/47G3s2n243 (TNA Discovery 0ec43258-e8da-4d67-b2ad-4d463b1e4631)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/0ec43258-e8da-4d67-b2ad-4d463b1e4631',
+  },
+  tna_char4_11_stoke_war_charities_1916: {
+    id: 'tna_char4_11_stoke_war_charities_1916',
+    label:
+      'The National Archives CHAR 4/11 (1916–1929) — Charity Commission War Charities Act 1916 register covering Staffordshire and Stoke-on-Trent',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA CHAR 4/11 (C368608)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C368608',
+  },
+  tna_ed49_7035_shelton_bagnall_foundation_1911: {
+    id: 'tna_ed49_7035_shelton_bagnall_foundation_1911',
+    label:
+      'The National Archives ED 49/7035 (1911–1934) — Board of Education endowment file: Fenton Little or Shelton Bagnall Educational Foundation',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 49/7035 (C3992713)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3992713',
+  },
+  tna_ed49_7051_woodhouse_endowment_1903: {
+    id: 'tna_ed49_7051_woodhouse_endowment_1903',
+    label:
+      'The National Archives ED 49/7051 (1903) — Board of Education endowment file: John Chappel Woodhouse charity in Stoke-on-Trent',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 49/7051 (C3992729)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3992729',
+  },
+  tna_ts36_32_2_hanley_arson_1842: {
+    id: 'tna_ts36_32_2_hanley_arson_1842',
+    label:
+      'The National Archives TS 36/32/2 (1842) — Treasury Solicitor prosecution: The Queen v Elijah Simpson for setting fire to William Parker’s house in Hanley during the 1842 Pottery Riots',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA TS 36/32/2 (C6752294)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6752294',
+  },
+  tna_powe8_966_holditch_rescue_1937: {
+    id: 'tna_powe8_966_holditch_rescue_1937',
+    label:
+      'The National Archives POWE 8/966 (1937) — Mines Department accident and rescue report for the 1937 Holditch Colliery disaster in North Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA POWE 8/966 (C6036173)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6036173',
+  },
+  tna_powe10_155_holditch_courage_1937: {
+    id: 'tna_powe10_155_holditch_courage_1937',
+    label:
+      'The National Archives POWE 10/155 (1937–1938) — Mines Inspectorate file on the Grand Prix International du Courage et du Devouement following North Staffordshire mine rescue operations',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA POWE 10/155 (C3324227)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3324227',
+  },
+  london_gazette_34539_holditch_rescue_1938: {
+    id: 'london_gazette_34539_holditch_rescue_1938',
+    label:
+      'The London Gazette, Issue 34539, p. 5047 (5 August 1938) — Edward Medal and gallantry awards for North Staffordshire colliery rescue teams at Holditch Colliery',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34539, p. 5047 (5 Aug 1938)',
+    url: 'https://www.thegazette.co.uk/London/issue/34539/page/5047',
+  },
+  uk_legislation_fire_services_act_1947: {
+    id: 'uk_legislation_fire_services_act_1947',
+    label:
+      'UK Legislation: Fire Services Act 1947 (10 & 11 Geo. 6 c. 41) — transferring wartime National Fire Service control to county and county borough fire authorities including Stoke-on-Trent',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '10 & 11 Geo. 6 c. 41 (Fire Services Act 1947)',
+    url: 'https://www.legislation.gov.uk/ukpga/Geo6/10-11/41/enacted',
+  },
+  london_gazette_39863_william_smith_obe_1953: {
+    id: 'london_gazette_39863_william_smith_obe_1953',
+    label:
+      'The London Gazette, Supplement 39863, p. 2960 (26 May 1953) — Coronation Honours O.B.E. awarded to Chief Officer William Smith, Stoke-on-Trent Fire Brigade',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 39863, p. 2960 (26 May 1953)',
+    url: 'https://www.thegazette.co.uk/London/issue/39863/supplement/2960',
+  },
+  london_gazette_43529_john_kelly_qfsm_1964: {
+    id: 'london_gazette_43529_john_kelly_qfsm_1964',
+    label:
+      'The London Gazette, Supplement 43529, p. 32 (29 December 1964) — Queen’s Fire Service Medal awarded to Deputy Chief Officer John Kelly, Stoke-on-Trent Fire Brigade',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 43529, p. 32 (29 Dec 1964)',
+    url: 'https://www.thegazette.co.uk/London/issue/43529/supplement/32',
+  },
+  tna_coal80_96_10_berry_hill_rescue_station_1956: {
+    id: 'tna_coal80_96_10_berry_hill_rescue_station_1956',
+    label:
+      'The National Archives COAL 80/96/10 (c. 1956) — National Coal Board photograph of Berry Hill Colliery, Stoke-on-Trent, confirming the foreground building became the North Staffordshire Mines Rescue Station',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 80/96/10 (C10645323)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10645323',
+  },
+  tna_coal80_96_9_berry_hill_view_1956: {
+    id: 'tna_coal80_96_9_berry_hill_view_1956',
+    label:
+      'The National Archives COAL 80/96/9 (1956) — National Coal Board photograph: general view of Berry Hill Colliery, Stoke-on-Trent',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 80/96/9 (C10645322)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10645322',
+  },
+  tna_coal80_96_11_berry_hill_headgear_1956: {
+    id: 'tna_coal80_96_11_berry_hill_headgear_1956',
+    label:
+      'The National Archives COAL 80/96/11 (c. 1956) — National Coal Board photograph: Berry Hill Colliery general view with headgear',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 80/96/11 (C10645324)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10645324',
+  },
+  tna_coal80_96_12_berry_hill_1951: {
+    id: 'tna_coal80_96_12_berry_hill_1951',
+    label:
+      'The National Archives COAL 80/96/12 (1951) — National Coal Board photograph: Berry Hill Colliery general view',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 80/96/12 (C10645325)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10645325',
+  },
+  tna_coal80_96_8_berry_hill_pithead_baths_1956: {
+    id: 'tna_coal80_96_8_berry_hill_pithead_baths_1956',
+    label:
+      'The National Archives COAL 80/96/8 (c. 1956) — National Coal Board photograph: Berry Hill Colliery site photograph for pithead baths',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 80/96/8 (C10645321)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10645321',
+  },
+  tna_ho287_1935_staffs_stoke_fire_1968: {
+    id: 'tna_ho287_1935_staffs_stoke_fire_1968',
+    label:
+      'The National Archives HO 287/1935 (1968) — Home Office file: Staffordshire and Stoke-on-Trent emergency services',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 287/1935 (C3066570)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3066570',
+  },
+  tna_ho287_1940_staffs_stoke_fire_1973: {
+    id: 'tna_ho287_1940_staffs_stoke_fire_1973',
+    label:
+      'The National Archives HO 287/1940 (1973) — Home Office file: Staffordshire and Stoke-on-Trent emergency services',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 287/1940 (C3066578)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3066578',
+  },
+  london_gazette_54044_lower_bethesda_fire_access_1995: {
+    id: 'london_gazette_54044_lower_bethesda_fire_access_1995',
+    label:
+      'The London Gazette, Issue 54044, p. 7331 (24 May 1995) — Potteries Way and Lower Bethesda Street traffic order restricting junction access to buses, cycles, and emergency fire service vehicles serving Hanley Fire Station',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 54044, p. 7331 (24 May 1995)',
+    url: 'https://www.thegazette.co.uk/London/issue/54044/page/7331',
+  },
+  uk_legislation_si_1996_2917_staffs_fire_combination: {
+    id: 'uk_legislation_si_1996_2917_staffs_fire_combination',
+    label:
+      'UK Legislation: S.I. 1996/2917 (20 November 1996) — The Staffordshire Fire Services (Combination Scheme) Order 1996 establishing the combined Stoke-on-Trent and Staffordshire fire authority from 1 April 1997',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: 'S.I. 1996/2917 (20 Nov 1996)',
+    url: 'https://www.legislation.gov.uk/uksi/1996/2917/made',
+  },
+  tna_bt31_3557_21754_hanley_bowling_club_1885: {
+    id: 'tna_bt31_3557_21754_hanley_bowling_club_1885',
+    label:
+      'The National Archives BT 31/3557/21754 (1885–c. 1916) — Company No. 21754: Hanley Bowling and Recreation Club Company Ltd',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/3557/21754 (C4816309)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4816309',
+  },
+  london_gazette_27671_hanley_bowling_1904: {
+    id: 'london_gazette_27671_hanley_bowling_1904',
+    label:
+      'The London Gazette, Issue 27671, p. 2780 (29 April 1904) — Hanley Bowling and Recreation Club Company Ltd statutory notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27671, p. 2780 (29 Apr 1904)',
+    url: 'https://www.thegazette.co.uk/London/issue/27671/page/2780',
+  },
+  london_gazette_27774_hanley_bowling_2037_1905: {
+    id: 'london_gazette_27774_hanley_bowling_2037_1905',
+    label:
+      'The London Gazette, Issue 27774, p. 2037 (14 March 1905) — Hanley Bowling and Recreation Club Company Ltd winding-up notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27774, p. 2037 (14 Mar 1905)',
+    url: 'https://www.thegazette.co.uk/London/issue/27774/page/2037',
+  },
+  london_gazette_27774_hanley_bowling_2038_1905: {
+    id: 'london_gazette_27774_hanley_bowling_2038_1905',
+    label:
+      'The London Gazette, Issue 27774, p. 2038 (14 March 1905) — Hanley Bowling and Recreation Club Company Ltd final meeting notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27774, p. 2038 (14 Mar 1905)',
+    url: 'https://www.thegazette.co.uk/London/issue/27774/page/2038',
+  },
+  tna_bt31_14825_22615_burslem_portvale_fc_1886: {
+    id: 'tna_bt31_14825_22615_burslem_portvale_fc_1886',
+    label:
+      'The National Archives BT 31/14825/22615 (1886–c. 1932) — Company No. 22615: Burslem Portvale Football and Athletic Company Ltd',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/14825/22615 (C4892768)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4892768',
+  },
+  tna_bt34_2533_22615_burslem_portvale_liq: {
+    id: 'tna_bt34_2533_22615_burslem_portvale_liq',
+    label:
+      'The National Archives BT 34/2533/22615 (1886–1932) — Liquidator’s accounts for Burslem Portvale Football and Athletic Company Ltd (Company No. 22615)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 34/2533/22615 (C7094694)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7094694',
+  },
+  tna_bt31_7232_51133_port_vale_afc_1897: {
+    id: 'tna_bt31_7232_51133_port_vale_afc_1897',
+    label:
+      'The National Archives BT 31/7232/51133 (1897–c. 1916) — Company No. 51133: Port Vale Association Football Club Ltd',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/7232/51133 (C4838747)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4838747',
+  },
+  tna_bt34_1294_51133_port_vale_afc_liq: {
+    id: 'tna_bt34_1294_51133_port_vale_afc_liq',
+    label:
+      'The National Archives BT 34/1294/51133 (1897–1932) — Liquidator’s accounts for Port Vale Association Football Club Ltd (Company No. 51133)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 34/1294/51133 (C7080222)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7080222',
+  },
+  tna_copy1_502_36_burslem_port_vale_photo_1906: {
+    id: 'tna_copy1_502_36_burslem_port_vale_photo_1906',
+    label:
+      'The National Archives COPY 1/502/36 (2 October 1906) — Stationers’ Hall copyright registration: group photograph of Burslem Port Vale Football Club',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COPY 1/502/36 (C9663423)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C9663423',
+  },
+  london_gazette_28090_port_vale_cobridge_1907: {
+    id: 'london_gazette_28090_port_vale_cobridge_1907',
+    label:
+      'The London Gazette, Issue 28090, p. 8803 (17 December 1907) — Port Vale Association Football Club Ltd Extraordinary General Meeting notice at Cobridge',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 28090, p. 8803 (17 Dec 1907)',
+    url: 'https://www.thegazette.co.uk/London/issue/28090/page/8803',
+  },
+  tna_bt31_20204_117614_sun_street_brick_marl_1911: {
+    id: 'tna_bt31_20204_117614_sun_street_brick_marl_1911',
+    label:
+      'The National Archives BT 31/20204/117614 (1911–c. 1932) — Company No. 117614: Sun Street (Hanley) Brick and Marl Company Ltd, predecessor on the Sun Street stadium site',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/20204/117614 (C4912235)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4912235',
+  },
+  tna_bt31_41131_225196_northern_greyhound_fvol: {
+    id: 'tna_bt31_41131_225196_northern_greyhound_fvol',
+    label:
+      'The National Archives BT 31/41131/225196 (1927–1965) — Company No. 225196: Northern Greyhound Racers (Hanley) Ltd (F Vol.), proprietors of Sun Street Greyhound Stadium',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/41131/225196 (C5035280)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5035280',
+  },
+  tna_bt31_41132_225196_northern_greyhound_avol: {
+    id: 'tna_bt31_41132_225196_northern_greyhound_avol',
+    label:
+      'The National Archives BT 31/41132/225196 (1927–1965) — Company No. 225196: Northern Greyhound Racers (Hanley) Ltd (A Vol.), Sun Street Greyhound Stadium corporate file',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/41132/225196 (C5035281)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5035281',
+  },
+  london_gazette_33749_northern_greyhound_1931: {
+    id: 'london_gazette_33749_northern_greyhound_1931',
+    label:
+      'The London Gazette, Issue 33749, p. 5700 (1 September 1931) — Northern Greyhound Racers (Hanley) Ltd company notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33749, p. 5700 (1 Sep 1931)',
+    url: 'https://www.thegazette.co.uk/London/issue/33749/page/5700',
+  },
+  london_gazette_33780_northern_greyhound_1931: {
+    id: 'london_gazette_33780_northern_greyhound_1931',
+    label:
+      'The London Gazette, Issue 33780, p. 8073 (15 December 1931) — Northern Greyhound Racers (Hanley) Ltd company notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33780, p. 8073 (15 Dec 1931)',
+    url: 'https://www.thegazette.co.uk/London/issue/33780/page/8073',
+  },
+  london_gazette_43327_northern_greyhound_4431_1964: {
+    id: 'london_gazette_43327_northern_greyhound_4431_1964',
+    label:
+      'The London Gazette, Issue 43327, p. 4431 (19 May 1964) — Northern Greyhound Racers (Hanley) Ltd voluntary winding-up notice naming Sports Stadium Proprietors',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 43327, p. 4431 (19 May 1964)',
+    url: 'https://www.thegazette.co.uk/London/issue/43327/page/4431',
+  },
+  london_gazette_43327_northern_greyhound_4433_1964: {
+    id: 'london_gazette_43327_northern_greyhound_4433_1964',
+    label:
+      'The London Gazette, Issue 43327, p. 4433 (19 May 1964) — Northern Greyhound Racers (Hanley) Ltd appointment of liquidator notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 43327, p. 4433 (19 May 1964)',
+    url: 'https://www.thegazette.co.uk/London/issue/43327/page/4433',
+  },
+  london_gazette_43610_northern_greyhound_1965: {
+    id: 'london_gazette_43610_northern_greyhound_1965',
+    label:
+      'The London Gazette, Supplement 43610, p. 3129 (26 March 1965) — Northern Greyhound Racers (Hanley) Ltd final winding-up meeting notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 43610, p. 3129 (26 Mar 1965)',
+    url: 'https://www.thegazette.co.uk/London/issue/43610/supplement/3129',
+  },
+  tna_rail532_73_nsr_bowls_medallions_1922: {
+    id: 'tna_rail532_73_nsr_bowls_medallions_1922',
+    label:
+      'The National Archives RAIL 532/73 (1922–1924) — North Staffordshire Railway two bronze medallions for bowls competition and whist league championship',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 532/73 (C1843470)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1843470',
+  },
+  hansard_1947_07_25_greyhound_racing_stoke: {
+    id: 'hansard_1947_07_25_greyhound_racing_stoke',
+    label:
+      'UK Parliament Hansard (HC Deb 25 July 1947) — Parliamentary debate referencing Stoke-on-Trent greyhound racing restrictions',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 25 July 1947 (Greyhound Racing — Stoke-on-Trent)',
+    url: 'https://hansard.parliament.uk/Commons/1947-07-25/debates/51cc692b-c3e1-4476-b48f-8a1e3b5406f6/debate',
+  },
+  hansard_1950_05_22_port_vale_stadium_move: {
+    id: 'hansard_1950_05_22_port_vale_stadium_move',
+    label:
+      'UK Parliament Hansard (HC Deb 22 May 1950) — Building Industry debate recording Port Vale’s transition out of Hanley’s Old Recreation Ground to Vale Park',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 22 May 1950 (Port Vale Stadium Transition)',
+    url: 'https://hansard.parliament.uk/Commons/1950-05-22/debates/b01c00ad-e554-4179-be2a-c94c2a40df9d/debate',
+  },
+  hansard_1952_05_06_port_vale_entertainments_duty: {
+    id: 'hansard_1952_05_06_port_vale_entertainments_duty',
+    label:
+      'UK Parliament Hansard (HC Deb 6 May 1952) — Entertainments Duty debate citing Port Vale Football Club',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 6 May 1952 (Port Vale — Entertainments Duty)',
+    url: 'https://hansard.parliament.uk/Commons/1952-05-06/debates/066a38a6-844b-4efb-8819-f12cb1003cc8/debate',
+  },
+  hansard_1954_07_29_stoke_playing_fields: {
+    id: 'hansard_1954_07_29_stoke_playing_fields',
+    label:
+      'UK Parliament Hansard (HC Deb 29 July 1954, Vol. 531) — Playing Fields: Harriet Slater MP questioning Stoke-on-Trent school playing-field shortages',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 29 July 1954 Vol. 531 (Stoke-on-Trent Playing Fields)',
+    url: 'https://hansard.parliament.uk/Commons/1954-07-29/debates/d26031f6-c03f-4938-9194-bf8f52897ecb/debate',
+  },
+  hansard_1962_05_31_greyhound_betting_offices: {
+    id: 'hansard_1962_05_31_greyhound_betting_offices',
+    label:
+      'UK Parliament Hansard (HC Deb 31 May 1962) — Betting Offices debate noting greyhound racing decline and track closures affecting Stoke-on-Trent',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 31 May 1962 (Betting Offices & Greyhound Tracks)',
+    url: 'https://hansard.parliament.uk/Commons/1962-05-31/debates/028ef5fd-32c3-4cca-9c85-805d787f4cd5/debate',
+  },
+  hansard_1977_04_06_stoke_urban_leisure_pilot: {
+    id: 'hansard_1977_04_06_stoke_urban_leisure_pilot',
+    label:
+      'UK Parliament Hansard (HC Deb 6 April 1977, Vol. 929) — Sport and Recreation: Minister Denis Howell selecting Stoke-on-Trent as one of four national urban leisure action-research areas',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 6 April 1977 Vol. 929 (Stoke-on-Trent Leisure Pilot)',
+    url: 'https://hansard.parliament.uk/Commons/1977-04-06/debates/b8bed838-4c91-4afd-857f-a695eb97da90/debate',
+  },
+  london_gazette_55487_hanley_park_ca_1999: {
+    id: 'london_gazette_55487_hanley_park_ca_1999',
+    label:
+      'The London Gazette, Notice L-55487-491 (17 May 1999) — Statutory designation of The Hanley Park Conservation Area, Stoke-on-Trent',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Notice L-55487-491 (17 May 1999)',
+    url: 'https://www.thegazette.co.uk/notice/L-55487-491',
+  },
+  uk_legislation_hanley_market_act_1813: {
+    id: 'uk_legislation_hanley_market_act_1813',
+    label:
+      'UK Legislation: Hanley Market Act 1813 (53 Geo. 3 c. cxv) — Local Act establishing the Hanley Market Trustees and market regulation',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '53 Geo. 3 c. cxv (Hanley Market Act 1813)',
+    url: 'https://www.legislation.gov.uk/ukla/Geo3/53/115',
+  },
+  uk_legislation_hanley_improvement_act_1825: {
+    id: 'uk_legislation_hanley_improvement_act_1825',
+    label:
+      'UK Legislation: Hanley and Shelton Improvement Act 1825 (6 Geo. 4 c. lxxiii) — Local Act for watching, lighting, and improving the townships of Hanley and Shelton',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '6 Geo. 4 c. lxxiii (Hanley and Shelton Improvement Act 1825)',
+    url: 'https://www.legislation.gov.uk/ukla/Geo4/6/73',
+  },
+  uk_legislation_hanley_borough_charter_act_1857: {
+    id: 'uk_legislation_hanley_borough_charter_act_1857',
+    label:
+      'UK Legislation: Hanley Borough Charter Amendment Act 1857 (20 & 21 Vict. c. 10) — confirming the municipal incorporation of the Borough of Hanley',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '20 & 21 Vict. c. 10 (Hanley Borough Charter Act 1857)',
+    url: 'https://www.legislation.gov.uk/ukpga/Vict/20-21/10',
+  },
+  tna_c54_13814_20_hanley_museum_deed_1849: {
+    id: 'tna_c54_13814_20_hanley_museum_deed_1849',
+    label:
+      'The National Archives C 54/13814/20 (1849) — Enrolled Chancery charitable trust deed founding the North Staffordshire Museum and Pottery Mechanics Institute in Hanley',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 54/13814/20 (C19094090)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19094090',
+  },
+  tna_mh13_84_56_hanley_town_hall_1853: {
+    id: 'tna_mh13_84_56_hanley_town_hall_1853',
+    label:
+      'The National Archives MH 13/84/56 (20 September 1853) — General Board of Health letter from Edwin Allbert, Secretary, Town Hall, Hanley',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 13/84/56 (C16291976)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16291976',
+  },
+  tna_mh13_84_57_hanley_town_hall_reply_1853: {
+    id: 'tna_mh13_84_57_hanley_town_hall_reply_1853',
+    label:
+      'The National Archives MH 13/84/57 (22 September 1853) — General Board of Health correspondence to Edwin Allbert, Town Hall, Hanley',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 13/84/57 (C16291977)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16291977',
+  },
+  tna_mh13_84_190_hanley_burgesses_1861: {
+    id: 'tna_mh13_84_190_hanley_burgesses_1861',
+    label:
+      'The National Archives MH 13/84/190 (June 1861) — Resolutions passed at a public meeting of the Burgesses of Hanley transmitted by Henry Pidduck, Hanley Town Council',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 13/84/190 (C16292110)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16292110',
+  },
+  tna_mh13_84_192_hanley_market_trustees_1861: {
+    id: 'tna_mh13_84_192_hanley_market_trustees_1861',
+    label:
+      'The National Archives MH 13/84/192 (19 August 1861) — Letter from Frederic Bishop, Clerk to the Trustees of Hanley Market, to the Local Government Act Office',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 13/84/192 (C16292112)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16292112',
+  },
+  tna_ylg_a11_1_50_victoria_hall_hanley_1903: {
+    id: 'tna_ylg_a11_1_50_victoria_hall_hanley_1903',
+    label:
+      'The National Archives YLG/A/11/1/50 (20 June 1903) — Staffordshire Sentinel cutting reporting Hanley Victoria Hall meeting of 18 June 1903',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA YLG/A/11/1/50 (9c13d001-7c4d-401c-af0f-a39e8d9e3c6b)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/9c13d001-7c4d-401c-af0f-a39e8d9e3c6b',
+  },
+  tna_bt31_32451_170621_grand_theatre_hanley_1920: {
+    id: 'tna_bt31_32451_170621_grand_theatre_hanley_1920',
+    label:
+      'The National Archives BT 31/32451/170621 (1920–1948) — Company No. 170621: Grand Theatre (Hanley) Limited',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/32451/170621 (C5014332)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5014332',
+  },
+  tna_bt31_81811_theatre_royal_hanley_plc_1984: {
+    id: 'tna_bt31_81811_theatre_royal_hanley_plc_1984',
+    label:
+      'The National Archives BT 31/81811 (1984–1996) — Company No. 01791324: The Theatre Royal, Hanley Public Limited Company',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/81811 (C17864265)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17864265',
+  },
+  london_gazette_20419_hanley_market_1844: {
+    id: 'london_gazette_20419_hanley_market_1844',
+    label:
+      'The London Gazette, Issue 20419, p. 4992 (1844) — Statutory market notice for Hanley, Staffordshire',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 20419, p. 4992 (1844)',
+    url: 'https://www.thegazette.co.uk/London/issue/20419/page/4992',
+  },
+  london_gazette_23058_hanley_civic_1866: {
+    id: 'london_gazette_23058_hanley_civic_1866',
+    label:
+      'The London Gazette, Issue 23058, p. 146 (1866) — Statutory civic notice for the Borough of Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23058, p. 146 (1866)',
+    url: 'https://www.thegazette.co.uk/London/issue/23058/page/146',
+  },
+  london_gazette_27236_elphinstone_theatre_1900: {
+    id: 'london_gazette_27236_elphinstone_theatre_1900',
+    label:
+      'The London Gazette, Issue 27236, p. 6214 (9 October 1900) — Statutory notice corroborating Theatre Royal, Hanley lessee James H. Elphinstone',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27236, p. 6214 (9 Oct 1900)',
+    url: 'https://www.thegazette.co.uk/London/issue/27236/page/6214',
+  },
+  london_gazette_27251_hanley_theatre_1900: {
+    id: 'london_gazette_27251_hanley_theatre_1900',
+    label:
+      'The London Gazette, Issue 27251, p. 7917 (1900) — Statutory notice concerning Hanley theatre and civic proceedings',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27251, p. 7917 (1900)',
+    url: 'https://www.thegazette.co.uk/London/issue/27251/page/7917',
+  },
+  london_gazette_33883_hanley_civic_1932: {
+    id: 'london_gazette_33883_hanley_civic_1932',
+    label:
+      'The London Gazette, Issue 33883, p. 7280 (1932) — Statutory civic and company notice for Hanley, Stoke-on-Trent',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33883, p. 7280 (1932)',
+    url: 'https://www.thegazette.co.uk/London/issue/33883/page/7280',
+  },
+  london_gazette_42244_hanley_civic_1961: {
+    id: 'london_gazette_42244_hanley_civic_1961',
+    label:
+      'The London Gazette, Issue 42244, p. 111 (1961) — Statutory notice concerning Hanley civic and commercial premises',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 42244, p. 111 (1961)',
+    url: 'https://www.thegazette.co.uk/London/issue/42244/page/111',
+  },
+  london_gazette_46426_hanley_civic_1974: {
+    id: 'london_gazette_46426_hanley_civic_1974',
+    label:
+      'The London Gazette, Issue 46426, p. 12516 (1974) — Statutory notice concerning Hanley town centre and civic orders',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 46426, p. 12516 (1974)',
+    url: 'https://www.thegazette.co.uk/London/issue/46426/page/12516',
+  },
+  london_gazette_53341_albion_street_ca_1993: {
+    id: 'london_gazette_53341_albion_street_ca_1993',
+    label:
+      'The London Gazette, Issue 53341, p. 10138 (14 June 1993) — Stoke-on-Trent City Council Section 69 notice designating the Albion Street Conservation Area including Hanley Town Hall, Victoria Hall, and Bethesda Methodist Church',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 53341, p. 10138 (14 Jun 1993)',
+    url: 'https://www.thegazette.co.uk/London/issue/53341/page/10138',
+  },
+  london_gazette_54009_hanley_civic_1995: {
+    id: 'london_gazette_54009_hanley_civic_1995',
+    label:
+      'The London Gazette, Issue 54009, p. 5712 (1995) — Statutory notice concerning Hanley civic and theatre company orders',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 54009, p. 5712 (1995)',
+    url: 'https://www.thegazette.co.uk/London/issue/54009/page/5712',
+  },
+  hansard_1917_12_12_victoria_hall_hanley: {
+    id: 'hansard_1917_12_12_victoria_hall_hanley',
+    label:
+      'UK Parliament Hansard (HC Deb 12 December 1917, Vol. 100) — Prohibited Meeting, Hanley: parliamentary question on refusal of Victoria Hall, Hanley',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 12 December 1917 Vol. 100 (Victoria Hall, Hanley)',
+    url: 'https://hansard.parliament.uk/Commons/1917-12-12/debates/eb0e6942-b717-43c9-bf78-b3ff09b3e24f/debate',
+  },
+  hansard_1949_11_21_theatre_royal_hanley_licence: {
+    id: 'hansard_1949_11_21_theatre_royal_hanley_licence',
+    label:
+      'UK Parliament Hansard (HC Deb 21 November 1949, Vol. 470) — Theatre Royal, Hanley: Hugh Fraser MP questioning refusal of a post-fire rebuilding licence for the theatre serving over 500,000 people',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 21 November 1949 Vol. 470 (Theatre Royal, Hanley)',
+    url: 'https://hansard.parliament.uk/Commons/1949-11-21/debates/59859192-4125-4c50-b49d-c2e4f360d5b2/TheatreRoyalHanky',
+  },
+  hansard_1977_06_27_hanley_museum_works: {
+    id: 'hansard_1977_06_27_hanley_museum_works',
+    label:
+      'UK Parliament Hansard (HC Deb 27 June 1977) — Local Authorities (Restoration of Works Powers) Bill referencing the Hanley Museum scheme',
+    repository: 'UK Parliament (Hansard)',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 27 June 1977 (Hanley Museum Scheme)',
+    url: 'https://hansard.parliament.uk/Commons/1977-06-27/debates/a3d7683e-75d4-4c46-bdb0-62c6b2c7c28a/debate',
+  },
+  ia_beresford_hope_1863_hanley_town_hall_lecture: {
+    id: 'ia_beresford_hope_1863_hanley_town_hall_lecture',
+    label:
+      'A. J. B. Beresford Hope, The World’s Debt to Art (1863) — published lecture delivered at Hanley Town Hall in aid of the Albert Memorial Fund',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA worldsdebttoartl00bere (1863)',
+    url: 'https://archive.org/details/worldsdebttoartl00bere',
+  },
+  ia_bp_trha_0001_theatre_royal_hanley_1879: {
+    id: 'ia_bp_trha_0001_theatre_royal_hanley_1879',
+    label:
+      'Internet Archive BP_TRHA_0001 (4 August 1879) — Original Theatre Royal, Hanley playbill under lessee Jas. H. Elphinstone, printed by J. Hitchings of Market Street, Hanley',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA BP_TRHA_0001 (4 Aug 1879)',
+    url: 'https://archive.org/details/BP_TRHA_0001',
+  },
+  ia_bp_trha_0005_theatre_royal_hanley_1879: {
+    id: 'ia_bp_trha_0005_theatre_royal_hanley_1879',
+    label:
+      'Internet Archive BP_TRHA_0005 (1879) — Original Theatre Royal, Hanley playbill from the 1879–1880 Hanley performance series',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA BP_TRHA_0005 (1879)',
+    url: 'https://archive.org/details/BP_TRHA_0005',
+  },
+  ia_bp_trha_0011_theatre_royal_hanley_1880: {
+    id: 'ia_bp_trha_0011_theatre_royal_hanley_1880',
+    label:
+      'Internet Archive BP_TRHA_0011 (1880) — Original Theatre Royal, Hanley playbill from the 1879–1880 Hanley performance series',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA BP_TRHA_0011 (1880)',
+    url: 'https://archive.org/details/BP_TRHA_0011',
+  },
 } as const satisfies Record<string, SourceRecord>;

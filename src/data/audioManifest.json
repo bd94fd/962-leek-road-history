@@ -2364,6 +2364,198 @@
         ],
         "revision": 2
       }
+    },
+    "story:bucknall-farms-allotments-charities": {
+      "male": {
+        "src": "/audio/male/story-bucknall-farms-allotments-charities.mp3",
+        "durationSec": 103.52,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.5
+          },
+          {
+            "startSec": 4.1,
+            "endSec": 36.07
+          },
+          {
+            "startSec": 36.49,
+            "endSec": 74.45
+          },
+          {
+            "startSec": 74.87,
+            "endSec": 103.52
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-bucknall-farms-allotments-charities.mp3",
+        "durationSec": 92.74,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.83
+          },
+          {
+            "startSec": 3.43,
+            "endSec": 31.29
+          },
+          {
+            "startSec": 31.71,
+            "endSec": 67.21
+          },
+          {
+            "startSec": 67.63,
+            "endSec": 92.74
+          }
+        ],
+        "revision": 2
+      }
+    },
+    "story:hanley-fire-brigade-and-berry-hill-rescue": {
+      "male": {
+        "src": "/audio/male/story-hanley-fire-brigade-and-berry-hill-rescue.mp3",
+        "durationSec": 85.72,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.26
+          },
+          {
+            "startSec": 4.86,
+            "endSec": 27.84
+          },
+          {
+            "startSec": 28.26,
+            "endSec": 53.88
+          },
+          {
+            "startSec": 54.3,
+            "endSec": 85.72
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-hanley-fire-brigade-and-berry-hill-rescue.mp3",
+        "durationSec": 85.55,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.92
+          },
+          {
+            "startSec": 4.52,
+            "endSec": 26.13
+          },
+          {
+            "startSec": 26.55,
+            "endSec": 52.88
+          },
+          {
+            "startSec": 53.3,
+            "endSec": 85.55
+          }
+        ],
+        "revision": 2
+      }
+    },
+    "story:corridor-sporting-grounds-and-clubs": {
+      "male": {
+        "src": "/audio/male/story-corridor-sporting-grounds-and-clubs.mp3",
+        "durationSec": 109.41,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.94
+          },
+          {
+            "startSec": 4.54,
+            "endSec": 40.36
+          },
+          {
+            "startSec": 40.78,
+            "endSec": 74.49
+          },
+          {
+            "startSec": 74.91,
+            "endSec": 109.41
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-sporting-grounds-and-clubs.mp3",
+        "durationSec": 97.2,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.45
+          },
+          {
+            "startSec": 4.05,
+            "endSec": 34.02
+          },
+          {
+            "startSec": 34.44,
+            "endSec": 65.35
+          },
+          {
+            "startSec": 65.77,
+            "endSec": 97.2
+          }
+        ],
+        "revision": 2
+      }
+    },
+    "story:hanley-markets-halls-and-theatres": {
+      "male": {
+        "src": "/audio/male/story-hanley-markets-halls-and-theatres.mp3",
+        "durationSec": 105.84,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.28
+          },
+          {
+            "startSec": 3.88,
+            "endSec": 38.85
+          },
+          {
+            "startSec": 39.27,
+            "endSec": 68.47
+          },
+          {
+            "startSec": 68.89,
+            "endSec": 105.84
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-hanley-markets-halls-and-theatres.mp3",
+        "durationSec": 99.95,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.6
+          },
+          {
+            "startSec": 3.2,
+            "endSec": 34.54
+          },
+          {
+            "startSec": 34.96,
+            "endSec": 64.93
+          },
+          {
+            "startSec": 65.35,
+            "endSec": 99.95
+          }
+        ],
+        "revision": 2
+      }
     }
   }
 }

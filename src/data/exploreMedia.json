@@ -667,5 +667,65 @@
         "w480": "/images/optimized/pasttrack_1910_1912_ancient_shepherds_milton_48508.480w.7b94948e.avif"
       }
     }
+  },
+  "pasttrack_1964_pool_house_farm_bucknall_38852.jpg": {
+    "file": "pasttrack_1964_pool_house_farm_bucknall_38852.jpg",
+    "alt": "Monochrome October 1964 Bert Bentley photograph of the historic eighteenth-century brick farmhouse and outbuildings at Pool House Farm in Bucknall",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1964_pool_house_farm_bucknall_38852.full.27791c17.webp",
+      "w480": "/images/optimized/pasttrack_1964_pool_house_farm_bucknall_38852.480w.833fec3d.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1964_pool_house_farm_bucknall_38852.full.66d483da.avif",
+        "w480": "/images/optimized/pasttrack_1964_pool_house_farm_bucknall_38852.480w.4355e47b.avif"
+      }
+    }
+  },
+  "commons_1999_hanley_fire_station_geograph_344875.jpg": {
+    "file": "commons_1999_hanley_fire_station_geograph_344875.jpg",
+    "alt": "1999 archival photograph of Hanley Fire Station on Lower Bethesda Street near the Hanley corridor, Stoke-on-Trent",
+    "variant": {
+      "width": 640,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/commons_1999_hanley_fire_station_geograph_344875.full.5f4a7990.webp",
+      "w480": "/images/optimized/commons_1999_hanley_fire_station_geograph_344875.480w.15520fd8.webp",
+      "avif": {
+        "full": "/images/optimized/commons_1999_hanley_fire_station_geograph_344875.full.590b83bd.avif",
+        "w480": "/images/optimized/commons_1999_hanley_fire_station_geograph_344875.480w.bb37bf61.avif"
+      }
+    }
+  },
+  "bfa_1937_epw053355_port_vale_ground_hanley.jpg": {
+    "file": "bfa_1937_epw053355_port_vale_ground_hanley.jpg",
+    "alt": "Interwar 30 May 1937 Aerofilms oblique monochrome aerial photograph depicting Port Vale Football Club Old Recreation Ground stands, pitch, and adjacent Hanley streets and potbanks",
+    "variant": {
+      "width": 580,
+      "height": 491,
+      "profile": "photo",
+      "full": "/images/optimized/bfa_1937_epw053355_port_vale_ground_hanley.full.22b8f2d8.webp",
+      "w480": "/images/optimized/bfa_1937_epw053355_port_vale_ground_hanley.480w.351ecf4d.webp",
+      "avif": {
+        "full": "/images/optimized/bfa_1937_epw053355_port_vale_ground_hanley.full.269c9d6f.avif",
+        "w480": "/images/optimized/bfa_1937_epw053355_port_vale_ground_hanley.480w.f6732475.avif"
+      }
+    }
+  },
+  "bfa_1929_epw027585_market_square_fountain_square_hanley.jpg": {
+    "file": "bfa_1929_epw027585_market_square_fountain_square_hanley.jpg",
+    "alt": "Interwar 18 June 1929 Aerofilms oblique monochrome aerial photograph looking down over Hanley Market Square, Fountain Square, Victorian civic buildings, and busy town-centre streets",
+    "variant": {
+      "width": 580,
+      "height": 493,
+      "profile": "photo",
+      "full": "/images/optimized/bfa_1929_epw027585_market_square_fountain_square_hanley.full.a60abc42.webp",
+      "w480": "/images/optimized/bfa_1929_epw027585_market_square_fountain_square_hanley.480w.0f9dd0c9.webp",
+      "avif": {
+        "full": "/images/optimized/bfa_1929_epw027585_market_square_fountain_square_hanley.full.e56e948f.avif",
+        "w480": "/images/optimized/bfa_1929_epw027585_market_square_fountain_square_hanley.480w.2fa28bdd.avif"
+      }
+    }
   }
 }

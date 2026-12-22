@@ -8,12 +8,12 @@ import { SOURCES } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 
 describe('Phase 5A research bundles (Notion Syncs #39–47 & Quarantined Lead Promotions)', () => {
-  it('maintains live count parity for SOURCES_COUNT (3509), GALLERY_COUNT (1781), and TIMELINE (138)', () => {
+  it('maintains live count parity for SOURCES_COUNT (3620), GALLERY_COUNT (1781), and TIMELINE (151)', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
-    expect(SOURCES_COUNT).toBe(3509);
+    expect(SOURCES_COUNT).toBe(3620);
     expect(imageManifest.length).toBe(GALLERY_COUNT);
     expect(GALLERY_COUNT).toBe(1781);
-    expect(TIMELINE.length).toBe(138);
+    expect(TIMELINE.length).toBe(151);
   });
 
   it('replaces the 1881 Sneyd predecessor with the 1942 operator on rec-sneyd-colliery-1942-explosion-inquiry', () => {

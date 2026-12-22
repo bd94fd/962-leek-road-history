@@ -406,6 +406,20 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1634-eaves-brookhouse-farms-depositions',
+    year: '1634–1636',
+    era: 'Tudor & Stuart',
+    title: 'Exchequer Depositions on "The Eeves" & Brookhouse Farms in Bucknall',
+    detail:
+      'Crown Exchequer depositions in Attorney General v Watson (1634, TNA E 134/10Chas1/East35) and Lawton v Wilson (1636, E 134/11Chas1/Hil5) record working rural holdings at "The Eeves", Brookhouse Farm, and Eaves Farms in Bucknall.',
+    landmarkId: 'eaves-farmhouse-bucknall',
+    sourceIds: [
+      'tna_e134_10chas1_east35_eeves_bucknall_1634',
+      'tna_e134_11chas1_hil5_brookhouse_eaves_1636',
+      'dro_d231m_e5086_lees_bucknall_eaves_1710',
+    ],
+  },
+  {
     id: '1672-abbey-hulton-feoffment-land-tax',
     year: '1672–1922',
     era: 'Tudor & Stuart',
@@ -430,6 +444,21 @@ export const TIMELINE: TimelineEvent[] = [
       'keele_sneyd_s2690_hulton_draft_notices_1829_40',
       'sro_d3272_1_15_2_8_bucknall_coal_lease_1848',
       'sro_d5226_61_abbey_hulton_plan_c1900',
+    ],
+  },
+  {
+    id: '1695-bucknall-charities-parish-separation',
+    year: '1695–1807',
+    era: 'Tudor & Stuart',
+    title: 'Bucknall Endowed Charities, 1718 Church Rebuilding & 1807 Parish Separation',
+    detail:
+      'Chancery pleading Finney v Stevenson (1695–1696, TNA C 6/411/25) names William Shalcross gent in Bucknall; John Ward (1843, pp. 295 & 527) records the 1714 Shallcross & Wood chapelry augmentation and 1718 stone rebuilding of St Mary’s; and the 1807 Local Act (47 Geo. III sess. 2 c. cxiv) separated Bucknall and Bagnall from Stoke-upon-Trent Rectory.',
+    landmarkId: 'st-mary-the-virgin-church-bucknall',
+    sourceIds: [
+      'tna_c6_411_25_finney_v_stevenson_1695',
+      'ward_1843_bucknall_st_marys_rebuilding',
+      'pa_yhl_1807_47g3s2n243_bucknall_bagnall_act',
+      'ia_sprs_bucknall_cum_bagnall_registers_1762_1812',
     ],
   },
   {
@@ -673,6 +702,16 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1808-hanley-simpson-factory-fire-and-1842-arson',
+    year: '1808–1842',
+    era: 'Georgian',
+    title: 'Hanley Pottery Fire Estimate (1808) & Chartist Arson Prosecution (1842)',
+    detail:
+      'Staffordshire Quarter Sessions papers preserve the 1808 fire-damage estimate for Miss Margaret Simpson’s Hanley earthenware factory (SRO Q/SB/Eph. 1808), followed in 1842 by the Treasury Solicitor prosecution The Queen v Elijah Simpson for house arson in Hanley (TNA TS 36/32/2).',
+    landmarkId: 'bethesda-methodist-chapel-hanley',
+    sourceIds: ['sro_q_sb_eph_1808_simpson_hanley_fire', 'tna_ts36_32_2_hanley_arson_1842'],
+  },
+  {
     id: '1813-turnpike-trust-bridge-directories',
     year: '1813–1875',
     era: 'Georgian',
@@ -743,6 +782,41 @@ export const TIMELINE: TimelineEvent[] = [
       'ia_petty_history_primitive_methodist_1864',
       'ukla_1855_places_of_worship_registration_act',
       'vch_staffs_vol8_pp276_307',
+    ],
+  },
+  {
+    id: '1813-hanley-market-charter-and-museum-trust',
+    year: '1813–1863',
+    era: 'Georgian',
+    title: 'Hanley Market Act (1813), 1849 Museum Trust & Borough Charter (1857)',
+    detail:
+      'Parliamentary statutes established the Hanley Market Trustees (1813), Hanley and Shelton Improvement Commissioners (1825), and the Borough of Hanley (1857), alongside the 1849 enrolled charitable trust deed for the North Staffordshire Museum and Pottery Mechanics Institute (TNA C 54/13814/20) and 1853–1863 Town Hall records.',
+    landmarkId: 'bethesda-methodist-chapel-hanley',
+    sourceIds: [
+      'uk_legislation_hanley_market_act_1813',
+      'uk_legislation_hanley_improvement_act_1825',
+      'uk_legislation_hanley_borough_charter_act_1857',
+      'tna_c54_13814_20_hanley_museum_deed_1849',
+      'tna_mh13_84_56_hanley_town_hall_1853',
+      'tna_mh13_84_192_hanley_market_trustees_1861',
+      'ia_beresford_hope_1863_hanley_town_hall_lecture',
+    ],
+  },
+  {
+    id: '1829-bentilee-bucknall-farm-sales-and-tithes',
+    year: '1829–1873',
+    era: 'Georgian',
+    title: 'Bentilee & Bucknall Farm Sales, Tithe Surveys & Glebe Exchanges',
+    detail:
+      'Stoke-on-Trent City Archives and Staffordshire RO deeds document 1829–1873 farm sales across Brownfields, Bucknall, and Holly Greave Farm in Bentilee (SD1256/FL2/829, D3272/5/20/2/50, D5226/43), complemented by Caverswall and Stoke tithe records and 1859–1889 land exchanges.',
+    landmarkId: 'brookhouse-lane-farmhouse-bucknall',
+    sourceIds: [
+      'sca_sd1256_fl2_829_brownfields_bentilee_1829',
+      'sca_sd1256_fpp7_834_bucknall_mill_auction_1834',
+      'sro_d3272_5_20_2_50_bucknall_near_yeld_1859',
+      'sro_d5226_43_holly_greave_farm_bentilee_1873',
+      'tna_ir29_32_57_caverswall_tithe_apportionment_1840',
+      'tna_maf14_28_826_bagnall_glebe_exchange_1859',
     ],
   },
   {
@@ -1485,6 +1559,23 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1879-hanley-theatres-and-victoria-hall',
+    year: '1879–1949',
+    era: 'Victorian',
+    title: 'Theatre Royal Playbills (1879–80), Victoria Hall & Grand Theatre Hanley',
+    detail:
+      'Surviving 1879–1880 Theatre Royal, Hanley playbills under lessee James H. Elphinstone (IA BP_TRHA_0001–0011), 1893–1917 Victoria Hall records, Grand Theatre (Hanley) Ltd corporate files (1920–1948), and a 21 November 1949 Hansard debate over the Theatre Royal’s refused post-fire rebuilding licence trace Hanley’s stage heritage.',
+    landmarkId: 'bethesda-methodist-chapel-hanley',
+    sourceIds: [
+      'ia_bp_trha_0001_theatre_royal_hanley_1879',
+      'london_gazette_27236_elphinstone_theatre_1900',
+      'sro_d5226_121_victoria_hall_hanley_1893',
+      'hansard_1917_12_12_victoria_hall_hanley',
+      'tna_bt31_32451_170621_grand_theatre_hanley_1920',
+      'hansard_1949_11_21_theatre_royal_hanley_licence',
+    ],
+  },
+  {
     id: '1911-bucknall-hospital-corridor',
     year: '1880–1998',
     era: 'Victorian',
@@ -1550,6 +1641,24 @@ export const TIMELINE: TimelineEvent[] = [
       'Elijah Brookes, Machinist, of 29 Abbey Road, Hanley registered Design No. 12184 (Class 1 metal goods: toasting forks) on 2 September 1884 (TNA BT 51/7/12184 / C10158607) — the earliest verified National Archives primary tradesman/resident record along the Abbey Road corridor.',
     landmarkId: '962-leek-road',
     sourceIds: ['tna_bt51_12184'],
+  },
+  {
+    id: '1885-port-vale-hanley-bowling-and-meakin-cricket',
+    year: '1885–1924',
+    era: 'Victorian',
+    title: 'Hanley Bowling Club (1885), Port Vale FC Companies & Meakin Cricket',
+    detail:
+      'Board of Trade company files record Hanley Bowling and Recreation Club Co Ltd (1885, BT 31/3557/21754) and Port Vale’s early companies (BT 31/14825/22615, BT 31/7232/51133, 1906 team photo COPY 1/502/36, 1907 Cobridge EGM), alongside Meakin cricket archives (D4245/5/1, D4998/C/5) and North Staffordshire Railway bowls medallions (RAIL 532/73).',
+    landmarkId: 'hanley-park-caldon-canal',
+    sourceIds: [
+      'tna_bt31_3557_21754_hanley_bowling_club_1885',
+      'tna_bt31_14825_22615_burslem_portvale_fc_1886',
+      'tna_bt31_7232_51133_port_vale_afc_1897',
+      'tna_copy1_502_36_burslem_port_vale_photo_1906',
+      'london_gazette_28090_port_vale_cobridge_1907',
+      'sro_d4245_5_1_meakin_cricket_scrapbook_1907',
+      'tna_rail532_73_nsr_bowls_medallions_1922',
+    ],
   },
   {
     id: '1889-abandoned-mine-plans-ubberley-petition',
@@ -2060,6 +2169,21 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1925-abbey-hulton-housing-land-acquisition',
+    year: '1925–1937',
+    era: 'Interwar & WWII',
+    title: 'Abbey Hulton 39.376-Acre Housing Acquisition (1925) & Urban Allotments',
+    detail:
+      'UK Parliament Hansard (29 June 1925) records Stoke-on-Trent Corporation’s proposal to acquire 39.376 acres of farmland for the Abbey Hulton Housing Scheme, followed by 1937 parliamentary debates on urban allotment tenure citing Stoke-on-Trent MP Ellis Smith.',
+    landmarkId: 'ash-hall-bucknall',
+    sourceIds: [
+      'hansard_1925_06_29_abbey_hulton_housing_39_acres',
+      'hansard_1937_03_18_allotments_ellis_smith',
+      'sro_d5569_1_81_normacot_allotments_1920',
+      'london_gazette_28803_hanford_allotments_1914',
+    ],
+  },
+  {
     id: '1926-bucknall-moh-sanitation-sandholes',
     year: '1926',
     era: 'Interwar & WWII',
@@ -2068,6 +2192,24 @@ export const TIMELINE: TimelineEvent[] = [
       'Stoke-on-Trent’s 1926 Medical Officer of Health report documents 616 refuse loads tipped at Bucknall Sandholes, rural cesspit-emptying intervals, attendances at the Bucknall Infant Welfare Centre, and a local scarlet fever attack rate of 2.26 per 1,000.',
     landmarkId: 'bucknall-hospital',
     sourceIds: ['wellcome_stoke_moh_1926_b30139429'],
+  },
+  {
+    id: '1927-sun-street-greyhound-stadium-hanley',
+    year: '1927–1965',
+    era: 'Interwar & WWII',
+    title: 'Sun Street Greyhound Stadium (1927–1965) & Port Vale’s 1950 Move',
+    detail:
+      'Northern Greyhound Racers (Hanley) Ltd (TNA BT 31/41131–41132/225196) operated Sun Street Greyhound Stadium from 1927 until voluntary liquidation in 1964–1965 (Gazette 43327 & 43610), while 1950–1977 Hansard debates document Port Vale’s move from Hanley’s Old Recreation Ground, school playing fields, and Stoke-on-Trent’s 1977 urban leisure pilot.',
+    landmarkId: 'hanley-park-caldon-canal',
+    sourceIds: [
+      'tna_bt31_41131_225196_northern_greyhound_fvol',
+      'tna_bt31_41132_225196_northern_greyhound_avol',
+      'london_gazette_43327_northern_greyhound_4431_1964',
+      'london_gazette_43610_northern_greyhound_1965',
+      'hansard_1950_05_22_port_vale_stadium_move',
+      'hansard_1954_07_29_stoke_playing_fields',
+      'hansard_1977_04_06_stoke_urban_leisure_pilot',
+    ],
   },
   {
     id: '1929-methodist-union-corridor-chapel-closures',
@@ -2297,6 +2439,22 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1937-holditch-mines-rescue-and-wartime-fire-force',
+    year: '1937–1945',
+    era: 'Interwar & WWII',
+    title: 'Holditch Colliery Rescue (1937) & Wartime Fire Force Area No. 25',
+    detail:
+      'Mines Department files (POWE 8/966, POWE 10/155) and London Gazette Issue 34539 record the 1937 Holditch Colliery rescue operations and Edward Medals, while TNA HO 187/534 and HO 192/944 document Stoke-on-Trent’s wartime Fire Force Area No. 25.',
+    landmarkId: 'berry-hill-colliery',
+    sourceIds: [
+      'tna_powe8_966_holditch_rescue_1937',
+      'tna_powe10_155_holditch_courage_1937',
+      'london_gazette_34539_holditch_rescue_1938',
+      'tna_ho187_534_nfs_area25_wartime',
+      'tna_ho192_944_stoke_air_raid_1942',
+    ],
+  },
+  {
     id: '1938-hanley-mining-subsidence-debates',
     year: '1938–1939',
     era: 'Interwar & WWII',
@@ -2422,6 +2580,22 @@ export const TIMELINE: TimelineEvent[] = [
       'pmc_5092785_cassel_ash_hall',
       'pmc_5092681_cassel_ash_hall',
       'pmc_2057922_cassel_ash_hall',
+    ],
+  },
+  {
+    id: '1940-wartime-allotments-and-postwar-cpos',
+    year: '1940–1967',
+    era: 'Interwar & WWII',
+    title: 'Wartime Dig-for-Victory Allotments (1940) & Post-War Farm Surveys',
+    detail:
+      'Thomas Shortland of Grove Farm, Fenton leased Water Street land for wartime allotments in December 1940 (SRO D4452/4/12/21), alongside 1941–1943 National Farm Survey parish returns (MAF 32), 1950–1952 smallholding reviews, the 1954 Wood Farm Meir CPO, and the 1964–1967 Druberry Lane allotments CPO.',
+    landmarkId: 'eaves-farmhouse-bucknall',
+    sourceIds: [
+      'sro_d4452_4_12_21_water_st_allotments_1940',
+      'tna_maf32_584_102_bagnall_farm_survey_1941',
+      'tna_maf239_101_stoke_smallholdings_1950',
+      'tna_hlg111_3404_wood_farm_meir_cpo_1954',
+      'tna_maf48_849_druberry_lane_allotments_cpo_1964',
     ],
   },
   {
@@ -2654,6 +2828,23 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1953-fire-honours-and-berry-hill-rescue-station',
+    year: '1953–1996',
+    era: 'Post-War',
+    title: 'Berry Hill Mines Rescue Station (c. 1956), Fire Honours & 1996 Combination Order',
+    detail:
+      'London Gazette honours recognised Stoke-on-Trent Fire Brigade officers William Smith (1953 O.B.E.) and John Kelly (1965 Q.F.S.M.); TNA COAL 80/96/10 (c. 1956) confirms the Berry Hill Colliery foreground building became the North Staffordshire Mines Rescue Station; Gazette Issue 54044 (1995) secured Lower Bethesda Street fire-appliance access; and S.I. 1996/2917 created the combined Stoke-on-Trent and Staffordshire fire authority.',
+    landmarkId: 'berry-hill-colliery',
+    sourceIds: [
+      'uk_legislation_fire_services_act_1947',
+      'london_gazette_39863_william_smith_obe_1953',
+      'london_gazette_43529_john_kelly_qfsm_1964',
+      'tna_coal80_96_10_berry_hill_rescue_station_1956',
+      'london_gazette_54044_lower_bethesda_fire_access_1995',
+      'uk_legislation_si_1996_2917_staffs_fire_combination',
+    ],
+  },
+  {
     id: '1954-1979-carmountside-methodist-registration',
     year: '1954–1979',
     era: 'Post-War',
@@ -2856,6 +3047,21 @@ export const TIMELINE: TimelineEvent[] = [
       'he_listed_1374602',
       'he_listed_1297938',
       'he_listed_1291067',
+    ],
+  },
+  {
+    id: '1993-albion-street-and-hanley-park-conservation',
+    year: '1993–1999',
+    era: 'Modern',
+    title: 'Albion Street Conservation Area (1993) & Hanley Park Designation (1999)',
+    detail:
+      'Stoke-on-Trent City Council designated the Albion Street Conservation Area on 14 June 1993 covering Hanley Town Hall, Victoria Hall, and Bethesda Methodist Church (Gazette 53341 p. 10138), followed by The Hanley Park Conservation Area notice on 17 May 1999 (Notice L-55487-491).',
+    landmarkId: 'bethesda-methodist-chapel-hanley',
+    sourceIds: [
+      'london_gazette_53341_albion_street_ca_1993',
+      'london_gazette_55487_hanley_park_ca_1999',
+      'tna_bt31_81811_theatre_royal_hanley_plc_1984',
+      'sca_sd1326_theatre_royal_hanley_1950_2000',
     ],
   },
   {

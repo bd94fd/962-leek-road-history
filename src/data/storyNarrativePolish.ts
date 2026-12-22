@@ -1127,6 +1127,80 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
         'Illustrates the pottery heartland that gave rise to Britain’s first national Whitley Council.',
     },
   ],
+  'bucknall-farms-allotments-charities': [
+    {
+      file: 'potteries_walks_ash_hall_big_ash_farm.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Big Ash Farm in the rural Bucknall and Ash Hall fringe above Leek Road.',
+      whyItMatters:
+        'Preserves the working farmhouse character documented across Bucknall’s seventeenth- to nineteenth-century farm deeds.',
+    },
+    {
+      file: 'commons_2015_baling_hay_off_eaves_lane_4574213.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Hay baling on open meadowland off Eaves Lane in Bucknall in 2015.',
+      whyItMatters:
+        'Shows how surviving agricultural fields above Bucknall still echo the vanished farms and wartime allotment plots.',
+    },
+  ],
+  'hanley-fire-brigade-and-berry-hill-rescue': [
+    {
+      file: 'pasttrack_berry_hill_mines_rescue_station_hanl_38316.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Bert Bentley’s May 1963 photograph of the North Staffordshire Mines Rescue Station at Berry Hill, Hanley.',
+      whyItMatters:
+        'Records the brick rescue headquarters converted from the foreground colliery building at Berry Hill.',
+    },
+    {
+      file: 'commons_2006_berry_hill_stoke_120585.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'The landscaped Berry Hill ridge above Stoke-on-Trent in 2006.',
+      whyItMatters:
+        'Contrasts today’s green hillside with the working colliery and mines rescue station that stood here.',
+    },
+  ],
+  'corridor-sporting-grounds-and-clubs': [
+    {
+      file: 'bfa_1935_epw047683_greyhound_racing_track_hanley.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'A June 1935 Aerofilms oblique aerial photograph of the Sun Street greyhound racing track in Hanley.',
+      whyItMatters:
+        'Captures the oval stadium built on the former brick and marl site during its interwar heyday.',
+    },
+    {
+      file: 'pasttrack_1964_milton_recreation_and_bowling_club_stoke_o_33180.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Milton Recreation and Bowling Club photographed in June 1964.',
+      whyItMatters:
+        'Documents the everyday neighbourhood bowls and recreation clubs that thrived along the corridor.',
+    },
+    {
+      file: 'commons_2015_meakin_cricket_club_5078882.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Meakin Cricket Club ground in North Staffordshire in 2015.',
+      whyItMatters:
+        'Connects the Meakin family’s surviving twentieth-century cricket scrapbooks to a living local ground.',
+    },
+  ],
+  'hanley-markets-halls-and-theatres': [
+    {
+      file: 'bfa_1937_epw053356_fountain_square_hanley.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'A May 1937 Aerofilms aerial view across Fountain Square and Market Square in Hanley.',
+      whyItMatters:
+        'Shows the bustling civic and market geometry created under Hanley’s 1813 and 1825 parliamentary Acts.',
+    },
+    {
+      file: 'commons_2017_bethesda_chapel_albion_street_geograph_5614250.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Bethesda Methodist Chapel on Albion Street in Hanley in 2017.',
+      whyItMatters:
+        'Stands alongside Hanley Town Hall and Victoria Hall inside the Albion Street Conservation Area designated in 1993.',
+    },
+  ],
 };
 
 /**

@@ -156,7 +156,7 @@ describe('Stories-First Rebuild Preview (Option A + Option C)', () => {
       expect(manifestFiles.has(landingHeroMedia.file)).toBe(true);
       seenCoverFiles.add(landingHeroMedia.file);
 
-      expect(LOCAL_STORY_SUMMARIES).toHaveLength(39);
+      expect(LOCAL_STORY_SUMMARIES).toHaveLength(43);
       for (const story of LOCAL_STORY_SUMMARIES) {
         expect(
           manifestFiles.has(story.heroImageFile),
@@ -170,7 +170,7 @@ describe('Stories-First Rebuild Preview (Option A + Option C)', () => {
       }
 
       // 1 distinct hero banner photo + 39 distinct story card cover photos = 40 unique photos
-      expect(seenCoverFiles.size).toBe(40);
+      expect(seenCoverFiles.size).toBe(44);
     });
 
     it('leads the Stories feed with dramatic verified stories instead of canal lift-bridge cards', async () => {

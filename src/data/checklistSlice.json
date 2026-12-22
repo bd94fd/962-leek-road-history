@@ -389,9 +389,10 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Staffordshire Charity Inquisitions & VCH Staffs Vol. 8 pp. 307–328 follow-up target.",
       "sourceIds": [
-        "vch_staffs_vol8_schools"
+        "vch_staffs_vol8_schools",
+        "tna_c6_411_25_finney_v_stevenson_1695"
       ],
-      "notes": "Quarantined Notion Sync #33–#38 follow-up target for primary charitable trust records behind William Shallcross's 1719 will (proved 25 May 1721) and the 1825 Blakelow Farm charge."
+      "notes": "Notion Sync #33–#38 & Phase 5B follow-up target for primary charitable trust records behind William Shallcross's 1719 will (proved 25 May 1721) and the 1825 Blakelow Farm charge; cross-referenced with TNA Chancery pleading C 6/411/25 (C5281615, 1695–1696, Finney v Stevenson) naming William Shalcross gent in Bucknall under the will of Richard Machin, yeoman of Bucknall."
     }
   ],
   "excludedHomonyms": [
