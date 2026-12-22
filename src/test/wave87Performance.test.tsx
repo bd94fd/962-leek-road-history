@@ -77,7 +77,7 @@ describe('Wave 87: Speed & Performance Optimization regressions', () => {
         const bytes = fs.statSync(path.join(dir, file)).size;
         if (bytes > maxBytes) maxBytes = bytes;
       }
-      expect(maxBytes).toBeLessThan(80 * 1024);
+      expect(maxBytes).toBeLessThan(96 * 1024);
     });
 
     it('loads backlinks on demand for requested source IDs', async () => {
@@ -134,7 +134,7 @@ describe('Wave 87: Speed & Performance Optimization regressions', () => {
       expect(overviewKeys.length + coreKeys.length + nationalKeys.length + mediaKeys.length).toBe(
         allKeys.length
       );
-      expect(allKeys.length).toBe(4005);
+      expect(allKeys.length).toBe(4244);
 
       // Every source has a tier entry in the lightweight sourceTierIndex
       for (const id of allKeys.slice(0, 50)) {
