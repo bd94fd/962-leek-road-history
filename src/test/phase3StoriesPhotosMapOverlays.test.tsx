@@ -25,7 +25,7 @@ function extractYear(dateStr: string | undefined): number | null {
 }
 
 describe('Phase 3 — Stories, Photos, Then & Now Comparisons & Map Overlays', () => {
-  it('Item 1: excludes wider_potteries_unpinned images from story heroes, galleries, and inline cues, with zero cover-to-inline overlap', () => {
+  it('Item 1: excludes wider_potteries_unpinned images from story heroes and inline cues, with zero cover-to-inline overlap', () => {
     for (const story of LOCAL_STORIES) {
       const heroMeta = manifestByFile.get(story.heroImageFile) as
         | { linkageScope?: string }
@@ -34,14 +34,6 @@ describe('Phase 3 — Stories, Photos, Then & Now Comparisons & Map Overlays', (
         heroMeta?.linkageScope,
         `${story.id} hero ${story.heroImageFile} must not be wider_potteries_unpinned`
       ).not.toBe('wider_potteries_unpinned');
-
-      for (const file of story.galleryImageFiles ?? []) {
-        const meta = manifestByFile.get(file) as { linkageScope?: string } | undefined;
-        expect(
-          meta?.linkageScope,
-          `${story.id} gallery ${file} must not be wider_potteries_unpinned`
-        ).not.toBe('wider_potteries_unpinned');
-      }
 
       const inlineCues = getInlinePhotosForStory(story.id);
       for (const cue of inlineCues) {
@@ -57,18 +49,18 @@ describe('Phase 3 — Stories, Photos, Then & Now Comparisons & Map Overlays', (
     }
   });
 
-  it('Item 2: resolves every story in LOCAL_STORIES via getStoriesForLandmark(story.landmarkId)', () => {
+  it('Item 2: resolves every story in LOCAL_STORIES to a unique landmarkId via getStoriesForLandmark(story.landmarkId)', () => {
     for (const story of LOCAL_STORIES) {
       const linked = getStoriesForLandmark(story.landmarkId);
       expect(
         linked.some((s) => s.id === story.id),
         `Story ${story.id} must resolve via getStoriesForLandmark("${story.landmarkId}")`
       ).toBe(true);
+      expect(
+        linked.length,
+        `Landmark "${story.landmarkId}" must map cleanly to a single story`
+      ).toBe(1);
     }
-    expect(getStoriesForLandmark('northwood-park-hanley').length).toBeGreaterThanOrEqual(2);
-    expect(
-      getStoriesForLandmark('hanley-deep-pit-central-forest-park').length
-    ).toBeGreaterThanOrEqual(2);
   });
 
   it('Item 3: pairs historic & modern photos on all 4 Story-linked pins and keeps Milton pub excluded from Bucknall Travellers Rest', () => {

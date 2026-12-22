@@ -4,6 +4,7 @@ import type { NarratorVoice } from '../contexts/audioTourTypes';
 import type { WalkingAdventureId } from '../data/localStoriesIndex';
 import type { CanonicalGuidedTourId } from '../data/mapRegistry';
 import { buildStoryManifestUrl } from '../data/storyManifestVersion';
+import { getInlinePhotosForStory } from '../data/storyNarrativePolish';
 import { detectAvifSupport } from './avifSupport';
 import { getExploreMediaVariant } from './exploreMedia';
 import { hydrateImageVariant, type RawImageVariantEntry } from './imageVariantHydration';
@@ -263,9 +264,9 @@ async function collectTieredTrailOfflineAssetUrls(
           }
         }
       }
-      if (stop.story?.galleryImageFiles) {
-        for (const galleryFile of stop.story.galleryImageFiles) {
-          const galleryUrl = resolveMobileGalleryImage(galleryFile);
+      if (stop.story) {
+        for (const cue of getInlinePhotosForStory(stop.story.id)) {
+          const galleryUrl = resolveMobileGalleryImage(cue.file);
           if (galleryUrl && !requiredSet.has(galleryUrl)) {
             gallerySet.add(galleryUrl);
           }

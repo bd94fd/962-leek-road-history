@@ -376,11 +376,7 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
   'corridor-nonconformist-chapels': ['bethesda-chapel-albion-street-1964'],
   'corridor-home-front-civil-defence': ['ash-hall-bucknall-cassel-hospital'],
   'corridor-post-office-savings-building-societies': ['bucknall-new-road-hanley'],
-  'shelton-bar-ironworks-and-corridor-industry': [
-    'central-forest-park-hanley-deep-pit',
-    'central-forest-park-post-reclamation',
-  ],
-  'corridor-friendly-societies-unions-whitley-council': ['northwood-park-terrace'],
+  'shelton-bar-ironworks-and-corridor-industry': ['etruria-gasworks-bridge-116'],
   'corridor-sporting-grounds-and-clubs': [
     'hanley-park-caldon-canal',
     'hanley-park-canal-towpath-footbridge',

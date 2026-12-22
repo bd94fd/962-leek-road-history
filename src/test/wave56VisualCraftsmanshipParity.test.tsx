@@ -30,6 +30,7 @@ import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
 import { ENRICHED_LOCAL_STORIES, WALKING_ADVENTURES } from '../data/localStories';
 import { buildNlsSideBySideUrl, GUIDED_TOURS } from '../data/mapData';
 import { SOURCES } from '../data/sources';
+import { getInlinePhotosForStory } from '../data/storyNarrativePolish';
 import { buildCollectionExport } from '../utils/dataExport';
 import { LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
 import { buildHashState, parseHashState } from '../utils/hashState';
@@ -82,15 +83,19 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
 
   it('#1 StoryReaderModal renders matte metadata strip below matte frame and above caption', async () => {
     const { shouldUseArchivalMatte } = await import('../utils/mediaFraming');
+    const storyFiles = (s: (typeof ENRICHED_LOCAL_STORIES)[number]) => [
+      s.heroImageFile,
+      ...getInlinePhotosForStory(s.id).map((c) => c.file),
+    ];
     const baseStory = ENRICHED_LOCAL_STORIES.find((s) =>
-      s.galleryImageFiles?.some((f) =>
-        shouldUseArchivalMatte(GALLERY_BY_FILE.get(f)?.variant, 16 / 10)
-      )
+      storyFiles(s).some((f) => shouldUseArchivalMatte(GALLERY_BY_FILE.get(f)?.variant, 16 / 10))
     );
     expect(baseStory).toBeDefined();
-    const portraitFile = baseStory?.galleryImageFiles?.find((f) =>
-      shouldUseArchivalMatte(GALLERY_BY_FILE.get(f)?.variant, 16 / 10)
-    );
+    const portraitFile = baseStory
+      ? storyFiles(baseStory).find((f) =>
+          shouldUseArchivalMatte(GALLERY_BY_FILE.get(f)?.variant, 16 / 10)
+        )
+      : undefined;
     expect(portraitFile).toBeDefined();
     const matteStory = {
       ...(baseStory ?? ENRICHED_LOCAL_STORIES[0]),

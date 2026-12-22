@@ -11,6 +11,7 @@ import { AudioTourShellProvider } from '../contexts/AudioTourShellProvider';
 import imageVariantsJson from '../data/imageVariants.json';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
 import { LOCAL_STORY_SUMMARIES, WALKING_ADVENTURES_INDEX } from '../data/localStoriesIndex';
+import { getInlinePhotosForStory } from '../data/storyNarrativePolish';
 import { getExploreMediaVariant } from '../utils/exploreMedia';
 import { hydrateImageVariantsMap, type RawImageVariantEntry } from '../utils/imageVariantHydration';
 import {
@@ -694,15 +695,15 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
       expect(urls.length).toBeGreaterThan(expectedTourPlates.length);
     }
 
-    // Walking adventures include scoped core plates + mobile-sized story galleryImageFiles
+    // Walking adventures include scoped core plates + mobile-sized story inline photo cues
     const canalUrls = await captureTrailOfflineAssetUrls('trains-canal');
     for (const plateUrl of corePlateUrls) {
       expect(canalUrls).toContain(plateUrl);
     }
-    const canalStoriesWithGallery = ENRICHED_LOCAL_STORIES.filter(
-      (s) => s.adventureId === 'trains-canal' && (s.galleryImageFiles?.length ?? 0) > 0
+    const canalStoriesWithInline = ENRICHED_LOCAL_STORIES.filter(
+      (s) => s.adventureId === 'trains-canal' && getInlinePhotosForStory(s.id).length > 0
     );
-    expect(canalStoriesWithGallery.length).toBeGreaterThan(0);
+    expect(canalStoriesWithInline.length).toBeGreaterThan(0);
     expect(canalUrls.length).toBeGreaterThan(corePlateUrls.length + 5);
 
     // InlineThenNowCompare is included in TRAIL_CODE_CHUNK_PREFIXES while retired offlineTrails is excluded

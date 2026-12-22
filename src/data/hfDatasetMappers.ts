@@ -511,11 +511,14 @@ export function mapLocalStoryRows(stories: readonly LocalStory[]) {
     era: story.era,
     landmark_id: story.landmarkId,
     hero_image_file: story.heroImageFile,
-    gallery_image_files: story.galleryImageFiles ?? [],
+    gallery_image_files: [],
     gallery_query: story.galleryQuery ?? null,
+    tone: story.tone ?? null,
     paragraphs: story.paragraphs,
     spot_today: story.spotToday,
     did_you_know: story.didYouKnow,
+    open_questions: story.openQuestions ?? [],
+    matched_films: story.matchedFilms ?? [],
     source_ids: story.sourceIds,
   }));
 }

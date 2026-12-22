@@ -45,16 +45,14 @@ describe('Story Photos, Same-Place Sliders, Map Spotlight & Audio-Sync Polish', 
         expect(explanation?.whyItChanged.trim().length).toBeGreaterThan(20);
       }
 
-      // Inline photos must exist in imageManifest and that story's galleryImageFiles, with valid paragraphIndex
-      const gallerySet = new Set(story.galleryImageFiles);
+      // Inline photos must exist in imageManifest (with valid paragraphIndex and zero cover overlap)
       const inlinePhotos = getInlinePhotosForStory(story.id);
       totalInlinePhotos += inlinePhotos.length;
       for (const cue of inlinePhotos) {
         expect(manifestFiles.has(cue.file), `Missing from manifest: ${cue.file}`).toBe(true);
-        expect(
-          gallerySet.has(cue.file),
-          `Inline photo ${cue.file} not in ${story.id}.galleryImageFiles`
-        ).toBe(true);
+        expect(cue.file, `Inline photo ${cue.file} duplicates ${story.id} heroImageFile`).not.toBe(
+          story.heroImageFile
+        );
         expect(cue.paragraphIndex).toBeGreaterThanOrEqual(0);
         expect(cue.paragraphIndex).toBeLessThan(story.paragraphs.length);
         expect(cue.whatItShows.trim().length).toBeGreaterThan(15);

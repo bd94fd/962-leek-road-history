@@ -1,6 +1,9 @@
 node_modules
 dist
 .cache/
+.cache/story-research-index/
+*.duckdb
+*.duckdb.wal
 *.onnx
 *.bin
 .DS_Store
