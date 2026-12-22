@@ -127,6 +127,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'crt_1920_bw192_3_1_23_5_11_black_and_white_photog.jpg',
       'crt_1917_bw192_3_1_23_5_14_black_and_white_photog.jpg',
       'crt_1920_bw192_3_1_23_5_16_black_and_white_photog.jpg',
+      'flickr_2017_35049478986_north_staffordshire_railway_buckna.jpg',
+      'geograph_2009_disused_railway_bridge_1501953.jpg',
+      'geograph_2020_foot_road_bridge_under_the_bid_6483740.jpg',
     ],
     paragraphs: [
       'Imagine standing near the bottom of Bucknall and hearing a sharp whistle echo across the valley. In August 1859, the North Staffordshire Railway opened the Biddulph Valley line right behind the houses, first hauling heavy wagons of coal and ironstone, and from 1 June 1864 welcoming families onto the platforms of Bucknall & Northwood Station.',
@@ -190,6 +193,10 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'smg_co8028835',
       'smg_co8192760',
       'smg_co8828941',
+
+      'flickr_35049478986',
+      'geograph_p6a2_1501953',
+      'geograph_p6a2_6483740',
     ],
   },
   'narrowboats-caldon-canal': {
@@ -310,6 +317,14 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2015_botany_bay_bridge_northwood_6868772.jpg',
       'commons_2019_canal_near_abbey_hulton_6371204.jpg',
       'crt_1958_bw200_1_18_4_views_of_a_wooden_lift.jpg',
+      'flickr_2011_6258055891_ivy_house_road_motorised_lift_brid.jpg',
+      'commons_2010_caldon_canal_hanley_geograph_org_uk_16.jpg',
+      'commons_2011_caldon_canal_east_of_hanley_stoke_on_t.jpg',
+      'commons_2015_caldon_canal_east_of_hanley_stoke_on_t.jpg',
+      'commons_2015_caldon_canal_near_hanley_stoke_on_tren.jpg',
+      'geograph_2012_ivy_house_lift_bridge_caldon_c_3022063.jpg',
+      'geograph_2015_ivy_house_lift_bridge_near_han_6868821.jpg',
+      'geograph_2019_caldon_canal_east_of_birches_h_6371190.jpg',
     ],
     paragraphs: [
       'Just across from Leek Road runs the Caldon Canal—a branch of the Trent & Mersey Canal that opened in 1779 (per Canal & River Trust history) to bring limestone from the Staffordshire hills straight into the Potteries. Long before lorries existed, painted wooden narrowboats pulled by horses glided slowly along this towpath laden with stone, flint, and coal.',
@@ -392,6 +407,15 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_geograph_6371204',
       'tna_scro_d3191_1_1_caldon_canal',
       'crt_bw200_1_18_4',
+
+      'flickr_6258055891',
+      'commons_2010_caldon_canal_hanley_geograph_org',
+      'commons_2011_caldon_canal_east_of_hanley_stok',
+      'commons_2015_caldon_canal_east_of_hanley_stok',
+      'commons_2015_caldon_canal_near_hanley_stoke_o',
+      'geograph_p6a2_3022063',
+      'geograph_p6a2_6868821',
+      'geograph_p6a2_6371190',
     ],
   },
   'secret-wwi-gas-depot': {
@@ -573,6 +597,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'bfi_1947_five_towns_1947.jpg',
       'geograph_598133_hanley_ivy_house.jpg',
       'mace_1975_atv_today_16091975_shelton_steelwo.jpg',
+      'flickr_2013_20269155626_r_goodwin_sons_hanley.jpg',
     ],
     paragraphs: [
       'Right beside the Caldon Canal at the bottom of Leek Road sits one of the most remarkable working places in the neighbourhood: R. Goodwin & Sons’ Ivy House Foundry. According to local industrial history, when it opened in 1883, its first casting—poured on 20 April 1883—was 15 cage guides and 3 gig pulleys for the Hanley Colliery Company.',
@@ -597,6 +622,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'tna_coal36_91_shelton_nationalisation_1946_1949',
       'london_gazette_1951_shelton_steel_nationalisation_39156',
       'hansard_1975_02_04_shelton_beswick_closure_review',
+
+      'flickr_20269155626',
     ],
   },
   'waterwheel-flint-mill': {
@@ -748,6 +775,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2024_aerial_bucknall_park_pond.jpg',
       'commons_2010_new_finney_gardens_1878497.jpg',
       'commons_2015_new_finney_gardens_4535439.jpg',
+      'commons_2010_sign_for_the_new_finney_gardens_geogra.jpg',
+      'commons_2015_sign_for_the_new_finney_gardens_geogra.jpg',
     ],
     paragraphs: [
       'In 1845, the green fields just across the railway line were farmland bearing evocative tithe-award field names—"Sandy Finney" and "Big Finney"—along the historic Bucknall–Hanley/Shelton township boundary (documented across the 1845 Bucknall & Bagnall township tithe map on Staffordshire Past Track and the adjacent Hanley & Shelton index, with exact plot-level township attribution pending comparison of the original awards). Soon after, a nurseryman named Theophilus Cartlidge transformed 16 acres into Finney Gardens—a bustling Victorian pleasure ground.',
@@ -767,6 +796,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'the_builder_1899_finney',
       'stoke_annual_report_1935',
       'academic_cooke_2021_midland_history_potteries_sport',
+
+      'commons_2010_sign_for_the_new_finney_gardens',
+      'commons_2015_sign_for_the_new_finney_gardens',
     ],
   },
   'village-school-and-st-marys': {
@@ -873,6 +905,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'geograph_1486782_milton_the_millrace.jpg',
       'geograph_1498007_milton_weir_on_river_trent.jpg',
       'geograph_1500024_milton_river_trent_downstrea.jpg',
+      'geograph_2012_path_along_the_side_of_the_riv_3236236.jpg',
+      'geograph_2012_weir_on_the_river_trent_3236157.jpg',
     ],
     paragraphs: [
       'Before the River Trent becomes a mighty, wide river flowing past Burton, Nottingham, and all the way to the North Sea, it passes right through Bucknall as a bright, winding stream you can easily toss a Pooh-stick into.',
@@ -895,6 +929,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'tna_hlg50_2697_trent_pollution_1954_64',
 
       'london_gazette_2004_bq_leek_road_storm_overflow',
+
+      'geograph_p6a2_3236236',
+      'geograph_p6a2_3236157',
     ],
   },
   'turnpike-road-and-buses': {
@@ -940,6 +977,16 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'flickr_7217997550.jpg',
       'commons_pet_tramway_route_diagram.jpg',
       'commons_2012_joiners_square_geograph_3234047.jpg',
+      'flickr_1955_55176585871_fanfare.jpg',
+      'flickr_1958_54370096710_stonier_s_in_the_late_50s.jpg',
+      'flickr_1978_2579014356_pulling_hard.jpg',
+      'flickr_1984_19703474084_one_day_in_the_mid_1980s.jpg',
+      'flickr_1991_49642518563_nwf_ex_flare_townsend_garage_eaves.jpg',
+      'flickr_1991_49704026397_burmah_bucknall_road_stoke_on_tren.jpg',
+      'flickr_2009_14766694526_6727_vt_scragg_bucknall_st.jpg',
+      'flickr_2009_8607970356_nui_6172_scragg_blue_bus_bucknall.jpg',
+      'flickr_2010_4681761919_scraggs_stoke_on_trent_5437vt.jpg',
+      'geograph_2014_leek_road_a52_4068576.jpg',
     ],
     paragraphs: [
       'More than two centuries ago, travelling between Hanley, Bucknall, and Leek meant bumping over narrow, muddy lanes. Parliamentary Turnpike Acts of 1759, 1763, 1765, 1771, 1792, 1813 (Hanley & Bucknall Turnpike Trust, accounts surviving 1822–1875), and the 1840 Stoke-to-Endon road Act—under which the new road to Leek from Glebe Street was built by 1842, with its railway bridge added in 1868—created the wide valley route we know as Leek Road today.',
@@ -992,6 +1039,17 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'london_gazette_1967_heath_house_turn_44479',
       'london_gazette_1968_heath_house_turn_44516',
       'london_gazette_1999_heath_house_stopping_up',
+
+      'flickr_55176585871',
+      'flickr_54370096710',
+      'flickr_2579014356',
+      'flickr_19703474084',
+      'flickr_49642518563',
+      'flickr_49704026397',
+      'flickr_14766694526',
+      'flickr_8607970356',
+      'flickr_4681761919',
+      'geograph_p6a2_4068576',
     ],
   },
   'canal-milemarker-winding-hole': {
@@ -1011,6 +1069,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'crt_1969_bw200_1_18_12_etruria_junction_2.jpg',
       'commons_2015_caldon_canal_hanley_4578284.jpg',
       'crt_bw200_1_18_14.jpg',
+      'geograph_2023_mile_marker_caldon_canal_hanle_7522324.jpg',
     ],
     paragraphs: [
       'Here is a great canal puzzle: a traditional narrowboat is only 7 feet wide, but it can be up to 70 feet long—longer than two double-decker buses! On a narrow canal like the Caldon, you simply cannot do a U-turn.',
@@ -1026,6 +1085,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'tna_cou1_231',
       'commons_caldon_milemarker_2003',
       'commons_birches_head_winding_hole_2019',
+
+      'geograph_p6a2_7522324',
     ],
   },
   'bucknall-hospital-and-ash-hall': {
@@ -1055,6 +1116,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'flickr_29940333935.jpg',
       'flickr_29857441901.jpg',
       'potteries_ash_hall_new_houses.jpg',
+      'flickr_2016_29313190924_bucknall_hospital_stoke_on_trent_s.jpg',
+      'flickr_2016_29906268496_bucknall_hospital_stoke_on_trent_s.jpg',
     ],
     paragraphs: [
       'Built on airy high ground off Eaves Lane to serve Hanley, Stoke, and Fenton, Bucknall Hospital was designed around detached brick pavilion wards so fresh hillside air could circulate between patients with scarlet fever, diphtheria, and typhoid. The 1902 Wellcome Collection architectural block plan maps every ward, administrative block, and laundry yard on the ridge, while Hanley Medical Officer of Health annual reports record 122 scarlet fever removals to Bucknall Hospital in 1893, 121 removals in 1894—when mortality stood at 1.6% in hospital versus 7.3% among cases nursed at home—279 removals in 1898, and 1904 Joint Hospital Board typhoid bed plans alongside Bucknall New Road returns.',
@@ -1102,6 +1165,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'wellcome_stoke_moh_1913_b30139314',
       'wellcome_stoke_moh_1939_b30139508',
       'wellcome_stoke_moh_1963_b30139740',
+
+      'flickr_29313190924',
+      'flickr_29906268496',
     ],
   },
   'statutory-heritage-caldon-and-abbey': {
@@ -1189,6 +1255,13 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_1965_recycling_shraff_stoke_on_trent_33584.jpg',
       'commons_2017_millrise_road_milton.jpg',
       'commons_2015_redhills_bridge_milton_6868599.jpg',
+      'flickr_1975_26592027585_british_rail_24054_milton_junction.jpg',
+      'flickr_1986_51404818747_lms_milton_junction_signal_box_nsr.jpg',
+      'commons_2009_caldon_canal_near_milton_stoke_on_tren.jpg',
+      'commons_2019_caldon_canal_approaching_milton_stoke.jpg',
+      'commons_2019_caldon_canal_at_milton_stoke_on_trent.jpg',
+      'commons_2019_caldon_canal_near_milton_in_stoke_on_t.jpg',
+      'commons_2019_caldon_canal_near_milton_stoke_on_tren.jpg',
     ],
     paragraphs: [
       'Follow the Caldon Canal north-east from Bucknall and you arrive at Milton, a busy valley crossroads documented as early as 1724–1806 in Staffordshire Record Office Sparrow Papers recording Milton Mill and Hugh Ford’s Milton estate. By the mid-nineteenth century, the Caldon Canal wharves, timber lift bridges, and the North Staffordshire Railway’s Stoke-to-Leek branch turned this quiet settlement into a thriving industrial junction.',
@@ -1215,6 +1288,14 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
 
       'london_gazette_1975_allied_insulators_46480',
       'commons_geograph_6868599',
+
+      'flickr_26592027585',
+      'flickr_51404818747',
+      'commons_2009_caldon_canal_near_milton_stoke_o',
+      'commons_2019_caldon_canal_approaching_milton',
+      'commons_2019_caldon_canal_at_milton_stoke_on',
+      'commons_2019_caldon_canal_near_milton_in_stok',
+      'commons_2019_caldon_canal_near_milton_stoke_o',
     ],
   },
   'hanley-park-and-joiners-square': {
@@ -1274,6 +1355,13 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2016_hanley_park_lake_5182764.jpg',
       'commons_2015_leek_road_joiners_square_4520527.jpg',
       'commons_2024_aerial_view_of_hanley_town_hall.jpg',
+      'flickr_2005_6766137551_joiners_square_hanley.jpg',
+      'flickr_2023_53295100171_all_saints_church_joiners_square_h.jpg',
+      'commons_2013_caldon_canal_hanley_park_geograph_org.jpg',
+      'commons_2015_caldon_canal_south_of_hanley_stoke_on.jpg',
+      'commons_2016_hanley_park_caldon_canal_geograph_org.jpg',
+      'commons_2019_caldon_canal_in_hanley_park_stoke_on_t.jpg',
+      'geograph_2009_industry_and_canal_near_joiner_6088530.jpg',
     ],
     paragraphs: [
       'Heading south-west along Leek Road and the Caldon Canal brings you into the wider southern corridor gateway around Joiners Square and Hanley Park—distinct from Bucknall village and Trent Terrace itself, yet directly linked to them by the same turnpike road, canal towpath, and commuter bus routes. Archival deeds and London Gazette notices document Joiners Square from an 1863 ceramic patent and an 1867 Honey Field conveyance through Bullers Ltd.’s Joiners Square Works and the Grade II listed Church of All Saints.',
@@ -1342,6 +1430,14 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_geograph_4520527',
       'london_gazette_4245098_caldon_hanley_park_2022',
       'commons_2024_aerial_view_of_hanley_town_hal',
+
+      'flickr_6766137551',
+      'flickr_53295100171',
+      'commons_2013_caldon_canal_hanley_park_geograp',
+      'commons_2015_caldon_canal_south_of_hanley_sto',
+      'commons_2016_hanley_park_caldon_canal_geograp',
+      'commons_2019_caldon_canal_in_hanley_park_stok',
+      'geograph_p6a2_6088530',
     ],
   },
   'corridor-inns-and-pubs': {
@@ -1377,6 +1473,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'mace_1964_midland_montage_30071964_wakes_fortnig.jpg',
       'commons_1950_cobridge_greyhound_stadium_c_1950.jpg',
       'commons_2025_aerial_view_of_bet_365_stadium.jpg',
+      'geograph_2015_sign_for_the_travellers_rest_4535450.jpg',
     ],
     paragraphs: [
       'Long before community centres or civic halls existed, local alehouses and roadside inns were the everyday meeting places of the Bucknall and Leek Road corridor. Staffordshire Quarter Sessions alehouse recognisances already record licensed alehouses across Pirehill North in 1618, while local deeds from 1788 to 1856 trace the Bowling Green Inn in Bucknall alongside the 1878 sale of the Far Green Plough Inn. White’s 1834 Directory of Staffordshire names three Bucknall inns—the Red Lion under William Ford (a generation earlier than William Austin in 1851, without assuming premises continuity), the Bowling Green under Ralph Scragg, and the Dog and Partridge under Joseph Scragg, also a butcher—together with John Brownsword’s combined beerhouse and blacksmith shop, the earliest printed directory attestation naming a Bucknall beerhouse keeper.',
@@ -1412,6 +1509,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'mace_1964_midland_montage_30071964_wakes_fortnig',
       'commons_1950_cobridge_greyhound_stadium_c_1',
       'commons_2025_aerial_view_of_bet_365_stadium',
+
+      'geograph_p6a2_4535450',
     ],
   },
   'deep-pit-sneyd-and-mossfield-disasters': {
@@ -1478,6 +1577,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2024_arial_view_of_central_forest_park.jpg',
       'bgs_1906_sheet123_stoke_upon_trent_solid_1003264.jpg',
       'bgs_1924_sheet123_stoke_upon_trent_drift_1004042.jpg',
+      'flickr_1959_52035605112_grey_day_modernism_sneyd_colliery.jpg',
+      'commons_2026_the_1942_sneyd_colliery_disaster_memor.jpg',
+      'commons_2026_1942_sneyd_colliery_disaster_memoriall.jpg',
     ],
     paragraphs: [
       'Beyond Bucknall’s own local pits, families along Leek Road and Northwood worked across the wider North Staffordshire coalfield—including Hanley Deep Pit (now Central Forest Park), Berry Hill Colliery, Mossfield Colliery, and Sneyd Colliery in Burslem. Primary records capture both extraordinary underground courage and devastating tragedy: on 23 August 1935, a London Gazette notice recorded an Edward Medal gallantry award following a roof fall at Hanley Deep Colliery.',
@@ -1526,6 +1628,10 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'bgs_mapsportal_1003264',
       'bgs_mapsportal_1004042',
       'bgs_mra_northwood_colliery',
+
+      'flickr_52035605112',
+      'commons_2026_the_1942_sneyd_colliery_disaster',
+      'commons_2026_1942_sneyd_colliery_disaster_mem',
     ],
   },
   'carmountside-and-bucknall-war-memorials': {
@@ -1549,6 +1655,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'potteries_2011_carmount_1_three_of_the_four_gospe_pot015.jpg',
       'potteries_2011_carmount_2_carved_from_sandstone_i_pot016.jpg',
       'potteries_2011_carmount_3_art_deco_in_stoke_on_tr_pot017.jpg',
+      'flickr_2018_39205759582_carmountside_ww2_fallen_panel_1.jpg',
+      'flickr_2018_39205759052_carmountside_ww2_fallen_panel_2.jpg',
     ],
     paragraphs: [
       'Across the Bucknall, Northwood, Birches Head, and Carmountside corridor, five verified War Memorials Online entries anchor local remembrance of both World Wars. High in Bucknall village stands the Bucknall War Memorial obelisk, joined by parish memorials at Holy Trinity, Northwood and St Matthew’s, Birches Head, alongside Royal Marines Labour Corps WWI attestations for Northwood-born men John Challinor and Joseph Bailey.',
@@ -1581,6 +1689,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'thepotteries_w81_pot_015',
       'thepotteries_w81_pot_016',
       'thepotteries_w81_pot_017',
+
+      'flickr_39205759582',
+      'flickr_39205759052',
     ],
   },
   'potteries-unrest-1842-and-clean-air': {
@@ -1792,6 +1903,10 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'mace_1979_victoria_methodist_sunday_school_queen.jpg',
       'mace_1975_victoria_methodist_sunday_school_queen.jpg',
       'mace_1971_victoria_methodist_queen_1971.jpg',
+      'flickr_1975_24654240278_hanley.jpg',
+      'flickr_1975_26748919679_hanley.jpg',
+      'flickr_2011_5980921831_potteries_loop_line_hanley_junctio.jpg',
+      'commons_1960_waterloo_road_nsr.jpg',
     ],
     paragraphs: [
       'Just west of the Caldon Canal, Northwood began as a Georgian and early-Victorian hamlet along Keelings Lane, where Staffordshire Record Office and Stoke City Archives deeds (1784–1854) trace messuages built on manor waste and potter William Ridgway’s pre-1829 Northwood settlement. As the population expanded, Holy Trinity Church (1848) and a cluster of National, Methodist, Council, and Junior schools (1857–1971) became the heart of the neighbourhood. Beyond elementary classrooms at Broom Street, Cauldon Road, Glass Street, Wellington Road, and Eastwood Vale (whose 1888–1911 infants punishment book survives in Stoke-on-Trent City Archives), corridor youths progressed to Hanley School of Design (1866–1902), Hanley Higher Grade School (1892–1905), the Potteries Pupil Teachers’ Centre (1899–1902), Hanley Technical Evening School (1921–1926), and Hanley Secondary/High School—until coal-mining subsidence prompted £22,000 of reinforced-concrete school underpinning in 1937 and the post-war displacement of Hanley High School boys documented in Parliament in April 1945.',
@@ -1863,6 +1978,11 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'mace_1979_victoria_methodist_sunday_school_queen',
       'mace_1975_victoria_methodist_sunday_school_queen',
       'mace_1971_victoria_methodist_queen_1971',
+
+      'flickr_24654240278',
+      'flickr_26748919679',
+      'flickr_5980921831',
+      'commons_1960_waterloo_road_nsr',
     ],
   },
   'botteslow-eastwood-industrial-corridor': {
@@ -1880,6 +2000,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2019_potteries_berry_hill_fields_geograph_6736792.jpg',
       'commons_2017_former_wedgwood_bullers_works_hanley_5564155.jpg',
       'commons_2024_aerial_view_of_fenton_industrial_c.jpg',
+      'flickr_2001_8565874965_howson_street_now_demolished.jpg',
+      'geograph_2019_derelict_factory_buildings_by_6369634.jpg',
     ],
     paragraphs: [
       'South-west of Trent Terrace, where Leek Road crosses the Caldon Canal and descends towards Joiners Square, Botteslow Street and Eastwood Road formed one of Hanley’s densest Victorian industrial belts. Canal wharves, flint mills, iron foundries, and earthenware manufactories clustered tightly beside the water so coal, clay, and finished crates could move straight between kiln and narrowboat.',
@@ -1920,6 +2042,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'bgs_mra_botteslow_colliery',
       'tna_scro_d5226_76_77_fenton_rd_caldon',
       'commons_2024_aerial_view_of_fenton_industri',
+
+      'flickr_8565874965',
+      'geograph_p6a2_6369634',
     ],
   },
   'eastwood-emma-bridgewater-pottery': {
@@ -1945,6 +2070,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_ogden_street_17676.jpg',
       'pasttrack_harley_street_hanley_17665.jpg',
       'bfa_epw028009.jpg',
+      'commons_2015_bottle_kilns_south_east_of_hanley_in_s.jpg',
+      'commons_2015_bottle_kilns_eastwood_area_of_hanley_g.jpg',
+      'commons_2019_preserved_bottle_kilns_south_east_of_h.jpg',
     ],
     paragraphs: [
       'West of Trent Terrace, following the Caldon Canal towpath into the wider Hanley and Lichfield Street industrial corridor brings you directly alongside the Victorian Eastwood pottery district. Though outside Bucknall village itself, Eastwood formed the everyday ceramic workplace and canal-side neighbour for generations of families travelling down Leek Road and across Ivy House Bridge.',
@@ -1973,6 +2101,10 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'london_gazette_1925_johnson_bros_trent_pottery_33016',
       'ia_pottery_gazette_v34_1909_johnson_bros',
       'ia_pottery_gazette_v36_1911_johnson_bros',
+
+      'commons_2015_bottle_kilns_south_east_of_hanle',
+      'commons_2015_bottle_kilns_eastwood_area_of_ha',
+      'commons_2019_preserved_bottle_kilns_south_eas',
     ],
   },
   'hanley-pottery-bucknall-new-road': {
@@ -2085,6 +2217,14 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'bfa_1951_eaw038499_the_kirkhams_ltd_earth.jpg',
       'commons_2026_aerial_view_of_gladstone_pottery_m.jpg',
       'commons_2024_aerial_view_of_longton_park_pond.jpg',
+      'flickr_1975_52976988873_hanley_stoke_on_trent_summer_1975.jpg',
+      'flickr_1975_24654706808_hanley.jpg',
+      'flickr_1991_49595498977_texaco_bucknall_new_rd_hanley_stok.jpg',
+      'commons_1999_bottle_kiln_at_dudson_pottery_hanley_g.jpg',
+      'commons_2007_enclosed_bottle_kiln_smithfield_potter.jpg',
+      'commons_2010_preserved_bottle_ovens_hanley_geograph.jpg',
+      'commons_2010_bottle_ovens_kilns_hanley_geograph_org.jpg',
+      'commons_2017_bottle_kilns_hanley_geograph_org_uk_55.jpg',
     ],
     paragraphs: [
       'Just west of Trent Terrace and Bucknall, Bucknall New Road climbs into the wider Hanley potbank district—context outside Bucknall parish itself, yet the main westward artery linking Trent Terrace residents to Hanley’s factories, markets, and civic centre. Interwar and 18 May 1951 Britain from Above Aerofilms obliques capture rows of brick bottle ovens rising directly behind terraced streets flanking Bucknall New Road.',
@@ -2202,6 +2342,15 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'bfa_eaw038499',
       'commons_2026_aerial_view_of_gladstone_potte',
       'commons_2024_aerial_view_of_longton_park_po',
+
+      'flickr_52976988873',
+      'flickr_24654706808',
+      'flickr_49595498977',
+      'commons_1999_bottle_kiln_at_dudson_pottery_ha',
+      'commons_2007_enclosed_bottle_kiln_smithfield',
+      'commons_2010_preserved_bottle_ovens_hanley_ge',
+      'commons_2010_bottle_ovens_kilns_hanley_geogra',
+      'commons_2017_bottle_kilns_hanley_geograph_org',
     ],
   },
   'bagnall-and-corridor-churches': {
@@ -2478,6 +2627,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_beverley_drive_bentilee_stoke_on_tre_28415.jpg',
       'pasttrack_dawlish_drive_bentilee_17638.jpg',
       'commons_1979_stoniers_bus_bentilee_7449819.jpg',
+      'geograph_2014_a_bend_in_dividy_road_a5272_4068646.jpg',
     ],
     paragraphs: [
       'East and south-east of Bucknall village, Dividy Road (formerly Longton Road) became the main gateway to one of Stoke-on-Trent’s largest post-war housing renewals. National Archives planning and clearance files trace the statutory roots of this rehousing from Stoke-on-Trent Planning Scheme 506 (1925–1938), Hanley Housing Confirmation Order No. 6 (1935), and Hanley Clearance Area No. 17 (1936–1937) through the 1950 Nelson Place Hanley Compulsory Purchase Order and 1951 Ubberley Road housing order, before thousands of families moved onto Beverley Drive, Ubberley Road, and Dawlish Drive.',
@@ -2509,6 +2659,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'london_gazette_43910_smoke_control_1966',
       'london_gazette_43994_ubberley_po_1966',
       'hansard_1959_01_21_ubberley_post_office',
+
+      'geograph_p6a2_4068646',
     ],
   },
   'hanley-etruria-gasworks-and-junction': {
@@ -2524,6 +2676,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2016_etruria_gas_installation_on_a53_5143886.jpg',
       'commons_2008_old_milemarker_by_the_caldon_canal_etruria_junct.jpg',
       'commons_2009_bridge_over_the_canal_to_the_etruria_industrial.jpg',
+      'flickr_1968_5352359518_etruria_c_1968.jpg',
+      'flickr_1985_3347361034_part_of_etruria_gas_works_1985.jpg',
     ],
     paragraphs: [
       'Follow the Caldon Canal west past Hanley Park and you reach its dramatic starting point at Etruria Junction, where a two-rise staircase lock drops boats straight into the Trent & Mersey Canal beside Shirley’s 1857 Etruscan Bone and Stone Mill (now the Etruria Industrial Museum). For two centuries, coal, limestone, and calcined bone passed through this busy junction to feed the Potteries’ kilns.',
@@ -2566,6 +2720,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'hansard_1946_02_19_stoke_gas_order',
       'hansard_1948_11_25_stoke_gas_order',
       'ukla_1949_stoke_utilities_local_act',
+
+      'flickr_5352359518',
+      'flickr_3347361034',
     ],
   },
   'corridor-poor-law-unions-and-workhouses': {
@@ -2615,6 +2772,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2007_bucknall_pentecostal_church_339402.jpg',
       'commons_2012_bethesda_methodist_church_hanley.jpg',
       'potteries_2001_bucknall_methodist_church_chapel_st.jpg',
+      'geograph_2009_zion_methodist_church_2449065.jpg',
     ],
     paragraphs: [
       'Long before Trent Terrace was built, Nonconformist chapels anchored community life between Bucknall, Eastwood Vale, Shelton, and Hanley. Seven pre-1837 Staffordshire non-parochial birth and baptism registers preserved at The National Archives trace Independent, Methodist New Connexion, and Wesleyan families from 1786 onward—including Hanley Tabernacle, Bethesda Chapel on Albion Street (rebuilt in 1819 as recorded in the 1848 Methodist New Connexion Jubilee), Hope Chapel Shelton, and Stoke Wesley Chapel—alongside six Chancery Close Roll charitable trust deeds enrolled between 1820 and 1872.',
@@ -2659,6 +2817,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'ia_petty_history_primitive_methodist_1864',
       'ukla_1855_places_of_worship_registration_act',
       'ukla_1929_methodist_church_union_act',
+
+      'geograph_p6a2_2449065',
     ],
   },
   'corridor-home-front-civil-defence': {
@@ -2797,6 +2957,19 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2024_eastwood_pottery_hanley_7769316.jpg',
       'smg_co23419_mass_of_cast_iron_resembli.jpg',
       'crt_1917_bw192_3_1_23_5_15_black_and_white_photog.jpg',
+      'flickr_1968_5354234752_shelton_bar_1968.jpg',
+      'flickr_1973_165621325_shelton_bar_steelworks_stoke_1973.jpg',
+      'flickr_1973_51365177217_shelton_bar_steelworks_stoke_staff.jpg',
+      'flickr_1973_53781924667_shelton_bar_steelworks_stoke_on_tr.jpg',
+      'flickr_1975_2653689860_shelton_bar_steelworks_1975.jpg',
+      'flickr_1995_47013657004_bsc_shelton_bar_steelworks_hawarde.jpg',
+      'flickr_1999_25512279387_bsc_shelton_bar_steelworks_bagnall.jpg',
+      'flickr_2000_50116307602_shelton_bar_steel_steam_finale.jpg',
+      'commons_1873_etruria1.jpg',
+      'commons_1873_etruria2.jpg',
+      'commons_1961_shelton_steelworks_by_canal_1961_a_geo.jpg',
+      'commons_1961_shelton_steelworks_by_canal_1961_b_geo.jpg',
+      'commons_2019_shelton_bar_trigpoint_geograph_org_uk.jpg',
     ],
     paragraphs: [
       'West of Bucknall parish, the wider Hanley, Eastwood Vale, and Shelton industrial corridor provided steel, brick, tile, and pottery employment for generations of Leek Road households. National Archives company and Chancery files trace Shelton Bar Ironworks from its 1875 Chancery writ and 1886 limited incorporation (with surviving liquidator accounts) through the April 1891 reconstruction into Shelton Iron, Steel & Coal Co. Ltd. in The London Gazette, a 1906 branch railway notice, 1912 colliery and ironworks electrification in The Colliery Guardian (Vols. 104 and 114), and the 12 October 1918 Ceramic Society Vol. 18 Collective Member proposal.',
@@ -2845,6 +3018,20 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'hansard_1975_02_04_shelton_beswick_closure_review',
       'smg_co23419',
       'crt_bw192_3_1_23_5_15',
+
+      'flickr_5354234752',
+      'flickr_165621325',
+      'flickr_51365177217',
+      'flickr_53781924667',
+      'flickr_2653689860',
+      'flickr_47013657004',
+      'flickr_25512279387',
+      'flickr_50116307602',
+      'commons_1873_etruria1',
+      'commons_1873_etruria2',
+      'commons_1961_shelton_steelworks_by_canal_1961',
+      'commons_1961_shelton_steelworks_by_canal_1961_2',
+      'commons_2019_shelton_bar_trigpoint_geograph_o',
     ],
   },
   'corridor-policing-courts-and-elections': {
@@ -3030,6 +3217,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     galleryImageFiles: [
       'pasttrack_berry_hill_mines_rescue_station_hanl_38316.jpg',
       'commons_2006_berry_hill_stoke_120585.jpg',
+      'geograph_2006_footpath_berryhill_fields_345823.jpg',
     ],
     paragraphs: [
       'Industrial Hanley and the North Staffordshire coalfield lived with the constant risk of fire and underground emergencies. Staffordshire Quarter Sessions records preserve an 1808 estimate of fire damage at Miss Margaret Simpson’s earthenware factory in Hanley, while an 1842 Treasury Solicitor file documents the prosecution of Elijah Simpson for house arson in Hanley during the Pottery Riots.',
@@ -3064,6 +3252,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'tna_ho287_1940_staffs_stoke_fire_1973',
       'london_gazette_54044_lower_bethesda_fire_access_1995',
       'uk_legislation_si_1996_2917_staffs_fire_combination',
+
+      'geograph_p6a2_345823',
     ],
   },
   'corridor-sporting-grounds-and-clubs': {
@@ -3075,6 +3265,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_sun_street_greyhound_stadium_hanley_39712.jpg',
       'commons_2015_meakin_cricket_club_5078882.jpg',
       'pasttrack_1964_milton_recreation_and_bowling_club_stoke_o_33180.jpg',
+      'commons_1989_eastwood_hanley_vs_accrington_stanley.jpg',
+      'geograph_2012_eastwood_football_ground_3236172.jpg',
     ],
     paragraphs: [
       'Between Hanley, Northwood, and Milton, working-class leisure grew around football grounds, greyhound tracks, cricket fields, and bowling greens. Board of Trade company files in The National Archives trace Burslem Portvale Football and Athletic Co Ltd (1886) and Port Vale Association Football Club Ltd (1897), backed by a 1906 Stationers’ Hall copyright team photograph, a December 1907 Cobridge Extraordinary General Meeting notice, a 1937 aerial view of Port Vale’s Old Recreation Ground in Hanley, and 1950–1952 Hansard debates on the club’s move out of Hanley.',
@@ -3114,6 +3306,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'hansard_1962_05_31_greyhound_betting_offices',
       'hansard_1977_04_06_stoke_urban_leisure_pilot',
       'london_gazette_55487_hanley_park_ca_1999',
+
+      'commons_1989_eastwood_hanley_vs_accrington_st',
+      'geograph_p6a2_3236172',
     ],
   },
   'hanley-markets-halls-and-theatres': {

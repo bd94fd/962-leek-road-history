@@ -11435,4 +11435,810 @@ export const MEDIA_SOURCES = {
     archiveRef: 'Commons: File:Aerial_view_of_Longton_Park_pond.jpg',
     url: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Longton_Park_pond.jpg',
   },
+  flickr_55176585871: {
+    id: 'flickr_55176585871',
+    label:
+      'Flickr: PMT Weymann Fanfare coach at Hanley Bus Station (c.1955) (c.1955, Martyn Hearson)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 55176585871',
+    url: 'https://www.flickr.com/photos/22455491@N02/55176585871/',
+  },
+  flickr_54370096710: {
+    id: 'flickr_54370096710',
+    label:
+      "Flickr: Stonier's bus in the late 1950s along the Bucknall–Hanley corridor (c.1958, Martyn Hearson)",
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 54370096710',
+    url: 'https://www.flickr.com/photos/22455491@N02/54370096710/',
+  },
+  flickr_52035605112: {
+    id: 'flickr_52035605112',
+    label:
+      'Flickr: Sneyd Colliery pit mound, Burslem (1959, photo Ewart Morris) (1959, Nigel Dale)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 52035605112',
+    url: 'https://www.flickr.com/photos/190833885@N06/52035605112/',
+  },
+  flickr_5354234752: {
+    id: 'flickr_5354234752',
+    label:
+      'Flickr: Shelton Bar Steelworks beside the Trent & Mersey Canal (1968) (1968, Ken Davis)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 5354234752',
+    url: 'https://www.flickr.com/photos/ken_davis_archive/5354234752/',
+  },
+  flickr_5352359518: {
+    id: 'flickr_5352359518',
+    label: 'Flickr: Etruria Gasworks skyline and gasholders (c.1968) (c.1968, Ken Davis)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 5352359518',
+    url: 'https://www.flickr.com/photos/ken_davis_archive/5352359518/',
+  },
+  flickr_165621325: {
+    id: 'flickr_165621325',
+    label: 'Flickr: Shelton Bar Steelworks, Stoke-on-Trent (1973) (1973, loose_grip_99)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 165621325',
+    url: 'https://www.flickr.com/photos/loose_grip_99/165621325/',
+  },
+  flickr_51365177217: {
+    id: 'flickr_51365177217',
+    label:
+      'Flickr: Shelton Bar Steelworks industrial view, Stoke-on-Trent (1973) (1973, loose_grip_99)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 51365177217',
+    url: 'https://www.flickr.com/photos/loose_grip_99/51365177217/',
+  },
+  flickr_53781924667: {
+    id: 'flickr_53781924667',
+    label:
+      'Flickr: Shelton Bar Steelworks, Stoke-on-Trent (November 1973) (November 1973, loose_grip_99)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 53781924667',
+    url: 'https://www.flickr.com/photos/loose_grip_99/53781924667/',
+  },
+  flickr_2653689860: {
+    id: 'flickr_2653689860',
+    label: 'Flickr: Shelton Bar Steelworks blast furnaces and plant (1975) (1975, Nick)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 2653689860',
+    url: 'https://www.flickr.com/photos/34517490@N00/2653689860/',
+  },
+  flickr_52976988873: {
+    id: 'flickr_52976988873',
+    label: 'Flickr: Hanley, Stoke-on-Trent streetscape in summer 1975 (1975, loose_grip_99)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 52976988873',
+    url: 'https://www.flickr.com/photos/loose_grip_99/52976988873/',
+  },
+  flickr_24654240278: {
+    id: 'flickr_24654240278',
+    label:
+      'Flickr: Hanley railway and urban corridor view (27 April 1975) (27 April 1975, David Blower)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 24654240278',
+    url: 'https://www.flickr.com/photos/90214143@N04/24654240278/',
+  },
+  flickr_26748919679: {
+    id: 'flickr_26748919679',
+    label:
+      'Flickr: Hanley Loop Line and townscape view (27 April 1975) (27 April 1975, David Blower)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 26748919679',
+    url: 'https://www.flickr.com/photos/90214143@N04/26748919679/',
+  },
+  flickr_24654706808: {
+    id: 'flickr_24654706808',
+    label: 'Flickr: Hanley industrial townscape (27 April 1975) (27 April 1975, David Blower)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 24654706808',
+    url: 'https://www.flickr.com/photos/90214143@N04/24654706808/',
+  },
+  flickr_26592027585: {
+    id: 'flickr_26592027585',
+    label:
+      'Flickr: British Rail Class 24 locomotive 24054 at Milton Junction, Stoke-on-Trent (c.1975, David Hancox)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 26592027585',
+    url: 'https://www.flickr.com/photos/124087962@N08/26592027585/',
+  },
+  flickr_2579014356: {
+    id: 'flickr_2579014356',
+    label:
+      'Flickr: PMT bus pulling up the gradient on the Stoke-on-Trent corridor (June 1978) (June 1978, Martyn Hearson)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 2579014356',
+    url: 'https://www.flickr.com/photos/22455491@N02/2579014356/',
+  },
+  flickr_19703474084: {
+    id: 'flickr_19703474084',
+    label: 'Flickr: Potteries bus scene in the mid-1980s (c.1984, Martyn Hearson)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 19703474084',
+    url: 'https://www.flickr.com/photos/22455491@N02/19703474084/',
+  },
+  flickr_3347361034: {
+    id: 'flickr_3347361034',
+    label: 'Flickr: Part of Etruria Gasworks, Stoke-on-Trent (1985) (1985, Deltabus)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 3347361034',
+    url: 'https://www.flickr.com/photos/27302738@N06/3347361034/',
+  },
+  flickr_51404818747: {
+    id: 'flickr_51404818747',
+    label:
+      'Flickr: 1880 NSR / LMS Milton Junction Signal Box photographed on 17 August 1986 (17 August 1986, Robin Stewart-Smith)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 51404818747',
+    url: 'https://www.flickr.com/photos/robin_47_sherwood/51404818747/',
+  },
+  flickr_49642518563: {
+    id: 'flickr_49642518563',
+    label:
+      'Flickr: NWF (ex-Flare) Townsend Garage, Eaves Lane, Bucknall (1991) (1991, Chris Barker)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 49642518563',
+    url: 'https://www.flickr.com/photos/131286969@N05/49642518563/',
+  },
+  flickr_49595498977: {
+    id: 'flickr_49595498977',
+    label: 'Flickr: Texaco filling station, Bucknall New Road, Hanley (1991) (1991, Chris Barker)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 49595498977',
+    url: 'https://www.flickr.com/photos/131286969@N05/49595498977/',
+  },
+  flickr_49704026397: {
+    id: 'flickr_49704026397',
+    label:
+      'Flickr: Burmah filling station, Bucknall Road, Stoke-on-Trent ST1 6AJ (1991) (1991, Chris Barker)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 49704026397',
+    url: 'https://www.flickr.com/photos/131286969@N05/49704026397/',
+  },
+  flickr_47013657004: {
+    id: 'flickr_47013657004',
+    label:
+      "Flickr: BSC Shelton Bar Steelworks — Bagnall 'Hawarden' shunting billets in Bloom Bay (19 March 1995) (19 March 1995, Robin Stewart-Smith)",
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 47013657004',
+    url: 'https://www.flickr.com/photos/robin_47_sherwood/47013657004/',
+  },
+  flickr_25512279387: {
+    id: 'flickr_25512279387',
+    label:
+      "Flickr: BSC Shelton Bar Steelworks — Bagnall 'Hawarden' in Bloom Bay (19 March 1999) (19 March 1999, Robin Stewart-Smith)",
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 25512279387',
+    url: 'https://www.flickr.com/photos/robin_47_sherwood/25512279387/',
+  },
+  flickr_50116307602: {
+    id: 'flickr_50116307602',
+    label: 'Flickr: Shelton Bar Steel & Steam Finale (8 April 2000) (8 April 2000, Gordon Edgar)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 50116307602',
+    url: 'https://www.flickr.com/photos/12a_kingmoor_klickr/50116307602/',
+  },
+  flickr_8565874965: {
+    id: 'flickr_8565874965',
+    label:
+      'Flickr: Howson Street, Eastwood / Hanley (since demolished, 2001) (2001, JOHN ROBERTSON)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 8565874965',
+    url: 'https://www.flickr.com/photos/82985778@N02/8565874965/',
+  },
+  flickr_6766137551: {
+    id: 'flickr_6766137551',
+    label: 'Flickr: Joiners Square, Hanley streetscape (2 May 2005) (2 May 2005, Stephen Dainty)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 6766137551',
+    url: 'https://www.flickr.com/photos/marneyd/6766137551/',
+  },
+  flickr_14766694526: {
+    id: 'flickr_14766694526',
+    label:
+      "Flickr: Scragg's of Bucknall coach 6727 VT (13 March 2009) (13 March 2009, Nick Mannion)",
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 14766694526',
+    url: 'https://www.flickr.com/photos/nicksbuscoach/14766694526/',
+  },
+  flickr_8607970356: {
+    id: 'flickr_8607970356',
+    label:
+      "Flickr: Scragg's Blue Bus of Bucknall NUI 6172 (13 March 2009) (13 March 2009, Nick Mannion)",
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 8607970356',
+    url: 'https://www.flickr.com/photos/nicksbuscoach/8607970356/',
+  },
+  flickr_4681761919: {
+    id: 'flickr_4681761919',
+    label:
+      "Flickr: Scragg's of Bucknall, Stoke-on-Trent 5437 VT (17 May 2010) (17 May 2010, EYBusman)",
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 4681761919',
+    url: 'https://www.flickr.com/photos/eybusman/4681761919/',
+  },
+  flickr_5980921831: {
+    id: 'flickr_5980921831',
+    label:
+      'Flickr: Potteries Loop Line Hanley Junction site (27 July 2011) (27 July 2011, fugly ucker)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 5980921831',
+    url: 'https://www.flickr.com/photos/fuglyucker/5980921831/',
+  },
+  flickr_6258055891: {
+    id: 'flickr_6258055891',
+    label:
+      'Flickr: Ivy House Road motorised lift bridge on the Caldon Canal (16 October 2011) (16 October 2011, Gary Sheldon)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 6258055891',
+    url: 'https://www.flickr.com/photos/64109888@N02/6258055891/',
+  },
+  flickr_20269155626: {
+    id: 'flickr_20269155626',
+    label:
+      'Flickr: R. Goodwin & Sons (Ivy House Foundry), Hanley (3 March 2013) (3 March 2013, tarboat)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 20269155626',
+    url: 'https://www.flickr.com/photos/93173492@N00/20269155626/',
+  },
+  flickr_29313190924: {
+    id: 'flickr_29313190924',
+    label:
+      'Flickr: Former Bucknall Hospital pavilion ward building, Stoke-on-Trent (22 September 2016) (22 September 2016, Jenna Goodwin)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 29313190924',
+    url: 'https://www.flickr.com/photos/ravenphotography2012/29313190924/',
+  },
+  flickr_29906268496: {
+    id: 'flickr_29906268496',
+    label:
+      'Flickr: Bucknall Hospital grounds and brickwork, Stoke-on-Trent (22 September 2016) (22 September 2016, Jenna Goodwin)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 29906268496',
+    url: 'https://www.flickr.com/photos/ravenphotography2012/29906268496/',
+  },
+  flickr_35049478986: {
+    id: 'flickr_35049478986',
+    label:
+      'Flickr: North Staffordshire Railway trackbed and remains at Bucknall (3 June 2017) (3 June 2017, Jason Hood)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 35049478986',
+    url: 'https://www.flickr.com/photos/133909440@N06/35049478986/',
+  },
+  flickr_53295100171: {
+    id: 'flickr_53295100171',
+    label:
+      "Flickr: All Saints' Church, Joiners Square, Hanley (29 October 2023) (29 October 2023, John Lord)",
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 53295100171',
+    url: 'https://www.flickr.com/photos/yellowbookltd/53295100171/',
+  },
+  flickr_39205759582: {
+    id: 'flickr_39205759582',
+    label:
+      'Flickr: Carmountside Crematorium WW2 Fallen Memorial Panel 1 (2018, The fallen and other military)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 39205759582',
+    url: 'https://www.flickr.com/photos/34476320@N02/39205759582/',
+  },
+  flickr_39205759052: {
+    id: 'flickr_39205759052',
+    label:
+      'Flickr: Carmountside Crematorium WW2 Fallen Memorial Panel 2 (2018, The fallen and other military)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 39205759052',
+    url: 'https://www.flickr.com/photos/34476320@N02/39205759052/',
+  },
+  flickr_54776156464: {
+    id: 'flickr_54776156464',
+    label:
+      'Flickr: Villiers Street and Bridle Path, Dresden, Stoke-on-Trent (1967) (1967, ken_davis)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 54776156464',
+    url: 'https://www.flickr.com/photos/kdphotos/54776156464/',
+  },
+  flickr_6598151037: {
+    id: 'flickr_6598151037',
+    label:
+      'Flickr: Stoke (Cockshute TMD) locomotives D5089 and D232 stabled (1972) (1972, ACTON WELLS JUNCTION)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 6598151037',
+    url: 'https://www.flickr.com/photos/actonwellsjunction/6598151037/',
+  },
+  flickr_45883151465: {
+    id: 'flickr_45883151465',
+    label:
+      'Flickr: Class 47 locomotive 47600 at Stoke-on-Trent Station (30 March 1990) (30 March 1990, Dave Sallery)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 45883151465',
+    url: 'https://www.flickr.com/photos/penmorfas/45883151465/',
+  },
+  flickr_55196246745: {
+    id: 'flickr_55196246745',
+    label:
+      "Flickr: Beyer Peacock No. 1827 and Bagnall 'Hawarden' on Foxfield Colliery hoppers (18 July 2004) (18 July 2004, Robin Stewart-Smith)",
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 55196246745',
+    url: 'https://www.flickr.com/photos/robin_47_sherwood/55196246745/',
+  },
+  flickr_50572354093: {
+    id: 'flickr_50572354093',
+    label:
+      'Flickr: Old Potteries Loop Line greenway at Kidsgrove (6 November 2020) (6 November 2020, Phil Eptlett)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 50572354093',
+    url: 'https://www.flickr.com/photos/128954870@N02/50572354093/',
+  },
+  commons_1873_etruria1: {
+    id: 'commons_1873_etruria1',
+    label:
+      'Wikimedia Commons: Etruria Ironworks blast furnaces engraving by Samuel Griffiths (1873) (1873, Samuel Griffiths)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:Etruria1.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Etruria1.jpg',
+  },
+  commons_1873_etruria2: {
+    id: 'commons_1873_etruria2',
+    label:
+      'Wikimedia Commons: Etruria Mills and ironworks engraving by Samuel Griffiths (1873) (1873, Samuel Griffiths)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:Etruria2.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Etruria2.jpg',
+  },
+  commons_1960_waterloo_road_nsr: {
+    id: 'commons_1960_waterloo_road_nsr',
+    label:
+      'Wikimedia Commons: Waterloo Road railway station on the North Staffordshire Railway Potteries Loop Line (pre-1964) (c.1960, Maccer at English Wikipedia)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:Waterloo_Road(NSR).jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Waterloo_Road(NSR).jpg',
+  },
+  commons_1961_shelton_steelworks_by_canal_1961: {
+    id: 'commons_1961_shelton_steelworks_by_canal_1961',
+    label:
+      'Wikimedia Commons: Shelton Steelworks beside the Trent & Mersey Canal, view (a) (10 April 1961) (10 April 1961, Robin Webster)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1629705 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Shelton_steelworks_by_canal%2C_1961_(a)_-_geograph.org.uk_-_1629705.jpg',
+  },
+  commons_1961_shelton_steelworks_by_canal_1961_2: {
+    id: 'commons_1961_shelton_steelworks_by_canal_1961_2',
+    label:
+      'Wikimedia Commons: Shelton Steelworks beside the Trent & Mersey Canal, view (b) (10 April 1961) (10 April 1961, Robin Webster)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1629722 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Shelton_Steelworks_by_canal%2C_1961_(b)_-_geograph.org.uk_-_1629722.jpg',
+  },
+  commons_1989_eastwood_hanley_vs_accrington_st: {
+    id: 'commons_1989_eastwood_hanley_vs_accrington_st',
+    label:
+      'Wikimedia Commons: Eastwood Hanley F.C. vs Accrington Stanley at Trentmill Road (May 1989) (May 1989, Peter Moore)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2305472 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Eastwood_Hanley_vs_Accrington_Stanley_-_geograph.org.uk_-_2305472.jpg',
+  },
+  commons_1999_bottle_kiln_at_dudson_pottery_ha: {
+    id: 'commons_1999_bottle_kiln_at_dudson_pottery_ha',
+    label:
+      'Wikimedia Commons: Bottle kiln at Dudson Pottery, Hanley (October 1999) (October 1999, Steven Birks)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 342670 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Bottle_Kiln_at_Dudson_Pottery%2C_Hanley_-_geograph.org.uk_-_342670.jpg',
+  },
+  commons_2007_enclosed_bottle_kiln_smithfield: {
+    id: 'commons_2007_enclosed_bottle_kiln_smithfield',
+    label:
+      'Wikimedia Commons: Enclosed bottle kiln at Smithfield Pottery, Hanley (2 September 2007, Brian Deegan)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5108469 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Enclosed_Bottle_Kiln_(Smithfield_Pottery)%2C_Hanley_-_geograph.org.uk_-_5108469.jpg',
+  },
+  commons_2009_caldon_canal_near_milton_stoke_o: {
+    id: 'commons_2009_caldon_canal_near_milton_stoke_o',
+    label:
+      'Wikimedia Commons: Caldon Canal near Milton, Stoke-on-Trent (4 September 2009, Roger Kidd)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6108640 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_near_Milton%2C_Stoke-on-Trent_-_geograph.org.uk_-_6108640.jpg',
+  },
+  commons_2010_caldon_canal_hanley_geograph_org: {
+    id: 'commons_2010_caldon_canal_hanley_geograph_org',
+    label:
+      'Wikimedia Commons: Caldon Canal passing through Hanley (26 January 2010, Stephen McKay)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1684651 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal%2C_Hanley_-_geograph.org.uk_-_1684651.jpg',
+  },
+  commons_2010_sign_for_the_new_finney_gardens: {
+    id: 'commons_2010_sign_for_the_new_finney_gardens',
+    label:
+      'Wikimedia Commons: Sign for the New Finney Gardens, Bucknall (2010) (4 April 2010, Maigheach-gheal)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1878490 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Sign_for_the_New_Finney_Gardens_-_geograph.org.uk_-_1878490.jpg',
+  },
+  commons_2010_preserved_bottle_ovens_hanley_ge: {
+    id: 'commons_2010_preserved_bottle_ovens_hanley_ge',
+    label: 'Wikimedia Commons: Preserved bottle ovens, Hanley (1 August 2010, Chris Allen)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1992607 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Preserved_bottle_ovens%2C_Hanley_-_geograph.org.uk_-_1992607.jpg',
+  },
+  commons_2010_bottle_ovens_kilns_hanley_geogra: {
+    id: 'commons_2010_bottle_ovens_kilns_hanley_geogra',
+    label: 'Wikimedia Commons: Bottle ovens (kilns), Hanley (1 August 2010, Chris Allen)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4435771 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Bottle_ovens_(kilns)%2C_Hanley_-_geograph.org.uk_-_4435771.jpg',
+  },
+  commons_2011_caldon_canal_east_of_hanley_stok: {
+    id: 'commons_2011_caldon_canal_east_of_hanley_stok',
+    label:
+      'Wikimedia Commons: Caldon Canal east of Hanley, Stoke-on-Trent (27 May 2011, Roger Kidd)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2482215 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_east_of_Hanley%2C_Stoke-on-Trent_-_geograph.org.uk_-_2482215.jpg',
+  },
+  commons_2013_caldon_canal_hanley_park_geograp: {
+    id: 'commons_2013_caldon_canal_hanley_park_geograp',
+    label: 'Wikimedia Commons: Caldon Canal flowing through Hanley Park (21 July 2013, Glyn Baker)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3570285 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal%2C_Hanley_park_-_geograph.org.uk_-_3570285.jpg',
+  },
+  commons_2015_sign_for_the_new_finney_gardens: {
+    id: 'commons_2015_sign_for_the_new_finney_gardens',
+    label:
+      'Wikimedia Commons: Sign for the New Finney Gardens, Bucknall (2015) (20 June 2015, JThomas)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4535443 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Sign_for_the_New_Finney_Gardens_-_geograph.org.uk_-_4535443.jpg',
+  },
+  commons_2015_caldon_canal_south_of_hanley_sto: {
+    id: 'commons_2015_caldon_canal_south_of_hanley_sto',
+    label:
+      'Wikimedia Commons: Caldon Canal south of Hanley, Stoke-on-Trent (31 July 2015, Roger Kidd)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5575218 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_south_of_Hanley%2C_Stoke-on-Trent_-_geograph.org.uk_-_5575218.jpg',
+  },
+  commons_2015_caldon_canal_east_of_hanley_stok: {
+    id: 'commons_2015_caldon_canal_east_of_hanley_stok',
+    label:
+      'Wikimedia Commons: Caldon Canal east of Hanley towards Bucknall (31 July 2015, Roger Kidd)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5578780 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_east_of_Hanley%2C_Stoke-on-Trent_-_geograph.org.uk_-_5578780.jpg',
+  },
+  commons_2015_bottle_kilns_south_east_of_hanle: {
+    id: 'commons_2015_bottle_kilns_south_east_of_hanle',
+    label:
+      'Wikimedia Commons: Bottle kilns south-east of Hanley, Stoke-on-Trent (31 July 2015, Roger Kidd)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5577852 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Bottle_kilns_south-east_of_Hanley_in_Stoke-on-Trent_-_geograph.org.uk_-_5577852.jpg',
+  },
+  commons_2015_caldon_canal_near_hanley_stoke_o: {
+    id: 'commons_2015_caldon_canal_near_hanley_stoke_o',
+    label:
+      'Wikimedia Commons: Caldon Canal near Hanley, Stoke-on-Trent (2 August 2015, Roger D Kidd)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6868944 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_near_Hanley%2C_Stoke-on-Trent_-_geograph.org.uk_-_6868944.jpg',
+  },
+  commons_2015_bottle_kilns_eastwood_area_of_ha: {
+    id: 'commons_2015_bottle_kilns_eastwood_area_of_ha',
+    label:
+      'Wikimedia Commons: Bottle kilns in the Eastwood area of Hanley (11 October 2015, Stu JP)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4695324 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Bottle_Kilns_(Eastwood_area_of_Hanley)_-_geograph.org.uk_-_4695324.jpg',
+  },
+  commons_2016_hanley_park_caldon_canal_geograp: {
+    id: 'commons_2016_hanley_park_caldon_canal_geograp',
+    label:
+      'Wikimedia Commons: Hanley Park beside the Caldon Canal (view 1) (5 November 2016, Jonathan Hutchins)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5182581 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Hanley_Park%2C_Caldon_Canal_-_geograph.org.uk_-_5182581.jpg',
+  },
+  commons_2017_bottle_kilns_hanley_geograph_org: {
+    id: 'commons_2017_bottle_kilns_hanley_geograph_org',
+    label:
+      'Wikimedia Commons: Bottle kilns in Hanley, Stoke-on-Trent (2 October 2017, Chris Andrews)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5564149 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Bottle_Kilns%2C_Hanley_-_geograph.org.uk_-_5564149.jpg',
+  },
+  commons_2019_shelton_bar_trigpoint_geograph_o: {
+    id: 'commons_2019_shelton_bar_trigpoint_geograph_o',
+    label:
+      'Wikimedia Commons: Shelton Bar Trigpoint overlooking the former steelworks valley (24 April 2019, Brian Deegan)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6153377 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Shelton_Bar_Trigpoint_-_geograph.org.uk_-_6153377.jpg',
+  },
+  commons_2019_caldon_canal_in_hanley_park_stok: {
+    id: 'commons_2019_caldon_canal_in_hanley_park_stok',
+    label:
+      'Wikimedia Commons: Caldon Canal in Hanley Park, Stoke-on-Trent (12 September 2019, Roger D Kidd)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6367451 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_in_Hanley_Park%2C_Stoke-on-Trent_-_geograph.org.uk_-_6367451.jpg',
+  },
+  commons_2019_preserved_bottle_kilns_south_eas: {
+    id: 'commons_2019_preserved_bottle_kilns_south_eas',
+    label:
+      'Wikimedia Commons: Preserved bottle kilns south-east of Hanley, Stoke-on-Trent (12 September 2019, Roger D Kidd)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6368805 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Preserved_bottle_kilns_south-east_of_Hanley%2C_Stoke-on-Trent_-_geograph.org.uk_-_6368805.jpg',
+  },
+  commons_2019_caldon_canal_approaching_milton: {
+    id: 'commons_2019_caldon_canal_approaching_milton',
+    label:
+      'Wikimedia Commons: Caldon Canal approaching Milton, Stoke-on-Trent (12 September 2019, Roger D Kidd)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6372246 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_approaching_Milton%2C_Stoke-on-Trent_-_geograph.org.uk_-_6372246.jpg',
+  },
+  commons_2019_caldon_canal_at_milton_stoke_on: {
+    id: 'commons_2019_caldon_canal_at_milton_stoke_on',
+    label:
+      'Wikimedia Commons: Caldon Canal at Milton, Stoke-on-Trent (12 September 2019, Roger D Kidd)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6372268 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_at_Milton%2C_Stoke-on-Trent_-_geograph.org.uk_-_6372268.jpg',
+  },
+  commons_2019_caldon_canal_near_milton_in_stok: {
+    id: 'commons_2019_caldon_canal_near_milton_in_stok',
+    label:
+      'Wikimedia Commons: Caldon Canal near Milton in Stoke-on-Trent (12 September 2019, Roger D Kidd)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6374855 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_near_Milton_in_Stoke-on-Trent_-_geograph.org.uk_-_6374855.jpg',
+  },
+  commons_2019_caldon_canal_near_milton_stoke_o: {
+    id: 'commons_2019_caldon_canal_near_milton_stoke_o',
+    label:
+      'Wikimedia Commons: Caldon Canal towpath near Milton, Stoke-on-Trent (15 September 2019, Roger D Kidd)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6341015 (Wikimedia Commons)',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_near_Milton%2C_Stoke-on-Trent_-_geograph.org.uk_-_6341015.jpg',
+  },
+  commons_2026_the_1942_sneyd_colliery_disaster: {
+    id: 'commons_2026_the_1942_sneyd_colliery_disaster',
+    label:
+      'Wikimedia Commons: The 1942 Sneyd Colliery Disaster Memorial plaque, Burslem (24 May 2026, BiscuitsBeforeBias)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:The_1942_Sneyd_Colliery_Disaster_Memorial_plaque.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:The_1942_Sneyd_Colliery_Disaster_Memorial_plaque.jpg',
+  },
+  commons_2026_1942_sneyd_colliery_disaster_mem: {
+    id: 'commons_2026_1942_sneyd_colliery_disaster_mem',
+    label:
+      'Wikimedia Commons: The 1942 Sneyd Colliery Disaster Memorial in Burslem (24 May 2026, BiscuitsBeforeBias)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:1942_Sneyd_Colliery_Disaster_Memoriall_in_Burslem.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:1942_Sneyd_Colliery_Disaster_Memoriall_in_Burslem.jpg',
+  },
+  geograph_p6a2_1501953: {
+    id: 'geograph_p6a2_1501953',
+    label:
+      'Geograph Britain and Ireland: Disused railway bridge on the Bucknall–Hanley corridor (Geograph 1501953) (20 September 2009, John M)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1501953 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/1501953',
+  },
+  geograph_p6a2_3022063: {
+    id: 'geograph_p6a2_3022063',
+    label:
+      'Geograph Britain and Ireland: Ivy House Lift Bridge on the Caldon Canal (Geograph 3022063) (27 June 2012, Stephen McKay)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3022063 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/3022063',
+  },
+  geograph_p6a2_4068576: {
+    id: 'geograph_p6a2_4068576',
+    label:
+      'Geograph Britain and Ireland: Leek Road (A52) looking north-east towards Bucknall (Geograph 4068576) (12 July 2014, JThomas)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4068576 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/4068576',
+  },
+  geograph_p6a2_6088530: {
+    id: 'geograph_p6a2_6088530',
+    label:
+      'Geograph Britain and Ireland: Industry and Caldon Canal near Joiners Square, Stoke-on-Trent (Geograph 6088530) (1 September 2009, Roger D Kidd)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6088530 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6088530',
+  },
+  geograph_p6a2_2449065: {
+    id: 'geograph_p6a2_2449065',
+    label:
+      'Geograph Britain and Ireland: Zion Methodist Church near Joiners Square / Hanley (Geograph 2449065) (15 November 2009, Carl Farnell)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2449065 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/2449065',
+  },
+  geograph_p6a2_4535450: {
+    id: 'geograph_p6a2_4535450',
+    label:
+      'Geograph Britain and Ireland: Sign for the Travellers Rest public house, Bucknall (Geograph 4535450) (20 June 2015, JThomas)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4535450 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/4535450',
+  },
+  geograph_p6a2_6868821: {
+    id: 'geograph_p6a2_6868821',
+    label:
+      'Geograph Britain and Ireland: Ivy House Lift Bridge on the Caldon Canal near Hanley (Geograph 6868821) (2 August 2015, Roger D Kidd)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6868821 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6868821',
+  },
+  geograph_p6a2_6369634: {
+    id: 'geograph_p6a2_6369634',
+    label:
+      'Geograph Britain and Ireland: Derelict factory buildings beside the Caldon Canal near Hanley (Geograph 6369634) (12 September 2019, Roger D Kidd)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6369634 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6369634',
+  },
+  geograph_p6a2_6371190: {
+    id: 'geograph_p6a2_6371190',
+    label:
+      'Geograph Britain and Ireland: Caldon Canal east of Birches Head, Stoke-on-Trent (Geograph 6371190) (12 September 2019, Roger D Kidd)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6371190 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6371190',
+  },
+  geograph_p6a2_4068646: {
+    id: 'geograph_p6a2_4068646',
+    label:
+      'Geograph Britain and Ireland: Dividy Road (A5272) at Bentilee / Berryhill (Geograph 4068646) (12 July 2014, JThomas)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4068646 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/4068646',
+  },
+  geograph_p6a2_345823: {
+    id: 'geograph_p6a2_345823',
+    label:
+      'Geograph Britain and Ireland: Footpath across Berryhill Fields, Stoke-on-Trent (Geograph 345823) (21 January 2006, Steven Birks)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 345823 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/345823',
+  },
+  geograph_p6a2_6483740: {
+    id: 'geograph_p6a2_6483740',
+    label:
+      'Geograph Britain and Ireland: Foot and road bridge under the disused Biddulph Valley Line (Geograph 6483740) (20 May 2020, Brian Deegan)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6483740 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6483740',
+  },
+  geograph_p6a2_3236236: {
+    id: 'geograph_p6a2_3236236',
+    label:
+      'Geograph Britain and Ireland: Path along the side of the young River Trent at Bucknall / Botteslow (Geograph 3236236) (24 November 2012, Moston-Harratt)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3236236 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/3236236',
+  },
+  geograph_p6a2_3236157: {
+    id: 'geograph_p6a2_3236157',
+    label:
+      'Geograph Britain and Ireland: Weir on the young River Trent near Botteslow (Geograph 3236157) (24 November 2012, Moston-Harratt)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3236157 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/3236157',
+  },
+  geograph_p6a2_3236172: {
+    id: 'geograph_p6a2_3236172',
+    label:
+      'Geograph Britain and Ireland: Eastwood Hanley football ground site off Trentmill Road (Geograph 3236172) (24 November 2012, Moston-Harratt)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3236172 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/3236172',
+  },
+  geograph_p6a2_7522324: {
+    id: 'geograph_p6a2_7522324',
+    label:
+      'Geograph Britain and Ireland: Cast-iron Mile Marker on the Caldon Canal in Hanley Park (Geograph 7522324) (25 June 2023, Billy Hufton)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 7522324 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/7522324',
+  },
 } as const satisfies Record<string, SourceRecord>;
