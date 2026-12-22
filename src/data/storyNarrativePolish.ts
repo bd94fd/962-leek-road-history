@@ -408,6 +408,14 @@ const STORY_SAME_PLACE_COMPARISONS: Readonly<Record<string, readonly StorySamePl
 const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[]>> = {
   'steam-trains-down-the-road': [
     {
+      file: 'europeana_154_s_jvm_photo_jvmkcab00392_nglok_north_staffordsh.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'An archival photograph of North Staffordshire Railway steam locomotive Class K No. 55 (Swedish Railway Museum via Europeana).',
+      whyItMatters:
+        'Illustrates the classic North Staffordshire Railway motive power that operated passenger and mineral services across the Potteries network.',
+    },
+    {
       file: 'pasttrack_1963_bucknall_station_35675.png',
       paragraphIndex: 1,
       whatItShows:
@@ -647,6 +655,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
     },
   ],
   'hanley-pottery-bucknall-new-road': [
+    {
+      file: 'loc_1887_2020708333_doulton_burslem.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'The 1887 Doulton & Co. trademark registration print for Doulton Burslem earthenware and china (Library of Congress).',
+      whyItMatters:
+        'Documents the international ceramic trade and formal trademarking that drove employment across Hanley, Burslem, and the Bucknall New Road potbanks.',
+    },
     {
       file: 'pasttrack_1900_1901_mouldmakers_joiners_square_16266.jpg',
       paragraphIndex: 1,
@@ -1092,6 +1108,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
     },
   ],
   'corridor-policing-courts-and-elections': [
+    {
+      file: 'mace_1966_midlands_news_10031966_lord_mayor_stok.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A 10 March 1966 Midlands News archival film still featuring the Lord Mayor of Stoke-on-Trent (MACE Archive).',
+      whyItMatters:
+        'Captures mid-twentieth-century civic leadership in the federated Six Towns alongside the courts and elections documented in this story.',
+    },
     {
       file: 'va_o1767373_seal_of_the_corporation_of.jpg',
       paragraphIndex: 1,
