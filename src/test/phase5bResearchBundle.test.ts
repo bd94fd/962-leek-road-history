@@ -3,13 +3,14 @@ import archivalRecords from '../data/archivalRecords.json';
 import { SOURCES_COUNT, STORIES_COUNT } from '../data/landingData';
 import { ENRICHED_LOCAL_STORIES, LOCAL_STORIES } from '../data/localStories';
 import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
+import secondaryLeads from '../data/secondaryLeads.json';
 import { SOURCES } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 
-describe('Phase 5B + Notion Sync #48 research bundles & companion Local Stories', () => {
-  it('maintains live count parity for SOURCES_COUNT (3913), STORIES_COUNT (43), and TIMELINE (151)', () => {
+describe('Phase 5B + Notion Sync #48 & #49 research bundles & companion Local Stories', () => {
+  it('maintains live count parity for SOURCES_COUNT (3914), STORIES_COUNT (43), and TIMELINE (151)', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
-    expect(SOURCES_COUNT).toBe(3913);
+    expect(SOURCES_COUNT).toBe(3914);
     expect(LOCAL_STORIES.length).toBe(STORIES_COUNT);
     expect(LOCAL_STORY_SUMMARIES.length).toBe(STORIES_COUNT);
     expect(ENRICHED_LOCAL_STORIES.length).toBe(43);
@@ -100,5 +101,54 @@ describe('Phase 5B + Notion Sync #48 research bundles & companion Local Stories'
     );
     expect(stMarys?.sourceIds).toContain('ia_sprs_bucknall_cum_bagnall_registers_1762_1812');
     expect(stMarys?.sourceIds).toContain('ward_1843_bucknall_st_marys_rebuilding');
+    expect(stMarys?.sourceIds).toContain('ia_whites_1834_staffs_bucknall_p579');
+  });
+
+  it('archives Notion Sync #49 White’s 1834 Directory p. 579 and enriches public stories while keeping secondary leads quarantined', () => {
+    expect(SOURCES.ia_whites_1834_staffs.label).toContain('pp. 564 & 579');
+    expect(SOURCES.ia_whites_1834_staffs_bucknall_p579.url).toBe(
+      'https://archive.org/details/bub_gb_mw9Mgl6AHr8C/page/n583/mode/1up'
+    );
+
+    const rec49 = archivalRecords.transcriptions.find(
+      (t) => t.id === 'rec-notion-sync-49-whites-1834-bucknall-p579'
+    );
+    expect(rec49).toBeDefined();
+    expect(rec49?.transcriptionStatus).toBe('verified');
+    expect(rec49?.sourceIds).toContain('ia_whites_1834_staffs_bucknall_p579');
+    expect(rec49?.transcriptionText).toContain('Brownsword John, beerhouse, & blacksmith');
+    expect(rec49?.transcriptionText).toContain('Red Lion, Wm. Ford');
+    expect(rec49?.transcriptionText).toContain('Bowling Green, Ralph Scragg');
+    expect(rec49?.transcriptionText).toContain('Dog and Partridge, Jph. Scragg, (and butcher)');
+    expect(rec49?.transcriptionText).toContain('Bentley George and Jane, school');
+    expect(rec49?.transcriptionText).toContain('Twigg Mr. George');
+
+    const innsStory = LOCAL_STORIES.find((s) => s.id === 'corridor-inns-and-pubs');
+    expect(innsStory?.paragraphs.length).toBe(3);
+    expect(innsStory?.paragraphs.join(' ')).toContain('John Brownsword');
+    expect(innsStory?.paragraphs.join(' ')).toContain('Dog and Partridge');
+    expect(innsStory?.sourceIds).toContain('ia_whites_1834_staffs_bucknall_p579');
+
+    const stMarys = LOCAL_STORIES.find((s) => s.id === 'village-school-and-st-marys');
+    expect(stMarys?.paragraphs.length).toBe(3);
+    expect(stMarys?.paragraphs.join(' ')).toContain('George and Jane Bentley');
+
+    const pigotLead = secondaryLeads.leads.find(
+      (l) => l.id === 'lead_pigot_1835_staffs_brownsword_blacksmith'
+    );
+    expect(pigotLead?.verificationStatus).toBe('unverified');
+    expect(pigotLead?.evidenceConfidence).toBe('unconfirmed');
+    expect(pigotLead?.notes).toContain('HTTP 403');
+    expect(pigotLead?.notes).toContain('rec-notion-sync-49-whites-1834-bucknall-p579');
+
+    const ubberleyLead = secondaryLeads.leads.find(
+      (l) => l.id === 'lead_wave6_thepotteries_ubberley_colliery_1896'
+    );
+    expect(ubberleyLead?.verificationStatus).toBe('unverified');
+    expect(ubberleyLead?.evidenceConfidence).toBe('unconfirmed');
+    expect(ubberleyLead?.promotedRecordId).toBeNull();
+    expect(ubberleyLead?.notes).toContain('PHELPS Edward');
+    expect(ubberleyLead?.notes).toContain('D1798/684/26/5');
+    expect(ubberleyLead?.notes).toContain('Harp & Waine');
   });
 });

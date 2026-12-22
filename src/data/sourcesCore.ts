@@ -565,11 +565,13 @@ export const CORE_SOURCES = {
   ia_whites_1834_staffs: {
     id: 'ia_whites_1834_staffs',
     label:
-      "White's History, Gazetteer & Directory of Staffordshire (1834, p. 564 — Ivy House Mill)",
+      "White's History, Gazetteer & Directory of Staffordshire (1834, pp. 564 & 579 — Ivy House Mill & Bucknall-and-Bagnall)",
     repository: 'Internet Archive',
     sourceTier: 'primary',
-    archiveRef: 'White (1834), p. 564 (bub_gb_mw9Mgl6AHr8C)',
+    archiveRef: 'White (1834), pp. 564 & 579 (bub_gb_mw9Mgl6AHr8C)',
     url: 'https://archive.org/details/bub_gb_mw9Mgl6AHr8C/page/n564/mode/1up',
+    accessNote:
+      'Digitised volume on Internet Archive covering Ivy House Mill (p. 564, leaf n564) and Bucknall & Bagnall (p. 579, leaf n583 — see ia_whites_1834_staffs_bucknall_p579).',
   },
   ia_whites_1851_staffs: {
     id: 'ia_whites_1851_staffs',
@@ -9061,5 +9063,14 @@ export const CORE_SOURCES = {
     url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8828941',
     accessNote:
       'Catalogued museum record (no online digital image available at Science Museum Group).',
+  },
+  ia_whites_1834_staffs_bucknall_p579: {
+    id: 'ia_whites_1834_staffs_bucknall_p579',
+    label:
+      "White's History, Gazetteer, and Directory of Staffordshire (1834), p. 579 — Bucknall & Bagnall (John Brownsword beerhouse & blacksmith; Red Lion, Bowling Green, Dog & Partridge inns; George & Jane Bentley school; Bucknall trades & Botteslow bone miller)",
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'White (1834), p. 579 (IA bub_gb_mw9Mgl6AHr8C, leaf n583)',
+    url: 'https://archive.org/details/bub_gb_mw9Mgl6AHr8C/page/n583/mode/1up',
   },
 } as const satisfies Record<string, SourceRecord>;
