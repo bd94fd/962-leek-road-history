@@ -80,6 +80,7 @@ function assertValidHeadersFile(filePath: string): void {
     ),
   ].sort();
   expect(directives.get('connect-src')).toEqual(["'self'", ...expectedConnectOrigins]);
+  expect(directives.get('frame-src')).toEqual(['https://www.youtube-nocookie.com']);
   expect(directives.get('object-src')).toEqual(["'none'"]);
   expect(directives.get('base-uri')).toEqual(["'self'"]);
   expect(directives.get('form-action')).toEqual(["'self'"]);

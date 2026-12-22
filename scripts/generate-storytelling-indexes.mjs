@@ -21,6 +21,7 @@ const LANDMARK_INDEX_PATH = path.join(ROOT, 'src', 'data', 'landmarkIndex.ts');
 const MAP_DATA_PATH = path.join(ROOT, 'src', 'data', 'mapData.ts');
 const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
 const LOCAL_STORIES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'localStoriesIndex.ts');
+const STORY_NARRATIVE_POLISH_PATH = path.join(ROOT, 'src', 'data', 'storyNarrativePolish.ts');
 const WALKTHROUGHS_INDEX_PATH = path.join(ROOT, 'src', 'data', 'walkthroughsIndex.ts');
 const TIMELINE_SPATIAL_LAYERS_PATH = path.join(ROOT, 'src', 'data', 'timelineSpatialLayers.ts');
 const TIMELINE_DATA_PATH = path.join(ROOT, 'src', 'data', 'timelineData.ts');
@@ -430,7 +431,12 @@ function replaceBlock(source, beginMarker, endMarker, fallbackRegex, replacement
   return source.replace(fallbackRegex, replacement);
 }
 
-export function syncLocalStoriesIndexContent(currentSource, localStories, landmarkIndex) {
+export function syncLocalStoriesIndexContent(
+  currentSource,
+  localStories,
+  landmarkIndex,
+  getInlinePhotosForStory = () => []
+) {
   const landmarkById = new Map(landmarkIndex.map((lm) => [lm.id, lm]));
 
   if (!Array.isArray(localStories) || localStories.length === 0) {
@@ -452,7 +458,12 @@ export function syncLocalStoriesIndexContent(currentSource, localStories, landma
         `localStoriesIndex generator: landmark "${story.landmarkId}" for story "${story.id}" not found in LANDMARK_INDEX`
       );
     }
-    const nextPlateCount = 1 + (story.galleryImageFiles?.length ?? 0);
+    const inlineFiles = new Set(
+      (getInlinePhotosForStory(story.id) ?? [])
+        .map((cue) => cue?.file)
+        .filter((file) => Boolean(file) && file !== story.heroImageFile)
+    );
+    const nextPlateCount = 1 + inlineFiles.size;
     const routeTier = story.routeTier === 'extension' ? 'extension' : 'core';
     const themeIds = Array.isArray(story.themeIds) ? story.themeIds : [];
     const themeIdsLiteral = `[${themeIds.map((id) => quoteStr(id)).join(', ')}]`;
@@ -604,12 +615,18 @@ function buildSourcesSummaryIndexJson(sourcesMap, buildRepositoryFamilyCatalog) 
   });
 }
 
-function collectStoryPlateFiles(localStoriesMod) {
+function collectStoryPlateFiles(localStoriesMod, storyNarrativePolishMod) {
   const files = new Set();
+  const getInlinePhotosForStory = storyNarrativePolishMod?.getInlinePhotosForStory ?? (() => []);
   for (const story of localStoriesMod.LOCAL_STORIES ?? []) {
     if (story?.heroImageFile) files.add(story.heroImageFile);
-    for (const file of story?.galleryImageFiles ?? []) {
-      if (file) files.add(file);
+    for (const cue of getInlinePhotosForStory(story.id) ?? []) {
+      if (cue?.file) files.add(cue.file);
+    }
+    for (const film of story?.matchedFilms ?? []) {
+      if (film?.kind === 'archive' && film.stillImageFile) {
+        files.add(film.stillImageFile);
+      }
     }
   }
   return [...files].sort((a, b) => a.localeCompare(b));
@@ -953,7 +970,12 @@ export function buildStoryResidentsMap(localStories, residents) {
   return mapObj;
 }
 
-function buildPerStoryManifestOutputs(localStories, comparisonPairs, galleryByFile) {
+function buildPerStoryManifestOutputs(
+  localStories,
+  comparisonPairs,
+  galleryByFile,
+  getInlinePhotosForStory = () => []
+) {
   const manifests = [];
   const hasher = crypto.createHash('sha256');
   const sortedStories = [...localStories].sort((a, b) => a.id.localeCompare(b.id));
@@ -962,8 +984,13 @@ function buildPerStoryManifestOutputs(localStories, comparisonPairs, galleryByFi
     const matchedPairs = matchComparisonPairsForStory(story, comparisonPairs);
     const plateFiles = new Set();
     if (story.heroImageFile) plateFiles.add(story.heroImageFile);
-    for (const file of story.galleryImageFiles ?? []) {
-      if (file) plateFiles.add(file);
+    for (const cue of getInlinePhotosForStory(story.id) ?? []) {
+      if (cue?.file) plateFiles.add(cue.file);
+    }
+    for (const film of story.matchedFilms ?? []) {
+      if (film?.kind === 'archive' && film.stillImageFile) {
+        plateFiles.add(film.stillImageFile);
+      }
     }
     for (const pair of matchedPairs) {
       if (pair.beforeFile) plateFiles.add(pair.beforeFile);
@@ -995,11 +1022,13 @@ function buildPerStoryManifestOutputs(localStories, comparisonPairs, galleryByFi
         era: story.era,
         landmarkId: story.landmarkId,
         heroImageFile: story.heroImageFile,
-        galleryImageFiles: story.galleryImageFiles ?? [],
         galleryQuery: story.galleryQuery,
+        ...(story.tone ? { tone: story.tone } : {}),
         paragraphs: story.paragraphs,
         spotToday: story.spotToday,
         didYouKnow: story.didYouKnow,
+        ...(story.openQuestions?.length ? { openQuestions: story.openQuestions } : {}),
+        ...(story.matchedFilms?.length ? { matchedFilms: story.matchedFilms } : {}),
         sourceIds: story.sourceIds,
       },
       plates,
@@ -1492,6 +1521,7 @@ export async function computeStorytellingIndexOutputs() {
     _sourceBacklinksUtilMod,
     evidenceLinkFilesMod,
     repositoryFamiliesMod,
+    storyNarrativePolishMod,
   ] = await loadTsModules([
     COMPARISON_PAIRS_PATH,
     LANDMARK_INDEX_PATH,
@@ -1505,6 +1535,7 @@ export async function computeStorytellingIndexOutputs() {
     SOURCE_BACKLINKS_UTIL_PATH,
     EVIDENCE_LINK_FILES_PATH,
     REPOSITORY_FAMILIES_PATH,
+    STORY_NARRATIVE_POLISH_PATH,
   ]);
   const sourceBacklinksShards = await computeSourceBacklinksShards();
 
@@ -1574,7 +1605,7 @@ export async function computeStorytellingIndexOutputs() {
     repositoryFamiliesMod.buildRepositoryFamilyCatalog
   );
   const storyPlatesIndex = buildScopedPlateIndexJson({
-    files: collectStoryPlateFiles(localStoriesMod),
+    files: collectStoryPlateFiles(localStoriesMod, storyNarrativePolishMod),
     galleryByFile,
     minify: true,
   });
@@ -1602,7 +1633,8 @@ export async function computeStorytellingIndexOutputs() {
   const storyManifests = buildPerStoryManifestOutputs(
     localStoriesMod.LOCAL_STORIES,
     comparisonMod.COMPARISON_PAIRS,
-    galleryByFile
+    galleryByFile,
+    storyNarrativePolishMod.getInlinePhotosForStory
   );
   const landmarkTimelineIndex = buildLandmarkTimelineIndexContent(timelineMod.TIMELINE);
   const sourceTierIndex = buildSourceTierIndexJson(sourcesMod.SOURCES);
@@ -1619,7 +1651,8 @@ export async function computeStorytellingIndexOutputs() {
   const localStoriesIndex = syncLocalStoriesIndexContent(
     currentLocalStoriesIndex,
     localStoriesMod.LOCAL_STORIES,
-    landmarkMod.LANDMARK_INDEX
+    landmarkMod.LANDMARK_INDEX,
+    storyNarrativePolishMod.getInlinePhotosForStory
   );
 
   const currentWalkthroughs = fs.readFileSync(WALKTHROUGHS_INDEX_PATH, 'utf8');

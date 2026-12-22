@@ -10,6 +10,8 @@ import {
   Expand,
   ExternalLink,
   FileText,
+  Film,
+  HelpCircle,
   Images,
   Lightbulb,
   MapPin,
@@ -70,6 +72,7 @@ import { selectHistoricLayerForStory } from '../utils/storyMapLayer';
 import { buildGoogleMapsDirectionsUrl, formatPlainDistance } from '../utils/walkingDistance';
 import { CitationList } from './CitationList';
 import { CopyActionButton } from './CopyActionButton';
+import { LiteYouTubeEmbed } from './LiteYouTubeEmbed';
 import { ResponsivePicture } from './ResponsivePicture';
 
 const inlineThenNowCompareLazy = createRetryableLazy(() =>
@@ -110,7 +113,6 @@ function buildFallbackStoryFromSummary(summary: LocalStorySummary): EnrichedLoca
     era: summary.era,
     landmarkId: summary.landmarkId,
     heroImageFile: summary.heroImageFile,
-    galleryImageFiles: [],
     galleryQuery: summary.galleryQuery,
     paragraphs: [],
     spotToday: '',
@@ -684,14 +686,15 @@ function StoryReaderModalInner({
 
   const storyPhotos = useMemo(() => {
     if (!activeManifest) return [];
-    const files = Array.from(new Set([story.heroImageFile, ...(story.galleryImageFiles ?? [])]));
+    const inlineFiles = getInlinePhotosForStory(story.id).map((cue) => cue.file);
+    const files = Array.from(new Set([story.heroImageFile, ...inlineFiles]));
     const resolved: GalleryItem[] = [];
     for (const file of files) {
       const plate = activeManifest.platesByFile.get(file);
       if (plate) resolved.push(plate);
     }
     return resolved;
-  }, [activeManifest, story.heroImageFile, story.galleryImageFiles]);
+  }, [activeManifest, story.heroImageFile, story.id]);
 
   const inlinePhotosByParagraph = useMemo(() => {
     const map = new Map<number, { cue: StoryInlinePhotoCue; plate: GalleryItem }[]>();
@@ -1696,6 +1699,134 @@ function StoryReaderModalInner({
                     />
                     <span className="sr-only"> (opens in new tab)</span>
                   </a>
+                </div>
+              </section>
+            )}
+
+            {/* Still Unresolved / Open Trail (renders only when populated) */}
+            {story.openQuestions && story.openQuestions.length > 0 && (
+              <section
+                data-testid="story-open-questions"
+                aria-labelledby="story-open-questions-heading"
+                className="rounded-2xl bg-card-surface border border-border-hairline p-4 sm:p-5 space-y-3 shadow-card"
+              >
+                <div className="flex items-center gap-2 text-potteries-brick">
+                  <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <h3 id="story-open-questions-heading" className="text-micro-label font-sans">
+                    Still Unresolved / Open Trail
+                  </h3>
+                </div>
+                <ul className="space-y-3 list-none p-0 m-0">
+                  {story.openQuestions.map((item) => (
+                    <li
+                      key={item.question}
+                      className="rounded-xl bg-surface-muted border border-border-hairline p-3.5 space-y-1.5"
+                    >
+                      <p className="font-serif text-base text-ink-primary leading-relaxed m-0">
+                        {item.question}
+                      </p>
+                      {item.clue && (
+                        <p className="text-copy-secondary text-ink-secondary leading-relaxed m-0">
+                          <strong className="text-ink-primary font-semibold">Next clue: </strong>
+                          {item.clue}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {/* Matched Archival Films (renders only when populated) */}
+            {story.matchedFilms && story.matchedFilms.length > 0 && (
+              <section
+                data-testid="story-matched-films"
+                aria-labelledby="story-matched-films-heading"
+                className="rounded-2xl bg-card-surface border border-border-hairline p-4 sm:p-5 space-y-3.5 shadow-card"
+              >
+                <div className="flex items-center gap-2 text-potteries-brick">
+                  <Film className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <h3 id="story-matched-films-heading" className="text-micro-label font-sans">
+                    Matched Archival Films
+                  </h3>
+                </div>
+                <div className="space-y-3">
+                  {story.matchedFilms.map((film) => {
+                    if (film.kind === 'youtube') {
+                      return (
+                        <LiteYouTubeEmbed
+                          key={`yt-${film.youtubeId}-${film.startSeconds ?? 0}`}
+                          youtubeId={film.youtubeId}
+                          title={film.title}
+                          channel={film.channel}
+                          startSeconds={film.startSeconds}
+                          matchNote={film.matchNote}
+                        />
+                      );
+                    }
+                    const stillPlate = film.stillImageFile
+                      ? (activeManifest?.platesByFile.get(film.stillImageFile) ?? null)
+                      : null;
+                    return (
+                      <article
+                        key={`archive-${film.url}`}
+                        data-testid="story-matched-archive-film-card"
+                        className="rounded-2xl bg-surface-muted border border-border-hairline overflow-hidden shadow-card"
+                      >
+                        {stillPlate && (
+                          <div className="w-full aspect-video max-h-[220px] bg-scrim-espresso overflow-hidden">
+                            <ResponsivePicture
+                              file={stillPlate.file}
+                              alt={stillPlate.alt}
+                              variant={stillPlate.variant}
+                              mode="display"
+                              sizes="(min-width: 768px) 620px, 95vw"
+                              width={stillPlate.variant?.width ?? 1200}
+                              height={stillPlate.variant?.height ?? 675}
+                              loading="lazy"
+                              decoding="async"
+                              pictureClassName="block w-full h-full"
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                        )}
+                        <div className="p-3.5 sm:p-4 space-y-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold">
+                              <Film className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              <span>{film.archive}</span>
+                            </span>
+                            {film.year && (
+                              <span className="px-2.5 py-0.5 rounded-full bg-paper-bg border border-border-hairline text-xs font-mono-ref text-ink-secondary tabular-nums">
+                                {film.year}
+                              </span>
+                            )}
+                          </div>
+                          <h4 className="font-serif text-base font-semibold text-ink-primary leading-snug m-0">
+                            {film.title}
+                          </h4>
+                          <p className="text-copy-secondary text-ink-secondary leading-relaxed m-0">
+                            {film.matchNote}
+                          </p>
+                          <div className="pt-1">
+                            <a
+                              href={film.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[36px] rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:border-potteries-brick text-xs font-semibold transition-colors"
+                            >
+                              <span>Watch in {film.archive} Archive</span>
+                              <ExternalLink
+                                className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
+                                aria-hidden="true"
+                              />
+                              <span className="sr-only"> (opens in new tab)</span>
+                            </a>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
                 </div>
               </section>
             )}

@@ -2,6 +2,7 @@ import type { EnrichedLocalStory, LocalStory } from '../data/localStories';
 import { getStorySummaryById } from '../data/localStoriesIndex';
 import type { MapLandmark } from '../data/mapData';
 import { buildStoryManifestUrl } from '../data/storyManifestVersion';
+import { getInlinePhotosForStory } from '../data/storyNarrativePolish';
 import type { ComparisonPair, GalleryItem } from '../data/types';
 import { hydrateImageVariant, type RawImageVariantEntry } from './imageVariantHydration';
 import { getWalkingDistanceFromHome } from './walkingDistance';
@@ -85,9 +86,15 @@ async function loadStoryManifestFallback(storyId: string): Promise<StoryManifest
   const platesByFile = new Map<string, GalleryItem>();
   const heroPlate = storyPlatesMod.STORY_PLATES_BY_FILE.get(story.heroImageFile);
   if (heroPlate) platesByFile.set(heroPlate.file, heroPlate);
-  for (const file of story.galleryImageFiles ?? []) {
-    const plate = storyPlatesMod.STORY_PLATES_BY_FILE.get(file);
+  for (const cue of getInlinePhotosForStory(story.id)) {
+    const plate = storyPlatesMod.STORY_PLATES_BY_FILE.get(cue.file);
     if (plate) platesByFile.set(plate.file, plate);
+  }
+  for (const film of story.matchedFilms ?? []) {
+    if (film.kind === 'archive' && film.stillImageFile) {
+      const plate = storyPlatesMod.STORY_PLATES_BY_FILE.get(film.stillImageFile);
+      if (plate) platesByFile.set(plate.file, plate);
+    }
   }
   for (const pair of comparisonPairs) {
     const beforePlate = comparisonPlatesMod.COMPARISON_PLATES_BY_FILE.get(pair.beforeFile);

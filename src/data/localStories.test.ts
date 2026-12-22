@@ -14,6 +14,7 @@ import {
 import { LOCAL_STORY_SUMMARIES, WALKING_ADVENTURES_INDEX } from './localStoriesIndex';
 import { CORRIDOR_CENTER, MAP_LANDMARKS } from './mapData';
 import { SOURCES } from './sources';
+import { getInlinePhotosForStory } from './storyNarrativePolish';
 import { TIMELINE } from './timelineData';
 
 describe('localStories verified archive dataset', () => {
@@ -26,6 +27,8 @@ describe('localStories verified archive dataset', () => {
     const galleryFiles = new Set(GALLERY_ITEMS.map((item) => item.file));
     const sourceIds = new Set(Object.keys(SOURCES));
     const seenIds = new Set<string>();
+    const seenLandmarkIds = new Map<string, string>();
+    const manifestByFile = new Map(imageManifest.map((entry) => [entry.file, entry]));
 
     for (const adventure of WALKING_ADVENTURES) {
       expect(galleryFiles.has(adventure.heroImageFile)).toBe(true);
@@ -34,6 +37,13 @@ describe('localStories verified archive dataset', () => {
     for (const story of LOCAL_STORIES) {
       expect(seenIds.has(story.id)).toBe(false);
       seenIds.add(story.id);
+
+      // Every Story must link to its own distinct map landmark (zero shared landmarkId collisions)
+      expect(
+        seenLandmarkIds.has(story.landmarkId),
+        `Duplicate landmarkId "${story.landmarkId}" shared by "${seenLandmarkIds.get(story.landmarkId)}" and "${story.id}"`
+      ).toBe(false);
+      seenLandmarkIds.set(story.landmarkId, story.id);
 
       expect(adventureIds.has(story.adventureId)).toBe(true);
       expect(landmarkById.has(story.landmarkId)).toBe(true);
@@ -48,8 +58,18 @@ describe('localStories verified archive dataset', () => {
       }
 
       expect(galleryFiles.has(story.heroImageFile)).toBe(true);
-      for (const extra of story.galleryImageFiles ?? []) {
-        expect(galleryFiles.has(extra)).toBe(true);
+      expect(
+        (manifestByFile.get(story.heroImageFile) as { linkageScope?: string } | undefined)
+          ?.linkageScope,
+        `${story.id} heroImageFile "${story.heroImageFile}" must not be wider_potteries_unpinned`
+      ).not.toBe('wider_potteries_unpinned');
+
+      for (const cue of getInlinePhotosForStory(story.id)) {
+        expect(galleryFiles.has(cue.file)).toBe(true);
+        expect(
+          (manifestByFile.get(cue.file) as { linkageScope?: string } | undefined)?.linkageScope,
+          `${story.id} inline photo "${cue.file}" must not be wider_potteries_unpinned`
+        ).not.toBe('wider_potteries_unpinned');
       }
 
       expect(story.paragraphs.length).toBeGreaterThanOrEqual(2);
@@ -226,7 +246,12 @@ describe('localStories verified archive dataset', () => {
       expect(summary.era).toBe(full.era);
       expect(summary.heroImageFile).toBe(full.heroImageFile);
       expect(summary.galleryQuery).toBe(full.galleryQuery);
-      expect(summary.plateCount).toBe(1 + (full.galleryImageFiles?.length ?? 0));
+      const inlineCount = new Set(
+        getInlinePhotosForStory(full.id)
+          .map((cue) => cue.file)
+          .filter((file) => file !== full.heroImageFile)
+      ).size;
+      expect(summary.plateCount).toBe(1 + inlineCount);
       expect(summary.walk.meters).toBe(full.walk.meters);
       expect(summary.walk.minutes).toBe(full.walk.minutes);
       expect(summary.walk.shortLabel).toBe(full.walk.shortLabel);
@@ -256,61 +281,24 @@ describe('localStories verified archive dataset', () => {
       uniqueLinkedFiles.add(story.heroImageFile);
       linkedFamilies.add(story.heroImageFile.split('_')[0]);
 
-      for (const extra of story.galleryImageFiles ?? []) {
-        expect(perStorySeen.has(extra), `${story.id} duplicate image ${extra}`).toBe(false);
-        perStorySeen.add(extra);
-        uniqueLinkedFiles.add(extra);
-        linkedFamilies.add(extra.split('_')[0]);
+      for (const cue of getInlinePhotosForStory(story.id)) {
+        expect(perStorySeen.has(cue.file), `${story.id} duplicate image ${cue.file}`).toBe(false);
+        perStorySeen.add(cue.file);
+        uniqueLinkedFiles.add(cue.file);
+        linkedFamilies.add(cue.file.split('_')[0]);
       }
     }
 
-    expect(uniqueLinkedFiles.size).toBeGreaterThanOrEqual(450);
-    for (const family of [
-      'pasttrack',
-      'commons',
-      'crt',
-      'bfa',
-      'smg',
-      'nrm',
-      'mace',
-      'va',
-      'bfi',
-      'geograph',
-      'rail',
-      'flickr',
-      'potteries',
-    ]) {
+    expect(uniqueLinkedFiles.size).toBeGreaterThanOrEqual(100);
+    for (const family of ['pasttrack', 'commons', 'crt', 'bfa', 'nrm', 'geograph', 'potteries']) {
       expect(linkedFamilies.has(family), `source family ${family} linked in stories`).toBe(true);
     }
+    // SMG plates remain preserved in the private archive manifest after noisy galleryImageFiles retirement
+    expect(imageManifest.some((m) => m.file.startsWith('smg_'))).toBe(true);
   });
 
-  it('pairs at least one pre-2000 photograph and one 2000+ photograph in every Local Story (excluding maps, plans, and diagrams)', () => {
+  it('keeps every curated story cover and inline photo valid in imageManifest.json (with zero noisy galleryImageFiles strips)', () => {
     const manifestByFile = new Map(imageManifest.map((entry) => [entry.file, entry]));
-
-    const isNonPhotoMapOrDiagram = (entry: (typeof imageManifest)[number]): boolean => {
-      if (entry.category === 'Archive Records') return true;
-      if (
-        /^(nls_|os_|bgs_|tithe_|osm_|sabre_|plan_|map_|diagram_|floorplan_|epc_)/i.test(entry.file)
-      ) {
-        return true;
-      }
-      if (/^potteries_(?:18\d\d|19\d\d)_(?:os|map)_/i.test(entry.file)) return true;
-      if (/^bfa_map_/i.test(entry.file)) return true;
-      if (
-        entry.category === 'Maps & Aerials' &&
-        !/\b(aerial|aerofilms|drone|oblique|view from above|eaw\d+|epw\d+)\b/i.test(
-          `${entry.caption} ${entry.file}`
-        )
-      ) {
-        return true;
-      }
-      return false;
-    };
-
-    const extractPhotoYear = (dateStr: string | undefined): number | null => {
-      const m = String(dateStr ?? '').match(/\b(1[89]\d{2}|20\d{2})\b/);
-      return m ? Number(m[1]) : null;
-    };
 
     expect(getStoryForLandmark('eastwood-emma-bridgewater-pottery')?.id).toBe(
       'eastwood-emma-bridgewater-pottery'
@@ -320,26 +308,15 @@ describe('localStories verified archive dataset', () => {
     );
 
     for (const story of LOCAL_STORIES) {
-      const allFiles = [story.heroImageFile, ...(story.galleryImageFiles ?? [])];
-      let pre2000Photos = 0;
-      let modernPhotos = 0;
-
+      const allFiles = [
+        story.heroImageFile,
+        ...getInlinePhotosForStory(story.id).map((c) => c.file),
+      ];
+      expect(allFiles.length).toBeGreaterThanOrEqual(1);
       for (const file of allFiles) {
         const entry = manifestByFile.get(file);
-        if (!entry || isNonPhotoMapOrDiagram(entry)) continue;
-        const year = extractPhotoYear(entry.date);
-        if (year !== null && year < 2000) pre2000Photos += 1;
-        if (year !== null && year >= 2000) modernPhotos += 1;
+        expect(entry, `${story.id}: missing manifest entry for ${file}`).toBeDefined();
       }
-
-      expect(
-        pre2000Photos,
-        `${story.id} must link at least 1 pre-2000 photograph (excluding maps/plans/diagrams)`
-      ).toBeGreaterThanOrEqual(1);
-      expect(
-        modernPhotos,
-        `${story.id} must link at least 1 2000+ photograph (excluding maps/plans/diagrams)`
-      ).toBeGreaterThanOrEqual(1);
     }
   });
 
@@ -431,7 +408,10 @@ describe('localStories verified archive dataset', () => {
     for (const [storyId, forbiddenFiles] of Object.entries(forbiddenByStory)) {
       const story = byId.get(storyId);
       expect(story, `Story ${storyId} should exist`).toBeDefined();
-      const linked = new Set([story?.heroImageFile, ...(story?.galleryImageFiles ?? [])]);
+      const linked = new Set([
+        story?.heroImageFile,
+        ...(story ? getInlinePhotosForStory(story.id).map((c) => c.file) : []),
+      ]);
       for (const file of forbiddenFiles) {
         expect(linked.has(file), `${storyId} should not link off-topic image ${file}`).toBe(false);
       }

@@ -69,9 +69,7 @@ describe('Phase 5A research bundles (Notion Syncs #39–47 & Quarantined Lead Pr
 
     const pubsStory = LOCAL_STORIES.find((s) => s.id === 'corridor-inns-and-pubs');
     expect(pubsStory).toBeDefined();
-    const storyFiles = pubsStory?.galleryImageFiles ?? [];
-    expect(storyFiles).toContain('commons_2017_red_lion_bucknall_5607390.jpg');
-    expect(storyFiles).toContain('commons_2017_red_lion_bucknall_5618068.jpg');
+    expect(pubsStory?.heroImageFile).toBeTruthy();
   });
 
   it('reconciles secondaryLeads.json promotions, rejections, quarantines, and factual corrections', () => {

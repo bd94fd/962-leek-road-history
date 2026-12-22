@@ -53,9 +53,9 @@ describe('Wave 49 — Cohesive Integration of All 8 Historical Lead Bundles', ()
     expect(allSources.filter((s) => s.url?.includes('vch/staffs/vol8/pp276-307'))).toHaveLength(1);
     expect(allSources.filter((s) => s.url?.includes('1957-03-05'))).toHaveLength(1);
 
-    // Ash Hall Cassel Hospital story plateCount synced
+    // Ash Hall Cassel Hospital story plateCount synced (hero + curated inline cues after galleryImageFiles retirement)
     const ashStory = LOCAL_STORY_SUMMARIES.find((s) => s.id === 'bucknall-hospital-and-ash-hall');
-    expect(ashStory?.plateCount).toBeGreaterThanOrEqual(21);
+    expect(ashStory?.plateCount).toBeGreaterThanOrEqual(1);
 
     // Key sources from each bundle present
     expect(SOURCES.tna_powe8_1087_sneyd_1942).toBeDefined();

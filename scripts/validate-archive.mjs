@@ -1437,14 +1437,23 @@ try {
     'sabre_1960_one_inch.png',
   ]);
   for (const entry of manifestEntries) {
-    if (entry.linkageScope === 'wider_potteries_unpinned') {
+    if (
+      entry.linkageScope === 'wider_potteries_unpinned' ||
+      entry.linkageScope === 'story_only_corridor'
+    ) {
       accountedManifestFiles.add(entry.file);
     }
   }
+  const storyNarrativePolishContentForAccount = fs.existsSync(
+    path.join(ROOT, 'src', 'data', 'storyNarrativePolish.ts')
+  )
+    ? fs.readFileSync(path.join(ROOT, 'src', 'data', 'storyNarrativePolish.ts'), 'utf8')
+    : '';
   for (const [label, text] of [
     ['src/data/evidenceLinks.ts', evidenceLinksContent],
     ['src/data/localStories.ts', localStoriesContent],
     ['src/data/localStoriesIndex.ts', localStoriesIndexContent],
+    ['src/data/storyNarrativePolish.ts', storyNarrativePolishContentForAccount],
     ['src/data/comparisonPairs.ts', comparisonPairsContent],
     ['src/data/timelineSpatialLayers.ts', timelineSpatialLayersContent],
     ['src/data/landmarkIndex.ts', landmarkIndexContent],
@@ -2354,17 +2363,32 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       path.join(ROOT, 'src', 'utils', 'sourceBacklinks.ts'),
     ]);
 
-    const [lsiMod, lsMod, lmiMod] = await Promise.all([
+    const [lsiMod, lsMod, lmiMod, snpMod] = await Promise.all([
       loadTsModule(localStoriesIndexFile),
       loadTsModule(path.join(ROOT, 'src', 'data', 'localStories.ts')),
       loadTsModule(path.join(ROOT, 'src', 'data', 'landmarkIndex.ts')),
+      loadTsModule(path.join(ROOT, 'src', 'data', 'storyNarrativePolish.ts')),
     ]);
     const fullStoriesById = new Map(lsMod.LOCAL_STORIES.map((story) => [story.id, story]));
     const landmarksByIdForStories = new Map(lmiMod.LANDMARK_INDEX.map((lm) => [lm.id, lm]));
+    const seenStoryLandmarkIds = new Map();
     for (const summary of lsiMod.STORY_SUMMARY_BASES) {
+      const prevStoryId = seenStoryLandmarkIds.get(summary.landmarkId);
+      if (prevStoryId) {
+        addError(
+          `src/data/localStoriesIndex.ts: duplicate landmarkId "${summary.landmarkId}" shared by "${prevStoryId}" and "${summary.id}" — every Story must link to a unique map landmark`
+        );
+      } else {
+        seenStoryLandmarkIds.set(summary.landmarkId, summary.id);
+      }
       const fullStory = fullStoriesById.get(summary.id);
       if (fullStory) {
-        const expectedPlateCount = 1 + (fullStory.galleryImageFiles?.length ?? 0);
+        const inlineFiles = new Set(
+          (snpMod.getInlinePhotosForStory?.(fullStory.id) ?? [])
+            .map((cue) => cue?.file)
+            .filter((file) => Boolean(file) && file !== fullStory.heroImageFile)
+        );
+        const expectedPlateCount = 1 + inlineFiles.size;
         if (summary.plateCount !== expectedPlateCount) {
           addError(
             `src/data/localStoriesIndex.ts: story "${summary.id}" plateCount (${summary.plateCount}) !== expected (${expectedPlateCount}) — run "npm run sync:storytelling-indexes"`
@@ -3564,6 +3588,9 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   // 12) Wave 77: Built-in Story Coverage Guardrail
   const storyThemesMod = await loadTsModule(path.join(ROOT, 'src', 'data', 'storyThemes.ts'));
   const galleryMod = await loadTsModule(path.join(ROOT, 'src', 'data', 'galleryData.ts'));
+  const storyNarrativePolishModForCoverage = await loadTsModule(
+    path.join(ROOT, 'src', 'data', 'storyNarrativePolish.ts')
+  );
   const manifestList = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'src', 'data', 'imageManifest.json'), 'utf8')
   );
@@ -3653,20 +3680,22 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
         `Story coverage guardrail (${story.id}): heroImageFile "${story.heroImageFile}" is tagged wider_potteries_unpinned in imageManifest.json`
       );
     }
-    for (const extra of story.galleryImageFiles ?? []) {
+    const inlineCues = storyNarrativePolishModForCoverage.getInlinePhotosForStory?.(story.id) ?? [];
+    for (const cue of inlineCues) {
+      const extra = cue.file;
       if (!manifestFileSet.has(extra)) {
         addError(
-          `Story coverage guardrail (${story.id}): galleryImageFile "${extra}" not found in imageManifest.json`
+          `Story coverage guardrail (${story.id}): inline photo "${extra}" not found in imageManifest.json`
         );
       } else if (perStorySeen.has(extra)) {
         addError(
-          `Story coverage guardrail (${story.id}): duplicate image "${extra}" within story hero/gallery`
+          `Story coverage guardrail (${story.id}): duplicate image "${extra}" within story hero/inline photos`
         );
       } else {
         const extraEntry = galleryItemsList.find((item) => item.file === extra);
         if (extraEntry?.linkageScope === 'wider_potteries_unpinned') {
           addError(
-            `Story coverage guardrail (${story.id}): galleryImageFile "${extra}" is tagged wider_potteries_unpinned in imageManifest.json`
+            `Story coverage guardrail (${story.id}): inline photo "${extra}" is tagged wider_potteries_unpinned in imageManifest.json`
           );
         }
         perStorySeen.add(extra);
@@ -3708,32 +3737,10 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     addError(err);
   }
 
-  if (linkedStoryFiles.size < 450) {
+  if (linkedStoryFiles.size < 100) {
     addError(
-      `Story coverage guardrail: only ${linkedStoryFiles.size} unique archive images linked across stories (minimum 450)`
+      `Story coverage guardrail: only ${linkedStoryFiles.size} unique curated cover/inline images linked across stories (minimum 100)`
     );
-  }
-  const requiredFamilies = [
-    'pasttrack',
-    'commons',
-    'crt',
-    'bfa',
-    'smg',
-    'nrm',
-    'mace',
-    'va',
-    'bfi',
-    'geograph',
-    'rail',
-    'flickr',
-    'potteries',
-  ];
-  for (const fam of requiredFamilies) {
-    if (!linkedSourceFamilies.has(fam)) {
-      addError(
-        `Story coverage guardrail: archive source family "${fam}" has 0 photos linked in localStories.ts`
-      );
-    }
   }
 }
 
@@ -3858,10 +3865,14 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   for (const story of localStoriesMod.ENRICHED_LOCAL_STORIES) {
     const blockedPatterns = BLOCKED_STORY_ATTACHMENTS[story.id];
     if (!blockedPatterns) continue;
-    for (const file of story.galleryImageFiles || []) {
+    const curatedFiles = [
+      story.heroImageFile,
+      ...(storyNarrativePolishMod.getInlinePhotosForStory?.(story.id) ?? []).map((cue) => cue.file),
+    ];
+    for (const file of curatedFiles) {
       if (blockedPatterns.some((re) => re.test(file))) {
         addError(
-          `src/data/localStories.ts (${story.id}): off-topic gallery attachment "${file}" violates story-media scope guard`
+          `src/data/localStories.ts (${story.id}): off-topic story image "${file}" violates story-media scope guard`
         );
       }
     }

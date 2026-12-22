@@ -39,6 +39,7 @@
     "research:ocr": "node scripts/research/ocr-archival-scan.mjs",
     "research:firecrawl": "node scripts/research/crawl-firecrawl.mjs",
     "research:secondary": "node scripts/research/discover-secondary-leads.mjs",
+    "research:story-index": "python3 scripts/build-story-research-index.py",
     "export:hf-dataset": "node scripts/export-hf-dataset.mjs",
     "verify:hf-dataset": "node scripts/verify-hf-dataset.mjs",
     "generate:audio": "python3 scripts/generate-audio-tours.py",

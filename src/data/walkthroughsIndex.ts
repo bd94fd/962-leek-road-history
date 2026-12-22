@@ -142,6 +142,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0305,
     lon: -2.1755,
   },
+  'hanley-etruria-gasworks-utilities': {
+    shortTitle: 'Hanley & Etruria Gasworks / Utilities',
+    lat: 53.0182,
+    lon: -2.1926,
+  },
   'hanley-park-caldon-canal': {
     shortTitle: 'Hanley Park & Botteslow Caldon Canal',
     lat: 53.01437,
@@ -197,6 +202,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.04863,
     lon: -2.14479,
   },
+  'northwood-parish-hall-hanley': {
+    shortTitle: 'Northwood Parish Hall & Park Aerials',
+    lat: 53.0294,
+    lon: -2.1641,
+  },
   'northwood-park-hanley': {
     shortTitle: 'Northwood Park (1907)',
     lat: 53.02815,
@@ -211,6 +221,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'River Trent (Bucknall Park)',
     lat: 53.02429,
     lon: -2.152,
+  },
+  'simfields-moated-site-bucknall': {
+    shortTitle: 'Simfields Moated Site (Scheduled Monument 1009965)',
+    lat: 53.019329,
+    lon: -2.119148,
   },
   'st-mary-the-virgin-church-bucknall': {
     shortTitle: 'St Mary the Virgin Church',

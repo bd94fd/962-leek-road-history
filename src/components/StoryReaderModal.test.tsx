@@ -461,4 +461,88 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
       paragraphsEl.compareDocumentPosition(compareActionsEl) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy();
   });
+
+  it('renders Still Unresolved / Open Trail and Matched Archival Films only when populated, with privacy-enhanced click-to-load YouTube embed', async () => {
+    const user = userEvent.setup();
+    const baseStory = trailStories[0];
+
+    // Default story without openQuestions or matchedFilms omits both sections
+    const { rerender } = render(
+      <StoryReaderModal
+        story={baseStory}
+        stories={[baseStory]}
+        onNavigate={vi.fn()}
+        onClose={vi.fn()}
+        onShowOnMap={vi.fn()}
+        onSelectImage={vi.fn()}
+      />
+    );
+    expect(screen.queryByTestId('story-open-questions')).toBeNull();
+    expect(screen.queryByTestId('story-matched-films')).toBeNull();
+
+    // Story with openQuestions and matchedFilms (YouTube + MACE/BFI) renders both cleanly
+    const enrichedWithTrailsAndFilms = {
+      ...baseStory,
+      tone: 'investigative' as const,
+      openQuestions: [
+        {
+          question: 'Where did the original 1864 Bucknall & Northwood Station signal box bell go?',
+          clue: 'Check North Staffordshire Railway Society archival newsletters from 1962–1964.',
+          leadIds: ['lead_nsr_signal_box'],
+        },
+      ],
+      matchedFilms: [
+        {
+          kind: 'youtube' as const,
+          youtubeId: 'iAAhVvActs4',
+          title: 'Stoke to Leek Mothballed Railway Line (Drone & Historic Photos)',
+          channel: '@cowboyonrail',
+          startSeconds: 520,
+          matchNote: 'Chapter 8:40 flies directly over the Bucknall & Northwood Station site.',
+        },
+        {
+          kind: 'archive' as const,
+          archive: 'MACE / BFI' as const,
+          title: 'Look Around: 23.09.1964: The Potteries',
+          year: '1964',
+          url: 'https://www.macearchive.org/films/look-around-23091964-potteries',
+          matchNote: 'Filmed weeks before Bert Bentley photographed Trent Terrace.',
+        },
+      ],
+    };
+
+    rerender(
+      <StoryReaderModal
+        story={enrichedWithTrailsAndFilms}
+        stories={[enrichedWithTrailsAndFilms]}
+        onNavigate={vi.fn()}
+        onClose={vi.fn()}
+        onShowOnMap={vi.fn()}
+        onSelectImage={vi.fn()}
+      />
+    );
+
+    const openQuestionsSection = screen.getByTestId('story-open-questions');
+    expect(openQuestionsSection.textContent).toContain('Still Unresolved / Open Trail');
+    expect(openQuestionsSection.textContent).toContain('1864 Bucknall & Northwood Station');
+    expect(openQuestionsSection.textContent).toContain('Next clue:');
+
+    const filmsSection = screen.getByTestId('story-matched-films');
+    expect(filmsSection.textContent).toContain('Matched Archival Films');
+    expect(filmsSection.textContent).toContain('MACE / BFI');
+    expect(filmsSection.textContent).toContain('Look Around: 23.09.1964: The Potteries');
+
+    // Privacy-enhanced YouTube lite-embed: ZERO iframe before user click
+    expect(screen.queryByTestId('lite-youtube-iframe')).toBeNull();
+    const ytTrigger = screen.getByTestId('lite-youtube-trigger');
+    expect(ytTrigger.getAttribute('aria-label')).toContain('8:40');
+    expect(ytTrigger.querySelector('div, p, h1, h2, h3, h4, section, article')).toBeNull();
+
+    // Clicking play loads youtube-nocookie.com iframe with ?start=520
+    await user.click(ytTrigger);
+    const iframe = screen.getByTestId('lite-youtube-iframe') as HTMLIFrameElement;
+    expect(iframe.src).toContain('https://www.youtube-nocookie.com/embed/iAAhVvActs4');
+    expect(iframe.src).toContain('start=520');
+    expect(iframe.src).toContain('autoplay=1');
+  });
 });

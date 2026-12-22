@@ -12,6 +12,7 @@ import TimelineTab from '../components/TimelineTab';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
+import { getInlinePhotosForStory } from '../data/storyNarrativePolish';
 import { computeComparisonStageAspect, getDefaultPlateFit } from '../utils/comparisonFraming';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 
@@ -169,7 +170,7 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
 
   it('weaves curated photos inline beside narrative paragraphs with What it shows & Why it matters instead of a disconnected bottom photo strip', async () => {
     const storyWithExtras = ENRICHED_LOCAL_STORIES.find(
-      (s) => (s.galleryImageFiles?.length ?? 0) > 0
+      (s) => getInlinePhotosForStory(s.id).length > 0
     );
     expect(storyWithExtras).toBeDefined();
     if (!storyWithExtras) return;

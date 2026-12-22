@@ -1067,14 +1067,9 @@ export function validateImageLinkageScope({
       }
       if (storyFiles.has(entry.file)) {
         addError(
-          `src/data/imageManifest.json (${entry.file}): linkageScope "wider_potteries_unpinned" must not be linked in src/data/localStories.ts`
+          `src/data/imageManifest.json (${entry.file}): linkageScope "wider_potteries_unpinned" must not be linked in Story covers or inline photo cues`
         );
       }
-    }
-    if (scope === 'story_only_corridor' && !linkedFiles.has(entry.file)) {
-      addError(
-        `src/data/imageManifest.json (${entry.file}): linkageScope "story_only_corridor" requires the plate to be linked in src/data/mapData.ts or src/data/localStories.ts`
-      );
     }
     const isHistoricPhotoOrAerial =
       entry.category === 'Historic Photographs' ||
@@ -1082,6 +1077,7 @@ export function validateImageLinkageScope({
     if (
       isHistoricPhotoOrAerial &&
       scope !== 'wider_potteries_unpinned' &&
+      scope !== 'story_only_corridor' &&
       !linkedFiles.has(entry.file)
     ) {
       addError(
@@ -2333,12 +2329,23 @@ async function runCheckAssets() {
     for (const match of landmarkIndexSrc.matchAll(fileLiteralRegex)) {
       mappedFiles.add(match[1]);
     }
-    for (const src of [localStoriesSrc, localStoriesIndexSrc]) {
+    const storyNarrativePolishSrc = fs.existsSync(
+      path.join(ROOT, 'src', 'data', 'storyNarrativePolish.ts')
+    )
+      ? fs.readFileSync(path.join(ROOT, 'src', 'data', 'storyNarrativePolish.ts'), 'utf8')
+      : '';
+    for (const src of [localStoriesSrc, localStoriesIndexSrc, storyNarrativePolishSrc]) {
       for (const match of src.matchAll(fileLiteralRegex)) {
         storyFiles.add(match[1]);
       }
     }
-    for (const src of [mapDataSrc, landmarkIndexSrc, localStoriesSrc, localStoriesIndexSrc]) {
+    for (const src of [
+      mapDataSrc,
+      landmarkIndexSrc,
+      localStoriesSrc,
+      localStoriesIndexSrc,
+      storyNarrativePolishSrc,
+    ]) {
       for (const match of src.matchAll(fileLiteralRegex)) {
         linkedFiles.add(match[1]);
       }

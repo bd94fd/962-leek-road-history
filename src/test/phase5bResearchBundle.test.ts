@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import archivalRecords from '../data/archivalRecords.json';
+import imageManifest from '../data/imageManifest.json';
 import { SOURCES_COUNT, STORIES_COUNT } from '../data/landingData';
 import { ENRICHED_LOCAL_STORIES, LOCAL_STORIES } from '../data/localStories';
 import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
@@ -60,7 +61,7 @@ describe('Phase 5B + Notion Sync #48 & #49 research bundles & companion Local St
       expect(story?.heroImageFile).toBe(item.hero);
       expect(story?.paragraphs.length).toBe(3);
       for (const plate of item.gallery) {
-        expect(story?.galleryImageFiles).toContain(plate);
+        expect(imageManifest.some((m) => m.file === plate)).toBe(true);
       }
     }
   });
@@ -96,9 +97,9 @@ describe('Phase 5B + Notion Sync #48 & #49 research bundles & companion Local St
     expect(prose).not.toContain('Kelly');
     expect(prose).not.toContain('1760 register');
 
-    expect(stMarys?.galleryImageFiles).toContain(
-      'pasttrack_bucknall_church_sepia_drawing_7497.jpg'
-    );
+    expect(
+      imageManifest.some((m) => m.file === 'pasttrack_bucknall_church_sepia_drawing_7497.jpg')
+    ).toBe(true);
     expect(stMarys?.sourceIds).toContain('ia_sprs_bucknall_cum_bagnall_registers_1762_1812');
     expect(stMarys?.sourceIds).toContain('ward_1843_bucknall_st_marys_rebuilding');
     expect(stMarys?.sourceIds).toContain('ia_whites_1834_staffs_bucknall_p579');
