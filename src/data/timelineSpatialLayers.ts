@@ -1112,6 +1112,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     ],
     landmarks: [
       {
+        landmarkId: 'hanley-etruria-gasworks-utilities',
+        label: 'Hanley Electricity',
+        xPercent: 18,
+        yPercent: 68,
+        labelPlacement: 'right',
+      },
+      {
         landmarkId: 'bridge-15-milton-canal-reach',
         label: 'Milton Reach',
         xPercent: 52,
@@ -1145,6 +1152,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         xPercent: 18,
         yPercent: 56,
         labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'trent-sanitary-works-caldon-canal',
+        label: 'Trent Sanitary Wks',
+        xPercent: 14,
+        yPercent: 78,
+        labelPlacement: 'right',
       },
       {
         landmarkId: 'hanley-park-caldon-canal',
@@ -1639,6 +1653,20 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     ],
     landmarks: [
       {
+        landmarkId: 'northwood-parish-hall-hanley',
+        label: 'Northwood Schools',
+        xPercent: 28,
+        yPercent: 34,
+        labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'hanley-etruria-gasworks-utilities',
+        label: 'Hanley Central Stn',
+        xPercent: 18,
+        yPercent: 68,
+        labelPlacement: 'right',
+      },
+      {
         landmarkId: 'birches-head-st-matthew-corridor',
         label: 'Birches Head',
         xPercent: 24,
@@ -2011,6 +2039,20 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'crt_1941_d0901_18_caldon_canal_subsidence_plan.jpg',
     ],
     landmarks: [
+      {
+        landmarkId: 'northwood-parish-hall-hanley',
+        label: 'Northwood Schools',
+        xPercent: 28,
+        yPercent: 34,
+        labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'hanley-etruria-gasworks-utilities',
+        label: 'Hanley Power Stn',
+        xPercent: 18,
+        yPercent: 68,
+        labelPlacement: 'right',
+      },
       {
         landmarkId: 'carmountside-crematorium-cemetery',
         label: 'Carmountside',
@@ -2416,6 +2458,27 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'crt_1949_d0901_02_caldon_canal_subsidence_plan.jpg',
     ],
     landmarks: [
+      {
+        landmarkId: 'northwood-parish-hall-hanley',
+        label: 'Northwood Schools',
+        xPercent: 28,
+        yPercent: 34,
+        labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'lichfield-street-bridge-caldon-canal',
+        label: 'Westwood Mills',
+        xPercent: 20,
+        yPercent: 72,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'hanley-park-caldon-canal',
+        label: 'Etruria Vale Mill',
+        xPercent: 22,
+        yPercent: 60,
+        labelPlacement: 'right',
+      },
       {
         landmarkId: 'stockton-brook-top-lock-group',
         label: 'Stockton Brook',

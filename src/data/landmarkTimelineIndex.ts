@@ -138,6 +138,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "1851 Religious Census Returns, Nonconformist Chapels & Corridor Schools"
     },
     {
+      "id": "1852-2015-corridor-coops-workingmens-clubs-retail",
+      "year": "1852–2015",
+      "title": "Corridor Co-operatives, Workingmen’s Clubs & Retail (Burslem Co-op, Bucknall, Abbey Hulton & Birches Head)"
+    },
+    {
       "id": "1871-hanley-stoke-school-board-byelaws",
       "year": "1871–1898",
       "title": "Hanley & Stoke School Board Bye-Laws & Bucknall Attendance Surge"
@@ -570,6 +575,26 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1845-northwood-peel-district-holy-trinity",
       "year": "1845–1849",
       "title": "Northwood Peel District Order in Council & Holy Trinity Church"
+    },
+    {
+      "id": "1892-1894-hanley-higher-grade-secondary-school",
+      "year": "1892–1894",
+      "title": "Hanley School Board Organised Science School (1892) & Municipal Secondary School (1894)"
+    },
+    {
+      "id": "1903-hanley-stoke-education-act-appointed-day",
+      "year": "1 May 1903",
+      "title": "Education Act 1902 Appointed Day for Hanley & Stoke-on-Trent"
+    },
+    {
+      "id": "1933-1938-carmountside-broom-grove-schools",
+      "year": "1933–1938",
+      "title": "Interwar Corridor School Expansion (Carmountside, Broom Street & Grove)"
+    },
+    {
+      "id": "1946-1966-postwar-corridor-schools-and-nurseries",
+      "year": "1946–1966",
+      "title": "Post-War 1944 Act Development Plans, Broom Nursery & Corridor Secondary Schools"
     }
   ],
   "hanley-pottery-bucknall-new-road": [
@@ -599,6 +624,18 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1846-staffordshire-potteries-waterworks",
       "year": "1846–1928",
       "title": "Staffordshire Potteries Waterworks & Water Board Statutory Arc"
+    }
+  ],
+  "trent-sanitary-works-caldon-canal": [
+    {
+      "id": "1853-1985-corridor-sanitary-ware-works",
+      "year": "1853–1985",
+      "title": "Caldon Canal Sanitary-Ware & China Works (Cauldon Place, Eastwood, Trent Sanitary & Twyfords)"
+    },
+    {
+      "id": "1932-potteries-silicosis-welfare-regulations",
+      "year": "1932–1950",
+      "title": "Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)"
     }
   ],
   "hanley-municipal-cemetery": [
@@ -691,6 +728,33 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1927-sun-street-greyhound-stadium-hanley",
       "year": "1927–1965",
       "title": "Sun Street Greyhound Stadium (1927–1965) & Port Vale’s 1950 Move"
+    },
+    {
+      "id": "1969-mellor-mineral-mills-water-abstraction",
+      "year": "25 Mar 1969",
+      "title": "Mellor Mineral Mills Ltd Canal Water Abstraction Licence at Etruria Vale"
+    }
+  ],
+  "hanley-etruria-gasworks-utilities": [
+    {
+      "id": "1894-hanley-municipal-electricity-works-opening",
+      "year": "26 Jul 1894",
+      "title": "Formal Opening of Hanley Municipal Electricity Works"
+    },
+    {
+      "id": "1913-stoke-electricity-central-station-amalgamation",
+      "year": "1913",
+      "title": "Stoke-on-Trent Electricity Accounts Amalgamated Around Hanley Central Station"
+    },
+    {
+      "id": "1928-nwmjea-hanley-cooling-water-grid",
+      "year": "1925–1935",
+      "title": "North West Midlands Joint Electricity Authority & Hanley Power Station Wayleaves"
+    },
+    {
+      "id": "1938-1947-nwmjea-acts-and-nationalisation",
+      "year": "1938–1947",
+      "title": "North West Midlands JEA Confirmation Acts (1938–1946) & 1947 Nationalisation Vesting"
     }
   ],
   "hanley-park-registered-garden": [
@@ -782,13 +846,6 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Carmountside Methodist School Church Marriage Registration & Cancellation"
     }
   ],
-  "trent-sanitary-works-caldon-canal": [
-    {
-      "id": "1932-potteries-silicosis-welfare-regulations",
-      "year": "1932–1950",
-      "title": "Pottery Silicosis & Health and Welfare Special Regulations (1932–1950)"
-    }
-  ],
   "hanley-deep-pit-central-forest-park": [
     {
       "id": "1935-hanley-deep-and-breweries",
@@ -841,6 +898,13 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1993-caldon-canal-conservation-areas",
       "year": "1993–1996",
       "title": "Caldon Canal Conservation Areas & Upper Corridor Statutory Listings"
+    }
+  ],
+  "lichfield-street-bridge-caldon-canal": [
+    {
+      "id": "1966-goodwins-westwood-mills-lichfield-street",
+      "year": "24 Jun 1966",
+      "title": "George Goodwin & Son Ltd, Potters Millers, Westwood Mills, Lichfield Street"
     }
   ],
   "milton-baptist-chapel": [

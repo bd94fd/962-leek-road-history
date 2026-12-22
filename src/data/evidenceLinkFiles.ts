@@ -1626,6 +1626,44 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
   '1993-albion-street-and-hanley-park-conservation': [
     'bfa_1937_epw053356_fountain_square_hanley.jpg',
   ],
+  '1852-2015-corridor-coops-workingmens-clubs-retail': [
+    'commons_2017_st_mary_church_bucknall_5441341.jpg',
+  ],
+  '1853-1985-corridor-sanitary-ware-works': [
+    'bfa_1937_epw053358_trent_sanitary_works.jpg',
+    'bfa_1931_epw036110_trent_sanitary_works_east.jpg',
+    'bfa_1951_eaw036102_imperial_pottery_hanley.jpg',
+  ],
+  '1892-1894-hanley-higher-grade-secondary-school': ['potteries_1957_northwood_junior_school.jpg'],
+  '1894-hanley-municipal-electricity-works-opening': [
+    'bfa_1933_epw042670_electricity_works_flint_mills_caldon_canal.jpg',
+    'pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.jpg',
+  ],
+  '1903-hanley-stoke-education-act-appointed-day': [
+    'pasttrack_1950_1960_grove_junior_school_northwood_26617.jpg',
+  ],
+  '1913-stoke-electricity-central-station-amalgamation': [
+    'bfa_1933_epw042670_electricity_works_flint_mills_caldon_canal.jpg',
+  ],
+  '1928-nwmjea-hanley-cooling-water-grid': [
+    'pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.jpg',
+  ],
+  '1933-1938-carmountside-broom-grove-schools': [
+    'pasttrack_1950_1960_grove_junior_school_northwood_26617.jpg',
+  ],
+  '1938-1947-nwmjea-acts-and-nationalisation': [
+    'pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.jpg',
+  ],
+  '1946-1966-postwar-corridor-schools-and-nurseries': [
+    'pasttrack_1964_bucknall_secondary_school_malthouse_38890.jpg',
+  ],
+  '1966-goodwins-westwood-mills-lichfield-street': [
+    'pasttrack_1963_goodwins_potters_millers_on_the_caldon_can_32698.jpg',
+    'bfa_1933_epw042665_westwood_new_mills_caldon_canal.jpg',
+  ],
+  '1969-mellor-mineral-mills-water-abstraction': [
+    'pasttrack_1963_etruria_vale_mills_on_the_caldon_canal_sto_35845.jpg',
+  ],
 };
 
 /**

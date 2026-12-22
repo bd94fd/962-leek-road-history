@@ -875,6 +875,30 @@
       "location": "Out-of-corridor / unrelated Gazette notices",
       "postcode": "N/A",
       "reason": "Phase 5A wartime audit: visual inspection of all 5 London Gazette PDFs confirmed they do not document Bucknall or Trent Terrace Home Guard/WVS/civil defence activity; excluded from primary archive records."
+    },
+    {
+      "name": "Hanley Castle & Hanley Swan (Worcestershire) / C 54/20217/31 / ED 69/56",
+      "location": "Worcestershire / Wales (out-of-county)",
+      "postcode": "WR8",
+      "reason": "Phase 6B Batch 1 school audit exclusion: Hanley Castle Grammar School, Hanley Swan (uksi/1999/2432), Welsh church deed C 54/20217/31, and ambiguous ED 69/56 do not belong to Hanley, Stoke-on-Trent."
+    },
+    {
+      "name": "Burton-on-Trent Sanitary Steam Laundry / Twyford (Berkshire) / Bucknall China restaurant / IA b33423556",
+      "location": "Burton-on-Trent, Berkshire, Surrey & London (out-of-locality)",
+      "postcode": "RG10",
+      "reason": "Phase 6B Batch 2 sanitary-ware audit exclusion: unrelated Burton-on-Trent laundry, Berkshire Twyford place-name, Surrey debtors, modern Bucknall China restaurant insolvencies, and London catalogue b33423556 excluded from Stoke-on-Trent sanitary-ware corpus."
+    },
+    {
+      "name": "Ridgway Road (Farnham, Surrey) & Eastwood Mill (Todmorden, Yorkshire)",
+      "location": "Farnham, Surrey / Todmorden, Yorkshire (out-of-county)",
+      "postcode": "GU9 / OL14",
+      "reason": "Phase 6B Batch 3 power station & flint mill audit exclusion: Gazette homonyms for Ridgway Road (Farnham, Surrey) and Eastwood Mill (Todmorden, Yorkshire) are unrelated to Hanley Power Station and Eastwood, Stoke-on-Trent."
+    },
+    {
+      "name": "Shelton (Shrewsbury) LG 21709 / Milton (Gnosall) C 54/17155/15 / Hope Trinity HO 129/371/16 / LG 22731",
+      "location": "Shrewsbury (Shropshire), Gnosall (Staffs), Hope (Shelton) & unrelated insolvency",
+      "postcode": "SY3 / ST20",
+      "reason": "Phase 6B Batch 5 cemetery & parish audit exclusion: LG 21709 (Shelton, Shrewsbury), LG 22440 (Northwood, Shropshire), TNA C 54/17155/15 (Milton, Gnosall), TNA HO 129/371/16 (Trinity Church, Hope, Shelton), LG 22731 (William Healey insolvency), and Geograph 7267093 (Hanley William, Worcs) excluded."
     }
   ]
 }

@@ -2646,6 +2646,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'commons_geograph_3857151',
       'commons_aerial_northwood_park_2024',
       'commons_aerial_northwood_sport_2025',
+      'tna_ho129_371_3_holy_trinity_northwood_1851',
     ],
   },
   {
@@ -3148,6 +3149,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'london_gazette_22126_hanley_burial_board_1858',
       'london_gazette_22928_churchyard_closures_1865',
       'nhle_1220184_hanley_cemetery_chapels',
+      'london_gazette_21916_st_johns_hanley_burials_1856',
+      'london_gazette_21981_st_marks_shelton_burials_1857',
+      'tna_mh13_84_181_stamer_shelton_1860',
+      'tna_ho45_10305_119620_hanley_burials_1904',
     ],
   },
   {
