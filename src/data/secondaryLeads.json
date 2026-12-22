@@ -297,10 +297,10 @@
         {
           "repository": "University of Leicester Special Collections / Pigot & Co. (1835)",
           "reference": "Pigot & Co.'s National Commercial Directory of Staffordshire (1835), p. 42 (Blacksmiths — Bucknall)",
-          "notes": "Directory scan lead only; keep quarantined until corroborated against original parish registers, census returns, or probate records, and do not infer family or business succession to 1845 tithe occupier John Brownsword (Plot 1177) or 1851 White's directory entries (Geo., Thos., and Sar. Brownsword)."
+          "notes": "Directory scan lead only (University of Leicester 1835 Pigot scan returns HTTP 403); keep quarantined until the 1835 scan itself is inspected and corroborated against original parish registers, census returns, or probate records, and do not infer family or business succession to 1845 tithe occupier John Brownsword (Plot 1177) or 1851 White's directory entries (Geo., Thos., and Sar. Brownsword)."
         }
       ],
-      "notes": "Quarantined secondary directory lead (Sync #17): strictly excluded from primary archival registries and Hugging Face dataset exports pending primary corroboration."
+      "notes": "Quarantined secondary directory lead (Sync #17; Notion Sync #49 audit): strictly excluded from primary archival registries and Hugging Face dataset exports because the University of Leicester 1835 Pigot scan returns HTTP 403. Note: the visually verified 1834 White's Directory p. 579 primary record ('Brownsword John, beerhouse, & blacksmith') is now archived separately in archivalRecords.json as rec-notion-sync-49-whites-1834-bucknall-p579."
     },
     {
       "id": "lead_w_callear_whitley_council_1918_1919",
@@ -6420,7 +6420,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Wave 6 net-new heritage_site lead verified HTTP 200; major Bucknall employer adjacent to Trent Terrace. Phase 5A: Primary 1879 Hunt Mineral Statistics & TNA BT 31 files promoted in rec-phase5a-corridor-collieries-marl-1879-1959; unverified 1896 mine headcounts remain strictly quarantined."
+      "notes": "Wave 6 net-new heritage_site lead verified HTTP 200; major Bucknall employer adjacent to Trent Terrace. Phase 5A: Primary 1879 Hunt Mineral Statistics & TNA BT 31 files promoted in rec-phase5a-corridor-collieries-marl-1879-1959; unverified 1896 mine headcounts remain strictly quarantined. Notion Sync #49 audit: keep strictly quarantined — do NOT promote the 222 underground / 89 surface headcounts or Ragman / Ten Feet Yard seam claims to archivalRecords.json until the primary 1896 HM Inspector List of Mines is directly inspected, and do NOT conflate manager Jos. Wain with 1851 Brownfields Harp & Waine. Cross-reference leads only: verified 1904 NMRS entry for PHELPS Edward (aged 47, Undermanager, Ubberley — nmrs_coal_mining_accidents_bucknall_ubberley_1900_1904, compatible age ~39 in 1896 as an unverified cross-reference lead only) and 1872 Staffordshire RO lease D1798/684/26/5 (sro_d1798_684_26_5, Ubberley Colliery Copeland/Chatterley Iron Co. lease)."
     },
     {
       "id": "lead_wave6_thepotteries_sneyd_green_mine_1896",
