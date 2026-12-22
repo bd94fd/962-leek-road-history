@@ -4272,7 +4272,7 @@
     "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
     "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=16&lat=53.02656&lon=-2.15276&layers=168&b=1",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nls_1898_1904_os_one_inch_2nd_ed_corridor.png",
@@ -4300,7 +4300,7 @@
     "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
     "license": "Public domain",
     "sourceUrl": "https://maps.nls.uk/os/one-inch-popular/",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nls_1930s_land_utilisation_survey_corridor.png",
@@ -8514,7 +8514,7 @@
     "creator": "Staffordshire County Council Historic Buildings Survey",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=436",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "pasttrack_1964_adams_street_milton_stoke_on_trent_33156.jpg",
@@ -10167,7 +10167,7 @@
     "creator": "North Staffordshire Railway",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co8184724",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg",
@@ -17178,7 +17178,7 @@
     "creator": "Bert Bentley",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38507",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "pasttrack_1967_bedford_pottery_works_shelton_35799.jpg",
@@ -17981,8 +17981,7 @@
     "date": "c.1911",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE15042",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE15042"
   },
   {
     "file": "crt_992_0753.jpg",
@@ -17995,8 +17994,7 @@
     "date": "c.1910s",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE15041",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE15041"
   },
   {
     "file": "crt_992_0754.jpg",
@@ -18009,8 +18007,7 @@
     "date": "c.1910s",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE15040",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE15040"
   },
   {
     "file": "crt_d5528.jpg",
@@ -18023,8 +18020,7 @@
     "date": "1905",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE9940",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE9940"
   },
   {
     "file": "crt_d5529.jpg",
@@ -18037,8 +18033,7 @@
     "date": "1905",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE9939",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE9939"
   },
   {
     "file": "crt_r0390.jpg",
@@ -18051,8 +18046,7 @@
     "date": "c.1910s",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2657",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2657"
   },
   {
     "file": "crt_r0391.jpg",
@@ -18078,8 +18072,7 @@
     "date": "c.1910s",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2655",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2655"
   },
   {
     "file": "crt_r0393.jpg",
@@ -18092,8 +18085,7 @@
     "date": "c.1910s",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2654",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2654"
   },
   {
     "file": "crt_r0394.jpg",
@@ -18120,8 +18112,7 @@
     "date": "c.1910s",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2652",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2652"
   },
   {
     "file": "crt_r0400.jpg",
@@ -18162,8 +18153,7 @@
     "date": "1910",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2643",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2643"
   },
   {
     "file": "crt_r0405.jpg",
@@ -18176,8 +18166,7 @@
     "date": "1910",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2642",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2642"
   },
   {
     "file": "crt_r0406.jpg",
@@ -18190,8 +18179,7 @@
     "date": "c.1910s",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2641",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2641"
   },
   {
     "file": "crt_r0407.jpg",
@@ -18204,8 +18192,7 @@
     "date": "1910",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2640",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2640"
   },
   {
     "file": "crt_r0408.jpg",
@@ -18218,8 +18205,7 @@
     "date": "c.1910s",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2639",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2639"
   },
   {
     "file": "crt_r0409.jpg",
@@ -18246,8 +18232,7 @@
     "date": "c.1910s",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2637",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE2637"
   },
   {
     "file": "crt_r2633.jpg",
@@ -18260,8 +18245,7 @@
     "date": "1910",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE414",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/EXTRASIMAGE414"
   },
   {
     "file": "crt_bw200_1_18_17.jpg",
@@ -18274,8 +18258,7 @@
     "date": "June 1971",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.17",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.17"
   },
   {
     "file": "crt_bw200_1_18_15.jpg",
@@ -18314,8 +18297,7 @@
     "date": "1969",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.13",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.13"
   },
   {
     "file": "crt_bw200_1_18_1.jpg",
@@ -18328,8 +18310,7 @@
     "date": "1958",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.1",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.1"
   },
   {
     "file": "crt_bw197_2_11_25.jpg",
@@ -18342,8 +18323,7 @@
     "date": "November 1968",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw197.2.11.25",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw197.2.11.25"
   },
   {
     "file": "crt_bw200_1_18_7.jpg",
@@ -18356,8 +18336,7 @@
     "date": "1962",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.7",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.7"
   },
   {
     "file": "crt_bw200_1_18_6.jpg",
@@ -18370,8 +18349,7 @@
     "date": "1962",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.6",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.6"
   },
   {
     "file": "crt_bw200_1_18_5.jpg",
@@ -18384,8 +18362,7 @@
     "date": "1958",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.5",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.5"
   },
   {
     "file": "crt_bw200_1_18_3.jpg",
@@ -18398,8 +18375,7 @@
     "date": "1958",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.3",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.3"
   },
   {
     "file": "crt_bw200_1_18_19.jpg",
@@ -18412,8 +18388,7 @@
     "date": "June 1970",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.19",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.19"
   },
   {
     "file": "crt_bw200_1_18_2.jpg",
@@ -18426,8 +18401,7 @@
     "date": "1958",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.2",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw200.1.18.2"
   },
   {
     "file": "crt_bw192_3_1_23_1_1.jpg",
@@ -18440,8 +18414,7 @@
     "date": "c.1900",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw192.3.1.23.1.1",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw192.3.1.23.1.1"
   },
   {
     "file": "crt_bw197_2_21_32.jpg",
@@ -18454,8 +18427,7 @@
     "date": "1978",
     "creator": "British Waterways Archive / Canal & River Trust Collections",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw197.2.21.32",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw197.2.21.32"
   },
   {
     "file": "crt_20022_0663.jpg",
@@ -19127,7 +19099,7 @@
     "creator": "Science Museum Group / National Railway Museum",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co8412314",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "smg_co217174.jpg",
@@ -19197,7 +19169,7 @@
     "creator": "Science Museum Group / National Railway Museum",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co8058313",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "smg_co2751.jpg",
@@ -19211,7 +19183,7 @@
     "creator": "Science Museum Group / National Railway Museum",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co2751",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "smg_co425965.jpg",
@@ -19294,7 +19266,7 @@
     "creator": "Alan Ian Ronald",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://collections.vam.ac.uk/item/O17240/",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "va_o1271166_stoke_on_trent_but_shell_o.jpg",
@@ -19896,8 +19868,7 @@
     "date": "26 February 1965",
     "creator": "Media Archive for Central England (MACE)",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.macearchive.org/films/atv-today-26021965-consall-village",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://www.macearchive.org/films/atv-today-26021965-consall-village"
   },
   {
     "file": "mace_1970_atv_today_04021970_stoke_trent_ear.jpg",
@@ -21016,7 +20987,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/176.htm",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_2011_bird_hand_mural_raised_sculpted_si_pot011.jpg",
@@ -21030,7 +21001,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/176.htm#bird_hand_mural",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_2011_bird_hand_view_art_deco_style_bird_pot012.jpg",
@@ -21044,7 +21015,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/176.htm#bird_hand_view",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_2011_bird_hand_door_original_doors_with_pot013.jpg",
@@ -21058,7 +21029,7 @@
     "creator": "Steven Birks / ThePotteries.org Local Archive",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.thepotteries.org/photo_wk/176.htm#bird_hand_door",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "potteries_2011_crem_front_art_deco_in_stoke_on_tr_pot014.jpg",
@@ -22227,7 +22198,7 @@
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW042659",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "bfa_1933_epw042660_epw042660_england_1933.jpg",
@@ -22241,7 +22212,7 @@
     "creator": "Aerofilms Ltd",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW042660",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "bfa_1929_epw026990_epw026990_england_1929.jpg",
@@ -23441,7 +23412,7 @@
     "creator": "Wenceslaus Hollar & Richard Blome",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Mapp_of_Staffordshire_with_its_Hundreds_(BM_1864,1114.39).jpg",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1686_robert_plot_staffordshire.jpg",
@@ -23455,7 +23426,7 @@
     "creator": "Robert Plot & Joseph Browne",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:PlotStaffs.jpg",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1724_moll_staffordshire.jpg",
@@ -23469,7 +23440,7 @@
     "creator": "Herman Moll",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stafford_Shire_-_By_H._Moll_Geographer_-_btv1b53056263d.jpg",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1742_badeslade_toms_staffordshire.jpg",
@@ -23483,7 +23454,7 @@
     "creator": "Thomas Badeslade & William Henry Toms",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Map_of_Stafford_Shire_-_North_West_from_London_-_T._Badeslade_delin._;_W._H._Toms_sculpt._-_btv1b53056856m.jpg",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1749_hinton_staffordshire.jpg",
@@ -23497,7 +23468,7 @@
     "creator": "John Hinton (Universal Magazine)",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:County_of_Stafford_divided_into_hundreds_-_1749.jpg",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1800_aikin_staffordshire.jpg",
@@ -23511,7 +23482,7 @@
     "creator": "John Aikin",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aikin(1800)_p165_-_Staffordshire.jpg",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1824_gray_staffordshire.jpg",
@@ -23525,7 +23496,7 @@
     "creator": "George Carrington Gray",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gray1824.staffs.jpg",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1836_osd_329_betley.jpg",
@@ -23540,7 +23511,7 @@
     "license": "Open Government Licence v1.0",
     "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Betley_(OSD_329).jpg",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1836_osd_333_sandon.jpg",
@@ -23555,7 +23526,7 @@
     "license": "Open Government Licence v1.0",
     "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Sandon_(OSD_333).jpg",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1837_osd_351_macclesfield.jpg",
@@ -23570,7 +23541,7 @@
     "license": "Open Government Licence v1.0",
     "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Macclesfield_(OSD_351).jpg",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1843_dugdale_staffordshire.jpg",
@@ -23585,7 +23556,7 @@
     "license": "No restrictions",
     "licenseUrl": "https://www.flickr.com/commons/usage/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:82_of_'England_and_Wales_Delineated,_etc'_(11032366643).jpg",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_1868_national_gazetteer_staffordshire.jpg",
@@ -23600,7 +23571,7 @@
     "license": "No restrictions",
     "licenseUrl": "https://www.flickr.com/commons/usage/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:572_of_'The_National_Gazetteer_of_Great_Britain_and_Ireland._(Edited_by_N._E._S._A._H.)'_(11085869205).jpg",
-    "linkageScope": "story_only_corridor"
+    "linkageScope": "wider_potteries_unpinned"
   },
   {
     "file": "commons_2018_allied_insulators_bottle_kiln_5747512.jpg",
@@ -24011,5 +23982,33 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canal_near_Abbey_Hulton,_Stoke-on-Trent_-_geograph.org.uk_-_6371204.jpg"
+  },
+  {
+    "file": "commons_2018_moorcroft_pottery_cobridge_5867573.jpg",
+    "caption": "Moorcroft Pottery bottle oven and Sandbach Road works at Cobridge (1 August 2018, Geograph 5867573)",
+    "alt": "Landscape colour photograph of Moorcroft Pottery and its Grade II listed bottle kiln on Sandbach Road, Cobridge, Stoke-on-Trent (1 August 2018)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 5867573 (Wikimedia Commons)",
+    "sourceId": "commons_2018_moorcroft_pottery_cobridge_5867573",
+    "date": "1 August 2018",
+    "creator": "Philip Halling",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moorcroft_Pottery_-_geograph.org.uk_-_5867573.jpg"
+  },
+  {
+    "file": "commons_2019_caldon_canal_south_of_milton_6372231.jpg",
+    "caption": "Caldon Canal and pipe bridge south of Milton near Carmountside (12 September 2019, Geograph 6372231)",
+    "alt": "Landscape colour photograph looking along the Caldon Canal towpath and canal pipe bridge south of Milton near Carmountside, Stoke-on-Trent (12 September 2019)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 6372231 (Wikimedia Commons)",
+    "sourceId": "commons_2019_caldon_canal_south_of_milton_6372231",
+    "date": "12 September 2019",
+    "creator": "Roger D Kidd",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canal_pipe_bridge_south_of_Milton,_Stoke-on-Trent_-_geograph.org.uk_-_6372231.jpg"
   }
 ]

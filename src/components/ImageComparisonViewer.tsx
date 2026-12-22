@@ -101,11 +101,14 @@ const COMPARISON_PAIR_INDEX_BY_ID = new Map<string, number>(
   COMPARISON_PAIRS.map((pair, idx) => [pair.id, idx])
 );
 
-const STORY_ID_BY_LANDMARK_ID = (() => {
-  const map = new Map<string, string>();
+const STORY_IDS_BY_LANDMARK_ID = (() => {
+  const map = new Map<string, string[]>();
   for (const story of STORY_SUMMARY_BASES) {
-    if (!map.has(story.landmarkId)) {
-      map.set(story.landmarkId, story.id);
+    const existing = map.get(story.landmarkId);
+    if (existing) {
+      existing.push(story.id);
+    } else {
+      map.set(story.landmarkId, [story.id]);
     }
   }
   return map;
@@ -1346,7 +1349,8 @@ export default function ImageComparisonViewer({
   const linkedTimelineEventId = resolveLinkedTimelineEventId(activePair, beforeItem?.date);
   const linkedStoryId =
     activePair.storyId ??
-    (activePair.landmarkId ? STORY_ID_BY_LANDMARK_ID.get(activePair.landmarkId) : undefined);
+    activePair.storyIds?.[0] ??
+    (activePair.landmarkId ? STORY_IDS_BY_LANDMARK_ID.get(activePair.landmarkId)?.[0] : undefined);
 
   const getStageDimensions = useCallback(() => {
     const el = mode === 'wipe' ? wipeStageRef.current : activeStageRef.current;

@@ -556,6 +556,7 @@ function HistoricMapTab({
     inspectorTab,
     setInspectorTab,
     inspectorTabRefs,
+    focusedStoryId,
     includePrivate962,
   });
   selectedIdRef.current = filters.selectedLandmark.id;
@@ -2064,6 +2065,7 @@ function HistoricMapTab({
             selectedLandmark={filters.selectedLandmark}
             selectedLandmarkWalk={selectedLandmarkWalk}
             selectedLandmarkStory={filters.selectedLandmarkStory}
+            selectedLandmarkStories={filters.selectedLandmarkStories}
             selectedGalleryItem={filters.selectedGalleryItem}
             activeAdventure={filters.activeAdventure}
             activeTrailStories={filters.activeTrailStories}
@@ -2107,6 +2109,7 @@ function HistoricMapTab({
           hasUserLocation={Boolean(gps.userLocation)}
           userLocation={gps.userLocation}
           story={filters.selectedLandmarkStory}
+          stories={filters.selectedLandmarkStories}
           activeTrailStories={filters.activeTrailStories}
           galleryItem={filters.selectedGalleryItem}
           secondaryGalleryItems={filters.secondaryGalleryItems}

@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Copy, Download, MapPin, Pause, Volume2 } from 'lucide-react';
+import { Check, ChevronDown, Copy, Download, Layers, MapPin, Pause, Volume2 } from 'lucide-react';
 import {
   memo,
   type RefObject,
@@ -12,7 +12,14 @@ import {
   useAudioTourActionsOptional,
   useAudioTourPlaybackOptional,
 } from '../../contexts/audioTourTypes';
-import { BASE_LAYERS, CORRIDOR_CENTER, HISTORIC_OVERLAYS } from '../../data/mapData';
+import {
+  ARCGIS_GEOJSON_OVERLAYS,
+  BASE_LAYERS,
+  CORRIDOR_CENTER,
+  GEOLOGY_WMS_OVERLAYS,
+  HISTORIC_OVERLAYS,
+} from '../../data/mapData';
+import type { CanonicalWmsId } from '../../data/mapRegistry';
 import { useActionMenu } from '../../hooks/useActionMenu';
 import { useCopyFeedback } from '../../hooks/useCopyFeedback';
 import {
@@ -443,6 +450,196 @@ export const TimeTravelFadeSlider = memo(function TimeTravelFadeSlider({
       <span className="text-xs font-bold text-potteries-brick tabular-nums w-8 text-right shrink-0">
         {displayOpacity}%
       </span>
+    </div>
+  );
+});
+
+interface LiveOverlayItem {
+  readonly id: CanonicalWmsId;
+  readonly shortLabel: string;
+  readonly description: string;
+  readonly legendColor: string;
+}
+
+const LIVE_OVERLAY_BY_ID: ReadonlyMap<CanonicalWmsId, LiveOverlayItem> = new Map([
+  ...GEOLOGY_WMS_OVERLAYS.map((layer): readonly [CanonicalWmsId, LiveOverlayItem] => [
+    layer.id,
+    {
+      id: layer.id,
+      shortLabel: layer.shortLabel,
+      description: layer.description,
+      legendColor: layer.legendColor,
+    },
+  ]),
+  ...ARCGIS_GEOJSON_OVERLAYS.map((layer): readonly [CanonicalWmsId, LiveOverlayItem] => [
+    layer.id,
+    {
+      id: layer.id,
+      shortLabel: layer.shortLabel,
+      description: layer.description,
+      legendColor: layer.legendColor,
+    },
+  ]),
+]);
+
+const LIVE_OVERLAY_GROUPS: ReadonlyArray<{
+  readonly title: string;
+  readonly ids: readonly CanonicalWmsId[];
+}> = [
+  {
+    title: 'Coal & Geology',
+    ids: [
+      'coal-authority-dev-high-risk',
+      'bgs-bedrock',
+      'bgs-superficial',
+      'bgs-linear',
+      'bgs-artificial',
+      'bgs-borehole-records',
+    ],
+  },
+  {
+    title: 'Terrain & Flood',
+    ids: [
+      'ea-lidar-dtm-1m-hillshade',
+      'ea-lidar-dsm-1m-hillshade',
+      'ea-flood-zones-2-3',
+      'ea-surface-water-1in100',
+      'ea-statutory-main-river',
+      'ea-spatial-flood-defences',
+    ],
+  },
+  {
+    title: 'Heritage & Risk',
+    ids: [
+      'historic-england-nhle',
+      'historic-england-conservation-areas',
+      'historic-england-heritage-at-risk-2026',
+      'ea-historic-landfill',
+    ],
+  },
+];
+
+export const LiveMapOverlaysDisclosure = memo(function LiveMapOverlaysDisclosure({
+  idPrefix,
+  activeWmsIds,
+  onToggleWms,
+  setLiveStatus,
+  tileMode,
+  variant = 'desktop',
+}: {
+  idPrefix: 'desktop' | 'mobile';
+  activeWmsIds: readonly CanonicalWmsId[];
+  onToggleWms: (id: CanonicalWmsId) => void;
+  setLiveStatus: (status: string) => void;
+  tileMode: 'live' | 'local';
+  variant?: 'desktop' | 'mobile';
+}) {
+  const [open, setOpen] = useState(false);
+  const panelId = `${idPrefix}-live-overlays-panel`;
+  const isMobile = variant === 'mobile';
+  const totalCount = LIVE_OVERLAY_BY_ID.size;
+
+  return (
+    <div
+      className={
+        isMobile
+          ? 'pt-3 border-t border-border-hairline space-y-2'
+          : 'pt-1.5 border-t border-border-hairline space-y-2'
+      }
+    >
+      <button
+        type="button"
+        data-testid={`${idPrefix}-live-overlays-toggle`}
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((prev) => !prev)}
+        className={`w-full flex items-center justify-between gap-2 px-3 rounded-xl bg-paper-bg hover:bg-surface-muted border border-control-border text-xs font-semibold text-ink-primary cursor-pointer transition-colors ${
+          isMobile ? 'py-2.5 min-h-[44px]' : 'py-1.5 min-h-[36px]'
+        }`}
+      >
+        <span className="inline-flex items-center gap-2 min-w-0">
+          <Layers className="w-3.5 h-3.5 shrink-0 text-potteries-brick" aria-hidden="true" />
+          <span>Live Overlays (Geology, Flood &amp; Heritage)</span>
+          <span
+            className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-semibold tabular-nums ${
+              activeWmsIds.length > 0
+                ? 'bg-potteries-brick text-scrim-espresso'
+                : 'bg-surface-muted text-ink-secondary'
+            }`}
+          >
+            {activeWmsIds.length > 0 ? `${activeWmsIds.length} active` : `${totalCount}`}
+          </span>
+        </span>
+        <ChevronDown
+          className={getRotatingChevronClass(open, 'w-4 h-4 shrink-0')}
+          aria-hidden="true"
+        />
+      </button>
+
+      {open && (
+        <div
+          id={panelId}
+          data-testid={`${idPrefix}-live-overlays-panel`}
+          className={`${DISCLOSURE_REVEAL_CLASS} space-y-2.5 px-1 pt-0.5`}
+        >
+          {tileMode === 'local' && (
+            <p className="text-xs text-ink-secondary m-0">
+              Switch to <strong>Live Tiles</strong> to display live BGS, Environment Agency, Coal
+              Authority, and Historic England overlays.
+            </p>
+          )}
+          <div className={isMobile ? 'space-y-3' : 'grid grid-cols-1 md:grid-cols-3 gap-2.5'}>
+            {LIVE_OVERLAY_GROUPS.map((group) => (
+              <div key={group.title} className="space-y-1.5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-ink-secondary m-0">
+                  {group.title}
+                </p>
+                {/* biome-ignore lint/a11y/useSemanticElements: overlay toggle buttons use ARIA group instead of fieldset */}
+                <div
+                  role="group"
+                  aria-label={`${group.title} live overlays`}
+                  className="flex flex-wrap gap-1.5"
+                >
+                  {group.ids.map((id) => {
+                    const item = LIVE_OVERLAY_BY_ID.get(id);
+                    if (!item) return null;
+                    const active = activeWmsIds.includes(id);
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        data-testid={`${idPrefix}-wms-${id}`}
+                        aria-pressed={active}
+                        title={item.description}
+                        onClick={() => {
+                          onToggleWms(id);
+                          setLiveStatus(
+                            `${active ? 'Hidden' : 'Shown'} live overlay: ${item.shortLabel}.`
+                          );
+                        }}
+                        className={`inline-flex items-center gap-1.5 px-2.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                          isMobile ? 'py-1.5 min-h-[40px]' : 'py-1 min-h-[32px]'
+                        } ${
+                          active
+                            ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick shadow-card'
+                            : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        <span
+                          className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/60"
+                          style={{ backgroundColor: item.legendColor }}
+                          aria-hidden="true"
+                        />
+                        <span>{item.shortLabel}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 });

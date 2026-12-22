@@ -373,6 +373,31 @@ const STORY_SAME_PLACE_COMPARISONS: Readonly<Record<string, readonly StorySamePl
           'Post-industrial dereliction around the locks gave way to canal restoration, heritage conservation, and landscaped towpaths beside the Etruria Industrial Museum.',
       },
     ],
+    'hazelhurst-aqueduct-and-upper-caldon': [
+      {
+        pairId: 'hazelhurst-aqueduct-1962-2020',
+        whatYouAreLookingAt:
+          'Hazelhurst Junction and the Grade II brick aqueduct on the Upper Caldon Canal—photographed in 1962 before restoration and again in 2020.',
+        whyItChanged:
+          'Volunteer and British Waterways restoration reopened the overgrown pre-1974 channel so narrowboats once again pass above and below the brick arch.',
+      },
+      {
+        pairId: 'froghall-basin-1905-2010',
+        whatYouAreLookingAt:
+          'Froghall Wharf and Basin at the eastern terminus of the Caldon Canal—comparing 1905 limestone loading with the restored canal basin in February 2010.',
+        whyItChanged:
+          'Industrial limestone transhipment ended decades ago, leaving the Grade II wharf warehouse and quiet basin as a heritage terminus for narrowboats and walkers.',
+      },
+    ],
+    'corridor-nonconformist-chapels': [
+      {
+        pairId: 'bethesda-chapel-albion-street-1964',
+        whatYouAreLookingAt:
+          'Bethesda Methodist Chapel on Albion Street, Hanley—photographed around 1964 and again in November 2017.',
+        whyItChanged:
+          'After closing as a place of worship, the Grade II* “Cathedral of the Potteries” underwent volunteer-led conservation to preserve its classical facade.',
+      },
+    ],
   };
 
 /**
@@ -436,12 +461,12 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
   ],
   'northwood-park-schools-and-loop-line': [
     {
-      file: 'commons_2024_aerial_northwood_park.jpg',
+      file: 'bfa_1937_epw053359_broom_street_northwood.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'A September 2024 aerial view over Northwood Park and the surrounding Edwardian streets.',
+        'A 1937 Britain from Above Aerofilms oblique looking across Broom Street, Northwood Park, and the surrounding Edwardian streets.',
       whyItMatters:
-        'Reveals the formal walks and green open space laid out in 1907 to celebrate Hanley’s 50th Charter Jubilee.',
+        'Shows how densely Northwood’s schools, terraced streets, and Jubilee parkland sat beside the Hanley railway corridor between the wars.',
     },
     {
       file: 'commons_1999_ford_green_smallthorne_station_site_geogra.jpg',
@@ -471,6 +496,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
     },
   ],
   'canal-milemarker-winding-hole': [
+    {
+      file: 'crt_1954_bw192_3_2_1_5_20_caldon_canal_milestone.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'A 1954 Canal & River Trust inspection photograph of a Caldon Canal milestone standing beside the towpath.',
+      whyItMatters:
+        'Documents the historic distance markers in active waterway use before modern canal restoration.',
+    },
     {
       file: 'commons_2003_caldon_canal_old_milemarker_6077232.jpg',
       paragraphIndex: 2,
@@ -507,6 +540,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
       whyItMatters:
         'Shows just how close the fields behind Heath House Lane sat to the back gardens of Trent Terrace when the 1942 bomb fell.',
     },
+    {
+      file: 'commons_2024_aerial_bucknall_park_pond.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'A September 2024 aerial view over the open green valley floor beside Bucknall Park and Heath House Lane.',
+      whyItMatters:
+        'Contrasts today’s peaceful parkland and fields with the wartime air-raid targets plotted along the corridor in 1942.',
+    },
   ],
   'secret-wwi-gas-depot': [
     {
@@ -534,6 +575,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
         'An 1880 Ordnance Survey extract plotting the shafts and sidings of Hanley & Bucknall Colliery near Fellbrook.',
       whyItMatters:
         'Pinpoints where Victorian coal workings sat on the hillside right above Bucknall and Trent Terrace.',
+    },
+    {
+      file: 'coal_mine_entries_2026.png',
+      paragraphIndex: 1,
+      whatItShows:
+        'The Mining Remediation Authority map plotting recorded mine entries and shallow workings beneath Leek Road and Bucknall.',
+      whyItMatters:
+        'Shows how Victorian coal seams and shafts remain mapped directly beneath today’s streets and terraces.',
     },
     {
       file: 'pasttrack_1964_victoria_colliery_site_bucknall_38888.jpg',
@@ -570,6 +619,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
       whyItMatters:
         'Conveys the heavy coal smoke that spurred clean-air campaigners like Trent Terrace resident Alderman George Timmis.',
     },
+    {
+      file: 'commons_2024_caldon_canal_northwood_7769322.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Clear skies and green towpath banks along the Caldon Canal near Cromer Road, Northwood in May 2024.',
+      whyItMatters:
+        'Shows the dramatic environmental transformation brought about by the 1956 Clean Air Act and Stoke-on-Trent smoke-control orders.',
+    },
   ],
   'glowing-steel-ivy-house-foundry': [
     {
@@ -598,12 +655,12 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
         'Puts human faces on the generations of Bucknall and Hanley artisans who worked inside the nearby potbanks.',
     },
     {
-      file: 'smg_co2751.jpg',
+      file: 'commons_2010_falcon_works_hanley_1992584.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'Fired Seger kiln temperature indicator cones made by Wengers Ltd of Etruria (1925–1931).',
+        'The surviving brick frontage of J. H. Weatherby & Sons’ Falcon Pottery works in Hanley (2010).',
       whyItMatters:
-        'Shows the precision ceramic tools potters used to judge kiln heat as firing shifted from coal ovens to modern kilns.',
+        'Shows one of the last intact Hanley potbank ranges along the Bucknall New Road industrial corridor.',
     },
   ],
   'eastwood-emma-bridgewater-pottery': [
@@ -650,6 +707,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
         'Thomas Mawson’s landscaped paths and green lawns inside Grade II* Registered Hanley Park.',
       whyItMatters:
         'Shows the grand Victorian civic park opened in 1897 as a green sanctuary for Potteries families.',
+    },
+    {
+      file: 'pasttrack_1963_caldon_canal_hanley_park_35801.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Bert Bentley’s 1963 photograph of the Caldon Canal skirting the edge of Hanley Park.',
+      whyItMatters:
+        'Captures how the working waterway and Mawson’s landscaped parkland met right beside Joiners Square.',
     },
   ],
   'deep-pit-sneyd-and-mossfield-disasters': [
@@ -774,6 +839,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
   ],
   'medieval-buckenhale-manor-and-subsidies': [
     {
+      file: 'pasttrack_1964_great_eaves_farm_bucknall_38855.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Bert Bentley’s October 1964 photograph of Great Eaves Farm on Eaves Lane above Bucknall.',
+      whyItMatters:
+        'Records the historic hilltop farmstead before late-twentieth-century housing encroached on the old manorial pasture.',
+    },
+    {
       file: 'commons_2015_farmland_near_simfields_bucknall_4533105.jpg',
       paragraphIndex: 1,
       whatItShows:
@@ -831,6 +904,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
         'Shows the exact split that makes the nearby brick aqueduct carry one canal branch directly over the other.',
     },
     {
+      file: 'crt_bw200_1_18_6.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'A 1962 Canal & River Trust photograph of the Caldon Canal at Hazelhurst Aqueduct before the 1974 restoration.',
+      whyItMatters:
+        'Captures the quiet pre-restoration state of the Upper Caldon waterway shortly before volunteers revived navigation to Froghall.',
+    },
+    {
       file: 'geograph_2020_hazelhurst_aqueduct_6414693.jpg',
       paragraphIndex: 2,
       whatItShows:
@@ -865,6 +946,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
         'Josiah Hardman’s private railway wagons crossing the Caldon Canal bridge at Milton, 1900–1910.',
       whyItMatters:
         'Captures how Hardman’s chemical and tar works tied private rail sidings directly into the canal corridor.',
+    },
+    {
+      file: 'commons_2019_factory_bridge_milton_caldon_canal_6372240.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Factory Bridge spanning the Caldon Canal beside the former British Aluminium site at Milton in September 2019.',
+      whyItMatters:
+        'Shows how the old works crossing survives today as a leafy towpath landmark along the former industrial bank.',
     },
     {
       file: 'pasttrack_1964_stoke_leek_line_bullers_milton_33174.jpg',
@@ -993,6 +1082,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
       whyItMatters:
         'Illustrates the surviving Eastwood ceramic and brickmaking corridor right beside the waterway.',
     },
+    {
+      file: 'commons_2024_eastwood_pottery_hanley_7769316.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The surviving Victorian brick pottery ranges at Eastwood beside the Caldon Canal in May 2024.',
+      whyItMatters:
+        'Shows how canal-side ceramic production endured long after Shelton’s steel furnaces closed.',
+    },
   ],
   'corridor-policing-courts-and-elections': [
     {
@@ -1004,12 +1101,12 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
         'Symbolises the municipal civic authority behind local courts, boroughs, and parliamentary elections.',
     },
     {
-      file: 'commons_2012_fenton_court_house_geograph_3194105.jpg',
+      file: 'pasttrack_1964_finney_gardens_police_ground.png',
       paragraphIndex: 2,
       whatItShows:
-        'Fenton Court House and Town Hall adjoining the historic Fenton–Botteslow boundary.',
+        'Bert Bentley’s October 1964 photograph of the Stoke-on-Trent Police athletic ground at Finney Gardens on Bucknall Road.',
       whyItMatters:
-        'Surviving Edwardian courthouse architecture from the Potteries’ local justice network.',
+        'Anchors the city’s twentieth-century Borough Police force directly on the Bucknall–Hanley corridor.',
     },
   ],
   'corridor-friendly-societies-unions-whitley-council': [

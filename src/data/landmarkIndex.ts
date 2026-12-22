@@ -152,6 +152,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'coal_mine_entries_2026.png',
       'coal_shallow_workings_2026.png',
       'bgs_geology_st1_6at.png',
+      'commons_2015_abbey_hulton_low_bridge_4630742.jpg',
+      'commons_2017_hulton_abbey_park_5442435.jpg',
     ],
   },
   {
@@ -344,6 +346,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'bgs_1975_sj84ne_solid_drift_10000_13727525.jpg',
       'bgs_1979_sj94nw_solid_drift_10000_13588412.jpg',
       'bgs_1991_sj84ne_solid_drift_10000_13728510.jpg',
+      'commons_2024_aerial_bucknall_park_pond.jpg',
+      'commons_2009_disused_railway_bridge_river_trent_1500192.jpg',
     ],
   },
   {
@@ -1746,6 +1750,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2013_dean_street_bucknall_geograph_3569231.jpg',
       'commons_2015_terraced_housing_on_werrington_road_geograph_453.jpg',
       'commons_2013_gladwyn_street_bucknall_3568463.jpg',
+      'pasttrack_1964_werrington_road_townsend_38990.jpg',
+      'pasttrack_1964_werrington_rd_finney_39146.png',
     ],
   },
   {
@@ -1793,6 +1799,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lon: -2.1535,
     imageFile: 'pasttrack_1920_caldon_canal_carmountside_32848.jpg',
     secondaryImageFiles: [
+      'commons_2019_caldon_canal_south_of_milton_6372231.jpg',
       'commons_2007_severn_trent_reservoir_at_birches_head_sneyd_gre.jpg',
       'geograph_2483646_bucknall_caldon_canal.jpg',
     ],
@@ -1800,8 +1807,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'milton-bridge-18-caldon-canal',
     shortTitle: 'Milton Bridge (No. 18), Caldon Canal',
-    lat: 53.0498,
-    lon: -2.1401,
+    lat: 53.04906,
+    lon: -2.14719,
     imageFile: 'pasttrack_1964_caldon_canal_milton_bridge_33171.jpg',
     secondaryImageFiles: [
       'commons_2024_bridge_18_caldon_canal_7770328.jpg',
@@ -2310,6 +2317,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2007_st_chads_house_bagnall_geograph_339373.jpg',
       'commons_2007_stafford_arms_bagnall_geograph_339316.jpg',
       'commons_2020_bagnall_village_cross_geograph_6501550.jpg',
+      'pasttrack_1965_view_from_carmount_head_near_bagna_33075.jpg',
+      'pasttrack_1964_woodhead_road_carmountside_near_bagnall_st_33073.jpg',
     ],
   },
   {
@@ -2340,6 +2349,9 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'geograph_2007_hazelhurst_junction_590299.jpg',
       'commons_2017_hazelhurst_signpost_geograph_5279254.jpg',
       'commons_2024_hazelhurst_locks_geograph_7935035.jpg',
+      'crt_bw200_1_18_6.jpg',
+      'crt_bw200_1_18_5.jpg',
+      'crt_bw197_2_21_32.jpg',
     ],
   },
   {
@@ -2351,6 +2363,13 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     secondaryImageFiles: [
       'commons_2012_cheddleton_flint_pan_geograph_2836070.jpg',
       'commons_2007_cheddleton_flint_mill_canal_geograph_589625.jpg',
+      'crt_992_0752.jpg',
+      'crt_992_0753.jpg',
+      'crt_r0406.jpg',
+      'crt_bw200_1_18_13.jpg',
+      'crt_bw200_1_18_19.jpg',
+      'crt_bw200_1_18_2.jpg',
+      'crt_bw192_3_1_23_1_1.jpg',
     ],
   },
   {
@@ -2359,7 +2378,26 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.0256,
     lon: -1.9626,
     imageFile: 'commons_2010_froghall_basin_geograph_1731559.jpg',
-    secondaryImageFiles: ['commons_2011_froghall_basin_lock_geograph_2449527.jpg'],
+    secondaryImageFiles: [
+      'commons_2011_froghall_basin_lock_geograph_2449527.jpg',
+      'crt_992_0754.jpg',
+      'crt_d5528.jpg',
+      'crt_d5529.jpg',
+      'crt_r0390.jpg',
+      'crt_r0392.jpg',
+      'crt_r0393.jpg',
+      'crt_r0395.jpg',
+      'crt_r0404.jpg',
+      'crt_r0405.jpg',
+      'crt_r0407.jpg',
+      'crt_r0408.jpg',
+      'crt_r0410.jpg',
+      'crt_r2633.jpg',
+      'crt_bw200_1_18_17.jpg',
+      'crt_bw200_1_18_1.jpg',
+      'crt_bw197_2_11_25.jpg',
+      'mace_1965_atv_today_26021965_consall_village.jpg',
+    ],
   },
   {
     id: 'leek-tunnel-east-portal',
@@ -2367,6 +2405,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.0871,
     lon: -2.0365,
     imageFile: 'commons_2020_leek_tunnel_east_portal_geograph_6426552.jpg',
+    secondaryImageFiles: ['crt_bw200_1_18_7.jpg', 'crt_bw200_1_18_3.jpg'],
   },
   {
     id: 'falcon-works-hanley',
@@ -2399,7 +2438,10 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.0391,
     lon: -2.185,
     imageFile: 'commons_2018_moorcroft_pottery_cobridge_5867574.jpg',
-    secondaryImageFiles: ['pasttrack_1963_cobridge_station_moorcroft_pottery_35746.jpg'],
+    secondaryImageFiles: [
+      'commons_2018_moorcroft_pottery_cobridge_5867573.jpg',
+      'pasttrack_1963_cobridge_station_moorcroft_pottery_35746.jpg',
+    ],
   },
   {
     id: 'dividy-road-bucknall',

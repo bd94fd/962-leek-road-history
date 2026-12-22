@@ -244,7 +244,8 @@ async function collectTieredTrailOfflineAssetUrls(
         const matchedPairs = comparisonPairs.filter(
           (pair) =>
             (stop.story?.landmarkId && pair.landmarkId === stop.story.landmarkId) ||
-            (pair.storyId && pair.storyId === stop.story?.id)
+            (pair.storyId && pair.storyId === stop.story?.id) ||
+            Boolean(stop.story?.id && pair.storyIds?.includes(stop.story.id))
         );
         if (matchedPairs.length > 0) {
           const primaryPair = matchedPairs[0];

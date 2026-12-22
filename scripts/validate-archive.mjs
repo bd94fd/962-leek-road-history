@@ -3200,6 +3200,15 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
         `src/data/comparisonPairs.ts (${pair.id}): storyId "${pair.storyId}" not found in LOCAL_STORIES`
       );
     }
+    if (Array.isArray(pair.storyIds)) {
+      for (const sid of pair.storyIds) {
+        if (!localStoryIdSet.has(sid)) {
+          addError(
+            `src/data/comparisonPairs.ts (${pair.id}): storyIds entry "${sid}" not found in LOCAL_STORIES`
+          );
+        }
+      }
+    }
   }
 
   const driftedIndexes = await checkStorytellingIndexParity();
@@ -3638,6 +3647,12 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       linkedSourceFamilies.add(story.heroImageFile.split('_')[0]);
     }
     const perStorySeen = new Set([story.heroImageFile]);
+    const heroEntry = galleryItemsList.find((item) => item.file === story.heroImageFile);
+    if (heroEntry?.linkageScope === 'wider_potteries_unpinned') {
+      addError(
+        `Story coverage guardrail (${story.id}): heroImageFile "${story.heroImageFile}" is tagged wider_potteries_unpinned in imageManifest.json`
+      );
+    }
     for (const extra of story.galleryImageFiles ?? []) {
       if (!manifestFileSet.has(extra)) {
         addError(
@@ -3648,6 +3663,12 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
           `Story coverage guardrail (${story.id}): duplicate image "${extra}" within story hero/gallery`
         );
       } else {
+        const extraEntry = galleryItemsList.find((item) => item.file === extra);
+        if (extraEntry?.linkageScope === 'wider_potteries_unpinned') {
+          addError(
+            `Story coverage guardrail (${story.id}): galleryImageFile "${extra}" is tagged wider_potteries_unpinned in imageManifest.json`
+          );
+        }
         perStorySeen.add(extra);
         linkedStoryFiles.add(extra);
         linkedSourceFamilies.add(extra.split('_')[0]);

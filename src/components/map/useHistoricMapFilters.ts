@@ -10,7 +10,7 @@ import {
   type EnrichedLocalStory,
   getAdventureById,
   getStoriesForAdventure,
-  getStoryForLandmark,
+  getStoriesForLandmark,
   type WalkingAdventureId,
 } from '../../data/localStories';
 import {
@@ -70,6 +70,7 @@ interface UseHistoricMapFiltersOptions {
   inspectorTab: 'overview' | 'plates' | 'sources';
   setInspectorTab: (tab: 'overview' | 'plates' | 'sources') => void;
   inspectorTabRefs: RefObject<Record<'overview' | 'plates' | 'sources', HTMLButtonElement | null>>;
+  focusedStoryId?: string | null;
   includePrivate962?: boolean;
 }
 
@@ -86,6 +87,7 @@ export function useHistoricMapFilters({
   inspectorTab,
   setInspectorTab,
   inspectorTabRefs,
+  focusedStoryId = null,
   includePrivate962 = false,
 }: UseHistoricMapFiltersOptions) {
   const visibleMapLandmarks = useMemo(
@@ -330,12 +332,20 @@ export function useHistoricMapFilters({
     return activeTrailStories.findIndex((story) => story.landmarkId === selectedLandmark.id);
   }, [selectedTrailId, activeTrailStories, trailStopIndex, selectedLandmark.id]);
 
+  const selectedLandmarkStories = useMemo(() => {
+    const linked = getStoriesForLandmark(selectedLandmark.id);
+    if (!focusedStoryId || linked.length <= 1) return linked;
+    const focused = linked.find((story) => story.id === focusedStoryId);
+    if (!focused) return linked;
+    return [focused, ...linked.filter((story) => story.id !== focusedStoryId)];
+  }, [selectedLandmark.id, focusedStoryId]);
+
   const selectedLandmarkStory = useMemo(() => {
     if (selectedTrailId && activeTrailStopIndex >= 0) {
       return activeTrailStories[activeTrailStopIndex];
     }
-    return getStoryForLandmark(selectedLandmark.id);
-  }, [selectedTrailId, activeTrailStopIndex, activeTrailStories, selectedLandmark.id]);
+    return selectedLandmarkStories[0];
+  }, [selectedTrailId, activeTrailStopIndex, activeTrailStories, selectedLandmarkStories]);
 
   const prevTrailStop =
     activeTrailStopIndex > 0 ? activeTrailStories[activeTrailStopIndex - 1] : null;
@@ -372,6 +382,7 @@ export function useHistoricMapFilters({
     inspectorTabs,
     handleInspectorTabKeyDown,
     selectedLandmarkStory,
+    selectedLandmarkStories,
     activeTrailStopIndex,
     prevTrailStop,
     nextTrailStop,

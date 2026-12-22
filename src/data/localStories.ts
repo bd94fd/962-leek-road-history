@@ -244,7 +244,6 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'crt_1969_bw200_1_99_90_etruria_caldon_junction_p6.jpg',
       'crt_1970s_bw197_2_11_44_etruria_top_lock.jpg',
       'crt_1970s_bw197_2_11_55_caldon_lift_bridge_milepost.jpg',
-      'nrm_1900_1995_7850_3_nsr_stained_glass_canal_boat.jpg',
       'flickr_14921527866_etruria_vale_caldon_canal_1963.jpg',
       'flickr_14955203532_hanley_caldon_canal_eastwood_rd_1995.jpg',
       'crt_1941_d0901_17_mapsplansone980.jpg',
@@ -601,6 +600,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2011_course_disused_railway_bucknall_2483684.jpg',
       'pasttrack_1964_trent_terrace_rear.png',
       'potteries_1950s_aerial_leek_road_finney.png',
+      'commons_2024_aerial_bucknall_park_pond.jpg',
     ],
     paragraphs: [
       'During the Second World War, blackout curtains covered every window along Leek Road so enemy bombers flying overhead could not spot the factories, railways, and collieries of Stoke-on-Trent.',
@@ -1284,7 +1284,6 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2019_the_hollybush_bentilee_6212255.jpg',
       'pasttrack_1964_the_werrington_hotel_bucknall_39148.jpg',
       'pasttrack_1982_travellers_rest_leek_road_milton_330.jpg',
-      'pasttrack_1982_bowden_hotel_26_leek_road_stoke_436.jpg',
       'pasttrack_1982_miners_arms_125_millrise_road_milton_324.jpg',
       'commons_1999_the_smithfield_public_house_hanley_geograph_3448.jpg',
       'commons_2017_birches_head_pub.jpg',
@@ -1296,10 +1295,6 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'potteries_inns_hanley_cat_inn.jpg',
       'potteries_walks_ash_hall_ash_bank_hotel.jpg',
       'potteries_walks_ash_hall_ash_bank_hotel2.jpg',
-      'potteries_1957_store_more_art_deco_in_stoke_pot010.jpg',
-      'potteries_2011_bird_hand_mural_raised_sculpted_si_pot011.jpg',
-      'potteries_2011_bird_hand_view_art_deco_style_bird_pot012.jpg',
-      'potteries_2011_bird_hand_door_original_doors_with_pot013.jpg',
     ],
     paragraphs: [
       'Long before community centres or civic halls existed, local alehouses and roadside inns were the everyday meeting places of the Bucknall and Leek Road corridor. Staffordshire Quarter Sessions alehouse recognisances already record licensed alehouses across Pirehill North in 1618, while local deeds from 1788 to 1856 trace the Bowling Green Inn in Bucknall alongside the 1878 sale of the Far Green Plough Inn.',
@@ -1375,7 +1370,6 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2010_leek_new_road_sneyd_green_2034183.jpg',
       'commons_2013_hanley_road_sneyd_green_3579411.jpg',
       'pasttrack_1964_two_spoil_tips_from_sneyd_green_st_33388.jpg',
-      'smg_co8412314.jpg',
       'bfa_eaw001880.jpg',
       'bfa_eaw001881.jpg',
       'bfa_eaw038486.jpg',
@@ -1503,8 +1497,6 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     galleryImageFiles: [
       'tate_1938_t07040_trevelyan.jpg',
       'tate_1976_p11246_trevelyan.jpg',
-      'bfa_1933_epw042659_epw042659_england_1933.jpg',
-      'bfa_1933_epw042660_epw042660_england_1933.jpg',
       'bfa_1937_epw053361_epw053361_england_1937.jpg',
       'bfa_1937_epw053362_epw053362_england_1937.jpg',
       'bfa_1937_epw053364_epw053364_england_1937.jpg',
@@ -1529,7 +1521,6 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'mace_1964_look_around_23091964_potteries.jpg',
       'va_o1061765_evening_in_burslem_photogr.jpg',
       'va_o596446_general_view_of_hanley_and.jpg',
-      'va_o17240_the_potteries_stoke_on_tre.jpg',
       'bfi_1961_back_to_back.jpg',
       'commons_2019_caldon_canal_northwood_6342028.jpg',
       'commons_2024_caldon_canal_northwood_7769322.jpg',
@@ -1598,20 +1589,6 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     galleryImageFiles: [
       'commons_2014_brookhouse_lane_bucknall_4189097.jpg',
       'commons_2015_farmland_near_simfields_bucknall_4533105.jpg',
-      'nls_1888_1913_os_six_inch_2nd_ed_corridor.png',
-      'nls_1919_1926_os_one_inch_popular_corridor.png',
-      'commons_1671_hollar_blome_staffordshire.jpg',
-      'commons_1686_robert_plot_staffordshire.jpg',
-      'commons_1724_moll_staffordshire.jpg',
-      'commons_1742_badeslade_toms_staffordshire.jpg',
-      'commons_1749_hinton_staffordshire.jpg',
-      'commons_1800_aikin_staffordshire.jpg',
-      'commons_1824_gray_staffordshire.jpg',
-      'commons_1836_osd_329_betley.jpg',
-      'commons_1836_osd_333_sandon.jpg',
-      'commons_1837_osd_351_macclesfield.jpg',
-      'commons_1843_dugdale_staffordshire.jpg',
-      'commons_1868_national_gazetteer_staffordshire.jpg',
       'geograph_361767_abbey_hulton_woodhead_farm.jpg',
       'commons_2018_lawn_farm_moated_site.jpg',
       'pasttrack_1964_great_eaves_farm_bucknall_38855.jpg',
@@ -1655,7 +1632,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     themeIds: ['industry', 'village'],
     timelineEras: ['Victorian', 'Edwardian & WWI'],
     galleryImageFiles: [
-      'commons_2024_aerial_northwood_park.jpg',
+      'flickr_1975_40340023341_end_of_the_line.jpg',
       'flickr_1976_16254018078_ford_green.jpg',
       'commons_undated_hanley_high_school.jpg',
       'commons_1999_ford_green_smallthorne_station_site_geogra.jpg',
@@ -1874,8 +1851,6 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     timelineEras: ['Interwar & WWII', 'Post-War'],
     galleryImageFiles: [
       'bfi_1947_the_hands_of_the_potter_1947.jpg',
-      'smg_co2751.jpg',
-      'smg_co8058313.jpg',
       'pasttrack_1900_1901_mouldmakers_joiners_square_16266.jpg',
       'bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg',
       'bfa_1951_eaw036103_hanley_pottery_environs.jpg',
@@ -2015,7 +1990,14 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     themeIds: ['canal', 'pottery'],
     timelineEras: ['Georgian', 'Victorian', 'Modern'],
     galleryImageFiles: [
-      'pasttrack_1964_caldon_canal_milton_bridge_33171.jpg',
+      'crt_bw200_1_18_6.jpg',
+      'crt_bw200_1_18_5.jpg',
+      'crt_bw192_3_1_23_1_1.jpg',
+      'crt_992_0753.jpg',
+      'crt_d5528.jpg',
+      'crt_r0390.jpg',
+      'mace_1965_atv_today_26021965_consall_village.jpg',
+      'crt_bw200_1_18_7.jpg',
       'geograph_2020_hazelhurst_aqueduct_6414693.jpg',
       'commons_2014_hazelhurst_aqueduct_geograph_3927358.jpg',
       'geograph_2007_hazelhurst_junction_590299.jpg',
@@ -2538,7 +2520,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     themeIds: ['corridor', 'village'],
     timelineEras: ['Victorian', 'Edwardian & WWI', 'Post-War'],
     galleryImageFiles: [
-      'commons_2012_fenton_court_house_geograph_3194105.jpg',
+      'pasttrack_1964_finney_gardens_police_ground.png',
       'va_o1767373_seal_of_the_corporation_of.jpg',
     ],
     paragraphs: [
@@ -2671,8 +2653,12 @@ export const ENRICHED_LOCAL_STORIES: readonly EnrichedLocalStory[] = LOCAL_STORI
   };
 });
 
+export function getStoriesForLandmark(landmarkId: string): readonly EnrichedLocalStory[] {
+  return ENRICHED_LOCAL_STORIES.filter((story) => story.landmarkId === landmarkId);
+}
+
 export function getStoryForLandmark(landmarkId: string): EnrichedLocalStory | undefined {
-  return ENRICHED_LOCAL_STORIES.find((story) => story.landmarkId === landmarkId);
+  return getStoriesForLandmark(landmarkId)[0];
 }
 
 export function getAdventureById(adventureId: WalkingAdventureId): WalkingAdventure | undefined {

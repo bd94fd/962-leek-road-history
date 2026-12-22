@@ -8521,6 +8521,24 @@ export const MEDIA_SOURCES = {
     archiveRef: 'Geograph 5867574 (SJ 876 490)',
     url: 'https://commons.wikimedia.org/wiki/File:Moorcroft_Pottery_-_geograph.org.uk_-_5867574.jpg',
   },
+  commons_2018_moorcroft_pottery_cobridge_5867573: {
+    id: 'commons_2018_moorcroft_pottery_cobridge_5867573',
+    label:
+      'Geograph 5867573 — Moorcroft Pottery bottle oven and Sandbach Road elevation, Cobridge (1 August 2018, Philip Halling)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5867573 (SJ 876 490)',
+    url: 'https://commons.wikimedia.org/wiki/File:Moorcroft_Pottery_-_geograph.org.uk_-_5867573.jpg',
+  },
+  commons_2019_caldon_canal_south_of_milton_6372231: {
+    id: 'commons_2019_caldon_canal_south_of_milton_6372231',
+    label:
+      'Geograph 6372231 — Canal pipe bridge south of Milton, Caldon Canal, Stoke-on-Trent (12 September 2019, Roger D Kidd)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6372231 (SJ 901 495)',
+    url: 'https://commons.wikimedia.org/wiki/File:Canal_pipe_bridge_south_of_Milton,_Stoke-on-Trent_-_geograph.org.uk_-_6372231.jpg',
+  },
   commons_2021_ncn_route_5_potteries_loop_line_burslem_6877577: {
     id: 'commons_2021_ncn_route_5_potteries_loop_line_burslem_6877577',
     label:

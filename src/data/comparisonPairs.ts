@@ -514,6 +514,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Bert Bentley’s October 1964 photographs of Newhouse Road and Newhouse Court compared against the modern cul-de-sac housing occupying the same Bucknall hillside.',
     landmarkId: 'newhouse-court-abbey-hulton',
+    storyId: 'bentilee-ubberley-postwar-renewal',
     timelineEventId: '1956-bucknall-park-bentley-survey',
     sourceIds: ['pasttrack_38891', 'pasttrack_38892'],
     alternates: {
@@ -536,6 +537,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare 1964 views of Little Eaves Lane and the Sutton Dwellings Trust estate against modern streetscapes along Eaves Lane and Greasley Road.',
     landmarkId: 'eaves-lane-greasley-road-abbey-hulton',
+    storyId: 'bucknall-hospital-and-ash-hall',
     timelineEventId: '1933-sutton-dwellings-abbey-hulton',
     sourceIds: ['pasttrack_38856', 'tla_acc2983_219'],
     alternates: {
@@ -772,18 +774,21 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     shortLabel: 'Carmountside Canal',
     location: 'Caldon Canal, Carmountside / Birches Head',
     beforeFile: 'pasttrack_1920_caldon_canal_carmountside_32848.jpg',
-    afterFile: 'commons_2015_caldon_canal_birches_head_6868687.jpg',
+    afterFile: 'commons_2019_caldon_canal_south_of_milton_6372231.jpg',
     beforeLabel: '1920 (Caldon Canal, Carmountside)',
-    afterLabel: '2 Aug 2015 (Caldon Canal Reach)',
+    afterLabel: '12 Sep 2019 (Caldon Canal South of Milton)',
     notes:
-      'Compare the 1920 industrial canal reach at Carmountside against the wooded modern Caldon Canal towpath along the Birches Head–Abbey Hulton valley floor.',
+      'Compare the 1920 industrial canal reach at Carmountside against the wooded modern Caldon Canal towpath south of Milton along the Carmountside valley floor.',
     landmarkId: 'carmountside-caldon-canal-reach',
     storyId: 'narrowboats-caldon-canal',
     timelineEventId: '1777-caldon-canal-corridor',
     sourceIds: ['pasttrack_32848', 'commons_geograph_6868687', 'crt_caldon_canal_history'],
     alternates: {
       before: ['pasttrack_1920_caldon_canal_carmountside_32848.jpg'],
-      after: ['commons_2015_caldon_canal_birches_head_6868687.jpg'],
+      after: [
+        'commons_2019_caldon_canal_south_of_milton_6372231.jpg',
+        'commons_2015_caldon_canal_birches_head_6868687.jpg',
+      ],
     },
   },
   {
@@ -920,15 +925,15 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   },
   {
     id: 'trent-sanitary-works-1931-1951-aerials',
-    title: 'Trent Sanitary Works & Caldon Canal (1931/1937 vs 18 May 1951)',
-    shortLabel: 'Trent Sanitary Works (1931/37 vs 1951)',
+    title: 'Trent Sanitary Works & Caldon Canal — Historic Aerials (1937 vs 1951)',
+    shortLabel: 'Trent Sanitary Works Historic Aerials (1937 vs 1951)',
     location: 'Joiners Square / Caldon Canal / Bucknall New Road, Hanley (SJ889470)',
     beforeFile: 'bfa_1937_epw053358_trent_sanitary_works.jpg',
     afterFile: 'bfa_1951_eaw036100_trent_sanitary_works_hanley.jpg',
-    beforeLabel: '1937 (Britain from Above EPW053358)',
-    afterLabel: '18 May 1951 (Britain from Above EAW036100)',
+    beforeLabel: '1937 Interwar Aerial (Britain from Above EPW053358)',
+    afterLabel: '18 May 1951 Post-War Aerial (Britain from Above EAW036100)',
     notes:
-      'Compare interwar 1931 and 1937 Aerofilms obliques of Trent Sanitary Works and the Caldon Canal corridor against the post-war 18 May 1951 Aerofilms sortie at the eastern edge of coverage (no Aerofilms coverage exists east of Easting 389000).',
+      'Historic-to-historic aerial comparison (not a modern view): compare interwar 1931 and 1937 Aerofilms obliques of Trent Sanitary Works and the Caldon Canal corridor against the post-war 18 May 1951 Aerofilms sortie at the eastern edge of coverage (no Aerofilms coverage exists east of Easting 389000).',
     landmarkId: 'trent-sanitary-works-caldon-canal',
     storyId: 'botteslow-eastwood-industrial-corridor',
     timelineEventId: '1931-aerofilms-aerial-survey',
@@ -1571,13 +1576,21 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     shortLabel: 'Moorcroft Pottery (1963 vs 2018)',
     location: 'Sandbach Road, Cobridge (SJ 879 485)',
     beforeFile: 'pasttrack_1963_cobridge_station_moorcroft_pottery_35746.jpg',
-    afterFile: 'commons_2018_moorcroft_pottery_cobridge_5867574.jpg',
+    afterFile: 'commons_2018_moorcroft_pottery_cobridge_5867573.jpg',
     beforeLabel: 'Nov 1963 (Cobridge Station & Moorcroft, Past Track 35746)',
     afterLabel: '1 Aug 2018 (Moorcroft Pottery, Cobridge)',
     notes:
       'Compare Bert Bentley’s November 1963 photograph of Cobridge Station and the Moorcroft Pottery bottle oven against the working heritage pottery and surviving Grade II listed kiln fifty-five years later.',
     landmarkId: 'moorcroft-pottery-cobridge',
+    storyId: 'northwood-park-schools-and-loop-line',
     sourceIds: ['pasttrack_35746', 'commons_2018_moorcroft_pottery_cobridge_5867574'],
+    alternates: {
+      before: ['pasttrack_1963_cobridge_station_moorcroft_pottery_35746.jpg'],
+      after: [
+        'commons_2018_moorcroft_pottery_cobridge_5867573.jpg',
+        'commons_2018_moorcroft_pottery_cobridge_5867574.jpg',
+      ],
+    },
   },
   {
     id: 'etruria-industrial-museum-bone-mill',
@@ -1760,6 +1773,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the 1954 view of the newly built Bentilee post-war municipal estate along Beverley Drive against the established residential streetscape nearly sixty years later.',
     landmarkId: 'beverley-drive-bentilee',
+    storyId: 'bentilee-ubberley-postwar-renewal',
     timelineEventId: '1950-postwar-civic-renewal-clean-air',
     sourceIds: ['pasttrack_28415', 'commons_w88_geograph_3562856'],
   },
@@ -1776,6 +1790,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare the c.1964 streetscape of Bethesda Chapel on Albion Street in Hanley against the conserved historic facade fifty-three years later.',
     landmarkId: 'bethesda-methodist-chapel-hanley',
     storyId: 'bagnall-and-corridor-churches',
+    storyIds: ['corridor-nonconformist-chapels'],
     timelineEventId: '1813-corridor-nonconformist-chapels',
     sourceIds: ['pasttrack_38286', 'commons_w88_geograph_5614250'],
   },
@@ -2140,6 +2155,54 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     storyId: 'narrowboats-caldon-canal',
     timelineEventId: '1961-caldon-canal-restoration-transport-act',
     sourceIds: ['crt_bw200_1_18_10', 'commons_geograph_6371204'],
+  },
+  {
+    id: 'hazelhurst-aqueduct-1962-2020',
+    title: 'Hazelhurst Aqueduct, Upper Caldon Canal (1962 vs 2020)',
+    shortLabel: 'Hazelhurst Aqueduct (1962 vs 2020)',
+    location: 'Hazelhurst Junction & Aqueduct, Denford, Caldon Canal',
+    beforeFile: 'crt_bw200_1_18_6.jpg',
+    afterFile: 'geograph_2020_hazelhurst_aqueduct_6414693.jpg',
+    beforeLabel: '1962 (Hazelhurst Junction, CRT BW200/1/18/6)',
+    afterLabel: '2020 (Hazlehurst Aqueduct, Geograph 6414693)',
+    notes:
+      'Compare the 1962 Canal & River Trust pre-restoration photograph at Hazelhurst with the restored Grade II listed brick aqueduct carrying the Leek Branch over the main Caldon Canal in 2020.',
+    landmarkId: 'hazelhurst-aqueduct-and-locks',
+    storyId: 'hazelhurst-aqueduct-and-upper-caldon',
+    timelineEventId: '1777-caldon-canal-corridor',
+    sourceIds: ['crt_bw200_1_18_6', 'geograph_w86_6414693'],
+  },
+  {
+    id: 'hazelhurst-locks-1958-2024',
+    title: 'Caldon Canal at Hazelhurst Locks (1958 vs 2024)',
+    shortLabel: 'Hazelhurst Locks (1958 vs 2024)',
+    location: 'Hazelhurst Locks, Upper Caldon Canal',
+    beforeFile: 'crt_bw200_1_18_5.jpg',
+    afterFile: 'commons_2024_hazelhurst_locks_geograph_7935035.jpg',
+    beforeLabel: '1958 (Caldon Canal near Hazelhurst, CRT BW200/1/18/5)',
+    afterLabel: '22 Jun 2024 (Hazelhurst Locks, Geograph 7935035)',
+    notes:
+      'Compare the 1958 Canal & River Trust survey view near Hazelhurst prior to the 1974 reopening against the active lock flight descending into the Churnet Valley in June 2024.',
+    landmarkId: 'hazelhurst-aqueduct-and-locks',
+    storyId: 'hazelhurst-aqueduct-and-upper-caldon',
+    timelineEventId: '1777-caldon-canal-corridor',
+    sourceIds: ['crt_bw200_1_18_5', 'commons_w86_geograph_7935035'],
+  },
+  {
+    id: 'froghall-basin-1905-2010',
+    title: 'Froghall Wharf & Basin, Upper Caldon Terminus (1905 vs 2010)',
+    shortLabel: 'Froghall Basin (1905 vs 2010)',
+    location: 'Froghall Basin, Caldon Canal Terminus',
+    beforeFile: 'crt_d5528.jpg',
+    afterFile: 'commons_2010_froghall_basin_geograph_1731559.jpg',
+    beforeLabel: '1905 (Froghall Wharf loading, CRT D5528)',
+    afterLabel: '12 Feb 2010 (Froghall Basin, Geograph 1731559)',
+    notes:
+      'Compare Edwardian limestone transhipment at Froghall Wharf in 1905 against the peaceful restored canal terminus basin more than a century later.',
+    landmarkId: 'froghall-basin-upper-caldon',
+    storyId: 'hazelhurst-aqueduct-and-upper-caldon',
+    timelineEventId: '1777-caldon-canal-corridor',
+    sourceIds: ['crt_d5528', 'commons_w86_geograph_1731559'],
   },
 ];
 

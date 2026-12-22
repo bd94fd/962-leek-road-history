@@ -23,7 +23,11 @@ import type { CanonicalWmsId } from '../../data/mapRegistry';
 import { DISCLOSURE_REVEAL_CLASS, getRotatingChevronClass } from '../../utils/overlayPrimitives';
 import type { ComparisonMode, SpyglassLensCoords } from '../../utils/splitClip';
 import { HorizontalScrollStrip } from '../HorizontalScrollStrip';
-import { ComparisonLayerOptions, TimeTravelFadeSlider } from './HistoricMapWidgets';
+import {
+  ComparisonLayerOptions,
+  LiveMapOverlaysDisclosure,
+  TimeTravelFadeSlider,
+} from './HistoricMapWidgets';
 import { MAP_PIN_CATEGORY_COLORS, type MeasureMode, type PinFilter } from './mapLeafletIcons';
 
 interface HistoricMapToolbarProps {
@@ -197,6 +201,8 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
   setHistoricOpacity,
   tileMode,
   setTileMode,
+  activeWmsIds,
+  onToggleWms,
   moreToolsOpen,
   onToggleMoreTools,
   isMobileViewport = false,
@@ -800,6 +806,16 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
               </div>
             </div>
           )}
+
+          {/* Collapsible Live WMS & ArcGIS Vector Overlays */}
+          <LiveMapOverlaysDisclosure
+            idPrefix="desktop"
+            activeWmsIds={activeWmsIds}
+            onToggleWms={onToggleWms}
+            setLiveStatus={setLiveStatus}
+            tileMode={tileMode}
+            variant="desktop"
+          />
         </div>
       )}
     </section>

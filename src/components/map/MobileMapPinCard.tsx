@@ -42,6 +42,7 @@ interface MobileMapPinCardProps {
   hasUserLocation: boolean;
   userLocation?: { lat: number; lon: number } | null;
   story: EnrichedLocalStory | undefined;
+  stories?: readonly EnrichedLocalStory[];
   activeTrailStories: readonly EnrichedLocalStory[];
   galleryItem: GalleryItem | null;
   secondaryGalleryItems?: GalleryItem[];
@@ -118,6 +119,7 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
   hasUserLocation,
   userLocation = null,
   story,
+  stories,
   activeTrailStories,
   galleryItem,
   secondaryGalleryItems = [],
@@ -130,12 +132,27 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
   const audioPlayback = useAudioTourPlaybackOptional();
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
+  const [activePinStoryId, setActivePinStoryId] = useState<string | null>(story?.id ?? null);
 
   useEffect(() => {
     void landmark.id;
     setDetailsOpen(false);
     setShareFeedback(null);
-  }, [landmark.id]);
+    setActivePinStoryId(story?.id ?? null);
+  }, [landmark.id, story?.id]);
+
+  const pinStories = useMemo(() => {
+    if (stories && stories.length > 0) return stories;
+    return story ? [story] : [];
+  }, [stories, story]);
+
+  const activeStory = useMemo(() => {
+    if (activePinStoryId) {
+      const matched = pinStories.find((s) => s.id === activePinStoryId);
+      if (matched) return matched;
+    }
+    return story ?? pinStories[0];
+  }, [activePinStoryId, pinStories, story]);
 
   useEffect(() => {
     if (!shareFeedback) return undefined;
@@ -144,21 +161,21 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
   }, [shareFeedback]);
 
   const plainSentence = useMemo(
-    () => extractFirstPlainSentence(story ? story.hook : landmark.summary),
-    [story, landmark.summary]
+    () => extractFirstPlainSentence(activeStory ? activeStory.hook : landmark.summary),
+    [activeStory, landmark.summary]
   );
 
   const comparisonPairIds = useMemo(() => findComparisonIdsForLandmark(landmark.id), [landmark.id]);
 
   const hasExpandedDetails = useMemo(() => {
-    if (story) return false;
+    if (activeStory) return false;
     const fullSummary = landmark.summary.replace(/\s+/g, ' ').trim();
     return fullSummary.length > plainSentence.length || secondaryGalleryItems.length > 0;
-  }, [story, landmark.summary, plainSentence, secondaryGalleryItems.length]);
+  }, [activeStory, landmark.summary, plainSentence, secondaryGalleryItems.length]);
 
   const guidedStopAudio = useMemo(
-    () => (story ? null : findGuidedAudioStopForLandmark(landmark.id)),
-    [story, landmark.id]
+    () => (activeStory ? null : findGuidedAudioStopForLandmark(landmark.id)),
+    [activeStory, landmark.id]
   );
 
   const storyQueue = activeTrailStories.length > 0 ? activeTrailStories : ENRICHED_LOCAL_STORIES;
@@ -168,11 +185,11 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
     AUDIO_NARRATION_ENABLED &&
       audioActions?.speechAvailable &&
       audioPlayback &&
-      (story || guidedStopAudio)
+      (activeStory || guidedStopAudio)
   );
 
-  const isThisMatched = story
-    ? audioPlayback?.activeStory?.id === story.id
+  const isThisMatched = activeStory
+    ? audioPlayback?.activeStory?.id === activeStory.id
     : Boolean(
         guidedStopAudio &&
           audioPlayback?.activeGuidedStop?.tourId === guidedStopAudio.tourId &&
@@ -183,8 +200,8 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
 
   const handleListenClick = () => {
     if (!audioActions) return;
-    if (story) {
-      audioActions.togglePlayPause(story, storyQueueIds);
+    if (activeStory) {
+      audioActions.togglePlayPause(activeStory, storyQueueIds);
       return;
     }
     if (guidedStopAudio) {
@@ -197,11 +214,11 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
   };
 
   const handleShareStoryClick = async () => {
-    if (!story) return;
+    if (!activeStory) return;
     const outcome = await shareStoryLink({
-      storyId: story.id,
-      title: story.title,
-      hook: story.hook,
+      storyId: activeStory.id,
+      title: activeStory.title,
+      hook: activeStory.hook,
     });
     if (outcome === 'shared') {
       setShareFeedback('Story shared');
@@ -323,11 +340,47 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
         </div>
       )}
 
+      {pinStories.length > 1 && (
+        <div
+          data-testid="mobile-pin-story-switcher"
+          className="pt-2 border-t border-border-hairline space-y-1.5"
+        >
+          <p className="text-xs font-semibold text-potteries-brick m-0">
+            {pinStories.length} stories at this pin
+          </p>
+          {/* biome-ignore lint/a11y/useSemanticElements: compact story selector uses ARIA group */}
+          <div
+            role="group"
+            aria-label={`Select a story at ${landmark.shortTitle}`}
+            className="flex flex-wrap gap-1.5"
+          >
+            {pinStories.map((candidate) => {
+              const isSelected = activeStory?.id === candidate.id;
+              return (
+                <button
+                  key={candidate.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setActivePinStoryId(candidate.id)}
+                  className={`px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold text-left border transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick shadow-card'
+                      : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                  }`}
+                >
+                  {candidate.title}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       <div className="flex items-center gap-2">
-        {story && onOpenStory ? (
+        {activeStory && onOpenStory ? (
           <button
             type="button"
-            onClick={() => onOpenStory(story, storyQueue)}
+            onClick={() => onOpenStory(activeStory, storyQueue)}
             className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
           >
             <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -374,13 +427,15 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
           </button>
         )}
 
-        {story && (
+        {activeStory && (
           <button
             type="button"
             data-testid="mobile-pin-share-btn"
             onClick={() => void handleShareStoryClick()}
             aria-label={
-              shareFeedback ? `${shareFeedback}: ${story.title}` : `Share story: ${story.title}`
+              shareFeedback
+                ? `${shareFeedback}: ${activeStory.title}`
+                : `Share story: ${activeStory.title}`
             }
             className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-3 py-2 rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer shrink-0"
           >
