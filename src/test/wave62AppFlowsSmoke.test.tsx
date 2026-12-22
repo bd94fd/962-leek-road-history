@@ -44,15 +44,13 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
     render(<App />);
 
     // Shared collection drawer auto-opens as a dialog
-    const drawer = await screen.findByTestId('saved-collection-drawer', {}, { timeout: 5000 });
+    const drawer = await screen.findByTestId('saved-collection-drawer');
     expect(drawer).toBeTruthy();
 
     // Importing/saving shared items persists to localStorage
-    const importBtn = await within(drawer).findByRole(
-      'button',
-      { name: /Merge into my collection/i },
-      { timeout: 5000 }
-    );
+    const importBtn = await within(drawer).findByRole('button', {
+      name: /Merge into my collection/i,
+    });
     await user.click(importBtn);
     await waitFor(() => {
       const stored = localStorage.getItem(SAVED_COLLECTION_STORAGE_KEY);

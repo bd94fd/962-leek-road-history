@@ -195,6 +195,18 @@ describe('Hugging Face Dataset Card YAML frontmatter', () => {
       fs.rmSync(badReadmeDir, { recursive: true, force: true });
     }
 
+    // 2b. Unquoted quarantined ID leaked inside a JSONL prose field (e.g. notes/reason)
+    const badUnquotedDir = buildValidDir();
+    try {
+      const leakedJsonl = `${JSON.stringify({ id: 'ok', notes: `See ${quarantinedId} for details` })}\n`;
+      fs.writeFileSync(path.join(badUnquotedDir, HF_EXPORT_SPLIT_FILES[0]), leakedJsonl, 'utf8');
+      await expect(verifyHfDatasetExport({ dir: badUnquotedDir })).rejects.toThrow(
+        /Quarantined secondaryLeads\.json ID/
+      );
+    } finally {
+      fs.rmSync(badUnquotedDir, { recursive: true, force: true });
+    }
+
     // 3. Duplicate filename in SHA256SUMS.txt
     const dupSumDir = buildValidDir();
     try {

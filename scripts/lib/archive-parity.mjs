@@ -146,9 +146,14 @@ export function validateDossierLiveSummaryParity(
     );
   } else {
     const block = liveBlockMatch[0];
-    if (!new RegExp(`\\b${storiesCount}\\s+Local Stories\\b`).test(block)) {
+    const storiesBulletMatch = block.match(/^\s*-\s+\*\*(\d+)\s+Local Stories\b[^\n]*/m);
+    if (!storiesBulletMatch) {
       errors.push(
-        `docs/962_leek_road_dossier.md: live summary block does not state "${storiesCount} Local Stories"`
+        `docs/962_leek_road_dossier.md: live summary block is missing the "**${storiesCount} Local Stories" bullet line`
+      );
+    } else if (Number(storiesBulletMatch[1]) !== storiesCount) {
+      errors.push(
+        `docs/962_leek_road_dossier.md: Local Stories bullet line states "${storiesBulletMatch[1]} Local Stories", expected "${storiesCount} Local Stories"`
       );
     }
     if (
@@ -208,6 +213,283 @@ export function validateDossierLiveSummaryParity(
       if (!check.pattern.test(line)) {
         errors.push(
           `docs/962_leek_road_dossier.md: Statutory Heritage summary line does not state "${check.expected}"`
+        );
+      }
+    }
+  }
+
+  return errors;
+}
+
+const RETIRED_3DOOR_DOC_PATTERNS = [
+  { pattern: /\b3-door\b/i, label: '3-door' },
+  { pattern: /\b3 clear primary doors\b/i, label: '3 clear primary doors' },
+  { pattern: /\bFamily Walk Stamp Book\b/i, label: 'Family Walk Stamp Book' },
+  { pattern: /\bLook Around You\b/i, label: 'Look Around You' },
+  { pattern: /\bTrails & Passport\b/i, label: 'Trails & Passport' },
+];
+
+/**
+ * Enforce 2-tab Stories-first public navigation + unlisted #private/962 documentation
+ * parity across DESIGN.md, README.md, and AGENTS.md while rejecting regressions back
+ * to retired 3-door public UI claims.
+ */
+export function validateTwoTabDocsParity({ designContent, readmeContent, agentsContent }) {
+  const errors = [];
+
+  const navLineMatch = designContent.match(/^.*sticky top navigation bar.*$/im);
+  if (!navLineMatch) {
+    errors.push('DESIGN.md: missing sticky top navigation bar description');
+  } else {
+    const navLine = navLineMatch[0];
+    if (/(?:,\s*|\b)Videos(?:\s*,|\b)/.test(navLine)) {
+      errors.push('DESIGN.md: sticky navigation bar must not list a standalone "Videos" tab');
+    }
+    for (const requiredPublicDoor of ['Stories', 'Map']) {
+      if (!navLine.includes(requiredPublicDoor)) {
+        errors.push(
+          `DESIGN.md: sticky navigation bar description is missing public door "${requiredPublicDoor}"`
+        );
+      }
+    }
+    if (!/#private\/962/.test(navLine) || !/unlisted/i.test(navLine)) {
+      errors.push(
+        'DESIGN.md: navigation description must explicitly document unlisted "#private/962"'
+      );
+    }
+  }
+
+  for (const [docLabel, content] of [
+    ['DESIGN.md', designContent],
+    ['README.md', readmeContent],
+    ['AGENTS.md', agentsContent],
+  ]) {
+    if (!content) continue;
+    for (const requiredToken of ['Stories', 'Map', '#private/962', '962 & Archive']) {
+      if (!content.includes(requiredToken)) {
+        errors.push(
+          `${docLabel}: missing required 2-tab / unlisted private route reference "${requiredToken}"`
+        );
+      }
+    }
+    if (!/unlisted/i.test(content)) {
+      errors.push(`${docLabel}: must describe #private/962 (962 & Archive) as unlisted`);
+    }
+    for (const { pattern, label } of RETIRED_3DOOR_DOC_PATTERNS) {
+      if (pattern.test(content)) {
+        errors.push(
+          `${docLabel}: contains retired 3-door public UI claim "${label}" (site is 2-tab Stories + Map plus unlisted #private/962)`
+        );
+      }
+    }
+  }
+
+  return errors;
+}
+
+/**
+ * Enforce global uniqueness of heroImageFile covers across all stories and landingHeroMedia.json.
+ */
+export function validateCrossStoryUniqueCovers({ stories, landingHeroFile }) {
+  const errors = [];
+  const seen = new Map();
+  if (landingHeroFile) {
+    seen.set(landingHeroFile, 'landingHeroMedia.json');
+  }
+  for (const story of stories || []) {
+    const file = story?.heroImageFile;
+    if (!file) continue;
+    if (seen.has(file)) {
+      errors.push(
+        `Story cover uniqueness guardrail (${story.id}): duplicate heroImageFile "${file}" already used by "${seen.get(file)}"`
+      );
+    } else {
+      seen.set(file, story.id);
+    }
+  }
+  return errors;
+}
+
+/**
+ * Enforce wider_potteries_unpinned isolation from mapCoords and localStories.ts.
+ */
+export function validateWiderPotteriesIsolation({ manifestEntries, storyFiles }) {
+  const errors = [];
+  for (const entry of manifestEntries || []) {
+    if (entry?.linkageScope !== 'wider_potteries_unpinned') continue;
+    if (entry.mapCoords !== undefined && entry.mapCoords !== null) {
+      errors.push(
+        `src/data/imageManifest.json (${entry.file}): linkageScope "wider_potteries_unpinned" must not carry mapCoords`
+      );
+    }
+    if (storyFiles?.has(entry.file)) {
+      errors.push(
+        `src/data/imageManifest.json (${entry.file}): linkageScope "wider_potteries_unpinned" must not appear in src/data/localStories.ts`
+      );
+    }
+  }
+  return errors;
+}
+
+/**
+ * Collect actively cited source IDs across all primary data modules for Check 13f
+ * secondary-lead leak scanning (excluding UNCONFIRMED_LEADS).
+ */
+export function collectActiveSourceIds({
+  timeline = [],
+  stories = [],
+  mapLandmarks = [],
+  historicAerialViews = [],
+  bgsBoreholes = [],
+  statutoryHeritageRecords = [],
+  keyFacts = [],
+  auditCorrections = [],
+  overviewContextItems = [],
+  geologySourceIds = [],
+  videos = [],
+  soldPrices962 = [],
+  terraceSales = [],
+  terraceEpcOnly = [],
+  comparisonPairs = [],
+  residents = [],
+  modernResidents = [],
+  checklist = [],
+  followUpTasks = [],
+  terraceBays = [],
+}) {
+  const active = new Set();
+  const collectFrom = (items) => {
+    for (const item of items || []) {
+      for (const sid of item?.sourceIds || []) {
+        if (typeof sid === 'string' && sid) active.add(sid);
+      }
+      if (typeof item?.sourceId === 'string' && item.sourceId) {
+        active.add(item.sourceId);
+      }
+    }
+  };
+
+  collectFrom(timeline);
+  collectFrom(stories);
+  collectFrom(mapLandmarks);
+  collectFrom(historicAerialViews);
+  collectFrom(bgsBoreholes);
+  collectFrom(statutoryHeritageRecords);
+  collectFrom(keyFacts);
+  collectFrom(auditCorrections);
+  collectFrom(overviewContextItems);
+  collectFrom(videos);
+  for (const sid of geologySourceIds || []) {
+    if (typeof sid === 'string' && sid) active.add(sid);
+  }
+  collectFrom(soldPrices962);
+  collectFrom(terraceSales);
+  collectFrom(terraceEpcOnly);
+  collectFrom(comparisonPairs);
+  collectFrom(residents);
+  collectFrom(modernResidents);
+  collectFrom(checklist);
+  collectFrom(followUpTasks);
+  collectFrom(terraceBays);
+  return active;
+}
+
+const PR176_FORBIDDEN_STORIES_UI_PATTERNS = [
+  { pattern: /Local Words Explained/i, label: 'Local Words Explained' },
+  { pattern: /Who Lived Nearby\?/i, label: 'Who Lived Nearby?' },
+  { pattern: /\bwalking stories\b/i, label: 'walking stories' },
+  { pattern: /\bStop\s+\d+\s+of\s+\d+\b/i, label: 'Stop X of Y' },
+];
+
+/**
+ * PR #176 regression guard: block re-introducing removed Stories UI sections and framing
+ * across public Stories UI files.
+ */
+export function validatePr176StoriesUiRegressions(filesMap) {
+  const errors = [];
+  for (const [relPath, content] of Object.entries(filesMap || {})) {
+    if (!content) continue;
+    const stripped = content
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/(^|[^:\\])\/\/[^\n]*/g, '$1');
+    for (const { pattern, label } of PR176_FORBIDDEN_STORIES_UI_PATTERNS) {
+      if (pattern.test(stripped)) {
+        errors.push(
+          `PR #176 Stories regression guard (${relPath}): forbidden retired Stories UI phrase "${label}"`
+        );
+      }
+    }
+  }
+  return errors;
+}
+
+/**
+ * Validate PR #176 inline Story photos and strict same-place Then & Now entries.
+ */
+export function validateStoryNarrativePolish({
+  stories,
+  manifestByFile,
+  comparisonPairIds,
+  getInlinePhotosForStory,
+  filterSamePlaceComparisonIdsForStory,
+  getSamePlaceComparisonExplanation,
+}) {
+  const errors = [];
+  const allPairIds = [...comparisonPairIds];
+
+  for (const story of stories || []) {
+    const inlinePhotos = getInlinePhotosForStory(story.id) || [];
+    const seenInlineFiles = new Set();
+    const paragraphCount = Array.isArray(story.paragraphs) ? story.paragraphs.length : 0;
+
+    for (const cue of inlinePhotos) {
+      const entry = manifestByFile.get(cue.file);
+      if (!entry) {
+        errors.push(
+          `src/data/storyNarrativePolish.ts (${story.id}): inline photo "${cue.file}" not found in imageManifest.json`
+        );
+      } else if (entry.linkageScope === 'wider_potteries_unpinned') {
+        errors.push(
+          `src/data/storyNarrativePolish.ts (${story.id}): inline photo "${cue.file}" has linkageScope "wider_potteries_unpinned"`
+        );
+      }
+      if (seenInlineFiles.has(cue.file)) {
+        errors.push(
+          `src/data/storyNarrativePolish.ts (${story.id}): duplicate inline photo "${cue.file}"`
+        );
+      }
+      seenInlineFiles.add(cue.file);
+      if (
+        !Number.isInteger(cue.paragraphIndex) ||
+        cue.paragraphIndex < 0 ||
+        (paragraphCount > 0 && cue.paragraphIndex >= paragraphCount)
+      ) {
+        errors.push(
+          `src/data/storyNarrativePolish.ts (${story.id}): inline photo "${cue.file}" has out-of-range paragraphIndex ${cue.paragraphIndex}`
+        );
+      }
+      if (!String(cue.whatItShows ?? '').trim() || !String(cue.whyItMatters ?? '').trim()) {
+        errors.push(
+          `src/data/storyNarrativePolish.ts (${story.id}): inline photo "${cue.file}" must have non-empty whatItShows and whyItMatters`
+        );
+      }
+    }
+
+    const samePlaceIds = filterSamePlaceComparisonIdsForStory(story.id, allPairIds) || [];
+    for (const pairId of samePlaceIds) {
+      if (!comparisonPairIds.has(pairId)) {
+        errors.push(
+          `src/data/storyNarrativePolish.ts (${story.id}): same-place comparison "${pairId}" not found in COMPARISON_PAIRS`
+        );
+      }
+      const explanation = getSamePlaceComparisonExplanation(story.id, pairId);
+      if (
+        !explanation ||
+        !String(explanation.whatYouAreLookingAt ?? '').trim() ||
+        !String(explanation.whyItChanged ?? '').trim()
+      ) {
+        errors.push(
+          `src/data/storyNarrativePolish.ts (${story.id}): same-place comparison "${pairId}" is missing whatYouAreLookingAt or whyItChanged`
         );
       }
     }

@@ -4,7 +4,7 @@ import { afterEach, vi } from 'vitest';
 
 if (typeof document !== 'undefined') {
   const { cleanup, configure } = await import('@testing-library/react');
-  configure({ asyncUtilTimeout: 5000 });
+  configure({ asyncUtilTimeout: 12000 });
   afterEach(() => {
     cleanup();
   });

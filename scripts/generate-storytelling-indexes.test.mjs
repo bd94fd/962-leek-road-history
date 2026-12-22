@@ -154,4 +154,18 @@ describe('generate-storytelling-indexes (Fix 3)', () => {
     expect(singleResidentMap['new-civic-story']).toHaveLength(1);
     expect(singleResidentMap['new-civic-story'][0].name).toBe('Alice Potter');
   });
+
+  it('keeps --check mode single-pass by skipping upfront computeStorytellingIndexOutputs() in main()', () => {
+    const scriptSrc = fs.readFileSync(
+      path.resolve(import.meta.dirname, 'generate-storytelling-indexes.mjs'),
+      'utf8'
+    );
+    const mainMatch = scriptSrc.match(/function main\(\)[\s\S]*$/);
+    expect(mainMatch).toBeTruthy();
+    const mainSrc = mainMatch[0];
+    const checkIdx = mainSrc.indexOf('if (checkOnly)');
+    const computeIdx = mainSrc.indexOf('computeStorytellingIndexOutputs()');
+    expect(checkIdx).toBeGreaterThan(-1);
+    expect(computeIdx).toBeGreaterThan(checkIdx);
+  });
 });

@@ -105,7 +105,9 @@ export async function verifyHfDatasetExport(options = {}) {
     }
     if (allowedSet.has(rel)) {
       for (const id of leadIds) {
-        if (text.includes(`"${id}"`) || text.includes(`\`${id}\``)) {
+        const escapedId = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const boundaryRe = new RegExp(`(?<![A-Za-z0-9_-])${escapedId}(?![A-Za-z0-9_-])`);
+        if (boundaryRe.test(text)) {
           throw new Error(`Quarantined secondaryLeads.json ID "${id}" leaked into ${rel}`);
         }
       }

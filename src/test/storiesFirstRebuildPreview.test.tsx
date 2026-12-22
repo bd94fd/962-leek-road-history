@@ -138,7 +138,7 @@ describe('Stories-First Rebuild Preview (Option A + Option C)', () => {
     it('renders inline Play/Pause audio controls and story-year map jump buttons on story cards', async () => {
       render(<App />);
 
-      const playButtons = await screen.findAllByTestId(/^story-card-play-/, {}, { timeout: 5000 });
+      const playButtons = await screen.findAllByTestId(/^story-card-play-/);
       expect(playButtons.length).toBeGreaterThan(0);
       expect(playButtons[0].getAttribute('aria-pressed')).toBe('false');
 
@@ -189,12 +189,67 @@ describe('Stories-First Rebuild Preview (Option A + Option C)', () => {
 
       // Rendered feed leads with Hulton Abbey monks, 1942 WWII bomb, and WWI gas depot
       render(<App />);
-      const playButtons = await screen.findAllByTestId(/^story-card-play-/, {}, { timeout: 5000 });
+      const playButtons = await screen.findAllByTestId(/^story-card-play-/);
       expect(playButtons.slice(0, 3).map((el) => el.getAttribute('data-testid'))).toEqual([
         'story-card-play-monks-of-hulton-abbey',
         'story-card-play-when-bombs-fell-1942',
         'story-card-play-secret-wwi-gas-depot',
       ]);
+    });
+
+    it('toggles audio playback from story-card-play-* and opens StoryReaderModal via <App /> in mobile narrative-first order', async () => {
+      const user = userEvent.setup();
+      render(<App />);
+
+      const playBtn = await screen.findByTestId('story-card-play-monks-of-hulton-abbey');
+      expect(playBtn.getAttribute('aria-pressed')).toBe('false');
+      await user.click(playBtn);
+      await waitFor(() => {
+        expect(playBtn.getAttribute('aria-pressed')).toBe('true');
+      });
+
+      // Zero public links to #private/962 on Stories tab
+      expect(document.querySelectorAll('a[href*="private/962"]')).toHaveLength(0);
+
+      // Open StoryReaderModal by clicking the story card
+      const monksStory = LOCAL_STORY_SUMMARIES.find((s) => s.id === 'monks-of-hulton-abbey');
+      if (!monksStory) throw new Error('Expected monks-of-hulton-abbey summary');
+      const storyCardTrigger = screen.getAllByText(monksStory.title)[0];
+      await user.click(storyCardTrigger);
+
+      const dialog = await screen.findByRole('dialog');
+      const deckEl = within(dialog).getByTestId('story-waveform-audio-deck');
+      const titleEl = within(dialog).getByRole('heading', { name: monksStory.title });
+      const heroFigure = await waitFor(() => {
+        const fig = dialog.querySelector('figure');
+        expect(fig).toBeTruthy();
+        return fig as HTMLElement;
+      });
+      expect(
+        titleEl.compareDocumentPosition(heroFigure) & Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+      expect(
+        deckEl.compareDocumentPosition(heroFigure) & Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+    });
+
+    it('switches to Map tab with story-matched historic era layer on story-card-map-* click and exposes zero private/962 links on Map tab', async () => {
+      const user = userEvent.setup();
+      render(<App />);
+
+      const mapBtn = await screen.findByTestId('story-card-map-when-bombs-fell-1942');
+      expect(mapBtn.textContent).toContain('1945 Map');
+      await user.click(mapBtn);
+
+      const mapTab = await screen.findByRole('tab', { name: /^Map$/i });
+      await waitFor(() => {
+        expect(mapTab.getAttribute('aria-selected')).toBe('true');
+      });
+      // Story era (1942) maps to nls-newpopular-1945
+      await waitFor(() => {
+        expect(window.location.hash).toContain('historic=nls-newpopular-1945');
+      });
+      expect(document.querySelectorAll('a[href*="private/962"]')).toHaveLength(0);
     });
   });
 

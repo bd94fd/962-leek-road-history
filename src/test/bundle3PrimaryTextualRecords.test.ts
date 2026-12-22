@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import archivalRecordsJson from '../data/archivalRecords.json';
 import audioManifestJson from '../data/audioManifest.json';

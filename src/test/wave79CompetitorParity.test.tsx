@@ -321,9 +321,12 @@ describe('Wave 79 — Competitor Parity Bundle (all 8 workstreams)', () => {
       expect(match).not.toBeNull();
       expect(Number(match?.[1])).toBeGreaterThanOrEqual(120);
 
-      const viteConfig = fs.readFileSync(path.join(REPO_ROOT, 'vite.config.ts'), 'utf-8');
-      expect(viteConfig).toContain("'ExploreBelowFold'");
-      expect(viteConfig).toContain("'LookAroundYouPanel'");
+      const swPrecacheSrc = fs.readFileSync(
+        path.join(REPO_ROOT, 'scripts/lib/sw-precache.mjs'),
+        'utf-8'
+      );
+      expect(swPrecacheSrc).toContain("'ExploreBelowFold'");
+      expect(swPrecacheSrc).toContain("'LookAroundYouPanel'");
     });
   });
 

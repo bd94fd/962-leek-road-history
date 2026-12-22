@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  findCssLiteralHexViolations,
   findPureBlackAndArbitraryShadowViolations,
   findSub12PxFontViolations,
   runTokenChecks,
@@ -124,5 +125,29 @@ describe('check-tokens warm archival espresso scrims and elevation tokens', () =
       const violations = findPureBlackAndArbitraryShadowViolations(line, file, 1);
       expect(violations, `expected zero violations for: ${line}`).toEqual([]);
     }
+  });
+});
+
+describe('check-tokens CSS literal hex guard outside @theme', () => {
+  it('flags off-palette hex literals in .css files outside @theme while ignoring @theme blocks and comments', () => {
+    const css = [
+      '@theme {',
+      '  --color-paper-bg: #1c1917;',
+      '  --color-ink-primary: #f5f2eb;',
+      '}',
+      '/* comment with #f7f4ee should be ignored */',
+      '.good { color: var(--color-ink-primary); background: #ffffff; }',
+      '.bad-legacy { background-color: #f7f4ee; color: #1e1c1a; }',
+      '.bad-pruned { border-color: #3A2B12; outline-color: #E6B8AF; }',
+    ].join('\n');
+
+    const violations = findCssLiteralHexViolations(css, 'src/index.css');
+    const flagged = violations.map((v) => v.token);
+    expect(flagged).toContain('#F7F4EE');
+    expect(flagged).toContain('#1E1C1A');
+    expect(flagged).toContain('#3A2B12');
+    expect(flagged).toContain('#E6B8AF');
+    expect(flagged).not.toContain('#1C1917');
+    expect(flagged).not.toContain('#FFFFFF');
   });
 });

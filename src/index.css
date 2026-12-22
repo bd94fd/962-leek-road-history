@@ -337,9 +337,9 @@
 .lightbox-surface :focus-visible,
 dialog.lightbox-surface:focus-visible,
 .dark-surface :focus-visible {
-  outline: 2px solid #f7f4ee;
+  outline: 2px solid var(--color-ink-primary);
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px #1e1c1a;
+  box-shadow: 0 0 0 2px var(--color-paper-bg);
 }
 
 dialog.lightbox-dialog::backdrop {
@@ -611,7 +611,7 @@ dialog.lightbox-dialog[open]::backdrop {
     /* biome-ignore lint/complexity/noImportantStyles: print stylesheet must force white background */
     background-color: #ffffff !important;
     /* biome-ignore lint/complexity/noImportantStyles: print stylesheet must force high-contrast ink */
-    color: #1e1c1a !important;
+    color: var(--color-paper-bg) !important;
     font-size: 11pt;
     line-height: 1.5;
   }

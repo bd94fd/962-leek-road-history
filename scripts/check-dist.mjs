@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { hydrateImageVariantsMap } from './lib/image-variant-hydration.mjs';
+import { computeIndexHtmlCacheHash, TRAIL_CODE_CHUNK_PREFIXES } from './lib/sw-precache.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DEFAULT_DIST_DIR = path.join(ROOT, 'dist');
@@ -21,20 +22,6 @@ const DEFAULT_PUBLIC_SW_PATH = path.join(ROOT, 'public', 'sw.js');
 const DEFAULT_PUBLIC_STORIES_DIR = path.join(ROOT, 'public', 'data', 'stories');
 const DEFAULT_IMAGE_VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const DEFAULT_AUDIO_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'audioManifest.json');
-const TRAIL_CODE_CHUNK_PREFIXES = [
-  'HistoricMapTab',
-  'ExploreBelowFold',
-  'LookAroundYouPanel',
-  'AppModals',
-  'LightboxModal',
-  'StoryReaderModal',
-  'InlineThenNowCompare',
-  'TrailPrintSheet',
-  'AudioTourMiniPlayer',
-  'AudioTourContext',
-  'leaflet-vendor',
-  'offlineTrails',
-];
 const RAW_IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg']);
 const OPTIMIZED_EXTENSIONS = new Set(['.webp', '.avif']);
 export const MAX_INITIAL_JS_GZIP_BYTES = 115_000;
@@ -44,7 +31,6 @@ export const MAX_PRERENDER_HTML_GZIP_BYTES = 7_000;
 export const MAX_DIST_FILE_COUNT = 15_000;
 export const MAX_SUB_1KB_JS_CHUNKS = 15;
 const FORBIDDEN_PRERENDER_BELOW_FOLD_HEADINGS = [
-  'Walking Adventures',
   'Filter stories by distance',
   'Watch Local &amp; Archive Films',
   'Watch Local & Archive Films',
@@ -620,6 +606,20 @@ export function verifyDistDirectory({
           );
         }
       }
+      if (path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR)) {
+        for (const marker of ['tab-explore', 'tab-map', 'bg-paper-bg']) {
+          if (!indexHtml.includes(marker)) {
+            errors.push(
+              `dist/index.html is missing required Stories-first prerender marker "${marker}".`
+            );
+          }
+        }
+      }
+      if (/#private\/962|\?view=private-962/i.test(indexHtml)) {
+        errors.push(
+          'dist/index.html leaked unlisted private route ("#private/962" or "?view=private-962") in prerendered HTML.'
+        );
+      }
     }
     if (requireFontPreloads) {
       const fontPreloadLinks = [...indexHtml.matchAll(/<link\b[^>]*\bas=["']font["'][^>]*>/gi)].map(
@@ -889,19 +889,36 @@ export function verifyDistDirectory({
       const actualStoryFiles = new Set(
         fs.readdirSync(distStoriesDir).filter((file) => file.endsWith('.json'))
       );
+      if (actualStoryFiles.size !== expectedStoryFiles.size) {
+        errors.push(
+          `Story manifest count mismatch: dist/data/stories/ has ${actualStoryFiles.size} JSON file(s), expected ${expectedStoryFiles.size} to match public/data/stories/`
+        );
+      }
       for (const expectedFile of expectedStoryFiles) {
         const distFile = path.join(distStoriesDir, expectedFile);
         if (!actualStoryFiles.has(expectedFile)) {
           errors.push(`Missing story manifest in dist/data/stories/: ${expectedFile}`);
         } else if (fs.statSync(distFile).size === 0) {
           errors.push(`Empty (0-byte) story manifest in dist/data/stories/: ${expectedFile}`);
-        } else if (
-          fs.readFileSync(distFile, 'utf8') !==
-          fs.readFileSync(path.join(publicStoriesDir, expectedFile), 'utf8')
-        ) {
-          errors.push(
-            `Story manifest in dist/data/stories/${expectedFile} drifted from public/data/stories/`
-          );
+        } else {
+          const distRaw = fs.readFileSync(distFile, 'utf8');
+          try {
+            const parsed = JSON.parse(distRaw);
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+              errors.push(
+                `Story manifest in dist/data/stories/${expectedFile} must be a JSON object`
+              );
+            }
+          } catch (err) {
+            errors.push(
+              `Malformed JSON in dist/data/stories/${expectedFile}: ${err instanceof Error ? err.message : String(err)}`
+            );
+          }
+          if (distRaw !== fs.readFileSync(path.join(publicStoriesDir, expectedFile), 'utf8')) {
+            errors.push(
+              `Story manifest in dist/data/stories/${expectedFile} drifted from public/data/stories/`
+            );
+          }
         }
       }
       for (const actualFile of actualStoryFiles) {
@@ -1011,15 +1028,27 @@ export function verifyDistDirectory({
               }
             }
             if (requirePwaAssets && path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR)) {
-              const trailBaseNames = trailChunkUrls.map((url) => path.posix.basename(String(url)));
+              const coreChunkBaseNames = (() => {
+                const m = distSwContent.match(/const\s+CORE_CHUNK_URLS\s*=\s*(\[[^\n;]*\]);/);
+                if (!m) return [];
+                try {
+                  return JSON.parse(m[1]).map((url) => path.posix.basename(String(url)));
+                } catch {
+                  return [];
+                }
+              })();
+              const precachedBaseNames = [
+                ...coreChunkBaseNames,
+                ...trailChunkUrls.map((url) => path.posix.basename(String(url))),
+              ];
               for (const prefix of TRAIL_CODE_CHUNK_PREFIXES) {
                 if (
-                  !trailBaseNames.some(
+                  !precachedBaseNames.some(
                     (name) => name.startsWith(`${prefix}-`) || name.startsWith(`${prefix}.`)
                   )
                 ) {
                   errors.push(
-                    `dist/sw.js TRAIL_CODE_CHUNK_URLS is missing required trail chunk prefix "${prefix}"`
+                    `dist/sw.js precache arrays are missing required trail chunk prefix "${prefix}"`
                   );
                 }
               }
@@ -1027,6 +1056,19 @@ export function verifyDistDirectory({
           }
         } catch (err) {
           errors.push(`dist/sw.js TRAIL_CODE_CHUNK_URLS is invalid JSON (${err.message})`);
+        }
+      }
+      if (requirePwaAssets && fs.existsSync(indexHtmlPath)) {
+        const expectedAppHash = computeIndexHtmlCacheHash(indexHtmlPath);
+        const appCacheMatch = distSwContent.match(
+          /const\s+APP_CACHE\s*=\s*['"](bucknall-archive-app-[0-9a-f]{12})['"];/
+        );
+        if (!appCacheMatch) {
+          errors.push('dist/sw.js: missing stamped APP_CACHE constant with 12-hex suffix');
+        } else if (!appCacheMatch[1].endsWith(`-${expectedAppHash}`)) {
+          errors.push(
+            `dist/sw.js: APP_CACHE ("${appCacheMatch[1]}") does not match SHA-256 of shipped dist/index.html ("bucknall-archive-app-${expectedAppHash}")`
+          );
         }
       }
       if (requirePwaAssets && audioManifestPath && fs.existsSync(audioManifestPath)) {

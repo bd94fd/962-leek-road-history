@@ -435,13 +435,13 @@ export function validateLandingHeroMedia({
   }
   if (!expectedHeroFile) {
     addError(
-      'src/data/localStoriesIndex.ts: could not extract STORY_SUMMARY_BASES[0].heroImageFile for landingHeroMedia.json'
+      'src/data/landingHeroMedia.json: missing configured expectedHeroFile for landing hero validation'
     );
     return;
   }
   if (landingHeroMedia.file !== expectedHeroFile) {
     addError(
-      `src/data/landingHeroMedia.json: file "${landingHeroMedia.file}" does not match STORY_SUMMARY_BASES[0].heroImageFile "${expectedHeroFile}"`
+      `src/data/landingHeroMedia.json: file "${landingHeroMedia.file}" does not match configured landing hero "${expectedHeroFile}"`
     );
   }
   const expectedManifest = manifestByFile.get(expectedHeroFile);
@@ -828,7 +828,13 @@ export function validateSourceCatalog({
  * @param {string} [rootDir]
  * @returns {{ diskFiles: Set<string>, errors: string[], hashedCount: number }}
  */
-export function validateImageLinkageScope({ manifestEntries, mappedFiles, linkedFiles, addError }) {
+export function validateImageLinkageScope({
+  manifestEntries,
+  mappedFiles,
+  linkedFiles,
+  storyFiles = new Set(),
+  addError,
+}) {
   const validScopes = new Set(['story_only_corridor', 'wider_potteries_unpinned']);
   for (const entry of manifestEntries) {
     const scope = entry.linkageScope;
@@ -844,6 +850,18 @@ export function validateImageLinkageScope({ manifestEntries, mappedFiles, linked
       addError(
         `src/data/imageManifest.json (${entry.file}): linkageScope "${scope}" contradicts src/data/landmarkIndex.ts — plate is pinned to a map landmark; remove linkageScope`
       );
+    }
+    if (scope === 'wider_potteries_unpinned') {
+      if (entry.mapCoords !== undefined && entry.mapCoords !== null) {
+        addError(
+          `src/data/imageManifest.json (${entry.file}): linkageScope "wider_potteries_unpinned" must not carry mapCoords`
+        );
+      }
+      if (storyFiles.has(entry.file)) {
+        addError(
+          `src/data/imageManifest.json (${entry.file}): linkageScope "wider_potteries_unpinned" must not be linked in src/data/localStories.ts`
+        );
+      }
     }
     if (scope === 'story_only_corridor' && !linkedFiles.has(entry.file)) {
       addError(
@@ -1988,14 +2006,14 @@ async function runCheckAssets() {
     addError,
   });
 
-  // 5a-iii-b. Live documentation audio-engine parity (Chatterbox-Turbo v4; reject stale edge-tts/v3 claims)
+  // 5a-iii-b. Live documentation audio-engine parity (Chatterbox-Turbo v5; reject stale edge-tts/v3 claims)
   for (const docRel of ['README.md', 'DESIGN.md', 'AGENTS.md']) {
     const docFull = path.join(ROOT, docRel);
     if (!fs.existsSync(docFull)) continue;
     const docText = fs.readFileSync(docFull, 'utf8');
     if (/\bedge-tts\b/i.test(docText)) {
       addError(
-        `${docRel}: stale reference to retired "edge-tts" audio engine (live engine is Chatterbox-Turbo v4)`
+        `${docRel}: stale reference to retired "edge-tts" audio engine (live engine is Chatterbox-Turbo v5)`
       );
     }
     if (!/Chatterbox-Turbo/i.test(docText)) {
@@ -2102,16 +2120,22 @@ async function runCheckAssets() {
     // 6b. Validate declarative linkageScope & flag any unlinked Historic Photograph or Britain from Above aerial
     const mappedFiles = new Set();
     const linkedFiles = new Set();
+    const storyFiles = new Set();
     const fileLiteralRegex = /['"]([a-z0-9_.-]+\.(?:jpg|png))['"]/gi;
     for (const match of landmarkIndexSrc.matchAll(fileLiteralRegex)) {
       mappedFiles.add(match[1]);
+    }
+    for (const src of [localStoriesSrc, localStoriesIndexSrc]) {
+      for (const match of src.matchAll(fileLiteralRegex)) {
+        storyFiles.add(match[1]);
+      }
     }
     for (const src of [mapDataSrc, landmarkIndexSrc, localStoriesSrc, localStoriesIndexSrc]) {
       for (const match of src.matchAll(fileLiteralRegex)) {
         linkedFiles.add(match[1]);
       }
     }
-    validateImageLinkageScope({ manifestEntries, mappedFiles, linkedFiles, addError });
+    validateImageLinkageScope({ manifestEntries, mappedFiles, linkedFiles, storyFiles, addError });
   }
 
   // 7. Validate PWA assets (public/manifest.webmanifest, public/sw.js) and theme_color parity across manifest, index.html, and DESIGN.md
