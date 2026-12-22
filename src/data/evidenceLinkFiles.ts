@@ -1373,6 +1373,47 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg',
     'bfa_epw028009.jpg',
   ],
+  '1634-eaves-brookhouse-farms-depositions': [
+    'commons_2015_baling_hay_off_eaves_lane_4574213.jpg',
+    'pasttrack_1964_pool_house_farm_bucknall_38852.jpg',
+  ],
+  '1695-bucknall-charities-parish-separation': ['pasttrack_bucknall_church_sepia_drawing_7497.jpg'],
+  '1808-hanley-simpson-factory-fire-and-1842-arson': [
+    'commons_1999_hanley_fire_station_geograph_344875.jpg',
+  ],
+  '1813-hanley-market-charter-and-museum-trust': [
+    'bfa_1929_epw027585_market_square_fountain_square_hanley.jpg',
+  ],
+  '1829-bentilee-bucknall-farm-sales-and-tithes': [
+    'potteries_walks_ash_hall_big_ash_farm.jpg',
+    'potteries_walks_ash_hall_little_ash_farm.jpg',
+  ],
+  '1879-hanley-theatres-and-victoria-hall': ['bfa_1937_epw053356_fountain_square_hanley.jpg'],
+  '1885-port-vale-hanley-bowling-and-meakin-cricket': [
+    'bfa_1937_epw053355_port_vale_ground_hanley.jpg',
+    'commons_2015_meakin_cricket_club_5078882.jpg',
+  ],
+  '1925-abbey-hulton-housing-land-acquisition': [
+    'commons_2018_allotments_by_the_caldon_canal_5748202.jpg',
+  ],
+  '1927-sun-street-greyhound-stadium-hanley': [
+    'bfa_1935_epw047683_greyhound_racing_track_hanley.jpg',
+    'pasttrack_sun_street_greyhound_stadium_hanley_39712.jpg',
+    'pasttrack_1964_milton_recreation_and_bowling_club_stoke_o_33180.jpg',
+  ],
+  '1937-holditch-mines-rescue-and-wartime-fire-force': [
+    'pasttrack_berry_hill_mines_rescue_station_hanl_38316.jpg',
+  ],
+  '1940-wartime-allotments-and-postwar-cpos': [
+    'commons_2018_allotments_by_the_caldon_canal_5748202.jpg',
+  ],
+  '1953-fire-honours-and-berry-hill-rescue-station': [
+    'pasttrack_berry_hill_mines_rescue_station_hanl_38316.jpg',
+    'commons_1999_hanley_fire_station_geograph_344875.jpg',
+  ],
+  '1993-albion-street-and-hanley-park-conservation': [
+    'bfa_1937_epw053356_fountain_square_hanley.jpg',
+  ],
 };
 
 /**

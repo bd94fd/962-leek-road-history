@@ -381,6 +381,15 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'central-forest-park-post-reclamation',
   ],
   'corridor-friendly-societies-unions-whitley-council': ['northwood-park-terrace'],
+  'corridor-sporting-grounds-and-clubs': [
+    'hanley-park-caldon-canal',
+    'hanley-park-canal-towpath-footbridge',
+    'hanley-park-ornamental-lake',
+  ],
+  'hanley-markets-halls-and-theatres': [
+    'bethesda-methodist-chapel-hanley',
+    'bethesda-chapel-albion-street-1964',
+  ],
 };
 
 /**

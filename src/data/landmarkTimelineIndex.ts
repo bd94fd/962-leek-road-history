@@ -108,6 +108,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Bucknall Chapelry-to-Rectory Clergy Succession, Schools & Hanley PCC Wills"
     },
     {
+      "id": "1695-bucknall-charities-parish-separation",
+      "year": "1695–1807",
+      "title": "Bucknall Endowed Charities, 1718 Church Rebuilding & 1807 Parish Separation"
+    },
+    {
       "id": "1719-bucknall-school",
       "year": "1715–1868",
       "title": "1715–1716 Mellor & Brunt Wills, Bucknall School, Hugh Bourne & Village Heritage"
@@ -177,6 +182,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Early Chancery & Manorial Deeds for Eaves Farmhouse, Bucknall"
     },
     {
+      "id": "1634-eaves-brookhouse-farms-depositions",
+      "year": "1634–1636",
+      "title": "Exchequer Depositions on \"The Eeves\" & Brookhouse Farms in Bucknall"
+    },
+    {
       "id": "1719-ubberley-and-shallcross-charity",
       "year": "1719–1728",
       "title": "Ubberley Capital Messuage Settlement (1719) & Shallcross Free School Decree (1727–1728)"
@@ -185,6 +195,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1841-bucknall-cum-bagnall-censuses",
       "year": "1841–1901",
       "title": "1841–1901 Censuses — Parish of Bucknall-cum-Bagnall & Hanley Pieces"
+    },
+    {
+      "id": "1940-wartime-allotments-and-postwar-cpos",
+      "year": "1940–1967",
+      "title": "Wartime Dig-for-Victory Allotments (1940) & Post-War Farm Surveys"
     }
   ],
   "bucknall-flint-mill": [
@@ -199,6 +214,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1564-botteslow-manor-pottery-colliery",
       "year": "1564–1893",
       "title": "Botteslow Manor Grants, 1787–1808 Potteries & Brookhouse Colliery Leases"
+    },
+    {
+      "id": "1829-bentilee-bucknall-farm-sales-and-tithes",
+      "year": "1829–1873",
+      "title": "Bentilee & Bucknall Farm Sales, Tithe Surveys & Glebe Exchanges"
     },
     {
       "id": "1895-bucknall-tramway15-parish-orders",
@@ -300,6 +320,16 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1803-berry-hill-colliery-brickworks",
       "year": "1803–1977",
       "title": "Berry Hill Colliery & Brickworks (Primary Records)"
+    },
+    {
+      "id": "1937-holditch-mines-rescue-and-wartime-fire-force",
+      "year": "1937–1945",
+      "title": "Holditch Colliery Rescue (1937) & Wartime Fire Force Area No. 25"
+    },
+    {
+      "id": "1953-fire-honours-and-berry-hill-rescue-station",
+      "year": "1953–1996",
+      "title": "Berry Hill Mines Rescue Station (c. 1956), Fire Honours & 1996 Combination Order"
     }
   ],
   "ivy-house-lift-bridge": [
@@ -307,6 +337,28 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1807-ivy-house-paper-mill-fourdrinier",
       "year": "1807–1966",
       "title": "Ivy House Paper Mill (Fourdrinier & Brittains Ltd) & Hallfield Marl Strata"
+    }
+  ],
+  "bethesda-methodist-chapel-hanley": [
+    {
+      "id": "1808-hanley-simpson-factory-fire-and-1842-arson",
+      "year": "1808–1842",
+      "title": "Hanley Pottery Fire Estimate (1808) & Chartist Arson Prosecution (1842)"
+    },
+    {
+      "id": "1813-hanley-market-charter-and-museum-trust",
+      "year": "1813–1863",
+      "title": "Hanley Market Act (1813), 1849 Museum Trust & Borough Charter (1857)"
+    },
+    {
+      "id": "1879-hanley-theatres-and-victoria-hall",
+      "year": "1879–1949",
+      "title": "Theatre Royal Playbills (1879–80), Victoria Hall & Grand Theatre Hanley"
+    },
+    {
+      "id": "1993-albion-street-and-hanley-park-conservation",
+      "year": "1993–1999",
+      "title": "Albion Street Conservation Area (1993) & Hanley Park Designation (1999)"
     }
   ],
   "river-trent-bridge-railway": [
@@ -629,6 +681,18 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Water Board Pipe Tenders & Bucknall Hospital Pneumoconiosis Chest Ward"
     }
   ],
+  "hanley-park-caldon-canal": [
+    {
+      "id": "1885-port-vale-hanley-bowling-and-meakin-cricket",
+      "year": "1885–1924",
+      "title": "Hanley Bowling Club (1885), Port Vale FC Companies & Meakin Cricket"
+    },
+    {
+      "id": "1927-sun-street-greyhound-stadium-hanley",
+      "year": "1927–1965",
+      "title": "Sun Street Greyhound Stadium (1927–1965) & Port Vale’s 1950 Move"
+    }
+  ],
   "hanley-park-registered-garden": [
     {
       "id": "1897-hanley-park-opening",
@@ -694,6 +758,18 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Abbey Hulton Housing & Sutton Dwellings Trust Estate"
     }
   ],
+  "ash-hall-bucknall": [
+    {
+      "id": "1925-abbey-hulton-housing-land-acquisition",
+      "year": "1925–1937",
+      "title": "Abbey Hulton 39.376-Acre Housing Acquisition (1925) & Urban Allotments"
+    },
+    {
+      "id": "1941-cassel-hospital-ash-hall",
+      "year": "1940–1948",
+      "title": "Cassel Hospital Wartime Evacuation to Ash Hall, Werrington (overlooking Bucknall, 1940–1948)"
+    }
+  ],
   "carmountside-crematorium-cemetery": [
     {
       "id": "1930-carmountside-estates-school-crematorium",
@@ -718,13 +794,6 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1935-hanley-deep-and-breweries",
       "year": "1935–1939",
       "title": "Hanley Deep Pit Edward Medal (1935) & Parker’s Burslem Brewery Transfer (1939)"
-    }
-  ],
-  "ash-hall-bucknall": [
-    {
-      "id": "1941-cassel-hospital-ash-hall",
-      "year": "1940–1948",
-      "title": "Cassel Hospital Wartime Evacuation to Ash Hall, Werrington (overlooking Bucknall, 1940–1948)"
     }
   ],
   "sneyd-colliery-sneyd-hill": [

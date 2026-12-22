@@ -37,6 +37,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0198,
     lon: -2.1558,
   },
+  'bethesda-methodist-chapel-hanley': {
+    shortTitle: 'Bethesda Methodist Chapel, Hanley',
+    lat: 53.0236,
+    lon: -2.1772,
+  },
   'bucknall-flint-mill': {
     shortTitle: 'Bucknall Flint Mill',
     lat: 53.0241,
@@ -136,6 +141,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Hanley Deep Pit (Central Forest Park)',
     lat: 53.0305,
     lon: -2.1755,
+  },
+  'hanley-park-caldon-canal': {
+    shortTitle: 'Hanley Park & Botteslow Caldon Canal',
+    lat: 53.01437,
+    lon: -2.1758,
   },
   'hanley-park-registered-garden': {
     shortTitle: 'Hanley Park (Grade II* Registered Garden)',

@@ -95,8 +95,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('British Midlands Audio Narration Rollout — Live Controls, Voices & 102 Manifest MP3s', () => {
-  it('enables AUDIO_NARRATION_ENABLED, publishes Midlands Male & Female voices, and ships all 102 non-empty MP3s on disk', () => {
+describe('British Midlands Audio Narration Rollout — Live Controls, Voices & 110 Manifest MP3s', () => {
+  it('enables AUDIO_NARRATION_ENABLED, publishes Midlands Male & Female voices, and ships all 110 non-empty MP3s on disk', () => {
     expect(AUDIO_NARRATION_ENABLED).toBe(true);
     expect(audioManifest.version).toBe(5);
     expect(audioManifest.voices.male).toEqual({
@@ -114,7 +114,7 @@ describe('British Midlands Audio Narration Rollout — Live Controls, Voices & 1
       ...ENRICHED_LOCAL_STORIES.map((story) => `story:${story.id}`),
       ...GUIDED_TOURS.flatMap((tour) => tour.stops.map((stop) => `guided:${tour.id}:${stop.id}`)),
     ];
-    expect(expectedTrackKeys).toHaveLength(51);
+    expect(expectedTrackKeys).toHaveLength(55);
 
     const tracks = audioManifest.tracks as Record<
       string,
@@ -155,7 +155,7 @@ describe('British Midlands Audio Narration Rollout — Live Controls, Voices & 1
       }
     }
 
-    expect(mp3Count).toBe(102);
+    expect(mp3Count).toBe(110);
     // Temporary preview directory has been cleanly removed
     expect(fs.existsSync(path.join(publicDir, 'audio', 'preview'))).toBe(false);
   });
