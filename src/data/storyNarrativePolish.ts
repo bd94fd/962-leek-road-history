@@ -477,6 +477,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
   ],
   'northwood-park-schools-and-loop-line': [
     {
+      file: 'potteries_1910_parks_northwood_index_1910.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Northwood Park and Park Terrace photographed in 1910, shortly after the municipal park opened.',
+      whyItMatters:
+        'Shows the Edwardian public park laid out for terraced families along the Bucknall and Hanley hillside.',
+    },
+    {
       file: 'bfa_1937_epw053359_broom_street_northwood.jpg',
       paragraphIndex: 1,
       whatItShows:
@@ -733,6 +741,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
   ],
   'hanley-park-and-joiners-square': [
     {
+      file: 'potteries_1930_parks_hanley_12_post_chartist.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A 1930 postcard view of Hanley Park commemorating the Potteries Chartist heritage along the Cauldon Grounds.',
+      whyItMatters:
+        'Connects Hanley’s Victorian civic park with the nineteenth-century working-class reform movement across the Six Towns.',
+    },
+    {
       file: 'commons_2005_hanley_hanley_park.jpg',
       paragraphIndex: 1,
       whatItShows:
@@ -929,6 +945,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
   ],
   'bagnall-and-corridor-churches': [
     {
+      file: 'pasttrack_1834_bagnall_church_water_colour_painting_7172.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'An 1834 watercolour of St Chad’s Church at Bagnall on the upland ridge north-east of Bucknall.',
+      whyItMatters:
+        'Preserves the Georgian village church in the very year it was rebuilt as a chapelry linked to Bucknall parish.',
+    },
+    {
       file: 'commons_2008_bagnall_parish_church_geograph_1046413.jpg',
       paragraphIndex: 1,
       whatItShows: 'St Chad’s Church approached across Bagnall village green.',
@@ -1072,6 +1096,14 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
     },
   ],
   'corridor-nonconformist-chapels': [
+    {
+      file: 'pasttrack_1949_bethesda_chapel_hanley_6601.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Bethesda Methodist New Connexion Chapel on Albion Street, Hanley, photographed in April 1949.',
+      whyItMatters:
+        'Captures the Cathedral of the Potteries in full mid-century use, anchor of the corridor’s chapel congregations.',
+    },
     {
       file: 'pasttrack_1964_leigh_memorial_chapel_milton_33177.jpg',
       paragraphIndex: 1,
