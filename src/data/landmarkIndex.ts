@@ -1924,6 +1924,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2017_ruxley_road_bucknall_5442403.jpg',
       'commons_2012_ruxley_road_west_bucknall_5705046.jpg',
       'commons_2017_red_lion_bucknall_5441386.jpg',
+      'commons_2017_red_lion_bucknall_5607390.jpg',
+      'commons_2017_red_lion_bucknall_5618068.jpg',
       'commons_2017_ruxley_road_bucknall_attictapestry.jpg',
       'commons_2014_dividy_road_bucknall_4068649.jpg',
     ],

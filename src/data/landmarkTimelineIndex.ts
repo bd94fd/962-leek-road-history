@@ -70,7 +70,12 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
     {
       "id": "1066-domesday-bucknall",
       "year": "1066 / 1086",
-      "title": "Domesday Book — Bucknall (\"Buchenole\")"
+      "title": "Domesday Book — Bucknall (\"Buchenole\"), Abbey Hulton & Norton-in-the-Moors"
+    },
+    {
+      "id": "1204-de-verdun-audley-bucknall",
+      "year": "1204–1227",
+      "title": "De Verdun Dower Fine (1204) & Henry III Audley Charter (1226–1227)"
     },
     {
       "id": "1293-1331-buckenhale-final-concord-newenham-estate",
@@ -141,8 +146,8 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
   "hulton-abbey-scheduled-monument": [
     {
       "id": "1223-hulton-abbey",
-      "year": "1219–1538",
-      "title": "Hulton Abbey Cistercian Monastery, Excavations & Evidence Limits"
+      "year": "1219–1547",
+      "title": "Hulton Abbey Cistercian Monastery, Dissolution Accounts & Excavations"
     },
     {
       "id": "1537-hulton-abbey-dissolution-aston",

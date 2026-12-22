@@ -109,8 +109,8 @@ describe('Wave 71 (Notion Sync #22): Medieval Bucknall lordship records, lay sub
     expect(cadburyLead?.promotedRecordId).toBeNull();
 
     expect(haggerLead).toBeDefined();
-    expect(haggerLead?.verificationStatus).toBe('unverified');
+    expect(haggerLead?.verificationStatus).toBe('promoted');
     expect(haggerLead?.evidenceConfidence).toBe('unconfirmed');
-    expect(haggerLead?.promotedRecordId).toBeNull();
+    expect(haggerLead?.promotedRecordId).toBeTruthy();
   });
 });

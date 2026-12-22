@@ -8,7 +8,7 @@ import type { AuditCorrection, GalleryItem, ImageVariant, KeyFact, VideoLink } f
  * hoist all 1,761 gallery records. Validated for exact canonical parity in
  * scripts/check-assets.mjs and src/App.test.tsx.
  */
-export const GALLERY_COUNT = 1779;
+export const GALLERY_COUNT = 1781;
 
 /**
  * Precomputed from src/data/archivalRecords.json so the Overview entry chunk does not

@@ -241,6 +241,10 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
   'roman-stoke-rykeneld-trent-vale': ['commons_1775_yates_north_staffordshire.jpg'],
   'anglo-saxon-bucknall-etymology': ['commons_1775_yates_north_staffordshire.jpg'],
   '1066-domesday-bucknall': ['commons_1775_yates_north_staffordshire.jpg'],
+  '1204-de-verdun-audley-bucknall': [
+    'commons_1775_yates_north_staffordshire.jpg',
+    'commons_2017_hulton_abbey_5487625.jpg',
+  ],
   '1223-hulton-abbey': [
     'commons_2017_hulton_abbey_5487625.jpg',
     'pasttrack_1964_hulton_abbey_33113.jpg',
