@@ -357,7 +357,7 @@ function HistoricMapTab({
   );
   const [mobileTourNarrativeOpen, setMobileTourNarrativeOpen] = useState(false);
   const [mobilePinCardOpen, setMobilePinCardOpen] = useState<boolean>(() =>
-    Boolean(focusedItemId || activeTrailId)
+    Boolean((focusedItemId && !focusedStoryId) || activeTrailId)
   );
   const [layersPopoverOpen, setLayersPopoverOpen] = useState(false);
   const [researchToolsOpen, setResearchToolsOpen] = useState(false);
@@ -503,10 +503,15 @@ function HistoricMapTab({
 
   useEffect(() => {
     void focusRequestNonce;
-    if (isActive && focusedItemId) {
+    if (!isActive) return;
+    if (focusedStoryId) {
+      setMobilePinCardOpen(false);
+      return;
+    }
+    if (focusedItemId) {
       setMobilePinCardOpen(true);
     }
-  }, [isActive, focusedItemId, focusRequestNonce]);
+  }, [isActive, focusedItemId, focusedStoryId, focusRequestNonce]);
 
   const handleKeywordChange = useCallback(
     (value: string) => {
@@ -1387,6 +1392,7 @@ function HistoricMapTab({
     setSelectedId(lm.id);
     updateRovingMarkerId(lm.id);
     setRailMode('landmark');
+    setMobilePinCardOpen(false);
     const map = mapInstanceRef.current;
     if (map) {
       const targetZoom = Math.max(16, mapZoomRef.current || 16);

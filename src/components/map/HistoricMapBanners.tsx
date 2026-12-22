@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   Check,
+  ChevronDown,
   Compass,
   Copy,
   Footprints,
@@ -198,6 +199,9 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
     failureDurationMs: 2200,
   });
   const [coordCopyAnnouncement, setCoordCopyAnnouncement] = useState<string>('');
+  const [expandedSpotlightStoryId, setExpandedSpotlightStoryId] = useState<string | null>(null);
+  const spotlightDetailsExpanded =
+    Boolean(storySpotlight) && expandedSpotlightStoryId === storySpotlight?.story.id;
   const measureSegments =
     measureMode !== 'off' && measurePoints.length >= 2
       ? computeMeasureSegments(measurePoints, measureMode === 'area' && measurePoints.length >= 3)
@@ -214,28 +218,34 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
         <section
           aria-label={`Story map spotlight: ${storySpotlight.story.title}`}
           data-testid="story-map-spotlight-banner"
-          className="print-hidden rounded-xl bg-card-surface border border-potteries-brick/70 shadow-card px-3.5 py-3 sm:px-4 sm:py-3.5 text-xs text-ink-primary space-y-2"
+          className="print-hidden rounded-xl bg-card-surface border border-potteries-brick/70 shadow-card px-3 py-2 sm:px-4 sm:py-3.5 text-xs text-ink-primary space-y-1.5 sm:space-y-2"
         >
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div className="min-w-0 space-y-0.5">
-              <span className="inline-flex items-center gap-1.5 text-micro-label text-potteries-brick font-sans">
-                <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>From Story · {storySpotlight.yearLabel} Map Spotlight</span>
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0 flex-1 space-y-0.5">
+              <span className="inline-flex items-center gap-1 text-micro-label text-potteries-brick font-sans truncate max-w-full">
+                <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
+                <span className="truncate">
+                  <span className="hidden sm:inline">From Story · </span>
+                  {storySpotlight.yearLabel} <span className="hidden sm:inline">Map </span>Spotlight
+                </span>
               </span>
-              <h3 className="text-sm sm:text-base font-semibold text-ink-primary leading-snug m-0">
+              <h3 className="text-xs sm:text-base font-semibold text-ink-primary leading-tight truncate sm:whitespace-normal m-0">
                 {storySpotlight.story.title}
               </h3>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
               {onRecenterStorySpotlight && (
                 <button
                   type="button"
                   data-testid="story-map-spotlight-recenter"
                   onClick={onRecenterStorySpotlight}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover font-semibold cursor-pointer transition-colors"
+                  aria-label="Center on spot"
+                  className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 min-h-[34px] rounded-lg bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
                 >
                   <LocateFixed className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Center on spot</span>
+                  <span>
+                    Center<span className="hidden sm:inline"> on spot</span>
+                  </span>
                 </button>
               )}
               {onDismissStorySpotlight && (
@@ -244,26 +254,50 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                   data-testid="story-map-spotlight-dismiss"
                   onClick={onDismissStorySpotlight}
                   aria-label="Dismiss story map spotlight"
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-surface-muted text-ink-secondary hover:text-ink-primary border border-control-border font-semibold cursor-pointer transition-colors"
+                  className="inline-flex items-center justify-center gap-1 p-1.5 sm:px-2.5 sm:py-1.5 min-h-[34px] min-w-[34px] rounded-lg bg-surface-muted text-ink-secondary hover:text-ink-primary border border-control-border font-semibold cursor-pointer transition-colors"
                 >
                   <X className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Dismiss</span>
+                  <span className="hidden sm:inline">Dismiss</span>
                 </button>
               )}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1.5 border-t border-border-hairline text-copy-secondary leading-relaxed">
-            <p className="m-0 text-ink-primary">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-1 md:gap-2 pt-1.5 border-t border-border-hairline text-xs md:text-copy-secondary leading-snug md:leading-relaxed">
+            <p
+              className={`m-0 text-ink-primary ${spotlightDetailsExpanded ? '' : 'line-clamp-2 md:line-clamp-none'}`}
+            >
               <strong className="text-potteries-brick font-semibold">
                 Why this {storySpotlight.yearLabel} map matters:{' '}
               </strong>
               {storySpotlight.eraWhy}
             </p>
-            <p className="m-0 text-ink-secondary">
+            <p
+              className={`m-0 text-ink-secondary ${spotlightDetailsExpanded ? '' : 'line-clamp-2 md:line-clamp-none'}`}
+            >
               <strong className="text-ink-primary font-semibold">Where to look: </strong>
               {storySpotlight.whereToLook}
             </p>
+          </div>
+
+          <div className="md:hidden flex justify-end pt-0.5">
+            <button
+              type="button"
+              data-testid="story-map-spotlight-details-toggle"
+              aria-expanded={spotlightDetailsExpanded}
+              onClick={() =>
+                setExpandedSpotlightStoryId((prev) =>
+                  prev === storySpotlight.story.id ? null : storySpotlight.story.id
+                )
+              }
+              className="inline-flex items-center gap-1 text-micro-label text-potteries-brick hover:underline font-sans cursor-pointer py-0.5"
+            >
+              <span>{spotlightDetailsExpanded ? 'Show less' : 'Read full guide'}</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${spotlightDetailsExpanded ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
           </div>
         </section>
       )}

@@ -255,4 +255,47 @@ describe('Story Photos, Same-Place Sliders, Map Spotlight & Audio-Sync Polish', 
     await user.click(dismissBtn);
     expect(screen.queryByTestId('story-map-spotlight-banner')).toBeNull();
   });
+
+  it('keeps MobileMapPinCard closed on mobile (<768px) when entering Map from a Story spotlight and supports compact details toggle', async () => {
+    const user = userEvent.setup();
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: query.includes('max-width: 767px'),
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    try {
+      render(
+        <HistoricMapTab
+          isActive
+          focusedStoryId="steam-trains-down-the-road"
+          focusedItemId="bucknall-northwood-station"
+          focusRequestNonce={2}
+          onSelectImage={vi.fn()}
+          onOpenStory={vi.fn()}
+        />
+      );
+
+      const banner = await screen.findByTestId('story-map-spotlight-banner');
+      expect(banner.textContent).toMatch(/When Steam Trains Stopped Down the Road/i);
+      // MobileMapPinCard must NOT auto-open and cover the map spotlight on mobile
+      expect(screen.queryByTestId('mobile-map-pin-card')).toBeNull();
+
+      // Compact mobile guide toggle expands and collapses cleanly
+      const detailsToggle = within(banner).getByTestId('story-map-spotlight-details-toggle');
+      expect(detailsToggle.getAttribute('aria-expanded')).toBe('false');
+      await user.click(detailsToggle);
+      expect(detailsToggle.getAttribute('aria-expanded')).toBe('true');
+      await user.click(detailsToggle);
+      expect(detailsToggle.getAttribute('aria-expanded')).toBe('false');
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
+  });
 });
