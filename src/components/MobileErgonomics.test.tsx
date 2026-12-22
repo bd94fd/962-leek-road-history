@@ -778,25 +778,29 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     fireEvent.scroll(themeScroller);
     expect(themeWrapper.querySelectorAll('[aria-hidden="true"]')).toHaveLength(2);
 
-    // Walking-time filter strip is also wrapped in HorizontalScrollStrip
-    const walkingGroup = screen.getByRole('group', {
-      name: 'Filter stories by walking time',
+    // Distance filter strip is also wrapped in HorizontalScrollStrip
+    const distanceGroup = screen.getByRole('group', {
+      name: 'Filter stories by distance',
     });
-    const walkingScroller = walkingGroup.parentElement as HTMLDivElement;
-    expect(walkingScroller.className).toContain('overflow-x-auto');
-    expect(walkingScroller.className).toContain('sm:overflow-visible');
+    const distanceScroller = distanceGroup.parentElement as HTMLDivElement;
+    expect(distanceScroller.className).toContain('overflow-x-auto');
+    expect(distanceScroller.className).toContain('sm:overflow-visible');
   });
 
   it('Wave 91: locks mobile hero aspect ratio, reserves below-fold CLS placeholder, uses 16:9 mobile story card media, and keeps landingData in sync with localStoriesIndex', async () => {
-    const [{ FEATURED_STORY, STORIES_COUNT }, { LOCAL_STORY_SUMMARIES }] = await Promise.all([
-      import('../data/landingData'),
-      import('../data/localStoriesIndex'),
-    ]);
+    const [{ FEATURED_STORY, STORIES_COUNT }, { LOCAL_STORY_SUMMARIES }, { formatPlainDistance }] =
+      await Promise.all([
+        import('../data/landingData'),
+        import('../data/localStoriesIndex'),
+        import('../utils/walkingDistance'),
+      ]);
 
     expect(STORIES_COUNT).toBe(LOCAL_STORY_SUMMARIES.length);
     expect(FEATURED_STORY.id).toBe(LOCAL_STORY_SUMMARIES[0].id);
     expect(FEATURED_STORY.heroImageFile).toBe(LOCAL_STORY_SUMMARIES[0].heroImageFile);
-    expect(FEATURED_STORY.walkShortLabel).toBe(LOCAL_STORY_SUMMARIES[0].walk.shortLabel);
+    expect(FEATURED_STORY.walkShortLabel).toBe(
+      formatPlainDistance(LOCAL_STORY_SUMMARIES[0].walk.meters)
+    );
 
     const { container } = render(
       <ExploreTab

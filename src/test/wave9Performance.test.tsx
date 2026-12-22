@@ -176,7 +176,7 @@ describe('Wave 9 bundle isolation, prerender checks, and media performance', () 
     const replaceSpy = vi.spyOn(window.history, 'replaceState');
 
     render(<App />);
-    const searchInput = await screen.findByLabelText('Search local stories and trails');
+    const searchInput = await screen.findByLabelText('Search local stories');
     vi.useFakeTimers();
     replaceSpy.mockClear();
 

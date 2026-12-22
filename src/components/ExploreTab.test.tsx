@@ -25,7 +25,7 @@ describe('ExploreTab — editorial split/stacked hero framing', () => {
     );
 
     const hero = screen.getByTestId('explore-stories-hero');
-    expect(hero.getAttribute('aria-label')).toBe('Featured local history story walk');
+    expect(hero.getAttribute('aria-label')).toBe('Featured local history stories');
     expect(hero.className).toContain('bg-card-surface');
     expect(hero.className).toContain('border-border-hairline');
     expect(hero.className).not.toContain('bg-[#141210]');
@@ -38,7 +38,7 @@ describe('ExploreTab — editorial split/stacked hero framing', () => {
     expect(hero.querySelector('.bg-linear-to-t')).toBeNull();
 
     // Preserves accessible buttons, 44px/48px touch targets, and interactive callbacks
-    const startBtn = within(hero).getByRole('button', { name: /Start a Story Walk/i });
+    const startBtn = within(hero).getByRole('button', { name: /Start Reading/i });
     const lookAroundBtn = within(hero).getByRole('button', { name: /Look Around You/i });
     const mapBtn = within(hero).getByRole('button', { name: /Open Time Travel Map/i });
 

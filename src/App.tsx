@@ -2370,13 +2370,10 @@ export default function App() {
               <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold uppercase tracking-wide sm:tracking-wider text-potteries-brick truncate">
-                      <span className="sm:hidden">Local History · Stoke-on-Trent</span>
-                      <span className="hidden sm:inline">
-                        Local History on Foot · Stoke-on-Trent
-                      </span>
+                    <p className="text-xs font-semibold uppercase tracking-wide sm:tracking-wider text-potteries-brick">
+                      Local History Stories · Stoke-on-Trent
                     </p>
-                    <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-ink-primary leading-tight truncate">
+                    <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-ink-primary leading-tight">
                       Bucknall &amp; the Caldon Canal
                     </h1>
                   </div>

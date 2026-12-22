@@ -76,8 +76,7 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
       expect(overlayHit?.wmsLayerId).toBe(overlay.id);
     });
 
-    it('resolves glossary-* deep links and renders dismissible focused glossary note in ExploreBelowFold', async () => {
-      const user = userEvent.setup();
+    it('resolves glossary-* deep links and omits public glossary note in ExploreBelowFold', async () => {
       const marlHole = LOCAL_GLOSSARY_TERMS.find((t) => t.id === 'marl-hole');
       expect(marlHole).toBeDefined();
       expect(await hasDeepLinkItem('explore', 'glossary-marl-hole')).toBe(true);
@@ -109,10 +108,9 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
         />
       );
 
-      const note = screen.getByTestId('explore-focused-glossary-note');
-      expect(note.textContent).toMatch(/Marl hole/i);
-      await user.click(screen.getByRole('button', { name: /Dismiss glossary note/i }));
-      expect(onClearFocus).toHaveBeenCalledTimes(1);
+      // Public glossary note is intentionally removed from public Stories UI
+      expect(screen.queryByTestId('explore-focused-glossary-note')).toBeNull();
+      expect(onClearFocus).not.toHaveBeenCalled();
     });
 
     it('resets ChecklistTab sub-tab to Homeowner on explicit homeowner View all handoff (focusRequestNonce increment)', async () => {

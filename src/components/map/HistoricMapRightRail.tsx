@@ -13,6 +13,7 @@ import {
   Image as ImageIcon,
   Landmark,
   LinkHorizontal,
+  MapPin,
   Navigation,
   Pickaxe,
   Printer,
@@ -68,8 +69,10 @@ import type { OfflineWalkthroughId } from '../../utils/offlineTrails';
 import { DISCLOSURE_REVEAL_CLASS, getRotatingChevronClass } from '../../utils/overlayPrimitives';
 import { toggleSavedLandmark, useIsSavedItem } from '../../utils/savedCollection';
 import {
+  buildGoogleMapsDirectionsUrl,
   buildMultiStopWalkingDirectionsUrl,
   buildWalkingDirectionsUrl,
+  formatPlainDistance,
   type GeoPoint,
   type WalkingDistanceInfo,
 } from '../../utils/walkingDistance';
@@ -629,12 +632,12 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
               )}
               <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1F5E5B] text-white font-semibold">
-                    <Footprints className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1F5E5B] text-white font-semibold tabular-nums">
+                    <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
                     <span>
                       {userLocation
-                        ? `${selectedLandmarkWalk.label} from you`
-                        : selectedLandmarkWalk.shortLabel}
+                        ? `${formatPlainDistance(selectedLandmarkWalk.meters)} from you`
+                        : formatPlainDistance(selectedLandmarkWalk.meters)}
                     </span>
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-potteries-brick/12 text-potteries-brick font-semibold">
@@ -949,7 +952,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                       </button>
                     )}
                     <a
-                      href={buildWalkingDirectionsUrl(
+                      href={buildGoogleMapsDirectionsUrl(
                         selectedLandmark.lat,
                         selectedLandmark.lon,
                         userLocation
@@ -959,7 +962,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                       className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-semibold"
                     >
                       <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>Walking directions</span>
+                      <span>Get directions</span>
                       <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
                       <span className="sr-only"> (opens in new tab)</span>
                     </a>

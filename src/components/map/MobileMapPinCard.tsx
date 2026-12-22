@@ -4,8 +4,8 @@ import {
   ChevronDown,
   Columns2,
   ExternalLink,
-  Footprints,
   Image as ImageIcon,
+  MapPin,
   Navigation,
   Pause,
   Play,
@@ -29,7 +29,11 @@ import { MAP_PLATE_ITEMS } from '../../data/mapPlatesIndex';
 import type { GalleryItem } from '../../data/types';
 import { getRotatingChevronClass } from '../../utils/overlayPrimitives';
 import { shareStoryLink } from '../../utils/shareStory';
-import { buildWalkingDirectionsUrl, type WalkingDistanceInfo } from '../../utils/walkingDistance';
+import {
+  buildGoogleMapsDirectionsUrl,
+  formatPlainDistance,
+  type WalkingDistanceInfo,
+} from '../../utils/walkingDistance';
 import { ResponsivePicture } from '../ResponsivePicture';
 
 interface MobileMapPinCardProps {
@@ -209,9 +213,10 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
   };
 
   const directionsUrl = useMemo(
-    () => buildWalkingDirectionsUrl(landmark.lat, landmark.lon, userLocation),
+    () => buildGoogleMapsDirectionsUrl(landmark.lat, landmark.lon, userLocation),
     [landmark.lat, landmark.lon, userLocation]
   );
+  const plainDistanceLabel = useMemo(() => formatPlainDistance(walk.meters), [walk.meters]);
 
   const allLandmarkPhotos = useMemo(() => {
     const items: GalleryItem[] = [];
@@ -259,8 +264,10 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
               </h3>
               <p className="inline-flex flex-wrap items-center gap-x-1.5 text-xs text-ink-secondary">
                 <span className="inline-flex items-center gap-1 text-potteries-brick font-semibold">
-                  <Footprints className="w-3 h-3 shrink-0" aria-hidden="true" />
-                  <span>{hasUserLocation ? `${walk.label} from you` : walk.shortLabel}</span>
+                  <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span>
+                    {hasUserLocation ? `${plainDistanceLabel} from you` : plainDistanceLabel}
+                  </span>
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>{landmark.era}</span>
@@ -386,58 +393,54 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
         )}
       </div>
 
-      {/* Compact Secondary Actions Row (Compare Then & Now, Directions, More details) */}
-      {(comparisonPairIds.length > 0 && onJumpToCompare) || !story ? (
-        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-border-hairline/80">
-          {comparisonPairIds.length > 0 && onJumpToCompare && (
-            <button
-              type="button"
-              data-testid="mobile-pin-compare-btn"
-              onClick={() => onJumpToCompare(comparisonPairIds[0])}
-              aria-label={
-                comparisonPairIds.length > 1
-                  ? `Compare Then & Now: ${getComparisonPairLabel(comparisonPairIds[0])}`
-                  : `Compare Then & Now for ${landmark.shortTitle}`
-              }
-              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold transition-colors cursor-pointer"
-            >
-              <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Compare Then &amp; Now</span>
-            </button>
-          )}
+      {/* Compact Secondary Actions Row (Get directions, Compare Then & Now, More details) */}
+      <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-border-hairline/80">
+        <a
+          data-testid="mobile-pin-directions-link"
+          href={directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted hover:border-potteries-brick text-xs font-semibold transition-colors"
+        >
+          <Navigation className="w-3.5 h-3.5 shrink-0 text-potteries-brick" aria-hidden="true" />
+          <span>Get directions</span>
+          <ExternalLink className="w-3 h-3 shrink-0 text-ink-secondary" aria-hidden="true" />
+          <span className="sr-only"> (opens in new tab)</span>
+        </a>
 
-          {!story && (
-            <a
-              data-testid="mobile-pin-directions-link"
-              href={directionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-semibold"
-            >
-              <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Directions</span>
-              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-              <span className="sr-only"> (opens in new tab)</span>
-            </a>
-          )}
+        {comparisonPairIds.length > 0 && onJumpToCompare && (
+          <button
+            type="button"
+            data-testid="mobile-pin-compare-btn"
+            onClick={() => onJumpToCompare(comparisonPairIds[0])}
+            aria-label={
+              comparisonPairIds.length > 1
+                ? `Compare Then & Now: ${getComparisonPairLabel(comparisonPairIds[0])}`
+                : `Compare Then & Now for ${landmark.shortTitle}`
+            }
+            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Compare Then &amp; Now</span>
+          </button>
+        )}
 
-          {hasExpandedDetails && (
-            <button
-              type="button"
-              data-testid="mobile-pin-more-details-btn"
-              aria-expanded={detailsOpen}
-              onClick={() => setDetailsOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer"
-            >
-              <span>{detailsOpen ? 'Less details' : 'More details'}</span>
-              <ChevronDown
-                className={getRotatingChevronClass(detailsOpen, 'w-3.5 h-3.5')}
-                aria-hidden="true"
-              />
-            </button>
-          )}
-        </div>
-      ) : null}
+        {hasExpandedDetails && (
+          <button
+            type="button"
+            data-testid="mobile-pin-more-details-btn"
+            aria-expanded={detailsOpen}
+            onClick={() => setDetailsOpen((prev) => !prev)}
+            className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <span>{detailsOpen ? 'Less details' : 'More details'}</span>
+            <ChevronDown
+              className={getRotatingChevronClass(detailsOpen, 'w-3.5 h-3.5')}
+              aria-hidden="true"
+            />
+          </button>
+        )}
+      </div>
 
       <div role="status" aria-live="polite" className="sr-only">
         {shareFeedback ?? ''}

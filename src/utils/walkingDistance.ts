@@ -1,11 +1,17 @@
 import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import {
+  buildGoogleMapsDirectionsUrl,
   buildMultiStopWalkingDirectionsUrl,
   buildWalkingDirectionsUrl,
   type GeoPoint,
 } from './walkingDirectionsUrl';
 
-export { buildMultiStopWalkingDirectionsUrl, buildWalkingDirectionsUrl, type GeoPoint };
+export {
+  buildGoogleMapsDirectionsUrl,
+  buildMultiStopWalkingDirectionsUrl,
+  buildWalkingDirectionsUrl,
+  type GeoPoint,
+};
 
 const HOME_COORDS = {
   lat: CORRIDOR_CENTER.lat,
@@ -88,6 +94,20 @@ export function computeDistanceMeters(
     Math.cos(toRadians(lat1)) * Math.cos(toRadians(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return EARTH_RADIUS_METERS * c;
+}
+
+/**
+ * Formats a distance in metres to clean UK plain-English distance notation without walking-time framing
+ * (e.g. "Right here", "120 m away", "0.3 mi away", "1.4 mi away").
+ */
+export function formatPlainDistance(meters: number): string {
+  if (!Number.isFinite(meters) || meters < 40) return 'Right here';
+  if (meters < 160) {
+    const rounded = Math.max(10, Math.round(meters / 10) * 10);
+    return `${rounded} m away`;
+  }
+  const miles = meters / 1609.344;
+  return `${miles.toFixed(1)} mi away`;
 }
 
 /**

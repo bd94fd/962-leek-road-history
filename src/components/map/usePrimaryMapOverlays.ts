@@ -159,7 +159,6 @@ interface UsePrimaryMapOverlaysOptions {
   setLiveStatus: (status: string) => void;
   onPinSelect?: (landmark: MapLandmark) => void;
   spotlightLandmarkId?: string | null;
-  spotlightLabel?: string | null;
 }
 
 export function usePrimaryMapOverlays({
@@ -228,7 +227,6 @@ export function usePrimaryMapOverlays({
   setLiveStatus,
   onPinSelect,
   spotlightLandmarkId = null,
-  spotlightLabel = null,
 }: UsePrimaryMapOverlaysOptions): void {
   const userLocationRef = useRef<GeoPoint | null>(userLocation);
   userLocationRef.current = userLocation;
@@ -1595,7 +1593,7 @@ export function usePrimaryMapOverlays({
     setLiveStatus,
   ]);
 
-  // Story-to-Map glowing amber spotlight ring + "Look here" pointer pill
+  // Story-to-Map hollow outer amber spotlight ring (unobstructed center, no overlapping pill)
   useEffect(() => {
     const map = mapInstanceRef.current;
     if (!map || isPrinting) return;
@@ -1607,22 +1605,22 @@ export function usePrimaryMapOverlays({
     if (!group) return;
     group.clearLayers();
 
+    // Restore opacity on all landmark markers, then hide only the spotlighted pin visually
+    // so the historic building / map lettering inside the hollow ring stays 100% unobstructed
+    // (the marker remains interactive for tap/click).
+    for (const [id, entry] of markerByIdRef.current.entries()) {
+      entry.marker.setOpacity?.(spotlightLandmarkId && id === spotlightLandmarkId ? 0 : 1);
+    }
+
     if (!spotlightLandmarkId) return;
     const landmark = LANDMARK_BY_ID.get(spotlightLandmarkId);
     if (!landmark || typeof L.marker !== 'function' || typeof L.divIcon !== 'function') return;
 
-    const rawLabel = (spotlightLabel ?? landmark.shortTitle).trim();
-    const safeLabel = rawLabel
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-
     const spotlightIcon = L.divIcon({
       className: 'leek962-map-spotlight-host',
-      html: `<div class="leek962-map-spotlight-wrap" data-testid="map-spotlight-ring" aria-hidden="true"><span class="leek962-map-spotlight-ring"></span><span class="leek962-map-spotlight-core"></span><span class="leek962-map-spotlight-pill"><span class="leek962-map-spotlight-pill-dot"></span><span>Look here · ${safeLabel}</span></span></div>`,
-      iconSize: [72, 72],
-      iconAnchor: [36, 36],
+      html: '<div class="leek962-map-spotlight-wrap" data-testid="map-spotlight-ring" aria-hidden="true"><span class="leek962-map-spotlight-pulse"></span><span class="leek962-map-spotlight-ring"></span></div>',
+      iconSize: [96, 96],
+      iconAnchor: [48, 48],
     });
 
     L.marker([landmark.lat, landmark.lon], {
@@ -1634,6 +1632,9 @@ export function usePrimaryMapOverlays({
 
     return () => {
       group.clearLayers();
+      for (const entry of markerByIdRef.current.values()) {
+        entry.marker.setOpacity?.(1);
+      }
     };
-  }, [spotlightLandmarkId, spotlightLabel, isPrinting, mapInstanceRef]);
+  }, [spotlightLandmarkId, isPrinting, mapInstanceRef, markerByIdRef]);
 }

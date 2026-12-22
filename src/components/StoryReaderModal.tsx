@@ -10,11 +10,12 @@ import {
   Compass,
   Copy,
   Expand,
+  ExternalLink,
   FileText,
-  Footprints,
   Images,
   Lightbulb,
   MapPin,
+  Navigation,
   Pause,
   Play,
   Repeat,
@@ -37,7 +38,6 @@ import {
 } from '../contexts/audioTourTypes';
 import { findComparisonIdsForStory, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { TIMELINE_EVENTS_BY_LANDMARK_ID } from '../data/landmarkTimelineIndex';
-import { findGlossaryTermsInText } from '../data/localGlossary';
 import type { EnrichedLocalStory } from '../data/localStories';
 import {
   getStorySummaryById,
@@ -75,6 +75,7 @@ import {
   type StoryManifestPayload,
 } from '../utils/storyManifestLoader';
 import { selectHistoricLayerForStory } from '../utils/storyMapLayer';
+import { buildGoogleMapsDirectionsUrl, formatPlainDistance } from '../utils/walkingDistance';
 import { CitationList } from './CitationList';
 import { CopyActionButton } from './CopyActionButton';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -598,7 +599,6 @@ function StoryReaderModalInner({
     successDurationMs: 2600,
     failureDurationMs: 2600,
   });
-  const [activeGlossaryTerm, setActiveGlossaryTerm] = useState<string | null>(null);
   const [citePanelOpen, setCitePanelOpen] = useState(false);
   const [citationStyle, setCitationStyle] = useCitationStyle();
   const {
@@ -632,26 +632,23 @@ function StoryReaderModalInner({
     [story.id, resolvedComparisonPairId]
   );
 
-  const glossaryMatches = useMemo(() => {
-    const combinedText = [
-      story.title,
-      story.hook,
-      ...story.paragraphs,
-      story.spotToday,
-      story.didYouKnow,
-    ].join(' ');
-    return findGlossaryTermsInText(combinedText);
-  }, [story]);
-
   const inlineComparisonPair = useMemo(
     () =>
       activeManifest?.comparisonPairs.find((pair) => pair.id === resolvedComparisonPairId) ?? null,
     [activeManifest, resolvedComparisonPairId]
   );
 
+  const storyDistanceLabel = useMemo(
+    () => formatPlainDistance(story.walk.meters),
+    [story.walk.meters]
+  );
+  const storyDirectionsUrl = useMemo(
+    () => buildGoogleMapsDirectionsUrl(story.landmark.lat, story.landmark.lon),
+    [story.landmark.lat, story.landmark.lon]
+  );
+
   useEffect(() => {
     if (!story.id) return;
-    setActiveGlossaryTerm(null);
     setActiveComparisonPairId(comparisonPairIds[0] ?? null);
     setCitePanelOpen(false);
     resetShareStatus();
@@ -851,13 +848,13 @@ function StoryReaderModalInner({
               />
               <p className="text-copy-meta font-semibold text-ink-primary min-w-0 truncate tabular-nums leading-snug">
                 <span>
-                  Stop {safeIndex + 1} of {stories.length}
+                  Story {safeIndex + 1} of {stories.length}
                 </span>
                 {adventure && (
                   <>
                     <span aria-hidden="true"> · </span>
                     <span className="text-ink-secondary sm:text-ink-primary font-medium sm:font-semibold">
-                      {adventure.title}
+                      {adventure.shortTitle}
                     </span>
                   </>
                 )}
@@ -1022,11 +1019,11 @@ function StoryReaderModalInner({
           </div>
         </header>
 
-        {/* Visually hidden polite announcer for stop changes and share status */}
+        {/* Visually hidden polite announcer for story changes and share status */}
         <div role="status" aria-live="polite" className="sr-only">
           {shareStatus
             ? `${shareStatus}: ${story.title}`
-            : `Stop ${safeIndex + 1} of ${stories.length}: ${story.title}`}
+            : `Story ${safeIndex + 1} of ${stories.length}: ${story.title}`}
         </div>
 
         {/* Scrollable Illustrated Story Body */}
@@ -1410,8 +1407,8 @@ function StoryReaderModalInner({
                           />
                           <div className="absolute bottom-3 left-3 right-3 sm:right-32 flex flex-wrap items-center gap-1.5 pointer-events-none">
                             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
-                              <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
-                              <span>{story.walk.shortLabel}</span>
+                              <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>{storyDistanceLabel}</span>
                             </span>
                             <span className="px-2.5 py-1 rounded-full bg-scrim-espresso/85 text-ink-primary border border-white/15 backdrop-blur-xs text-xs font-semibold tabular-nums shadow-card">
                               {story.era}
@@ -1443,8 +1440,8 @@ function StoryReaderModalInner({
                       >
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
-                            <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>{story.walk.shortLabel}</span>
+                            <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>{storyDistanceLabel}</span>
                           </span>
                           <span className="px-2.5 py-1 rounded-full bg-card-surface text-ink-primary border border-border-hairline text-xs font-semibold tabular-nums shadow-card">
                             {story.era}
@@ -1504,7 +1501,7 @@ function StoryReaderModalInner({
                   </p>
                   <p className="text-copy-secondary text-ink-secondary m-0">
                     Check your connection and try again to read the full paragraphs, Quick Fact, and
-                    walking clue.
+                    map clue.
                   </p>
                   <button
                     type="button"
@@ -1741,111 +1738,87 @@ function StoryReaderModalInner({
               </div>
             )}
 
-            {/* "What's still there today" Walking Clue + Tap-to-Spotlight Map CTA */}
+            {/* "What's still there today" Clue + Distance + Map Spotlight & Get Directions CTAs */}
             {story.spotToday.trim().length > 0 && (
               <section
                 data-testid="story-whats-still-there-today"
                 data-audio-synced={isWhatsStillThereAudioActive ? 'true' : undefined}
                 aria-labelledby="whats-still-there-heading"
-                className={`rounded-2xl bg-card-surface border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-card transition-[border-color,box-shadow] duration-200 ${
+                className={`rounded-2xl bg-card-surface border p-4 sm:p-5 space-y-3.5 shadow-card transition-[border-color,box-shadow] duration-200 ${
                   isWhatsStillThereAudioActive
                     ? 'border-potteries-brick ring-2 ring-potteries-brick/25'
                     : 'border-potteries-brick/45'
                 }`}
               >
-                <div className="flex-1 min-w-0 space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2 text-potteries-brick">
-                    <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <h3 id="whats-still-there-heading" className="text-micro-label font-sans">
-                      What&apos;s still there today
-                    </h3>
-                    {isWhatsStillThereAudioActive && (
-                      <span
-                        data-testid="story-map-clue-audio-badge"
-                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold"
-                      >
-                        <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
-                        <span>Where to look on the map</span>
-                      </span>
-                    )}
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2 text-potteries-brick">
+                      <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <h3 id="whats-still-there-heading" className="text-micro-label font-sans">
+                        What&apos;s still there today
+                      </h3>
+                      {isWhatsStillThereAudioActive && (
+                        <span
+                          data-testid="story-map-clue-audio-badge"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold"
+                        >
+                          <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          <span>Where to look on the map</span>
+                        </span>
+                      )}
+                    </div>
+                    <span
+                      data-testid="story-distance-pill"
+                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-muted border border-border-hairline text-xs font-semibold text-ink-secondary tabular-nums"
+                    >
+                      <MapPin
+                        className="w-3 h-3 text-potteries-brick shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{storyDistanceLabel}</span>
+                    </span>
                   </div>
                   <p className="text-copy-secondary text-ink-primary leading-relaxed m-0">
                     {story.spotToday}
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  data-testid="story-spot-today-map-btn"
-                  onClick={() =>
-                    onShowOnMap(
-                      story.landmarkId,
-                      story.adventureId,
-                      story.id,
-                      storyMapLayer.layerId
-                    )
-                  }
-                  className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
-                >
-                  <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Spotlight on the {storyMapLayer.yearLabel} Map</span>
-                </button>
-              </section>
-            )}
-
-            {/* Local Words Explained (Potteries & North Staffordshire Glossary) */}
-            {glossaryMatches.length > 0 && (
-              <section
-                aria-labelledby="local-words-heading"
-                className="rounded-2xl bg-surface-muted border border-border-hairline p-4 sm:p-5 space-y-3"
-              >
-                <div className="space-y-0.5">
-                  <h3
-                    id="local-words-heading"
-                    className="text-micro-label text-potteries-brick font-sans"
+                <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                  <button
+                    type="button"
+                    data-testid="story-spot-today-map-btn"
+                    onClick={() =>
+                      onShowOnMap(
+                        story.landmarkId,
+                        story.adventureId,
+                        story.id,
+                        storyMapLayer.layerId
+                      )
+                    }
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
                   >
-                    Local Words Explained
-                  </h3>
-                  <p className="text-copy-secondary text-ink-secondary">
-                    Tap any Potteries or archive word to read what it means here in Bucknall.
-                  </p>
+                    <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>Spotlight on the {storyMapLayer.yearLabel} Map</span>
+                  </button>
+                  <a
+                    data-testid="story-get-directions-link"
+                    href={storyDirectionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-surface-muted text-ink-primary border border-control-border hover:bg-paper-bg hover:border-potteries-brick text-xs font-semibold transition-colors"
+                  >
+                    <Navigation
+                      className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
+                      aria-hidden="true"
+                    />
+                    <span>Get directions</span>
+                    <ExternalLink
+                      className="w-3 h-3 shrink-0 text-ink-secondary"
+                      aria-hidden="true"
+                    />
+                    <span className="sr-only"> (opens in new tab)</span>
+                  </a>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {glossaryMatches.map((entry) => {
-                    const isOpen = activeGlossaryTerm === entry.term;
-                    return (
-                      <button
-                        key={entry.term}
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() =>
-                          setActiveGlossaryTerm((prev) => (prev === entry.term ? null : entry.term))
-                        }
-                        className={`px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                          isOpen
-                            ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
-                            : 'bg-card-surface text-ink-primary border-control-border hover:bg-paper-bg'
-                        }`}
-                      >
-                        {entry.term}
-                      </button>
-                    );
-                  })}
-                </div>
-                {activeGlossaryTerm &&
-                  (() => {
-                    const selected = glossaryMatches.find((e) => e.term === activeGlossaryTerm);
-                    if (!selected) return null;
-                    return (
-                      <section
-                        aria-label={`Meaning of ${selected.term}`}
-                        className={`${DISCLOSURE_REVEAL_CLASS} rounded-xl bg-card-surface border border-border-hairline p-3 space-y-1 text-copy-secondary`}
-                      >
-                        <p className="font-semibold text-ink-primary">{selected.term}</p>
-                        <p className="text-ink-secondary">{selected.plainEnglish}</p>
-                      </section>
-                    );
-                  })()}
               </section>
             )}
 
@@ -1909,7 +1882,7 @@ function StoryReaderModalInner({
             <span aria-hidden="true" className="sm:hidden">
               Prev
             </span>
-            <span className="sr-only sm:not-sr-only">Previous Stop</span>
+            <span className="sr-only sm:not-sr-only">Previous Story</span>
           </button>
 
           <button
@@ -1927,14 +1900,14 @@ function StoryReaderModalInner({
           >
             <span className="flex flex-col items-start text-left min-w-0 sm:hidden">
               <span className="text-xs uppercase tracking-wider text-scrim-espresso/75 font-semibold leading-tight">
-                {nextStory ? 'Next Stop' : 'Trail Complete'}
+                {nextStory ? 'Next Story' : 'All Stories Read'}
               </span>
-              <span className="text-xs font-semibold leading-snug line-clamp-2">
-                {nextStory ? nextStory.title : 'End of Trail'}
+              <span className="text-xs font-semibold leading-snug">
+                {nextStory ? nextStory.title : 'End of Stories'}
               </span>
             </span>
-            <span className="hidden sm:inline truncate">
-              {nextStory ? `Next Stop: ${nextStory.title}` : 'End of Trail'}
+            <span className="hidden sm:inline">
+              {nextStory ? `Next Story: ${nextStory.title}` : 'End of Stories'}
             </span>
             <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           </button>

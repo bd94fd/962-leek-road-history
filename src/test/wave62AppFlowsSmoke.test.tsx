@@ -379,7 +379,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
       expect(
         await screen.findByRole('heading', {
           level: 2,
-          name: /Walks Through Time in Bucknall & Hanley/i,
+          name: /Local History Stories in Bucknall & Hanley/i,
         })
       ).toBeTruthy();
 

@@ -204,7 +204,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     await user.keyboard('{Home}');
     expect(document.activeElement).toBe(tabs[0]);
     expect(
-      screen.getByRole('heading', { level: 2, name: /Walks Through Time in Bucknall & Hanley/i })
+      screen.getByRole('heading', { level: 2, name: /Local History Stories in Bucknall & Hanley/i })
     ).toBeTruthy();
     expect(screen.getByRole('tabpanel')).toBeTruthy();
   });
@@ -338,7 +338,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(
       await screen.findByRole('heading', {
         level: 2,
-        name: /Walks Through Time in Bucknall & Hanley/i,
+        name: /Local History Stories in Bucknall & Hanley/i,
       })
     ).toBeTruthy();
   });
@@ -745,12 +745,12 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     const user = userEvent.setup();
     render(<App />);
 
-    // Default landing view is Explore with editorial local-history hero & Stories Around Every Corner
+    // Default landing view is Explore with editorial local-history hero & Local History Stories
     expect(
-      screen.getByRole('heading', { level: 2, name: /Walks Through Time in Bucknall & Hanley/i })
+      screen.getByRole('heading', { level: 2, name: /Local History Stories in Bucknall & Hanley/i })
     ).toBeTruthy();
     expect(
-      await screen.findByRole('heading', { level: 2, name: /Stories Around Every Corner/i })
+      await screen.findByRole('heading', { level: 2, name: /^Local History Stories$/i })
     ).toBeTruthy();
 
     // Mobile bottom nav bar renders the 2 public primary destinations
@@ -760,10 +760,10 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     ).toBe('page');
     expect(within(mobileNav).getByRole('button', { name: 'Map' })).toBeTruthy();
 
-    // Filter stories by walking proximity
-    const under5Btn = screen.getByRole('button', { name: 'Under 5 min' });
-    await user.click(under5Btn);
-    expect(under5Btn.getAttribute('aria-pressed')).toBe('true');
+    // Filter stories by distance
+    const underPoint3Btn = screen.getByRole('button', { name: 'Under 0.3 mi' });
+    await user.click(underPoint3Btn);
+    expect(underPoint3Btn.getAttribute('aria-pressed')).toBe('true');
 
     // Open a story in the Full-Screen Story Reader Modal
     const readStoryButtons = screen.getAllByRole('button', { name: /Read story/i });
@@ -858,7 +858,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     }
 
     // 4. ExploreTab inline search filters stories and keeps zero block children inside buttons
-    const exploreSearch = screen.getByLabelText('Search local stories and trails');
+    const exploreSearch = screen.getByLabelText('Search local stories');
     fireEvent.change(exploreSearch, { target: { value: 'Bucknall' } });
     await waitFor(() => {
       expect(screen.getByText(/Showing \d+ of \d+ stories for “Bucknall”/i)).toBeTruthy();

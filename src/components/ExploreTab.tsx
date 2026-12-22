@@ -1,4 +1,4 @@
-import { BookOpen, Compass, Footprints, Map as MapIcon } from 'lucide-react';
+import { BookOpen, Compass, Map as MapIcon, MapPin } from 'lucide-react';
 import { memo, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { PRIMARY_NAV_LABELS } from '../constants/navigationLabels';
 import { FEATURED_STORY, STORIES_COUNT } from '../data/landingData';
@@ -215,7 +215,7 @@ const ExploreTab = memo(function ExploreTab({
     <div className="space-y-3 sm:space-y-8">
       {/* Responsive Editorial Split (Desktop) / Stacked (Mobile & Tablet) Museum-Guide Hero */}
       <section
-        aria-label="Featured local history story walk"
+        aria-label="Featured local history stories"
         data-testid="explore-stories-hero"
         className="rounded-2xl overflow-hidden bg-card-surface border border-border-hairline shadow-card"
       >
@@ -251,22 +251,23 @@ const ExploreTab = memo(function ExploreTab({
             <div className="space-y-2.5 sm:space-y-3.5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-surface-muted text-ink-primary border border-border-hairline text-xs font-semibold">
-                  <Footprints className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
-                  <span>{STORIES_COUNT} real stories on foot</span>
+                  <BookOpen className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
+                  <span>{STORIES_COUNT} true local stories</span>
                 </span>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
-                  {FEATURED_STORY.walkShortLabel}
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
+                  <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span>{FEATURED_STORY.walkShortLabel}</span>
                 </span>
               </div>
 
               <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.35rem] font-semibold text-ink-primary leading-[1.15] tracking-tight">
-                Walks Through Time in Bucknall &amp; Hanley
+                Local History Stories in Bucknall &amp; Hanley
               </h2>
 
               <p className="hidden sm:block text-base text-ink-secondary leading-[1.7] max-w-prose">
                 Medieval monks at Hulton Abbey, a 1942 wartime bomb crater, a secret WWI poison-gas
                 depot, vanished railways reclaimed by woodland, deep coal pits, and glowing steel
-                furnaces—all real stories within walking distance.
+                furnaces—all true stories across Bucknall and the Caldon Canal.
               </p>
             </div>
 
@@ -277,7 +278,7 @@ const ExploreTab = memo(function ExploreTab({
                 className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2.5 sm:py-3 min-h-[44px] sm:min-h-[48px] rounded-xl sm:rounded-2xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-card"
               >
                 <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Start a Story Walk</span>
+                <span>Start Reading</span>
               </button>
               <button
                 type="button"
@@ -343,8 +344,8 @@ const ExploreTab = memo(function ExploreTab({
           return (
             <TabErrorBoundary
               variant="compact"
-              title={`Could not load ${PRIMARY_NAV_LABELS.explore} trails and stories`}
-              description="The walking trails and stories list could not load right now. Check your connection and try again."
+              title={`Could not load ${PRIMARY_NAV_LABELS.explore}`}
+              description="The local stories list could not load right now. Check your connection and try again."
               resetKey={`explore-below-fold-${belowFoldRetryTick}`}
               onRetry={() => {
                 exploreBelowFoldLazy.retry();

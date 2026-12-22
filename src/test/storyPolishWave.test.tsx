@@ -294,8 +294,55 @@ describe('Story Photos, Same-Place Sliders, Map Spotlight & Audio-Sync Polish', 
       expect(detailsToggle.getAttribute('aria-expanded')).toBe('true');
       await user.click(detailsToggle);
       expect(detailsToggle.getAttribute('aria-expanded')).toBe('false');
+
+      // Story-to-Map banner includes plain distance & Get directions link and never truncates/clamps title or guide text
+      expect(within(banner).getByTestId('story-map-spotlight-distance').textContent).toMatch(
+        /(mi away|m away|Right here)/i
+      );
+      const mapDirections = within(banner).getByTestId('story-map-spotlight-directions');
+      expect(mapDirections.getAttribute('href')).toContain(
+        'https://www.google.com/maps/dir/?api=1&destination='
+      );
+      expect(banner.innerHTML).not.toContain('line-clamp-2');
+      expect(banner.querySelector('h3')?.className).not.toContain('truncate');
     } finally {
       window.matchMedia = originalMatchMedia;
     }
+  });
+
+  it('removes Local Words Explained and walking framing from StoryReaderModal while adding plain distance and Get directions', async () => {
+    const canalStory = ENRICHED_LOCAL_STORIES.find((s) => s.id === 'narrowboats-caldon-canal');
+    expect(canalStory).toBeDefined();
+    if (!canalStory) return;
+
+    const { container } = render(
+      <StoryReaderModal
+        story={canalStory}
+        stories={ENRICHED_LOCAL_STORIES}
+        onNavigate={vi.fn()}
+        onClose={vi.fn()}
+        onShowOnMap={vi.fn()}
+        onSelectImage={vi.fn()}
+      />
+    );
+
+    // No "Local Words Explained" glossary anywhere in StoryReaderModal
+    expect(screen.queryByText(/Local Words Explained/i)).toBeNull();
+    // No "Next Stop" / "Previous Stop" / "min walk" walking-tour framing
+    expect(screen.queryByRole('button', { name: /Next Stop/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Previous Stop/i })).toBeNull();
+    expect(container.textContent).not.toMatch(/\b\d+\s*min walk\b/i);
+
+    // Plain distance + Get directions link in "What's still there today"
+    const distancePill = screen.getByTestId('story-distance-pill');
+    expect(distancePill.textContent).toMatch(/(mi away|m away|Right here)/i);
+    const directionsLink = screen.getByTestId('story-get-directions-link');
+    expect(directionsLink.textContent).toMatch(/Get directions/i);
+    expect(directionsLink.getAttribute('href')).toBe(
+      `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+        `${canalStory.landmark.lat.toFixed(6)},${canalStory.landmark.lon.toFixed(6)}`
+      )}`
+    );
+    expect(directionsLink.getAttribute('target')).toBe('_blank');
   });
 });

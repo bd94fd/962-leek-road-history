@@ -18,7 +18,7 @@ export const FEATURED_STORY = {
   id: 'steam-trains-down-the-road',
   title: 'When Steam Trains Stopped Down the Road',
   heroImageFile: 'commons_1962_bucknall_northwood_station.jpg',
-  walkShortLabel: '7 min walk',
+  walkShortLabel: '0.3 mi away',
 } as const;
 
 export const FEATURED_VIDEOS: readonly VideoLink[] = [

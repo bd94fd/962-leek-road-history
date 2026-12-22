@@ -45,7 +45,7 @@ export const MAX_DIST_FILE_COUNT = 15_000;
 export const MAX_SUB_1KB_JS_CHUNKS = 15;
 const FORBIDDEN_PRERENDER_BELOW_FOLD_HEADINGS = [
   'Walking Adventures',
-  'Stories Around Every Corner',
+  'Filter stories by distance',
   'Watch Local &amp; Archive Films',
   'Watch Local & Archive Films',
 ];
@@ -313,7 +313,7 @@ const FORBIDDEN_EAGER_ENTRY_CHECKS = [
   },
   {
     label: 'ExploreBelowFold',
-    markers: ['Walking Adventures', 'Stories Around Every Corner', 'Watch Local & Archive Films'],
+    markers: ['Walking Adventures', 'Filter stories by distance', 'Watch Local & Archive Films'],
     hint: 'lazy-load src/components/ExploreBelowFold.tsx via createRetryableLazy in ExploreTab.tsx',
   },
   {

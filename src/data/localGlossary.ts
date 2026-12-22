@@ -81,14 +81,3 @@ export const LOCAL_GLOSSARY_TERMS: readonly LocalGlossaryTerm[] = [
       'A waterside landing where coal, limestone, and flint were loaded onto narrowboats, linked by the path where canal horses walked.',
   },
 ];
-
-/**
- * Detects which verified local Potteries & North Staffordshire terms appear in
- * a story's text so the reader can offer optional plain-English tappable notes.
- */
-export function findGlossaryTermsInText(text: string): LocalGlossaryTerm[] {
-  if (!text) return [];
-  return LOCAL_GLOSSARY_TERMS.filter((entry) =>
-    entry.patterns.some((pattern) => pattern.test(text))
-  );
-}

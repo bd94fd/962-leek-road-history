@@ -1485,7 +1485,6 @@ function HistoricMapTab({
     setLiveStatus,
     onPinSelect: handlePinSelect,
     spotlightLandmarkId: activeStorySpotlight?.story.landmarkId ?? null,
-    spotlightLabel: activeStorySpotlight?.story.landmark.shortTitle ?? null,
   });
 
   const activeLayerFilterCount =

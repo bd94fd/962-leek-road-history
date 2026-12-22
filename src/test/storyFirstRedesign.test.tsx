@@ -53,7 +53,7 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     ).toBe('true');
   });
 
-  it('Pillar 2 & 5: StoryReaderModal includes quiet source pill, Quick Fact · Show a Kid, inline Then & Now slider, What’s still there today clue, Local Words Explained, and one-tap Share', async () => {
+  it('Pillar 2 & 5: StoryReaderModal includes quiet source pill, Quick Fact · Show a Kid, inline Then & Now slider, What’s still there today clue with Get directions, omits Local Words Explained, and offers one-tap Share', async () => {
     const user = userEvent.setup();
     const writeTextMock = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', {
@@ -101,12 +101,13 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     );
     expect(slider).toBeTruthy();
 
-    // Local Words Explained Potteries glossary
-    expect(within(dialog).getByText(/Local Words Explained/i)).toBeTruthy();
-    const liftBridgeTerm = within(dialog).getByRole('button', { name: /^Lift bridge$/i });
-    await user.click(liftBridgeTerm);
-    expect(liftBridgeTerm.getAttribute('aria-expanded')).toBe('true');
-    expect(within(dialog).getByRole('region', { name: /Meaning of Lift bridge/i })).toBeTruthy();
+    // Local Words Explained Potteries glossary is removed from public Story Reader UI
+    expect(within(dialog).queryByText(/Local Words Explained/i)).toBeNull();
+    // Plain distance & Get directions link live inside "What's still there today"
+    const directionsLink = within(dialog).getByTestId('story-get-directions-link');
+    expect(directionsLink.getAttribute('href')).toContain(
+      'google.com/maps/dir/?api=1&destination='
+    );
 
     // One-tap Share Story button copies deep link
     const shareBtn = within(dialog).getByRole('button', {
@@ -245,11 +246,11 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     ).toBeTruthy();
     unmountModal();
 
-    // Item 1: Explore landing puts Stories Around Every Corner first and uses plain-English "photos" (not "plates")
+    // Item 1: Explore landing puts Local History Stories first and uses plain-English "photos" (not "plates")
     render(<App />);
     const storiesHeading = await screen.findByRole('heading', {
       level: 2,
-      name: /Stories Around Every Corner/i,
+      name: /^Local History Stories$/i,
     });
     expect(storiesHeading).toBeTruthy();
     expect(screen.queryByText(/\b\d+\s+plates?\b/i)).toBeNull();
