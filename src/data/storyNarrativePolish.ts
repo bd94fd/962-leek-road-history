@@ -467,12 +467,12 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
         'Demonstrates why a low lift bridge was needed beside Ivy House Foundry and how heavily laden working boats used the Caldon Canal.',
     },
     {
-      file: 'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
+      file: 'commons_2004_caldon_canal_ivy_house_345112.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'The traditional brick arch of Cromer Road Bridge over the restored Caldon Canal at Northwood.',
+        'A moored narrowboat beside industrial canal-side buildings and the restored towpath at Ivy House in May 2004.',
       whyItMatters:
-        'Shows the surviving Georgian canal architecture saved from threatened closure in 1963–64.',
+        'Shows how the restored Caldon Canal saved from threatened closure in 1963–64 remained a living waterway past Bucknall and Hanley.',
     },
   ],
   'northwood-park-schools-and-loop-line': [
@@ -511,10 +511,10 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
         'Shows the historic waterway fabric protected by the Caldon Canal Conservation Area.',
     },
     {
-      file: 'commons_2017_hulton_abbey_5487625.jpg',
+      file: 'commons_2015_hulton_abbey_ruins_4393300.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'The consolidated medieval stone ruins of Hulton Abbey (Scheduled Monument 1021284) in Abbey Hulton.',
+        'The excavated masonry footings and stone outlines of Hulton Abbey (Scheduled Monument 1021284) set in parkland near Leek Road in March 2015.',
       whyItMatters:
         'Represents one of the four nationally protected Scheduled Monuments anchoring the corridor’s heritage.',
     },
@@ -635,9 +635,10 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
         'Shows the working mill complex that ground calcined flint for Potteries earthenware bodies.',
     },
     {
-      file: 'commons_2009_river_trent_bucknall_park_1501636.jpg',
+      file: 'commons_2009_river_trent_leaving_bucknall_park_1501676.jpg',
       paragraphIndex: 2,
-      whatItShows: 'The River Trent winding through Bucknall Park in September 2009.',
+      whatItShows:
+        'The River Trent leaving Bucknall Park beneath overhanging trees on its course toward the Leek Road bridge in September 2009.',
       whyItMatters:
         'Illustrates the same modest valley watercourse whose gradient turned Bucknall’s mill wheels for four centuries.',
     },

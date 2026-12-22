@@ -465,12 +465,17 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
   it('renders Still Unresolved / Open Trail and Matched Archival Films only when populated, with privacy-enhanced click-to-load YouTube embed', async () => {
     const user = userEvent.setup();
     const baseStory = trailStories[0];
+    const storyWithoutTrails = {
+      ...baseStory,
+      openQuestions: undefined,
+      matchedFilms: undefined,
+    };
 
-    // Default story without openQuestions or matchedFilms omits both sections
+    // Story without openQuestions or matchedFilms omits both sections
     const { rerender } = render(
       <StoryReaderModal
-        story={baseStory}
-        stories={[baseStory]}
+        story={storyWithoutTrails}
+        stories={[storyWithoutTrails]}
         onNavigate={vi.fn()}
         onClose={vi.fn()}
         onShowOnMap={vi.fn()}
