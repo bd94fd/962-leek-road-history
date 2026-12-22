@@ -163,3 +163,72 @@ Pre-verified timestamps from overviewData.ts: {'iAAhVvActs4': 520}
 - YouTube `startSeconds` was populated **only** where pre-verified in `overviewData.ts` (`iAAhVvActs4` chapter 8:40 → `startSeconds: 520` on `steam-trains-down-the-road`) and omitted everywhere else so no timestamp is ever invented.
 - All 110 MP3 audio files and `src/data/audioNarrationScripts.json` remain untouched in Chunk 2A; `src/test/storyAudioAlignment.test.tsx` passes 5/5.
 
+---
+
+## Chunk 2B — Remaining 21 Stories Rebuild, Full-Collection Audit & 5-Story Phase 6B Blueprint
+
+**Branch:** `stitch/chunk-2b-organic-story-rebuild-jm0-815ce92f-aeb7-4daa-a948-3faf5862e5db`
+
+### 1. Clean-Slate Organic Rebuild of the Remaining 21 Stories (All Remaining `extension` Stories)
+Completed the organic rebuild of all remaining 21 `extension` Stories in `src/data/localStories.ts` (bringing the collection to **43 / 43 rebuilt**), with sensory archival grounding, spoken-ready rhythm (`0` catalogue clutter hits), balanced emotional tones across all 7 moods, **27** new *Still Unresolved / Open Trail* `openQuestions`, **25** new curated archival film links, and **+43** verified Phase 6B primary `sourceIds` (`834 → 877` across these 21 Stories; unique verified sources referenced across all 43 Stories rose `1,614 → 1,657`, or `37.64%` of all `4,402` verified sources, `+83` net unique primary sources since pre-Chunk 1). All 110 MP3s and `src/data/audioNarrationScripts.json` remain untouched.
+
+| # | Story ID | Tier | Tone | Sources (Before → After) | `openQuestions` | `matchedFilms` | Photo Audit / Replacement |
+| ---: | --- | --- | --- | ---: | ---: | ---: | --- |
+| 23 | `botteslow-eastwood-industrial-corridor` | `extension` | `eerie` | 37 → 41 (+4) | 2 | 2 | Cover & inline verified (+4 Phase 6B sanitary-ware & flint-mill sources) |
+| 24 | `hanley-park-and-joiners-square` | `extension` | `uplifting` | 64 → 67 (+3) | 2 | 2 | Cover & inline verified (+3 Phase 6B Cauldon Place porcelain sources) |
+| 25 | `deep-pit-sneyd-and-mossfield-disasters` | `extension` | `tragic` | 40 → 40 (+0) | 2 | 1 | Cover & inline verified |
+| 26 | `medieval-buckenhale-manor-and-subsidies` | `extension` | `uncanny` | 30 → 30 (+0) | 2 | 1 | Cover & inline verified |
+| 27 | `bagnall-and-corridor-churches` | `extension` | `uncanny` | 74 → 79 (+5) | 2 | 1 | Cover & inline verified (+5 Phase 6B Victorian Anglican parish sources) |
+| 28 | `hazelhurst-aqueduct-and-upper-caldon` | `extension` | `uncanny` | 54 → 54 (+0) | 1 | 1 | Cover & inline verified |
+| 29 | `962-leek-road-trent-terrace` | `extension` | `investigative` | 25 → 25 (+0) | 2 | 2 | Cover & inline verified |
+| 30 | `hardmans-tar-works-milton-works` | `extension` | `eerie` | 22 → 22 (+0) | 1 | 2 | Cover & inline verified |
+| 31 | `bentilee-ubberley-postwar-renewal` | `extension` | `everyday` | 21 → 24 (+3) | 1 | 1 | Cover & inline verified (+3 Phase 6B post-war education & nursery sources) |
+| 32 | `hanley-etruria-gasworks-and-junction` | `extension` | `eerie` | 51 → 57 (+6) | 1 | 1 | Cover & inline verified (+6 Phase 6B Hanley power station, NWMJEA & burial sources) |
+| 33 | `corridor-poor-law-unions-and-workhouses` | `extension` | `tragic` | 13 → 15 (+2) | 1 | 1 | Replaced shared `inline[0]` (`pasttrack_1964_abbey_hulton_bucknall_signpost_38853.jpg` → `pasttrack_1964_bucknall_road_bridge_trent_38829.jpg`) |
+| 34 | `corridor-nonconformist-chapels` | `extension` | `uncanny` | 58 → 60 (+2) | 1 | 1 | Cover & inline verified (+2 Phase 6B Hanley Secular Club & burial sources) |
+| 35 | `corridor-home-front-civil-defence` | `extension` | `eerie` | 42 → 42 (+0) | 1 | 1 | Replaced shared `inline[2]` (`pasttrack_1964_bucknall_hospital_wards_38832.jpg` → `pasttrack_1960_1970_ash_hall_werrington_13137.jpg`; avoided `wellcome_1943_cassel_hospital_ash_hall.jpg` near-dup of 1941 plate) |
+| 36 | `corridor-post-office-savings-building-societies` | `extension` | `everyday` | 39 → 42 (+3) | 1 | 1 | Cover & inline verified (+3 Phase 6B co-op & penny-bank sources) |
+| 37 | `shelton-bar-ironworks-and-corridor-industry` | `extension` | `tragic` | 69 → 73 (+4) | 1 | 1 | Replaced shared `inline[2]` (`commons_2024_eastwood_pottery_hanley_7769316.jpg` → `pasttrack_2001_shelton_bar_steelworks_stoke_on_tren_49619.jpg`) |
+| 38 | `corridor-policing-courts-and-elections` | `extension` | `investigative` | 39 → 39 (+0) | 1 | 1 | Cover & inline verified |
+| 39 | `corridor-friendly-societies-unions-whitley-council` | `extension` | `tragic` | 36 → 41 (+5) | 1 | 1 | Cover & inline verified (+5 Phase 6B co-op & workingmen's club sources) |
+| 40 | `bucknall-farms-allotments-charities` | `extension` | `investigative` | 35 → 35 (+0) | 1 | 1 | Cover & inline verified |
+| 41 | `hanley-fire-brigade-and-berry-hill-rescue` | `extension` | `dramatic` | 24 → 24 (+0) | 1 | 1 | Cover & inline verified |
+| 42 | `corridor-sporting-grounds-and-clubs` | `extension` | `uplifting` | 30 → 32 (+2) | 1 | 1 | Cover & inline verified (+2 Phase 6B Birches Head & WMC licensing sources) |
+| 43 | `hanley-markets-halls-and-theatres` | `extension` | `dramatic` | 31 → 35 (+4) | 1 | 1 | Cover & inline verified (+4 Phase 6B McIlroys & political club sources) |
+| **Chunk 2B Total** | **21 Stories** | **21 ext** | **7/7 tones** | **834 → 877 (+43)** | **27** | **25** | **Final 3 cross-story shared inline plates deduplicated** |
+| **Full Collection (43/43)** | **43 Stories** | **19 core + 24 ext** | **6/6/6/6/6/6/7** | **1,574 → 1,657 unique (+83)** | **66** | **60 (20/20 films)** | **148 unique plates, 0 dupes, 0 shared, 0 near-dups, 0 unpinned** |
+
+### 2. Exact `scripts/audit-story-craft.py --films` Output (Post-Chunk 2B — 43 / 43 Rebuilt)
+```text
+=== 962 Leek Road — Story Craft, Photo & Film QA Audit ===
+Backends: readability=python-fk-fallback | dedup=PIL-fallback (64-bit dHash+aHash) | vale=no | clip=no | yt-dlp=no
+Stories: 43 audited | tone=43/43 | openQuestions=43/43 (66 total) | matchedFilms=43/43 (60 links)
+Tones: {'dramatic': 6, 'eerie': 6, 'everyday': 6, 'investigative': 6, 'tragic': 6, 'uncanny': 6, 'uplifting': 7}
+Readability: avg FK Grade=14.5 | avg Flesch Ease=43.7 | avg sentence=29.4 words | clutter hits=0 | audio alignment failures=0
+Perceptual Photo Dedup (threshold<=6): 148 unique plates | duplicate covers=0 | shared across stories=0 | near-duplicates=0
+
+Films catalog: 20 (5 MACE/BFI + 15 YouTube) | used: 5 archive, 15 YouTube
+Pre-verified timestamps from overviewData.ts: {'iAAhVvActs4': 520}
+```
+- **Tone balance (43 / 43):** `dramatic: 6`, `eerie: 6`, `everyday: 6`, `investigative: 6`, `tragic: 6`, `uncanny: 6`, `uplifting: 7`.
+- **Archival films coverage:** Every one of the **20** curated films in `overviewData.ts` (`5` MACE/BFI archival cards + `15` YouTube films) is now organically paired across the 43 Stories (**60** total links, zero invented `startSeconds`).
+- **Perceptual photo dedup:** **148** unique plates across covers and inline cues, `0` duplicate covers, `0` cross-story shared plates, `0` perceptual near-duplicates (64-bit `dHash + aHash <= 6`), and `0` `wider_potteries_unpinned` leaks.
+
+### 3. Five-Story Phase 6B Blueprint (Ready for Chunk 3 Voice Synthesis)
+**Why deferred to Chunk 3 (No Fake/Stubbed MP3s):**
+CI (`src/test/storyAudioAlignment.test.tsx`, `scripts/check-assets.mjs`, `scripts/validate-archive.mjs`, and `src/test/phase6bResearchBundle.test.ts`) strictly enforces that every Story in `LOCAL_STORIES` has verified Chatterbox-Turbo v5 mono 24 kHz 64 kbps MP3 binaries on disk (`public/audio/{female,male}/<id>.mp3`) with embedded v5 provenance tags and Whisper-verified transcript alignment, and currently pins `LOCAL_STORIES.length === 43` and `STORIES_COUNT === 43`. Rather than stubbing fake audio or breaking CI invariants, the strongest Phase 6B records were woven directly into the relevant rebuilt Stories above (`+43` sources), and the **5 dedicated Phase 6B Stories** are fully specified below using pre-verified unstoried `MAP_LANDMARKS`, unused non-`wider_potteries_unpinned` covers from `imageManifest.json`, and verified primary `sourceIds` from `archivalRecords.json` so Chunk 3 can add all 5 Stories alongside their 10 real Chatterbox-Turbo v5 MP3s in a single atomic step:
+
+| # | Proposed Story `id` & Title | Unstoried `landmarkId` | `tone` | Unused Verified `heroImageFile` | Phase 6B Archival Record & Primary `sourceIds` | `openQuestions` & `matchedFilms` Plan |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 1 | `corridor-secondary-nursery-catholic-schools` — *Chalk, Milk & Brick: Secondary, Nursery & Catholic Schools of the Corridor* | `northwood-school-hanley` | `everyday` | `pasttrack_1964_hanley_high_school_causley_brook_38980.jpg` | `rec-phase6b-corridor-secondary-nursery-catholic-schools` (**35** verified IDs, incl. `tna_ed35_5916_hanley_high_school_1924_1935`, `tna_ed109_5310_hanley_high_inspection_1911`, `tna_ed21_39688_carmountside_junior_1933_1935`, `tna_ed69_618_broom_nursery_school_1957_1963`) | Open trail: exact admission registers for St Mary's RC and Broom Nursery School (`SRO` / `SCA` education rolls). Film: `mace-stoke-potteries-1960s` (`archive`). |
+| 2 | `corridor-sanitary-ware-and-china-works` — *Porcelain & Drainage: Sanitary-Ware & China Works along the Caldon Canal* | `trent-sanitary-works-caldon-canal` | `dramatic` | `bfa_1937_epw053358_trent_sanitary_works.jpg` | `rec-phase6b-corridor-sanitary-ware-china-works` (**37** verified IDs, incl. `lancs_ddx1219_1_109_trent_sanitary_works_1918_1925`, `sro_d5196_twyfords_sanitary_ware_1830_1990`, `tna_bt51_75_225140_george_howson_eastwood_1894`, `tna_mh13_84_37_ridgway_cauldon_place_1853`) | Open trail: surviving piecework wage books for Eastwood Sanitary Works and Trent Sanitary Works (`SCA` / `SRO D5196`). Film: `yt-potteries-industrial-heritage` (`youtube`). |
+| 3 | `hanley-power-station-and-caldon-flint-mills` — *Coal to Kilowatts: Hanley Power Station & the Caldon Canal Flint Mills* | `botteslow-bucknall-mill-corridor` | `investigative` | `bfa_1933_epw042669_electricity_works_caldon_canal.jpg` | `rec-phase6b-hanley-power-station-caldon-flint-mills` (**34** verified IDs, incl. `ia_electrical_review_1894_07_27_hanley_opening`, `ia_electrical_review_1913_10_10_hanley_central_station`, `tna_powe12_638_nwmjea_station_enquiry_1939`, `london_gazette_44033_goodwin_westwood_mills_1966`) | Open trail: exact coal-barge tonnage landed at Bethesda Street Power Station and Westwood Flint Mills (`TNA POWE 12` / `SCA`). Film: `mace-caldon-canal-restoration` (`archive`). |
+| 4 | `corridor-coops-workingmens-clubs-and-retail` — *Divi Books & Concert Rooms: Co-ops, Workingmen's Clubs & Corridor Retail* | `ruxley-road-bucknall-village` | `uplifting` | `pasttrack_1964_bucknall_workingmens_club_38929.jpg` | `rec-phase6b-corridor-coops-workingmens-clubs-retail` (**35** verified IDs, incl. `tna_fs8_8_252_hanley_equitable_pioneers_1859_1863`, `tna_bt31_9266_68856_hanley_wmc_glass_st_1900_1916`, `tna_bt31_33001_234078_mcilroys_stores_hanley_1928_1948`, `london_gazette_56345_bucknall_wmc_2001`) | Open trail: surviving dividend ledgers for Hanley Equitable Pioneers and Bucknall WMC minute books (`SCA` / `Co-operative Heritage Trust`). Film: `mace-hanley-market-1960s` (`archive`). |
+| 5 | `hanley-cemetery-and-victorian-parishes` — *Closed Churchyards & New Stone: Hanley Municipal Cemetery & Victorian Parishes* | `hanley-municipal-cemetery` | `eerie` | `commons_2011_hanley_cemetery_and_chapels_2629398.jpg` | `rec-phase6b-victorian-anglican-corridor-parishes` (**13** IDs) + `rec-hanley-cemetery-and-municipal-utilities` (**31** IDs), incl. `london_gazette_20226_st_marks_shelton_district_1843`, `tna_ho129_371_15_st_marks_shelton_1851`, `london_gazette_21916_st_johns_hanley_burials_1856`, `tna_mh13_84_181_stamer_shelton_1860`, `tna_ho45_10305_119620_hanley_burials_1904` | Open trail: full burial-register index linking closed St John's and St Mark's churchyards to the 1860 Hanley Cemetery consecration (`SCA` burial books). Film: `yt-hanley-park-history` (`youtube`). |
+
+### 4. Deviations & Gaps (Chunk 2B)
+- **5 New Phase 6B Stories deferred to Chunk 3:** As documented in Section 3 above, adding Stories #44–#48 requires generating 10 genuine Chatterbox-Turbo v5 MP3s (female + male) and updating the `STORIES_COUNT === 43` assertions in `src/test/phase6bResearchBundle.test.ts`, `src/data/landingData.ts`, and `src/data/audioNarrationScripts.json`. The complete blueprint above ensures Chunk 3 can execute that cleanly without stubbing audio.
+- **Audio alignment constraint on prose edits:** Because all 86 existing Story MP3s remain pre-recorded until Chunk 3 re-synthesis, `botteslow-eastwood-industrial-corridor` and `bentilee-ubberley-postwar-renewal` were tuned during audit so every paragraph stays above the `storyAudioAlignment.test.tsx` lexical overlap floor (`>= 0.25` per paragraph, `>= 0.70` full-story).
+- **Optional Python QA packages:** As in Chunk 2A, `scripts/audit-story-craft.py --films` ran on its zero-dependency pure-Python Flesch-Kincaid and PIL 64-bit `dHash + aHash` fallbacks (`vale`, `open_clip`, `yt-dlp` not installed in the ephemeral sandbox).
+
+
