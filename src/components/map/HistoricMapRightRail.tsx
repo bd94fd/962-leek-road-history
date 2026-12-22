@@ -151,6 +151,7 @@ interface HistoricMapRightRailProps {
   secondaryPlatesLoading: boolean;
   galleryDataMod: GalleryDataModule | null;
   secondaryGalleryItems: readonly GalleryItem[];
+  includePrivate962?: boolean;
 }
 
 export const HistoricMapRightRail = memo(function HistoricMapRightRail({
@@ -217,6 +218,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
   secondaryPlatesLoading,
   galleryDataMod,
   secondaryGalleryItems,
+  includePrivate962 = false,
 }: HistoricMapRightRailProps) {
   const isLandmarkSaved = useIsSavedItem('landmark', selectedLandmark.id);
   const [citeLandmarkOpen, setCiteLandmarkOpen] = useState(false);
@@ -359,7 +361,12 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-paper-bg border border-border-hairline text-blue-brick">
                 <Footprints className="w-3 h-3 text-potteries-brick shrink-0" aria-hidden="true" />
                 <span>
-                  {activeTourLandmarkWalk.label} {userLocation ? 'from you' : 'from 962'}
+                  {activeTourLandmarkWalk.label}{' '}
+                  {userLocation
+                    ? 'from you'
+                    : includePrivate962
+                      ? 'from 962'
+                      : 'from Leek Rd corridor'}
                 </span>
               </span>
             </div>

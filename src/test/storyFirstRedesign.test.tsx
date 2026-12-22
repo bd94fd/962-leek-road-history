@@ -129,7 +129,7 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     const canalPill = within(themeGroup).getByRole('button', { name: 'Caldon Canal & Trent' });
     await user.click(canalPill);
     expect(canalPill.getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByText(/Showing \d+ of 39 stories/i)).toBeTruthy();
+    expect(screen.getByText(/Showing \d+ of 38 stories/i)).toBeTruthy();
   });
 
   it('Pillar 3: Map defaults to simplified Tap & See mode with Historic era vs Today toggle, colour-coded local theme pills, and collapsed Era & Fade tools', async () => {
@@ -183,7 +183,7 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
         name: 'Choose a nearby Bucknall landmark',
       });
       const landmarkButtons = within(landmarkGroup).getAllByRole('button');
-      expect(landmarkButtons).toHaveLength(10);
+      expect(landmarkButtons).toHaveLength(9);
 
       // Tap Caldon Canal / Ivy House -> immediately updates to 3 closest verified stories
       await user.click(within(landmarkGroup).getByRole('button', { name: /Caldon Canal/i }));

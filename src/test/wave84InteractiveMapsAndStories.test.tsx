@@ -152,12 +152,12 @@ describe('Wave 84 — Area 3: Tap & See map theme coverage & live GPS handoff', 
     );
 
     // When external live GPS is active, manual anchor buttons are all unselected
-    const terraceBtn = screen.getByRole('button', { name: '962 / Trent Terrace' });
-    expect(terraceBtn.getAttribute('aria-pressed')).toBe('false');
+    const villageBtn = screen.getByRole('button', { name: /Bucknall Village/i });
+    expect(villageBtn.getAttribute('aria-pressed')).toBe('false');
 
     // Tap a manual anchor pill to override live GPS
-    fireEvent.click(terraceBtn);
-    expect(terraceBtn.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(villageBtn);
+    expect(villageBtn.getAttribute('aria-pressed')).toBe('true');
   });
 });
 

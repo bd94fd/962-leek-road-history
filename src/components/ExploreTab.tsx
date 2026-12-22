@@ -10,6 +10,7 @@ import type { HashStoryTheme, HashWalkProximity, TabId } from '../utils/hashStat
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { type OfflineTrailStatus, useOfflineTrailStatus } from '../utils/offlineTrailStatus';
 import { useOnlineStatus } from '../utils/onlineStatus';
+import { PUBLIC_HIDDEN_STORY_COUNT } from '../utils/publicVisibility';
 import { createRetryableLazy } from '../utils/retryableLazy';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -252,7 +253,7 @@ const ExploreTab = memo(function ExploreTab({
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-surface-muted text-ink-primary border border-border-hairline text-xs font-semibold">
                   <BookOpen className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
-                  <span>{STORIES_COUNT} true local stories</span>
+                  <span>{STORIES_COUNT - PUBLIC_HIDDEN_STORY_COUNT} true local stories</span>
                 </span>
                 <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-semibold shadow-card">
                   <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />

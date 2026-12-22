@@ -15,7 +15,11 @@ import {
 } from '../data/mapData';
 import { SOURCES } from '../data/sources';
 import { SIMPLE_MAP_THEMES } from './map/HistoricMapToolbar';
-import { MAP_LEGEND_ITEMS, MAP_PIN_CATEGORY_COLORS } from './map/mapLeafletIcons';
+import {
+  MAP_LEGEND_ITEMS,
+  MAP_PIN_CATEGORY_COLORS,
+  PUBLIC_MAP_LEGEND_ITEMS,
+} from './map/mapLeafletIcons';
 
 const leafletState = vi.hoisted(() => ({
   tileLayerInstances: [] as import('./HistoricMapTab.testUtils').TileLayerRecord[],
@@ -269,14 +273,17 @@ describe('HistoricMapTab component — core controls & inspector', () => {
 
     await user.click(heroPlateBtn);
     expect(onSelectImage).toHaveBeenCalledTimes(1);
-    expect(onSelectImage.mock.calls[0][0].file).toBe(MAP_LANDMARKS[0].imageFile);
+    const defaultPublicLandmark = MAP_LANDMARKS.find(
+      (lm) => lm.id === 'bucknall-northwood-station'
+    );
+    expect(onSelectImage.mock.calls[0][0].file).toBe(defaultPublicLandmark?.imageFile);
   });
 
   it('provides height-matched inspector tabs (Overview, Plates, Sources) with WAI-ARIA keyboard nav, archiveRef plate labels, and reset on landmark change', async () => {
     const user = userEvent.setup();
     const onSelectImage = vi.fn();
 
-    render(<HistoricMapTab onSelectImage={onSelectImage} />);
+    render(<HistoricMapTab onSelectImage={onSelectImage} includePrivate962 />);
     const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
     if (eraFadeBtn.getAttribute('aria-expanded') === 'false') await user.click(eraFadeBtn);
 
@@ -343,7 +350,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
   it('renders a clean static landmark summary table in PrintModeContext', () => {
     render(
       <PrintModeContext value={true}>
-        <HistoricMapTab onSelectImage={vi.fn()} />
+        <HistoricMapTab onSelectImage={vi.fn()} includePrivate962 />
       </PrintModeContext>
     );
 
@@ -394,7 +401,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
 
   it('updates only previously-selected and newly-selected markers in place without calling L.marker again', async () => {
     const user = userEvent.setup();
-    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    render(<HistoricMapTab onSelectImage={vi.fn()} includePrivate962 />);
     const eraFadeBtn = screen.getByRole('button', { name: /Era & Fade/i });
     if (eraFadeBtn.getAttribute('aria-expanded') === 'false') await user.click(eraFadeBtn);
 
@@ -468,7 +475,11 @@ describe('HistoricMapTab component — core controls & inspector', () => {
 
   it('renders unclustered numbered 1-6 pins during Guided Era Tour and advances to the clicked stop while keeping the tour rail open', () => {
     render(
-      <HistoricMapTab onSelectImage={vi.fn()} initialMapParams={{ tour: 'chronological-era' }} />
+      <HistoricMapTab
+        onSelectImage={vi.fn()}
+        initialMapParams={{ tour: 'chronological-era' }}
+        includePrivate962
+      />
     );
 
     const tourAside = screen.getByRole('complementary', { name: 'Guided Era Tour' });
@@ -583,15 +594,24 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     expect(fades[0].style.background).toContain('linear-gradient');
   });
 
-  it('renders all 7 legend categories and keeps toolbar theme dots aligned with MAP_PIN_CATEGORY_COLORS', () => {
-    render(<HistoricMapTab onSelectImage={vi.fn()} />);
-    const legend = screen.getByTestId('historic-map-legend');
-    expect(MAP_LEGEND_ITEMS).toHaveLength(7);
-    for (const item of MAP_LEGEND_ITEMS) {
-      expect(within(legend).getByText(item.label)).toBeTruthy();
+  it('renders 6 public legend categories (omitting 962 Target), all 7 in private mode, and keeps toolbar theme dots aligned with MAP_PIN_CATEGORY_COLORS', () => {
+    const { unmount } = render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const publicLegend = screen.getByTestId('historic-map-legend');
+    expect(PUBLIC_MAP_LEGEND_ITEMS).toHaveLength(6);
+    expect(within(publicLegend).queryByText('962 Target')).toBeNull();
+    for (const item of PUBLIC_MAP_LEGEND_ITEMS) {
+      expect(within(publicLegend).getByText(item.label)).toBeTruthy();
     }
     for (const theme of SIMPLE_MAP_THEMES) {
       expect(theme.dotColor).toBe(MAP_PIN_CATEGORY_COLORS[theme.id]);
+    }
+    unmount();
+
+    render(<HistoricMapTab onSelectImage={vi.fn()} includePrivate962 />);
+    const privateLegend = screen.getByTestId('historic-map-legend');
+    expect(MAP_LEGEND_ITEMS).toHaveLength(7);
+    for (const item of MAP_LEGEND_ITEMS) {
+      expect(within(privateLegend).getByText(item.label)).toBeTruthy();
     }
   });
 });

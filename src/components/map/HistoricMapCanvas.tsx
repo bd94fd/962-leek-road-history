@@ -8,7 +8,7 @@ import { SplitCurtainSlider } from '../SplitCurtainSlider';
 import { SpyglassLensOverlay } from '../SpyglassLensOverlay';
 import { StepperControls } from '../StepperControls';
 import { LiveOsgbReadout, type LiveOsgbReadoutHandle } from './HistoricMapWidgets';
-import { MAP_LEGEND_ITEMS } from './mapLeafletIcons';
+import { MAP_LEGEND_ITEMS, PUBLIC_MAP_LEGEND_ITEMS } from './mapLeafletIcons';
 
 interface HistoricMapCanvasProps {
   mapWrapperRef: RefObject<HTMLDivElement | null>;
@@ -46,6 +46,7 @@ interface HistoricMapCanvasProps {
   tileMode?: 'live' | 'local';
   setTileMode?: (mode: 'live' | 'local') => void;
   onClearTileErrors?: () => void;
+  includePrivate962?: boolean;
 }
 
 export const HistoricMapCanvas = memo(function HistoricMapCanvas({
@@ -84,7 +85,9 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
   tileMode = 'live',
   setTileMode,
   onClearTileErrors,
+  includePrivate962 = false,
 }: HistoricMapCanvasProps) {
+  const legendItems = includePrivate962 ? MAP_LEGEND_ITEMS : PUBLIC_MAP_LEGEND_ITEMS;
   return (
     <section
       aria-label="Interactive corridor map"
@@ -114,7 +117,11 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
             : 'bg-surface-muted'
         }`}
       >
-        <div className="relative w-full h-full min-h-0">
+        <div
+          className={`relative w-full h-full min-h-0 ${
+            isHistoricSepiaActive ? 'historic-map-sepia' : ''
+          }`}
+        >
           {/* biome-ignore lint/a11y/useSemanticElements: Leaflet map container div exposes ARIA region landmark */}
           <div
             ref={mapContainerRef}
@@ -123,9 +130,11 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
             aria-label={
               isSideBySide
                 ? `${isStackedSideBySide ? 'Top' : 'Left'} comparison map pane showing ${activeHistoricBadgeLabel}`
-                : 'Interactive corridor map canvas centred on 962 Leek Road'
+                : includePrivate962
+                  ? 'Interactive corridor map canvas centred on 962 Leek Road'
+                  : 'Interactive corridor map canvas centred on Bucknall and Leek Road'
             }
-            className={`w-full h-full relative z-10 ${isHistoricSepiaActive ? 'historic-map-sepia' : ''}`}
+            className="w-full h-full relative z-10"
           />
           {isSideBySide && (
             <span
@@ -301,7 +310,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
             className="flex flex-wrap items-center gap-x-3 gap-y-1.5"
             data-testid="historic-map-legend"
           >
-            {MAP_LEGEND_ITEMS.map((item) => (
+            {legendItems.map((item) => (
               <span key={item.id} className="inline-flex items-center gap-1.5">
                 <span
                   className="w-2.5 h-2.5 rounded-full shrink-0"

@@ -16,7 +16,7 @@ export {
 const HOME_COORDS = {
   lat: CORRIDOR_CENTER.lat,
   lon: CORRIDOR_CENTER.lon,
-  label: '962 Leek Road',
+  label: 'Leek Road corridor',
 } as const;
 
 export type WalkingProximityBand = 'doorstep' | 'short' | 'adventure';

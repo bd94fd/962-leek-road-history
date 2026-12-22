@@ -52,6 +52,7 @@ import { prefersReducedMotion } from '../utils/motion';
 import { useOfflineTrailStatus } from '../utils/offlineTrailStatus';
 import { useOnlineStatus } from '../utils/onlineStatus';
 import type { ParsedCoordinateQuery } from '../utils/osgb';
+import { isPrivateLandmarkId, PUBLIC_DEFAULT_LANDMARK_ID } from '../utils/publicVisibility';
 import { createRetryableLazy } from '../utils/retryableLazy';
 import {
   matchesBoreholeQuery,
@@ -148,6 +149,7 @@ interface HistoricMapTabProps extends TabFocusQueryProps {
   plottedPackLandmarkIds?: readonly string[] | null;
   plottedPackTitle?: string | null;
   onClearPlottedPack?: () => void;
+  includePrivate962?: boolean;
 }
 
 function HistoricMapTab({
@@ -178,7 +180,13 @@ function HistoricMapTab({
   plottedPackLandmarkIds = null,
   plottedPackTitle = null,
   onClearPlottedPack,
+  includePrivate962 = false,
 }: HistoricMapTabProps) {
+  const defaultLandmarkId = includePrivate962
+    ? MAP_LANDMARKS[0].id
+    : LANDMARK_BY_ID.has(PUBLIC_DEFAULT_LANDMARK_ID)
+      ? PUBLIC_DEFAULT_LANDMARK_ID
+      : MAP_LANDMARKS[0].id;
   const isPrinting = useContext(PrintModeContext);
   const isDesktopViewport = useMediaQuery('(min-width: 768px)', {
     defaultValue: true,
@@ -206,7 +214,9 @@ function HistoricMapTab({
     ? initialMatchedTour.stops[initialTourStepIndex]
     : undefined;
   const initialTourLandmark = initialActiveTourStop
-    ? (LANDMARK_BY_ID.get(initialActiveTourStop.landmarkId) ?? MAP_LANDMARKS[0])
+    ? (LANDMARK_BY_ID.get(initialActiveTourStop.landmarkId) ??
+      LANDMARK_BY_ID.get(defaultLandmarkId) ??
+      MAP_LANDMARKS[0])
     : undefined;
 
   const { savingTrailId, isTrailSaved, hasTrailUpdate, saveTrail } = useOfflineTrailStatus();
@@ -318,7 +328,7 @@ function HistoricMapTab({
     initialMapParams?.wms ?? (initialActiveTourStop ? [...initialActiveTourStop.activeWmsIds] : [])
   );
   const [showTerraceOutline, setShowTerraceOutline] = useState<boolean>(
-    initialMapParams?.outline ?? initialActiveTourStop?.showTerraceOutline ?? true
+    initialMapParams?.outline ?? initialActiveTourStop?.showTerraceOutline ?? includePrivate962
   );
   const [pinFilter, setPinFilter] = useState<PinFilter>(initialMapParams?.pinFilter ?? 'All');
   const [keyword, setKeyword] = useState<string>(initialQuery ?? '');
@@ -336,7 +346,14 @@ function HistoricMapTab({
       }
       if (stops.length > 0) return stops[0].landmarkId;
     }
-    return focusedItemId && LANDMARK_BY_ID.has(focusedItemId) ? focusedItemId : MAP_LANDMARKS[0].id;
+    if (
+      focusedItemId &&
+      LANDMARK_BY_ID.has(focusedItemId) &&
+      (includePrivate962 || !isPrivateLandmarkId(focusedItemId))
+    ) {
+      return focusedItemId;
+    }
+    return defaultLandmarkId;
   });
   const [liveStatus, setLiveStatus] = useState<string>('');
   const [tileErrors, setTileErrors] = useState<Record<string, string>>({});
@@ -449,8 +466,8 @@ function HistoricMapTab({
     Map<string, { id: string; marker: L.Marker; count: number; hasSelected: boolean }>
   >(new Map());
   const prevSelectedIdRef = useRef<string | null>(null);
-  const selectedIdRef = useRef<string>(MAP_LANDMARKS[0].id);
-  const rovingMarkerIdRef = useRef<string>(initialTourLandmark?.id ?? MAP_LANDMARKS[0].id);
+  const selectedIdRef = useRef<string>(defaultLandmarkId);
+  const rovingMarkerIdRef = useRef<string>(initialTourLandmark?.id ?? defaultLandmarkId);
   const isPrintingRef = useRef<boolean>(isPrinting);
   isPrintingRef.current = isPrinting;
   const inspectorTabRefs = useRef<
@@ -539,6 +556,7 @@ function HistoricMapTab({
     inspectorTab,
     setInspectorTab,
     inspectorTabRefs,
+    includePrivate962,
   });
   selectedIdRef.current = filters.selectedLandmark.id;
 
@@ -767,6 +785,7 @@ function HistoricMapTab({
     setMeasureMode,
     measurePoints,
     setMeasurePoints,
+    defaultShowTerraceOutline: includePrivate962,
   });
 
   const gps = useHistoricMapGps({
@@ -1052,7 +1071,7 @@ function HistoricMapTab({
 
   const handleRecenter = useCallback(() => {
     lastInternalLandmarkIdRef.current = null;
-    setSelectedId(MAP_LANDMARKS[0].id);
+    setSelectedId(defaultLandmarkId);
     setMobilePinCardOpen(false);
     onSelectLandmarkId?.(null);
     setMapView(
@@ -1061,7 +1080,7 @@ function HistoricMapTab({
       CORRIDOR_CENTER.lon,
       CORRIDOR_CENTER.zoom
     );
-  }, [onSelectLandmarkId]);
+  }, [defaultLandmarkId, onSelectLandmarkId]);
 
   const handleUpdateMeasurePoint = useCallback((index: number, next: [number, number]) => {
     setMeasurePoints((prev) => prev.map((pt, i) => (i === index ? next : pt)));
@@ -1138,6 +1157,8 @@ function HistoricMapTab({
     updateRovingMarkerId,
     handleFocusBorehole,
     handleFocusStatutoryHeritage,
+    defaultLandmarkId,
+    includePrivate962,
   });
 
   const prevActiveTrailIdRef = useRef<WalkingAdventureId | null | undefined>(activeTrailId);
@@ -1819,6 +1840,7 @@ function HistoricMapTab({
                   }}
                   onClose={() => setLookAroundOpen(false)}
                   externalUserLocation={gps.userLocation}
+                  includePrivate962={includePrivate962}
                 />
               </Suspense>
             </TabErrorBoundary>
@@ -1964,6 +1986,7 @@ function HistoricMapTab({
         setGeofenceRadius={gps.setGeofenceRadius}
         setLiveStatus={setLiveStatus}
         onRecenterOnUser={gps.handleRecenterOnUser}
+        includePrivate962={includePrivate962}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
@@ -2003,6 +2026,7 @@ function HistoricMapTab({
           tileMode={tileMode}
           setTileMode={setTileMode}
           onClearTileErrors={handleClearTileErrors}
+          includePrivate962={includePrivate962}
         />
 
         {!isMobileViewport && (
@@ -2070,6 +2094,7 @@ function HistoricMapTab({
             secondaryPlatesLoading={filters.secondaryPlatesLoading}
             galleryDataMod={filters.galleryDataMod}
             secondaryGalleryItems={filters.secondaryGalleryItems}
+            includePrivate962={includePrivate962}
           />
         )}
       </div>

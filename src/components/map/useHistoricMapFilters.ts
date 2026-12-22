@@ -29,6 +29,11 @@ import { MAP_PLATES_BY_FILE } from '../../data/mapPlatesIndex';
 import type { GalleryItem } from '../../data/types';
 import { parseCoordinateQuery } from '../../utils/osgb';
 import {
+  filterPublicLandmarks,
+  isPrivateLandmarkId,
+  PUBLIC_DEFAULT_LANDMARK_ID,
+} from '../../utils/publicVisibility';
+import {
   matchesArcGisOverlayQuery,
   matchesBoreholeQuery,
   matchesGeologyWmsQuery,
@@ -65,6 +70,7 @@ interface UseHistoricMapFiltersOptions {
   inspectorTab: 'overview' | 'plates' | 'sources';
   setInspectorTab: (tab: 'overview' | 'plates' | 'sources') => void;
   inspectorTabRefs: RefObject<Record<'overview' | 'plates' | 'sources', HTMLButtonElement | null>>;
+  includePrivate962?: boolean;
 }
 
 export function useHistoricMapFilters({
@@ -80,7 +86,21 @@ export function useHistoricMapFilters({
   inspectorTab,
   setInspectorTab,
   inspectorTabRefs,
+  includePrivate962 = false,
 }: UseHistoricMapFiltersOptions) {
+  const visibleMapLandmarks = useMemo(
+    () => filterPublicLandmarks(MAP_LANDMARKS, includePrivate962),
+    [includePrivate962]
+  );
+  const defaultLandmark = useMemo(
+    () =>
+      includePrivate962
+        ? MAP_LANDMARKS[0]
+        : (LANDMARK_BY_ID.get(PUBLIC_DEFAULT_LANDMARK_ID) ??
+          visibleMapLandmarks[0] ??
+          MAP_LANDMARKS[0]),
+    [includePrivate962, visibleMapLandmarks]
+  );
   const activeAdventure = useMemo(
     () => (selectedTrailId ? getAdventureById(selectedTrailId) : undefined),
     [selectedTrailId]
@@ -150,16 +170,18 @@ export function useHistoricMapFilters({
 
   const filteredLandmarks = useMemo(() => {
     const base = plottedPackLandmarkSet
-      ? MAP_LANDMARKS.filter((l) => plottedPackLandmarkSet.has(l.id))
+      ? visibleMapLandmarks.filter((l) => plottedPackLandmarkSet.has(l.id))
       : tourActive && activeTourLandmarks.length > 0
-        ? activeTourLandmarks
+        ? filterPublicLandmarks(activeTourLandmarks, includePrivate962)
         : selectedTrailId
-          ? activeTrailLandmarks
+          ? filterPublicLandmarks(activeTrailLandmarks, includePrivate962)
           : pinFilter === 'All'
-            ? MAP_LANDMARKS
-            : MAP_LANDMARKS.filter((l) => matchesPinFilter(l, pinFilter));
+            ? visibleMapLandmarks
+            : visibleMapLandmarks.filter((l) => matchesPinFilter(l, pinFilter));
     return q ? base.filter((l) => matchesLandmarkQuery(l, q)) : base;
   }, [
+    visibleMapLandmarks,
+    includePrivate962,
     plottedPackLandmarkSet,
     tourActive,
     activeTourLandmarks,
@@ -212,13 +234,15 @@ export function useHistoricMapFilters({
     matchingAerialViews.length +
     matchingLocalPlates.length;
 
-  const selectedLandmark = useMemo(
-    () =>
-      filteredLandmarks.find((l) => l.id === selectedId) ??
-      LANDMARK_BY_ID.get(selectedId) ??
-      MAP_LANDMARKS[0],
-    [filteredLandmarks, selectedId]
-  );
+  const selectedLandmark = useMemo(() => {
+    const inFiltered = filteredLandmarks.find((l) => l.id === selectedId);
+    if (inFiltered) return inFiltered;
+    if (includePrivate962 || !isPrivateLandmarkId(selectedId)) {
+      const byId = LANDMARK_BY_ID.get(selectedId);
+      if (byId) return byId;
+    }
+    return defaultLandmark;
+  }, [filteredLandmarks, selectedId, includePrivate962, defaultLandmark]);
 
   const selectedGalleryItem = MAP_PLATES_BY_FILE.get(selectedLandmark.imageFile) ?? null;
   const secondaryImageFiles = selectedLandmark.secondaryImageFiles ?? [];

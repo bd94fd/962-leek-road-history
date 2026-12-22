@@ -33,6 +33,7 @@ import { shouldUseExploreCardMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import type { OfflineTrailStatus } from '../utils/offlineTrailStatus';
 import { DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
+import { filterPublicStories } from '../utils/publicVisibility';
 import {
   matchesTokenInHaystack,
   normalizeQuery,
@@ -189,6 +190,7 @@ interface ExploreBelowFoldProps {
   setTrailsPassportOpen?: (next: boolean | ((prev: boolean) => boolean)) => void;
   passportSpottedCount?: number;
   passportTotalCount?: number;
+  includePrivate962?: boolean;
 }
 
 interface ExploreStoryCardProps {
@@ -452,6 +454,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
   controlledAdventureId,
   onOpenStory,
   onJumpToMapLandmark,
+  includePrivate962 = false,
 }: ExploreBelowFoldProps) {
   const audioPlayback = useAudioTourPlaybackOptional();
   const audioActions = useAudioTourActionsOptional();
@@ -615,8 +618,13 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
     return fullMatcher(normalizedQuery);
   }, [normalizedQuery, fullMatcher]);
 
+  const visibleStories = useMemo(
+    () => filterPublicStories(LOCAL_STORY_SUMMARIES, includePrivate962),
+    [includePrivate962]
+  );
+
   const filteredStories = useMemo(() => {
-    const matching = LOCAL_STORY_SUMMARIES.filter((story) => {
+    const matching = visibleStories.filter((story) => {
       if (selectedAdventure && story.adventureId !== selectedAdventure) return false;
       if (themeFilter !== 'all' && !story.themeIds.includes(themeFilter)) return false;
       if (proximityFilter !== 'all' && story.walk.band !== proximityFilter) return false;
@@ -630,7 +638,14 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
       return true;
     });
     return selectedAdventure ? matching : orderStoriesForEditorialFeed(matching);
-  }, [selectedAdventure, themeFilter, proximityFilter, normalizedQuery, matchedStoryIds]);
+  }, [
+    visibleStories,
+    selectedAdventure,
+    themeFilter,
+    proximityFilter,
+    normalizedQuery,
+    matchedStoryIds,
+  ]);
 
   const filteredStoryIds = useMemo(
     () => filteredStories.map((story) => story.id),
@@ -823,7 +838,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
               aria-live="polite"
               className={`text-xs tabular-nums text-ink-secondary ${hasActiveFilter ? '' : 'sr-only'}`}
             >
-              Showing {filteredStories.length} of {LOCAL_STORY_SUMMARIES.length} stories
+              Showing {filteredStories.length} of {visibleStories.length} stories
               {normalizedQuery ? ` for “${query.trim()}”` : ''}
             </p>
           </div>
@@ -836,7 +851,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
                 ? `No local stories match “${query.trim()}” with the current filters.`
                 : 'No stories match that combination of theme and distance.'
             }
-            resetLabel={`Show all ${LOCAL_STORY_SUMMARIES.length} stories`}
+            resetLabel={`Show all ${visibleStories.length} stories`}
             onReset={handleResetFilters}
           />
         ) : (

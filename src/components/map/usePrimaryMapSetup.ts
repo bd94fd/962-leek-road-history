@@ -15,6 +15,7 @@ import {
 import type { CanonicalWmsId } from '../../data/mapRegistry';
 import { ensureComparisonPanes } from '../../utils/leafletLayerHelper';
 import type { ParsedCoordinateQuery } from '../../utils/osgb';
+import { isPrivateLandmarkId } from '../../utils/publicVisibility';
 import type { HistoricOverlayInstance } from '../../utils/splitClip';
 import type { LiveOsgbReadoutHandle } from './HistoricMapWidgets';
 import {
@@ -90,6 +91,8 @@ interface UsePrimaryMapSetupOptions {
   updateRovingMarkerId: (id: string) => void;
   handleFocusBorehole: (bh: BgsBoreholeRecord) => void;
   handleFocusStatutoryHeritage: (rec: StatutoryHeritageRecord) => void;
+  defaultLandmarkId?: string;
+  includePrivate962?: boolean;
 }
 
 export function usePrimaryMapSetup({
@@ -142,6 +145,8 @@ export function usePrimaryMapSetup({
   updateRovingMarkerId,
   handleFocusBorehole,
   handleFocusStatutoryHeritage,
+  defaultLandmarkId = MAP_LANDMARKS[0].id,
+  includePrivate962 = false,
 }: UsePrimaryMapSetupOptions) {
   // Initialize primary Leaflet map once
   useEffect(() => {
@@ -333,8 +338,8 @@ export function usePrimaryMapSetup({
 
     if (!focusedItemId) {
       if (prevFocusedItemId && !tourActive) {
-        setSelectedId(MAP_LANDMARKS[0].id);
-        updateRovingMarkerId(MAP_LANDMARKS[0].id);
+        setSelectedId(defaultLandmarkId);
+        updateRovingMarkerId(defaultLandmarkId);
         setRailMode('landmark');
       }
       return;
@@ -378,6 +383,7 @@ export function usePrimaryMapSetup({
       return;
     }
 
+    if (!includePrivate962 && isPrivateLandmarkId(focusedItemId)) return;
     const landmark = LANDMARK_BY_ID.get(focusedItemId);
     if (!landmark) return;
     if (lastInternalLandmarkIdRef.current === focusedItemId) {
@@ -428,5 +434,7 @@ export function usePrimaryMapSetup({
     setSelectedId,
     setRailMode,
     setInspectorFocusRequest,
+    defaultLandmarkId,
+    includePrivate962,
   ]);
 }

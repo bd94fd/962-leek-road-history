@@ -37,12 +37,13 @@ describe('Wave 77 Stories Archive Coverage & "See all nearby photos" navigation'
       />
     );
 
+    const expectedPublicStoryCount = LOCAL_STORY_SUMMARIES.length - 1;
     const readButtons = screen.getAllByRole('button', { name: /Read story/i });
-    expect(readButtons).toHaveLength(LOCAL_STORY_SUMMARIES.length);
+    expect(readButtons).toHaveLength(expectedPublicStoryCount);
     expect(readButtons.length).toBeGreaterThanOrEqual(23);
 
     const mapButtons = screen.getAllByTestId(/^story-card-map-/);
-    expect(mapButtons).toHaveLength(LOCAL_STORY_SUMMARIES.length);
+    expect(mapButtons).toHaveLength(expectedPublicStoryCount);
   });
 
   it('renders a "See all nearby photos" button inside StoryReaderModal and forwards story.galleryQuery', () => {

@@ -24,6 +24,7 @@ import { useDeviceCompass } from '../hooks/useDeviceCompass';
 import { getExploreMediaEntry } from '../utils/exploreMedia';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
+import { filterPublicStories } from '../utils/publicVisibility';
 import { shareStoryLink } from '../utils/shareStory';
 import {
   buildGoogleMapsDirectionsUrl,
@@ -119,12 +120,16 @@ const LOCAL_ANCHORS: readonly LocalAnchor[] = [
   },
 ];
 
+const PRIVATE_ANCHOR_ID = '962-trent-terrace';
+const PUBLIC_DEFAULT_ANCHOR_ID = 'bucknall-village-st-marys';
+
 interface LookAroundYouPanelProps {
   onOpenStory: (storyId: string, storyIds: readonly string[]) => void;
   onShowOnMap?: (landmarkId: string) => void;
   onClose?: () => void;
   compact?: boolean;
   externalUserLocation?: { lat: number; lon: number; heading?: number | null } | null;
+  includePrivate962?: boolean;
 }
 
 export default function LookAroundYouPanel({
@@ -133,8 +138,18 @@ export default function LookAroundYouPanel({
   onClose,
   compact = false,
   externalUserLocation = null,
+  includePrivate962 = false,
 }: LookAroundYouPanelProps) {
-  const [selectedAnchorId, setSelectedAnchorId] = useState<string>(LOCAL_ANCHORS[0].id);
+  const visibleAnchors = useMemo(
+    () =>
+      includePrivate962
+        ? LOCAL_ANCHORS
+        : LOCAL_ANCHORS.filter((anchor) => anchor.id !== PRIVATE_ANCHOR_ID),
+    [includePrivate962]
+  );
+  const [selectedAnchorId, setSelectedAnchorId] = useState<string>(() =>
+    includePrivate962 ? PRIVATE_ANCHOR_ID : PUBLIC_DEFAULT_ANCHOR_ID
+  );
   const [manualAnchorOverride, setManualAnchorOverride] = useState(false);
   const [gpsCoords, setGpsCoords] = useState<{ lat: number; lon: number } | null>(() =>
     externalUserLocation ? { lat: externalUserLocation.lat, lon: externalUserLocation.lon } : null
@@ -172,8 +187,11 @@ export default function LookAroundYouPanel({
   );
 
   const activeAnchor = useMemo(
-    () => LOCAL_ANCHORS.find((anchor) => anchor.id === selectedAnchorId) ?? LOCAL_ANCHORS[0],
-    [selectedAnchorId]
+    () =>
+      visibleAnchors.find((anchor) => anchor.id === selectedAnchorId) ??
+      visibleAnchors.find((anchor) => anchor.id === PUBLIC_DEFAULT_ANCHOR_ID) ??
+      visibleAnchors[0],
+    [visibleAnchors, selectedAnchorId]
   );
 
   const effectiveGpsCoords =
@@ -205,18 +223,20 @@ export default function LookAroundYouPanel({
   );
 
   const sortedByProximity = useMemo(() => {
-    return ENRICHED_LOCAL_STORIES.map((story) => {
-      const walk = getWalkingDistanceFromOrigin(origin, story.landmark.lat, story.landmark.lon);
-      const bearingDeg = computeBearingDegrees(
-        origin.lat,
-        origin.lon,
-        story.landmark.lat,
-        story.landmark.lon
-      );
-      const cardinal = formatCardinalDirection(bearingDeg);
-      return { story, walk, bearingDeg, cardinal };
-    }).sort((a, b) => a.walk.meters - b.walk.meters);
-  }, [origin]);
+    return filterPublicStories(ENRICHED_LOCAL_STORIES, includePrivate962)
+      .map((story) => {
+        const walk = getWalkingDistanceFromOrigin(origin, story.landmark.lat, story.landmark.lon);
+        const bearingDeg = computeBearingDegrees(
+          origin.lat,
+          origin.lon,
+          story.landmark.lat,
+          story.landmark.lon
+        );
+        const cardinal = formatCardinalDirection(bearingDeg);
+        return { story, walk, bearingDeg, cardinal };
+      })
+      .sort((a, b) => a.walk.meters - b.walk.meters);
+  }, [origin, includePrivate962]);
 
   const proximityStoryIds = useMemo(
     () => sortedByProximity.map(({ story }) => story.id),
@@ -338,7 +358,7 @@ export default function LookAroundYouPanel({
           aria-label="Choose a nearby Bucknall landmark"
           className="flex flex-wrap gap-1.5"
         >
-          {LOCAL_ANCHORS.map((anchor) => {
+          {visibleAnchors.map((anchor) => {
             const active = !effectiveGpsCoords && anchor.id === activeAnchor.id;
             return (
               <button
