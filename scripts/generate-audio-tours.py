@@ -66,7 +66,7 @@ TITLE_PAUSE_SEC = 0.60
 PARAGRAPH_PAUSE_SEC = 0.42
 SUBSENTENCE_PAUSE_SEC = 0.20
 EDGE_FADE_SEC = 0.010  # 10ms cosine edge fades
-MAX_WORDS_PER_CALL = 35
+MAX_WORDS_PER_CALL = 28
 
 VOICES = {
     "male": {
@@ -130,6 +130,7 @@ PROTECTED_SPAN_RE = re.compile(
     rf"\b\d{{1,2}}(?:st|nd|rd|th)\s+of\s+(?:{MONTH_NAMES}),\s+\d{{4}}\b"
     rf"|\b\d{{1,2}}\s+(?:{MONTH_NAMES})\s+\d{{4}}\b"
     rf"|\b(?:1[5-9]\d{{2}}|20\d{{2}})\s+(?:and|to)\s+(?:1[5-9]\d{{2}}|20\d{{2}})\b"
+    rf"|\bNumbers?\s+\d+(?:,\s+\d+)*(?:,?\s+and\s+\d+)\b"
     rf"|\b\d+(?:\.\d+)?\s+(?:to|and)\s+\d+(?:\.\d+)?(?:\s+[A-Za-z]+)?\b"
     rf")"
 )
@@ -173,6 +174,12 @@ PRONUNCIATION_RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bWWI\b"), "First World War"),
     (re.compile(r"\bO\.B\.E\."), "O B E"),
     (re.compile(r"\bM\.B\.E\."), "M B E"),
+    # Strip periods after single-letter initials (e.g., "H. and R. Johnson's", "J. H. Weatherby's", "F. Heaton")
+    # so Chatterbox-Turbo never mistakes them for sentence endings or loops on them.
+    (re.compile(r"\b([A-Z])\.(?=\s+(?:[A-Z]|and\b))"), r"\1"),
+    # Spell out years that Chatterbox-Turbo frequently misreads as digits ("1302" -> "22", "1880" -> "8080").
+    (re.compile(r"\b1302\b"), "thirteen oh two"),
+    (re.compile(r"\b1880\b"), "eighteen eighty"),
     (re.compile(r"\bNos\.\s*(\d+)[–-](\d+)"), r"Numbers \1 to \2"),
     (re.compile(r"\bNos\.\s*(\d+)"), r"Numbers \1"),
     (re.compile(r"\bNo\.\s*(\d+)"), r"Number \1"),
@@ -248,6 +255,53 @@ def _split_sentences_safe(text: str) -> list[str]:
     return sentences
 
 
+def _split_overlong_clause_on_conjunctions(clause: str, max_words: int) -> list[str]:
+    """Fallback split for comma-less clauses exceeding max_words, keeping protected spans intact."""
+    if len(clause.split()) <= max_words:
+        return [clause]
+
+    protected_ranges = [(m.start(), m.end()) for m in PROTECTED_SPAN_RE.finditer(clause)]
+
+    def _is_protected(idx: int) -> bool:
+        return any(s <= idx < e for s, e in protected_ranges)
+
+    # Candidate split points right before coordinating/subordinating conjunctions
+    candidates: list[int] = []
+    for match in re.finditer(r"\s+(?=(?:and|while|before|which|including|alongside)\s+)", clause):
+        idx = match.start()
+        if _is_protected(idx):
+            continue
+        # Never split inside spelled-out numbers like "nineteen thousand and fifty" or "six hundred and fifty"
+        if re.search(r"\b(?:hundred|thousand|million)$", clause[:idx], re.IGNORECASE):
+            continue
+        candidates.append(idx)
+
+    if not candidates:
+        return [clause]
+
+    parts: list[str] = []
+    start = 0
+    while len(clause[start:].split()) > max_words:
+        best_split = None
+        for idx in candidates:
+            if idx <= start:
+                continue
+            prefix_words = len(clause[start:idx].split())
+            if prefix_words >= 6 and prefix_words <= max_words:
+                best_split = idx
+            elif prefix_words > max_words and best_split is None:
+                best_split = idx
+                break
+        if best_split is None:
+            break
+        parts.append(clause[start:best_split].strip())
+        start = best_split + 1
+    tail = clause[start:].strip()
+    if tail:
+        parts.append(tail)
+    return parts if len(parts) > 1 else [clause]
+
+
 def _split_long_sentence_safe(sentence: str, max_words: int) -> list[str]:
     """Split an overlong sentence at clause punctuation while keeping dates/ranges intact."""
     if len(sentence.split()) <= max_words:
@@ -272,6 +326,11 @@ def _split_long_sentence_safe(sentence: str, max_words: int) -> list[str]:
     if tail:
         clauses.append(tail)
 
+    expanded_clauses: list[str] = []
+    for clause in clauses:
+        expanded_clauses.extend(_split_overlong_clause_on_conjunctions(clause, max_words))
+    clauses = expanded_clauses
+
     if len(clauses) <= 1:
         return [sentence]
 
@@ -280,7 +339,15 @@ def _split_long_sentence_safe(sentence: str, max_words: int) -> list[str]:
     current_words = 0
     for clause in clauses:
         cw = len(clause.split())
-        if current and current_words + cw > max_words:
+        # Also split before a clause that repeats a capitalized noun already in the current chunk
+        # (e.g., "Nelson Pottery," followed by "Eagle Pottery,") to prevent Chatterbox attention loops.
+        repeats_proper_noun = False
+        if current and current_words >= 4:
+            cur_caps = {w.strip(",.;:'’") for w in " ".join(current).split() if len(w.strip(",.;:'’")) >= 5 and w[0].isupper()}
+            cls_caps = {w.strip(",.;:'’") for w in clause.split() if len(w.strip(",.;:'’")) >= 5 and w[0].isupper()}
+            if cur_caps & cls_caps:
+                repeats_proper_noun = True
+        if current and (current_words + cw > max_words or repeats_proper_noun):
             packed.append(" ".join(current))
             current = [clause]
             current_words = cw
@@ -461,17 +528,116 @@ def release_unused_memory() -> None:
         pass
 
 
-def synthesize_chunk_safe(model, text: str, max_attempts: int = 3) -> np.ndarray:
-    """Synthesize a single concise chunk with duration-rate anomaly checks and retries."""
+def _normalize_for_audit(text: str) -> list[str]:
+    """Lowercase alphanumeric word tokens for Whisper verification."""
+    cleaned = text.lower().replace("’", "'").replace("-", " ")
+    tokens = re.findall(r"[a-z0-9']+", cleaned)
+    num_map = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6"}
+    return [num_map.get(t, t) for t in tokens]
+
+
+def _find_repeated_ngrams(tokens: list[str], min_n: int = 3) -> list[str]:
+    """Detect repeated consecutive or near-consecutive 3+ word phrases (Chatterbox loops)."""
+    repeats: list[str] = []
+    for n in (5, 4, 3):
+        if len(tokens) < n * 2:
+            continue
+        for i in range(len(tokens) - n):
+            gram = tuple(tokens[i : i + n])
+            # Look ahead within a local window of 12 tokens for an exact repeat
+            for j in range(i + n, min(len(tokens) - n + 1, i + n + 12)):
+                if tuple(tokens[j : j + n]) == gram:
+                    phrase = " ".join(gram)
+                    if phrase not in repeats:
+                        repeats.append(phrase)
+                    break
+    return repeats
+
+
+def _extract_four_digit_years(text: str) -> list[str]:
+    """Extract all 4-digit historical years (1200-2099) from text, including spelled-out hints."""
+    normalized = re.sub(r"\bthirteen\s+(?:oh|o)\s+two\b", "1302", text, flags=re.IGNORECASE)
+    normalized = re.sub(r"\beighteen\s+eighty\b", "1880", normalized, flags=re.IGNORECASE)
+    return re.findall(r"\b(?:1[2-9]\d{2}|20\d{2})\b", normalized)
+
+
+def _find_immediate_stutters(tokens: list[str]) -> list[str]:
+    """Detect immediate 2-word stutters like '1937 and 1937 and'."""
+    stutters: list[str] = []
+    for i in range(len(tokens) - 3):
+        if tokens[i : i + 2] == tokens[i + 2 : i + 4]:
+            phrase = " ".join(tokens[i : i + 2])
+            if phrase not in stutters:
+                stutters.append(phrase)
+    return stutters
+
+
+def _verify_chunk_with_whisper(
+    whisper_model, arr: np.ndarray, sr: int, expected_text: str
+) -> tuple[bool, str]:
+    """Transcribe a synthesized chunk at 16 kHz and verify zero loops, accurate years, and content."""
+    import librosa
+
+    wav16 = librosa.resample(arr.astype(np.float32), orig_sr=sr, target_sr=16000).astype(np.float32)
+    segments, _ = whisper_model.transcribe(wav16, language="en", beam_size=1, vad_filter=False)
+    transcript = " ".join(s.text.strip() for s in segments).strip()
+
+    expected_tokens = _normalize_for_audit(expected_text)
+    actual_tokens = _normalize_for_audit(transcript)
+
+    # 1. Check for repeated 3+ word phrases or immediate 2-word stutters not in expected text
+    expected_repeats = set(_find_repeated_ngrams(expected_tokens))
+    actual_repeats = [r for r in _find_repeated_ngrams(actual_tokens) if r not in expected_repeats]
+    if actual_repeats:
+        return False, f"loop detected ({actual_repeats[0]!r}) in: {transcript}"
+    expected_stutters = set(_find_immediate_stutters(expected_tokens))
+    actual_stutters = [s for s in _find_immediate_stutters(actual_tokens) if s not in expected_stutters]
+    if actual_stutters:
+        return False, f"stutter detected ({actual_stutters[0]!r}) in: {transcript}"
+
+    # 2. Check all 4-digit years match in exact count and order
+    expected_years = _extract_four_digit_years(expected_text)
+    actual_years = _extract_four_digit_years(transcript)
+    if expected_years and actual_years != expected_years:
+        return (
+            False,
+            f"year mismatch (expected={expected_years}, got={actual_years}) in: {transcript}",
+        )
+
+    # 3. Check all 3-digit numbers (e.g. house numbers 962, 964, 978, 980, counts 632, 760)
+    expected_3d = re.findall(r"\b\d{3}\b", expected_text)
+    if expected_3d:
+        actual_nums = re.findall(r"\b\d+\b", transcript)
+        missing_3d = [n for n in expected_3d if n not in actual_nums]
+        if missing_3d:
+            return False, f"number mismatch (missing {missing_3d}) in: {transcript}"
+
+    # 4. Basic word-count sanity (avoid severe truncation or runaway hallucination)
+    if len(expected_tokens) >= 6:
+        ratio = len(actual_tokens) / max(1, len(expected_tokens))
+        if ratio < 0.72 or ratio > 1.32:
+            return False, f"length ratio {ratio:.2f} ({len(actual_tokens)}/{len(expected_tokens)}w) in: {transcript}"
+
+    return True, transcript
+
+
+def synthesize_chunk_safe(
+    model,
+    text: str,
+    max_attempts: int = 3,
+    whisper_model=None,
+) -> np.ndarray:
+    """Synthesize a single concise chunk with duration-rate and optional Whisper anomaly retries."""
     import torch
 
     words = max(1, len(text.split()))
+    attempts = max(max_attempts, 6) if whisper_model is not None else max_attempts
     best_arr: np.ndarray | None = None
     best_score = float("inf")
 
-    for attempt in range(max_attempts):
+    for attempt in range(attempts):
         if attempt > 0:
-            torch.manual_seed(1000 + attempt * 97 + len(text))
+            torch.manual_seed(1000 + attempt * 131 + len(text))
         with torch.inference_mode():
             wav = model.generate(text)
         arr = wav.squeeze().cpu().numpy().astype(np.float32)
@@ -488,12 +654,21 @@ def synthesize_chunk_safe(model, text: str, max_attempts: int = 3) -> np.ndarray
         if best_arr is None or score < best_score:
             best_arr = arr
             best_score = score
-        if min_wps <= wps <= max_wps and dur > 0.3:
-            return arr
-        print(
-            f"    [retry {attempt + 1}/{max_attempts}] wps={wps:.2f} ({words}w / {dur:.2f}s) for: {text[:60]}...",
-            flush=True,
-        )
+        if not (min_wps <= wps <= max_wps and dur > 0.3):
+            print(
+                f"    [retry {attempt + 1}/{attempts}] wps={wps:.2f} ({words}w / {dur:.2f}s) for: {text[:60]}...",
+                flush=True,
+            )
+            continue
+        if whisper_model is not None:
+            ok, reason = _verify_chunk_with_whisper(whisper_model, arr, model.sr, text)
+            if not ok:
+                print(
+                    f"    [whisper retry {attempt + 1}/{attempts}] {reason[:120]}",
+                    flush=True,
+                )
+                continue
+        return arr
     assert best_arr is not None
     return best_arr
 
@@ -505,6 +680,7 @@ def generate_track(
     segments: list[str],
     voice_key: str,
     ffmpeg_exe: str,
+    whisper_model=None,
 ) -> dict:
     """Synthesize all segments of a track, polish audio, encode MP3, and return manifest entry."""
     import soundfile as sf
@@ -527,7 +703,7 @@ def generate_track(
         sub_chunks = split_into_synth_chunks(spoken)
         sub_waves: list[np.ndarray] = []
         for c_idx, chunk in enumerate(sub_chunks):
-            chunk_wav = synthesize_chunk_safe(model, chunk)
+            chunk_wav = synthesize_chunk_safe(model, chunk, whisper_model=whisper_model)
             chunk_wav = apply_cosine_edge_fades(chunk_wav, sr)
             sub_waves.append(chunk_wav)
             if c_idx < len(sub_chunks) - 1:
@@ -693,6 +869,11 @@ def main() -> None:
         action="store_true",
         help="Increment per-voice revision integer (or set to 2 if absent) when regenerating tracks.",
     )
+    parser.add_argument(
+        "--whisper-verify",
+        action="store_true",
+        help="Verify every synthesized chunk with local faster-whisper (base.en) and retry loops/wrong years.",
+    )
     args = parser.parse_args()
 
     ffmpeg_exe = resolve_ffmpeg_exe()
@@ -760,6 +941,16 @@ def main() -> None:
     release_unused_memory()
     print(f"Loaded ChatterboxTurboTTS in {time.time() - t_load:.1f}s (sr={model.sr}).", flush=True)
 
+    whisper_model = None
+    if args.whisper_verify:
+        t_w = time.time()
+        from faster_whisper import WhisperModel
+
+        whisper_model = WhisperModel(
+            "base.en", device="cpu", compute_type="int8", cpu_threads=max(1, args.threads)
+        )
+        print(f"Loaded faster-whisper base.en in {time.time() - t_w:.1f}s.", flush=True)
+
     done = 0
     t_start = time.time()
     for voice_key in selected_voices:
@@ -785,10 +976,17 @@ def main() -> None:
                 segments=spec["segments"],
                 voice_key=voice_key,
                 ffmpeg_exe=ffmpeg_exe,
+                whisper_model=whisper_model,
             )
             if revision is not None:
                 entry["revision"] = revision
             manifest_tracks.setdefault(track_key, {})[voice_key] = entry
+            # Keep male/female revision parity in audioManifest.json when re-voicing a single voice
+            if args.bump_revision and len(selected_voices) == 1 and revision is not None:
+                sibling_voice = "female" if voice_key == "male" else "male"
+                sibling_entry = manifest_tracks.get(track_key, {}).get(sibling_voice)
+                if isinstance(sibling_entry, dict):
+                    sibling_entry["revision"] = revision
             write_manifest(scripts_tracks, manifest_tracks)
             gc.collect()
             try:
