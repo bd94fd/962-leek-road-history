@@ -67,15 +67,6 @@
         "Bert Bentley photographed Brittains' brick paper works on Commercial Road in August 1963. It still hummed beside Joiners Square. Today the vats and heated rollers are gone, leaving quiet canal water where miles of fine tissue once rolled off the line."
       ]
     },
-    "story:milton-canal-wharves-and-station": {
-      "slug": "story-milton-canal-wharves-and-station",
-      "segments": [
-        "Milton's Caldon Canal Wharves, Aluminium Works, and Railway Station.",
-        "Follow the Caldon Canal north-east from Bucknall and you arrive at Milton, a valley crossroads documented as early as 1724 in papers recording Milton Mill and Hugh Ford's estate. By the mid-nineteenth century, canal wharves, timber lift bridges, and the North Staffordshire Railway's Stoke-to-Leek branch turned this quiet settlement into a bustling industrial junction.",
-        "Major works lined the canal and railway sidings, including Josiah Hardman's tar-distilling and chemical works, the British Aluminium Company's Milton rolling mills, and Bullers' electrical porcelain works. During the Second World War, Bucknall residents sheltering from the August 1942 bomb behind Heath House Lane believed the aircraft had been aiming for those aluminium mills up the canal. Nearby, St Philip and St James's church, opened in 1865, and local schools served the growing village.",
-        "Narrowboats from Johnson Brothers' fleet and local canal traders worked Milton's wharves well into the twentieth century. Bert Bentley's 1964 photographs captured the bridges, works, and Milton Station shortly before passenger trains ended. Today, walking or cycling past Carmountside to Milton Bridge and Foxley Bridge still traces the exact line where rail and water met."
-      ]
-    },
     "story:when-bombs-fell-1942": {
       "slug": "story-when-bombs-fell-1942",
       "segments": [
@@ -178,10 +169,12 @@
     "story:hanley-park-and-joiners-square": {
       "slug": "story-hanley-park-and-joiners-square",
       "segments": [
-        "Hanley Park, Joiners Square, and the Southern Leek Road Corridor.",
-        "Heading south-west along Leek Road and the Caldon Canal brings you into the wider southern corridor gateway around Joiners Square and Hanley Park, linked to Bucknall and Trent Terrace by the same turnpike road, towpath, and bus routes. Archival deeds and notices trace Joiners Square from an 1863 ceramic patent and 1867 Honey Field conveyance through Bullers' Joiners Square Works and the Grade Two listed Church of All Saints.",
-        "Just beyond Joiners Square lies Hanley Park, designed by celebrated landscape architect Thomas H. Mawson and opened in 1897 as one of the finest Victorian municipal parks in England. Protected today as a Grade Two Star Registered Park and Garden and a Conservation Area, its sixty-plus acres weave a boating lake, main pavilion, bandstand, boathouse, and ornamental bridges directly across the Caldon Canal.",
-        "Follow the towpath south-west from Ivy House Lift Bridge past Joiners Square, and you walk straight beneath the park's bridges to emerge beside Mawson's restored Pavilion and Bandstand. From 1931 aerials and 1963 photographs of nearby bottle-oven potteries to today's restored gardens, this corridor shows how Victorian civic pride turned an industrial valley into lasting green space."
+        "Thomas Mawson's Green Oasis: Hanley Park and Northwood's 1907 Jubilee.",
+        "For much of the nineteenth century, the ground between Joiners Square and Shelton was scarred by clay pits and spoil heaps. Bottle ovens at Cauldon Place and Bullers' Works threw soot over nearby yards. Hanley's town leaders vowed their potters deserved green trees and clean water.",
+        "They hired park planner Thomas Mawson to work a minor miracle. Opened in 1897, Hanley Park wove sixty acres of lawns, a boating lake, a grand pavilion, and a bandstand around the working Caldon Canal. Stone bridges carried Sunday crowds right over boats hauling flint and clay.",
+        "Old views from 1931 and 1963 catch that sharp contrast. Green walks and white rowing boats gleamed just yards from the smoking cones of Bullers' works and Cauldon Place. Off Hampton Street, one lone bottle oven still stands beside the park edge.",
+        "Ten years after Hanley Park opened, the town threw another party. In 1907, Hanley marked fifty years since its 1857 town charter by opening Northwood Park above Bucknall Old Road. Neat rows like Park Terrace soon lined Baskerville Road to share the fresh hill air.",
+        "Today, Hanley Park shines after a full repair as one of England's finest Victorian town parks. Together with Northwood Park's hilltop grass, these two green spaces prove civic pride could heal hard-worked clay ground."
       ]
     },
     "story:deep-pit-sneyd-and-mossfield-disasters": {
@@ -231,19 +224,23 @@
     "story:village-school-and-st-marys": {
       "slug": "story-village-school-and-st-marys",
       "segments": [
-        "Bucknall's Three-Hundred-Year-Old Village School and St Mary's Church.",
-        "Bucknall is far older than the brick terraces of Stoke-on-Trent below it. In 1086, William the Conqueror's surveyors entered it in the Domesday Book as Buchenole, and early chapel life surfaces in the 1536 Thomas Adams will and 1563 Return. John Ward's 1843 history records St Mary the Virgin's 1718 stone rebuilding, before Hanley architects Ward and Son rebuilt the church again in 1856, where Primitive Methodist co-founder Hugh Bourne was baptised.",
-        "In 1719, local benefactor William Shallcross left a five-pound yearly rent-charge on Blakelow Farm so twelve poor Bucknall children could learn to read and write for free. White's 1834 directory shows George and Jane Bentley running the Bucknall school together, linking to George Bentley as National schoolmaster in 1851. By 1868, Henry Ward built a replacement school 150 yards away on land donated by John Tomlinson, expanding in 1871 until rolls reached 428 school places by 1892.",
-        "Three kilometres south-east on Hayes Lane stands Grade II Ford Hayes Farmhouse, birthplace of Hugh Bourne in April 1772. For centuries, St Mary's at Bucknall and St Chad's at Bagnall shared life as the united parish of Bucknall-cum-Bagnall, from 1670 Hearth Tax rolls through the 1938 grant serving Abbey Hulton. Two open trails remain: did the timber chapel before 1718 leave medieval stone beneath St Mary's floor, and where exactly did the Bentleys' 1834 schoolroom stand?"
+        "St Mary's Bucknall, St Chad's Bagnall and the Medieval Parish Split.",
+        "Bucknall was already an old farming ridge when Norman clerks wrote it down as Buchenole in 1086. By 1536, local wills mention its chapel of ease under Stoke-upon-Trent. For centuries, families climbed the hill to a plain timber house of prayer.",
+        "In 1718, the parish replaced those wooden walls with stone. A Latin carving inside St Mary the Virgin boasted that timber had turned to stone under curate Samuel Lea and warden William Adams. In 1856, Hanley builders Ward and Son raised the church again in sturdy Victorian stone.",
+        "High on the windy ridge three miles north-east stood Bucknall's twin chapelry, St Chad's at Bagnall. Together they formed the joint parish of Bucknall with Bagnall, paying tithes side by side. In 1807, Parliament split the pair from Stoke-upon-Trent to create their own rectory.",
+        "Step onto Bagnall village green and history crowds close around St Chad's tower. Eleven protected landmarks huddle within a few paces. They range from a medieval wayside cross and chest tomb to Bagnall Hall, the Stafford Arms, and the stone Well House over Bagnall Springs.",
+        "Yet one old print puzzle still catches sharp eyes. In 1831, writer Samuel Lewis logged exact mileages for Bagnall and Bucknall. Somehow he misprinted nearby Norton-on-the-Moors church as St James instead of St Bartholomew, proving even printed books kept parish secrets."
       ]
     },
     "story:corridor-inns-and-pubs": {
       "slug": "story-corridor-inns-and-pubs",
       "segments": [
-        "Corridor Inns and Pubs: Bowling Green, Red Lion, and Travellers Rest.",
-        "Long before community centres or civic halls existed, local alehouses and roadside inns were the everyday meeting rooms of the Bucknall and Leek Road corridor. Staffordshire Quarter Sessions recognisances record licensed alehouses as early as 1618, while deeds from 1788 to 1856 trace Bucknall's Bowling Green Inn alongside the 1878 sale of the Far Green Plough Inn. White's 1834 directory names the Red Lion under William Ford, the Bowling Green under Ralph Scragg, the Dog and Partridge under Joseph Scragg, and John Brownsword's beerhouse and blacksmith shop.",
-        "Through the nineteenth and early twentieth centuries, corridor pubs doubled as benefit-club headquarters, auction rooms, and even coroner's courts. Official notices record friendly societies gathering at the Travellers Rest in Bucknall and the Trent Tavern. In May 1881, the unlisted Red Lion Inn on Ruxley Road, photographed boarded-up and fire-damaged in late 2017, hosted the harrowing coroner's inquest into the Lillydale Colliery disaster just 200 metres away.",
-        "South-west along Leek Road toward Hanley, a 7 December 1875 London Gazette notice gives statutory proof of the Botteslow Arms Inn kept by beerseller James Dabbs. Together with brewery records and photographs from the 1960s to the 2010s, these inns anchored everyday social life for pottery workers and miners. Two open questions remain: did William Ford's 1834 Red Lion occupy the same Ruxley Road plot, and when did the Botteslow Arms finally close?"
+        "Last Orders Along the Valley: Alehouses, Corridor Inns and Brewery Wars.",
+        "Long before community centres or town halls existed, roadside alehouses were the valley's meeting rooms. County magistrates logged licensed alehouses across north Pirehill as early as 1618. Deeds from 1788 already name Bucknall's Bowling Green Inn beside the village lanes.",
+        "An 1834 trade directory lets us peek through Bucknall's taproom doors. William Ford kept the Red Lion, Ralph Scragg ran the Bowling Green, and butcher Joseph Scragg pulled pints at the Dog and Partridge. Nearby, blacksmith John Brownsword ran a combined forge and beerhouse.",
+        "Victorian pubs hosted far more than a quiet pint after a pit shift. Benefit clubs held their monthly meetings at the Travellers Rest and the Trent Tavern. In May 1881, the Red Lion on Ruxley Road even became a solemn coroner's court for the victims of the Lillydale Colliery disaster just 200 metres away.",
+        "Down the hill toward Hanley, rival regional brewers fought hard for every tap. Parker's Burslem Brewery and Ind Coope bought up tied houses along the turnpike, while beerseller James Dabbs ran the Botteslow Arms Inn on Leek Road by 1875. Every corner from the Ash Inn to the Vine Inn had its regulars.",
+        "Many of those brick locals have since called last orders, including the Red Lion after a 2017 fire. Yet the Travellers Rest and Trent Tavern still remind passers-by how much valley life unfolded over a scrubbed wooden table."
       ]
     },
     "story:bucknall-hospital-and-ash-hall": {
@@ -282,10 +279,12 @@
     "story:bagnall-and-corridor-churches": {
       "slug": "story-bagnall-and-corridor-churches",
       "segments": [
-        "Bagnall St Chad and the Corridor Churches.",
-        "High on the ridge north-east of Bucknall lies Bagnall, linked to Bucknall for centuries as the united parish of Bucknall-cum-Bagnall. Seventeenth-century Hearth Tax rolls, the combined tithe file, Lambeth Palace's parish map, Staffordshire Record Office faculties, and Bagnall Hall deeds anchor the village's medieval and early-modern roots.",
-        "Eleven Grade Two listed structures cluster around Bagnall village green, led by the Church of St Chad, its churchyard cross and chest tomb, Bagnall Hall with its barn and perimeter wall, the medieval Village Cross, the Stafford Arms and St Chad's House, the Well House to Bagnall Springs, Bank Farmhouse, and the village K6 telephone kiosk.",
-        "As interwar and post-war housing estates expanded along the Leek Road corridor, new Catholic and Anglican parishes grew to serve thousands of incoming families. Official parish archives and eight London Gazette notices from 1894 to 1961 verify marriage registrations and endowments for St George's at Birches Head in 1924 and 1928, the Abbey Hulton Estate in 1938, St Andrew's at Sneyd Green in 1939 and 1956, Our Lady and St Benedict's at Abbey Hulton in 1941, and St Maria Goretti's at Bentilee in 1961."
+        "New Parishes for Growing Estates: Birches Head, Abbey Hulton and Bentilee Churches.",
+        "As new red-brick estates climbed across Birches Head, Abbey Hulton, and Bentilee, church builders followed the bricklayers. Families leaving crowded Hanley streets needed nearby rooms for weddings, christenings, and youth clubs. Over seventy years, a ring of modern parishes took shape.",
+        "Catholic families first looked to the tall Church of the Sacred Heart on Jasper Street, registered for weddings in 1891. As outer estates grew, Birches Head and Abbey Hulton split off in 1923. Later came Our Lady and St Benedict in Abbey Hulton, then St Maria Goretti in Bentilee in 1961.",
+        "In Birches Head, St Matthew's grew from an early mission into a full parish with its own map in 1954. Builder Tom Foster and Sons finished the new brick church in 1959. Inside, stained glass still honours local men lost in the First World War.",
+        "Methodists and Anglicans built side by side across the same ridges. Abbey Hulton Primitive Methodist Church opened for weddings in 1932, and Carmountside Methodist served Abbots Road from 1954 to 1979. St Andrew's anchored Sneyd Green while St Stephen's gave post-war Bentilee an Anglican hub.",
+        "Parish lines kept shifting to match real streets. In May 1980, a formal order redrew the border between All Saints Hanley and Bucknall. None of these estate churches carry listed status, yet their halls held the daily joys and grief of thousands of homes."
       ]
     },
     "story:hazelhurst-aqueduct-and-upper-caldon": {
@@ -398,10 +397,12 @@
     "story:962-leek-road-trent-terrace": {
       "slug": "story-962-leek-road-trent-terrace",
       "segments": [
-        "Number 962 Leek Road and the 41 Bays of Trent Terrace.",
-        "Built around 1900 along the old Abbey Road turnpike, Trent Terrace is an unbroken row of 41 Edwardian red-brick bays. Twenty-one southern bays run north from the bridge to a central pedestrian passage, followed by twenty northern houses. Number 962 sits at bay thirteen from the River Trent bridge, backing directly onto the old Biddulph Valley mineral railway.",
-        "Historic records from 1911 to 1983 bring nine named neighbours along the terrace into focus. They include John Frederick and Annie Matthews in the 1911 census, Private Francis James Leese, Sam Brereton, George Henry Dutton, and Frank Proctor at Number 77. At 61 Trent Terrace lived clean-air pioneer Alderman George James Timmis, Lord Mayor of Stoke-on-Trent in 1937 and 1938, alongside later neighbours at Numbers 964, 978, and 980.",
-        "In the early 1950s, Stoke-on-Trent absorbed Trent Terrace, Abbey Terrace, and Abbey Road into one continuous Leek Road numbered in the nine hundreds and one thousands. Early residents had used low mixed terrace numbers between 16 and 81, so the original pre-1950s terrace number for Number 962 still awaits older title checks. Walk thirteen bays north from the River Trent bridge today to spot the matching brick lintels, cellar grilles, and central passage."
+        "Forty-One Bays on Leek Road: The Residents, Lord Mayor and Mysteries of Trent Terrace.",
+        "Built around 1900 beside old Abbey Road, Trent Terrace sweeps in one unbroken line of forty-one brick bays. Twenty-one southern homes climb from 938 to 978 Leek Road. Beyond a narrow middle entry, twenty northern bays run from 980 to 1018.",
+        "Count thirteen bays north from the River Trent bridge to reach 962 Leek Road. Behind the back walls once ran the Biddulph Valley coal line, shaking cups as wagons rolled past. Nearby deeds name Charles James Homer's sawmill estate, yet whether this row stood on his land stays unproven.",
+        "Old records bring nine real neighbours back to life from 1911 through 1983. John and Annie Matthews lived here alongside Francis James Leese, Sam Brereton, and Frank Proctor at old number 77. Clean-air champion George James Timmis lived at 61 Trent Terrace while Lord Mayor in 1937.",
+        "In the early 1950s, every front door changed number overnight. A March 1955 council booklet folded Trent Terrace and Abbey Road into one long Leek Road. Later notices pin May Billings at 964, Mary Jane Lawton at 978, and Arthur Bratt Chell at 980.",
+        "That sudden shift left an eerie gap at bay thirteen. Early homes used mixed low numbers from 16 to 81. Nobody has yet proved which old number belonged to 962 Leek Road, so the house keeps its first name locked behind red brick."
       ]
     },
     "story:hardmans-tar-works-milton-works": {
@@ -418,10 +419,12 @@
     "story:bentilee-ubberley-postwar-renewal": {
       "slug": "story-bentilee-ubberley-postwar-renewal",
       "segments": [
-        "Bentilee, Ubberley, and Dividy Road: Post-War Renewal.",
-        "East and south-east of Bucknall village, Dividy Road, once called Longton Road, became the gateway to one of Stoke-on-Trent's largest post-war housing renewals. Planning and clearance schemes from the 1930s led to the 1951 Ubberley Road housing order. Soon thousands of families moved into modern council homes along Beverley Drive, Ubberley Road, and Dawlish Drive.",
-        "Building a whole new community brought everyday civic milestones for local residents. In 1959, Parliament heard questions about opening a sub-post office for Ubberley, and in 1962 the National Coal Board agreed with the council to house incoming mineworkers. New churches, pubs such as The Hollybush, Bentilee Community Centre, and regular Stoniers and PMT buses down Dividy Road linked the new estates to Hanley.",
-        "Post-war renewal also transformed the air people breathed across the hillside. Building on a 1950 atmospheric pollution study, Clean Air Smoke Control Orders in 1962 and 1966 steadily cleared coal smoke between Bucknall, Ubberley, and Bentilee. Protected allotments beside the Caldon Canal and regeneration along Bucknall New Road reshaped the valley floor."
+        "From Slum Clearance to New Estates: Abbey Hulton, Bentilee and Ubberley Rebuilt.",
+        "Between the wars, Stoke-on-Trent set out to clear its dampest back-to-back rows. Town plans in 1925 and clearance orders in 1935 and 1936 opened the way for hilltop estates. In Abbey Hulton, the council and the Sutton Dwellings Trust built bright homes with real gardens.",
+        "After the Second World War, the pace jumped fast. A 1951 housing order at Ubberley and Hanley purchases launched one of Britain's largest post-war council estates. Thousands of families unpacked along Beverley Drive, Ubberley Road, and Dawlish Drive, trading yard privies for indoor baths.",
+        "Moving onto open hills brought real growing pains too. In 1959, local MPs pressed Westminster for a sub-post office to serve Ubberley homes. In 1962, the National Coal Board signed a council deal so incoming miners could settle on the new estates.",
+        "Year by year, bricks turned into real neighbourhoods. New schools, churches, pubs like The Hollybush, and Bentilee Community Centre filled the week. Red PMT and Stoniers buses hummed down Dividy Road, linking the hilltop rows back to Hanley's shops and potbanks.",
+        "Even the sky cleared above the new roofs. After a 1950 air study, Smoke Control Orders in 1962 and 1966 cut coal smog across Bucknall, Ubberley, and Bentilee. When MP Robert Cant spoke on renewal years later, a whole generation had grown up under cleaner air."
       ]
     },
     "story:hanley-etruria-gasworks-and-junction": {
@@ -435,22 +438,15 @@
         "Smoke Control Orders in 1962 and 1966 banned raw coal smoke across Northwood and Bucknall. By the mid-1970s, the old 1894 power station and Cromer Road Destructor had closed. Blue skies returned where yellow winter fog once hid whole streets."
       ]
     },
-    "story:corridor-poor-law-unions-and-workhouses": {
-      "slug": "story-corridor-poor-law-unions-and-workhouses",
-      "segments": [
-        "Corridor Poor Law Unions and Victorian Workhouses.",
-        "Before the welfare state, families along the Leek Road and Caldon Canal corridor lived across three neighbouring Poor Law Unions. While Bucknall and Bagnall lay in Stoke-upon-Trent Registration District, the northern side was split in two. Leek Poor Law Union covered Norton-in-the-Moors and Milton, while Wolstanton and Burslem Union covered Burslem, Chell, and the Lordship of Abbey Hulton.",
-        "Early Victorian records for the Leek Union begin in 1834, tracing workhouse plans, an 1858 mortality report, and an 1889 sanitary order. Its sturdy Victorian union workhouse on Ashbourne Road in Leek still stands today. Visitors know the Grade Two listed building now as Staffordshire Moorlands Hospital.",
-        "On the western flank, Wolstanton and Burslem Union began amid sharp local debate. In October 1836, Assistant Poor Law Commissioner Richard Hall overruled a bid for a separate Wolstanton workhouse, and by June 1838 the union recorded 124 able-bodied paupers. Later sanitary and highway orders in the 1870s and 1880s shaped the workhouse site on Turnhurst Road at Chell, later Westcliffe Hospital."
-      ]
-    },
     "story:corridor-nonconformist-chapels": {
       "slug": "story-corridor-nonconformist-chapels",
       "segments": [
-        "Nonconformist Chapels, Methodism, and Religious Dissent.",
-        "Long before Trent Terrace was built, Nonconformist chapels anchored community life between Bucknall, Eastwood Vale, Shelton, and Hanley. Birth and baptism registers from 1786 onward trace Independent, Methodist New Connexion, and Wesleyan families across the valley. Key congregations gathered at Hanley Tabernacle, Bethesda Chapel on Albion Street, rebuilt in 1819, Hope Chapel in Shelton, and Stoke Wesley Chapel.",
-        "On Census Sunday, 30 March 1851, the Ecclesiastical Census captured the remarkable scale of local dissent. Bethesda Chapel in Shelton drew 632 morning and 760 evening worshippers, while Hanley Tabernacle recorded 310 in the morning and 250 in the evening. Eastwood Vale Methodist Chapel, built around 1827, logged 126 afternoon worshippers alongside chapels in Bucknall, Brunswick Presbyterian, New Street Baptist, and the Friends Meeting House.",
-        "Marriage registrations trace these congregations across more than a century, starting with Hanley Tabernacle and Bethesda Chapel in 1837. Following Methodist union in 1929, new registrations opened in 1932 for Abbey Hulton Primitive Methodist and Clifford Street Baptist Church in Hanley. Later closures came on Ruxley Road in Bucknall in 1965 and 1968 and Cauldon Road in 1971, yet Grade Two Star Bethesda still commands the Hanley skyline."
+        "Hugh Bourne, Bethesda and the Nonconformist Chapel Boom.",
+        "In April 1772, a carpenter's son named Hugh Bourne was born at Ford Hayes Farm east of Bucknall. Baptised at St Mary's, he grew up to co-found Primitive Methodism. His open-air preaching spoke straight to miners and potters and sparked a wave of chapel building.",
+        "In Hanley, Bethesda Chapel rose on Albion Street in 1819 on a grand scale. Locals soon nicknamed it the Cathedral of the Potteries. Early birth books also trace Hanley Tabernacle, Hope Chapel in Shelton, and Stoke Wesley Chapel, all built from workers' weekly coins.",
+        "On one Sunday in March 1851, national church counts froze that boom in ink. Bethesda packed 632 morning and 760 evening worshippers into its sweeping seats. Hanley Tabernacle drew 560, Eastwood Vale logged 196, and Bucknall's own 1821 chapel stood nearby.",
+        "Across Stoke-upon-Trent, official counts listed 40,723 seats for 84,027 townspeople. Methodists, Baptists, Independents, and Quakers on Thomas Street all sang within earshot of each other. Even Hanley's Secular Club found a strong local voice from 1884 onward.",
+        "After the 1929 Methodist union and post-war clearance, smaller chapels on Ruxley Road and Cauldon Road shut their doors. Yet Bethesda's clean stone front still commands Albion Street. Bucknall's chapel roots show how working people built pride with their own hands."
       ]
     },
     "story:corridor-home-front-civil-defence": {
@@ -467,10 +463,12 @@
     "story:corridor-post-office-savings-building-societies": {
       "slug": "story-corridor-post-office-savings-building-societies",
       "segments": [
-        "Post Offices, Telephone Exchanges, and Corridor Building Societies.",
-        "Between 1856 and 1911, official Post Office Guides trace how modern communications reached every settlement along the Leek Road corridor. Hanley gained its office in 1856, Milton by 1868, Northwood by 1875, Bucknall Money Order and Savings Bank by 1881, Bucknall Telegraph by 1902, and Bucknall Road sub-office by 1911. In Hanley, builders Messrs Meiklejohn won the September 1904 contract for the new Post Office, which opened on 24 October 1906.",
-        "Parliamentary debates between 1899 and 1959 follow the human side of postal, telegraph, and telephone work in the Potteries. They cover Hanley telegraph staffing in 1905, the 1909 to 1912 transfer of National Telephone Company staff, and Hanley's 1928 automatic telephone exchange conversion. Later came the 1959 debate over Stoke-on-Trent's New Central Post Office, alongside wartime savings drives and the 1966 Joiners Square National Savings campaign.",
-        "Mutual building societies financed working-class home ownership across the same streets for nearly 140 years. Local societies included Hanley and Shelton Provident from 1841, Hanley Starr-Bowkett, Stoke-on-Trent Permanent, North Staffordshire Permanent Economic, and Hanley Economic Building Society from 1913 to 1980. Hanley Economic gained trustee status on 19 June 1959, while Stoke-on-Trent Permanent transferred to Britannia in September 1980."
+        "Penny Banks, Building Societies and the Post Office Counter.",
+        "Every letter, wire, and sixpence tucked into a savings book crossed a local post counter. Official postal lists trace offices climbing out from Hanley in 1856 to Northwood by 1875. By 1881, Bucknall village ran its own Money Order and Savings Bank desk, adding a telegraph wire later.",
+        "In Hanley, rising mail and phone calls needed bigger rooms. A grand new Hanley Post Office opened in October 1906, while phone staff joined Post Office service by 1912. In 1928, Hanley switched over to automatic telephone exchanges.",
+        "Behind those counters ran a steady habit of thrift. Wartime savings drives in 1917 and a 1966 Joiners Square push urged every home to save. Along streets like Holdcroft Road and Bucknall Road, small post shops handled pensions, stamps, and children's penny books.",
+        "Bigger dreams — buying a brick house outright — belonged to mutual building societies. Starting with Hanley and Shelton Provident in 1841, clubs like Stoke-on-Trent Permanent in 1853 and Hanley Economic in 1913 turned weekly deposits into home loans. Starr-Bowkett clubs even drew lots for interest-free mortgages.",
+        "In time, small local societies joined wider names. Stoke-on-Trent Permanent merged with Britannia in 1980, while Hanley Economic won trustee status in 1959 and still trades today. On Leek Road, Royal Mail's sorting office kept that old post lifeline running into the 1990s."
       ]
     },
     "story:shelton-bar-ironworks-and-corridor-industry": {
@@ -487,19 +485,23 @@
     "story:corridor-policing-courts-and-elections": {
       "slug": "story-corridor-policing-courts-and-elections",
       "segments": [
-        "Bucknall and Hanley Policing, Magistrates, Coroners, and Elections.",
-        "From early Victorian policing to post-war elections, local courts and civic offices shaped how Bucknall and Hanley were governed. After early criminal inquiries including an April 1837 Hanley canal case, Parliament passed the 1839 Stipendiary Justice Act to appoint a salaried professional magistrate. On 16 May 1845, an Order in Council created Number 1 Hanley Coroner District under William Harding, who handled mining inquests across the coalfield.",
-        "Hanley won its own Separate Court of Quarter Sessions by 1880 and elected William Woodall as its first Member of Parliament on 18 December 1885, later returning miners' leader Enoch Edwards in 1910. Following the 1910 Federation of the Six Towns, local divisions merged into the Stoke-on-Trent Borough Police Force. Sworn in as a magistrate on 27 September 1920, Lucy Wedgwood kept a vivid Hanley Police Court Diary from 1920 to 1924.",
-        "Parliamentary representation and local justice continued evolving throughout the twentieth century. Polling district orders in 1896 and 1913 sat alongside the Representation of the People Acts of 1918 and 1948 and the 1945 Stipendiary Justice Act. Later milestones included the 1953 to 1954 Boundary Commission review, New Year Honours for Stoke-on-Trent City Police in 1951, and a 1959 Commons civil defence policing debate."
+        "Magistrates, Ballot Boxes and Lucy Wedgwood JP: How Hanley Governed.",
+        "How do you police six fast-growing towns? Early canal crimes exposed weak parish constables, so Parliament passed an Act in 1839 naming a paid magistrate. In May 1845, Hanley gained its own coroner district under William Harding, whose 1851 pit-inquest letters survive.",
+        "Hanley soon won strong civic powers of its own. The borough gained Quarter Sessions by 1880 and chose pottery boss William Woodall as its first MP in 1885. By 1910, voters backed miners' leader Enoch Edwards, showing the rising voice of the pits.",
+        "That same year, the Six Towns joined into one borough of Stoke-on-Trent. Hanley Borough Police merged with county officers into one city force. Wartime tensions tested them hard, sparking a 1917 Commons clash over policing a rally at Victoria Hall.",
+        "Three years later, a quiet shift took place on the bench. On 27 September 1920, Lucy Wedgwood was sworn in as a woman Justice of the Peace. Her Hanley Police Court Diary through 1924 logs daily cases with sharp eyes and warmth.",
+        "Voting maps and court laws kept shifting through the 1918 and 1948 reforms and the 1945 Justice Act. From Fenton's stone court house to Hanley Town Hall and Finney Gardens, local law took shape case by case."
       ]
     },
     "story:corridor-friendly-societies-unions-whitley-council": {
       "slug": "story-corridor-friendly-societies-unions-whitley-council",
       "segments": [
-        "Friendly Societies, Co-ops, Strikes, and Britain's First Whitley Council.",
-        "Between 1843 and 1934, Bucknall, Northwood, and Hanley families built dense networks of mutual aid to weather sickness, lock-outs, and slack trade. Local groups included the Staffordshire Potteries Co-operative Society, Shelton and Northwood Loan Societies, and the North Staffordshire Provident Friendly Society. Directly on the road linking Trent Terrace to Hanley, the Oddfellows Juvenile Friendly Society met at 16 Bucknall Road in February 1899.",
-        "In the potbanks and pits, workers organised trade societies from Flat Pressers and Mould Makers in 1873 to the National Society of Pottery Workers and Colliery Overmen. Just as Trent Terrace opened in 1900, the Potteries Earthenware Strike ran from 26 March to 28 May. It involved 20,000 workers and 640,000 lost working days, reshaping industrial relations across Stoke-on-Trent.",
-        "Those hard-fought disputes gave rise to a national industrial landmark. After the 1912 coal strike and 1916 wartime arbitrations, Parliament confirmed on 23 April 1918 that pottery had formed Britain's very first National Joint Industrial Whitley Council. Collective bargaining endured into the 1930s, even as the 1926 coal lock-out brought severe losses and 35 to 40 shillings weekly wage struggles to North Staffordshire collieries."
+        "The Workhouse Shadow: Poor Law Unions, Strikes and the First Whitley Council.",
+        "Before the welfare state, losing a week's wages could push a family toward the parish workhouse. Along this valley, which side of a brook you slept on decided your fate. Bucknall belonged to Stoke's union, Milton looked north to Leek, and Abbey Hulton answered to Wolstanton and Burslem.",
+        "Those stone workhouses cast a grim pall across every terrace. In 1836, Wolstanton overseers begged for a separate house, but officials refused. By June 1838, one stark return listed 124 able-bodied paupers in their care, while the Leek union rose on Ashbourne Road.",
+        "To stay clear of the workhouse gates, workers pooled pennies in friendly societies and loan clubs. From the 1850s onward, Northwood, Shelton, and Bucknall families joined the Oddfellows, Ancient Shepherds, and provident clubs. Sick pay and funeral grants kept pride alive when pots went unsold.",
+        "In the potbanks and pits, solidarity turned fierce. Trade societies grew among flat pressers, mould makers, and miners. Between March and May 1900, twenty thousand earthenware workers walked out, losing 640,000 working days in a bitter fight over pay.",
+        "Out of that pain came a national first. After the 1912 coal strike and wartime talks, pottery became Britain's first industry to launch a National Joint Industrial Whitley Council in 1918. Even through the grim 1926 coal lock-out, workers proved that collective voice could beat the workhouse threat."
       ]
     },
     "story:bucknall-farms-allotments-charities": {
@@ -527,28 +529,34 @@
     "story:corridor-sporting-grounds-and-clubs": {
       "slug": "story-corridor-sporting-grounds-and-clubs",
       "segments": [
-        "Port Vale, Sun Street Greyhounds, and Corridor Sporting Clubs.",
-        "Between Hanley, Northwood, and Milton, working-class leisure grew around football grounds, greyhound tracks, cricket fields, and bowling greens. Company files trace Burslem Portvale Football and Athletic Company from 1886 and Port Vale Association Football Club from 1897. A 1906 team photograph, a December 1907 Cobridge meeting notice, a 1937 aerial view of the Old Recreation Ground in Hanley, and 1950 parliamentary debates follow the club’s move out of Hanley.",
-        "A short walk away on Sun Street, Northern Greyhound Racers Hanley Limited incorporated in 1927 on the former brick and marl works site and ran Hanley’s greyhound stadium for nearly four decades. Aerofilms aerial photography from June 1935 and a 1945 view capture the oval track. Parliamentary debates in 1947 and 1962 noted shifting betting laws before 1964 official notices recorded the company’s voluntary winding-up.",
-        "Neighbourhood clubs sustained everyday recreation across the same corridor. Records preserve Hanley Bowling and Recreation Club from 1885, Bernard and J F Meakin’s North Staffordshire cricket scrapbooks, railway bowls medallions from 1922, and Milton Recreation and Bowling Club in June 1964. Harriet Slater’s 1954 parliamentary questions pressed for Stoke-on-Trent school playing fields, and in April 1977 the city joined four national urban leisure action-research areas."
+        "Saturday Roar: Port Vale, Sun Street Greyhounds, Abbey Hulton United and Meakin's Cricket.",
+        "When the Saturday factory horn blew down the valley, clay aprons came off and scarves went on. For decades, Hanley's Old Recreation Ground was home to Port Vale Football Club. Club files run back to 1886 and 1897, and a 1937 aerial view shows packed stands right beside town.",
+        "Just streets away on Sun Street, floodlights lit up another Saturday night thrill. In 1927, Northern Greyhound Racers turned an old brick and marl pit into a loud oval track. Crowds cheered the dogs for nearly forty years until the firm wound up in 1964.",
+        "In summer, bat met ball on works and village grounds. Near Ivy House and Leek Road, J and G Meakin's Cricket Club gave potters their own square. Bernard Meakin's cricket score books sit alongside bowls clubs from Hanley in 1885 to Milton.",
+        "Local football pride stayed fierce after Port Vale moved to Burslem in 1950. Up the valley, Abbey Hulton United kept local football strong on Birches Head Road. In August 2025, the club reached the FA Cup first qualifying round for the first time in 78 years.",
+        "From railway bowls medals in the 1920s to MPs backing Stoke-on-Trent playing fields in 1954, sport bound working streets together. Every cheer from a touchline or boundary rope turned a hard week into shared joy."
       ]
     },
     "story:hanley-markets-halls-and-theatres": {
       "slug": "story-hanley-markets-halls-and-theatres",
       "segments": [
-        "Markets, Halls, and Theatres of Hanley.",
-        "At the western end of the Bucknall-to-Hanley road, Hanley grew into the civic and commercial centre of the Potteries through parliamentary statutes: the Hanley Market Act 1813, the Hanley and Shelton Improvement Act 1825, and the Hanley Borough Charter Amendment Act 1857. Enrolled deeds and Board of Health correspondence trace Lower Market Place, the Market Trustees, Hanley Town Hall, and the 1849 trust deed founding the North Staffordshire Museum and Pottery Mechanics Institute.",
-        "Public life centred on Market Square, Fountain Square, and the civic halls around Albion Street. Beresford Hope delivered his 1863 lecture The World’s Debt to Art at Hanley Town Hall. Victoria Hall hosted major political demonstrations in 1893 and 1903 and featured in a December 1917 parliamentary question, while Aerofilms views from June 1929 and May 1937 capture the bustling geometry of Market Square and Fountain Square.",
-        "Live theatre anchored Hanley’s evening economy for generations. Digitised 1879 playbills printed on Market Street record Theatre Royal, Hanley under lessee James Elphinstone, while company files trace Grand Theatre Hanley and The Theatre Royal Hanley. In November 1949 Hugh Fraser challenged the refusal of a post-fire rebuilding licence for the Theatre Royal, and in June 1993 Stoke-on-Trent designated the Albion Street Conservation Area encompassing Hanley Town Hall, Victoria Hall, and Bethesda Methodist Church."
+        "Footlights in the Smoke: Hanley Market Hall, Theatre Royal and Victoria Hall.",
+        "Climb Bucknall New Road out of the valley and Hanley's town heart burst into view. Parliament granted Hanley its Market Act in 1813, an Improvement Act in 1825, and a Borough Charter in 1857. Around Market Square and Tontine Street, stalls teemed with meat, cloth, and pots.",
+        "Books and politics crowded right next to the market baskets. In 1849, trustees set up the Pottery Mechanics Institute, and Hanley Town Hall hosted art talks in 1863. Over on Bagnall Street, grand Victoria Hall shook with roaring rallies in 1893.",
+        "Aerial shots from 1929 and 1937 freeze the tight grid of Market Square and Fountain Square at full tilt. Shoppers rode in from Bucknall, Northwood, and Abbey Hulton on trams and buses. Even in wartime, Victoria Hall stayed at the centre of heated public debate.",
+        "After dark, live theatre stole the show. Printed bills from 1879 advertise shows at Theatre Royal under James Elphinstone, while the Grand Theatre drew crowds from 1920 onward. Disaster hit in 1949 when fire gutted Theatre Royal, spurring MP Hugh Fraser to plead in Parliament for a rebuild.",
+        "Rebuilt and loved, the Theatre Royal and Victoria Hall still anchor Hanley's Cultural Quarter today. In June 1993, the council protected Albion Street's grand stone triangle as a Conservation Area. Those bright footlights in the smoke never went out for good."
       ]
     },
     "story:corridor-secondary-nursery-catholic-schools": {
       "slug": "story-corridor-secondary-nursery-catholic-schools",
       "segments": [
-        "Chalk, Milk, and Brick: Secondary, Nursery, and Catholic Schools of the Corridor.",
-        "Every weekday morning along the Leek Road corridor, satchels, chalk dust, and crates of school milk marked the rhythm of growing Potteries neighbourhoods. In 1892, Hanley School Board secured a loan for an organised science school that led directly to Hanley Municipal Secondary School, better known as Hanley High School, founded in 1894. Under the Education Act, municipal control took effect on 1 May 1903, reshaping local classrooms across Hanley and Stoke-on-Trent.",
-        "Beyond the grammar school, a ring of neighbourhood schools served every age from toddlers to teenagers. Off Keelings Road in Northwood, Grove Council and County Secondary School taught generations from 1890 through 1969, while Broom Street Council School and Broom Nursery School cared for the youngest children between 1920 and 1963. Further north, Carmountside Junior and Senior Council Schools opened in the 1930s alongside Wellington Secondary School to match expanding interwar estates.",
-        "Faith communities built parallel classrooms of their own: the Roman Catholic parish of Saints George and Martin in Birches Head maintained parish records from 1922 to 1973. After the Second World War, Stoke-on-Trent's 1944 Education Act development plans mapped new secondary and nursery places across the city, leaving Bert Bentley's 1960s schoolyard photographs as a crisp window onto everyday childhood. One open trail remains: where do the original pupil admission registers for Broom Nursery School and Birches Head's Catholic school survive?"
+        "Chalk, Slate and Subsidence: Three Centuries of Schools from Bucknall to Hanley High.",
+        "Long before state classrooms existed, one village gift opened the door to reading. In 1719, William Shallcross left a £5 yearly rent-charge on Blakelow Farm so twelve poor Bucknall children could learn for free. By 1834, George and Jane Bentley ran that schoolroom together.",
+        "As terraces multiplied, cramped rooms burst at the seams. In 1868, architect Henry Ward built a new Bucknall school 150 yards away on land given by John Tomlinson. Rolls surged from 45 pupils to 428 school places by 1891 under strict attendance rules.",
+        "Down the hill, Hanley built its own ladder of learning. An early science-school loan grew into Hanley High School in 1894, before council control arrived in 1903. Off Keelings Road in Northwood, Grove School taught local pupils for nearly eighty years until 1969.",
+        "Every corner of the valley added its own bell and playground. Hamilton Infants opened in Birches Head in 1913, Broom Nursery welcomed toddlers from 1920, and Saints George and Martin served Catholic families from 1922. Yet building over coal seams brought hidden perils.",
+        "In December 1937, Parliament debated a £6,500 coal-subsidence bill to steady Carmountside Senior School against shifting mine workings below. After the war, Hanley High moved to a new Causley Brook campus. Chalk dust, crates of milk, and braced brick walls shaped three centuries of local childhood."
       ]
     },
     "story:corridor-sanitary-ware-and-china-works": {
@@ -562,31 +570,26 @@
         "Even in 1947, Stoke's Silicosis Medical Board logged 73 new cases in one year. Sanitary ware stayed huge into 1985, when 1,100 people still worked at Twyfords. Today, calm canal banks hide the human price paid for clean white bathrooms."
       ]
     },
-    "story:hanley-power-station-and-caldon-flint-mills": {
-      "slug": "story-hanley-power-station-and-caldon-flint-mills",
-      "segments": [
-        "Coal to Kilowatts: Hanley Power Station and the Caldon Canal Flint Mills.",
-        "On 26 July 1894, Hanley threw the switches on its new Municipal Electricity Works beside the Caldon Canal, turning coal barges and condensing water into glowing streetlamps. Within a decade, municipal year books tracked capital investment climbing from forty-six thousand pounds to nearly ninety-four thousand pounds, lighting 923 consumers by 1905. Eight years later, in October 1913, the federated county borough amalgamated its electricity accounts around Hanley's central generating station.",
-        "As demand surged across North Staffordshire, electricity became a fiercely contested paper trail. Throughout the late 1930s and wartime 1940s, the North West Midlands Joint Electricity Authority fought wayleave disputes, land objections, compulsory purchase orders, and public enquiries. Parliamentary Acts of 1938, 1944, and 1946 underpinned that work until nationalisation vested the regional network into public hands in June 1947.",
-        "Sharing the very same canal banks were the grinding mills that crushed flint and stone for the Potteries. Archival deeds trace Botteslow's copyhold flint mill back to 1869 and Etruria Vale's grinding mills in 1901 to 1903. Later statutory notices follow George Goodwin and Son at Westwood Mills on Lichfield Street in 1966 and Mellor Mineral Mills drawing Caldon Canal water at Etruria Vale in 1969. One open question lingers: how many tons of North Staffordshire coal were landed by canal barge each year at Hanley Power Station and Westwood Flint Mills?"
-      ]
-    },
     "story:corridor-coops-workingmens-clubs-and-retail": {
       "slug": "story-corridor-coops-workingmens-clubs-and-retail",
       "segments": [
-        "Divi Books and Concert Rooms: Co-ops, Workingmen's Clubs, and Corridor Retail.",
-        "Long before supermarkets arrived, working families along the Leek Road corridor built their own shops and shared the profits through the cherished dividend book. Burslem Industrial Co-operative Society registered in 1852, followed by the Hanley Equitable Pioneers in 1859 and the Hanley Industrial and Provident Society in 1895. Over the next century, those neighbourhood societies ran grocery branches and the North Staffs Co-operative Dairy on Leek New Road in Sneyd Green before merging into United Co-operatives in 1983.",
-        "When factory whistles blew at the end of a shift, social life moved to the concert rooms and reading rooms of local workingmen's clubs. Company files and official notices trace the Hanley and District Working-men's Club at 1 Glass Street, Eastwood Vale Workingmen's Club on Palmerston Street, and Abbey Hulton Workingmen's Club on Blakelow Road. Nearby stood Bucknall Workingmen's Club at Grove House on Marychurch Road and the Birches Head and District Gardeners Club on Upper Oak Street, alongside Hanley shoppers browsing McIlroys Stores.",
-        "This everyday culture of thrift and fellowship carried all the way to Westminster. In June 1959, Stoke-on-Trent MP Harriet Slater rose in the House of Commons to defend co-operative penny banks where children saved coppers each week, while in 1960 and 1961 fellow local MP Ellis Smith spoke up for co-operative societies and workingmen's club licensing. Still unresolved on the trail: do surviving dividend ledgers for the Hanley Equitable Pioneers or minute books for Bucknall Workingmen's Club still exist?"
+        "Divi Books and Concert Rooms: Co-ops, Workingmen's Clubs and Corridor Retail.",
+        "Long before big chain stores arrived, working families along Leek Road built shops they owned themselves. Every loaf or bag of tea went into a dividend book, paying cash back twice a year. Burslem Co-op led the way in 1852.",
+        "Hanley Equitable Pioneers followed in 1859, and Hanley's wider provident store grew strong from 1895. Soon Co-op counters lined Abbey Hulton, Bucknall, and Northwood, fed by the dairy on Leek New Road. Those local stores ran for over a century before joining United Co-operatives in 1983.",
+        "When shift whistles blew, neighbours headed for the stages and games rooms of workingmen's clubs. Bucknall Club met at Grove House on Marychurch Road, while Abbey Hulton Club stood on Blakelow Road. Down the hill, Hanley's Glass Street club, Eastwood Vale, and Birches Head Gardeners Club stayed packed.",
+        "Trips up into Hanley brought extra sparkle too, from Ruxley Road bakers to the bright counters of McIlroys store. Yet big-town trade never beat the warmth of a local club or Co-op shop where staff knew your number.",
+        "That pride reached all the way to Westminster. In June 1959, MP Harriet Slater praised Co-op penny banks where children saved coins each week. Fellow MP Ellis Smith spoke up in 1960 and 1961 to back clubs built by ordinary neighbours for themselves."
       ]
     },
     "story:hanley-cemetery-and-victorian-parishes": {
       "slug": "story-hanley-cemetery-and-victorian-parishes",
       "segments": [
         "Closed Churchyards and New Stone: Hanley Municipal Cemetery and Victorian Parishes.",
-        "As Victorian terraced rows thickened along the Leek Road corridor, new Anglican parishes carved fresh districts out of ancient mother churches. St Mark's in Shelton gained its own ecclesiastical district in 1843 and counted 380 morning and 170 evening worshippers in the 1851 Religious Census, while Holy Trinity in Northwood recorded 136 morning and 190 afternoon attendees. Up the valley, Saints Philip and James in Milton built its National School and won four Ecclesiastical Commissioners endowment grants between 1869 and 1897.",
-        "Yet rapid industrial growth soon overwhelmed the town's burial grounds. By 1856 and 1857, Orders in Council restricted burials at St John's in Hanley and St Mark's in Shelton as crowded graves pressed close to housing. In April 1858, burial board powers vested in Hanley Borough Council, and in February 1860 Rector Lovelace Stamer petitioned the Home Secretary as the old churchyards marched toward full statutory closure on 31 December 1866.",
-        "The answer rose in solemn Victorian stone beside the Trent and Mersey Canal. Hanley Municipal Cemetery opened in 1860 with twin Grade II listed Gothic chapels and matching stone entrance lodges, quiet ground watching over the smoking Cliffe Vale potbanks below. Even forty-four years later, in 1904, Home Office files still recorded formal burial removals from Hanley's closed Victorian churchyards. One open question remains: is there a complete burial-register index linking families moved from closed churchyards to plots inside the 1860 cemetery?"
+        "As Victorian potbanks drew thousands into Shelton, Northwood, and Hanley, the living crowded close to the dead. New Anglican districts had already split off to keep pace: St Mark's in Shelton formed in 1843, and Holy Trinity opened in Northwood. Up the valley, Saints Philip and James served Milton from 1848.",
+        "Beneath the flagstones of old town churchyards, space ran out fast. Smoke hung low over packed graves pressing right against garden walls and drinking wells. In 1856 and 1857, government orders began restricting burials at St John's in Hanley and St Mark's in Shelton on health grounds.",
+        "The crisis forced the young borough to act. In April 1858, Hanley Borough Council took on formal burial board powers to lay out new ground away from the tightest streets. In February 1860, Rector Lovelace Stamer petitioned the Home Secretary as the old yards marched toward full statutory closure in December 1866.",
+        "That same year, Hanley Municipal Cemetery opened on a quiet slope above the Trent and Mersey Canal. Twin Gothic chapels and matching stone lodges rose in pale ashlar among dark cypress trees. From its hillside paths, mourners could still hear narrowboats and watch Cliffe Vale's bottle ovens smoking below.",
+        "Even decades later, the sealed churchyards did not rest entirely undisturbed. In 1904, Home Office papers still recorded formal removals of human remains from Hanley's closed Victorian burial grounds. Today, weathered angels and mossy headstones keep silent watch above the canal."
       ]
     }
   }

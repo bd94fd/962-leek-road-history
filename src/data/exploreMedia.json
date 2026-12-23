@@ -14,21 +14,6 @@
       }
     }
   },
-  "bfa_1933_epw042669_electricity_works_caldon_canal.jpg": {
-    "file": "bfa_1933_epw042669_electricity_works_caldon_canal.jpg",
-    "alt": "Oblique monochrome 1933 Aerofilms aerial photograph of the Stoke-on-Trent Corporation Electricity Works cooling towers and flint and stone mills lining the Caldon Canal",
-    "variant": {
-      "width": 580,
-      "height": 454,
-      "profile": "photo",
-      "full": "/images/optimized/bfa_1933_epw042669_electricity_works_caldon_canal.full.8793c105.webp",
-      "w480": "/images/optimized/bfa_1933_epw042669_electricity_works_caldon_canal.480w.d39068be.webp",
-      "avif": {
-        "full": "/images/optimized/bfa_1933_epw042669_electricity_works_caldon_canal.full.fb3ab4e4.avif",
-        "w480": "/images/optimized/bfa_1933_epw042669_electricity_works_caldon_canal.480w.f08bef25.avif"
-      }
-    }
-  },
   "bfa_1937_epw053355_port_vale_ground_hanley.jpg": {
     "file": "bfa_1937_epw053355_port_vale_ground_hanley.jpg",
     "alt": "Interwar 30 May 1937 Aerofilms oblique monochrome aerial photograph depicting Port Vale Football Club Old Recreation Ground stands, pitch, and adjacent Hanley streets and potbanks",
@@ -174,27 +159,6 @@
       }
     }
   },
-  "commons_2010_moorlands_hospital_leek_workhouse_1842141.jpg": {
-    "file": "commons_2010_moorlands_hospital_leek_workhouse_1842141.jpg",
-    "alt": "Historic brick and stone frontage of Staffordshire Moorlands Hospital in Leek, formerly the Leek Poor Law Union Workhouse, photographed in May 2010",
-    "variant": {
-      "width": 2400,
-      "height": 1350,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.full.1b486882.webp",
-      "w480": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.480w.9d84c26e.webp",
-      "w800": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.800w.ca53e1da.webp",
-      "w1200": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.1200w.eb55ee4f.webp",
-      "w1600": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.1600w.f2848d12.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.full.8ba4d01b.avif",
-        "w480": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.480w.0c03e8aa.avif",
-        "w800": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.800w.c05073cd.avif",
-        "w1200": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.1200w.f5759d28.avif",
-        "w1600": "/images/optimized/commons_2010_moorlands_hospital_leek_workhouse_1842141.1600w.e02a3721.avif"
-      }
-    }
-  },
   "commons_2011_cromer_road_bridge_northwood_2483507.jpg": {
     "file": "commons_2011_cromer_road_bridge_northwood_2483507.jpg",
     "alt": "Colour photograph of the red-brick and masonry Cromer Road Bridge arching across the Caldon Canal and towpath at Northwood, Stoke-on-Trent",
@@ -246,6 +210,25 @@
       }
     }
   },
+  "commons_2013_st_maria_goretti_bentilee_geograph_3562832.jpg": {
+    "file": "commons_2013_st_maria_goretti_bentilee_geograph_3562832.jpg",
+    "alt": "18 July 2013 documentary photograph: St Maria Goretti Roman Catholic Church, Bentilee (registered for marriages 1961, Geograph 3562832)",
+    "variant": {
+      "width": 1600,
+      "height": 1200,
+      "profile": "photo",
+      "full": "/images/optimized/commons_2013_st_maria_goretti_bentilee_geograph_3562832.full.2723e4ff.webp",
+      "w480": "/images/optimized/commons_2013_st_maria_goretti_bentilee_geograph_3562832.480w.3124454c.webp",
+      "w800": "/images/optimized/commons_2013_st_maria_goretti_bentilee_geograph_3562832.800w.f49057c9.webp",
+      "w1200": "/images/optimized/commons_2013_st_maria_goretti_bentilee_geograph_3562832.1200w.d56fc752.webp",
+      "avif": {
+        "full": "/images/optimized/commons_2013_st_maria_goretti_bentilee_geograph_3562832.full.ec3c4343.avif",
+        "w480": "/images/optimized/commons_2013_st_maria_goretti_bentilee_geograph_3562832.480w.81d8229b.avif",
+        "w800": "/images/optimized/commons_2013_st_maria_goretti_bentilee_geograph_3562832.800w.3e035482.avif",
+        "w1200": "/images/optimized/commons_2013_st_maria_goretti_bentilee_geograph_3562832.1200w.742497b7.avif"
+      }
+    }
+  },
   "commons_2014_a5009_junction_a52_4074863.jpg": {
     "file": "commons_2014_a5009_junction_a52_4074863.jpg",
     "alt": "Colour road-level photograph showing the A5009 Leek Road traffic junction meeting the A52 at Bucknall just south of the Trent Terrace corridor",
@@ -260,21 +243,6 @@
         "full": "/images/optimized/commons_2014_a5009_junction_a52_4074863.full.24684aa7.avif",
         "w480": "/images/optimized/commons_2014_a5009_junction_a52_4074863.480w.44dd6cc4.avif",
         "w800": "/images/optimized/commons_2014_a5009_junction_a52_4074863.800w.a8b53fe5.avif"
-      }
-    }
-  },
-  "commons_2014_dividy_road_a5272_geograph_4068653.jpg": {
-    "file": "commons_2014_dividy_road_a5272_geograph_4068653.jpg",
-    "alt": "12 July 2014 documentary photograph: Dividy Road (A5272) linking Bucknall and Bentilee east of Trent Terrace (Geograph 4068653)",
-    "variant": {
-      "width": 640,
-      "height": 480,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2014_dividy_road_a5272_geograph_4068653.full.c2b30967.webp",
-      "w480": "/images/optimized/commons_2014_dividy_road_a5272_geograph_4068653.480w.527ea410.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2014_dividy_road_a5272_geograph_4068653.full.8d0ce12d.avif",
-        "w480": "/images/optimized/commons_2014_dividy_road_a5272_geograph_4068653.480w.8d308cc6.avif"
       }
     }
   },
@@ -425,27 +393,6 @@
         "w800": "/images/optimized/commons_2024_hazelhurst_aqueduct_geograph_7935040.800w.288404df.avif",
         "w1200": "/images/optimized/commons_2024_hazelhurst_aqueduct_geograph_7935040.1200w.cc78a209.avif",
         "w1600": "/images/optimized/commons_2024_hazelhurst_aqueduct_geograph_7935040.1600w.238e40a9.avif"
-      }
-    }
-  },
-  "commons_2024_st_chads_church_bagnall_geograph_7949254.jpg": {
-    "file": "commons_2024_st_chads_church_bagnall_geograph_7949254.jpg",
-    "alt": "29 December 2024 documentary photograph: Church of St Chad, Bagnall (Grade II, NHLE 1038123) in the historic parish of Bucknall-cum-Bagnall (Geograph 7949254)",
-    "variant": {
-      "width": 2000,
-      "height": 1334,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.full.63a2fbef.webp",
-      "w480": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.480w.6601bdb2.webp",
-      "w800": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.800w.266b4890.webp",
-      "w1200": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.1200w.6e0e434c.webp",
-      "w1600": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.1600w.2a58f25a.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.full.7474aaf7.avif",
-        "w480": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.480w.446eb2ae.avif",
-        "w800": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.800w.de9811f0.avif",
-        "w1200": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.1200w.6676311c.avif",
-        "w1600": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.1600w.180871bd.avif"
       }
     }
   },
@@ -652,21 +599,6 @@
       }
     }
   },
-  "pasttrack_1964_caldon_canal_milton_bridge_33171.jpg": {
-    "file": "pasttrack_1964_caldon_canal_milton_bridge_33171.jpg",
-    "alt": "Monochrome June 1964 Bert Bentley photograph looking north along the Caldon Canal waterway and towpath from the Leek Road bridge in Milton towards Buller’s works",
-    "variant": {
-      "width": 720,
-      "height": 480,
-      "profile": "photo",
-      "full": "/images/optimized/pasttrack_1964_caldon_canal_milton_bridge_33171.full.713e41e5.webp",
-      "w480": "/images/optimized/pasttrack_1964_caldon_canal_milton_bridge_33171.480w.65f786e0.webp",
-      "avif": {
-        "full": "/images/optimized/pasttrack_1964_caldon_canal_milton_bridge_33171.full.0cc0ce71.avif",
-        "w480": "/images/optimized/pasttrack_1964_caldon_canal_milton_bridge_33171.480w.c3297773.avif"
-      }
-    }
-  },
   "pasttrack_1964_george_edwards_flint_mill_38984.jpg": {
     "file": "pasttrack_1964_george_edwards_flint_mill_38984.jpg",
     "alt": "Black-and-white October 1964 Bert Bentley industrial photograph of George Edwards Flint Mill buildings, chimney and yard on Ruxley Road in Bucknall",
@@ -754,6 +686,21 @@
       "avif": {
         "full": "/images/optimized/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.full.ffe34dc5.avif",
         "w480": "/images/optimized/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.480w.9146189a.avif"
+      }
+    }
+  },
+  "pasttrack_beverley_drive_willfield_bentilee_28417.jpg": {
+    "file": "pasttrack_beverley_drive_willfield_bentilee_28417.jpg",
+    "alt": "This photograph shows part of Beverley Drive under construction. When built in the 1950s Bentilee was the largest post-war housing estate in Europe.",
+    "variant": {
+      "width": 720,
+      "height": 504,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_beverley_drive_willfield_bentilee_28417.full.ea1eab2a.webp",
+      "w480": "/images/optimized/pasttrack_beverley_drive_willfield_bentilee_28417.480w.4c9977b1.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_beverley_drive_willfield_bentilee_28417.full.338e3707.avif",
+        "w480": "/images/optimized/pasttrack_beverley_drive_willfield_bentilee_28417.480w.07aba9b9.avif"
       }
     }
   },

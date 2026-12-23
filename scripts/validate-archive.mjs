@@ -3657,7 +3657,7 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   }
 
   const requiredStoryIds = [
-    'milton-canal-wharves-and-station',
+    'hardmans-tar-works-milton-works',
     'hanley-park-and-joiners-square',
     'corridor-inns-and-pubs',
     'deep-pit-sneyd-and-mossfield-disasters',

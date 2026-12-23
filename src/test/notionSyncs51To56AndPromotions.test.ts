@@ -49,7 +49,7 @@ describe('Notion Syncs #51–#56 + Milton/Bucknall & Job Meigh Primary Promotion
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(4403);
     expect(LOCAL_STORIES.length).toBe(STORIES_COUNT);
-    expect(STORIES_COUNT).toBe(48);
+    expect(STORIES_COUNT).toBe(45);
 
     for (const sid of NEW_SOURCE_IDS) {
       expect(sid in SOURCES, `Missing sourceId ${sid}`).toBe(true);

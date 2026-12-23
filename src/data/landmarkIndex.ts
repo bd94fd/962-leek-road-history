@@ -1120,7 +1120,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   },
   {
     id: 'birches-head-st-matthew-corridor',
-    shortTitle: "Birches Head & St Matthew's Parish Corridor",
+    shortTitle: 'Birches Head & St Matthew’s Parish Corridor',
     lat: 53.0328,
     lon: -2.1605,
     imageFile: 'commons_2014_the_birches_head_3856888.jpg',

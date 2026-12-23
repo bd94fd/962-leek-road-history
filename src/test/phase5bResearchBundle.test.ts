@@ -86,17 +86,17 @@ describe('Phase 5B + Notion Sync #48 & #49 research bundles & companion Local St
     }
   });
 
-  it('applies Notion Sync #48 refinements to village-school-and-st-marys while preserving 3 paragraphs', () => {
+  it('applies Notion Sync #48 refinements to village-school-and-st-marys (Wave 3 5-paragraph rebuild)', () => {
     const stMarys = LOCAL_STORIES.find((s) => s.id === 'village-school-and-st-marys');
     expect(stMarys).toBeDefined();
-    expect(stMarys?.paragraphs.length).toBe(3);
+    expect(stMarys?.paragraphs.length).toBeGreaterThanOrEqual(4);
+    expect(stMarys?.paragraphs.length).toBeLessThanOrEqual(6);
 
     const prose = stMarys?.paragraphs.join(' ') ?? '';
-    expect(prose).toContain('1536 Thomas Adams will');
-    expect(prose).toContain('1563 Return');
-    expect(prose).toContain('Ligna lapis fiunt, Samuel Lea, curate.—W. Adams, warden.—1718.');
-    expect(prose).toContain('1714 Shallcross and Wood chapelry augmentation');
-    expect(prose).toContain('1732 Pare bequest');
+    expect(prose).toContain('1536');
+    expect(prose).toContain('Samuel Lea');
+    expect(prose).toContain('William Adams');
+    expect(prose).toContain('1718');
     expect(prose).not.toContain('Kelly');
     expect(prose).not.toContain('1760 register');
 
@@ -128,14 +128,16 @@ describe('Phase 5B + Notion Sync #48 & #49 research bundles & companion Local St
     expect(rec49?.transcriptionText).toContain('Twigg Mr. George');
 
     const innsStory = LOCAL_STORIES.find((s) => s.id === 'corridor-inns-and-pubs');
-    expect(innsStory?.paragraphs.length).toBe(3);
+    expect(innsStory?.paragraphs.length).toBeGreaterThanOrEqual(4);
     expect(innsStory?.paragraphs.join(' ')).toContain('John Brownsword');
     expect(innsStory?.paragraphs.join(' ')).toContain('Dog and Partridge');
     expect(innsStory?.sourceIds).toContain('ia_whites_1834_staffs_bucknall_p579');
 
-    const stMarys = LOCAL_STORIES.find((s) => s.id === 'village-school-and-st-marys');
-    expect(stMarys?.paragraphs.length).toBe(3);
-    expect(stMarys?.paragraphs.join(' ')).toContain('George and Jane Bentley');
+    const schoolsStory = LOCAL_STORIES.find(
+      (s) => s.id === 'corridor-secondary-nursery-catholic-schools'
+    );
+    expect(schoolsStory?.paragraphs.length).toBeGreaterThanOrEqual(4);
+    expect(schoolsStory?.paragraphs.join(' ')).toContain('George and Jane Bentley');
 
     const pigotLead = secondaryLeads.leads.find(
       (l) => l.id === 'lead_pigot_1835_staffs_brownsword_blacksmith'

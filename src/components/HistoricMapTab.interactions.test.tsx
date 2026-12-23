@@ -91,12 +91,12 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     const trailLine = polylineInstances.find((p) => p.options.dashArray === '8 8');
     expect(trailLine).toBeDefined();
     expect(trailLine?.options.color).toBe('#1F5E5B');
-    expect(trailLine?.coords).toHaveLength(13);
+    expect(trailLine?.coords).toHaveLength(12);
     expect(fitBoundsMock).toHaveBeenCalled();
 
-    // Stop card shows STOP 1 OF 13, Read the story, and Next Stop (legacy Mark Spotted/Save/Cite removed)
+    // Stop card shows STOP 1 OF 12, Read the story, and Next Stop (legacy Mark Spotted/Save/Cite removed)
     const inspector = screen.getByRole('complementary', { name: 'Selected map landmark details' });
-    expect(within(inspector).getByText(/STOP 1 OF 13/i)).toBeTruthy();
+    expect(within(inspector).getByText(/STOP 1 OF 12/i)).toBeTruthy();
     expect(within(inspector).queryByRole('button', { name: /Mark Spotted/i })).toBeNull();
     expect(within(inspector).queryByTestId('landmark-save-toggle')).toBeNull();
     expect(within(inspector).queryByTestId('landmark-cite-toggle')).toBeNull();
@@ -105,7 +105,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     expect(onOpenStory).toHaveBeenCalledTimes(1);
 
     await user.click(within(inspector).getByRole('button', { name: /Next Stop/i }));
-    expect(within(inspector).getByText(/STOP 2 OF 13/i)).toBeTruthy();
+    expect(within(inspector).getByText(/STOP 2 OF 12/i)).toBeTruthy();
   });
 
   it('handles Locate Me geolocation success and friendly denial/unsupported fallback', async () => {

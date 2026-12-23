@@ -119,43 +119,7 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
         'Originally cast to calculate boatmen’s toll charges to Etruria and Uttoxeter, the surviving markers have been repainted and preserved as listed-style heritage features along the walking towpath.',
     },
   ],
-  'milton-canal-wharves-and-station': [
-    {
-      pairId: 'milton-railway-station',
-      whatYouAreLookingAt:
-        'The North Staffordshire Railway station building on Maunders Road at Milton in June 1964 and June 2018.',
-      whyItChanged:
-        'Although passenger trains stopped serving Milton, the distinctive Victorian brick station house survived and was adapted for modern use beside the greenway.',
-    },
-    {
-      pairId: 'st-philip-st-james-milton',
-      whatYouAreLookingAt:
-        'St Philip & St James Parish Church on Leek Road at Milton Crossroads on an Edwardian postcard and in June 2015.',
-      whyItChanged:
-        'The 1848 stone parish church remains the visual anchor of Milton village, framed today by taller trees and modern traffic markings along Leek Road.',
-    },
-    {
-      pairId: 'milton-bridge-no18-caldon-canal',
-      whatYouAreLookingAt:
-        'Bridge No. 18 (Milton Bridge) over the Caldon Canal—photographed by Bert Bentley in June 1964 and again in May 2024.',
-      whyItChanged:
-        'The canal channel and bridge crossing remain on the same line, but working wharves and industrial smoke have been replaced by moored leisure boats and planted banks.',
-    },
-    {
-      pairId: 'milton-crossroads-leek-road',
-      whatYouAreLookingAt:
-        'Milton Crossroads looking along Leek Road during a 1915–1920 military funeral procession and again in February 2007.',
-      whyItChanged:
-        'The corner street geometry is instantly recognisable a century later, with horse-drawn processions and quiet cobbles replaced by surfaced junctions and shopfronts.',
-    },
-    {
-      pairId: 'bagnall-road-milton-corridor',
-      whatYouAreLookingAt:
-        'Bagnall Road climbing out of Milton village in June 1964 and February 2007.',
-      whyItChanged:
-        'Many of the brick terraces and rooflines endure along the same hill, while modern signage, cars, and infill homes reflect post-war village growth.',
-    },
-  ],
+
   'waterwheel-flint-mill': [
     {
       pairId: 'ruxley-road-bucknall',
@@ -641,32 +605,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         "Contrasts today's calm waterside gateway with the crowded nineteenth-century mill yard.",
     },
   ],
-  'milton-canal-wharves-and-station': [
-    {
-      file: 'flickr_1986_51404818747_lms_milton_junction_signal_box_nsr.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'The 1880 North Staffordshire Railway / LMS Milton Junction Signal Box photographed on 17 August 1986.',
-      whyItMatters:
-        'Preserves the Victorian signalling landmark that controlled freight and mineral traffic where the Leek and Biddulph lines met at Milton.',
-    },
-    {
-      file: 'pasttrack_1964_milton_aluminium_works_redhills_33196.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Bert Bentley’s June 1964 photograph of the British Aluminium rolling mills on Redhills Road, Milton.',
-      whyItMatters:
-        'Captures the industrial scale of the Milton canal-and-rail corridor at its mid-century peak.',
-    },
-    {
-      file: 'pasttrack_1964_milton_station_platform_33141.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Looking north from Milton Station platform toward Leek New Road bridge in June 1964.',
-      whyItMatters:
-        'Documents the railway link that ran right alongside Milton’s working canal wharves.',
-    },
-  ],
+
   'when-bombs-fell-1942': [
     {
       file: 'potteries_1940_os_abbey_hulton.png',
@@ -1395,24 +1334,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Reveals the clear skies over the corridor decades after clean-air laws ended the coal-smoke era.',
     },
   ],
-  'corridor-poor-law-unions-and-workhouses': [
-    {
-      file: 'pasttrack_1964_bucknall_road_bridge_trent_38829.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Bert Bentley’s October 1964 view east from the old Bucknall Road stone bridge across the River Trent between Hanley and Bucknall.',
-      whyItMatters:
-        'Anchors the historic township crossing where neighbouring Leek Road corridor parishes fell under three separate Victorian Poor Law Unions.',
-    },
-    {
-      file: 'commons_2017_turnhurst_road_chell_5326111.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Turnhurst Road at Chell, site of the former Wolstanton & Burslem Union Workhouse.',
-      whyItMatters:
-        'Grounds the western Poor Law Union whose 1836 correspondence survives in The National Archives.',
-    },
-  ],
+
   'corridor-nonconformist-chapels': [
     {
       file: 'pasttrack_1949_bethesda_chapel_hanley_6601.jpg',
@@ -1797,32 +1719,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Marks the exact canal-side stretch where Trent Sanitary Works once loaded crates of glazed porcelain.',
     },
   ],
-  'hanley-power-station-and-caldon-flint-mills': [
-    {
-      file: 'pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Hanley Power Station on Ridgway Road beside Hanley Park photographed in 1974–1975.',
-      whyItMatters:
-        'Shows the brick generating station opened on 26 July 1894 that powered Hanley’s streets and federated borough supply.',
-    },
-    {
-      file: 'bfa_1933_epw042665_westwood_new_mills_caldon_canal.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'An August 1933 Aerofilms aerial view of Westwood and New Mills flint mills directly beside the Caldon Canal.',
-      whyItMatters:
-        'Illustrates how flint-grinding mills and electricity works clustered along the same canal water supply.',
-    },
-    {
-      file: 'commons_2019_caldon_canal_east_northwood_6342032.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'The Caldon Canal east of Northwood photographed in September 2019 along the Botteslow mill corridor.',
-      whyItMatters:
-        'Contrasts today’s quiet green towpath with the coal barges and grinding mills that once lined this exact reach.',
-    },
-  ],
+
   'corridor-coops-workingmens-clubs-and-retail': [
     {
       file: 'potteries_streets_abbey_hulton_leek_rd_coop_oct02.jpg',

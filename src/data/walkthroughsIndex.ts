@@ -32,25 +32,20 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.02344,
     lon: -2.1087,
   },
-  'bagnall-st-chads-church': {
-    shortTitle: 'St Chad Church & Bagnall Village',
-    lat: 53.055852,
-    lon: -2.108319,
+  'bentilee-ubberley-postwar-estate': {
+    shortTitle: 'Bentilee, Ubberley & Bucknall New Rd Renewal',
+    lat: 53.0145,
+    lon: -2.1295,
   },
   'berry-hill-colliery': {
     shortTitle: 'Berry Hill Colliery',
     lat: 53.0198,
     lon: -2.1558,
   },
-  'bethesda-methodist-chapel-hanley': {
-    shortTitle: 'Bethesda Methodist Chapel, Hanley',
-    lat: 53.0236,
-    lon: -2.1772,
-  },
-  'botteslow-bucknall-mill-corridor': {
-    shortTitle: 'Botteslow & Bucknall Mill Corridor',
-    lat: 53.034,
-    lon: -2.1468,
+  'birches-head-st-matthew-corridor': {
+    shortTitle: 'Birches Head & St Matthew’s Parish Corridor',
+    lat: 53.0328,
+    lon: -2.1605,
   },
   'bucknall-flint-mill': {
     shortTitle: 'Bucknall Flint Mill',
@@ -92,11 +87,6 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.028031,
     lon: -2.157767,
   },
-  'dividy-road-bucknall': {
-    shortTitle: 'Dividy Road (A5272), Bucknall',
-    lat: 53.0202,
-    lon: -2.1446,
-  },
   'eastwood-emma-bridgewater-pottery': {
     shortTitle: 'Eastwood & Emma Bridgewater Pottery',
     lat: 53.0209,
@@ -137,11 +127,6 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0143,
     lon: -2.1875,
   },
-  'hanley-park-caldon-canal': {
-    shortTitle: 'Hanley Park & Botteslow Caldon Canal',
-    lat: 53.01437,
-    lon: -2.1758,
-  },
   'hanley-park-registered-garden': {
     shortTitle: 'Hanley Park (Grade II* Registered Garden)',
     lat: 53.0146,
@@ -166,6 +151,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: '1942 WWII Bomb Crater',
     lat: 53.0274,
     lon: -2.149,
+  },
+  'holdcroft-road-1964': {
+    shortTitle: '1964 Holdcroft Road',
+    lat: 53.0309,
+    lon: -2.1355,
   },
   'hulton-abbey-scheduled-monument': {
     shortTitle: 'Hulton Abbey Ruins',
@@ -192,20 +182,15 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0148,
     lon: -2.1699,
   },
-  'leek-road-a5009-abbey-hulton': {
-    shortTitle: 'Leek Road A5009 (Abbey Hulton)',
-    lat: 53.03612,
-    lon: -2.14357,
-  },
   'lillydale-colliery': {
     shortTitle: 'Lillydale Colliery (1856–1922)',
     lat: 53.0212,
     lon: -2.1416,
   },
-  'milton-crossroads-caldon-canal': {
-    shortTitle: 'Milton Crossroads & Canal',
-    lat: 53.04863,
-    lon: -2.14479,
+  'meakin-cricket-club': {
+    shortTitle: 'Meakin Cricket Club',
+    lat: 53.023336,
+    lon: -2.159926,
   },
   'northwood-parish-hall-hanley': {
     shortTitle: 'Northwood Parish Hall & Park Aerials',

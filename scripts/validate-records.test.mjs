@@ -220,9 +220,9 @@ describe('validateStorySamePlaceSliders CI guard', () => {
       fs.readFileSync(DEFAULT_STORY_POLISH_PATH, 'utf8')
     );
 
-    expect(activeSlots.length).toBeGreaterThanOrEqual(50);
+    expect(activeSlots.length).toBeGreaterThanOrEqual(49);
     const uniqueStories = new Set(activeSlots.map((s) => s.storyId));
-    expect(uniqueStories.size).toBeGreaterThanOrEqual(32);
+    expect(uniqueStories.size).toBeGreaterThanOrEqual(31);
 
     const errors = validateStorySamePlaceSliders(
       activeSlots,

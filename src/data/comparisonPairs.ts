@@ -377,7 +377,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Bert Bentley’s June 1964 photograph of the North Staffordshire Railway entrance at Milton Station compared against the surviving station building on Maunders Road over five decades later.',
     landmarkId: 'milton-railway-station',
-    storyId: 'milton-canal-wharves-and-station',
+    storyId: 'hardmans-tar-works-milton-works',
     timelineEventId: '1859-biddulph-valley-railway',
     sourceIds: ['pasttrack_33178', 'pasttrack_33141', 'commons_milton_station_2018'],
     alternates: {
@@ -617,7 +617,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the Edwardian postcard of Milton’s 1848 stone parish church along Leek Road against the surviving Victorian elevation photographed over a century later.',
     landmarkId: 'travellers-rest-milton',
-    storyId: 'milton-canal-wharves-and-station',
+    storyId: 'hardmans-tar-works-milton-works',
     timelineEventId: '1853-milton-chapelry-building-society-schools',
     sourceIds: [
       'pasttrack_48513',
@@ -675,7 +675,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Working Johnson Brothers narrowboats on the Caldon Canal at Milton in the 1930s compared with the quiet modern canal reach and towpath at Milton Bridge.',
     landmarkId: 'milton-crossroads-caldon-canal',
-    storyId: 'milton-canal-wharves-and-station',
+    storyId: 'hardmans-tar-works-milton-works',
     timelineEventId: '1777-caldon-canal-corridor',
     sourceIds: ['pasttrack_30539', 'commons_geograph_2486980', 'crt_caldon_canal_history'],
     alternates: {
@@ -830,7 +830,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Bert Bentley’s June 1964 photograph of Milton Bridge on the Caldon Canal compared sixty years later against Bridge 18 and its moored leisure narrowboats.',
     landmarkId: 'milton-bridge-18-caldon-canal',
-    storyId: 'milton-canal-wharves-and-station',
+    storyId: 'hardmans-tar-works-milton-works',
     timelineEventId: '1777-caldon-canal-corridor',
     sourceIds: [
       'pasttrack_33171',
@@ -863,7 +863,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare Bert Bentley’s June 1964 street view of Millrise Road in Milton village against modern local shops and terraces along the same approach.',
     landmarkId: 'milton-crossroads-caldon-canal',
-    storyId: 'milton-canal-wharves-and-station',
+    storyId: 'hardmans-tar-works-milton-works',
     timelineEventId: '1853-milton-chapelry-building-society-schools',
     sourceIds: ['pasttrack_33181', 'commons_geograph_5748328', 'commons_geograph_4518093'],
     alternates: {
@@ -1102,7 +1102,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare Whitsun 1962 and June 1971 Canal & River Trust archival views of the pre-restoration wooden Foxley Lift Bridge No. 17 against the modern Foxley canal corridor and Milton reach.',
     landmarkId: 'the-foxley-milton',
-    storyId: 'milton-canal-wharves-and-station',
+    storyId: 'hardmans-tar-works-milton-works',
     timelineEventId: '1961-caldon-canal-restoration-transport-act',
     sourceIds: [
       'crt_bw200_1_18_10',
@@ -1382,7 +1382,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare Bert Bentley’s June 1964 photograph looking along Bagnall Road in Milton against the modern village approach forty-three years later.',
     landmarkId: 'travellers-rest-milton',
-    storyId: 'milton-canal-wharves-and-station',
+    storyId: 'hardmans-tar-works-milton-works',
     timelineEventId: '1853-milton-chapelry-building-society-schools',
     sourceIds: ['pasttrack_33159', 'commons_2007_bagnall_road_milton_342027'],
   },
@@ -1502,7 +1502,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the 19 September 1954 British Waterways inspection photograph of the British Aluminium works bridge on the Caldon Canal at Milton against Factory Bridge sixty-five years later.',
     landmarkId: 'factory-bridge-british-aluminium-milton',
-    storyId: 'milton-canal-wharves-and-station',
+    storyId: 'hardmans-tar-works-milton-works',
     timelineEventId: '1893-milton-junction-aluminium-bullers',
     sourceIds: ['crt_bw192_3_2_1_5_9', 'commons_2019_factory_bridge_milton_caldon_canal_6372240'],
   },
@@ -1566,7 +1566,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the First World War-era procession at Milton Crossroads against the modern traffic junction linking Leek Road, Bagnall Road, and Millrise Road nearly ninety years later.',
     landmarkId: 'travellers-rest-milton',
-    storyId: 'milton-canal-wharves-and-station',
+    storyId: 'hardmans-tar-works-milton-works',
     timelineEventId: '1914-corridor-war-memorials-rmlc',
     sourceIds: ['pasttrack_48513', 'commons_geograph_339274'],
   },
@@ -1998,7 +1998,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the 1982 Historic Buildings Survey view of the Miner’s Arms at 125 Millrise Road against the modern village streetscape along Millrise Road thirty-three years later.',
     landmarkId: 'milton-crossroads-caldon-canal',
-    storyId: 'milton-canal-wharves-and-station',
+    storyId: 'hardmans-tar-works-milton-works',
     sourceIds: ['pasttrack_324', 'commons_geograph_4518093'],
   },
   {
@@ -2047,7 +2047,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the Edwardian industrial crossing serving Josiah Hardman’s Milton chemical works against the quiet brick arch of Redhills Bridge over the Caldon Canal over a century later.',
     landmarkId: 'hardmans-tar-works-milton-leek-line',
-    storyId: 'milton-canal-wharves-and-station',
+    storyId: 'hardmans-tar-works-milton-works',
     sourceIds: ['pasttrack_30530', 'commons_geograph_6868599'],
   },
   {
