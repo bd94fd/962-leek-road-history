@@ -80,65 +80,65 @@
     "story:turnpike-road-and-buses": {
       "male": {
         "src": "/audio/male/story-turnpike-road-and-buses.mp3",
-        "durationSec": 91.46,
+        "durationSec": 90.5,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.43
+            "endSec": 3.9
           },
           {
-            "startSec": 5.03,
-            "endSec": 23.48
+            "startSec": 4.5,
+            "endSec": 22.9
           },
           {
-            "startSec": 23.9,
-            "endSec": 41.94
+            "startSec": 23.32,
+            "endSec": 43.31
           },
           {
-            "startSec": 42.36,
-            "endSec": 59.48
+            "startSec": 43.73,
+            "endSec": 59.65
           },
           {
-            "startSec": 59.9,
-            "endSec": 77.35
+            "startSec": 60.07,
+            "endSec": 76.39
           },
           {
-            "startSec": 77.77,
-            "endSec": 91.46
+            "startSec": 76.81,
+            "endSec": 90.5
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-turnpike-road-and-buses.mp3",
-        "durationSec": 83.01,
+        "durationSec": 83.35,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.07
+            "endSec": 3.51
           },
           {
-            "startSec": 4.67,
-            "endSec": 20.92
+            "startSec": 4.11,
+            "endSec": 21.67
           },
           {
-            "startSec": 21.34,
-            "endSec": 38.38
+            "startSec": 22.09,
+            "endSec": 38.8
           },
           {
-            "startSec": 38.8,
-            "endSec": 54.3
+            "startSec": 39.22,
+            "endSec": 55.09
           },
           {
-            "startSec": 54.72,
-            "endSec": 70.33
+            "startSec": 55.51,
+            "endSec": 70.76
           },
           {
-            "startSec": 70.75,
-            "endSec": 83.01
+            "startSec": 71.18,
+            "endSec": 83.35
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:narrowboats-caldon-canal": {
@@ -1488,259 +1488,257 @@
     "story:medieval-buckenhale-manor-and-subsidies": {
       "male": {
         "src": "/audio/male/story-medieval-buckenhale-manor-and-subsidies.mp3",
-        "durationSec": 99.77,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.81
-          },
-          {
-            "startSec": 5.16,
-            "endSec": 19.88
-          },
-          {
-            "startSec": 20.23,
-            "endSec": 36.26
-          },
-          {
-            "startSec": 36.61,
-            "endSec": 56.58
-          },
-          {
-            "startSec": 56.93,
-            "endSec": 80.18
-          },
-          {
-            "startSec": 80.53,
-            "endSec": 99.77
-          }
-        ],
-        "revision": 3
-      },
-      "female": {
-        "src": "/audio/female/story-medieval-buckenhale-manor-and-subsidies.mp3",
-        "durationSec": 90.03,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.33
-          },
-          {
-            "startSec": 4.68,
-            "endSec": 17.94
-          },
-          {
-            "startSec": 18.29,
-            "endSec": 32.73
-          },
-          {
-            "startSec": 33.08,
-            "endSec": 51.06
-          },
-          {
-            "startSec": 51.41,
-            "endSec": 72.35
-          },
-          {
-            "startSec": 72.7,
-            "endSec": 90.03
-          }
-        ],
-        "revision": 3
-      }
-    },
-    "story:monks-of-hulton-abbey": {
-      "male": {
-        "src": "/audio/male/story-monks-of-hulton-abbey.mp3",
-        "durationSec": 82.52,
+        "durationSec": 87.38,
         "segments": [
           {
             "startSec": 0.0,
             "endSec": 3.49
           },
           {
-            "startSec": 3.84,
-            "endSec": 19.49
+            "startSec": 4.09,
+            "endSec": 17.27
           },
           {
-            "startSec": 19.84,
-            "endSec": 34.21
+            "startSec": 17.69,
+            "endSec": 30.13
           },
           {
-            "startSec": 34.56,
-            "endSec": 51.44
+            "startSec": 30.55,
+            "endSec": 48.85
           },
           {
-            "startSec": 51.79,
-            "endSec": 66.28
+            "startSec": 49.27,
+            "endSec": 70.54
           },
           {
-            "startSec": 66.63,
-            "endSec": 82.52
+            "startSec": 70.96,
+            "endSec": 87.38
           }
         ],
-        "revision": 2,
-        "bytes": 660987
+        "revision": 4
       },
       "female": {
-        "src": "/audio/female/story-monks-of-hulton-abbey.mp3",
-        "durationSec": 77.85,
+        "src": "/audio/female/story-medieval-buckenhale-manor-and-subsidies.mp3",
+        "durationSec": 80.35,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.29
+            "endSec": 3.56
           },
           {
-            "startSec": 3.64,
-            "endSec": 18.39
+            "startSec": 4.16,
+            "endSec": 16.57
           },
           {
-            "startSec": 18.74,
-            "endSec": 32.28
+            "startSec": 16.99,
+            "endSec": 28.78
           },
           {
-            "startSec": 32.63,
-            "endSec": 48.53
+            "startSec": 29.2,
+            "endSec": 44.85
           },
           {
-            "startSec": 48.88,
-            "endSec": 62.53
+            "startSec": 45.27,
+            "endSec": 64.75
           },
           {
-            "startSec": 62.88,
-            "endSec": 77.85
+            "startSec": 65.17,
+            "endSec": 80.35
           }
         ],
-        "revision": 2,
-        "bytes": 623551
+        "revision": 4
+      }
+    },
+    "story:monks-of-hulton-abbey": {
+      "male": {
+        "src": "/audio/male/story-monks-of-hulton-abbey.mp3",
+        "durationSec": 89.18,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.51
+          },
+          {
+            "startSec": 4.11,
+            "endSec": 20.24
+          },
+          {
+            "startSec": 20.66,
+            "endSec": 36.15
+          },
+          {
+            "startSec": 36.57,
+            "endSec": 53.85
+          },
+          {
+            "startSec": 54.27,
+            "endSec": 70.43
+          },
+          {
+            "startSec": 70.85,
+            "endSec": 89.18
+          }
+        ],
+        "revision": 3
+      },
+      "female": {
+        "src": "/audio/female/story-monks-of-hulton-abbey.mp3",
+        "durationSec": 83.44,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.02
+          },
+          {
+            "startSec": 3.62,
+            "endSec": 18.68
+          },
+          {
+            "startSec": 19.1,
+            "endSec": 33.67
+          },
+          {
+            "startSec": 34.09,
+            "endSec": 49.84
+          },
+          {
+            "startSec": 50.26,
+            "endSec": 66.02
+          },
+          {
+            "startSec": 66.44,
+            "endSec": 83.44
+          }
+        ],
+        "revision": 3
       }
     },
     "story:bagnall-and-corridor-churches": {
       "male": {
         "src": "/audio/male/story-bagnall-and-corridor-churches.mp3",
-        "durationSec": 82.69,
+        "durationSec": 93.96,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.06
+            "endSec": 5.54
           },
           {
-            "startSec": 4.51,
-            "endSec": 18.37
+            "startSec": 6.14,
+            "endSec": 23.61
           },
           {
-            "startSec": 18.82,
-            "endSec": 36.06
+            "startSec": 24.03,
+            "endSec": 41.52
           },
           {
-            "startSec": 36.51,
-            "endSec": 51.72
+            "startSec": 41.94,
+            "endSec": 58.48
           },
           {
-            "startSec": 52.17,
-            "endSec": 67.38
+            "startSec": 58.9,
+            "endSec": 78.06
           },
           {
-            "startSec": 67.83,
-            "endSec": 82.69
+            "startSec": 78.48,
+            "endSec": 93.96
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-bagnall-and-corridor-churches.mp3",
-        "durationSec": 78.68,
+        "durationSec": 88.56,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.85
+            "endSec": 5.09
           },
           {
-            "startSec": 4.3,
-            "endSec": 17.47
+            "startSec": 5.69,
+            "endSec": 21.04
           },
           {
-            "startSec": 17.92,
-            "endSec": 34.3
+            "startSec": 21.46,
+            "endSec": 38.85
           },
           {
-            "startSec": 34.75,
-            "endSec": 49.2
+            "startSec": 39.27,
+            "endSec": 53.49
           },
           {
-            "startSec": 49.65,
-            "endSec": 64.1
+            "startSec": 53.91,
+            "endSec": 73.15
           },
           {
-            "startSec": 64.55,
-            "endSec": 78.68
+            "startSec": 73.57,
+            "endSec": 88.56
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:hazelhurst-aqueduct-and-upper-caldon": {
       "male": {
         "src": "/audio/male/story-hazelhurst-aqueduct-and-upper-caldon.mp3",
-        "durationSec": 73.1,
+        "durationSec": 93.14,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.28
+            "endSec": 4.05
           },
           {
-            "startSec": 3.63,
-            "endSec": 16.75
+            "startSec": 4.65,
+            "endSec": 20.99
           },
           {
-            "startSec": 17.1,
-            "endSec": 30.8
+            "startSec": 21.41,
+            "endSec": 37.62
           },
           {
-            "startSec": 31.15,
-            "endSec": 44.42
+            "startSec": 38.04,
+            "endSec": 55.55
           },
           {
-            "startSec": 44.77,
-            "endSec": 59.0
+            "startSec": 55.97,
+            "endSec": 76.04
           },
           {
-            "startSec": 59.35,
-            "endSec": 73.1
+            "startSec": 76.46,
+            "endSec": 93.14
           }
         ],
-        "revision": 2
+        "revision": 3
       },
       "female": {
         "src": "/audio/female/story-hazelhurst-aqueduct-and-upper-caldon.mp3",
-        "durationSec": 64.24,
+        "durationSec": 84.52,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 2.87
+            "endSec": 3.45
           },
           {
-            "startSec": 3.22,
-            "endSec": 14.71
+            "startSec": 4.05,
+            "endSec": 19.11
           },
           {
-            "startSec": 15.06,
-            "endSec": 27.06
+            "startSec": 19.53,
+            "endSec": 35.12
           },
           {
-            "startSec": 27.41,
-            "endSec": 39.03
+            "startSec": 35.54,
+            "endSec": 50.73
           },
           {
-            "startSec": 39.38,
-            "endSec": 51.84
+            "startSec": 51.15,
+            "endSec": 68.94
           },
           {
-            "startSec": 52.19,
-            "endSec": 64.24
+            "startSec": 69.36,
+            "endSec": 84.52
           }
         ],
-        "revision": 2
+        "revision": 3
       }
     },
     "guided:chronological-era:tour-1840-turnpike-tithe": {
@@ -2226,1161 +2224,1153 @@
     "story:962-leek-road-trent-terrace": {
       "male": {
         "src": "/audio/male/story-962-leek-road-trent-terrace.mp3",
-        "durationSec": 87.56,
+        "durationSec": 97.7,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.02
+            "endSec": 5.88
           },
           {
-            "startSec": 5.47,
-            "endSec": 20.17
+            "startSec": 6.48,
+            "endSec": 25.23
           },
           {
-            "startSec": 20.62,
-            "endSec": 38.18
+            "startSec": 25.65,
+            "endSec": 43.89
           },
           {
-            "startSec": 38.63,
-            "endSec": 55.48
+            "startSec": 44.31,
+            "endSec": 62.67
           },
           {
-            "startSec": 55.93,
-            "endSec": 71.7
+            "startSec": 63.09,
+            "endSec": 81.63
           },
           {
-            "startSec": 72.15,
-            "endSec": 87.56
+            "startSec": 82.05,
+            "endSec": 97.7
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-962-leek-road-trent-terrace.mp3",
-        "durationSec": 85.96,
+        "durationSec": 90.12,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.92
+            "endSec": 4.9
           },
           {
-            "startSec": 5.37,
-            "endSec": 19.79
+            "startSec": 5.5,
+            "endSec": 22.52
           },
           {
-            "startSec": 20.24,
-            "endSec": 37.47
+            "startSec": 22.94,
+            "endSec": 39.0
           },
           {
-            "startSec": 37.92,
-            "endSec": 54.45
+            "startSec": 39.42,
+            "endSec": 57.55
           },
           {
-            "startSec": 54.9,
-            "endSec": 70.38
+            "startSec": 57.97,
+            "endSec": 75.11
           },
           {
-            "startSec": 70.83,
-            "endSec": 85.96
+            "startSec": 75.53,
+            "endSec": 90.12
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:hardmans-tar-works-milton-works": {
       "male": {
         "src": "/audio/male/story-hardmans-tar-works-milton-works.mp3",
-        "durationSec": 78.26,
+        "durationSec": 100.63,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.85
+            "endSec": 5.31
           },
           {
-            "startSec": 4.25,
-            "endSec": 19.0
+            "startSec": 5.91,
+            "endSec": 25.27
           },
           {
-            "startSec": 19.4,
-            "endSec": 33.5
+            "startSec": 25.69,
+            "endSec": 45.37
           },
           {
-            "startSec": 33.9,
-            "endSec": 49.25
+            "startSec": 45.79,
+            "endSec": 64.86
           },
           {
-            "startSec": 49.65,
-            "endSec": 64.89
+            "startSec": 65.28,
+            "endSec": 84.75
           },
           {
-            "startSec": 65.29,
-            "endSec": 78.26
+            "startSec": 85.17,
+            "endSec": 100.63
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-hardmans-tar-works-milton-works.mp3",
-        "durationSec": 75.45,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.71
-          },
-          {
-            "startSec": 4.11,
-            "endSec": 18.32
-          },
-          {
-            "startSec": 18.72,
-            "endSec": 32.3
-          },
-          {
-            "startSec": 32.7,
-            "endSec": 47.48
-          },
-          {
-            "startSec": 47.88,
-            "endSec": 62.56
-          },
-          {
-            "startSec": 62.96,
-            "endSec": 75.45
-          }
-        ],
-        "revision": 3
-      }
-    },
-    "story:bentilee-ubberley-postwar-renewal": {
-      "male": {
-        "src": "/audio/male/story-bentilee-ubberley-postwar-renewal.mp3",
-        "durationSec": 77.68,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.94
-          },
-          {
-            "startSec": 4.39,
-            "endSec": 19.15
-          },
-          {
-            "startSec": 19.6,
-            "endSec": 34.03
-          },
-          {
-            "startSec": 34.48,
-            "endSec": 48.25
-          },
-          {
-            "startSec": 48.7,
-            "endSec": 62.15
-          },
-          {
-            "startSec": 62.6,
-            "endSec": 77.68
-          }
-        ],
-        "revision": 3
-      },
-      "female": {
-        "src": "/audio/female/story-bentilee-ubberley-postwar-renewal.mp3",
-        "durationSec": 70.44,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.56
-          },
-          {
-            "startSec": 4.01,
-            "endSec": 17.35
-          },
-          {
-            "startSec": 17.8,
-            "endSec": 30.85
-          },
-          {
-            "startSec": 31.3,
-            "endSec": 43.75
-          },
-          {
-            "startSec": 44.2,
-            "endSec": 56.36
-          },
-          {
-            "startSec": 56.81,
-            "endSec": 70.44
-          }
-        ],
-        "revision": 3
-      }
-    },
-    "story:hanley-etruria-gasworks-and-junction": {
-      "male": {
-        "src": "/audio/male/story-hanley-etruria-gasworks-and-junction.mp3",
-        "durationSec": 82.48,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 5.27
-          },
-          {
-            "startSec": 5.67,
-            "endSec": 21.55
-          },
-          {
-            "startSec": 21.95,
-            "endSec": 37.77
-          },
-          {
-            "startSec": 38.17,
-            "endSec": 52.84
-          },
-          {
-            "startSec": 53.24,
-            "endSec": 67.42
-          },
-          {
-            "startSec": 67.82,
-            "endSec": 82.48
-          }
-        ],
-        "revision": 4
-      },
-      "female": {
-        "src": "/audio/female/story-hanley-etruria-gasworks-and-junction.mp3",
-        "durationSec": 78.38,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 5.0
-          },
-          {
-            "startSec": 5.4,
-            "endSec": 20.47
-          },
-          {
-            "startSec": 20.87,
-            "endSec": 35.88
-          },
-          {
-            "startSec": 36.28,
-            "endSec": 50.2
-          },
-          {
-            "startSec": 50.6,
-            "endSec": 64.06
-          },
-          {
-            "startSec": 64.46,
-            "endSec": 78.38
-          }
-        ],
-        "revision": 4
-      }
-    },
-    "story:corridor-nonconformist-chapels": {
-      "male": {
-        "src": "/audio/male/story-corridor-nonconformist-chapels.mp3",
-        "durationSec": 97.99,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.55
-          },
-          {
-            "startSec": 4.0,
-            "endSec": 23.95
-          },
-          {
-            "startSec": 24.4,
-            "endSec": 43.9
-          },
-          {
-            "startSec": 44.35,
-            "endSec": 62.52
-          },
-          {
-            "startSec": 62.97,
-            "endSec": 79.37
-          },
-          {
-            "startSec": 79.82,
-            "endSec": 97.99
-          }
-        ],
-        "revision": 3
-      },
-      "female": {
-        "src": "/audio/female/story-corridor-nonconformist-chapels.mp3",
-        "durationSec": 89.05,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.21
-          },
-          {
-            "startSec": 3.66,
-            "endSec": 21.74
-          },
-          {
-            "startSec": 22.19,
-            "endSec": 39.87
-          },
-          {
-            "startSec": 40.32,
-            "endSec": 56.8
-          },
-          {
-            "startSec": 57.25,
-            "endSec": 72.12
-          },
-          {
-            "startSec": 72.57,
-            "endSec": 89.05
-          }
-        ],
-        "revision": 3
-      }
-    },
-    "story:corridor-home-front-civil-defence": {
-      "male": {
-        "src": "/audio/male/story-corridor-home-front-civil-defence.mp3",
-        "durationSec": 86.88,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.07
-          },
-          {
-            "startSec": 4.42,
-            "endSec": 18.46
-          },
-          {
-            "startSec": 18.81,
-            "endSec": 33.68
-          },
-          {
-            "startSec": 34.03,
-            "endSec": 51.85
-          },
-          {
-            "startSec": 52.2,
-            "endSec": 67.83
-          },
-          {
-            "startSec": 68.18,
-            "endSec": 86.88
-          }
-        ],
-        "revision": 2
-      },
-      "female": {
-        "src": "/audio/female/story-corridor-home-front-civil-defence.mp3",
-        "durationSec": 81.96,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.84
-          },
-          {
-            "startSec": 4.19,
-            "endSec": 17.42
-          },
-          {
-            "startSec": 17.77,
-            "endSec": 31.78
-          },
-          {
-            "startSec": 32.13,
-            "endSec": 48.92
-          },
-          {
-            "startSec": 49.27,
-            "endSec": 64.0
-          },
-          {
-            "startSec": 64.35,
-            "endSec": 81.96
-          }
-        ],
-        "revision": 2
-      }
-    },
-    "story:corridor-post-office-savings-building-societies": {
-      "male": {
-        "src": "/audio/male/story-corridor-post-office-savings-building-societies.mp3",
-        "durationSec": 105.26,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.07
-          },
-          {
-            "startSec": 4.52,
-            "endSec": 26.21
-          },
-          {
-            "startSec": 26.66,
-            "endSec": 43.83
-          },
-          {
-            "startSec": 44.28,
-            "endSec": 63.71
-          },
-          {
-            "startSec": 64.16,
-            "endSec": 85.39
-          },
-          {
-            "startSec": 85.84,
-            "endSec": 105.26
-          }
-        ],
-        "revision": 3
-      },
-      "female": {
-        "src": "/audio/female/story-corridor-post-office-savings-building-societies.mp3",
-        "durationSec": 94.44,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.64
-          },
-          {
-            "startSec": 4.09,
-            "endSec": 23.5
-          },
-          {
-            "startSec": 23.95,
-            "endSec": 39.31
-          },
-          {
-            "startSec": 39.76,
-            "endSec": 57.15
-          },
-          {
-            "startSec": 57.6,
-            "endSec": 76.6
-          },
-          {
-            "startSec": 77.05,
-            "endSec": 94.44
-          }
-        ],
-        "revision": 3
-      }
-    },
-    "story:shelton-bar-ironworks-and-corridor-industry": {
-      "male": {
-        "src": "/audio/male/story-shelton-bar-ironworks-and-corridor-industry.mp3",
-        "durationSec": 95.97,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 5.29
-          },
-          {
-            "startSec": 5.69,
-            "endSec": 26.06
-          },
-          {
-            "startSec": 26.46,
-            "endSec": 43.94
-          },
-          {
-            "startSec": 44.34,
-            "endSec": 60.2
-          },
-          {
-            "startSec": 60.6,
-            "endSec": 79.77
-          },
-          {
-            "startSec": 80.17,
-            "endSec": 95.97
-          }
-        ],
-        "revision": 2
-      },
-      "female": {
-        "src": "/audio/female/story-shelton-bar-ironworks-and-corridor-industry.mp3",
-        "durationSec": 90.98,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 5.01
-          },
-          {
-            "startSec": 5.41,
-            "endSec": 24.7
-          },
-          {
-            "startSec": 25.1,
-            "endSec": 41.65
-          },
-          {
-            "startSec": 42.05,
-            "endSec": 57.07
-          },
-          {
-            "startSec": 57.47,
-            "endSec": 75.63
-          },
-          {
-            "startSec": 76.03,
-            "endSec": 90.98
-          }
-        ],
-        "revision": 2
-      }
-    },
-    "story:corridor-policing-courts-and-elections": {
-      "male": {
-        "src": "/audio/male/story-corridor-policing-courts-and-elections.mp3",
-        "durationSec": 93.57,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.27
-          },
-          {
-            "startSec": 4.72,
-            "endSec": 22.64
-          },
-          {
-            "startSec": 23.09,
-            "endSec": 41.44
-          },
-          {
-            "startSec": 41.89,
-            "endSec": 58.96
-          },
-          {
-            "startSec": 59.41,
-            "endSec": 77.33
-          },
-          {
-            "startSec": 77.78,
-            "endSec": 93.57
-          }
-        ],
-        "revision": 3
-      },
-      "female": {
-        "src": "/audio/female/story-corridor-policing-courts-and-elections.mp3",
-        "durationSec": 88.1,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.01
-          },
-          {
-            "startSec": 4.46,
-            "endSec": 21.31
-          },
-          {
-            "startSec": 21.76,
-            "endSec": 39.01
-          },
-          {
-            "startSec": 39.46,
-            "endSec": 55.51
-          },
-          {
-            "startSec": 55.96,
-            "endSec": 72.81
-          },
-          {
-            "startSec": 73.26,
-            "endSec": 88.1
-          }
-        ],
-        "revision": 3
-      }
-    },
-    "story:corridor-friendly-societies-unions-whitley-council": {
-      "male": {
-        "src": "/audio/male/story-corridor-friendly-societies-unions-whitley-council.mp3",
-        "durationSec": 91.58,
+        "durationSec": 91.68,
         "segments": [
           {
             "startSec": 0.0,
             "endSec": 4.56
           },
           {
-            "startSec": 5.01,
-            "endSec": 23.26
+            "startSec": 5.16,
+            "endSec": 23.18
           },
           {
-            "startSec": 23.71,
-            "endSec": 40.06
+            "startSec": 23.6,
+            "endSec": 42.71
           },
           {
-            "startSec": 40.51,
-            "endSec": 57.62
+            "startSec": 43.13,
+            "endSec": 60.11
           },
           {
-            "startSec": 58.07,
-            "endSec": 72.89
+            "startSec": 60.53,
+            "endSec": 77.89
           },
           {
-            "startSec": 73.34,
-            "endSec": 91.58
+            "startSec": 78.31,
+            "endSec": 91.68
           }
         ],
-        "revision": 2
-      },
-      "female": {
-        "src": "/audio/female/story-corridor-friendly-societies-unions-whitley-council.mp3",
-        "durationSec": 84.74,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.21
-          },
-          {
-            "startSec": 4.66,
-            "endSec": 21.51
-          },
-          {
-            "startSec": 21.96,
-            "endSec": 37.05
-          },
-          {
-            "startSec": 37.5,
-            "endSec": 53.3
-          },
-          {
-            "startSec": 53.75,
-            "endSec": 67.44
-          },
-          {
-            "startSec": 67.89,
-            "endSec": 84.74
-          }
-        ],
-        "revision": 2
+        "revision": 4
       }
     },
-    "story:bucknall-farms-allotments-charities": {
+    "story:bentilee-ubberley-postwar-renewal": {
       "male": {
-        "src": "/audio/male/story-bucknall-farms-allotments-charities.mp3",
-        "durationSec": 90.93,
+        "src": "/audio/male/story-bentilee-ubberley-postwar-renewal.mp3",
+        "durationSec": 96.93,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.85
+            "endSec": 6.07
           },
           {
-            "startSec": 4.2,
-            "endSec": 22.12
+            "startSec": 6.67,
+            "endSec": 24.78
           },
           {
-            "startSec": 22.47,
-            "endSec": 40.45
+            "startSec": 25.2,
+            "endSec": 44.29
           },
           {
-            "startSec": 40.8,
-            "endSec": 56.7
+            "startSec": 44.71,
+            "endSec": 61.19
           },
           {
-            "startSec": 57.05,
-            "endSec": 72.1
+            "startSec": 61.61,
+            "endSec": 78.99
           },
           {
-            "startSec": 72.45,
-            "endSec": 90.93
+            "startSec": 79.41,
+            "endSec": 96.93
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
-        "src": "/audio/female/story-bucknall-farms-allotments-charities.mp3",
-        "durationSec": 88.41,
+        "src": "/audio/female/story-bentilee-ubberley-postwar-renewal.mp3",
+        "durationSec": 88.92,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.74
+            "endSec": 5.05
           },
           {
-            "startSec": 4.09,
-            "endSec": 21.51
+            "startSec": 5.65,
+            "endSec": 22.71
           },
           {
-            "startSec": 21.86,
-            "endSec": 39.33
+            "startSec": 23.13,
+            "endSec": 40.15
           },
           {
-            "startSec": 39.68,
-            "endSec": 55.13
+            "startSec": 40.57,
+            "endSec": 55.52
           },
           {
-            "startSec": 55.48,
-            "endSec": 70.1
+            "startSec": 55.94,
+            "endSec": 71.4
           },
           {
-            "startSec": 70.45,
-            "endSec": 88.41
+            "startSec": 71.82,
+            "endSec": 88.92
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
-    "story:hanley-fire-brigade-and-berry-hill-rescue": {
+    "story:hanley-etruria-gasworks-and-junction": {
       "male": {
-        "src": "/audio/male/story-hanley-fire-brigade-and-berry-hill-rescue.mp3",
-        "durationSec": 82.69,
+        "src": "/audio/male/story-hanley-etruria-gasworks-and-junction.mp3",
+        "durationSec": 98.32,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.88
+            "endSec": 5.84
           },
           {
-            "startSec": 4.23,
-            "endSec": 19.63
-          },
-          {
-            "startSec": 19.98,
-            "endSec": 34.69
-          },
-          {
-            "startSec": 35.04,
-            "endSec": 50.71
-          },
-          {
-            "startSec": 51.06,
-            "endSec": 67.05
-          },
-          {
-            "startSec": 67.4,
-            "endSec": 82.69
-          }
-        ],
-        "revision": 3
-      },
-      "female": {
-        "src": "/audio/female/story-hanley-fire-brigade-and-berry-hill-rescue.mp3",
-        "durationSec": 77.12,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.61
-          },
-          {
-            "startSec": 3.96,
-            "endSec": 18.3
-          },
-          {
-            "startSec": 18.65,
-            "endSec": 32.35
-          },
-          {
-            "startSec": 32.7,
-            "endSec": 47.29
-          },
-          {
-            "startSec": 47.64,
-            "endSec": 62.53
-          },
-          {
-            "startSec": 62.88,
-            "endSec": 77.12
-          }
-        ],
-        "revision": 3
-      }
-    },
-    "story:corridor-sporting-grounds-and-clubs": {
-      "male": {
-        "src": "/audio/male/story-corridor-sporting-grounds-and-clubs.mp3",
-        "durationSec": 94.65,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 5.22
-          },
-          {
-            "startSec": 5.67,
-            "endSec": 25.36
-          },
-          {
-            "startSec": 25.81,
-            "endSec": 43.89
-          },
-          {
-            "startSec": 44.34,
-            "endSec": 61.21
-          },
-          {
-            "startSec": 61.66,
-            "endSec": 80.14
-          },
-          {
-            "startSec": 80.59,
-            "endSec": 94.65
-          }
-        ],
-        "revision": 3
-      },
-      "female": {
-        "src": "/audio/female/story-corridor-sporting-grounds-and-clubs.mp3",
-        "durationSec": 89.53,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.93
-          },
-          {
-            "startSec": 5.38,
-            "endSec": 23.97
-          },
-          {
-            "startSec": 24.42,
-            "endSec": 41.5
-          },
-          {
-            "startSec": 41.95,
-            "endSec": 57.89
-          },
-          {
-            "startSec": 58.34,
-            "endSec": 75.8
-          },
-          {
-            "startSec": 76.25,
-            "endSec": 89.53
-          }
-        ],
-        "revision": 3
-      }
-    },
-    "story:hanley-markets-halls-and-theatres": {
-      "male": {
-        "src": "/audio/male/story-hanley-markets-halls-and-theatres.mp3",
-        "durationSec": 93.73,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.69
-          },
-          {
-            "startSec": 5.14,
-            "endSec": 23.51
-          },
-          {
-            "startSec": 23.96,
-            "endSec": 39.99
-          },
-          {
-            "startSec": 40.44,
-            "endSec": 58.03
-          },
-          {
-            "startSec": 58.48,
-            "endSec": 77.25
-          },
-          {
-            "startSec": 77.7,
-            "endSec": 93.73
-          }
-        ],
-        "revision": 3
-      },
-      "female": {
-        "src": "/audio/female/story-hanley-markets-halls-and-theatres.mp3",
-        "durationSec": 88.82,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.44
-          },
-          {
-            "startSec": 4.89,
-            "endSec": 22.28
-          },
-          {
-            "startSec": 22.73,
-            "endSec": 37.9
-          },
-          {
-            "startSec": 38.35,
-            "endSec": 55.0
-          },
-          {
-            "startSec": 55.45,
-            "endSec": 73.21
-          },
-          {
-            "startSec": 73.66,
-            "endSec": 88.82
-          }
-        ],
-        "revision": 3
-      }
-    },
-    "story:corridor-secondary-nursery-catholic-schools": {
-      "male": {
-        "src": "/audio/male/story-corridor-secondary-nursery-catholic-schools.mp3",
-        "durationSec": 99.89,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 5.47
-          },
-          {
-            "startSec": 5.92,
+            "startSec": 6.44,
             "endSec": 24.44
           },
           {
-            "startSec": 24.89,
-            "endSec": 42.99
+            "startSec": 24.86,
+            "endSec": 48.51
           },
           {
-            "startSec": 43.44,
-            "endSec": 61.54
+            "startSec": 48.93,
+            "endSec": 63.94
           },
           {
-            "startSec": 61.99,
-            "endSec": 80.09
+            "startSec": 64.36,
+            "endSec": 80.07
           },
           {
-            "startSec": 80.54,
-            "endSec": 99.89
+            "startSec": 80.49,
+            "endSec": 98.32
           }
         ],
-        "revision": 2,
-        "bytes": 799995
+        "revision": 5
       },
       "female": {
-        "src": "/audio/female/story-corridor-secondary-nursery-catholic-schools.mp3",
-        "durationSec": 94.39,
+        "src": "/audio/female/story-hanley-etruria-gasworks-and-junction.mp3",
+        "durationSec": 88.51,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.16
+            "endSec": 5.11
           },
           {
-            "startSec": 5.61,
-            "endSec": 23.08
+            "startSec": 5.71,
+            "endSec": 22.41
           },
           {
-            "startSec": 23.53,
-            "endSec": 40.61
+            "startSec": 22.83,
+            "endSec": 44.42
           },
           {
-            "startSec": 41.06,
-            "endSec": 58.14
+            "startSec": 44.84,
+            "endSec": 58.98
           },
           {
-            "startSec": 58.59,
-            "endSec": 75.67
+            "startSec": 59.4,
+            "endSec": 72.99
           },
           {
-            "startSec": 76.12,
-            "endSec": 94.39
+            "startSec": 73.41,
+            "endSec": 88.51
           }
         ],
-        "revision": 2,
-        "bytes": 756031
+        "revision": 5
       }
     },
-    "story:corridor-sanitary-ware-and-china-works": {
+    "story:corridor-nonconformist-chapels": {
       "male": {
-        "src": "/audio/male/story-corridor-sanitary-ware-and-china-works.mp3",
-        "durationSec": 107.72,
+        "src": "/audio/male/story-corridor-nonconformist-chapels.mp3",
+        "durationSec": 97.32,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.89
+            "endSec": 3.6
           },
           {
-            "startSec": 6.29,
-            "endSec": 29.19
+            "startSec": 4.2,
+            "endSec": 21.01
           },
           {
-            "startSec": 29.59,
-            "endSec": 51.88
+            "startSec": 21.43,
+            "endSec": 40.35
           },
           {
-            "startSec": 52.28,
-            "endSec": 71.63
+            "startSec": 40.77,
+            "endSec": 60.97
           },
           {
-            "startSec": 72.03,
-            "endSec": 89.49
+            "startSec": 61.39,
+            "endSec": 81.37
           },
           {
-            "startSec": 89.89,
-            "endSec": 107.72
+            "startSec": 81.79,
+            "endSec": 97.32
           }
         ],
-        "revision": 2,
-        "bytes": 862587
+        "revision": 4
       },
       "female": {
-        "src": "/audio/female/story-corridor-sanitary-ware-and-china-works.mp3",
-        "durationSec": 99.14,
+        "src": "/audio/female/story-corridor-nonconformist-chapels.mp3",
+        "durationSec": 89.92,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.42
+            "endSec": 3.34
           },
           {
-            "startSec": 5.82,
-            "endSec": 26.86
+            "startSec": 3.94,
+            "endSec": 19.13
           },
           {
-            "startSec": 27.26,
-            "endSec": 47.74
+            "startSec": 19.55,
+            "endSec": 36.39
           },
           {
-            "startSec": 48.14,
-            "endSec": 65.92
+            "startSec": 36.81,
+            "endSec": 54.62
           },
           {
-            "startSec": 66.32,
-            "endSec": 82.36
+            "startSec": 55.04,
+            "endSec": 73.55
           },
           {
-            "startSec": 82.76,
-            "endSec": 99.14
+            "startSec": 73.97,
+            "endSec": 89.92
           }
         ],
-        "revision": 2,
-        "bytes": 794047
+        "revision": 4
       }
     },
-    "story:corridor-coops-workingmens-clubs-and-retail": {
+    "story:corridor-home-front-civil-defence": {
       "male": {
-        "src": "/audio/male/story-corridor-coops-workingmens-clubs-and-retail.mp3",
-        "durationSec": 99.21,
+        "src": "/audio/male/story-corridor-home-front-civil-defence.mp3",
+        "durationSec": 91.65,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.72
+            "endSec": 4.07
           },
           {
-            "startSec": 5.17,
-            "endSec": 22.33
+            "startSec": 4.67,
+            "endSec": 21.48
           },
           {
-            "startSec": 22.78,
-            "endSec": 42.52
+            "startSec": 21.9,
+            "endSec": 37.94
           },
           {
-            "startSec": 42.97,
-            "endSec": 63.56
+            "startSec": 38.36,
+            "endSec": 54.95
           },
           {
-            "startSec": 64.01,
-            "endSec": 80.31
+            "startSec": 55.37,
+            "endSec": 70.56
           },
           {
-            "startSec": 80.76,
-            "endSec": 99.21
+            "startSec": 70.98,
+            "endSec": 91.65
           }
         ],
-        "revision": 2,
-        "bytes": 794427
+        "revision": 3
       },
       "female": {
-        "src": "/audio/female/story-corridor-coops-workingmens-clubs-and-retail.mp3",
-        "durationSec": 93.66,
+        "src": "/audio/female/story-corridor-home-front-civil-defence.mp3",
+        "durationSec": 85.53,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.39
+          },
+          {
+            "startSec": 4.99,
+            "endSec": 21.19
+          },
+          {
+            "startSec": 21.61,
+            "endSec": 36.61
+          },
+          {
+            "startSec": 37.03,
+            "endSec": 52.34
+          },
+          {
+            "startSec": 52.76,
+            "endSec": 66.19
+          },
+          {
+            "startSec": 66.61,
+            "endSec": 85.53
+          }
+        ],
+        "revision": 3
+      }
+    },
+    "story:corridor-post-office-savings-building-societies": {
+      "male": {
+        "src": "/audio/male/story-corridor-post-office-savings-building-societies.mp3",
+        "durationSec": 95.66,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.11
+          },
+          {
+            "startSec": 3.71,
+            "endSec": 23.46
+          },
+          {
+            "startSec": 23.88,
+            "endSec": 40.57
+          },
+          {
+            "startSec": 40.99,
+            "endSec": 58.18
+          },
+          {
+            "startSec": 58.6,
+            "endSec": 78.73
+          },
+          {
+            "startSec": 79.15,
+            "endSec": 95.66
+          }
+        ],
+        "revision": 4
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-post-office-savings-building-societies.mp3",
+        "durationSec": 86.76,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.0
+          },
+          {
+            "startSec": 3.6,
+            "endSec": 20.45
+          },
+          {
+            "startSec": 20.87,
+            "endSec": 34.65
+          },
+          {
+            "startSec": 35.07,
+            "endSec": 50.09
+          },
+          {
+            "startSec": 50.51,
+            "endSec": 69.02
+          },
+          {
+            "startSec": 69.44,
+            "endSec": 86.76
+          }
+        ],
+        "revision": 4
+      }
+    },
+    "story:shelton-bar-ironworks-and-corridor-industry": {
+      "male": {
+        "src": "/audio/male/story-shelton-bar-ironworks-and-corridor-industry.mp3",
+        "durationSec": 87.96,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.11
+          },
+          {
+            "startSec": 4.71,
+            "endSec": 24.64
+          },
+          {
+            "startSec": 25.06,
+            "endSec": 40.52
+          },
+          {
+            "startSec": 40.94,
+            "endSec": 54.76
+          },
+          {
+            "startSec": 55.18,
+            "endSec": 73.57
+          },
+          {
+            "startSec": 73.99,
+            "endSec": 87.96
+          }
+        ],
+        "revision": 3
+      },
+      "female": {
+        "src": "/audio/female/story-shelton-bar-ironworks-and-corridor-industry.mp3",
+        "durationSec": 81.21,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.05
+          },
+          {
+            "startSec": 4.65,
+            "endSec": 22.16
+          },
+          {
+            "startSec": 22.58,
+            "endSec": 36.94
+          },
+          {
+            "startSec": 37.36,
+            "endSec": 50.17
+          },
+          {
+            "startSec": 50.59,
+            "endSec": 68.29
+          },
+          {
+            "startSec": 68.71,
+            "endSec": 81.21
+          }
+        ],
+        "revision": 3
+      }
+    },
+    "story:corridor-policing-courts-and-elections": {
+      "male": {
+        "src": "/audio/male/story-corridor-policing-courts-and-elections.mp3",
+        "durationSec": 86.9,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.86
+          },
+          {
+            "startSec": 5.46,
+            "endSec": 23.1
+          },
+          {
+            "startSec": 23.52,
+            "endSec": 39.39
+          },
+          {
+            "startSec": 39.81,
+            "endSec": 55.35
+          },
+          {
+            "startSec": 55.77,
+            "endSec": 72.28
+          },
+          {
+            "startSec": 72.7,
+            "endSec": 86.9
+          }
+        ],
+        "revision": 4
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-policing-courts-and-elections.mp3",
+        "durationSec": 80.44,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.49
+          },
+          {
+            "startSec": 5.09,
+            "endSec": 21.72
+          },
+          {
+            "startSec": 22.14,
+            "endSec": 36.35
+          },
+          {
+            "startSec": 36.77,
+            "endSec": 52.16
+          },
+          {
+            "startSec": 52.58,
+            "endSec": 67.08
+          },
+          {
+            "startSec": 67.5,
+            "endSec": 80.44
+          }
+        ],
+        "revision": 4
+      }
+    },
+    "story:corridor-friendly-societies-unions-whitley-council": {
+      "male": {
+        "src": "/audio/male/story-corridor-friendly-societies-unions-whitley-council.mp3",
+        "durationSec": 95.78,
         "segments": [
           {
             "startSec": 0.0,
             "endSec": 4.45
           },
           {
-            "startSec": 4.9,
-            "endSec": 21.08
+            "startSec": 5.05,
+            "endSec": 21.71
           },
           {
-            "startSec": 21.53,
-            "endSec": 40.14
+            "startSec": 22.13,
+            "endSec": 40.24
           },
           {
-            "startSec": 40.59,
-            "endSec": 60.0
+            "startSec": 40.66,
+            "endSec": 58.49
           },
           {
-            "startSec": 60.45,
-            "endSec": 75.82
+            "startSec": 58.91,
+            "endSec": 76.48
           },
           {
-            "startSec": 76.27,
-            "endSec": 93.66
+            "startSec": 76.9,
+            "endSec": 95.78
           }
         ],
-        "revision": 2,
-        "bytes": 750079
+        "revision": 3
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-friendly-societies-unions-whitley-council.mp3",
+        "durationSec": 89.47,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.0
+          },
+          {
+            "startSec": 4.6,
+            "endSec": 19.37
+          },
+          {
+            "startSec": 19.79,
+            "endSec": 37.68
+          },
+          {
+            "startSec": 38.1,
+            "endSec": 54.52
+          },
+          {
+            "startSec": 54.94,
+            "endSec": 71.54
+          },
+          {
+            "startSec": 71.96,
+            "endSec": 89.47
+          }
+        ],
+        "revision": 3
+      }
+    },
+    "story:bucknall-farms-allotments-charities": {
+      "male": {
+        "src": "/audio/male/story-bucknall-farms-allotments-charities.mp3",
+        "durationSec": 91.82,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.94
+          },
+          {
+            "startSec": 4.54,
+            "endSec": 22.63
+          },
+          {
+            "startSec": 23.05,
+            "endSec": 42.01
+          },
+          {
+            "startSec": 42.43,
+            "endSec": 58.32
+          },
+          {
+            "startSec": 58.74,
+            "endSec": 73.27
+          },
+          {
+            "startSec": 73.69,
+            "endSec": 91.82
+          }
+        ],
+        "revision": 4
+      },
+      "female": {
+        "src": "/audio/female/story-bucknall-farms-allotments-charities.mp3",
+        "durationSec": 86.23,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.75
+          },
+          {
+            "startSec": 4.35,
+            "endSec": 21.67
+          },
+          {
+            "startSec": 22.09,
+            "endSec": 38.98
+          },
+          {
+            "startSec": 39.4,
+            "endSec": 54.61
+          },
+          {
+            "startSec": 55.03,
+            "endSec": 68.92
+          },
+          {
+            "startSec": 69.34,
+            "endSec": 86.23
+          }
+        ],
+        "revision": 4
+      }
+    },
+    "story:hanley-fire-brigade-and-berry-hill-rescue": {
+      "male": {
+        "src": "/audio/male/story-hanley-fire-brigade-and-berry-hill-rescue.mp3",
+        "durationSec": 98.3,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.58
+          },
+          {
+            "startSec": 5.18,
+            "endSec": 23.72
+          },
+          {
+            "startSec": 24.14,
+            "endSec": 42.05
+          },
+          {
+            "startSec": 42.47,
+            "endSec": 61.41
+          },
+          {
+            "startSec": 61.83,
+            "endSec": 80.44
+          },
+          {
+            "startSec": 80.86,
+            "endSec": 98.3
+          }
+        ],
+        "revision": 4
+      },
+      "female": {
+        "src": "/audio/female/story-hanley-fire-brigade-and-berry-hill-rescue.mp3",
+        "durationSec": 89.71,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.17
+          },
+          {
+            "startSec": 4.77,
+            "endSec": 21.52
+          },
+          {
+            "startSec": 21.94,
+            "endSec": 38.8
+          },
+          {
+            "startSec": 39.22,
+            "endSec": 55.88
+          },
+          {
+            "startSec": 56.3,
+            "endSec": 73.51
+          },
+          {
+            "startSec": 73.93,
+            "endSec": 89.71
+          }
+        ],
+        "revision": 4
+      }
+    },
+    "story:corridor-sporting-grounds-and-clubs": {
+      "male": {
+        "src": "/audio/male/story-corridor-sporting-grounds-and-clubs.mp3",
+        "durationSec": 88.48,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 6.33
+          },
+          {
+            "startSec": 6.93,
+            "endSec": 23.99
+          },
+          {
+            "startSec": 24.41,
+            "endSec": 40.41
+          },
+          {
+            "startSec": 40.83,
+            "endSec": 56.18
+          },
+          {
+            "startSec": 56.6,
+            "endSec": 74.16
+          },
+          {
+            "startSec": 74.58,
+            "endSec": 88.48
+          }
+        ],
+        "revision": 4
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-sporting-grounds-and-clubs.mp3",
+        "durationSec": 83.32,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 5.48
+          },
+          {
+            "startSec": 6.08,
+            "endSec": 23.03
+          },
+          {
+            "startSec": 23.45,
+            "endSec": 38.21
+          },
+          {
+            "startSec": 38.63,
+            "endSec": 53.65
+          },
+          {
+            "startSec": 54.07,
+            "endSec": 69.64
+          },
+          {
+            "startSec": 70.06,
+            "endSec": 83.32
+          }
+        ],
+        "revision": 4
+      }
+    },
+    "story:hanley-markets-halls-and-theatres": {
+      "male": {
+        "src": "/audio/male/story-hanley-markets-halls-and-theatres.mp3",
+        "durationSec": 96.45,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.88
+          },
+          {
+            "startSec": 5.48,
+            "endSec": 24.89
+          },
+          {
+            "startSec": 25.31,
+            "endSec": 42.49
+          },
+          {
+            "startSec": 42.91,
+            "endSec": 59.91
+          },
+          {
+            "startSec": 60.33,
+            "endSec": 80.01
+          },
+          {
+            "startSec": 80.43,
+            "endSec": 96.45
+          }
+        ],
+        "revision": 4
+      },
+      "female": {
+        "src": "/audio/female/story-hanley-markets-halls-and-theatres.mp3",
+        "durationSec": 88.17,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.11
+          },
+          {
+            "startSec": 4.71,
+            "endSec": 22.89
+          },
+          {
+            "startSec": 23.31,
+            "endSec": 39.69
+          },
+          {
+            "startSec": 40.11,
+            "endSec": 56.47
+          },
+          {
+            "startSec": 56.89,
+            "endSec": 74.7
+          },
+          {
+            "startSec": 75.12,
+            "endSec": 88.17
+          }
+        ],
+        "revision": 4
+      }
+    },
+    "story:corridor-secondary-nursery-catholic-schools": {
+      "male": {
+        "src": "/audio/male/story-corridor-secondary-nursery-catholic-schools.mp3",
+        "durationSec": 99.33,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 5.71
+          },
+          {
+            "startSec": 6.31,
+            "endSec": 24.08
+          },
+          {
+            "startSec": 24.5,
+            "endSec": 43.47
+          },
+          {
+            "startSec": 43.89,
+            "endSec": 60.7
+          },
+          {
+            "startSec": 61.12,
+            "endSec": 78.87
+          },
+          {
+            "startSec": 79.29,
+            "endSec": 99.33
+          }
+        ],
+        "revision": 3
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-secondary-nursery-catholic-schools.mp3",
+        "durationSec": 92.92,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 6.03
+          },
+          {
+            "startSec": 6.63,
+            "endSec": 22.78
+          },
+          {
+            "startSec": 23.2,
+            "endSec": 40.67
+          },
+          {
+            "startSec": 41.09,
+            "endSec": 56.59
+          },
+          {
+            "startSec": 57.01,
+            "endSec": 72.9
+          },
+          {
+            "startSec": 73.32,
+            "endSec": 92.92
+          }
+        ],
+        "revision": 3
+      }
+    },
+    "story:corridor-sanitary-ware-and-china-works": {
+      "male": {
+        "src": "/audio/male/story-corridor-sanitary-ware-and-china-works.mp3",
+        "durationSec": 97.46,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.86
+          },
+          {
+            "startSec": 5.46,
+            "endSec": 25.21
+          },
+          {
+            "startSec": 25.63,
+            "endSec": 45.76
+          },
+          {
+            "startSec": 46.18,
+            "endSec": 64.27
+          },
+          {
+            "startSec": 64.69,
+            "endSec": 79.38
+          },
+          {
+            "startSec": 79.8,
+            "endSec": 97.46
+          }
+        ],
+        "revision": 3
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-sanitary-ware-and-china-works.mp3",
+        "durationSec": 89.28,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.96
+          },
+          {
+            "startSec": 4.56,
+            "endSec": 22.72
+          },
+          {
+            "startSec": 23.14,
+            "endSec": 41.37
+          },
+          {
+            "startSec": 41.79,
+            "endSec": 58.2
+          },
+          {
+            "startSec": 58.62,
+            "endSec": 72.78
+          },
+          {
+            "startSec": 73.2,
+            "endSec": 89.28
+          }
+        ],
+        "revision": 3
+      }
+    },
+    "story:corridor-coops-workingmens-clubs-and-retail": {
+      "male": {
+        "src": "/audio/male/story-corridor-coops-workingmens-clubs-and-retail.mp3",
+        "durationSec": 85.48,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.39
+          },
+          {
+            "startSec": 4.99,
+            "endSec": 17.99
+          },
+          {
+            "startSec": 18.41,
+            "endSec": 38.2
+          },
+          {
+            "startSec": 38.62,
+            "endSec": 56.82
+          },
+          {
+            "startSec": 57.24,
+            "endSec": 69.5
+          },
+          {
+            "startSec": 69.92,
+            "endSec": 85.48
+          }
+        ],
+        "revision": 3
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-coops-workingmens-clubs-and-retail.mp3",
+        "durationSec": 82.1,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.69
+          },
+          {
+            "startSec": 5.29,
+            "endSec": 18.72
+          },
+          {
+            "startSec": 19.14,
+            "endSec": 36.88
+          },
+          {
+            "startSec": 37.3,
+            "endSec": 53.03
+          },
+          {
+            "startSec": 53.45,
+            "endSec": 65.43
+          },
+          {
+            "startSec": 65.85,
+            "endSec": 82.1
+          }
+        ],
+        "revision": 3
       }
     },
     "story:hanley-cemetery-and-victorian-parishes": {
       "male": {
         "src": "/audio/male/story-hanley-cemetery-and-victorian-parishes.mp3",
-        "durationSec": 105.63,
+        "durationSec": 97.03,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.53
+            "endSec": 5.37
           },
           {
-            "startSec": 4.98,
-            "endSec": 25.99
+            "startSec": 5.97,
+            "endSec": 24.36
           },
           {
-            "startSec": 26.44,
-            "endSec": 45.8
+            "startSec": 24.78,
+            "endSec": 41.39
           },
           {
-            "startSec": 46.25,
-            "endSec": 67.67
+            "startSec": 41.81,
+            "endSec": 62.08
           },
           {
-            "startSec": 68.12,
-            "endSec": 88.3
+            "startSec": 62.5,
+            "endSec": 80.08
           },
           {
-            "startSec": 88.75,
-            "endSec": 105.63
+            "startSec": 80.5,
+            "endSec": 97.03
           }
         ],
-        "revision": 2,
-        "bytes": 845883
+        "revision": 3
       },
       "female": {
         "src": "/audio/female/story-hanley-cemetery-and-victorian-parishes.mp3",
-        "durationSec": 98.78,
+        "durationSec": 93.12,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.23
+            "endSec": 5.03
           },
           {
-            "startSec": 4.68,
-            "endSec": 24.29
+            "startSec": 5.63,
+            "endSec": 22.56
           },
           {
-            "startSec": 24.74,
-            "endSec": 42.82
+            "startSec": 22.98,
+            "endSec": 40.73
           },
           {
-            "startSec": 43.27,
-            "endSec": 63.27
+            "startSec": 41.15,
+            "endSec": 60.5
           },
           {
-            "startSec": 63.72,
-            "endSec": 82.56
+            "startSec": 60.92,
+            "endSec": 77.38
           },
           {
-            "startSec": 83.01,
-            "endSec": 98.78
+            "startSec": 77.8,
+            "endSec": 93.12
           }
         ],
-        "revision": 2,
-        "bytes": 791167
+        "revision": 3
       }
     }
   }
