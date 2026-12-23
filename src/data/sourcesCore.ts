@@ -9073,4 +9073,176 @@ export const CORE_SOURCES = {
     archiveRef: 'White (1834), p. 579 (IA bub_gb_mw9Mgl6AHr8C, leaf n583)',
     url: 'https://archive.org/details/bub_gb_mw9Mgl6AHr8C/page/n583/mode/1up',
   },
+  sro_d5102_65_sneyd_burslem_peacock_marl_1896: {
+    id: 'sro_d5102_65_sneyd_burslem_peacock_marl_1896',
+    label:
+      'Staffordshire Record Office D5102/65 (1896) — Abandoned non-coal mine plan: Sneyd, Burslem — Peacock Marl. [12 SW]',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D5102/65 (TNA Discovery 9100b81c-e905-4c85-be2d-16dbadd70b21, 1896)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/9100b81c-e905-4c85-be2d-16dbadd70b21',
+  },
+  sro_d5102_66_sneyd_green_peacock_marl: {
+    id: 'sro_d5102_66_sneyd_green_peacock_marl',
+    label:
+      'Staffordshire Record Office D5102/66 (No date) — Abandoned non-coal mine plan: Sneyd Green — Peacock Marl workings [12 SW]',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D5102/66 (TNA Discovery 14539b84-5c48-4cc8-a6ad-706bab88a8c0, No date)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/14539b84-5c48-4cc8-a6ad-706bab88a8c0',
+  },
+  sro_d5102_10_bycars_burslem_cobridge_brick_1913: {
+    id: 'sro_d5102_10_bycars_burslem_cobridge_brick_1913',
+    label:
+      'Staffordshire Record Office D5102/10 (1913) — Abandoned non-coal mine plan: Bycars, Burslem: Cobridge Brick and Sanitary Pipe Co. — Middle Peacock, Little Row and Top Peacock Marls [12 NW]',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D5102/10 (TNA Discovery 0e22e98e-5862-4880-b461-bda4c5e23ba3, 1913)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/0e22e98e-5862-4880-b461-bda4c5e23ba3',
+  },
+  sa_3614_2_105_stoke_rectory_act_1807: {
+    id: 'sa_3614_2_105_stoke_rectory_act_1807',
+    label:
+      'Shropshire Archives 3614/2/105 (13 Aug 1807) — Rev Corser’s copy of the 1807 Stoke-upon-Trent five-rectory separation Act (47 Geo. III sess. 2 c. cxiv)',
+    repository: 'Shropshire Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SA 3614/2/105 (TNA Discovery 23f0fa5c-1fad-4545-bb0e-2c6a3fe3a3f1, 13 Aug 1807)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/23f0fa5c-1fad-4545-bb0e-2c6a3fe3a3f1',
+  },
+  sro_ex_dc_b_a_24_stoke_rectory_acts_1730_1900: {
+    id: 'sro_ex_dc_b_a_24_stoke_rectory_acts_1730_1900',
+    label:
+      'Staffordshire Record Office Ex D & C B/A/24 (1730–1900) — Volume containing two copies of the 1807 Stoke-upon-Trent five-rectory separation Act, the 1827 tithe-sale / two-new-churches Act, and the 1889 52 & 53 Vict. c. cciii advowson Act',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'SRO Ex D & C B/A/24 (TNA Discovery c5e6a5ef-8f5a-469d-ae03-b78b223a17a0, 1730–1900)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/c5e6a5ef-8f5a-469d-ae03-b78b223a17a0',
+  },
+  ba_ms917_114_milton_burial_ground_faculty_1885: {
+    id: 'ba_ms917_114_milton_burial_ground_faculty_1885',
+    label:
+      'Birmingham Archives MS 917/114 (7 April 1885) — Faculty of the Bishop of Lichfield granting Baron Norton permission to enclose an additional burial ground at Milton, Staffordshire (with plan)',
+    repository: 'Birmingham: Archives, Heritage and Photography Service (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'BA MS 917/114 (TNA Discovery 4d114ae6-ea74-4ddd-806b-193f58502c24, 7 Apr 1885)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/4d114ae6-ea74-4ddd-806b-193f58502c24',
+  },
+  sro_bc12_4_45_milton_church_extension_1964: {
+    id: 'sro_bc12_4_45_milton_church_extension_1964',
+    label:
+      'Staffordshire County Record Office B/C/12/4/45 (9 January 1964) — Faculty for extension of SS Philip and James, Milton (with plan)',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SCRO B/C/12/4/45 (TNA Discovery dbf94bfe-0f8e-4ae5-98a6-1458ca7f3a5c, 9 Jan 1964)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/dbf94bfe-0f8e-4ae5-98a6-1458ca7f3a5c',
+  },
+  sro_bc12_8_39_milton_baptistry_1968: {
+    id: 'sro_bc12_8_39_milton_baptistry_1968',
+    label:
+      'Staffordshire County Record Office B/C/12/8/39 (19 August 1968) — Faculty for converting the north-west corner of SS Philip and James, Milton into a baptistry (with plans)',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'SCRO B/C/12/8/39 (TNA Discovery e70a9af0-ee13-4f02-9f7f-1de1b33fc5e4, 19 Aug 1968)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/e70a9af0-ee13-4f02-9f7f-1de1b33fc5e4',
+  },
+  sro_bc12_3_15_bucknall_choir_stalls_1963: {
+    id: 'sro_bc12_3_15_bucknall_choir_stalls_1963',
+    label:
+      'Staffordshire County Record Office B/C/12/3/15 (4 February 1963) — Faculty for St Mary Bucknall choir-stalls extension and bronze memorial plate to Fred Withington (with plan)',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SCRO B/C/12/3/15 (TNA Discovery 1d929cbb-0535-4297-9e51-dfdd5bd6ef88, 4 Feb 1963)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/1d929cbb-0535-4297-9e51-dfdd5bd6ef88',
+  },
+  sro_bc12_3_16_bucknall_choir_vestry_1963: {
+    id: 'sro_bc12_3_16_bucknall_choir_vestry_1963',
+    label:
+      'Staffordshire County Record Office B/C/12/3/16 (27 February 1963) — Faculty for St Mary Bucknall choir vestry and memorial plaque to George Bough Mills and Fanny Mills (with plan)',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'SCRO B/C/12/3/16 (TNA Discovery 0a58d709-dafd-4894-a30b-d2fcb56f32f8, 27 Feb 1963)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/0a58d709-dafd-4894-a30b-d2fcb56f32f8',
+  },
+  sca_sd1256_emt8_789b_jervis_to_job_meigh_1789: {
+    id: 'sca_sd1256_emt8_789b_jervis_to_job_meigh_1789',
+    label:
+      'Stoke-on-Trent City Archives SD1256/EMT8/789B (11 May 1789) — Conveyance: Richard Jervis to Job Meigh',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'SCA SD1256/EMT8/789B (TNA Discovery f2031f5a-6e2e-445c-a1b9-cba86c91b479, 11 May 1789)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/f2031f5a-6e2e-445c-a1b9-cba86c91b479',
+  },
+  sca_sd1256_emt11_802_meigh_hicks_1802: {
+    id: 'sca_sd1256_emt11_802_meigh_hicks_1802',
+    label:
+      'Stoke-on-Trent City Archives SD1256/EMT11/802 (11 November 1802) — Conveyance: Peter Walthall, Thomas Swinnerton & Thomas Keeling to Job Meigh & Richard Hicks',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'SCA SD1256/EMT11/802 (TNA Discovery b7538b43-b3c9-4491-8786-93c6dfb34f8b, 11 Nov 1802)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/b7538b43-b3c9-4491-8786-93c6dfb34f8b',
+  },
+  sca_sd1256_emt11_803b_meigh_hicks_1803: {
+    id: 'sca_sd1256_emt11_803b_meigh_hicks_1803',
+    label:
+      'Stoke-on-Trent City Archives SD1256/EMT11/803B (24 June 1803) — Release: John Smith to Job Meigh & Richard Hicks',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'SCA SD1256/EMT11/803B (TNA Discovery 1a046da8-e25c-4180-baf6-db1c5aba506a, 24 Jun 1803)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/1a046da8-e25c-4180-baf6-db1c5aba506a',
+  },
+  sca_sd1256_emt11_815a_well_st_meigh_hicks_1815: {
+    id: 'sca_sd1256_emt11_815a_well_st_meigh_hicks_1815',
+    label:
+      'Stoke-on-Trent City Archives SD1256/EMT11/815A (1 February 1815) — Release and Lease: Trustees of Well Street Building Society to Job Meigh & Richard Hicks',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'SCA SD1256/EMT11/815A (TNA Discovery 7460bffc-000e-46f3-bb59-c39663001b5f, 1 Feb 1815)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/7460bffc-000e-46f3-bb59-c39663001b5f',
+  },
+  sca_sd1256_emt11_815b_well_st_meigh_hicks_1815: {
+    id: 'sca_sd1256_emt11_815b_well_st_meigh_hicks_1815',
+    label:
+      'Stoke-on-Trent City Archives SD1256/EMT11/815B (26 May 1815) — Lease and Release: Trustees of Well Street Building Society to Job Meigh & Richard Hicks',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'SCA SD1256/EMT11/815B (TNA Discovery f65bb6d8-7a8c-4ef6-8bb9-7e4b51a7cd6d, 26 May 1815)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/f65bb6d8-7a8c-4ef6-8bb9-7e4b51a7cd6d',
+  },
+  sca_sd1256_emt14_823a_job_charles_meigh_1823: {
+    id: 'sca_sd1256_emt14_823a_job_charles_meigh_1823',
+    label:
+      'Stoke-on-Trent City Archives SD1256/EMT14/823A (1 October 1823) — Deed: Job Meigh Jnr. & Elizabeth his wife, Charles Meigh & Elizabeth his wife & others',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'SCA SD1256/EMT14/823A (TNA Discovery 05c2ba8f-5fba-40bf-ab2e-57b8a860102b, 1 Oct 1823)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/05c2ba8f-5fba-40bf-ab2e-57b8a860102b',
+  },
+  sca_sd1256_emt11_836_job_meigh_ii_to_charles_1836: {
+    id: 'sca_sd1256_emt11_836_job_meigh_ii_to_charles_1836',
+    label:
+      'Stoke-on-Trent City Archives SD1256/EMT11/836 (25 February 1836) — Conveyance: Job Meigh II to Charles Meigh',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'SCA SD1256/EMT11/836 (TNA Discovery 715c612f-b134-4667-9075-28678a8853ae, 25 Feb 1836)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/715c612f-b134-4667-9075-28678a8853ae',
+  },
+  keele_ugsd_65_meigh_abstracts_of_title_1750_1834: {
+    id: 'keele_ugsd_65_meigh_abstracts_of_title_1750_1834',
+    label:
+      'Keele University Library Special Collections UGSD 65 (1750–1834) — Abstracts of title (6) and sale particulars (1) of property in Hanley, Newcastle-under-Lyme and Shelton (Alice Daniel, Job Meigh, Thomas Smith & others)',
+    repository: 'Keele University Library Special Collections and Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Keele UGSD 65 (TNA Discovery 0987a0a1-6105-4a24-9330-b79d62a6ab08, 1750–1834)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/0987a0a1-6105-4a24-9330-b79d62a6ab08',
+  },
 } as const satisfies Record<string, SourceRecord>;

@@ -49,7 +49,8 @@
     "\\bVedonis\\b",
     "\\bStevens\\s*(?:&|and)\\s*Pedley\\b",
     "\\bHednesford\\b",
-    "\\bCannock\\s+Chase\\b"
+    "\\bCannock\\s+Chase\\b",
+    "\\bLeek\\s+(?:Road|Rd\\.?)\\s*(?:,\\s*|\\s+(?:at|in|near)\\s+)(?:Norton(?:[-\\s]+in[-\\s]+the[-\\s]+Moors|\\s+Green)?|Baddeley\\s+Green|Cobridge)\\b"
   ],
   "corridorExceptions": [
     {

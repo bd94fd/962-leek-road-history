@@ -651,7 +651,8 @@ export const NATIONAL_SOURCES = {
   },
   tna_rail532_47: {
     id: 'tna_rail532_47',
-    label: 'TNA RAIL 532/47 (North Staffordshire Railway Company Records — Bucknall / Biddulph)',
+    label:
+      'TNA RAIL 532/47 (Undated — NSR Photographs: Biddulph Valley Line, Leek Line & Churnet Valley Line; 37 photos incl. Fenton Manor, Ford Green & Smallthorne stations)',
     repository: 'The National Archives, Kew',
     sourceTier: 'primary',
     archiveRef: 'TNA RAIL 532/47 (C1843444)',
@@ -1329,7 +1330,8 @@ export const NATIONAL_SOURCES = {
   },
   tna_rail532_46: {
     id: 'tna_rail532_46',
-    label: 'TNA RAIL 532/46 (Undated — North Staffordshire Railway Photograph Album)',
+    label:
+      'TNA RAIL 532/46 (Undated — NSR Photograph Album: Audley Line, Jamage Branch & Biddulph Valley Line; Audley, Talke & Alsager Road stations)',
     repository: 'The National Archives, Kew',
     sourceTier: 'primary',
     archiveRef: 'TNA RAIL 532/46 (C1843443)',
@@ -13045,10 +13047,10 @@ export const NATIONAL_SOURCES = {
   tna_bt31_15802_53098_scotia_sneyd_green_marl: {
     id: 'tna_bt31_15802_53098_scotia_sneyd_green_marl',
     label:
-      'The National Archives, Kew — BT 31/15802/53098 (C4898713): Scotia and Sneyd Green Brick and Marl Company Limited — Board of Trade company file (1897–1932)',
+      'The National Archives, Kew — BT 31/15802/53098 (C4898713): Scotia and Sneyd Green Brick and Marl Company Limited — Board of Trade company file (1897-[1932]; incorporated 1897, post-dating Nov 1896 mine closure — no succession assumed)',
     repository: 'The National Archives, Kew',
     sourceTier: 'primary',
-    archiveRef: 'BT 31/15802/53098 (TNA Discovery C4898713, 1897–1932)',
+    archiveRef: 'BT 31/15802/53098 (TNA Discovery C4898713, 1897-[1932])',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C4898713',
   },
   tna_rail532_1_nsr_proprietors_1846_1902: {
@@ -13415,7 +13417,7 @@ export const NATIONAL_SOURCES = {
   pa_yhl_1807_47g3s2n243_bucknall_bagnall_act: {
     id: 'pa_yhl_1807_47g3s2n243_bucknall_bagnall_act',
     label:
-      'Parliamentary Archives YHL/PO/PB/1/1807/47G3s2n243 (1807) — Original Local and Personal Act 47 Geo. III sess. 2 c. cxiv separating the chapelries of Bucknall and Bagnall from Stoke-upon-Trent Rectory',
+      'Parliamentary Archives YHL/PO/PB/1/1807/47G3s2n243 (1807) — Original Local and Personal Act 47 Geo. III sess. 2 c. cxiv separating five chapelries (Newcastle-under-Lyme, Burslem, Whitmore, Bucknall and Bagnall, and Norton-in-the-Moors) from Stoke-upon-Trent Rectory into five distinct rectories',
     repository: 'Parliamentary Archives (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'YHL/PO/PB/1/1807/47G3s2n243 (TNA Discovery 0ec43258-e8da-4d67-b2ad-4d463b1e4631)',
@@ -15479,5 +15481,104 @@ export const NATIONAL_SOURCES = {
     sourceTier: 'official',
     archiveRef: 'London Gazette Issue 26843, p. 2157',
     url: 'https://www.thegazette.co.uk/London/issue/26843/page/2157',
+  },
+  tna_rail532_50_nsr_plans_index_1909: {
+    id: 'tna_rail532_50_nsr_plans_index_1909',
+    label:
+      "The National Archives, Kew — RAIL 532/50 (C1843447, 1909 Jan): Index of plans of NS's railways and canals: with opening dates",
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 532/50 (C1843447, 1909 Jan)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1843447',
+  },
+  tna_rail532_67_nsr_register_clerks_traffic_1847_1922: {
+    id: 'tna_rail532_67_nsr_register_clerks_traffic_1847_1922',
+    label:
+      'The National Archives, Kew — RAIL 532/67 (C1843464, 1847–1922): Register: no 1, clerks, station masters and traffic',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 532/67 (C1843464, 1847–1922)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1843464',
+  },
+  tna_rail532_26_nsr_directors_reports_1847_1868: {
+    id: 'tna_rail532_26_nsr_directors_reports_1847_1868',
+    label:
+      'The National Archives, Kew — RAIL 532/26 (C1843423, 1847–1868): Reports to directors and returns to Board of Trade',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 532/26 (C1843423, 1847–1868)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1843423',
+  },
+  he_har_4638_caldon_canal_ca_2026: {
+    id: 'he_har_4638_caldon_canal_ca_2026',
+    label:
+      'Historic England Heritage at Risk Register 2026 — Caldon Canal, Stoke-on-Trent (Conservation Area List Entry 7527, HAR 4638; Very bad / Improving / Priority E)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'Historic England HAR 4638 (Conservation Area List_Entry 7527, 2026)',
+    url: 'https://historicengland.org.uk/advice/heritage-at-risk/search-register/list-entry/4638',
+  },
+  tna_rg13_2598_burslem_milton_1901: {
+    id: 'tna_rg13_2598_burslem_milton_1901',
+    label:
+      'The National Archives, Kew — RG 13/2598 (C10981336, 1901): 1901 Census — Registration Sub-District: Burslem; Civil Parish: Burslem (part), Milton',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RG 13/2598 (C10981336, 1901)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10981336',
+  },
+  tna_rg78_1021_burslem_milton_1911: {
+    id: 'tna_rg78_1021_burslem_milton_1911',
+    label:
+      'The National Archives, Kew — RG 78/1021 (C11337845, 1911): 1911 Census Enumerator Summary Books — Registration Sub-District: Burslem (RD 360 RS 3); Civil Parish: Burslem (part), Milton (part)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RG 78/1021 (C11337845, 1911)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11337845',
+  },
+  tna_rg15_12641_milton_1921: {
+    id: 'tna_rg15_12641_milton_1921',
+    label:
+      'The National Archives, Kew — RG 15/12641 (C17521539, 1921): 1921 Census — Registration Sub-District: Burslem; Civil Parish: Milton (part)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RG 15/12641 (C17521539, 1921)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17521539',
+  },
+  tna_rg15_12642_milton_1921: {
+    id: 'tna_rg15_12642_milton_1921',
+    label:
+      'The National Archives, Kew — RG 15/12642 (C17521540, 1921): 1921 Census — Registration Sub-District: Burslem; Civil Parish: Milton (part)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RG 15/12642 (C17521540, 1921)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17521540',
+  },
+  tna_os31_2685_milton_hanley_burslem_1887_1899: {
+    id: 'tna_os31_2685_milton_hanley_burslem_1887_1899',
+    label:
+      'The National Archives, Kew — OS 31/2685 (C3606573, 1887; 1899): Ordnance Survey Boundary Remark Book — Burslem MB & PH; Hanley CB & PH; Milton PH; Smallthorne UD & PH; Wolstanton PH',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA OS 31/2685 (C3606573, 1887; 1899)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3606573',
+  },
+  tna_c15_53_m76_meigh_v_leak_1853: {
+    id: 'tna_c15_53_m76_meigh_v_leak_1853',
+    label:
+      'The National Archives, Kew — C 15/53/M76 (C7946028, 1853): Chancery Pleadings — Meigh v Leak (Plaintiff: Job Meigh; Defendant: William Leak; Staffordshire)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 15/53/M76 (C7946028, 1853)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7946028',
+  },
+  tna_bt43_66_100816_charles_meigh_design_1855: {
+    id: 'tna_bt43_66_100816_charles_meigh_design_1855',
+    label:
+      'The National Archives, Kew — BT 43/66/100816 (C13177073, 24 Jul 1855): Registered Design 100816 — Proprietor: Charles Meigh and Son, Hanley, Staffordshire Potteries (travelling service)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 43/66/100816 (C13177073, 24 Jul 1855)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C13177073',
   },
 } as const satisfies Record<string, SourceRecord>;

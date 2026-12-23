@@ -514,6 +514,30 @@
       "location": "Shrewsbury (Shropshire), Gnosall (Staffs), Hope (Shelton) & unrelated insolvency",
       "postcode": "SY3 / ST20",
       "reason": "Phase 6B Batch 5 cemetery & parish audit exclusion: LG 21709 (Shelton, Shrewsbury), LG 22440 (Northwood, Shropshire), TNA C 54/17155/15 (Milton, Gnosall), TNA HO 129/371/16 (Trinity Church, Hope, Shelton), LG 22731 (William Healey insolvency), and Geograph 7267093 (Hanley William, Worcs) excluded."
+    },
+    {
+      "name": "Norton-in-the-Moors former Leek Road (renamed Endon Road) & Smallthorne / Norton Green / Baddeley Green / Cobridge Leek Road",
+      "location": "Norton-in-the-Moors, Smallthorne, Norton Green, Baddeley Green & Cobridge (out-of-corridor)",
+      "postcode": "ST6",
+      "reason": "Notion Sync #51 address-disambiguation exclusion: Norton-in-the-Moors Leek Road was renamed Endon Road in the early 1950s, and 18 Norton-parish memorial-inscription Leek Rd / Leek Road entries (Smallthorne, Norton Green, Baddeley Green, Cobridge) are strictly distinct from Bucknall / Trent Terrace (938–1018 Leek Road, ST1 6AT)."
+    },
+    {
+      "name": "Peacock Hay (Keele estate property Sneyd S2205)",
+      "location": "Talke / Audley / Keele estate (distinct from Sneyd / Sneyd Green Peacock Marl workings)",
+      "postcode": "ST7",
+      "reason": "Notion Sync #52 disambiguation: Peacock Hay (Keele estate property Sneyd S2205) is a separate place-name and must not be conflated with the Peacock Marl clay/marl workings recorded in SRO D5102/65 (Sneyd, Burslem), D5102/66 (Sneyd Green), and D5102/10 (Bycars, Burslem)."
+    },
+    {
+      "name": "TNA RAIL 532/49 (C1843446) — Great Northern Railway Company (Stafford and Uttoxeter)",
+      "location": "Stafford and Uttoxeter (off-corridor)",
+      "postcode": "ST16 / ST14",
+      "reason": "Notion Sync #55 exclusion: although catalogued within TNA RAIL 532, piece RAIL 532/49 (C1843446, 41 photographs) depicts Great Northern Railway Company bridges and tunnels on the Stafford and Uttoxeter lines and is strictly off-corridor."
+    },
+    {
+      "name": "EPNS Bucknall homonyms: Bucknall (Caverswall, D593/T/1/36), Bucknall’s Close (Burton upon Trent, SK 25670 22117) & Chebsey Bucknall(s) Piece (D615/E/A/4/4, D615/E(A)/4/1/4)",
+      "location": "Caverswall, Burton upon Trent & Chebsey, Staffordshire (out-of-corridor)",
+      "postcode": "ST11 / DE14 / ST21",
+      "reason": "Notion Sync #56 EPNS place-name exclusion: distinct from Bucknall cum Eaves (Stoke upon Trent, 19th c., D593/T/1/2/7); same-collection Bucknall in Caverswall (D593/T/1/36), Bucknall’s Close in Burton upon Trent (SK 25670 22117), and 4 Chebsey Bucknall(s) Piece entries (D615/E/A/4/4, D615/E(A)/4/1/4) are excluded from Bucknall (Stoke-on-Trent) records."
     }
   ],
   "archives": [
@@ -1733,13 +1757,13 @@
       "archiveReference": "TNA RAIL 532/47 (C1843444)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "The National Archives, Kew, RAIL 532/47 (C1843444): North Staffordshire Railway Company records.",
+      "sourceCitation": "The National Archives, Kew, RAIL 532/47 (C1843444): North Staffordshire Railway Company — Biddulph Valley Line, Leek Line and Churnet Valley Line (37 photographs).",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1843444",
       "sourceIds": [
         "tna_rail532_47"
       ],
-      "transcriptionText": "North Staffordshire Railway Company records RAIL 532/47 covering the Bucknall and Biddulph Valley railway corridor.",
-      "notes": "Verified primary TNA North Staffordshire Railway holding."
+      "transcriptionText": "Biddulph Valley Line. Leek Line and Churnet Valley Line. Includes 37 photographs depicting: North Staffordshire Railway Company: Biddulph Valley line/Leek line and Churnet Valley line; railway stations - Fenton Manor, Ford Green and Smallthorne, bridges and countryside.",
+      "notes": "Verified primary TNA North Staffordshire Railway photograph album; Sync #55 tightened to exact TNA Discovery scope note without claiming Bucknall station views."
     },
     {
       "id": "cat-tna-rail1057-3039",
@@ -2518,13 +2542,13 @@
       "archiveReference": "TNA RAIL 532/46 (C1843443, undated)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "The National Archives RAIL 532/46 (undated): North Staffordshire Railway photograph album.",
+      "sourceCitation": "The National Archives, Kew, RAIL 532/46 (C1843443, undated): North Staffordshire Railway photograph album — Audley line, Jamage Branch and Biddulph Valley line.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1843443",
       "sourceIds": [
         "tna_rail532_46"
       ],
-      "transcriptionText": "Undated North Staffordshire Railway company photograph album preserved in the RAIL 532 series at Kew.",
-      "notes": "Primary railway company visual record at Kew."
+      "transcriptionText": "North Staffordshire Railway photograph album covering Audley line, Jamage Branch and Biddulph Valley line; railway stations - Audley, Talke and Alsager Road, bridges and countryside.",
+      "notes": "Primary railway company visual record at Kew; Sync #55 aligned to TNA Discovery scope (preferring Jamage Branch and making no claim of Bucknall views)."
     },
     {
       "id": "cat-tna-an155-182",
@@ -7357,7 +7381,7 @@
         "tna_bt31_37658_33178_chatterley_whitfield",
         "tna_bt31_15802_53098_scotia_sneyd_green_marl"
       ],
-      "transcriptionText": "Primary 1879–1959 colliery and marl documentation: Robert Hunt’s 1879 Mineral Statistics (pp. 211–212) returns Ubberley Hall (Bucknall) under John Harp & Son, Hanley and Bucknall under New Hanley & Bucknall Co., Bucknall and Townsend (Bucknall) under Elijah Lingard, and North Wood under Ivy House and Northwood Colliery Co. Ltd. marked \"* Not working\"; TNA Board of Trade files confirm Chatterley-Whitfield Collieries Ltd. (BT 31/37657–37658/33178, 1891–1959) and Scotia and Sneyd Green Brick and Marl Co. Ltd. (BT 31/15802/53098, 1897–1932).",
+      "transcriptionText": "Primary 1879–1959 colliery and marl documentation: Robert Hunt’s 1879 Mineral Statistics (pp. 211–212) returns Ubberley Hall (Bucknall) under John Harp & Son, Hanley and Bucknall under New Hanley & Bucknall Co., Bucknall and Townsend (Bucknall) under Elijah Lingard, and North Wood under Ivy House and Northwood Colliery Co. Ltd. marked \"* Not working\"; TNA Board of Trade files confirm Chatterley-Whitfield Collieries Ltd. (BT 31/37657–37658/33178, 1891–1959) and Scotia and Sneyd Green Brick and Marl Co. Ltd. (BT 31/15802/53098, covering dates 1897-[1932]; incorporated 1897, post-dating the Nov 1896 Sneyd Green mine closure, so no corporate succession is assumed).",
       "notes": "Phase 5A corridor colliery promotion. Unverified 1896 mine headcounts in thepotteries.org leads remain quarantined in secondaryLeads.json."
     },
     {
@@ -7473,7 +7497,7 @@
         "tna_ed49_7035_shelton_bagnall_foundation_1911",
         "tna_ed49_7051_woodhouse_endowment_1903"
       ],
-      "transcriptionText": "Thirty-five verified Staffordshire primary records (33 net-new plus 2 deduplicated London Gazette orders already on main) spanning 1634–1967: (1) Vanished Bucknall, Eaves, Brookhouse, Bentilee, and Ash Hall farms documented from 1634–1636 Exchequer depositions (E 134/10Chas1/East35 on \"The Eeves\", E 134/11Chas1/Hil5 on Brookhouse and Eaves Farms) through c. 1710 Bucknall Eaves estate papers (DRO D231M/E5086), 1794 Board of Agriculture survey (Pitt), 1798 Hulton Abbey Land Tax (IR 23/79/42), 1829–1873 Bentilee and Bucknall farm deeds/sales (SD1256/FL2/829, SD1256/FPP7/834, D3272/5/20/2/50, D5226/43 Holly Greave Farm), Caverswall and Stoke tithe records, 1919 Alfred Meigh Ash Hall correspondence, 1941–1943 National Farm Survey parish returns, and 1952–1964 Fenton Manor Farm fluorosis files; (2) Allotments and farmland-to-housing conversion from the 1914 Hanford Allotments Gazette notice (Issue 28803) and 1925 Hansard debate confirming Stoke-on-Trent Corporation’s proposal to acquire 39.376 acres for the Abbey Hulton Housing Scheme through 1937 Hansard allotment debates, 1940 wartime Water Street Dig-for-Victory allotment lease, 1950–1952 smallholding review, 1954 Wood Farm Meir Housing CPO, and 1964–1967 Druberry Lane allotments CPO; (3) Endowed charities and parish separation including TNA C 6/411/25 (1695–1696 Finney v Stevenson naming William Shalcross gent in Bucknall), the 1807 Local Act 47 Geo. III sess. 2 c. cxiv separating Bucknall and Bagnall from Stoke-upon-Trent Rectory, the 1916–1929 War Charities register (CHAR 4/11), and Board of Education endowment files ED 49/7035 and ED 49/7051.",
+      "transcriptionText": "Thirty-five verified Staffordshire primary records (33 net-new plus 2 deduplicated London Gazette orders already on main) spanning 1634–1967: (1) Vanished Bucknall, Eaves, Brookhouse, Bentilee, and Ash Hall farms documented from 1634–1636 Exchequer depositions (E 134/10Chas1/East35 on \"The Eeves\", E 134/11Chas1/Hil5 on Brookhouse and Eaves Farms) through c. 1710 Bucknall Eaves estate papers (DRO D231M/E5086), 1794 Board of Agriculture survey (Pitt), 1798 Hulton Abbey Land Tax (IR 23/79/42), 1829–1873 Bentilee and Bucknall farm deeds/sales (SD1256/FL2/829, SD1256/FPP7/834, D3272/5/20/2/50, D5226/43 Holly Greave Farm), Caverswall and Stoke tithe records, 1919 Alfred Meigh Ash Hall correspondence, 1941–1943 National Farm Survey parish returns, and 1952–1964 Fenton Manor Farm fluorosis files; (2) Allotments and farmland-to-housing conversion from the 1914 Hanford Allotments Gazette notice (Issue 28803) and 1925 Hansard debate confirming Stoke-on-Trent Corporation’s proposal to acquire 39.376 acres for the Abbey Hulton Housing Scheme through 1937 Hansard allotment debates, 1940 wartime Water Street Dig-for-Victory allotment lease, 1950–1952 smallholding review, 1954 Wood Farm Meir Housing CPO, and 1964–1967 Druberry Lane allotments CPO; (3) Endowed charities and parish separation including TNA C 6/411/25 (1695–1696 Finney v Stevenson naming William Shalcross gent in Bucknall), the 1807 Local Act 47 Geo. III sess. 2 c. cxiv separating five chapelries (Newcastle-under-Lyme, Burslem, Whitmore, Bucknall and Bagnall, and Norton-in-the-Moors) from Stoke-upon-Trent Rectory into five distinct rectories, the 1916–1929 War Charities register (CHAR 4/11), and Board of Education endowment files ED 49/7035 and ED 49/7051.",
       "notes": "London Gazette Issues 27504 (1902) and 20499 (1845) deduplicated against existing sourcesNational.ts entries; out-of-county homonyms strictly excluded."
     },
     {
@@ -7855,6 +7879,134 @@
       ],
       "transcriptionText": "Primary ecclesiastical and parochial school archive for Victorian Anglican corridor parishes along Leek Road (1833–1912): St Mark’s, Shelton — 1843 Order in Council assigning ecclesiastical district (LG 20226 p. 1661), 1851 Religious Census return recording 380 morning and 170 evening attendees (HO 129/371/15, informant Rev. Francis Bazett Grant), 1860 rector compensation (LG 22394 p. 2205), and St Mark’s National School trust deed and files (C 54/12007/14, ED 103/102/1, ED 103/138/66, ED 21/16157); Holy Trinity, Northwood — 1851 Religious Census return recording 136 morning and 190 afternoon attendees (HO 129/371/3, informant Charles Bird Jackson, distinct from Trinity Church, Hope, Shelton HO 129/371/16); and Ss Philip & James, Milton — Milton National School building application (ED 103/126/52) and four Ecclesiastical Commissioners benefaction and endowment grants (LG 23493 [1869], 24574 [1878], 25349 [1884], 26843 [1897]).",
       "notes": "Phase 6B Batch 5 (13 Victorian Anglican parish primary records + 4 Hanley Cemetery records on rec-hanley-cemetery-and-municipal-utilities). Promotes 6 quarantined secondary leads in secondaryLeads.json; out-of-county homonyms logged separately in excludedHomonyms."
+    },
+    {
+      "id": "rec-sync52-sro-d5102-peacock-marl-plans",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "SRO D5102/65 (1896), D5102/66 (No date), D5102/10 (1913)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Record Office abandoned non-coal mine plans D5102/65 (1896), D5102/66 (No date), and D5102/10 (1913) via TNA Discovery.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/9100b81c-e905-4c85-be2d-16dbadd70b21",
+      "sourceIds": [
+        "sro_d5102_65_sneyd_burslem_peacock_marl_1896",
+        "sro_d5102_66_sneyd_green_peacock_marl",
+        "sro_d5102_10_bycars_burslem_cobridge_brick_1913"
+      ],
+      "transcriptionText": "Three verified Staffordshire Record Office abandoned non-coal mine plans documenting local marl extraction: D5102/65 (1896), \"Sneyd, Burslem — Peacock Marl. [12 SW]\"; D5102/66 (No date), \"Sneyd Green — Peacock Marl workings [12 SW]\"; and D5102/10 (1913), \"Bycars, Burslem: Cobridge Brick and Sanitary Pipe Co. — Middle Peacock, Little Row and Top Peacock Marls [12 NW]\".",
+      "notes": "Notion Sync #52 primary marl-mine plans. Disambiguation: Peacock Marl clay/marl workings here are distinct from the Keele estate property Peacock Hay (Sneyd S2205)."
+    },
+    {
+      "id": "rec-sync54-stoke-1807-rectory-act-copies",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "SRO Ex D & C B/A/24 (1730–1900); Shropshire Archives 3614/2/105 (13 Aug 1807); Parliamentary Archives YHL/PO/PB/1/1807/47G3s2n243",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Record Office Ex D & C B/A/24 (1730–1900), Shropshire Archives 3614/2/105 (13 Aug 1807), and Parliamentary Archives YHL/PO/PB/1/1807/47G3s2n243 (1807).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/c5e6a5ef-8f5a-469d-ae03-b78b223a17a0",
+      "sourceIds": [
+        "sro_ex_dc_b_a_24_stoke_rectory_acts_1730_1900",
+        "sa_3614_2_105_stoke_rectory_act_1807",
+        "pa_yhl_1807_47g3s2n243_bucknall_bagnall_act"
+      ],
+      "transcriptionText": "Two additional verified archival copies of the 1807 Stoke-upon-Trent Rectory separation Act (47 Geo. III sess. 2 c. cxiv), which separated five chapelries — Newcastle-under-Lyme, Burslem, Whitmore, Bucknall and Bagnall, and Norton-in-the-Moors (not Hanley) — into five distinct rectories: Shropshire Archives 3614/2/105 (13 Aug 1807, Rev Corser’s copy) and Staffordshire Record Office Ex D & C B/A/24 (1730–1900 volume containing two copies of the 1807 Act, the 1827 tithe-sale / two-new-churches Act, and the 1889 52 & 53 Vict. c. cciii advowson Act).",
+      "notes": "Notion Sync #54 parish-research guardrail: St John Hanley separated from Stoke in 1857 (not 1807); surviving St John Hanley registers start in 1789 because earlier 1754 registers were destroyed in 1842 rioting (Lichfield BTs cover 1791–1835; 1744–1747 appear in Stoke BTs), and Northwood Holy Trinity was erected in 1848. Never treat negative pre-1789 Hanley register searches as proof of absence."
+    },
+    {
+      "id": "rec-sync55-tna-rail532-nsr-holdings",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA RAIL 532/50 (C1843447, 1909 Jan); RAIL 532/67 (C1843464, 1847–1922); RAIL 532/26 (C1843423, 1847–1868)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew, RAIL 532/50 (C1843447), RAIL 532/67 (C1843464), and RAIL 532/26 (C1843423): North Staffordshire Railway Company corporate records.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1843447",
+      "sourceIds": [
+        "tna_rail532_50_nsr_plans_index_1909",
+        "tna_rail532_67_nsr_register_clerks_traffic_1847_1922",
+        "tna_rail532_26_nsr_directors_reports_1847_1868"
+      ],
+      "transcriptionText": "Three verified North Staffordshire Railway Company primary holdings at Kew: RAIL 532/50 (1909 Jan), \"Index of plans of NS’s railways and canals: with opening dates\"; RAIL 532/67 (1847–1922), \"Register: no 1, clerks, station masters and traffic\"; and RAIL 532/26 (1847–1868), \"Reports to directors and returns to Board of Trade\".",
+      "notes": "Notion Sync #55 primary TNA RAIL 532 additions. Off-corridor piece RAIL 532/49 (C1843446, Great Northern Railway Company, Stafford and Uttoxeter) is excluded and logged in excludedHomonyms."
+    },
+    {
+      "id": "rec-sync56-he-har-4638-caldon-canal-2026",
+      "recordType": "archive_slot",
+      "repositoryCode": "HE",
+      "archiveReference": "Historic England HAR 4638 (Conservation Area List_Entry 7527, 2026)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Historic England Heritage at Risk Register (2026), entry 4638: Caldon Canal, Stoke-on-Trent (Conservation Area List_Entry 7527).",
+      "sourceUrl": "https://historicengland.org.uk/advice/heritage-at-risk/search-register/list-entry/4638",
+      "sourceIds": [
+        "he_har_4638_caldon_canal_ca_2026"
+      ],
+      "transcriptionText": "Official Historic England 2026 Heritage at Risk Register entry for Caldon Canal, Stoke-on-Trent (Conservation Area List_Entry 7527, HAR 4638), assessed as Very bad condition, Improving trend, Priority E. Negative control confirmed 0 Heritage at Risk frontage entries for Bucknall, Abbey Road, Trent Terrace, or 962 Leek Road (Hulton Abbey remains separately listed as NHLE 1021284 / HAR 48270: Poor / Declining / Priority C).",
+      "notes": "Notion Sync #56 official statutory register verification."
+    },
+    {
+      "id": "rec-milton-civil-parish-chronology-1885-1968",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA RG 13/2598 (1901), RG 78/1021 (1911), RG 15/12641–12642 (1921), OS 31/2685 (1887; 1899); Birmingham Archives MS 917/114 (1885); SCRO B/C/12/4/45 (1964), B/C/12/8/39 (1968)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "TNA Kew census and OS boundary records for Milton civil parish (RG 13/2598, RG 78/1021, RG 15/12641–12642, OS 31/2685), Birmingham Archives MS 917/114 (1885), and SCRO Lichfield diocesan faculties B/C/12/4/45 (1964) and B/C/12/8/39 (1968).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C10981336",
+      "sourceIds": [
+        "tna_rg13_2598_burslem_milton_1901",
+        "tna_rg78_1021_burslem_milton_1911",
+        "tna_rg15_12641_milton_1921",
+        "tna_rg15_12642_milton_1921",
+        "tna_os31_2685_milton_hanley_burslem_1887_1899",
+        "ba_ms917_114_milton_burial_ground_faculty_1885",
+        "sro_bc12_4_45_milton_church_extension_1964",
+        "sro_bc12_8_39_milton_baptistry_1968"
+      ],
+      "transcriptionText": "Verified primary General Register Office, Ordnance Survey, and diocesan record set establishing Milton civil and ecclesiastical parish chronology: Milton civil parish was formed in 1894 out of rural Burslem (correcting Kelly’s 1896 Directory misdating of 1895), gained Norton-in-the-Moors territory on 1 April 1896, lost land to Hanley on 1 December 1905, and was abolished on 1 April 1922 (enumerated within Burslem registration sub-district in RG 13/2598 [1901], RG 78/1021 [1911], and RG 15/12641–12642 [1921], and mapped in OS 31/2685 [1887; 1899]). Diocesan faculties confirm Baron Norton’s 7 April 1885 enclosure of an additional burial ground at Milton (Birmingham Archives MS 917/114), the 9 January 1964 extension of SS Philip and James, Milton (SCRO B/C/12/4/45), and the 19 August 1968 north-west baptistry conversion (SCRO B/C/12/8/39).",
+      "notes": "Primary promotion backing Milton civil parish registration-district and Kelly’s 1896 directory chronology; Kelly’s 1895 civil-parish date is corrected to 1894."
+    },
+    {
+      "id": "rec-bucknall-st-mary-1963-faculties",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "SCRO B/C/12/3/15 (4 Feb 1963) & B/C/12/3/16 (27 Feb 1963)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire County Record Office Lichfield Diocesan Faculties B/C/12/3/15 (4 February 1963) and B/C/12/3/16 (27 February 1963) for St Mary the Virgin, Bucknall.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/1d929cbb-0535-4297-9e51-dfdd5bd6ef88",
+      "sourceIds": [
+        "sro_bc12_3_15_bucknall_choir_stalls_1963",
+        "sro_bc12_3_16_bucknall_choir_vestry_1963"
+      ],
+      "transcriptionText": "Two February 1963 Lichfield diocesan faculties with plans for St Mary the Virgin, Bucknall: B/C/12/3/15 (4 February 1963) authorises extending and improving the choir stalls and placing a bronze memorial plate in memory of Fred Withington; B/C/12/3/16 (27 February 1963) authorises building a choir vestry and lavatory and placing a memorial plaque in memory of George Bough Mills and Fanny Mills.",
+      "notes": "Primary diocesan faculty promotion for St Mary the Virgin, Bucknall."
+    },
+    {
+      "id": "rec-job-meigh-ash-hall-primary-deeds-1750-1855",
+      "recordType": "archive_slot",
+      "repositoryCode": "SCA",
+      "archiveReference": "SCA SD1256/EMT8/789B (1789), EMT11/802 (1802), EMT11/803B (1803), EMT11/815A–B (1815), EMT14/823A (1823), EMT11/836 (1836); Keele UGSD 65 (1750–1834); TNA C 15/53/M76 (1853), BT 43/66/100816 (1855)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Stoke-on-Trent City Archives SD1256/EMT deeds (1789–1836), Keele University Library UGSD 65 (1750–1834), and The National Archives C 15/53/M76 (1853) and BT 43/66/100816 (1855).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/b7538b43-b3c9-4491-8786-93c6dfb34f8b",
+      "sourceIds": [
+        "sca_sd1256_emt8_789b_jervis_to_job_meigh_1789",
+        "sca_sd1256_emt11_802_meigh_hicks_1802",
+        "sca_sd1256_emt11_803b_meigh_hicks_1803",
+        "sca_sd1256_emt11_815a_well_st_meigh_hicks_1815",
+        "sca_sd1256_emt11_815b_well_st_meigh_hicks_1815",
+        "sca_sd1256_emt14_823a_job_charles_meigh_1823",
+        "sca_sd1256_emt11_836_job_meigh_ii_to_charles_1836",
+        "keele_ugsd_65_meigh_abstracts_of_title_1750_1834",
+        "tna_c15_53_m76_meigh_v_leak_1853",
+        "tna_bt43_66_100816_charles_meigh_design_1855"
+      ],
+      "transcriptionText": "Ten verified primary deeds, abstracts, Chancery pleadings, and Board of Trade design registrations documenting the Meigh family of Hanley and Ash Hall (1750–1855): SCA SD1256/EMT8/789B (11 May 1789, Richard Jervis to Job Meigh); SD1256/EMT11/802 (11 November 1802, Peter Walthall, Thomas Swinnerton & Thomas Keeling to Job Meigh & Richard Hicks) and SD1256/EMT11/803B (24 June 1803, release from John Smith to Job Meigh & Richard Hicks), which prove Job Meigh and Richard Hicks held property jointly four years before the secondary 1807 partnership claim; SD1256/EMT11/815A (1 February 1815) and EMT11/815B (26 May 1815) conveying Well Street Building Society property to Job Meigh & Richard Hicks; SD1256/EMT14/823A (1 October 1823, Job Meigh Jnr. & Elizabeth his wife, Charles Meigh & Elizabeth his wife & others); SD1256/EMT11/836 (25 February 1836, Job Meigh II to Charles Meigh); Keele UGSD 65 (1750–1834, six abstracts of title and sale particulars for Hanley, Newcastle-under-Lyme and Shelton naming Alice Daniel and Job Meigh); TNA C 15/53/M76 (1853, Chancery cause Meigh v Leak, plaintiff Job Meigh); and TNA BT 43/66/100816 (24 July 1855, Registered Design 100816 for a travelling service by Charles Meigh and Son, Hanley).",
+      "notes": "Primary promotion for the Job Meigh / Ash Hall family corpus; corrects the secondary 1807 partnership claim with 1802–1803 joint Meigh & Hicks conveyances."
     }
   ],
   "followUpTasks": [

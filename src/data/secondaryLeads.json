@@ -737,9 +737,9 @@
       "sourceTitle": "A Church Near You — St Mary the Virgin, Bucknall (Marychurch Road, ST2 9BJ)",
       "sourceUrl": "https://www.achurchnearyou.com/church/4187/",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-bucknall-st-mary-1963-faculties",
       "claims": [
         "Official Church of England parish page for St Mary the Virgin, Bucknall (ST2 9BJ, Stoke-on-Trent), the historic mother parish serving Trent Terrace and 962 Leek Road."
       ],
@@ -764,7 +764,7 @@
           "reference": "ACNY Church ID 4187; Bucknall parish registers"
         }
       ],
-      "notes": "Quarantined parish directory lead; verified Staffordshire Bucknall church ID 4187."
+      "notes": "Promoted via SCRO Lichfield diocesan faculties B/C/12/3/15 (4 Feb 1963) and B/C/12/3/16 (27 Feb 1963) in rec-bucknall-st-mary-1963-faculties; verified Staffordshire Bucknall church ID 4187."
     },
     {
       "id": "lead_acny_bucknall_about_us",
@@ -1149,27 +1149,26 @@
     {
       "id": "lead_genuki_burslem",
       "sourceCategory": "parish_page",
-      "sourceTitle": "GENUKI — Burslem Parish Guide (Rural Burslem / Pre-1894 Milton Jurisdiction)",
+      "sourceTitle": "GENUKI — Burslem Parish Guide (Abbey Hulton Lordship, 1807 Separation)",
       "sourceUrl": "https://www.genuki.org.uk/big/eng/STS/Burslem",
       "retrievedDate": "2026-12-18",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Summarises Burslem parish registers and civil divisions including the rural township of Hulton Abbey / Milton prior to 1894."
+        "Summarises Burslem parish registers and civil divisions, placing Abbey Hulton lordship inside Burslem parish separated from Stoke-upon-Trent in 1807 (0 mentions of Milton or 1894 on the page)."
       ],
       "dates": [
         "1578",
-        "1894"
+        "1807"
       ],
       "personalNames": [],
       "placeNames": [
         "Burslem",
-        "Milton",
-        "Abbey Hulton"
+        "Abbey Hulton",
+        "Stoke-upon-Trent"
       ],
       "localityTags": [
-        "Milton",
         "Abbey Hulton"
       ],
       "citedPrimaryReferences": [
@@ -1178,7 +1177,7 @@
           "reference": "Burslem parish registers"
         }
       ],
-      "notes": "Quarantined GENUKI parish finding aid."
+      "notes": "Notion Sync #54 audit: removed unsupported Milton and prior-to-1894 wording (page places Abbey Hulton lordship inside Burslem parish separated from Stoke in 1807, with 0 mentions of Milton/1894). Quarantined GENUKI parish finding aid."
     },
     {
       "id": "lead_red_haired_stokie_hulton_abbey",
@@ -1496,12 +1495,12 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Catalogues archival repositories, census jurisdictions, and parish boundaries for Stoke-upon-Trent ancient parish (which originally encompassed Bucknall and Hanley)."
+        "Catalogues archival repositories, census jurisdictions, and parish boundaries for Stoke-upon-Trent ancient parish, noting White’s 1851 directory prints the 1807 Act separating five chapelries (Newcastle-under-Lyme, Burslem, Whitmore, Bucknall-cum-Bagnall, and Norton-in-the-Moors — not Hanley)."
       ],
       "dates": [
         "1629",
         "1807",
-        "1910"
+        "1851"
       ],
       "personalNames": [],
       "placeNames": [
@@ -1520,7 +1519,7 @@
           "reference": "Stoke-upon-Trent parish registers (1629+)"
         }
       ],
-      "notes": "Quarantined genealogical society guide."
+      "notes": "Notion Sync #54 audit: White’s 1851 directory prints the 1807 Act separating five chapelries (Newcastle-under-Lyme, Burslem, Whitmore, Bucknall-cum-Bagnall, Norton-in-the-Moors — not Hanley); removed unsupported 1910 date. Quarantined genealogical society guide."
     },
     {
       "id": "lead_genuki_hanley",
@@ -1532,10 +1531,14 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Details Hanley chapelry registers, census districts, and historic boundaries bordering Birches Head and Bucknall."
+        "Details Hanley chapelry registers and boundaries: St John Hanley separated from Stoke-upon-Trent in 1857 (not 1807), surviving registers start 1789 (earlier 1754 registers destroyed in 1842 rioting; Lichfield BTs 1791–1835; 1744–1747 in Stoke BTs), and Northwood Holy Trinity was erected in 1848."
       ],
       "dates": [
-        "1738",
+        "1744",
+        "1754",
+        "1789",
+        "1842",
+        "1848",
         "1857"
       ],
       "personalNames": [],
@@ -1555,7 +1558,7 @@
           "reference": "Hanley St John registers"
         }
       ],
-      "notes": "Quarantined genealogical society guide."
+      "notes": "Notion Sync #54 audit & private-archive parish-research guardrail: St John Hanley separated in 1857 (not 1807); surviving registers start 1789 (1754 registers destroyed in 1842 rioting; Lichfield BTs 1791–1835; 1744–1747 in Stoke BTs); Northwood Trinity erected 1848. Never treat negative pre-1789 Hanley searches as proof of absence. Quarantined."
     },
     {
       "id": "lead_ukbmd_stoke_upon_trent",
@@ -1636,9 +1639,9 @@
       "sourceTitle": "UKBMD — Leek Registration District (Pre-1965 Milton, Foxley & Norton-in-the-Moors BMD)",
       "sourceUrl": "https://www.ukbmd.org.uk/reg/districts/leek.html",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-milton-civil-parish-chronology-1885-1968",
       "claims": [
         "Confirms that Norton-in-the-Moors (including Milton and Foxley) sat in Leek Registration District from 1837 until transferring to Stoke-on-Trent RD on 1 April 1965."
       ],
@@ -1663,7 +1666,7 @@
           "reference": "Leek Registration District"
         }
       ],
-      "notes": "Quarantined UKBMD registration district guide."
+      "notes": "Promoted via TNA RG 13/2598, RG 78/1021, RG 15/12641–12642, OS 31/2685, Birmingham MS 917/114, and SCRO B/C/12/4/45 & B/C/12/8/39 in rec-milton-civil-parish-chronology-1885-1968."
     },
     {
       "id": "lead_ukbmd_wolstanton_rd",
@@ -1671,9 +1674,9 @@
       "sourceTitle": "UKBMD — Wolstanton Registration District (1894–1922 Milton Civil Parish BMD)",
       "sourceUrl": "https://www.ukbmd.org.uk/reg/districts/wolstanton.html",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-milton-civil-parish-chronology-1885-1968",
       "claims": [
         "Records that Milton civil parish (created 1894 from rural Burslem and abolished 1 April 1922) was registered in Wolstanton RD from 1894 to 1922."
       ],
@@ -1697,7 +1700,7 @@
           "reference": "Wolstanton Registration District"
         }
       ],
-      "notes": "Quarantined UKBMD registration district guide."
+      "notes": "Promoted via verified GRO/TNA Milton civil parish chronology (formed 1894, gained Norton-in-the-Moors territory 1 Apr 1896, lost land to Hanley 1 Dec 1905, abolished 1 Apr 1922) in rec-milton-civil-parish-chronology-1885-1968."
     },
     {
       "id": "lead_ukbmd_stoke_and_wolstanton_rd",
@@ -2021,7 +2024,7 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Reports Historic England Heritage at Risk status for Hulton Abbey (Poor, Declining) and the Caldon Canal Conservation Area."
+        "Reports Historic England 2026 Heritage at Risk status for Hulton Abbey (NHLE 1021284, HAR 48270: Poor / Declining / Priority C) and the Caldon Canal Conservation Area (List_Entry 7527, HAR 4638: Very bad / Improving / Priority E), with 0 Bucknall / Abbey Road / Trent Terrace / 962 Leek Road frontage entries."
       ],
       "dates": [
         "2026"
@@ -2048,7 +2051,7 @@
           "notes": "Caldon Canal Conservation Area notice."
         }
       ],
-      "notes": "Wave 63 audit confirmed NHLE 1021284 (Hulton Abbey) is distinct from NHLE 1011060 (Lawn Farm moated site) and excluded out-of-corridor London Gazette Issue 54007 p. 5616."
+      "notes": "Wave 63 & Notion Sync #56 audit: confirmed Hulton Abbey (NHLE 1021284, HAR 48270, Poor / Declining / Priority C, distinct from NHLE 1011060 Lawn Farm moated site) and Caldon Canal Conservation Area (List_Entry 7527, HAR 4638, Very bad / Improving / Priority E — officially registered in rec-sync56-he-har-4638-caldon-canal-2026), plus negative control (0 Bucknall / Abbey Road / Trent Terrace / 962 Leek Road frontage entries). Secondary society summary stays quarantined."
     },
     {
       "id": "lead_nmrs_stoke_coal_mining",
@@ -2240,18 +2243,16 @@
     {
       "id": "lead_potteries_streets_birches_head",
       "sourceCategory": "heritage_site",
-      "sourceTitle": "thepotteries.org — Birches Head Streets (1950s Renamings)",
+      "sourceTitle": "thepotteries.org — Birches Head Streets",
       "sourceUrl": "https://www.thepotteries.org/streets/birches_head.htm",
       "retrievedDate": "2026-12-18",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Records historic street renamings in Birches Head adjoining Hanley and Bucknall."
+        "Lists 73 Birches Head street rows adjoining Hanley and Bucknall, with 0 early-1950s street-renaming entries (contains only a navigation link to renaming.htm)."
       ],
-      "dates": [
-        "1950s"
-      ],
+      "dates": [],
       "personalNames": [],
       "placeNames": [
         "Birches Head",
@@ -2265,10 +2266,10 @@
       "citedPrimaryReferences": [
         {
           "repository": "Stoke-on-Trent City Archives",
-          "reference": "1950s Birches Head street schedule"
+          "reference": "Birches Head street index (unverified lead; 73 rows, 0 1950s renaming entries)"
         }
       ],
-      "notes": "Quarantined Birches Head street index."
+      "notes": "Notion Sync #51 audit: 73 street rows with 0 1950s renaming entries (only links to renaming.htm); overstated renaming claim removed. Quarantined Birches Head street index."
     },
     {
       "id": "lead_potteries_streets_sneyd_green",
@@ -2280,7 +2281,7 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Documents Sneyd Green street origins and 1950s renamings bordering Birches Head and Abbey Hulton."
+        "Lists 75 Sneyd Green street rows (live boundary described as \"between Milton and Ruston Grange, Cobridge\") with 3 early-1950s renamings: Mornington Road (formerly Argyle Road), Moxley Avenue (formerly Grosvenor Avenue), and Tor Street (formerly Hill Street), plus Leek New Road (Holden Bridge To Norton Lane), with 0 \"Some houses were renumbered\" markers."
       ],
       "dates": [
         "1950s"
@@ -2288,12 +2289,13 @@
       "personalNames": [],
       "placeNames": [
         "Sneyd Green",
-        "Birches Head",
-        "Abbey Hulton"
+        "Milton",
+        "Ruston Grange",
+        "Cobridge",
+        "Leek New Road"
       ],
       "localityTags": [
-        "Birches Head",
-        "Abbey Hulton"
+        "Milton"
       ],
       "citedPrimaryReferences": [
         {
@@ -2307,7 +2309,7 @@
           "notes": "St Andrew Sneyd Green ecclesiastical district boundary map."
         }
       ],
-      "notes": "Primary Sneyd Green institutional records added in Wave 63 (w63_sneyd_green_parish_school_primary); unverified street-renaming claims remain quarantined with promotedRecordId: null."
+      "notes": "Notion Sync #52 audit: 75 rows, 3 early-1950s renamings (Mornington Road <- Argyle Road, Moxley Avenue <- Grosvenor Avenue, Tor Street <- Hill Street), Leek New Road (Holden Bridge To Norton Lane), 0 \"Some houses were renumbered\" markers; removed unsupported locality references (live boundary is \"between Milton and Ruston Grange, Cobridge\"). Primary Sneyd Green institutional records added in Wave 63 (w63_sneyd_green_parish_school_primary); street-renaming claims remain quarantined."
     },
     {
       "id": "lead_potteries_streets_norton",
@@ -2319,7 +2321,7 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Notes historic Leek Road / Endon Road nomenclature in Norton-in-the-Moors north of Milton."
+        "Records exact 4 early-1950s street renamings in Norton-in-the-Moors: Cowen Street (formerly New Street), Endon Road (formerly Leek Road), Knypersley Road (formerly High Street), and Wilding Road (formerly North Street — the only row noting \"Some houses were renumbered\")."
       ],
       "dates": [
         "1950s"
@@ -2341,7 +2343,7 @@
           "notes": "Norton-in-the-Moors tithe apportionment and map."
         }
       ],
-      "notes": "Primary Norton-in-the-Moors parish records added in Wave 63 (w63_norton_st_bartholomew_primary); unverified street-renaming claims remain quarantined with promotedRecordId: null."
+      "notes": "Notion Sync #51 audit: exact 4 early-1950s Norton renamings recorded (Cowen Street <- New Street, Endon Road <- Leek Road, Knypersley Road <- High Street, Wilding Road <- North Street, the only row noting \"Some houses were renumbered\"). Primary Norton-in-the-Moors parish records added in Wave 63 (w63_norton_st_bartholomew_primary); unverified street-renaming claims remain quarantined with promotedRecordId: null."
     },
     {
       "id": "lead_potteries_waterways_cauldon_canal",
@@ -3987,9 +3989,9 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Transcribes memorial inscriptions and war graves from St Bartholomew's Churchyard, Norton in the Moors, contributed by Alf Beard (September 2005) and Derek Scragg (updated September 2010).",
-        "Records mining-era family burials including Admiral John Milton Cope (d. 12 June 1887, aged 21), son of mine agent James Cope and Dinah Cope.",
-        "Provides direct cross-reference to Staffordshire and Cheshire headstone transcription collections for the Norton-in-the-Moors parish covering historic Milton and Ford Green."
+        "Transcribes 365 numbered memorial inscriptions and war graves from St Bartholomew’s Churchyard, Norton in the Moors, across 7 dated sections: A1–A107 (Alf Beard, 30 Sep 2005), B1–B79 through F1–F47 (Derek Scragg, 2007–2010), and G1 (Tim Bucknell, 6 Sep 2010).",
+        "Entry A1 records Admiral John Milton, youngest s/o James COPE (\"Mine Agents of Pensnett, nr Dudley\") — \"Admiral\" is a forename, not a naval rank or Norton mining link.",
+        "Negative control confirmed 0 mentions of Trent Terrace, Abbey Terrace, Abbey Road, or Leek Road 938–1018, alongside 18 out-of-corridor Norton-parish Leek Rd / Leek Road occurrences (Smallthorne, Cobridge, and excluded northern Norton-parish greens logged in archivalRecords.json#excludedHomonyms)."
       ],
       "dates": [
         "1887-06-12",
@@ -3999,6 +4001,7 @@
       "personalNames": [
         "Alf Beard",
         "Derek Scragg",
+        "Tim Bucknell",
         "James Cope",
         "Dinah Cope",
         "Admiral John Milton Cope"
@@ -4023,7 +4026,7 @@
           "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
         }
       ],
-      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification."
+      "notes": "Notion Sync #51 audit: 365 numbered entries across 7 dated sections (A1–A107 Alf Beard 30 Sep 2005; B1–B79 through F1–F47 Derek Scragg 2007–2010; G1 Tim Bucknell 6 Sep 2010); A1 \"Admiral\" is a forename (Admiral John Milton, youngest s/o James COPE, \"Mine Agents of Pensnett, nr Dudley\"); negative control 0 Trent Terrace / Abbey Terrace / Abbey Road / Leek Road 938–1018 mentions; 18 out-of-corridor Norton-parish Leek Rd / Leek Road occurrences excluded. Quarantined."
     },
     {
       "id": "lead_wishful_thinking_bagnall_mis",
@@ -4606,9 +4609,9 @@
       "sourceTitle": "Milton (Staffordshire) - Extract from Kelly's Directory, 1896 (Wishful Thinking)",
       "sourceUrl": "https://places.wishful-thinking.org.uk/STS/Milton/index.html",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-milton-civil-parish-chronology-1885-1968",
       "claims": [
         "Transcribes the 1896 Kelly's Directory of Staffordshire entry for Milton (transcribed by Rosemary Lockie), documenting that Milton became an ecclesiastical parish on 15 October 1865 and a civil parish in 1895 out of Norton-in-the-Moors and Burslem.",
         "Notes Milton's station on the Leek branch of the North Staffordshire Railway, situated in the North Pirehill hundred, Leek and Wolstanton Poor Law unions, Burslem county court district, and Lichfield diocese.",
@@ -4649,7 +4652,7 @@
           "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
         }
       ],
-      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification."
+      "notes": "Promoted via primary TNA/Birmingham/SCRO records in rec-milton-civil-parish-chronology-1885-1968, correcting Kelly’s 1896 Directory misdating of Milton civil parish formation from 1895 to 1894."
     },
     {
       "id": "lead_red_haired_stokie_werrington_cannonball",
@@ -4898,9 +4901,9 @@
       "sourceTitle": "A Photo Walk Around Ash Hall, Werrington, Stoke-on-Trent | thepotteries.org",
       "sourceUrl": "https://www.thepotteries.org/walks/ash_hall/index.htm",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-job-meigh-ash-hall-primary-deeds-1750-1855",
       "claims": [
         "Documents the Victorian Ash Hall estate created by Hanley pottery manufacturer Job Meigh II (b. 1784), son of Job Meigh I (1750–1817) of Hanley Old Hall, who purchased the Ash Estate in 1837.",
         "Traces Job Meigh II's 1805 marriage to Elizabeth Mellor (daughter of William Mellor of Johnson's Charles Street Pottery) and 1807 partnership with brother-in-law Richard Hicks, alongside estate features including Ash House, Little Ash Farm, Ash Farm, and Mettle House Farm."
@@ -4942,7 +4945,7 @@
           "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
         }
       ],
-      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification."
+      "notes": "Promoted via 10 verified primary deeds/records (7 SCA SD1256/EMT deeds, Keele UGSD 65, TNA C 15/53/M76, BT 43/66/100816) in rec-job-meigh-ash-hall-primary-deeds-1750-1855; SD1256/EMT11/802 (11 Nov 1802) and EMT11/803B (24 Jun 1803) prove Job Meigh and Richard Hicks held property jointly 4 years before the secondary 1807 partnership claim."
     },
     {
       "id": "lead_potteries_streets_northwood",
@@ -4954,13 +4957,12 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Traces Northwood's 19th- and 20th-century transition from rural fields and scattered dwellings bordering Birches Head and Hanley into a residential district.",
-        "Indexes present and historic Northwood street names, name origins, old maps, and 1950s Stoke-on-Trent street-renaming changes."
+        "Traces Northwood’s 19th- and 20th-century transition from rural fields and scattered dwellings bordering Birches Head and Hanley into a residential district.",
+        "Lists 10 Northwood street rows with 0 early-1950s street-renaming entries (contains only a navigation link to renaming.htm)."
       ],
       "dates": [
         "19th century",
-        "20th century",
-        "1950s"
+        "20th century"
       ],
       "personalNames": [],
       "placeNames": [
@@ -4975,11 +4977,11 @@
       "citedPrimaryReferences": [
         {
           "repository": "Stoke-on-Trent City Archives",
-          "reference": "Stoke-on-Trent 1950s street renaming schedules and historic OS maps (unverified lead)",
-          "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
+          "reference": "Historic OS maps for Northwood (unverified lead; page records 0 1950s street renamings)",
+          "notes": "Sync #51 audit removed overstated 1950s street-renaming assertion (10 rows, 0 renaming entries; only links to renaming.htm)."
         }
       ],
-      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification."
+      "notes": "Notion Sync #51 audit: 10 street rows with 0 1950s renaming entries (only links to renaming.htm); overstated renaming claim removed. Remains quarantined pending primary verification."
     },
     {
       "id": "lead_potteries_streets_bagnall",
@@ -5025,13 +5027,12 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Traces Berry Hill's late-19th- and 20th-century suburban expansion from farmland and scattered rural settlement situated between Fenton, Bucknall, and post-war Bentilee.",
-        "Indexes historic and modern street names along the Berry Hill / Dividy Road corridor alongside 1950s street renaming references."
+        "Traces Berry Hill’s late-19th- and 20th-century suburban expansion from farmland and scattered rural settlement situated between Fenton, Bucknall, and post-war Bentilee.",
+        "Lists 30 street rows along the Berry Hill / Dividy Road corridor with 0 early-1950s street-renaming entries and 0 \"Some houses were renumbered\" markers."
       ],
       "dates": [
         "late 19th century",
-        "20th century",
-        "1950s"
+        "20th century"
       ],
       "personalNames": [],
       "placeNames": [
@@ -5048,11 +5049,11 @@
       "citedPrimaryReferences": [
         {
           "repository": "Stoke-on-Trent City Archives",
-          "reference": "Stoke-on-Trent 1950s street renaming index and OS maps for Berry Hill (unverified lead)",
-          "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
+          "reference": "OS maps for Berry Hill (unverified lead; 30 rows, 0 1950s renaming entries, 0 renumbering markers)",
+          "notes": "Sync #54 audit confirmed 30 street rows with 0 1950s renaming entries and 0 \"Some houses were renumbered\" markers; removed unsupported 1950s street renaming reference."
         }
       ],
-      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification."
+      "notes": "Notion Sync #54 audit: 30 street rows, 0 1950s renaming entries, 0 \"Some houses were renumbered\" markers; removed unsupported 1950s renaming wording. Quarantined."
     },
     {
       "id": "lead_closed_pubs_botteslow_arms_593_leek_road",
@@ -6381,7 +6382,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Wave 6 net-new heritage_site lead verified HTTP 200; indexes the Fellbrook colliery directly adjoining Bucknall and Abbey Hulton. Phase 5A: Primary 1879 Hunt Mineral Statistics & TNA BT 31 files promoted in rec-phase5a-corridor-collieries-marl-1879-1959; unverified 1896 mine headcounts remain strictly quarantined."
+      "notes": "Notion Sync #55 audit: page is a minimal index stub recording only Address: Fellbrook, Bucknall, Stoke-on-Trent, Minerals worked: Coal, and the 1880 OS map (no 1896 mine headcounts appear on this page; inaccurate headcount note removed). Primary 1879 Hunt Mineral Statistics & TNA BT 31 files are promoted in rec-phase5a-corridor-collieries-marl-1879-1959; this secondary stub remains quarantined."
     },
     {
       "id": "lead_wave6_thepotteries_ubberley_colliery_1896",
@@ -6431,8 +6432,7 @@
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Transcribes the 1896 HM Inspector of Mines return for Sneyd Green Mine (Cobridge / Sneyd Green), owned by Sneyd Green Marl Works Co of Hanley, employing 6 underground and 6 surface workers extracting fireclay.",
-        "Notes that the mine closed in November 1896."
+        "Transcribes the 1896 HM Inspector of Mines return for Sneyd Green Mine (situation: Cobridge), owned by Sneyd Green Marl Works Co (address: Hanley), employing 6 underground and 6 surface workers extracting Fireclay, Closed Nov. 1896."
       ],
       "dates": [
         "1896-11"
@@ -6441,8 +6441,8 @@
         "W. N. Atkinson"
       ],
       "placeNames": [
-        "Sneyd Green",
         "Cobridge",
+        "Sneyd Green",
         "Hanley",
         "North Staffordshire"
       ],
@@ -6457,7 +6457,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Wave 6 net-new heritage_site lead verified HTTP 200; documents local fireclay/marl extraction in Sneyd Green. Phase 5A: Primary 1879 Hunt Mineral Statistics & TNA BT 31 files promoted in rec-phase5a-corridor-collieries-marl-1879-1959; unverified 1896 mine headcounts remain strictly quarantined."
+      "notes": "Notion Sync #52 audit: tightened locality context to Cobridge (situation Cobridge, owner Sneyd Green Marl Works Co, address Hanley, 6 underground / 6 surface, Fireclay, Closed Nov. 1896). Primary SRO D5102/65, D5102/66, D5102/10 marl plans and BT 31/15802/53098 (1897-[1932], no-succession caveat) are registered separately; uncorroborated 6+6 headcounts remain strictly quarantined."
     },
     {
       "id": "lead_wave6_thepotteries_hulton_abbey_site_guide",
@@ -7276,7 +7276,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Sync #27 quarantined EPNS database lead citing Staffs RO D593/B/1/20 ('Bokenhale' / 'Bucknall?'); strictly quarantined pending original deed bounds and excluded from primary registries and HF dataset export."
+      "notes": "Sync #27 & #56 quarantined EPNS database lead citing Staffs RO D593/B/1/20 (Bokenhale / Bucknall?). Sync #56 audit noted Bucknall cum Eaves (Stoke upon Trent, 19th c., D593/T/1/2/7) and logged homonym exclusions in archivalRecords.json#excludedHomonyms for same-collection Bucknall (Caverswall, 19th c., D593/T/1/36), Bucknall’s Close (Burton upon Trent, SK 25670 22117), and 4 Bucknall(s) Piece entries in Chebsey (D615/E/A/4/4, D615/E(A)/4/1/4). Strictly quarantined pending original deed bounds."
     },
     {
       "id": "lead_sync28_sro_d615_px_9_3_home_guard",
@@ -8264,7 +8264,7 @@
           "notes": "Finding aid to primary TNA RAIL 532 series; verify individual piece references directly in TNA Discovery before promotion."
         }
       ],
-      "notes": "Wave 7 quarantined lead added directly to secondaryLeads.json rather than active harvester seeds because nsrsg.org.uk returns HTTP 429 under the harvester User-Agent. Phase 5A: 10 verified NSR files (RAIL 532/1–2, 6 Hanley MT 6 files, RAIL 1053/91/446 & 97/672) promoted in rec-phase5a-nsr-rail532-mt6-rail1053-corridor; Longport MT 6/1820/5 excluded; secondary society index stays quarantined."
+      "notes": "Wave 7 quarantined lead (nsrsg.org.uk returns HTTP 429 under harvester UA). Phase 5A promoted 10 verified NSR files; Notion Sync #55 registered 3 additional verified TNA RAIL 532 holdings (RAIL 532/50 C1843447, RAIL 532/67 C1843464, RAIL 532/26 C1843423), tightened RAIL 532/46–47 to TNA Discovery scope, and excluded off-corridor RAIL 532/49 (C1843446, Great Northern Railway Company, Stafford and Uttoxeter). Secondary society index stays quarantined."
     },
     {
       "id": "lead_wave7_nsrsg_remembrance",
