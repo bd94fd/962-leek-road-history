@@ -223,20 +223,20 @@ describe('Story-to-audio alignment & playback integrity', () => {
 
     const player = instances.find((inst) => inst.src.length > 0);
     expect(player).toBeDefined();
-    expect(player?.src).toContain(`/audio/female/story-${storyA.id}.mp3?v=5&r=2`);
+    expect(player?.src).toContain(`/audio/female/story-${storyA.id}.mp3?v=5&r=3`);
 
     act(() => {
       ctxBox.current?.playStory(storyB, [storyA.id, storyB.id]);
     });
 
     expect(player?.pause).toHaveBeenCalled();
-    expect(player?.src).toContain(`/audio/female/story-${storyB.id}.mp3?v=5&r=2`);
+    expect(player?.src).toContain(`/audio/female/story-${storyB.id}.mp3?v=5&r=3`);
 
     act(() => {
       ctxBox.current?.setNarratorVoice?.('male');
     });
 
-    expect(player?.src).toContain(`/audio/male/story-${storyB.id}.mp3?v=5&r=2`);
+    expect(player?.src).toContain(`/audio/male/story-${storyB.id}.mp3?v=5&r=3`);
   });
 
   it('prevents a slow playStoryById load from overwriting a newer story selection', async () => {
