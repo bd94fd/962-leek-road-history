@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2406 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **503 entries** in `src/data/commonsSources.json`, **594 entries** in `src/data/pastTrackSources.json`, **244 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2522 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **503 entries** in `src/data/commonsSources.json`, **672 entries** in `src/data/pastTrackSources.json`, **244 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -4285,6 +4285,355 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Park Terrace overlooking Northwood Park, Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_parks_northwood_index_park_terrace.jpg)
 *Park Terrace overlooking Northwood Park, Hanley (c.2000s) — ThePotteries.org*
 
+
+![Sneyd Cricket, Football and Sports Club ground, Burslem (November 1963) — Staffordshire Past Track (35302)](../public/images/pasttrack_1963_sneyd_cricket_football_and_sports_35302.jpg)
+*Sneyd Cricket, Football and Sports Club ground, Burslem (November 1963) — Staffordshire Past Track (35302)*
+
+![Sneyd Colliery and spoil tip from Sneyd Street, Stoke-on-Trent (November 1963) — Staffordshire Past Track (33449)](../public/images/pasttrack_1963_sneyd_colliery_and_spoil_tip_from_33449.jpg)
+*Sneyd Colliery and spoil tip from Sneyd Street, Stoke-on-Trent (November 1963) — Staffordshire Past Track (33449)*
+
+![Sneyd Colliery from Nile Street, Burslem (November 1963) — Staffordshire Past Track (33448)](../public/images/pasttrack_1963_sneyd_colliery_from_nile_street_bu_33448.jpg)
+*Sneyd Colliery from Nile Street, Burslem (November 1963) — Staffordshire Past Track (33448)*
+
+![Hot Lane and Sneyd Colliery tip, Burslem (November 1963) — Staffordshire Past Track (33447)](../public/images/pasttrack_1963_hot_lane_and_sneyd_colliery_tip_bu_33447.jpg)
+*Hot Lane and Sneyd Colliery tip, Burslem (November 1963) — Staffordshire Past Track (33447)*
+
+![Sneyd Colliery, Stoke-on-Trent (1925) — Staffordshire Past Track (7025)](../public/images/pasttrack_1925_sneyd_colliery_stoke_on_trent_7025.jpg)
+*Sneyd Colliery, Stoke-on-Trent (1925) — Staffordshire Past Track (7025)*
+
+![Sneyd Cricket Club ground and spoil tip, Burslem (1956) — Staffordshire Past Track (33446)](../public/images/pasttrack_1956_sneyd_cricket_club_ground_and_spoi_33446.jpg)
+*Sneyd Cricket Club ground and spoil tip, Burslem (1956) — Staffordshire Past Track (33446)*
+
+![Sneyd Colliery, Burslem (November 1963) — Staffordshire Past Track (35480)](../public/images/pasttrack_1963_sneyd_colliery_burslem_35480.jpg)
+*Sneyd Colliery, Burslem (November 1963) — Staffordshire Past Track (35480)*
+
+![Sneyd Colliery tip from Jug Bank, Cobridge (November 1963) — Staffordshire Past Track (35788)](../public/images/pasttrack_1963_sneyd_colliery_tip_from_jug_bank_c_35788.jpg)
+*Sneyd Colliery tip from Jug Bank, Cobridge (November 1963) — Staffordshire Past Track (35788)*
+
+![Sneyd Pipe Works, Burslem (November 1963) — Staffordshire Past Track (35362)](../public/images/pasttrack_1963_sneyd_pipe_works_burslem_35362.jpg)
+*Sneyd Pipe Works, Burslem (November 1963) — Staffordshire Past Track (35362)*
+
+![Sneyd Cricket Club ground, Burslem (November 1963) — Staffordshire Past Track (35304)](../public/images/pasttrack_1963_sneyd_cricket_club_ground_burslem_35304.jpg)
+*Sneyd Cricket Club ground, Burslem (November 1963) — Staffordshire Past Track (35304)*
+
+![North Road, Burslem (November 1963) — Staffordshire Past Track (35466)](../public/images/pasttrack_1963_north_road_burslem_35466.jpg)
+*North Road, Burslem (November 1963) — Staffordshire Past Track (35466)*
+
+![Sneyd Colliery, Burslem (c. 1987–1990) — Staffordshire Past Track (25657)](../public/images/pasttrack_1987_sneyd_colliery_burslem_25657.jpg)
+*Sneyd Colliery, Burslem (c. 1987–1990) — Staffordshire Past Track (25657)*
+
+![Entrance to Newchapel & Goldenhill Station, Stoke-on-Trent (May 1964) — Staffordshire Past Track (33656)](../public/images/pasttrack_1964_entrance_to_newchapel_goldenhill_s_33656.jpg)
+*Entrance to Newchapel & Goldenhill Station, Stoke-on-Trent (May 1964) — Staffordshire Past Track (33656)*
+
+![Leek Canal Tunnel (27 April 1964) — Staffordshire Past Track (31653)](../public/images/pasttrack_1964_leek_canal_tunnel_31653.jpg)
+*Leek Canal Tunnel (27 April 1964) — Staffordshire Past Track (31653)*
+
+![The Weir, Knypersley Pool (1960) — Staffordshire Past Track (5456)](../public/images/pasttrack_1960_the_weir_knypersley_pool_5456.jpg)
+*The Weir, Knypersley Pool (1960) — Staffordshire Past Track (5456)*
+
+![The view south from Stanley Farm, Stanley (August 1965) — Staffordshire Past Track (33336)](../public/images/pasttrack_1965_the_view_south_from_stanley_farm_s_33336.jpg)
+*The view south from Stanley Farm, Stanley (August 1965) — Staffordshire Past Track (33336)*
+
+![Sandbach Road, Cobridge (November 1963) — Staffordshire Past Track (35476)](../public/images/pasttrack_1963_sandbach_road_cobridge_35476.jpg)
+*Sandbach Road, Cobridge (November 1963) — Staffordshire Past Track (35476)*
+
+![Inside Victoria Mill, Stanley Moss Lane, Stanley (August 1965) — Staffordshire Past Track (33328)](../public/images/pasttrack_1965_inside_victoria_mill_stanley_moss_33328.jpg)
+*Inside Victoria Mill, Stanley Moss Lane, Stanley (August 1965) — Staffordshire Past Track (33328)*
+
+![Cinderhill Hall, Longton (c. 1895–1905) — Staffordshire Past Track (22035)](../public/images/pasttrack_1895_cinderhill_hall_longton_22035.jpg)
+*Cinderhill Hall, Longton (c. 1895–1905) — Staffordshire Past Track (22035)*
+
+![Cinderhill Hall, Longton (c. 1905–1915) — Staffordshire Past Track (22033)](../public/images/pasttrack_1905_cinderhill_hall_longton_22033.jpg)
+*Cinderhill Hall, Longton (c. 1905–1915) — Staffordshire Past Track (22033)*
+
+![Cinderhill Hall, Longton (c. 1880–1918) — Staffordshire Past Track (22034)](../public/images/pasttrack_1880_cinderhill_hall_longton_22034.jpg)
+*Cinderhill Hall, Longton (c. 1880–1918) — Staffordshire Past Track (22034)*
+
+![Victoria Mill, Stanley Moss Lane, Stanley (August 1965) — Staffordshire Past Track (33330)](../public/images/pasttrack_1965_victoria_mill_stanley_moss_lane_st_33330.jpg)
+*Victoria Mill, Stanley Moss Lane, Stanley (August 1965) — Staffordshire Past Track (33330)*
+
+![The Vine Inn and Vine Street, Hanley (October 1963) — Staffordshire Past Track (38769)](../public/images/pasttrack_1963_the_vine_inn_and_vine_street_hanle_38769.jpg)
+*The Vine Inn and Vine Street, Hanley (October 1963) — Staffordshire Past Track (38769)*
+
+![A collection of spoil tips (May 1964) — Staffordshire Past Track (33520)](../public/images/pasttrack_1964_a_collection_of_spoil_tips_33520.jpg)
+*A collection of spoil tips (May 1964) — Staffordshire Past Track (33520)*
+
+![Windmill Inn, Werrington (c. 1920–1923) — Staffordshire Past Track (48824)](../public/images/pasttrack_1920_windmill_inn_werrington_48824.jpg)
+*Windmill Inn, Werrington (c. 1920–1923) — Staffordshire Past Track (48824)*
+
+![Lichfield Basket & Cane Works in Meigh Street, Hanley (September 1963) — Staffordshire Past Track (38682)](../public/images/pasttrack_1963_lichfield_basket_cane_works_in_mei_38682.jpg)
+*Lichfield Basket & Cane Works in Meigh Street, Hanley (September 1963) — Staffordshire Past Track (38682)*
+
+![Coal Train Passing Through Cobridge Station on the Potteries Loop Line (1932) — ThePotteries.org](../public/images/potteries_1932_coal_train_passing_through_cob_cobridge_train.jpg)
+*Coal Train Passing Through Cobridge Station on the Potteries Loop Line (1932) — ThePotteries.org*
+
+![Town Road (Hanley Road), Sneyd Green — Edwardian Postcard (c. 1910) — ThePotteries.org](../public/images/potteries_1910_town_road_hanley_road_sneyd_gr_1910.jpg)
+*Town Road (Hanley Road), Sneyd Green — Edwardian Postcard (c. 1910) — ThePotteries.org*
+
+![Etruria Junction — Potteries Loop Line Train Joining Main Line (1930s) — ThePotteries.org](../public/images/potteries_undated_etruria_junction_potteries_loo_etruria_jn_1930.jpg)
+*Etruria Junction — Potteries Loop Line Train Joining Main Line (1930s) — ThePotteries.org*
+
+![Hanley Station and Potteries Loop Line Corridor (Aerial/Elevated View) (1947) — ThePotteries.org](../public/images/potteries_1947_hanley_station_and_potteries_l_hanley_1947.jpg)
+*Hanley Station and Potteries Loop Line Corridor (Aerial/Elevated View) (1947) — ThePotteries.org*
+
+![Trent and Mersey Canal and Potteries Loop Line Bridge at Etruria (1941) — ThePotteries.org](../public/images/potteries_1941_trent_and_mersey_canal_and_pot_canal_1941.jpg)
+*Trent and Mersey Canal and Potteries Loop Line Bridge at Etruria (1941) — ThePotteries.org*
+
+![Potteries Loop Line Towards Hanley from Etruria Road Bridge (Tinkersclough) (1947) — ThePotteries.org](../public/images/potteries_1947_potteries_loop_line_towards_ha_tinkersclough_1947.jpg)
+*Potteries Loop Line Towards Hanley from Etruria Road Bridge (Tinkersclough) (1947) — ThePotteries.org*
+
+![Tinkersclough and Potteries Loop Line Corridor (1949) — ThePotteries.org](../public/images/potteries_1949_tinkersclough_and_potteries_lo_tinkersclough_1949.jpg)
+*Tinkersclough and Potteries Loop Line Corridor (1949) — ThePotteries.org*
+
+![Etruria Station and Potteries Loop Line Sidings (1949) — ThePotteries.org](../public/images/potteries_1949_etruria_station_and_potteries_etruria_1949.jpg)
+*Etruria Station and Potteries Loop Line Sidings (1949) — ThePotteries.org*
+
+![Frontage of Burslem Station on Moorland Road (Potteries Loop Line) (pre-1960 (NSR/LMS era)) — ThePotteries.org](../public/images/potteries_1960_frontage_of_burslem_station_on_burslem_front.jpg)
+*Frontage of Burslem Station on Moorland Road (Potteries Loop Line) (pre-1960 (NSR/LMS era)) — ThePotteries.org*
+
+![Side of Burslem Station Buildings (Potteries Loop Line) (pre-1960 (NSR/LMS era)) — ThePotteries.org](../public/images/potteries_1960_side_of_burslem_station_buildi_burslem_side.jpg)
+*Side of Burslem Station Buildings (Potteries Loop Line) (pre-1960 (NSR/LMS era)) — ThePotteries.org*
+
+![Sneyd Colliery Wagons at the Shelton Works Coking Plant (Potteries Loop Line) (c. 1920s–1950s) — ThePotteries.org](../public/images/potteries_undated_sneyd_colliery_wagons_at_the_s_shelton_coking.jpg)
+*Sneyd Colliery Wagons at the Shelton Works Coking Plant (Potteries Loop Line) (c. 1920s–1950s) — ThePotteries.org*
+
+![Anchor Road, Adderley Green Looking Towards Dividy and Park Hall Road — Historic Postcard (early 20th century (pre-1960)) — ThePotteries.org](../public/images/potteries_1960_anchor_road_adderley_green_loo_adderley_green.jpg)
+*Anchor Road, Adderley Green Looking Towards Dividy and Park Hall Road — Historic Postcard (early 20th century (pre-1960)) — ThePotteries.org*
+
+![Granville Street School by the Potteries Loop Line Cutting, Hanley (1950s) — ThePotteries.org](../public/images/potteries_undated_granville_street_school_by_the_granville_school.jpg)
+*Granville Street School by the Potteries Loop Line Cutting, Hanley (1950s) — ThePotteries.org*
+
+![Shelton Steel Works and Potteries Loop Line (c. 1950) — ThePotteries.org](../public/images/potteries_1950_shelton_steel_works_and_potter_shelton_1950.jpg)
+*Shelton Steel Works and Potteries Loop Line (c. 1950) — ThePotteries.org*
+
+![Hanley Station in a Deep Cutting on a Sharp Curve (Potteries Loop Line) (early 1960s (post-1964 closure)) — ThePotteries.org](../public/images/potteries_1964_hanley_station_in_a_deep_cutti_hanlley_stn.jpg)
+*Hanley Station in a Deep Cutting on a Sharp Curve (Potteries Loop Line) (early 1960s (post-1964 closure)) — ThePotteries.org*
+
+![Burslem Station on the Potteries Loop Line Shortly After Closure (early 1960s (post-1964 closure)) — ThePotteries.org](../public/images/potteries_1964_burslem_station_on_the_potteri_burslem_1960s.jpg)
+*Burslem Station on the Potteries Loop Line Shortly After Closure (early 1960s (post-1964 closure)) — ThePotteries.org*
+
+![Cobridge Station Looking Towards Hanley and Sneyd Street Horizon (Potteries Loop Line) (early 1960s (post-1964 closure)) — ThePotteries.org](../public/images/potteries_1964_cobridge_station_looking_towar_cobridge_1.jpg)
+*Cobridge Station Looking Towards Hanley and Sneyd Street Horizon (Potteries Loop Line) (early 1960s (post-1964 closure)) — ThePotteries.org*
+
+![Hanley Station Cutting in Derelict Condition (Potteries Loop Line) (Summer 1975) — ThePotteries.org](../public/images/potteries_1975_hanley_station_cutting_in_dere_hanley_sation_1975.jpg)
+*Hanley Station Cutting in Derelict Condition (Potteries Loop Line) (Summer 1975) — ThePotteries.org*
+
+![Cobridge Station Looking Towards Burslem with Moorcroft Bottle Kiln (Potteries Loop Line) (early 1960s (post-1964 closure)) — ThePotteries.org](../public/images/potteries_1964_cobridge_station_looking_towar_cobridge2.jpg)
+*Cobridge Station Looking Towards Burslem with Moorcroft Bottle Kiln (Potteries Loop Line) (early 1960s (post-1964 closure)) — ThePotteries.org*
+
+![District Bank, Market Square, Hanley: lithograph (1833) — Staffordshire Past Track (8180)](../public/images/pasttrack_1833_district_bank_market_square_hanley_8180.jpg)
+*District Bank, Market Square, Hanley: lithograph (1833) — Staffordshire Past Track (8180)*
+
+![Market Square, Hanley (c. 1960–1961) — Staffordshire Past Track (6899)](../public/images/pasttrack_1960_market_square_hanley_6899.jpg)
+*Market Square, Hanley (c. 1960–1961) — Staffordshire Past Track (6899)*
+
+![Premiere of Arnold Bennett's The Card, The Albion Hotel, Hanley (c. 1940–1950) — Staffordshire Past Track (11333)](../public/images/pasttrack_1940_premiere_of_arnold_bennetts_the_ca_11333.jpg)
+*Premiere of Arnold Bennett's The Card, The Albion Hotel, Hanley (c. 1940–1950) — Staffordshire Past Track (11333)*
+
+![Sherwin's music shop, Hanley (1979) — Staffordshire Past Track (6649)](../public/images/pasttrack_1979_sherwins_music_shop_hanley_6649.jpg)
+*Sherwin's music shop, Hanley (1979) — Staffordshire Past Track (6649)*
+
+![Miner's strike demonstration in Hanley, Stoke-on-Trent (1984) — Staffordshire Past Track (4702)](../public/images/pasttrack_1984_miners_strike_demonstration_in_han_4702.jpg)
+*Miner's strike demonstration in Hanley, Stoke-on-Trent (1984) — Staffordshire Past Track (4702)*
+
+![Borough Hotel, Trinity Street, Hanley (1951) — Staffordshire Past Track (6892)](../public/images/pasttrack_1951_borough_hotel_trinity_street_hanle_6892.jpg)
+*Borough Hotel, Trinity Street, Hanley (1951) — Staffordshire Past Track (6892)*
+
+![Premiere of Arnold Bennett's The Card, The Albion Hotel, Hanley (c. 1940–1950) — Staffordshire Past Track (11334)](../public/images/pasttrack_1940_premiere_of_arnold_bennetts_the_ca_11334.jpg)
+*Premiere of Arnold Bennett's The Card, The Albion Hotel, Hanley (c. 1940–1950) — Staffordshire Past Track (11334)*
+
+![Etruria Canal and Steel Works. Photographed by William Blake (c. 1900–1940) — Staffordshire Past Track (11666)](../public/images/pasttrack_1900_etruria_canal_and_steel_works_phot_11666.jpg)
+*Etruria Canal and Steel Works. Photographed by William Blake (c. 1900–1940) — Staffordshire Past Track (11666)*
+
+![Twyford's Works (c. 1946–1950) — Staffordshire Past Track (16241)](../public/images/pasttrack_1946_twyfords_works_16241.jpg)
+*Twyford's Works (c. 1946–1950) — Staffordshire Past Track (16241)*
+
+![Hanley November 11 1793 - Document for the Enoch Wood Scrapbook (11 November 1793) — Staffordshire Past Track (17045)](../public/images/pasttrack_1793_hanley_november_11_1793_document_f_17045.jpg)
+*Hanley November 11 1793 - Document for the Enoch Wood Scrapbook (11 November 1793) — Staffordshire Past Track (17045)*
+
+![Festival of Remembrance, Victoria Hall, Hanley (1954) — Staffordshire Past Track (13918)](../public/images/pasttrack_1954_festival_of_remembrance_victoria_h_13918.jpg)
+*Festival of Remembrance, Victoria Hall, Hanley (1954) — Staffordshire Past Track (13918)*
+
+![Theatre Royal, Pall Mall, Hanley (1947) — Staffordshire Past Track (23613)](../public/images/pasttrack_1947_theatre_royal_pall_mall_hanley_23613.jpg)
+*Theatre Royal, Pall Mall, Hanley (1947) — Staffordshire Past Track (23613)*
+
+![Hanley High School, Hanley (c. 1900–1904) — Staffordshire Past Track (12637)](../public/images/pasttrack_1900_hanley_high_school_hanley_12637.jpg)
+*Hanley High School, Hanley (c. 1900–1904) — Staffordshire Past Track (12637)*
+
+![Lamb Street Precinct, Hanley (1974) — Staffordshire Past Track (17666)](../public/images/pasttrack_1974_lamb_street_precinct_hanley_17666.jpg)
+*Lamb Street Precinct, Hanley (1974) — Staffordshire Past Track (17666)*
+
+![Dance Troops at Victoria Hall, Hanley (c. 1952–1953) — Staffordshire Past Track (24871)](../public/images/pasttrack_1952_dance_troops_at_victoria_hall_hanl_24871.jpg)
+*Dance Troops at Victoria Hall, Hanley (c. 1952–1953) — Staffordshire Past Track (24871)*
+
+![The Theatre Royal, Hanley after the fire (June 1949) — Staffordshire Past Track (23615)](../public/images/pasttrack_1949_the_theatre_royal_hanley_after_the_23615.jpg)
+*The Theatre Royal, Hanley after the fire (June 1949) — Staffordshire Past Track (23615)*
+
+![Manager and Directors of the Theatre Royal, Hanley (1951) — Staffordshire Past Track (23617)](../public/images/pasttrack_1951_manager_and_directors_of_the_theat_23617.jpg)
+*Manager and Directors of the Theatre Royal, Hanley (1951) — Staffordshire Past Track (23617)*
+
+![The auditorium of the Theatre Royal, Pall Mall, Hanley (1947) — Staffordshire Past Track (23614)](../public/images/pasttrack_1947_the_auditorium_of_the_theatre_roya_23614.jpg)
+*The auditorium of the Theatre Royal, Pall Mall, Hanley (1947) — Staffordshire Past Track (23614)*
+
+![Fire watching team, Bratt and Dyke Department Store, Hanley (1940) — Staffordshire Past Track (27621)](../public/images/pasttrack_1940_fire_watching_team_bratt_and_dyke_27621.jpg)
+*Fire watching team, Bratt and Dyke Department Store, Hanley (1940) — Staffordshire Past Track (27621)*
+
+![Punting on the Caldon Canal (c. 1925–1930) — Staffordshire Past Track (30453)](../public/images/pasttrack_1925_punting_on_the_caldon_canal_30453.jpg)
+*Punting on the Caldon Canal (c. 1925–1930) — Staffordshire Past Track (30453)*
+
+![Grand re-opening of the Theatre Royal, Hanley (14 August 1951) — Staffordshire Past Track (23616)](../public/images/pasttrack_1951_grand_re_opening_of_the_theatre_ro_23616.jpg)
+*Grand re-opening of the Theatre Royal, Hanley (14 August 1951) — Staffordshire Past Track (23616)*
+
+![Pall Mall, Hanley (October 1964) — Staffordshire Past Track (38213)](../public/images/pasttrack_1964_pall_mall_hanley_38213.jpg)
+*Pall Mall, Hanley (October 1964) — Staffordshire Past Track (38213)*
+
+![Pall Mall and the old Central Library buildings, Hanley (October 1963) — Staffordshire Past Track (38212)](../public/images/pasttrack_1963_pall_mall_and_the_old_central_libr_38212.jpg)
+*Pall Mall and the old Central Library buildings, Hanley (October 1963) — Staffordshire Past Track (38212)*
+
+![Hanley Town Hall (October 1963) — Staffordshire Past Track (38270)](../public/images/pasttrack_1963_hanley_town_hall_38270.jpg)
+*Hanley Town Hall (October 1963) — Staffordshire Past Track (38270)*
+
+![Fowlea Brook at Etruria, Stoke-on-Trent (March 1964) — Staffordshire Past Track (35928)](../public/images/pasttrack_1964_fowlea_brook_at_etruria_stoke_on_t_35928.jpg)
+*Fowlea Brook at Etruria, Stoke-on-Trent (March 1964) — Staffordshire Past Track (35928)*
+
+![Twyford's Works, Cliffe Vale, Stoke-on-Trent (1985) — Staffordshire Past Track (33645)](../public/images/pasttrack_1985_twyfords_works_cliffe_vale_stoke_o_33645.jpg)
+*Twyford's Works, Cliffe Vale, Stoke-on-Trent (1985) — Staffordshire Past Track (33645)*
+
+![Birch Terrace Synagogue, Hanley (February 1964) — Staffordshire Past Track (38288)](../public/images/pasttrack_1964_birch_terrace_synagogue_hanley_38288.jpg)
+*Birch Terrace Synagogue, Hanley (February 1964) — Staffordshire Past Track (38288)*
+
+![The Spitfire, Bethesda Street, Hanley (1972) — Staffordshire Past Track (38321)](../public/images/pasttrack_1972_the_spitfire_bethesda_street_hanle_38321.jpg)
+*The Spitfire, Bethesda Street, Hanley (1972) — Staffordshire Past Track (38321)*
+
+![Hanley Tabernacle, Town Road, Hanley (October 1962) — Staffordshire Past Track (38309)](../public/images/pasttrack_1962_hanley_tabernacle_town_road_hanley_38309.jpg)
+*Hanley Tabernacle, Town Road, Hanley (October 1962) — Staffordshire Past Track (38309)*
+
+![The Spitfire, Bethesda Street, Hanley (1972) — Staffordshire Past Track (38322)](../public/images/pasttrack_1972_the_spitfire_bethesda_street_hanle_38322.jpg)
+*The Spitfire, Bethesda Street, Hanley (1972) — Staffordshire Past Track (38322)*
+
+![City Central Library and Art Gallery & Museum, Bethesda Street, Hanley (April 1968) — Staffordshire Past Track (38325)](../public/images/pasttrack_1968_city_central_library_and_art_galle_38325.jpg)
+*City Central Library and Art Gallery & Museum, Bethesda Street, Hanley (April 1968) — Staffordshire Past Track (38325)*
+
+![Building the City Central Library, Bethesda Street, Hanley (April 1968) — Staffordshire Past Track (38326)](../public/images/pasttrack_1968_building_the_city_central_library_38326.jpg)
+*Building the City Central Library, Bethesda Street, Hanley (April 1968) — Staffordshire Past Track (38326)*
+
+![The old library and museum buildings in Pall Mall, Hanley (October 1963) — Staffordshire Past Track (38335)](../public/images/pasttrack_1963_the_old_library_and_museum_buildin_38335.jpg)
+*The old library and museum buildings in Pall Mall, Hanley (October 1963) — Staffordshire Past Track (38335)*
+
+![Hillchurch Street, Hanley (October 1963) — Staffordshire Past Track (38497)](../public/images/pasttrack_1963_hillchurch_street_hanley_38497.jpg)
+*Hillchurch Street, Hanley (October 1963) — Staffordshire Past Track (38497)*
+
+![Lewis' Department Store, Fountain Square and Miles Bank, Hanley (October 1963) — Staffordshire Past Track (38503)](../public/images/pasttrack_1963_lewis_department_store_fountain_sq_38503.jpg)
+*Lewis' Department Store, Fountain Square and Miles Bank, Hanley (October 1963) — Staffordshire Past Track (38503)*
+
+![Webberleys from Parliament Square, Hanley (October 1963) — Staffordshire Past Track (38508)](../public/images/pasttrack_1963_webberleys_from_parliament_square_38508.jpg)
+*Webberleys from Parliament Square, Hanley (October 1963) — Staffordshire Past Track (38508)*
+
+![Garth Street, Hanley (October 1963) — Staffordshire Past Track (38495)](../public/images/pasttrack_1963_garth_street_hanley_38495.jpg)
+*Garth Street, Hanley (October 1963) — Staffordshire Past Track (38495)*
+
+![Lamb Street, Hanley (October 1963) — Staffordshire Past Track (38592)](../public/images/pasttrack_1963_lamb_street_hanley_38592.jpg)
+*Lamb Street, Hanley (October 1963) — Staffordshire Past Track (38592)*
+
+![Parliament Square and Hanley meat market (October 1963) — Staffordshire Past Track (38605)](../public/images/pasttrack_1963_parliament_square_and_hanley_meat_38605.jpg)
+*Parliament Square and Hanley meat market (October 1963) — Staffordshire Past Track (38605)*
+
+![Shops around Market Square, Hanley (October 1963) — Staffordshire Past Track (38606)](../public/images/pasttrack_1963_shops_around_market_square_hanley_38606.jpg)
+*Shops around Market Square, Hanley (October 1963) — Staffordshire Past Track (38606)*
+
+![Shops around Market Square, Hanley (October 1963) — Staffordshire Past Track (38607)](../public/images/pasttrack_1963_shops_around_market_square_hanley_38607.jpg)
+*Shops around Market Square, Hanley (October 1963) — Staffordshire Past Track (38607)*
+
+![Shops around Market Square, Hanley (1963) — Staffordshire Past Track (38608)](../public/images/pasttrack_1963_shops_around_market_square_hanley_38608.jpg)
+*Shops around Market Square, Hanley (1963) — Staffordshire Past Track (38608)*
+
+![Neale Harrison Pottery in Majolica Street, Hanley (October 1963) — Staffordshire Past Track (38672)](../public/images/pasttrack_1963_neale_harrison_pottery_in_majolica_38672.jpg)
+*Neale Harrison Pottery in Majolica Street, Hanley (October 1963) — Staffordshire Past Track (38672)*
+
+![Webberley's shop, Percy Street, Hanley (October 1963) — Staffordshire Past Track (38730)](../public/images/pasttrack_1963_webberleys_shop_percy_street_hanle_38730.jpg)
+*Webberley's shop, Percy Street, Hanley (October 1963) — Staffordshire Past Track (38730)*
+
+![St John Street Chapel, Hanley (October 1963) — Staffordshire Past Track (38724)](../public/images/pasttrack_1963_st_john_street_chapel_hanley_38724.jpg)
+*St John Street Chapel, Hanley (October 1963) — Staffordshire Past Track (38724)*
+
+![Chromo Pottery Transfers Ltd., Meigh Street, Hanley (c. 1967–1969) — Staffordshire Past Track (38675)](../public/images/pasttrack_1967_chromo_pottery_transfers_ltd_meigh_38675.jpg)
+*Chromo Pottery Transfers Ltd., Meigh Street, Hanley (c. 1967–1969) — Staffordshire Past Track (38675)*
+
+![Hanley Public Market on Tontine Street, Hanley (October 1963) — Staffordshire Past Track (38731)](../public/images/pasttrack_1963_hanley_public_market_on_tontine_st_38731.jpg)
+*Hanley Public Market on Tontine Street, Hanley (October 1963) — Staffordshire Past Track (38731)*
+
+![S A Wood & Sons, Regent Road, Hanley (October 1963) — Staffordshire Past Track (38762)](../public/images/pasttrack_1963_s_a_wood_sons_regent_road_hanley_38762.jpg)
+*S A Wood & Sons, Regent Road, Hanley (October 1963) — Staffordshire Past Track (38762)*
+
+![Mission Church of St Simon and St Jude, Beresford Street, Shelton (c. 1879–1895) — ThePotteries.org](../public/images/potteries_1879_mission_church_of_st_simon_and_mission_church.jpg)
+*Mission Church of St Simon and St Jude, Beresford Street, Shelton (c. 1879–1895) — ThePotteries.org*
+
+![Audience at the Victoria Hall, Hanley (October 1953) — Staffordshire Past Track (47732)](../public/images/pasttrack_1953_audience_at_the_victoria_hall_hanl_47732.jpg)
+*Audience at the Victoria Hall, Hanley (October 1953) — Staffordshire Past Track (47732)*
+
+![St Jude's Church, Shelton and Rev. R. A. Lord (Parish Magazine) (c. 1900–1930) — ThePotteries.org](../public/images/potteries_1900_st_judes_church_shelton_and_re_church.jpg)
+*St Jude's Church, Shelton and Rev. R. A. Lord (Parish Magazine) (c. 1900–1930) — ThePotteries.org*
+
+![Town Road from Market Square, Hanley (October 1963) — Staffordshire Past Track (38732)](../public/images/pasttrack_1963_town_road_from_market_square_hanle_38732.jpg)
+*Town Road from Market Square, Hanley (October 1963) — Staffordshire Past Track (38732)*
+
+![Staffordshire Fruit Company, Parker Street, Hanley (October 1963) — Staffordshire Past Track (38735)](../public/images/pasttrack_1963_staffordshire_fruit_company_parker_38735.jpg)
+*Staffordshire Fruit Company, Parker Street, Hanley (October 1963) — Staffordshire Past Track (38735)*
+
+![Ruby Murfitt, Hanley (c. 1960–1965) — Staffordshire Past Track (47731)](../public/images/pasttrack_1960_ruby_murfitt_hanley_47731.jpg)
+*Ruby Murfitt, Hanley (c. 1960–1965) — Staffordshire Past Track (47731)*
+
+![Interior of St Jude's Church, Shelton, Hanley (c. 1900–1950) — ThePotteries.org](../public/images/potteries_1900_interior_of_st_judes_church_sh_st_jude_interior.jpg)
+*Interior of St Jude's Church, Shelton, Hanley (c. 1900–1950) — ThePotteries.org*
+
+![The Bridge Inn next to the canal, Etruria (c. 1998–2005) — ThePotteries.org](../public/images/potteries_1998_the_bridge_inn_next_to_the_can_bridge.jpg)
+*The Bridge Inn next to the canal, Etruria (c. 1998–2005) — ThePotteries.org*
+
+![Entrance gates and chapels of Hanley Municipal Cemetery, Cemetery Road, Shelton (c. 2000–2005) — ThePotteries.org](../public/images/potteries_2000_entrance_gates_and_chapels_of_gates.jpg)
+*Entrance gates and chapels of Hanley Municipal Cemetery, Cemetery Road, Shelton (c. 2000–2005) — ThePotteries.org*
+
+![Victorian chapels at Hanley Municipal Cemetery, Shelton (c. 2000–2005) — ThePotteries.org](../public/images/potteries_2000_victorian_chapels_at_hanley_mu_chpel1.jpg)
+*Victorian chapels at Hanley Municipal Cemetery, Shelton (c. 2000–2005) — ThePotteries.org*
+
+![1906 postcard of the fountain in Etruria Park with Wedgwood's Etruria Works behind (1906) — ThePotteries.org](../public/images/potteries_1906_1906_postcard_of_the_fountain_1906_postcard.jpg)
+*1906 postcard of the fountain in Etruria Park with Wedgwood's Etruria Works behind (1906) — ThePotteries.org*
+
+![Grave memorial of Sarah Toft (first burial in Hanley Cemetery, 1860) (c. 2000–2005) — ThePotteries.org](../public/images/potteries_2000_grave_memorial_of_sarah_toft_f_toft_first.jpg)
+*Grave memorial of Sarah Toft (first burial in Hanley Cemetery, 1860) (c. 2000–2005) — ThePotteries.org*
+
+![Ornamental drinking fountain, Etruria Park (c. 2000–2005) — ThePotteries.org](../public/images/potteries_2000_ornamental_drinking_fountain_e_fountain.jpg)
+*Ornamental drinking fountain, Etruria Park (c. 2000–2005) — ThePotteries.org*
+
+![Bronze memorial plaque to John Livesley (American Civil War), Hanley Cemetery (c. 2000–2005) — ThePotteries.org](../public/images/potteries_2000_bronze_memorial_plaque_to_john_livesley_text.jpg)
+*Bronze memorial plaque to John Livesley (American Civil War), Hanley Cemetery (c. 2000–2005) — ThePotteries.org*
+
+![Gravestone of Timothy Trow, Hanley Municipal Cemetery (c. 2000–2005) — ThePotteries.org](../public/images/potteries_2000_gravestone_of_timothy_trow_han_trow_tim.jpg)
+*Gravestone of Timothy Trow, Hanley Municipal Cemetery (c. 2000–2005) — ThePotteries.org*
+
+![Entrance to Shelton Steel Works (Corus) on its last working day, April 2000 (April 2000) — ThePotteries.org](../public/images/potteries_2000_entrance_to_shelton_steel_work_corus.jpg)
+*Entrance to Shelton Steel Works (Corus) on its last working day, April 2000 (April 2000) — ThePotteries.org*
+
+![Yorkshire Engine Co. "Janus" locomotive at Shelton Iron & Steel Works (c. 1956–1959) — ThePotteries.org](../public/images/potteries_1956_yorkshire_engine_co_janus_loco_loco_janus.jpg)
+*Yorkshire Engine Co. "Janus" locomotive at Shelton Iron & Steel Works (c. 1956–1959) — ThePotteries.org*
+
+![Century Street Potteries Loop Line bridge, Hanley (2000) (2000) — ThePotteries.org](../public/images/potteries_2000_century_street_potteries_loop_2000.jpg)
+*Century Street Potteries Loop Line bridge, Hanley (2000) (2000) — ThePotteries.org*
+
+![Old railway control room at Shelton Steel Works overlooking Fowlea Brook, April 2000 (April 2000) — ThePotteries.org](../public/images/potteries_2000_old_railway_control_room_at_sh_control_room.jpg)
+*Old railway control room at Shelton Steel Works overlooking Fowlea Brook, April 2000 (April 2000) — ThePotteries.org*
+
+![1902 map of the Potteries Loop Line through Etruria and Hanley (1902) — ThePotteries.org](../public/images/potteries_1902_1902_map_of_the_potteries_loop_hanley_1902.jpg)
+*1902 map of the Potteries Loop Line through Etruria and Hanley (1902) — ThePotteries.org*
+
+![Footbridge over the Trent & Mersey Canal with Shelton rolling mill overhead cranes, April 2000 (April 2000) — ThePotteries.org](../public/images/potteries_2000_footbridge_over_the_trent_mers_walk_bridge.jpg)
+*Footbridge over the Trent & Mersey Canal with Shelton rolling mill overhead cranes, April 2000 (April 2000) — ThePotteries.org*
+
+![Cast-iron canal milepost by Shelton Steel Works, Trent & Mersey Canal, April 2000 (April 2000) — ThePotteries.org](../public/images/potteries_2000_cast_iron_canal_milepost_by_sh_mile_post.jpg)
+*Cast-iron canal milepost by Shelton Steel Works, Trent & Mersey Canal, April 2000 (April 2000) — ThePotteries.org*
+
+![1898 OS map of Century Street area on the Potteries Loop Line, Hanley (1898) — ThePotteries.org](../public/images/potteries_1898_1898_os_map_of_century_street_century_1898.jpg)
+*1898 OS map of Century Street area on the Potteries Loop Line, Hanley (1898) — ThePotteries.org*
+
 ## 5. Videos & Archival Films
 
 ### A. Archival Newsreels & Documentaries (MACE / BFI)
@@ -4658,7 +5007,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 
 - **Phase 5B + Notion Sync #48 & #49 — Bucknall Rural Farms, Hanley Fire Brigade & Berry Hill Mines Rescue, Corridor Sporting Grounds, Hanley Civic Halls, St Mary’s 1718 Rebuilding & White’s 1834 Bucknall Directory (+112 net-new primary & official sources, +13 chronological timeline milestones, +4 Local Stories; 4,244 total verified sources across `src/data/sources.ts`):** Integrates verified Staffordshire primary records spanning Bucknall farms, allotments, and endowed charities (1634–1967), Hanley Fire Brigade and Berry Hill Mines Rescue Station (1808–1996), Port Vale FC, Sun Street Greyhound Stadium, Meakin cricket, and Milton bowling clubs (1885–1999), Hanley Market Hall, Town Hall, Victoria Hall, Museum, and Theatre Royal (1813–2000), Notion Sync #48 refining `village-school-and-st-marys` with Ward (1843, pp. 295 & 527), SPRS 1920, and J. Buckler’s 1848 sepia drawing, and Notion Sync #49 archiving White’s 1834 Directory of Staffordshire p. 579 (Bucknall & Bagnall: John Brownsword beerhouse & blacksmith, Red Lion / Bowling Green / Dog & Partridge inns, George & Jane Bentley joint school, and named Bucknall trades) while keeping 1835 Pigot and 1896 Ubberley Colliery secondary leads strictly quarantined.
 - **Phase 6B + Notion Sync #50 — Corridor Schools, Sanitary-Ware Works, Hanley Power Station & Flint Mills, Co-ops/Clubs/Retail, Hanley Cemetery & Victorian Anglican Parishes (+158 net-new verified primary & official sources, +12 chronological timeline milestones, 6 promoted secondary leads; 4,374 total verified sources across `src/data/sources.ts`):** Integrates verified UK primary records across corridor secondary, nursery, and Catholic schools (1890–1973), Caldon Canal sanitary-ware and china works (1840–1985), Hanley Power Station and flint mills (1884–1969), corridor co-operatives, workingmen’s clubs, and retail stores (1852–2015), and Hanley Cemetery & Victorian Anglican corridor parishes (1833–1912), promotes 6 corroborated leads in `src/data/secondaryLeads.json`, adds Shelton (Shrewsbury), Milton (Gnosall), and LG 22731 homonym exclusions, and applies Notion Sync #50 refinements (Ward 1843 p. 527 interior inscription wording, FreeREG St Mary’s Bucknall register chronology split, and strict quarantine caveats on the Red Lion / Ind Coope 1961 and CAMRA POT/1027 leads).
-- **Notion Syncs #51–#56 + Milton/Bucknall Parish & Job Meigh Ash Hall Primary Promotions (+29 net-new verified primary & official sources, 5 promoted secondary leads, 14 audited quarantined leads; 4,403 total verified sources across `src/data/sources.ts`):** Adds 3 SRO `D5102` Peacock Marl abandoned mine plans (`D5102/65`, `D5102/66`, `D5102/10`) with `Peacock Marl` vs `Peacock Hay` disambiguation and `BT 31/15802/53098` (`1897-[1932]`) no-succession caveat; registers Shropshire Archives `3614/2/105` and SRO `Ex D & C B/A/24` copies of the 1807 five-chapelry Stoke Rectory separation Act alongside pre-1789 Hanley register loss guardrails; adds TNA `RAIL 532/50`, `RAIL 532/67`, and `RAIL 532/26`, aligns `RAIL 532/46–47` to TNA Discovery scope, and excludes off-corridor `RAIL 532/49`; registers official Historic England 2026 Heritage at Risk entry `HAR 4638` (`List_Entry 7527`) for the Caldon Canal Conservation Area; logs Norton-parish `Leek Road` and EPNS Bucknall homonym exclusions; and promotes 5 corroborated leads via 10 Milton/Bucknall primary parish records (`RG 13/2598`, `RG 78/1021`, `RG 15/12641–12642`, `OS 31/2685`, `MS 917/114`, `B/C/12/4/45`, `B/C/12/8/39`, `B/C/12/3/15–16`) and 10 Job Meigh Ash Hall primary deeds/records (`SD1256/EMT` 1789–1836, Keele `UGSD 65`, TNA `C 15/53/M76`, `BT 43/66/100816`).
+- **Notion Syncs #51–#56 + Milton/Bucknall Parish & Job Meigh Ash Hall Primary Promotions (+29 net-new verified primary & official sources, 5 promoted secondary leads, 14 audited quarantined leads; 4,511 total verified sources across `src/data/sources.ts`):** Adds 3 SRO `D5102` Peacock Marl abandoned mine plans (`D5102/65`, `D5102/66`, `D5102/10`) with `Peacock Marl` vs `Peacock Hay` disambiguation and `BT 31/15802/53098` (`1897-[1932]`) no-succession caveat; registers Shropshire Archives `3614/2/105` and SRO `Ex D & C B/A/24` copies of the 1807 five-chapelry Stoke Rectory separation Act alongside pre-1789 Hanley register loss guardrails; adds TNA `RAIL 532/50`, `RAIL 532/67`, and `RAIL 532/26`, aligns `RAIL 532/46–47` to TNA Discovery scope, and excludes off-corridor `RAIL 532/49`; registers official Historic England 2026 Heritage at Risk entry `HAR 4638` (`List_Entry 7527`) for the Caldon Canal Conservation Area; logs Norton-parish `Leek Road` and EPNS Bucknall homonym exclusions; and promotes 5 corroborated leads via 10 Milton/Bucknall primary parish records (`RG 13/2598`, `RG 78/1021`, `RG 15/12641–12642`, `OS 31/2685`, `MS 917/114`, `B/C/12/4/45`, `B/C/12/8/39`, `B/C/12/3/15–16`) and 10 Job Meigh Ash Hall primary deeds/records (`SD1256/EMT` 1789–1836, Keele `UGSD 65`, TNA `C 15/53/M76`, `BT 43/66/100816`).
 
 ````carousel
 ![BGS 1:50,000 bedrock and superficial geology at ST1 6AT](../public/images/bgs_geology_st1_6at.png)

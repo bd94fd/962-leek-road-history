@@ -8007,6 +8007,28 @@
       ],
       "transcriptionText": "Ten verified primary deeds, abstracts, Chancery pleadings, and Board of Trade design registrations documenting the Meigh family of Hanley and Ash Hall (1750–1855): SCA SD1256/EMT8/789B (11 May 1789, Richard Jervis to Job Meigh); SD1256/EMT11/802 (11 November 1802, Peter Walthall, Thomas Swinnerton & Thomas Keeling to Job Meigh & Richard Hicks) and SD1256/EMT11/803B (24 June 1803, release from John Smith to Job Meigh & Richard Hicks), which prove Job Meigh and Richard Hicks held property jointly four years before the secondary 1807 partnership claim; SD1256/EMT11/815A (1 February 1815) and EMT11/815B (26 May 1815) conveying Well Street Building Society property to Job Meigh & Richard Hicks; SD1256/EMT14/823A (1 October 1823, Job Meigh Jnr. & Elizabeth his wife, Charles Meigh & Elizabeth his wife & others); SD1256/EMT11/836 (25 February 1836, Job Meigh II to Charles Meigh); Keele UGSD 65 (1750–1834, six abstracts of title and sale particulars for Hanley, Newcastle-under-Lyme and Shelton naming Alice Daniel and Job Meigh); TNA C 15/53/M76 (1853, Chancery cause Meigh v Leak, plaintiff Job Meigh); and TNA BT 43/66/100816 (24 July 1855, Registered Design 100816 for a travelling service by Charles Meigh and Son, Hanley).",
       "notes": "Primary promotion for the Job Meigh / Ash Hall family corpus; corrects the secondary 1807 partnership claim with 1802–1803 joint Meigh & Hicks conveyances."
+    },
+    {
+      "id": "rec-sync57-tna-ho198-bomb-census-leads",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA HO 198/62 (C4285225); HO 198/63 (C4285226); HO 198/96 (C4285259); HO 198/224 (C4285387); HO 198/236 (C4285399); HO 198/243 (C4285406); HO 198/247 (C4285410)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "The National Archives, Kew — Ministry of Home Security Bomb Census (Region 9 / Midland, Stoke-on-Trent): HO 198/62, HO 198/63, HO 198/96, HO 198/224, HO 198/236, HO 198/243, and HO 198/247 (TNA Discovery catalogue leads; not digitised online).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C4285225",
+      "sourceIds": [
+        "tna_ho198_62_bomb_census_stoke_1940_1945",
+        "tna_ho198_63_bomb_census_stoke_1942",
+        "tna_ho198_96_bomb_census_stoke_1940_1945",
+        "tna_ho198_224_bomb_census_stoke_1940_1945",
+        "tna_ho198_236_bomb_census_stoke_1940_1945",
+        "tna_ho198_243_bomb_census_stoke_1940_1945",
+        "tna_ho198_247_bomb_census_stoke_1940_1945",
+        "tna_ho192_944_stoke_air_raid_1942"
+      ],
+      "transcriptionText": "Seven verified TNA Discovery catalogue leads in the Ministry of Home Security Bomb Census series (Region 9 / Midland, Stoke-on-Trent): HO 198/62 (C4285225), HO 198/63 (C4285226 — linked to the 23/24 August 1942 raid context alongside HO 192/944), HO 198/96 (C4285259), HO 198/224 (C4285387), HO 198/236 (C4285399), HO 198/243 (C4285406), and HO 198/247 (C4285410). All seven pieces are uninspected Kew catalogue leads held at The National Archives, Kew and are not digitised online; no street-level bomb damage at 962 Leek Road or Trent Terrace is claimed from these catalogue entries.",
+      "notes": "Notion Sync #57 wartime catalogue leads. Strictly uninspected Kew reading-room targets (not digitised online); do not claim street-level bomb damage at 962 Leek Road or Trent Terrace until original returns are inspected."
     }
   ],
   "followUpTasks": [
@@ -8146,6 +8168,27 @@
         "tna_c6_411_25_finney_v_stevenson_1695"
       ],
       "notes": "Notion Sync #33–#38 & Phase 5B follow-up target for primary charitable trust records behind William Shallcross's 1719 will (proved 25 May 1721) and the 1825 Blakelow Farm charge; cross-referenced with TNA Chancery pleading C 6/411/25 (C5281615, 1695–1696, Finney v Stevenson) naming William Shalcross gent in Bucknall under the will of Richard Machin, yeoman of Bucknall."
+    },
+    {
+      "id": "fu-sync57-tna-ho198-kew-inspection",
+      "subject": "TNA HO 198 Bomb Census Kew reading-room inspection (HO 198/62, 63, 96, 224, 236, 243, 247) & Wikimedia Commons Bucknall negative control",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA HO 198/62, 63, 96, 224, 236, 243, 247 (C4285225, C4285226, C4285259, C4285387, C4285399, C4285406, C4285410)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "The National Archives, Kew — Ministry of Home Security Bomb Census (Region 9 / Midland, Stoke-on-Trent), uninspected Kew catalogue leads; paired with HO 192/944 (23/24 August 1942 raid context).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C4285226",
+      "sourceIds": [
+        "tna_ho198_62_bomb_census_stoke_1940_1945",
+        "tna_ho198_63_bomb_census_stoke_1942",
+        "tna_ho198_96_bomb_census_stoke_1940_1945",
+        "tna_ho198_224_bomb_census_stoke_1940_1945",
+        "tna_ho198_236_bomb_census_stoke_1940_1945",
+        "tna_ho198_243_bomb_census_stoke_1940_1945",
+        "tna_ho198_247_bomb_census_stoke_1940_1945",
+        "tna_ho192_944_stoke_air_raid_1942"
+      ],
+      "notes": "Notion Sync #57 follow-up: All 7 HO 198 pieces are uninspected Kew catalogue leads (not digitised online); inspect in person at Kew alongside HO 192/944 (23/24 August 1942 raid) before making any street-level bomb-damage claim for Leek Road or Trent Terrace. House-photo negative control (Notion Sync #57): exhaustive audit of all 74 files in Wikimedia Commons Category:Bucknall, Staffordshire confirmed 0 photographs of Leek Road, Trent Terrace, Abbey Road, or 962 Leek Road (the 7 unindexed files are modern low-value retail/street scenes unrelated to 962 Leek Road); 0 images added."
     }
   ]
 }
