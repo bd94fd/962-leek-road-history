@@ -106,8 +106,8 @@ describe('localStories verified archive dataset', () => {
   it('computes realistic chained-loop walking durations for WALKING_ADVENTURES core loops and tracks extension counts', () => {
     const landmarkById = new Map(MAP_LANDMARKS.map((l) => [l.id, l]));
     const expectedCoreMinutes: Record<string, number> = {
-      'trains-canal': 49,
-      'coal-mills-secrets': 48,
+      'trains-canal': 43,
+      'coal-mills-secrets': 42,
       'abbey-village': 68,
     };
     for (const adventure of WALKING_ADVENTURES) {

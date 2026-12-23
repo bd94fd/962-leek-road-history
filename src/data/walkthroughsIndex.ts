@@ -22,6 +22,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.02656,
     lon: -2.15276,
   },
+  'a5009-a52-bucknall-junction': {
+    shortTitle: 'A5009 / A52 Junction',
+    lat: 53.02397,
+    lon: -2.1559,
+  },
   'ash-hall-bucknall': {
     shortTitle: 'Ash Hall, Werrington (overlooking Bucknall)',
     lat: 53.02344,
@@ -82,20 +87,10 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.024879,
     lon: -2.143158,
   },
-  'caldon-canal-birches-head-winding-hole': {
-    shortTitle: 'Birches Head Winding Hole',
-    lat: 53.030985,
-    lon: -2.151903,
-  },
   'caldon-canal-cromer-road-bridge': {
     shortTitle: 'Cromer Road Bridge (Canal)',
     lat: 53.028031,
     lon: -2.157767,
-  },
-  'cromer-road-destructor': {
-    shortTitle: 'Cromer Road Destructor',
-    lat: 53.0273,
-    lon: -2.1566,
   },
   'dividy-road-bucknall': {
     shortTitle: 'Dividy Road (A5272), Bucknall',
@@ -111,11 +106,6 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Etruria Staircase Lock & Junction',
     lat: 53.0191,
     lon: -2.1901,
-  },
-  'factory-bridge-british-aluminium-milton': {
-    shortTitle: 'Factory Bridge & British Aluminium, Milton',
-    lat: 53.0462,
-    lon: -2.1515,
   },
   'fenton-town-hall-court-house': {
     shortTitle: 'Fenton Town Hall & Court House',
@@ -162,6 +152,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0228,
     lon: -2.1675,
   },
+  'hardmans-tar-works-milton-leek-line': {
+    shortTitle: 'Hardman’s & Milton Works',
+    lat: 53.0418,
+    lon: -2.14906,
+  },
   'hazelhurst-aqueduct-and-locks': {
     shortTitle: 'Hazelhurst Aqueduct & Locks',
     lat: 53.0802,
@@ -192,6 +187,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.046141,
     lon: -2.113883,
   },
+  'joiners-square-caldon-gateway': {
+    shortTitle: 'Joiners Square & Caldon Quay Gateway',
+    lat: 53.0148,
+    lon: -2.1699,
+  },
   'leek-road-a5009-abbey-hulton': {
     shortTitle: 'Leek Road A5009 (Abbey Hulton)',
     lat: 53.03612,
@@ -211,11 +211,6 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Northwood Parish Hall & Park Aerials',
     lat: 53.0294,
     lon: -2.1641,
-  },
-  'northwood-park-hanley': {
-    shortTitle: 'Northwood Park (1907)',
-    lat: 53.02815,
-    lon: -2.16589,
   },
   'northwood-school-hanley': {
     shortTitle: 'Northwood School (1857–1971)',

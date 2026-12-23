@@ -482,76 +482,53 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
 export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[]>> = {
   'steam-trains-down-the-road': [
     {
-      file: 'europeana_154_s_jvm_photo_jvmkcab00392_nglok_north_staffordsh.jpg',
+      file: 'commons_1920_north_staffordshire_railway_map.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'An archival photograph of North Staffordshire Railway steam locomotive Class K No. 55 (Swedish Railway Museum via Europeana).',
+        'A 1920 North Staffordshire Railway system map showing the Biddulph Valley line through Bucknall and Milton.',
       whyItMatters:
-        'Illustrates the classic North Staffordshire Railway motive power that operated passenger and mineral services across the Potteries network.',
+        'Shows how Bucknall and Northwood Station linked directly into Stoke, Leek, and the wider coalfield.',
     },
     {
-      file: 'pasttrack_1963_bucknall_station_35675.png',
+      file: 'pasttrack_1963_fenton_manor_station_38752.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'Bucknall & Northwood Station platform and footbridge photographed in 1963 shortly after closure.',
+        'Fenton Manor Station on the Biddulph Valley and Leek branch, photographed by Bert Bentley in April 1963.',
       whyItMatters:
-        'Shows the exact modest suburban platform where commuters and Finney Gardens day-trippers once boarded North Staffordshire Railway steam trains.',
+        'Captures the next station south down the line, built in the same North Staffordshire Railway style.',
     },
     {
-      file: 'commons_2020_bucknall_northwood_station_6486867.jpg',
-      paragraphIndex: 2,
+      file: 'commons_2019_disused_railway_bridge_canal_6080362.jpg',
+      paragraphIndex: 4,
       whatItShows:
-        'The wooded greenway occupying the disused Biddulph Valley railway cutting behind Leek Road in Bucknall in May 2020.',
+        'The disused Biddulph Valley railway bridge crossing the Caldon Canal in February 2019.',
       whyItMatters:
-        'Illustrates how nature reclaimed the straight rail formation after the 1962 station closure, creating the walking path still visible today.',
-    },
-    {
-      file: 'potteries_1902_1902_map_of_the_potteries_loop_hanley_1902.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'A 1902 map showing the Potteries Loop Line curving through Etruria and Hanley.',
-      whyItMatters:
-        'Maps the wider North Staffordshire Railway network that connected directly with the Biddulph Valley branch behind Leek Road.',
-    },
-    {
-      file: 'potteries_2000_century_street_potteries_loop_2000.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'The Century Street bridge over the former Potteries Loop Line in Hanley, photographed in 2000.',
-      whyItMatters:
-        'Shows how surviving masonry railway bridges still mark the route of lost Potteries branch lines decades after the tracks were lifted.',
+        'Shows a solid brick survival where the mineral railway once crossed over the waterway.',
     },
   ],
   'turnpike-road-and-buses': [
     {
       file: 'flickr_1958_54370096710_stonier_s_in_the_late_50s.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'A late-1950s Stonier’s single-deck bus photographed on local service in the Potteries (c.1958).',
+      paragraphIndex: 3,
+      whatItShows: "A Stonier's bus working the Bucknall and Hanley route in the late 1950s.",
       whyItMatters:
-        'Captures the Bucknall-to-Hanley bus operator right as passenger steam trains ended along the Leek Road corridor.',
+        'Captures the local bus operator that became a daily lifeline for corridor commuters.',
     },
     {
-      file: 'pasttrack_1982_roebuck_hotel_leek_road_435.jpg',
-      paragraphIndex: 1,
+      file: 'commons_1979_stoniers_bus_bentilee_7449819.jpg',
+      paragraphIndex: 4,
       whatItShows:
-        'The Roebuck Hotel standing along Leek Road in 1982 on the old Newcastle-under-Lyme to Leek turnpike corridor.',
+        "A Stonier's bus serving the Bentilee estate just south-east of Bucknall in July 1979.",
       whyItMatters:
-        'Shows the coaching-road streetscape that PMT and Stonier’s buses served daily along Leek Road in Bucknall.',
+        'Shows how independent buses linked post-war estates directly onto the old Leek Road corridor.',
     },
     {
-      file: 'flickr_1980_5985050918_staffs_stoniers_goldenhill_comfy.jpg',
+      file: 'commons_2012_joiners_square_geograph_3234047.jpg',
       paragraphIndex: 2,
-      whatItShows: 'A Stoniers coach serving the Hanley–Bucknall corridor in 1980.',
-      whyItMatters:
-        'Highlights the independent local bus operators that replaced passenger steam trains along Leek Road after 1956.',
-    },
-    {
-      file: 'potteries_1910_town_road_hanley_road_sneyd_gr_1910.jpg',
-      paragraphIndex: 1,
       whatItShows:
-        'An Edwardian postcard view of Town Road (Hanley Road) at Sneyd Green around 1910.',
+        'Joiners Square crossroads in November 2012 on the former Potteries Electric Traction tram route.',
       whyItMatters:
-        'Shows the open turnpike character of the ridge road linking Hanley towards Milton and Bucknall before inter-war bus suburbs filled in the frontage.',
+        'Marks the busy southern junction where tram wires and buses met the Caldon Canal gateway.',
     },
   ],
   'narrowboats-caldon-canal': [
@@ -589,52 +566,28 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'northwood-park-schools-and-loop-line': [
     {
-      file: 'potteries_1910_parks_northwood_index_1910.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Northwood Park and Park Terrace photographed in 1910, shortly after the municipal park opened.',
-      whyItMatters:
-        'Shows the Edwardian public park laid out for terraced families along the Bucknall and Hanley hillside.',
-    },
-    {
-      file: 'bfa_1937_epw053359_broom_street_northwood.jpg',
+      file: 'pasttrack_1963_cobridge_tunnel_loop_line_35728.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'A 1937 Britain from Above Aerofilms oblique looking across Broom Street, Northwood Park, and the surrounding Edwardian streets.',
+        'The dark brick portal of Cobridge Tunnel on the Potteries Loop Line in October 1963.',
       whyItMatters:
-        'Shows how densely Northwood’s schools, terraced streets, and Jubilee parkland sat beside the Hanley railway corridor between the wars.',
+        "Captures the dramatic underground passage that carried trains beneath Cobridge's streets.",
     },
     {
-      file: 'commons_1999_ford_green_smallthorne_station_site_geogra.jpg',
+      file: 'pasttrack_1963_burslem_railway_station_35403.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'The former Potteries Loop Line corridor looking north from Northwood toward Ford Green.',
+        'Burslem Railway Station on the Potteries Loop Line, photographed by Bert Bentley in November 1963.',
       whyItMatters:
-        'Traces the rail route that linked Hanley, Northwood, and Burslem for nearly a century.',
+        'Shows the busy Potteries suburban station just months before passenger services ceased in 1964.',
     },
     {
-      file: 'potteries_1932_coal_train_passing_through_cob_cobridge_train.jpg',
-      paragraphIndex: 0,
+      file: 'commons_2021_ncn_route_5_potteries_loop_line_burslem_6877577.jpg',
+      paragraphIndex: 4,
       whatItShows:
-        'A steam coal train steaming through Cobridge Station on the Potteries Loop Line in 1932.',
+        'National Cycle Network Route 5 signpost along the former Potteries Loop Line at Burslem in June 2021.',
       whyItMatters:
-        'Captures the everyday mineral and passenger traffic that ran just west of Northwood before the Loop Line closed to passengers in 1964.',
-    },
-    {
-      file: 'potteries_1947_hanley_station_and_potteries_l_hanley_1947.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'An elevated 1947 view across Hanley Station and the curving Potteries Loop Line cutting.',
-      whyItMatters:
-        'Reveals how the railway sliced through dense Hanley streets and linked Northwood and Cobridge directly to the town centre.',
-    },
-    {
-      file: 'potteries_undated_granville_street_school_by_the_granville_school.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Granville Street School standing immediately beside the Potteries Loop Line cutting in Hanley during the 1950s.',
-      whyItMatters:
-        'Shows how neighbourhood board schools and railway cuttings shared the same tight hillside terraces around Northwood and Hanley.',
+        'Shows how the dismantled railway cutting found a second life as a greenway across the city.',
     },
   ],
   'statutory-heritage-caldon-and-abbey': [
@@ -665,28 +618,27 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'canal-milemarker-winding-hole': [
     {
-      file: 'crt_1954_bw192_3_2_1_5_20_caldon_canal_milestone.jpg',
-      paragraphIndex: 1,
+      file: 'pasttrack_1963_brittains_paper_works_commercial_road_hanl_38454.jpg',
+      paragraphIndex: 3,
       whatItShows:
-        'A 1954 Canal & River Trust inspection photograph of a Caldon Canal milestone standing beside the towpath.',
+        "Brittains' paper works on Commercial Road in Hanley, photographed by Bert Bentley in August 1963.",
       whyItMatters:
-        'Documents the historic distance markers in active waterway use before modern canal restoration.',
+        'Shows the red-brick mill buildings that carried on the Fourdrinier pottery-tissue tradition for over a century.',
     },
     {
-      file: 'commons_2003_caldon_canal_old_milemarker_6077232.jpg',
-      paragraphIndex: 2,
+      file: 'pasttrack_1930_brittain_s_paper_mills_caldon_canal_30470.jpg',
+      paragraphIndex: 3,
       whatItShows:
-        'An original cast-iron Caldon Canal milemarker standing beside the Northwood–Birches Head towpath.',
+        "Brittains' sister paper mill beside the Caldon Canal at Cheddleton during the 1930s.",
       whyItMatters:
-        'Shows the exact style of cast-iron distance post used by nineteenth-century boatmen and toll clerks.',
+        'Highlights how the same company used the Caldon Canal corridor to link its Hanley and Moorlands mills.',
     },
     {
-      file: 'potteries_2000_cast_iron_canal_milepost_by_sh_mile_post.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'A cast-iron canal milepost beside Shelton Steel Works on the Trent and Mersey Canal, photographed in April 2000.',
+      file: 'commons_2015_joiners_square_caldon_canal_5576721.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'The Caldon Canal near Joiners Square in July 2015 after industrial clearance.',
       whyItMatters:
-        'Pairs directly with the cast-iron milemarkers along the Caldon Canal, showing how toll distances were measured in iron along every towpath.',
+        "Contrasts today's calm waterside gateway with the crowded nineteenth-century mill yard.",
     },
   ],
   'milton-canal-wharves-and-station': [
@@ -717,20 +669,28 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'when-bombs-fell-1942': [
     {
-      file: 'pasttrack_1964_trent_terrace_rear.png',
-      paragraphIndex: 1,
+      file: 'potteries_1940_os_abbey_hulton.png',
+      paragraphIndex: 0,
       whatItShows:
-        'The rear of the Leek Road terraces and the open valley ground viewed from Heath House Lane bridge in October 1964.',
+        'A 1940 Ordnance Survey map extract of Abbey Hulton and Leek Road at the outbreak of the war.',
       whyItMatters:
-        'Shows just how close the fields behind Heath House Lane sat to the back gardens along Leek Road when the 1942 bomb fell.',
+        'Shows the exact wartime layout of fields and terraced lanes just north of Heath House Lane.',
     },
     {
-      file: 'commons_2024_aerial_bucknall_park_pond.jpg',
+      file: 'potteries_districts_abbey_hulton_map_1940_abbey_road.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'A September 2024 aerial view over the open green valley floor beside Bucknall Park and Heath House Lane.',
+        'A 1940 map extract showing Abbey Road and the surrounding wartime corridor in Abbey Hulton.',
       whyItMatters:
-        'Contrasts today’s peaceful parkland and fields with the wartime air-raid targets plotted along the corridor in 1942.',
+        'Illustrates how close the open fields behind Heath House Lane lay to busy residential streets.',
+    },
+    {
+      file: 'commons_2015_werrington_road_a52_4578288.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Werrington Road (A52) at Bucknall in June 2015, just moments from Heath House Lane and Finney Gardens.',
+      whyItMatters:
+        'Shows the peaceful residential Bucknall hillside where families once crouched in backyard Anderson shelters.',
     },
   ],
   'secret-wwi-gas-depot': [
@@ -790,61 +750,90 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'pasttrack_1964_bucknall_flint_mill_38988.png',
       paragraphIndex: 1,
       whatItShows:
-        'George Edwards’ brick flint mill beside the River Trent mill race near Finney Gardens, c.1964.',
+        "George Edwards' Flint Mill standing beside the River Trent mill race near Finney Gardens in October 1964.",
       whyItMatters:
-        'Shows the working mill complex that ground calcined flint for Potteries earthenware bodies.',
+        'Preserves the brick mill house and water channel shortly before road realignment cleared the site.',
     },
     {
-      file: 'commons_2009_river_trent_leaving_bucknall_park_1501676.jpg',
-      paragraphIndex: 2,
+      file: 'bfa_1933_epw042665_westwood_new_mills_caldon_canal.jpg',
+      paragraphIndex: 3,
       whatItShows:
-        'The River Trent leaving Bucknall Park beneath overhanging trees on its course toward the Leek Road bridge in September 2009.',
+        'An August 1933 aerial view of Westwood and New Mills grinding flint and stone beside the Caldon Canal.',
       whyItMatters:
-        'Illustrates the same modest valley watercourse whose gradient turned Bucknall’s mill wheels for four centuries.',
+        'Shows how canal-side steam mills grew far larger than the older water-powered mill in Bucknall.',
+    },
+    {
+      file: 'bfa_1933_epw042668_central_flint_mill_hanley.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Central Mill for flint and stone in Hanley photographed from the air in August 1933.',
+      whyItMatters:
+        'Illustrates the dense cluster of grinding mills that kept every nearby potbank supplied with white flint.',
+    },
+    {
+      file: 'commons_2012_caldon_canal_northwood_geograph_3030347.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'The quiet modern Caldon Canal reach passing Northwood and Ivy House near Bucknall in June 2012.',
+      whyItMatters:
+        'Contrasts today’s leafy towpath with the grinding flint mills and boat basins that once lined this bank.',
     },
   ],
   'potteries-unrest-1842-and-clean-air': [
     {
-      file: 'tate_1938_t07040_trevelyan.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Julian Trevelyan’s c.1938 depiction of the smoke-laden Potteries bottle-oven skyline (Tate Collection).',
-      whyItMatters:
-        'Conveys the heavy coal smoke that spurred clean-air campaigners like Bucknall resident Alderman George Timmis.',
-    },
-    {
-      file: 'commons_2024_caldon_canal_northwood_7769322.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Clear skies and green towpath banks along the Caldon Canal near Cromer Road, Northwood in May 2024.',
-      whyItMatters:
-        'Shows the dramatic environmental transformation brought about by the 1956 Clean Air Act and Stoke-on-Trent smoke-control orders.',
-    },
-    {
-      file: 'pasttrack_1793_hanley_november_11_1793_document_f_17045.jpg',
+      file: 'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'A printed public notice dated 11 November 1793 from Hanley, preserved in the Enoch Wood scrapbook.',
+        'The widened A5009 Leek Road running north through Abbey Hulton toward Milton in July 2014.',
       whyItMatters:
-        'Documents the recurring food-price tensions and civic appeals in Hanley that foreshadowed the sharper industrial unrest of the nineteenth century.',
+        'Shows the broad modern carriageway that finally replaced the dangerous pre-war bottleneck.',
+    },
+    {
+      file: 'commons_2014_leek_road_a52_4068614.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The A52 Leek Road approach climbing through Bucknall toward the city corridor in July 2014.',
+      whyItMatters:
+        'Illustrates the steep, busy arterial stretch at the heart of the 1959 Commons safety debate.',
+    },
+    {
+      file: 'commons_2000_old_milepost_a5009.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'An old cast-iron milepost surviving beside the A5009 Leek Road in 2000.',
+      whyItMatters: "Anchors the historic turnpike alignment beneath today's widened highway.",
+    },
+    {
+      file: 'thepotteries_districts_001_p2.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A c.1900 archival view along the Botteslow and Leek Road corridor between Hanley and Bucknall.',
+      whyItMatters:
+        'Shows the narrow pre-motorway road alignment before rising lorry traffic made Bucknall’s junctions deadly.',
     },
   ],
   'glowing-steel-ivy-house-foundry': [
     {
       file: 'pasttrack_1963_goodwin_foundry_ivy_house_38578.jpg',
       paragraphIndex: 0,
-      whatItShows:
-        'Bert Bentley’s September 1963 exterior view of Goodwin’s Engineering Works and Foundry on Ivy House Road.',
+      whatItShows: "Goodwin's Engineering Works and Foundry on Ivy House Road in September 1963.",
       whyItMatters:
-        'Places the foundry right beside the Caldon Canal at the foot of Leek Road where it has operated since 1883.',
+        'Shows the Victorian street frontage and workshop roofs eighty years after the first 1883 casting.',
     },
     {
-      file: 'commons_2011_goodwin_castings_heat_treatment.jpg',
+      file: 'commons_2011_goodwin_filling_the_ladle.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'Massive glowing steel castings emerging from a heat-treatment furnace at Goodwin Steel Castings in 2011.',
+        'Liquid steel pouring into a giant foundry ladle inside Goodwin Steel Castings in January 2011.',
       whyItMatters:
-        'Proves that heavy metalworking continues on this exact canalside plot more than 140 years after its founding.',
+        'Captures the raw heat and scale of heavy steel casting still carried out beside the towpath.',
+    },
+    {
+      file: 'commons_2008_bottle_kilns_bullers_hanley_5110790.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Surviving bottle kilns at the former Bullers Works beside the Caldon Canal in July 2008.',
+      whyItMatters:
+        "Marks Goodwin's industrial neighbour, which fired high-voltage electrical porcelain along the same canal reach.",
     },
   ],
   'hanley-pottery-bucknall-new-road': [
@@ -883,20 +872,26 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'eastwood-emma-bridgewater-pottery': [
     {
-      file: 'commons_2005_johnson_brothers_bottle_kilns_geograph_343832.jpg',
+      file: 'pasttrack_j_h_weatherby_s_falcon_pottery_hanle_32786.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'Surviving brick bottle kilns at the former Johnson Brothers Hanley Pottery works in July 2005.',
+        "J. H. Weatherby's Falcon Pottery in Hanley, photographed by Bert Bentley in October 1963.",
       whyItMatters:
-        'Illustrates the dense canalside cluster of potbanks that lined Eastwood and Lichfield Street.',
+        'Shows the Grade II listed potbank architecture that lined the Northwood edge of the corridor.',
     },
     {
-      file: 'commons_2024_eastwood_pottery_hanley_7769316.jpg',
+      file: 'pasttrack_1963_j_g_meakins_eagle_pottery_hanley_38500.jpg',
       paragraphIndex: 2,
-      whatItShows:
-        'Eastwood Works (Emma Bridgewater Pottery) standing beside the Caldon Canal in May 2024.',
+      whatItShows: "J. and G. Meakin's Eagle Pottery near Ivy House in August 1963.",
       whyItMatters:
-        'Shows how the Victorian factory courtyard was saved and revived as a thriving working pottery.',
+        "Captures one of Hanley's biggest tableware exporters at the end of the traditional bottle-oven era.",
+    },
+    {
+      file: 'commons_2015_bucknall_china_works_4535434.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Bucknall China works premises in Bucknall village, photographed in June 2015.',
+      whyItMatters:
+        'Shows that ceramic work extended right out into Bucknall village beyond the main Hanley canal belt.',
     },
   ],
   'botteslow-eastwood-industrial-corridor': [
@@ -1043,35 +1038,27 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'carmountside-and-bucknall-war-memorials': [
     {
-      file: 'pasttrack_1915_1920_military_funeral_milton_crossroads_48513.jpg',
-      paragraphIndex: 0,
+      file: 'flickr_39205757732.jpg',
+      paragraphIndex: 2,
       whatItShows:
-        'A 1915–1920 military funeral procession moving along Leek Road at Milton Crossroads.',
+        'The Commonwealth War Graves Commission Second World War memorial at Carmountside Crematorium in 2017.',
       whyItMatters:
-        'Shows the immediate, solemn wartime grief that led local parishes to raise permanent war memorials.',
+        'Honours service personnel cremated at Carmountside whose names are preserved on the stone screen wall.',
     },
     {
       file: 'flickr_2018_39205759582_carmountside_ww2_fallen_panel_1.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 3,
       whatItShows:
-        'Panel 1 of the Second World War Fallen Memorial screen wall at Carmountside Crematorium.',
+        'Panel 1 of the Carmountside Crematorium Second World War Fallen Memorial, photographed in 2018.',
       whyItMatters:
-        'Records the engraved names of Potteries service personnel commemorated along Leek Road north of Bucknall.',
+        'Shows the engraved roll of local and regional names maintained inside the quiet cemetery grounds.',
     },
     {
-      file: 'commons_2019_carmountside_crematorium_6040360.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Carmountside Crematorium and its landscaped memorial gardens north along Leek Road.',
-      whyItMatters:
-        'Marks the home of the Commonwealth War Graves Commission Screen Wall honouring Second World War casualties.',
-    },
-    {
-      file: 'pasttrack_1954_festival_of_remembrance_victoria_h_13918.jpg',
+      file: 'pasttrack_1915_1920_military_funeral_milton_crossroads_48513.jpg',
       paragraphIndex: 1,
-      whatItShows: 'The 1954 Festival of Remembrance inside Victoria Hall, Hanley.',
-      whyItMatters:
-        'Shows how civic remembrance services filled Hanley’s main concert hall alongside local parish ceremonies at Bucknall and Carmountside.',
+      whatItShows:
+        'A First World War military funeral procession passing Milton crossroads on Leek Road around 1915–1920.',
+      whyItMatters: "Captures the raw grief of the corridor's communities during the Great War.",
     },
   ],
   'village-school-and-st-marys': [
@@ -1134,17 +1121,24 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'The 1902 Wellcome architectural block plan of Bucknall Joint Infectious Diseases Hospital.',
+        'The 1902 architectural block plan of the Hanley, Stoke and Fenton Joint Infectious Diseases Hospital at Bucknall.',
       whyItMatters:
-        'Shows the detached pavilion-ward layout specifically engineered to isolate infectious patients in fresh hilltop air.',
+        'Shows how separate pavilion blocks were spaced apart to stop deadly fevers spreading between wards.',
     },
     {
-      file: 'pasttrack_1964_bucknall_hospital_wards_38832.jpg',
-      paragraphIndex: 1,
+      file: 'commons_2012_bucknall_hospital_4255253.jpg',
+      paragraphIndex: 3,
       whatItShows:
-        'Bert Bentley’s October 1964 view of the single-storey brick ward blocks from Cliveden Road.',
+        "Bucknall Hospital's Victorian red-brick buildings and entrance on Eaves Lane in September 2012.",
       whyItMatters:
-        'Confirms how those 1902 pavilion wards looked in active NHS service six decades later.',
+        'Captures the original nineteenth-century brickwork shortly before site clearance.',
+    },
+    {
+      file: 'commons_2013_bucknall_hospital_waiting_hall_3569677.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'The Waiting Hall pavilion at Bucknall Hospital off Eaves Lane in July 2013.',
+      whyItMatters:
+        "Preserves a final glimpse of the hospital's pavilion design before demolition.",
     },
   ],
   'medieval-buckenhale-manor-and-subsidies': [
@@ -1313,26 +1307,34 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'hardmans-tar-works-milton-works': [
     {
       file: 'pasttrack_1900_1910_hardmans_railway_bridge_milton_30530.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Josiah Hardman’s private railway wagons crossing the Caldon Canal bridge at Milton, 1900–1910.',
-      whyItMatters:
-        'Captures how Hardman’s chemical and tar works tied private rail sidings directly into the canal corridor.',
-    },
-    {
-      file: 'commons_2019_factory_bridge_milton_caldon_canal_6372240.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'Factory Bridge spanning the Caldon Canal beside the former British Aluminium site at Milton in September 2019.',
+        "Josiah Hardman's private railway wagons crossing the Caldon Canal bridge at Milton around 1900–1910.",
       whyItMatters:
-        'Shows how the old works crossing survives today as a leafy towpath landmark along the former industrial bank.',
+        'Shows how the tar works linked its chemical stills directly into the main Leek railway network.',
     },
     {
-      file: 'pasttrack_1964_stoke_leek_line_bullers_milton_33174.jpg',
+      file: 'pasttrack_1964_milton_aluminium_works_redhills_33196.jpg',
       paragraphIndex: 2,
-      whatItShows: 'The Stoke–Leek railway line running past Bullers’ Milton factory in June 1964.',
+      whatItShows:
+        'The British Aluminium rolling mills on Redhills Road in Milton, photographed by Bert Bentley in June 1964.',
       whyItMatters:
-        'Shows the third major industrial neighbour alongside Hardman’s and British Aluminium at Milton.',
+        'Records the vast metalworking sheds that made Milton a strategic target during the Second World War.',
+    },
+    {
+      file: 'pasttrack_1964_shraff_tip_at_bullers_electrical_porcelain_33176.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        "A mound of broken white porcelain at Bullers' electrical insulator works in Milton in June 1964.",
+      whyItMatters:
+        'Reveals the sheer volume of industrial ceramics fired beside Milton crossroads.',
+    },
+    {
+      file: 'flickr_34277940934.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Disused industrial railway rails crossing Leek Road at Milton in 2017.',
+      whyItMatters:
+        'Preserves physical traces of the busy sidings that once served Hardman’s Tar Works and Milton’s factories.',
     },
   ],
   'bentilee-ubberley-postwar-renewal': [
@@ -1361,51 +1363,36 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'hanley-etruria-gasworks-and-junction': [
     {
-      file: 'commons_1993_etruria_caldon_canal_junction.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Etruria Junction in May 1993 where the Caldon Canal meets the Trent & Mersey Canal.',
-      whyItMatters:
-        'Shows the exact western starting point of the Caldon Canal surrounded by its historic industrial buildings.',
-    },
-    {
-      file: 'commons_1974_stoke_on_trent_gas_works_etruria_steam_eng_6250216.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Steam engines inside Stoke-on-Trent Gas Works at Etruria photographed in April 1974.',
-      whyItMatters:
-        'Gives a rare glimpse inside the municipal utility plant that lit and heated Hanley and Bucknall.',
-    },
-    {
-      file: 'flickr_1968_5352359518_etruria_c_1968.jpg',
+      file: 'pasttrack_1964_cromer_road_destructor_38983.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'Ken Davis’s c.1968 view of the Etruria Gasworks skyline and gasholders beside the valley corridor.',
+        'Cromer Road Refuse Destructor Works in Hanley, photographed by Bert Bentley in October 1964.',
       whyItMatters:
-        'Captures the monumental gasworks complex long before its demolition and regeneration.',
+        'Records the municipal waste incinerator that stood right beside the Caldon Canal corridor.',
     },
     {
-      file: 'potteries_1906_1906_postcard_of_the_fountain_1906_postcard.jpg',
+      file: 'bfa_1933_epw042670_electricity_works_flint_mills_caldon_canal.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'An August 1933 aerial view of Stoke-on-Trent Corporation Electricity Works beside the Caldon Canal.',
+      whyItMatters:
+        'Shows how the generating station drew cooling water straight from the canal network.',
+    },
+    {
+      file: 'pasttrack_1969_etruria_gasworks_17655.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'A 1906 postcard of the ornamental fountain in Etruria Park with Wedgwood’s Etruria Works smoking in the background.',
+        'Etruria Gasworks and its towering gasholders photographed between 1969 and 1971.',
       whyItMatters:
-        'Captures the striking contrast between municipal Victorian parkland and the heavy canal-side industry immediately behind it.',
+        'Shows the massive coal-gas utility complex that lit Hanley and Bucknall before electricity took over.',
     },
     {
-      file: 'potteries_1941_trent_and_mersey_canal_and_pot_canal_1941.jpg',
-      paragraphIndex: 1,
+      file: 'commons_2024_aerial_hanley_park.jpg',
+      paragraphIndex: 3,
       whatItShows:
-        'The Trent and Mersey Canal passing beneath the Potteries Loop Line railway bridge at Etruria in 1941.',
+        'A September 2024 aerial view over Hanley Park and the Caldon Canal beside the former Ridgway Road Power Station.',
       whyItMatters:
-        'Illustrates the dense wartime transport knot where canal barges, main-line rails, and Loop Line tracks converged below Hanley.',
-    },
-    {
-      file: 'pasttrack_1964_fowlea_brook_at_etruria_stoke_on_t_35928.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Fowlea Brook running through industrial Etruria in March 1964.',
-      whyItMatters:
-        'Documents the heavily culverted valley stream that drained the Etruria gasworks, ironworks, and canal basin.',
+        'Reveals the clear skies over the corridor decades after clean-air laws ended the coal-smoke era.',
     },
   ],
   'corridor-poor-law-unions-and-workhouses': [
@@ -1518,50 +1505,35 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'shelton-bar-ironworks-and-corridor-industry': [
     {
-      file: 'nrm_1950s_1983_5236_56033_daily_herald_shelton_works.jpg',
+      file: 'commons_1873_etruria1.jpg',
       paragraphIndex: 0,
-      whatItShows: 'A 1950s Daily Herald press photograph of Shelton Iron and Steel Works.',
-      whyItMatters:
-        'Shows the towering steelworks west of Bucknall that employed generations of corridor families.',
-    },
-    {
-      file: 'commons_1999_bridgewater_pottery_works_eastwood_344857.jpg',
-      paragraphIndex: 1,
       whatItShows:
-        'Bridgewater Pottery Works beside the Caldon Canal at Eastwood in September 1999.',
+        "Samuel Griffiths' 1873 engraving of the Etruria Ironworks blast furnaces rising above the canal.",
       whyItMatters:
-        'Illustrates the surviving Eastwood ceramic and brickmaking corridor right beside the waterway.',
+        'Shows the Victorian ironmaking giant at the moment Shelton Bar was expanding across the Etruria valley.',
     },
     {
-      file: 'pasttrack_2001_shelton_bar_steelworks_stoke_on_tren_49619.jpg',
-      paragraphIndex: 2,
+      file: 'flickr_1975_2653689860_shelton_bar_steelworks_1975.jpg',
+      paragraphIndex: 3,
       whatItShows:
-        'Shelton Bar Steelworks in 2001, photographed shortly after steelmaking ended at the works.',
+        'Shelton Bar Steelworks blast furnaces and plant in 1975, the year of the Beswick Closure Review.',
       whyItMatters:
-        'Records the last standing steelworks buildings after rolling finally ceased in 2000, closing over 160 years of iron and steel on the Etruria valley floor.',
+        'Captures the towering steelworks during the intense campaign to keep steelmaking alive in Stoke-on-Trent.',
     },
     {
-      file: 'potteries_1950_shelton_steel_works_and_potter_shelton_1950.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Shelton Steel Works towering beside the Potteries Loop Line around 1950.',
+      file: 'pasttrack_1970_blast_furnace_demolition_at_shelton_553.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Demolition of a blast furnace at Shelton Bar steelworks in the late 1970s.',
       whyItMatters:
-        'Shows the sheer scale of Shelton Bar when blast furnaces, rolling mills, and rail sidings dominated the valley floor.',
+        'Marks the dramatic end of more than a century of iron and steel smelting in the valley.',
     },
     {
-      file: 'potteries_1956_yorkshire_engine_co_janus_loco_loco_janus.jpg',
-      paragraphIndex: 1,
+      file: 'commons_2004_etruria_staircase_lock_geograph_315836.jpg',
+      paragraphIndex: 3,
       whatItShows:
-        'A Yorkshire Engine Company Janus diesel-electric shunting locomotive working at Shelton Iron and Steel Works in the late 1950s.',
+        'Etruria Staircase Lock on the Caldon Canal directly below the former Shelton Bar valley in August 2004.',
       whyItMatters:
-        'Marks the post-war modernisation of Shelton Bar’s internal railway network, hauling hot metal and coal wagons across the works.',
-    },
-    {
-      file: 'potteries_2000_entrance_to_shelton_steel_work_corus.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'The entrance to Shelton Steel Works photographed on its final working day in April 2000.',
-      whyItMatters:
-        'Records the end of more than 160 years of continuous iron and steelmaking at Shelton Bar.',
+        'Shows the green post-industrial waterway that replaced a century of blast furnaces and rolling mills.',
     },
   ],
   'corridor-policing-courts-and-elections': [
@@ -1794,27 +1766,35 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'corridor-sanitary-ware-and-china-works': [
     {
-      file: 'pasttrack_1963_howsons_sanitary_ware_lichfield_street_han_32697.jpg',
+      file: 'pasttrack_johnson_brothers_trent_sanitary_ware_38439.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'Bert Bentley’s August 1963 view of George Howson’s Sanitary Ware works on Lichfield Street in Hanley.',
+        "Johnson Brothers' Trent Sanitary Ware Works in Hanley, photographed by Bert Bentley in August 1963.",
       whyItMatters:
-        'Preserves the canalside brick factory whose sanitary designs were registered at the Patent Office from 1894.',
+        'Shows the brick works frontage along the Caldon Canal where thousands of porcelain fixtures were cast.',
     },
     {
-      file: 'mace_1929_twyfords_limited.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'A 1929 archival film still from Twyfords Limited at Etruria.',
-      whyItMatters:
-        'Shows the scale of Stoke-on-Trent’s flagship sanitary-ware manufacturer during its interwar export peak.',
-    },
-    {
-      file: 'commons_2005_johnson_brothers_sanitary_ware_geograph_343831.jpg',
+      file: 'bfa_1951_eaw036096_trent_sanitary_works_canal.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'Johnson Brothers’ sanitary-ware factory at Eastwood Works in Hanley photographed in December 2005.',
+        'A May 1951 aerial view of Trent Sanitary Works and its Caldon Canal basin near Joiners Square.',
       whyItMatters:
-        'Documents the last surviving fabric of Eastwood’s sanitary-ware complex before modern redevelopment.',
+        'Reveals the massive scale of the sanitary-ware complex just a year after the 1950 Health and Welfare Regulations.',
+    },
+    {
+      file: 'pasttrack_howson_s_bottle_ovens_eastwood_works_32770.jpg',
+      paragraphIndex: 3,
+      whatItShows: "George Howson's sanitary-ware bottle ovens at Eastwood Works in October 1963.",
+      whyItMatters:
+        'Documents the traditional kilns where oven drawers endured fierce heat and choking dust.',
+    },
+    {
+      file: 'commons_2009_botteslow_road_bridge_near_hanley_stoke_on_trent.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Botteslow Road Bridge crossing the Caldon Canal between Hanley and Bucknall in September 2009.',
+      whyItMatters:
+        'Marks the exact canal-side stretch where Trent Sanitary Works once loaded crates of glazed porcelain.',
     },
   ],
   'hanley-power-station-and-caldon-flint-mills': [

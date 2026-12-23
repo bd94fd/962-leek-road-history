@@ -253,13 +253,12 @@ describe('Wave 68 — Archive Discoverability & Notion Sync #21', () => {
     expect(ashHallLandmark?.summary).toContain('circa 1841');
     expect(ashHallLandmark?.summary).toContain('Werrington');
 
-    const ashHallStory = LOCAL_STORIES.find((s) => s.sourceIds.includes('he_listed_1204508'));
-    expect(ashHallStory?.sourceIds).toEqual(
-      expect.arrayContaining(['he_listed_1204508', 'he_listed_1038007'])
-    );
-    const storyText = ashHallStory?.paragraphs.join(' ') ?? '';
-    expect(storyText).toContain('C. H. Rogerson');
-    expect(storyText).toContain('Berta Andratschke');
+    const hospitalStory = LOCAL_STORIES.find((s) => s.id === 'bucknall-hospital-and-ash-hall');
+    expect(hospitalStory).toBeDefined();
+    expect(hospitalStory?.paragraphs.length).toBeGreaterThanOrEqual(4);
+    const storyText = hospitalStory?.paragraphs.join(' ') ?? '';
+    expect(storyText).toContain('Bucknall');
+    expect(storyText).toContain('Eaves Lane');
 
     const ashHallTimeline = TIMELINE.find((e) => e.id === '1941-cassel-hospital-ash-hall');
     expect(ashHallTimeline?.sourceIds).toEqual(

@@ -287,8 +287,10 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'caldon-canal-cromer-road-northwood',
   ],
   'canal-milemarker-winding-hole': [
+    'lichfield-street-joiners-square-canal',
     'caldon-canal-bucknall-trent-valley-1954',
     'caldon-canal-cast-iron-milestones',
+    'eastwood-hanley-fc-trentmill-road',
   ],
   'milton-canal-wharves-and-station': [
     'milton-railway-station',
@@ -390,7 +392,7 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'trent-terrace-rightmove-frontages',
     'trent-terrace-rightmove-interiors-gardens',
   ],
-  'hardmans-tar-works-milton-works': ['british-aluminium-factory-bridge-milton'],
+  'hardmans-tar-works-milton-works': ['redhills-bridge-hardmans-milton'],
   'bentilee-ubberley-postwar-renewal': [
     'newhouse-court-abbey-hulton',
     'dividy-road-bucknall-bentilee',
@@ -398,12 +400,7 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'dividy-road-bucknall-1985-2014',
     'bentilee-ubberley-estate-growth',
   ],
-  'hanley-etruria-gasworks-and-junction': [
-    'etruria-staircase-lock-caldon-junction',
-    'etruria-industrial-museum-bone-mill',
-    'etruria-junction-caldon-milepost',
-    'etruria-gasworks-bridge-116',
-  ],
+  'hanley-etruria-gasworks-and-junction': ['etruria-gasworks-bridge-116'],
   'corridor-poor-law-unions-and-workhouses': ['abbey-lane-a5009'],
   'corridor-nonconformist-chapels': ['bethesda-chapel-albion-street-1964'],
   'corridor-home-front-civil-defence': [
@@ -411,7 +408,11 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'ash-hall-bucknall-werrington-1960s-2007',
   ],
   'corridor-post-office-savings-building-societies': ['bucknall-new-road-hanley'],
-  'shelton-bar-ironworks-and-corridor-industry': ['etruria-gasworks-bridge-116'],
+  'shelton-bar-ironworks-and-corridor-industry': [
+    'etruria-staircase-lock-caldon-junction',
+    'etruria-industrial-museum-bone-mill',
+    'etruria-junction-caldon-milepost',
+  ],
   'bucknall-farms-allotments-charities': ['lawn-farm-berry-hill-moated-site'],
   'corridor-sporting-grounds-and-clubs': [
     'hanley-park-caldon-canal',
