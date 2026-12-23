@@ -1307,6 +1307,131 @@ const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[
         'Stands alongside Hanley Town Hall and Victoria Hall inside the Albion Street Conservation Area designated in 1993.',
     },
   ],
+  'corridor-secondary-nursery-catholic-schools': [
+    {
+      file: 'pasttrack_1930_1940_broom_street_nursery_school_hanley_6568.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Broom Street Nursery School in Hanley photographed in the 1930s.',
+      whyItMatters:
+        'Captures the early-years classrooms documented in Board of Education nursery files from 1920 to 1963.',
+    },
+    {
+      file: 'pasttrack_1964_carmountside_school_33152.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Bert Bentley’s October 1964 photograph of Carmountside Junior High School on Leek Road, Abbey Hulton.',
+      whyItMatters:
+        'Shows the 1930s council school built to serve expanding northern corridor estates.',
+    },
+    {
+      file: 'commons_2013_oak_street_northwood_3579086.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Oak Street in Birches Head photographed in August 2013 along the Grove School and Catholic parish corridor.',
+      whyItMatters:
+        'Connects the twentieth-century school catchment of Northwood and Birches Head to the neighbourhood streets still walked today.',
+    },
+  ],
+  'corridor-sanitary-ware-and-china-works': [
+    {
+      file: 'pasttrack_1963_howsons_sanitary_ware_lichfield_street_han_32697.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Bert Bentley’s August 1963 view of George Howson’s Sanitary Ware works on Lichfield Street in Hanley.',
+      whyItMatters:
+        'Preserves the canalside brick factory whose sanitary designs were registered at the Patent Office from 1894.',
+    },
+    {
+      file: 'mace_1929_twyfords_limited.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'A 1929 archival film still from Twyfords Limited at Etruria.',
+      whyItMatters:
+        'Shows the scale of Stoke-on-Trent’s flagship sanitary-ware manufacturer during its interwar export peak.',
+    },
+    {
+      file: 'commons_2005_johnson_brothers_sanitary_ware_geograph_343831.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Johnson Brothers’ sanitary-ware factory at Eastwood Works in Hanley photographed in December 2005.',
+      whyItMatters:
+        'Documents the last surviving fabric of Eastwood’s sanitary-ware complex before modern redevelopment.',
+    },
+  ],
+  'hanley-power-station-and-caldon-flint-mills': [
+    {
+      file: 'pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Hanley Power Station on Ridgway Road beside Hanley Park photographed in 1974–1975.',
+      whyItMatters:
+        'Shows the brick generating station opened on 26 July 1894 that powered Hanley’s streets and federated borough supply.',
+    },
+    {
+      file: 'bfa_1933_epw042665_westwood_new_mills_caldon_canal.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'An August 1933 Aerofilms aerial view of Westwood and New Mills flint mills directly beside the Caldon Canal.',
+      whyItMatters:
+        'Illustrates how flint-grinding mills and electricity works clustered along the same canal water supply.',
+    },
+    {
+      file: 'commons_2019_caldon_canal_east_northwood_6342032.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The Caldon Canal east of Northwood photographed in September 2019 along the Botteslow mill corridor.',
+      whyItMatters:
+        'Contrasts today’s quiet green towpath with the coal barges and grinding mills that once lined this exact reach.',
+    },
+  ],
+  'corridor-coops-workingmens-clubs-and-retail': [
+    {
+      file: 'potteries_streets_abbey_hulton_leek_rd_coop_oct02.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'The Abbey Hulton Co-operative Society store on Leek Road photographed in October 2002.',
+      whyItMatters:
+        'Carries the carved co-operative heritage of societies founded in Burslem and Hanley in the 1850s.',
+    },
+    {
+      file: 'commons_2013_social_club_abbey_hulton_geograph_3568452.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Abbey Hulton Social Club along the Leek Road corridor in July 2013.',
+      whyItMatters:
+        'Represents the workingmen’s and social club tradition recorded in London Gazette notices from 1903 to 2015.',
+    },
+    {
+      file: 'commons_2017_ruxley_road_bucknall_attictapestry.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Ruxley Road in Bucknall village photographed in June 2017.',
+      whyItMatters:
+        'Frames the village retail and club neighbourhood beside Grove House on Marychurch Road.',
+    },
+  ],
+  'hanley-cemetery-and-victorian-parishes': [
+    {
+      file: 'pasttrack_holy_trinity_church_northwood_30237.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'An 1860 archival view of Holy Trinity Church in Northwood.',
+      whyItMatters:
+        'Captures the Victorian parish church whose 1851 Religious Census return recorded 326 Sunday attendances.',
+    },
+    {
+      file: 'bfa_epw023582.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'A 1928 Aerofilms aerial photograph looking across Hanley Municipal Cemetery and the Cliffe Vale potbanks.',
+      whyItMatters:
+        'Shows the 1860 municipal burial ground laid out to relieve overcrowded Hanley and Shelton churchyards.',
+    },
+    {
+      file: 'commons_2015_st_philip_st_james_milton_4518074.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The Church of St Philip and St James on Leek Road in Milton photographed in June 2015.',
+      whyItMatters:
+        'Stands as a living Victorian parish landmark endowed through four Ecclesiastical Commissioners grants between 1869 and 1897.',
+    },
+  ],
 };
 
 /**

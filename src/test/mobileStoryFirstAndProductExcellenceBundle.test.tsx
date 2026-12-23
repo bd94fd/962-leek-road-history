@@ -104,7 +104,7 @@ describe('Mobile & Story-First + Product Excellence 11-Item Bundle', () => {
       );
 
       const shareButtons = await screen.findAllByRole('button', { name: /^Share story:/i });
-      expect(shareButtons.length).toBe(42);
+      expect(shareButtons.length).toBe(47);
       expect(shareButtons[0].className).toContain('min-h-[44px]');
       expect(shareButtons[0].className).toContain('min-w-[44px]');
     });

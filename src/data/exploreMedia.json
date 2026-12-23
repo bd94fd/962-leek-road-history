@@ -14,6 +14,21 @@
       }
     }
   },
+  "bfa_1933_epw042669_electricity_works_caldon_canal.jpg": {
+    "file": "bfa_1933_epw042669_electricity_works_caldon_canal.jpg",
+    "alt": "Oblique monochrome 1933 Aerofilms aerial photograph of the Stoke-on-Trent Corporation Electricity Works cooling towers and flint and stone mills lining the Caldon Canal",
+    "variant": {
+      "width": 580,
+      "height": 454,
+      "profile": "photo",
+      "full": "/images/optimized/bfa_1933_epw042669_electricity_works_caldon_canal.full.8793c105.webp",
+      "w480": "/images/optimized/bfa_1933_epw042669_electricity_works_caldon_canal.480w.d39068be.webp",
+      "avif": {
+        "full": "/images/optimized/bfa_1933_epw042669_electricity_works_caldon_canal.full.fb3ab4e4.avif",
+        "w480": "/images/optimized/bfa_1933_epw042669_electricity_works_caldon_canal.480w.f08bef25.avif"
+      }
+    }
+  },
   "bfa_1937_epw053355_port_vale_ground_hanley.jpg": {
     "file": "bfa_1937_epw053355_port_vale_ground_hanley.jpg",
     "alt": "Interwar 30 May 1937 Aerofilms oblique monochrome aerial photograph depicting Port Vale Football Club Old Recreation Ground stands, pitch, and adjacent Hanley streets and potbanks",
@@ -26,6 +41,21 @@
       "avif": {
         "full": "/images/optimized/bfa_1937_epw053355_port_vale_ground_hanley.full.269c9d6f.avif",
         "w480": "/images/optimized/bfa_1937_epw053355_port_vale_ground_hanley.480w.f6732475.avif"
+      }
+    }
+  },
+  "bfa_1937_epw053358_trent_sanitary_works.jpg": {
+    "file": "bfa_1937_epw053358_trent_sanitary_works.jpg",
+    "alt": "Oblique monochrome 1937 Aerofilms aerial photograph capturing the Trent Sanitary Works earthenware manufactory, kilns, canal basin and surrounding industrial corridor in Hanley",
+    "variant": {
+      "width": 580,
+      "height": 460,
+      "profile": "photo",
+      "full": "/images/optimized/bfa_1937_epw053358_trent_sanitary_works.full.f7a09d6b.webp",
+      "w480": "/images/optimized/bfa_1937_epw053358_trent_sanitary_works.480w.f80b8ad3.webp",
+      "avif": {
+        "full": "/images/optimized/bfa_1937_epw053358_trent_sanitary_works.full.7d4ee597.avif",
+        "w480": "/images/optimized/bfa_1937_epw053358_trent_sanitary_works.480w.5baf0252.avif"
       }
     }
   },
@@ -198,6 +228,23 @@
       "avif": {
         "full": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.full.64e0123f.avif",
         "w480": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.480w.04ca4f2d.avif"
+      }
+    }
+  },
+  "commons_2011_hanley_cemetery_and_chapels_2629398.jpg": {
+    "file": "commons_2011_hanley_cemetery_and_chapels_2629398.jpg",
+    "alt": "Photograph of Hanley Cemetery and Chapels along the Stoke-on-Trent and Leek Road historic corridor, captured on 1 October 2011 by Ian Calderwood (Geograph 2629398)",
+    "variant": {
+      "width": 1200,
+      "height": 900,
+      "profile": "photo",
+      "full": "/images/optimized/commons_2011_hanley_cemetery_and_chapels_2629398.full.e175cb8e.webp",
+      "w480": "/images/optimized/commons_2011_hanley_cemetery_and_chapels_2629398.480w.54c0bb0f.webp",
+      "w800": "/images/optimized/commons_2011_hanley_cemetery_and_chapels_2629398.800w.6a2989f0.webp",
+      "avif": {
+        "full": "/images/optimized/commons_2011_hanley_cemetery_and_chapels_2629398.full.9253922d.avif",
+        "w480": "/images/optimized/commons_2011_hanley_cemetery_and_chapels_2629398.480w.8fee1fde.avif",
+        "w800": "/images/optimized/commons_2011_hanley_cemetery_and_chapels_2629398.800w.9de8b959.avif"
       }
     }
   },
@@ -621,6 +668,21 @@
       }
     }
   },
+  "pasttrack_1964_bucknall_workingmens_club_38929.jpg": {
+    "file": "pasttrack_1964_bucknall_workingmens_club_38929.jpg",
+    "alt": "Monochrome October 1964 Bert Bentley photograph of Bucknall Workingmens Club brick building frontage and entrance on Marychurch Road, Bucknall",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1964_bucknall_workingmens_club_38929.full.33bb8087.webp",
+      "w480": "/images/optimized/pasttrack_1964_bucknall_workingmens_club_38929.480w.a1e8e7b3.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1964_bucknall_workingmens_club_38929.full.58c3263b.avif",
+        "w480": "/images/optimized/pasttrack_1964_bucknall_workingmens_club_38929.480w.2a7cbb69.avif"
+      }
+    }
+  },
   "pasttrack_1964_caldon_canal_milton_bridge_33171.jpg": {
     "file": "pasttrack_1964_caldon_canal_milton_bridge_33171.jpg",
     "alt": "Monochrome June 1964 Bert Bentley photograph looking north along the Caldon Canal waterway and towpath from the Leek Road bridge in Milton towards Buller’s works",
@@ -663,6 +725,21 @@
       "avif": {
         "full": "/images/optimized/pasttrack_1964_george_edwards_flint_mill_38984.full.c7b83a64.avif",
         "w480": "/images/optimized/pasttrack_1964_george_edwards_flint_mill_38984.480w.3fef9607.avif"
+      }
+    }
+  },
+  "pasttrack_1964_hanley_high_school_causley_brook_38980.jpg": {
+    "file": "pasttrack_1964_hanley_high_school_causley_brook_38980.jpg",
+    "alt": "Black-and-white September 1964 Bert Bentley landscape photograph looking across the Causley Brook valley towards the buildings of Hanley High School in Bucknall",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1964_hanley_high_school_causley_brook_38980.full.b8f1c5ff.webp",
+      "w480": "/images/optimized/pasttrack_1964_hanley_high_school_causley_brook_38980.480w.84f9be56.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1964_hanley_high_school_causley_brook_38980.full.321f8fbd.avif",
+        "w480": "/images/optimized/pasttrack_1964_hanley_high_school_causley_brook_38980.480w.c0b42ecf.avif"
       }
     }
   },

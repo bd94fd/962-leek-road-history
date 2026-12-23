@@ -231,4 +231,105 @@ CI (`src/test/storyAudioAlignment.test.tsx`, `scripts/check-assets.mjs`, `script
 - **Audio alignment constraint on prose edits:** Because all 86 existing Story MP3s remain pre-recorded until Chunk 3 re-synthesis, `botteslow-eastwood-industrial-corridor` and `bentilee-ubberley-postwar-renewal` were tuned during audit so every paragraph stays above the `storyAudioAlignment.test.tsx` lexical overlap floor (`>= 0.25` per paragraph, `>= 0.70` full-story).
 - **Optional Python QA packages:** As in Chunk 2A, `scripts/audit-story-craft.py --films` ran on its zero-dependency pure-Python Flesch-Kincaid and PIL 64-bit `dHash + aHash` fallbacks (`vale`, `open_clip`, `yt-dlp` not installed in the ephemeral sandbox).
 
+---
+
+## Chunk 3A — 5 New Phase 6B Organic Stories + 48 Core & Phase 6B Chatterbox-Turbo v5 Audio Tracks (48 / 48 Stories, 48 / 48 Verified Tracks)
+
+**Completed:** 2026-12-22
+**Scope:** Execute the 5-Story Phase 6B Blueprint from Chunk 2B (`43` → **`48`** organic Stories; `43/127` → **`48/127`** storied map landmarks), write fresh spoken-first `src/data/audioNarrationScripts.json` scripts (with natural spoken *Still Unresolved / Open Trail* closings) for all **5 new Phase 6B Stories + all 19 rebuilt `core` Stories** (`24` Stories = **`48` MP3 tracks**), synthesize all 48 tracks locally using free **ResembleAI Chatterbox-Turbo v5** British Midlands voices (`24` female + `24` male, mono 24 kHz 64 kbps, `-16 LUFS`), verify **100% (48/48)** word-for-word with local `faster-whisper` (`small.en`), and preserve all 24 legacy `guided-*` MP3s and all 48 existing `extension` Story MP3s untouched (scheduled for Chunk 3B).
+
+### 1. Five New Phase 6B Organic Stories Added (`#44`–`#48`)
+
+| # | Story `id` & Title | `landmarkId` | `tone` | Sources | `openQuestions` | `matchedFilms` | Cover & Inline Photos (`4` per Story, all unique & non-`wider_potteries_unpinned`) |
+| ---: | --- | --- | --- | ---: | ---: | --- | --- |
+| 44 | `corridor-secondary-nursery-catholic-schools` — *Chalk, Milk & Brick: Secondary, Nursery & Catholic Schools of the Corridor* | `northwood-school-hanley` | `everyday` | 35 | 2 (Broom Nursery & Birches Head RC admission registers; Causley Brook campus bus/walking routes) | *Look Around: 23.09.1964: The Potteries (1964)* (`MACE / BFI`) | **Cover:** `pasttrack_1964_hanley_high_school_causley_brook_38980.jpg`<br>**Inline:** `pasttrack_1930_1940_broom_street_nursery_school_hanley_6568.jpg`, `pasttrack_1964_carmountside_school_33152.jpg`, `commons_2013_oak_street_northwood_3579086.jpg` |
+| 45 | `corridor-sanitary-ware-and-china-works` — *Porcelain & Drainage: Sanitary-Ware & China Works along the Caldon Canal* | `trent-sanitary-works-caldon-canal` | `dramatic` | 37 | 1 (Surviving piecework wage books / mould-maker ledgers for Howson's Eastwood & Johnson Bros. Trent Sanitary Works) | *The Six Towns (1960)* (`MACE / BFI`); *Staffordshire Walk: Along the Caldon Canal* (`YouTube`) | **Cover:** `bfa_1937_epw053358_trent_sanitary_works.jpg`<br>**Inline:** `pasttrack_1963_howsons_sanitary_ware_lichfield_street_han_32697.jpg`, `mace_1929_twyfords_limited.jpg`, `commons_2005_johnson_brothers_sanitary_ware_geograph_343831.jpg` |
+| 46 | `hanley-power-station-and-caldon-flint-mills` — *Coal to Kilowatts: Hanley Power Station & the Caldon Canal Flint Mills* | `botteslow-bucknall-mill-corridor` | `investigative` | 34 | 1 (Exact coal-barge tonnage landed at Bethesda Street Power Station & Westwood Flint Mills) | *The Caldon Canal — A Cut Above the Rest (1972)* (`MACE / BFI`) | **Cover:** `bfa_1933_epw042669_electricity_works_caldon_canal.jpg`<br>**Inline:** `pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.jpg`, `bfa_1933_epw042665_westwood_new_mills_caldon_canal.jpg`, `commons_2019_caldon_canal_east_northwood_6342032.jpg` |
+| 47 | `corridor-coops-workingmens-clubs-and-retail` — *Divi Books & Concert Rooms: Co-ops, Workingmen’s Clubs & Corridor Retail* | `ruxley-road-bucknall-village` | `uplifting` | 35 | 1 (Surviving dividend ledgers for Hanley Equitable Pioneers & minute books for Bucknall WMC) | *Look Around: 23.09.1964: The Potteries (1964)* (`MACE / BFI`); *Bucknall 60's Stoke-on-Trent in Pictures* (`YouTube`) | **Cover:** `pasttrack_1964_bucknall_workingmens_club_38929.jpg`<br>**Inline:** `potteries_streets_abbey_hulton_leek_rd_coop_oct02.jpg`, `commons_2013_social_club_abbey_hulton_geograph_3568452.jpg`, `commons_2017_ruxley_road_bucknall_attictapestry.jpg` |
+| 48 | `hanley-cemetery-and-victorian-parishes` — *Closed Churchyards & New Stone: Hanley Municipal Cemetery & Victorian Parishes* | `hanley-municipal-cemetery` | `eerie` | 44 | 1 (Full burial-register index linking closed St John's & St Mark's churchyards to 1860 Hanley Cemetery consecration) | *What's Really Inside Stoke-on-Trent Archives?* (`YouTube`); *The Six Towns (1960)* (`MACE / BFI`) | **Cover:** `commons_2011_hanley_cemetery_and_chapels_2629398.jpg`<br>**Inline:** `pasttrack_holy_trinity_church_northwood_30237.jpg`, `bfa_epw023582.jpg`, `commons_2015_st_philip_st_james_milton_4518074.jpg` |
+
+### 2. Exact `scripts/audit-story-craft.py --films` Output (Post-Chunk 3A — 48 / 48 Stories)
+
+```text
+=== 962 Leek Road — Story Craft, Photo & Film QA Audit ===
+Backends: readability=python-fk-fallback | dedup=PIL-fallback (64-bit dHash+aHash) | vale=no | clip=no | yt-dlp=no
+Stories: 48 audited | tone=48/48 | openQuestions=48/48 (72 total) | matchedFilms=48/48 (68 links)
+Tones: {'dramatic': 7, 'eerie': 7, 'everyday': 7, 'investigative': 7, 'tragic': 6, 'uncanny': 6, 'uplifting': 8}
+Readability: avg FK Grade=14.5 | avg Flesch Ease=43.4 | avg sentence=29.3 words | clutter hits=0 | audio alignment failures=0
+Perceptual Photo Dedup (threshold<=6): 168 unique plates | duplicate covers=0 | shared across stories=0 | near-duplicates=0
+
+Films catalog: 20 (5 MACE/BFI + 15 YouTube) | used: 5 archive, 15 YouTube
+Pre-verified timestamps from overviewData.ts: {'iAAhVvActs4': 520}
+```
+
+- **Tone balance (48 / 48):** `dramatic: 7`, `eerie: 7`, `everyday: 7`, `investigative: 7`, `tragic: 6`, `uncanny: 6`, `uplifting: 8`.
+- **Perceptual photo dedup:** **168** unique plates across covers and inline cues (`0` duplicate covers, `0` cross-story shared plates, `0` perceptual near-duplicates, `0` `wider_potteries_unpinned` leaks).
+- **Audio alignment:** `src/test/storyAudioAlignment.test.tsx` passed **5 / 5** tests across all 48 Stories (including the 24 newly re-scripted Stories).
+
+### 3. `faster-whisper` (`small.en`) Word-for-Word Verification — All 48 Generated MP3 Tracks (48 / 48 PASS)
+
+All 48 MP3 tracks (`24` Stories × `2` Chatterbox-Turbo v5 British Midlands voices) were audited word-for-word using local `faster-whisper` (`small.en`, `int8`, CPU).
+
+**Re-takes performed and why (8 tracks total, 2 required a second spoken-pacing pass):**
+- `story:coal-miners-under-bucknall` (`female`): Initial take dropped `"1922"` in `"abandoned-mine plans from 1890 to 1922"`; refined spoken pacing to `"abandoned mine plans from 1890 through 1922"` and re-voiced until Whisper confirmed all 10 historical years (`1831`–`1922`).
+- `story:bucknall-hospital-and-ash-hall` (`female`): Initial take slurred `"279 in 1898"` into `"1890"` inside a dense cluster of six numerals; refined spoken phrasing to `"and 279 cases in 1898"` and re-voiced until Whisper confirmed all 13 years (`1893`–`2013`).
+- `story:steam-trains-down-the-road` (`female`, `male`), `story:corridor-inns-and-pubs` (`female`), `story:corridor-coops-workingmens-clubs-and-retail` (`female`, `male`), and `story:corridor-secondary-nursery-catholic-schools` (`female`): Re-voiced after tightening spoken phrasing (`"London Gazette notices"` → `"official notices"` and clearer Education Act cadence) so spoken narration stays crisp and matches the updated `audioNarrationScripts.json` word-for-word.
+
+| # | Track ID | Voice | Duration | Words (Act/Exp, Ratio) | Recall | Years | Pass / Retake | Result |
+| ---: | --- | --- | ---: | --- | ---: | --- | --- | --- |
+| 1 | `story:corridor-secondary-nursery-catholic-schools` | female | 94.4s | 242/241 (1.00) | 0.93 | OK | Retaken | **PASS** |
+| 2 | `story:corridor-secondary-nursery-catholic-schools` | male | 99.9s | 245/241 (1.02) | 0.92 | OK | Pass 1 | **PASS** |
+| 3 | `story:corridor-sanitary-ware-and-china-works` | female | 99.2s | 253/251 (1.01) | 0.88 | OK | Pass 1 | **PASS** |
+| 4 | `story:corridor-sanitary-ware-and-china-works` | male | 107.7s | 253/251 (1.01) | 0.89 | OK | Pass 1 | **PASS** |
+| 5 | `story:hanley-power-station-and-caldon-flint-mills` | female | 97.8s | 232/236 (0.98) | 0.85 | OK | Pass 1 | **PASS** |
+| 6 | `story:hanley-power-station-and-caldon-flint-mills` | male | 104.5s | 234/236 (0.99) | 0.87 | OK | Pass 1 | **PASS** |
+| 7 | `story:corridor-coops-workingmens-clubs-and-retail` | female | 93.7s | 261/268 (0.97) | 0.85 | OK | Retaken | **PASS** |
+| 8 | `story:corridor-coops-workingmens-clubs-and-retail` | male | 99.2s | 262/268 (0.98) | 0.88 | OK | Retaken | **PASS** |
+| 9 | `story:hanley-cemetery-and-victorian-parishes` | female | 98.8s | 250/247 (1.01) | 0.93 | OK | Pass 1 | **PASS** |
+| 10 | `story:hanley-cemetery-and-victorian-parishes` | male | 105.6s | 250/247 (1.01) | 0.92 | OK | Pass 1 | **PASS** |
+| 11 | `story:steam-trains-down-the-road` | female | 86.6s | 237/238 (1.00) | 0.97 | OK | Retaken | **PASS** |
+| 12 | `story:steam-trains-down-the-road` | male | 93.4s | 236/238 (0.99) | 0.94 | OK | Retaken | **PASS** |
+| 13 | `story:turnpike-road-and-buses` | female | 92.8s | 245/241 (1.02) | 0.86 | OK | Pass 1 | **PASS** |
+| 14 | `story:turnpike-road-and-buses` | male | 99.8s | 241/241 (1.00) | 0.93 | OK | Pass 1 | **PASS** |
+| 15 | `story:narrowboats-caldon-canal` | female | 79.8s | 224/223 (1.00) | 0.95 | OK | Pass 1 | **PASS** |
+| 16 | `story:narrowboats-caldon-canal` | male | 83.3s | 223/223 (1.00) | 0.95 | OK | Pass 1 | **PASS** |
+| 17 | `story:northwood-park-schools-and-loop-line` | female | 84.9s | 217/218 (0.99) | 0.89 | OK | Pass 1 | **PASS** |
+| 18 | `story:northwood-park-schools-and-loop-line` | male | 90.4s | 215/218 (0.99) | 0.89 | OK | Pass 1 | **PASS** |
+| 19 | `story:statutory-heritage-caldon-and-abbey` | female | 83.3s | 208/208 (1.00) | 0.85 | OK | Pass 1 | **PASS** |
+| 20 | `story:statutory-heritage-caldon-and-abbey` | male | 90.4s | 207/208 (0.99) | 0.89 | OK | Pass 1 | **PASS** |
+| 21 | `story:canal-milemarker-winding-hole` | female | 62.5s | 197/194 (1.01) | 0.85 | OK | Pass 1 | **PASS** |
+| 22 | `story:canal-milemarker-winding-hole` | male | 68.3s | 195/194 (1.00) | 0.92 | OK | Pass 1 | **PASS** |
+| 23 | `story:when-bombs-fell-1942` | female | 61.8s | 177/179 (0.99) | 0.92 | OK | Pass 1 | **PASS** |
+| 24 | `story:when-bombs-fell-1942` | male | 64.9s | 178/179 (0.99) | 0.94 | OK | Pass 1 | **PASS** |
+| 25 | `story:secret-wwi-gas-depot` | female | 92.0s | 231/231 (1.00) | 0.93 | OK | Pass 1 | **PASS** |
+| 26 | `story:secret-wwi-gas-depot` | male | 98.5s | 233/231 (1.01) | 0.92 | OK | Pass 1 | **PASS** |
+| 27 | `story:coal-miners-under-bucknall` | female | 100.1s | 253/258 (0.98) | 0.85 | OK | Retaken | **PASS** |
+| 28 | `story:coal-miners-under-bucknall` | male | 110.5s | 260/258 (1.01) | 0.92 | OK | Pass 1 | **PASS** |
+| 29 | `story:waterwheel-flint-mill` | female | 72.9s | 202/202 (1.00) | 0.87 | OK | Pass 1 | **PASS** |
+| 30 | `story:waterwheel-flint-mill` | male | 76.1s | 198/202 (0.98) | 0.87 | OK | Pass 1 | **PASS** |
+| 31 | `story:potteries-unrest-1842-and-clean-air` | female | 90.9s | 234/237 (0.99) | 0.89 | OK | Pass 1 | **PASS** |
+| 32 | `story:potteries-unrest-1842-and-clean-air` | male | 95.8s | 237/237 (1.00) | 0.92 | OK | Pass 1 | **PASS** |
+| 33 | `story:glowing-steel-ivy-house-foundry` | female | 67.8s | 197/193 (1.02) | 0.92 | OK | Pass 1 | **PASS** |
+| 34 | `story:glowing-steel-ivy-house-foundry` | male | 73.9s | 196/193 (1.02) | 0.92 | OK | Pass 1 | **PASS** |
+| 35 | `story:young-river-trent` | female | 67.0s | 191/186 (1.03) | 0.89 | OK | Pass 1 | **PASS** |
+| 36 | `story:young-river-trent` | male | 72.0s | 189/186 (1.02) | 0.90 | OK | Pass 1 | **PASS** |
+| 37 | `story:finney-gardens-brass-bands` | female | 75.8s | 199/202 (0.98) | 0.91 | OK | Pass 1 | **PASS** |
+| 38 | `story:finney-gardens-brass-bands` | male | 81.3s | 202/202 (1.00) | 0.91 | OK | Pass 1 | **PASS** |
+| 39 | `story:carmountside-and-bucknall-war-memorials` | female | 70.6s | 192/186 (1.03) | 0.86 | OK | Pass 1 | **PASS** |
+| 40 | `story:carmountside-and-bucknall-war-memorials` | male | 79.2s | 191/186 (1.03) | 0.93 | OK | Pass 1 | **PASS** |
+| 41 | `story:village-school-and-st-marys` | female | 95.5s | 239/244 (0.98) | 0.85 | OK | Pass 1 | **PASS** |
+| 42 | `story:village-school-and-st-marys` | male | 103.4s | 242/244 (0.99) | 0.86 | OK | Pass 1 | **PASS** |
+| 43 | `story:corridor-inns-and-pubs` | female | 93.6s | 248/242 (1.02) | 0.85 | OK | Retaken | **PASS** |
+| 44 | `story:corridor-inns-and-pubs` | male | 99.2s | 242/242 (1.00) | 0.87 | OK | Pass 1 | **PASS** |
+| 45 | `story:bucknall-hospital-and-ash-hall` | female | 96.1s | 228/230 (0.99) | 0.90 | OK | Retaken | **PASS** |
+| 46 | `story:bucknall-hospital-and-ash-hall` | male | 101.8s | 228/229 (1.00) | 0.90 | OK | Pass 1 | **PASS** |
+| 47 | `story:monks-of-hulton-abbey` | female | 77.8s | 196/196 (1.00) | 0.93 | OK | Pass 1 | **PASS** |
+| 48 | `story:monks-of-hulton-abbey` | male | 82.5s | 196/196 (1.00) | 0.93 | OK | Pass 1 | **PASS** |
+
+### 4. Deviations, Warnings & Notes (Chunk 3A)
+- **Untouched tracks preserved:** All 24 legacy `guided-*` MP3 tracks and all 48 existing `extension` Story MP3 tracks (for the 24 non-Phase-6B extension Stories) were left completely untouched in `public/audio/` and `src/data/audioNarrationScripts.json`, ready for re-voicing in **Chunk 3B**.
+- **Whisper phonetic spelling notes:** Local Staffordshire toponyms (`Caldon` → `Colden`/`Cordon`/`Caulden`, `Bucknall` → `Bucknell`, `Sneyd Green` → `Sneed Green`, `Birches Head` → `Burchees Head`) and s-assimilation (`1960s schoolyard` → `1960 schoolyard`) are standard `faster-whisper small.en` orthographic variations on British Midlands speech; manual transcript inspection confirmed zero actual loops, stutters, dropped sentences, or misspoken years across all 48 tracks.
+- **Audio manifest revision parity:** `audioManifest.json` retains `version: 5` and synchronized `durationSec` / `bytes` metadata for all 60 tracks (120 MP3 files, 68.02 MB total).
+
+
 
