@@ -61,7 +61,8 @@ describe('Phase 5B + Notion Sync #48 & #49 research bundles & companion Local St
       const story = LOCAL_STORIES.find((s) => s.id === item.id);
       expect(story, `Missing LocalStory ${item.id}`).toBeDefined();
       expect(story?.heroImageFile).toBe(item.hero);
-      expect(story?.paragraphs.length).toBe(3);
+      expect(story?.paragraphs.length).toBeGreaterThanOrEqual(3);
+      expect(story?.paragraphs.length).toBeLessThanOrEqual(6);
       for (const plate of item.gallery) {
         expect(imageManifest.some((m) => m.file === plate)).toBe(true);
       }

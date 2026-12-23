@@ -8,7 +8,7 @@ export interface StorySamePlaceComparison {
 
 export interface StoryInlinePhotoCue {
   readonly file: string;
-  readonly paragraphIndex: 0 | 1 | 2;
+  readonly paragraphIndex: 0 | 1 | 2 | 3 | 4 | 5;
   readonly whatItShows: string;
   readonly whyItMatters: string;
 }
@@ -211,22 +211,6 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
         'Eastwood Road Bridge spanning the Caldon Canal in August 1963 and 2019.',
       whyItChanged:
         'The crossing and canal alignment remain fixed, while the dense potbank chimneys behind the bridge were cleared during late-twentieth-century regeneration.',
-    },
-  ],
-  'botteslow-eastwood-industrial-corridor': [
-    {
-      pairId: 'botteslow-street-road-bridge-caldon-canal',
-      whatYouAreLookingAt:
-        'Botteslow Street Road Bridge crossing the Caldon Canal in August 1963 and September 2009.',
-      whyItChanged:
-        'Heavy clay and coal traffic has left the canal and surrounding yards were rebuilt, yet the bridge crossing still marks the same industrial threshold between Hanley and Bucknall.',
-    },
-    {
-      pairId: 'lichfield-street-bridge-joiners-square',
-      whatYouAreLookingAt:
-        'Lichfield Street Bridge (Bridge No. 8) over the Caldon Canal near Joiners Square in 1974 and 2019.',
-      whyItChanged:
-        'Road widening and site clearance reshaped the surrounding buildings, while the canal bridge and towpath continue directly beneath Lichfield Street.',
     },
   ],
   'hanley-park-and-joiners-square': [
@@ -479,6 +463,15 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
         'Working farm buildings gave way to late-twentieth-century land reclamation and open grassland, while the medieval moated earthwork footprint remains preserved inside Berryhill Fields.',
     },
   ],
+  'hanley-fire-brigade-and-berry-hill-rescue': [
+    {
+      pairId: 'eaton-park-mineral-railway',
+      whatYouAreLookingAt:
+        'The Adderley Green and Berry Hill mineral corridor in September 1964 and the surviving railway bridge beside Berry Hill in May 2020.',
+      whyItChanged:
+        'Deep-pit spoil tips and coal sidings around Berry Hill have been reclaimed into open green fields, leaving the old mineral bridge as a quiet marker beside the former mines rescue hub.',
+    },
+  ],
 };
 
 /**
@@ -566,17 +559,25 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'crt_1900_bw192_3_2_1_5_2_ivy_house_bridge.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'Ivy House Bridge around 1900 with a stone-laden narrowboat passing beneath the early timber lift span.',
+        'A stone-laden working narrowboat passing Ivy House Bridge on the Caldon Canal around 1900.',
       whyItMatters:
-        'Demonstrates why a low lift bridge was needed beside Ivy House Foundry and how heavily laden working boats used the Caldon Canal.',
+        "Captures the everyday working freight that kept Hanley's flint mills, paper mill, and potbanks supplied.",
+    },
+    {
+      file: 'crt_1954_bw192_3_2_1_30_124_ivy_house_lift_bridge.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The old timber Ivy House Lift Bridge standing semi-lifted on 19 September 1954.',
+      whyItMatters:
+        'Shows the hand-operated wooden crossing before modern steel and electric motors took over.',
     },
     {
       file: 'commons_2004_caldon_canal_ivy_house_345112.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 4,
       whatItShows:
-        'A moored narrowboat beside industrial canal-side buildings and the restored towpath at Ivy House in May 2004.',
+        'The restored Caldon Canal towpath at Ivy House with colourful leisure boats moored beside the banks.',
       whyItMatters:
-        'Shows how the restored Caldon Canal saved from threatened closure in 1963–64 remained a living waterway past Bucknall and Hanley.',
+        'Shows how a working industrial artery transformed into a peaceful green corridor.',
     },
     {
       file: 'pasttrack_1925_punting_on_the_caldon_canal_30453.jpg',
@@ -638,20 +639,28 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'statutory-heritage-caldon-and-abbey': [
     {
-      file: 'commons_2011_caldon_canal_near_northwood_2483474.jpg',
-      paragraphIndex: 0,
+      file: 'crt_1969_bw200_1_18_12_etruria_junction_1.jpg',
+      paragraphIndex: 1,
       whatItShows:
-        'The Caldon Canal towpath and brick canal walls passing Northwood immediately west of Leek Road.',
+        'The neglected Caldon Canal at Etruria Junction in 1969, right after the Transport Act 1968 downgraded it.',
       whyItMatters:
-        'Shows the historic waterway fabric protected by the Caldon Canal Conservation Area.',
+        'Shows just how derelict and overgrown the waterway had become before volunteers intervened.',
     },
     {
-      file: 'commons_2015_hulton_abbey_ruins_4393300.jpg',
-      paragraphIndex: 2,
+      file: 'crt_1973_bw192_3_2_1_5_1_engine_lock_restoration.jpg',
+      paragraphIndex: 3,
       whatItShows:
-        'The excavated masonry footings and stone outlines of Hulton Abbey (Scheduled Monument 1021284) set in parkland near Leek Road in March 2015.',
+        'Sir Frank Price lowering a new lock gate into Engine Lock around 1973 to launch the restoration.',
       whyItMatters:
-        'Represents one of the four nationally protected Scheduled Monuments anchoring the corridor’s heritage.',
+        'Captures the turning point when official backing joined the grassroots campaign to reopen the canal.',
+    },
+    {
+      file: 'crt_1998_crt_mor_2_19_caldon_canal_railway_bridge.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'The restored Caldon Canal gliding beneath an abandoned mineral railway bridge around 1998.',
+      whyItMatters:
+        'A striking reversal of history: the coal railway above had closed, while the rescued canal below thrived.',
     },
   ],
   'canal-milemarker-winding-hole': [
@@ -729,51 +738,51 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'potteries_1900_os_abbey_hulton.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'The 1900 Ordnance Survey 25-inch map showing Leek Road, the Biddulph Valley railway, and the River Trent north of Bucknall Bridge.',
+        '1900 large-scale map of Leek Road and the Biddulph Valley railway sidings serving the timber yard.',
       whyItMatters:
-        'Maps the exact triangle of road, river, and railway sidings leased in 1917 for the wartime cylinder depot.',
+        'Shows the direct rail connection that let wartime wagons roll straight into the cylinder depot out of public view.',
     },
     {
       file: 'pasttrack_1964_abbey_hulton_bucknall_signpost_38853.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 4,
       whatItShows:
-        'The old stone signpost marking Abbey Hulton and Bucknall along the Leek Road corridor in October 1964.',
+        'The old stone signpost between Bucknall and Abbey Hulton on Leek Road, photographed in October 1964.',
       whyItMatters:
-        'Anchors the historic Abbey Road / Bucknall boundary where Bucknall Saw Mills operated after 1924.',
+        'Marks the everyday roadside stretch where thousands passed by without knowing a wartime chemical-warfare depot had stood just behind the fences.',
     },
   ],
   'coal-miners-under-bucknall': [
     {
       file: 'potteries_1880_os_hanley_bucknall_colliery.png',
-      paragraphIndex: 0,
+      paragraphIndex: 1,
       whatItShows:
-        'An 1880 Ordnance Survey extract plotting the shafts and sidings of Hanley & Bucknall Colliery near Fellbrook.',
+        '1880 map extract showing the Hanley and Bucknall Colliery shafts and railway sidings at Fellbrook.',
       whyItMatters:
-        'Pinpoints where Victorian coal workings sat on the hillside right above Bucknall and the Leek Road corridor.',
+        'Pins down the exact industrial footprint of the pit complex directly beside Leek Road and Abbey Lane.',
+    },
+    {
+      file: 'pasttrack_1964_abbey_lane_38824.png',
+      paragraphIndex: 2,
+      whatItShows:
+        'Abbey Lane looking north from Heath House Lane in October 1964, with the old colliery ground on the right.',
+      whyItMatters:
+        'Shows the scarred pit land just before post-war housing and greenery erased the last surface traces.',
+    },
+    {
+      file: 'pasttrack_1964_whitehouse_road_abbey_hulton_33077.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        "Bert Bentley's October 1964 view west along Whitehouse Road from Blakelow in Abbey Hulton.",
+      whyItMatters:
+        'Captures the Blakelow ridge where colliery workings once sat directly beneath neighbourhood streets.',
     },
     {
       file: 'coal_mine_entries_2026.png',
-      paragraphIndex: 1,
+      paragraphIndex: 4,
       whatItShows:
-        'The Mining Remediation Authority map plotting recorded mine entries and shallow workings beneath Leek Road and Bucknall.',
+        'Modern official mine-entry map showing the dense cluster of capped shafts across the Bucknall corridor.',
       whyItMatters:
-        'Shows how Victorian coal seams and shafts remain mapped directly beneath today’s streets and terraces.',
-    },
-    {
-      file: 'pasttrack_1964_victoria_colliery_site_bucknall_38888.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Bert Bentley’s September 1964 view from Hyndley Close across the cleared Victoria Colliery site in Bucknall.',
-      whyItMatters:
-        'Shows how completely the surface pithead buildings disappeared even while recorded shafts remain mapped underground.',
-    },
-    {
-      file: 'commons_2015_berryhill_pithead_wheels_4769094.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'The preserved colliery pithead wheels monument standing across the reclaimed green slopes of Berryhill Fields in December 2015.',
-      whyItMatters:
-        'Shows how the modern Bucknall and Berry Hill coalfield corridor looks today—quiet green hills and memorials above the buried Victorian seams and shafts.',
+        'Visualises the hidden underground network left behind by three centuries of local coal mining.',
     },
   ],
   'waterwheel-flint-mill': [
@@ -840,27 +849,20 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'hanley-pottery-bucknall-new-road': [
     {
-      file: 'loc_1887_2020708333_doulton_burslem.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'The 1887 Doulton & Co. trademark registration print for Doulton Burslem earthenware and china (Library of Congress).',
-      whyItMatters:
-        'Documents the international ceramic trade and formal trademarking that drove employment across Hanley, Burslem, and the Bucknall New Road potbanks.',
-    },
-    {
       file: 'pasttrack_1900_1901_mouldmakers_joiners_square_16266.jpg',
       paragraphIndex: 1,
-      whatItShows: 'A 1900–1901 group portrait of skilled pottery mouldmakers at Joiners Square.',
+      whatItShows:
+        'Pottery workers and young boys inside a Hanley workshop near Joiners Square at the turn of the century.',
       whyItMatters:
-        'Puts human faces on the generations of Bucknall and Hanley artisans who worked inside the nearby potbanks.',
+        'Shows the faces of the potbank workforce whose wages and conditions drove the bitter 1842 strike.',
     },
     {
       file: 'commons_2010_falcon_works_hanley_1992584.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 3,
       whatItShows:
-        'The surviving brick frontage of J. H. Weatherby & Sons’ Falcon Pottery works in Hanley (2010).',
+        'Surviving industrial brickwork on the Hanley approach where potbanks and colliery roads met.',
       whyItMatters:
-        'Shows one of the last intact Hanley potbank ranges along the Bucknall New Road industrial corridor.',
+        'Grounds the story in the tight grid of factories and streets that glowed orange during the nights of 14 and 15 August 1842.',
     },
     {
       file: 'pasttrack_1963_neale_harrison_pottery_in_majolica_38672.jpg',
@@ -899,20 +901,28 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'botteslow-eastwood-industrial-corridor': [
     {
-      file: 'pasttrack_1972_windsor_street_botteslow_street_17687.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Windsor Street viewed from the top of Botteslow Street in 1972 before clearance.',
-      whyItMatters:
-        'Preserves the lost terraced streets where pottery and foundry workers lived steps from the canal wharves.',
-    },
-    {
-      file: 'potteries_1950s_aerial_goodwin.png',
+      file: 'commons_2017_red_lion_bucknall_5441386.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'A 1950s aerial view of Leek Road and Ivy House Road looking toward Botteslow and Eastwood.',
+        'The Red Lion Inn on Ruxley Road in Bucknall, roughly two hundred metres from the Lillydale shaft.',
       whyItMatters:
-        'Maps the tight knot of terraces, factories, and canal basins before late-century redevelopment.',
+        "After the 3 May 1881 explosion, the coroner held the inquest at the Red Lion, making this corner the focal point of the village's grief.",
+    },
+    {
+      file: 'commons_2015_the_queen_of_hearts_lillydale_road_bucknal_4561639.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Lillydale Road in Bucknall, which still carries the name of the small Victorian colliery.',
+      whyItMatters:
+        'Even after the shafts were capped and grassed over, the street name kept Lillydale on the local map.',
+    },
+    {
+      file: 'commons_2012_ruxley_road_west_bucknall_5705046.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Looking west down Ruxley Road toward Bucknall village and the green valley slopes.',
+      whyItMatters:
+        "Shows how close the quiet village streets sat to the coal seams and St Mary's churchyard where Samuel Biddulph was laid to rest.",
     },
   ],
   'hanley-park-and-joiners-square': [
@@ -943,26 +953,27 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'deep-pit-sneyd-and-mossfield-disasters': [
     {
-      file: 'bfa_1930_epw034085_epw034085_england_1930.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'A 1930 Aerofilms aerial of Sneyd Colliery and Brick Works in Burslem.',
-      whyItMatters:
-        'Shows the vast scale of the North Staffordshire collieries where corridor families worked.',
-    },
-    {
-      file: 'pasttrack_1964_resource_details_38667.jpg',
+      file: 'pasttrack_mossfield_colliery_dirt_tip_fenton_39484.jpg',
       paragraphIndex: 1,
-      whatItShows: 'Mossfield Colliery photographed around 1964 prior to closure.',
+      whatItShows:
+        "Mossfield Colliery's towering dirt tip overlooking Fenton, photographed in September 1964.",
       whyItMatters:
-        'Anchors the site of the devastating March 1940 wartime mining explosion that shook the district.',
+        'Shows the sheer scale of the pit where the March 1940 explosion sparked a public inquiry at Hanley Town Hall.',
     },
     {
-      file: 'flickr_1959_52035605112_grey_day_modernism_sneyd_colliery.jpg',
+      file: 'bfa_1946_eaw001875_sneyd_colliery_burslem.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'Ewart Morris’s 1959 photograph of the towering Sneyd Colliery pit mound at Burslem.',
+        'A July 1946 aerial view of Sneyd Colliery and Brick Works in Burslem, just four years after the disaster.',
       whyItMatters:
-        'Shows the post-war working colliery landscape still dominated by the pit where 57 miners lost their lives in January 1942.',
+        'Shows the pithead buildings and densely packed surrounding homes that felt the shock of New Year’s Day 1942.',
+    },
+    {
+      file: 'commons_2026_the_1942_sneyd_colliery_disaster_memor.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'The 1942 Sneyd Colliery Disaster Memorial plaque in Burslem.',
+      whyItMatters:
+        'Preserves the public remembrance of the fifty-seven miners lost on 1 January 1942.',
     },
     {
       file: 'pasttrack_1925_sneyd_colliery_stoke_on_trent_7025.jpg',
@@ -994,34 +1005,40 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'pasttrack_1964_river_trent_33007.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'Bert Bentley’s October 1964 view along the River Trent between Leek Road and the dismantled railway.',
+        'The River Trent curving past Leek Road and the old railway embankment in October 1964, before the 1972 realignment.',
       whyItMatters:
-        'Shows how closely the young river threaded between Bucknall’s road, mill race, and rail embankment.',
+        "Captures the older, wilder course of the valley stream flowing right over Bucknall's buried coal measures.",
     },
     {
       file: 'commons_2009_disused_railway_bridge_river_trent_1500192.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 3,
       whatItShows:
-        'The surviving 1859 brick-and-iron Biddulph Valley railway bridge crossing the River Trent near Bucknall Park.',
+        'The old Biddulph Valley railway bridge spanning the young River Trent near Bucknall Park in 2009.',
       whyItMatters:
-        'Directly illustrates the Victorian engineering that carried steam trains straight over the flood-prone Trent.',
+        'Shows how Victorian coal trains once crossed directly over the narrow stream that gave the valley its shape.',
+    },
+    {
+      file: 'commons_2009_river_trent_waterside_park_1500142.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'The River Trent leaving Waterside Park beside Bucknall Bridge on Leek Road.',
+      whyItMatters: "Shows the modern managed channel monitored by Bucknall's flood-warning gauge.",
     },
   ],
   'finney-gardens-brass-bands': [
     {
       file: 'potteries_1898_map_finney_gardens.png',
-      paragraphIndex: 0,
+      paragraphIndex: 1,
       whatItShows:
-        'An 1898 Ordnance Survey map extract showing Finney Gardens right beside Bucknall & Northwood Station.',
+        '1898 large-scale map showing the sixteen-acre layout of Finney Gardens beside the River Trent.',
       whyItMatters:
-        'Reveals why weekend trains could drop brass bands and crowds right at the pleasure-garden gate.',
+        'Maps the Victorian pleasure grounds at the height of their rose shows, brass band contests, and footraces.',
     },
     {
       file: 'flickr_1956_35913183623_rally_in_the_bucknall_park_1956.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Crowds gathered at a 1956 rally in newly opened Bucknall Park.',
+      paragraphIndex: 4,
+      whatItShows: 'A 1956 public rally on the levelled green playing fields of Bucknall Park.',
       whyItMatters:
-        'Captures the opening summer of the 17-acre public park that continued Finney Gardens’ tradition of outdoor gatherings.',
+        'Shows how the filled-in Victorian hollow became the open community park still enjoyed by Bucknall families today.',
     },
   ],
   'carmountside-and-bucknall-war-memorials': [
@@ -1133,43 +1150,51 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'medieval-buckenhale-manor-and-subsidies': [
     {
       file: 'pasttrack_1964_great_eaves_farm_bucknall_38855.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 1,
       whatItShows:
-        'Bert Bentley’s October 1964 photograph of Great Eaves Farm on Eaves Lane above Bucknall.',
+        'Great Eaves Farm on the ridge above Bucknall, photographed by Bert Bentley in October 1964.',
       whyItMatters:
-        'Records the historic hilltop farmstead before late-twentieth-century housing encroached on the old manorial pasture.',
+        'Shows the rural hillside landscape of old Buckenhale before modern estates reached the ridge.',
     },
     {
       file: 'commons_2015_farmland_near_simfields_bucknall_4533105.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 3,
       whatItShows:
-        'Open hillside farmland beside Simfields Moated Site Scheduled Monument in Bucknall.',
+        "Open pastureland right beside the Simfields Moated Site on Bucknall's eastern fringe.",
       whyItMatters:
-        'Preserves the rural pasture landscape farmed by the Buckenhale villagers listed on the 1327 and 1332–33 Lay Subsidy rolls.',
+        'Gives a clear sense of the medieval farmland that sustained the sixteen taxpayers recorded in 1332.',
     },
     {
       file: 'commons_2014_brookhouse_lane_bucknall_4189097.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Narrow, winding Brookhouse Lane approaching Brookhouse Lane Farmhouse above the Trent valley.',
+      paragraphIndex: 4,
+      whatItShows: 'Brookhouse Lane winding through the rural edge of Bucknall.',
       whyItMatters:
-        'Shows a surviving medieval-pattern farm lane linked to early Bucknall deeds and court rolls.',
+        'Follows the ancient country lanes linking medieval farmsteads along the parish boundary.',
     },
   ],
   'monks-of-hulton-abbey': [
     {
-      file: 'commons_2015_hulton_abbey_foundations_4393311.jpg',
+      file: 'pasttrack_1964_hulton_abbey_33113.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'The excavated sandstone foundations of Hulton Abbey’s monastic church and cloisters.',
+        "Bert Bentley's October 1964 view of the excavated Hulton Abbey ruins at Carmountside.",
       whyItMatters:
-        'Directly reflects the archaeological digs that uncovered 91 medieval burials and everyday abbey artefacts.',
+        'Shows the medieval church footings emerging from the turf as the surrounding post-war estate grew around them.',
+    },
+    {
+      file: 'commons_2015_hulton_abbey_foundations_4393311.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Low sandstone foundations outlining the monastic church and cloister walls.',
+      whyItMatters:
+        'Reveals the compact scale of the Cistercian house where the abbot and eight monks lived until 1538.',
     },
     {
       file: 'commons_2015_hulton_abbey_stone_blocks_4393327.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Carved medieval sandstone masonry blocks preserved on the Hulton Abbey site.',
-      whyItMatters: 'Tangible stonework left behind after the abbey’s 1538 Dissolution surrender.',
+      paragraphIndex: 4,
+      whatItShows:
+        'Weathered carved stone blocks resting on the grass of the former abbey precinct.',
+      whyItMatters:
+        'A tangible reminder of the masonry dismantled after the 1538 surrender and reused across local farms.',
     },
   ],
   'bagnall-and-corridor-churches': [
@@ -1214,27 +1239,34 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'hazelhurst-aqueduct-and-upper-caldon': [
     {
-      file: 'geograph_2007_hazelhurst_junction_590299.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Hazelhurst Junction where the Leek Branch splits from the main Caldon Canal.',
-      whyItMatters:
-        'Shows the exact split that makes the nearby brick aqueduct carry one canal branch directly over the other.',
-    },
-    {
-      file: 'crt_bw200_1_18_6.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'A 1962 Canal & River Trust photograph of the Caldon Canal at Hazelhurst Aqueduct before the 1974 restoration.',
-      whyItMatters:
-        'Captures the quiet pre-restoration state of the Upper Caldon waterway shortly before volunteers revived navigation to Froghall.',
-    },
-    {
       file: 'geograph_2020_hazelhurst_aqueduct_6414693.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'The Grade II brick arch of Hazelhurst Aqueduct spanning the lower Caldon Canal.',
+        'The brick arch of Hazelhurst Aqueduct carrying the Leek Branch directly over the main Caldon Canal.',
       whyItMatters:
-        'Highlights the enduring 18th-century waterway engineering still navigated by narrowboats today.',
+        'Shows the ingenious Georgian water-over-water crossing authorised by the 1797 Leek Branch Act.',
+    },
+    {
+      file: 'commons_2012_cheddleton_flint_mill_geograph_2836146.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Cheddleton Flint Mill standing beside the Caldon Canal and River Churnet.',
+      whyItMatters:
+        "Preserves the water-powered wet flint-grinding mills built on Thomas Benson's life-saving 1726 and 1731 patents.",
+    },
+    {
+      file: 'crt_r2633.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'Limestone being loaded onto the narrowboat Dorothy at Froghall Wharf in 1910.',
+      whyItMatters:
+        'Shows the real working cargo that justified building the entire upper Caldon Canal.',
+    },
+    {
+      file: 'pasttrack_1910_hauling_a_boat_out_of_froghall_tunne_31639.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Boatmen hauling a narrowboat out of the low stone arch of Froghall Tunnel in 1910.',
+      whyItMatters:
+        'Captures the tight clearance and muscle power needed at the far eastern end of the limestone cut.',
     },
     {
       file: 'pasttrack_1960_the_weir_knypersley_pool_5456.jpg',
@@ -1436,19 +1468,19 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'corridor-home-front-civil-defence': [
     {
       file: 'wellcome_1941_cassel_hospital_ash_hall.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
-        'The 1941 annual report of the Cassel Hospital evacuated to Ash Hall above Bucknall.',
+        'The 1941 Cassel Hospital annual report cover showing Ash Hall during its wartime evacuation to Bucknall.',
       whyItMatters:
-        'Primary wartime print proof of how Bucknall’s hilltop mansion was requisitioned for specialist medical care.',
+        'Proves how the mansion operated as a small, open therapeutic hospital with gardens and workshops rather than a locked asylum.',
     },
     {
       file: 'pasttrack_1960_1970_ash_hall_werrington_13137.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 4,
       whatItShows:
-        'A 1960–1970 archival photograph of Ash Hall on the ridge above Bucknall, which sheltered the evacuated Cassel Hospital during the Second World War.',
+        'Ash Hall on the ridge above Bucknall in the 1960s, after the hospital had returned to London.',
       whyItMatters:
-        'Grounds the wartime Ash Hall hospital evacuation alongside Stoke-on-Trent’s Air Raid Precautions and public-health network.',
+        "Captures Job Meigh's stone facade overlooking the valley where pioneering psychiatric work took place between 1940 and 1947.",
     },
     {
       file: 'pasttrack_1940_fire_watching_team_bratt_and_dyke_27621.jpg',
@@ -1593,18 +1625,27 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'bucknall-farms-allotments-charities': [
     {
-      file: 'potteries_walks_ash_hall_big_ash_farm.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Big Ash Farm in the rural Bucknall and Ash Hall fringe above Leek Road.',
+      file: 'pasttrack_stoke_upon_trent_staffordshire_buckn_42601.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'The giant 1845 hand-drawn Bucknall and Bagnall township map recording every field and farmstead.',
       whyItMatters:
-        'Preserves the working farmhouse character documented across Bucknall’s seventeenth- to nineteenth-century farm deeds.',
+        'Preserves the lost jigsaw of meadows, lanes, and farm names before Victorian mining and housing reshaped the valley.',
+    },
+    {
+      file: 'commons_2007_greenfields_farm_jack_hayes_lane_339381.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Rural farm buildings along Jack Hayes Lane near Jack Hayes Farmhouse on the Milton border.',
+      whyItMatters:
+        'Shows the surviving rural fringe where historic stone farmsteads still face open Staffordshire fields.',
     },
     {
       file: 'commons_2015_baling_hay_off_eaves_lane_4574213.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'Hay baling on open meadowland off Eaves Lane in Bucknall in 2015.',
+      paragraphIndex: 4,
+      whatItShows: 'Hay baling in the working fields off Eaves Lane above Bucknall in July 2015.',
       whyItMatters:
-        'Shows how surviving agricultural fields above Bucknall still echo the vanished farms and wartime allotment plots.',
+        'Proves that farming never completely vanished from the Bucknall ridge, continuing a tradition documented since 1634.',
     },
   ],
   'hanley-fire-brigade-and-berry-hill-rescue': [
@@ -1612,16 +1653,24 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'pasttrack_berry_hill_mines_rescue_station_hanl_38316.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'Bert Bentley’s May 1963 photograph of the North Staffordshire Mines Rescue Station at Berry Hill, Hanley.',
+        'Berry Hill Mines Rescue Station in Hanley, photographed by Bert Bentley in May 1963.',
       whyItMatters:
-        'Records the brick rescue headquarters converted from the foreground colliery building at Berry Hill.',
+        "Shows the brick headquarters where North Staffordshire's breathing-apparatus teams stayed on standby for pit emergencies.",
+    },
+    {
+      file: 'pasttrack_slater_s_fireclay_pit_berry_hill_sto_39159.jpg',
+      paragraphIndex: 2,
+      whatItShows: "Slater's Fireclay Pit at Berry Hill, photographed in May 1963.",
+      whyItMatters:
+        'Illustrates the rugged mining and marl-pit terrain directly beside the Berry Hill rescue station.',
     },
     {
       file: 'commons_2006_berry_hill_stoke_120585.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'The landscaped Berry Hill ridge above Stoke-on-Trent in 2006.',
+      paragraphIndex: 4,
+      whatItShows:
+        'Reclaimed green hillside at Berry Hill overlooking Bucknall and Stoke-on-Trent in 2006.',
       whyItMatters:
-        'Contrasts today’s green hillside with the working colliery and mines rescue station that stood here.',
+        "Contrasts today's peaceful hilltop open space with the busy colliery and rescue hub that once stood here.",
     },
     {
       file: 'pasttrack_1949_the_theatre_royal_hanley_after_the_23615.jpg',

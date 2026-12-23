@@ -107,11 +107,6 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0209,
     lon: -2.1695,
   },
-  'eaves-farmhouse-bucknall': {
-    shortTitle: 'Eaves Farmhouse (Grade II, NHLE 1281183)',
-    lat: 53.033405,
-    lon: -2.12332,
-  },
   'etruria-staircase-lock-caldon-junction': {
     shortTitle: 'Etruria Staircase Lock & Junction',
     lat: 53.0191,
@@ -141,11 +136,6 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Hanley & Bucknall Colliery',
     lat: 53.0298,
     lon: -2.1462,
-  },
-  'hanley-deep-pit-central-forest-park': {
-    shortTitle: 'Hanley Deep Pit (Central Forest Park)',
-    lat: 53.0305,
-    lon: -2.1755,
   },
   'hanley-etruria-gasworks-utilities': {
     shortTitle: 'Hanley & Etruria Gasworks / Utilities',
@@ -197,15 +187,20 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.02235,
     lon: -2.16097,
   },
-  'joiners-square-caldon-gateway': {
-    shortTitle: 'Joiners Square & Caldon Quay Gateway',
-    lat: 53.0148,
-    lon: -2.1699,
+  'jack-hayes-farmhouse-milton': {
+    shortTitle: 'Jack Hayes Farmhouse & Upper Caldon Bridges (Grade II)',
+    lat: 53.046141,
+    lon: -2.113883,
   },
   'leek-road-a5009-abbey-hulton': {
     shortTitle: 'Leek Road A5009 (Abbey Hulton)',
     lat: 53.03612,
     lon: -2.14357,
+  },
+  'lillydale-colliery': {
+    shortTitle: 'Lillydale Colliery (1856–1922)',
+    lat: 53.0212,
+    lon: -2.1416,
   },
   'milton-crossroads-caldon-canal': {
     shortTitle: 'Milton Crossroads & Canal',
@@ -246,6 +241,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Simfields Moated Site (Scheduled Monument 1009965)',
     lat: 53.019329,
     lon: -2.119148,
+  },
+  'sneyd-colliery-sneyd-hill': {
+    shortTitle: 'Sneyd Colliery & Sneyd Hill Park',
+    lat: 53.0428,
+    lon: -2.1828,
   },
   'st-mary-the-virgin-church-bucknall': {
     shortTitle: 'St Mary the Virgin Church',

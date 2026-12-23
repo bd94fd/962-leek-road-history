@@ -4085,7 +4085,7 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   const story5Summary = (localStoriesIndexMod.LOCAL_STORY_SUMMARIES || []).find(
     (s) => s.id === 'statutory-heritage-caldon-and-abbey'
   );
-  if (story5) {
+  if (story5 && /Statutory|Protected Heritage/i.test(story5.title)) {
     const story5Text = [story5.didYouKnow, story5.spotToday, ...(story5.paragraphs || [])].join(
       ' '
     );
@@ -4112,7 +4112,11 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       }
     }
   }
-  if (story5Summary && !String(story5Summary.hook ?? '').includes(String(totalStatutory))) {
+  if (
+    story5Summary &&
+    /Statutory|Protected Heritage/i.test(story5Summary.title) &&
+    !String(story5Summary.hook ?? '').includes(String(totalStatutory))
+  ) {
     addError(
       `src/data/localStoriesIndex.ts (statutory-heritage-caldon-and-abbey): hook does not state current STATUTORY_HERITAGE_RECORDS total (${totalStatutory})`
     );

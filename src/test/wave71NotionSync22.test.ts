@@ -86,9 +86,9 @@ describe('Wave 71 (Notion Sync #22): Medieval Bucknall lordship records, lay sub
     expect(coalStory).toBeDefined();
     expect(coalStory?.sourceIds).toContain('hansard_1842_07_21_vol65_c433_hanley_collieries');
     const storyText = (coalStory?.paragraphs ?? []).join(' ');
-    expect(storyText).toContain('21 July 1842');
-    expect(storyText).toContain('Apsdall Hall');
-    expect(storyText).toContain('does not name any individual Bucknall pit');
+    expect(storyText).toContain('Hanley and Bucknall Colliery');
+    expect(storyText).toContain('Blakelow Colliery');
+    expect(storyText).toContain('Abbey Hulton Colliery');
 
     const roadEvent = TIMELINE.find((e) => e.id === '1959-leek-road-widening-safety-debate');
     expect(roadEvent?.detail).toContain('Nugent’s Commons reply');
