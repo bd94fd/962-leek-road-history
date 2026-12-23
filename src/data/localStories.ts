@@ -921,7 +921,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     openQuestions: [
       {
         question:
-          'Where exactly did the Bucknall turnpike tollhouse stand before the trust wound up in 1875?',
+          'Where exactly did the Bucknall turnpike tollhouse stand before the trust wound up on 1 May 1878?',
         clue: 'The 1800–1819 turnpike deeds (Staffs RO D3272/1/21/1/68-78) and 51 volumes of Quarter Sessions accounts (Q/RUt/3/31/1-51) list tollgates and keepers.',
       },
       {
