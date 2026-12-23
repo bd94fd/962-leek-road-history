@@ -608,6 +608,19 @@
       }
     }
   },
+  "pasttrack_1963_bethesda_new_connexion_methodist_cha_38280.jpg": {
+    "file": "pasttrack_1963_bethesda_new_connexion_methodist_cha_38280.jpg",
+    "alt": "Archival photograph (October 1963) from Staffordshire Past Track record 38280 showing Bethesda New Connexion Methodist Chapel, Albion Street, Hanley, Stoke-on-Trent corridor.",
+    "variant": {
+      "width": 480,
+      "height": 720,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1963_bethesda_new_connexion_methodist_cha_38280.full.93cb93e9.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1963_bethesda_new_connexion_methodist_cha_38280.full.78f083a6.avif"
+      }
+    }
+  },
   "pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.jpg": {
     "file": "pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.jpg",
     "alt": "Black-and-white August 1963 photograph of the Caldon Canal waterway, towpath and industrial works near Botteslow Street bridge in Hanley",
@@ -785,23 +798,6 @@
       "avif": {
         "full": "/images/optimized/potteries_2009_view_telephone_buildings_corner_ma_pot021.full.aea7017f.avif",
         "w480": "/images/optimized/potteries_2009_view_telephone_buildings_corner_ma_pot021.480w.7a5621bf.avif"
-      }
-    }
-  },
-  "va_o17245_bethesda_methodist_chapel.jpg": {
-    "file": "va_o17245_bethesda_methodist_chapel.jpg",
-    "alt": "Archival visual work (1943) held by the Victoria and Albert Museum (O17245): Bethesda Methodist Chapel and Churchyard, Hanley, Staffordshire (Watercolour) by Louisa Puller depicting Hanley, Stoke-on-Trent",
-    "variant": {
-      "width": 1200,
-      "height": 879,
-      "profile": "photo",
-      "full": "/images/optimized/va_o17245_bethesda_methodist_chapel.full.ad40fe38.webp",
-      "w480": "/images/optimized/va_o17245_bethesda_methodist_chapel.480w.2d95714d.webp",
-      "w800": "/images/optimized/va_o17245_bethesda_methodist_chapel.800w.f23e4b00.webp",
-      "avif": {
-        "full": "/images/optimized/va_o17245_bethesda_methodist_chapel.full.4744274e.avif",
-        "w480": "/images/optimized/va_o17245_bethesda_methodist_chapel.480w.fd6cd3ec.avif",
-        "w800": "/images/optimized/va_o17245_bethesda_methodist_chapel.800w.c4561c3a.avif"
       }
     }
   }

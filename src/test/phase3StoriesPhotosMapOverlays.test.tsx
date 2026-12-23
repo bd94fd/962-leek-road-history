@@ -185,6 +185,33 @@ describe('Phase 3 — Stories, Photos, Then & Now Comparisons & Map Overlays', (
     const milton = LANDMARK_INDEX.find((lm) => lm.id === 'milton-bridge-18-caldon-canal');
     expect(milton?.lat).toBeCloseTo(53.04906, 4);
     expect(milton?.lon).toBeCloseTo(-2.14719, 4);
+
+    const landmarkById = new Map(LANDMARK_INDEX.map((lm) => [lm.id, lm]));
+    const fenton = landmarkById.get('fenton-town-hall-court-house');
+    expect(fenton?.secondaryImageFiles).toContain('bfa_epw054092.jpg');
+
+    const northwood = landmarkById.get('northwood-parish-hall-hanley');
+    expect(northwood?.secondaryImageFiles).toContain(
+      'bfa_1937_epw053359_broom_street_northwood.jpg'
+    );
+    expect(northwood?.secondaryImageFiles).toContain(
+      'potteries_1910_park_terrace_northwood_postcard.jpg'
+    );
+
+    const trentSanitary = landmarkById.get('trent-sanitary-works-caldon-canal');
+    expect(trentSanitary?.secondaryImageFiles).toContain(
+      'commons_2012_lichfield_street_caldon_canal_3022072.jpg'
+    );
+    for (const pin of [fenton, northwood, trentSanitary]) {
+      expect(pin).toBeDefined();
+      const secondaries = pin?.secondaryImageFiles ?? [];
+      expect(secondaries).not.toContain(pin?.imageFile);
+      for (const file of secondaries) {
+        const meta = manifestByFile.get(file) as { linkageScope?: string } | undefined;
+        expect(meta?.linkageScope).not.toBe('wider_potteries_unpinned');
+        expect(meta?.linkageScope).not.toBe('story_only_corridor');
+      }
+    }
   });
 
   it('Item 7: wires all 8 BGS geological sheets, fixes Coal Authority outFields to FID, and renders all 16 live overlays in LiveMapOverlaysDisclosure', async () => {

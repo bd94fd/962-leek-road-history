@@ -31,6 +31,9 @@ export const DEFAULT_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'sources.ts')
 export const DEFAULT_OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
 export const DEFAULT_LANDING_DATA_PATH = path.join(ROOT, 'src', 'data', 'landingData.ts');
 export const DEFAULT_IMAGE_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
+export const DEFAULT_IMAGE_VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
+export const DEFAULT_COMPARISON_PAIRS_PATH = path.join(ROOT, 'src', 'data', 'comparisonPairs.ts');
+export const DEFAULT_STORY_POLISH_PATH = path.join(ROOT, 'src', 'data', 'storyNarrativePolish.ts');
 
 const UNCITED_LEGACY_SPAN_REGEX = /1911[-–]1934\+|c\.\s*1912[-–]1947/i;
 const PENDING_VERIFICATION_TEXT_REGEX =
@@ -796,6 +799,170 @@ export function validateImageManifestDataset(manifest) {
   return errors;
 }
 
+const MAX_STORY_SLIDER_AR_DELTA = 1.45;
+const STORY_SLIDER_MAX_BEFORE_YEAR = 1995;
+const STORY_SLIDER_MIN_AFTER_YEAR = 2000;
+
+/**
+ * Extracts `{ id, beforeFile, afterFile }` entries from `src/data/comparisonPairs.ts`
+ * without executing TypeScript.
+ *
+ * @param {string} source
+ * @returns {Map<string, { id: string, beforeFile: string, afterFile: string }>}
+ */
+export function parseComparisonPairsFromSource(source) {
+  const pairs = new Map();
+  const blockRe =
+    /\{\s*id:\s*'([^']+)'[\s\S]*?beforeFile:\s*'([^']+)'[\s\S]*?afterFile:\s*'([^']+)'/g;
+  for (const match of source.matchAll(blockRe)) {
+    const [, id, beforeFile, afterFile] = match;
+    if (!pairs.has(id)) {
+      pairs.set(id, { id, beforeFile, afterFile });
+    }
+  }
+  return pairs;
+}
+
+/**
+ * Extracts all `{ storyId, pairId }` references from `STORY_SAME_PLACE_COMPARISONS`
+ * in `src/data/storyNarrativePolish.ts`.
+ *
+ * @param {string} source
+ * @returns {Array<{ storyId: string, pairId: string }>}
+ */
+export function parseStorySamePlacePairIdsFromSource(source) {
+  const blockMatch = source.match(
+    /export const STORY_SAME_PLACE_COMPARISONS[\s\S]*?=\s*\{([\s\S]*?)\n\};/
+  );
+  if (!blockMatch) return [];
+  const body = blockMatch[1];
+  const entries = [];
+  const storyBlockRe = /^\s{2}'([^']+)':\s*\[([\s\S]*?)^\s{2}\],/gm;
+  for (const storyMatch of body.matchAll(storyBlockRe)) {
+    const [, storyId, listBody] = storyMatch;
+    for (const pairMatch of listBody.matchAll(/pairId:\s*'([^']+)'/g)) {
+      entries.push({ storyId, pairId: pairMatch[1] });
+    }
+  }
+  return entries;
+}
+
+function parseSliderDateYears(dateStr) {
+  if (typeof dateStr !== 'string' || !dateStr.trim()) return null;
+  if (/\bundated\b/i.test(dateStr)) return null;
+  const years = [...dateStr.matchAll(/(1[789]\d{2}|20\d{2})/g)].map((m) => Number(m[1]));
+  if (years.length === 0) return null;
+  return { min: Math.min(...years), max: Math.max(...years) };
+}
+
+/**
+ * Validates every active pair referenced in `STORY_SAME_PLACE_COMPARISONS`
+ * against `src/data/imageVariants.json` (`w`, `h`) and `src/data/imageManifest.json`
+ * (`date`, `category`). Intentionally scoped to active in-story sliders so
+ * orphaned pairs in `COMPARISON_PAIRS` are not rejected.
+ *
+ * @param {Array<{ storyId: string, pairId: string }>} activeSlots
+ * @param {Map<string, { id: string, beforeFile: string, afterFile: string }>} pairsById
+ * @param {Record<string, { w?: number, h?: number }>} imageVariants
+ * @param {Array<{ file: string, date?: string, category?: string }>} imageManifest
+ * @returns {string[]}
+ */
+export function validateStorySamePlaceSliders(
+  activeSlots,
+  pairsById,
+  imageVariants,
+  imageManifest
+) {
+  const errors = [];
+  const manifestByFile = new Map(
+    (Array.isArray(imageManifest) ? imageManifest : []).map((entry) => [entry.file, entry])
+  );
+
+  for (const slot of activeSlots) {
+    const label = `STORY_SAME_PLACE_COMPARISONS[${slot.storyId}] -> ${slot.pairId}`;
+    const pair = pairsById.get(slot.pairId);
+    if (!pair) {
+      errors.push(`${label}: pairId not found in COMPARISON_PAIRS`);
+      continue;
+    }
+
+    const beforeVar = imageVariants?.[pair.beforeFile];
+    const afterVar = imageVariants?.[pair.afterFile];
+    const beforeMeta = manifestByFile.get(pair.beforeFile);
+    const afterMeta = manifestByFile.get(pair.afterFile);
+
+    if (!beforeVar?.w || !beforeVar.h) {
+      errors.push(
+        `${label}: missing dimensions in imageVariants.json for beforeFile "${pair.beforeFile}"`
+      );
+    }
+    if (!afterVar?.w || !afterVar.h) {
+      errors.push(
+        `${label}: missing dimensions in imageVariants.json for afterFile "${pair.afterFile}"`
+      );
+    }
+
+    if (beforeVar?.w && beforeVar?.h && afterVar?.w && afterVar?.h) {
+      const beforeAr = beforeVar.w / beforeVar.h;
+      const afterAr = afterVar.w / afterVar.h;
+      const arDelta = Math.max(beforeAr / afterAr, afterAr / beforeAr);
+      if (arDelta > MAX_STORY_SLIDER_AR_DELTA) {
+        errors.push(
+          `${label}: aspect-ratio delta ${arDelta.toFixed(3)}x exceeds ${MAX_STORY_SLIDER_AR_DELTA}x (${pair.beforeFile} ${beforeVar.w}x${beforeVar.h} vs ${pair.afterFile} ${afterVar.w}x${afterVar.h})`
+        );
+      }
+
+      const beforeOrientation = beforeVar.w >= beforeVar.h ? 'landscape' : 'portrait';
+      const afterOrientation = afterVar.w >= afterVar.h ? 'landscape' : 'portrait';
+      if (beforeOrientation !== afterOrientation) {
+        errors.push(
+          `${label}: orientation mismatch (${beforeOrientation} ${pair.beforeFile} vs ${afterOrientation} ${pair.afterFile})`
+        );
+      }
+    }
+
+    if (!beforeMeta) {
+      errors.push(`${label}: beforeFile "${pair.beforeFile}" missing from imageManifest.json`);
+    }
+    if (!afterMeta) {
+      errors.push(`${label}: afterFile "${pair.afterFile}" missing from imageManifest.json`);
+    }
+
+    if (beforeMeta && afterMeta) {
+      const cats = new Set([beforeMeta.category, afterMeta.category]);
+      if (cats.has('Maps & Aerials') && cats.has('Historic Photographs')) {
+        errors.push(
+          `${label}: incompatible categories ("${beforeMeta.category}" vs "${afterMeta.category}") — do not pair aerials/maps against ground photographs`
+        );
+      }
+
+      const beforeYears = parseSliderDateYears(beforeMeta.date);
+      const afterYears = parseSliderDateYears(afterMeta.date);
+      if (!beforeYears) {
+        errors.push(
+          `${label}: beforeFile "${pair.beforeFile}" has unparseable or undated date "${beforeMeta.date ?? ''}"`
+        );
+      } else if (beforeYears.max >= STORY_SLIDER_MAX_BEFORE_YEAR) {
+        errors.push(
+          `${label}: beforeFile "${pair.beforeFile}" date "${beforeMeta.date}" must be historic (< ${STORY_SLIDER_MAX_BEFORE_YEAR})`
+        );
+      }
+
+      if (!afterYears) {
+        errors.push(
+          `${label}: afterFile "${pair.afterFile}" has unparseable or undated date "${afterMeta.date ?? ''}"`
+        );
+      } else if (afterYears.min < STORY_SLIDER_MIN_AFTER_YEAR) {
+        errors.push(
+          `${label}: afterFile "${pair.afterFile}" date "${afterMeta.date}" must be modern (>= ${STORY_SLIDER_MIN_AFTER_YEAR})`
+        );
+      }
+    }
+  }
+
+  return errors;
+}
+
 function runCli() {
   const targetPath = process.argv[2]
     ? path.resolve(process.cwd(), process.argv[2])
@@ -920,6 +1087,7 @@ function runCli() {
   }
 
   // Verify src/data/imageManifest.json has zero excluded homonym references
+  // and validate active STORY_SAME_PLACE_COMPARISONS sliders
   if (
     path.resolve(targetPath) === path.resolve(DEFAULT_DATA_PATH) &&
     fs.existsSync(DEFAULT_IMAGE_MANIFEST_PATH)
@@ -930,8 +1098,31 @@ function runCli() {
       for (const err of manifestErrors) {
         errors.push(`src/data/imageManifest.json ${err}`);
       }
+
+      if (
+        fs.existsSync(DEFAULT_IMAGE_VARIANTS_PATH) &&
+        fs.existsSync(DEFAULT_COMPARISON_PAIRS_PATH) &&
+        fs.existsSync(DEFAULT_STORY_POLISH_PATH)
+      ) {
+        const imageVariants = JSON.parse(fs.readFileSync(DEFAULT_IMAGE_VARIANTS_PATH, 'utf8'));
+        const pairsById = parseComparisonPairsFromSource(
+          fs.readFileSync(DEFAULT_COMPARISON_PAIRS_PATH, 'utf8')
+        );
+        const activeSlots = parseStorySamePlacePairIdsFromSource(
+          fs.readFileSync(DEFAULT_STORY_POLISH_PATH, 'utf8')
+        );
+        const sliderErrors = validateStorySamePlaceSliders(
+          activeSlots,
+          pairsById,
+          imageVariants,
+          imageManifest
+        );
+        for (const err of sliderErrors) {
+          errors.push(err);
+        }
+      }
     } catch (err) {
-      errors.push(`Failed to parse imageManifest.json: ${err.message}`);
+      errors.push(`Failed to parse imageManifest.json or slider sources: ${err.message}`);
     }
   }
 

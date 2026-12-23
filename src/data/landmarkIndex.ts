@@ -1146,6 +1146,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2014_northwood_parish_hall_3857151.jpg',
       'commons_2024_aerial_northwood_park.jpg',
       'commons_2025_aerial_northwood_community_sport.jpg',
+      'bfa_1937_epw053359_broom_street_northwood.jpg',
+      'potteries_1910_park_terrace_northwood_postcard.jpg',
     ],
   },
   {
@@ -1881,6 +1883,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'bfa_1951_eaw036100_trent_sanitary_works_hanley.jpg',
       'bfa_1951_eaw036099_trent_sanitary_works_environs.jpg',
       'bfa_1951_eaw036096_trent_sanitary_works_canal.jpg',
+      'commons_2012_lichfield_street_caldon_canal_3022072.jpg',
     ],
   },
   {
@@ -2305,7 +2308,10 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 52.998067,
     lon: -2.164452,
     imageFile: 'commons_2012_fenton_court_house_geograph_3194105.jpg',
-    secondaryImageFiles: ['commons_2006_fenton_coat_of_arms_geograph_333055.jpg'],
+    secondaryImageFiles: [
+      'commons_2006_fenton_coat_of_arms_geograph_333055.jpg',
+      'bfa_epw054092.jpg',
+    ],
   },
   {
     id: 'bagnall-st-chads-church',
