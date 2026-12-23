@@ -271,7 +271,7 @@ describe('Story Photos, Same-Place Sliders, Map Spotlight & Audio-Sync Polish', 
     );
 
     const banner = await screen.findByTestId('story-map-spotlight-banner');
-    expect(banner.textContent).toMatch(/When Steam Trains Stopped Down the Road/i);
+    expect(banner.textContent).toMatch(/Steam Trains Past the Back Yard/i);
     expect(banner.textContent).toMatch(/Why this .* map matters:/i);
     expect(banner.textContent).toMatch(/Where to look:/i);
 
@@ -314,7 +314,7 @@ describe('Story Photos, Same-Place Sliders, Map Spotlight & Audio-Sync Polish', 
       );
 
       const banner = await screen.findByTestId('story-map-spotlight-banner');
-      expect(banner.textContent).toMatch(/When Steam Trains Stopped Down the Road/i);
+      expect(banner.textContent).toMatch(/Steam Trains Past the Back Yard/i);
       // MobileMapPinCard must NOT auto-open and cover the map spotlight on mobile
       expect(screen.queryByTestId('mobile-map-pin-card')).toBeNull();
 

@@ -74,27 +74,6 @@
       }
     }
   },
-  "commons_1978_etruria_bottom_lock_caldon_canal_4464810.jpg": {
-    "file": "commons_1978_etruria_bottom_lock_caldon_canal_4464810.jpg",
-    "alt": "April 1978 photograph by Guy Butler-Madden showing the timber lock gates and masonry chamber of Etruria Bottom Lock on the Caldon Canal",
-    "variant": {
-      "width": 2400,
-      "height": 1603,
-      "profile": "photo",
-      "full": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.full.12ad0db5.webp",
-      "w480": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.480w.7d04c9b9.webp",
-      "w800": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.800w.7e60a623.webp",
-      "w1200": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1200w.62c63373.webp",
-      "w1600": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1600w.1583d8f7.webp",
-      "avif": {
-        "full": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.full.60a6c4b1.avif",
-        "w480": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.480w.92d06329.avif",
-        "w800": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.800w.bd2182e8.avif",
-        "w1200": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1200w.98df3a95.avif",
-        "w1600": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1600w.18b90a00.avif"
-      }
-    }
-  },
   "commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg": {
     "file": "commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg",
     "alt": "Colour street photograph from July 1979 capturing a Stoniers single-deck bus climbing the gradient over Ivy House Bridge along the Leek Road corridor",
@@ -267,6 +246,23 @@
       }
     }
   },
+  "commons_2014_a5009_junction_a52_4074863.jpg": {
+    "file": "commons_2014_a5009_junction_a52_4074863.jpg",
+    "alt": "Colour road-level photograph showing the A5009 Leek Road traffic junction meeting the A52 at Bucknall just south of the Trent Terrace corridor",
+    "variant": {
+      "width": 1024,
+      "height": 768,
+      "profile": "photo",
+      "full": "/images/optimized/commons_2014_a5009_junction_a52_4074863.full.a1b92825.webp",
+      "w480": "/images/optimized/commons_2014_a5009_junction_a52_4074863.480w.43f5efbd.webp",
+      "w800": "/images/optimized/commons_2014_a5009_junction_a52_4074863.800w.5d07cb50.webp",
+      "avif": {
+        "full": "/images/optimized/commons_2014_a5009_junction_a52_4074863.full.24684aa7.avif",
+        "w480": "/images/optimized/commons_2014_a5009_junction_a52_4074863.480w.44dd6cc4.avif",
+        "w800": "/images/optimized/commons_2014_a5009_junction_a52_4074863.800w.a8b53fe5.avif"
+      }
+    }
+  },
   "commons_2014_dividy_road_a5272_geograph_4068653.jpg": {
     "file": "commons_2014_dividy_road_a5272_geograph_4068653.jpg",
     "alt": "12 July 2014 documentary photograph: Dividy Road (A5272) linking Bucknall and Bentilee east of Trent Terrace (Geograph 4068653)",
@@ -369,25 +365,6 @@
       }
     }
   },
-  "commons_2019_winding_hole_birches_head_6370349.jpg": {
-    "file": "commons_2019_winding_hole_birches_head_6370349.jpg",
-    "alt": "Colour photograph of the widened boat-turning basin and tree-lined banks of the Caldon Canal winding hole near Birches Head, Stoke-on-Trent",
-    "variant": {
-      "width": 1440,
-      "height": 960,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.full.5625bd83.webp",
-      "w480": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.480w.fd75c6f1.webp",
-      "w800": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.800w.9ae32161.webp",
-      "w1200": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.1200w.bcb30b3f.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.full.f6d8453e.avif",
-        "w480": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.480w.371ea700.avif",
-        "w800": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.800w.1c89a719.avif",
-        "w1200": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.1200w.9b4ba698.avif"
-      }
-    }
-  },
   "commons_2020_st_mary_church_bucknall_6493201.jpg": {
     "file": "commons_2020_st_mary_church_bucknall_6493201.jpg",
     "alt": "Colour architectural photograph of St Mary the Virgin Parish Church in Bucknall showing its stone-dressed brick tower, gabled nave and churchyard trees under a bright spring sky",
@@ -427,27 +404,6 @@
         "w800": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.800w.3173f137.avif",
         "w1200": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.1200w.588997eb.avif",
         "w1600": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.1600w.8983b0fd.avif"
-      }
-    }
-  },
-  "commons_2024_aerial_northwood_park.jpg": {
-    "file": "commons_2024_aerial_northwood_park.jpg",
-    "alt": "September 2024 drone aerial photograph looking across the parkland, paths, and surrounding streets of Northwood Park in Hanley",
-    "variant": {
-      "width": 2800,
-      "height": 1575,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2024_aerial_northwood_park.full.c12ebe7d.webp",
-      "w480": "/images/optimized/commons_2024_aerial_northwood_park.480w.abeb8f0c.webp",
-      "w800": "/images/optimized/commons_2024_aerial_northwood_park.800w.89080531.webp",
-      "w1200": "/images/optimized/commons_2024_aerial_northwood_park.1200w.6a0b8949.webp",
-      "w1600": "/images/optimized/commons_2024_aerial_northwood_park.1600w.9537bdfd.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2024_aerial_northwood_park.full.0210091e.avif",
-        "w480": "/images/optimized/commons_2024_aerial_northwood_park.480w.5207cb49.avif",
-        "w800": "/images/optimized/commons_2024_aerial_northwood_park.800w.d9887044.avif",
-        "w1200": "/images/optimized/commons_2024_aerial_northwood_park.1200w.3c8c1b16.avif",
-        "w1600": "/images/optimized/commons_2024_aerial_northwood_park.1600w.f5f57dff.avif"
       }
     }
   },
@@ -636,6 +592,21 @@
       }
     }
   },
+  "pasttrack_1963_hanley_station_38312.jpg": {
+    "file": "pasttrack_1963_hanley_station_38312.jpg",
+    "alt": "Black-and-white May 1963 Bert Bentley photograph of Hanley Railway Station exterior and forecourt along the Potteries Loop Line prior to passenger closure",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1963_hanley_station_38312.full.5a8535c4.webp",
+      "w480": "/images/optimized/pasttrack_1963_hanley_station_38312.480w.fbbb74b8.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1963_hanley_station_38312.full.4493e307.avif",
+        "w480": "/images/optimized/pasttrack_1963_hanley_station_38312.480w.25a07d6c.avif"
+      }
+    }
+  },
   "pasttrack_1964_bowling_greens_terrace.png": {
     "file": "pasttrack_1964_bowling_greens_terrace.png",
     "alt": "Black-and-white photograph of Bucknall Park bowling greens and pavilion in the foreground with the continuous pitched roofline of Trent Terrace visible across the far boundary",
@@ -651,18 +622,18 @@
       }
     }
   },
-  "pasttrack_1964_bucknall_hospital_gates_38833.jpg": {
-    "file": "pasttrack_1964_bucknall_hospital_gates_38833.jpg",
-    "alt": "Black-and-white October 1964 Bert Bentley photograph of the wrought-iron entrance gates, stone piers and lodge of Bucknall Hospital off Eaves Lane, Bucknall",
+  "pasttrack_1964_bucknall_hospital_wards_38832.jpg": {
+    "file": "pasttrack_1964_bucknall_hospital_wards_38832.jpg",
+    "alt": "Black-and-white October 1964 Bert Bentley photograph showing the brick pavilion ward buildings and grounds of Bucknall Isolation Hospital seen from Cliveden Road",
     "variant": {
       "width": 720,
       "height": 480,
       "profile": "photo",
-      "full": "/images/optimized/pasttrack_1964_bucknall_hospital_gates_38833.full.bcd084cf.webp",
-      "w480": "/images/optimized/pasttrack_1964_bucknall_hospital_gates_38833.480w.9d3b1e87.webp",
+      "full": "/images/optimized/pasttrack_1964_bucknall_hospital_wards_38832.full.a88d12ac.webp",
+      "w480": "/images/optimized/pasttrack_1964_bucknall_hospital_wards_38832.480w.85c51e2d.webp",
       "avif": {
-        "full": "/images/optimized/pasttrack_1964_bucknall_hospital_gates_38833.full.0b6ee76a.avif",
-        "w480": "/images/optimized/pasttrack_1964_bucknall_hospital_gates_38833.480w.c5f186ea.avif"
+        "full": "/images/optimized/pasttrack_1964_bucknall_hospital_wards_38832.full.66c97c6e.avif",
+        "w480": "/images/optimized/pasttrack_1964_bucknall_hospital_wards_38832.480w.ee7cfa2e.avif"
       }
     }
   },
@@ -693,21 +664,6 @@
       "avif": {
         "full": "/images/optimized/pasttrack_1964_caldon_canal_milton_bridge_33171.full.0cc0ce71.avif",
         "w480": "/images/optimized/pasttrack_1964_caldon_canal_milton_bridge_33171.480w.c3297773.avif"
-      }
-    }
-  },
-  "pasttrack_1964_cromer_road_destructor_38983.jpg": {
-    "file": "pasttrack_1964_cromer_road_destructor_38983.jpg",
-    "alt": "Monochrome October 1964 Bert Bentley photograph of the Stoke-on-Trent City refuse destructor works, brick chimney and industrial yard on Cromer Road, Hanley",
-    "variant": {
-      "width": 720,
-      "height": 480,
-      "profile": "photo",
-      "full": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.full.c3282759.webp",
-      "w480": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.480w.e2357c87.webp",
-      "avif": {
-        "full": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.full.7b016a53.avif",
-        "w480": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.480w.d7f34009.avif"
       }
     }
   },
@@ -786,6 +742,21 @@
       }
     }
   },
+  "pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.jpg": {
+    "file": "pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.jpg",
+    "alt": "1974 to 1975 photograph by W. Elliott showing the 1894 Hanley Power Station buildings on Ridgway Road beside Hanley Park and the Caldon Canal",
+    "variant": {
+      "width": 720,
+      "height": 386,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.full.38c498b0.webp",
+      "w480": "/images/optimized/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.480w.dcfbbff0.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.full.ffe34dc5.avif",
+        "w480": "/images/optimized/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.480w.9146189a.avif"
+      }
+    }
+  },
   "potteries_2009_view_telephone_buildings_corner_ma_pot021.jpg": {
     "file": "potteries_2009_view_telephone_buildings_corner_ma_pot021.jpg",
     "alt": "ThePotteries.org local heritage photograph (c.2009): Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley in Stoke-on-Trent and the Bucknall–Hanley corridor",
@@ -798,6 +769,23 @@
       "avif": {
         "full": "/images/optimized/potteries_2009_view_telephone_buildings_corner_ma_pot021.full.aea7017f.avif",
         "w480": "/images/optimized/potteries_2009_view_telephone_buildings_corner_ma_pot021.480w.7a5621bf.avif"
+      }
+    }
+  },
+  "thepotteries_photo_wk_213_p1.jpg": {
+    "file": "thepotteries_photo_wk_213_p1.jpg",
+    "alt": "Curated archival local heritage photograph or postcard showing Ivy House Paper Mill, Hanley and Caldon Canal along the Hanley, Bucknall and Caldon Canal corridor (Past Track 50028 / 38453 (ThePotteries.org Photo of the Week 213))",
+    "variant": {
+      "width": 822,
+      "height": 590,
+      "profile": "photo",
+      "full": "/images/optimized/thepotteries_photo_wk_213_p1.full.9219b014.webp",
+      "w480": "/images/optimized/thepotteries_photo_wk_213_p1.480w.c870e900.webp",
+      "w800": "/images/optimized/thepotteries_photo_wk_213_p1.800w.04d81665.webp",
+      "avif": {
+        "full": "/images/optimized/thepotteries_photo_wk_213_p1.full.ab354eed.avif",
+        "w480": "/images/optimized/thepotteries_photo_wk_213_p1.480w.6f81e6f7.avif",
+        "w800": "/images/optimized/thepotteries_photo_wk_213_p1.800w.36b1145a.avif"
       }
     }
   }

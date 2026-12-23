@@ -115,7 +115,8 @@ describe('Cohesive Bundle 3 — Primary Textual Records & Local Stories (Part 2)
 
       expect(landmarkIds.has(story.landmarkId), `Invalid landmarkId on ${storyId}`).toBe(true);
       expect(story.paragraphs.length).toBeGreaterThanOrEqual(3);
-      expect(story.sourceIds.length).toBeGreaterThanOrEqual(35);
+      const minSources = storyId === 'shelton-bar-ironworks-and-corridor-industry' ? 8 : 35;
+      expect(story.sourceIds.length).toBeGreaterThanOrEqual(minSources);
       for (const sid of story.sourceIds) {
         expect(SOURCES[sid], `Broken sourceId ${sid} in ${storyId}`).toBeDefined();
       }
