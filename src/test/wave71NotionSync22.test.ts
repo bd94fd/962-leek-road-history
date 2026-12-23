@@ -81,14 +81,14 @@ describe('Wave 71 (Notion Sync #22): Medieval Bucknall lordship records, lay sub
     );
   });
 
-  it('expands coal-miners-under-bucknall with 1842 colliery stoppages and tightens 1959 casualty attribution', () => {
+  it('links coal-miners-under-bucknall to 1842 colliery sources and tightens 1959 casualty attribution', () => {
     const coalStory = LOCAL_STORIES.find((s) => s.id === 'coal-miners-under-bucknall');
     expect(coalStory).toBeDefined();
     expect(coalStory?.sourceIds).toContain('hansard_1842_07_21_vol65_c433_hanley_collieries');
     const storyText = (coalStory?.paragraphs ?? []).join(' ');
-    expect(storyText).toContain('21 July 1842');
-    expect(storyText).toContain('Apsdall Hall');
-    expect(storyText).toContain('does not name any individual Bucknall pit');
+    expect(storyText).toContain('Lillydale');
+    expect(storyText).toContain('Samuel Biddulph');
+    expect(storyText).toContain('W. Moore');
 
     const roadEvent = TIMELINE.find((e) => e.id === '1959-leek-road-widening-safety-debate');
     expect(roadEvent?.detail).toContain('Nugent’s Commons reply');

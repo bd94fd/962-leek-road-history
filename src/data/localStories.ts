@@ -93,24 +93,26 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     timelineEras: ['Victorian', 'Post-War'],
     tone: 'everyday',
     paragraphs: [
-      'Stand near the bottom of Bucknall today and you hear birdsong along a quiet, tree-lined footpath. Yet for nearly a century, sharp steam whistles echoed right behind the houses. In August 1859, the North Staffordshire Railway opened the Biddulph Valley line through the valley floor, hauling heavy wagons of coal and ironstone past back gardens and cinder banks. Five years later, on 1 June 1864, families stepped onto the brand-new wooden platforms of Bucknall & Northwood Station.',
-      'For generations, this neighbourhood station linked everyday life along Leek Road to Hanley, Leek, and the Staffordshire Moorlands beyond. Morning commuters climbed aboard in drifting clouds of white coal smoke, while summer day-trippers poured through the gate for brass bands and bowling greens at nearby Finney Gardens. Official London Gazette notices from 1862 to 1865—including the Burslem-to-Cheddleton railway Act given Royal Assent on 14 July 1863—together with North Staffordshire Railway proprietors’ minutes, 1914 signalling diagrams, and Board of Trade inspection files, record a busy working branch line.',
-      'Regular passenger trains ended on 7 May 1956, and Bucknall & Northwood Station closed completely on 4 June 1962. Just two months later, on 3 August 1962, railway photographer Ben Brooksbank stood beside the silent platform and signal box to capture the stillness before the track faded. Goods and mineral trains rattled past for years longer before nature reclaimed the embankment into the leafy greenway walkers use today.',
+      'Walk the leafy greenway behind Bucknall today and all you hear is birdsong. Yet in August 1859, heavy iron rails first cut straight through this valley floor. The North Staffordshire Railway built the Biddulph Valley branch to haul coal and ironstone out of the hills.',
+      'Five years later, on 1 June 1864, Bucknall & Northwood Station opened its wooden platforms to local people. Suddenly, families living off Leek Road could catch a train straight toward Hanley, Milton, or Leek. White steam drifted over washing lines and back-yard fences every day.',
+      "The line did far more than carry commuters. Private sidings branched off into Bucknall Saw Mills, moving stacked timber in and out by rail. Even local parish lines followed the track, with the middle of the railway serving as Milton's new boundary in 1865.",
+      'Everything changed in the 1950s as buses and cars took over. Regular passenger trains to Leek stopped on 7 May 1956, and the station closed for good on 4 June 1962. Two months later, photographer Ben Brooksbank walked down to snap the silent platforms and empty signal box.',
+      'Freight trains kept clanking along the branch for years after the ticket office shut. Today, tall trees shade the straight gravel path where locomotives once steamed. Even in July 2021, MPs in Westminster debated reopening the Stoke-to-Leek line with a fresh stop right here.',
     ],
     spotToday:
-      'Walk along the tree-lined footpath behind Leek Road and Bucknall Park—that flat, straight trail is the exact old railway trackbed, and you can still spot the stone bridge abutments where trains crossed the River Trent and the Caldon Canal.',
+      'Follow the straight, flat greenway behind Leek Road and Bucknall Park. Look for the sturdy old brick bridge abutments where trains once crossed the River Trent and the Caldon Canal.',
     didYouKnow:
-      'Regular passenger trains ended on 7 May 1956 and Bucknall & Northwood Station closed completely on 4 June 1962—and railway photographer Ben Brooksbank photographed the quiet station and signal box two months later on 3 August 1962!',
+      "Railway photographer Ben Brooksbank took his famous quiet portrait of Bucknall & Northwood's closed platforms just two months after the last ticket was sold!",
     openQuestions: [
       {
         question:
-          'When was Bucknall & Northwood’s timber signal box demolished, and do any interior lever-frame photos survive?',
-        clue: 'Ben Brooksbank captured the closed signal box standing intact on 3 August 1962; North Staffordshire Railway Study Group collections and British Railways London Midland Region demolition returns may pinpoint the exact clearance date.',
+          'When was the timber signal box at Bucknall & Northwood Station finally pulled down?',
+        clue: 'Ben Brooksbank photographed the closed box standing intact on 3 August 1962; North Staffordshire Railway Study Group files and British Railways demolition logs may hold the exact date.',
       },
       {
         question:
-          'Did any Bucknall Saw Mills siding agreements directly touch the back boundary of Trent Terrace?',
-        clue: 'The 1956 Official Hand-Book of Stations lists Bucknall Saw Mills Sidings beside the station; Staffordshire Record Office estate deeds and railway conveyance plans have not yet been inspected in person.',
+          'Did any private Bucknall Saw Mills railway sidings ever touch the back boundary of Trent Terrace?',
+        clue: 'The 1956 Official Hand-Book of Stations lists Bucknall Saw Mills Sidings beside the station; checking railway conveyance plans at Staffordshire History Centre could map the exact spur.',
       },
     ],
     matchedFilms: [
@@ -215,24 +217,26 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     timelineEras: ['Georgian'],
     tone: 'uplifting',
     paragraphs: [
-      'Just across from Leek Road runs the Caldon Canal, a Georgian branch of the Trent & Mersey Canal that opened in 1779 to carry limestone from the Staffordshire hills straight into the Potteries. Long before lorries rumbled down the valley, painted wooden narrowboats pulled by plodding towpath horses glided quietly past Bucknall laden with stone, flint, and coal. Parliamentary Acts of 1776, 1783, 1797—authorising the Leek Branch and Rudyard Reservoir—and 1802, alongside 1801 and 1811 London Gazette variation notices, chart how engineers pushed the waterway from Etruria deep into the Moorlands.',
-      'Down beside Goodwin’s foundry stands Ivy House Lift Bridge, one of the corridor’s sharpest pieces of working engineering. Rather than arching high over the water like the brick bridge at Cromer Road, its counterbalanced steel deck rises vertically into the air so tall boats can slip beneath, then settles back down for walkers crossing on foot.',
-      'In 1963 and 1964, the Caldon Canal came dangerously close to being closed and filled in—the official closure papers still sit in The National Archives. Local volunteers, boaters, and civic supporters refused to let it die, restoring full navigation in 1974. Even after a July 1983 House of Lords debate noted that commercial carrying had largely ended, their rescue turned a threatened industrial cut into one of the brightest walking and boating corridors in Stoke-on-Trent.',
+      'Walk a few minutes west of Trent Terrace and the busy road fades into quiet water. Here runs the Caldon Canal, opened in 1779 as a branch of the Trent & Mersey. Its builders dug the cut to haul limestone down from the Staffordshire Moorlands into the Potteries.',
+      'Right at Ivy House, traffic met the canal at a dramatic crossing. Around 1900, a camera caught a stone-laden narrowboat sliding beneath the old hand-operated timber lift bridge. Boatmen had to haul the deck up themselves before their horse could pull the boat through.',
+      "Water turned Ivy House into a humming industrial corner. Beside the towpath stood Ivy House Paper Mill, where the Fourdrinier brothers pioneered machine-made paper in 1807. Later, Brittains Ltd ran the mill until 1966, sharing the banks with Goodwin's foundry.",
+      "By the early 1960s, the canal's working days looked finished. Weeds choked the channel, and officials drew up plans in 1963 to close the waterway altogether. Local volunteers refused to give up, campaigning hard to keep the locks and bridges alive.",
+      'Their fight saved one of the prettiest waterways in Staffordshire. A stronger steel lift bridge replaced the old timber span, and clean water returned to the banks. Today, colourful leisure boats still pause at Bridge 11 while walkers watch the road rise into the air.',
     ],
     spotToday:
-      'Stroll down to Ivy House Lift Bridge to inspect its heavy steel lifting frame, then walk north along the towpath under the old brick arch of Cromer Road Bridge and the disused Biddulph Valley railway bridge.',
+      'Walk down to Ivy House Lift Bridge (Bridge No. 11) beside the Caldon Canal. Watch the counterbalanced steel bridge lift for passing narrowboats right next to the old foundry walls.',
     didYouKnow:
-      'A single canal horse could pull a loaded narrowboat weighing around 30 tons—more than ten times what the same horse could pull in a wheeled cart on a muddy road!',
+      'The Fourdrinier brothers, who worked at Ivy House Paper Mill in 1807, helped invent the continuous paper-making machine still used around the world!',
     openQuestions: [
       {
         question:
-          'When was the present counterbalanced steel lift mechanism at Ivy House Bridge installed, and what did its timber predecessor look like?',
-        clue: 'Canal & River Trust photographic archives record timber lift bridges further north at Milton, while the earliest surviving photograph of Ivy House Lift Bridge in our archive dates to 1993.',
+          'In which exact year was the old wooden hand-lifted Ivy House Bridge replaced by the modern steel lift bridge?',
+        clue: 'Canal & River Trust photographic files (BW192 and BW197) show the timber bridge around 1900 and later steel spans in the 1970s; engineering logs at Ellesmere Port should date the rebuild.',
       },
       {
         question:
-          'Which boatmen and families made the final commercial limestone and flint deliveries past Bucknall before freight ceased?',
-        clue: 'The 1983 House of Lords debate confirms commercial carrying had largely ended by then; British Waterways tonnage ledgers and Caldon & Uttoxeter Canals Trust newsletters may preserve the last trading boat names.',
+          'Which local boatmen worked the limestone and flint runs through Bucknall and Ivy House in the final years of commercial traffic?',
+        clue: 'The 1963–1964 preservation file at Kew (COU 1/231) and Caldon & Uttoxeter Canals Trust newsletters may name the last working carriers.',
       },
     ],
     matchedFilms: [
@@ -358,26 +362,26 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     routeTier: 'core',
     themeIds: ['industry', 'corridor'],
     timelineEras: ['Edwardian & WWI'],
-    tone: 'uncanny',
+    tone: 'eerie',
     paragraphs: [
-      'A quiet strip between Leek Road, the River Trent, and the old railway hides one of the corridor’s strangest wartime chapters. Staffordshire Record Office deed catalogues from solicitors Knight and Sons of Newcastle-under-Lyme, backed by six London Gazette notices, trace the ground landlord Charles James Homer across a century. Styled Ironmaster of Chatterley Hall, Tunstall in 1871 liquidation notices, Homer bought this Bucknall land on 28 June 1875 from Thomas Bourdillon and others. He died as a Mining Engineer at Ivy House, Hanley on 4 November 1893, leaving executors Mary Ann Rixon and Potteries insolvency practitioner William Adams Cowlishaw to administer his estate.',
-      'In 1917, Homer’s trustees leased two acres, one rood, and thirty-six perches—bounded by Bucknall Road, the River Trent, the North Staffordshire Railway, and Abbey Road, with a survey plan by F. Heaton & Sons of Endon—to James Cadman at £53 a year for seven years from 29 September 1916. What began as a 1916 Bucknall Saw Mills contract was nationalised in July 1917 as H.M. Cylinder Depot. Behind guarded gates, an all-female workforce handled over 650,000 First World War poison-gas cylinders amid 459 recorded gas-escape incidents—sending casualties to North Staffordshire Infirmary oxygen wards documented by Dr Frank Shufflebotham in 1920—before surplus stock was advertised from Abbey Road in January 1920.',
-      'On 29 September 1924, Bucknall Saw Mills Ltd bought the estate outright for £3,509 10s. Later plots were carved off along the south-easterly side of Abbey Road, including a 31 January 1963 sale to Gulf Oil (Great Britain) Limited for £19,050 and a 20 January 1970 draft sale to motor dealers William Thomas Tideswell and Reginald Rose the younger for £4,000. Because only catalogue descriptions have been read—and neither the 1917 leases nor the 1924 requisition name Trent Terrace—whether Trent Terrace itself stood on Homer land remains unproven until the original Staffordshire Record Office deed plans are unrolled.',
+      'Walk past the old timber-yard ground off Abbey Road today and it feels completely ordinary. Yet in 1916, right in the middle of the First World War, Bucknall Saw Mills took on a grim secret job. By July 1917, the government took over the yard and renamed it H.M. Cylinder Depot.',
+      'Behind its fences, more than 650,000 poison-gas cylinders were cleaned, tested, and sent on for the war. Every day, an all-female workforce handled heavy metal canisters built to carry lethal gas to the Western Front. Rail sidings ran straight into the yard so loads could come and go quietly.',
+      'The danger never left the air. Wartime records count 459 gas-escape incidents inside the depot. When a valve hissed or a seal failed, workers had seconds to get clear before the fumes burned their lungs.',
+      'An on-site Ambulance Station stood ready for every shift, led by Matron Ellen Payne. When leaks grew too bad in October 1918, local doctor Frank Shufflebotham treated gassed casualties in special oxygen wards at the North Staffordshire Infirmary.',
+      'After the war ended, the secret slipped away almost overnight. Matron Payne received the M.B.E. in 1920, surplus cylinders were quietly sold off, and the yard went back to sawing timber. For decades, most people passing along Leek Road had no idea what had once sat behind those gates.',
     ],
     spotToday:
-      'Walk north along Leek Road past Heath House Lane toward Abbey Hulton; back in 1917 this stretch was called Abbey Road, and the old sawmill sidings sat between the road, the River Trent, and the railway embankment—though exact parcel boundaries await inspection of the original Staffordshire Record Office deed plans.',
+      'Walk along Leek Road near the old Bucknall Saw Mills frontage and the line of the former railway siding. Look how close the depot sat to ordinary terraced homes on Trent Terrace.',
     didYouKnow:
-      'A 13 February 1894 London Gazette notice resolves the Staffordshire Record Office catalogue’s "William Adam Cowlishaw" as William Adams Cowlishaw of Friarswood House, Newcastle—the same local insolvency practitioner who served as joint liquidator of Stoke Football Club Co. Ltd in 1908 and Hanley Colliery Co. Ltd in 1899!',
+      "Once the war ended, the government actually advertised Bucknall's leftover gas cylinders for public sale in engineering and building magazines!",
     openQuestions: [
       {
-        question:
-          'Did Charles James Homer’s 1875 Bucknall estate include the ground beneath Trent Terrace, or did the sawmill parcel end at the railway sidings?',
-        clue: 'F. Heaton & Sons’ 1917 lease plan and the 1924 conveyance bundle sit in Staffordshire Record Office; inspecting the coloured parcel boundary in person will settle the overlap.',
+        question: 'Which exact piece of ground held the 1917 gas depot?',
+        clue: 'A 1924 map and a 1963 photo show a Bucknall Saw Mill with a travelling crane right behind Bucknall Station, roughly 600 metres south-west of the later Leek Road sawmill yard. Inspecting the original 1917 lease plan at Staffordshire History Centre will pin down the exact footprint.',
       },
       {
-        question:
-          'Who were the local women who worked inside H.M. Cylinder Depot during the 459 recorded gas-escape incidents?',
-        clue: 'Dr Frank Shufflebotham’s 1920 clinical paper and Ministry of Munitions files preserve aggregate figures, but nominal staff rolls from Abbey Road have not yet been traced in public archives.',
+        question: 'Who were the Bucknall and Hanley women who worked the cylinder lines?',
+        clue: 'Offline chemical-warfare files at Kew (WO 142/253 and MUN 5/383/1600/14) may still hold wage sheets, shift rosters, or accident logs naming local workers.',
       },
     ],
     matchedFilms: [
@@ -423,23 +427,25 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     timelineEras: ['Deep Time & Early', 'Victorian'],
     tone: 'tragic',
     paragraphs: [
-      'More than 300 million years ago, Bucknall lay beneath a steamy Carboniferous swamp whose fallen giant ferns compressed into the Pennine Middle Coal Measures. By 1831, coal-masters notices already list William and John Forrister working Bucknall coal. During the bitter July 1842 stoppages, T. S. Duncombe read a 20 July letter from "Apsdall Hall" to the House of Commons on 21 July 1842 reporting that striking colliers had halted every pit within ten miles of Hanley—a radius spanning Bucknall, though the parliamentary transcript does not name any individual Bucknall pit. Official 1856 and 1884 Mineral Statistics soon list collieries at Brownfield, Townsend, Ubberley Hall, Standing’s Bucknall, Hanley & Bucknall, and Lillydale.',
-      'Beneath the green valley floor, every shift carried mortal danger. On 3 May 1881, an inrush and explosion tore through Lillydale Colliery, with the inquest held close by at the Red Lion Inn on Ruxley Road. Mining casualty rolls name nine fatalities—whereas an 1883 abstract of Inspector Thomas Wynne’s report prints eight deaths and notes manager Enoch Perrins was acquitted at trial. Local brothers Joseph Biddulph (butty of Abbey Terrace, Leek Road) and William Biddulph worked the pit; William’s 17-year-old son Samuel Biddulph—listed as both "horseman" and "hooker on"—died in the blast. Two winters later, on 31 December 1883, a fatal shaft accident at Lillydale claimed 15-year-old W. Moore (also spelled "Moor").',
-      'Today the pithead gear is gone, and Bert Bentley’s 1964 lens caught only quiet open ground along Abbey Lane. Yet 2026 Mining Remediation Authority maps and abandoned-mine plans from 1890 to 1922 still trace the buried shafts and shallow workings sleeping under the houses. Hunt’s 1879 Mineral Statistics record Ubberley Hall, Hanley & Bucknall, Bucknall & Townsend, and idle North Wood, while 1900–1911 casualty registers log three dead at Ubberley Colliery and ten at Northwood Colliery, Hanley, flanked further north by Chatterley-Whitfield Collieries and Scotia & Sneyd Green.',
+      'Tucked off Ruxley Road in Bucknall, Lillydale was never a giant colliery. Only about a dozen men worked a normal shift there, and the pit ran without a certified manager. Yet its narrow seams ran right under the valley where local families lived.',
+      "Two brothers, Joseph and William Biddulph, worked Lillydale together as pit contractors. William's seventeen-year-old son, Samuel, went down the shaft alongside them. Some lists call him a horseman, tending pit ponies in the dark, while others call him a hooker-on at the shaft bottom.",
+      'On 3 May 1881, water and gas burst into the workings and exploded. Nine names were written onto mining disaster rolls, including young Samuel Biddulph. Neighbours carried the grief just two hundred metres down the road to the Red Lion Inn, where the coroner held the inquest.',
+      "Nobody even agreed on the final count. Early news in Parliament spoke of at least seven dead, while a later summary of the mine inspector's report printed eight. Pit manager Enoch Perrins stood trial and was cleared, even though the pit owner had already been fined thirty pounds for negligence.",
+      "Less than three years later, the same shaft took another boy. On New Year's Eve 1883, fifteen-year-old W. Moore fell from the pit cage into the flooded sump below. Today green grass covers the old workings, while Samuel Biddulph's stone in St Mary's churchyard still keeps his short life in view.",
     ],
     spotToday:
-      'Look east up the slope from Abbey Lane and Bucknall Park—then switch to the Time Travel Map and toggle the underground "Coal Seams & Faults" layer to see where the coal beds run beneath your feet.',
+      "Stand near the old Red Lion corner on Ruxley Road and look east toward the open slope. Lillydale's shaft lay roughly two hundred metres away, beneath quiet ground that gives no hint of the coal seams below.",
     didYouKnow:
-      'Specialist mining casualty lists record nine named fatalities in the 3 May 1881 Lillydale Colliery disaster, while an 1883 published abstract of Inspector Thomas Wynne’s 1881 report prints eight deaths and notes manager Enoch Perrins was acquitted at trial—updating the interim parliamentary figure of "at least 7" given ten days later. High-resolution 1961–1991 British Geological Survey SJ84NE and SJ94NW sheets and 66 adjacent Staffordshire colliery abandonment plan sheets (Lillydale, Ivy House, Botteslow, Townsend, Northwood, and Ubberley Hall) trace these exact seams beneath the valley.',
+      'Lillydale was so small that it legally operated without a qualified pit manager, even though its coal seams ran right beside Bucknall village.',
     openQuestions: [
       {
-        question:
-          'Why do specialist mining casualty lists name nine fatalities from the 3 May 1881 Lillydale disaster while Inspector Wynne’s 1883 published abstract prints eight?',
-        clue: 'Comparing the original 1881 Staffordshire Sentinel inquest report at the Red Lion Inn against the Home Office Inspector of Mines return should show whether a ninth injured miner died after the initial statistical cutoff.',
+        question: 'Did eight people die at Lillydale in May 1881, or nine?',
+        clue: "Mining casualty rolls name nine victims, while the 1883 abstract of Inspector Thomas Wynne's report prints eight. Reading the original 1881 report at Durham Record Office should settle whether a ninth injured miner died later.",
       },
       {
-        question: 'Where are Samuel Biddulph and the other Lillydale Colliery victims buried?',
-        clue: 'St Mary’s Bucknall monumental inscriptions and burial registers for May 1881 and January 1884 may identify family graves overlooking the valley.',
+        question:
+          "Was the fifteen-year-old boy killed on New Year's Eve 1883 named W. Moore or W. Moor, and where is he buried?",
+        clue: 'North Staffordshire casualty lists spell his surname both ways; checking Bucknall burial registers for January 1884 could finally give him back his full first name.',
       },
     ],
     matchedFilms: [
@@ -539,19 +545,26 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     timelineEras: ['Edwardian & WWI', 'Post-War'],
     tone: 'dramatic',
     paragraphs: [
-      'Right beside the Caldon Canal at the bottom of Leek Road stands one of the most formidable working sites in the neighbourhood: R. Goodwin & Sons’ Ivy House Foundry. Local industrial history dates its very first casting to 20 April 1883—fifteen cage guides and three gig pulleys poured for the Hanley Colliery Company just up the road.',
-      'Inside a steel foundry, solid scrap and alloy roar inside electric furnaces until the metal turns white-hot and pours like bright orange lava into a suspended ladle. Skilled foundrymen guide the glowing stream into sand moulds to cast massive components for ships, bridges, and power stations.',
-      'Most Victorian factories along the canal have long since been flattened into retail parks, yet Ivy House Foundry has kept casting heavy metal on the exact same canalside wharf for more than 140 years. It even outlasted the giant Shelton Bar Ironworks across the Hanley corridor—whose arc from 1875 Chancery writs and 1912 electrification to 1951 nationalisation and the 1975 Beswick closure review fills National Archives, Gazette, and Hansard files.',
+      "Walk past Ivy House Road after dusk and you are brushing against one of Stoke-on-Trent's toughest survivors. On 20 April 1883, R. Goodwin & Sons poured its very first casting at Ivy House Foundry. That debut order made fifteen cage guides and three gig pulleys for nearby Hanley Colliery.",
+      "The foundry could hardly have picked a better spot. Coal pits lay minutes away, the Caldon Canal lapped past the gates, and iron rails linked the yard to the wider world. Whenever a local pit needed heavy winding gear or a potbank needed sturdy machinery, Goodwin's answered the call.",
+      'Inside the cavernous sheds, work ran on fierce heat and split-second timing. Furnaces melted scrap and alloy into blinding orange liquid, tilted carefully into giant swinging ladles. Men in heavy gear guided the pour into sand moulds that hissed and smoked as the metal cooled.',
+      "Around it, almost every other heavy giant in the valley eventually vanished. Shelton Bar Ironworks lost its steelmaking in the 1970s, and the coal pits shut down one by one. Yet when Bert Bentley photographed Goodwin's in 1963, and when cameras returned in 2007 and 2011, the furnaces were still roaring.",
+      "More than 140 years after that first colliery order, Goodwin Steel Castings still shapes huge precision castings on the same canal-side ground. Stand by Ivy House Bridge and listen to the low industrial hum. It is the living heartbeat of the Potteries' engineering past.",
     ],
     spotToday:
-      'Stand by Ivy House Lift Bridge and look across at the foundry buildings right beside the water—imagine barges unloading iron and coal at this exact wharf in 1883.',
+      'Stand beside Ivy House Lift Bridge on Ivy House Road and look across at the long foundry buildings of Goodwin Steel Castings. Molten metal has been poured on this exact canal-side plot since April 1883.',
     didYouKnow:
-      'Local industrial histories record that Goodwin’s first casting in April 1883 supplied cage guides and gig pulleys for Hanley Colliery just up the road!',
+      "Goodwin's foundry sits right next to the Caldon Canal and the old Ivy House Paper Mill, making this single corner a 140-year survivor of Stoke-on-Trent's industrial heart!",
     openQuestions: [
       {
         question:
-          'Which parts of the 1883 brick canalside wharf and early foundry bays still survive inside the modern Ivy House site?',
-        clue: 'Staffordshire Record Office holds 1927–1936 plant schedules and 1956 mill plans for Ivy House; comparing them against the 1879 and 1900 OS 25-inch maps could trace each surviving wall.',
+          "Do any of R. Goodwin & Sons' earliest 1880s pattern books or colliery order ledgers still survive?",
+        clue: 'Checking company heritage holdings alongside Stoke-on-Trent City Archives industrial deposits could reveal which Bucknall and Hanley pits ordered the earliest castings.',
+      },
+      {
+        question:
+          'How closely did Ivy House Foundry and neighbouring Eagle Pottery share canal wharves along Ivy House Road?',
+        clue: 'Comparing the 1931–1937 Aerofilms oblique views with 1963 Bert Bentley street photographs could trace the exact shared wharf walls.',
       },
     ],
     matchedFilms: [
@@ -589,21 +602,28 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     routeTier: 'core',
     themeIds: ['industry', 'pottery'],
     timelineEras: ['Georgian'],
-    tone: 'dramatic',
+    tone: 'uncanny',
     paragraphs: [
-      'People have harnessed the rushing water of the River Trent in Bucknall to turn heavy mill wheels since Tudor times. Back in 1556—while Mary I sat on the throne—two local neighbours dragged each other into the royal Chancery court after a Bucknall water-mill dam flooded a nearby coalmine.',
-      'By the 1840s and 1850s, leading Potteries makers including Ridgway and Meakin leased Bucknall Mill to grind calcined flint in circular pans. Why crush rock beside a river? Blending silky white flint powder into raw clay turned Staffordshire plates and teacups brighter, stronger, and whiter—and grinding it wet, following painter Thomas Benson’s 1726 and 1731 patent petitions, curbed the lethal dry silica dust that once ruined potters’ lungs.',
-      'Near Finney Gardens, the brick watermill known in its last decades as George Edwards’ Flint Mill stood right into the 1960s, caught in an atmospheric photograph just before road works reshaped the bank. Upstream on the Caldon Canal and River Churnet, six Grade II* listed buildings at Cheddleton Flint Mill preserve that wet-grinding world intact—a community rescue recognised in the 2001 Queen’s Birthday Honours.',
+      'Before steam engines roared, the young River Trent did the heavy lifting in Bucknall. As far back as 1327, medieval surveys listed a working water-mill in the village. By 1556, neighbours were even suing each other in court because a Bucknall water-mill had drowned a nearby coalmine!',
+      'As the Potteries boomed, those turning wheels found a vital new job. Potters needed burnt, crushed flint to make their clay bright white and strong in the kiln. Water-powered flint mills like Paddock Mill and Bucknall Mill sprang up along the mill race.',
+      "By 1846, leading pottery families like the Ridgways and Meakins were leasing the Bucknall flint mill, its dam, and its row of worker cottages. Inside the stone building, heavy chert blocks dragged raw flint around circular pans filled with water. Grinding wet kept the deadly silica dust from filling workers' lungs.",
+      "In its final chapter, the site belonged to Geoffrey Edwards & Son, known locally as George Edwards' Flint Mill. Standing right beside the mill stream near Finney Gardens, the old brick works kept its rustic look well into the twentieth century. Photographer Bert Bentley captured its weathered walls in October 1964.",
+      "Soon after Bentley's camera clicked, road widening swept the old mill buildings away. Today cars speed past Ruxley Road where the mill pool once gleamed. Yet down by the river, the same water still flows past the hollow that powered four centuries of grinding stone.",
     ],
     spotToday:
-      'Listen to the flow of the River Trent as it curves past Bucknall Park and Finney Gardens—the gentle drop in the river valley is what gave the old mill race enough power to turn its heavy wheel.',
+      "Walk near Ruxley Road and the lower edge of Bucknall Park where the River Trent winds toward the road bridge. George Edwards' Flint Mill stood right beside the mill race here until the mid-1960s.",
     didYouKnow:
-      'Tudor court papers from 1556–1558 (still preserved in The National Archives) prove there was already both a water-mill AND a coalmine working side by side in Bucknall nearly 470 years ago!',
+      "In 1556, a Bucknall water-mill caused a fierce Tudor lawsuit when its millpond leaked and flooded a neighbour's coalmine!",
     openQuestions: [
       {
         question:
-          'Did the 1556 Tudor water-mill stand on the exact river loop later occupied by George Edwards’ Flint Mill, or further upstream near Paddock Mill?',
-        clue: 'Medieval Bucknall mill charters (c. 1290) and the 1862 mill wayleave sit in Staffordshire Record Office; mapping their field boundaries against the 1845 tithe map could resolve the exact wheel-pit site.',
+          "Did the medieval water-mill recorded in Bucknall in 1327 stand on the exact same spot as George Edwards' Flint Mill?",
+        clue: 'A c.1290–1320 deed mentions a highway toward Bucknall Mill (SRO D3272/5/11/1), and 1846–1862 flint-mill leases name Pool Bank and Mill Pool; mapping those field names onto the 1845 tithe map could prove continuity.',
+      },
+      {
+        question:
+          "In which exact year did the waterwheel stop turning at George Edwards' Flint Mill before demolition?",
+        clue: 'Business records of Geoffrey Edwards & Son survive at Stoke-on-Trent City Archives (SD 1395) and may record the final grinding shift and demolition sale.',
       },
     ],
     matchedFilms: [
@@ -646,24 +666,26 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     timelineEras: ['Interwar & WWII'],
     tone: 'eerie',
     paragraphs: [
-      'During the Second World War, heavy blackout curtains sealed every front window along Leek Road after dusk. In the pitch dark, families listened for the low throb of enemy bombers hunting the factories, railways, and collieries of Stoke-on-Trent.',
-      'On the night of 23 August 1942, the war dropped straight onto Bucknall’s doorstep. A German bomb plunged into the open field right behind Heath House Lane—only a short walk from Leek Road—tearing a deep crater out of the grass and shattering roofs and windows on nearby houses.',
-      'Staffordshire Past Track preserves the stark wartime crater photograph alongside David Salt’s recollection of riding out the blast inside an Anderson shelter, convinced the aircraft had been aiming for the British Aluminium Works up the canal at Milton. Contemporary primary records show how real the threat felt: German OKW military-geographical target maps of 1941 and 1942 marked Industriestadt Hanley and Stoke-on-Trent streets, while Medical Officer of Health reports logged 2,323 A.R.P. shelter inspections in 1940, 146 in 1941, and 20 shelters plus 246 static water supplies in 1942.',
+      'During the Second World War, Stoke-on-Trent sat squarely on German target maps. Luftwaffe planners even printed detailed sheets labelling nearby Hanley as an industrial city worth hitting. Across the Potteries, wardens inspected more than two thousand air-raid shelters in 1940 alone.',
+      'For families along Trent Terrace and Heath House Lane, the war came terrifyingly close on 23 August 1942. That day, a German bomb whistled down and blasted a jagged crater into the open field behind Heath House Lane. It missed the brick rows of houses by a painfully narrow margin.',
+      'Local resident David Salt never forgot the sound and fear of that raid. Years later, he recalled huddling inside a corrugated-iron Anderson shelter while the ground shook around them. Neighbours whispered that the bomber had been aiming for the British Aluminium Works up at Milton.',
+      "Civil defence photographers hurried out to record the mud-spattered hole in the grass. Looking at that stark 1942 picture, you can see how thin the line was between survival and tragedy. A few seconds' drift in the dark sky would have wiped out whole families on Leek Road.",
+      'Today, peaceful gardens and Bucknall Park Pond sit near the ground where that blast tore open the turf. Nothing on the surface marks the spot anymore. Yet that single wartime photograph keeps one sleepless Bucknall night sharply in focus.',
     ],
     spotToday:
-      'Walk up to Heath House Lane and look out across the open green ground behind the houses—it is hard to picture a wartime bomb crater where birds and walkers pass peacefully today.',
+      'Walk to the northern end of Trent Terrace near Heath House Lane and look east across the ground toward Bucknall Park. That quiet stretch of grass and gardens sits right beside the August 1942 crater site.',
     didYouKnow:
-      'Staffordshire Past Track pairs this 23 August 1942 photograph with David Salt’s recollection of waiting out the blast in an Anderson shelter and believing the bomber aimed at the British Aluminium Works at Milton.',
+      'To protect people caught away from home during raids, Stoke-on-Trent even converted old pedestrian footpaths and railway tunnels like Campbell Place into public shelters!',
     openQuestions: [
       {
         question:
-          'Which Luftwaffe sortie dropped the 23 August 1942 bomb behind Heath House Lane, and was Milton’s British Aluminium Works on its flight path?',
-        clue: 'Local memory linked the raid to Milton, but cross-checking Stoke-on-Trent Civil Defence incident logs (1942) against RAF Air Ministry Home Security daily summaries would establish the exact aircraft track and bomb calibre.',
+          'Which exact Luftwaffe squadron dropped the 23 August 1942 bomb behind Heath House Lane, and did any other bombs fall in Bucknall that night?',
+        clue: 'Stoke-on-Trent A.R.P. incident logs at Stoke-on-Trent City Archives and wartime Home Security daily summaries at Kew (HO 199) should record the exact time and bomb count.',
       },
       {
         question:
-          'Were any windows or slates along Trent Terrace damaged in the Heath House Lane blast?',
-        clue: 'Stoke-on-Trent War Damage Commission repair schedules at Stoke-on-Trent City Archives could show which nearby Leek Road and Heath House Lane houses filed blast-damage claims.',
+          'Can the exact crater spot in the 1942 photograph be pinned to a modern garden or field edge off Heath House Lane?',
+        clue: 'Comparing the hedgerow and rooftop lines in the 1942 photo (Past Track 21244) against 1940s RAF aerial photos could fix the crater to within a few metres.',
       },
     ],
     matchedFilms: [
@@ -763,24 +785,24 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     timelineEras: ['Victorian'],
     tone: 'uplifting',
     paragraphs: [
-      'In 1845, the green fields just across the railway line were farmland carrying evocative tithe-map names: "Sandy Finney" and "Big Finney", straddling the historic Bucknall and Hanley/Shelton township boundary. Soon after, nurseryman Theophilus Cartlidge turned sixteen acres of grass and hedgerow into Finney Gardens, a bustling Victorian pleasure ground tucked right behind the valley road.',
-      'On bright summer weekends, steam trains pulled into Bucknall & Northwood Station packed with families dressed in their Sunday best. Crowds strolled past prize-winning rose beds, cheered on runners and cricketers—part of the Potteries sporting culture examined by Martyn Dean Cooke in Midland History—and gathered around gleaming brass bands competing for prizes, including a major August 1877 contest reported in The Musical Times.',
-      'In 1935, city engineers tipped 3,668 tons of earth and ash to level part of the old ground, and in 1956 the seventeen-acre Bucknall Park opened right alongside. With its bowling greens, sports pitches, and tree-rimmed wildlife pond, the valley’s Victorian holiday spirit still lives on every sunny afternoon.',
+      'Back in the 1860s, a local nurseryman named Theophilus Cartlidge had a bold idea. He took sixteen acres of green valley fields near Bucknall and turned them into Finney Gardens. Soon, families were pouring in every summer weekend for fresh air and fun.',
+      'On gala days, the gardens burst with noise and colour. Visitors strolled past prize rose beds, cheered cricket matches, and gathered round gleaming brass bands competing for trophies. In 1891, local printers Allbut & Daniel brought roughly a thousand guests for their annual sports day, led by the Hanley Excelsior Prize Band.',
+      'Finney Gardens was famous for serious footracing, too. Sprinters chased cash prizes in a 120-yard handicap in 1879. Twenty years later, on 26 June 1899, a crowd of 1,500 packed the track. They came to watch champion runners Len Hurst and F. E. Bacon battle over ten gruelling miles.',
+      'That duel was so big it made sports news all the way in New York. Yet running a huge pleasure ground was a tough way to make a living. Proprietor Mary Price went bankrupt in 1890, and nurseryman A. Barker had to step in to revive the flower beds in 1893.',
+      'By the 1920s, the Victorian crowds were gone and the council began tipping earth and ash to level the hollow. Thousands of tons went in during 1935, paving the way for modern playing fields and Bucknall Park. Even today, the New Finney Gardens pub on the corner keeps that joyful old name alive.',
     ],
     spotToday:
-      'Walk into Bucknall Park to see the pond and open lawns, and spot "The New Finney Gardens" pub on Bucknall Road—still keeping the 1845 field name alive!',
+      'Walk past the New Finney Gardens pub on Bucknall Road and look across toward Bucknall Park. You are standing right on the edge of the old sixteen-acre Victorian pleasure ground.',
     didYouKnow:
-      'In 1935, Stoke-on-Trent’s city engineers recorded tipping 3,668 tons of earth and ash to level part of the old Finney Gardens ground before the modern park and sports fields took shape.',
+      'To flatten the old Victorian hollow into modern sports pitches, Stoke-on-Trent tipped 408 cartloads in 1925 and another 3,668 tons of earth and ash in 1935!',
     openQuestions: [
       {
-        question:
-          'Which exact fields on the 1845 Bucknall & Bagnall and Hanley & Shelton tithe awards formed "Sandy Finney" and "Big Finney"?',
-        clue: 'Both township tithe maps survive, but side-by-side plot-number comparison of the original schedules is still needed to pin the exact township boundary line across the old pleasure grounds.',
+        question: "Where exactly did the 1899 running track sit under today's park and streets?",
+        clue: 'Overlaying late-Victorian large-scale maps onto modern Bucknall Park and the old police athletic ground photo from 1964 could pinpoint the exact oval.',
       },
       {
-        question:
-          'When did the 7¼-inch gauge Finney Gardens Miniature Railway in Bucknall Park open and make its final run?',
-        clue: 'Surviving archival film footage captures steam trains running beside Finney Gardens, while Stoke-on-Trent City Council parks committee minutes should hold the operating lease dates.',
+        question: 'Who won the big August 1877 brass band contest at Finney Gardens?',
+        clue: 'The Musical Times noted the contest on 1 August 1877; checking Staffordshire Sentinel reports from that same week should name the winning band and test pieces.',
       },
     ],
     matchedFilms: [
@@ -911,21 +933,23 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     routeTier: 'core',
     themeIds: ['canal'],
     timelineEras: ['Deep Time & Early', 'Modern'],
-    tone: 'uplifting',
+    tone: 'everyday',
     paragraphs: [
-      'Before the River Trent widens into England’s third-longest river—rolling past Burton and Nottingham all the way to the North Sea—it slips through Bucknall as a bright, winding stream narrow enough for a Pooh-stick race. Over the shallow valley floor of Devensian sand, gravel, and river alluvium, the water sparkles between alder banks right behind Leek Road.',
-      'For centuries, this young river shaped everything built beside it. Medieval Cistercian monks at Hulton Abbey channelled its flow into fishponds, Tudor millers raised dams to turn heavy waterwheels, and by 1733 "Abbey Bridge" carried packhorses and carts safely across on the road to Hanley.',
-      'When Victorian railway engineers arrived in 1859, they threw a sturdy brick-and-iron bridge straight across the Trent. Even today, after heavy rain, the river remembers its ancient floodplain through Bucknall Park and Waterside Park—monitored by Environment Agency gauges and statutory water-quality consents, such as Severn Trent Water’s July 2004 storm overflow notice behind Leek Road, as the urban stream begins its 185-mile journey to the sea.',
+      'Most people picture the River Trent as a broad, slow giant sweeping past Nottingham and Newark. Yet here at Bucknall, only miles from its moorland springs, the Trent is still young and narrow. You can toss a stone straight across it from the bank of Bucknall Park.',
+      'People have followed this little stream for thousands of years. Ancient Celtic speakers called it Trisantona, and prehistoric flint tools have been found along the valley floor. By the 1570s, cattle grazed beside the water on the green meadows of Trent Hay Farm.',
+      "As industry crowded into the Potteries, the young river worked hard and took a beating. It turned Bucknall's flint-mill wheels, carried away factory runoff, and sometimes burst its banks after heavy rain. In 1936 and 1956, river boards stepped in to manage the channel and tackle pollution.",
+      "Even the river's path was reshaped by human hands. In 1972, engineers straightened and realigned the channel through Bucknall to curb flooding near Leek Road. Today, an Environment Agency river gauge at Bucknall watches every centimetre of rising rainwater.",
+      'Stand on the footbridge in Bucknall Park after a shower and watch the brown water hurry south under the old railway arches. It passes right beneath the southern end of Trent Terrace on its 185-mile journey to the sea. Every great river has to start somewhere, and the Trent grows up right here.',
     ],
     spotToday:
-      'Stand on the footbridges in Bucknall Park or beside Waterside Park and watch the water heading south—every drop you see is starting a 185-mile journey to the sea!',
+      "Walk into Bucknall Park and pause on the footbridge over the River Trent. You can also look over Bucknall Bridge at the south end of Trent Terrace to see England's third-longest river while it is still a small stream.",
     didYouKnow:
-      'The River Trent is the third-longest river in the United Kingdom—and here in Bucknall it is still young enough to jump across in places further upstream!',
+      "The river's ancient Celtic name, Trisantona, is more than two thousand years old—and it gave Trent Terrace its name!",
     openQuestions: [
       {
         question:
-          'Does any masonry from the 1733 "Abbey Bridge" survive beneath the modern road crossing on Leek Road?',
-        clue: 'County bridge repair orders and Trent River Board channel-widening files from 1956 at Staffordshire Record Office may record whether the eighteenth-century arch was encased or rebuilt.',
+          'Where exactly did the old meandering loop of the River Trent run before the 1972 realignment at Bucknall?',
+        clue: "Comparing Bert Bentley's October 1964 river photographs (Past Track 33007) against modern satellite maps and 1972 flood-works notices can trace the abandoned bends.",
       },
     ],
     matchedFilms: [
@@ -959,26 +983,28 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     routeTier: 'core',
     themeIds: ['corridor'],
     timelineEras: ['Georgian', 'Edwardian & WWI'],
-    tone: 'investigative',
+    tone: 'everyday',
     paragraphs: [
-      'More than two centuries ago, travelling between Hanley, Bucknall, and Leek meant bumping over narrow, muddy lanes rutted by coal carts. Parliamentary Turnpike Acts of 1759, 1763, 1765, 1771, 1792, and 1813—for the Hanley & Bucknall Turnpike Trust, whose accounts survive from 1822 to 1875—cut a stone-metalled highway through the valley. Under the 1840 Stoke-to-Endon Act, the new road from Glebe Street opened by 1842, with its railway bridge added in 1868.',
-      'For more than a century, this stretch wasn’t called Leek Road at all. Old maps and directories name it Abbey Road, lined with distinct rows such as Trent Terrace and Abbey Terrace. In the early 1950s—recorded in Stoke-on-Trent’s official March 1955 street-renaming booklet—the council absorbed Abbey Road and its terraces into one continuous Leek Road numbered in the 900s and 1000s. Official London Gazette orders later banned right-hand turns into Heath House Lane from February 1968 and authorised a 1999 highway stopping-up order for flats beside the corner.',
-      'Everyday travel shifted just as sharply over the twentieth century. Between 1897 and 1932, electric tramways run by the Potteries Electric Traction Company clattered along Leek Road and Joiners Square under the 1897 and 1902 Light Railways Orders before Ministry of Transport abandonment orders in 1926 and 1928 and a 1932 Chancery reorganisation handed the routes to Potteries Motor Traction buses. Once passenger steam trains stopped in 1956, colourful local operators took over—caught in July 1979 as a Stoniers bus climbed the hump of Ivy House Bridge between Hanley and Bucknall.',
+      'Today, traffic pours non-stop along Leek Road between Hanley and Bucknall. Back in 1771, though, Parliament had to set up a turnpike trust just to keep this muddy track passable. Travellers paid tolls at gates to help fund stone surfacing and a stronger Bucknall Bridge in 1830.',
+      "For decades, this stretch went by several different names. People lived on Abbey Road, Trent Terrace, or Abbey Terrace rather than Leek Road. Only in Stoke-on-Trent's post-war renaming, alongside road plans by March 1955, did all three merge into one long numbered Leek Road.",
+      'Real working lives unfolded right along the old turnpike frontage. On 2 September 1884, a machinist named Elijah Brookes of 29 Abbey Road registered his own metal toasting-fork design. Neighbours walked past blacksmiths, wheelwrights, and corner shops on their way to work.',
+      'Public transport transformed the road twice in a single lifetime. Electric tramway plans reached Bucknall Road and Ivy House Road in 1895, before motor buses took over after 1923. By the 1950s and 1970s, bright Stoniers buses were climbing Ivy House Bridge every day.',
+      'As cars multiplied, the road grew busier and tighter at the terrace corners. In February 1968, Stoke-on-Trent banned right turns from Leek Road into Heath House Lane to cut crashes. Stand on the pavement today and you are watching two and a half centuries of travel still rolling past.',
     ],
     spotToday:
-      'Notice the gentle rise as you cross Ivy House Bridge toward Hanley—buses, horse carts, and turnpike travellers have been climbing that exact hump over the canal for nearly two centuries.',
+      'Stand near Ivy House Bridge or the front pavement of Trent Terrace along the A5009. Picture horse-drawn carts paying tolls in the 1820s, followed by Stoniers buses breasting the same rise in 1979.',
     didYouKnow:
-      'In 1884, a machinist named Elijah Brookes at 29 Abbey Road (now part of Leek Road) registered a Board of Trade metal-goods design for toasting forks—the earliest National Archives tradesman record on this stretch!',
+      'Back in November 1953, a resident at 1039 Leek Road named George Ronald Bourne was already a registered member of the British Interplanetary Society!',
     openQuestions: [
       {
         question:
-          'Where exactly did the Hanley & Bucknall Turnpike tollbar gatehouse stand along the corridor?',
-        clue: 'Surviving Turnpike Trust accounts (1822–1875) at Staffordshire Record Office and the 1838–1842 tithe map may pinpoint the tollhouse plot along the Abbey Road stretch.',
+          'On which exact date did Stoke-on-Trent Council issue the street-renaming notice turning Trent Terrace into 938–1018 Leek Road?',
+        clue: 'Stoke-on-Trent City Archives holds 1950s electoral registers for Ward 28 alongside 1940 and 1953 gas-main plans that can pinpoint the exact switchover year.',
       },
       {
         question:
-          'What exact month and year did individual Trent Terrace doors switch from low 1–81 numbers to 938–1018 Leek Road?',
-        clue: 'Stoke-on-Trent’s March 1955 street-renaming booklet records the absorption, while 1950s Ward 28 electoral registers at Stoke-on-Trent City Archives can narrow the changeover year by year.',
+          'Where did the nearest Hanley & Bucknall Turnpike tollhouse stand along the corridor?',
+        clue: 'Annual accounts of the Hanley & Bucknall Turnpike Trust survive for 1822–1875 at Staffordshire Record Office (Q/RUt/3/31/1-51) and may name the toll-collectors and gate sites.',
       },
     ],
     matchedFilms: [
@@ -1069,21 +1095,28 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     routeTier: 'core',
     themeIds: ['canal'],
     timelineEras: ['Georgian'],
-    tone: 'everyday',
+    tone: 'investigative',
     paragraphs: [
-      'Here is a classic canal puzzle. A traditional narrowboat is only 7 feet wide, yet it stretches up to 70 feet long—longer than two double-decker buses. On a tight waterway like the Caldon Canal, there is simply no room for an ordinary U-turn.',
-      'To solve the problem, eighteenth-century canal builders dug special wide bays into the bank called winding holes. In traditional canal speech, "winding" rhymes with the breeze—"wind-ing"—recalling how boatmen eased the bow into the notch and used wind and wooden pole to swing the stern right round. Just north-west of Bucknall at Birches Head, a textbook winding hole still bites cleanly into the towpath edge.',
-      'Walk that same quiet stretch north of Cromer Road Bridge and you will spot another everyday survivor: a weathered cast-iron canal milemarker bolted beside the path. When boatmen were paid strictly by the mile and toll clerks checked every load, sturdy iron posts measured out a working life one mile at a time.',
+      "Walk the Caldon Canal towpath near Birches Head and watch the water suddenly widen. That broad curve is a winding hole, pronouncing 'wind' like the breeze. Canal engineers dug it so seventy-foot narrowboats could swing all the way around without jamming the cut.",
+      'Why did boatmen need to turn right here? Barges delivered coal, clay, and stone to wharves along Bucknall and Northwood, then had to head back toward Etruria. Without a wide turning basin, a heavily loaded boat would have been stuck reversing for miles.',
+      "Every mile along the towpath carried its own iron accountant. Cast-iron mileposts stood beside the water so toll clerks could charge boats by exact distance. A September 1954 photograph shows one local post clearly reading 'Etruria 3 Miles' and 'Uttoxeter 17 Miles'.",
+      'Those simple numbers tell a story of forgotten geography. Uttoxeter had been linked by a branch canal that closed in 1849, yet the iron signs kept pointing toward it for over a century. Boatmen still used the sturdy posts to judge their pace before dark.',
+      'Today, the coal barges are long gone, and walkers stride past the old markers in seconds. Volunteers repainted the surviving iron plates in crisp black and white so anyone can read them. Pause at Birches Head winding hole and you can still watch leisure boats perform that exact slow turn.',
     ],
     spotToday:
-      'Walk along the Caldon Canal towpath north of Cromer Road Bridge toward Birches Head—see who can spot the cast-iron milemarker first, then look for the extra-wide turning bay in the water.',
+      'Walk north along the Caldon Canal towpath from Northwood toward Birches Head. Look for the widened turning basin on the water and keep your eyes peeled for the cast-iron milemarker beside the path.',
     didYouKnow:
-      'In traditional canal usage, "winding" in "winding hole" is pronounced to rhyme with "wind" (the breeze) rather than "find"—recalling how boatmen worked with the breeze and a pole to swing a narrowboat’s bow round!',
+      "Canal folk call a turning basin a 'winding hole'—pronounced like a gust of wind—because boatmen used the breeze to help swing a long hull round!",
     openQuestions: [
       {
         question:
-          'Which Staffordshire foundry cast the iron milemarkers along the Bucknall-to-Birches-Head stretch of the Caldon Canal?',
-        clue: 'Surviving Trent & Mersey and Caldon Canal cast-iron mileposts carry distinctive foundry lettering; comparing the Birches Head post against Canal & River Trust milepost records from 1969 could identify the maker.',
+          'Which foundry cast the surviving Caldon Canal mileposts between Etruria and Milton?',
+        clue: 'Canal & River Trust archive photographs (BW192 and BW200) and Milestone Society surveys record slight lettering differences across posts; checking Trent & Mersey Canal committee ledgers may name the ironfounder.',
+      },
+      {
+        question:
+          'When was the Birches Head winding hole last dredged to full narrowboat turning depth?',
+        clue: 'Caldon & Uttoxeter Canals Trust maintenance logs and Canal & River Trust stoppages notices track dredging campaigns along the Northwood–Birches Head pound.',
       },
     ],
     matchedFilms: [
@@ -1199,24 +1232,26 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     timelineEras: ['Medieval', 'Modern'],
     tone: 'investigative',
     paragraphs: [
-      'Across Bucknall, Northwood, and the Trent Valley corridor, 66 official statutory heritage designations quietly map what survived the bulldozer. Closest to Leek Road sits the Caldon Canal Conservation Area, safeguarded by Stoke-on-Trent City Council through a 1995 Article 4 direction and December 2022 re-designation to protect its brick towpath walls, locks, and bridges less than 500 metres west of Trent Terrace.',
-      'Look closer on Historic England’s National Heritage List and the surviving landmarks range from soaring industrial brick to rural timber and stone. Fifty-two Grade II listed buildings and six Grade II* flint-mill buildings at Cheddleton stand alongside the Pair of Bottle Ovens at Johnson’s Pottery, Allied Insulators’ pot bank, Hanley St Luke’s infant school, All Saints and Holy Trinity churches, Eaves Farmhouse, Brookhouse Lane Farmhouse, and Abbey Farmhouse.',
-      'Four nationally protected Scheduled Monuments anchor the valley’s deepest layers: Hulton Abbey, where Cistercian monks arrived in 1219 under Henry de Audley, plus Simfields Moated Site, Lawn Farm Moated Site, and Consall Lime Kilns. Nearby, Grade II Ford Hayes Farmhouse preserves the birthplace of Primitive Methodist co-founder Hugh Bourne, while Abbey Farmhouse on Birches Head Road folds earlier coursed rubble walling—linked by local tradition to Hulton Abbey—inside an eighteenth- and early nineteenth-century farmhouse shell.',
+      'Walk between Hanley, Bucknall, and Abbey Hulton and the scenery looks ordinary at first glance. Look a little closer, though, and the valley is packed with legal protection. In all, 66 officially listed buildings, ancient monuments, and conservation zones guard its past.',
+      'The oldest survivor lies hidden under grass at Hulton Abbey. Cistercian monks arrived here in 1219 under Henry de Audley and stayed until King Henry VIII closed the abbey in 1538. Today its stone foundations are one of four Scheduled Monuments in the corridor.',
+      'A different kind of treasure runs right beside Leek Road. In September 1993, Stoke-on-Trent declared its stretch of the Caldon Canal a Conservation Area, and Staffordshire Moorlands followed in 1996. Brick spans like Cromer Road Bridge and Birches Head Bridge keep their old stonework safe under those rules.',
+      'Across the wider valley, the list keeps growing. All 52 Grade II Listed Buildings stand alongside six Grade II* buildings and three Conservation Areas. Down at the western edge sits Hanley Park, opened in 1897 as a Grade II* Registered Park and Garden designed by Thomas Mawson.',
+      'Protecting these places is never a finished job. Weather, ivy, and tight budgets still threaten old canal bridges and abbey stone every winter. Yet every plaque, wall, and towpath arch proves how much history survives right outside our front doors.',
     ],
     spotToday:
-      'Stand on Cromer Road Bridge over the Caldon Canal to see the red-brick towpath wall inside the Caldon Canal Conservation Area, then switch on the Statutory Heritage layer on the Historic Map to inspect all 66 protected sites.',
+      'Walk across Cromer Road Bridge over the Caldon Canal in Northwood, then trace the towpath toward Birches Head. Every brick arch and stone coping along this reach sits inside the protected Conservation Area.',
     didYouKnow:
-      'The Statutory Heritage layer plots 66 verified designations across the corridor—3 Conservation Areas (two Caldon Canal zones and Hanley Park), 1 Grade II* Registered Park and Garden (Hanley Park), 6 Grade II* listed buildings (Cheddleton Flint Mill), 52 Grade II listed buildings (including Church of St Chad and Bagnall village plus Hazlehurst Aqueduct and Froghall Wharf), and 4 Scheduled Monuments (Hulton Abbey, Simfields Moated Site, Lawn Farm Moated Site, and Consall Lime Kilns).',
+      'Archaeologists digging at Hulton Abbey uncovered ninety-one medieval burials, a rare wax chalice, wooden wands, and even prehistoric flint tools!',
     openQuestions: [
       {
         question:
-          'Does the coursed rubble stone inside Grade II Abbey Farmhouse on Birches Head Road actually come from demolished Hulton Abbey masonry?',
-        clue: 'Historic England’s listing notes the early rubble phase and local tradition, but no architectural stone-matching survey has yet proven a direct quarry or abbey-stone match.',
+          'Which listed bridges and abbey walls along the corridor currently need the most urgent stone repairs?',
+        clue: "Potteries Heritage Society's 2026 Heritage at Risk report highlights both Hulton Abbey and stretches of the Caldon Canal for conservation monitoring.",
       },
       {
         question:
-          'Why did Victorian brick terraces along Leek Road itself—including Trent Terrace—remain outside the Caldon Canal Conservation Area boundary?',
-        clue: 'Stoke-on-Trent City Council’s 2012 Conservation Area Appraisal focuses on the waterway’s immediate visual envelope; checking the 2022 Section 69 boundary review papers could clarify how the eastern edge was drawn.',
+          "Was Hulton Abbey's famous 1223 foundation charter really written in 1223, or copied decades later?",
+        clue: 'Historian John Tomkinson (1994) and the Staffordshire Place-Names survey flagged textual anomalies suggesting a later medieval forgery; comparing original Audley charters could clarify why it was drafted.',
       },
     ],
     matchedFilms: [
@@ -1676,24 +1711,26 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     timelineEras: ['Victorian', 'Post-War'],
     tone: 'dramatic',
     paragraphs: [
-      'Ordinary people along the Leek Road corridor fought hard for fairer wages and breathable air. In July and August 1842, severe industrial distress triggered coalfield strikes within ten miles of Hanley and the dramatic 13–15 August Crown Bank Chartist riots. Queen Victoria’s Royal Proclamation, Home Office disturbance files, and the October 1842 Stafford Special Commission trials—debated in Parliament in March 1843—set the stage for decades of mutual-aid societies, the 20,000-worker 1900 Potteries Earthenware Strike, the 1912 and 1926 coal disputes, and Britain’s first National Joint Industrial (Whitley) Council in pottery in 1918.',
-      'A century later, the fight turned to the soot hanging over every washing line from bottle ovens, collieries, and the Cromer Road refuse destructor. Leading the clean-air campaign was Trent Terrace’s own resident Alderman George James Timmis of No. 61—Lord Mayor of Stoke-on-Trent in 1937–1938, awarded the O.B.E. in 1946, and Vice-President of the National Smoke Abatement Society from 1947 to 1957.',
-      'Backed by sanitary reports stretching back to Dr Edward Ballard’s 1872 Hanley inspection and parliamentary debates on the Clean Air Act and River Trent pollution, Stoke-on-Trent rolled out smoke-control orders through the 1960s. Bit by bit, the thick coal-smoke haze that had blanketed Bucknall and Hanley for two centuries lifted.',
+      'By August 1842, wage cuts and hunger had pushed the Potteries to breaking point. On 13 August, Queen Victoria issued a stern royal warning against crowds entering mines or factories. She even offered a fifty-pound reward for help catching the ringleaders.',
+      'Over the next two days, huge crowds packed Crown Bank in Hanley. Radical speaker Thomas Cooper stood before striking workers who wanted fair pay and the vote. Within hours, anger boiled over into something no speaker could control.',
+      "On 14 and 15 August, flames lit the night sky across Hanley, Shelton, and Stoke. Rioters set fire to Earl Granville's colliery office in Stoke and torched the home of his agent, Mr Forrester. In Hanley, William Parker's house burned too, while Cooper watched in shock from the streets.",
+      "The payback was fast and harsh. In October 1842, special judges sat at Stafford to try the accused. Elijah Simpson faced trial for burning William Parker's home, while James Slack was sentenced to ten years' transportation for firing Earl Granville's office.",
+      'Behind the court verdicts sat broken families. Dinah Slack sent a desperate plea begging the government to spare James from exile across the sea. Months later, in February 1843, Lord Ashley told Parliament that the house-burnings could not be ignored. Around the same time, government inspectors had examined 150 Potteries children working in local pits and potbanks.',
     ],
     spotToday:
-      'Walk past Trent Terrace on Leek Road—where clean-air campaigner and Lord Mayor Alderman George Timmis lived at No. 61—and look west toward Cromer Road, where Bert Bentley photographed the old refuse destructor chimney in 1964.',
+      'Walk up to Crown Bank in Hanley and look out across the valley toward Shelton and Stoke. It is hard to picture those quiet streets packed with angry strikers and glowing with fire in August 1842.',
     didYouKnow:
-      'Trent Terrace resident Alderman George James Timmis represented Stoke-on-Trent at national smoke-abatement conferences in Harrogate and served as Vice-President of the National Smoke Abatement Society from 1947 to 1957!',
+      'Radical speaker Thomas Cooper later wrote a vivid eyewitness account of those fiery Hanley nights in his 1872 autobiography!',
     openQuestions: [
       {
         question:
-          'Which house on modern Leek Road corresponds to Alderman George James Timmis’s wartime address at 61 Trent Terrace?',
-        clue: 'Because Trent Terrace was renumbered into 938–1018 Leek Road in the early 1950s, matching 61 Trent Terrace requires checking the 1950s Ward 28 electoral registers or Inland Revenue valuation plans.',
+          "Did Dinah Slack's 1842 mercy petition save James Slack from ten years' transportation?",
+        clue: 'Her original petition survives at The National Archives in Kew (HO 18/89/62) and can be checked alongside Tasmanian convict shipping lists.',
       },
       {
         question:
-          'Did any Bucknall or Abbey Road miners appear among the defendants tried at the October 1842 Stafford Special Commission?',
-        clue: 'Home Office disturbance bundles and Assize indictments in The National Archives name individual defendants by parish; full transcription of the Bucknall and Hanley entries remains open.',
+          'Did Thomas Cooper also address striking miners on the open fields near Hanley Deep Pit on 13 August 1842?',
+        clue: 'Local historian Fred Hughes recounts a rally on the fields that are now Hanley Forest Park; checking August 1842 Staffordshire Advertiser reports can verify the exact site.',
       },
     ],
     matchedFilms: [
@@ -1831,24 +1868,26 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     timelineEras: ['Victorian', 'Edwardian & WWI'],
     tone: 'uplifting',
     paragraphs: [
-      'Just west of the Caldon Canal, Northwood began as a Georgian hamlet along Keelings Lane, where deeds from 1784 to 1854 trace cottages raised on manor waste and potter William Ridgway’s pre-1829 settlement. Soon Holy Trinity Church (1848) and a cluster of National, Methodist, and Council schools filled the hillside with children’s voices. From elementary classrooms at Broom Street, Cauldon Road, Glass Street, Wellington Road, and Eastwood Vale—where an 1888–1911 infants punishment book still survives—youngsters climbed into Hanley School of Design, Hanley Higher Grade School, the Potteries Pupil Teachers’ Centre, and Hanley High School, even after mining subsidence forced £22,000 of concrete underpinning in 1937 and wartime displacement by April 1945.',
-      'In 1907, Northwood Park opened to celebrate the fiftieth anniversary of Hanley’s 1857 Charter of Incorporation. Its formal walks, clipped bowling greens, and sunlit lawns gave potters’ families breathing room framed by crisp Edwardian brick terraces along Park Terrace, Baskerville Road, and Eaton Street. Neighbouring Northwood Stadium later carried that civic sporting pride into the modern era.',
-      'Immediately west of Northwood ran the North Staffordshire Railway’s busy Potteries Loop Line, linking Hanley, Etruria, Burslem, and Tunstall right alongside the Biddulph Valley line across the canal. ATV Midlands television cameras caught the Loop Line’s final passenger months on 23 September 1964, while Wesleyan baptism registers and Board of Education files preserve the chapel and school rhythms along Keelings Road.',
+      'Look across the green lawns of Northwood Park today and you see the heart of a proud Hanley neighbourhood. Long before the park gates opened, Northwood began as a small hillside hamlet. Potters like William Ridgway bought plots along Keelings Lane as early as 1815.',
+      'As rows of brick cottages filled the slopes, families needed classrooms for their children. Architects drew up plans for Northwood National School in 1857, and new church, council, and nursery schools soon followed. Generations of local boys and girls learned to read and write within earshot of the potbanks.',
+      'The big celebration arrived in 1907, fifty years after Hanley won its Royal Charter in 1857. To mark the golden jubilee, the town laid out Northwood Park with neat paths, bowling greens, and flower beds. Postcards from 1910 show families strolling past Park Terrace in their Sunday best.',
+      'Working life was never far away. Around Broom Street, bottle ovens smoked right beside terraced streets, while friendly societies and co-ops helped families save pennies for hard times. In 1900, twenty thousand Potteries workers walked out in a bitter earthenware strike.',
+      'Trains once curved around the edge of the district on the Potteries Loop Line, linking Hanley to Ford Green and Smallthorne. When the Loop Line closed in 1964, tracks gave way to roads and paths. Yet Northwood Park still welcomes children and dog walkers more than a century on.',
     ],
     spotToday:
-      'Cross the Caldon Canal at Cromer Road Bridge and walk five minutes west into Northwood Park—look for the Edwardian brick terraces along Park Terrace and Keelings Road that have watched over the park since its 1907 jubilee opening.',
+      'Stroll through Northwood Park and look out toward Park Terrace and Keelings Lane. Notice how the Victorian terraced streets still frame the 1907 jubilee lawns.',
     didYouKnow:
-      'Northwood Park opened in 1907 specifically to celebrate the golden jubilee of Hanley’s 1857 Charter of Incorporation—and ATV Midlands filmed the nearby Potteries Loop Line’s last passenger trains on 23 September 1964!',
+      'Even though Northwood Park has stood since 1907, it is not on the national listed-parks register—only neighbouring Holy Trinity Church holds a Grade II listing!',
     openQuestions: [
       {
         question:
-          'Where along Keelings Lane did William Ridgway’s earliest pre-1829 Northwood cottages stand before Edwardian streets swallowed the hamlet?',
-        clue: 'Staffordshire Record Office deeds (1784–1854) describe messuages built on manor waste; overlaying those abuttals onto the 1879 OS 25-inch sheet could map the original hamlet footprint.',
+          'Do any original 1907 opening-day photographs of Mayor Alderman T. Hampton at Northwood Park survive in local collections?',
+        clue: "Local history notes record the park's opening on 23 May 1907; checking May 1907 editions of the Staffordshire Sentinel at Stoke-on-Trent City Archives could turn up speeches and crowd photos.",
       },
       {
         question:
-          'Which individual boys from Bucknall and Northwood attended Hanley High School during its post-1945 subsidence displacement?',
-        clue: 'Hansard confirms the displacement in April 1945, while surviving Hanley High School admission registers at Stoke-on-Trent City Archives could trace corridor pupils.',
+          'Which exact Northwood classrooms suffered mining subsidence damage before Hanley High School relocated?',
+        clue: 'Education files at Kew (ED 35/5916) and Staffordshire Record Office school logbooks track subsidence repairs across Northwood and Hanley.',
       },
     ],
     matchedFilms: [
@@ -2894,21 +2933,27 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     routeTier: 'extension',
     themeIds: ['corridor', 'village'],
     timelineEras: ['Edwardian & WWI', 'Interwar & WWII'],
-    tone: 'eerie',
+    tone: 'uncanny',
     paragraphs: [
-      'Across both World Wars, blackout curtains, ration books, and emergency statutes turned the Leek Road corridor into a watched home front. During the First World War, Stoke-on-Trent Medical Officer of Health reports for 1914 and 1917 sit beside the 18 April 1916 Staffordshire Defence of the Realm Liquor Control Order, July–August 1916 Commons questions on Stoke-on-Trent’s Military Service Tribunal, the 12 March 1918 Commons question over the Hanley food-control prosecution of Eliza Bancaster of Brassington Farm, Ubberley, the July 1918 Fuel and Lighting Order debate, and Ministry of Labour interrupted-apprenticeship records for Hanley.',
-      'In the Second World War, Home Office, Ministry of Works, Board of Education, and War Office files reveal a shadowed defence network beneath familiar streets: public tunnel shelters at Campbell Place and the Clough Street covered footpath, Staffordshire air-raid wardens posts, Stoke-on-Trent Local Education Authority evacuation and nursery files, the 13th Battalion North Staffordshire Home Guard and Hanley Boards 1–2 Home Guard medical registers, Staffordshire Women’s Voluntary Service civil defence reports and Women’s Land Army records, the 1941–1943 National Farm Survey, and the December 1943 Royal Ordnance Factory Swynnerton burning-ground explosion report.',
-      'Stoke-on-Trent Medical Officer of Health reports log 2,323 Air Raid Precautions public shelter inspections in 1940, 146 in 1941, and 20 shelters plus 246 static water supplies in 1942. Meanwhile, the 1940 Cassel Hospital and Haywood Hospital reports document the Ash Hall evacuation and Hanley Air Raid Warden’s Service—even as German military target maps of 1941–1942 marked Industriestadt Hanley in cold red ink. Wartime London Gazette honours recognised Deputy Air Raid Precautions Controller Captain Thomas Lockett, Inspector William Edward Singleton, and Emergency Road Transport Manager William Arthur Calderbank.',
+      'High on the ridge above Bucknall, off Ash Bank Road in Werrington parish, stands Ash Hall. Local potter Job Meigh built the stone mansion around 1841 to show off his wealth. By 1929, guests were dining there as a smart country golf hotel.',
+      'Then, on 12 November 1940, the war changed the house overnight. Bombs were falling near Kent, so the Cassel Hospital for Functional Nervous Disorders packed up and moved north. Its wartime address simply read Ash Hall, Bucknall, telephone Ash Bank 215.',
+      'This was nothing like the brick fever wards over on Eaves Lane, and nothing like a locked Victorian asylum. Between thirty and thirty-four patients stayed in the mansion at a time, with ninety going home in 1941 alone. They tended flower beds, dug vegetable plots, and built things in a craft workshop.',
+      "Evenings inside the old mansion had an almost dreamlike calm. Patients borrowed books from the library, watched weekly cinema shows, danced country reels, and joined women's Keep Fit classes. From the drive outside, it must have looked like a quiet country retreat.",
+      'Yet behind those polite routines sat the sharp edge of 1940s psychiatry. Doctors C. H. Rogerson and Berta Andratschke tested early electric shock treatment there, reviewing its results in 1944. Alongside them worked T. F. Main, who later reshaped British mental health care before the hospital left Ash Hall in late 1947.',
     ],
     spotToday:
-      'Pause at Bucknall War Memorial beside St Mary’s Church on Werrington Road, then look west toward Hanley—mapped on German OKW target sheets in 1941–1942—and east up the ridge to Ash Hall, where Cassel Hospital sheltered wartime patients.',
+      'Head up Ash Bank Road into Werrington parish to see the stone lodge and approach to Ash Hall overlooking the Trent valley. Keep it distinct from the former Bucknall Hospital fever wards down on Eaves Lane.',
     didYouKnow:
-      'Between 1940 and 1942, Stoke-on-Trent’s public health inspectors carried out 2,489 Air Raid Precautions shelter inspections and checked 246 static water supplies used for firefighting during air raids.',
+      'Before wartime doctors moved in, Ash Hall was a luxury golf hotel whose 1929 dinner menu still survives at Keele University!',
     openQuestions: [
       {
+        question: 'Did Bucknall villagers mix with the evacuated Cassel patients during the war?',
+        clue: 'The hospital ran weekly cinema nights, gardens, and country dancing at Ash Hall from 1940 to 1947; wartime editions of the Evening Sentinel may record local concerts or Red Cross visits.',
+      },
+      {
         question:
-          'Where along Bucknall and Abbey Road were the nearest public street shelters and static water tanks to Trent Terrace in 1940–1942?',
-        clue: 'Stoke-on-Trent City Archives Civil Defence Committee maps and ARP warden post schedules can pinpoint individual street-level shelters.',
+          "What happened to the patients' workshop and gardens after the hospital moved to London in December 1947?",
+        clue: 'Comparing the 1946–1948 Cassel archive at the Planned Environment Therapy Archive with post-war estate photos could trace how the house changed back.',
       },
     ],
     matchedFilms: [

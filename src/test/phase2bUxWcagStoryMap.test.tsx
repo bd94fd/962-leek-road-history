@@ -100,7 +100,7 @@ describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
     expect(hospitalPlate?.imageFile).toContain('commons_1902_bucknall_hospital_plan');
   });
 
-  it('uses verified landscape covers for the 5 swapped stories and keeps secret-wwi-gas-depot hook factual with 3 paragraphs', () => {
+  it('uses verified landscape covers for the 5 swapped stories and keeps secret-wwi-gas-depot factual with 4–6 paragraphs', () => {
     const expectedCovers: Record<string, string> = {
       'corridor-nonconformist-chapels': 'va_o17245_bethesda_methodist_chapel.jpg',
       'corridor-friendly-societies-unions-whitley-council':
@@ -123,9 +123,11 @@ describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
 
     const gasStory = LOCAL_STORIES.find((s) => s.id === 'secret-wwi-gas-depot');
     expect(gasStory).toBeDefined();
-    expect(gasStory?.paragraphs).toHaveLength(3);
-    expect(gasStory?.hook).toContain('650,000');
-    expect(gasStory?.hook).toContain('459');
+    expect(gasStory?.paragraphs.length).toBeGreaterThanOrEqual(4);
+    expect(gasStory?.paragraphs.length).toBeLessThanOrEqual(6);
+    const gasStoryText = `${gasStory?.title ?? ''} ${gasStory?.hook ?? ''} ${(gasStory?.paragraphs ?? []).join(' ')}`;
+    expect(gasStoryText).toContain('650,000');
+    expect(gasStoryText).toContain('459');
   });
 
   it('satisfies WCAG 2.5.3 AA label-content-name-mismatch on all story Play buttons', async () => {

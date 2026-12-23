@@ -808,7 +808,11 @@ def main() -> int:
         docs = build_documents(corpora, extra_docs)
         backend, db_path = build_index(docs, args.cache_dir, allow_embeddings=not args.no_embeddings)
         if not args.json:
-            print(f"\n[index] Built {len(docs)} documents using {backend} -> {db_path.relative_to(REPO_ROOT)}")
+            try:
+                rel_path = str(db_path.relative_to(REPO_ROOT))
+            except ValueError:
+                rel_path = str(db_path)
+            print(f"\n[index] Built {len(docs)} documents using {backend} -> {rel_path}")
 
     if args.query:
         if not (args.cache_dir / "research_index.duckdb").exists() and not (args.cache_dir / "research_index.sqlite").exists():

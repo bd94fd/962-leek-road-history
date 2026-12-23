@@ -8,7 +8,7 @@ export interface StorySamePlaceComparison {
 
 export interface StoryInlinePhotoCue {
   readonly file: string;
-  readonly paragraphIndex: 0 | 1 | 2;
+  readonly paragraphIndex: 0 | 1 | 2 | 3 | 4 | 5;
   readonly whatItShows: string;
   readonly whyItMatters: string;
 }

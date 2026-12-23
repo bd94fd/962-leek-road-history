@@ -73,7 +73,7 @@ describe('localStories verified archive dataset', () => {
       }
 
       expect(story.paragraphs.length).toBeGreaterThanOrEqual(2);
-      expect(story.paragraphs.length).toBeLessThanOrEqual(3);
+      expect(story.paragraphs.length).toBeLessThanOrEqual(6);
       for (const para of story.paragraphs) {
         expect(para.trim().length).toBeGreaterThanOrEqual(60);
       }

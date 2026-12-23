@@ -45,7 +45,7 @@ describe('Notion Research Archive Sync #27 (20 December 2026)', () => {
 
     const finneyStory = LOCAL_STORIES.find((s) => s.id === 'finney-gardens-brass-bands');
     expect(finneyStory?.sourceIds).toContain('pasttrack_42601_tithe_map_1845');
-    expect(finneyStory?.paragraphs[0]).toContain('Hanley/Shelton');
+    expect(finneyStory?.paragraphs[0]).toContain('Theophilus Cartlidge');
 
     const boundaryLead = secondaryLeads.leads.find(
       (l) => l.id === 'lead_staffs_name_indexes_shelton_finney_township_boundary'

@@ -117,6 +117,71 @@ RAW_ARCHIVAL_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("Bare 6-8 digit catalogue number", re.compile(r"\b\d{6,8}\b")),
 ]
 
+# Hard-fail archival catalogue/source-type name-drops in hook, paragraphs, or didYouKnow
+CATALOGUE_NAME_DROP_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("London Gazette", re.compile(r"\bLondon\s+Gazette\b", re.I)),
+    ("Edinburgh Gazette", re.compile(r"\bEdinburgh\s+Gazette\b", re.I)),
+    ("Gazette notice(s)", re.compile(r"\bGazette\s+notices?\b", re.I)),
+    ("Home Office file/dossier", re.compile(r"\bHome\s+Office\s+(?:files?|dossiers?)\b", re.I)),
+    ("War Office file", re.compile(r"\bWar\s+Office\s+files?\b", re.I)),
+    ("Ministry of Health file", re.compile(r"\bMinistry\s+of\s+Health\s+files?\b", re.I)),
+    ("Board of Trade", re.compile(r"\bBoard\s+of\s+Trade\b", re.I)),
+    ("Parliamentary Act(s)", re.compile(r"\bParliamentary\s+Acts?\b", re.I)),
+    ("Order in Council", re.compile(r"\bOrder\s+in\s+Council\b", re.I)),
+    ("Royal Assent", re.compile(r"\bRoyal\s+Assent\b", re.I)),
+    ("Mineral Statistics", re.compile(r"\bMineral\s+Statistics\b", re.I)),
+    ("Mine(s) Inspectorate", re.compile(r"\bMines?\s+Inspectorate\b", re.I)),
+    ("Inspector of Mines", re.compile(r"\bInspector\s+of\s+Mines\b", re.I)),
+    ("Record Office", re.compile(r"\bRecord\s+Office\b", re.I)),
+    ("City Archives", re.compile(r"\bCity\s+Archives\b", re.I)),
+    ("National Archives", re.compile(r"\bNational\s+Archives\b", re.I)),
+    ("Lambeth Palace", re.compile(r"\bLambeth\s+Palace\b", re.I)),
+    ("Medical Officer of Health", re.compile(r"\bMedical\s+Officer\s+of\s+Health\b", re.I)),
+    ("Wellcome Collection", re.compile(r"\bWellcome\s+Collection\b", re.I)),
+    ("Historic England", re.compile(r"\bHistoric\s+England\b", re.I)),
+    ("Ordnance Survey", re.compile(r"\bOrdnance\s+Survey\b", re.I)),
+    ("Tithe apportionment", re.compile(r"\bTithe\s+apportionment\b", re.I)),
+    ("Census return", re.compile(r"\bCensus\s+returns?\b", re.I)),
+    ("trade directory/directories", re.compile(r"\btrade\s+director(?:y|ies)\b", re.I)),
+    ("rate book(s)", re.compile(r"\brate\s+books?\b", re.I)),
+    ("minute book(s)", re.compile(r"\bminute\s+books?\b", re.I)),
+    ("licensing register(s)", re.compile(r"\blicensing\s+registers?\b", re.I)),
+    ("inspection file(s)", re.compile(r"\binspection\s+files?\b", re.I)),
+    ("statutory notice(s)", re.compile(r"\bstatutory\s+notices?\b", re.I)),
+    ("archival record(s)", re.compile(r"\barchival\s+records?\b", re.I)),
+    ("county record(s)", re.compile(r"\bcounty\s+records?\b", re.I)),
+    ("BGS code", re.compile(r"\bBGS\b")),
+    ("NHLE code", re.compile(r"\bNHLE\b")),
+    ("TNA code", re.compile(r"\bTNA\b")),
+    ("SRO code", re.compile(r"\bSRO\b")),
+    ("MRA code", re.compile(r"\bMRA\b")),
+]
+
+DID_YOU_KNOW_CITATION_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("TNA code", re.compile(r"\bTNA\b")),
+    ("SRO code", re.compile(r"\bSRO\b")),
+    ("NHLE code", re.compile(r"\bNHLE\b")),
+    ("BGS code", re.compile(r"\bBGS\b")),
+    ("SJ grid ref", re.compile(r"\bSJ\s+\d+")),
+    ("HO file ref", re.compile(r"\bHO\s+\d+")),
+    ("WO file ref", re.compile(r"\bWO\s+\d+")),
+    ("MUN file ref", re.compile(r"\bMUN\s+\d+")),
+    ("Issue ref", re.compile(r"\bIssue\s+\d+", re.I)),
+    ("Vol. ref", re.compile(r"\bVol\.", re.I)),
+    ("pp. ref", re.compile(r"\bpp\.", re.I)),
+]
+
+YEAR_PATTERN = re.compile(r"\b(?:1\d{3}|20[0-2]\d)\b")
+
+# Hard craft thresholds
+MIN_PARAGRAPHS = 4
+MAX_PARAGRAPHS = 6
+MAX_FK_GRADE = 9.5
+MAX_AVG_SENTENCE_WORDS = 18.0
+MAX_SINGLE_SENTENCE_WORDS = 28
+MAX_YEARS_PER_PARAGRAPH = 3
+MAX_EM_DASHES = 2
+
 NODE_EXTRACT_SCRIPT = r"""
 import fs from 'node:fs';
 import path from 'node:path';
@@ -245,8 +310,29 @@ def count_syllables(word: str) -> int:
     return max(1, len(groups))
 
 
+def protect_abbreviations(text: str) -> str:
+    """Replace periods in initials and common abbreviations so sentence splitting stays accurate."""
+    s = text
+    # Multi-dot acronyms like M.B.E., H.M., O.B.E., U.K.
+    s = re.sub(r"\b([A-Z])\.([A-Z])\.([A-Z])\.", r"\1<DOT>\2<DOT>\3<DOT>", s)
+    s = re.sub(r"\b([A-Z])\.([A-Z])\.", r"\1<DOT>\2<DOT>", s)
+    # Honorifics / titles / common abbreviations
+    s = re.sub(r"\b(Mr|Mrs|Ms|Dr|St|Rev|Col|Capt|Sgt|Cpl|Lt|Gen|Prof|Jr|Sr|No|Vol|pp)\.", r"\1<DOT>", s)
+    # Single-letter personal initials (e.g., W. Moore, C. H. Rogerson, T. F. Main, F. E. Bacon)
+    # Run twice to catch consecutive initials like "C. H."
+    for _ in range(2):
+        s = re.sub(r"\b([A-Z])\.(?=\s+[A-Z])", r"\1<DOT>", s)
+    return s
+
+
+def split_sentences(text: str) -> list[str]:
+    protected = protect_abbreviations(text)
+    raw = re.split(r"[.!?]+(?:\s+|$)", protected)
+    return [s.replace("<DOT>", ".").strip() for s in raw if re.search(r"[A-Za-z]", s)]
+
+
 def compute_readability(text: str, use_textstat: bool) -> dict[str, float | int]:
-    sentences = [s.strip() for s in re.split(r"[.!?]+(?:\s+|$)", text) if re.search(r"[A-Za-z]", s)]
+    sentences = split_sentences(text)
     words = re.findall(r"[A-Za-z0-9’'-]+", text)
     sent_lengths = [len(re.findall(r"[A-Za-z0-9’'-]+", s)) for s in sentences] or [0]
     word_count = len(words)
@@ -345,7 +431,91 @@ def check_catalogue_clutter(story: dict[str, Any]) -> list[str]:
             m = pat.search(text)
             if m:
                 hits.append(f"{field_name}: {label} ('{m.group(0)}')")
+        if field_name != "spotToday":
+            for label, pat in CATALOGUE_NAME_DROP_PATTERNS:
+                m = pat.search(text)
+                if m:
+                    hits.append(f"{field_name}: catalogue name-drop {label} ('{m.group(0)}')")
     return hits
+
+
+def check_hard_craft_rules(
+    story: dict[str, Any],
+    readability: dict[str, float | int],
+    clutter: list[str],
+    audio: dict[str, Any],
+    wider_leaks: list[str],
+) -> dict[str, Any]:
+    """Evaluate all hard-fail From-0 craft rules for a single story."""
+    violations: list[str] = []
+    paragraphs: list[str] = story["paragraphs"]
+    para_count = len(paragraphs)
+
+    if para_count < MIN_PARAGRAPHS or para_count > MAX_PARAGRAPHS:
+        violations.append(f"paragraphs={para_count} (required {MIN_PARAGRAPHS}..{MAX_PARAGRAPHS})")
+
+    fk_grade = float(readability["fkGrade"])
+    if fk_grade > MAX_FK_GRADE:
+        violations.append(f"fkGrade={fk_grade} > {MAX_FK_GRADE}")
+
+    avg_sent = float(readability["avgSentenceWords"])
+    if avg_sent > MAX_AVG_SENTENCE_WORDS:
+        violations.append(f"avgSentenceWords={avg_sent} > {MAX_AVG_SENTENCE_WORDS}")
+
+    max_sent = int(readability["maxSentenceWords"])
+    if max_sent > MAX_SINGLE_SENTENCE_WORDS:
+        violations.append(f"maxSentenceWords={max_sent} > {MAX_SINGLE_SENTENCE_WORDS}")
+
+    years_per_para: list[int] = []
+    for idx, p in enumerate(paragraphs):
+        yrs = YEAR_PATTERN.findall(p)
+        years_per_para.append(len(yrs))
+        if len(yrs) > MAX_YEARS_PER_PARAGRAPH:
+            violations.append(
+                f"paragraphs[{idx}] has {len(yrs)} years ({', '.join(yrs)}) > {MAX_YEARS_PER_PARAGRAPH}"
+            )
+
+    em_dashes = sum(p.count("—") for p in paragraphs)
+    if em_dashes > MAX_EM_DASHES:
+        violations.append(f"emDashes={em_dashes} > {MAX_EM_DASHES}")
+
+    for hit in clutter:
+        violations.append(f"clutter: {hit}")
+
+    # didYouKnow rules: 1-2 sentences, 0 citations/map codes, 0 verbatim 5-word n-gram repeats from paragraphs
+    dyk = story["didYouKnow"].strip()
+    dyk_sentences = split_sentences(dyk)
+    if not (1 <= len(dyk_sentences) <= 2):
+        violations.append(f"didYouKnow sentences={len(dyk_sentences)} (required 1..2)")
+    for label, pat in DID_YOU_KNOW_CITATION_PATTERNS:
+        m = pat.search(dyk)
+        if m:
+            violations.append(f"didYouKnow citation/code {label} ('{m.group(0)}')")
+
+    para_words = [w.lower() for w in re.findall(r"[A-Za-z0-9']+", " ".join(paragraphs))]
+    para_ngrams = {tuple(para_words[i : i + 5]) for i in range(max(0, len(para_words) - 4))}
+    dyk_words = [w.lower() for w in re.findall(r"[A-Za-z0-9']+", dyk)]
+    repeated_ngrams = [
+        " ".join(dyk_words[i : i + 5])
+        for i in range(max(0, len(dyk_words) - 4))
+        if tuple(dyk_words[i : i + 5]) in para_ngrams
+    ]
+    if repeated_ngrams:
+        violations.append(f"didYouKnow repeats 5-word n-gram from paragraphs: '{repeated_ngrams[0]}'")
+
+    if not audio["ok"]:
+        violations.append(f"audioAlignment failed: {audio}")
+
+    if wider_leaks:
+        violations.append(f"wider_potteries_unpinned leaks: {', '.join(wider_leaks)}")
+
+    return {
+        "passed": len(violations) == 0,
+        "emDashes": em_dashes,
+        "yearsPerParagraph": years_per_para,
+        "didYouKnowSentences": len(dyk_sentences),
+        "violations": violations,
+    }
 
 
 def compute_dhash_pil(img_path: Path) -> int | None:
@@ -604,6 +774,17 @@ def main() -> int:
         description="Free local Story prose, readability, audio-alignment, film & perceptual photo QA audit."
     )
     parser.add_argument("--story", type=str, default=None, help="Audit a single Story ID.")
+    parser.add_argument(
+        "--stories",
+        type=str,
+        default=None,
+        help="Audit a comma-separated list of Story IDs.",
+    )
+    parser.add_argument(
+        "--warn-only",
+        action="store_true",
+        help="Report craft violations without exiting non-zero (diagnostic mode).",
+    )
     parser.add_argument("--json", action="store_true", help="Emit JSON report.")
     parser.add_argument("--films", action="store_true", help="Print detailed film-matching inventory.")
     parser.add_argument(
@@ -620,15 +801,33 @@ def main() -> int:
     tools = detect_optional_tools()
     data = load_data()
     all_stories: list[dict[str, Any]] = data["stories"]
-    stories = [s for s in all_stories if s["id"] == args.story] if args.story else all_stories
-    if args.story and not stories:
-        print(f"Story not found: {args.story}", file=sys.stderr)
-        return 1
+    all_by_id = {s["id"]: s for s in all_stories}
+    requested_ids: list[str] = []
+    if args.story:
+        requested_ids.append(args.story.strip())
+    if args.stories:
+        requested_ids.extend(s.strip() for s in args.stories.split(",") if s.strip())
+
+    if requested_ids:
+        missing_ids = [sid for sid in requested_ids if sid not in all_by_id]
+        if missing_ids:
+            print(f"Story ID(s) not found: {', '.join(missing_ids)}", file=sys.stderr)
+            return 1
+        seen: set[str] = set()
+        stories = []
+        for sid in requested_ids:
+            if sid not in seen:
+                seen.add(sid)
+                stories.append(all_by_id[sid])
+    else:
+        stories = all_stories
 
     tone_counts = collections.Counter(s["tone"] or "unset" for s in stories)
     per_story: list[dict[str, Any]] = []
     clutter_total = 0
     audio_failures = 0
+    stories_passed = 0
+    stories_failed = 0
 
     for st in stories:
         body_text = " ".join([st["hook"], *st["paragraphs"], st["spotToday"], st["didYouKnow"]])
@@ -647,6 +846,12 @@ def main() -> int:
             if data["manifestByFile"].get(cue["file"], {}).get("linkageScope") == "wider_potteries_unpinned":
                 wider_leaks.append(f"inline:{cue['file']}")
 
+        craft = check_hard_craft_rules(st, readability, clutter, audio, wider_leaks)
+        if craft["passed"]:
+            stories_passed += 1
+        else:
+            stories_failed += 1
+
         per_story.append(
             {
                 "id": st["id"],
@@ -661,21 +866,38 @@ def main() -> int:
                 "clutterHits": clutter,
                 "audioAlignment": audio,
                 "widerPotteriesLeaks": wider_leaks,
+                "craft": craft,
             }
         )
 
     dedup = run_perceptual_dedup(
-        all_stories if not args.story else stories,
+        all_stories if not requested_ids else stories,
         args.dedup_threshold,
         tools["imagehash"],
         tools["PIL"],
     )
     films = audit_films(stories, data["videos"])
 
+    global_violations: list[str] = []
+    if dedup["duplicateCovers"]:
+        global_violations.append(f"duplicateCovers={len(dedup['duplicateCovers'])}")
+    if dedup["sharedAcrossStories"]:
+        global_violations.append(f"sharedAcrossStories={len(dedup['sharedAcrossStories'])}")
+    if dedup["nearDuplicates"]:
+        global_violations.append(f"nearDuplicates={len(dedup['nearDuplicates'])}")
+    if films["issues"]:
+        global_violations.append(f"filmIssues={len(films['issues'])}")
+
+    gate_passed = stories_failed == 0 and len(global_violations) == 0
+
     report: dict[str, Any] = {
         "optionalTools": tools,
         "summary": {
             "storiesAudited": len(stories),
+            "storiesPassed": stories_passed,
+            "storiesFailed": stories_failed,
+            "gatePassed": gate_passed,
+            "globalViolations": global_violations,
             "toneDistribution": dict(sorted(tone_counts.items())),
             "storiesWithTone": sum(1 for s in stories if s["tone"]),
             "storiesWithOpenQuestions": sum(1 for s in stories if s["openQuestions"]),
@@ -708,7 +930,7 @@ def main() -> int:
 
     if args.json:
         print(json.dumps(report, indent=2))
-        return 0
+        return 0 if (gate_passed or args.warn_only) else 1
 
     s = report["summary"]
     print("=== 962 Leek Road — Story Craft, Photo & Film QA Audit ===")
@@ -719,7 +941,8 @@ def main() -> int:
         f"yt-dlp={'yes' if (tools['yt_dlp'] or tools['yt_dlp_cli']) else 'no'}"
     )
     print(
-        f"Stories: {s['storiesAudited']} audited | tone={s['storiesWithTone']}/{s['storiesAudited']} | "
+        f"Stories: {s['storiesAudited']} audited | craft gate={s['storiesPassed']}/{s['storiesAudited']} PASS | "
+        f"tone={s['storiesWithTone']}/{s['storiesAudited']} | "
         f"openQuestions={s['storiesWithOpenQuestions']}/{s['storiesAudited']} ({s['totalOpenQuestions']} total) | "
         f"matchedFilms={s['storiesWithMatchedFilms']}/{s['storiesAudited']} ({s['totalMatchedFilms']} links)"
     )
@@ -757,15 +980,24 @@ def main() -> int:
         print(f"Pre-verified timestamps from overviewData.ts: {films['verifiedTimestamps']}")
 
     for item in per_story:
-        if item["clutterHits"] or not item["audioAlignment"]["ok"] or item["widerPotteriesLeaks"]:
-            print(f"  [!] {item['id']}:")
-            if item["clutterHits"]:
-                print(f"      clutter: {item['clutterHits']}")
-            if not item["audioAlignment"]["ok"]:
-                print(f"      audio: {item['audioAlignment']}")
-            if item["widerPotteriesLeaks"]:
-                print(f"      wider_potteries_unpinned: {item['widerPotteriesLeaks']}")
+        r = item["readability"]
+        c = item["craft"]
+        status = "PASS" if c["passed"] else "FAIL"
+        print(
+            f"  [{status}] {item['id']}: FK={r['fkGrade']} Ease={r['fleschEase']} "
+            f"words={r['words']} paras={item['paragraphs']} avgSent={r['avgSentenceWords']} "
+            f"maxSent={r['maxSentenceWords']} em={c['emDashes']} tone={item['tone']}"
+        )
+        for v in c["violations"]:
+            print(f"      - {v}")
 
+    if not gate_passed:
+        print(
+            f"\nCraft gate FAILED: {stories_failed} story failure(s), {len(global_violations)} global issue(s)."
+        )
+        return 0 if args.warn_only else 1
+
+    print(f"\nCraft gate PASSED: {stories_passed}/{len(stories)} stories PASS.")
     return 0
 
 
