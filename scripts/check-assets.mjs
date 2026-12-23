@@ -257,6 +257,13 @@ export function validateGalleryMetadataHygiene(entry, addError) {
       `src/data/imageManifest.json (${file}): Commons filename year ${commonsYearMatch[1]} contradicts date "${date}"`
     );
   }
+
+  if (/\(\s*\)/.test(caption)) {
+    addError(`src/data/imageManifest.json (${file}): empty parentheses "()" in caption`);
+  }
+  if (/\(\s*\)/.test(alt)) {
+    addError(`src/data/imageManifest.json (${file}): empty parentheses "()" in alt`);
+  }
 }
 
 export const AUDIO_CANONICAL_SAMPLE_RATE = 24000;
@@ -268,49 +275,27 @@ export const CHATTERBOX_PROVENANCE_TAGS = {
   female: 'chatterbox-turbo:v5:midlands-female',
 };
 
-// Fixed baseline of 28 untouched PR #156 genuine Midlands stories + 12 legacy guided:* tracks
-// whose MP3 binaries predate ID3v2 provenance tagging and must remain byte-identical.
-export const GRANDFATHERED_PROVENANCE_TRACKS = new Set([
-  'story:steam-trains-down-the-road',
-  'story:turnpike-road-and-buses',
-  'story:narrowboats-caldon-canal',
-  'story:northwood-park-schools-and-loop-line',
-  'story:statutory-heritage-caldon-and-abbey',
-  'story:canal-milemarker-winding-hole',
-  'story:milton-canal-wharves-and-station',
-  'story:when-bombs-fell-1942',
-  'story:secret-wwi-gas-depot',
-  'story:coal-miners-under-bucknall',
-  'story:waterwheel-flint-mill',
-  'story:potteries-unrest-1842-and-clean-air',
-  'story:glowing-steel-ivy-house-foundry',
-  'story:hanley-pottery-bucknall-new-road',
-  'story:eastwood-emma-bridgewater-pottery',
-  'story:botteslow-eastwood-industrial-corridor',
-  'story:hanley-park-and-joiners-square',
-  'story:deep-pit-sneyd-and-mossfield-disasters',
-  'story:young-river-trent',
-  'story:finney-gardens-brass-bands',
-  'story:carmountside-and-bucknall-war-memorials',
-  'story:village-school-and-st-marys',
-  'story:corridor-inns-and-pubs',
-  'story:bucknall-hospital-and-ash-hall',
-  'story:medieval-buckenhale-manor-and-subsidies',
-  'story:monks-of-hulton-abbey',
-  'story:bagnall-and-corridor-churches',
-  'story:hazelhurst-aqueduct-and-upper-caldon',
-  'guided:chronological-era:tour-1840-turnpike-tithe',
-  'guided:chronological-era:tour-1859-railway-colliery',
-  'guided:chronological-era:tour-1900-trent-terrace',
-  'guided:chronological-era:tour-1917-wwi-wwii',
-  'guided:chronological-era:tour-1950s-renumbering-bentley',
-  'guided:chronological-era:tour-2009-2026-modern-corridor',
-  'guided:industrial-mining-railway:ind-hanley-bucknall-colliery',
-  'guided:industrial-mining-railway:ind-berry-hill-colliery',
-  'guided:industrial-mining-railway:ind-bucknall-northwood-station',
-  'guided:industrial-mining-railway:ind-potteries-loop-line',
-  'guided:industrial-mining-railway:ind-caldon-canal-corridor',
-  'guided:industrial-mining-railway:ind-trent-terrace-miners-railmen',
+// Fixed baseline of the 17 remaining pre-provenance MP3 tracks (5 stories + 12 legacy guided:* tracks)
+// pinned to their exact current revision in src/data/audioManifest.json. Any re-voiced track with a
+// bumped or missing revision must carry a verified CHATTERBOX_PROVENANCE_TAGS ID3v2 tag.
+export const GRANDFATHERED_PROVENANCE_TRACKS = new Map([
+  ['story:milton-canal-wharves-and-station', { maxRevision: 2 }],
+  ['story:botteslow-eastwood-industrial-corridor', { maxRevision: 2 }],
+  ['story:hanley-park-and-joiners-square', { maxRevision: 2 }],
+  ['story:deep-pit-sneyd-and-mossfield-disasters', { maxRevision: 2 }],
+  ['story:hazelhurst-aqueduct-and-upper-caldon', { maxRevision: 2 }],
+  ['guided:chronological-era:tour-1840-turnpike-tithe', { maxRevision: 2 }],
+  ['guided:chronological-era:tour-1859-railway-colliery', { maxRevision: 2 }],
+  ['guided:chronological-era:tour-1900-trent-terrace', { maxRevision: 2 }],
+  ['guided:chronological-era:tour-1917-wwi-wwii', { maxRevision: 2 }],
+  ['guided:chronological-era:tour-1950s-renumbering-bentley', { maxRevision: 2 }],
+  ['guided:chronological-era:tour-2009-2026-modern-corridor', { maxRevision: 2 }],
+  ['guided:industrial-mining-railway:ind-hanley-bucknall-colliery', { maxRevision: 2 }],
+  ['guided:industrial-mining-railway:ind-berry-hill-colliery', { maxRevision: 2 }],
+  ['guided:industrial-mining-railway:ind-bucknall-northwood-station', { maxRevision: 2 }],
+  ['guided:industrial-mining-railway:ind-potteries-loop-line', { maxRevision: 2 }],
+  ['guided:industrial-mining-railway:ind-caldon-canal-corridor', { maxRevision: 2 }],
+  ['guided:industrial-mining-railway:ind-trent-terrace-miners-railmen', { maxRevision: 2 }],
 ]);
 
 // Narrow baseline allowlist for pre-existing untouched PR #156 scripts so their genuine
@@ -844,7 +829,13 @@ export function validateAudioManifest({
               `src/data/audioManifest.json (${trackId}.${voiceKey}): rejected foreign non-Chatterbox encoder fingerprint "${mp3Info.foreignEncoder}" in public/audio/${relAudio}`
             );
           }
-          if (!GRANDFATHERED_PROVENANCE_TRACKS.has(trackId)) {
+          const grandfathered = GRANDFATHERED_PROVENANCE_TRACKS.get(trackId);
+          const isGrandfatheredAtRevision =
+            Boolean(grandfathered) &&
+            typeof track.revision === 'number' &&
+            Number.isInteger(track.revision) &&
+            track.revision <= grandfathered.maxRevision;
+          if (!isGrandfatheredAtRevision) {
             const expectedTag = CHATTERBOX_PROVENANCE_TAGS[voiceKey];
             if (mp3Info.provenanceTag !== expectedTag) {
               addError(

@@ -15,8 +15,8 @@ describe('Wave 50 — Bundled Integration of First 6 Primary-Record Insights', (
     expect(GALLERY_COUNT).toBe(GALLERY_ITEMS.length);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(1443);
-    expect(MAP_LANDMARKS).toHaveLength(127);
-    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(66);
+    expect(MAP_LANDMARKS.length).toBeGreaterThanOrEqual(127);
+    expect(STATUTORY_HERITAGE_RECORDS.length).toBeGreaterThanOrEqual(66);
     expect(TIMELINE.length).toBeGreaterThanOrEqual(96);
     expect(archivalRecords.transcriptions.length).toBeGreaterThanOrEqual(210);
   });

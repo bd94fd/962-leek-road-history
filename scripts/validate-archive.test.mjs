@@ -192,19 +192,45 @@ describe('scripts/lib/archive-parity.mjs (validate-archive helpers)', () => {
     const uiErrs = validatePr176StoriesUiRegressions({
       'src/components/LocalStoriesTab.tsx':
         'const x = "Who Lived Nearby?"; const y = "Stop 1 of 3";',
+      'src/components/ExploreTab.tsx': `const jsx = <span>Stop {idx + 1} of {total}</span>; const tpl = \`Stop \${n} of \${m}\`;`,
+      'src/components/map/HistoricMapRightRail.tsx':
+        'const ok = <span>Stop {activeTourStop.stepNumber} of {activeTourStops.length}</span>;',
     });
-    expect(uiErrs).toHaveLength(2);
+    expect(uiErrs).toHaveLength(3);
+    expect(uiErrs.some((e) => e.includes('ExploreTab.tsx') && e.includes('Stop X of Y'))).toBe(
+      true
+    );
+    expect(uiErrs.some((e) => e.includes('HistoricMapRightRail.tsx'))).toBe(false);
+
+    const railForbiddenErrs = validatePr176StoriesUiRegressions({
+      'src/components/map/HistoricMapRightRail.tsx': 'const bad = "Local Words Explained";',
+    });
+    expect(railForbiddenErrs).toHaveLength(1);
 
     const polishErrs = validateStoryNarrativePolish({
       stories: [{ id: 'story-a', paragraphs: ['First paragraph.'] }],
       manifestByFile: new Map([['img-a.jpg', { file: 'img-a.jpg', linkageScope: 'corridor' }]]),
       comparisonPairIds: new Set(['cmp-a']),
-      getInlinePhotosForStory: () => [
-        { file: 'missing.jpg', paragraphIndex: 5, whatItShows: '', whyItMatters: '' },
-      ],
-      filterSamePlaceComparisonIdsForStory: () => ['bad-cmp'],
-      getSamePlaceComparisonExplanation: () => '',
+      storyInlinePhotos: {
+        'story-a': [{ file: 'missing.jpg', paragraphIndex: 5, whatItShows: '', whyItMatters: '' }],
+        'orphan-inline-story': [
+          { file: 'img-a.jpg', paragraphIndex: 0, whatItShows: 'x', whyItMatters: 'y' },
+        ],
+      },
+      storySamePlaceComparisons: {
+        'story-a': [{ pairId: 'bad-cmp', whatYouAreLookingAt: '', whyItChanged: '' }],
+        'orphan-cmp-story': [{ pairId: 'cmp-a', whatYouAreLookingAt: 'x', whyItChanged: 'y' }],
+      },
     });
-    expect(polishErrs.length).toBeGreaterThanOrEqual(2);
+    expect(polishErrs.some((e) => e.includes('orphan STORY_INLINE_PHOTOS key'))).toBe(true);
+    expect(polishErrs.some((e) => e.includes('orphan STORY_SAME_PLACE_COMPARISONS key'))).toBe(
+      true
+    );
+    expect(polishErrs.some((e) => e.includes('same-place comparison "bad-cmp" not found'))).toBe(
+      true
+    );
+    expect(polishErrs.some((e) => e.includes('missing whatYouAreLookingAt or whyItChanged'))).toBe(
+      true
+    );
   });
 });

@@ -958,4 +958,21 @@ describe('vite.config.ts filtered public copy', () => {
     );
     expect(result.errors.some((e) => e.includes('Story manifest count mismatch'))).toBe(true);
   });
+
+  it('rejects #/private/962 and &view=private-962 leaks in dist/index.html', () => {
+    for (const leakedHref of ['#/private/962', '/?tab=map&view=private-962']) {
+      const { distDir, variantsPath } = createFixtureDist();
+      fs.writeFileSync(
+        path.join(distDir, 'index.html'),
+        `<!doctype html><html><head><link rel="stylesheet" href="/assets/index.css"></head><body><div id="root"><picture><img src="/images/optimized/sample-full.webp"></picture><a href="${leakedHref}">Hidden</a></div><script type="module" src="/assets/index.js"></script></body></html>`
+      );
+      const result = verifyDistDirectory({
+        distDir,
+        publicHeadersPath: null,
+        imageVariantsPath: variantsPath,
+        requirePrerender: true,
+      });
+      expect(result.errors.some((e) => e.includes('leaked unlisted private route'))).toBe(true);
+    }
+  });
 });

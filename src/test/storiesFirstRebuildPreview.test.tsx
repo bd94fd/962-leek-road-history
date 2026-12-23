@@ -1,10 +1,19 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('leaflet', async () => {
+  const { createLeafletMockState, createLeafletModuleMock } = await import(
+    '../components/HistoricMapTab.testUtils'
+  );
+  return createLeafletModuleMock(createLeafletMockState());
+});
+
 import App from '../App';
 import StoryReaderModal from '../components/StoryReaderModal';
 import { AudioTourProvider } from '../contexts/AudioTourContext';
 import imageManifest from '../data/imageManifest.json';
+import { STORIES_COUNT } from '../data/landingData';
 import landingHeroMedia from '../data/landingHeroMedia.json';
 import { getStoriesForAdventure } from '../data/localStories';
 import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
@@ -14,8 +23,10 @@ import { selectHistoricLayerForStory } from '../utils/storyMapLayer';
 
 describe('Stories-First Rebuild Preview (Option A + Option C)', () => {
   const originalAudio = window.Audio;
+  const playCalls: string[] = [];
 
   beforeEach(() => {
+    playCalls.length = 0;
     window.history.replaceState(null, '', '/');
     window.localStorage.clear();
     Object.defineProperty(window, 'Audio', {
@@ -30,6 +41,7 @@ describe('Stories-First Rebuild Preview (Option A + Option C)', () => {
           return type === 'audio/mpeg' ? 'probably' : '';
         }
         play() {
+          playCalls.push(this.src);
           return Promise.resolve();
         }
         pause() {}
@@ -156,7 +168,7 @@ describe('Stories-First Rebuild Preview (Option A + Option C)', () => {
       expect(manifestFiles.has(landingHeroMedia.file)).toBe(true);
       seenCoverFiles.add(landingHeroMedia.file);
 
-      expect(LOCAL_STORY_SUMMARIES).toHaveLength(48);
+      expect(LOCAL_STORY_SUMMARIES).toHaveLength(STORIES_COUNT);
       for (const story of LOCAL_STORY_SUMMARIES) {
         expect(
           manifestFiles.has(story.heroImageFile),
@@ -169,8 +181,8 @@ describe('Stories-First Rebuild Preview (Option A + Option C)', () => {
         seenCoverFiles.add(story.heroImageFile);
       }
 
-      // 1 distinct hero banner photo + 48 distinct story card cover photos = 49 unique photos
-      expect(seenCoverFiles.size).toBe(49);
+      // 1 distinct hero banner photo + every distinct story card cover photo
+      expect(seenCoverFiles.size).toBe(LOCAL_STORY_SUMMARIES.length + 1);
     });
 
     it('leads the Stories feed with dramatic verified stories instead of canal lift-bridge cards', async () => {
@@ -208,6 +220,7 @@ describe('Stories-First Rebuild Preview (Option A + Option C)', () => {
       await user.click(playBtn);
       await waitFor(() => {
         expect(playBtn.getAttribute('aria-pressed')).toBe('true');
+        expect(playCalls.some((src) => src.includes('story-monks-of-hulton-abbey.mp3'))).toBe(true);
       });
 
       // Zero public links to #private/962 on Stories tab

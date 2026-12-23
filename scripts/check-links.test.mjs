@@ -661,7 +661,7 @@ describe('check-links markdown & allowlist helpers', () => {
         fs.mkdirSync(path.dirname(full), { recursive: true });
         fs.writeFileSync(full, content, 'utf8');
       };
-      write('src/App.tsx', `const r = '#private/962';\n`);
+      write('src/App.tsx', `const nextHash = window.location.hash || '#private/962';\n`);
       write('src/utils/hashState.ts', `const q = '?view=private-962';\n`);
       write(
         'src/components/PublicBanner.tsx',
@@ -725,5 +725,72 @@ describe('check-links markdown & allowlist helpers', () => {
       }
     }
     expect(seenUrls.size).toBe(queues.standardToCheck.length);
+  });
+
+  it('catches #/private/962, &view=private-962, JSON/HTML leaks, and non-canonical App.tsx literals', () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-links-private-leaks-'));
+    try {
+      fs.mkdirSync(path.join(tmpDir, 'src', 'components'), { recursive: true });
+      fs.mkdirSync(path.join(tmpDir, 'src', 'data'), { recursive: true });
+      fs.mkdirSync(path.join(tmpDir, 'public', 'data', 'stories'), { recursive: true });
+
+      fs.writeFileSync(
+        path.join(tmpDir, 'src', 'components', 'Nav.tsx'),
+        'export const link = "#/private/962";\nexport const q = "/?foo=1&view=private-962";\n',
+        'utf8'
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, 'src', 'data', 'leaked.json'),
+        JSON.stringify({ url: '#/private/962' }),
+        'utf8'
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, 'public', 'data', 'stories', 'demo.json'),
+        JSON.stringify({ note: 'see ?tab=stories&view=private-962' }),
+        'utf8'
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, 'public', 'manifest.webmanifest'),
+        JSON.stringify({ start_url: '/#private/962' }),
+        'utf8'
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, 'index.html'),
+        '<!doctype html><html><body><a href="/?x=1&view=private-962">x</a></body></html>',
+        'utf8'
+      );
+      // Clean App.tsx canonicalization line should pass, but non-canonical assignment must fail
+      fs.writeFileSync(
+        path.join(tmpDir, 'src', 'App.tsx'),
+        [
+          "const nextHash = window.location.hash || '#private/962';",
+          "const leaked = '#/private/962';",
+        ].join('\n'),
+        'utf8'
+      );
+
+      const errors = [];
+      scanPublicUiForPrivateRouteLeaks(tmpDir, (msg) => errors.push(msg));
+      expect(errors.some((e) => e.includes('src/components/Nav.tsx'))).toBe(true);
+      expect(errors.some((e) => e.includes('src/data/leaked.json'))).toBe(true);
+      expect(errors.some((e) => e.includes('public/data/stories/demo.json'))).toBe(true);
+      expect(errors.some((e) => e.includes('public/manifest.webmanifest'))).toBe(true);
+      expect(errors.some((e) => e.includes('index.html'))).toBe(true);
+      expect(errors.some((e) => e.includes('src/App.tsx'))).toBe(true);
+
+      // Verify clean mount canonicalization line alone passes in src/App.tsx
+      fs.writeFileSync(
+        path.join(tmpDir, 'src', 'App.tsx'),
+        "const nextHash = window.location.hash || '#private/962';\n",
+        'utf8'
+      );
+      const appErrors = [];
+      scanPublicUiForPrivateRouteLeaks(tmpDir, (msg) => {
+        if (msg.includes('src/App.tsx')) appErrors.push(msg);
+      });
+      expect(appErrors).toEqual([]);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

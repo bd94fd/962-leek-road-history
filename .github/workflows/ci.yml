@@ -85,6 +85,9 @@ jobs:
       - name: Run unit & UI tests
         run: npm test
 
+      - name: Run Python audio generator unit tests
+        run: npm run test:audio
+
   verify:
     name: Verify
     runs-on: ubuntu-latest

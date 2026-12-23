@@ -1,6 +1,14 @@
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('leaflet', async () => {
+  const { createLeafletMockState, createLeafletModuleMock } = await import(
+    '../components/HistoricMapTab.testUtils'
+  );
+  return createLeafletModuleMock(createLeafletMockState());
+});
+
 import HistoricMapTab from '../components/HistoricMapTab';
 import StoryReaderModal from '../components/StoryReaderModal';
 import {
@@ -228,14 +236,17 @@ describe('Story Photos, Same-Place Sliders, Map Spotlight & Audio-Sync Polish', 
     expect(within(whatsStillThere).getByTestId('story-map-clue-audio-badge')).toBeTruthy();
   });
 
-  it('displays the Story-to-Map spotlight banner ("why & where to look") with recenter & dismiss actions when jumping from a Story', async () => {
+  it('displays the Story-to-Map spotlight banner ("why & where to look") with recenter, Return to story, & dismiss actions when jumping from a Story', async () => {
     const user = userEvent.setup();
+    const onReturnToStory = vi.fn();
     render(
       <HistoricMapTab
         isActive
         focusedStoryId="steam-trains-down-the-road"
         focusedItemId="bucknall-northwood-station"
         focusRequestNonce={1}
+        onReturnToSearch={onReturnToStory}
+        onClearFocus={vi.fn()}
         onSelectImage={vi.fn()}
         onOpenStory={vi.fn()}
       />
@@ -245,6 +256,10 @@ describe('Story Photos, Same-Place Sliders, Map Spotlight & Audio-Sync Polish', 
     expect(banner.textContent).toMatch(/When Steam Trains Stopped Down the Road/i);
     expect(banner.textContent).toMatch(/Why this .* map matters:/i);
     expect(banner.textContent).toMatch(/Where to look:/i);
+
+    const returnToStoryBtn = await screen.findByRole('button', { name: /Return to story/i });
+    await user.click(returnToStoryBtn);
+    expect(onReturnToStory).toHaveBeenCalledTimes(1);
 
     const recenterBtn = within(banner).getByTestId('story-map-spotlight-recenter');
     await user.click(recenterBtn);

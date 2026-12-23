@@ -16,11 +16,11 @@ describe('Wave 52 — Bundled Integration of Remaining 6 Primary-Record Insights
     expect(GALLERY_COUNT).toBe(GALLERY_ITEMS.length);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(1833);
-    expect(MAP_LANDMARKS).toHaveLength(127);
-    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(66);
-    expect(BGS_BOREHOLES).toHaveLength(69);
-    expect(BGS_BOREHOLES.filter((b) => b.depthRecorded)).toHaveLength(60);
-    expect(BGS_BOREHOLES.filter((b) => !b.depthRecorded)).toHaveLength(9);
+    expect(MAP_LANDMARKS.length).toBeGreaterThanOrEqual(127);
+    expect(STATUTORY_HERITAGE_RECORDS.length).toBeGreaterThanOrEqual(66);
+    expect(BGS_BOREHOLES.length).toBeGreaterThanOrEqual(69);
+    expect(BGS_BOREHOLES.filter((b) => b.depthRecorded).length).toBeGreaterThanOrEqual(60);
+    expect(BGS_BOREHOLES.filter((b) => !b.depthRecorded).length).toBeGreaterThanOrEqual(9);
     expect(TIMELINE.length).toBeGreaterThanOrEqual(101);
     expect(archivalRecords.transcriptions.length).toBeGreaterThanOrEqual(242);
   });

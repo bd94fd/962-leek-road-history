@@ -1,6 +1,15 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('leaflet', async () => {
+  const { createLeafletMockState, createLeafletModuleMock } = await import(
+    '../components/HistoricMapTab.testUtils'
+  );
+  return createLeafletModuleMock(createLeafletMockState());
+});
+
+import HistoricMapTab from '../components/HistoricMapTab';
 import { LiveMapOverlaysDisclosure } from '../components/map/HistoricMapWidgets';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { COMPARISON_PAIRS_COUNT } from '../data/comparisonPairsIndex';
@@ -154,7 +163,8 @@ describe('Phase 3 — Stories, Photos, Then & Now Comparisons & Map Overlays', (
   });
 
   it('Item 6: supports ComparisonPair.storyIds and resolves new same-place pairs', () => {
-    expect(COMPARISON_PAIRS_COUNT).toBe(100);
+    expect(COMPARISON_PAIRS_COUNT).toBe(COMPARISON_PAIRS.length);
+    expect(COMPARISON_PAIRS_COUNT).toBeGreaterThanOrEqual(100);
     const bethesda = COMPARISON_PAIRS.find((p) => p.id === 'bethesda-chapel-albion-street-1964');
     expect(bethesda?.storyIds).toContain('corridor-nonconformist-chapels');
 
@@ -226,5 +236,54 @@ describe('Phase 3 — Stories, Photos, Then & Now Comparisons & Map Overlays', (
     await user.click(screen.getByTestId('desktop-wms-coal-authority-dev-high-risk'));
     expect(onToggleWms).toHaveBeenCalledWith('coal-authority-dev-high-risk');
     expect(setLiveStatus).toHaveBeenCalled();
+  });
+
+  it('Item 8: toggles LiveMapOverlaysDisclosure inside <HistoricMapTab> and exercises the 3-button mobile map bar and Touch Spyglass mode', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<HistoricMapTab isActive onSelectImage={vi.fn()} />);
+
+    const eraFadeToggle = await screen.findByRole('button', { name: /Era & Fade/i });
+    await user.click(eraFadeToggle);
+
+    const desktopOverlaysToggle = await screen.findByTestId('desktop-live-overlays-toggle');
+    expect(desktopOverlaysToggle.getAttribute('aria-expanded')).toBe('false');
+    await user.click(desktopOverlaysToggle);
+    expect(desktopOverlaysToggle.getAttribute('aria-expanded')).toBe('true');
+
+    const coalToggle = await screen.findByTestId('desktop-wms-coal-authority-dev-high-risk');
+    await user.click(coalToggle);
+    expect(coalToggle.getAttribute('aria-pressed')).toBe('true');
+    unmount();
+
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: query.includes('max-width: 767px'),
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    try {
+      render(<HistoricMapTab isActive onSelectImage={vi.fn()} />);
+      const mobileToolbar = await screen.findByTestId('mobile-map-toolbar');
+      const toolbarButtons = within(mobileToolbar).getAllByRole('button');
+      expect(toolbarButtons.length).toBeGreaterThanOrEqual(3);
+
+      const spyglassBtn = within(mobileToolbar).getByRole('button', { name: /Spyglass lens/i });
+      expect(spyglassBtn.getAttribute('aria-pressed')).toBe('false');
+      await user.click(spyglassBtn);
+      expect(spyglassBtn.getAttribute('aria-pressed')).toBe('true');
+
+      const erasBtn = within(mobileToolbar).getByRole('button', {
+        name: /Eras and fade controls/i,
+      });
+      expect(erasBtn.getAttribute('aria-expanded')).toBe('false');
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
   });
 });

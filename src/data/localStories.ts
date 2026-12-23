@@ -1926,7 +1926,6 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'flickr_26748919679',
       'flickr_5980921831',
       'commons_1960_waterloo_road_nsr',
-      'pasttrack_p6a3_39822',
       'thepotteries_parks_northwood_1',
     ],
   },
