@@ -899,6 +899,30 @@
       "location": "Shrewsbury (Shropshire), Gnosall (Staffs), Hope (Shelton) & unrelated insolvency",
       "postcode": "SY3 / ST20",
       "reason": "Phase 6B Batch 5 cemetery & parish audit exclusion: LG 21709 (Shelton, Shrewsbury), LG 22440 (Northwood, Shropshire), TNA C 54/17155/15 (Milton, Gnosall), TNA HO 129/371/16 (Trinity Church, Hope, Shelton), LG 22731 (William Healey insolvency), and Geograph 7267093 (Hanley William, Worcs) excluded."
+    },
+    {
+      "name": "Norton-in-the-Moors former Leek Road (renamed Endon Road) & Smallthorne / Norton Green / Baddeley Green / Cobridge Leek Road",
+      "location": "Norton-in-the-Moors, Smallthorne, Norton Green, Baddeley Green & Cobridge (out-of-corridor)",
+      "postcode": "ST6",
+      "reason": "Notion Sync #51 address-disambiguation exclusion: Norton-in-the-Moors Leek Road was renamed Endon Road in the early 1950s, and 18 Norton-parish memorial-inscription Leek Rd / Leek Road entries (Smallthorne, Norton Green, Baddeley Green, Cobridge) are strictly distinct from Bucknall / Trent Terrace (938–1018 Leek Road, ST1 6AT)."
+    },
+    {
+      "name": "Peacock Hay (Keele estate property Sneyd S2205)",
+      "location": "Talke / Audley / Keele estate (distinct from Sneyd / Sneyd Green Peacock Marl workings)",
+      "postcode": "ST7",
+      "reason": "Notion Sync #52 disambiguation: Peacock Hay (Keele estate property Sneyd S2205) is a separate place-name and must not be conflated with the Peacock Marl clay/marl workings recorded in SRO D5102/65 (Sneyd, Burslem), D5102/66 (Sneyd Green), and D5102/10 (Bycars, Burslem)."
+    },
+    {
+      "name": "TNA RAIL 532/49 (C1843446) — Great Northern Railway Company (Stafford and Uttoxeter)",
+      "location": "Stafford and Uttoxeter (off-corridor)",
+      "postcode": "ST16 / ST14",
+      "reason": "Notion Sync #55 exclusion: although catalogued within TNA RAIL 532, piece RAIL 532/49 (C1843446, 41 photographs) depicts Great Northern Railway Company bridges and tunnels on the Stafford and Uttoxeter lines and is strictly off-corridor."
+    },
+    {
+      "name": "EPNS Bucknall homonyms: Bucknall (Caverswall, D593/T/1/36), Bucknall’s Close (Burton upon Trent, SK 25670 22117) & Chebsey Bucknall(s) Piece (D615/E/A/4/4, D615/E(A)/4/1/4)",
+      "location": "Caverswall, Burton upon Trent & Chebsey, Staffordshire (out-of-corridor)",
+      "postcode": "ST11 / DE14 / ST21",
+      "reason": "Notion Sync #56 EPNS place-name exclusion: distinct from Bucknall cum Eaves (Stoke upon Trent, 19th c., D593/T/1/2/7); same-collection Bucknall in Caverswall (D593/T/1/36), Bucknall’s Close in Burton upon Trent (SK 25670 22117), and 4 Chebsey Bucknall(s) Piece entries (D615/E/A/4/4, D615/E(A)/4/1/4) are excluded from Bucknall (Stoke-on-Trent) records."
     }
   ]
 }
