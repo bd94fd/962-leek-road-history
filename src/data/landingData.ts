@@ -42,7 +42,7 @@ export const FEATURED_VIDEOS: readonly VideoLink[] = [
     channel: 'MACE / ATV / BFI Player',
     url: 'https://www.macearchive.org/films/look-around-23091964-potteries',
     description:
-      '25m 42s B&W documentary filmed weeks before Bert Bentley photographed Trent Terrace in October 1964.',
+      '25m 42s B&W documentary filmed weeks before Bert Bentley photographed Bucknall and Leek Road in October 1964.',
     sourceIds: ['mace_archive'],
   },
   {

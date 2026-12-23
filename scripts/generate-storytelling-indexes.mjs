@@ -970,6 +970,33 @@ export function buildStoryResidentsMap(localStories, residents) {
   return mapObj;
 }
 
+const PRIVATE_HOUSE_STORY_ID = '962-leek-road-trent-terrace';
+
+function sanitizePublicStoryPlateText(value) {
+  if (typeof value !== 'string' || !/\bTrent Terrace\b/i.test(value)) return value;
+  return value
+    .replace(/\bLeek Road\s*\/\s*Trent Terrace\s+corridor\b/gi, 'Leek Road corridor')
+    .replace(/\bLeek Road\s*\/\s*Trent Terrace\s+area\b/gi, 'Leek Road area')
+    .replace(/\bjust south of the Trent Terrace corridor\b/gi, 'along the Leek Road corridor')
+    .replace(/\bimmediately north of Trent Terrace\b/gi, 'along Leek Road in Bucknall')
+    .replace(/\bimmediately east of Trent Terrace\b/gi, 'in Bucknall')
+    .replace(/\beast of Trent Terrace\b/gi, 'in Bucknall')
+    .replace(/\bbehind Trent Terrace\b/gi, 'in Bucknall')
+    .replace(
+      /\bbefore Trent Terrace was constructed\b/gi,
+      'before the Edwardian Leek Road terrace was constructed'
+    )
+    .replace(
+      /\bshowing Trent Terrace rear roofline\b/gi,
+      'showing the Leek Road terrace rear roofline'
+    )
+    .replace(
+      /\bcontinuous pitched roofline of Trent Terrace\b/gi,
+      'continuous pitched roofline of the Leek Road terrace'
+    )
+    .replace(/\bTrent Terrace\b/gi, 'the Leek Road terrace');
+}
+
 function buildPerStoryManifestOutputs(
   localStories,
   comparisonPairs,
@@ -981,6 +1008,7 @@ function buildPerStoryManifestOutputs(
   const sortedStories = [...localStories].sort((a, b) => a.id.localeCompare(b.id));
 
   for (const story of sortedStories) {
+    const isPrivateStory = story.id === PRIVATE_HOUSE_STORY_ID;
     const matchedPairs = matchComparisonPairsForStory(story, comparisonPairs);
     const plateFiles = new Set();
     if (story.heroImageFile) plateFiles.add(story.heroImageFile);
@@ -1007,8 +1035,15 @@ function buildPerStoryManifestOutputs(
           );
         }
         const { variant, linkageScope: _linkageScope, ...rest } = item;
+        const sanitized = isPrivateStory
+          ? rest
+          : {
+              ...rest,
+              caption: sanitizePublicStoryPlateText(rest.caption),
+              alt: sanitizePublicStoryPlateText(rest.alt),
+            };
         return {
-          ...rest,
+          ...sanitized,
           ...(variant ? { v: compactImageVariant(file, variant) } : {}),
         };
       });

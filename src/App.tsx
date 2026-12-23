@@ -2704,7 +2704,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => handleSelectTab('explore')}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full bg-card-surface text-ink-primary border border-control-border hover:bg-paper-bg text-xs font-semibold cursor-pointer transition-colors shrink-0"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-full bg-card-surface text-ink-primary border border-control-border hover:bg-paper-bg text-xs font-semibold cursor-pointer transition-colors shrink-0"
                         >
                           <span>Return to Stories</span>
                         </button>
@@ -2818,7 +2818,7 @@ export default function App() {
                 <a
                   href="#top"
                   onClick={handleBackToTop}
-                  className="print-hidden inline-flex items-center min-h-[24px] py-0.5 font-semibold text-potteries-brick hover:text-potteries-brick-hover underline shrink-0"
+                  className="print-hidden inline-flex items-center min-h-[44px] sm:min-h-[24px] py-2 sm:py-0.5 font-semibold text-potteries-brick hover:text-potteries-brick-hover underline shrink-0"
                 >
                   Back to top ↑
                 </a>

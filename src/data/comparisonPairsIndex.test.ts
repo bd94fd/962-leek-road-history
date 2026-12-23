@@ -70,15 +70,24 @@ describe('comparisonPairsIndex', () => {
   it('indexes explicit storyId links via findComparisonIdsForStory', async () => {
     const { findComparisonIdsForStory } = await import('./comparisonPairsIndex');
 
-    // All 4 flagship 962 Leek Road pairs resolve for turnpike-road-and-buses
+    // All 4 flagship 962 Leek Road pairs resolve strictly for private 962-leek-road-trent-terrace
+    const private962Pairs = findComparisonIdsForStory(
+      '962-leek-road-trent-terrace',
+      '962-leek-road'
+    );
+    expect(private962Pairs).toContain('trent-terrace-facade');
+    expect(private962Pairs).toContain('leek-road-cartography');
+    expect(private962Pairs).toContain('trent-terrace-rightmove-frontages');
+    expect(private962Pairs).toContain('trent-terrace-rightmove-interiors-gardens');
+
+    // Public turnpike-road-and-buses must NOT include private 962 Leek Road / Trent Terrace pairs
     const turnpikePairs = findComparisonIdsForStory(
       'turnpike-road-and-buses',
       'ivy-house-bridge-1979-bus'
     );
-    expect(turnpikePairs).toContain('trent-terrace-facade');
-    expect(turnpikePairs).toContain('leek-road-cartography');
-    expect(turnpikePairs).toContain('trent-terrace-rightmove-frontages');
-    expect(turnpikePairs).toContain('trent-terrace-rightmove-interiors-gardens');
+    expect(turnpikePairs).not.toContain('trent-terrace-facade');
+    expect(turnpikePairs).not.toContain('trent-terrace-rightmove-frontages');
+    expect(turnpikePairs).not.toContain('trent-terrace-rightmove-interiors-gardens');
 
     // Every pair with an explicit storyId resolves via findComparisonIdsForStory
     for (const pair of COMPARISON_PAIRS) {
@@ -88,7 +97,7 @@ describe('comparisonPairsIndex', () => {
 
     // Flagship 962 pairs carry verified timelineEventId links
     const facadePair = COMPARISON_PAIRS.find((p) => p.id === 'trent-terrace-facade');
-    expect(facadePair?.storyId).toBe('turnpike-road-and-buses');
+    expect(facadePair?.storyId).toBe('962-leek-road-trent-terrace');
     expect(facadePair?.timelineEventId).toBe('1900-trent-terrace-construction');
     const cartoPair = COMPARISON_PAIRS.find((p) => p.id === 'leek-road-cartography');
     expect(cartoPair?.timelineEventId).toBe('1883-os-six-inch-staffordshire-survey');

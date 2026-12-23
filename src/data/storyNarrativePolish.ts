@@ -55,18 +55,18 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
   ],
   'turnpike-road-and-buses': [
     {
-      pairId: 'trent-terrace-facade',
-      whatYouAreLookingAt:
-        'An east-side red-brick Edwardian terrace along Leek Road in Bucknall—recorded by Bert Bentley in October 1964 and photographed again in 2022–2023.',
-      whyItChanged:
-        'The Edwardian brickwork, Staffordshire blue-brick plinth, and hood lintels survive almost unchanged, while modern glazing, satellite dishes, and parked cars mark six decades of everyday life.',
-    },
-    {
       pairId: 'abbey-lane-a5009',
       whatYouAreLookingAt:
         'Leek Road (A5009) at Abbey Hulton looking along the corridor immediately north of Bucknall in October 1964 and July 2014.',
       whyItChanged:
         'The same turnpike line still carries commuters between Hanley and Leek, but open post-war verges have matured into tree-lined pavements and modern A-road traffic infrastructure.',
+    },
+    {
+      pairId: 'milton-crossroads-leek-road',
+      whatYouAreLookingAt:
+        'Milton Crossroads where Leek Road meets Bagnall Road and Millrise Road—recorded during a 1915–1920 procession and photographed again in February 2007.',
+      whyItChanged:
+        'The historic turnpike crossroads layout and corner buildings remain recognisable, while cobbles and pedestrian crowds have given way to tarmac lanes, traffic signals, and modern commuter buses.',
     },
   ],
   'narrowboats-caldon-canal': [
