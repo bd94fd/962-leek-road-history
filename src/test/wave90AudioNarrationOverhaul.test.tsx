@@ -238,7 +238,7 @@ describe('Wave 90 — Edge Neural British Voices, v4 SW Cache Busting & Playback
 
     const player = instances.find((inst) => inst.src.length > 0);
     expect(player).toBeDefined();
-    expect(player?.src).toMatch(/\?v=5&r=2$/);
+    expect(player?.src).toMatch(/\?v=5&r=3$/);
     // Must NOT have written currentTime synchronously before loadedmetadata
     expect(player?.currentTimeWrites).toEqual([]);
 
