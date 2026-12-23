@@ -1456,7 +1456,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: true,
     era: '1864–1962 / 2021',
     summary:
-      'North Staffordshire Railway station on the Biddulph Valley branch line immediately south-east of Trent Terrace. Opened to minerals in 1859–60, passengers in 1864, served nearby Bucknall Saw Mills private sidings (1956 Official Hand-Book of Stations), closed to passengers in 1956, and was proposed as a bus-rail interchange in the 20 July 2021 Westminster Hall Stoke-to-Leek rail reopening debate.',
+      'North Staffordshire Railway station on the Biddulph Valley branch line immediately east of Leek Road in Bucknall. Opened to minerals in 1859–60, passengers in 1864, served nearby Bucknall Saw Mills private sidings (1956 Official Hand-Book of Stations), closed to passengers in 1956, and was proposed as a bus-rail interchange in the 20 July 2021 Westminster Hall Stoke-to-Leek rail reopening debate.',
     sourceIds: [
       'ukla_1854_nsr_branches',
       'ukla_1866_longton_adderley_green_bucknall',
@@ -1502,7 +1502,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: true,
     era: '1916–1981',
     summary:
-      'Site along Abbey Road / Leek Road just north-east of Trent Terrace contracted for WWI poison-gas cylinder processing from 1916 and nationalised in July 1917 (Staffs RO D4452/2/3/1/1) as H.M. Cylinder Depot. An all-female processing workforce handled 650,000+ cylinders (Pringle et al. 2026; 459 escape incidents in HMSO Vol. 11; Dr Frank Shufflebotham 1920 oxygen wards; on-site Ambulance Station led by Matron Ellen Payne M.B.E.). Served by private rail sidings (1956 Handbook of Stations); deeds D4452/2/3/1/4–19 record conveyances through 1970 and liquidation in 1980–81. Unresolved location conflict: Pringle et al. (2026) OS Staffordshire XII.14 (1924) mapping and Past Track 35675 (SD1480/195-18, Sept 1963) place a Bucknall Saw Mill with travelling crane immediately behind Bucknall Station (~600 m south-west of this pin), so the exact footprint of the 1917 depot vs. later Leek Road sawmill parcels remains under review pending original D4452/2/3/1/1 lease-plan and XII.14 sheet inspection.',
+      'Site along Abbey Road / Leek Road in Bucknall contracted for WWI poison-gas cylinder processing from 1916 and nationalised in July 1917 (Staffs RO D4452/2/3/1/1) as H.M. Cylinder Depot. An all-female processing workforce handled 650,000+ cylinders (Pringle et al. 2026; 459 escape incidents in HMSO Vol. 11; Dr Frank Shufflebotham 1920 oxygen wards; on-site Ambulance Station led by Matron Ellen Payne M.B.E.). Served by private rail sidings (1956 Handbook of Stations); deeds D4452/2/3/1/4–19 record conveyances through 1970 and liquidation in 1980–81. Unresolved location conflict: Pringle et al. (2026) OS Staffordshire XII.14 (1924) mapping and Past Track 35675 (SD1480/195-18, Sept 1963) place a Bucknall Saw Mill with travelling crane immediately behind Bucknall Station (~600 m south-west of this pin), so the exact footprint of the 1917 depot vs. later Leek Road sawmill parcels remains under review pending original D4452/2/3/1/1 lease-plan and XII.14 sheet inspection.',
     sourceIds: [
       'bjmh_pringle_2026_cylinder_depot',
       'pasttrack_35675',
@@ -1548,7 +1548,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: true,
     era: '1845–1964',
     summary:
-      'Originally "Sandy Finney" and "Big Finney" tithe plots (1845), developed by Theophilus Cartlidge into 16-acre pleasure grounds hosting 1877 brass band contests, Price’s 1879 cash-prize handicap, Allbut & Daniel’s ~1,000-visitor 1891–92 gala, A. Barker’s 1893 nursery, Len Hurst vs F. E. Bacon’s 1899 10-mile race (1,500 spectators), and later Bucknall Park directly east of Trent Terrace.',
+      'Originally "Sandy Finney" and "Big Finney" tithe plots (1845), developed by Theophilus Cartlidge into 16-acre pleasure grounds hosting 1877 brass band contests, Price’s 1879 cash-prize handicap, Allbut & Daniel’s ~1,000-visitor 1891–92 gala, A. Barker’s 1893 nursery, Len Hurst vs F. E. Bacon’s 1899 10-mile race (1,500 spectators), and later Bucknall Park directly east of Leek Road.',
     sourceIds: [
       'thepotteries_hanley_bucknall',
       'musical_times_1877_finney',
@@ -1568,7 +1568,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: true,
     era: '1867–1932',
     summary:
-      'Major North Staffordshire colliery complex east/north-east of Trent Terrace working the Pennine Middle Coal Measures. Documented from 1867 incorporation (TNA BT 31/1376/3816) through the 1869 House of Commons Return, BT 31/BT 34 corporate & Central Colliery files (1874–1932), Chancery proceedings (PL 31/398/1; PL 31/375/3), The Mining Journal (1885), the 1892 Alcock lease opinion (SD4842/42/72), and 2026 Mining Remediation Authority shaft layers.',
+      'Major North Staffordshire colliery complex east/north-east of Leek Road in Bucknall working the Pennine Middle Coal Measures. Documented from 1867 incorporation (TNA BT 31/1376/3816) through the 1869 House of Commons Return, BT 31/BT 34 corporate & Central Colliery files (1874–1932), Chancery proceedings (PL 31/398/1; PL 31/375/3), The Mining Journal (1885), the 1892 Alcock lease opinion (SD4842/42/72), and 2026 Mining Remediation Authority shaft layers.',
     sourceIds: [
       'pasttrack_38825',
       'tna_bt31_1376_3816',
@@ -1703,7 +1703,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '23 August 1942',
     summary:
-      'Civil defence record photograph of the 23 August 1942 WWII bomb crater behind Heath House Lane in Bucknall, just east of the northern end of Trent Terrace.',
+      'Civil defence record photograph of the 23 August 1942 WWII bomb crater behind Heath House Lane in Bucknall, just east of Leek Road.',
     sourceIds: ['pasttrack_21244'],
   },
   {
@@ -1713,7 +1713,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '1813–2009',
     summary:
-      'Southern anchor of Trent Terrace where Leek Road (formerly the 1813/1840 turnpike and 1900 Potteries tramway Railway No. 4 terminus at Bucknall Bridge, strengthened 1948 per Engineering Vol. 166 p. 59) and the Biddulph Valley line cross the River Trent (realigned 1972; monitored by EA Station 4040 within Flood Alert 033WAF309 and Flood Warning Area 033FWF3TRENT03).',
+      'Bucknall Bridge crossing where Leek Road (formerly the 1813/1840 turnpike and 1900 Potteries tramway Railway No. 4 terminus at Bucknall Bridge, strengthened 1948 per Engineering Vol. 166 p. 59) and the Biddulph Valley line cross the River Trent (realigned 1972; monitored by EA Station 4040 within Flood Alert 033WAF309 and Flood Warning Area 033FWF3TRENT03).',
     sourceIds: [
       'ea_flood_warning',
       'ea_station_4040',
@@ -1861,7 +1861,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '1979 (Geograph 7449824)',
     summary:
-      '1979 street view of a Stoniers bus crossing Ivy House Bridge on the approach from Hanley towards Bucknall and Trent Terrace.',
+      '1979 street view of a Stoniers bus crossing Ivy House Bridge on the approach from Hanley towards Bucknall along Leek Road.',
     sourceIds: ['ukla_1840_turnpike', 'vch_staffs_vol8_turnpike'],
   },
   {
@@ -1871,7 +1871,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '2014 (Geograph 4074863)',
     summary:
-      'Modern road junction where the A5009 Leek Road meets the A52 at Bucknall just south of the River Trent bridge and Trent Terrace.',
+      'Modern road junction where the A5009 Leek Road meets the A52 at Bucknall just south of the River Trent bridge.',
     sourceIds: [
       'ukla_1840_turnpike',
       'vch_staffs_vol8_turnpike',
@@ -1913,7 +1913,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '1964',
     summary:
-      '1964 Staffordshire Past Track view across Bucknall Park bowling greens looking west towards the railway embankment and Trent Terrace roofline.',
+      '1964 Staffordshire Past Track view across Bucknall Park bowling greens looking west towards the railway embankment and Leek Road roofline.',
     sourceIds: ['thepotteries_hanley_bucknall', 'pasttrack_38889_38886'],
   },
   {
@@ -1954,7 +1954,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '20 Sep 2009',
     summary:
-      'River Trent channel leaving Waterside Park immediately adjacent to the southern end of Trent Terrace (Geograph 1500142).',
+      'River Trent channel leaving Waterside Park immediately adjacent to Bucknall Bridge on Leek Road (Geograph 1500142).',
     sourceIds: ['ea_flood_warning'],
   },
   {
@@ -1964,7 +1964,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '2018 (Geograph 5748224)',
     summary:
-      'Wooded River Trent valley corridor running north of Trent Terrace between Northwood and Abbey Hulton (Geograph 5748224).',
+      'Wooded River Trent valley corridor running north of Bucknall between Northwood and Abbey Hulton (Geograph 5748224).',
     sourceIds: ['ea_flood_warning'],
   },
   {
@@ -2009,7 +2009,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: 'October 1964',
     summary:
-      'October 1964 Bert Bentley survey photograph of Abbey Lane immediately north-east of Trent Terrace near the former Hanley & Bucknall Colliery ground (Past Track 38824). In the same October 1964 survey, Bert Bentley photographed Pool House Farm (Past Track 38852, SD1480/188-04) near the bottom of Broughton Road just north of Causley Brook with Bucknall Station and sawmills behind; the Past Track catalogue records mains water, electricity, and telephone first reaching that farmhouse in 1956. Direct inspection of John Ward (1843, pp. 376–378) separates Messrs. Fourdrinier’s steam-powered Ivy House Paper Mill (est. 1827, pottery tissue and wrapping paper) from John Smith’s separate adjoining Water-Works (est. 1820, 48-hp steam engine, 36-yard well, 138 ft forcing pump to the Hanley hill reservoir) rather than treating them as one hydraulic system at Pool House Farm (wider corridor context only; does not identify 962 Leek Road or overlap the Saw Mills conveyances).',
+      'October 1964 Bert Bentley survey photograph of Abbey Lane immediately north-east of Leek Road in Bucknall near the former Hanley & Bucknall Colliery ground (Past Track 38824). In the same October 1964 survey, Bert Bentley photographed Pool House Farm (Past Track 38852, SD1480/188-04) near the bottom of Broughton Road just north of Causley Brook with Bucknall Station and sawmills behind; the Past Track catalogue records mains water, electricity, and telephone first reaching that farmhouse in 1956. Direct inspection of John Ward (1843, pp. 376–378) separates Messrs. Fourdrinier’s steam-powered Ivy House Paper Mill (est. 1827, pottery tissue and wrapping paper) from John Smith’s separate adjoining Water-Works (est. 1820, 48-hp steam engine, 36-yard well, 138 ft forcing pump to the Hanley hill reservoir) rather than treating them as one hydraulic system at Pool House Farm (wider corridor context only; separate from the Saw Mills conveyances).',
     sourceIds: [
       'pasttrack_38889_38886',
       'pasttrack_38852',
@@ -2174,7 +2174,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '12 Jul 2014 (Geograph 4068583)',
     summary:
-      'Roadside garage on the southern Hanley approach along Leek Road towards Bucknall and Trent Terrace (JThomas, Geograph 4068583, CC BY-SA 2.0).',
+      'Roadside garage on the southern Hanley approach along Leek Road towards Bucknall (JThomas, Geograph 4068583, CC BY-SA 2.0).',
     sourceIds: ['ukla_1840_turnpike', 'vch_staffs_vol8_turnpike', 'vch_staffs_vol8_county_borough'],
   },
   {
@@ -2232,7 +2232,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '2011 (Geograph 2483507)',
     summary:
-      'Brick-and-masonry accommodation bridge carrying Cromer Road across the Caldon Canal within the Caldon Canal Conservation Area (Ref 21, designated 15 Dec 2022, entity 44014432) immediately west of Trent Terrace in Northwood (Roger Kidd, CC BY-SA 2.0).',
+      'Brick-and-masonry accommodation bridge carrying Cromer Road across the Caldon Canal within the Caldon Canal Conservation Area (Ref 21, designated 15 Dec 2022, entity 44014432) immediately west of Leek Road in Northwood (Roger Kidd, CC BY-SA 2.0).',
     sourceIds: [
       'sro_d3191_1_2',
       'tna_cou1_231',
@@ -2251,7 +2251,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '2003 (Geograph 6077232)',
     summary:
-      'Surviving historic canal milemarker standing along the Caldon Canal towpath at Northwood, roughly 470 m north of 962 Leek Road (Milestone Society, CC BY-SA 2.0).',
+      'Surviving historic canal milemarker standing along the Caldon Canal towpath at Northwood, roughly 470 m north of Bucknall Bridge (Milestone Society, CC BY-SA 2.0).',
     sourceIds: [
       'sro_d3191_1_2',
       'tna_cou1_231',
@@ -2266,7 +2266,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '2019 (Geograph 6370349)',
     summary:
-      'Widened narrowboat turning basin (winding hole) on the Caldon Canal near Birches Head immediately due north of the Trent Terrace / Leek Road corridor (Roger D Kidd, CC BY-SA 2.0).',
+      'Widened narrowboat turning basin (winding hole) on the Caldon Canal near Birches Head immediately due north of the Bucknall / Leek Road corridor (Roger D Kidd, CC BY-SA 2.0).',
     sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'commons_birches_head_winding_hole_2019'],
   },
   {
@@ -2406,7 +2406,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '2011–2024 (Geograph 2483660 / 7770331)',
     summary:
-      'Brick accommodation bridge No. 14 and nearby Bridge No. 14A over the Caldon Canal north-west of Trent Terrace (Andrew Abbott & Roger Kidd, CC BY-SA 2.0).',
+      'Brick accommodation bridge No. 14 and nearby Bridge No. 14A over the Caldon Canal north-west of Bucknall (Andrew Abbott & Roger Kidd, CC BY-SA 2.0).',
     sourceIds: [
       'commons_geograph_7770331',
       'commons_2011_bridge_14a_north_bucknall_2483660',
@@ -2701,7 +2701,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '1820–1980 / 2013–2020',
     summary:
-      "Traces Birches Head from Hamilton Road copyhold deeds (Staffs RO D4452/1/29/1/1, 1820–1906) and No. 38 Hamilton Road 1910 Norwich Union fire insurance (D4452/1/29/1/2) through the 1930 Col. Ralph Sneyd conveyance on Birches Head Lane (D4452/4/12/5), Birches Head RC School files (TNA ED 21/16123, ED 21/39678, ED 161/13210), and St Matthew's parish creation (1932–1955 Gazette orders; Staffs RO D6671, B/C/12/8/5; Lambeth Palace ECE/11/7/88/5 and CC/ARCH/4/20/6, completed 1959), including the Men of Birches Head WWI Memorial Window inside St Matthew's Church (WMO 279947 / IWM WMR 83860). NHLE check confirms St Matthew's Church and its memorial window are unlisted; adjacent Caldon Canal Conservation Area Ref 21 skirts Birches Head, and Stoke-on-Trent City Council's March 2012 Conservation Area Review (Sections 12–13, pp. 48–58, secondary synthesis citing Greenslade 1963) summarises 1931–1938 Abbey Hulton municipal and Sutton Dwelling Trust housing growth and the 1951 Keele/Sneyd sale of Abbey Farm, Mill Farm, and Birches Head Farm (wider corridor context only; does not identify 962 Leek Road).",
+      "Traces Birches Head from Hamilton Road copyhold deeds (Staffs RO D4452/1/29/1/1, 1820–1906) and No. 38 Hamilton Road 1910 Norwich Union fire insurance (D4452/1/29/1/2) through the 1930 Col. Ralph Sneyd conveyance on Birches Head Lane (D4452/4/12/5), Birches Head RC School files (TNA ED 21/16123, ED 21/39678, ED 161/13210), and St Matthew's parish creation (1932–1955 Gazette orders; Staffs RO D6671, B/C/12/8/5; Lambeth Palace ECE/11/7/88/5 and CC/ARCH/4/20/6, completed 1959), including the Men of Birches Head WWI Memorial Window inside St Matthew's Church (WMO 279947 / IWM WMR 83860). NHLE check confirms St Matthew's Church and its memorial window are unlisted; adjacent Caldon Canal Conservation Area Ref 21 skirts Birches Head, and Stoke-on-Trent City Council's March 2012 Conservation Area Review (Sections 12–13, pp. 48–58, secondary synthesis citing Greenslade 1963) summarises 1931–1938 Abbey Hulton municipal and Sutton Dwelling Trust housing growth and the 1951 Keele/Sneyd sale of Abbey Farm, Mill Farm, and Birches Head Farm (wider corridor context).",
     sourceIds: [
       'sro_d6671_birches_head_st_matthew',
       'wmo_279947_birches_head_st_matthew_wwi',
@@ -2838,7 +2838,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '1801–2009',
     summary:
-      "Historic landmark at Foxley beside the upper Caldon Canal and Leek Road, anchored by the 1 September 1801 London Gazette notice for the Trent & Mersey Canal branch and Foxley-to-Knipersley railway (Issue 15403, p. 1077) and the early 19th-century Milton/Foxley Brook canal plan (Staffs RO D3191/1/4). Stoke-on-Trent City Council's March 2012 Caldon Canal Conservation Area Review (Sections 12–13, pp. 48–58, secondary synthesis citing Greenslade 1963) further records Josiah Hardman's oil and chemical works at Foxley Bridge (1867–1940), a c.1880–c.1913 vitriol manufactory, and the British Aluminium Company rolling mill (PRN 30831, operating by 1900–1960 before conversion to a Johnson Brothers pottery packing house, cleared by 1994) — wider corridor context only, not 962 Leek Road or Saw Mills conveyances. Foxley Hall is not an NHLE listed building.",
+      "Historic landmark at Foxley beside the upper Caldon Canal and Leek Road, anchored by the 1 September 1801 London Gazette notice for the Trent & Mersey Canal branch and Foxley-to-Knipersley railway (Issue 15403, p. 1077) and the early 19th-century Milton/Foxley Brook canal plan (Staffs RO D3191/1/4). Stoke-on-Trent City Council's March 2012 Caldon Canal Conservation Area Review (Sections 12–13, pp. 48–58, secondary synthesis citing Greenslade 1963) further records Josiah Hardman's oil and chemical works at Foxley Bridge (1867–1940), a c.1880–c.1913 vitriol manufactory, and the British Aluminium Company rolling mill (PRN 30831, operating by 1900–1960 before conversion to a Johnson Brothers pottery packing house, cleared by 1994) — wider corridor context only, separate from the Bucknall Saw Mills conveyances. Foxley Hall is not an NHLE listed building.",
     sourceIds: [
       'commons_2011_the_foxley_at_milton_stoke_on_trent_2486300',
       'commons_2009_the_foxley_near_milton_in_stoke_on_trent_6108652',

@@ -103,7 +103,7 @@ const PRIMARY_TABS: {
 ];
 
 const TAB_TITLES: Record<TabId, string> = {
-  explore: 'True Local Stories Within Walking Distance',
+  explore: 'True Local Stories — Bucknall & the Caldon Canal',
   map: 'Tap & See Historic Map',
   gallery: `${PRIMARY_NAV_LABELS.house} — ${ARCHIVE_MEDIA_LABELS.pluralTitle} (${GALLERY_COUNT})`,
   timeline: `${PRIMARY_NAV_LABELS.house} — Timeline (Deep Time–2026)`,

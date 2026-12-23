@@ -7,6 +7,7 @@ import {
   validateDossierSection9Parity,
   validateLandingCounts,
   validatePr176StoriesUiRegressions,
+  validatePublicIsolationAndWalkCopy,
   validateStoryNarrativePolish,
   validateTwoTabDocsParity,
   validateWiderPotteriesIsolation,
@@ -232,5 +233,102 @@ describe('scripts/lib/archive-parity.mjs (validate-archive helpers)', () => {
     expect(polishErrs.some((e) => e.includes('missing whatYouAreLookingAt or whyItChanged'))).toBe(
       true
     );
+
+    const cleanPublicErrs = validatePublicIsolationAndWalkCopy({
+      publicStories: [
+        {
+          id: 'clean-story',
+          title: 'Bucknall Canal',
+          hook: 'Just west of Bucknall along the Caldon Canal.',
+          paragraphs: ['Canal boats carried coal along Leek Road.'],
+          spotToday: 'Along the Caldon Canal towpath in Bucknall.',
+          didYouKnow: 'The canal opened in 1779.',
+          openQuestions: [{ question: 'Who built the wharf?', clue: 'Check SRO deeds.' }],
+          matchedFilms: [{ matchNote: 'Aerial view over Bucknall.' }],
+        },
+      ],
+      publicLandmarks: [
+        {
+          id: 'clean-pin',
+          title: 'Bucknall Bridge',
+          shortTitle: 'Bucknall Bridge',
+          summary: 'Bridge carrying Leek Road across the River Trent.',
+        },
+      ],
+      storyInlinePhotos: {
+        'clean-story': [{ whatItShows: 'Canal towpath.', whyItMatters: 'Historic masonry.' }],
+      },
+      storySamePlaceComparisons: {
+        'clean-story': [{ whatYouAreLookingAt: 'Leek Road.', whyItChanged: 'Modern traffic.' }],
+      },
+      getStoryMapSpotlightContext: () => ({
+        eraWhy: 'The 1880s map captures the Leek Road corridor.',
+        whereToLook: 'Along Leek Road.',
+      }),
+      uiFilesMap: {
+        'src/App.tsx': "explore: 'True Local Stories — Bucknall & the Caldon Canal',",
+        'src/components/map/HistoricMapBanners.tsx':
+          'aria-label="Live location controls" {formatPlainDistance(nearestStop.walk.meters)}',
+        'src/components/map/HistoricMapRightRail.tsx':
+          '<span className="sr-only"> (opens map directions in new tab)</span>',
+      },
+    });
+    expect(cleanPublicErrs).toEqual([]);
+
+    const leakyPublicErrs = validatePublicIsolationAndWalkCopy({
+      publicStories: [
+        {
+          id: 'leaky-story',
+          title: 'Leaky Story',
+          hook: 'Walk 5 minutes from Trent Terrace.',
+          paragraphs: ['Near 962 Leek Road in Bucknall.'],
+          spotToday: 'Stroll past Trent Terrace.',
+          didYouKnow: 'Trent Terrace was built c.1900.',
+          openQuestions: [
+            { question: 'Who lived at Trent Terrace?', clue: 'Check 962 Leek Road.' },
+          ],
+          matchedFilms: [{ matchNote: 'View behind Trent Terrace.' }],
+        },
+      ],
+      publicLandmarks: [
+        {
+          id: 'leaky-pin',
+          title: 'Pin',
+          shortTitle: 'Pin',
+          summary: 'Just east of Trent Terrace and 962 Leek Road.',
+        },
+      ],
+      storyInlinePhotos: {
+        'leaky-story': [
+          { whatItShows: 'Rear of Trent Terrace.', whyItMatters: 'Near 962 Leek Road.' },
+        ],
+      },
+      storySamePlaceComparisons: {
+        'leaky-story': [
+          {
+            whatYouAreLookingAt: 'Front of Trent Terrace.',
+            whyItChanged: '962 Leek Road unchanged.',
+          },
+        ],
+      },
+      getStoryMapSpotlightContext: (_story, layer) => ({
+        eraWhy: layer.yearLabel === '1880s' ? 'Before Trent Terrace was built.' : 'Corridor map.',
+        whereToLook: 'Look here.',
+      }),
+      uiFilesMap: {
+        'src/App.tsx': "explore: 'True Local Stories Within Walking Distance',",
+        'src/components/map/HistoricMapBanners.tsx':
+          'aria-label="Live walking controls" ({nearestStop.walk.label})',
+        'src/components/map/HistoricMapRightRail.tsx':
+          '<span className="sr-only"> (opens walking directions in new tab)</span>',
+      },
+    });
+    expect(leakyPublicErrs.length).toBeGreaterThanOrEqual(14);
+    expect(leakyPublicErrs.some((e) => e.includes('story:leaky-story hook'))).toBe(true);
+    expect(leakyPublicErrs.some((e) => e.includes('getStoryMapSpotlightContext:1880s'))).toBe(true);
+    expect(leakyPublicErrs.some((e) => e.includes('landmark:leaky-pin summary'))).toBe(true);
+    expect(leakyPublicErrs.some((e) => e.includes('src/App.tsx'))).toBe(true);
+    expect(leakyPublicErrs.some((e) => e.includes('HistoricMapBanners.tsx'))).toBe(true);
+    expect(leakyPublicErrs.some((e) => e.includes('HistoricMapRightRail.tsx'))).toBe(true);
   });
 });

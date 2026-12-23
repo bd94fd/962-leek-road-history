@@ -34,7 +34,7 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
     {
       pairId: 'bucknall-northwood-station',
       whatYouAreLookingAt:
-        'The exact site of Bucknall & Northwood Station on the Biddulph Valley line behind Trent Terrace—photographed in August 1962 just after closure, and again in May 2020.',
+        'The exact site of Bucknall & Northwood Station on the Biddulph Valley line beside Leek Road in Bucknall—photographed in August 1962 just after closure, and again in May 2020.',
       whyItChanged:
         'After passenger trains ended in 1956 and the station closed in June 1962, the platforms, signal box, and rails were lifted and nature reclaimed the cutting into a wooded greenway.',
     },
@@ -57,14 +57,14 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
     {
       pairId: 'trent-terrace-facade',
       whatYouAreLookingAt:
-        'The east-side red-brick frontage of Trent Terrace along Leek Road—recorded by Bert Bentley in October 1964 and photographed again in 2022–2023 at Nos. 966–962.',
+        'An east-side red-brick Edwardian terrace along Leek Road in Bucknall—recorded by Bert Bentley in October 1964 and photographed again in 2022–2023.',
       whyItChanged:
         'The Edwardian brickwork, Staffordshire blue-brick plinth, and hood lintels survive almost unchanged, while modern glazing, satellite dishes, and parked cars mark six decades of everyday life.',
     },
     {
       pairId: 'abbey-lane-a5009',
       whatYouAreLookingAt:
-        'Leek Road (A5009) at Abbey Hulton looking along the corridor immediately north of Trent Terrace in October 1964 and July 2014.',
+        'Leek Road (A5009) at Abbey Hulton looking along the corridor immediately north of Bucknall in October 1964 and July 2014.',
       whyItChanged:
         'The same turnpike line still carries commuters between Hanley and Leek, but open post-war verges have matured into tree-lined pavements and modern A-road traffic infrastructure.',
     },
@@ -508,7 +508,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'commons_2020_bucknall_northwood_station_6486867.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'The wooded greenway occupying the disused Biddulph Valley railway cutting behind Trent Terrace in May 2020.',
+        'The wooded greenway occupying the disused Biddulph Valley railway cutting behind Leek Road in Bucknall in May 2020.',
       whyItMatters:
         'Illustrates how nature reclaimed the straight rail formation after the 1962 station closure, creating the walking path still visible today.',
     },
@@ -528,7 +528,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'The Roebuck Hotel standing along Leek Road in 1982 on the old Newcastle-under-Lyme to Leek turnpike corridor.',
       whyItMatters:
-        'Shows the coaching-road streetscape that PMT and Stonier’s buses served daily past Trent Terrace.',
+        'Shows the coaching-road streetscape that PMT and Stonier’s buses served daily along Leek Road in Bucknall.',
     },
     {
       file: 'flickr_1980_5985050918_staffs_stoniers_goldenhill_comfy.jpg',
@@ -587,7 +587,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'commons_2011_caldon_canal_near_northwood_2483474.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'The Caldon Canal towpath and brick canal walls passing Northwood immediately west of 962 Leek Road.',
+        'The Caldon Canal towpath and brick canal walls passing Northwood immediately west of Leek Road.',
       whyItMatters:
         'Shows the historic waterway fabric protected by the Caldon Canal Conservation Area.',
     },
@@ -649,9 +649,9 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'pasttrack_1964_trent_terrace_rear.png',
       paragraphIndex: 1,
       whatItShows:
-        'The rear of Trent Terrace and the open valley ground viewed from Heath House Lane bridge in October 1964.',
+        'The rear of the Leek Road terraces and the open valley ground viewed from Heath House Lane bridge in October 1964.',
       whyItMatters:
-        'Shows just how close the fields behind Heath House Lane sat to the back gardens of Trent Terrace when the 1942 bomb fell.',
+        'Shows just how close the fields behind Heath House Lane sat to the back gardens along Leek Road when the 1942 bomb fell.',
     },
     {
       file: 'commons_2024_aerial_bucknall_park_pond.jpg',
@@ -667,7 +667,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'potteries_1900_os_abbey_hulton.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'The 1900 Ordnance Survey 25-inch map showing Leek Road, the Biddulph Valley railway, and the River Trent north of Trent Terrace.',
+        'The 1900 Ordnance Survey 25-inch map showing Leek Road, the Biddulph Valley railway, and the River Trent north of Bucknall Bridge.',
       whyItMatters:
         'Maps the exact triangle of road, river, and railway sidings leased in 1917 for the wartime cylinder depot.',
     },
@@ -687,7 +687,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'An 1880 Ordnance Survey extract plotting the shafts and sidings of Hanley & Bucknall Colliery near Fellbrook.',
       whyItMatters:
-        'Pinpoints where Victorian coal workings sat on the hillside right above Bucknall and Trent Terrace.',
+        'Pinpoints where Victorian coal workings sat on the hillside right above Bucknall and the Leek Road corridor.',
     },
     {
       file: 'coal_mine_entries_2026.png',
@@ -739,7 +739,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Julian Trevelyan’s c.1938 depiction of the smoke-laden Potteries bottle-oven skyline (Tate Collection).',
       whyItMatters:
-        'Conveys the heavy coal smoke that spurred clean-air campaigners like Trent Terrace resident Alderman George Timmis.',
+        'Conveys the heavy coal smoke that spurred clean-air campaigners like Bucknall resident Alderman George Timmis.',
     },
     {
       file: 'commons_2024_caldon_canal_northwood_7769322.jpg',
@@ -1301,7 +1301,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'commons_2011_bucknall_new_road_hanley_2455197.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'Bucknall New Road descending toward Hanley along the corridor linking Trent Terrace to Northwood and 16 Bucknall Road.',
+        'Bucknall New Road descending toward Hanley along the corridor linking Bucknall and Leek Road to Northwood and 16 Bucknall Road.',
       whyItMatters:
         'Traces the exact corridor where the 1899 Oddfellows Juvenile Friendly Society and local mutual-aid lodges met.',
     },

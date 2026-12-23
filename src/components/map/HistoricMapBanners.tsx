@@ -970,7 +970,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
               : null;
           return (
             <section
-              aria-label="Live walking controls"
+              aria-label="Live location controls"
               className="flex flex-wrap items-center gap-2 px-3 py-2 rounded-lg bg-[#1F5E5B]/10 border border-[#1F5E5B]/30 text-xs"
             >
               {nearestStop && (
@@ -981,7 +981,8 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                 >
                   <Footprints className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>
-                    Nearest stop: {nearestStop.stop.shortTitle} ({nearestStop.walk.label})
+                    Nearest stop: {nearestStop.stop.shortTitle} (
+                    {formatPlainDistance(nearestStop.walk.meters)})
                   </span>
                   {bearingDeg !== null && arrowAngle !== null && cardinalDir && (
                     <span

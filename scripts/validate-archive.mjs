@@ -9,6 +9,7 @@ import {
   validateDossierSection9Parity,
   validateLandingCounts,
   validatePr176StoriesUiRegressions,
+  validatePublicIsolationAndWalkCopy,
   validateStoryNarrativePolish,
   validateTwoTabDocsParity,
   validateWiderPotteriesIsolation,
@@ -2360,6 +2361,7 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       path.join(ROOT, 'src', 'data', 'galleryData.ts'),
       OVERVIEW_DATA_PATH,
       PRICES_DATA_PATH,
+      path.join(ROOT, 'src', 'utils', 'publicVisibility.ts'),
       path.join(ROOT, 'src', 'utils', 'sourceBacklinks.ts'),
     ]);
 
@@ -4157,6 +4159,22 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     filterSamePlaceComparisonIdsForStory:
       storyNarrativePolishMod.filterSamePlaceComparisonIdsForStory,
     getSamePlaceComparisonExplanation: storyNarrativePolishMod.getSamePlaceComparisonExplanation,
+  })) {
+    addError(err);
+  }
+
+  // 13g (continued). Public #private/962 isolation & retired walk-copy regression guard
+  const publicVisibilityMod = await loadTsModule(
+    path.join(ROOT, 'src', 'utils', 'publicVisibility.ts')
+  );
+  for (const err of validatePublicIsolationAndWalkCopy({
+    publicStories: publicVisibilityMod.filterPublicStories(localStoriesMod.LOCAL_STORIES || []),
+    publicLandmarks: publicVisibilityMod.filterPublicLandmarks(mapDataMod.MAP_LANDMARKS || []),
+    storyInlinePhotos: storyNarrativePolishMod.STORY_INLINE_PHOTOS,
+    storySamePlaceComparisons: storyNarrativePolishMod.STORY_SAME_PLACE_COMPARISONS,
+    getInlinePhotosForStory: storyNarrativePolishMod.getInlinePhotosForStory,
+    getStoryMapSpotlightContext: storyNarrativePolishMod.getStoryMapSpotlightContext,
+    uiFilesMap: pr176FilesMap,
   })) {
     addError(err);
   }
