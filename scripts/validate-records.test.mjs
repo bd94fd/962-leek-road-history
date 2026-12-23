@@ -5,12 +5,19 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseSourceFiles, parseSourcesContent } from './lib/provenance.mjs';
 import {
+  DEFAULT_COMPARISON_PAIRS_PATH,
   DEFAULT_DATA_PATH,
+  DEFAULT_IMAGE_MANIFEST_PATH,
+  DEFAULT_IMAGE_VARIANTS_PATH,
   DEFAULT_OVERVIEW_SOURCES_PATH,
   DEFAULT_SCHEMA_PATH,
   DEFAULT_SOURCES_PATH,
+  DEFAULT_STORY_POLISH_PATH,
   loadDefinedSourceIds,
+  parseComparisonPairsFromSource,
+  parseStorySamePlacePairIdsFromSource,
   validateArchivalDataset,
+  validateStorySamePlaceSliders,
 } from './validate-records.mjs';
 
 describe('validate-records homonym checks', () => {
@@ -199,5 +206,87 @@ describe('validate-records homonym checks', () => {
 
     const errs = validateArchivalDataset(clone, schema, definedSourceIds, parsedSources.entries);
     expect(errs.some((e) => e.includes('exclusion policy'))).toBe(true);
+  });
+});
+
+describe('validateStorySamePlaceSliders CI guard', () => {
+  it('passes cleanly on all active STORY_SAME_PLACE_COMPARISONS in the live repository', () => {
+    const imageManifest = JSON.parse(fs.readFileSync(DEFAULT_IMAGE_MANIFEST_PATH, 'utf8'));
+    const imageVariants = JSON.parse(fs.readFileSync(DEFAULT_IMAGE_VARIANTS_PATH, 'utf8'));
+    const pairsById = parseComparisonPairsFromSource(
+      fs.readFileSync(DEFAULT_COMPARISON_PAIRS_PATH, 'utf8')
+    );
+    const activeSlots = parseStorySamePlacePairIdsFromSource(
+      fs.readFileSync(DEFAULT_STORY_POLISH_PATH, 'utf8')
+    );
+
+    expect(activeSlots.length).toBeGreaterThanOrEqual(50);
+    const uniqueStories = new Set(activeSlots.map((s) => s.storyId));
+    expect(uniqueStories.size).toBeGreaterThanOrEqual(32);
+
+    const errors = validateStorySamePlaceSliders(
+      activeSlots,
+      pairsById,
+      imageVariants,
+      imageManifest
+    );
+    expect(errors).toEqual([]);
+  });
+
+  it('rejects AR > 1.45x, orientation mismatch, aerial-vs-ground category mismatch, and non-historic-to-modern dates while ignoring orphaned pairs', () => {
+    const pairsById = new Map([
+      ['bad-ar', { id: 'bad-ar', beforeFile: 'b1.jpg', afterFile: 'a1.jpg' }],
+      ['bad-orient', { id: 'bad-orient', beforeFile: 'b2.jpg', afterFile: 'a2.jpg' }],
+      ['bad-cat', { id: 'bad-cat', beforeFile: 'b3.jpg', afterFile: 'a3.jpg' }],
+      ['bad-era', { id: 'bad-era', beforeFile: 'b4.jpg', afterFile: 'a4.jpg' }],
+      ['bad-undated', { id: 'bad-undated', beforeFile: 'b5.jpg', afterFile: 'a5.jpg' }],
+      ['orphan-pair', { id: 'orphan-pair', beforeFile: 'b2.jpg', afterFile: 'a2.jpg' }],
+    ]);
+    const variants = {
+      'b1.jpg': { w: 720, h: 480 },
+      'a1.jpg': { w: 1280, h: 1280 },
+      'b2.jpg': { w: 720, h: 480 },
+      'a2.jpg': { w: 480, h: 720 },
+      'b3.jpg': { w: 720, h: 480 },
+      'a3.jpg': { w: 1920, h: 1080 },
+      'b4.jpg': { w: 720, h: 480 },
+      'a4.jpg': { w: 720, h: 480 },
+      'b5.jpg': { w: 720, h: 480 },
+      'a5.jpg': { w: 720, h: 480 },
+    };
+    const manifest = [
+      { file: 'b1.jpg', date: '1963', category: 'Historic Photographs' },
+      { file: 'a1.jpg', date: '2014', category: 'Historic Photographs' },
+      { file: 'b2.jpg', date: '1963', category: 'Historic Photographs' },
+      { file: 'a2.jpg', date: '2022', category: 'Historic Photographs' },
+      { file: 'b3.jpg', date: '1978', category: 'Historic Photographs' },
+      { file: 'a3.jpg', date: '2024', category: 'Maps & Aerials' },
+      { file: 'b4.jpg', date: '1937', category: 'Maps & Aerials' },
+      { file: 'a4.jpg', date: '1951', category: 'Maps & Aerials' },
+      { file: 'b5.jpg', date: 'Undated (post-1883)', category: 'Historic Photographs' },
+      { file: 'a5.jpg', date: '2011', category: 'Historic Photographs' },
+    ];
+
+    const activeSlots = [
+      { storyId: 's1', pairId: 'bad-ar' },
+      { storyId: 's1', pairId: 'bad-orient' },
+      { storyId: 's1', pairId: 'bad-cat' },
+      { storyId: 's1', pairId: 'bad-era' },
+      { storyId: 's1', pairId: 'bad-undated' },
+    ];
+
+    const errors = validateStorySamePlaceSliders(activeSlots, pairsById, variants, manifest);
+    expect(errors.some((e) => e.includes('bad-ar') && e.includes('aspect-ratio delta'))).toBe(true);
+    expect(errors.some((e) => e.includes('bad-orient') && e.includes('orientation mismatch'))).toBe(
+      true
+    );
+    expect(errors.some((e) => e.includes('bad-cat') && e.includes('incompatible categories'))).toBe(
+      true
+    );
+    expect(errors.some((e) => e.includes('bad-era') && e.includes('must be modern'))).toBe(true);
+    expect(
+      errors.some((e) => e.includes('bad-undated') && e.includes('unparseable or undated'))
+    ).toBe(true);
+    expect(errors.some((e) => e.includes('orphan-pair'))).toBe(false);
   });
 });

@@ -3469,15 +3469,16 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'Trent Sanitary Works & Caldon Canal (SJ 889 470)',
     category: 'Historic Photo',
     isCoreLandmark: false,
-    era: '1931–1951 (Britain from Above Aerofilms)',
+    era: '1931–1951 (Britain from Above Aerofilms) & 2012',
     summary:
-      'Interwar (1931, 1937) and post-war (18 May 1951) Aerofilms oblique aerials of Trent Sanitary Works along the Caldon Canal at the eastern edge of Aerofilms coverage (SJ 889 470).',
+      'Interwar (1931, 1937) and post-war (18 May 1951) Aerofilms oblique aerials of Trent Sanitary Works along the Caldon Canal at the eastern edge of Aerofilms coverage (SJ 889 470), paired with a 27 June 2012 towpath view of surviving pottery bottle kilns along the same canal reach.',
     sourceIds: [
       'bfa_epw036110',
       'bfa_epw053358',
       'bfa_eaw036100',
       'bfa_eaw036099',
       'bfa_eaw036096',
+      'commons_geograph_3022072',
     ],
   },
   {

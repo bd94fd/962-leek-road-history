@@ -36,11 +36,29 @@ describe('Story Photos, Same-Place Sliders, Map Spotlight & Audio-Sync Polish', 
   });
 
   it('maintains 100% referential integrity across all 39 stories for same-place comparisons, inline photos, and map spotlight copy', () => {
-    const manifestFiles = new Set(imageManifest.map((entry) => entry.file));
+    const manifestByFile = new Map(imageManifest.map((entry) => [entry.file, entry]));
+    const manifestFiles = new Set(manifestByFile.keys());
+    const nonPhotoCoverRe = /\b(watercolour|watercolor|painting|drawing|diagram)\b/i;
     let totalSamePlacePairs = 0;
     let totalInlinePhotos = 0;
 
     for (const story of ENRICHED_LOCAL_STORIES) {
+      // Every Story hero cover must be a genuine photograph (never an Archive Records watercolour, painting, drawing, or diagram)
+      const heroMeta = manifestByFile.get(story.heroImageFile);
+      expect(
+        heroMeta,
+        `Missing heroImageFile in manifest for ${story.id}: ${story.heroImageFile}`
+      ).toBeDefined();
+      expect(
+        heroMeta?.category,
+        `${story.id} heroImageFile ${story.heroImageFile} must not belong to Archive Records`
+      ).not.toBe('Archive Records');
+      const heroText = `${heroMeta?.caption ?? ''} ${heroMeta?.alt ?? ''}`;
+      expect(
+        nonPhotoCoverRe.test(heroText),
+        `${story.id} heroImageFile ${story.heroImageFile} appears to be a non-photograph (${heroText.slice(0, 120)})`
+      ).toBe(false);
+
       // Same-place comparisons must be a strict subset of findComparisonIdsForStory and have plain-English explanations
       const candidates = findComparisonIdsForStory(story.id, story.landmarkId);
       const kept = filterSamePlaceComparisonIdsForStory(story.id, candidates);

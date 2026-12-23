@@ -93,6 +93,13 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
       whyItChanged:
         'Following the 1964 Beeching-era closure of the Loop Line, the station buildings and platforms were cleared for modern Hanley road and commercial redevelopment.',
     },
+    {
+      pairId: 'moorcroft-pottery-cobridge-sandbach-road',
+      whatYouAreLookingAt:
+        'Moorcroft Pottery on Sandbach Road beside the former Potteries Loop Line at Cobridge—photographed during the c.1982 architectural survey and again in August 2018.',
+      whyItChanged:
+        'While neighbouring Cobridge potbanks and the Loop Line station disappeared, Moorcroft’s brick frontage and surviving bottle oven remain preserved as an active art-pottery works.',
+    },
   ],
   'statutory-heritage-caldon-and-abbey': [
     {
@@ -160,11 +167,11 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
   ],
   'glowing-steel-ivy-house-foundry': [
     {
-      pairId: 'goodwin-ivy-house-foundry',
+      pairId: 'goodwin-foundry-ivy-house-1963-2013',
       whatYouAreLookingAt:
-        'Molten metal casting inside R. Goodwin & Sons’ Ivy House Foundry—comparing a historic post-1883 foundry floor photograph with ladle pouring in January 2011.',
+        'The exterior of R. Goodwin & Sons’ Ivy House Foundry on Ivy House Road—photographed by Bert Bentley in September 1963 and again fifty years later in March 2013.',
       whyItChanged:
-        'Protective gear, cranes, and steel-casting metallurgy modernised over more than a century, yet Goodwin’s remains an active working foundry on the exact same canalside site.',
+        'Cladding, signage, and modern casting bays updated the street elevation over half a century, yet Goodwin’s remains an active heavy steel foundry on the exact same canalside site.',
     },
   ],
   'hanley-pottery-bucknall-new-road': [
@@ -187,9 +194,16 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
     {
       pairId: 'nelson-pottery-caldon-canal-hanley',
       whatYouAreLookingAt:
-        'Nelson Pottery beside the Caldon Canal in August 1963 and November 2022.',
+        'Elijah Cotton’s Nelson Pottery beside the Caldon Canal in Hanley—recorded by Bert Bentley in August 1963 and photographed again in July 2005.',
       whyItChanged:
-        'Coal smoke and bottle ovens have vanished since the 1960s, leaving the weathered brick factory walls standing directly over the quieter modern canal.',
+        'Coal smoke and bottle ovens have vanished since the 1960s, leaving the weathered Victorian brick factory ranges standing directly over the quieter modern canal.',
+    },
+    {
+      pairId: 'eastwood-works-bottle-ovens-1963-2015',
+      whatYouAreLookingAt:
+        'Brick bottle ovens rising over Eastwood Works in Hanley—captured in October 1963 at Howson’s works and again in October 2015.',
+      whyItChanged:
+        'Most coal-fired bottle kilns were demolished after the 1956 Clean Air Act, making the surviving listed Eastwood bottle kilns rare monuments to Hanley’s Victorian skyline.',
     },
     {
       pairId: 'eastwood-road-bridge-hanley-canal',
@@ -213,13 +227,6 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
         'Lichfield Street Bridge (Bridge No. 8) over the Caldon Canal near Joiners Square in 1974 and 2019.',
       whyItChanged:
         'Road widening and site clearance reshaped the surrounding buildings, while the canal bridge and towpath continue directly beneath Lichfield Street.',
-    },
-    {
-      pairId: 'trent-sanitary-works-1931-1951-aerials',
-      whatYouAreLookingAt:
-        'Two Aerofilms oblique aerials of Trent Sanitary Works and the Caldon Canal at Joiners Square—taken in 1937 and again on 18 May 1951.',
-      whyItChanged:
-        'Side by side, the two aerials capture the factory’s post-war expansion and the dense ring of coal-fired bottle ovens just before the 1956 Clean Air Act transformed the skyline.',
     },
   ],
   'hanley-park-and-joiners-square': [
@@ -263,9 +270,9 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
     {
       pairId: 'central-forest-park-post-reclamation',
       whatYouAreLookingAt:
-        'Central Forest Park on the former Hanley Deep Pit site—first in 1978 shortly after pioneering land reclamation, and again from above in August 2024.',
+        'Central Forest Park on the former Hanley Deep Pit site—first photographed at ground level in 1978 shortly after land reclamation, and again from the park paths in July 2018.',
       whyItChanged:
-        'Nearly fifty years of tree growth have turned freshly sculpted colliery spoil heaps into mature woodland, lakes, and parkland.',
+        'Forty years of tree growth have turned freshly sculpted colliery spoil heaps into mature woodland, lakes, and public parkland.',
     },
   ],
   'young-river-trent': [
@@ -312,6 +319,13 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
       whyItChanged:
         'The gatehouse and brick pavilion buildings stood for over a century before hospital services closed and the hillside site was cleared for redevelopment.',
     },
+    {
+      pairId: 'bucknall-hospital-wards-1964-2016',
+      whatYouAreLookingAt:
+        'Bucknall Isolation Hospital’s red-brick pavilion ward blocks—photographed from Cliveden Road in October 1964 and revisited in September 2016.',
+      whyItChanged:
+        'Purpose-built as ventilated infectious-disease pavilions in the late nineteenth century, the brick ward ranges survived into the twenty-first century before final demolition after closure.',
+    },
   ],
   'monks-of-hulton-abbey': [
     {
@@ -336,6 +350,20 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
         'Bethesda Methodist Chapel on Albion Street, Hanley—photographed around 1964 and again in November 2017.',
       whyItChanged:
         'After closing as a place of worship, the Grade II* “Cathedral of the Potteries” underwent volunteer-led conservation to preserve its classical facade.',
+    },
+    {
+      pairId: 'sacred-heart-church-jasper-street-hanley',
+      whatYouAreLookingAt:
+        'Sacred Heart Catholic Church on Jasper Street in Hanley—captured by Bert Bentley in October 1963 and photographed again in July 2022.',
+      whyItChanged:
+        'The Victorian brick church remains an active listed landmark on Jasper Street, with cleaner masonry and surrounding trees replacing the smoky mid-century streetscape.',
+    },
+    {
+      pairId: 'st-chads-church-bagnall-1857-2024',
+      whatYouAreLookingAt:
+        'St. Chad’s Parish Church in Bagnall (historic parish of Bucknall-cum-Bagnall)—recorded in 1857 and photographed again in December 2024.',
+      whyItChanged:
+        'Set on the moorland ridge above Bucknall, the stone village church retains its nineteenth-century silhouette across 167 years while churchyard trees have matured around it.',
     },
   ],
   '962-leek-road-trent-terrace': [
@@ -397,6 +425,58 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
         'Bethesda Methodist Chapel on Albion Street, Hanley—photographed around 1964 and again in November 2017.',
       whyItChanged:
         'After closing as a place of worship, the Grade II* “Cathedral of the Potteries” underwent volunteer-led conservation to preserve its classical facade.',
+    },
+  ],
+  'corridor-sporting-grounds-and-clubs': [
+    {
+      pairId: 'eastwood-hanley-fc-trentmill-road',
+      whatYouAreLookingAt:
+        'Eastwood Hanley F.C.’s football ground off Trentmill Road—photographed during a May 1989 match against Accrington Stanley and again as a cleared site in November 2012.',
+      whyItChanged:
+        'After Eastwood Hanley F.C. folded in 1997, the terraces, floodlights, and pitch beside the Caldon Canal corridor were cleared, leaving open land where non-league football once drew local crowds.',
+    },
+    {
+      pairId: 'hanley-greyhound-stadium-entrance',
+      whatYouAreLookingAt:
+        'The entrance approach to Hanley Greyhound Stadium—recorded by Bert Bentley in September 1963 and revisited from the same street angle in January 2024.',
+      whyItChanged:
+        'Once a busy floodlit evening venue for greyhound racing and speedway crowds, the stadium buildings were cleared for modern commercial redevelopment along the same frontage.',
+    },
+  ],
+  'corridor-home-front-civil-defence': [
+    {
+      pairId: 'ash-hall-bucknall-werrington-1960s-2007',
+      whatYouAreLookingAt:
+        'Ash Hall on the Bucknall–Werrington ridge—photographed between 1960 and 1970 and again in February 2007.',
+      whyItChanged:
+        'Evacuated from Kent during the Second World War to house the Cassel Hospital for Functional Nervous Disorders, the Victorian mansion survived intact and later transitioned into residential and golf-club grounds.',
+    },
+  ],
+  'coal-miners-under-bucknall': [
+    {
+      pairId: 'anchor-road-adderley-green-colliery',
+      whatYouAreLookingAt:
+        'Anchor Road through the Adderley Green colliery corridor—photographed by William Blake between 1900 and 1940 and again along the modern B5039 in July 2014.',
+      whyItChanged:
+        'The working colliery headstocks and coal wagons that once dominated Adderley Green have vanished, leaving a surfaced commuter road bordered by modern housing and green verges.',
+    },
+  ],
+  'hanley-markets-halls-and-theatres': [
+    {
+      pairId: 'bethesda-chapel-albion-street-1963-2017',
+      whatYouAreLookingAt:
+        'The monumental classical frontage of Bethesda Methodist Chapel on Albion Street, Hanley—photographed in October 1963 and again in November 2017.',
+      whyItChanged:
+        'Built to seat over 2,000 people for worship, lectures, and civic gatherings in central Hanley, the Grade II* frontage survived surrounding post-war redevelopment through dedicated heritage restoration.',
+    },
+  ],
+  'bucknall-farms-allotments-charities': [
+    {
+      pairId: 'lawn-farm-berry-hill-moated-site',
+      whatYouAreLookingAt:
+        'Lawn Farm on the Berry Hill hillside—recorded by Bert Bentley in September 1964 and revisited at the Berryhill Fields moated site in April 2018.',
+      whyItChanged:
+        'Working farm buildings gave way to late-twentieth-century land reclamation and open grassland, while the medieval moated earthwork footprint remains preserved inside Berryhill Fields.',
     },
   ],
 };
@@ -624,6 +704,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Bert Bentley’s September 1964 view from Hyndley Close across the cleared Victoria Colliery site in Bucknall.',
       whyItMatters:
         'Shows how completely the surface pithead buildings disappeared even while recorded shafts remain mapped underground.',
+    },
+    {
+      file: 'commons_2015_berryhill_pithead_wheels_4769094.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The preserved colliery pithead wheels monument standing across the reclaimed green slopes of Berryhill Fields in December 2015.',
+      whyItMatters:
+        'Shows how the modern Bucknall and Berry Hill coalfield corridor looks today—quiet green hills and memorials above the buried Victorian seams and shafts.',
     },
   ],
   'waterwheel-flint-mill': [

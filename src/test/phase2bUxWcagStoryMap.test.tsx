@@ -103,25 +103,43 @@ describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
     expect(hospitalPlate?.imageFile).toContain('commons_1902_bucknall_hospital_plan');
   });
 
-  it('uses verified landscape covers for the 5 swapped stories and keeps secret-wwi-gas-depot hook factual with 3 paragraphs', () => {
-    const expectedCovers: Record<string, string> = {
-      'corridor-nonconformist-chapels': 'va_o17245_bethesda_methodist_chapel.jpg',
-      'corridor-friendly-societies-unions-whitley-council':
-        'pasttrack_1910_1912_ancient_shepherds_milton_48508.jpg',
-      'hanley-pottery-bucknall-new-road': 'pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg',
-      'coal-miners-under-bucknall': 'pasttrack_1964_view_east_abbey_lane_38825.jpg',
-      'shelton-bar-ironworks-and-corridor-industry':
-        'nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg',
+  it('uses verified photographic covers for the 5 swapped stories and keeps secret-wwi-gas-depot hook factual with 3 paragraphs', () => {
+    const expectedCovers: Record<string, { file: string; landscape: boolean }> = {
+      'corridor-nonconformist-chapels': {
+        file: 'pasttrack_1963_bethesda_new_connexion_methodist_cha_38280.jpg',
+        landscape: false,
+      },
+      'corridor-friendly-societies-unions-whitley-council': {
+        file: 'pasttrack_1910_1912_ancient_shepherds_milton_48508.jpg',
+        landscape: true,
+      },
+      'hanley-pottery-bucknall-new-road': {
+        file: 'pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg',
+        landscape: true,
+      },
+      'coal-miners-under-bucknall': {
+        file: 'pasttrack_1964_view_east_abbey_lane_38825.jpg',
+        landscape: true,
+      },
+      'shelton-bar-ironworks-and-corridor-industry': {
+        file: 'nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg',
+        landscape: true,
+      },
     };
 
     const mediaMap = exploreMedia as Record<string, { variant: { width: number; height: number } }>;
 
-    for (const [storyId, expectedFile] of Object.entries(expectedCovers)) {
+    for (const [storyId, expected] of Object.entries(expectedCovers)) {
       const summary = LOCAL_STORY_SUMMARIES.find((s) => s.id === storyId);
-      expect(summary?.heroImageFile).toBe(expectedFile);
-      const media = mediaMap[expectedFile];
+      expect(summary?.heroImageFile).toBe(expected.file);
+      const media = mediaMap[expected.file];
       expect(media).toBeDefined();
-      expect(media.variant.width).toBeGreaterThan(media.variant.height);
+      if (expected.landscape) {
+        expect(media.variant.width).toBeGreaterThan(media.variant.height);
+      } else {
+        expect(media.variant.width).toBeGreaterThan(0);
+        expect(media.variant.height).toBeGreaterThan(0);
+      }
     }
 
     const gasStory = LOCAL_STORIES.find((s) => s.id === 'secret-wwi-gas-depot');
