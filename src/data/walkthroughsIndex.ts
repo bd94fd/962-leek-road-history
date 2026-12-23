@@ -42,6 +42,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0236,
     lon: -2.1772,
   },
+  'botteslow-bucknall-mill-corridor': {
+    shortTitle: 'Botteslow & Bucknall Mill Corridor',
+    lat: 53.034,
+    lon: -2.1468,
+  },
   'bucknall-flint-mill': {
     shortTitle: 'Bucknall Flint Mill',
     lat: 53.0241,
@@ -147,6 +152,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0182,
     lon: -2.1926,
   },
+  'hanley-municipal-cemetery': {
+    shortTitle: 'Hanley Municipal Cemetery (1860)',
+    lat: 53.0143,
+    lon: -2.1875,
+  },
   'hanley-park-caldon-canal': {
     shortTitle: 'Hanley Park & Botteslow Caldon Canal',
     lat: 53.01437,
@@ -212,6 +222,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.02815,
     lon: -2.16589,
   },
+  'northwood-school-hanley': {
+    shortTitle: 'Northwood School (1857–1971)',
+    lat: 53.029904,
+    lon: -2.16754,
+  },
   'potteries-loop-line': {
     shortTitle: 'Potteries Loop Line',
     lat: 53.0308,
@@ -221,6 +236,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'River Trent (Bucknall Park)',
     lat: 53.02429,
     lon: -2.152,
+  },
+  'ruxley-road-bucknall-village': {
+    shortTitle: 'Ruxley Road, Bucknall',
+    lat: 53.0217,
+    lon: -2.146,
   },
   'simfields-moated-site-bucknall': {
     shortTitle: 'Simfields Moated Site (Scheduled Monument 1009965)',
@@ -236,6 +256,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Travellers Rest & Corridor Inns',
     lat: 53.0258,
     lon: -2.1355,
+  },
+  'trent-sanitary-works-caldon-canal': {
+    shortTitle: 'Trent Sanitary Works & Caldon Canal',
+    lat: 53.02063,
+    lon: -2.16618,
   },
 };
 // END GENERATED: WALKTHROUGH_LANDMARK_META

@@ -386,6 +386,9 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'bethesda-methodist-chapel-hanley',
     'bethesda-chapel-albion-street-1964',
   ],
+  'corridor-sanitary-ware-and-china-works': ['trent-sanitary-works-1931-1951-aerials'],
+  'corridor-coops-workingmens-clubs-and-retail': ['ruxley-road-bucknall'],
+  'hanley-cemetery-and-victorian-parishes': ['hanley-municipal-cemetery-chapels'],
 };
 
 /**
