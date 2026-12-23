@@ -47,7 +47,7 @@ describe('Wave 25 — Historical Sync #7 & CI/CD Hardening', () => {
 
     const turnpikeStory = LOCAL_STORIES.find((story) => story.id === 'turnpike-road-and-buses');
     expect(turnpikeStory?.paragraphs[1]).toContain('Abbey Road');
-    expect(turnpikeStory?.paragraphs[1]).toContain('Trent Terrace');
+    expect(turnpikeStory?.paragraphs[1]).not.toContain('Trent Terrace');
     expect(turnpikeStory?.paragraphs[1]).toContain('Abbey Terrace');
     expect(turnpikeStory?.paragraphs[1]).toMatch(/March 1955/);
     expect(turnpikeStory?.paragraphs[1]).not.toContain('1950s and 1960s');

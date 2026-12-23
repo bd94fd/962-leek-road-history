@@ -471,7 +471,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                         >
                           <span>Directions</span>
                           <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span className="sr-only"> (opens walking directions in new tab)</span>
+                          <span className="sr-only"> (opens map directions in new tab)</span>
                         </a>
                       )}
                       {fullRouteUrl && (
@@ -483,10 +483,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                         >
                           <span>Full Route</span>
                           <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span className="sr-only">
-                            {' '}
-                            (opens multi-stop tour walking route in new tab)
-                          </span>
+                          <span className="sr-only"> (opens multi-stop map route in new tab)</span>
                         </a>
                       )}
                     </>

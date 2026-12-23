@@ -131,7 +131,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
   {
     id: 'canal-milemarker-winding-hole',
     title: 'The Secret Boat-Turning Pool & Cast-Iron Milemarker',
-    hook: 'How do you turn a 70-foot narrowboat around on a narrow canal? Walk five minutes to the towpath to find out!',
+    hook: 'How do you turn a 70-foot narrowboat around on a narrow canal? The Caldon Canal towpath at Birches Head holds the answer.',
     adventureId: 'trains-canal',
     routeTier: 'core',
     themeIds: ['canal'],
@@ -228,7 +228,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
   {
     id: 'potteries-unrest-1842-and-clean-air',
     title: '1842 Potteries Unrest & the Clean-Air Fight in Bucknall',
-    hook: 'From the dramatic August 1842 coalfield strikes to Trent Terrace’s own Alderman George Timmis campaigning for clean air a century later, ordinary people reshaped life in this valley.',
+    hook: 'From the dramatic August 1842 coalfield strikes to Bucknall’s own Alderman George Timmis campaigning for clean air a century later, ordinary people reshaped life in this valley.',
     adventureId: 'coal-mills-secrets',
     routeTier: 'core',
     themeIds: ['industry', 'pottery', 'corridor'],
@@ -276,7 +276,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
   {
     id: 'eastwood-emma-bridgewater-pottery',
     title: 'Eastwood & Emma Bridgewater Pottery on Lichfield Street',
-    hook: 'Just west of Trent Terrace in the wider Hanley canal corridor, Victorian bottle-oven potbanks along Lichfield Street gave rise to the surviving Emma Bridgewater works beside the Caldon Canal.',
+    hook: 'Just west of Bucknall in the wider Hanley canal corridor, Victorian bottle-oven potbanks along Lichfield Street gave rise to the surviving Emma Bridgewater works beside the Caldon Canal.',
     adventureId: 'coal-mills-secrets',
     routeTier: 'extension',
     themeIds: ['pottery', 'canal'],
@@ -454,7 +454,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
   {
     id: 'monks-of-hulton-abbey',
     title: 'The Medieval Monks of Hulton Abbey',
-    hook: 'Walk 20 minutes up the valley and you can step right inside the stone ruins of an 800-year-old monastery.',
+    hook: 'Just up the Trent Valley in Abbey Hulton, low sandstone walls still mark the ruins of an 800-year-old Cistercian monastery.',
     adventureId: 'abbey-village',
     routeTier: 'core',
     themeIds: ['village'],

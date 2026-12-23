@@ -551,3 +551,196 @@ export function validateStoryNarrativePolish({
 
   return errors;
 }
+
+const PUBLIC_PRIVATE_LEAK_RE = /\b(?:Trent Terrace|962 Leek Road)\b/i;
+const PUBLIC_WALK_PROMPT_RE = /\b(?:walk|walking|stroll|strolling)\b/i;
+
+const SPOTLIGHT_ERA_YEAR_LABELS = [
+  '1836',
+  '1837',
+  '1845',
+  '1848',
+  '1849',
+  '1880s',
+  '1890',
+  '1897',
+  '1900',
+  '1902',
+  '1920s',
+  '1930s',
+  '1945',
+  '1950s',
+  '1967',
+];
+
+const PUBLIC_UI_WALK_FORBIDDEN_RULES = [
+  {
+    file: 'src/App.tsx',
+    pattern: /True Local Stories Within Walking Distance/i,
+    label: 'TAB_TITLES.explore retired walking title',
+  },
+  {
+    file: 'src/components/map/usePrimaryMapOverlays.ts',
+    pattern: /\bwalk\.(?:shortLabel|label)\b/,
+    label: 'walk.shortLabel/walk.label in public map tooltips',
+  },
+  {
+    file: 'src/components/map/HistoricMapDirectories.tsx',
+    pattern: /\bwalk\.(?:shortLabel|label)\b/,
+    label: 'walk.shortLabel/walk.label in map landmark directory',
+  },
+  {
+    file: 'src/components/map/HistoricMapBanners.tsx',
+    pattern: /\bwalk\.(?:shortLabel|label)\b/,
+    label: 'walk.shortLabel/walk.label in map banners',
+  },
+  {
+    file: 'src/components/map/HistoricMapBanners.tsx',
+    pattern: /Live walking controls/i,
+    label: 'aria-label="Live walking controls"',
+  },
+  {
+    file: 'src/components/map/HistoricMapRightRail.tsx',
+    pattern: /opens walking directions|tour walking route/i,
+    label: 'retired walking directions screen-reader copy',
+  },
+];
+
+/**
+ * Enforce full #private/962 isolation (zero Trent Terrace / 962 Leek Road leaks)
+ * and zero retired walking framing across all public stories, spotlight banners,
+ * public map landmark summaries, and public UI titles/labels.
+ */
+export function validatePublicIsolationAndWalkCopy({
+  publicStories = [],
+  publicLandmarks = [],
+  storyInlinePhotos = {},
+  storySamePlaceComparisons = {},
+  getInlinePhotosForStory,
+  getStoryMapSpotlightContext,
+  uiFilesMap = {},
+}) {
+  const errors = [];
+  const publicStoryIds = new Set(publicStories.map((story) => story.id));
+
+  for (const story of publicStories) {
+    const checkPrivate = (fieldLabel, value) => {
+      if (typeof value === 'string' && PUBLIC_PRIVATE_LEAK_RE.test(value)) {
+        errors.push(
+          `Public isolation guard (story:${story.id} ${fieldLabel}): must not mention "Trent Terrace" or "962 Leek Road"`
+        );
+      }
+    };
+
+    checkPrivate('title', story.title);
+    checkPrivate('hook', story.hook);
+    if (Array.isArray(story.paragraphs)) {
+      story.paragraphs.forEach((p, idx) => {
+        checkPrivate(`paragraphs[${idx}]`, p);
+      });
+    }
+    checkPrivate('spotToday', story.spotToday);
+    checkPrivate('didYouKnow', story.didYouKnow);
+    if (Array.isArray(story.openQuestions)) {
+      story.openQuestions.forEach((q, idx) => {
+        checkPrivate(`openQuestions[${idx}].question`, q?.question);
+        checkPrivate(`openQuestions[${idx}].clue`, q?.clue);
+      });
+    }
+    if (Array.isArray(story.matchedFilms)) {
+      story.matchedFilms.forEach((f, idx) => {
+        checkPrivate(`matchedFilms[${idx}].matchNote`, f?.matchNote);
+      });
+    }
+
+    const inlinePhotos =
+      storyInlinePhotos?.[story.id] ||
+      (typeof getInlinePhotosForStory === 'function' ? getInlinePhotosForStory(story.id) : []) ||
+      [];
+    inlinePhotos.forEach((cue, idx) => {
+      checkPrivate(`inlinePhotos[${idx}].whatItShows`, cue?.whatItShows);
+      checkPrivate(`inlinePhotos[${idx}].whyItMatters`, cue?.whyItMatters);
+    });
+
+    if (typeof story.hook === 'string' && PUBLIC_WALK_PROMPT_RE.test(story.hook)) {
+      errors.push(
+        `Public walk-copy guard (story:${story.id} hook): contains retired walking framing`
+      );
+    }
+    if (typeof story.spotToday === 'string' && PUBLIC_WALK_PROMPT_RE.test(story.spotToday)) {
+      errors.push(
+        `Public walk-copy guard (story:${story.id} spotToday): contains retired walking framing`
+      );
+    }
+  }
+
+  for (const [storyId, entries] of Object.entries(storySamePlaceComparisons || {})) {
+    if (!publicStoryIds.has(storyId)) continue;
+    (entries || []).forEach((entry, idx) => {
+      if (
+        typeof entry?.whatYouAreLookingAt === 'string' &&
+        PUBLIC_PRIVATE_LEAK_RE.test(entry.whatYouAreLookingAt)
+      ) {
+        errors.push(
+          `Public isolation guard (storySamePlaceComparisons:${storyId}[${idx}].whatYouAreLookingAt): must not mention "Trent Terrace" or "962 Leek Road"`
+        );
+      }
+      if (
+        typeof entry?.whyItChanged === 'string' &&
+        PUBLIC_PRIVATE_LEAK_RE.test(entry.whyItChanged)
+      ) {
+        errors.push(
+          `Public isolation guard (storySamePlaceComparisons:${storyId}[${idx}].whyItChanged): must not mention "Trent Terrace" or "962 Leek Road"`
+        );
+      }
+    });
+  }
+
+  if (typeof getStoryMapSpotlightContext === 'function') {
+    for (const yearLabel of SPOTLIGHT_ERA_YEAR_LABELS) {
+      const ctx = getStoryMapSpotlightContext(
+        {
+          id: 'public-sample-story',
+          title: 'Sample Public Story',
+          era: yearLabel,
+          spotToday: 'Look along Leek Road in Bucknall.',
+          landmark: { title: 'Bucknall & Northwood Station', shortTitle: 'Bucknall Station' },
+        },
+        {
+          yearLabel,
+          eraTitle: `${yearLabel} Historic Map`,
+          mapId: `map-${yearLabel}`,
+          defaultOpacity: 0.7,
+        }
+      );
+      if (typeof ctx?.eraWhy === 'string' && PUBLIC_PRIVATE_LEAK_RE.test(ctx.eraWhy)) {
+        errors.push(
+          `Public isolation guard (getStoryMapSpotlightContext:${yearLabel}): eraWhy must not mention "Trent Terrace" or "962 Leek Road"`
+        );
+      }
+    }
+  }
+
+  for (const landmark of publicLandmarks) {
+    for (const field of ['title', 'shortTitle', 'summary']) {
+      if (typeof landmark?.[field] === 'string' && PUBLIC_PRIVATE_LEAK_RE.test(landmark[field])) {
+        errors.push(
+          `Public isolation guard (landmark:${landmark.id} ${field}): must not mention "Trent Terrace" or "962 Leek Road"`
+        );
+      }
+    }
+  }
+
+  for (const rule of PUBLIC_UI_WALK_FORBIDDEN_RULES) {
+    const content = uiFilesMap?.[rule.file];
+    if (!content) continue;
+    const stripped = content
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/(^|[^:\\])\/\/[^\n]*/g, '$1');
+    if (rule.pattern.test(stripped)) {
+      errors.push(`Public walk-copy guard (${rule.file}): forbidden ${rule.label}`);
+    }
+  }
+
+  return errors;
+}
