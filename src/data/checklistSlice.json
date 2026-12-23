@@ -393,6 +393,27 @@
         "tna_c6_411_25_finney_v_stevenson_1695"
       ],
       "notes": "Notion Sync #33–#38 & Phase 5B follow-up target for primary charitable trust records behind William Shallcross's 1719 will (proved 25 May 1721) and the 1825 Blakelow Farm charge; cross-referenced with TNA Chancery pleading C 6/411/25 (C5281615, 1695–1696, Finney v Stevenson) naming William Shalcross gent in Bucknall under the will of Richard Machin, yeoman of Bucknall."
+    },
+    {
+      "id": "fu-sync57-tna-ho198-kew-inspection",
+      "subject": "TNA HO 198 Bomb Census Kew reading-room inspection (HO 198/62, 63, 96, 224, 236, 243, 247) & Wikimedia Commons Bucknall negative control",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA HO 198/62, 63, 96, 224, 236, 243, 247 (C4285225, C4285226, C4285259, C4285387, C4285399, C4285406, C4285410)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "The National Archives, Kew — Ministry of Home Security Bomb Census (Region 9 / Midland, Stoke-on-Trent), uninspected Kew catalogue leads; paired with HO 192/944 (23/24 August 1942 raid context).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C4285226",
+      "sourceIds": [
+        "tna_ho198_62_bomb_census_stoke_1940_1945",
+        "tna_ho198_63_bomb_census_stoke_1942",
+        "tna_ho198_96_bomb_census_stoke_1940_1945",
+        "tna_ho198_224_bomb_census_stoke_1940_1945",
+        "tna_ho198_236_bomb_census_stoke_1940_1945",
+        "tna_ho198_243_bomb_census_stoke_1940_1945",
+        "tna_ho198_247_bomb_census_stoke_1940_1945",
+        "tna_ho192_944_stoke_air_raid_1942"
+      ],
+      "notes": "Notion Sync #57 follow-up: All 7 HO 198 pieces are uninspected Kew catalogue leads (not digitised online); inspect in person at Kew alongside HO 192/944 (23/24 August 1942 raid) before making any street-level bomb-damage claim for Leek Road or Trent Terrace. House-photo negative control (Notion Sync #57): exhaustive audit of all 74 files in Wikimedia Commons Category:Bucknall, Staffordshire confirmed 0 photographs of Leek Road, Trent Terrace, Abbey Road, or 962 Leek Road (the 7 unindexed files are modern low-value retail/street scenes unrelated to 962 Leek Road); 0 images added."
     }
   ],
   "excludedHomonyms": [

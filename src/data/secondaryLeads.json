@@ -8303,6 +8303,44 @@
         }
       ],
       "notes": "Enriched (Notion Sync #40): 146-name roll, 15 Aug 1922 Lord Anslow unveiling, 26 Sep 2017 6-man RHT plaque, F. Proctor (same Stoke Arch memorial as IWM WMR 13561), unconfirmed S. Brereton (initial only, 0 TNA WO 372 RE cards), and negative control J. Leese. Keep quarantined."
+    },
+    {
+      "id": "lead_sync57_commons_bucknall_negative_control",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Wikimedia Commons — Category:Bucknall, Staffordshire (exhaustive 74-file house-photo negative control)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Bucknall,_Staffordshire",
+      "retrievedDate": "2026-12-23",
+      "verificationStatus": "rejected",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Exhaustive audit of all 74 files in Wikimedia Commons Category:Bucknall, Staffordshire confirmed 0 photographs of Leek Road, Trent Terrace, Abbey Road, or 962 Leek Road.",
+        "The 7 previously unindexed files in the category depict modern low-value retail and street scenes unrelated to 962 Leek Road or Trent Terrace; 0 images were added from this negative control."
+      ],
+      "dates": [
+        "2026"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "Leek Road",
+        "Trent Terrace",
+        "Abbey Road",
+        "962 Leek Road"
+      ],
+      "localityTags": [
+        "962 Leek Road",
+        "Trent Terrace",
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Wikimedia Commons",
+          "reference": "Category:Bucknall, Staffordshire (74-file exhaustive audit, Notion Sync #57)",
+          "notes": "Negative-control photographic audit for 962 Leek Road house-photo research; 0 images ingested."
+        }
+      ],
+      "notes": "Notion Sync #57 negative control: exhaustive 74-file audit of Wikimedia Commons Category:Bucknall, Staffordshire found 0 photographs of Leek Road, Trent Terrace, Abbey Road, or 962 Leek Road (7 unindexed files are modern low-value retail/street scenes unrelated to 962 Leek Road). Logged to prevent duplicate re-checking; 0 images added."
     }
   ]
 }
