@@ -91,13 +91,15 @@ AUDIO_STOP_WORDS = {
     "world",
 }
 
-# Mirrors src/data/localStories.test.ts rawArchivalCodePatterns
+# Mirrors src/data/localStories.test.ts rawArchivalCodePatterns + dry source-type name-drops
 RAW_ARCHIVAL_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("TNA prefix", re.compile(r"\bTNA\b")),
     ("SRO / Staffs RO prefix", re.compile(r"\b(?:Staffs\s+RO|SRO)\b")),
     ("NHLE code", re.compile(r"\bNHLE\b")),
     ("WMO code", re.compile(r"\bWMO\s*\d+")),
     ("WSAS citation", re.compile(r"\bWSAS\b")),
+    ("Archive class prefix (BT 31/COAL/HO/IR 58/MH 12/ED 21/HLG)", re.compile(r"\b(?:BT\s*31|COAL\s+\d+|HO\s+\d+|IR\s*58|MH\s*12|ED\s*21|HLG\s+\d+|WO\s*142|MUN\s*5)\b")),
+    ("Dry source-type name-drop", re.compile(r"\b(?:London\s+Gazette|Hansard|British\s+Newspaper\s+Archive|Census|OS\s+maps?|Scheduled?\s+Monument|Schedule\b|ref\.)", re.I)),
     ("Past Track Ref. number", re.compile(r"\b(?:Ref\.?\s*\d+|Past\s+Track\s+\d+)\b", re.I)),
     ("Geograph numeric ID", re.compile(r"\bGeograph\s+\d+\b", re.I)),
     ("Aerofilms flight code", re.compile(r"\b(?:EPW|EAW)\d{5,}\b")),
@@ -116,6 +118,15 @@ RAW_ARCHIVAL_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("Diocesan or Lambeth shelfmark", re.compile(r"\b(?:B/[A-Z]/\d+/\d+|ECE/\d+/)")),
     ("Bare 6-8 digit catalogue number", re.compile(r"\b\d{6,8}\b")),
 ]
+
+# Abbreviations whose trailing period must NOT split sentences
+ABBREV_MULTI_DOT_RE = re.compile(r"\b(?:H\.M\.|M\.B\.E\.|O\.B\.E\.|C\.B\.E\.|U\.K\.|U\.S\.|A\.D\.|B\.C\.|e\.g\.|i\.e\.)", re.I)
+ABBREV_WORD_RE = re.compile(
+    r"\b(?:St|Mr|Mrs|Ms|Dr|No|Nos|Co|Ltd|Rev|Gen|Col|Capt|Sgt|Lt|Prof|Hon|Esq|Jr|Sr|v|vs|etc|pp|p|c|Jan|Feb|Mar|Apr|Aug|Sept|Sep|Oct|Nov|Dec)\.",
+)
+# Single-letter initials like "W. Moore", "C. H. Rogerson", "F. E. Bacon", "T. F. Main"
+SINGLE_INITIAL_RE = re.compile(r"\b([A-Z])\.(?=\s+[A-Z])")
+DOT_PLACEHOLDER = "\u2024"
 
 NODE_EXTRACT_SCRIPT = r"""
 import fs from 'node:fs';
@@ -233,6 +244,17 @@ def detect_optional_tools() -> dict[str, bool]:
     return available
 
 
+def split_sentences_safe(text: str) -> list[str]:
+    """Abbreviation-safe sentence splitter (preserves St., Mr., H.M., C. H., F. E., M.B.E., No., etc.)."""
+    masked = ABBREV_MULTI_DOT_RE.sub(lambda m: m.group(0).replace(".", DOT_PLACEHOLDER), text)
+    masked = ABBREV_WORD_RE.sub(lambda m: m.group(0).replace(".", DOT_PLACEHOLDER), masked)
+    # Run twice so consecutive initials ("C. H. Rogerson", "F. E. Bacon") are both masked
+    for _ in range(3):
+        masked = SINGLE_INITIAL_RE.sub(lambda m: f"{m.group(1)}{DOT_PLACEHOLDER}", masked)
+    parts = [s.replace(DOT_PLACEHOLDER, ".").strip() for s in re.split(r"[.!?]+(?:\s+|$)", masked)]
+    return [s for s in parts if re.search(r"[A-Za-z]", s)]
+
+
 def count_syllables(word: str) -> int:
     w = re.sub(r"[^a-z]", "", word.lower())
     if not w:
@@ -246,7 +268,7 @@ def count_syllables(word: str) -> int:
 
 
 def compute_readability(text: str, use_textstat: bool) -> dict[str, float | int]:
-    sentences = [s.strip() for s in re.split(r"[.!?]+(?:\s+|$)", text) if re.search(r"[A-Za-z]", s)]
+    sentences = split_sentences_safe(text)
     words = re.findall(r"[A-Za-z0-9’'-]+", text)
     sent_lengths = [len(re.findall(r"[A-Za-z0-9’'-]+", s)) for s in sentences] or [0]
     word_count = len(words)
@@ -337,7 +359,6 @@ def check_catalogue_clutter(story: dict[str, Any]) -> list[str]:
     fields: list[tuple[str, str]] = [
         ("hook", story["hook"]),
         *[(f"paragraphs[{i}]", p) for i, p in enumerate(story["paragraphs"])],
-        ("spotToday", story["spotToday"]),
         ("didYouKnow", story["didYouKnow"]),
     ]
     for field_name, text in fields:
@@ -346,6 +367,78 @@ def check_catalogue_clutter(story: dict[str, Any]) -> list[str]:
             if m:
                 hits.append(f"{field_name}: {label} ('{m.group(0)}')")
     return hits
+
+
+def find_didyouknow_5gram_overlap(paragraphs: list[str], did_you_know: str) -> list[str]:
+    """Return any verbatim 5-gram copied from paragraphs into didYouKnow."""
+    def norm_tokens(s: str) -> list[str]:
+        return re.findall(r"[a-z0-9']+", s.lower().replace("’", "'"))
+
+    para_5grams: set[tuple[str, ...]] = set()
+    for p in paragraphs:
+        toks = norm_tokens(p)
+        for i in range(len(toks) - 4):
+            para_5grams.add(tuple(toks[i : i + 5]))
+
+    dyk_toks = norm_tokens(did_you_know)
+    overlaps: list[str] = []
+    for i in range(len(dyk_toks) - 4):
+        gram = tuple(dyk_toks[i : i + 5])
+        if gram in para_5grams:
+            overlaps.append(" ".join(gram))
+    return overlaps
+
+
+def evaluate_craft_gates(
+    story: dict[str, Any],
+    readability: dict[str, float | int],
+    clutter: list[str],
+    wider_leaks: list[str],
+) -> list[str]:
+    """Evaluate all approved pilot craft gates and return a list of failure messages."""
+    failures: list[str] = []
+    paragraphs = story["paragraphs"]
+
+    if not (4 <= len(paragraphs) <= 6):
+        failures.append(f"paragraphs.length={len(paragraphs)} (must be 4..6)")
+    if readability["fkGrade"] > 9.5:
+        failures.append(f"fkGrade={readability['fkGrade']} > 9.5")
+    if readability["avgSentenceWords"] > 18.0:
+        failures.append(f"avgSentenceWords={readability['avgSentenceWords']} > 18.0")
+    if readability["maxSentenceWords"] > 28:
+        failures.append(f"maxSentenceWords={readability['maxSentenceWords']} > 28")
+
+    for idx, para in enumerate(paragraphs):
+        years = re.findall(r"\b(?:1\d{3}|20\d{2})\b", para)
+        if len(years) > 3:
+            failures.append(f"paragraphs[{idx}] has {len(years)} 4-digit years (> 3): {years}")
+
+    body_for_dashes = " ".join([story["hook"], *paragraphs, story["spotToday"], story["didYouKnow"]])
+    em_dash_count = body_for_dashes.count("—")
+    if em_dash_count > 2:
+        failures.append(f"em-dashes={em_dash_count} > 2")
+
+    if clutter:
+        failures.append(f"catalogue/source clutter: {'; '.join(clutter)}")
+
+    overlaps = find_didyouknow_5gram_overlap(paragraphs, story["didYouKnow"])
+    if overlaps:
+        failures.append(f"didYouKnow copies verbatim 5-gram from paragraphs: '{overlaps[0]}'")
+
+    photo_files = [story["heroImageFile"], *[cue["file"] for cue in story["inlinePhotos"]]]
+    seen_photos: set[str] = set()
+    dup_photos: list[str] = []
+    for pf in photo_files:
+        if pf in seen_photos:
+            dup_photos.append(pf)
+        seen_photos.add(pf)
+    if dup_photos:
+        failures.append(f"duplicate photo(s) within story: {', '.join(dup_photos)}")
+
+    if wider_leaks:
+        failures.append(f"wider_potteries_unpinned leak(s): {', '.join(wider_leaks)}")
+
+    return failures
 
 
 def compute_dhash_pil(img_path: Path) -> int | None:
@@ -604,6 +697,17 @@ def main() -> int:
         description="Free local Story prose, readability, audio-alignment, film & perceptual photo QA audit."
     )
     parser.add_argument("--story", type=str, default=None, help="Audit a single Story ID.")
+    parser.add_argument(
+        "--stories",
+        type=str,
+        default=None,
+        help="Audit a comma-separated list of Story IDs.",
+    )
+    parser.add_argument(
+        "--warn-only",
+        action="store_true",
+        help="Print craft-gate failures as warnings and exit 0 instead of hard-failing.",
+    )
     parser.add_argument("--json", action="store_true", help="Emit JSON report.")
     parser.add_argument("--films", action="store_true", help="Print detailed film-matching inventory.")
     parser.add_argument(
@@ -620,15 +724,27 @@ def main() -> int:
     tools = detect_optional_tools()
     data = load_data()
     all_stories: list[dict[str, Any]] = data["stories"]
-    stories = [s for s in all_stories if s["id"] == args.story] if args.story else all_stories
-    if args.story and not stories:
-        print(f"Story not found: {args.story}", file=sys.stderr)
-        return 1
+    target_ids: list[str] = []
+    if args.story:
+        target_ids.append(args.story.strip())
+    if args.stories:
+        target_ids.extend([sid.strip() for sid in args.stories.split(",") if sid.strip()])
+
+    if target_ids:
+        by_id = {s["id"]: s for s in all_stories}
+        missing = [sid for sid in target_ids if sid not in by_id]
+        if missing:
+            print(f"Story ID(s) not found: {', '.join(missing)}", file=sys.stderr)
+            return 1
+        stories = [by_id[sid] for sid in target_ids]
+    else:
+        stories = all_stories
 
     tone_counts = collections.Counter(s["tone"] or "unset" for s in stories)
     per_story: list[dict[str, Any]] = []
     clutter_total = 0
     audio_failures = 0
+    craft_gate_failures_total = 0
 
     for st in stories:
         body_text = " ".join([st["hook"], *st["paragraphs"], st["spotToday"], st["didYouKnow"]])
@@ -647,6 +763,9 @@ def main() -> int:
             if data["manifestByFile"].get(cue["file"], {}).get("linkageScope") == "wider_potteries_unpinned":
                 wider_leaks.append(f"inline:{cue['file']}")
 
+        craft_failures = evaluate_craft_gates(st, readability, clutter, wider_leaks)
+        craft_gate_failures_total += len(craft_failures)
+
         per_story.append(
             {
                 "id": st["id"],
@@ -661,11 +780,12 @@ def main() -> int:
                 "clutterHits": clutter,
                 "audioAlignment": audio,
                 "widerPotteriesLeaks": wider_leaks,
+                "craftGateFailures": craft_failures,
             }
         )
 
     dedup = run_perceptual_dedup(
-        all_stories if not args.story else stories,
+        all_stories if not target_ids else stories,
         args.dedup_threshold,
         tools["imagehash"],
         tools["PIL"],
@@ -693,6 +813,7 @@ def main() -> int:
             ),
             "clutterHitsTotal": clutter_total,
             "audioAlignmentFailures": audio_failures,
+            "craftGateFailuresTotal": craft_gate_failures_total,
         },
         "perceptualDedup": dedup,
         "films": films,
@@ -706,9 +827,11 @@ def main() -> int:
     if args.fetch_timestamps:
         report["ytDlpTimestamps"] = run_optional_ytdlp_timestamps(data["videos"])
 
+    has_hard_failures = craft_gate_failures_total > 0 or bool(films["issues"])
+
     if args.json:
         print(json.dumps(report, indent=2))
-        return 0
+        return 0 if (args.warn_only or not has_hard_failures) else 1
 
     s = report["summary"]
     print("=== 962 Leek Road — Story Craft, Photo & Film QA Audit ===")
@@ -727,7 +850,8 @@ def main() -> int:
     print(
         f"Readability: avg FK Grade={s['avgFkGrade']} | avg Flesch Ease={s['avgFleschEase']} | "
         f"avg sentence={s['avgSentenceWords']} words | clutter hits={s['clutterHitsTotal']} | "
-        f"audio alignment failures={s['audioAlignmentFailures']}"
+        f"audio alignment failures={s['audioAlignmentFailures']} | "
+        f"craft gate failures={s['craftGateFailuresTotal']}"
     )
     print(
         f"Perceptual Photo Dedup (threshold<={dedup.get('threshold', args.dedup_threshold)}): "
@@ -757,16 +881,20 @@ def main() -> int:
         print(f"Pre-verified timestamps from overviewData.ts: {films['verifiedTimestamps']}")
 
     for item in per_story:
-        if item["clutterHits"] or not item["audioAlignment"]["ok"] or item["widerPotteriesLeaks"]:
-            print(f"  [!] {item['id']}:")
-            if item["clutterHits"]:
-                print(f"      clutter: {item['clutterHits']}")
+        r = item["readability"]
+        status = "PASS" if not item["craftGateFailures"] else ("WARN" if args.warn_only else "FAIL")
+        if target_ids or item["craftGateFailures"] or not item["audioAlignment"]["ok"]:
+            print(
+                f"  [{status}] {item['id']}: paras={item['paragraphs']} | FK={r['fkGrade']} | "
+                f"ease={r['fleschEase']} | avgSent={r['avgSentenceWords']}w | maxSent={r['maxSentenceWords']}w | "
+                f"words={r['words']}"
+            )
+            for cf in item["craftGateFailures"]:
+                print(f"      gate: {cf}")
             if not item["audioAlignment"]["ok"]:
                 print(f"      audio: {item['audioAlignment']}")
-            if item["widerPotteriesLeaks"]:
-                print(f"      wider_potteries_unpinned: {item['widerPotteriesLeaks']}")
 
-    return 0
+    return 0 if (args.warn_only or not has_hard_failures) else 1
 
 
 if __name__ == "__main__":

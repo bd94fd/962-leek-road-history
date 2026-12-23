@@ -120,18 +120,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 2.54
+            "endSec": 3.85
           },
           {
-            "startSec": 3.14,
-            "endSec": 33.07
+            "startSec": 4.2,
+            "endSec": 19.38
           },
           {
-            "startSec": 33.49,
-            "endSec": 52.03
+            "startSec": 19.73,
+            "endSec": 36.9
           },
           {
-            "startSec": 52.45,
+            "startSec": 37.25,
+            "endSec": 52.55
+          },
+          {
+            "startSec": 52.9,
+            "endSec": 69.72
+          },
+          {
+            "startSec": 70.07,
             "endSec": 83.34
           }
         ],
@@ -144,18 +152,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.05
+            "endSec": 3.69
           },
           {
-            "startSec": 3.65,
-            "endSec": 30.23
+            "startSec": 4.04,
+            "endSec": 18.57
           },
           {
-            "startSec": 30.65,
-            "endSec": 48.44
+            "startSec": 18.92,
+            "endSec": 35.35
           },
           {
-            "startSec": 48.86,
+            "startSec": 35.7,
+            "endSec": 50.35
+          },
+          {
+            "startSec": 50.7,
+            "endSec": 66.8
+          },
+          {
+            "startSec": 67.15,
             "endSec": 79.84
           }
         ],
@@ -220,18 +236,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.03
+            "endSec": 3.41
           },
           {
-            "startSec": 5.63,
-            "endSec": 31.76
+            "startSec": 3.76,
+            "endSec": 20.1
           },
           {
-            "startSec": 32.18,
-            "endSec": 58.22
+            "startSec": 20.45,
+            "endSec": 37.91
           },
           {
-            "startSec": 58.64,
+            "startSec": 38.26,
+            "endSec": 53.9
+          },
+          {
+            "startSec": 54.25,
+            "endSec": 70.18
+          },
+          {
+            "startSec": 70.53,
             "endSec": 90.4
           }
         ],
@@ -244,18 +268,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.15
+            "endSec": 3.14
           },
           {
-            "startSec": 4.75,
-            "endSec": 29.59
+            "startSec": 3.49,
+            "endSec": 18.53
           },
           {
-            "startSec": 30.01,
-            "endSec": 55.39
+            "startSec": 18.88,
+            "endSec": 34.94
           },
           {
-            "startSec": 55.81,
+            "startSec": 35.29,
+            "endSec": 49.68
+          },
+          {
+            "startSec": 50.03,
+            "endSec": 64.69
+          },
+          {
+            "startSec": 65.04,
             "endSec": 83.31
           }
         ],
@@ -418,18 +450,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 6.03
+            "endSec": 4.05
           },
           {
-            "startSec": 6.63,
-            "endSec": 36.2
+            "startSec": 4.4,
+            "endSec": 24.11
           },
           {
-            "startSec": 36.62,
-            "endSec": 72.21
+            "startSec": 24.46,
+            "endSec": 45.3
           },
           {
-            "startSec": 72.63,
+            "startSec": 45.65,
+            "endSec": 60.09
+          },
+          {
+            "startSec": 60.44,
+            "endSec": 77.94
+          },
+          {
+            "startSec": 78.29,
             "endSec": 98.5
           }
         ],
@@ -442,18 +482,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.41
+            "endSec": 3.78
           },
           {
-            "startSec": 6.01,
-            "endSec": 35.33
+            "startSec": 4.13,
+            "endSec": 22.52
           },
           {
-            "startSec": 35.75,
-            "endSec": 66.68
+            "startSec": 22.87,
+            "endSec": 42.32
           },
           {
-            "startSec": 67.1,
+            "startSec": 42.67,
+            "endSec": 56.15
+          },
+          {
+            "startSec": 56.5,
+            "endSec": 72.83
+          },
+          {
+            "startSec": 73.18,
             "endSec": 92.04
           }
         ],
@@ -468,18 +516,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.11
+            "endSec": 4.98
           },
           {
-            "startSec": 3.71,
-            "endSec": 36.76
+            "startSec": 5.33,
+            "endSec": 28.87
           },
           {
-            "startSec": 37.18,
-            "endSec": 79.06
+            "startSec": 29.22,
+            "endSec": 51.69
           },
           {
-            "startSec": 79.48,
+            "startSec": 52.04,
+            "endSec": 70.75
+          },
+          {
+            "startSec": 71.1,
+            "endSec": 94.33
+          },
+          {
+            "startSec": 94.68,
             "endSec": 110.48
           }
         ],
@@ -492,18 +548,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 2.62
+            "endSec": 4.51
           },
           {
-            "startSec": 3.22,
-            "endSec": 35.58
+            "startSec": 4.86,
+            "endSec": 26.15
           },
           {
-            "startSec": 36.0,
-            "endSec": 72.0
+            "startSec": 26.5,
+            "endSec": 46.82
           },
           {
-            "startSec": 72.42,
+            "startSec": 47.17,
+            "endSec": 64.09
+          },
+          {
+            "startSec": 64.44,
+            "endSec": 85.45
+          },
+          {
+            "startSec": 85.8,
             "endSec": 100.09
           }
         ],
@@ -668,18 +732,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 2.55
+            "endSec": 3.12
           },
           {
-            "startSec": 3.15,
-            "endSec": 28.22
+            "startSec": 3.47,
+            "endSec": 16.73
           },
           {
-            "startSec": 28.64,
-            "endSec": 57.92
+            "startSec": 17.08,
+            "endSec": 29.09
           },
           {
-            "startSec": 58.34,
+            "startSec": 29.44,
+            "endSec": 44.26
+          },
+          {
+            "startSec": 44.61,
+            "endSec": 58.02
+          },
+          {
+            "startSec": 58.37,
             "endSec": 77.45
           }
         ],
@@ -691,18 +763,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 2.49
+            "endSec": 2.94
           },
           {
-            "startSec": 3.09,
-            "endSec": 26.09
+            "startSec": 3.29,
+            "endSec": 15.78
           },
           {
-            "startSec": 26.51,
-            "endSec": 53.98
+            "startSec": 16.13,
+            "endSec": 27.45
           },
           {
-            "startSec": 54.4,
+            "startSec": 27.8,
+            "endSec": 41.76
+          },
+          {
+            "startSec": 42.11,
+            "endSec": 54.75
+          },
+          {
+            "startSec": 55.1,
             "endSec": 73.09
           }
         ],
@@ -763,20 +843,28 @@
         "durationSec": 76,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 4.15
+            "startSec": 0.0,
+            "endSec": 2.67
           },
           {
-            "startSec": 4.75,
-            "endSec": 29.03
+            "startSec": 3.02,
+            "endSec": 15.63
           },
           {
-            "startSec": 29.45,
-            "endSec": 48.96
+            "startSec": 15.98,
+            "endSec": 30.59
           },
           {
-            "startSec": 49.38,
-            "endSec": 76
+            "startSec": 30.94,
+            "endSec": 45.04
+          },
+          {
+            "startSec": 45.39,
+            "endSec": 60.52
+          },
+          {
+            "startSec": 60.87,
+            "endSec": 76.0
           }
         ],
         "revision": 2
@@ -786,19 +874,27 @@
         "durationSec": 71.69,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.99
+            "startSec": 0.0,
+            "endSec": 2.51
           },
           {
-            "startSec": 4.59,
-            "endSec": 27.41
+            "startSec": 2.86,
+            "endSec": 14.74
           },
           {
-            "startSec": 27.83,
-            "endSec": 44.99
+            "startSec": 15.09,
+            "endSec": 28.86
           },
           {
-            "startSec": 45.41,
+            "startSec": 29.21,
+            "endSec": 42.49
+          },
+          {
+            "startSec": 42.84,
+            "endSec": 57.09
+          },
+          {
+            "startSec": 57.44,
             "endSec": 71.69
           }
         ],
@@ -859,19 +955,27 @@
         "durationSec": 82.38,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.86
+            "startSec": 0.0,
+            "endSec": 4.17
           },
           {
-            "startSec": 4.46,
-            "endSec": 33.1
+            "startSec": 4.52,
+            "endSec": 19.45
           },
           {
-            "startSec": 33.52,
-            "endSec": 56.34
+            "startSec": 19.8,
+            "endSec": 35.78
           },
           {
-            "startSec": 56.76,
+            "startSec": 36.13,
+            "endSec": 49.79
+          },
+          {
+            "startSec": 50.14,
+            "endSec": 67.79
+          },
+          {
+            "startSec": 68.14,
             "endSec": 82.38
           }
         ],
@@ -882,19 +986,27 @@
         "durationSec": 74.38,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.98
+            "startSec": 0.0,
+            "endSec": 3.75
           },
           {
-            "startSec": 4.58,
-            "endSec": 29.22
+            "startSec": 4.1,
+            "endSec": 17.55
           },
           {
-            "startSec": 29.64,
-            "endSec": 52.01
+            "startSec": 17.9,
+            "endSec": 32.29
           },
           {
-            "startSec": 52.43,
+            "startSec": 32.64,
+            "endSec": 44.94
+          },
+          {
+            "startSec": 45.29,
+            "endSec": 61.19
+          },
+          {
+            "startSec": 61.54,
             "endSec": 74.38
           }
         ],
@@ -908,18 +1020,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 2.64
+            "endSec": 3.43
           },
           {
-            "startSec": 3.24,
-            "endSec": 24.36
+            "startSec": 3.78,
+            "endSec": 16.26
           },
           {
-            "startSec": 24.78,
-            "endSec": 41.83
+            "startSec": 16.61,
+            "endSec": 31.57
           },
           {
-            "startSec": 42.25,
+            "startSec": 31.92,
+            "endSec": 46.44
+          },
+          {
+            "startSec": 46.79,
+            "endSec": 58.67
+          },
+          {
+            "startSec": 59.02,
             "endSec": 71.95
           }
         ],
@@ -932,18 +1052,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 2.09
+            "endSec": 3.19
           },
           {
-            "startSec": 2.68,
-            "endSec": 22.46
+            "startSec": 3.54,
+            "endSec": 15.13
           },
           {
-            "startSec": 22.88,
-            "endSec": 38.99
+            "startSec": 15.48,
+            "endSec": 29.38
           },
           {
-            "startSec": 39.41,
+            "startSec": 29.73,
+            "endSec": 43.22
+          },
+          {
+            "startSec": 43.57,
+            "endSec": 54.61
+          },
+          {
+            "startSec": 54.96,
             "endSec": 66.97
           }
         ],
@@ -958,18 +1086,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.41
+            "endSec": 3.72
           },
           {
-            "startSec": 4.01,
-            "endSec": 27.24
+            "startSec": 4.07,
+            "endSec": 17.65
           },
           {
-            "startSec": 27.66,
-            "endSec": 50.83
+            "startSec": 18.0,
+            "endSec": 35.57
           },
           {
-            "startSec": 51.25,
+            "startSec": 35.92,
+            "endSec": 51.01
+          },
+          {
+            "startSec": 51.36,
+            "endSec": 65.0
+          },
+          {
+            "startSec": 65.35,
             "endSec": 81.26
           }
         ],
@@ -982,18 +1118,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.19
+            "endSec": 3.47
           },
           {
-            "startSec": 3.79,
-            "endSec": 25.21
+            "startSec": 3.82,
+            "endSec": 16.48
           },
           {
-            "startSec": 25.63,
-            "endSec": 47.77
+            "startSec": 16.83,
+            "endSec": 33.21
           },
           {
-            "startSec": 48.19,
+            "startSec": 33.56,
+            "endSec": 47.62
+          },
+          {
+            "startSec": 47.97,
+            "endSec": 60.68
+          },
+          {
+            "startSec": 61.03,
             "endSec": 75.84
           }
         ],
@@ -1208,18 +1352,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.61
+            "endSec": 4.81
           },
           {
-            "startSec": 6.21,
-            "endSec": 51.46
+            "startSec": 5.16,
+            "endSec": 19.88
           },
           {
-            "startSec": 51.88,
-            "endSec": 81.88
+            "startSec": 20.23,
+            "endSec": 36.26
           },
           {
-            "startSec": 82.3,
+            "startSec": 36.61,
+            "endSec": 56.58
+          },
+          {
+            "startSec": 56.93,
+            "endSec": 80.18
+          },
+          {
+            "startSec": 80.53,
             "endSec": 99.77
           }
         ],
@@ -1231,18 +1383,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.18
+            "endSec": 4.33
           },
           {
-            "startSec": 5.78,
-            "endSec": 46.76
+            "startSec": 4.68,
+            "endSec": 17.94
           },
           {
-            "startSec": 47.18,
-            "endSec": 73.91
+            "startSec": 18.29,
+            "endSec": 32.73
           },
           {
-            "startSec": 74.33,
+            "startSec": 33.08,
+            "endSec": 51.06
+          },
+          {
+            "startSec": 51.41,
+            "endSec": 72.35
+          },
+          {
+            "startSec": 72.7,
             "endSec": 90.03
           }
         ],
@@ -1256,18 +1416,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 2.64
+            "endSec": 3.49
           },
           {
-            "startSec": 3.24,
-            "endSec": 30.72
+            "startSec": 3.84,
+            "endSec": 19.49
           },
           {
-            "startSec": 31.14,
-            "endSec": 56.03
+            "startSec": 19.84,
+            "endSec": 34.21
           },
           {
-            "startSec": 56.45,
+            "startSec": 34.56,
+            "endSec": 51.44
+          },
+          {
+            "startSec": 51.79,
+            "endSec": 66.28
+          },
+          {
+            "startSec": 66.63,
             "endSec": 82.52
           }
         ],
@@ -1280,18 +1448,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 1.81
+            "endSec": 3.29
           },
           {
-            "startSec": 2.41,
-            "endSec": 28.24
+            "startSec": 3.64,
+            "endSec": 18.39
           },
           {
-            "startSec": 28.66,
-            "endSec": 52.36
+            "startSec": 18.74,
+            "endSec": 32.28
           },
           {
-            "startSec": 52.78,
+            "startSec": 32.63,
+            "endSec": 48.53
+          },
+          {
+            "startSec": 48.88,
+            "endSec": 62.53
+          },
+          {
+            "startSec": 62.88,
             "endSec": 77.85
           }
         ],
@@ -1353,19 +1529,27 @@
         "durationSec": 73.1,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 4.88
+            "startSec": 0.0,
+            "endSec": 3.28
           },
           {
-            "startSec": 5.48,
-            "endSec": 34.08
+            "startSec": 3.63,
+            "endSec": 16.75
           },
           {
-            "startSec": 34.5,
-            "endSec": 55.73
+            "startSec": 17.1,
+            "endSec": 30.8
           },
           {
-            "startSec": 56.15,
+            "startSec": 31.15,
+            "endSec": 44.42
+          },
+          {
+            "startSec": 44.77,
+            "endSec": 59.0
+          },
+          {
+            "startSec": 59.35,
             "endSec": 73.1
           }
         ],
@@ -1376,19 +1560,27 @@
         "durationSec": 64.24,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 4.03
+            "startSec": 0.0,
+            "endSec": 2.87
           },
           {
-            "startSec": 4.63,
-            "endSec": 29
+            "startSec": 3.22,
+            "endSec": 14.71
           },
           {
-            "startSec": 29.42,
-            "endSec": 48.55
+            "startSec": 15.06,
+            "endSec": 27.06
           },
           {
-            "startSec": 48.97,
+            "startSec": 27.41,
+            "endSec": 39.03
+          },
+          {
+            "startSec": 39.38,
+            "endSec": 51.84
+          },
+          {
+            "startSec": 52.19,
             "endSec": 64.24
           }
         ],
@@ -2170,18 +2362,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.62
+            "endSec": 4.07
           },
           {
-            "startSec": 4.22,
-            "endSec": 29.65
+            "startSec": 4.42,
+            "endSec": 18.46
           },
           {
-            "startSec": 30.07,
-            "endSec": 57.2
+            "startSec": 18.81,
+            "endSec": 33.68
           },
           {
-            "startSec": 57.62,
+            "startSec": 34.03,
+            "endSec": 51.85
+          },
+          {
+            "startSec": 52.2,
+            "endSec": 67.83
+          },
+          {
+            "startSec": 68.18,
             "endSec": 86.88
           }
         ],
@@ -2193,18 +2393,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.19
+            "endSec": 3.84
           },
           {
-            "startSec": 3.79,
-            "endSec": 27.69
+            "startSec": 4.19,
+            "endSec": 17.42
           },
           {
-            "startSec": 28.11,
-            "endSec": 52.34
+            "startSec": 17.77,
+            "endSec": 31.78
           },
           {
-            "startSec": 52.76,
+            "startSec": 32.13,
+            "endSec": 48.92
+          },
+          {
+            "startSec": 49.27,
+            "endSec": 64.0
+          },
+          {
+            "startSec": 64.35,
             "endSec": 81.96
           }
         ],
@@ -2410,18 +2618,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.26
+            "endSec": 3.85
           },
           {
-            "startSec": 3.86,
-            "endSec": 33.26
+            "startSec": 4.2,
+            "endSec": 22.12
           },
           {
-            "startSec": 33.68,
-            "endSec": 62.65
+            "startSec": 22.47,
+            "endSec": 40.45
           },
           {
-            "startSec": 63.07,
+            "startSec": 40.8,
+            "endSec": 56.7
+          },
+          {
+            "startSec": 57.05,
+            "endSec": 72.1
+          },
+          {
+            "startSec": 72.45,
             "endSec": 90.93
           }
         ],
@@ -2433,18 +2649,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.56
+            "endSec": 3.74
           },
           {
-            "startSec": 4.16,
-            "endSec": 31.57
+            "startSec": 4.09,
+            "endSec": 21.51
           },
           {
-            "startSec": 31.99,
-            "endSec": 61.71
+            "startSec": 21.86,
+            "endSec": 39.33
           },
           {
-            "startSec": 62.13,
+            "startSec": 39.68,
+            "endSec": 55.13
+          },
+          {
+            "startSec": 55.48,
+            "endSec": 70.1
+          },
+          {
+            "startSec": 70.45,
             "endSec": 88.41
           }
         ],
@@ -2458,18 +2682,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.24
+            "endSec": 3.88
           },
           {
-            "startSec": 4.84,
-            "endSec": 28.56
+            "startSec": 4.23,
+            "endSec": 19.63
           },
           {
-            "startSec": 28.98,
-            "endSec": 53.24
+            "startSec": 19.98,
+            "endSec": 34.69
           },
           {
-            "startSec": 53.66,
+            "startSec": 35.04,
+            "endSec": 50.71
+          },
+          {
+            "startSec": 51.06,
+            "endSec": 67.05
+          },
+          {
+            "startSec": 67.4,
             "endSec": 82.69
           }
         ],
@@ -2481,18 +2713,26 @@
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.98
+            "endSec": 3.61
           },
           {
-            "startSec": 4.58,
-            "endSec": 25.72
+            "startSec": 3.96,
+            "endSec": 18.3
           },
           {
-            "startSec": 26.14,
-            "endSec": 49.42
+            "startSec": 18.65,
+            "endSec": 32.35
           },
           {
-            "startSec": 49.84,
+            "startSec": 32.7,
+            "endSec": 47.29
+          },
+          {
+            "startSec": 47.64,
+            "endSec": 62.53
+          },
+          {
+            "startSec": 62.88,
             "endSec": 77.12
           }
         ],

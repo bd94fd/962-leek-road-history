@@ -144,9 +144,11 @@ describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
 
     const gasStory = LOCAL_STORIES.find((s) => s.id === 'secret-wwi-gas-depot');
     expect(gasStory).toBeDefined();
-    expect(gasStory?.paragraphs).toHaveLength(3);
-    expect(gasStory?.hook).toContain('650,000');
-    expect(gasStory?.hook).toContain('459');
+    expect(gasStory?.paragraphs.length).toBeGreaterThanOrEqual(4);
+    expect(gasStory?.paragraphs.length).toBeLessThanOrEqual(6);
+    const gasText = [gasStory?.title, gasStory?.hook, ...(gasStory?.paragraphs ?? [])].join(' ');
+    expect(gasText).toContain('650,000');
+    expect(gasText).toContain('459');
   });
 
   it('satisfies WCAG 2.5.3 AA label-content-name-mismatch on all story Play buttons', async () => {

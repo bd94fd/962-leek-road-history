@@ -336,7 +336,6 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'botteslow-street-road-bridge-caldon-canal',
     'lichfield-street-bridge-joiners-square',
     'former-wedgwood-bullers-works-hanley',
-    'eastwood-hanley-fc-trentmill-road',
   ],
   'hanley-park-and-joiners-square': [
     'hanley-park-caldon-canal',

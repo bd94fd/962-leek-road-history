@@ -112,7 +112,7 @@ describe('Wave 48 — Historical Research Quality Guardrails', () => {
     ).toContain('Hanley & Bucknall Turnpike Trust survive for 1822–1875');
 
     expect(STORY_SUMMARY_BASES.find((s) => s.id === 'coal-miners-under-bucknall')?.era).toBe(
-      '1831–1932'
+      '1649–1939'
     );
     expect(STORY_SUMMARY_BASES.find((s) => s.id === 'turnpike-road-and-buses')?.era).toBe(
       '1771–1979'

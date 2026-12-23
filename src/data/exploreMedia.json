@@ -472,27 +472,6 @@
       }
     }
   },
-  "commons_2024_pithead_wheel_at_central_forest_park_7928041.jpg": {
-    "file": "commons_2024_pithead_wheel_at_central_forest_park_7928041.jpg",
-    "alt": "Photograph of Pithead wheel at Central Forest Park along the Stoke-on-Trent and Leek Road historic corridor, captured on 29 March 2024 by Jonathan Hutchins (Geograph 7928041)",
-    "variant": {
-      "width": 2400,
-      "height": 1817,
-      "profile": "photo",
-      "full": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.full.85a237a6.webp",
-      "w480": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.480w.2226944a.webp",
-      "w800": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.800w.f734639c.webp",
-      "w1200": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1200w.bce9e119.webp",
-      "w1600": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1600w.61d87192.webp",
-      "avif": {
-        "full": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.full.eabab14a.avif",
-        "w480": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.480w.bda6d256.avif",
-        "w800": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.800w.7dbe8991.avif",
-        "w1200": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1200w.ebfa689d.avif",
-        "w1600": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1600w.9b8bd605.avif"
-      }
-    }
-  },
   "commons_2024_st_chads_church_bagnall_geograph_7949254.jpg": {
     "file": "commons_2024_st_chads_church_bagnall_geograph_7949254.jpg",
     "alt": "29 December 2024 documentary photograph: Church of St Chad, Bagnall (Grade II, NHLE 1038123) in the historic parish of Bucknall-cum-Bagnall (Geograph 7949254)",
@@ -511,6 +490,27 @@
         "w800": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.800w.de9811f0.avif",
         "w1200": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.1200w.6676311c.avif",
         "w1600": "/images/optimized/commons_2024_st_chads_church_bagnall_geograph_7949254.1600w.180871bd.avif"
+      }
+    }
+  },
+  "commons_2026_1942_sneyd_colliery_disaster_memoriall.jpg": {
+    "file": "commons_2026_1942_sneyd_colliery_disaster_memoriall.jpg",
+    "alt": "Archival photograph (24 May 2026) from Wikimedia Commons by BiscuitsBeforeBias: The 1942 Sneyd Colliery Disaster Memorial in Burslem in Stoke-on-Trent, Staffordshire",
+    "variant": {
+      "width": 2400,
+      "height": 1807,
+      "profile": "photo",
+      "full": "/images/optimized/commons_2026_1942_sneyd_colliery_disaster_memoriall.full.1f310278.webp",
+      "w480": "/images/optimized/commons_2026_1942_sneyd_colliery_disaster_memoriall.480w.544a1ddb.webp",
+      "w800": "/images/optimized/commons_2026_1942_sneyd_colliery_disaster_memoriall.800w.8325b486.webp",
+      "w1200": "/images/optimized/commons_2026_1942_sneyd_colliery_disaster_memoriall.1200w.4099c8b0.webp",
+      "w1600": "/images/optimized/commons_2026_1942_sneyd_colliery_disaster_memoriall.1600w.35e566dd.webp",
+      "avif": {
+        "full": "/images/optimized/commons_2026_1942_sneyd_colliery_disaster_memoriall.full.856e5e48.avif",
+        "w480": "/images/optimized/commons_2026_1942_sneyd_colliery_disaster_memoriall.480w.03ebf3df.avif",
+        "w800": "/images/optimized/commons_2026_1942_sneyd_colliery_disaster_memoriall.800w.724a78f9.avif",
+        "w1200": "/images/optimized/commons_2026_1942_sneyd_colliery_disaster_memoriall.1200w.1eca5ab0.avif",
+        "w1600": "/images/optimized/commons_2026_1942_sneyd_colliery_disaster_memoriall.1600w.a1905e24.avif"
       }
     }
   },
@@ -618,21 +618,6 @@
       "full": "/images/optimized/pasttrack_1963_bethesda_new_connexion_methodist_cha_38280.full.93cb93e9.webp",
       "avif": {
         "full": "/images/optimized/pasttrack_1963_bethesda_new_connexion_methodist_cha_38280.full.78f083a6.avif"
-      }
-    }
-  },
-  "pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.jpg": {
-    "file": "pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.jpg",
-    "alt": "Black-and-white August 1963 photograph of the Caldon Canal waterway, towpath and industrial works near Botteslow Street bridge in Hanley",
-    "variant": {
-      "width": 720,
-      "height": 480,
-      "profile": "photo",
-      "full": "/images/optimized/pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.full.678aad38.webp",
-      "w480": "/images/optimized/pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.480w.2bbd0902.webp",
-      "avif": {
-        "full": "/images/optimized/pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.full.fb8c5596.avif",
-        "w480": "/images/optimized/pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.480w.5bd026cc.avif"
       }
     }
   },
@@ -768,6 +753,21 @@
       "avif": {
         "full": "/images/optimized/pasttrack_1964_pool_house_farm_bucknall_38852.full.66d483da.avif",
         "w480": "/images/optimized/pasttrack_1964_pool_house_farm_bucknall_38852.480w.4355e47b.avif"
+      }
+    }
+  },
+  "pasttrack_1964_ruxley_road_east_bucknall_38932.jpg": {
+    "file": "pasttrack_1964_ruxley_road_east_bucknall_38932.jpg",
+    "alt": "Monochrome October 1964 Bert Bentley street photograph looking east along Ruxley Road from the Bucknall Road junction showing roadside Esso garage and terraces",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1964_ruxley_road_east_bucknall_38932.full.8744673b.webp",
+      "w480": "/images/optimized/pasttrack_1964_ruxley_road_east_bucknall_38932.480w.93e91d1e.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1964_ruxley_road_east_bucknall_38932.full.507e97b6.avif",
+        "w480": "/images/optimized/pasttrack_1964_ruxley_road_east_bucknall_38932.480w.5c61744a.avif"
       }
     }
   },
