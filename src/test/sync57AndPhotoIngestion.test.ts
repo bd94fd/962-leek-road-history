@@ -34,8 +34,8 @@ describe('Notion Sync #57 (TNA HO 198 leads & Commons negative control) and 116-
     );
     expect(rec).toBeDefined();
     expect(rec?.sourceIds).toContain('tna_ho192_944_stoke_air_raid_1942');
-    expect(rec?.transcriptionText.toLowerCase()).toContain('not digitised online');
-    expect(rec?.transcriptionText.toLowerCase()).toContain('no street-level bomb damage');
+    expect(rec?.transcriptionText?.toLowerCase()).toContain('not digitised online');
+    expect(rec?.transcriptionText?.toLowerCase()).toContain('no street-level bomb damage');
   });
 
   it('logs the exhaustive 74-file Wikimedia Commons Category:Bucknall, Staffordshire negative control', () => {
